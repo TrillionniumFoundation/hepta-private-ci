@@ -1,0 +1,1309 @@
+{
+  "schema": "root.junit-retention.review.v1",
+  "source_read_in_full": true,
+  "final_and_original_tests_read_in_full": true,
+  "saved_original_streams_read": true,
+  "archive_members": 257,
+  "uncompressed_bytes": 2510692,
+  "archive_sha256": "da1ff5b50cdb84f9a4df54af63920734edf1a8be9e662e6dff199b46d84e7271",
+  "all_archive_members_CRC_EOF_disk_equal": true,
+  "changed_existing_functions": [
+    "Gate.capture_junit"
+  ],
+  "added_functions": [
+    "Gate.save_junit_capture",
+    "Gate.retain_junit"
+  ],
+  "final_local_regressions": 14,
+  "unchanged_original_control_tests": 8,
+  "test_replay": false,
+  "Rust_or_workflow_success_claimed": false,
+  "accepted_for_research_branch_publication": true,
+  "whole_archive_index": [
+    {
+      "name": "ACTUAL_SUMMARY.json",
+      "bytes": 53842,
+      "sha256": "a718325f9b1e6285d8ff8e77064e5ca7de2b56383abc8fa9e925c43fb3907f55"
+    },
+    {
+      "name": "AUTHOR_REVIEW.json",
+      "bytes": 2971,
+      "sha256": "69fc1562175f5ad3440dfceae6db187647211396cc6b539422a90e17590af9c3"
+    },
+    {
+      "name": "BASELINE_PINS.json",
+      "bytes": 2218,
+      "sha256": "8b76aa42e4967bc1772723fdea3946ec8d28360589f32d5d78b22546370fd5d3"
+    },
+    {
+      "name": "INDEX.json",
+      "bytes": 60349,
+      "sha256": "70788d4edf37a0516d8ba37bd3744984f378e807e7c7dc6e3c0058d30d52ff27"
+    },
+    {
+      "name": "METADATA_VERIFICATION_EXEC.original.json",
+      "bytes": 780,
+      "sha256": "dc5f2877f9cd98013ec9f3a66f1a5cca295790afd8e658738fa28057e8bddcf1"
+    },
+    {
+      "name": "MINIMAL.patch",
+      "bytes": 8364,
+      "sha256": "0a7582847ee80a5e80f0a11e1f4130ce7e71d4d0ce693cb61e05829e6c3271e6"
+    },
+    {
+      "name": "MINIMAL_V2.patch",
+      "bytes": 9265,
+      "sha256": "8592d78071ad14ff2aa8d4b0f63fc1a61b733c4d60d34c1d9f01ccdaab05e9dc"
+    },
+    {
+      "name": "READBACK_REVIEW.json",
+      "bytes": 58613,
+      "sha256": "1c9eff498e2e041285bccc4d5a63ad0153f049daab9786d5dfbdc9663546988c"
+    },
+    {
+      "name": "README_ZH.md",
+      "bytes": 7491,
+      "sha256": "7277fa1b6c5595897095ebeec22ffc841695b52dd42756feb65b64cc0ce31325"
+    },
+    {
+      "name": "SOURCE_INVARIANTS.json",
+      "bytes": 13412,
+      "sha256": "95712440e9c67b606531795ee422efd46d0e1fed627e747d5a3cb94b2b20423e"
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json",
+      "bytes": 1464,
+      "sha256": "bb4c2b141397e3d90d7bdb9c528c3ee22926922c8e69ac4f6120238ffe0cff2c"
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json",
+      "bytes": 1410,
+      "sha256": "49dd6b9fa404f19f66b1ec6b76357ef2828162817dfb542c4ad79b046eeb5e82"
+    },
+    {
+      "name": "SYMLINK_FIXTURES.json",
+      "bytes": 1206,
+      "sha256": "06a60a1da4827912f9d40fa79c7d5b869a4f7790ee086bc4c456c65b37606e08"
+    },
+    {
+      "name": "TEST_PLAN.json",
+      "bytes": 942,
+      "sha256": "b4d45647306e1cc91ac94d204f8798320d2927a19efd8c96fbd06c5e2728397d"
+    },
+    {
+      "name": "V1_TO_V2.patch",
+      "bytes": 2202,
+      "sha256": "6fd9f75d7a4741e362ea606c4e67b72910d9e95454f6bb6168a4767f0b885705"
+    },
+    {
+      "name": "V1_TO_V2_REASON.json",
+      "bytes": 707,
+      "sha256": "83dd69b7dd08aa0a12f72a848c405a4592f99454a42c51568770a37369e6aa09"
+    },
+    {
+      "name": "actual_baseline_reproducer/PROCESS.json",
+      "bytes": 1923,
+      "sha256": "bb6d830ce70c160e596935a9adaf484ec8059c8d3a0a7ed5d9036ff20df66c0c"
+    },
+    {
+      "name": "actual_baseline_reproducer/REQUEST.json",
+      "bytes": 1515,
+      "sha256": "d4169c7ab03231fbb2525429f282e59b1d3bd794bed0e842732a6279e92e43e2"
+    },
+    {
+      "name": "actual_baseline_reproducer/START.json",
+      "bytes": 600,
+      "sha256": "c02dc5237f138309d9e9ae72c26b71558621eeea9e08fce94e7d917d0ac2ae6b"
+    },
+    {
+      "name": "actual_baseline_reproducer/case/INPUT.json",
+      "bytes": 1202,
+      "sha256": "a2b91e6bee8adbf75912b078242c7406146845af2c770d0a769c9967cd7530d8"
+    },
+    {
+      "name": "actual_baseline_reproducer/case/OBSERVED.json",
+      "bytes": 1944,
+      "sha256": "f4f022c25dfa607d0a66a9f2003c1d4ef9585f905e58c93f75bae3715a62f35a"
+    },
+    {
+      "name": "actual_baseline_reproducer/case/output/test-0.junit.xml",
+      "bytes": 32,
+      "sha256": "1327e112a7a0603b579bbed7715c957eb3507cc7e31ad5e0d7ec342f8de07329"
+    },
+    {
+      "name": "actual_baseline_reproducer/case/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18634,
+      "sha256": "2035a8c9c25591be31dabb13af191a621ab733fc06ae7bd8d7921e40bff64139"
+    },
+    {
+      "name": "actual_baseline_reproducer/case/target/nextest/local/junit.xml",
+      "bytes": 32,
+      "sha256": "1327e112a7a0603b579bbed7715c957eb3507cc7e31ad5e0d7ec342f8de07329"
+    },
+    {
+      "name": "actual_baseline_reproducer/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_baseline_reproducer/stdout.original",
+      "bytes": 206,
+      "sha256": "cfe4d1d8c4f770c8385302faa7d754a1428a7b4e363ed5243fdb989860a9e838"
+    },
+    {
+      "name": "actual_fixed_regressions/PROCESS.json",
+      "bytes": 2966,
+      "sha256": "294d49ce55e2e7c6058a0be641ed680a7d503978945ea9d135c87b4e6e9d61d3"
+    },
+    {
+      "name": "actual_fixed_regressions/REQUEST.json",
+      "bytes": 1621,
+      "sha256": "9f1e8097daa80df1b80f70d0ddc00bcf483f5c5a171ebfe623ef2067ffc4136d"
+    },
+    {
+      "name": "actual_fixed_regressions/START.json",
+      "bytes": 182,
+      "sha256": "a1fce8b4e98cdf64698dda3dfdb0b7c3c3a2e9ce76ea945a2891a545d7a1b553"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/RESULT.json",
+      "bytes": 299,
+      "sha256": "d2b52207fffb138178a151704446de98151a07e6a1524d8bf606bb0e9a88302e"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/CASE.original.json",
+      "bytes": 9966,
+      "sha256": "f4a46e45db3ea3df5f6b726b2a44bdb839dac1ce1adfcfc09c4512a499abf0f7"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/output/RESULT.json",
+      "bytes": 8036,
+      "sha256": "816e6e0530ebb36d6b28bb00955a5c649e98e123475b27e915bddc6a7a754457"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "706c6598677c1371a4a5ca049ee0e8b782fc1e56d03c8861a0c5833b6ac28cc5"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/CASE.original.json",
+      "bytes": 19579,
+      "sha256": "2836a6b6f574e21a29fcc9d8a5e6f42f80f78387a1a11b2936c48db0ca4c1a7f"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/RESULT.json",
+      "bytes": 16781,
+      "sha256": "20934a9e7463a3124478a472d0843ed57acfafca0366774ca2e9a2dc43dbfde7"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/test-0-58463494761125217d4a3dc618331a2a76078cec93fd8af790ebba5e05c638c4.junit.xml",
+      "bytes": 18648,
+      "sha256": "58463494761125217d4a3dc618331a2a76078cec93fd8af790ebba5e05c638c4"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/test-0.junit.xml",
+      "bytes": 18648,
+      "sha256": "696d4579fb782b8c10257c65187a462791bff5ca9c255776e5809b5ca06535fb"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/test-1.junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/target/nextest/local/junit.xml",
+      "bytes": 18648,
+      "sha256": "58463494761125217d4a3dc618331a2a76078cec93fd8af790ebba5e05c638c4"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/CASE.original.json",
+      "bytes": 15328,
+      "sha256": "1a7fee3dc61d742556f52c2ec6de45ab63f639d2202f6e8f2db3b151caf4c5b2"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/ARTIFACTS.json",
+      "bytes": 1354,
+      "sha256": "7b4083223ecc79ad3c092b47ca7eef7b2142c1e10fdc6eb460c5a6ac3553b4bd"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/RESULT.json",
+      "bytes": 12160,
+      "sha256": "42c567a7d8c692b44f95360a5b301547ba85bea1ca76a3830258dbe07daabbaa"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/test-0.junit.xml",
+      "bytes": 18648,
+      "sha256": "60c1cc553a76de4b192352d43ee58ba6ca8e1ba90c6048b93a9f3ba187337289"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/test-1.junit.xml",
+      "bytes": 18648,
+      "sha256": "e5e28367c9bd76d62d8f5fa1342d19eb2e096064c8833c0d8fa2a51c12d3eba4"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18648,
+      "sha256": "e5e28367c9bd76d62d8f5fa1342d19eb2e096064c8833c0d8fa2a51c12d3eba4"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/target/nextest/local/junit.xml",
+      "bytes": 18648,
+      "sha256": "60c1cc553a76de4b192352d43ee58ba6ca8e1ba90c6048b93a9f3ba187337289"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/CASE.original.json",
+      "bytes": 9998,
+      "sha256": "196fbcfbd7b483ebf16589bed344c5d3fa54bfb91e533dab314f57e305de6840"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/output/RESULT.json",
+      "bytes": 7881,
+      "sha256": "ea6d066b66f5165eedf1051d893e966b3672993280913984a4f8a6ed410b0b2e"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/output/junit-0-0.partial",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/output/test-1.junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/CASE.original.json",
+      "bytes": 10490,
+      "sha256": "626a2e9c4ae3160c41efbfe0b92d44103690b5088f33b470247138c278144c20"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/output/RESULT.json",
+      "bytes": 8351,
+      "sha256": "d77948641582c6c1ef70e0a545573e5e7d956b0ba4926f46b938c328b53bad10"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/output/test-0.junit.xml",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/output/test-1.junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/CASE.original.json",
+      "bytes": 11382,
+      "sha256": "3be0ef9567cd10557c40bc362609bc112b2fcdb0243898aaedc4d4352bf4c282"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/ARTIFACTS.json",
+      "bytes": 1349,
+      "sha256": "1601074dce35139923767bb9bb84cadffbcb3a8270e0b7c9fb7cee4c95a80c3c"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/RESULT.json",
+      "bytes": 8455,
+      "sha256": "31c52ba595cfaec86e8c914a7935f420430c3fa70314846728491cc0fff27918"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/test-0.junit.xml",
+      "bytes": 8,
+      "sha256": "88de8e6e97a972c5e01968eef2e8c871e6ef8229cbd6505591b3bf3c31fc5b82"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/target/nextest/local/junit.xml",
+      "bytes": 8,
+      "sha256": "88de8e6e97a972c5e01968eef2e8c871e6ef8229cbd6505591b3bf3c31fc5b82"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/CASE.original.json",
+      "bytes": 16013,
+      "sha256": "756de8f9a6c663641494d39431167ef5d038f0070329981ff1b480f044b1a9c2"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/output/RESULT.json",
+      "bytes": 8277,
+      "sha256": "52bd673c4f3649fe8c6caa2a0c15d540d545e770f13535e5f4e1ff98e60ff7e0"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/output/test-0.junit.xml",
+      "bytes": 13,
+      "sha256": "00774e463815433c979dd4d3bb2f70809d440dadbf949c441cc256ce36b307d7"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/target/nextest/local/junit.xml",
+      "bytes": 13,
+      "sha256": "00774e463815433c979dd4d3bb2f70809d440dadbf949c441cc256ce36b307d7"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/CASE.original.json",
+      "bytes": 15250,
+      "sha256": "70425c11cd9de19a54a9145797d3a68774152451e67af3a184caf72d8a54eb04"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/ARTIFACTS.json",
+      "bytes": 1354,
+      "sha256": "f7f881928acd3d2843a55ba50049c829f1d7eaf6086d11701ccb33c030f4c5f1"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/RESULT.json",
+      "bytes": 12090,
+      "sha256": "e5ad4a2303ad13c7e0365889b48f299017e503777531d7ae4fea6e6fb6625cf3"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/test-0.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/CASE.original.json",
+      "bytes": 2507,
+      "sha256": "afd9b9d6ad74b2e329aa7769f45586548009fad57d373e4e2bc476d4051453af"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/output/ARTIFACTS.json",
+      "bytes": 965,
+      "sha256": "e6469b9d8c9d5cdd7b64d4b866fddf46942cda03ee7b925f9a8dd78737c6c851"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_no_reports_cannot_pass_final_capture/output/RESULT.json",
+      "bytes": 1296,
+      "sha256": "4a62f8926649fa9bd74f2736dc934810003a9a2c44aca87f5ac571fa676af13d"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/CASE.original.json",
+      "bytes": 11970,
+      "sha256": "ccce1fd3cb7b7f26098cfc2c900bed8ea781fb7a5b8d0c6270e73c3c1a46464f"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/output/RESULT.json",
+      "bytes": 10398,
+      "sha256": "29ee26f6b8e535673f1883e0a2d4869cd7da87dc1563c0f13af38059dae6dc58"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/output/test-0.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/CASE.original.json",
+      "bytes": 10027,
+      "sha256": "a1f48b5cd09307da412890437ff2e1c15567fc8a606e333e08ffbcb39e6f1b1e"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/output/RESULT.json",
+      "bytes": 8111,
+      "sha256": "2f3ce13b6a063a93ba733adf840e9baf5d7203b48e3ad877fdd4fedc5543eb50"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/synthetic_unfollowed.txt",
+      "bytes": 40,
+      "sha256": "1f714485cce5ed1e7b7c146655d30b90f3d57b8368f21f5962d5b51f72e39a64"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/CASE.original.json",
+      "bytes": 23980,
+      "sha256": "327a803c4d712b81c91527592895f41e616fc132385ca6785597ac9fea61cb2b"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/RESULT.json",
+      "bytes": 10118,
+      "sha256": "4af77d3b57ee63babc1368e5e8d5cdc1898045a3c60bda089dc6e417a5257708"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/test-0.junit.xml",
+      "bytes": 7,
+      "sha256": "a1be7fee4b3a2bd625addd4a8babcef3d1bece3659ca1273fcb5c919c34de929"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/test-1.junit.xml",
+      "bytes": 9,
+      "sha256": "c9c3e5688cbdf62e5e9d5de37ede104a62d8af01b26a75f1dcff4ac4e6ce3c30"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/test-2.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 9,
+      "sha256": "c9c3e5688cbdf62e5e9d5de37ede104a62d8af01b26a75f1dcff4ac4e6ce3c30"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/subject/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/target/nextest/local/junit.xml",
+      "bytes": 7,
+      "sha256": "a1be7fee4b3a2bd625addd4a8babcef3d1bece3659ca1273fcb5c919c34de929"
+    },
+    {
+      "name": "actual_fixed_regressions/stderr.original",
+      "bytes": 1965,
+      "sha256": "9de0795d260aa3b1ef6e80113dbb73e7076786b4381d28d10b25366d23f97601"
+    },
+    {
+      "name": "actual_fixed_regressions/stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/PROCESS.json",
+      "bytes": 2996,
+      "sha256": "108e29991127fbfdfdfa48233b2fb0d831ff9863add47784efea0d5f2fa883dd"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/REQUEST.json",
+      "bytes": 1636,
+      "sha256": "bba7fc1b6d925b03545659cc3b3ee37cfa136cff6469339f05abc795e585c1bd"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/START.json",
+      "bytes": 185,
+      "sha256": "cbf1438b3030e02704b7e45683104695475312415bacd356dc45b0755e6e3b7c"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/RESULT.json",
+      "bytes": 299,
+      "sha256": "c3a3c37e9fc4042b755462c7842601eddbf73b1a660007e821a4f13ac84a133d"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/CASE.original.json",
+      "bytes": 10037,
+      "sha256": "e12487c62c3565dfcee2912f7354fddf41601f1a1ab92bea24bc0e861ebc1824"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/output/RESULT.json",
+      "bytes": 8099,
+      "sha256": "bc8c5ebd183a7e69fdd034233156b62f00329d1041a2c5a99f6921f7387748bb"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_byte_cap_rejection_does_not_suppress_later_bounded_file/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "706c6598677c1371a4a5ca049ee0e8b782fc1e56d03c8861a0c5833b6ac28cc5"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/CASE.original.json",
+      "bytes": 19688,
+      "sha256": "7612a15da55465e9505654917a4da29c20d98dd963c58777d9e79db41b7b8482"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/RESULT.json",
+      "bytes": 16880,
+      "sha256": "585e0819eef2d6436fcae2b4b8b6b7f6a084217937fed06730a2c52394f7b689"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/test-0-58463494761125217d4a3dc618331a2a76078cec93fd8af790ebba5e05c638c4.junit.xml",
+      "bytes": 18648,
+      "sha256": "58463494761125217d4a3dc618331a2a76078cec93fd8af790ebba5e05c638c4"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/test-0.junit.xml",
+      "bytes": 18648,
+      "sha256": "696d4579fb782b8c10257c65187a462791bff5ca9c255776e5809b5ca06535fb"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/output/test-1.junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_changed_recapture_preserves_both_versions_and_rejects/target/nextest/local/junit.xml",
+      "bytes": 18648,
+      "sha256": "58463494761125217d4a3dc618331a2a76078cec93fd8af790ebba5e05c638c4"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/CASE.original.json",
+      "bytes": 15366,
+      "sha256": "d750b9d0effa199e90734dc794932f84447f1cb8b34145299233e56941641276"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/ARTIFACTS.json",
+      "bytes": 1354,
+      "sha256": "a1ed9984b5e2b7075a37bc2b7d7e8026065974b45fffb77d66839e9f95ab27ec"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/RESULT.json",
+      "bytes": 12190,
+      "sha256": "e78096e50eac0ff77036b036278281b69915cfa688967d3f8fb32168adeef726"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/test-0.junit.xml",
+      "bytes": 18648,
+      "sha256": "60c1cc553a76de4b192352d43ee58ba6ca8e1ba90c6048b93a9f3ba187337289"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/output/test-1.junit.xml",
+      "bytes": 18648,
+      "sha256": "e5e28367c9bd76d62d8f5fa1342d19eb2e096064c8833c0d8fa2a51c12d3eba4"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18648,
+      "sha256": "e5e28367c9bd76d62d8f5fa1342d19eb2e096064c8833c0d8fa2a51c12d3eba4"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_conflicting_valid_junit_reports_are_retained_but_not_passed/target/nextest/local/junit.xml",
+      "bytes": 18648,
+      "sha256": "60c1cc553a76de4b192352d43ee58ba6ca8e1ba90c6048b93a9f3ba187337289"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/CASE.original.json",
+      "bytes": 10060,
+      "sha256": "d2f811b6d67a8e4b0ab15f201384e0d41e410e8a9ec7b426410ab3d356e7c58c"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/output/RESULT.json",
+      "bytes": 7935,
+      "sha256": "14a5f564b2b7f67f8f073abc67062c7444a8b3d56a64ddbaa5aec58e40670b8f"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/output/junit-0-0.partial",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/output/test-1.junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_copy_fsync_failure_keeps_partial_and_still_retains_later/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/CASE.original.json",
+      "bytes": 10552,
+      "sha256": "14672fea2f7d0b98e9d54398ab724edf693a858ae4507f5582fc34690052ff06"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/output/RESULT.json",
+      "bytes": 8405,
+      "sha256": "2998ecba9108627716528839c6937711077d7b41a03893d16cf049d9383449a3"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/output/test-0.junit.xml",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/output/test-1.junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "16b72f9be4678d6861e5e821b6e29b043a64bbe6b8cdf7d838b6f25cbbbbe96b"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_directory_fsync_failure_never_acknowledges_published_copy/target/nextest/local/junit.xml",
+      "bytes": 18650,
+      "sha256": "b6574cd1eca35f31c763b6f3d43971b425ec79e06436f300e98a4f0b7560e450"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/CASE.original.json",
+      "bytes": 11443,
+      "sha256": "83115f82a049d3c1aba4bb3d314fb34e0f095471fe13de9e80b7f0d3518d2d98"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/ARTIFACTS.json",
+      "bytes": 1349,
+      "sha256": "51133df3c1541b619ef73707b7d3a92e3732c9ef0e4c77149b64994a55891523"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/RESULT.json",
+      "bytes": 8508,
+      "sha256": "79cb12b4e952010096159b93e7681f108f623ea20bd021cc7904a696d778a6b4"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/test-0.junit.xml",
+      "bytes": 8,
+      "sha256": "88de8e6e97a972c5e01968eef2e8c871e6ef8229cbd6505591b3bf3c31fc5b82"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_final_capture_remains_failed_with_malformed_and_later_valid/target/nextest/local/junit.xml",
+      "bytes": 8,
+      "sha256": "88de8e6e97a972c5e01968eef2e8c871e6ef8229cbd6505591b3bf3c31fc5b82"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/CASE.original.json",
+      "bytes": 16249,
+      "sha256": "7b87e4df68b0479525ce26059abe82ba5e62b6c1f3fe788d25466c19cedba24d"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/output/RESULT.json",
+      "bytes": 8331,
+      "sha256": "1b84d191c6994be7b81f0fd3ddf8f6e495462c4a003d0fe72c0d9ea40d9753cc"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/output/test-0.junit.xml",
+      "bytes": 13,
+      "sha256": "00774e463815433c979dd4d3bb2f70809d440dadbf949c441cc256ce36b307d7"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_first_malformed_later_valid_all_copied_before_parse/target/nextest/local/junit.xml",
+      "bytes": 13,
+      "sha256": "00774e463815433c979dd4d3bb2f70809d440dadbf949c441cc256ce36b307d7"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/CASE.original.json",
+      "bytes": 15311,
+      "sha256": "3aff3a88a09eb4996f168455fadceb5e52022abd90945e88b4ed0c13b6d926c1"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/ARTIFACTS.json",
+      "bytes": 1354,
+      "sha256": "d38f4c08e001ca3eb12e6e6d3fa340dd75dd7e66f8e82cada6d946cdf812d444"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/RESULT.json",
+      "bytes": 12143,
+      "sha256": "2c4f9d863c03b6a82aa34939d7315bed767749228c66195c2f8f1728a3ed314c"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/test-0.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_identical_valid_reports_keep_original_semantic_acceptance/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_interrupted_parse_keeps_all_bytes_and_nonpassing_durable_state/CASE.original.json",
+      "bytes": 6255,
+      "sha256": "544304a2a86a1ddb23b26ec1ac5430fe67a13453af2b8ca567e0b085fd4fd9a1"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_interrupted_parse_keeps_all_bytes_and_nonpassing_durable_state/output/RESULT.json",
+      "bytes": 4331,
+      "sha256": "5768804b99dfbe42a600ab610826866181c23428a35c52ed6a4f6197e8b888ee"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_interrupted_parse_keeps_all_bytes_and_nonpassing_durable_state/output/test-0.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_interrupted_parse_keeps_all_bytes_and_nonpassing_durable_state/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_interrupted_parse_keeps_all_bytes_and_nonpassing_durable_state/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_interrupted_parse_keeps_all_bytes_and_nonpassing_durable_state/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/CASE.original.json",
+      "bytes": 2527,
+      "sha256": "f859a9f53b73454c67aa967f0ce21b32eacdaeed9f032fb74d376f95342ce082"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/output/ARTIFACTS.json",
+      "bytes": 965,
+      "sha256": "c0dd652a7ba3b5bb7efa9637f61dbe9e2d011e7673c27bfa5df554e3155aecc2"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/output/FINAL.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/output/FINAL_SOURCE_IDENTITY.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/output/PROTECTED_AFTER.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/output/PROTECTED_BEFORE.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_no_reports_cannot_pass_final_capture/output/RESULT.json",
+      "bytes": 1314,
+      "sha256": "0902be9e6a9e9d9542c5d63998c59d8fc9d67996ab82c491aafdbd1f1b584af6"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_passed_entry_is_persisted_pending_until_all_parsing_finishes/CASE.original.json",
+      "bytes": 20350,
+      "sha256": "c187f3e91f789b2ba8e8bac9fbb0c4226979772418e40eba6c065d8052f34254"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_passed_entry_is_persisted_pending_until_all_parsing_finishes/output/RESULT.json",
+      "bytes": 12041,
+      "sha256": "3024d52298213a94d2a88deb1589a6acdc94cc8b4a55657e872e1654b5f3e6b0"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_passed_entry_is_persisted_pending_until_all_parsing_finishes/output/test-0.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_passed_entry_is_persisted_pending_until_all_parsing_finishes/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_passed_entry_is_persisted_pending_until_all_parsing_finishes/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_passed_entry_is_persisted_pending_until_all_parsing_finishes/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/CASE.original.json",
+      "bytes": 12070,
+      "sha256": "460b29f9e9d7dd57257f58b0f86731e6f6ee1649826679036fac1bc1747a60f5"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/output/RESULT.json",
+      "bytes": 10491,
+      "sha256": "a5e1b6fe78d82004a0654a3f5683fd323933daef70a0e7c5a142bf801baf770f"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/output/test-0.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_same_bytes_recapture_reuses_original_and_retains_history/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/CASE.original.json",
+      "bytes": 10098,
+      "sha256": "f8342b60080ef79d26404603ba137974867b39b6bfd9038ca704b2d3005e0949"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/output/RESULT.json",
+      "bytes": 8174,
+      "sha256": "abdd451e8039f8552217762311c3dd09c3b80a74238aa1f56a7b67f96c7bece5"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/output/test-1.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_symlink_source_is_rejected_without_suppressing_regular_source/synthetic_unfollowed.txt",
+      "bytes": 40,
+      "sha256": "1f714485cce5ed1e7b7c146655d30b90f3d57b8368f21f5962d5b51f72e39a64"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/CASE.original.json",
+      "bytes": 24321,
+      "sha256": "5ff07773cad6bf6f4cb10df5225d9bf9a9a5469aeafcc995716f0aaf3a5c6744"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/RESULT.json",
+      "bytes": 10178,
+      "sha256": "a8441f1e2409e253d70b3cfdf00f99603a4a199c7b16cc8282159a2ddbb2c1ee"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/test-0.junit.xml",
+      "bytes": 7,
+      "sha256": "a1be7fee4b3a2bd625addd4a8babcef3d1bece3659ca1273fcb5c919c34de929"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/test-1.junit.xml",
+      "bytes": 9,
+      "sha256": "c9c3e5688cbdf62e5e9d5de37ede104a62d8af01b26a75f1dcff4ac4e6ce3c30"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/output/test-2.junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/subject/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 9,
+      "sha256": "c9c3e5688cbdf62e5e9d5de37ede104a62d8af01b26a75f1dcff4ac4e6ce3c30"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/subject/target/nextest/local/junit.xml",
+      "bytes": 18649,
+      "sha256": "876cd4162c505a664c744223a9d6901465d8ba34334caf2faf0a6dfc97959e03"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/cases/test_two_malformed_then_valid_all_originals_and_errors_survive/target/nextest/local/junit.xml",
+      "bytes": 7,
+      "sha256": "a1be7fee4b3a2bd625addd4a8babcef3d1bece3659ca1273fcb5c919c34de929"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/stderr.original",
+      "bytes": 2301,
+      "sha256": "09ce433bffe54717db317d6ae2133b97b6a5c669fcf3193f1e85e0e4212b2370"
+    },
+    {
+      "name": "actual_fixed_v2_regressions/stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual_original_eight_compatibility/PROCESS.json",
+      "bytes": 3577,
+      "sha256": "a5649c2c18d0af0888d0355699418b4a5d9b2dedd650821e6f0d12f210467fcd"
+    },
+    {
+      "name": "actual_original_eight_compatibility/REQUEST.json",
+      "bytes": 1946,
+      "sha256": "47b4ca82d28227c4a0e2ac1240773f8958465c9b79d8f75d8993440cbb79b8e6"
+    },
+    {
+      "name": "actual_original_eight_compatibility/START.json",
+      "bytes": 202,
+      "sha256": "af4662bd447b2ed823a535caef3f7ee227a7e94b8c553475111aa01780622719"
+    },
+    {
+      "name": "actual_original_eight_compatibility/stderr.original",
+      "bytes": 1150,
+      "sha256": "db307597a25ea1cc030ad102a4354900133ba0a178ded017f47d7b7ee2b29d9f"
+    },
+    {
+      "name": "actual_original_eight_compatibility/stdout.original",
+      "bytes": 746,
+      "sha256": "e6cbb2319242b50bfe9753453f9a93a16e9594bdb90bb58c57f5513252ff355b"
+    },
+    {
+      "name": "actual_original_eight_v2_compatibility/PROCESS.json",
+      "bytes": 3603,
+      "sha256": "cb86ff724af5aaa5ff1e7d1388cbefbdae36ee5eed2d1b5314766263b442b354"
+    },
+    {
+      "name": "actual_original_eight_v2_compatibility/REQUEST.json",
+      "bytes": 1967,
+      "sha256": "4de57a3f868c80ee86e306c50367f4de4f18dea9718019edb612723c1fb39df9"
+    },
+    {
+      "name": "actual_original_eight_v2_compatibility/START.json",
+      "bytes": 205,
+      "sha256": "62b16236cb316947d80c2b6a70422d6158f1a59a7c28756c4a8ac9c17bd564a7"
+    },
+    {
+      "name": "actual_original_eight_v2_compatibility/stderr.original",
+      "bytes": 1150,
+      "sha256": "d2203b6d587d85f8df46cf90f4c65691e1bf253d130871552df45ffff85d43c3"
+    },
+    {
+      "name": "actual_original_eight_v2_compatibility/stdout.original",
+      "bytes": 748,
+      "sha256": "51fc4aa0d12c0c6b4f9b4c6253e3c12ccc048e090f9e44d45956c27763d72665"
+    },
+    {
+      "name": "assemble_delivery.py",
+      "bytes": 10557,
+      "sha256": "28f99b9c9374e1df22ac8b8135ac11a10702833cdc2f9efc1812957d357fb6f1"
+    },
+    {
+      "name": "baseline/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "bytes": 23706,
+      "sha256": "e17397138967732bbb0245e73e5359d4fcbe28cd4fec442f5732452472a4eef7"
+    },
+    {
+      "name": "baseline/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "bytes": 3844,
+      "sha256": "4fdc6a3dc6c3f6767b254ed9effb30c42c8d98fd2f942932ed2bdfe04fd159ef"
+    },
+    {
+      "name": "baseline/ci-control/validation/test_ci_gate.py",
+      "bytes": 8283,
+      "sha256": "396addb91031e7f0c86d2a59a9d15cff6e0e7b349d07e33f404b63bc34f7d9b0"
+    },
+    {
+      "name": "baseline/objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "bytes": 4682,
+      "sha256": "e380db030d595e2a58d11a0832fe0421b2c7c710573fd6231ef8f0020bde590a"
+    },
+    {
+      "name": "baseline/objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "bytes": 7911,
+      "sha256": "c8f1be2a9efd6c9824bc2b56648d278af87b03f50d49f25a4e0e6880239988da"
+    },
+    {
+      "name": "fixed/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "bytes": 30362,
+      "sha256": "a6cc4a7fa11568e775c4fb4db3f37c43475936774b076429593ecca05be5ea99"
+    },
+    {
+      "name": "fixed/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "bytes": 3844,
+      "sha256": "4fdc6a3dc6c3f6767b254ed9effb30c42c8d98fd2f942932ed2bdfe04fd159ef"
+    },
+    {
+      "name": "fixed/ci-control/validation/test_ci_gate.py",
+      "bytes": 8283,
+      "sha256": "396addb91031e7f0c86d2a59a9d15cff6e0e7b349d07e33f404b63bc34f7d9b0"
+    },
+    {
+      "name": "fixed/objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "bytes": 4682,
+      "sha256": "e380db030d595e2a58d11a0832fe0421b2c7c710573fd6231ef8f0020bde590a"
+    },
+    {
+      "name": "fixed/objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "bytes": 7911,
+      "sha256": "c8f1be2a9efd6c9824bc2b56648d278af87b03f50d49f25a4e0e6880239988da"
+    },
+    {
+      "name": "fixed_v2/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "bytes": 31246,
+      "sha256": "8ce06739e44c1710ee3d81c43a03f0891fdf3bbb430c15510275c67c094cf9c1"
+    },
+    {
+      "name": "fixed_v2/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "bytes": 3844,
+      "sha256": "4fdc6a3dc6c3f6767b254ed9effb30c42c8d98fd2f942932ed2bdfe04fd159ef"
+    },
+    {
+      "name": "fixed_v2/ci-control/validation/test_ci_gate.py",
+      "bytes": 8283,
+      "sha256": "396addb91031e7f0c86d2a59a9d15cff6e0e7b349d07e33f404b63bc34f7d9b0"
+    },
+    {
+      "name": "fixed_v2/objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "bytes": 4682,
+      "sha256": "e380db030d595e2a58d11a0832fe0421b2c7c710573fd6231ef8f0020bde590a"
+    },
+    {
+      "name": "fixed_v2/objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "bytes": 7911,
+      "sha256": "c8f1be2a9efd6c9824bc2b56648d278af87b03f50d49f25a4e0e6880239988da"
+    },
+    {
+      "name": "run_bounded.py",
+      "bytes": 4283,
+      "sha256": "54dedac62639f3691a4827e040565cd4a904ab41e416c3ffdeade54045842734"
+    },
+    {
+      "name": "tests/reproduce_baseline.py",
+      "bytes": 3775,
+      "sha256": "66178cbc27d14949f03ccb9a872bfa0f45aeddb7522842de63d8e92a130893bf"
+    },
+    {
+      "name": "tests/test_retention.py",
+      "bytes": 13468,
+      "sha256": "e8ff1960f4e4a0190f266b5cedeb658e72c034d4c9525e5a1537f5d5ff44fd9e"
+    },
+    {
+      "name": "tests_v2/test_retention.py",
+      "bytes": 15414,
+      "sha256": "dba868ef20c9553ab2a585f4e267a4eb8b4d00871bcdf7d255ed6efbdad1dea6"
+    },
+    {
+      "name": "verification.stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "verification.stdout.original",
+      "bytes": 430,
+      "sha256": "cfdf8a43880156c9ff8e7d0142e6a96718ca118e23cce65d30ba0052eea16f40"
+    },
+    {
+      "name": "verify_saved_delivery.py",
+      "bytes": 12764,
+      "sha256": "af71b0b01d88eeb40959d0e25188ed14527a49f51f11f1a72316a2177ac8e037"
+    }
+  ]
+}

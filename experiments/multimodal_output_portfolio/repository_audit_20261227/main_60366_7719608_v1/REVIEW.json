@@ -1,0 +1,101 @@
+{
+  "Rust_CI_science_H_calls": 0,
+  "base": "60366fd8c451991e185c54c8b2bdc4eb9c125439",
+  "body_identity": {
+    "full_archive_count": 12,
+    "paths": 142,
+    "regular_member_count": 266,
+    "unique_blobs": 139,
+    "unique_bytes": 3532012
+  },
+  "candidate_executions": 0,
+  "candidate_imports": 0,
+  "commit_chain": [
+    {
+      "commit": "45e73287911be25fc8e1f72aa9bbe87410b9f690",
+      "parent": "60366fd8c451991e185c54c8b2bdc4eb9c125439",
+      "tree": "04adc51a9294b85b72a5f20da730c1d7c04262ca"
+    },
+    {
+      "commit": "da77a48081114befb518ce4b39d357934a46c98e",
+      "parent": "45e73287911be25fc8e1f72aa9bbe87410b9f690",
+      "tree": "38525446ab713f71d737a02b8e9c2987a2cf9dba"
+    },
+    {
+      "commit": "7719608ac61ad748381e56485fe8544000b9e02e",
+      "parent": "da77a48081114befb518ce4b39d357934a46c98e",
+      "tree": "156dc2e149e159868ad6a9ce5469c2db87d85fe5"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "142 changed paths are research-only; production source and current B2/N7/HIA remain unchanged.",
+      "id": "D01",
+      "kind": "scope"
+    },
+    {
+      "finding": "One 72-fit known-catalog run, 1340 candidates/2680 actual Q32 scalar native calls; all24 guarded accepted paths and endpoints equal baseline; 1220 calls saved.",
+      "id": "T8-01",
+      "kind": "actual_result"
+    },
+    {
+      "finding": "Fixed gate costs400 native vs530 guard; guard fitCPU +42.80%, wall +40.06%, only about7.662e-10 mean assessment advantage; not independent task benefit/RSI.",
+      "id": "T8-02",
+      "kind": "negative_comparator"
+    },
+    {
+      "finding": "Single original deadline/permit propagated and only tightened; blocking work retains permit after timeout but is not forcibly killed.",
+      "id": "V4-01",
+      "kind": "source_only"
+    },
+    {
+      "finding": "Existing V5 closes only this newly inserted unchanged Admitted run after pre-attach failure. Do not duplicate the fix or treat it as post-attach transaction rollback.",
+      "id": "V5-01",
+      "kind": "source_only"
+    },
+    {
+      "finding": "V4/V5/readiness source, synthetic apply/reverse and source reviews do not establish Rust build/test success; new eight V5 test sources are unexecuted.",
+      "id": "V5-02",
+      "kind": "qualification_pending"
+    },
+    {
+      "finding": "Complete dequeue readiness candidate exists; same-writer historical-credit/typed adoption/cold next-use remain an explicit design, not implemented ordinary learning closure.",
+      "id": "LEARN-01",
+      "kind": "open_integration"
+    },
+    {
+      "finding": "capture_junit copies and parses each report before copying the next; first malformed XML can prevent later reports from retention. It fails the gate, not false PASS. Already disclosed, uncorrected in this delta.",
+      "id": "CI-01",
+      "kind": "known_evidence_preservation_gap"
+    },
+    {
+      "finding": "V1 workflow jobs0 failure; V2 last saved queued status. No current CI query or Rust rerun was made.",
+      "id": "CI-02",
+      "kind": "saved_status_only"
+    },
+    {
+      "finding": "Only old C8 failed1 complete3739/0 is recovered. Three other keys and wrapper write remain UNKNOWN; no absence, ready, or retry inference.",
+      "id": "H-01",
+      "kind": "unknown_preserved"
+    }
+  ],
+  "head": "7719608ac61ad748381e56485fe8544000b9e02e",
+  "head_tree": "156dc2e149e159868ad6a9ce5469c2db87d85fe5",
+  "new_blocker_for_research_artifact_publication_found": false,
+  "own_readonly_checks": {
+    "T8_structure": 4214,
+    "additive_distinct_claim": false,
+    "metadata": 1230
+  },
+  "production_or_standard_gate_approval": false,
+  "ref_index_mutation": false,
+  "schema": "repo-audit.main771.complete-increment-review.v1",
+  "scope_limits": [
+    "No fresh main/CI/H observation beyond fixed retained records.",
+    "No T8 objective/gradient/native oracle/interval checker rerun; own checks use saved words and counts.",
+    "Historical sources nested in archives have full integrity coverage but only listed semantic coverage.",
+    "Original source review receipts and pending regressions are not execution passes.",
+    "No cryptographic-security evaluation; hashes and signed-object contracts checked only for functional identity/implementation semantics."
+  ],
+  "status": "completed_for_fixed_increment_with_explicit_limits"
+}

@@ -1,0 +1,47 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8806",
+    "number": 8806,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## 多模态 NDU 输出组合训练与推理\n\n最新已推送并经 native Git 回读的提交：`3527681e6f8cca0c7931469fe5a70bc9e2d24836`；树 `62ecd1c40b5e52b987623535362e9375f0e5e55a`。\n\n现有 B2 已有四模态生成、共享参数训练和原始结果，但动态策略仍未胜过强静态比较者，递归控制的单调域、费用位置、raw log 质量和实际 native 范围也需要明确。本 PR 将这些问题落实为可审阅的数学条件、源码、有限资格与完整原始记录。\n\n### 本批变化\n\n- 给原 B2 两原子概率律建立精确的正核 inf–sup 表示，补齐统一单调余量、pre-/post-fee 值域条件，以及另行选择 Gaussian 时所需的 law、moment、时钟和风险模型误差。独立全文审阅的正温度和接口指向更正已随附采纳。\n- 将固定 policy 的 action CE 接入有限时域误差：保留策略缺口 gamma、posterior 指数误差盒、Stop 机会损失、同层公共费用抵消与逐层 raw 质量偏移。\n- 实现 exact Fraction exp/log 与192-bit向外取整，返回完整 normalized/raw CE、质量偏移、gamma和误差盒；附冻结源码、一次实际资格、全部中间返回及独立只读复核。\n- 补全 HIA/native 接线审计、固定 objective-owner 候选的失败清理差分与 error ABI 原件，以及 CPU28/N7 原身份续接与访问错误记录。研究成果与生产启用分开。\n\n### 实际验证\n\n新严格区间模块仅执行一次七组资格：子进程 exit0，1.261539654 秒，17 次返回、8 次预期拒绝，75 项内部检查通过。完整125条journal和10个归档成员保留；独立原件复核1043项检查通过，主要区间最大宽度2^-191。此资格的新模型/native/目标调用为0，检查数不作为科学实验数。\n\n此前九例有限时域和正漂移资格、全部实际失败前缀、原 B2 结果及 T4–T7 原件继续保留。当前新提交的四个 GitHub Actions 仍 queued/pending，conclusion=null，尚无 CI 通过结论。\n\n### 实证约束与未完成工作\n\nB2 shared静态mask9 CE=0.8164151459538317，独立Direct静态mask9=0.8163727833400132，shared动态=0.7401673022938778。mask9仍交付四模态，只精化其中两项；固定价格和负结果均保留。固定表或有限控制定理不证明共享神经网络达到全局最优。\n\n58数组／39成员检查点运输和CPU环境锁已有实际原件。CPU28新编码及N7生成、独立读回、目标释放和评分仍未启动：原metadata镜像状态UNKNOWN，现有HeptaRuntime文件/进程接口错误尚未解除。七视频仅两个参与者簇，既有annotation曝光继续披露。\n\n完整生产IEEE误差、真实pre-target critic捕获、动态净收益、完整HIA浮点/张量训练图以及最新owner候选Rust验收仍待完成。main后续142路径增量正在独立审查，未将旧候选问题冒称最新main的未修复问题。\n\n[完整方法、结果和剩余距离](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3527681e6f8cca0c7931469fe5a70bc9e2d24836/experiments/multimodal_output_portfolio/RESEARCH_STATUS_AFTER_73d8_ZH.md)\n",
+    "title": "NDU: connect multimodal output control to same-law and finite-horizon bounds",
+    "base": "main",
+    "base_sha": "fa24ba17912cf340026b16662e2a3682af198858",
+    "head": "research/ndu-output-control-20261225-29c216",
+    "head_sha": "3527681e6f8cca0c7931469fe5a70bc9e2d24836",
+    "head_repo_id": 1320694176,
+    "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "merge_commit_sha": "1431afb0c043c754a7dbe53c3b2f323f19e96335",
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-25T07:20:00Z",
+    "updated_at": "2026-12-27T15:56:18Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 504,
+    "changed_files": 21472,
+    "additions": 4673702,
+    "deletions": 85,
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8806",
+    "display_title": "NDU: connect multimodal output control to same-law and finite-horizon bounds"
+  },
+  "isError": false
+}

@@ -1,0 +1,133 @@
+{
+  "actual_preparation": {
+    "AST_compile_without_exec_files": 11,
+    "actual_output_directory_exists": false,
+    "audit_executions": 0,
+    "candidate_imports": 0,
+    "interval_calls": 0,
+    "source_manifest_files": 15
+  },
+  "failed_prefix": "Complete published input plus selected requests are retained before interpretation; computed returns/checks precede gate assertions; first exception/completed prefix/full child streams and full ZIP are preserved by the unchanged runner.",
+  "files_for_review": [
+    {
+      "bytes": 4974,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/INPUT_BINDING.json",
+      "sha256": "41a9c7d768058421e1b3fef7d593f6403e51073a325d55d1675f0e9a76649c1e"
+    },
+    {
+      "bytes": 1020,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/PENDING_RUN_REQUEST.json",
+      "sha256": "33ef19f081bf41d23067bd8dcbce063d3f4f6d1077822b1747ce10ea249c44a5"
+    },
+    {
+      "bytes": 4726,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/PROTOCOL.json",
+      "sha256": "195c2d97db5b9727703d9dc7fa1e472c3efd8210b420e35559c38596e5e5705b"
+    },
+    {
+      "bytes": 9509,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/THEORY_ZH.md",
+      "sha256": "7455e0de46ebb54d7506c1e722454957156253516350e02473f29a2ff27d8c55"
+    },
+    {
+      "bytes": 6175,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/STATIC_PREPARATION.json",
+      "sha256": "4c4db53dfa1e279dd4fec6ac03b49dd8012df77e5cb8c6d9c42fd3316af18461"
+    }
+  ],
+  "fixed_work": {
+    "context_mass_calls": 0,
+    "fee_rows": 2,
+    "native_original_words": 96,
+    "native_six_word_groups": 16,
+    "new_model_native_target_calls": 0,
+    "public_coefficient_F64_projections": 48,
+    "raw_log_words": 20,
+    "row_reference_domains": 4,
+    "static_fee_checks_per_row": 16,
+    "strict_logsumexp_calls": 4
+  },
+  "input_binding": {
+    "bytes": 4974,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/INPUT_BINDING.json",
+    "sha256": "41a9c7d768058421e1b3fef7d593f6403e51073a325d55d1675f0e9a76649c1e"
+  },
+  "mathematical_limits": [
+    "Reference uses exact original native input words but projected public-JSON coefficient words, not separately recovered typed coefficients.",
+    "Native step.weights are normalized floating outputs and are not used in place of exact normalization of the two original raw weights.",
+    "Current and dynamic fees plus critic remain outside C0; child terminal fee is not charged twice.",
+    "source-uniform multi-step c<=1/60 is retained even when false; a complete audit is not a claim that this diagnostic passed.",
+    "Optional F(lower+c)<=lower uses only this fixed projected coefficient triple and is not a future-state theorem.",
+    "Only four row raw log masses are enclosed. Context log word is unavailable and is not reconstructed.",
+    "No actual Qhat, action value, hard score, native residual, tanh or cubic root is evaluated; no IEEE-graph or policy-regret guarantee."
+  ],
+  "pending_request": {
+    "bytes": 1020,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/PENDING_RUN_REQUEST.json",
+    "sha256": "33ef19f081bf41d23067bd8dcbce063d3f4f6d1077822b1747ce10ea249c44a5"
+  },
+  "protocol": {
+    "bytes": 4726,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/PROTOCOL.json",
+    "sha256": "195c2d97db5b9727703d9dc7fa1e472c3efd8210b420e35559c38596e5e5705b"
+  },
+  "root": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1",
+  "root_run_after_review": {
+    "argv": [
+      "python",
+      "-I",
+      "-B",
+      "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/source/run_once.py"
+    ],
+    "auto_retry": false,
+    "child_AS_bytes": 536870912,
+    "child_cpu_soft_hard_seconds": [
+      40,
+      45
+    ],
+    "child_wall_seconds": 55,
+    "create_only": true,
+    "cwd": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1",
+    "outer_archive_work_separate": true,
+    "source_manifest_sha256": "0450af9aeb47e66d374ec4b7adac59f00faa20ccff80135b7377c8f4dfc2f199"
+  },
+  "schema": "ndu.b2.saved-word-domain.handoff.v1",
+  "source": {
+    "experiment": {
+      "bytes": 30125,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/source/experiment.py",
+      "sha256": "17f6be863633bdb6c21248006517e6af739c670eaf9d4668f7ec6143e3c2765b"
+    },
+    "retention": {
+      "bytes": 4038,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/source/audit_io.py",
+      "sha256": "561a122a2a36fe2704b2d0e8c508ef50b5dff211409667380ba3f9fdca8cc875"
+    },
+    "unchanged_outer": {
+      "bytes": 3744,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/source/run_once.py",
+      "sha256": "f29cba2168f04eac8e7f179490033cc14938002b6f20da7ef13a5c4b15797826"
+    },
+    "unchanged_strict_dependency": {
+      "bytes": 10406,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/dependencies/action_ce_intervals.py",
+      "sha256": "c5bdcc79d8f3de0c5a61bb7ed599642437dbdcdab62ed31d51e94d9759e96a37"
+    }
+  },
+  "source_manifest": {
+    "bytes": 2971,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/SOURCE_MANIFEST.json",
+    "sha256": "0450af9aeb47e66d374ec4b7adac59f00faa20ccff80135b7377c8f4dfc2f199"
+  },
+  "static_preparation": {
+    "bytes": 6175,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/STATIC_PREPARATION.json",
+    "sha256": "4c4db53dfa1e279dd4fec6ac03b49dd8012df77e5cb8c6d9c42fd3316af18461"
+  },
+  "status": "SOURCE_ONLY_FROZEN_AWAITING_ROOT_REVIEW_AND_SINGLE_RUN",
+  "theory": {
+    "bytes": 9509,
+    "path": "/workspace/scratch/29c21622cfa1/ndu_b2_saved_word_domain_v1/THEORY_ZH.md",
+    "sha256": "7455e0de46ebb54d7506c1e722454957156253516350e02473f29a2ff27d8c55"
+  }
+}

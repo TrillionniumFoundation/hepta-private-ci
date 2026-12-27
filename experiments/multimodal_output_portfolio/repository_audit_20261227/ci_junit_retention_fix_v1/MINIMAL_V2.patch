@@ -1,0 +1,176 @@
+--- a/.github/scripts/hepta_cell_invocation_222d.py
++++ b/.github/scripts/hepta_cell_invocation_222d.py
+@@ -48,6 +48,8 @@
+     "cargo", "build", "--locked", "--profile", "dev-small",
+     "-p", "codex-cli", "--bin", "codex",
+ ]
++JUNIT_FILE_LIMIT = 16 * 1024 * 1024
++JUNIT_COPY_BLOCK = 1024 * 1024
+ 
+ 
+ def require(condition, message):
+@@ -241,17 +243,156 @@
+                 self.subject / "codex-rs/target/nextest/local/junit.xml",
+                 self.subject / "target/nextest/local/junit.xml"]
+ 
++    def save_junit_capture(self):
++        self.save()
++        with (self.output / "RESULT.json").open("rb") as stream:
++            os.fsync(stream.fileno())
++        descriptor = os.open(self.output, os.O_RDONLY | os.O_DIRECTORY)
++        try:
++            os.fsync(descriptor)
++        finally:
++            os.close(descriptor)
++
++    def retain_junit(self, path, index, attempt, row):
++        """Retain at most 16 MiB, never overwrite a prior or partial original."""
++        before = path.lstat()
++        require(stat.S_ISREG(before.st_mode), f"JUnit is not a regular file: {path}")
++        require(before.st_size <= JUNIT_FILE_LIMIT, f"JUnit exceeds byte limit: {path}")
++        version = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
++        row["source_stat"] = {"bytes": before.st_size, "mtime_ns": before.st_mtime_ns,
++                              "ctime_ns": before.st_ctime_ns}
++        temporary = self.output / f"junit-{attempt}-{index}.partial"
++        row["partial_copy"] = temporary.name
++        sha = hashlib.sha256()
++        blob = hashlib.sha1(b"blob " + str(before.st_size).encode() + b"\0")
++        count = 0
++        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
++        with os.fdopen(os.open(path, flags), "rb") as source:
++            require(version(os.fstat(source.fileno())) == version(before),
++                    f"JUnit changed before copy: {path}")
++            with temporary.open("xb") as target:
++                while True:
++                    block = source.read(JUNIT_COPY_BLOCK)
++                    if not block:
++                        break
++                    count += len(block)
++                    require(count <= before.st_size and count <= JUNIT_FILE_LIMIT,
++                            f"JUnit grew during copy: {path}")
++                    target.write(block)
++                    sha.update(block)
++                    blob.update(block)
++                target.flush()
++                os.fsync(target.fileno())
++            require(count == before.st_size and
++                    version(os.fstat(source.fileno())) == version(before) and
++                    version(path.lstat()) == version(before), f"JUnit changed during copy: {path}")
++        retained = {"bytes": count, "sha256": sha.hexdigest(), "git_blob_sha": blob.hexdigest()}
++        require(identity(temporary) == retained, f"JUnit copy readback differs: {path}")
++        row["retained_identity"] = retained
++        destination = self.output / f"test-{index}.junit.xml"
++        try:
++            os.link(temporary, destination)
++        except FileExistsError:
++            require(destination.lstat().st_size <= JUNIT_FILE_LIMIT,
++                    f"existing JUnit copy exceeds byte limit: {destination}")
++            if identity(destination) != retained:
++                # Keep both versions; a changed original is never a passing recapture.
++                row["collision"] = {"prior_copy": destination.name,
++                                    "prior_identity": identity(destination)}
++                destination = self.output / f"test-{index}-{retained['sha256']}.junit.xml"
++                try:
++                    os.link(temporary, destination)
++                except FileExistsError:
++                    require(destination.lstat().st_size <= JUNIT_FILE_LIMIT and
++                            identity(destination) == retained,
++                            f"conflicting content-addressed JUnit copy: {destination}")
++        row["copy"] = destination.name
++        require(identity(destination) == retained, f"published JUnit identity differs: {destination}")
++        temporary.unlink()  # Only a verified duplicate link, never unique evidence.
++        row["partial_copy"] = None
++        descriptor = os.open(self.output, os.O_RDONLY | os.O_DIRECTORY)
++        try:
++            os.fsync(descriptor)
++        finally:
++            os.close(descriptor)
++        row["retention_status"] = "retained"
++
+     def capture_junit(self):
+-        found = [path for path in self.junit_paths() if path.is_file()]
++        require(self.may_write, "JUnit capture has no evidence write ownership")
++        paths = self.junit_paths()
++        require(len(paths) == 3 and len(set(paths)) == 3, "JUnit discovery scope changed")
++        history = self.report.setdefault("junit_captures", [])
++        attempt = len(history)
++        prior_status = self.report.get("status")
+         reports = []
+-        for index, path in enumerate(found):
+-            destination = self.output / f"test-{index}.junit.xml"
+-            shutil.copyfile(path, destination)
+-            reports.append({"original_path": str(path), "copy": destination.name,
+-                            **junit_observation(destination, self.required,
+-                                                [r["name"] for r in self.ignored])})
++        capture = {"schema": "hepta.cell.junit-retention.v2", "attempt": attempt,
++                   "prior_status": prior_status,
++                   "maximum_files": 3, "maximum_file_bytes": JUNIT_FILE_LIMIT,
++                   "maximum_total_file_bytes": 3 * JUNIT_FILE_LIMIT,
++                   "discovery_order": [str(p) for p in paths], "reports": reports,
++                   "retention_phase_complete": False, "semantic_phase_complete": False}
++        history.append(capture)
+         self.report["junit_reports"] = reports
+-        self.save()
++        if prior_status == "passed":
++            self.report["status"] = "junit_capture_pending"
++        self.save_junit_capture()
++        # First complete the bounded retention pass for every discovered slot.
++        # Even a discovery/copy failure cannot suppress later originals.
++        for index, path in enumerate(paths):
++            row = {"slot": index, "original_path": str(path), "copy": None,
++                   "valid": False, "retention_status": "discovered"}
++            try:
++                path.lstat()
++            except FileNotFoundError:
++                continue
++            except Exception as error:
++                row.update(retention_status="failed",
++                           retention_error=f"{type(error).__name__}: {error}")
++                reports.append(row)
++                continue
++            reports.append(row)
++            try:
++                self.retain_junit(path, index, attempt, row)
++            except Exception as error:
++                row.update(retention_status="failed",
++                           retention_error=f"{type(error).__name__}: {error}")
++        capture["retention_phase_complete"] = True
++        capture["all_discovered_bytes_retained"] = all(
++            r["retention_status"] == "retained" for r in reports)
++        self.report["junit_reports"] = reports
++        self.save_junit_capture()  # Originals and identities are durable before XML parsing.
++        for row in reports:
++            if row["retention_status"] != "retained":
++                continue
++            try:
++                observation = junit_observation(self.output / row["copy"], self.required,
++                                                [r["name"] for r in self.ignored])
++                require(observation["identity"] == row["retained_identity"],
++                        f"retained JUnit changed during parsing: {row['copy']}")
++                row.update(observation)
++                row["valid"] = row["valid"] and "collision" not in row
++            except Exception as error:
++                row.update(valid=False, semantic_error=f"{type(error).__name__}: {error}")
++        capture["semantic_phase_complete"] = True
++        for row in reports:
++            if not row["valid"]:
++                self.report["status"] = "failed"
++                self.report.setdefault("errors", []).append(
++                    f"JUnit capture {attempt} slot {row['slot']} failed: "
++                    + str(row.get("retention_error") or row.get("semantic_error")
++                          or row.get("collision") or "semantic gate did not pass"))
++        if prior_status == "passed":
++            if not reports:
++                self.report["status"] = "failed"
++                self.report.setdefault("errors", []).append(
++                    "final JUnit evidence did not establish the passing suite")
++            elif all(row["valid"] for row in reports):
++                if len({row["identity"]["sha256"] for row in reports}) != 1:
++                    self.report["status"] = "failed"
++                    self.report.setdefault("errors", []).append("conflicting JUnit reports")
++                else:
++                    self.report["status"] = "passed"
++        self.save_junit_capture()
+         return reports
+ 
+     def prepare(self):

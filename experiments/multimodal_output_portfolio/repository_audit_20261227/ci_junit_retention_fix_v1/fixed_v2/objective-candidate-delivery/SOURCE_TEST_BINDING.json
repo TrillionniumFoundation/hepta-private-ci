@@ -1,0 +1,122 @@
+{
+  "schema": "hepta-candidate-source-test-binding-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "initial_candidate": {
+    "patch_sha256": "bd3bdb55d5044bba87e8342956fa549e74986e4e48f1783b8a46651502130fca",
+    "status": "compile_failed_before_tests",
+    "job_id": "1a2b7953c40-d253-3dbe1",
+    "actual_tests": 0
+  },
+  "mistaken_import_correction": {
+    "patch_sha256": "a2bdb5ad66c03344d4b67a355b013b44a33eba3d37f6a49d39d41ec72bb5eaa5",
+    "status": "compile_failed_before_tests",
+    "job_id": "1a2b7ab0630-d253-3de95",
+    "actual_tests": 0,
+    "reason": "AuthorityPosture was incorrectly removed with two undeclared pretty_assertions imports, and was restored in c8."
+  },
+  "compiled_candidate": {
+    "patch_sha256": "c8f88207ae0a9022fb78fe4febde1a7de2e2d4fa5d083ef1136fab4b768a3752",
+    "status": "compiled_then_runtime_suite_failed",
+    "job_id": "1a2b7afeaf5-d253-3df2e",
+    "selected": 331,
+    "passed": 296,
+    "failed": 35,
+    "original_default_ignored": 6
+  },
+  "new_candidate": {
+    "patch_sha256": "3bbfb27ed2617242f9e89b468f1a9a12e11c1aeaa1c533067aa2117dd9e0781c",
+    "bytes": 75606,
+    "changed_from_c8": [
+      "codex-rs/hepta-agentd/src/state_isolation_tests.rs"
+    ],
+    "change": "Only observed_at = checked(now_ms - 1) * 1000; original objective deadline, assertions, AuthBus and WAL paths unchanged.",
+    "status": "source_reviewed_not_Rust_revalidated",
+    "actual_rust_gate_runs": 0,
+    "production_activated": false
+  },
+  "source_recovery": {
+    "method": "Exact 10 baseline GitHub blobs at pinned 9f plus original 17-file failed-gate patch. Full canonical bd3 and c8 patch SHAs were independently reproduced before applying the separate two-line fixture correction.",
+    "base_files": 10,
+    "changed_files": 17,
+    "partial_workspace": true
+  },
+  "standard_gate": {
+    "original_driver_sha256": "b7b498d4072a5a9ff82e0314e7ef91d02caa807415cb63bf8b72ee56b3e03d76",
+    "resume_wrapper_sha256": "fceb98ddee5e8a948c961b1cdf9644ba0b6c04ed09b193fdc22c2bfeb1e95d8d",
+    "resume_wrapper_remote_execution": false,
+    "commands": [
+      [
+        "cargo",
+        "build",
+        "--locked",
+        "--profile",
+        "dev-small",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--retries",
+        "0",
+        "--cargo-profile",
+        "dev-small"
+      ],
+      [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--locked",
+        "--profile",
+        "dev-small"
+      ],
+      [
+        "just",
+        "fmt"
+      ],
+      [
+        "git",
+        "diff",
+        "--check"
+      ]
+    ],
+    "cli_build_cwd": "source/codex-rs",
+    "standard_recipe_cwd": "source root, whose justfile changes cwd to codex-rs",
+    "short_tmpdir": "/tmp/h222d-obj4",
+    "cargo_build_jobs": 1,
+    "network_sandbox_credentials_dependencies_changed": false,
+    "required_test_names": [
+      "registry_read_and_bounded_enumeration_use_actual_admission_and_reject_revocation",
+      "registry_read_refuses_empty_busy_and_poisoned_original_owner",
+      "current_enumeration_cannot_backdate_an_expired_registered_realization",
+      "signed_objective_enumerates_original_prompt_owner_and_rejects_changed_publication_inputs",
+      "canonical_objective_handoff_rejects_provider_returned_substitution_before_runner",
+      "durable_deadline_rejects_expiry_without_rounding_up_or_overflow",
+      "preparation_uses_the_earlier_budget_or_durable_deadline",
+      "canonical_runner_uses_the_durable_running_generation_and_fence",
+      "current_durable_run_start_requires_live_owner_trust"
+    ],
+    "outer_supervisor_seconds": 3600,
+    "final_source_review_required": true
+  },
+  "budget_v3": {
+    "patch_sha256": "bf964a4cc337dc61d50f8adaf1ca2e4993473e174489ea29562614045c3b8a27",
+    "bytes": 45881,
+    "scope": "Separate subsequent candidate; original bytes remain on offline ROG.",
+    "status": "Not part of this 17-file candidate and not Rust validated.",
+    "next_action": "Only after this candidate passes, apply-check original v3 against actual final tested predecessor and serially validate using warm target."
+  },
+  "limitations": [
+    "No installed complete canonical production provider is claimed.",
+    "Owner spawn_blocking timeout stops waiting; it cannot forcibly stop already-running synchronous work.",
+    "Runtime mock zero-request cause remains unresolved.",
+    "Current source recovery and Python syntax checks are not a standard Rust gate pass."
+  ]
+}

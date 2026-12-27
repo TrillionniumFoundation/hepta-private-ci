@@ -1,0 +1,519 @@
+{
+  "Gate_methods": [
+    {
+      "method": "__init__",
+      "unchanged_AST": true
+    },
+    {
+      "method": "admit_existing",
+      "unchanged_AST": true
+    },
+    {
+      "method": "save",
+      "unchanged_AST": true
+    },
+    {
+      "method": "load_inputs",
+      "unchanged_AST": true
+    },
+    {
+      "method": "stage",
+      "unchanged_AST": true
+    },
+    {
+      "method": "checked",
+      "unchanged_AST": true
+    },
+    {
+      "method": "source_state",
+      "unchanged_AST": true
+    },
+    {
+      "method": "require_exact_source",
+      "unchanged_AST": true
+    },
+    {
+      "method": "junit_paths",
+      "unchanged_AST": true
+    },
+    {
+      "method": "capture_junit",
+      "unchanged_AST": false
+    },
+    {
+      "method": "prepare",
+      "unchanged_AST": true
+    },
+    {
+      "method": "run",
+      "unchanged_AST": true
+    },
+    {
+      "method": "capture",
+      "unchanged_AST": true
+    },
+    {
+      "method": "collect",
+      "unchanged_AST": true
+    }
+  ],
+  "added_helpers": [
+    "save_junit_capture",
+    "retain_junit"
+  ],
+  "candidate_imports": 0,
+  "checks": [
+    {
+      "name": "baseline local: baseline/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged original: /workspace/scratch/29c21622cfa1/repo_audit_main_60366_7719608_v1/archive_contents/ci-control-v1-source-and-local-checks/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "passed": true
+    },
+    {
+      "name": "baseline local: baseline/ci-control/validation/test_ci_gate.py",
+      "passed": true
+    },
+    {
+      "name": "unchanged original: /workspace/scratch/29c21622cfa1/repo_audit_main_60366_7719608_v1/archive_contents/ci-control-v1-source-and-local-checks/ci-control/validation/test_ci_gate.py",
+      "passed": true
+    },
+    {
+      "name": "fixed original byte equality: ci-control/validation/test_ci_gate.py",
+      "passed": true
+    },
+    {
+      "name": "fixed_v2 original byte equality: ci-control/validation/test_ci_gate.py",
+      "passed": true
+    },
+    {
+      "name": "baseline local: baseline/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "passed": true
+    },
+    {
+      "name": "unchanged original: /workspace/scratch/29c21622cfa1/repo_audit_main_60366_7719608_v1/canonical/research/cell_system_review_20261227/validation/canonical_objective/ci/workflow-v2/workflow-v2.yml",
+      "passed": true
+    },
+    {
+      "name": "fixed original byte equality: ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "passed": true
+    },
+    {
+      "name": "fixed_v2 original byte equality: ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "passed": true
+    },
+    {
+      "name": "baseline local: baseline/objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "unchanged original: /workspace/scratch/29c21622cfa1/repo_audit_main_60366_7719608_v1/archive_contents/ci-control-v1-source-and-local-checks/ci-control/validation/prepare-v1/SOURCE_TEST_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "fixed original byte equality: objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_v2 original byte equality: objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "baseline local: baseline/objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "passed": true
+    },
+    {
+      "name": "unchanged original: /workspace/scratch/29c21622cfa1/repo_audit_main_60366_7719608_v1/archive_contents/ci-control-v1-source-and-local-checks/ci-control/validation/prepare-v1/THIRD_GATE_OBSERVATIONS.json",
+      "passed": true
+    },
+    {
+      "name": "fixed original byte equality: objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_v2 original byte equality: objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: fixed/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: fixed/ci-control/validation/test_ci_gate.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: fixed/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: tests/test_retention.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: tests/reproduce_baseline.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: run_bounded.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS.pre_execution.json: MINIMAL.patch",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: fixed_v2/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: tests_v2/test_retention.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: fixed_v2/ci-control/validation/test_ci_gate.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: fixed_v2/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: run_bounded.py",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: MINIMAL_V2.patch",
+      "passed": true
+    },
+    {
+      "name": "SOURCE_PINS_V2.pre_execution.json: V1_TO_V2.patch",
+      "passed": true
+    },
+    {
+      "name": "exactly two new module constants",
+      "passed": true
+    },
+    {
+      "name": "no other added or removed top-level nodes",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 0:Expr",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 1:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 2:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 3:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 4:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 5:ImportFrom",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 6:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 7:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 8:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 9:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 10:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 11:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 12:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 13:Import",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: BASE",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: BRANCH",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: PATCH_NAME",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: PATCH_SHA",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: INPUTS",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: CONTROL_SHARED",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: TEST_COMMAND",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: CLI_COMMAND",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: require",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: identity",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: write_json",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: git",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: protected_inventory",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: junit_observation",
+      "passed": true
+    },
+    {
+      "name": "same Gate header",
+      "passed": true
+    },
+    {
+      "name": "only two new Gate helpers",
+      "passed": true
+    },
+    {
+      "name": "no removed Gate methods",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: __init__",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: admit_existing",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: save",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: load_inputs",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: stage",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: checked",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: source_state",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: require_exact_source",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: junit_paths",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: capture_junit",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: prepare",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: run",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: capture",
+      "passed": true
+    },
+    {
+      "name": "Gate method AST scope: collect",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: main",
+      "passed": true
+    },
+    {
+      "name": "unchanged top level: 30:If",
+      "passed": true
+    },
+    {
+      "name": "MINIMAL.patch two diff labels",
+      "passed": true
+    },
+    {
+      "name": "MINIMAL.patch exact whole patch",
+      "passed": true
+    },
+    {
+      "name": "MINIMAL_V2.patch two diff labels",
+      "passed": true
+    },
+    {
+      "name": "MINIMAL_V2.patch exact whole patch",
+      "passed": true
+    },
+    {
+      "name": "V1_TO_V2.patch two diff labels",
+      "passed": true
+    },
+    {
+      "name": "V1_TO_V2.patch exact whole patch",
+      "passed": true
+    }
+  ],
+  "fixed_main": "7719608ac61ad748381e56485fe8544000b9e02e",
+  "inherited_exact_files": [
+    {
+      "bytes": 8283,
+      "path": "fixed/ci-control/validation/test_ci_gate.py",
+      "sha256": "396addb91031e7f0c86d2a59a9d15cff6e0e7b349d07e33f404b63bc34f7d9b0"
+    },
+    {
+      "bytes": 8283,
+      "path": "fixed_v2/ci-control/validation/test_ci_gate.py",
+      "sha256": "396addb91031e7f0c86d2a59a9d15cff6e0e7b349d07e33f404b63bc34f7d9b0"
+    },
+    {
+      "bytes": 3844,
+      "path": "fixed/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "sha256": "4fdc6a3dc6c3f6767b254ed9effb30c42c8d98fd2f942932ed2bdfe04fd159ef"
+    },
+    {
+      "bytes": 3844,
+      "path": "fixed_v2/ci-control/.github/workflows/hepta-cell-invocation-222d.yml",
+      "sha256": "4fdc6a3dc6c3f6767b254ed9effb30c42c8d98fd2f942932ed2bdfe04fd159ef"
+    },
+    {
+      "bytes": 4682,
+      "path": "fixed/objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "sha256": "e380db030d595e2a58d11a0832fe0421b2c7c710573fd6231ef8f0020bde590a"
+    },
+    {
+      "bytes": 4682,
+      "path": "fixed_v2/objective-candidate-delivery/SOURCE_TEST_BINDING.json",
+      "sha256": "e380db030d595e2a58d11a0832fe0421b2c7c710573fd6231ef8f0020bde590a"
+    },
+    {
+      "bytes": 7911,
+      "path": "fixed/objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "sha256": "c8f1be2a9efd6c9824bc2b56648d278af87b03f50d49f25a4e0e6880239988da"
+    },
+    {
+      "bytes": 7911,
+      "path": "fixed_v2/objective-candidate-delivery/THIRD_GATE_OBSERVATIONS.json",
+      "sha256": "c8f1be2a9efd6c9824bc2b56648d278af87b03f50d49f25a4e0e6880239988da"
+    }
+  ],
+  "new_constants": [
+    "JUNIT_COPY_BLOCK",
+    "JUNIT_FILE_LIMIT"
+  ],
+  "new_driver": {
+    "bytes": 31246,
+    "path": "fixed_v2/ci-control/.github/scripts/hepta_cell_invocation_222d.py",
+    "sha256": "8ce06739e44c1710ee3d81c43a03f0891fdf3bbb430c15510275c67c094cf9c1"
+  },
+  "passed": true,
+  "patches": [
+    {
+      "bytes": 8364,
+      "path": "MINIMAL.patch",
+      "sha256": "0a7582847ee80a5e80f0a11e1f4130ce7e71d4d0ce693cb61e05829e6c3271e6"
+    },
+    {
+      "bytes": 9265,
+      "path": "MINIMAL_V2.patch",
+      "sha256": "8592d78071ad14ff2aa8d4b0f63fc1a61b733c4d60d34c1d9f01ccdaab05e9dc"
+    },
+    {
+      "bytes": 2202,
+      "path": "V1_TO_V2.patch",
+      "sha256": "6fd9f75d7a4741e362ea606c4e67b72910d9e95454f6bb6168a4767f0b885705"
+    }
+  ],
+  "schema": "repo-audit.junit-retention-source-invariants.v1",
+  "scope": "AST and exact bytes only; original owner/commands/semantic eligibility/callers unchanged.",
+  "unchanged_top_level_AST": [
+    "0:Expr",
+    "1:Import",
+    "2:Import",
+    "3:Import",
+    "4:Import",
+    "5:ImportFrom",
+    "6:Import",
+    "7:Import",
+    "8:Import",
+    "9:Import",
+    "10:Import",
+    "11:Import",
+    "12:Import",
+    "13:Import",
+    "BASE",
+    "BRANCH",
+    "PATCH_NAME",
+    "PATCH_SHA",
+    "INPUTS",
+    "CONTROL_SHARED",
+    "TEST_COMMAND",
+    "CLI_COMMAND",
+    "require",
+    "identity",
+    "write_json",
+    "git",
+    "protected_inventory",
+    "junit_observation",
+    "main",
+    "30:If"
+  ]
+}
