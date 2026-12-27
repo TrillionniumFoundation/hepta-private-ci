@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.circuit-selection.process-observations.v1",
+  "host": "mac",
+  "mapping": {
+    "0": "raw replay status",
+    "1": "raw replay stdout/stderr",
+    "2": "new experiment status",
+    "3": "new experiment stdout/stderr"
+  },
+  "observations": [
+    {
+      "index": 0,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798394016050,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b8a2ef8d-49c7-6a4\",\n  \"launch_nonce\": \"4b18edcec0283806c77a05728873ff59\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 62,\n      \"stored\": 62\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "index": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b8a2ef8d-49c7-6a4\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22706173736564223a2032302c2022746f74616c223a2032302c20227261775f726f7773223a203133313037322c2022747269616c73223a2038307d0a\",\n    \"eof\": true,\n    \"next_offset\": 62,\n    \"offset\": 0,\n    \"size\": 62,\n    \"text\": \"{\\\"passed\\\": 20, \\\"total\\\": 20, \\\"raw_rows\\\": 131072, \\\"trials\\\": 80}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "index": 2,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798393749199,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b89edbcf-49c7-630\",\n  \"launch_nonce\": \"21221cdffb131eccbcf0cd8d7a5aa6dd\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 288,\n      \"stored\": 288\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "index": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b89edbcf-49c7-630\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22626573745f676c6f62616c223a207b226578616374223a2022382f3235222c2022666c6f6174223a20302e33327d2c20226f627365727665645f626f756e645f76696f6c6174696f6e73223a20302c20226f7261636c65223a207b226578616374223a202236332f343030222c2022666c6f6174223a20302e313537357d2c20226f7574707574223a20222f55736572732f7169616e71692f68657074612d6638332d63656c6c2d72657365617263682d32303236313232372f7265636f766572792d636972637569742f726573756c74735f6e65775f6d61635f7631222c20227265616c697a65645f6e6f6e6d6f6e6f746f6e655f7061746873223a20332c202277616c6c5f7365636f6e6473223a20302e3436393334333239327d0a\",\n    \"eof\": true,\n    \"next_offset\": 288,\n    \"offset\": 0,\n    \"size\": 288,\n    \"text\": \"{\\\"best_global\\\": {\\\"exact\\\": \\\"8/25\\\", \\\"float\\\": 0.32}, \\\"observed_bound_violations\\\": 0, \\\"oracle\\\": {\\\"exact\\\": \\\"63/400\\\", \\\"float\\\": 0.1575}, \\\"output\\\": \\\"/Users/qianqi/hepta-f83-cell-research-20261227/recovery-circuit/results_new_mac_v1\\\", \\\"realized_nonmonotone_paths\\\": 3, \\\"wall_seconds\\\": 0.469343292}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ]
+}
