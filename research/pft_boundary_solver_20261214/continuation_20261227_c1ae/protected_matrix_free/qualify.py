@@ -83,7 +83,20 @@ def write_bytes(path, raw):
 
 
 def encode_json(value):
-    return (json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+    def numpy_scalar_default(item):
+        # Lazy import keeps the original authorization-before-model-import order.
+        import numpy as np
+
+        if isinstance(item, np.generic):
+            return item.item()
+        raise TypeError(f"Object of type {item.__class__.__name__} is not JSON serializable")
+
+    return (
+        json.dumps(
+            value, indent=2, sort_keys=True, allow_nan=False,
+            default=numpy_scalar_default,
+        ) + "\n"
+    ).encode("utf-8")
 
 
 def main():

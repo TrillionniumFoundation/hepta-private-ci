@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.pft.protected-matrix-free-protocol.v1",
+  "date": "2026-12-27",
+  "stage": "SOURCE_DRAFT_REQUIRES_REVIEW_FREEZE_AND_EXPLICIT_GO",
+  "runtime_profile": "Linux, Python 3.10 or later, NumPy binary64 and threadpoolctl enforcing one BLAS thread; record exact runtime/library versions.",
+  "purpose": "Qualify bounded matrix-free projected Gauss-Newton in all 27 coordinates of the existing tanh family, with actual nonlinear protection correction and a strong fixed-first-layer readout baseline.",
+  "source_binding": {
+    "fixture_default_relative_path": "../nonlinear/NONLINEAR_FIXTURES.json",
+    "fixture_sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297",
+    "fixture_case_index": 0,
+    "protected_point_index": [0, 0],
+    "target_point_indices": [[0, 1], [1, 0]],
+    "inherited_family_script_sha256": "95b4ce6524e874e25b6c8e5df2b75186f031bcec227dafe3fc18fce3095ca909",
+    "reuse_scope": "Existing frozen inputs and normal-case initialization are reused. This is new algorithm qualification, not new held-out data or independent foundation-model evidence."
+  },
+  "model": {
+    "feature_width_with_bias": 5,
+    "hidden_width": 3,
+    "group_count": 3,
+    "parameter_count": 27,
+    "grouped_vocabulary_size": 12,
+    "observation": "Actual group-logit shifts V tanh(U z) + b. F is the six coordinates on two target inputs. C is the three coordinates on one protected input.",
+    "editable_coordinates": "All 27 physical U,V,b coordinates; no fixed B or selected intervention subspace.",
+    "protection_spectral_lower_bound": "For one full group-logit output, the bias derivative is I_3, hence D D^T >= I_3 in exact arithmetic."
+  },
+  "cases": [
+    {
+      "name": "reachable_all27_protected",
+      "initialization": "frozen_fixture_theta0",
+      "expected_status": "TARGET_MET",
+      "require_first_layer_change": true,
+      "require_readout_change": true,
+      "require_actual_nonlinear_correction": true
+    },
+    {
+      "name": "zero_init_stationary_unsolved",
+      "initialization": "all_zero",
+      "expected_status": "STATIONARY_UNSOLVED",
+      "expected_accepted_steps": 0,
+      "meaning": "The fixed witness makes the boundary reachable, but U=V=b=0 has only bias derivatives and protection removes them. A zero projected gradient must not be called success."
+    }
+  ],
+  "witness_rule": {
+    "amplitude": 0.05,
+    "U_direction": "reshape(arange(-7,8),(3,5))/14",
+    "V_direction": "reshape(arange(-4,5),(3,3))/8",
+    "construction": "U*=U0+amplitude*dU; V*=V0+amplitude*dV; b*=C(theta0)-V*tanh(U*z_protect). Targets are F(theta*). The witness is retained for reachability checks and is not supplied to the solver or baseline as an initialization or direction.",
+    "no_adaptation": "No seed sweep, target rescaling, alternate directions, fallback witness, or post-observation threshold adjustment."
+  },
+  "solver": {
+    "method": "Projected damped Gauss-Newton with matrix-free JVP/VJP; fixed-base D-dagger normal correction; actual nonlinear Armijo.",
+    "objective": "0.5 * squared Euclidean target-logit residual",
+    "search_damping": 0.00001,
+    "parameter_ball_radius": 0.25,
+    "max_outer_steps": 20,
+    "max_cg_iterations": 64,
+    "projected_linear_relative_factor": 0.1,
+    "max_backtracks": 20,
+    "backtrack_factor": 0.5,
+    "armijo_factor": 0.0001,
+    "max_normal_iterations": 40,
+    "target_l2_tolerance": 2e-10,
+    "protection_l2_tolerance": 2e-12,
+    "stationary_projected_gradient_tolerance": 1e-14,
+    "linear_arithmetic_slack_factor": 128.0,
+    "armijo_arithmetic_slack_factor": 128.0,
+    "minimum_observed_protection_gram_eigenvalue": 0.5,
+    "maximum_total_oracle_calls": 50000,
+    "normal_domain_rule": "E=base_protection_error+norm(D delta)+L_C*norm(delta)^2/2; require L_C*(norm(delta)+2E)<=1/2 and norm(theta-theta0)+norm(delta)+2E<=radius, using analytic gamma=1.",
+    "normal_map": "z <- z - (C(theta + delta + D^T solve(D D^T,z))-C0), with D fixed at the current accepted theta.",
+    "statuses": [
+      "TARGET_MET",
+      "STATIONARY_UNSOLVED",
+      "DOMAIN_REJECTED",
+      "NUMERICAL_REJECTED",
+      "BUDGET_EXHAUSTED",
+      "INVALID_INPUT",
+      "STALE_LINEARIZATION"
+    ]
+  },
+  "baseline": {
+    "name": "fixed_U_full_readout_minimum_edit",
+    "method": "Use the exact fixed-U protection-row nullspace, then one SVD-based least-squares solve for all allowed V,b coordinates. This minimizes the true target residual under the same hard protection and chooses the minimum-norm readout edit, including rank-deficient cases.",
+    "rcond": 1e-12,
+    "candidate_count_per_case": 1,
+    "selection": "No candidate selection. Report rank, singular values, true target/protection residuals, parameter norm, domain result, all work and time even if this baseline solves exactly or fails.",
+    "information_parity": "Same frozen initialization, inputs and endpoint values as the nonlinear solver. It receives no witness parameters."
+  },
+  "independent_checks": {
+    "finite_difference_step": 1e-5,
+    "full_coordinate_derivative_absolute_tolerance": 3e-9,
+    "adjoint_dot_absolute_tolerance": 2e-13,
+    "forward_reference_absolute_tolerance": 5e-15,
+    "projected_linear_reference_absolute_tolerance": 3e-9,
+    "tangent_reference_absolute_tolerance": 3e-9,
+    "baseline_optimality_absolute_tolerance": 3e-9,
+    "minimum_changed_parameter_block_max_absolute": 1e-10,
+    "audit_points": "Full-coordinate finite differences at every accepted step base and both case endpoints; independent scalar nonlinear replay at every recorded normal-correction candidate. Duplicate derivative audits may be reused only with exact parameter-byte equality.",
+    "dense_reference_scope": "The independent auditor may materialize a 9 by 27 finite-difference Jacobian and a 27 by 27 reference projection. Neither enters target construction, the solver, or the baseline. Its calls, bytes and time are separate cost items.",
+    "fixed_guard_checks": [
+      "Mismatched target/protection linearization snapshots are rejected before a shared step. The stale point is theta0 with coordinate zero increased by exactly 0.001.",
+      "A zero-budget ledger rejects an attempted operation before numerical work."
+    ]
+  },
+  "cost_accounting": {
+    "record": [
+      "Every forward and linearization build, processed input rows, JVP and VJP call",
+      "Every protection-Gram column and small linear solve",
+      "CG iterations, actual residual recomputations, backtracks and normal corrections",
+      "Fixture loading and fixed witness construction",
+      "Full readout baseline construction and verification",
+      "Independent finite-difference and nonlinear replay checks",
+      "Internal wall and process CPU time, phase timings, peak process RSS, output serialization",
+      "All source/protocol/input hashes and exact Python/NumPy/BLAS information"
+    ],
+    "external_wrapper_required": "The execution owner must additionally record whole-process launch-to-exit time and bundle/staging costs. Internal timings are not an end-to-end network or lifecycle benchmark.",
+    "physical_distribution": "One process. No physical peer, transport, WAN or speedup claim.",
+    "numerical_meaning": "Binary64 numerical qualification. Arithmetic comparison slack is declared and logged; it is not an interval enclosure."
+  },
+  "execution_gate": {
+    "required_authorization_value": "GO_PROTECTED_MATRIX_FREE_V1",
+    "freeze_manifest": "External JSON must provide authorization, source_commit, protocol_sha256, and sha256 for adapter.py, solver.py, audit.py, qualify.py and PROTOCOL.json. Source and input bytes must match before any scientific evaluation.",
+    "output_policy": "Require a new output directory; retain all trials, failures and baseline outcomes. Do not overwrite prior results."
+  },
+  "excluded_claims": [
+    "Recovery of unknown original model weights",
+    "Full FBSDE coefficient identification or backward-value solution",
+    "Foundation-model quality or fresh held-out generalization",
+    "A full-model scalability or decentralized efficiency result",
+    "An unconditional global optimum or boundary solvability guarantee",
+    "A speed advantage over the analytic readout baseline",
+    "27 independently identifiable weight directions"
+  ]
+}
