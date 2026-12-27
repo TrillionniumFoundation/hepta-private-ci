@@ -82,3 +82,42 @@ def export_head(master, identity, cell_id):
     weights = [word(value) for value in master["weights_f64_le"]]
     bias = word(master["bias_f64_le"])
     require(all(abs(x) <= 0.125 for x in weights) and abs(bias) <= 0.125,
+            "declared task master coordinate range")
+    # Exact dyadic L2 bound, without a floating sum or square-root dependency.
+    require(master["role"] == "task" or bias == 0.0, "critic side bias zero")
+    ratios = [x.as_integer_ratio() for x in weights]
+    common = max(d for _, d in ratios)
+    require(all(common % d == 0 for _, d in ratios), "dyadic denominator")
+    square = sum((n * (common // d)) ** 2 for n, d in ratios)
+    require(64 * square <= common * common, "master L2 radius one eighth")
+    converted = [quantize(x) for x in weights]
+    w = [q for q, _ in converted]
+    b, bias_error = quantize(bias)
+    require(all(-Q <= q <= Q for q in w) and sum(map(abs, w)) <= 3 * Q
+            and abs(b) <= Q // 8, "actual integer head bounds")
+    head = {"schema": "hepta.sequence-reader.head.v1", "cell_id": cell_id,
+            **identity, "modality": "text", "attention": "causal",
+            "query_q24": [0] * WIDTH, "key_q24": [0] * WIDTH,
+            "value_q24": w, "local_q24": list(w), "bias_q24": b}
+    raw = canonical(head)
+    require(len(raw) <= 65536, "original artifact byte cap")
+    receipt = {
+        "schema": "hepta.english384.head-export.v1", "role": master["role"],
+        "master": pin(canonical(master)), "head": pin(raw),
+        "provenance": dict(master["provenance"]), "identity": dict(identity),
+        "cell_id": cell_id, "dimension": WIDTH,
+        "weights_f64_le": list(master["weights_f64_le"]),
+        "bias_f64_le": master["bias_f64_le"],
+        "weight_errors": [error for _, error in converted],
+        "bias_error": bias_error, "integer_l1": sum(map(abs, w)),
+        "input_domain": {"rows": 1, "abs_q24_max": Q, "token_count_strictly_below": 128},
+        "kernel_parameterization": "query=key=0,value=local=learned w",
+        "quantized_words": WIDTH + 1,
+        "task_decision": ("score_q24 > 0 gives open; otherwise closed"
+                          if master["role"] == "task" else None),
+        "numeric_native_qualification": None, "training_provenance_admitted_here": False,
+        "execution_authority": False,
+    }
+    evidence = canonical(receipt)
+    require(len(evidence) <= 262144, "export receipt byte cap")
+    return raw, evidence
