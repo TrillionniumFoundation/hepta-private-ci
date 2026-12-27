@@ -1,0 +1,31 @@
+--- REVIEW_CONTROLS.py
++++ REVIEW_CONTROLS_V2.py
+@@ -151,7 +151,18 @@
+              and row["capture"] == "encoder_return_%06d_%s" % (n, roles[(n - 1) % 3]),
+              "Actual logical request/return role " + str(n))
+     prefix = load("ENCODER_ACTUAL_PREFIX.json")
+-    need(prefix["actual_new_calls"] == calls and prefix["actual_new_hooks"] == {"language": 34, "vision": 17, "audio": 9}
++    # finish_suffix snapshots its numerical ledger before final_actual_asset_hash;
++    # the finally prefix is later and correctly adds that one measured phase.
++    late_calls = prefix["actual_new_calls"]
++    need({k: v for k, v in late_calls.items() if k != "timing"}
++         == {k: v for k, v in calls.items() if k != "timing"}
++         and set(late_calls["timing"]) == set(calls["timing"]) | {"final_actual_asset_hash"}
++         and all(late_calls["timing"][k] == v for k, v in calls["timing"].items())
++         and late_calls["timing"]["final_actual_asset_hash"]["attempted"]
++             == late_calls["timing"]["final_actual_asset_hash"]["returned"] == 1
++         and late_calls["timing"]["final_actual_asset_hash"]["failed"] == 0,
++         "Exact original pre/post asset-hash ledger timepoints")
++    need(prefix["actual_new_hooks"] == {"language": 34, "vision": 17, "audio": 9}
+          and prefix["old_hook_gap_not_filled"] is True and prefix["target_reads"] == 0,
+          "Independent final actual-call prefix")
+     tower = full["tower_evidence"]
+@@ -260,7 +271,7 @@
+         "new_model_or_pooling_calls": 0, "new_target_reads": 0,
+         "new_scientific_processes": 0, "original_sources_or_outputs_modified": False,
+         "this_review_does_not_authorize_generation": True}
+-    target = ROOT / "CONTROL_REVIEW.json"
++    target = ROOT / "CONTROL_REVIEW_V2.json"
+     with target.open("x") as handle:
+         handle.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
+     print(json.dumps({"passed": error is None, "checks": len(checks), "error": error}))
