@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 fee
+exports(admit_fee)
+fn admit_fee(mean:u64,risk:u64,gain:u64,expected:u64,cap:u64) -> (u64) effects(trap) entry(entry)
+block entry(mean:u64,risk:u64,gain:u64,expected:u64,cap:u64)
+  limit:u64 = const() {"value":100000000000000000}
+  ma:bool = compare.le(mean,limit)
+  ra:bool = compare.le(risk,limit)
+  ga:bool = compare.le(gain,limit)
+  ea:bool = compare.le(expected,limit)
+  ca:bool = compare.le(cap,limit)
+  mr:bool = bool.and(ma,ra)
+  ec:bool = bool.and(ea,ca)
+  ok:bool = bool.and(mr,ec)
+  all_valid:bool = bool.and(ok,ga)
+  branch all_valid price(mean,risk,gain,expected,cap) bad()
+block price(m:u64,r:u64,g:u64,e:u64,c:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  twenty:u64 = const() {"value":20}
+  tight:bool = compare.le(e,c)
+  mu:u64 = select(tight,e,c)
+  upper:u64 = int.mul.checked(mu,twenty)
+  small:bool = compare.le(upper,c)
+  tail:u64 = select(small,upper,c)
+  average:u64 = int.mul.checked(four,mu)
+  total:u64 = int.add.checked(average,tail)
+  avail:u64 = int.mul.checked(four,g)
+  enough:bool = compare.ge(m,mu)
+  covered:bool = compare.ge(r,tail)
+  strict:bool = compare.gt(avail,total)
+  both:bool = bool.and(enough,covered)
+  valid:bool = bool.and(both,strict)
+  decision:u64 = select(valid,one,zero)
+  ret(decision)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
