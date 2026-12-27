@@ -436,3 +436,483 @@
 +    str(ROOT / "checkout_v1"),
 +    "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/workspace",
 +    "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1",
++)
++CACHES = (
++    "/home/qian-qi/.cargo",
++    "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/cargo_home",
++    "/home/qian-qi/.cache/ndu-mm384-282018-v2/cargo_home",
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
++)
++
++
++class UnusableSource(Exception):
++    def __init__(self, status, metadata):
++        self.status, self.metadata = status, metadata
++
++
++def same_content(spec, raw):
++    return (len(raw) == spec["bytes"]
++            and (spec["sha256"] is None or sha256(raw).hexdigest() == spec["sha256"])
++            and (spec["git_blob"] is None or sha1(
++                b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == spec["git_blob"]))
++
++
++class Materials:
++    def __init__(self, io, scope):
++        need(scope in ("all", "workspace"), "fixed_material_scope")
++        self.io, self.scope, self.inputs = io, scope, {}
++        catalog, row, raw = io.json(SOURCE / "MATERIALS.json", MATERIAL_PIN, 4 << 20)
++        self.inputs["MATERIALS.json"] = row
++        need(catalog["schema"] == "hepta.minilm.split-fixed-materials.v1"
++             and catalog["root"] == str(ROOT) and len(catalog["files"]) == 12773,
++             "fixed_catalog_identity")
++        all_files = catalog["files"]
++        need([f["path"] for f in all_files] == sorted(f["path"] for f in all_files)
++             and len({f["path"] for f in all_files}) == 12773
++             and sum(f["bytes"] for f in all_files) == 454337778,
++             "fixed_catalog_count_and_total")
++        for f in all_files:
++            relative(f["path"])
++            need(set(f) == {"path", "bytes", "mode", "git_blob", "sha256"}
++                 and f["mode"] in ("100644", "100755", "120000")
++                 and type(f["bytes"]) is int and 0 <= f["bytes"] <= 41746216,
++                 "bounded_material_row")
++            if f["path"].startswith("checkout_v1/"):
++                need(type(f["git_blob"]) is str and len(f["git_blob"]) == 40,
++                     "source_Git_identity")
++            else:
++                need(f["path"].startswith("cargo_home/") and f["git_blob"] is None
++                     and type(f["sha256"]) is str and len(f["sha256"]) == 64,
++                     "cache_whole_identity")
++        source = [f for f in all_files if f["path"].startswith("checkout_v1/")]
++        cache = [f for f in all_files if f["path"].startswith("cargo_home/")]
++        need(len(source) == 10505 and sum(f["bytes"] for f in source) == 110829486
++             and len(cache) == 2268 and sum(f["bytes"] for f in cache) == 343508292,
++             "unaltered_original_material_totals")
++        self.files = all_files if scope == "all" else source
++        self.by_path = {f["path"]: f for f in self.files}
++        delta, row, raw = io.json(SOURCE / "SOURCE_DELTA_BUNDLE.json", DELTA_PIN, 1 << 20)
++        self.inputs["SOURCE_DELTA_BUNDLE.json"] = row
++        need(delta["schema"] == "hepta.minilm.qualification-source-delta.v1"
++             and len(delta["files"]) == 17, "original_seventeen_delta_files")
++        self.embedded = {}
++        for item in delta["files"]:
++            key = "checkout_v1/" + item["path"]
++            need(key in self.by_path and key not in self.embedded
++                 and item["encoding"] == "utf-8", "fixed_embedded_source_path")
++            value = item["content"].encode("utf-8")
++            verify_content(self.by_path[key], value)
++            need(pin(value) == {"bytes": item["bytes"], "sha256": item["sha256"]}
++                 and self.by_path[key]["git_blob"] == item["blob_sha"], "embedded_original_pin")
++            self.embedded[key] = value
++        pairs, row, raw = io.json(SOURCE / "CACHE_LINK_PAIRS.json", PAIR_PIN, 65536)
++        self.inputs["CACHE_LINK_PAIRS.json"] = row
++        need(len(pairs["pairs"]) == 10, "ten_fixed_cache_pair_exceptions")
++        self.pairs = {p["primary"]: p for p in pairs["pairs"]}
++        self.git_raw, self.git_row, self.git_path, self.git_index = None, None, None, {}
++
++    def attach_git(self, accepted):
++        """Consume one already completed exact cat-file batch, not an arbitrary slice index."""
++        if accepted is None:
++            return
++        from split_prepare_io import complete_H
++        need(self.scope in ("all", "workspace"), "workspace_git_scope")
++        complete_H(accepted["H"])
++        path = ROOT / "git_export_v1" / "RESULT.json"
++        value, result_row, _ = self.io.json(path, accepted["result_pin"], 8 << 20)
++        need(value["schema"] == "hepta.minilm.split-git-export.v1"
++             and value["complete"] is True and value["first_error"] is None
++             and value["cleanup_errors"] == [] and value["Owner_complete"] is True
++             and value["material_pin"] == MATERIAL_PIN
++             and value["git_blob_requests"] == 10505, "accepted_readonly_git_export")
++        out = ROOT / "git_export_v1" / "commands" / "cat_file.stdout.bin"
++        row, raw = self.io.read(out, 128 << 20, keep=True)
++        need(row == value["stdout"], "whole_original_git_stdout")
++        offset, index = 0, {}
++        for spec in (x for x in self.files if x["path"].startswith("checkout_v1/")):
++            end = raw.find(b"\n", offset, offset + 128)
++            need(end >= offset, "cat_file_complete_header")
++            header = raw[offset:end].decode("ascii")
++            offset = end + 1
++            if header == spec["git_blob"] + " missing":
++                continue
++            need(header == spec["git_blob"] + " blob " + str(spec["bytes"]),
++                 "cat_file_exact_object_header")
++            data = raw[offset:offset + spec["bytes"]]
++            verify_content(spec, data)
++            need(raw[offset + spec["bytes"]:offset + spec["bytes"] + 1] == b"\n",
++                 "cat_file_exact_separator")
++            index[spec["path"]] = (offset, spec["bytes"])
++            offset += spec["bytes"] + 1
++        need(offset == len(raw), "no_cat_file_trailing_records")
++        self.git_raw, self.git_row, self.git_path, self.git_index = raw, row, out, index
++        self.inputs["git_RESULT"] = {"path": str(path), **result_row}
++
++    def source_read(self, spec, source):
++        kind = source["kind"]
++        if kind == "embedded":
++            need(spec["path"] in self.embedded, "known_embedded_material")
++            raw = self.embedded[spec["path"]]
++            return {"pin": verify_content(spec, raw), "metadata": None}, raw
++        if kind == "git":
++            need(self.git_raw is not None and spec["path"] in self.git_index,
++                 "verified_cat_file_material")
++            start, length = self.git_index[spec["path"]]
++            raw = self.git_raw[start:start + length]
++            return {"pin": verify_content(spec, raw), "metadata": self.git_row["metadata"]}, raw
++        need(kind == "file" and type(source["root"]) is str, "fixed_source_kind")
++        root = source["root"]
++        prefix, rel = spec["path"].split("/", 1)
++        need(root in (WORKSPACES if prefix == "checkout_v1" else CACHES), "fixed_source_root")
++        path = Path(root) / rel
++        if spec["mode"] == "120000":
++            row, raw = self.io.link(path)
++        else:
++            parent = self.io.parent(path)
++            primary = None
++            try:
++                before = self.io.meta(path.name, parent)
++            except BaseException as exc:
++                primary = exc
++                raise
++            finally:
++                self.io.close(parent, primary)
++            from split_prepare_io import stamp
++            if not stat.S_ISREG(before.st_mode):
++                raise UnusableSource("not_regular", stamp(before))
++            if before.st_size != spec["bytes"]:
++                raise UnusableSource("different_length", stamp(before))
++            linked = before.st_nlink != 1
++            pair_before = None
++            if linked:
++                if not (prefix == "cargo_home" and rel in self.pairs and before.st_nlink == 2):
++                    raise UnusableSource("outside_fixed_two_link_contract", stamp(before))
++                p = self.pairs[rel]
++                alias = Path(root) / p["alias"]
++                pair_before, alias_raw = self.io.read(alias, spec["bytes"], keep=True,
++                                                       allow_multiple_links=True)
++                from split_prepare_io import stamp
++                need(pair_before["metadata"] == stamp(before)
++                     and pair_before["metadata"][5] == 2
++                     and pair_before["pin"] == p["pin"]
++                     and p["pin"] == {"bytes": spec["bytes"], "sha256": spec["sha256"]},
++                     "fixed_pair_same_inode_stamp_and_full_bytes")
++                del alias_raw
++            row, raw = self.io.read(path, spec["bytes"], keep=True,
++                                    allow_multiple_links=linked)
++            if pair_before is not None:
++                parent = self.io.parent(alias)
++                primary = None
++                try:
++                    from split_prepare_io import stamp
++                    after = stamp(self.io.meta(alias.name, parent))
++                    need(after == pair_before["metadata"] == row["metadata"],
++                         "fixed_pair_unchanged_after_primary_full_read")
++                except BaseException as exc:
++                    primary = exc
++                    raise
++                finally:
++                    self.io.close(parent, primary)
++        return row, raw
++
++    def find(self, spec, roots):
++        if spec["path"] in self.embedded:
++            src = {"kind": "embedded"}
++            row, _ = self.source_read(spec, src)
++            return {"source": src, **row}, []
++        if spec["path"] in self.git_index:
++            src = {"kind": "git"}
++            row, _ = self.source_read(spec, src)
++            return {"source": src, **row}, []
++        prefix = spec["path"].split("/", 1)[0]
++        tried = []
++        for root in roots[prefix]:
++            src = {"kind": "file", "root": root}
++            try:
++                row, raw = self.source_read(spec, src)
++            except FileNotFoundError:
++                tried.append({"root": root, "status": "absent_at_observation"})
++                continue
++            except UnusableSource as exc:
++                tried.append({"root": root, "status": exc.status, "metadata": exc.metadata})
++                continue
++            except OSError as exc:
++                if exc.errno not in (errno.EACCES, errno.ELOOP, errno.ENOTDIR):
++                    raise
++                tried.append({"root": root, "status": "unusable_parent_or_permission",
++                              "errno": exc.errno})
++                continue
++            if same_content(spec, raw):
++                verify_content(spec, raw)
++                return {"source": src, **row}, tried
++            tried.append({"root": root, "status": "different_bytes",
++                          "pin": row["pin"], "metadata": row["metadata"]})
++        return None, tried
++
++    def roots(self, config):
++        need(set(config) == {"checkout_v1", "cargo_home"}, "two_source_candidate_lists")
++        for key, allowed in (("checkout_v1", WORKSPACES), ("cargo_home", CACHES)):
++            need(type(config[key]) is list and len(config[key]) <= 2
++                 and len(set(config[key])) == len(config[key])
++                 and all(x in allowed for x in config[key]), "bounded_exact_candidate_roots")
++        if self.scope == "workspace":
++            need(config["cargo_home"] == [], "ROG_workspace_no_cache_copy")
++        return config
++
++    def unchanged_inputs(self):
++        for name, before in self.inputs.items():
++            path = before.get("path", str(SOURCE / name))
++            row, _ = self.io.read(path, 32 << 20)
++            expected = {k: before[k] for k in ("pin", "metadata")}
++            need(row == expected, "material_metadata_input_unchanged:" + name)
++        if self.git_raw is not None:
++            row, _ = self.io.read(self.git_path, 128 << 20)
++            need(row == self.git_row, "git_stdout_full_after")
++
++    def locate(self, roots, record):
++        record["files"], record["missing"], record["candidate_failures"] = {}, [], {}
++        for spec in self.files:
++            self.io.check()
++            selected, tried = self.find(spec, roots)
++            if selected is None:
++                record["missing"].append(spec["path"])
++            else:
++                record["files"][spec["path"]] = selected
++            if tried:
++                record["candidate_failures"][spec["path"]] = tried
++        for name, selected in record["files"].items():
++            actual, raw = self.source_read(self.by_path[name], selected["source"])
++            verify_content(self.by_path[name], raw)
++            need(actual == {k: selected[k] for k in ("pin", "metadata")},
++                 "selected_material_full_after:" + name)
++        self.unchanged_inputs()
++        record["matched_count"] = len(record["files"])
++        record["matched_bytes"] = sum(self.by_path[k]["bytes"] for k in record["files"])
++        record["missing_count"] = len(record["missing"])
++        record["missing_bytes"] = sum(self.by_path[k]["bytes"] for k in record["missing"])
++        need(record["matched_count"] + record["missing_count"] == len(self.files),
++             "complete_fixed_material_observation")
+--- /dev/null
++++ b/research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/owner_import_fix_p1/source/split_pack.py
+@@ -0,0 +1,275 @@
++"""Bounded lossless parts. Parts are gzip of concatenated bytes, never executable."""
++from pathlib import Path
++from hashlib import sha1, sha256
++import gzip
++import zlib
++from split_prepare_io import ROOT, PART, need, pin, relative, encoded, unpack_part, verify_content
++
++
++def output_directory(mode, host):
++    names = {
++        ("pack", "rog"): "transport_materials_to_desktop_v1",
++        ("pack", "desktop"): "transport_workspace_to_rog_v1",
++        ("pack_build", "desktop"): "transport_build_to_rog_v1",
++    }
++    need((mode, host) in names, "fixed_export_host_and_path")
++    return ROOT / names[(mode, host)]
++
++
++def pack(io, output, specs, read_original, record, boundary):
++    """Three complete source reads. Source metadata equality is host-local."""
++    need(len(specs) <= 12773 and len({x["path"] for x in specs}) == len(specs),
++         "fixed_export_member_count")
++    cap = (454337778 if io.mode == "pack" else (1 << 30) + (17 << 20))
++    need(sum(x["bytes"] for x in specs) <= cap, "export_total_raw_cap")
++    before, files, parts = {}, [], []
++    record["source_before"] = before
++    record["packed_files"], record["parts"] = files, parts
++    for spec in specs:
++        relative(spec["path"])
++        row, raw = read_original(spec)
++        need(spec.get("sha256") is not None or spec.get("git_blob") is not None,
++             "fixed_content_identity_before_export")
++        verify_content(spec, raw)
++        need(row["pin"] == pin(raw) and len(raw) == spec["bytes"], "export_before_complete")
++        before[spec["path"]] = row
++    io.new_dir(output)
++    buffer = bytearray()
++    raw_position = 0
++
++    def flush():
++        nonlocal buffer
++        if not buffer:
++            return
++        io.check()
++        need(len(parts) < 40 and len(buffer) <= PART, "forty_32MiB_parts")
++        raw = bytes(buffer)
++        packed = gzip.compress(raw, compresslevel=6, mtime=0)
++        need(len(packed) <= len(raw) + 65536, "bounded_gzip_expansion")
++        name = "part_%03d.gz" % len(parts)
++        written = io.put(output / name, packed)
++        parts.append({"name": name, "raw_pin": pin(raw), "compressed_pin": pin(packed),
++                      "crc32": "%08x" % (zlib.crc32(raw) & 0xffffffff),
++                      "metadata": written["metadata"]})
++        buffer = bytearray()
++
++    for spec in specs:
++        row, raw = read_original(spec)
++        need(row == before[spec["path"]], "export_second_whole_source_equal")
++        files.append({"path": spec["path"], "mode": spec["mode"], "offset": raw_position,
++                      "pin": row["pin"], "source": row})
++        cursor = 0
++        while cursor < len(raw):
++            io.check()
++            n = min(PART - len(buffer), len(raw) - cursor)
++            buffer.extend(raw[cursor:cursor+n])
++            cursor += n
++            raw_position += n
++            if len(buffer) == PART:
++                flush()
++    flush()
++    for spec in specs:
++        row, raw = read_original(spec)
++        need(row == before[spec["path"]], "export_third_whole_source_equal")
++    for part in parts:
++        row, raw = io.read(output / part["name"], PART + 65536, keep=True)
++        need(row["pin"] == part["compressed_pin"] and row["metadata"] == part["metadata"],
++             "packed_part_after_pin_and_metadata")
++        original = unpack_part(raw, part["raw_pin"]["bytes"])
++        need(pin(original) == part["raw_pin"], "packed_part_full_gunzip_readback")
++    value = {"schema": "hepta.minilm.split-lossless-parts.v1",
++             "format": "concatenated original bytes in deterministic file order",
++             "compression": {"kind": "gzip", "compresslevel": 6, "mtime": 0,
++                             "raw_part_cap": PART, "part_cap": 40},
++             "files": files, "parts": parts, "file_count": len(files),
++             "raw_bytes": raw_position, "boundary": boundary,
++             "source_full_byte_checks": 3, "source_unchanged": True,
++             "execution_in_this_stage": {"Cargo": 0, "model": 0, "qualification": 0},
++             "complete": True}
++    need(sum(p["raw_pin"]["bytes"] for p in parts) == raw_position
++         and sum(p["compressed_pin"]["bytes"] for p in parts) <= cap + 40 * 65536,
++         "complete_parts_byte_join")
++    manifest_raw = encoded(value)
++    need(len(manifest_raw) <= 16 << 20, "bounded_pack_metadata")
++    written = io.put(output / "PACK.json", manifest_raw)
++    record["pack_manifest"] = {"path": str(output / "PACK.json"),
++                               "pin": written["pin"], "metadata": written["metadata"]}
++    record["source_unchanged"] = True
++    return value
++
++
++class Archive:
++    def __init__(self, io, path, expected, cap, allowed_count):
++        self.io, self.path, self.input_rows = io, Path(path), {}
++        value, row, raw = io.json(path, expected, 32 << 20)
++        self.input_rows["PACK.json"] = row
++        self.value = value
++        need(value["schema"] == "hepta.minilm.split-lossless-parts.v1"
++             and value["complete"] is True and value["source_unchanged"] is True
++             and value["source_full_byte_checks"] == 3
++             and value["compression"] == {
++                 "kind": "gzip", "compresslevel": 6, "mtime": 0,
++                 "raw_part_cap": PART, "part_cap": 40}, "accepted_parts_contract")
++        files, parts = value["files"], value["parts"]
++        need(type(files) is list and len(files) <= allowed_count
++             and value["file_count"] == len(files)
++             and len({f["path"] for f in files}) == len(files)
++             and type(parts) is list and len(parts) <= 40, "bounded_parts_inventory")
++        offset = 0
++        for f in files:
++            relative(f["path"])
++            need(set(f) == {"path", "mode", "offset", "pin", "source"}
++                 and f["mode"] in ("100644", "100755", "120000")
++                 and type(f["offset"]) is int and f["offset"] == offset,
++                 "complete_contiguous_file_layout")
++            from split_prepare_io import valid_pin
++            valid_pin(f["pin"], 512 << 20)
++            need(f["source"]["pin"] == f["pin"], "original_member_pin")
++            offset += f["pin"]["bytes"]
++        need(offset == value["raw_bytes"] <= cap, "complete_archive_raw_bound")
++        total = 0
++        for i, part in enumerate(parts):
++            need(part["name"] == "part_%03d.gz" % i
++                 and 0 < part["raw_pin"]["bytes"] <= PART
++                 and part["compressed_pin"]["bytes"] <= part["raw_pin"]["bytes"] + 65536,
++                 "fixed_part_name_size")
++            total += part["raw_pin"]["bytes"]
++        need(total == offset and (offset > 0 or parts == []), "part_and_file_total")
++        self.files = files
++        self.by_path = {f["path"]: f for f in files}
++        self.fixed_specs = None
++        self.preflight_complete = False
++
++    def bind_specs(self, specs):
++        need(set(specs) == set(self.by_path), "exact_received_fixed_member_set")
++        for name, f in self.by_path.items():
++            spec = specs[name]
++            need(f["mode"] == spec["mode"] and f["pin"]["bytes"] == spec["bytes"]
++                 and (spec.get("sha256") is None or f["pin"]["sha256"] == spec["sha256"]),
++                 "fixed_received_member_shape_and_pin")
++        if self.fixed_specs != specs:
++            self.preflight_complete = False
++        self.fixed_specs = specs
++
++    def scan(self, wants=(), sink=None):
++        """Every scan checks full parts and every member; optional sink sees one file at a time."""
++        need(self.fixed_specs is not None, "fixed_specs_before_archive_read")
++        if sink is not None:
++            need(self.preflight_complete, "whole_archive_preflight_before_any_sink")
++        self.preflight_complete = False
++        wants = set(wants)
++        need(wants <= set(self.by_path), "only_declared_collected_members")
++        need(sum(self.by_path[k]["pin"]["bytes"] for k in wants) <= 32 << 20,
++             "bounded_small_member_collection")
++        got, chunks, file_index, done, digest, current = {}, [], 0, 0, None, None
++        git_digest = None
++
++        def begin():
++            nonlocal digest, current, done, chunks, git_digest
++            if file_index == len(self.files):
++                return
++            current = self.files[file_index]
++            done, chunks, digest = 0, [], sha256()
++            spec = self.fixed_specs[current["path"]]
++            git_digest = None if spec.get("git_blob") is None else sha1(
++                b"blob " + str(spec["bytes"]).encode() + b"\0")
++            if sink is not None:
++                sink.begin(current)
++
++        def finish():
++            nonlocal file_index
++            need({"bytes": done, "sha256": digest.hexdigest()} == current["pin"],
++                 "reconstructed_whole_member_SHA")
++            if git_digest is not None:
++                need(git_digest.hexdigest() == self.fixed_specs[current["path"]]["git_blob"],
++                     "reconstructed_exact_Git_blob")
++            if current["path"] in wants:
++                got[current["path"]] = b"".join(chunks)
++            if sink is not None:
++                sink.end(current)
++            file_index += 1
++            begin()
++
++        begin()
++        while file_index < len(self.files) and current["pin"]["bytes"] == 0:
++            finish()
++        for part in self.value["parts"]:
++            row, raw = self.io.read(self.path.parent / part["name"], PART + 65536, keep=True)
++            need(row["pin"] == part["compressed_pin"], "complete_received_part_SHA")
++            if part["name"] in self.input_rows:
++                need(row == self.input_rows[part["name"]], "received_part_metadata_unchanged")
++            else:
++                self.input_rows[part["name"]] = row
++            original = unpack_part(raw, part["raw_pin"]["bytes"])
++            need(pin(original) == part["raw_pin"]
++                 and "%08x" % (zlib.crc32(original) & 0xffffffff) == part["crc32"],
++                 "whole_part_raw_SHA_CRC")
++            cursor = 0
++            while cursor < len(original):
++                self.io.check()
++                need(file_index < len(self.files), "no_trailing_raw_bytes")
++                n = min(len(original) - cursor, current["pin"]["bytes"] - done)
++                need(n > 0, "file_segment_progress")
++                block = original[cursor:cursor+n]
++                digest.update(block)
++                if git_digest is not None:
++                    git_digest.update(block)
++                if current["path"] in wants:
++                    chunks.append(block)
++                if sink is not None:
++                    sink.write(current, block)
++                done += n
