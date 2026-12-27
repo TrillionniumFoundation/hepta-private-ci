@@ -1,0 +1,55 @@
+{
+  "reason": "Original context expired before emitter invocation; retain same program, workload and required claims.",
+  "old_context": "ctx-fbffb8155d7248c3959e4e7272f7b82e",
+  "changed_budget_only": {
+    "max_total_wall_ms": {
+      "before": 600000,
+      "after": 3600000
+    }
+  },
+  "native_execution_budget_unchanged": true,
+  "strong_claims_unchanged": [
+    "core_admission",
+    "encoding_check",
+    "lowering_refinement"
+  ],
+  "request": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "compiler_profile": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "target_profile": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "baseline_program": {
+      "id": "a-e34278f0a6224d41a2e5bd61412f5005",
+      "sha256": "030bae1685ddd0bc51ae90938cea47f417d1fba797d632bf50ec90f7495dd5c3",
+      "uri": "hia://artifacts/80c139770f504a24a782d014eba566ef"
+    },
+    "objective": {
+      "id": "a-85c286d7c9564f8395efa8e4d9e11047",
+      "sha256": "c72ae9479bf43b0b9fefb72c1fe08bebfb335e29681ca835aafba04eee2546f2",
+      "uri": "hia://artifacts/d24a5e4dbb8e4903ba191a6225209f00"
+    },
+    "workload": {
+      "id": "a-dea1d1dd5b4745719884d4aeaa0b602d",
+      "sha256": "07659bd1ed25ced5bdaa07d6d8cd3259b86416c165b8cebfdbb9f73132fbfa1e",
+      "uri": "hia://artifacts/061cadb641ec4d4b9065611b472ebb5c"
+    },
+    "budget": {
+      "cost_policy": {
+        "id": "a-d1c02d85f2ec4c80b0b15db29f0d75ed",
+        "sha256": "b8e892129fd0d411fe3c3db04d5726cdf2f315b4c4cc27201bd5f4967c6a92ec",
+        "uri": "hia://artifacts/8090074300dc4d5e993f406f2713763c"
+      },
+      "max_candidates": 1,
+      "max_memory_bytes": "1073741824",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 180000,
+      "max_total_wall_ms": 3600000
+    },
+    "request_key": "ndu-k256-j-context-282018-v2"
+  }
+}
