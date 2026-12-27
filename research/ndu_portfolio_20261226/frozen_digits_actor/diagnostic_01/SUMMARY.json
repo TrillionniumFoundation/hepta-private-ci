@@ -1,0 +1,632 @@
+{
+  "axes": "strategy,row; route_mass additionally STOP,T,TI,I,IT",
+  "complete": true,
+  "cpu_seconds": 11.948341,
+  "eta": 2.0,
+  "interpretation": "Train is in-sample for the base generator and fitted heads; validation was already used for candidate selection; these are diagnostic values, not independent performance evidence",
+  "maximum_rss_kib_linux": 41456,
+  "seeds": {
+    "1103": {
+      "train1078": {
+        "original_RN_dynamic": {
+          "global_ce": 0.615707347784202,
+          "mean_conditional_ce": 0.7265974369549477,
+          "mean_macs": 8253.541413152401,
+          "mean_net_utility": 0.7783929613945624,
+          "mean_quality": 0.8196606684603244,
+          "route_mass": {
+            "": 0.4922632409009185,
+            "I": 0.07940057455995762,
+            "IT": 0.09084674223749915,
+            "T": 0.33726355562560356,
+            "TI": 0.00022588667602049724
+          }
+        },
+        "run01_risk_dynamic": {
+          "global_ce": 0.6216519786764234,
+          "mean_conditional_ce": 0.7272503810829286,
+          "mean_macs": 8528.782629836316,
+          "mean_net_utility": 0.7808716634557437,
+          "mean_quality": 0.8235155766049252,
+          "route_mass": {
+            "": 0.4692810418265885,
+            "I": 0.09679106841701787,
+            "IT": 0.12358842202927453,
+            "T": 0.30849057205358216,
+            "TI": 0.0018488956735365602
+          }
+        },
+        "static_I": {
+          "global_ce": 0.3499112734328076,
+          "mean_conditional_ce": 0.39792584329497704,
+          "mean_macs": 10720.0,
+          "mean_net_utility": 0.5681420725707486,
+          "mean_quality": 0.6217420725707485,
+          "route_mass": {
+            "": 0.0,
+            "I": 1.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_IT": {
+          "global_ce": 0.5549455148631756,
+          "mean_conditional_ce": 0.6636441734784254,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.730534572679505,
+          "mean_quality": 0.8001345726795048,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 1.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_STOP": {
+          "global_ce": 0.37311512995612367,
+          "mean_conditional_ce": 0.42050829524150185,
+          "mean_macs": 5792.0,
+          "mean_net_utility": 0.5884433944916813,
+          "mean_quality": 0.6174033944916812,
+          "route_mass": {
+            "": 1.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_T": {
+          "global_ce": 0.5847526734900659,
+          "mean_conditional_ce": 0.6898224879657926,
+          "mean_macs": 8992.0,
+          "mean_net_utility": 0.755035389378259,
+          "mean_quality": 0.799995389378259,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 1.0,
+            "TI": 0.0
+          }
+        },
+        "static_TI": {
+          "global_ce": 0.5630269931646468,
+          "mean_conditional_ce": 0.6698817752773045,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.735965116800351,
+          "mean_quality": 0.805565116800351,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 1.0
+          }
+        }
+      },
+      "validation359": {
+        "original_RN_dynamic": {
+          "global_ce": 0.3567384367200307,
+          "mean_conditional_ce": 0.5185373896831457,
+          "mean_macs": 8701.718935807265,
+          "mean_net_utility": 0.5764140480254474,
+          "mean_quality": 0.6199226427044837,
+          "route_mass": {
+            "": 0.3907831295015088,
+            "I": 0.04657757411357991,
+            "IT": 0.1255716751408232,
+            "T": 0.4370676212440882,
+            "TI": 0.0
+          }
+        },
+        "run01_risk_dynamic": {
+          "global_ce": 0.35815912226863345,
+          "mean_conditional_ce": 0.5170999344024794,
+          "mean_macs": 8998.472691121333,
+          "mean_net_utility": 0.5771007592493557,
+          "mean_quality": 0.6220931227049624,
+          "route_mass": {
+            "": 0.3857214935904219,
+            "I": 0.05321371123016077,
+            "IT": 0.1640712204898145,
+            "T": 0.3809916768831495,
+            "TI": 0.016001897806453443
+          }
+        },
+        "static_I": {
+          "global_ce": 0.2406959723531051,
+          "mean_conditional_ce": 0.30233950068657456,
+          "mean_macs": 10720.0,
+          "mean_net_utility": 0.44587335614062956,
+          "mean_quality": 0.4994733561406295,
+          "route_mass": {
+            "": 0.0,
+            "I": 1.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_IT": {
+          "global_ce": 0.3245048941647035,
+          "mean_conditional_ce": 0.4743338504319274,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.5423940042941429,
+          "mean_quality": 0.6119940042941429,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 1.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_STOP": {
+          "global_ce": 0.26440732780828563,
+          "mean_conditional_ce": 0.3253268154796284,
+          "mean_macs": 5792.0,
+          "mean_net_utility": 0.4670179638919372,
+          "mean_quality": 0.4959779638919372,
+          "route_mass": {
+            "": 1.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_T": {
+          "global_ce": 0.352014785218198,
+          "mean_conditional_ce": 0.49989807389293855,
+          "mean_macs": 8992.0,
+          "mean_net_utility": 0.5672957844149209,
+          "mean_quality": 0.6122557844149209,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 1.0,
+            "TI": 0.0
+          }
+        },
+        "static_TI": {
+          "global_ce": 0.32877982690211854,
+          "mean_conditional_ce": 0.4788208780542854,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.546946737324032,
+          "mean_quality": 0.6165467373240321,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 1.0
+          }
+        }
+      }
+    },
+    "2207": {
+      "train1078": {
+        "original_RN_dynamic": {
+          "global_ce": 0.6689199179696796,
+          "mean_conditional_ce": 0.7623276721099632,
+          "mean_macs": 8393.925203886209,
+          "mean_net_utility": 0.8079138382058967,
+          "mean_quality": 0.8498834642253277,
+          "route_mass": {
+            "": 0.4895025122718514,
+            "I": 0.09926003852387247,
+            "IT": 0.10557408844199352,
+            "T": 0.30049026011862956,
+            "TI": 0.005173100643652788
+          }
+        },
+        "run01_risk_dynamic": {
+          "global_ce": 0.6682629581453243,
+          "mean_conditional_ce": 0.7611289806826179,
+          "mean_macs": 8507.445035062769,
+          "mean_net_utility": 0.8068877537518249,
+          "mean_quality": 0.8494249789271386,
+          "route_mass": {
+            "": 0.4671057318550752,
+            "I": 0.10718799556506854,
+            "IT": 0.11506618255433967,
+            "T": 0.30970118048406103,
+            "TI": 0.0009389095414552905
+          }
+        },
+        "static_I": {
+          "global_ce": 0.38151142312405445,
+          "mean_conditional_ce": 0.43640503309686535,
+          "mean_macs": 10720.0,
+          "mean_net_utility": 0.6002588209162597,
+          "mean_quality": 0.6538588209162597,
+          "route_mass": {
+            "": 0.0,
+            "I": 1.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_IT": {
+          "global_ce": 0.6109216891547552,
+          "mean_conditional_ce": 0.7054324277125292,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.766384446923651,
+          "mean_quality": 0.8359844469236511,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 1.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_STOP": {
+          "global_ce": 0.4033622083518257,
+          "mean_conditional_ce": 0.45697074066973553,
+          "mean_macs": 5792.0,
+          "mean_net_utility": 0.6170038000607135,
+          "mean_quality": 0.6459638000607137,
+          "route_mass": {
+            "": 1.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_T": {
+          "global_ce": 0.6437310510659459,
+          "mean_conditional_ce": 0.7339263173598305,
+          "mean_macs": 8992.0,
+          "mean_net_utility": 0.7893165897344634,
+          "mean_quality": 0.8342765897344634,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 1.0,
+            "TI": 0.0
+          }
+        },
+        "static_TI": {
+          "global_ce": 0.6250028220369624,
+          "mean_conditional_ce": 0.7181021513361544,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.774651653204789,
+          "mean_quality": 0.844251653204789,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 1.0
+          }
+        }
+      },
+      "validation359": {
+        "original_RN_dynamic": {
+          "global_ce": 0.38772281013677207,
+          "mean_conditional_ce": 0.5526999787553273,
+          "mean_macs": 8869.381335276923,
+          "mean_net_utility": 0.6055660199529729,
+          "mean_quality": 0.6499129266293575,
+          "route_mass": {
+            "": 0.36877760984136015,
+            "I": 0.08792496255197223,
+            "IT": 0.1283820040017732,
+            "T": 0.4129376239411637,
+            "TI": 0.001977799663730724
+          }
+        },
+        "run01_risk_dynamic": {
+          "global_ce": 0.386062287983505,
+          "mean_conditional_ce": 0.5507940745445673,
+          "mean_macs": 9022.045831356412,
+          "mean_net_utility": 0.6038908869287631,
+          "mean_quality": 0.6490011160855452,
+          "route_mass": {
+            "": 0.34972910947237934,
+            "I": 0.1014127295201164,
+            "IT": 0.14247085913187885,
+            "T": 0.40500452951308374,
+            "TI": 0.0013827723625413825
+          }
+        },
+        "static_I": {
+          "global_ce": 0.26306562211088896,
+          "mean_conditional_ce": 0.33656608875383365,
+          "mean_macs": 10720.0,
+          "mean_net_utility": 0.4742994849869786,
+          "mean_quality": 0.5278994849869787,
+          "route_mass": {
+            "": 0.0,
+            "I": 1.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_IT": {
+          "global_ce": 0.35837672060914044,
+          "mean_conditional_ce": 0.516968744371716,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.5772919623727436,
+          "mean_quality": 0.6468919623727436,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 1.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_STOP": {
+          "global_ce": 0.28594069762820185,
+          "mean_conditional_ce": 0.35796089171932083,
+          "mean_macs": 5792.0,
+          "mean_net_utility": 0.49260638059347744,
+          "mean_quality": 0.5215663805934775,
+          "route_mass": {
+            "": 1.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_T": {
+          "global_ce": 0.3830612961303696,
+          "mean_conditional_ce": 0.5392358581914907,
+          "mean_macs": 8992.0,
+          "mean_net_utility": 0.597127023684353,
+          "mean_quality": 0.6420870236843531,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 1.0,
+            "TI": 0.0
+          }
+        },
+        "static_TI": {
+          "global_ce": 0.3610935611996007,
+          "mean_conditional_ce": 0.5211973302607378,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.5801239064911927,
+          "mean_quality": 0.6497239064911926,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 1.0
+          }
+        }
+      }
+    },
+    "3301": {
+      "train1078": {
+        "original_RN_dynamic": {
+          "global_ce": 0.681363769256441,
+          "mean_conditional_ce": 0.774982957721845,
+          "mean_macs": 7990.785771327788,
+          "mean_net_utility": 0.8160386649622178,
+          "mean_quality": 0.8559925938188566,
+          "route_mass": {
+            "": 0.5154629976393008,
+            "I": 0.06114877230976626,
+            "IT": 0.059620410669765006,
+            "T": 0.3636989879676932,
+            "TI": 6.883141347480412e-05
+          }
+        },
+        "run01_risk_dynamic": {
+          "global_ce": 0.6805360491523851,
+          "mean_conditional_ce": 0.7738254553773696,
+          "mean_macs": 8214.984276982315,
+          "mean_net_utility": 0.8150622902335931,
+          "mean_quality": 0.8561372116185044,
+          "route_mass": {
+            "": 0.4963597370911426,
+            "I": 0.06891717498559158,
+            "IT": 0.08937225152566022,
+            "T": 0.34505536653365904,
+            "TI": 0.0002954698639466158
+          }
+        },
+        "static_I": {
+          "global_ce": 0.4035686028844499,
+          "mean_conditional_ce": 0.4559334473507495,
+          "mean_macs": 10720.0,
+          "mean_net_utility": 0.6202455024356265,
+          "mean_quality": 0.6738455024356265,
+          "route_mass": {
+            "": 0.0,
+            "I": 1.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_IT": {
+          "global_ce": 0.6369079464293527,
+          "mean_conditional_ce": 0.7278317848669753,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.7805427549618997,
+          "mean_quality": 0.8501427549618995,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 1.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_STOP": {
+          "global_ce": 0.4262588942111802,
+          "mean_conditional_ce": 0.47774704819319397,
+          "mean_macs": 5792.0,
+          "mean_net_utility": 0.6395773103527257,
+          "mean_quality": 0.6685373103527256,
+          "route_mass": {
+            "": 1.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_T": {
+          "global_ce": 0.6620736287924865,
+          "mean_conditional_ce": 0.7515870040415735,
+          "mean_macs": 8992.0,
+          "mean_net_utility": 0.8013317813389657,
+          "mean_quality": 0.8462917813389658,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 1.0,
+            "TI": 0.0
+          }
+        },
+        "static_TI": {
+          "global_ce": 0.641411953609034,
+          "mean_conditional_ce": 0.7327784184721582,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.7832171698003452,
+          "mean_quality": 0.8528171698003452,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 1.0
+          }
+        }
+      },
+      "validation359": {
+        "original_RN_dynamic": {
+          "global_ce": 0.3929151533758877,
+          "mean_conditional_ce": 0.556627907849837,
+          "mean_macs": 8572.898848489962,
+          "mean_net_utility": 0.6113055746843415,
+          "mean_quality": 0.6541700689267915,
+          "route_mass": {
+            "": 0.3772684169960065,
+            "I": 0.05111472870023253,
+            "IT": 0.08879020851505288,
+            "T": 0.4828265999647226,
+            "TI": 4.5823985435998105e-08
+          }
+        },
+        "run01_risk_dynamic": {
+          "global_ce": 0.3920061462793702,
+          "mean_conditional_ce": 0.5553852141957073,
+          "mean_macs": 8865.62309448059,
+          "mean_net_utility": 0.6100357283308951,
+          "mean_quality": 0.654363843803298,
+          "route_mass": {
+            "": 0.35757557491796677,
+            "I": 0.07035300334078495,
+            "IT": 0.12825713798104918,
+            "T": 0.4438140146923433,
+            "TI": 2.6906785571466733e-07
+          }
+        },
+        "static_I": {
+          "global_ce": 0.27678180380317713,
+          "mean_conditional_ce": 0.3506219994048598,
+          "mean_macs": 10720.0,
+          "mean_net_utility": 0.48982277590051004,
+          "mean_quality": 0.54342277590051,
+          "route_mass": {
+            "": 0.0,
+            "I": 1.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_IT": {
+          "global_ce": 0.3651656041591601,
+          "mean_conditional_ce": 0.521788590091441,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.5829061644580278,
+          "mean_quality": 0.6525061644580277,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 1.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_STOP": {
+          "global_ce": 0.30026607069967,
+          "mean_conditional_ce": 0.3731551502450495,
+          "mean_macs": 5792.0,
+          "mean_net_utility": 0.5104048008931635,
+          "mean_quality": 0.5393648008931635,
+          "route_mass": {
+            "": 1.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 0.0
+          }
+        },
+        "static_T": {
+          "global_ce": 0.3892042834073523,
+          "mean_conditional_ce": 0.5447320143903741,
+          "mean_macs": 8992.0,
+          "mean_net_utility": 0.6039449956425992,
+          "mean_quality": 0.6489049956425993,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 1.0,
+            "TI": 0.0
+          }
+        },
+        "static_TI": {
+          "global_ce": 0.3662801998245824,
+          "mean_conditional_ce": 0.5242749950029265,
+          "mean_macs": 13920.0,
+          "mean_net_utility": 0.5841816926970537,
+          "mean_quality": 0.6537816926970538,
+          "route_mass": {
+            "": 0.0,
+            "I": 0.0,
+            "IT": 0.0,
+            "T": 0.0,
+            "TI": 1.0
+          }
+        }
+      }
+    }
+  },
+  "strategies": [
+    "static_STOP",
+    "static_T",
+    "static_TI",
+    "static_I",
+    "static_IT",
+    "run01_risk_dynamic",
+    "original_RN_dynamic"
+  ],
+  "wall_seconds": 11.825562861000435,
+  "work": {
+    "enumerated_controller_feature_rows": 1034640,
+    "enumerated_input_rows": 4311,
+    "enumerator_controller_macs": 112086000,
+    "enumerator_generator_macs": 513319392
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "actual": {
+    "axes": "strategy,row; image additionally 64 pixels; trace additionally 2 decisions and scores additionally 2 action scores",
+    "forced_stop": "Original source flag means both refinements completed, not a budget error",
+    "missing_trace": "token/action=-1, other fields zero; trace_length and trace_score_count delimit valid entries",
+    "routes": [
+      "",
+      "T",
+      "TI",
+      "I",
+      "IT"
+    ],
+    "strategies": [
+      "risk_dynamic",
+      "risk_deployed",
+      "original_RN_deployed",
+      "eta_static"
+    ],
+    "trace_actions": [
+      "STOP",
+      "T",
+      "I"
+    ]
+  },
+  "bootstrap": {
+    "axes": "1000 paired row draws,3 contrasts",
+    "contrast_order": [
+      "risk_deployed_minus_eta_static",
+      "risk_dynamic_minus_original_RN_dynamic",
+      "risk_deployed_minus_original_RN_deployed"
+    ]
+  },
+  "law": {
+    "axes": "strategy,row; route_mass additionally route",
+    "routes": [
+      "",
+      "T",
+      "TI",
+      "I",
+      "IT"
+    ],
+    "strategies": [
+      "static_STOP",
+      "static_T",
+      "static_TI",
+      "static_I",
+      "static_IT",
+      "risk_dynamic",
+      "risk_deployed",
+      "original_RN_dynamic",
+      "original_RN_deployed"
+    ]
+  }
+}

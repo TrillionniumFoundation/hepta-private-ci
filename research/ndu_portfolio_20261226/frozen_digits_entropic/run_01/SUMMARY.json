@@ -1,0 +1,107 @@
+{
+  "actual_rollout_model_macs": 450579396,
+  "actual_rollouts": 50196,
+  "complete": true,
+  "confirmation": {
+    "risk_deployed_minus_eta_static": {
+      "mean_fixed_seed_contrast": 0.0026362064613405143,
+      "paired_row_bootstrap_percentile95": [
+        0.0018497038906495956,
+        0.003422803752827223
+      ],
+      "per_fixed_seed": [
+        0.005428970284737156,
+        0.0009231901291200106,
+        0.001556458970164376
+      ]
+    },
+    "risk_deployed_minus_original_RN_deployed": {
+      "mean_fixed_seed_contrast": -0.0007558314975645297,
+      "paired_row_bootstrap_percentile95": [
+        -0.001281355316933221,
+        -0.0002433403127066044
+      ],
+      "per_fixed_seed": [
+        -0.00028399846250887206,
+        -0.001104096636900198,
+        -0.000879399393284519
+      ]
+    },
+    "risk_dynamic_minus_original_RN_dynamic": {
+      "mean_fixed_seed_contrast": -0.0007558314975645297,
+      "paired_row_bootstrap_percentile95": [
+        -0.001281355316933221,
+        -0.0002433403127066044
+      ],
+      "per_fixed_seed": [
+        -0.00028399846250887206,
+        -0.001104096636900198,
+        -0.000879399393284519
+      ]
+    }
+  },
+  "cost_limits": "Deployment utility bills actual base/refiner/controller dense MACs. Offline enumeration, ridge fitting, resampling and artifact I/O are research compute, reported separately through work counts and total CPU/wall/RSS; no claim of zero evaluation cost.",
+  "eta": 2.0,
+  "fixed_generator_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "generator_updated": false,
+  "offline_enumeration_work": {
+    "enumerated_controller_feature_rows": 8789670,
+    "enumerated_input_rows": 16887,
+    "enumerator_controller_macs": 938874000,
+    "enumerator_generator_macs": 2010768864
+  },
+  "qualification_executed_model_macs": 52100604,
+  "qualification_forced_rollouts": 4527,
+  "qualification_max_moment_difference": 5.551115123125783e-17,
+  "runtime": {
+    "cpu_seconds": 99.53510800000001,
+    "maximum_rss_kib_linux": 212244,
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "wall_seconds": 100.39034868099998
+  },
+  "scope": "Two-output frozen-generator control on historical datasets",
+  "test": {
+    "risk_deployed_minus_eta_static": {
+      "mean_fixed_seed_contrast": 0.0017503243165667426,
+      "paired_row_bootstrap_percentile95": [
+        -0.00059729945679557,
+        0.004308359760149609
+      ],
+      "per_fixed_seed": [
+        0.0035845532909725697,
+        0.00044418476359237014,
+        0.001222234895135288
+      ]
+    },
+    "risk_deployed_minus_original_RN_deployed": {
+      "mean_fixed_seed_contrast": -0.0015035318182628303,
+      "paired_row_bootstrap_percentile95": [
+        -0.0032495885268591118,
+        -3.51358897647378e-05
+      ],
+      "per_fixed_seed": [
+        -0.002243817457840802,
+        -0.0006755591345562473,
+        -0.0015912188623914414
+      ]
+    },
+    "risk_dynamic_minus_original_RN_dynamic": {
+      "mean_fixed_seed_contrast": -0.0015035318182628303,
+      "paired_row_bootstrap_percentile95": [
+        -0.0032495885268591118,
+        -3.51358897647378e-05
+      ],
+      "per_fixed_seed": [
+        -0.002243817457840802,
+        -0.0006755591345562473,
+        -0.0015912188623914414
+      ]
+    }
+  }
+}
