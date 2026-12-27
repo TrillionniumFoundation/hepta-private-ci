@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v8 difference
+exports(delta31)
+fn delta31(state:u64,first:u64,da:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,first:u64,da:u64)
+  bits:u64 = const() {"value":32}
+  base:u64 = const() {"value":4294967296}
+  q:u64 = const() {"value":2147483648}
+  row:u64 = const() {"value":2095944040}
+  b:u64 = int.shr.checked(state,bits)
+  bh:u64 = int.mul.checked(b,base)
+  a:u64 = int.sub.checked(state,bh)
+  db:u64 = int.shr.checked(first,bits)
+  dbh:u64 = int.mul.checked(db,base)
+  g:u64 = int.sub.checked(first,dbh)
+  linear:u64 = int.add.checked(db,g)
+  bvalid:bool = compare.le(b,q)
+  avalid:bool = compare.le(a,q)
+  bounded:bool = bool.and(bvalid,avalid)
+  bm:bool = compare.le(linear,row)
+  am:bool = compare.le(da,row)
+  contract:bool = bool.and(bm,am)
+  valid:bool = bool.and(bounded,contract)
+  branch valid advance(b,a,db,g,linear,da) reject()
+block advance(x:u64,y:u64,p:u64,t:u64,total:u64,z:u64)
+  scale:u64 = const() {"value":2147483648}
+  half:u64 = const() {"value":1073741824}
+  shift:u64 = const() {"value":31}
+  radix:u64 = const() {"value":4294967296}
+  px:u64 = int.mul.checked(p,x)
+  ty:u64 = int.mul.checked(t,y)
+  pq:u64 = int.add.checked(px,ty)
+  unusedb:u64 = int.sub.checked(scale,total)
+  offset:u64 = int.mul.checked(unusedb,half)
+  prior:u64 = int.add.checked(pq,offset)
+  num:u64 = int.add.checked(prior,half)
+  xn:u64 = int.shr.checked(num,shift)
+  zy:u64 = int.mul.checked(z,y)
+  unuseda:u64 = int.sub.checked(scale,z)
+  other:u64 = int.mul.checked(unuseda,half)
+  c:u64 = int.add.checked(zy,other)
+  d:u64 = int.add.checked(c,half)
+  yn:u64 = int.shr.checked(d,shift)
+  tag:u64 = int.mul.checked(xn,radix)
+  result:u64 = int.add.checked(tag,yn)
+  ret(result)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
