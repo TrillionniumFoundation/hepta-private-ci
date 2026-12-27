@@ -29,7 +29,7 @@ pub fn replay_authenticated_parameter_plasticity_v1(
     anchor_committer: &mut impl PlasticityAnchorCommitterV1,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
-    if writer.state != PlasticityWriterStateV1::Healthy {
+    if writer.state() != PlasticityWriterStateV1::Healthy {
         return Err(DurableProposalRegistryError::Poisoned.into());
     }
     if writer
