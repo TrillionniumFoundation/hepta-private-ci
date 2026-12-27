@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.fit64.exact-parameter-request-template.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-fit64-native-parameter-acceptance-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-fit64-native-parameter-acceptance-282018167c22-v1/source_v1/risk_start.py",
+      "--source-freeze-sha",
+      "555b40f998b7691a14c4c44a8422555781aca8311c8dd4408ec7d24d7e9db210",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/dev/shm/ndu-fit64-native-parameter-acceptance-282018167c22-v1",
+    "env": {},
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-fit64-native-parameter-acceptance-282018167c22-v1"
+  },
+  "authority_path": "/dev/shm/ndu-fit64-native-parameter-acceptance-282018167c22-v1/transport_v1/AUTH.parameters.json",
+  "source_freeze": {
+    "bytes": 2304,
+    "sha256": "555b40f998b7691a14c4c44a8422555781aca8311c8dd4408ec7d24d7e9db210"
+  },
+  "required_authority_slot": "request.args[9] is the whole SHA256 of the exact AUTH.parameters.json written and twice verified by the accepted materializer; use its receipt.",
+  "prerequisites": [
+    "Root-approved source publication and four-slot AUTH; unchanged pinned candidate and accepted original policy sidecars.",
+    "Materialization original H0 and final summary/receipt: 16 sources, AUTH, three sidecars, 10 compile-only, two20-file readbacks; run_v1 remains absent.",
+    "Original COMMON_CLOCK_GRAPH, BRANCH_02, parent RESULT and parent manifest remain whole-pinned at their fixed original paths.",
+    "512MiB and 120s are outer enforced limits, not a completion or reservation promise."
+  ],
+  "planned": {
+    "fixed_parameter_set": 1,
+    "original_quantizer": 1,
+    "original_quantization_certificate": 1,
+    "original_typed_export": 8,
+    "original_reader_keys": 88,
+    "head_calls": 704,
+    "score_words": 352,
+    "fit": 0,
+    "projection": 0,
+    "teacher": 0,
+    "encoder": 0,
+    "oracle": 0,
+    "flow": 0,
+    "rollout": 0,
+    "P_estimator": 0,
+    "CALTEST": 0,
+    "qualification_replay": 0
+  },
+  "normal_output_files": 32,
+  "manifest_members": 31,
+  "scope": "All88 exact selected slots plus complete current source/runtime/IO/H acceptance realizes the saved nominal graph operations under its fixed law, inputs, paid services and assessment. No raw-score equality, value calibration, generalization, Rust/Cell live execution or production adoption.",
+  "actual_H": null,
+  "actual_result": null,
+  "actual_root_acceptance": null
+}
