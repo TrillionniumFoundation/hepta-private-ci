@@ -1,0 +1,129 @@
+{
+  "acceptance": {
+    "equivalence_pass_requires_zero_mismatches": true,
+    "failed_modifications_not_adopted": true,
+    "fresh_quality_gate_separate_from_equivalence": true,
+    "new_sampler_and_pipeline_bindings_required_before_evaluation": true,
+    "no_holdout_parameter_or_epoch_selection": true,
+    "same_frozen_models_for_all_comparisons": true
+  },
+  "adam_sha256": "a4179b70d98ea810404622f44bbd3e5a71aba0f20babbbdd59e320ef46ff9488",
+  "architecture": {
+    "added_learned_parameters": 0,
+    "checkpoint_weights_changed": false,
+    "complete_composite_identity_required": true,
+    "decision": "At actual_tick==4 use the respective frozen child Actor; otherwise use the original E6 Actor.",
+    "identity_must_bind": [
+      "native gate source SHA256",
+      "declared ABI",
+      "actual tick field and extraction semantics",
+      "fixed target tick 4",
+      "parent checkpoint SHA256",
+      "child checkpoint SHA256",
+      "role-to-Actor mapping",
+      "runtime numeric profile"
+    ],
+    "new_native_HIA_gate": true,
+    "not_pure_147_weight_edit": true,
+    "not_six_module_repair": true,
+    "role_contract": "role 0 binds original E6; role 1 binds Direct for GD and Adam for GA."
+  },
+  "candidate_eta": "1",
+  "change_from_v1": {
+    "changed_weights_or_target_tick": false,
+    "confidence_failure_alpha": {
+      "from": "1/20",
+      "to": "1/40"
+    },
+    "reason": "Match final root design before new entropy; v1 preserved. Previous factor 14 also covers alpha 1/40 by the separate exact exponential-series check."
+  },
+  "confidence_failure_alpha": "1/40",
+  "cost_contract": {
+    "count_actual_selected_Actor_calls": true,
+    "count_cache_hits_separately": true,
+    "do_not_compare_unmatched_clock_scopes": true,
+    "native_gate_calls_per_gated_decision": 1,
+    "new_optimizer_updates": 0,
+    "new_training_data_used_for_weights": 0,
+    "separate_scopes": [
+      "native gate compile",
+      "source/checkpoint loading",
+      "world generation",
+      "per-arm gate calls",
+      "per-arm true Actor calls",
+      "reference/cache equality checking",
+      "per-arm PMF evaluation",
+      "statistical aggregation",
+      "serialization",
+      "whole process user CPU/system CPU/wall/RSS"
+    ],
+    "the_previous_23_second_Adam_training_cost_remains_separate": true,
+    "verification_cost_not_hidden": true
+  },
+  "design_source_sha256": "955b53382a5499a069eec88404e48a7d5382cf2727b0ad0daffea2c737cea40e",
+  "direct_sha256": "1b557abbd3826a8e280da9d60c33cc42a731413f8c9fb244335344a61b33f3c7",
+  "fixed_target_tick": 4,
+  "frozen_scope": "Independent verification of a new execution-path/architecture ablation; no edits to previously frozen weight endpoints.",
+  "laws": [
+    "learned",
+    "independent"
+  ],
+  "local_date": "2026-12-26",
+  "log_upper": "15",
+  "output_equivalence": {
+    "dynamic_non4": "All serialized numeric output words of GD and GA must equal original E6 on the same state; action-only equality is insufficient.",
+    "dynamic_tick4": "GD equals Direct and GA equals Adam on the same state, with identical output-field encoding.",
+    "native_truth_table": "For every declared legal tick, role is 1 iff tick==4.",
+    "required_counts": [
+      "states compared by tick and arm",
+      "numeric words compared",
+      "raw-word mismatches",
+      "action mismatches",
+      "belief/output fields compared",
+      "parent and child input hashes unchanged"
+    ],
+    "source_of_reference": "Same-role same-state original full Actor outputs; no synthesized scores.",
+    "static_rule": "Non-4 branch invokes the same original Actor binding; no arithmetic blend of old and edited scores.",
+    "uncovered_domain": "Finite tested-world equality is reported separately from branch-level identity; no claim of exhaustive unseen-state empirical coverage."
+  },
+  "paired_sampling_unit": "One preallocated IID/OOD pair; pooled has 1024 worlds but 512 independent paired units.",
+  "parent_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+  "planned_arms": [
+    "E6",
+    "Direct",
+    "Adam",
+    "GatedDirect",
+    "GatedAdam"
+  ],
+  "planned_comparisons": [
+    [
+      "GatedDirect",
+      "E6"
+    ],
+    [
+      "GatedAdam",
+      "E6"
+    ],
+    [
+      "GatedDirect",
+      "GatedAdam"
+    ],
+    [
+      "GatedDirect",
+      "Direct"
+    ],
+    [
+      "GatedAdam",
+      "Adam"
+    ]
+  ],
+  "planned_pairs": 512,
+  "schema": "hepta.wsp.clock-gate-independent-audit-contract.v2",
+  "scope_of_independent_review": "Source/ABI/role mapping, artifact identities, exact numerical outputs, cost scopes and public summary arithmetic. Sampling provenance and complete PMF proof require the main evaluator receipts.",
+  "source_bindings_status": "Gate source and evaluator hashes pending the math team's final frozen manifest; no result is asserted by this contract.",
+  "statistical_family_size": 15150,
+  "statistics_source_sha256": "264a81805cb0326a130c6b7747eed3f1dbbd439bd58330e3b84dc25276f055cd",
+  "target_tick_origin": "Already selected by the original TRAIN-only six-menu comparison; no reselection.",
+  "timezone": "America/New_York",
+  "two_study_scope": "Only these two prospective families; combined failure <=1/20 conditional on valid frozen families, concentration construction and conditional paired sampling."
+}
