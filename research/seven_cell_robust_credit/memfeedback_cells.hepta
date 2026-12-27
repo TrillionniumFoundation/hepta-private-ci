@@ -1,0 +1,204 @@
+hia-asm.v1 hepta.hia.program.v8 memfeedback
+exports(loss_bit,mask_bit,loss_choose,loss_update,mask_choose,mask_update)
+fn loss_bit(loss:u64,reads:u64) -> (u64) effects(trap) entry(entry)
+block entry(loss:u64,reads:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  unit:u64 = const() {"value":53}
+  limit:u64 = const() {"value":348051774975651917}
+  invalid:u64 = const() {"value":18446744073709551615}
+  inside:bool = compare.le(reads,limit)
+  positive:bool = compare.gt(reads,zero)
+  safe:u64 = select(inside,reads,zero)
+  product:u64 = int.mul.checked(safe,unit)
+  above:bool = compare.gt(loss,product)
+  high:bool = bool.and(inside,above)
+  flag:u64 = select(high,one,zero)
+  result:u64 = select(positive,flag,invalid)
+  ret(result)
+end
+fn mask_bit(same05:u64,same08:u64,same56:u64) -> (u64) effects(trap) entry(entry)
+block entry(same05:u64,same08:u64,same56:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  invalid:u64 = const() {"value":18446744073709551615}
+  a:bool = compare.le(same05,one)
+  b:bool = compare.le(same08,one)
+  c:bool = compare.le(same56,one)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  different:bool = compare.eq(same05,zero)
+  equal:bool = compare.eq(same08,same56)
+  high:bool = bool.and(different,equal)
+  flag:u64 = select(high,one,zero)
+  result:u64 = select(valid,flag,invalid)
+  ret(result)
+end
+fn loss_choose(state:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64)
+  invalid:u64 = const() {"value":18446744073709551615}
+  i0:u64 = const() {"value":0}
+  match0:bool = compare.eq(state,i0)
+  v0:u64 = const() {"value":3}
+  r0:u64 = select(match0,v0,invalid)
+  i1:u64 = const() {"value":1}
+  match1:bool = compare.eq(state,i1)
+  v1:u64 = const() {"value":8}
+  r1:u64 = select(match1,v1,r0)
+  i2:u64 = const() {"value":2}
+  match2:bool = compare.eq(state,i2)
+  v2:u64 = const() {"value":1}
+  r2:u64 = select(match2,v2,r1)
+  i3:u64 = const() {"value":3}
+  match3:bool = compare.eq(state,i3)
+  v3:u64 = const() {"value":5}
+  r3:u64 = select(match3,v3,r2)
+  i4:u64 = const() {"value":4}
+  match4:bool = compare.eq(state,i4)
+  v4:u64 = const() {"value":2}
+  r4:u64 = select(match4,v4,r3)
+  i5:u64 = const() {"value":5}
+  match5:bool = compare.eq(state,i5)
+  v5:u64 = const() {"value":4}
+  r5:u64 = select(match5,v5,r4)
+  ret(r5)
+end
+fn loss_update(state:u64,bit:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,bit:u64)
+  invalid:u64 = const() {"value":18446744073709551615}
+  high:u64 = const() {"value":1}
+  valid:bool = compare.le(bit,high)
+  take:bool = compare.eq(bit,high)
+  i0:u64 = const() {"value":0}
+  match0:bool = compare.eq(state,i0)
+  lo0:u64 = const() {"value":1}
+  hi0:u64 = const() {"value":2}
+  v0:u64 = select(take,hi0,lo0)
+  r0:u64 = select(match0,v0,invalid)
+  i1:u64 = const() {"value":1}
+  match1:bool = compare.eq(state,i1)
+  lo1:u64 = const() {"value":3}
+  hi1:u64 = const() {"value":4}
+  v1:u64 = select(take,hi1,lo1)
+  r1:u64 = select(match1,v1,r0)
+  i2:u64 = const() {"value":2}
+  match2:bool = compare.eq(state,i2)
+  lo2:u64 = const() {"value":4}
+  hi2:u64 = const() {"value":5}
+  v2:u64 = select(take,hi2,lo2)
+  r2:u64 = select(match2,v2,r1)
+  i3:u64 = const() {"value":3}
+  match3:bool = compare.eq(state,i3)
+  lo3:u64 = const() {"value":2}
+  hi3:u64 = const() {"value":4}
+  v3:u64 = select(take,hi3,lo3)
+  r3:u64 = select(match3,v3,r2)
+  i4:u64 = const() {"value":4}
+  match4:bool = compare.eq(state,i4)
+  lo4:u64 = const() {"value":4}
+  hi4:u64 = const() {"value":5}
+  v4:u64 = select(take,hi4,lo4)
+  r4:u64 = select(match4,v4,r3)
+  i5:u64 = const() {"value":5}
+  match5:bool = compare.eq(state,i5)
+  lo5:u64 = const() {"value":0}
+  hi5:u64 = const() {"value":5}
+  v5:u64 = select(take,hi5,lo5)
+  r5:u64 = select(match5,v5,r4)
+  result:u64 = select(valid,r5,invalid)
+  ret(result)
+end
+fn mask_choose(state:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64)
+  invalid:u64 = const() {"value":18446744073709551615}
+  i0:u64 = const() {"value":0}
+  match0:bool = compare.eq(state,i0)
+  v0:u64 = const() {"value":3}
+  r0:u64 = select(match0,v0,invalid)
+  i1:u64 = const() {"value":1}
+  match1:bool = compare.eq(state,i1)
+  v1:u64 = const() {"value":4}
+  r1:u64 = select(match1,v1,r0)
+  i2:u64 = const() {"value":2}
+  match2:bool = compare.eq(state,i2)
+  v2:u64 = const() {"value":8}
+  r2:u64 = select(match2,v2,r1)
+  i3:u64 = const() {"value":3}
+  match3:bool = compare.eq(state,i3)
+  v3:u64 = const() {"value":1}
+  r3:u64 = select(match3,v3,r2)
+  i4:u64 = const() {"value":4}
+  match4:bool = compare.eq(state,i4)
+  v4:u64 = const() {"value":6}
+  r4:u64 = select(match4,v4,r3)
+  i5:u64 = const() {"value":5}
+  match5:bool = compare.eq(state,i5)
+  v5:u64 = const() {"value":6}
+  r5:u64 = select(match5,v5,r4)
+  i6:u64 = const() {"value":6}
+  match6:bool = compare.eq(state,i6)
+  v6:u64 = const() {"value":2}
+  r6:u64 = select(match6,v6,r5)
+  i7:u64 = const() {"value":7}
+  match7:bool = compare.eq(state,i7)
+  v7:u64 = const() {"value":0}
+  r7:u64 = select(match7,v7,r6)
+  ret(r7)
+end
+fn mask_update(state:u64,bit:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,bit:u64)
+  invalid:u64 = const() {"value":18446744073709551615}
+  high:u64 = const() {"value":1}
+  valid:bool = compare.le(bit,high)
+  take:bool = compare.eq(bit,high)
+  i0:u64 = const() {"value":0}
+  match0:bool = compare.eq(state,i0)
+  lo0:u64 = const() {"value":1}
+  hi0:u64 = const() {"value":2}
+  v0:u64 = select(take,hi0,lo0)
+  r0:u64 = select(match0,v0,invalid)
+  i1:u64 = const() {"value":1}
+  match1:bool = compare.eq(state,i1)
+  lo1:u64 = const() {"value":3}
+  hi1:u64 = const() {"value":3}
+  v1:u64 = select(take,hi1,lo1)
+  r1:u64 = select(match1,v1,r0)
+  i2:u64 = const() {"value":2}
+  match2:bool = compare.eq(state,i2)
+  lo2:u64 = const() {"value":4}
+  hi2:u64 = const() {"value":5}
+  v2:u64 = select(take,hi2,lo2)
+  r2:u64 = select(match2,v2,r1)
+  i3:u64 = const() {"value":3}
+  match3:bool = compare.eq(state,i3)
+  lo3:u64 = const() {"value":6}
+  hi3:u64 = const() {"value":3}
+  v3:u64 = select(take,hi3,lo3)
+  r3:u64 = select(match3,v3,r2)
+  i4:u64 = const() {"value":4}
+  match4:bool = compare.eq(state,i4)
+  lo4:u64 = const() {"value":6}
+  hi4:u64 = const() {"value":3}
+  v4:u64 = select(take,hi4,lo4)
+  r4:u64 = select(match4,v4,r3)
+  i5:u64 = const() {"value":5}
+  match5:bool = compare.eq(state,i5)
+  lo5:u64 = const() {"value":7}
+  hi5:u64 = const() {"value":3}
+  v5:u64 = select(take,hi5,lo5)
+  r5:u64 = select(match5,v5,r4)
+  i6:u64 = const() {"value":6}
+  match6:bool = compare.eq(state,i6)
+  lo6:u64 = const() {"value":6}
+  hi6:u64 = const() {"value":3}
+  v6:u64 = select(take,hi6,lo6)
+  r6:u64 = select(match6,v6,r5)
+  i7:u64 = const() {"value":7}
+  match7:bool = compare.eq(state,i7)
+  lo7:u64 = const() {"value":7}
+  hi7:u64 = const() {"value":7}
+  v7:u64 = select(take,hi7,lo7)
+  r7:u64 = select(match7,v7,r6)
+  result:u64 = select(valid,r7,invalid)
+  ret(result)
+end
