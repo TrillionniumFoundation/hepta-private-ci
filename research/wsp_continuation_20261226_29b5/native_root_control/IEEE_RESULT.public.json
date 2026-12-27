@@ -1,0 +1,323 @@
+{
+  "CPU_seconds": 0.337942161,
+  "assumptions": [
+    "The identified small Core interpreter matches the admitted operations.",
+    "Python and Z3 semantics execute faithfully.",
+    "A separate supplied-ELF result is needed to connect Core to the actual image."
+  ],
+  "checker": {
+    "binding": {
+      "bytes": 210,
+      "sha256": "53c4529a01f38e7c0d593b7548c79e0d7398aa09f7d7cbd1773470859ee2febd"
+    },
+    "core_interpreter": {
+      "bytes": 3443,
+      "sha256": "be00406bf5faae253156c8eddafd458ec0edec7348eb1db5443f586296e11fc2"
+    },
+    "library": {
+      "bytes": 22597712,
+      "sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3"
+    },
+    "python": "3.12.16",
+    "solver": "Z3",
+    "version": "4.15.4"
+  },
+  "checks": [
+    {
+      "CPU_seconds": 0.11406861600000001,
+      "expected": "unsat",
+      "name": "all_384_bits_reference",
+      "query": {
+        "bytes": 3257,
+        "sha256": "f66fbd37f1916dcd24de2d6a833c421cfee5b38a81f802a2ac59d7d2a0a0af7a"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.11458083699835697
+    },
+    {
+      "CPU_seconds": 0.008263286000000009,
+      "expected": "unsat",
+      "name": "price_finiteness",
+      "query": {
+        "bytes": 379,
+        "sha256": "57e111efc48a71c6048381c038c16d95bc9176c50dbc8bae682b835489ea3b2a"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.007850054000300588
+    },
+    {
+      "CPU_seconds": 0.0058630689999999985,
+      "expected": "unsat",
+      "name": "finite_price_scope",
+      "query": {
+        "bytes": 606,
+        "sha256": "26be1be0b946d0b1404a2a07260603f5804750980e5da5f862ec54176529d1da"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.005079709997517057
+    },
+    {
+      "CPU_seconds": 0.0023887490000000233,
+      "expected": "unsat",
+      "name": "score_finiteness",
+      "query": {
+        "bytes": 637,
+        "sha256": "3bb898296d94bebdf9adbd1388e4715dedf06cab38533d99653f8f5d7e88548f"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.0015581619991280604
+    },
+    {
+      "CPU_seconds": 0.016940664999999966,
+      "expected": "unsat",
+      "name": "finite_q4_order",
+      "query": {
+        "bytes": 1083,
+        "sha256": "b943cd9b035881c413287981c9865aa0dc22d4e907e6b53435468200e61cb32f"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.016284348002955085
+    },
+    {
+      "CPU_seconds": 0.019337896999999993,
+      "expected": "unsat",
+      "name": "finite_q5_order",
+      "query": {
+        "bytes": 1083,
+        "sha256": "0f77aa5a36fbfd4ed0aaa37fca4cd0fa01cb1129cac88ca8dcbee2fe242ccc83"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.018496011001843726
+    },
+    {
+      "CPU_seconds": 0.0039832220000000085,
+      "expected": "unsat",
+      "name": "request_ignores_scores",
+      "query": {
+        "bytes": 2602,
+        "sha256": "6131d8e6a79b7a292b2c6f247891b6ab12a95b460160e6e09bf445cd5e44ad4f"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.002474438999342965
+    },
+    {
+      "CPU_seconds": 0.008561026999999999,
+      "expected": "unsat",
+      "name": "bypass_ignores_price_and_scores",
+      "query": {
+        "bytes": 2301,
+        "sha256": "63222a5d9ee41c1cb65b6c45a10d0abecaf94ad19f515a151a467a59fe406f5a"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.007728355998551706
+    },
+    {
+      "CPU_seconds": 0.008032393999999998,
+      "expected": "unsat",
+      "name": "inside_scope_ignores_scores",
+      "query": {
+        "bytes": 2578,
+        "sha256": "0097fe28f49d4d58081a2ec7aa9f3215b998b6f1afca29466209eca2dae175b7"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.007113931998901535
+    },
+    {
+      "CPU_seconds": 0.0061038959999999975,
+      "expected": "unsat",
+      "name": "signed_zero_tie",
+      "query": {
+        "bytes": 2731,
+        "sha256": "f5a1b838456c000c6a9dae38a6fd7782d059e7592e475408a763e2846c7f1cb3"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.004820418998860987
+    },
+    {
+      "CPU_seconds": 0.0012386160000000257,
+      "expected": "unsat",
+      "name": "invalid_phase_priority",
+      "query": {
+        "bytes": 2195,
+        "sha256": "1f52dd99c4983eac8bd967ebc94f47ae4c210c2ec3ceb0dff1eb20e079bb31af"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.0004773820000991691
+    },
+    {
+      "CPU_seconds": 0.0013098609999999677,
+      "expected": "unsat",
+      "name": "invalid_parent_priority",
+      "query": {
+        "bytes": 2200,
+        "sha256": "ad4c9a654fe0182ebcb4e551b7b4ac7e561484a56e76744800e9d132c4de3ac5"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.0005142260015418287
+    },
+    {
+      "CPU_seconds": 0.0015986580000000306,
+      "expected": "unsat",
+      "name": "invalid_root_priority",
+      "query": {
+        "bytes": 2095,
+        "sha256": "9843ac76c4e6881e1cd71e8c0ba9bfbf2899840029ae1e59462fd50d6220dd5c"
+      },
+      "status": "unsat",
+      "wall_seconds": 0.0006033580029907171
+    },
+    {
+      "CPU_seconds": 0.003151389999999976,
+      "expected": "sat",
+      "name": "request_nonempty",
+      "query": {
+        "bytes": 2552,
+        "sha256": "2b4bf407938215d528be71b969cc55577ae69648456d33d1ca42b085db58a4e6"
+      },
+      "status": "sat",
+      "wall_seconds": 0.0023430959990946576,
+      "witness_words_hex": {
+        "parent": "0000000000000004",
+        "phase": "0000000000000000",
+        "price": "3fbeb851eb851eb9",
+        "q4": "0000000000000000",
+        "q5": "0000000000000000",
+        "root": "0000000000000001"
+      }
+    },
+    {
+      "CPU_seconds": 0.005167627000000008,
+      "expected": "sat",
+      "name": "switch_to_four_nonempty",
+      "query": {
+        "bytes": 2735,
+        "sha256": "7e4fb94eeaacc5c75e962558e56b96c54da7f13f47015b399a79708c31109bc6"
+      },
+      "status": "sat",
+      "wall_seconds": 0.005648676997225266,
+      "witness_words_hex": {
+        "parent": "0000000000000005",
+        "phase": "0000000000000001",
+        "price": "0000000000011eb8",
+        "q4": "7feffffffffffff9",
+        "q5": "ffdffffffeffff8f",
+        "root": "0000000000000001"
+      }
+    },
+    {
+      "CPU_seconds": 0.005787778000000021,
+      "expected": "sat",
+      "name": "switch_to_five_nonempty",
+      "query": {
+        "bytes": 2735,
+        "sha256": "99d2f9205452b7440355d0aab0e8decbe8994541aaafc9d8a4b927e17d15b927"
+      },
+      "status": "sat",
+      "wall_seconds": 0.0044210609994479455,
+      "witness_words_hex": {
+        "parent": "0000000000000004",
+        "phase": "0000000000000001",
+        "price": "3fbeb851eb851eb9",
+        "q4": "c000000000000001",
+        "q5": "3fffffffffffffff",
+        "root": "0000000000000001"
+      }
+    },
+    {
+      "CPU_seconds": 0.009117650999999949,
+      "expected": "sat",
+      "name": "finite_tie_nonempty",
+      "query": {
+        "bytes": 2779,
+        "sha256": "c9d22160247a8eb0fe0d537540534dc6cc020a6a23bb94d08f6ab05a6f7e50b2"
+      },
+      "status": "sat",
+      "wall_seconds": 0.008641177999379579,
+      "witness_words_hex": {
+        "parent": "0000000000000004",
+        "phase": "0000000000000001",
+        "price": "3fc00070000000b8",
+        "q4": "30c4d4ed887d8ad1",
+        "q5": "30c4d4ed887d8ad1",
+        "root": "0000000000000001"
+      }
+    },
+    {
+      "CPU_seconds": 0.007466925000000013,
+      "expected": "sat",
+      "name": "bad_scores_nonempty",
+      "query": {
+        "bytes": 2741,
+        "sha256": "53c6adbe1fa77968b8082f14581d61dbf1198e2d4182b3b47d2d391fc2283054"
+      },
+      "status": "sat",
+      "wall_seconds": 0.006068444999982603,
+      "witness_words_hex": {
+        "parent": "0000000000000005",
+        "phase": "0000000000000001",
+        "price": "3fbfb851eb851eb8",
+        "q4": "ffffffefffffffff",
+        "q5": "7fffffffffffffff",
+        "root": "0000000000000001"
+      }
+    },
+    {
+      "CPU_seconds": 0.007093190999999999,
+      "expected": "sat",
+      "name": "bad_price_nonempty",
+      "query": {
+        "bytes": 2320,
+        "sha256": "c604678103942a720bc58a5b434898499112de039cd4ed3cbab13991b35ba7dc"
+      },
+      "status": "sat",
+      "wall_seconds": 0.0059480070012796205,
+      "witness_words_hex": {
+        "parent": "0000000000000005",
+        "phase": "0000000000000001",
+        "price": "7ffeb851eb851eb9",
+        "q4": "ffdff00000000000",
+        "q5": "7feff00000000000",
+        "root": "0000000000000001"
+      }
+    },
+    {
+      "CPU_seconds": 0.0025500690000000437,
+      "expected": "sat",
+      "name": "bypass_invalid_values_nonempty",
+      "query": {
+        "bytes": 2491,
+        "sha256": "5cb4825376c9d791fec9f6329ec2f2e5111461a358a48eb523583dd163d5f54d"
+      },
+      "status": "sat",
+      "wall_seconds": 0.0023330010008066893,
+      "witness_words_hex": {
+        "parent": "0000000000000000",
+        "phase": "0000000000000000",
+        "price": "7ff0000000000000",
+        "q4": "7ff0000000000000",
+        "q5": "7ff2433599397282",
+        "root": "0000000000000000"
+      }
+    }
+  ],
+  "core": {
+    "bytes": 8660,
+    "sha256": "2dcf15a9b4266bfac47bc577a0b3c7b45a883526210cc7175b07634401ec33a8"
+  },
+  "domain": "All 2^384 six-tuples of u64 words in identified unsigned-Core and IEEE Float64 SMT semantics",
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_worlds": 0,
+  "proved": true,
+  "schema": "hepta.wsp.root-terminal-ieee-proof.v1",
+  "source": {
+    "bytes": 5839,
+    "sha256": "e23e64157b5ec892c149c7dee51c310f7eff0905f3b614b13cd0741c3c3fbe95"
+  },
+  "unproved": [
+    "Root flag and model generation provenance are caller obligations.",
+    "No model quality, population claim or adoption authority.",
+    "No kernel proof of the checker, Z3 or complete hardware ISA."
+  ],
+  "wall_seconds": 0.3372703069981071
+}

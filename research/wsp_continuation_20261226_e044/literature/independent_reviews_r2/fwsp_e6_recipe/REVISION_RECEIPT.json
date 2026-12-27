@@ -1,0 +1,59 @@
+{
+  "schema": "prepared-source-finite-guard-revision-v1",
+  "old_status": "unexecuted draft",
+  "new_status": "unexecuted draft; AST only",
+  "old_pins": {
+    "pfg_kernel.py": {
+      "bytes": 4547,
+      "sha256": "a6d7fc3a1943fb3056e7c31623422dcc1733ebf3f6b3ef359fb8b24e3637fbc0"
+    },
+    "qualify_pfg.py": {
+      "bytes": 6891,
+      "sha256": "c894913810911d650fe7798f8102b75c694339e4a42fbb96d6ddc39860eb6eab"
+    },
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 992,
+      "sha256": "469e252776bd05c937702b3cb23474fb2465f0b50e806246c143c6006b0d2b6f"
+    },
+    "METHOD_AND_NEXT_EXPERIMENT.zh.md": {
+      "bytes": 11665,
+      "sha256": "994e1bbc5b1d2fc688b01631964da8f4970cf4b098b5c8216680f5667e67480d"
+    },
+    "SOURCE_VALIDATION.json": {
+      "bytes": 573,
+      "sha256": "a7a88dc149b34f0a78a10cec395ea3d94f137bd144c865e53ebf4276574ecb45"
+    }
+  },
+  "new_pins": {
+    "pfg_kernel.py": {
+      "bytes": 5152,
+      "sha256": "179ac9b3858ed63d15d06ac1e619409bcd51666a78f07778d462b7334eec1833"
+    },
+    "qualify_pfg.py": {
+      "bytes": 6993,
+      "sha256": "92c77cf9c8e9eb0f3f0c854fe4c6a31ee803a0a9cf47b29ea535ebc0fe29ab07"
+    },
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 1126,
+      "sha256": "1853d1b0e7cb21549781e33f8085da72525fd0648db76cc9e812e1ad84ad58ac"
+    },
+    "METHOD_AND_NEXT_EXPERIMENT.zh.md": {
+      "bytes": 12148,
+      "sha256": "549c14c1cc6e06da70ae4ed41f15b1f0b3326a0d2e9af2edaede26835d66fa9e"
+    },
+    "SOURCE_VALIDATION.json": {
+      "bytes": 573,
+      "sha256": "3df6247ae7e953bc08c0509d43a5ee4b6a05ecc74f90c7c1f7e4e2c516918c71"
+    }
+  },
+  "cause": "root static review found norm(raw)=inf can produce a zero normalized direction from finite raw; diagnostic overflow must reject",
+  "changes": [
+    "finite norm guard",
+    "finite orientation guard",
+    "finite KKT residual guard",
+    "finite protected response/leakage guard",
+    "one fixed finite overflow negative control; total cases 14"
+  ],
+  "qualification_runs": 0,
+  "model_or_world_or_fit_calls": 0
+}

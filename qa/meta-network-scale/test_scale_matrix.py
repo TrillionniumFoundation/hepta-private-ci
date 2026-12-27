@@ -3,6 +3,8 @@ import importlib.util
 import io
 import json
 import pathlib
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -182,9 +184,13 @@ class ScaleMatrixTests(unittest.TestCase):
         self.assertIn("metrics.p99_ms must be a finite number", errors)
         self.assertIn("metrics.rss_bytes must be non-negative", errors)
         self.assertIn("metrics.queue_age_ms must be a finite number", errors)
+        # A JSON integer stays finite beyond the float range; other invalid
+        # metrics must still be rejected independently.
         result["metrics"]["p99_ms"] = 10**1000
         errors = scale_matrix.validate_result(result)
-        self.assertIn("metrics.p99_ms must be a finite number", errors)
+        self.assertNotIn("metrics.p99_ms must be a finite number", errors)
+        self.assertIn("metrics.rss_bytes must be non-negative", errors)
+        self.assertIn("metrics.queue_age_ms must be a finite number", errors)
 
 
     def make_record(self, size, arm):
@@ -505,6 +511,157 @@ class ScaleMatrixTests(unittest.TestCase):
                     scale_matrix.validate_result(malformed),
                     ["result must be an object"],
                 )
+
+
+    def complete_result(self):
+        # The merged schema also requires provenance and distinct receipts.
+        return self.make_record(8, "shared_encoder")
+
+    def test_non_object_result_is_rejected(self):
+        for value in [None, True, 1, "result", []]:
+            with self.subTest(value=value):
+                self.assertEqual(
+                    scale_matrix.validate_result(value), ["result must be an object"]
+                )
+
+    def test_size_requires_an_integer_cell_count(self):
+        for value in [True, False, 1.0, "8", [], None]:
+            with self.subTest(value=value):
+                result = self.complete_result()
+                result["size"] = value
+                self.assertEqual(
+                    scale_matrix.validate_result(result),
+                    ["size must be one of 1, 8, 64, 256, 1024, 4096"],
+                )
+
+    def test_metrics_reject_non_numeric_values_and_booleans(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            for value in [None, True, False, "0", [], {}]:
+                with self.subTest(key=key, value=value):
+                    result = self.complete_result()
+                    result["metrics"][key] = value
+                    expected = [f"metrics.{key} must be a finite number"]
+                    if key in (
+                        "rss_bytes", "gpu_peak_bytes", "starvation_count",
+                        "cache_invalidation_count",
+                    ):
+                        expected.append(f"metrics.{key} must be an integer count")
+                    self.assertEqual(scale_matrix.validate_result(result), expected)
+
+    def test_metrics_reject_non_finite_json_numbers(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            for token in ["NaN", "Infinity", "-Infinity", "1e309"]:
+                with self.subTest(key=key, token=token):
+                    result = self.complete_result()
+                    result["metrics"][key] = json.loads(token)
+                    expected = [f"metrics.{key} must be a finite number"]
+                    if key in (
+                        "rss_bytes", "gpu_peak_bytes", "starvation_count",
+                        "cache_invalidation_count",
+                    ):
+                        expected.append(f"metrics.{key} must be an integer count")
+                    self.assertEqual(scale_matrix.validate_result(result), expected)
+
+    def test_resource_metrics_reject_negative_values(self):
+        for key in scale_matrix.REQUIRED_METRICS:
+            if key in {"task_utility", "future_window_utility"}:
+                continue
+            with self.subTest(key=key):
+                result = self.complete_result()
+                result["metrics"][key] = -1
+                expected = [f"metrics.{key} must be non-negative"]
+                if key in ("p95_ms", "p99_ms"):
+                    expected.append(
+                        "metrics latency percentiles must satisfy p50 <= p95 <= p99"
+                    )
+                self.assertEqual(scale_matrix.validate_result(result), expected)
+
+    def test_count_metrics_require_integers(self):
+        for key in ["rss_bytes", "starvation_count"]:
+            for value in [0.5, 1.0]:
+                with self.subTest(key=key, value=value):
+                    result = self.complete_result()
+                    result["metrics"][key] = value
+                    self.assertEqual(
+                        scale_matrix.validate_result(result),
+                        [f"metrics.{key} must be an integer count"],
+                    )
+
+    def test_signed_utility_fractional_measurements_and_large_counts_are_valid(self):
+        result = self.complete_result()
+        result["metrics"].update(
+            task_utility=-0.25,
+            p99_ms=0.125,
+            throughput_per_host=10.5,
+            queue_age_ms=0.25,
+            rss_bytes=2**64,
+        )
+        self.assertEqual(scale_matrix.validate_result(result), [])
+
+    def test_integer_metrics_do_not_require_conversion_to_float(self):
+        result = self.complete_result()
+        # Preserve main's original six metric cases. The newly required
+        # C31 unit-interval rates remain zero in the complete fixture.
+        original_metrics = (
+            "task_utility", "p99_ms", "throughput_per_host", "rss_bytes",
+            "queue_age_ms", "starvation_count",
+        )
+        result["metrics"].update({key: 10**1000 for key in original_metrics})
+        result["metrics"]["task_utility"] *= -1
+        self.assertEqual(scale_matrix.validate_result(result), [])
+
+    def test_missing_metric_does_not_become_zero(self):
+        result = self.complete_result()
+        del result["metrics"]["rss_bytes"]
+        self.assertEqual(
+            scale_matrix.validate_result(result), ["metrics.rss_bytes is required"]
+        )
+
+    def test_cli_rejects_malformed_json_without_traceback(self):
+        for value in ["", "{", '{"size": }']:
+            with self.subTest(value=value):
+                process = subprocess.run(
+                    [sys.executable, str(MODULE_PATH), "validate", "-"],
+                    input=value,
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                )
+                self.assertEqual(process.returncode, 1)
+                self.assertEqual(process.stdout, "")
+                self.assertIn("invalid JSON:", process.stderr)
+                self.assertNotIn("Traceback", process.stderr)
+
+    def test_cli_rejects_nonfinite_metric(self):
+        result = self.complete_result()
+        result["metrics"]["task_utility"] = float("nan")
+        process = subprocess.run(
+            [sys.executable, str(MODULE_PATH), "validate", "-"],
+            input=json.dumps(result),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(process.returncode, 1)
+        self.assertEqual(process.stdout, "")
+        self.assertEqual(
+            process.stderr, "invalid JSON: non-finite JSON constant: NaN\n"
+        )
+        self.assertNotIn("Traceback", process.stderr)
+
+    def test_cli_accepts_integer_metrics_beyond_float_range(self):
+        result = self.complete_result()
+        result["metrics"]["rss_bytes"] = 10**1000
+        process = subprocess.run(
+            [sys.executable, str(MODULE_PATH), "validate", "-"],
+            input=json.dumps(result),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(process.returncode, 0)
+        self.assertEqual(process.stdout, "valid qualification result shape\n")
+        self.assertEqual(process.stderr, "")
 
 
 if __name__ == "__main__":

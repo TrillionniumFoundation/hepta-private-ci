@@ -138,16 +138,11 @@ def build_plan() -> dict[str, Any]:
 
 
 def _finite_number(value: Any) -> bool:
-    """Return whether a JSON number is finite without coercion crashes."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        return False
-    try:
-        return math.isfinite(value)
-    except (OverflowError, ValueError):
-        return False
+    """Accept finite JSON numbers without converting integers to float."""
+    return type(value) is int or (type(value) is float and math.isfinite(value))
 
 
-def validate_result(result: dict[str, Any]) -> list[str]:
+def validate_result(result: Any) -> list[str]:
     if not isinstance(result, dict):
         return ["result must be an object"]
     errors: list[str] = []
@@ -433,7 +428,7 @@ def main(argv: list[str]) -> int:
             parse_constant=_reject_non_finite_json_constant,
         )
     except (ValueError, UnicodeError, RecursionError) as exc:
-        print(f"invalid qualification JSON: {exc}", file=sys.stderr)
+        print(f"invalid JSON: {exc}", file=sys.stderr)
         return 1
     errors = (
         validate_matrix(result)

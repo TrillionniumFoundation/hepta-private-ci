@@ -1,0 +1,45 @@
+{
+  "combined_failure_allowance": "1/20",
+  "conditions": [
+    "Each fixed log factor gives valid simultaneous bounds under its full sampling assumptions.",
+    "Each next family and procedure is frozen before its independent fresh pairs, conditional on all earlier history.",
+    "All outcomes and attempted trials are retained; no hidden restarts or selection among fresh samples."
+  ],
+  "interpretation": "Earlier fixed factors were already conservative enough for these smaller error allowances. This arithmetic consequence does not rewrite the original protocol or claim retrospective preregistration.",
+  "new_data_read": false,
+  "passed": true,
+  "prior_numeric_bounds_changed": false,
+  "prior_reported_alpha_fields_changed": false,
+  "rows": [
+    {
+      "allocated_failure_allowance": "1/60",
+      "coordinates": 9090,
+      "exp_positive_partial_sum": "516046444488582818947/431272380020625",
+      "family": "shared_head",
+      "fixed_log_factor": 14,
+      "required_threshold": "1090800",
+      "strict_upper_on_failure_from_fixed_factor": "7840531868774962500/516046444488582818947"
+    },
+    {
+      "allocated_failure_allowance": "1/60",
+      "coordinates": 15150,
+      "exp_positive_partial_sum": "54344332731681481644409/16811757062324224",
+      "family": "clock_scope",
+      "fixed_log_factor": 15,
+      "required_threshold": "1818000",
+      "strict_upper_on_failure_from_fixed_factor": "509396238988423987200/54344332731681481644409"
+    },
+    {
+      "allocated_failure_allowance": "1/60",
+      "coordinates": 21210,
+      "exp_positive_partial_sum": "54344332731681481644409/16811757062324224",
+      "family": "model_fosd_scope",
+      "fixed_log_factor": 15,
+      "required_threshold": "2545200",
+      "strict_upper_on_failure_from_fixed_factor": "713154734583793582080/54344332731681481644409"
+    }
+  ],
+  "schema": "hepta.wsp.three-study-error-accounting.v1",
+  "scope": "Exactly these three frozen prospective families; not all historical research.",
+  "source_sha256": "cb696012ce4820cd0055807712f907df35922324968576872d33eaccafbdcae6"
+}
