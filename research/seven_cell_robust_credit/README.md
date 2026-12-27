@@ -4,6 +4,14 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
+## 12 月 27 日 22:18 UTC
+
+[七类 Cell 的进度与取舍](CELL_STATUS.md) · [同一份签名输入](SIGNED_RUN.md) · [签名终态与训练阻塞](TERMINAL_RUN.md) · [原标准门失败](STANDARD_GATE.md)
+
+[等额度搜索](DAILY_RESULTS.md) · [分时预测](DAYCENTER_RESULTS.md) · [双组穷举](DAY_GRID.md) · [第二大道迁移](SECOND_RESULTS.md) · [补读识别界](ACTION_RANGE.md) · [补读代价](ACTION_RESULTS.md)
+
+[六站计划](DELAY_DESIGN.md) · [C 之前冻结](DELAY_LOCK.md) · [近期记忆与外部 GEPA](DELAY_RESULTS.md) · [HIA 增量实现与双机成本](DELAY_STREAM.md)
+
 ## 12 月 27 日 20:11 UTC
 
 [七类进度与下一步](CELL_STATUS.md) · [主干对象增量](main_scope_delta.json) · [V8 发布与持久 Cell 集成](BRIDGE_RUN.md) · [运行就绪](READINESS.md) · [独立准入重建](ADMISSION_RUN.md) · [同一运行工厂](COMMITTED_RUN.md)
