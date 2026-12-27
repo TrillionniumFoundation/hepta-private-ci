@@ -14,8 +14,8 @@ import struct
 from ndu_fixed_cases import INVALID, MASK, SHORT, Probe, request
 from ndu_fixed_support import record, require
 
-TYPE_SOURCE_SHA = "4419e6abbbfa3cd92ffa19e70fde4d64cedc935d965220f9f0d0f2d36adc35f8"
-TYPE_CONTRACT_SHA = "eb42ff0e2a8023ad6c20a53ef1b41fd63493e306a50b6dc93724f063f6ba08d9"
+TYPE_SOURCE_SHA = "4bcd259c6614ce2500bc9cce74091545a0aabbde5688c7795b5feef81afdf2aa"
+TYPE_CONTRACT_SHA = "d47ca6853eb702309b8f87f5f4f5e167c1e822a6fe72ac3d6ac6cb0cb9ded839"
 
 
 def request_types6(left, right):

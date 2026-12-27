@@ -15,7 +15,11 @@ workspace = true
 
 [features]
 default = []
-hia-native = ["codex-hepta-types/hia-native", "codex-hepta-wire/hia-native"]
+hia-native = [
+    "codex-hepta-control-plane/hia-native",
+    "codex-hepta-types/hia-native",
+    "codex-hepta-wire/hia-native",
+]
 
 [dependencies]
 anyhow = { workspace = true }

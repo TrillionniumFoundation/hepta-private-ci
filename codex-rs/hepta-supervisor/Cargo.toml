@@ -13,6 +13,9 @@ doctest = true
 [features]
 default = []
 hia-native = [
+    "codex-hepta-control-plane/hia-native",
+    "codex-hepta-memory/hia-native",
+    "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/supervisor-restart",
     "codex-utils-hia-native/fd-transfer",

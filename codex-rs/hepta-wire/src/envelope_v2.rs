@@ -18,7 +18,6 @@ use crate::frame::FrameHeader;
 const MAGIC: [u8; 4] = *b"HPTA";
 pub const WIRE_V2_VERSION: u16 = 2;
 const HEADER_FIXED_BYTES: usize = 4 + 2 + 2 + 2 + 8 + 32 + 4;
-#[cfg(any(not(feature = "hia-native"), test))]
 const MAX_ID_BYTES: usize = 128;
 #[cfg(any(not(feature = "hia-native"), test))]
 const FRAME_DIGEST_DOMAIN: &[u8] = b"HPTA-WIRE-V2\0";
