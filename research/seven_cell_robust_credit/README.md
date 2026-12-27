@@ -4,6 +4,16 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
+## 12 月 27 日 20:11 UTC
+
+[七类进度与下一步](CELL_STATUS.md) · [主干对象增量](main_scope_delta.json) · [V8 发布与持久 Cell 集成](BRIDGE_RUN.md) · [运行就绪](READINESS.md) · [独立准入重建](ADMISSION_RUN.md) · [同一运行工厂](COMMITTED_RUN.md)
+
+[首层记忆](FORK_MEMORY.md) · [显式两位对照](FORK_BITS.md) · [T4 共享前缀](PREFIX_RESULTS.md) · [HIA 有符号更新](DELTA31.md) · [128 步 CPU 回放](TRACE_CPU.md) · [原生核对](TRACE_CPU_NATIVE.md)
+
+[三档编辑作用范围](SCOPE_RESULTS.md) · [全层状态替换](SCOPE_NATIVE.md) · [前缀控制](PLANT_CONTROL.md) · [控制界](PLANT_BOUND.md) · [原生动作](PLANT_NATIVE.md)
+
+[双轴诊断](AXIS_PROBE.md) · [连续权重上界](AXIS_REACH.md) · [两批分差估计与互换](RANGE_RESULTS.md) · [原生 HIA 动作重算](RANGE_NATIVE.md)
+
 ## 12 月 27 日后续核对
 
 **[七族当前取舍、阻塞项和实验顺序](CELL_STATUS.md)** · [两机七族编辑及三次 HIA 调用](FIELD_DUO.md) · [T4 系数和插值上界](FIELD_BASE.md) · [信用原生核对](CREDIT_NATIVE.md) · [对象级信用拟合](ARTIFACT_CREDIT.md)
