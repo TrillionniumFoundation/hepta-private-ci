@@ -1,0 +1,82 @@
+{
+  "schema": "f83-finite-partial-feedback-selection-v1",
+  "status": "theory_only",
+  "observations": [
+    "frozen_domain",
+    "pre_action_context",
+    "selected_teacher",
+    "true_selected_assignment_probability",
+    "selected_teacher_loss_in_unit_interval"
+  ],
+  "fixed_before_observing_batch_losses": {
+    "finite_domain_partition": true,
+    "finite_teacher_versions": true,
+    "loss_protocol": true,
+    "sample_size_per_included_domain": "n_k >= 1",
+    "target_domain_weights": "known p_k >= 0, sum p_k = 1; zero-weight domains may be removed in advance",
+    "logging_policy": "pi_km(x) fixed, known, sums to one",
+    "positivity": "pi_km(x) >= rho_km > 0 almost everywhere on target context support",
+    "confidence": "delta in (0,1)",
+    "tie_break": true,
+    "any_weight_clipping_caps": true
+  },
+  "sampling_assumptions": [
+    "Within each domain, components (X, potential loss vector) are iid.",
+    "Every potential teacher loss is in [0,1]; within-component losses may be dependent.",
+    "Actual conditional assignment P(A=m | X, full potential loss vector) equals the known pi_km(X).",
+    "Assignment randomization is independent across components.",
+    "Observed loss is the consistent potential loss of the assigned teacher.",
+    "No unhandled selected-feedback missingness, success-only filtering, adaptive stopping or feedback-driven logger changes.",
+    "Future component distributions, teacher versions and loss definitions match the frozen batch contract.",
+    "Replicated records and within-trajectory steps are not automatically independent components."
+  ],
+  "main_estimator": "hat_mu_km = mean_s [1{A_ks=m} L_ks(A_ks) / pi_km(X_ks)]",
+  "mean_projection": "tilde_mu_km = projection of hat_mu_km onto [0,1]",
+  "selection": "one fixed teacher per frozen domain, minimizing projected empirical IPW loss with a fixed tie-break",
+  "confidence_bound": {
+    "t": "log(2*K*M/delta)",
+    "r_km": "sqrt(2*t/(n_k*rho_km)) + t/(3*n_k*rho_km)",
+    "beta_km": "min(1, r_km)",
+    "simultaneous_probability": "at least 1-delta",
+    "oracle_excess": "sum_k p_k min(1, 2 max_m r_km)",
+    "derivation": "centering, factorial moment bound, sub-gamma Chernoff substitution, finite union bound, projection contraction, ERM comparison"
+  },
+  "optional_weight_clipping": {
+    "cap": "fixed C_km > 0",
+    "bias_upper": "(1-C_km*rho_km)_+",
+    "radius": "min(1, sqrt(2*C_km*t/n_k) + C_km*t/(3*n_k) + (1-C_km*rho_km)_+)",
+    "caveat": "This is a preselected alternative estimator. Post-data choice among alternatives requires additional simultaneous control or independent data."
+  },
+  "nonidentifiability": {
+    "condition": "Marginal action frequencies may be positive while conditional support coverage fails.",
+    "example": "K=1,M=2; X uniform on {0,1}; choose teacher 1 at X=0 and teacher 2 at X=1; every observed loss is 1/2.",
+    "world_W_risks": [
+      "1/4",
+      "3/4"
+    ],
+    "world_V_risks": [
+      "3/4",
+      "1/4"
+    ],
+    "visible_log_distributions": "identical for all sample sizes",
+    "lower_bound": "Any log-only teacher selector has expected oracle excess at least 1/4 in at least one world."
+  },
+  "costs_required": [
+    "logging/context collection",
+    "actual selected or shadow teacher calls",
+    "verification or environment/human outcome assessment",
+    "exploration quality and latency when serving users",
+    "future routing cost and explicit amortization of collection cost"
+  ],
+  "not_established": [
+    "Natural user choices have known correct propensity or conditional randomization.",
+    "The randomized logging, overlap support or comparable verifier is deployed.",
+    "A fitted propensity model has negligible error.",
+    "A per-episode result automatically covers adaptive per-action routing.",
+    "Teacher training, learned domain partitions, learned latent representations, foundation formation or BP replacement.",
+    "Finite analytic counterexamples are observed user performance."
+  ],
+  "experiments_performed": false,
+  "paid_model_calls_performed": false,
+  "mathematical_method_claimed_novel": false
+}
