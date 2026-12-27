@@ -12,6 +12,7 @@
 | NDU prefix → neuron publication → canonical 接续 | 真 worker、双 WAL、journal/witness 与原后续阶段；四库完整 870/870，独立评价缺失仍按原规则拒绝 | [交付](canonical_neuron_continuation/DELIVERY.zh-CN.md) |
 | worker → neuron owner | 实际双 WAL 读回、live owner token、原截止与 journal/witness publication；原三库 762 通过/1 失败，负控修正后定向 5/5 | [源码与原始验证](neuron_owner_bridge/DELIVERY.zh-CN.md) |
 | Objective 材料交接 | 验签、接纳、持久化材料传入 provider，返回时核对 exact inputs；269 项测试通过 | [交付](../cell_system_audit_20261226/objective_canonical_handoff/) |
+| Cell Split Linux 单 owner 锁 | 旧实现5项负控失败；独立文件描述修复后296项执行通过、1项ignored未选；fix/fmt差异核验完成 | [源码、原始失败和交付](../../tools/cells/cell_split_lock_20261227/REVIEW.zh-CN.md) |
 | 空 signal 上下文修复 | 在迭代之前检查 policy/window/artifact；真实红绿测试与 86 项通过记录 | [证据](../cell_system_audit_20261226/generator_context_binding/) |
 | 固定 native ELF 精化 | q32_mul 全 128 位、plasticity_delta 全 384 位输入，独立内部 pointer ABI 和调用组合 | [证明状态](../../tools/cells/hia_plasticity_q32_20261226/independent_refinement/PROOF_STATUS.json) |
 | 私有 service consumer | 实际 verify/emit/evaluate/lease/invoke/release，6 返回、2 trap、重放和预算检查 | [证据](../cell_system_audit_20261226/native_consumer_boundary/) |

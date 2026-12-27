@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import pathlib,json,subprocess,hashlib,tarfile,shutil,time,os,xml.etree.ElementTree as ET\nbase=pathlib.Path('/home/qq/hepta-cell-split-fence-3aaa'); repo=base/'repo'; result_path=base/'evidence/green/result.json'\nif not result_path.exists():\n print(json.dumps({'stage':'green_pending','green_log_tail':(base/'evidence/green/command.log').read_text(errors='replace')[-2000:]})); raise SystemExit(75)\ngreen=json.loads(result_path.read_text())\nif green['exit_code']!=0:\n print(json.dumps({'stage':'green_failed','result':green,'log_tail':(base/'evidence/green/command.log').read_text(errors='replace')[-4000:]})); raise SystemExit(76)\ncases=ET.parse(base/'evidence/green/junit.xml').findall('.//testcase')\nassert all(c.find('failure') is None and c.find('error') is None for c in cases)\nassert sum('::lock_tests::' in c.attrib['name'] for c in cases)==8\npaths=sorted(green['source_sha256'])\nfor p,h in green['source_sha256'].items(): assert hashlib.sha256((repo/p).read_bytes()).hexdigest()==h\nenv=os.environ.copy(); env.update({'PATH':'/home/qq/.cargo/bin:/usr/bin:/bin','RUSTUP_TOOLCHAIN':'1.96.0','RUSTUP_AUTO_INSTALL':'0','CARGO_NET_OFFLINE':'true','CARGO_BUILD_JOBS':'2','TMPDIR':str(base/'tmp'),'CARGO_TARGET_DIR':str(base/'target'),'CARGO_PROFILE_DEV_DEBUG':'0','CARGO_PROFILE_TEST_DEBUG':'0','CARGO_INCREMENTAL':'0'})\njust='/home/qq/hepta-head-bank-3aaa-20261226/bin/just'; results=[]\nfor name,cmd in [('fix',[just,'fix','-p','codex-hepta-agentd']),('fmt',[just,'fmt'])]:\n stage=base/'evidence'/name; stage.mkdir()\n before={p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths}\n (stage/'invocation.json').write_text(json.dumps({'command':cmd,'source_sha256_before':before},indent=2)+'\\n')\n t=time.monotonic()\n with (stage/'command.log').open('wb') as log: pr=subprocess.run(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT)\n record={'exit_code':pr.returncode,'elapsed_seconds':time.monotonic()-t,'source_sha256_after':{p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths}}\n (stage/'result.json').write_text(json.dumps(record,indent=2)+'\\n'); results.append({'stage':name,**record})\n if pr.returncode: print(json.dumps({'stage':'maintenance_failed','results':results,'log_tail':(stage/'command.log').read_text(errors='replace')[-4000:]})); raise SystemExit(pr.returncode)\nstatus=subprocess.check_output(['git','-C',str(repo),'status','--porcelain'],text=True)\ntracked=subprocess.check_output(['git','-C',str(repo),'diff','--name-only'],text=True).splitlines()\nuntracked=subprocess.check_output(['git','-C',str(repo),'ls-files','--others','--exclude-standard'],text=True).splitlines()\nassert set(tracked+untracked)==set(paths),(tracked,untracked,paths)\nout=base/'final'; out.mkdir()\nfor p in paths:\n dst=out/'source'/p;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(repo/p,dst)\ndiff=subprocess.check_output(['git','-C',str(repo),'diff','--no-ext-diff','--','codex-rs/hepta-agentd/src'],text=True)\nfor p in untracked:\n r=subprocess.run(['git','diff','--no-index','--','/dev/null',str(repo/p)],text=True,capture_output=True)\n diff+=r.stdout.replace(str(repo)+'/', '')\n(out/'TRACKED_AND_NEW.patch').write_text(diff)\nfinal={'base_sha':'2d35216390028404551d187fd53b89ab310ff681','red':json.loads((base/'evidence/red/result.json').read_text()),'green':green,'maintenance':results,'status':status,'source_sha256':{p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in paths},'git_blobs':{p:subprocess.check_output(['git','-C',str(repo),'hash-object',p],text=True).strip() for p in paths},'source_refs':subprocess.run(['git','--git-dir=/home/qq/hepta-repository-coverage-3aaa/objects.git','show-ref'],text=True,capture_output=True).stdout,'free_bytes':os.statvfs(base).f_bavail*os.statvfs(base).f_frsize,'post_maintenance_tests_run':False}\n(out/'RESULT.json').write_text(json.dumps(final,indent=2)+'\\n')\nwith tarfile.open(out/'EVIDENCE.tar.gz','w:gz') as tar:\n tar.add(base/'evidence',arcname='evidence')\n tar.add(out/'source',arcname='source')\n tar.add(out/'RESULT.json',arcname='RESULT.json')\n tar.add(out/'TRACKED_AND_NEW.patch',arcname='TRACKED_AND_NEW.patch')\narchive=out/'EVIDENCE.tar.gz'\nreceipt={'result':final,'archive_size':archive.stat().st_size,'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'archive_git_blob':subprocess.check_output(['git','-C',str(repo),'hash-object',str(archive)],text=True).strip()}\n(out/'DELIVERY.json').write_text(json.dumps(receipt,indent=2)+'\\n')\nprint(json.dumps(receipt))\n"
+    ],
+    "created_unix_ms": 1798373989413,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a2b7715c25-d253-3d8b6",
+    "idempotency_key": "cell-split-fence-3aaa-finalize-v1",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2b7715c25-d253-3d8b6",
+    "request_digest": "2e3c75513ed593fdf0d380abb9e5591db3619c8d08ea4d71b41fba5bc137943d",
+    "request_fingerprint": 3331666816154309600,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b7715c25-d253-3d8b6"
+  },
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a2b7715c25-d253-3d8b6",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "local_record_pending": false,
+  "reused": false
+}

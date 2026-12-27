@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import pathlib,subprocess,json,sys,hashlib,tarfile,shutil,time,os\nbase=pathlib.Path('/home/qq/hepta-cell-split-fence-3aaa'); repo=base/'repo'; inp=json.load(sys.stdin)\nenv=os.environ.copy(); env.update({'PATH':'/home/qq/.cargo/bin:/usr/bin:/bin','RUSTUP_TOOLCHAIN':'1.96.0','RUSTUP_AUTO_INSTALL':'0','CARGO_NET_OFFLINE':'true','CARGO_BUILD_JOBS':'2','TMPDIR':str(base/'tmp'),'CARGO_TARGET_DIR':str(base/'target'),'CARGO_PROFILE_DEV_DEBUG':'0','CARGO_PROFILE_TEST_DEBUG':'0','CARGO_INCREMENTAL':'0'})\ndef git(*a): return subprocess.check_output(['git','-C',str(repo),*a],text=True)\nassert git('rev-parse','HEAD').strip()==inp['base_sha']\nassert not git('status','--porcelain')\nassert git('hash-object','codex-rs/hepta-agentd/src/cell_split_owner.rs').strip()=='60e66fe5b1ecbbd8e2b63f137fa645f56c17771f'\nstage=base/'evidence'/'red'; stage.mkdir()\nfor p,s in inp['files'].items(): (repo/p).write_text(s)\nsource_paths=['codex-rs/hepta-agentd/src/cell_split_owner.rs',*inp['files']]\nrecord={'base_sha':inp['base_sha'],'source_sha256':{p:hashlib.sha256((repo/p).read_bytes()).hexdigest() for p in source_paths},'command':['/home/qq/hepta-head-bank-3aaa-20261226/bin/just','test','-p','codex-hepta-agentd','--lib','-E','test(split_alias_)','--test-threads','2','--retries','0'],'environment':{k:env[k] for k in ['RUSTUP_TOOLCHAIN','RUSTUP_AUTO_INSTALL','CARGO_NET_OFFLINE','CARGO_BUILD_JOBS','CARGO_PROFILE_DEV_DEBUG','CARGO_PROFILE_TEST_DEBUG','CARGO_INCREMENTAL']}}\nrecord['rustc']=subprocess.check_output(['rustc','-Vv'],env=env,text=True)\n(stage/'invocation.json').write_text(json.dumps(record,indent=2)+'\\n')\nwith tarfile.open(stage/'source.tar.gz','w:gz') as tar:\n for p in source_paths: tar.add(repo/p,arcname=p)\n(stage/'tracked.diff').write_text(git('diff','--','codex-rs/hepta-agentd/src'))\nstart=time.monotonic()\nwith (stage/'command.log').open('wb') as log:\n p=subprocess.run(record['command'],cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT)\nresult={'exit_code':p.returncode,'elapsed_seconds':time.monotonic()-start,'new_alias_test_count':5,'source_sha256':record['source_sha256']}\njunit=repo/'codex-rs/target/nextest/local/junit.xml'\nif junit.exists(): shutil.copyfile(junit,stage/'junit.xml'); result['junit_sha256']=hashlib.sha256(junit.read_bytes()).hexdigest()\n(stage/'result.json').write_text(json.dumps(result,indent=2)+'\\n')\nprint(json.dumps(result))\n"
+    ],
+    "created_unix_ms": 1798373120488,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a2b76419e8-d253-3d7fb",
+    "idempotency_key": "cell-split-fence-3aaa-red-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2b76419e8-d253-3d7fb",
+    "request_digest": "7f53068d5d1ccae6a1dba068c9fed5286b4b982229d779bc4a8362bdc9c03422",
+    "request_fingerprint": 9174684070106156000,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b76419e8-d253-3d7fb"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b76419e8-d253-3d7fb"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
