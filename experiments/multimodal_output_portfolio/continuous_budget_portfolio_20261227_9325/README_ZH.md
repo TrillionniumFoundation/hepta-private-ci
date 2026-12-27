@@ -55,3 +55,5 @@ J(s)-J(r^*)\le\nabla J(r^*)^\top(s-r^*)\le0.
 本轮已经进一步实现固定可行域下的精确临界锥方向导数，以及严格稳定活跃面上的经典VJP。42例、168方向，336次独立扰动全局求解和336次二阶值展开完全相符；136次伴随恒等式通过，32次弱面保留为方向导数而拒绝未经证明的经典VJP。数学独立审阅确认上述实现与范围。详见[完整推导](DIFFERENTIATION_ZH.md)、[实际结果](DIFFERENTIATION_RESULT.json)和[独立数学审阅](DIFFERENTIATION_MATH_REVIEW.json)。原始配置器及36例结果保持字节不变。
 
 当前实现用 Python 标准库 Fraction 提供精确参考。生产 HIA 版本需要选择浮点或定点表示、输入域、误差余量、预算保守舍入和失败行为，再对同一端口验证。当前代码没有宣称原生性能、多个资源约束、一般非对角曲率、相关异步扩散或整个 NDU 问题的全局最优。
+
+导数复验应在新目录放入 allocator.py、differentiation.py、qualify.py、qualify_differentiation.py 和原 RESULT.json；不复制已有 DIFFERENTIATION_RESULT.json。运行 `python qualify_differentiation.py` 独占创建本次结果。旧 RESULT.json 在此作为36例固定输入读取，不运行原始 qualify.py 或覆盖已保存结果。

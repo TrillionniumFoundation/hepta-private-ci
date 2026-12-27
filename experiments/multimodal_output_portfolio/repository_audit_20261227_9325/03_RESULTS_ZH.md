@@ -179,3 +179,11 @@ Direct 256 个新硬 payload 完整生成和评分，520 次原 codec decode、0
 原全域覆盖的目标差上界依次为0、2.87355e−5、4.79990e−5、1.16541e−5、2.94156e−6，均小于预定1/4096。严格端点在原件；这些显示小数不替代区间。低KL权重的C02没有通过充分强凹条件，因此没有额外声称唯一政策或稳定政策导数。有限菜单求解不调用encoder、物理模型、codec或神经权重更新。
 
 这是对并发实际结果的补审，未重复计入本组新科学调用。它使离散输出组合的内层全局优化比仅有公式更完整，仍须与实际价值估计、生成质量和成本接通。来源：[并发完整运行及独立验收](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/df933cc3775fac1296f27e331e2a53359f866bfe/experiments/multimodal_output_portfolio/kl_portfolio_global_v1/ACTUAL_STATUS_ZH.md)。
+
+## 11. 七窗口联合／Direct 的实际生成与独立读回
+
+冻结的两个新候选已经在P17的4个窗口与P37的3个窗口完成实际生成。每行联合模型24包、独立Direct16个静态诊断包，共280包、1,120硬payload；Direct主指标仍固定为static15，全部16菜单只作诊断。G实际21个阶段、5,271次具名调用，R独立恢复全部参数、状态、政策、事件律和每个硬payload；没有重新生成模型输出或读取评分目标。
+
+G科学主体wall604.932288秒、CPU522.976606秒、peak RSS270,212KiB；含归档wall646.257976秒。R独立读回wall389.227714秒、CPU372.909293秒、peak RSS296,004KiB。G原档2,093,799,819字节，SHA256为18c82ac63511c948bc21b5967528e4c616482ac2fdf12e098845132d71c0b5eb；R原档11,729,343字节，SHA256为0be2b7f2d3fdda2a9fd75c2f56972c1d66d1bb7f1e9a74b5d82673b3c7c6d59a。两者normal退出0，完整stdout/stderr和双档均通过，后续重准入还核对R逐字引用同一G。
+
+该冻结快照完成G/R；实际T/S评分另记。七行权重预先固定为前四行各1/8、后三行各1/6，使两个参与者簇各占1/2。没有将七行改成均匀独立样本。参数、费用和实际input-only policy均在目标开放前固定。来源：[G/R完整实证](../n7_joint_direct_GR_actual_20261227_9325/STATUS_ZH.md)、[评分源与固定矩阵](../n7_joint_direct_scoring_source_20261227_9325/frozen_source/PROTOCOL.json)。
