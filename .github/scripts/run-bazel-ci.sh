@@ -407,6 +407,23 @@ if [[ ${#bazel_targets[@]} -eq 0 && $configured_query_file -eq 0 ]]; then
 fi
 
 post_config_bazel_args=()
+if [[ "$ci_config" == *-native && -n "${BAZEL_NATIVE_DISK_CACHE:-}" && -z "${BAZEL_DISK_CACHE:-}" ]]; then
+  has_disk_cache_override=0
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --disk_cache|--disk_cache=*)
+        has_disk_cache_override=1
+        break
+        ;;
+    esac
+  done
+  if [[ $has_disk_cache_override -eq 0 ]]; then
+    # The CI config disables disk caching for remote workers. Override that
+    # setting only for the restored private native cache, after --config.
+    post_config_bazel_args+=("--disk_cache=${BAZEL_NATIVE_DISK_CACHE}")
+  fi
+fi
+
 if [[ "${RUNNER_OS:-}" == "Linux" ]]; then
   # ci-linux supplies a GNU default target. Repeat the caller's explicit
   # platform after that config so keyed and keyless Linux builds agree.

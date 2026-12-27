@@ -30,7 +30,7 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       GIT_NO_REPLACE_OBJECTS: "1"
-      RUSTUP_TOOLCHAIN: "1.96.0"
+      RUSTUP_TOOLCHAIN: "1.99.0"
     steps:
       - name: Check out exact candidate
         id: checkout
@@ -47,9 +47,9 @@ jobs:
           cache-scope: stable-lock-proposal
 
       - name: Install the existing pinned Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # 1.99.0
         with:
-          toolchain: 1.96.0
+          toolchain: 1.99.0
 
       - name: Freeze source and the actual selected Bazel version
         shell: bash
@@ -67,8 +67,8 @@ jobs:
           test "$(git hash-object "$evidence/Cargo.lock.reviewed-before")" = 6fbb0f259f88561dcbd4d8800760a3eb4bb0ed77
           printf '%s  %s\n' 40d958761bb6574b008a804ff4c025fbfa498ac16c7a276ea0545c8e52b0f3d4 "$evidence/Cargo.lock.reviewed-before" | sha256sum --check
           cp .github/hepta-lock-proposal-policy.json "$evidence/reviewed-policy.json"
-          rustc +1.96.0 --version --verbose > "$evidence/rustc-version.log"
-          cargo +1.96.0 --version --verbose > "$evidence/cargo-version.log"
+          rustc +1.99.0 --version --verbose > "$evidence/rustc-version.log"
+          cargo +1.99.0 --version --verbose > "$evidence/cargo-version.log"
           just --version > "$evidence/just-version.log"
           printf '%s\n' 'Generated lock proposal only. Requires independent review and source integration before native qualification. No refs are written.' > "$evidence/SCOPE.txt"
           git rev-parse 'HEAD^{tree}' > "$evidence/source-tree.txt"
@@ -107,17 +107,17 @@ jobs:
           )"
           printf '%s\n' "$state" > "$evidence/cargo-resolution-mode.txt"
           if test "$state" = update; then
-            cargo +1.96.0 update -p pastey@0.2.1 --precise 0.2.3 2>&1 | tee "$evidence/cargo-update.log"
+            cargo +1.99.0 update -p pastey@0.2.1 --precise 0.2.3 2>&1 | tee "$evidence/cargo-update.log"
           elif test "$state" = locked; then
             printf '%s\n' 'Reviewed pastey 0.2.3 is already present; no pastey-specific update is required.' > "$evidence/cargo-update.log"
           else
             echo "unexpected Cargo resolution mode" >&2
             exit 1
           fi
-          cargo +1.96.0 update --workspace 2>&1 | tee "$evidence/cargo-workspace-update.log"
+          cargo +1.99.0 update --workspace 2>&1 | tee "$evidence/cargo-workspace-update.log"
           python3 ../scripts/verify_cargo_lock.py 2>&1 | tee "$evidence/cargo-verify.log"
           cp Cargo.lock "$evidence/Cargo.lock"
-          cargo +1.96.0 metadata --locked --format-version 1 > "$evidence/cargo-metadata.json" 2> "$evidence/cargo-metadata.stderr"
+          cargo +1.99.0 metadata --locked --format-version 1 > "$evidence/cargo-metadata.json" 2> "$evidence/cargo-metadata.stderr"
           cmp Cargo.lock "$evidence/Cargo.lock"
           python3 ../.github/scripts/verify_hepta_lock_proposal.py \
             --repo "$GITHUB_WORKSPACE" \
@@ -250,7 +250,7 @@ jobs:
     env:
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       GIT_NO_REPLACE_OBJECTS: "1"
-      RUSTUP_TOOLCHAIN: "1.96.0"
+      RUSTUP_TOOLCHAIN: "1.99.0"
     steps:
       - name: Check out the same exact candidate
         id: checkout
@@ -261,9 +261,9 @@ jobs:
           fetch-depth: 1
 
       - name: Install the original Rust formatter
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # 1.99.0
         with:
-          toolchain: 1.96.0
+          toolchain: 1.99.0
           components: rustfmt
 
       - name: Freeze the independent formatting source
@@ -277,9 +277,9 @@ jobs:
           git rev-parse HEAD > "$evidence/source-head.txt"
           git rev-parse 'HEAD^{tree}' > "$evidence/source-tree.txt"
           cp codex-rs/rust-toolchain.toml "$evidence/rust-toolchain.toml"
-          rustc +1.96.0 --version --verbose > "$evidence/rustc-version.log"
-          cargo +1.96.0 --version --verbose > "$evidence/cargo-version.log"
-          rustfmt +1.96.0 --version > "$evidence/rustfmt-version.log"
+          rustc +1.99.0 --version --verbose > "$evidence/rustc-version.log"
+          cargo +1.99.0 --version --verbose > "$evidence/cargo-version.log"
+          rustfmt +1.99.0 --version > "$evidence/rustfmt-version.log"
           printf '%s\n' 'Formatting proposal only. This separate checkout never receives the generated lock candidate. The original required format check is unchanged; no refs are written.' > "$evidence/SCOPE.txt"
 
       - name: Produce and check the original Rust formatting candidate
@@ -289,9 +289,9 @@ jobs:
           set -euo pipefail
           evidence="$RUNNER_TEMP/rust-format-candidate"
           set +e
-          cargo +1.96.0 fmt -- --config imports_granularity=Item > "$evidence/format-fix.log" 2>&1
+          cargo +1.99.0 fmt -- --config imports_granularity=Item > "$evidence/format-fix.log" 2>&1
           fix_status=$?
-          cargo +1.96.0 fmt -- --config imports_granularity=Item --check > "$evidence/format-check.log" 2>&1
+          cargo +1.99.0 fmt -- --config imports_granularity=Item --check > "$evidence/format-check.log" 2>&1
           check_status=$?
           set -e
           printf '%s\n' "$fix_status" > "$evidence/format-fix.exit"
@@ -372,7 +372,7 @@ jobs:
               "schema": "hepta-original-rust-format-candidate-v1",
               "source_head": git("rev-parse", "HEAD").decode().strip(),
               "source_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
-              "toolchain": "1.96.0",
+              "toolchain": "1.99.0",
               "fix_exit": exit_code("format-fix.exit"),
               "check_exit": exit_code("format-check.exit"),
               "changed_files": paths,

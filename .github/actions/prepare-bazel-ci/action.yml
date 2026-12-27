@@ -18,6 +18,16 @@ outputs:
     description: Whether the Bazel repository cache restore found an exact key match.
     value: ${{ steps.cache_bazel_repository_restore.outputs.cache-hit }}
 
+  native-disk-cache-path:
+    description: Compiled action cache path for private native Unix jobs.
+    value: ${{ steps.configure_native_disk_cache.outputs.path }}
+  native-disk-cache-key:
+    description: Unique key for saving completed native compile actions.
+    value: ${{ steps.configure_native_disk_cache.outputs.key }}
+  native-disk-cache-hit:
+    description: Whether the native action cache matched its primary key.
+    value: ${{ steps.restore_native_disk_cache.outputs.cache-hit }}
+
 runs:
   using: composite
   steps:
@@ -68,6 +78,37 @@ runs:
         key: ${{ steps.cache_bazel_repository_key.outputs.repository-cache-key }}
         restore-keys: |
           ${{ steps.cache_bazel_repository_key.outputs.repository-cache-restore-key }}
+
+    - name: Configure private native action cache
+      id: configure_native_disk_cache
+      if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && (runner.os == 'Linux' || runner.os == 'macOS')
+      shell: bash
+      env:
+        CACHE_SCOPE: ${{ inputs.cache-scope }}
+        TARGET: ${{ inputs.target }}
+        CACHE_CONFIG: ${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'BUILD.bazel', 'defs.bzl', 'codex-rs/Cargo.toml', 'codex-rs/Cargo.lock', 'codex-rs/rust-toolchain.toml', '.github/actions/setup-ci/action.yml', '.github/actions/setup-bazel-ci/action.yml', '.github/scripts/run-bazel-ci.sh', '.github/scripts/run_bazel_with_buildbuddy.py', '.github/workflows/bazel.yml') }}
+      run: |
+        set -euo pipefail
+        native_disk_cache="${CI_BUILD_ROOT}/bazel-native-action-cache/${RUNNER_OS}-${RUNNER_ARCH}/${TARGET}/${CACHE_SCOPE}"
+        mkdir -p "${native_disk_cache}"
+        cache_prefix="bazel-native-actions-v1-${RUNNER_OS}-${RUNNER_ARCH}-${ImageOS:-unknown}-${ImageVersion:-unknown}-${TARGET}-${CACHE_SCOPE}-${CACHE_CONFIG}-"
+        printf 'BAZEL_NATIVE_DISK_CACHE=%s\n' "${native_disk_cache}" >> "${GITHUB_ENV}"
+        {
+          printf 'path=%s\n' "${native_disk_cache}"
+          printf 'key=%s%s-%s\n' "${cache_prefix}" "${GITHUB_RUN_ID}" "${GITHUB_RUN_ATTEMPT}"
+          printf 'restore-prefix=%s\n' "${cache_prefix}"
+        } >> "${GITHUB_OUTPUT}"
+
+    - name: Restore private native action cache
+      id: restore_native_disk_cache
+      if: steps.configure_native_disk_cache.outputs.path != ''
+      continue-on-error: true
+      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+      with:
+        path: ${{ steps.configure_native_disk_cache.outputs.path }}
+        key: ${{ steps.configure_native_disk_cache.outputs.key }}
+        restore-keys: |
+          ${{ steps.configure_native_disk_cache.outputs.restore-prefix }}
 
     - name: Set up Bazel execution logs
       shell: bash

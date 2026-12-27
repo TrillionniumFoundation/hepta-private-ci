@@ -23,6 +23,10 @@ __WORKSPACE_ROOT_SETUP__
 
 set "TOTAL_SHARDS=%RULES_RUST_TEST_TOTAL_SHARDS%"
 if not defined TOTAL_SHARDS set "TOTAL_SHARDS=%TEST_TOTAL_SHARDS%"
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  call :run_selected_libtest %*
+  exit /b !ERRORLEVEL!
+)
 if defined TESTBRIDGE_TEST_ONLY if "%~1"=="" (
   "%test_bin%" "%TESTBRIDGE_TEST_ONLY%"
   exit /b !ERRORLEVEL!
@@ -44,7 +48,7 @@ if defined TEST_SHARD_STATUS_FILE if defined TEST_TOTAL_SHARDS if not "%TEST_TOT
   type nul > "%TEST_SHARD_STATUS_FILE%"
 )
 
-if not "%~1"=="" (
+if not defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES if not "%~1"=="" (
   "%test_bin%" %*
   exit /b !ERRORLEVEL!
 )
@@ -53,6 +57,10 @@ set "SHARD_INDEX=%RULES_RUST_TEST_SHARD_INDEX%"
 if not defined SHARD_INDEX set "SHARD_INDEX=%TEST_SHARD_INDEX%"
 set "HAS_SHARDS="
 if defined TOTAL_SHARDS if not "%TOTAL_SHARDS%"=="0" set "HAS_SHARDS=1"
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  if not "%~1"=="" set "HAS_SHARDS="
+  if defined TESTBRIDGE_TEST_ONLY set "HAS_SHARDS="
+)
 if defined HAS_SHARDS if not defined SHARD_INDEX (
   >&2 echo TEST_SHARD_INDEX or RULES_RUST_TEST_SHARD_INDEX must be set when sharding is enabled
   exit /b 1
@@ -78,6 +86,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$tests = @(Get-Content -LiteralPath $env:TEMP_LIST | Where-Object { $_.EndsWith(': test') } | ForEach-Object { $_.Substring(0, $_.Length - 6) });" ^
   "[Array]::Sort($tests, [StringComparer]::Ordinal);" ^
+  "if (-not [string]::IsNullOrEmpty($env:CODEX_BAZEL_REQUIRED_TEST_NAMESPACES)) { foreach ($namespace in @($env:CODEX_BAZEL_REQUIRED_TEST_NAMESPACES -split ',')) { if ([string]::IsNullOrWhiteSpace($namespace) -or -not $namespace.EndsWith('::', [StringComparison]::Ordinal)) { throw 'Invalid required Windows test namespace' }; if (@($tests | Where-Object { $_.StartsWith($namespace, [StringComparison]::Ordinal) }).Count -eq 0) { throw ('Required Windows test namespace has no discovered tests: ' + $namespace) } } };" ^
   "$hasShards = -not [string]::IsNullOrEmpty($env:HAS_SHARDS);" ^
   "$skipFilters = @();" ^
   "if (-not [string]::IsNullOrEmpty($env:CODEX_BAZEL_TEST_SKIP_FILTERS)) { $skipFilters = @($env:CODEX_BAZEL_TEST_SKIP_FILTERS -split ',' | Where-Object { $_ -ne '' }) };" ^
@@ -90,6 +99,19 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if defined CODEX_BAZEL_REQUIRED_TEST_NAMESPACES (
+  if not "%~1"=="" (
+    "%test_bin%" %*
+    set "TEST_EXIT=!ERRORLEVEL!"
+    goto :selected_tests_complete
+  )
+  if defined TESTBRIDGE_TEST_ONLY (
+    "%test_bin%" "%TESTBRIDGE_TEST_ONLY%"
+    set "TEST_EXIT=!ERRORLEVEL!"
+    goto :selected_tests_complete
+  )
+)
+
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$testBin = $env:test_bin;" ^
@@ -100,6 +122,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "Invoke-TestBatch; if ($failed) { exit 1 }"
 set "TEST_EXIT=%ERRORLEVEL%"
 
+:selected_tests_complete
 rmdir /s /q "!TEMP_DIR!" 2>nul
 exit /b !TEST_EXIT!
 
