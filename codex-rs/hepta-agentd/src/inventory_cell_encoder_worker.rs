@@ -5,6 +5,7 @@ use codex_hepta_cognitive_types::hnmf::ContractDigestV1;
 use serde::Serialize;
 use std::pin::Pin;
 use std::process::Stdio;
+use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::task::Poll;
@@ -18,7 +19,7 @@ use tokio::process::Child;
 use tokio::process::ChildStdin;
 use tokio::process::ChildStdout;
 use tokio::process::Command;
-use tokio::sync::Mutex;
+use tokio::sync::Semaphore;
 use tokio::task::JoinHandle;
 
 #[path = "inventory_cell_encoder_config.rs"]
@@ -64,6 +65,7 @@ struct Counters {
 pub struct InventoryCellEncoderWorkerV1 {
     config: InventoryCellEncoderWorkerConfigV1,
     session: Mutex<Option<Session>>,
+    exchange_permit: Semaphore,
     counters: Counters,
 }
 
@@ -73,12 +75,16 @@ impl InventoryCellEncoderWorkerV1 {
         let worker = Self {
             config,
             session: Mutex::new(/*t*/ None),
+            exchange_permit: Semaphore::new(/*permits*/ 1),
             counters: Counters::default(),
         };
         let session = tokio::time::timeout(worker.config.startup_timeout, worker.spawn())
             .await
             .map_err(|_| "semantic encoder prewarm timed out")??;
-        *worker.session.lock().await = Some(session);
+        *worker
+            .session
+            .lock()
+            .map_err(|_| "semantic encoder session lock poisoned")? = Some(session);
         worker
             .counters
             .startup
@@ -196,10 +202,24 @@ impl InventoryCellEncoderWorkerV1 {
     }
 
     async fn exchange(&self, text: &str) -> Result<Option<Vec<f32>>, String> {
-        let mut slot = self.session.lock().await;
+        // One permit serializes the entire exchange without retaining a data
+        // lock across I/O. On failure or cancellation, the owned child drops
+        // before this permit is released.
+        let _permit = self
+            .exchange_permit
+            .acquire()
+            .await
+            .map_err(|_| "semantic encoder request gate closed")?;
+        let parked = {
+            let mut slot = self
+                .session
+                .lock()
+                .map_err(|_| "semantic encoder session lock poisoned")?;
+            slot.take()
+        };
         // Keep the slot empty while the request owns the child.  Cancellation
         // therefore kills exactly this exchange instead of returning its tail.
-        let mut session = match slot.take() {
+        let mut session = match parked {
             Some(session) => session,
             None => self.spawn().await?,
         };
@@ -269,7 +289,10 @@ impl InventoryCellEncoderWorkerV1 {
         self.counters
             .truncated
             .fetch_add(u64::from(response.truncated), Ordering::Relaxed);
-        *slot = Some(session);
+        *self
+            .session
+            .lock()
+            .map_err(|_| "semantic encoder session lock poisoned")? = Some(session);
         Ok(if response.truncated {
             None
         } else {

@@ -6,8 +6,11 @@
 use std::path::PathBuf;
 use std::sync::Mutex;
 
+use codex_hepta_learning_artifacts::ArtifactEvent;
 use codex_hepta_learning_artifacts::ArtifactKind;
+use codex_hepta_learning_artifacts::ArtifactManifest;
 use codex_hepta_learning_artifacts::ArtifactOwnerTrustV1;
+use codex_hepta_learning_artifacts::ArtifactPublicationTransactionV1;
 use codex_hepta_learning_artifacts::ArtifactSelectionTrustV1;
 use codex_hepta_learning_artifacts::DatasetWithdrawalRegistry;
 use codex_hepta_learning_artifacts::DatasetWithdrawalScopeV1;
@@ -80,9 +83,44 @@ pub(crate) fn prepare_bound_request(
             .expect("real admission");
     let predecessor = service.registry().snapshot().head_digest;
     let operation_id = id(&format!("memory-publication:{generation}"));
-    let head = service
-        .preview_publish_registry_head(operation_id.clone(), admission.clone(), predecessor, now)
-        .expect("owner preview");
+    let preview = ArtifactPublicationTransactionV1::begin(
+        operation_id.clone(),
+        admission.clone(),
+        withdrawals,
+        service.registry(),
+        predecessor,
+        now,
+    )
+    .expect("publication preview");
+    // Construct only the proposed head on a cloned registry. The real owner
+    // still validates the writer, admission, payload and signature at publish.
+    let manifest = &admission.validated_manifest.manifest;
+    let mut staged = service.registry().clone();
+    staged
+        .append(ArtifactEvent::Register {
+            event_id: id(&format!(
+                "artifact-publication:{}",
+                preview.intent().intent_digest
+            )),
+            manifest: ArtifactManifest {
+                artifact_id: manifest.artifact_id.clone(),
+                kind: manifest.kind,
+                generation: manifest.generation,
+                predecessor_id: if manifest.predecessor_ids.len() == 1 {
+                    manifest.predecessor_ids.first().cloned()
+                } else {
+                    None
+                },
+                content_digest: manifest.bytes_digest,
+                objective_digest: manifest.objective_class_digest,
+                support_digest: admission.validated_manifest.manifest_digest,
+                producer_id: manifest.producer_id.clone(),
+                compatibility_digest: manifest.compatibility_digest,
+                encoded_size_bytes: manifest.encoded_size_bytes,
+            },
+        })
+        .expect("proposed registry head");
+    let head = staged.snapshot().head_digest;
     let mut signed = SignedCurrentArtifactHeadV1 {
         withdrawal_scope_digest: config.trust.withdrawal_scope_digest,
         binding: config.storage_binding,

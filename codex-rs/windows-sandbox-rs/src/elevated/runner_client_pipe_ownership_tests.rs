@@ -23,7 +23,8 @@ use windows_sys::Win32::System::Pipes::WaitNamedPipeW;
 const INVALID_PIPE_NAME: &str = "codex-invalid-named-pipe-path";
 
 fn current_username() -> Result<String> {
-    let username = std::env::var("USERNAME").context("Windows current-user fixture is absent")?;
+    let username = crate::credential_store::native_primary_user_name()
+        .context("query native primary user for Windows pipe fixture")?;
     ensure!(
         !username.is_empty(),
         "Windows current-user fixture is empty"

@@ -70,9 +70,9 @@ pub fn validate_inventory_cell_value_v1(
     let invalid = |_| HnmfContractError::Invalid("inventory typed value");
     match kind {
         InventoryCellKindV1::Event => {
-            if !value
+            if value
                 .as_i64()
-                .is_some_and(|value| value.unsigned_abs() < 1_u64 << 53)
+                .is_none_or(|value| value.unsigned_abs() >= 1_u64 << 53)
             {
                 return Err(HnmfContractError::Invalid("inventory event integer bound"));
             }
