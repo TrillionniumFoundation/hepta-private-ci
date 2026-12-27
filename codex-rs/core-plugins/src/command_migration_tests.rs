@@ -329,3 +329,53 @@ fn safe_yaml_import_rechecks_rejection_after_source_discovery() -> io::Result<()
     assert_eq!(fs::read_dir(&target)?.count(), 0);
     Ok(())
 }
+
+#[test]
+fn yaml_description_contract_is_frozen_before_security_parser_migration() {
+    for (raw, expected) in [
+        ("description: Review changes", "Review changes"),
+        ("description: '  Review changes  '", "Review changes"),
+        ("description: true", "true"),
+        ("description: 42", "42"),
+        ("description: '!secret text'", "!secret text"),
+        ("description: \"!secret text\"", "!secret text"),
+    ] {
+        let description = parse_command_description(raw).expect("valid untagged YAML");
+        assert_eq!(description.as_deref(), Some(expected), "{raw}");
+    }
+    for raw in [
+        "description: null",
+        "description: [read, write]",
+        "description:\n  nested: text",
+        "description: !secret text",
+        "description: !secret [read, write]",
+    ] {
+        assert_eq!(
+            parse_command_description(raw),
+            Err(InvalidCommandFrontmatter),
+            "{raw}"
+        );
+    }
+    // The original corpus still goes through the actual importer parser.
+    // Standard YAML value tags and transparent root tags follow the current
+    // shared scalar-mapping contract; application-tagged values stay rejected.
+    for (raw, expected) in [
+        ("description: !!str Review changes", "Review changes"),
+        ("description: !!int 42", "42"),
+        (
+            "description: !<tag:yaml.org,2002:str> Review changes",
+            "Review changes",
+        ),
+        ("!secret {description: Review changes}", "Review changes"),
+        (
+            "!<tag:yaml.org,2002:map> {description: Review changes}",
+            "Review changes",
+        ),
+    ] {
+        assert_eq!(
+            parse_command_description(raw),
+            Ok(Some(expected.to_string())),
+            "{raw}"
+        );
+    }
+}

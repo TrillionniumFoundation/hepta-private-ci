@@ -15,7 +15,7 @@ use crate::LongitudinalTimeEvidenceV1;
 use crate::ObservedFutureWindowV1;
 use crate::cell_split_bound_estimand_digest_v1;
 use crate::cell_split_product_window_signing_payload_v1;
-use crate::evaluate_cell_split_long_horizon_v1;
+use crate::evaluate_cell_split_long_horizon_with_standalone_resource_v1 as evaluate_cell_split_long_horizon_v1;
 use crate::future_window_signing_payload_v1;
 use crate::longitudinal_evaluation_signing_payload_v3;
 use codex_hepta_types::CellBundleBindingV1;
@@ -1008,3 +1008,6 @@ fn product_resource_rejects_receipt_metric_and_ope_substitution() {
 
 #[path = "product_resource_window_tests.rs"]
 mod window_tests;
+
+#[path = "product_resource_observed_tests.rs"]
+mod observed_bundle_profile;

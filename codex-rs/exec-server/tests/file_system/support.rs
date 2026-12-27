@@ -46,13 +46,10 @@ impl FileSystemContext {
                 .await?
                 .capabilities
                 .stable_handle_authorized_read),
-            // Local Linux and macOS reads use their probed stable-handle
-            // implementations. Other local Unix targets retain the bounded
-            // sandbox-stream trait contract.
-            None => Ok(!cfg!(any(target_os = "linux", target_os = "macos"))
-                || codex_exec_server::local_environment_info()
-                    .capabilities
-                    .stable_handle_authorized_read),
+            // Match the same capability advertised by the actual local implementation.
+            None => Ok(codex_exec_server::local_environment_info()
+                .capabilities
+                .stable_handle_authorized_read),
         }
     }
 }

@@ -10,13 +10,13 @@ use super::*;
 /// does not execute a provider effect; it only persists and replays owner
 /// state.  A deployment must supply a fresh, strictly higher generation when
 /// taking over an expired lease after restart.
-pub struct CellSplitTaskFlowJournalOwnerV1 {
+pub struct CellSplitTaskFlowEvidenceJournalOwnerV1 {
     store: AutomationStore,
     fence: TaskFlowFence,
     lease_duration_ms: u64,
 }
 
-impl CellSplitTaskFlowJournalOwnerV1 {
+impl CellSplitTaskFlowEvidenceJournalOwnerV1 {
     pub const DEFAULT_LEASE_DURATION_MS: u64 = 300_000;
 
     pub fn new(

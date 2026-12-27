@@ -176,9 +176,13 @@ test functions and CI jobs are registered in
 | Boundary | API | Implementation | Obligation |
 | --- | --- | --- | --- |
 | CellSplit subject/estimand binding | `cell_split_bound_estimand_digest_v1` | `src/cell_split_evaluation.rs` | binds `CellSplitV1::evaluation_subject_digest()` before holdout |
-| CellSplit signed long-horizon adapter | `evaluate_cell_split_long_horizon_v1` | `src/cell_split_evaluation.rs` | reuses product runner/V3 timing/role-separated observer; evidence only |
+| CellSplit joint observed-bundle adapter | `evaluate_cell_split_long_horizon_v1` / `cell_split_resource_observation_signing_payload_v2` | `src/cell_split_evaluation_observed.rs` | original V2 resource + complete sealed product bundle; evidence only |
+| CellSplit standalone-resource adapter | `evaluate_cell_split_long_horizon_with_standalone_resource_v1` | `src/cell_split_evaluation.rs` | existing resource-aware producer and six exact resource support bindings; evidence only |
 | CellSplit lifecycle gate | `CellSplitLifecycleJournalV1` | `src/cell_split_lifecycle.rs` | replayable proposal/evaluate/canary/retain/quarantine/retire/rollback boundary |
-| CellSplit autonomous proposal/driver | `CellSplitProposalSourceV1` / `run_cell_split_automation_v1` | `src/cell_split_automation.rs` | deterministic trigger-to-lifecycle driver; durable TaskFlow and learning-ledger adapters retain owner boundaries |
+| CellSplit retained-completion coordinator | `run_cell_split_automation_v1` / `CellSplitAutomationExecutorV1` | `src/cell_split_retained_observation_driver.rs` | original read-only typed phase observations; never dispatch or retry effects |
+| CellSplit explicit dispatch coordinator | `run_cell_split_dispatch_automation_v1` / `CellSplitDispatchAutomationExecutorV1` | `src/cell_split_automation_driver.rs` | existing pending/unknown-ACK reconciliation and no-repeat execution contract |
+| CellSplit witnessed-reference TaskFlow | `CellSplitTaskFlowJournalOwnerV1` | `src/cell_split_retained_taskflow*.rs` / `src/cell_split_retained_role_ledger.rs` | original 256-byte csl1/csl2 tokens and full witnessed ledger payloads; no cross-store atomicity claim |
+| CellSplit evidence-carrier TaskFlow | `CellSplitTaskFlowEvidenceJournalOwnerV1` | `src/cell_split_automation_taskflow.rs` | existing 16 KiB WaitWithEvidence carrier, complete paginated replay and terminal suffix recovery |
 | CellSplit resource evidence | `CellSplitResourceReceiptV1` | `src/cell_split_resources.rs` | host-observer-signed cost payload; local simulation rejected by production adapter |
 
 The governed planner is implemented by `cell_split_planner.rs`,
@@ -192,5 +196,12 @@ are private implementation modules with explicit exports from
 last-record payload retries. `cell_split_taskflow_tests.rs` is registered
 under the original automation test module and covers complete role payloads,
 same-run pagination, invalid-candidate zero writes and terminal crash recovery.
+The original automation tests are independently registered under the retained
+observation coordinator. `cell_split_role_ledger_positive_tests.rs` preserves
+the complete ordinary SQLite/witnessed-ledger reference round trip and its
+preflight rejection boundaries. Additional controls keep an unknown observation
+at the same durable predecessor and verify the original V2 evaluator through
+the real product producer. Current dispatch/WaitWithEvidence tests keep their
+original bodies under the explicitly renamed interfaces.
 The operator-acceptance target-host fixture remains a source simulation and
 does not establish external target-host or production qualification.

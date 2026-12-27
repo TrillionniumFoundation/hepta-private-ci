@@ -211,6 +211,8 @@ mod notes_recovery_process;
 #[cfg(target_os = "linux")]
 mod notes_recovery_selection;
 #[cfg(target_os = "linux")]
+mod notes_root_startup;
+#[cfg(target_os = "linux")]
 mod production_root_composition;
 #[cfg(target_os = "linux")]
 mod recovery_process_custody;
@@ -240,6 +242,10 @@ pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
 pub use notes_recovery_selection::AgentdNotesPreviousRecoveryRequest;
 #[cfg(target_os = "linux")]
 pub use notes_recovery_selection::AgentdNotesRecoverySelector;
+#[cfg(target_os = "linux")]
+pub use notes_root_startup::AgentdNotesProductionLaunch;
+#[cfg(target_os = "linux")]
+pub use notes_root_startup::AgentdNotesProductionStartup;
 #[cfg(target_os = "linux")]
 pub use production_root_composition::AgentdRootProductionAttachment;
 #[cfg(target_os = "linux")]
@@ -1425,7 +1431,11 @@ pub use production_composition::AgentdProductionHostAttachment;
 #[cfg(target_os = "linux")]
 pub use production_composition::AgentdProductionHostInputs;
 #[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionNotesHostInputs;
+#[cfg(target_os = "linux")]
 pub use production_composition::AgentdProductionNotesInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::attach_production_notes_host;
 #[cfg(target_os = "linux")]
 pub use production_composition::attach_production_operation_host;
 #[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]

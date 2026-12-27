@@ -330,6 +330,34 @@ impl LearningEvidenceVerifierV1 {
         payload: &[u8],
         now: u64,
     ) -> Result<VerifiedLearningEvidenceV1, SignedEvidenceError> {
+        let signer =
+            self.authenticate_signature_and_context(expected_role, evidence, payload, now)?;
+        self.require_current(now)?;
+        Ok(VerifiedLearningEvidenceV1 {
+            principal: signer.principal.clone(),
+            controller_id: signer.controller_id.clone(),
+            role: expected_role,
+            trust_digest: self.trust_digest,
+            objective_digest: self.objective_digest,
+            payload_digest: evidence.payload_digest,
+            issued_at: evidence.issued_at,
+            expires_at: evidence.expires_at,
+            revoked_at: signer.revoked_at,
+            activation_window: self.activation_window,
+        })
+    }
+
+    /// Authenticate the signed payload and signer metadata under this immutable
+    /// trust snapshot. This returns no verified evidence or current-use token.
+    /// Retained-history callers must first bind the exact stored authentication
+    /// digest; ordinary admission also requires the current activation window.
+    pub(crate) fn authenticate_signature_and_context(
+        &self,
+        expected_role: LearningEvidenceRoleV1,
+        evidence: &SignedLearningEvidenceV1,
+        payload: &[u8],
+        now: u64,
+    ) -> Result<&TrustedLearningSignerV1, SignedEvidenceError> {
         if payload.len() > MAX_PAYLOAD_BYTES {
             return Err(SignedEvidenceError::PayloadLimit);
         }
@@ -344,19 +372,7 @@ impl LearningEvidenceVerifierV1 {
                 &Signature::from_bytes(&evidence.signature),
             )
             .map_err(|_| SignedEvidenceError::InvalidSignature)?;
-        self.require_current(now)?;
-        Ok(VerifiedLearningEvidenceV1 {
-            principal: signer.principal.clone(),
-            controller_id: signer.controller_id.clone(),
-            role: expected_role,
-            trust_digest: self.trust_digest,
-            objective_digest: self.objective_digest,
-            payload_digest: evidence.payload_digest,
-            issued_at: evidence.issued_at,
-            expires_at: evidence.expires_at,
-            revoked_at: signer.revoked_at,
-            activation_window: self.activation_window,
-        })
+        Ok(signer)
     }
     /// Recheck time, principal validity and scheduled revocation after this
     /// exact evidence has been authenticated under this immutable trust snapshot.

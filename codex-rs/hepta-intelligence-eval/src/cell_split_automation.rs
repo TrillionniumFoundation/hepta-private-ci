@@ -1,4 +1,11 @@
-//! Machine-driven DecisionCell split proposal and lifecycle orchestration.
+//! Explicit dispatch and retained-observation CellSplit entrypoints.
+//!
+//! `run_cell_split_automation_v1` consumes retained typed owner completions.
+//! `run_cell_split_dispatch_automation_v1` preserves the separate execution
+//! path and its pending/unknown-result reconciliation contract. Neither path
+//! falls back to the other. The original csl1/csl2 witnessed-ledger TaskFlow
+//! owner and the explicitly named WaitWithEvidence owner are separate storage
+//! profiles; consumers must select the profile that owns their stored records.
 //!
 //! This module closes the source-level gap between a proposal and the existing
 //! signed evaluator.  A trigger is converted into a replayable proposal
@@ -279,7 +286,7 @@ impl CellSplitAutomationJournalOwnerV1 for CellSplitInMemoryJournalOwnerV1 {
 /// Adapter implemented by real owners.  The evaluator must return the opaque
 /// signed receipt; the driver never accepts a disposition or digest supplied by
 /// the caller as a substitute for `CellSplitLongHorizonEvaluationReceiptV1`.
-pub trait CellSplitAutomationExecutorV1 {
+pub trait CellSplitDispatchAutomationExecutorV1 {
     type Error: fmt::Display;
 
     fn evaluate(
@@ -314,7 +321,7 @@ pub trait CellSplitAutomationExecutorV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub struct CellSplitAutomationOutcomeV1 {
+pub struct CellSplitDispatchAutomationOutcomeV1 {
     pub state: CellSplitLifecycleStateV1,
     pub journal_head_digest: Digest32,
     pub proposal_digest: Digest32,
@@ -363,11 +370,24 @@ mod taskflow;
 mod taskflow_read;
 
 use codec::*;
-pub use driver::run_cell_split_automation_v1;
+pub use driver::run_cell_split_dispatch_automation_v1;
 pub use ledger::CellSplitLearningLedgerJournalOwnerV1;
-pub use taskflow::CellSplitTaskFlowJournalOwnerV1;
+pub use taskflow::CellSplitTaskFlowEvidenceJournalOwnerV1;
 use taskflow_read::TaskFlowLifecycleSnapshot;
 
 #[cfg(test)]
 #[path = "cell_split_automation_tests.rs"]
 mod tests;
+
+#[path = "cell_split_retained.rs"]
+mod retained;
+pub use retained::CellSplitAutomationExecutorV1;
+pub use retained::CellSplitAutomationOutcomeV1;
+pub use retained::CellSplitEffectObservationV1;
+pub use retained::CellSplitEffectPhaseV1;
+pub use retained::CellSplitEffectRequestV1;
+pub use retained::CellSplitObservationStateV1;
+pub use retained::CellSplitOwnerCompletionV1;
+pub use retained::CellSplitRetirementReceiptV1;
+pub use retained::CellSplitTaskFlowJournalOwnerV1;
+pub use retained::run_cell_split_automation_v1;

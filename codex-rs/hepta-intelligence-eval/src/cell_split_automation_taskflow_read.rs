@@ -7,7 +7,7 @@ pub(super) struct TaskFlowLifecycleSnapshot {
     pub(super) payloads: Vec<Vec<u8>>,
 }
 
-impl CellSplitTaskFlowJournalOwnerV1 {
+impl CellSplitTaskFlowEvidenceJournalOwnerV1 {
     /// Reopen the lifecycle journal through bounded verified history pages.
     pub async fn load_async(
         &self,

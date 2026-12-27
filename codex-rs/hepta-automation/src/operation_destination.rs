@@ -129,6 +129,10 @@ impl AutomationStore {
                         return Err(error);
                     }
                 };
+                if let Err(error) = self.ensure_timer_not_retired() {
+                    apply.rollback().await.map_err(map_operation_error)?;
+                    return Err(error);
+                }
                 if phase != TimerPhase::Active {
                     apply.rollback().await.map_err(map_operation_error)?;
                     return Err(AutomationError::Conflict);

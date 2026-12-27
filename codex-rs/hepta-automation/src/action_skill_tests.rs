@@ -468,3 +468,6 @@ async fn cancellation_and_rejection_do_not_erase_observed_effects() {
 
 #[path = "action_skill_recovery_tests.rs"]
 mod recovery;
+
+#[path = "action_skill_original_contract_tests.rs"]
+mod original_contracts;

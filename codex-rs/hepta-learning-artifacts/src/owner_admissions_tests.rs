@@ -432,16 +432,22 @@ fn current_provenance_excludes_withdrawn_expired_artifacts_and_descendants() {
         },
     )
     .fixture("historical candidate loads");
+    let signed = owner
+        .discover_current_head(/*now*/ 31)
+        .fixture("recover actual fixture CURRENT")
+        .fixture("fixture CURRENT exists")
+        .signed;
+    let validity = owner
+        .verifier
+        .current_validity(&signed, /*verified_at*/ 31)
+        .fixture("retain actual CURRENT and signer time bounds");
     let mut view = VerifiedCurrentRegistryViewV1::new(
         receipt,
         registry.clone(),
         digest("witness"),
         digest("trust"),
-        owner
-            .discover_current_head(/*now*/ 31)
-            .fixture("recover actual fixture CURRENT")
-            .fixture("fixture CURRENT exists")
-            .signed,
+        signed,
+        validity,
     );
     view.restrict_eligibility(provenance.ineligible);
     view.bind_source_datasets(provenance.source_datasets);
@@ -461,7 +467,7 @@ fn current_provenance_excludes_withdrawn_expired_artifacts_and_descendants() {
     let consumed = std::cell::Cell::new(/*value*/ false);
     let mut cached = RevalidatingCandidate::new(loaded);
     assert_eq!(
-        cached.with_current(view, |_| consumed.set(/*val*/ true)),
+        cached.with_current(view, /*now*/ 31, |_| consumed.set(/*val*/ true)),
         Err(PinnedCandidateLoadError::Ineligible)
     );
     assert!(!consumed.get());

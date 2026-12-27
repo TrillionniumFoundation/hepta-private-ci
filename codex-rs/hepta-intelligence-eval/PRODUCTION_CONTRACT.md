@@ -336,29 +336,50 @@ open independently and must not be collapsed into source qualification.
 sealed candidate/baseline temporal receipts, a `SystemLongitudinal` bundle,
 V3 observed-time windows, pairwise independent Generator/Evaluator/Observer
 verification, a timing Observer distinct from a resource Observer, and a
-host-observer-signed `CellSplitResourceReceiptV1`. The
-adapter binds utility, old-task retention, task coverage, negative transfer,
+host-observer-signed resource evidence. The original
+`evaluate_cell_split_long_horizon_v1` verifies the joint V2 payload returned by
+`cell_split_resource_observation_signing_payload_v2`: the resource receipt,
+sealed temporal execution, complete evaluation metrics and roles, and exact
+observed window are bound together. Metric support digests retain their own
+estimator domains; a standalone resource signature cannot satisfy this entry.
+
+`evaluate_cell_split_long_horizon_with_standalone_resource_v1` names the
+separate resource-aware producer profile. It keeps the existing standalone
+resource signature and requires the six resource metric support digests to
+equal that resource payload digest. Neither evaluator falls back to the other
+signature profile. Both return evidence only and preserve the current signed
+product/holdout/timing owner. The adapter binds utility, old-task retention, task coverage, negative transfer,
 latency, memory, communication, training cost, failure rate and rollback rate.
 It returns evidence only; it cannot select, activate, route or retire a child.
 
 `CellSplitLifecycleJournalV1` is a replayable state boundary for
 `proposal -> evaluation pending/accepted -> canary -> retained/quarantined ->
 retired/rolled back`. Retired and rolled-back states are terminal, so replay
-rejects stale append attempts and prevents a process restart from resurrecting
-the parent. The journal is not itself a durable writer; the owning learning
+rejects stale append attempts to that lifecycle history. A journal terminal
+state does not independently prove that an external process, route or writer
+has stopped. The journal is not itself a durable writer; the owning learning
 ledger must persist its events and head digest. `canonical_bytes()` is the
 replay payload for that owner; it does not claim fsync, CAS commit or witness
 publication.
 
-`CellSplitProposalSourceV1` and `run_cell_split_automation_v1` provide the
-machine-driven source boundary: an observed parent trigger deterministically
-emits a proposal receipt, then the driver invokes the signed evaluator, canary
-owner and retirement owner in order. `CellSplitAutomationJournalOwnerV1` is an
-explicit adapter seam. The in-memory implementation is source qualification
-only. The durable TaskFlow and learning-ledger adapters preserve the lifecycle
-frontier, complete bounded role records and restart/reconciliation identities;
-production composition must still supply the actual owners, admitted evidence
-and the host protocol linking both durable chains.
+`CellSplitProposalSourceV1` deterministically emits a proposal receipt from an
+observed parent trigger. The original `run_cell_split_automation_v1` accepts
+`CellSplitAutomationExecutorV1`, whose methods only observe separately retained
+typed evaluation, canary and retirement completions. It does not dispatch an
+effect. Missing, pending, indeterminate or failed observations cannot authorize
+a retry, quarantine, rollback or retirement. A recovered retirement requires
+its own checked typed owner completion rather than a tombstone digest alone.
+
+`run_cell_split_dispatch_automation_v1` and
+`CellSplitDispatchAutomationExecutorV1` explicitly name the existing execution
+profile. Its signed evaluator/canary/retirement calls, pending reconciliation,
+unknown-ACK handling and no-repeat recovery are retained. The two coordinators
+share data contracts but have no fallback into each other.
+
+`CellSplitAutomationJournalOwnerV1` remains the journal adapter seam. The
+in-memory implementation is source qualification only. Production composition
+must supply the actual owners, admitted evidence and host protocol linking the
+durable TaskFlow and learning-ledger chains.
 
 `CellSplitLearningLedgerJournalOwnerV1` is the durable learning-ledger side of
 that seam. It wraps `CellSplitLearningLedgerV1`, which fsyncs each lifecycle
@@ -377,12 +398,28 @@ The cell-split adapter uses `CellSplitV1::evaluation_subject_digest()` before
 evaluation. The subject digest excludes final evaluation, retention,
 negative-transfer and cost receipts so the frozen plan can be bound before
 holdout collection. `CellSplitLongHorizonEvaluationReceiptV1::bind_contract`
-is the subsequent step that installs those receipts into the fully validated
-split record.
+validates a cloned candidate before installing those receipts into the fully
+validated split record. Failure leaves the supplied split unchanged. Passing
+canary evidence still requires a positive observed-request count, valid receipt
+shape, exact split generation and checked digest; the current constructor also
+rejects a zero-observation receipt before lifecycle admission.
 
 ### Durable owner replay and retries
 
-The TaskFlow adapter uses `taskflow_event_page`. Every page must match the
+The original `CellSplitTaskFlowJournalOwnerV1` keeps the csl1/csl2 storage
+profile: tokens are at most 256 bytes, lifecycle events at most 256, scanned
+TaskFlow events at most 4,096 and aggregate payload at most 4 MiB. Inline role
+bytes exceeding the token budget fail before any write. Its joint
+`commit_async_with_role_qualification_in_ledger` API first validates
+the complete append and current TaskFlow frontier, then stores the full bounded
+role bytes in the actual witnessed learning ledger and publishes a csl2
+reference. Reopen resolves the full bytes against the same ledger binding,
+record identity and witnessed frontier. A missing ledger cannot be replaced by
+a digest, and the two stores are not one atomic transaction. A ledger append
+may survive a later TaskFlow failure; recovery must reconcile that evidence.
+
+`CellSplitTaskFlowEvidenceJournalOwnerV1` explicitly names the existing
+WaitWithEvidence storage profile. It uses `taskflow_event_page`. Every page must match the
 same owner, workflow definition, run, thread and complete verified run snapshot;
 a concurrent change rejects the read. Only decoded lifecycle records are
 accumulated across pages, and the last wait identity must match the verified
@@ -391,9 +428,10 @@ run projection. Complete role records use the bounded
 token and the engine's 256-byte token limit remain unchanged. Existing bounded
 legacy `csl1:...:hex` records remain readable.
 
-Both durable adapters compare the payload on the exact last lifecycle record
+The WaitWithEvidence owner and shared learning-ledger adapter compare the
+payload on the exact last lifecycle record
 during a retry, including an empty payload. They cannot reuse an older
-nonempty record for a later empty transition. The TaskFlow adapter validates
+nonempty record for a later empty transition. The WaitWithEvidence owner validates
 the complete candidate journal before registering a definition or creating a
 run, and rechecks the lifecycle frontier after acquiring a writer fence.
 An interrupted Wait/Resume/terminal suffix can be completed from durable

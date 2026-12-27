@@ -152,6 +152,36 @@ impl ObjectiveRuntimeHost {
         read(record, state.journal.head_digest())
     }
 
+    #[cfg(target_os = "linux")]
+    pub(crate) fn reconcile_notes_organ(
+        &self,
+        agentd: &AgentdState,
+        current_generation: u64,
+        now_ms: u64,
+    ) -> Result<(), AgentdError> {
+        if !agentd.objective_admission_ready()? {
+            return Ok(());
+        }
+        let notes = agentd
+            .notes_objective
+            .get()
+            .ok_or_else(|| invalid("finite Notes execution requires its registered profile"))?;
+        let host = agentd.production_operations.get().ok_or_else(|| {
+            invalid("finite Notes execution requires its original dedicated owner")
+        })?;
+        notes.validate_host(host)?;
+        if notes.profile_digest != self.profile_digest
+            || agentd.intuition_policy.get().is_some()
+            || agentd.intelligence_product.get().is_some()
+            || agentd.intelligence_invocation.get().is_some()
+        {
+            return Err(invalid(
+                "finite Notes execution requires its original dedicated owner",
+            ));
+        }
+        self.reconcile(agentd, current_generation, now_ms)
+    }
+
     pub(crate) fn reconcile(
         &self,
         agentd: &AgentdState,

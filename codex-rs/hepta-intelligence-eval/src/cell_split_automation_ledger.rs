@@ -11,7 +11,8 @@ use super::*;
 /// keep the TaskFlow owner in the same transaction/fence protocol before
 /// claiming the combined target-host qualification gate.
 pub struct CellSplitLearningLedgerJournalOwnerV1 {
-    ledger: CellSplitLearningLedgerV1,
+    pub(super) ledger: CellSplitLearningLedgerV1,
+    pub(super) max_records: usize,
 }
 
 impl CellSplitLearningLedgerJournalOwnerV1 {
@@ -24,6 +25,7 @@ impl CellSplitLearningLedgerJournalOwnerV1 {
         Ok(Self {
             ledger: CellSplitLearningLedgerV1::create(file, witness_file, binding, max_records)
                 .map_err(learning_ledger_error)?,
+            max_records,
         })
     }
 
@@ -36,6 +38,7 @@ impl CellSplitLearningLedgerJournalOwnerV1 {
         Ok(Self {
             ledger: CellSplitLearningLedgerV1::recover(file, witness_file, binding, max_records)
                 .map_err(learning_ledger_error)?,
+            max_records,
         })
     }
 
@@ -247,11 +250,11 @@ impl CellSplitAutomationJournalOwnerV1 for CellSplitLearningLedgerJournalOwnerV1
     }
 }
 
-fn learning_ledger_error(error: DurableLedgerError) -> CellSplitAutomationErrorV1 {
+pub(super) fn learning_ledger_error(error: DurableLedgerError) -> CellSplitAutomationErrorV1 {
     CellSplitAutomationErrorV1::Store(format!("learning-ledger: {error:?}"))
 }
 
-fn lifecycle_record_id(
+pub(super) fn lifecycle_record_id(
     split_id: &StableId,
     sequence: u64,
 ) -> Result<StableId, CellSplitAutomationErrorV1> {
@@ -262,7 +265,7 @@ fn lifecycle_record_id(
     .map_err(|_| CellSplitAutomationErrorV1::Store("invalid lifecycle record id".to_string()))
 }
 
-fn ledger_lifecycle_state_tag(state: CellSplitLifecycleStateV1) -> u8 {
+pub(super) fn ledger_lifecycle_state_tag(state: CellSplitLifecycleStateV1) -> u8 {
     match state {
         CellSplitLifecycleStateV1::Proposed => 0,
         CellSplitLifecycleStateV1::EvaluationPending => 1,
@@ -293,7 +296,10 @@ fn ledger_lifecycle_state_from_tag(
     }
 }
 
-fn owner_event_digest(split_id: &StableId, event: &CellSplitLifecycleEventV1) -> Digest32 {
+pub(super) fn owner_event_digest(
+    split_id: &StableId,
+    event: &CellSplitLifecycleEventV1,
+) -> Digest32 {
     let mut bytes = b"hepta.learning.cell-split.learning-ledger-owner-event.v1".to_vec();
     push_id(&mut bytes, split_id);
     bytes.extend_from_slice(&event.sequence.to_be_bytes());
@@ -301,7 +307,7 @@ fn owner_event_digest(split_id: &StableId, event: &CellSplitLifecycleEventV1) ->
     Digest32::of_bytes(&bytes)
 }
 
-fn lifecycle_support_digest(journal: &CellSplitLifecycleJournalV1) -> Digest32 {
+pub(super) fn lifecycle_support_digest(journal: &CellSplitLifecycleJournalV1) -> Digest32 {
     let mut bytes = b"hepta.learning.cell-split.learning-ledger-support.v1".to_vec();
     bytes.extend_from_slice(&journal.canonical_bytes());
     Digest32::of_bytes(&bytes)

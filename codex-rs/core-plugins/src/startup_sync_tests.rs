@@ -220,6 +220,180 @@ fn pretrust_git_sync_ignores_repository_local_transport_config() {
 
 #[tokio::test]
 async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
+    fn snapshot_fixture(root: &Path) -> Vec<(PathBuf, Option<Vec<u8>>)> {
+        fn collect(root: &Path, directory: &Path, entries: &mut Vec<(PathBuf, Option<Vec<u8>>)>) {
+            for entry in std::fs::read_dir(directory).expect("read fixture directory") {
+                let entry = entry.expect("read fixture entry");
+                let path = entry.path();
+                let relative = path
+                    .strip_prefix(root)
+                    .expect("fixture entry remains under owned root")
+                    .to_path_buf();
+                let kind = entry.file_type().expect("read fixture entry type");
+                if kind.is_dir() {
+                    entries.push((relative, None));
+                    collect(root, &path, entries);
+                } else {
+                    assert!(
+                        kind.is_file(),
+                        "fixture contains only directories and files"
+                    );
+                    entries.push((
+                        relative,
+                        Some(std::fs::read(&path).expect("read fixture file")),
+                    ));
+                }
+            }
+        }
+
+        let mut entries = Vec::new();
+        collect(root, root, &mut entries);
+        entries.sort();
+        entries
+    }
+
+    let temp_dir = tempdir().expect("create temporary directory");
+    let source = temp_dir.path().join("source");
+    let clone = temp_dir.path().join("clone");
+    let nested_source = source.join("nested");
+    std::fs::create_dir_all(nested_source.join("objects")).expect("create nested object directory");
+    std::fs::create_dir_all(nested_source.join("refs"))
+        .expect("create nested references directory");
+
+    let run_setup_git = |cwd: &Path, args: &[&str]| {
+        let output = Command::new("git")
+            .args(["-c", "core.hooksPath=/dev/null"])
+            .args(args)
+            .current_dir(cwd)
+            .output()
+            .expect("run repository setup Git command");
+        assert!(
+            output.status.success(),
+            "git {args:?} failed: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    };
+
+    run_setup_git(&source, &["init", "--quiet", "--template="]);
+    std::fs::write(nested_source.join("HEAD"), "ref: refs/heads/main\n")
+        .expect("write tracked nested HEAD");
+    // Ordinary inert repository metadata exercises protected discovery without
+    // installing a hook, filesystem monitor, transport helper or executable.
+    std::fs::write(
+        nested_source.join("config"),
+        "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n",
+    )
+    .expect("write tracked nested Git configuration");
+    std::fs::write(nested_source.join("objects/.keep"), "").expect("track nested object directory");
+    std::fs::write(nested_source.join("refs/.keep"), "")
+        .expect("track nested references directory");
+
+    run_setup_git(&source, &["add", "--all"]);
+    run_setup_git(
+        &source,
+        &[
+            "-c",
+            "user.name=Codex Tests",
+            "-c",
+            "user.email=codex-tests@example.com",
+            "commit",
+            "--quiet",
+            "-m",
+            "track embedded Git repository",
+        ],
+    );
+    let clone_output = Command::new("git")
+        .args(["-c", "core.hooksPath=/dev/null"])
+        .args(["clone", "--template="])
+        .arg(&source)
+        .arg(&clone)
+        .output()
+        .expect("clone repository normally");
+    assert!(
+        clone_output.status.success(),
+        "ordinary git clone failed: {}",
+        String::from_utf8_lossy(&clone_output.stderr)
+    );
+
+    let nested = clone.join("nested");
+    let outside_clone = temp_dir.path().join("outside-clone-canary");
+    std::fs::write(&outside_clone, b"unchanged outside clone").expect("write external canary");
+    let before = snapshot_fixture(temp_dir.path());
+
+    let guarded = git_command(Path::new("git"))
+        .args(["status", "--short"])
+        .current_dir(&nested)
+        .output()
+        .expect("run guarded startup Git against tracked embedded repository");
+    assert!(
+        !guarded.status.success(),
+        "startup Git should reject the repository"
+    );
+    assert!(
+        String::from_utf8_lossy(&guarded.stderr).contains("safe.bareRepository"),
+        "startup Git must reject implicit bare-repository discovery: {}",
+        String::from_utf8_lossy(&guarded.stderr)
+    );
+    assert_eq!(
+        snapshot_fixture(temp_dir.path()),
+        before,
+        "guarded startup Git must preserve every owned fixture path and file byte"
+    );
+
+    let apply_error = codex_git_utils::apply_git_patch(&codex_git_utils::ApplyGitRequest {
+        cwd: nested.clone(),
+        diff: String::new(),
+        revert: false,
+        preflight: true,
+    })
+    .expect_err("patch root discovery should reject the tracked embedded repository");
+    assert!(apply_error.to_string().contains("not a git repository"));
+    assert!(codex_git_utils::collect_git_info(&nested).await.is_none());
+    assert!(codex_git_utils::git_diff_to_remote(&nested).await.is_none());
+    assert_eq!(
+        snapshot_fixture(temp_dir.path()),
+        before,
+        "Rust-owned Git inspection must preserve every owned fixture path and file byte"
+    );
+
+    let explicit_git_dir = git_command(Path::new("git"))
+        .arg("--git-dir")
+        .arg(&nested)
+        .args(["rev-parse", "--git-dir"])
+        .current_dir(&clone)
+        .output()
+        .expect("run Git with an explicitly selected bare repository");
+    assert!(
+        explicit_git_dir.status.success(),
+        "--git-dir must continue to permit an explicitly selected repository: {}",
+        String::from_utf8_lossy(&explicit_git_dir.stderr)
+    );
+
+    let explicit_environment = Command::new("git")
+        .args(["-c", codex_git_utils::SAFE_BARE_REPOSITORY_CONFIG])
+        .args(["rev-parse", "--git-dir"])
+        .env("GIT_DIR", &nested)
+        .current_dir(&clone)
+        .output()
+        .expect("run Git with explicitly selected GIT_DIR");
+    assert!(
+        explicit_environment.status.success(),
+        "GIT_DIR must continue to permit an explicitly selected repository: {}",
+        String::from_utf8_lossy(&explicit_environment.stderr)
+    );
+    assert_eq!(
+        std::fs::read(&outside_clone).expect("read external canary"),
+        b"unchanged outside clone"
+    );
+    assert_eq!(
+        snapshot_fixture(temp_dir.path()),
+        before,
+        "explicit read-only Git selection must also preserve the owned fixture"
+    );
+}
+
+#[tokio::test]
+async fn ordinary_clone_refuses_repository_local_fsmonitor_execution() {
     let temp_dir = tempdir().expect("create temporary directory");
     let source = temp_dir.path().join("source");
     let clone = temp_dir.path().join("clone");
@@ -1600,4 +1774,30 @@ fn extract_zipball_masks_special_permission_bits() {
         .mode();
     assert_eq!(mode & 0o7000, 0, "SUID/SGID/sticky bits must be masked");
     assert_eq!(mode & 0o777, 0o755);
+}
+
+#[test]
+fn curated_repo_archive_fixtures_cover_stored_and_deflated_entries() {
+    for (bytes, expected_method) in [
+        (
+            curated_repo_zipball_bytes(TEST_CURATED_PLUGIN_SHA),
+            zip::CompressionMethod::Deflated,
+        ),
+        (
+            curated_repo_backup_archive_zip_bytes(TEST_CURATED_PLUGIN_SHA),
+            zip::CompressionMethod::Stored,
+        ),
+    ] {
+        let mut archive =
+            ZipArchive::new(std::io::Cursor::new(bytes)).expect("read archive fixture");
+        assert!(!archive.is_empty(), "archive fixture must contain entries");
+        for index in 0..archive.len() {
+            let entry = archive.by_index(index).expect("read fixture entry");
+            assert_eq!(
+                entry.compression(),
+                expected_method,
+                "fixture entry {index} must use its declared compression method",
+            );
+        }
+    }
 }

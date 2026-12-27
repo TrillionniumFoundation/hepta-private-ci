@@ -4,6 +4,8 @@
 use super::*;
 use std::time::Instant;
 
+use pretty_assertions::assert_eq;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {

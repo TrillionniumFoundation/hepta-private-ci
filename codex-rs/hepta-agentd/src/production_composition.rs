@@ -23,6 +23,11 @@ use crate::AgentdProductionOperationRuntimeConfig;
 use crate::AgentdProductionWriterHost;
 use crate::AgentdUnixFinalUseGrantProvider;
 
+#[path = "production_notes_composition.rs"]
+mod notes;
+pub use notes::AgentdProductionNotesHostInputs;
+pub use notes::attach_production_notes_host;
+
 /// Complete host-owned input set. The current cut must already be independently
 /// retained and authenticated before recovery; this composition never derives
 /// that initial authorization from the database being recovered. The same
@@ -248,44 +253,70 @@ pub async fn attach_production_operation_host<C: ObjectiveSenderCheckpoint>(
         )
         .await?,
     );
-    operations.validate_recovered_host(&recovered_host).await?;
-    let (operations, notes_identity) = if let Some(notes) = inputs.notes {
-        let notes_final_use = notes.final_use.open().map_err(|error| {
-            AgentdError::Protocol(format!("protected Notes final-use authority: {error}"))
-        })?;
-        let (operations, identity) = operations
-            .with_notes_from_session(config, &recovered_host, notes.bootstrap, notes_final_use)
-            .await?;
-        (operations, Some(identity))
-    } else {
-        (operations, None)
+    let result = async {
+        operations.validate_recovered_host(&recovered_host).await?;
+        let (operations, notes_identity) = if let Some(notes) = inputs.notes {
+            let notes_final_use = notes.final_use.open().map_err(|error| {
+                AgentdError::Protocol(format!("protected Notes final-use authority: {error}"))
+            })?;
+            let (operations, identity) = operations
+                .with_notes_from_session(config, &recovered_host, notes.bootstrap, notes_final_use)
+                .await?;
+            (operations, Some(identity))
+        } else {
+            (operations, None)
+        };
+        let writer = recovered_host.writer();
+        // The lease acquired by the original recovered writer changes its exact
+        // cut. Publish that live cut without creating a synthetic Objective. Notes
+        // attached is a descriptor ACK, not a CognitiveStore row in this cut.
+        let original_sender = writer
+            .objective_sender_for_spawn_generation(
+                inputs.checkpoint,
+                inputs.checkpoint_deadline,
+                config.identity().spawn_generation,
+            )
+            .map_err(|error| {
+                AgentdError::Invalid(format!("original Objective sender unavailable: {error}"))
+            })?;
+        original_sender
+            .acknowledge_owner_cut()
+            .await
+            .map_err(|error| {
+                AgentdError::Invalid(format!("production current-cut checkpoint: {error}"))
+            })?;
+        config.install_production_hosts(Arc::clone(&recovered_host), operations)?;
+        // A handoff ACK can precede a final live-authority refusal. Only return
+        // this identity after both original handles were installed successfully.
+        Ok(AgentdProductionHostAttachment {
+            notes_identity,
+            original_sender,
+        })
+    }
+    .await;
+    match result {
+        Ok(attachment) => Ok(attachment),
+        Err(error) => Err(close_failed_composition(recovered_host, error).await),
+    }
+}
+
+// Keep the original error and explicitly close the uninstalled recovered owner.
+async fn close_failed_composition(
+    recovered: Arc<AgentdProductionWriterHost>,
+    original_error: AgentdError,
+) -> AgentdError {
+    let close_result = match Arc::try_unwrap(recovered) {
+        Ok(recovered) => recovered.close().await,
+        Err(_) => Err(AgentdError::Invalid(
+            "failed production composition retained a shared owner".into(),
+        )),
     };
-    let writer = recovered_host.writer();
-    // The lease acquired by the original recovered writer changes its exact
-    // cut. Publish that live cut without creating a synthetic Objective. Notes
-    // attached is a descriptor ACK, not a CognitiveStore row in this cut.
-    let original_sender = writer
-        .objective_sender_for_spawn_generation(
-            inputs.checkpoint,
-            inputs.checkpoint_deadline,
-            config.identity().spawn_generation,
-        )
-        .map_err(|error| {
-            AgentdError::Invalid(format!("original Objective sender unavailable: {error}"))
-        })?;
-    original_sender
-        .acknowledge_owner_cut()
-        .await
-        .map_err(|error| {
-            AgentdError::Invalid(format!("production current-cut checkpoint: {error}"))
-        })?;
-    config.install_production_hosts(recovered_host, operations)?;
-    // A handoff ACK can precede a final live-authority refusal. Only return
-    // this identity after both original handles were installed successfully.
-    Ok(AgentdProductionHostAttachment {
-        notes_identity,
-        original_sender,
-    })
+    match close_result {
+        Ok(()) => original_error,
+        Err(close_error) => AgentdError::Protocol(format!(
+            "production composition failed: {original_error}; original owner close failed: {close_error}"
+        )),
+    }
 }
 
 #[cfg(test)]

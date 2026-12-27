@@ -178,7 +178,7 @@ impl Default for Executor {
     }
 }
 
-impl CellSplitAutomationExecutorV1 for Executor {
+impl CellSplitDispatchAutomationExecutorV1 for Executor {
     type Error = &'static str;
 
     fn evaluate(
@@ -277,7 +277,7 @@ async fn taskflow_owner_reopens_idempotently_and_rejects_stale_generation() {
         .record_proposal(digest(/*seed*/ 150))
         .expect("proposal event");
 
-    let owner = CellSplitTaskFlowJournalOwnerV1::new(
+    let owner = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store.clone(),
         taskflow_fence(/*generation*/ 1),
         /*lease_duration_ms*/ 1,
@@ -296,7 +296,7 @@ async fn taskflow_owner_reopens_idempotently_and_rejects_stale_generation() {
         .await
         .expect("idempotent replay");
 
-    let stale = CellSplitTaskFlowJournalOwnerV1::new(
+    let stale = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store,
         taskflow_fence(/*generation*/ 1),
         /*lease_duration_ms*/ 1,
@@ -315,7 +315,7 @@ async fn taskflow_owner_replays_complete_retire_chain_in_one_fenced_commit() {
     let fixture = TaskFlowFixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     let split = split();
-    let owner = CellSplitTaskFlowJournalOwnerV1::new(
+    let owner = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store.clone(),
         taskflow_fence(/*generation*/ 1),
         /*lease_duration_ms*/ 1,
@@ -364,7 +364,7 @@ async fn taskflow_owner_replays_complete_retire_chain_in_one_fenced_commit() {
     // A fresh owner can replay the terminal state without re-entering any
     // provider callback. A higher generation models lease takeover after
     // process restart; the external host still has to supply the lease.
-    let reopened = CellSplitTaskFlowJournalOwnerV1::new(
+    let reopened = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store,
         taskflow_fence(/*generation*/ 2),
         /*lease_duration_ms*/ 1,
@@ -406,7 +406,7 @@ fn automation_rejects_wrong_retirement_tombstone_receipt() {
     let receipt = proposal(&split);
     let mut owner = CellSplitInMemoryJournalOwnerV1::default();
     struct WrongRetirement;
-    impl CellSplitAutomationExecutorV1 for WrongRetirement {
+    impl CellSplitDispatchAutomationExecutorV1 for WrongRetirement {
         type Error = &'static str;
         fn evaluate(
             &mut self,
@@ -426,7 +426,7 @@ fn automation_rejects_wrong_retirement_tombstone_receipt() {
         }
     }
     assert!(matches!(
-        run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut WrongRetirement),
+        run_cell_split_dispatch_automation_v1(&split, &receipt, &mut owner, &mut WrongRetirement),
         Err(CellSplitAutomationErrorV1::Binding(
             "retirement tombstone receipt"
         ))
@@ -438,7 +438,7 @@ fn automation_rejects_wrong_retirement_tombstone_receipt() {
 #[test]
 fn retirement_failure_cannot_mint_a_rollback_receipt() {
     struct FailedRetirement;
-    impl CellSplitAutomationExecutorV1 for FailedRetirement {
+    impl CellSplitDispatchAutomationExecutorV1 for FailedRetirement {
         type Error = &'static str;
 
         fn evaluate(
@@ -464,7 +464,7 @@ fn retirement_failure_cannot_mint_a_rollback_receipt() {
     let receipt = proposal(&split);
     let mut owner = CellSplitInMemoryJournalOwnerV1::default();
     assert!(matches!(
-        run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut FailedRetirement),
+        run_cell_split_dispatch_automation_v1(&split, &receipt, &mut owner, &mut FailedRetirement),
         Err(CellSplitAutomationErrorV1::Executor(message))
             if message.contains("provider outcome unknown")
     ));
@@ -478,7 +478,7 @@ fn reopened_retirement_reconciles_only_a_real_matching_tombstone() {
     struct ReconcileOnly {
         observed: Option<Digest32>,
     }
-    impl CellSplitAutomationExecutorV1 for ReconcileOnly {
+    impl CellSplitDispatchAutomationExecutorV1 for ReconcileOnly {
         type Error = &'static str;
 
         fn evaluate(
@@ -526,7 +526,7 @@ fn reopened_retirement_reconciles_only_a_real_matching_tombstone() {
         .unwrap();
     owner.commit(&journal).unwrap();
 
-    let unchanged = run_cell_split_automation_v1(
+    let unchanged = run_cell_split_dispatch_automation_v1(
         &split,
         &proposal,
         &mut owner,
@@ -536,7 +536,7 @@ fn reopened_retirement_reconciles_only_a_real_matching_tombstone() {
     assert_eq!(unchanged.state, CellSplitLifecycleStateV1::Retained);
 
     assert!(matches!(
-        run_cell_split_automation_v1(
+        run_cell_split_dispatch_automation_v1(
             &split,
             &proposal,
             &mut owner,
@@ -548,7 +548,7 @@ fn reopened_retirement_reconciles_only_a_real_matching_tombstone() {
             "reopened retirement tombstone receipt"
         ))
     ));
-    let recovered = run_cell_split_automation_v1(
+    let recovered = run_cell_split_dispatch_automation_v1(
         &split,
         &proposal,
         &mut owner,
@@ -573,16 +573,18 @@ fn automation_runs_proposal_evaluation_canary_retain_and_retire() {
         evaluate_disposition: CellSplitEvaluationDispositionV1::EligibleForCanary,
         ..Executor::default()
     };
-    let outcome = run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut executor)
-        .expect("automation");
+    let outcome =
+        run_cell_split_dispatch_automation_v1(&split, &receipt, &mut owner, &mut executor)
+            .expect("automation");
     assert_eq!(outcome.state, CellSplitLifecycleStateV1::Retired);
     assert!(executor.retired);
     let journal = owner.load(&split.split_id).expect("load").expect("journal");
     assert_eq!(journal.events.len(), 5);
     assert_eq!(journal.current_state, CellSplitLifecycleStateV1::Retired);
 
-    let replayed = run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut executor)
-        .expect("terminal replay");
+    let replayed =
+        run_cell_split_dispatch_automation_v1(&split, &receipt, &mut owner, &mut executor)
+            .expect("terminal replay");
     assert_eq!(replayed.state, CellSplitLifecycleStateV1::Retired);
 }
 
@@ -596,8 +598,9 @@ fn automation_quarantines_failed_canary_and_never_retires() {
         canary_failures: 10,
         ..Executor::default()
     };
-    let outcome = run_cell_split_automation_v1(&split, &receipt, &mut owner, &mut executor)
-        .expect("automation");
+    let outcome =
+        run_cell_split_dispatch_automation_v1(&split, &receipt, &mut owner, &mut executor)
+            .expect("automation");
     assert_eq!(outcome.state, CellSplitLifecycleStateV1::Quarantined);
     assert!(!executor.retired);
 }
@@ -621,8 +624,9 @@ fn learning_ledger_replays_complete_retire_chain_after_restart() {
         evaluate_disposition: CellSplitEvaluationDispositionV1::EligibleForCanary,
         ..Executor::default()
     };
-    let outcome = run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut executor)
-        .expect("durable automation");
+    let outcome =
+        run_cell_split_dispatch_automation_v1(&split, &proposal, &mut owner, &mut executor)
+            .expect("durable automation");
     assert_eq!(outcome.state, CellSplitLifecycleStateV1::Retired);
     let committed = owner.load(&split.split_id).expect("load").expect("journal");
     assert_eq!(committed.events.len(), 5);
@@ -727,7 +731,7 @@ fn pending_canary_reconciles_from_original_owner_without_replaying_any_effect() 
     struct ReadOnlyCanary {
         observed: Option<CellSplitCanaryReceiptV1>,
     }
-    impl CellSplitAutomationExecutorV1 for ReadOnlyCanary {
+    impl CellSplitDispatchAutomationExecutorV1 for ReadOnlyCanary {
         type Error = &'static str;
 
         fn evaluate(
@@ -769,7 +773,7 @@ fn pending_canary_reconciles_from_original_owner_without_replaying_any_effect() 
     owner.commit(&journal).unwrap();
 
     assert!(matches!(
-        run_cell_split_automation_v1(
+        run_cell_split_dispatch_automation_v1(
             &split,
             &proposal,
             &mut owner,
@@ -785,7 +789,7 @@ fn pending_canary_reconciles_from_original_owner_without_replaying_any_effect() 
     );
     let canary = Executor::default().canary(&split).unwrap();
     assert_eq!(
-        run_cell_split_automation_v1(
+        run_cell_split_dispatch_automation_v1(
             &split,
             &proposal,
             &mut owner,
@@ -802,7 +806,7 @@ fn pending_canary_reconciles_from_original_owner_without_replaying_any_effect() 
 #[test]
 fn accepted_evaluation_restarts_from_durable_receipt_without_reevaluation() {
     struct AcceptedOnly;
-    impl CellSplitAutomationExecutorV1 for AcceptedOnly {
+    impl CellSplitDispatchAutomationExecutorV1 for AcceptedOnly {
         type Error = &'static str;
         fn evaluate(
             &mut self,
@@ -829,7 +833,7 @@ fn accepted_evaluation_restarts_from_durable_receipt_without_reevaluation() {
     let mut owner = CellSplitInMemoryJournalOwnerV1::default();
     owner.commit(&journal).unwrap();
     assert_eq!(
-        run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut AcceptedOnly)
+        run_cell_split_dispatch_automation_v1(&split, &proposal, &mut owner, &mut AcceptedOnly)
             .unwrap()
             .state,
         CellSplitLifecycleStateV1::Retired
@@ -839,7 +843,7 @@ fn accepted_evaluation_restarts_from_durable_receipt_without_reevaluation() {
 #[test]
 fn ambiguous_canary_keeps_pending_frontier_instead_of_fabricating_quarantine() {
     struct UnknownCanary;
-    impl CellSplitAutomationExecutorV1 for UnknownCanary {
+    impl CellSplitDispatchAutomationExecutorV1 for UnknownCanary {
         type Error = &'static str;
         fn evaluate(
             &mut self,
@@ -864,7 +868,7 @@ fn ambiguous_canary_keeps_pending_frontier_instead_of_fabricating_quarantine() {
     let proposal = proposal(&split);
     let mut owner = CellSplitInMemoryJournalOwnerV1::default();
     assert!(matches!(
-        run_cell_split_automation_v1(&split, &proposal, &mut owner, &mut UnknownCanary),
+        run_cell_split_dispatch_automation_v1(&split, &proposal, &mut owner, &mut UnknownCanary),
         Err(CellSplitAutomationErrorV1::Executor(message))
             if message.contains("requires reconciliation")
     ));

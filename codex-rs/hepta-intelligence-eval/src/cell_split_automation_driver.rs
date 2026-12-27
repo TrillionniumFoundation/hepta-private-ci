@@ -3,15 +3,15 @@ use super::*;
 /// Execute one deterministic proposal run.  Every state transition is
 /// committed before the next owner callback is entered, so a restart resumes
 /// from the last durable state and never re-enters a retired/rolled-back run.
-pub fn run_cell_split_automation_v1<Owner, Executor>(
+pub fn run_cell_split_dispatch_automation_v1<Owner, Executor>(
     split: &CellSplitV1,
     proposal: &CellSplitProposalReceiptV1,
     owner: &mut Owner,
     executor: &mut Executor,
-) -> Result<CellSplitAutomationOutcomeV1, CellSplitAutomationErrorV1>
+) -> Result<CellSplitDispatchAutomationOutcomeV1, CellSplitAutomationErrorV1>
 where
     Owner: CellSplitAutomationJournalOwnerV1,
-    Executor: CellSplitAutomationExecutorV1,
+    Executor: CellSplitDispatchAutomationExecutorV1,
 {
     proposal.verify_digest()?;
     if proposal.split_id != split.split_id
@@ -152,10 +152,10 @@ fn finish_retirement<Owner, Executor>(
     owner: &mut Owner,
     executor: &mut Executor,
     journal: &mut CellSplitLifecycleJournalV1,
-) -> Result<CellSplitAutomationOutcomeV1, CellSplitAutomationErrorV1>
+) -> Result<CellSplitDispatchAutomationOutcomeV1, CellSplitAutomationErrorV1>
 where
     Owner: CellSplitAutomationJournalOwnerV1,
-    Executor: CellSplitAutomationExecutorV1,
+    Executor: CellSplitDispatchAutomationExecutorV1,
 {
     if split.retirement.disposition == codex_hepta_types::CellParentDispositionV1::Retire {
         match executor.retire(split) {
@@ -181,8 +181,8 @@ where
 fn outcome(
     journal: &CellSplitLifecycleJournalV1,
     proposal: &CellSplitProposalReceiptV1,
-) -> CellSplitAutomationOutcomeV1 {
-    CellSplitAutomationOutcomeV1 {
+) -> CellSplitDispatchAutomationOutcomeV1 {
+    CellSplitDispatchAutomationOutcomeV1 {
         state: journal.current_state,
         journal_head_digest: journal.head_digest,
         proposal_digest: proposal.proposal_digest,

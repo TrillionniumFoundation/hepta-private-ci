@@ -426,6 +426,22 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
             let calls = Cell::new(/*value*/ 0);
             assert!(matches!(
                 recovered.rebuild_terminal_feedback_v1(
+                    &old,
+                    profile(),
+                    /*now*/ 50,
+                    (),
+                    |_, _| {
+                        calls.set(calls.get() + 1);
+                        Ok::<_, Infallible>(())
+                    }
+                ),
+                Err(FeedbackProjectionError::Ledger(
+                    ProductionLedgerError::WitnessLag
+                ))
+            ));
+            assert_eq!(calls.get(), 0);
+            assert!(matches!(
+                recovered.rebuild_terminal_feedback_v1(
                     &current,
                     profile(),
                     /*now*/ 50,

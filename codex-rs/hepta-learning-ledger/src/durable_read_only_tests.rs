@@ -25,7 +25,7 @@ mod data;
 #[path = "durable_read_only_dataset_tests.rs"]
 mod dataset;
 
-static NEXT: AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
 const LIMIT: usize = 8;
 
 struct Fixture {
@@ -35,7 +35,7 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> TestResult<Self> {
-        let sequence = NEXT.fetch_add(1, Ordering::Relaxed);
+        let sequence = NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed);
         let root = std::env::temp_dir().join(format!(
             "hepta-ledger-readonly-{}-{sequence}",
             std::process::id()
@@ -239,7 +239,7 @@ fn ledger_readonly_never_repairs_partial_tails_or_initializes_missing_headers() 
         let fixture = Fixture::new()?;
         fixture.populate()?;
         let mut bytes = fixture.bytes(name)?;
-        bytes.push(1);
+        bytes.push(/*value*/ 1);
         fixture.replace_bytes(name, &bytes)?;
         assert!(matches!(
             fixture.observe(),
@@ -292,7 +292,7 @@ fn ledger_readonly_rejects_segmented_or_sealed_frontiers() -> TestResult {
             DurableLedger::create(fixture.writable("ledger")?, fixture.binding, LIMIT)?;
         let mut witness =
             LedgerWitnessStore::create(fixture.writable("witness")?, fixture.binding)?;
-        let event = events()?.remove(0);
+        let event = events()?.remove(/*index*/ 0);
         let receipt = ledger.append(Digest32::ZERO, event)?;
         witness.advance(
             LedgerWitnessFrontier::empty(),

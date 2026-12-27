@@ -1015,6 +1015,41 @@ impl AutomationStore {
         time: crate::taskflow_clock::TaskFlowClaimTime<'_>,
         lease_duration_ms: u64,
     ) -> Result<TaskFlowRun, TaskFlowError> {
+        self.claim_taskflow_run_inner(
+            run_id,
+            fence,
+            time,
+            lease_duration_ms,
+            /*expected_run*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn claim_taskflow_run_if_unchanged(
+        &self,
+        expected_run: &TaskFlowRun,
+        fence: &TaskFlowFence,
+        now_ms: u64,
+        lease_duration_ms: u64,
+    ) -> Result<TaskFlowRun, TaskFlowError> {
+        self.claim_taskflow_run_inner(
+            &expected_run.run_id,
+            fence,
+            crate::taskflow_clock::TaskFlowClaimTime::Caller(now_ms),
+            lease_duration_ms,
+            Some(expected_run),
+        )
+        .await
+    }
+
+    async fn claim_taskflow_run_inner(
+        &self,
+        run_id: &str,
+        fence: &TaskFlowFence,
+        time: crate::taskflow_clock::TaskFlowClaimTime<'_>,
+        lease_duration_ms: u64,
+        expected_run: Option<&TaskFlowRun>,
+    ) -> Result<TaskFlowRun, TaskFlowError> {
         validate_text(run_id, "run_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(fence)?;
         if lease_duration_ms == 0 {
@@ -1042,6 +1077,9 @@ impl AutomationStore {
         // no concurrent writer can alter the chain between verification and
         // the eventual append.
         let fence_history = verify_taskflow_event_chain_tx(&mut tx, &run).await?;
+        if expected_run.is_some_and(|expected| expected != &run) {
+            return Err(TaskFlowError::StaleFence);
+        }
         // A pre-existing lease has no persisted clock-domain provenance.
         // Never infer takeover eligibility by comparing its number to Unix
         // time, even when that number appears expired. Only the original owner
@@ -2681,3 +2719,7 @@ impl fmt::Display for TaskFlowCommandStatus {
 #[cfg(test)]
 #[path = "taskflow_wait_evidence_tests.rs"]
 mod wait_evidence_tests;
+
+#[cfg(test)]
+#[path = "taskflow_conditional_claim_tests.rs"]
+mod conditional_claim_tests;

@@ -1,7 +1,10 @@
 use std::path::PathBuf;
 
+#[cfg(not(target_os = "linux"))]
 use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
+#[cfg(target_os = "linux")]
+use codex_hepta_agentd::AgentdNotesProductionStartup;
 use codex_hepta_agentd::IntelligenceAuthorityRollbackGuardV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_cognitive_process_bootstrap_v1;
@@ -19,18 +22,26 @@ fn main() -> anyhow::Result<()> {
         let prepare_image = arguments
             .first()
             .is_some_and(|arg| arg == "--prepare-evidence-recovery-image");
-        let config = if prepare_image {
-            None
+        let (config, arguments) = if prepare_image {
+            (None, arguments)
         } else {
-            let config = AgentdConfig::from_process_environment()?;
+            #[cfg(target_os = "linux")]
+            let (config, arguments) =
+                AgentdNotesProductionStartup::from_process_environment(arguments)?;
+            #[cfg(not(target_os = "linux"))]
+            let (config, arguments) = (AgentdConfig::from_process_environment()?, arguments);
             let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
             codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
-            Some(config)
+            (Some(config), arguments)
         };
         Ok(move |arg0_paths| async move {
-            let Some(mut config) = config else {
+            let Some(config) = config else {
                 return prepare_evidence_image(&arguments).await;
             };
+            #[cfg(target_os = "linux")]
+            let (mut config, notes_launch) = config.receive().await?;
+            #[cfg(not(target_os = "linux"))]
+            let mut config = config;
             // Helper re-execs must reach arg0 dispatch before daemon-only flags.
             let mut args = arguments.into_iter();
             let mut authbus_trust = None;
@@ -299,6 +310,14 @@ fn main() -> anyhow::Result<()> {
                 _ => anyhow::bail!(
                     "--evidence-recovery-frontier-file and --evidence-recovery-frontier-trust-file must be supplied together"
                 ),
+            }
+
+            #[cfg(target_os = "linux")]
+            if let Some(notes_launch) = notes_launch {
+                // The explicit finite launch enforces the same recovery trust
+                // prerequisite within its original total startup deadline.
+                notes_launch.run(config).await?;
+                return Ok(());
             }
 
             codex_hepta_agentd::preflight_evidence_recovery(&config).await?;

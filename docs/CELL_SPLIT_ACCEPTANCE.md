@@ -19,7 +19,7 @@ the transition.
 | Nutrition and energy            | Resource budget contract, target-host-only resource evidence gate, and ten-metric long-horizon adapter                                                                                                                                                                                                                              | Independently signed measurements from the actual CPU/GPU/NPU, including communication and migration cost                               |
 | Death and rollback              | Quarantine, rollback, tombstone, terminal lifecycle replay, old-route fence and no-resurrection checks                                                                                                                                                                                                                              | Power-loss/restart and fault-injection evidence proving the parent cannot return                                                        |
 | Tissue coordination             | CNS generation cutover, child activation ordering, parent-route rejection, route fence receipt and replay payload                                                                                                                                                                                                                   | Durable route/registry persistence and a production runtime callsite after governance admission                                         |
-| Survival selection              | Signed no-change baseline, retention, coverage, negative-transfer, cost, failure and rollback evaluation; deterministic `CellSplitProposalSourceV1` plus `run_cell_split_automation_v1` driver; telemetry-triggered `CellSplitProposalSignalV1` and governed `CellSplitV1` planner; fenced `CellSplitTaskFlowJournalOwnerV1` replay | Independent future-window observations plus a target-host commit/restart evidence chain and externally retained learning-ledger witness |
+| Survival selection              | Signed no-change baseline, retention, coverage, negative-transfer, cost, failure and rollback evaluation; deterministic `CellSplitProposalSourceV1` plus `run_cell_split_dispatch_automation_v1` driver plus the original read-only `run_cell_split_automation_v1` coordinator; telemetry-triggered `CellSplitProposalSignalV1` and governed `CellSplitV1` planner; fenced `CellSplitTaskFlowJournalOwnerV1` replay | Independent future-window observations plus a target-host commit/restart evidence chain and externally retained learning-ledger witness |
 
 The role-contract roadmap for Representation, MemoryRead, Predictor, Value,
 Evaluator and the later Planner/Router/ActionProposal/Plasticity profiles is
@@ -47,7 +47,7 @@ deployment receipt.
   parent registry context, derives child identity/generation/lineage,
   inheritance modes, state transforms, route ports, resource budgets and
   rollback references, and runs the complete `CellSplitV1` validator.
-- `CellSplitTaskFlowJournalOwnerV1` registers an immutable TaskFlow definition,
+- `CellSplitTaskFlowEvidenceJournalOwnerV1` registers an immutable TaskFlow definition,
   creates and fences a run, writes each lifecycle event as a TaskFlow
   `Wait`/`Resume` pair, or `WaitWithEvidence`/`Resume` when the lifecycle fact
   has evidence bytes, and persists terminal disposition. The original wait
@@ -55,6 +55,12 @@ deployment receipt.
   to 16 KiB. Reopen consumes bounded, verified event pages against one fixed
   run snapshot. A stale owner, changed snapshot, rewritten prefix or different
   exact-retry payload is rejected, including an empty last payload.
+- `CellSplitTaskFlowJournalOwnerV1` preserves the distinct original bounded
+  csl1/csl2 profile. Full role bytes are retained by the actual witnessed
+  learning ledger; a TaskFlow reference is resolved against that owner and its
+  exact frontier. The two stores do not form an atomic cross-owner commit.
+  `CellSplitAutomationExecutorV1` observes typed retained completions only;
+  missing or indeterminate evidence does not dispatch, retry or retire.
 - `CellSplitProductEvaluationRequestV1` supplies signed raw resource observations
   to the existing product owner before holdout consumption and receipt sealing.
   Six resource metrics bind the exact receipt and future-window payload, while

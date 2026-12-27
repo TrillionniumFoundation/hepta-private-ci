@@ -352,3 +352,133 @@ async fn notes_objective_roundtrip(execution: ExecutionFixture) -> Result<(), Bo
     }
     Ok(())
 }
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn finite_notes_empty_journal_preserves_frozen_profile_refusal() -> Result<(), Box<dyn Error>>
+{
+    for wrong_profile in [false, true] {
+        let NotesHostFixture {
+            directory: _directory,
+            config,
+            host,
+            final_use,
+            issuer,
+            ..
+        } = notes_host_fixture().await?;
+        let target = NotesTargetIdentity {
+            session_instance: "1".repeat(/*n*/ 32),
+            task_id: 1,
+            incarnation: "2".repeat(/*n*/ 32),
+        };
+        let application = Arc::new(Application {
+            target: target.clone(),
+            effects: AtomicUsize::new(/*v*/ 0),
+            observations: AtomicUsize::new(/*v*/ 0),
+            lose_reply: AtomicBool::new(/*v*/ false),
+            receipt: Mutex::new(/*t*/ None),
+        });
+        let host = Arc::new(host.attach_target(
+            final_use,
+            Arc::new(ProductionNotesTarget::new(
+                target.clone(),
+                application.clone(),
+            )?),
+            issuer.clone(),
+        )?);
+        let fixture: Value = serde_json::from_str(include_str!(
+            "../tests/fixtures/notes-objective-literal-v1.json"
+        ))?;
+        let profile_json = serde_json::to_vec(&fixture["profile"])?;
+        let profile = decode_admission_profile_json_v1(&profile_json)?;
+        let profile_digest = profile.digest()?;
+        let configured_digest = if wrong_profile {
+            Digest32::of_bytes(b"distinct-frozen-notes-profile")
+        } else {
+            profile_digest
+        };
+        assert_eq!(configured_digest == profile_digest, !wrong_profile);
+        let config = config
+            .with_production_writer_host(host.clone())?
+            .with_notes_objective(AgentdNotesObjectiveConfig {
+                profile_digest: configured_digest,
+                target,
+            })?;
+        let notes = config.notes_objective().unwrap();
+        let configured_host = config.production_writer_host().unwrap();
+        let (identity, registry, _lock) = config.into_parts();
+        registry.compare_and_transition(
+            &identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )?;
+        let state = AgentdState::new(identity, registry, /*event_capacity*/ 16)?;
+        state.refresh_generation()?;
+        state
+            .attach_cognitive_store(host.cognitive_runtime().available_store().unwrap().clone())?;
+        state.attach_production_operations(configured_host)?;
+        state.mark_runtime_prerequisites_ready()?;
+        state.mark_app_server_ready()?;
+        fs::set_permissions(
+            &state.identity().home_root,
+            fs::Permissions::from_mode(/*mode*/ 0o700),
+        )?;
+        let key = SigningKey::from_bytes(&[67; 32]);
+        attach_test_trust(&state, &key).await?;
+        let profile_file = state
+            .identity()
+            .home_root
+            .join("notes-empty-journal-profile.json");
+        fs::write(&profile_file, profile_json)?;
+        fs::set_permissions(&profile_file, fs::Permissions::from_mode(/*mode*/ 0o600))?;
+        state.notes_objective.set(notes).unwrap();
+        let journal_path = state
+            .identity()
+            .home_root
+            .join("objective-run-start-v1")
+            .join("journal.bin");
+        assert!(!journal_path.exists());
+        let runtime =
+            crate::objective_runtime::ObjectiveRuntimeHost::open(state.identity(), &profile_file)?;
+        let original_journal = fs::read(&journal_path)?;
+        assert!(!original_journal.is_empty());
+        assert!(state.objective_admission_ready()?);
+        let result = runtime.reconcile_notes_organ(
+            &state,
+            /*current_generation*/ 2,
+            crate::authbus_ingress::now_ms()?,
+        );
+        if wrong_profile {
+            assert!(
+                matches!(result, Err(crate::AgentdError::Invalid(ref message))
+                    if message == "finite Notes execution requires its original dedicated owner")
+            );
+        } else {
+            result?;
+        }
+        assert_eq!(fs::read(&journal_path)?, original_journal);
+        assert_eq!(application.effects.load(Ordering::SeqCst), 0);
+        assert_eq!(application.observations.load(Ordering::SeqCst), 0);
+        assert_eq!(issuer.requests.load(Ordering::SeqCst), 0);
+        let response = state
+            .response(
+                /*request_id*/ 11,
+                /*spawn_generation*/ 1,
+                crate::AgentdMethod::RunStatus {
+                    run_id: "empty-notes-journal-unpublished".into(),
+                },
+            )
+            .await?;
+        assert!(matches!(
+            response.payload,
+            crate::AgentdPayload::RunStatus { run: None }
+        ));
+        drop(runtime);
+        drop(state);
+        Arc::try_unwrap(host)
+            .map_err(|_| "empty-journal fixture retained its writer host")?
+            .close()
+            .await?;
+    }
+    Ok(())
+}

@@ -292,6 +292,36 @@ impl CellSplitLifecycleJournalV1 {
         )
     }
 
+    /// Retain a reference to a typed completion already verified by the owner.
+    ///
+    /// This method does not dispatch retirement, authenticate an external
+    /// completion, or grant authority. The durable owner must retain and
+    /// revalidate that record with the exact split and retirement plan.
+    pub fn retire_with_completion_receipt(
+        &mut self,
+        split: &CellSplitV1,
+        completion_digest: Digest32,
+    ) -> Result<(), CellSplitLifecycleErrorV1> {
+        split
+            .validate_plan()
+            .map_err(|_| CellSplitLifecycleErrorV1::Binding)?;
+        if split.split_id != self.split_id
+            || split.retirement.disposition != CellParentDispositionV1::Retire
+        {
+            return Err(CellSplitLifecycleErrorV1::Binding);
+        }
+        if completion_digest.is_zero() || split.retirement.tombstone_digest.is_zero() {
+            return Err(CellSplitLifecycleErrorV1::InvalidEvidence);
+        }
+        let mut bytes = b"hepta.learning.cell-split.retirement-completion.v1".to_vec();
+        bytes.extend_from_slice(split.retirement.tombstone_digest.as_array());
+        bytes.extend_from_slice(completion_digest.as_array());
+        self.transition(
+            CellSplitLifecycleStateV1::Retired,
+            Digest32::of_bytes(&bytes),
+        )
+    }
+
     pub fn rollback(
         &mut self,
         split: &CellSplitV1,

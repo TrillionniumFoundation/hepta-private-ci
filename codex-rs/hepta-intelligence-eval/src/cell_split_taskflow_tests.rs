@@ -54,7 +54,7 @@ fn role_replay() -> CellRoleQualificationReplayV1 {
 async fn invalid_journal_and_oversized_payload_leave_taskflow_untouched() {
     let fixture = TaskFlowFixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
-    let owner = CellSplitTaskFlowJournalOwnerV1::new(
+    let owner = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store.clone(),
         taskflow_fence(/*generation*/ 1),
         /*lease_duration_ms*/ 100,
@@ -95,7 +95,7 @@ async fn invalid_journal_and_oversized_payload_leave_taskflow_untouched() {
 async fn complete_role_payload_replays_and_retries_bind_the_last_record_including_empty() {
     let fixture = TaskFlowFixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
-    let owner = CellSplitTaskFlowJournalOwnerV1::new(
+    let owner = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store.clone(),
         taskflow_fence(/*generation*/ 1),
         /*lease_duration_ms*/ 100,
@@ -179,7 +179,7 @@ async fn complete_role_payload_replays_and_retries_bind_the_last_record_includin
         Some(second)
     );
     drop(owner);
-    let reopened = CellSplitTaskFlowJournalOwnerV1::new(
+    let reopened = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store,
         taskflow_fence(/*generation*/ 2),
         /*lease_duration_ms*/ 100,
@@ -202,7 +202,7 @@ async fn complete_role_payload_replays_and_retries_bind_the_last_record_includin
 async fn lifecycle_replay_consumes_every_verified_page() {
     let fixture = TaskFlowFixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
-    let owner = CellSplitTaskFlowJournalOwnerV1::new(
+    let owner = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
         store.clone(),
         taskflow_fence(/*generation*/ 1),
         /*lease_duration_ms*/ 100,
@@ -237,7 +237,7 @@ async fn terminal_retry_completes_wait_and_resume_crash_boundaries_once() {
     for resume_before_crash in [false, true] {
         let fixture = TaskFlowFixture::new();
         let store = AutomationStore::open(&fixture.layout).await.expect("store");
-        let owner = CellSplitTaskFlowJournalOwnerV1::new(
+        let owner = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
             store.clone(),
             taskflow_fence(/*generation*/ 1),
             /*lease_duration_ms*/ 1,
@@ -300,7 +300,7 @@ async fn terminal_retry_completes_wait_and_resume_crash_boundaries_once() {
                 .expect("persist resume");
         }
         drop(owner);
-        let reopened = CellSplitTaskFlowJournalOwnerV1::new(
+        let reopened = CellSplitTaskFlowEvidenceJournalOwnerV1::new(
             store.clone(),
             taskflow_fence(/*generation*/ 2),
             /*lease_duration_ms*/ 100,

@@ -5,6 +5,7 @@
 //! App Server, automation plane or federation reader. It does not install
 //! authority, initialize an owner, or retry an unknown application effect.
 
+use std::os::fd::OwnedFd;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -27,7 +28,7 @@ pub async fn run_notes_organ(
     config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
 ) -> Result<(), AgentdError> {
-    run_notes_organ_with_evidence_owner(config, root, None).await
+    run_notes_organ_with_evidence_owner(config, root, None, None).await
 }
 
 /// Trusted startup may explicitly attach one old retained operation to the
@@ -38,16 +39,28 @@ pub async fn run_notes_organ_with_previous_recovery(
     root: Arc<AgentdRootAuthoritySession>,
     previous: crate::AgentdNotesPreviousRecoveryLaunch,
 ) -> Result<(), AgentdError> {
-    run_notes_organ_with_evidence_owner(config, root, Some(previous)).await
+    run_notes_organ_with_evidence_owner(config, root, Some(previous), None).await
+}
+
+/// Consume the original finite profile's sole inherited control capability.
+/// Its Root owner retains pathname cleanup; no App Server right is fabricated.
+pub(crate) async fn run_notes_organ_from_root_control(
+    config: AgentdConfig,
+    root: Arc<AgentdRootAuthoritySession>,
+    control: OwnedFd,
+) -> Result<(), AgentdError> {
+    run_notes_organ_with_evidence_owner(config, root, None, Some(control)).await
 }
 
 async fn run_notes_organ_with_evidence_owner(
     config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
     previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
+    root_control: Option<OwnedFd>,
 ) -> Result<(), AgentdError> {
     let evidence_owner = crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config).await?;
-    let result = run_notes_organ_inner(config, root, previous, evidence_owner.store()).await;
+    let result =
+        run_notes_organ_inner(config, root, previous, evidence_owner.store(), root_control).await;
     let closed = evidence_owner.close().await;
     match (result, closed) {
         (Err(error), _) => Err(error),
@@ -60,6 +73,7 @@ async fn run_notes_organ_inner(
     root: Arc<AgentdRootAuthoritySession>,
     previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
     recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
+    root_control: Option<OwnedFd>,
 ) -> Result<(), AgentdError> {
     let runtime_handle = tokio::runtime::Handle::current();
     if runtime_handle.runtime_flavor() != tokio::runtime::RuntimeFlavor::MultiThread
@@ -180,8 +194,16 @@ async fn run_notes_organ_inner(
     state.attach_cognitive_store(Arc::clone(store))?;
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
-    let control = match sockets {
-        crate::config::AgentdSocketInputs::Bind => {
+    let control = match (root_control, sockets) {
+        (Some(control), crate::config::AgentdSocketInputs::Bind) => {
+            AgentdControlServer::from_root_bound(
+                control,
+                &identity.control_socket,
+                Arc::clone(&state),
+                cancellation.clone(),
+            )?
+        }
+        (None, crate::config::AgentdSocketInputs::Bind) => {
             AgentdControlServer::bind(
                 identity.control_socket.clone(),
                 Arc::clone(&state),
@@ -189,10 +211,13 @@ async fn run_notes_organ_inner(
             )
             .await?
         }
-        crate::config::AgentdSocketInputs::RootBound {
-            control,
-            app_server,
-        } => {
+        (
+            None,
+            crate::config::AgentdSocketInputs::RootBound {
+                control,
+                app_server,
+            },
+        ) => {
             // Root retains pathname cleanup; the unused App Server descriptor
             // is never made listening by this finite profile.
             drop(app_server);
@@ -202,6 +227,11 @@ async fn run_notes_organ_inner(
                 Arc::clone(&state),
                 cancellation.clone(),
             )?
+        }
+        (Some(_), crate::config::AgentdSocketInputs::RootBound { .. }) => {
+            return Err(AgentdError::Invalid(
+                "finite Notes received duplicate original control capabilities".into(),
+            ));
         }
     };
     // Binding and every fallible owner open precede readiness/task startup.
@@ -318,7 +348,7 @@ async fn monitor(
             let objective = state.objective_runtime.get().ok_or_else(|| {
                 AgentdError::Protocol("original Objective owner disappeared".into())
             })?;
-            objective.reconcile(
+            objective.reconcile_notes_organ(
                 &state,
                 state.current_generation()?,
                 crate::authbus_ingress::now_ms()?,

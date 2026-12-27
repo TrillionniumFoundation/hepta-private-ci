@@ -186,10 +186,13 @@ impl CellSplitLongHorizonEvaluationReceiptV1 {
         {
             return Err(CellSplitEvaluationErrorV1::Binding("evaluated subject"));
         }
-        split.evaluation = self.binding.clone();
-        split
+        let mut candidate = split.clone();
+        candidate.evaluation = self.binding.clone();
+        candidate
             .validate()
-            .map_err(|_| CellSplitEvaluationErrorV1::Binding("complete contract"))
+            .map_err(|_| CellSplitEvaluationErrorV1::Binding("complete contract"))?;
+        *split = candidate;
+        Ok(())
     }
 
     pub fn verify_contract(&self, split: &CellSplitV1) -> Result<(), CellSplitEvaluationErrorV1> {
@@ -221,7 +224,7 @@ impl StdError for CellSplitEvaluationErrorV1 {}
 /// Reuse the production estimator/holdout receipt and reverify all signatures
 /// under the current host trust snapshot. No local sample counter can bypass
 /// this entrypoint or manufacture an independent future-window observation.
-pub fn evaluate_cell_split_long_horizon_v1(
+pub fn evaluate_cell_split_long_horizon_with_standalone_resource_v1(
     request: CellSplitEvaluationRequestV1<'_>,
     verifier: &LearningEvidenceVerifierV1,
     now_unix_micros: u64,
@@ -492,3 +495,8 @@ pub(crate) fn push_id(bytes: &mut Vec<u8>, id: &StableId) {
     bytes.extend_from_slice(&(value.len() as u32).to_be_bytes());
     bytes.extend_from_slice(value);
 }
+
+#[path = "cell_split_evaluation_observed.rs"]
+mod observed;
+pub use observed::cell_split_resource_observation_signing_payload_v2;
+pub use observed::evaluate_cell_split_long_horizon_v1;

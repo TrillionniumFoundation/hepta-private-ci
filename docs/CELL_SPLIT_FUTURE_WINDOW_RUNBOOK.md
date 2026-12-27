@@ -11,6 +11,38 @@ route cutover, inject a power loss, obtain hardware attestation, or collect
 future-calendar outcomes. Those operations remain the responsibility of the
 deployment owner and an independently controlled observer.
 
+## Explicit evaluator and persistence profiles
+
+The standalone-resource producer sequence below uses
+`evaluate_cell_split_long_horizon_with_standalone_resource_v1`. The original
+`evaluate_cell_split_long_horizon_v1` remains the joint observed-bundle entry.
+It requires a separate observer attestation after the exact product bundle is
+available; it does not accept the standalone signature as that attestation.
+
+The resource observer signs the exact bytes from
+`cell_split_resource_observation_signing_payload_v2`. That V2 domain binds the
+resource receipt, sealed temporal execution, complete evaluation metrics and
+roles, and observed timing. `observed_window_digest` must equal the digest of
+`future_window_signing_payload_v1` for that exact evaluation and duration.
+The older standalone resource signature does not satisfy this joint binding;
+metric support digests retain their estimator-specific domains.
+
+TaskFlow reads remain bounded by the registered workflow and owner. Full role
+replay bytes belong to the witnessed CellSplit learning-ledger owner, while
+TaskFlow carries a bounded reference. The stores do not form one atomic
+transaction. Recovery reconciles their retained evidence; missing, pending or
+indeterminate completion is not success. A confirmed retirement after
+`Retained` requires its own completion evidence. Replay does not dispatch or
+prove an external effect.
+
+`CellSplitTaskFlowJournalOwnerV1` names that original witnessed-reference
+profile. `CellSplitTaskFlowEvidenceJournalOwnerV1` separately names the existing
+WaitWithEvidence carrier. Hosts must retain the chosen storage profile and its
+actual owner; these APIs do not silently convert one history into the other.
+`run_cell_split_automation_v1` consumes retained completions only.
+`run_cell_split_dispatch_automation_v1` preserves the explicit execution path
+and its unknown-ACK/no-repeat reconciliation.
+
 ## Fail-closed preflight
 
 Stop before running the lifecycle when any of the following is unavailable:
@@ -166,7 +198,7 @@ The production evaluation sequence is:
 3. Call the resource-aware producer, which consumes the original fenced holdout,
    releases its sealed observations once, and evaluates candidate and baseline.
 4. Qualify and persist the signed decision through the existing product owner.
-5. Call `evaluate_cell_split_long_horizon_v1` with the same resource and timing
+5. Call `evaluate_cell_split_long_horizon_with_standalone_resource_v1` with the same resource and timing
    evidence, then append lifecycle evidence to TaskFlow and the learning ledger.
 
 ```rust
@@ -202,7 +234,7 @@ original encoding.
 The typed evaluation entrypoint is:
 
 ```rust
-let evaluation = evaluate_cell_split_long_horizon_v1(
+let evaluation = evaluate_cell_split_long_horizon_with_standalone_resource_v1(
     CellSplitEvaluationRequestV1 {
         split: &split,
         profile: &profile,

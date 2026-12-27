@@ -71,12 +71,12 @@ fn child_cleanup_and_poisoned_registry_do_not_unlock_live_lock() {
         pid: lease.pid ^ u32::MAX,
         ..lease
     };
+    // The inherited-process gate must return before touching this held mutex.
+    let guard = registry.lock().unwrap();
     release_registered(&registry, &file, child_copy);
     fixture.assert_busy();
-    assert_eq!(
-        registry.lock().unwrap().leases.get(&identity),
-        Some(&lease.nonce)
-    );
+    assert_eq!(guard.leases.get(&identity), Some(&lease.nonce));
+    drop(guard);
     let poisoned = std::panic::catch_unwind(|| {
         let _guard = registry.lock().unwrap();
         panic!("poison local test registry");
@@ -85,4 +85,26 @@ fn child_cleanup_and_poisoned_registry_do_not_unlock_live_lock() {
     release_registered(&registry, &file, lease);
     fixture.assert_busy();
     file.unlock().unwrap();
+}
+
+#[test]
+fn unlock_failure_quarantines_and_absent_reservation_never_unlocks() {
+    let identity = Identity(1, 2);
+    let mut registry = Registry::new();
+    let lease = registry.reserve(identity, /*pid*/ 101).unwrap();
+    registry.release(lease, || Err(io::Error::other("injected unlock failure")));
+    assert_eq!(registry.leases, BTreeMap::from([(identity, lease.nonce)]));
+    assert!(matches!(
+        registry.reserve(identity, /*pid*/ 101),
+        Err(TryLockError::WouldBlock)
+    ));
+    registry.release(lease, || Ok(()));
+    assert!(registry.leases.is_empty());
+    let called = Cell::new(/*value*/ false);
+    registry.release(lease, || {
+        called.set(/*val*/ true);
+        Ok(())
+    });
+    assert!(!called.get());
+    assert!(registry.leases.is_empty());
 }

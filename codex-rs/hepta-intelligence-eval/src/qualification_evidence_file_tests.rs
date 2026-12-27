@@ -172,6 +172,101 @@ fn changed_full_decision_or_execution_never_overwrites_existing_record() {
 }
 
 #[test]
+fn every_truncation_corruption_wrong_digest_and_noncanonical_decision_rejects() {
+    let expected = decision();
+    let execution = digest("execution");
+    let bytes = codec::encode(execution, &expected).unwrap();
+    for cut in 0..bytes.len() {
+        let dir = TestDir::new();
+        let path = dir.path();
+        fs::write(&path, &bytes[..cut]).unwrap();
+        let mut sink = FileProductQualificationEvidenceSinkV1::new(&path).unwrap();
+        assert_eq!(
+            sink.persist(execution, &expected),
+            Err(ProductEvidenceSinkErrorV1::Rejected)
+        );
+        assert!(
+            read_product_qualification_evidence_v1(&path, Digest32::of_bytes(&bytes[..cut]))
+                .is_err()
+        );
+        assert_eq!(fs::read(&path).unwrap(), bytes[..cut]);
+    }
+    let dir = TestDir::new();
+    let path = dir.path();
+    fs::write(&path, &bytes).unwrap();
+    assert!(read_product_qualification_evidence_v1(&path, digest("wrong digest")).is_err());
+    let mut altered = bytes;
+    altered[20] ^= 1;
+    fs::write(&path, &altered).unwrap();
+    assert!(read_product_qualification_evidence_v1(&path, Digest32::of_bytes(&altered)).is_err());
+    // Rehashing the outer file and inner checksum cannot authorize grant bits
+    // or extend the exact versioned record with unchecked trailing fields.
+    for mode in ["authority", "trailing"] {
+        let mut altered = codec::encode(execution, &expected).unwrap();
+        altered.truncate(altered.len() - 32);
+        if mode == "authority" {
+            *altered.last_mut().unwrap() = 1;
+        } else {
+            altered.push(/*value*/ 0);
+        }
+        let checksum = Digest32::of_bytes(
+            &[
+                b"hepta.product-qualification-record.checksum.v1".as_slice(),
+                altered.as_slice(),
+            ]
+            .concat(),
+        );
+        altered.extend_from_slice(checksum.as_array());
+        fs::write(&path, &altered).unwrap();
+        assert!(
+            read_product_qualification_evidence_v1(&path, Digest32::of_bytes(&altered)).is_err()
+        );
+    }
+    assert!(codec::encode(Digest32::ZERO, &expected).is_err());
+    let mut noncanonical = expected;
+    noncanonical.decision.failed_metrics.reverse();
+    assert!(codec::encode(execution, &noncanonical).is_err());
+    noncanonical.decision.failed_metrics = vec![StableId::new("metric").unwrap(); 129];
+    assert!(codec::encode(execution, &noncanonical).is_err());
+}
+
+#[test]
+fn symlinks_nonregular_paths_replaced_parent_and_oversized_files_fail_closed() {
+    use std::os::unix::fs::symlink;
+    let dir = TestDir::new();
+    let target = dir.0.join("target");
+    fs::write(&target, b"untouched").unwrap();
+    let link = dir.path();
+    symlink(&target, &link).unwrap();
+    let mut sink = FileProductQualificationEvidenceSinkV1::new(&link).unwrap();
+    assert!(sink.persist(digest("execution"), &decision()).is_err());
+    assert!(read_product_qualification_evidence_v1(&link, digest("untouched")).is_err());
+    assert_eq!(fs::read(&target).unwrap(), b"untouched");
+    let directory = dir.0.join("directory");
+    fs::create_dir(&directory).unwrap();
+    assert!(
+        FileProductQualificationEvidenceSinkV1::new(&directory)
+            .unwrap()
+            .persist(digest("execution"), &decision())
+            .is_err()
+    );
+    let oversized = dir.0.join("oversized");
+    fs::write(&oversized, vec![0; MAX_EVIDENCE_BYTES as usize + 1]).unwrap();
+    assert!(read_product_qualification_evidence_v1(&oversized, digest("wrong")).is_err());
+    assert!(FileProductQualificationEvidenceSinkV1::new("relative/path").is_err());
+    let nested = dir.0.join("pinned");
+    fs::create_dir(&nested).unwrap();
+    let mut pinned = FileProductQualificationEvidenceSinkV1::new(nested.join("evidence")).unwrap();
+    fs::rename(&nested, dir.0.join("retired-parent")).unwrap();
+    fs::create_dir(&nested).unwrap();
+    assert_eq!(
+        pinned.persist(digest("execution"), &decision()),
+        Err(ProductEvidenceSinkErrorV1::Indeterminate)
+    );
+    assert!(!nested.join("evidence").exists());
+}
+
+#[test]
 fn concurrent_different_creators_cannot_both_acknowledge_and_busy_readers_refuse() {
     let dir = TestDir::new();
     let path = dir.path();
