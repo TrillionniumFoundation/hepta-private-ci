@@ -64,6 +64,24 @@ def play(peers,proposals,task,order,model,mode,stamp):
     ready = time.perf_counter_ns()
     pending = [b""]*N
     state = [[0]*60 for _ in range(N)]
+    selective = mode in (3,4)
+    if selective:
+        from .desk_lazy import proposal,light,unpack,priorities
+        rank = priorities(proposals,model)
+        common = [0]*60
+        confirmed = [0]*N
+
+    def advise(i,x):
+        g = common[x]
+        used = sum(1<<a for a in played[i])
+        d = (proposal(rank,x,used,g,state[i][x]) if mode==3 else
+             light(rank,x,used,g,confirmed[i]))
+        if d:
+            state[i][x] |= unpack(d)
+            if state[i][x]>>5:
+                confirmed[i] |= 1<<x
+        return d
+
     calls = wins = 0
     log,ns = [],[]
     for t in range(576):
@@ -73,6 +91,8 @@ def play(peers,proposals,task,order,model,mode,stamp):
         success = [False]*N
         delta = [set() for _ in range(N)]
         for i,(p,extra) in enumerate(zip(paths,pending)):
+            if selective:
+                extra = advise(i,p[0][0])
             send(i,"session",MSG.pack(b"S",t,p[0][0])+extra,len(extra))
         active = list(range(N))
         while active:
@@ -96,20 +116,27 @@ def play(peers,proposals,task,order,model,mode,stamp):
                 else:
                     reply = p[len(played[i])][0]
                     follow.append(i)
-                send(i,"service",MSG.pack(b"R",t,reply))
+                extra = advise(i,reply) if selective and reply<60 else b""
+                send(i,"service",MSG.pack(b"R",t,reply)+extra,len(extra))
             active = follow
         if mode==1:
             for i in range(N):
                 proof(recv(i,"feedback"),t,i,delta[i])
         full = set().union(*delta)
+        if selective:
+            update(common,full)
         for i in range(N):
-            if mode:
+            if selective:
+                for x,v in delta[i]:
+                    if v>=5:
+                        confirmed[i] |= 1<<x
+            elif mode:
                 d = encode(t,HUB,i,full-delta[i])
                 if mode==1:
                     send(i,"feedback",d)
                 else:
                     pending[i] = d[16:]
-            update(state[i],full if mode else delta[i])
+            update(state[i],full if mode in (1,2) else delta[i])
             log.append([ids[N*t+i],played[i],int(success[i])])
         wins += sum(success)
         ns.append(time.perf_counter_ns()-start)
@@ -140,7 +167,7 @@ def case(table,paths,o,model,mode,ref):
             peers.append(stack.enter_context(left))
             left.settimeout(15)
             with right:
-                args = [sys.executable,"-IB",str(HERE/"desk_node.py"),str(right.fileno())]
+                args = [sys.executable,"-IB",str(HERE/("desk_lazy_node.py" if mode>=3 else "desk_node.py")),str(right.fileno())]
                 p = sp.Popen(args,pass_fds=(right.fileno(),),stdin=sp.DEVNULL,stdout=sp.DEVNULL)
             stack.callback(stop,p)
             workers.append(p)
@@ -151,16 +178,22 @@ def case(table,paths,o,model,mode,ref):
     need([result[k] for k in ("wins","calls","trace")]==[ref[k] for k in ("hits","calls","trace")],"decision")
     changed = sum(result["traffic"]["feedback"])
     unique = sum(ref["announced"])-ref["duplicate"]
-    expected = [0,2*576*N*16+2*N*unique,2*(N*unique-sum(ref["announced"]))][mode]
+    if mode>=3:
+        plan = json.loads((HERE/"desk_lazy.json").read_bytes())
+        want = plan[str(o)+"."+model+".2"][("lazy","light")[mode-3]]
+        expected = want["bytes"]
+        need(result["bytes"]==want["deployed"],"overall")
+    else:
+        expected = [0,2*576*N*16+2*N*unique,2*(N*unique-sum(ref["announced"]))][mode]
     need(changed==expected,"traffic")
     return result
 
 
-def run(args,pilot):
+def run(args,pilot,demand=False):
     table,paths,lock = build(args)
     need(lock==json.loads((HERE/"desk_proposals.json").read_bytes()),"inputs")
     old = json.loads((HERE/"desk_online.json").read_bytes())
-    order = [(model,m) for m in range(3) for model in ("five","bp_m")]
+    order = [(model,m) for m in ((2,3,4) if demand else range(3)) for model in ("five","bp_m")]
     tests = {}
     for turn,o in enumerate(ORDERS[:1] if pilot else ORDERS):
         for model,m in order[turn:]+order[:turn]:
@@ -173,4 +206,4 @@ def run(args,pilot):
 
 
 if __name__=="__main__":
-    print(json.dumps(run(sys.argv[1:6],"--smoke" in sys.argv),separators=(",",":")))
+    print(json.dumps(run(sys.argv[1:6],"--smoke" in sys.argv,"--demand" in sys.argv),separators=(",",":")))
