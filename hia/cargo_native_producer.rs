@@ -828,6 +828,162 @@ fn hia_producer_object(rows: &std::collections::BTreeMap<String, String>) -> Str
     format!("{{\n{}\n}}", fields.join(",\n"))
 }
 
+// Official preparation writes compact JSON. Normalize only this closed
+// string/object selection grammar for the existing receipt readers; callers
+// still hash the original bytes and check every root/role field and value.
+fn hia_producer_selection_json(text: &str) -> String {
+    struct Selection<'a> {
+        bytes: &'a [u8],
+        at: usize,
+    }
+
+    impl Selection<'_> {
+        fn whitespace(&mut self) {
+            while matches!(self.bytes.get(self.at), Some(b' ' | b'\t' | b'\r' | b'\n')) {
+                self.at += 1;
+            }
+        }
+
+        fn take(&mut self, expected: u8) {
+            self.whitespace();
+            assert_eq!(
+                self.bytes.get(self.at),
+                Some(&expected),
+                "producer selection syntax"
+            );
+            self.at += 1;
+        }
+
+        fn string(&mut self) -> String {
+            self.whitespace();
+            let start = self.at;
+            self.take(b'"');
+            loop {
+                match *self
+                    .bytes
+                    .get(self.at)
+                    .expect("unterminated producer selection string")
+                {
+                    b'"' => {
+                        self.at += 1;
+                        return std::str::from_utf8(&self.bytes[start..self.at])
+                            .expect("producer selection string UTF8")
+                            .to_owned();
+                    }
+                    b'\\' => {
+                        self.at += 1;
+                        match *self.bytes.get(self.at).expect("producer selection escape") {
+                            b'"' | b'\\' | b'/' | b'b' | b'f' | b'n' | b'r' | b't' => self.at += 1,
+                            b'u' => {
+                                self.at += 1;
+                                for _ in 0..4 {
+                                    assert!(
+                                        self.bytes.get(self.at).is_some_and(u8::is_ascii_hexdigit),
+                                        "producer selection Unicode escape"
+                                    );
+                                    self.at += 1;
+                                }
+                            }
+                            _ => panic!("invalid producer selection escape"),
+                        }
+                    }
+                    0..=31 => panic!("producer selection string control byte"),
+                    _ => self.at += 1,
+                }
+            }
+        }
+
+        fn object(&mut self, depth: usize) -> String {
+            assert!(depth <= 1, "producer selection nesting");
+            self.take(b'{');
+            self.whitespace();
+            let mut rows = std::collections::BTreeMap::new();
+            if self.bytes.get(self.at) == Some(&b'}') {
+                self.at += 1;
+                return hia_producer_object(&rows);
+            }
+            loop {
+                let quoted = self.string();
+                let key = &quoted[1..quoted.len() - 1];
+                assert!(
+                    !key.is_empty() && key.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'),
+                    "producer selection key"
+                );
+                self.take(b':');
+                self.whitespace();
+                let value = match self.bytes.get(self.at) {
+                    Some(b'"') => self.string(),
+                    Some(b'{') => self.object(depth + 1),
+                    _ => panic!("producer selection value type"),
+                };
+                assert!(
+                    rows.insert(key.to_owned(), value).is_none(),
+                    "duplicate producer selection field"
+                );
+                assert!(
+                    rows.len() <= if depth == 0 { 4 } else { 2 },
+                    "producer selection field count"
+                );
+                self.whitespace();
+                match self.bytes.get(self.at) {
+                    Some(b'}') => {
+                        self.at += 1;
+                        return hia_producer_object(&rows);
+                    }
+                    Some(b',') => self.at += 1,
+                    _ => panic!("producer selection member separator"),
+                }
+            }
+        }
+    }
+
+    let mut parser = Selection {
+        bytes: text.as_bytes(),
+        at: 0,
+    };
+    let normalized = parser.object(0);
+    parser.whitespace();
+    assert_eq!(
+        parser.at,
+        parser.bytes.len(),
+        "trailing producer selection data"
+    );
+    normalized
+}
+
+fn hia_admit_producer_selection(text: &str, receipt: &str) {
+    let config = hia_producer_selection_json(text);
+    assert_eq!(
+        hia_producer_fields(&config),
+        ["schema", "producer", "manifest", "cold_report"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect()
+    );
+    hia_archive_expect(
+        &config,
+        "schema",
+        "\"codex.hia.native-source-selection.v1\"",
+    );
+    for (role, key) in [
+        ("producer", "producer_sha256"),
+        ("manifest", "producer_manifest_sha256"),
+        ("cold_report", "cold_report_sha256"),
+    ] {
+        let row = hia_producer_container(&config, role, '{', '}');
+        assert_eq!(
+            hia_producer_fields(&row),
+            ["path", "sha256"].into_iter().map(str::to_owned).collect()
+        );
+        let path = hia_json_field(&row, "path");
+        assert!(
+            path.starts_with("\"/") && path.ends_with('"'),
+            "absolute producer selection role"
+        );
+        assert_eq!(hia_json_hash(&row, "sha256"), hia_json_hash(receipt, key));
+    }
+}
+
 fn hia_producer_pack_checked(path: &std::path::Path, expected: &str) -> Vec<u8> {
     use std::io::Read;
     const LIMIT: u64 = 64 * 1024 * 1024;
@@ -1054,33 +1210,10 @@ fn hia_admit_producer_batches(
             )
         })
         .collect();
-    let config =
-        std::str::from_utf8(&common_bytes["selection.json"]).expect("producer selection UTF8");
-    assert_eq!(
-        hia_producer_fields(config),
-        ["schema", "producer", "manifest", "cold_report"]
-            .into_iter()
-            .map(str::to_owned)
-            .collect()
+    hia_admit_producer_selection(
+        std::str::from_utf8(&common_bytes["selection.json"]).expect("producer selection UTF8"),
+        receipt,
     );
-    hia_archive_expect(config, "schema", "\"codex.hia.native-source-selection.v1\"");
-    for (role, key) in [
-        ("producer", "producer_sha256"),
-        ("manifest", "producer_manifest_sha256"),
-        ("cold_report", "cold_report_sha256"),
-    ] {
-        let row = hia_producer_container(config, role, '{', '}');
-        assert_eq!(
-            hia_producer_fields(&row),
-            ["path", "sha256"].into_iter().map(str::to_owned).collect()
-        );
-        let path = hia_json_field(&row, "path");
-        assert!(
-            path.starts_with("\"/") && path.ends_with('"'),
-            "absolute producer selection role"
-        );
-        assert_eq!(hia_json_hash(&row, "sha256"), hia_json_hash(receipt, key));
-    }
     let cold = std::str::from_utf8(&common_bytes["cold.json"]).expect("producer cold UTF8");
     hia_archive_expect(cold, "schema", "\"hepta.hia.selfhost-cold-replay.v1\"");
     hia_archive_expect(cold, "status", "\"COLD_SELFHOST_REPLAY_PASS\"");
