@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.cost-share-v2.1-prefix-fixed-inputs.v1",
+  "base": {
+    "A": [
+      "1",
+      "2"
+    ],
+    "c": [
+      "1",
+      "3"
+    ],
+    "l": [
+      "1/10",
+      "1/10"
+    ],
+    "D": "0",
+    "tolerance": "1/10000",
+    "limits": {
+      "iterations": 128
+    }
+  },
+  "source_parent": {
+    "commit": "c8dd7131fd1c82d3319a63f397bb22dda78d4805",
+    "source_blob": "e174e1e8a846498679b36e6f6b8da333097b3d3c",
+    "source_sha256": "256de55fe25d486c1d4673f1ab67e2fae537e87930fbfdc2a381941cf5f4dad3"
+  },
+  "base_provenance": {
+    "original_file": "FIXTURES.jsonl",
+    "bytes": 5069,
+    "sha256": "f55f90aec673ed4e085c5d8c9e8bd4654058eded8e176d36a64bd9ec4c4174d6",
+    "base_fields_received_from_Root": true,
+    "whole_fixture_file_read_by_peer": false
+  },
+  "cases": [
+    {
+      "input": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "c": [
+          "1",
+          "3"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "D": "0",
+        "tolerance": "0",
+        "limits": {
+          "iterations": 128,
+          "operations": 179
+        }
+      },
+      "expected": {
+        "id": "operations_179",
+        "operations": 179,
+        "evaluations": 1,
+        "updates": 0,
+        "line_searches": 1,
+        "trial_attempts": 1,
+        "trial_returns": 1,
+        "bisections": 0,
+        "history_length": 1,
+        "pending_iteration": 0,
+        "status": "budget_exhausted",
+        "reason": "rational_operations"
+      }
+    },
+    {
+      "input": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "c": [
+          "1",
+          "3"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "D": "0",
+        "tolerance": "0",
+        "limits": {
+          "iterations": 128,
+          "operations": 180
+        }
+      },
+      "expected": {
+        "id": "operations_180",
+        "operations": 180,
+        "evaluations": 1,
+        "updates": 0,
+        "line_searches": 1,
+        "trial_attempts": 1,
+        "trial_returns": 1,
+        "bisections": 0,
+        "history_length": 1,
+        "pending_iteration": 0,
+        "status": "budget_exhausted",
+        "reason": "rational_operations"
+      }
+    },
+    {
+      "input": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "c": [
+          "1",
+          "3"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "D": "0",
+        "tolerance": "0",
+        "limits": {
+          "iterations": 128,
+          "operations": 2000
+        }
+      },
+      "expected": {
+        "id": "operations_2000",
+        "operations": 2000,
+        "evaluations": 2,
+        "updates": 1,
+        "line_searches": 2,
+        "trial_attempts": 52,
+        "trial_returns": 51,
+        "bisections": 48,
+        "history_length": 2,
+        "pending_iteration": 1,
+        "status": "budget_exhausted",
+        "reason": "rational_operations"
+      }
+    },
+    {
+      "input": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "c": [
+          "1",
+          "3"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "D": "0",
+        "tolerance": "1/10000",
+        "limits": {
+          "iterations": 128
+        }
+      },
+      "expected": {
+        "id": "normal",
+        "operations": 1120,
+        "evaluations": 2,
+        "updates": 1,
+        "line_searches": 1,
+        "trial_attempts": 26,
+        "trial_returns": 26,
+        "bisections": 24,
+        "history_length": 2,
+        "pending_iteration": null,
+        "status": "optimal_within_tolerance",
+        "reason": null
+      }
+    },
+    {
+      "input": {
+        "A": [
+          "1",
+          "2"
+        ],
+        "c": [
+          "1",
+          "3"
+        ],
+        "l": [
+          "1/10",
+          "1/10"
+        ],
+        "D": "0",
+        "tolerance": "1/10000",
+        "limits": {
+          "iterations": 128,
+          "history_bytes": 1
+        }
+      },
+      "expected": {
+        "id": "history_bytes_1",
+        "operations": 140,
+        "evaluations": 0,
+        "updates": 0,
+        "line_searches": 0,
+        "trial_attempts": 0,
+        "trial_returns": 0,
+        "bisections": 0,
+        "history_length": 0,
+        "pending_iteration": null,
+        "status": "budget_exhausted",
+        "reason": "history_bytes"
+      }
+    }
+  ],
+  "exact_first_trial": {
+    "gamma": "1",
+    "point": [
+      "3/4",
+      "1/4"
+    ],
+    "H": "5/6",
+    "value": "76/3",
+    "derivative": "424/9"
+  },
+  "first_accepted_global_bounds": {
+    "lower": "28/3",
+    "upper": "12",
+    "gap": "8/3"
+  },
+  "first_update_gap": "50614009465174753280/17906476224227569806487305387",
+  "numerical_entry_calls_so_far": 0
+}
