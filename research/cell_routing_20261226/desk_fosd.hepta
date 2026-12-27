@@ -1,0 +1,214 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_desk_fosd_v1
+fn f0(input:readbuf, output:mutbuf, work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, work:mutbuf)
+  bytes:usize = buffer.len(input)
+  prefix:usize = const() {"value":8}
+  enough:bool = compare.ge(bytes,prefix)
+  branch enough header(input,output,bytes) shape_error()
+block header(hi:readbuf, ho:mutbuf, length:usize)
+  h0:usize = const() {"value":0}
+  h2:usize = const() {"value":2}
+  h4:usize = const() {"value":4}
+  h6:usize = const() {"value":6}
+  magic:u64 = call(hi,h0) {"function":"half"}
+  n:u64 = call(hi,h2) {"function":"half"}
+  k:u64 = call(hi,h4) {"function":"half"}
+  size:u64 = call(hi,h6) {"function":"half"}
+  ref:u64 = const() {"value":12614}
+  one:u64 = const() {"value":1}
+  limit:u64 = const() {"value":64}
+  tag:bool = compare.eq(magic,ref)
+  positive:bool = compare.le(one,n)
+  mass:bool = compare.le(k,n)
+  live:bool = compare.le(one,size)
+  bounded:bool = compare.le(size,limit)
+  valid_n:bool = bool.and(positive,mass)
+  valid_rows:bool = bool.and(live,bounded)
+  counts:bool = bool.and(valid_n,valid_rows)
+  valid:bool = bool.and(tag,counts)
+  branch valid layout(hi,ho,length,n,k,size) shape_error()
+block layout(li:readbuf, lo:mutbuf, len:usize, ln:u64, lk:u64, ls:u64)
+  stride:usize = const() {"value":4}
+  head:usize = const() {"value":8}
+  nr:usize = int.cast(ls) {"mode":"wrap"}
+  body:usize = int.mul.wrap(nr,stride)
+  target:usize = int.add.wrap(head,body)
+  exact:bool = compare.eq(target,len)
+  branch exact space(li,lo,head,len,ln,lk) shape_error()
+block space(si:readbuf, so:mutbuf, start:usize, end_at:usize, sn:u64, sk:u64)
+  out:usize = buffer.len(so)
+  required:usize = const() {"value":40}
+  capacity:bool = compare.ge(out,required)
+  initial:u64 = const() {"value":204}
+  blank:u64 = const() {"value":0}
+  branch capacity scan(si,so,start,end_at,sn,sk,blank,initial,blank,blank) short_error()
+block scan(vi:readbuf, vo:mutbuf, at:usize, ve:usize, vn:u64, vk:u64, used:u64, prev:u64, nominal:u64, removed:u64)
+  step:usize = const() {"value":1}
+  vp:usize = int.add.wrap(at,step)
+  vq:usize = int.add.wrap(vp,step)
+  left:u8 = buffer.load(vi,at)
+  right:u8 = buffer.load(vi,vp)
+  a:u64 = int.cast(left) {"mode":"wrap"}
+  b:u64 = int.cast(right) {"mode":"wrap"}
+  copies:u64 = call(vi,vq) {"function":"half"}
+  max_code:u64 = const() {"value":7}
+  nothing:u64 = const() {"value":0}
+  va:bool = compare.le(a,max_code)
+  vb:bool = compare.le(b,max_code)
+  pc:bool = compare.lt(nothing,copies)
+  pair:bool = bool.and(va,vb)
+  sane:bool = bool.and(pair,pc)
+  branch sane count(vi,vo,vq,ve,vn,vk,used,prev,nominal,removed,a,b,copies) data_error()
+block count(ci:readbuf, co:mutbuf, count_at:usize, ce:usize, cn:u64, ck:u64, before:u64, cap:u64, prior:u64, spent:u64, old:u64, new:u64, weight:u64)
+  unit:usize = const() {"value":2}
+  after:usize = int.add.wrap(count_at,unit)
+  shift:u64 = const() {"value":102}
+  base:u64 = call(old) {"function":"score"}
+  candidate:u64 = call(new) {"function":"score"}
+  biased:u64 = int.add.wrap(shift,candidate)
+  delta:u64 = int.sub.wrap(biased,base)
+  desc:bool = compare.le(delta,cap)
+  total:u64 = int.add.wrap(before,weight)
+  fits:bool = compare.le(total,cn)
+  good:bool = bool.and(desc,fits)
+  active:bool = compare.lt(before,ck)
+  start_cut:u64 = select(active,before,ck)
+  to_go:u64 = int.sub.wrap(ck,start_cut)
+  inside:bool = compare.lt(to_go,weight)
+  take:u64 = select(inside,to_go,weight)
+  full:u64 = int.mul.wrap(delta,weight)
+  part:u64 = int.mul.wrap(delta,take)
+  raw:u64 = int.add.wrap(prior,full)
+  top:u64 = int.add.wrap(spent,part)
+  branch good tail(ci,co,after,ce,cn,ck,total,delta,raw,top) data_error()
+block tail(ti:readbuf, to:mutbuf, cursor:usize, te:usize, tn:u64, tk:u64, tc:u64, low:u64, gain:u64, drop:u64)
+  last:bool = compare.eq(cursor,te)
+  branch last finish_count(ti,to,te,tn,tk,tc,low,gain,drop) scan(ti,to,cursor,te,tn,tk,tc,low,gain,drop)
+block finish_count(fi:readbuf, fo:mutbuf, fe:usize, fnn:u64, fk:u64, final_count:u64, bottom:u64, original:u64, strip:u64)
+  all:bool = compare.eq(fnn,final_count)
+  keep:u64 = int.sub.wrap(original,strip)
+  added:u64 = int.mul.wrap(bottom,fk)
+  worst:u64 = int.add.wrap(keep,added)
+  flag:u64 = const() {"value":0}
+  three:u64 = const() {"value":3}
+  initial_slack:u64 = int.mul.wrap(fnn,three)
+  branch all threshold(fi,fo,fe,fnn,fk,original,worst,flag,initial_slack) data_error()
+block threshold(qi:readbuf, qo:mutbuf, qe:usize, qn:u64, qk:u64, qorig:u64, qworst:u64, cut:u64, bound:u64)
+  edge:u64 = call(qi,qe,cut,qn,bound) {"function":"margin"}
+  increment:u64 = const() {"value":1}
+  stop:u64 = const() {"value":7}
+  higher:u64 = int.add.wrap(cut,increment)
+  done:bool = compare.eq(higher,stop)
+  branch done emit(qo,qn,qk,qorig,qworst,edge) threshold(qi,qo,qe,qn,qk,qorig,qworst,higher,edge)
+block emit(eo:mutbuf, en:u64, ek:u64, eo_mean:u64, ew_mean:u64, floor:u64)
+  twice:u64 = int.add.wrap(ek,ek)
+  level:u64 = int.add.wrap(en,twice)
+  fee:u64 = const() {"value":102}
+  centre:u64 = int.mul.wrap(en,fee)
+  cdf:bool = compare.le(level,floor)
+  strict:bool = compare.lt(centre,ew_mean)
+  allow:bool = bool.and(cdf,strict)
+  one_word:u64 = const() {"value":1}
+  zero_word:u64 = const() {"value":0}
+  pass:u64 = select(allow,one_word,zero_word)
+  weak:u64 = select(cdf,one_word,zero_word)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":8}
+  p2:usize = const() {"value":16}
+  p3:usize = const() {"value":24}
+  p4:usize = const() {"value":32}
+  w0:u32 = call(eo,p0,pass) {"function":"write_word"}
+  w1:u32 = call(eo,p1,weak) {"function":"write_word"}
+  w2:u32 = call(eo,p2,floor) {"function":"write_word"}
+  w3:u32 = call(eo,p3,eo_mean) {"function":"write_word"}
+  w4:u32 = call(eo,p4,ew_mean) {"function":"write_word"}
+  status:u32 = const() {"value":0}
+  ret(status)
+block shape_error()
+  bad_size:u32 = const() {"value":1}
+  ret(bad_size)
+block data_error()
+  bad_data:u32 = const() {"value":2}
+  ret(bad_data)
+block short_error()
+  shortage:u32 = const() {"value":4}
+  ret(shortage)
+end
+fn score(code:u64) -> (u64) effects() entry(entry)
+block entry(code:u64)
+  boundary:u64 = const() {"value":6}
+  bump:u64 = const() {"value":95}
+  paid:bool = compare.le(boundary,code)
+  prize:u64 = int.add.wrap(code,bump)
+  value:u64 = select(paid,prize,code)
+  ret(value)
+end
+fn half(data:readbuf, pos:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(data:readbuf, pos:usize)
+  next:usize = const() {"value":1}
+  p:usize = int.add.wrap(pos,next)
+  first:u8 = buffer.load(data,pos)
+  second:u8 = buffer.load(data,p)
+  low:u64 = int.cast(first) {"mode":"wrap"}
+  high:u64 = int.cast(second) {"mode":"wrap"}
+  power:u64 = const() {"value":256}
+  upper:u64 = int.mul.wrap(high,power)
+  result:u64 = int.add.wrap(low,upper)
+  ret(result)
+end
+fn margin(data:readbuf, limit:usize, threshold:u64, n:u64, current:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(data:readbuf, limit:usize, threshold:u64, n:u64, current:u64)
+  begin:usize = const() {"value":8}
+  empty:u64 = const() {"value":0}
+  jump row(data,begin,limit,threshold,n,empty,current)
+block row(src:readbuf, at:usize, end_at:usize, x:u64, plus:u64, minus:u64, best:u64)
+  inc:usize = const() {"value":1}
+  size:usize = const() {"value":2}
+  post:usize = int.add.wrap(at,inc)
+  freq:usize = int.add.wrap(post,inc)
+  after:usize = int.add.wrap(freq,size)
+  raw_a:u8 = buffer.load(src,at)
+  raw_b:u8 = buffer.load(src,post)
+  a:u64 = int.cast(raw_a) {"mode":"wrap"}
+  b:u64 = int.cast(raw_b) {"mode":"wrap"}
+  c:u64 = call(src,freq) {"function":"half"}
+  a_low:bool = compare.le(a,x)
+  b_low:bool = compare.le(b,x)
+  a_high:bool = compare.lt(x,a)
+  b_high:bool = compare.lt(x,b)
+  rising:bool = bool.and(a_low,b_high)
+  falling:bool = bool.and(b_low,a_high)
+  zero:u64 = const() {"value":0}
+  rise:u64 = select(rising,c,zero)
+  fall:u64 = select(falling,c,zero)
+  up:u64 = int.add.wrap(plus,rise)
+  down:u64 = int.add.wrap(minus,fall)
+  done:bool = compare.eq(after,end_at)
+  branch done assess(up,down,best) row(src,after,end_at,x,up,down,best)
+block assess(total:u64, penalty:u64, previous:u64)
+  nothing:u64 = const() {"value":0}
+  margin_here:u64 = int.sub.wrap(total,penalty)
+  exists:bool = compare.lt(nothing,penalty)
+  lower:bool = compare.lt(margin_here,previous)
+  take:bool = bool.and(exists,lower)
+  candidate:u64 = select(take,margin_here,previous)
+  ret(candidate)
+end
+fn write_word(buf:mutbuf, at:usize, value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(buf:mutbuf, at:usize, value:u64)
+  width:usize = const() {"value":8}
+  limit:usize = int.add.wrap(at,width)
+  jump emit(buf,at,limit,value)
+block emit(b:mutbuf, pos:usize, end_at:usize, x:u64)
+  digit:u8 = int.cast(x) {"mode":"wrap"}
+  _ = buffer.store(b,pos,digit)
+  one:usize = const() {"value":1}
+  p:usize = int.add.wrap(pos,one)
+  stride:u64 = const() {"value":8}
+  left:u64 = int.shr.checked(x,stride)
+  last:bool = compare.eq(p,end_at)
+  branch last finish() emit(b,p,end_at,left)
+block finish()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
