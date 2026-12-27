@@ -113,6 +113,56 @@ pub(crate) fn current_host_with(
 }
 
 #[cfg(unix)]
+impl ObjectiveRuntimeHost {
+    /// Publish a fresh signed fixture run in this host's real durable journal.
+    pub(crate) fn publish_fresh_test_run(
+        &self,
+        previous: &RunStartRecordV1,
+        run_id: &str,
+        identity: &AgentdIdentity,
+        key: &ed25519_dalek::SigningKey,
+    ) -> RunStartRecordV1 {
+        use ed25519_dalek::Signer;
+
+        let mut record = previous.clone();
+        record.snapshot.run_id = id(run_id);
+        assert_ne!(record.snapshot.run_id, previous.snapshot.run_id);
+        record.authentication.message_id = id(&format!("message.{run_id}"));
+        record.authentication.sequence = previous
+            .authentication
+            .sequence
+            .checked_add(1)
+            .expect("fresh fixture sequence");
+        record.authentication.signed_body_digest = digest(&format!("signed:{run_id}"));
+        let claims = SignedMessageClaims {
+            issuer_id: record.authentication.issuer_id.clone(),
+            key_epoch: Generation::new(record.authentication.key_epoch).unwrap(),
+            message_id: record.authentication.message_id.clone(),
+            subject_id: id(identity.agent_id.as_str()),
+            scope_digest: record.authentication.scope_digest,
+            payload_digest: record.authentication.signed_body_digest,
+            sequence: record.authentication.sequence,
+            expires_at_ms: record.authentication.expires_at_ms,
+        };
+        record.authentication.signature = key.sign(&claims.signing_bytes()).to_bytes();
+        let mut state = self.state.lock().unwrap();
+        assert_eq!(record.admission.profile_digest, self.profile_digest);
+        require_replay_admission(&state, &record.authentication, &record.snapshot.run_id)
+            .expect("fresh signed fixture admission");
+        let before = state.journal.head_digest();
+        state.journal.append(before, record.clone()).unwrap();
+        assert_ne!(state.journal.head_digest(), before);
+        state.highest_sequences = replay_frontier(&state.journal).unwrap();
+        state
+            .journal
+            .get(&record.snapshot.run_id)
+            .unwrap()
+            .expect("published fresh fixture record")
+            .clone()
+    }
+}
+
+#[cfg(unix)]
 #[tokio::test]
 async fn current_read_survives_unrelated_durable_run_admission() {
     use crate::state::TestObjectiveClockCase as ClockCase;

@@ -287,7 +287,7 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
     let crate::AgentdPayload::RunCancellation(cancelled) = cancelled.payload else {
         panic!("expected actual run cancellation")
     };
-    state
+    let released = state
         .response(
             /*request_id*/ 102,
             /*spawn_generation*/ 1,
@@ -298,6 +298,12 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
         )
         .await
         .unwrap();
+    let crate::AgentdPayload::RunReceipt(released) = released.payload else {
+        panic!("expected actual released run receipt")
+    };
+    assert_eq!(released, cancelled.receipt);
+    assert_eq!(state.active_run_count().unwrap(), 0);
+    assert_eq!(state.unresolved_run_count().unwrap(), 0);
     assert!(f.registration.host().is_err());
     let runtime = CancellationToken::new();
     let lifetime = f
@@ -316,10 +322,27 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
             .attach(state, Arc::clone(&f.writer), &runtime)
             .is_err()
     );
-    state
-        .start_current_run_start_record(&f.current.objective.record)
+    assert!(matches!(
+        state.start_current_run_start_record(&f.current.objective.record),
+        Err(crate::AgentdError::Protocol(message))
+            if message == "agent run lifecycle rejected: Conflict"
+    ));
+    let next = state
+        .objective_runtime
+        .get()
+        .unwrap()
+        .publish_fresh_test_run(
+            &f.current.objective.record,
+            "run.factory.next",
+            state.identity(),
+            &f.current.objective.key,
+        );
+    state.start_current_run_start_record(&next).unwrap();
+    assert!(state.checked_current_objective("run.current").is_err());
+    assert_eq!(state.active_run_count().unwrap(), 1);
+    let prepared = host
+        .prepare_read("run.factory.next", query.clone())
         .unwrap();
-    let prepared = host.prepare_read("run.current", query.clone()).unwrap();
     let signed = f
         .current
         .sign(prepared.binding().clone(), "factory-later-run")
@@ -336,9 +359,12 @@ async fn installation_requires_no_admitted_run_and_runtime_drop_closes_live_fact
         .unwrap();
     drop(lifetime);
     assert!(f.registration.host().is_err());
-    assert!(host.prepare_read("run.current", query.clone()).is_err());
+    assert!(
+        host.prepare_read("run.factory.next", query.clone())
+            .is_err()
+    );
     assert!(owner.read(query).await.is_err());
-    assert!(state.checked_current_objective("run.current").is_ok());
+    assert!(state.checked_current_objective("run.factory.next").is_ok());
     assert!(!runtime.is_cancelled());
 }
 

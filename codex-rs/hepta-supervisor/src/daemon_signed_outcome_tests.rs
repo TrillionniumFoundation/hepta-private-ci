@@ -507,24 +507,105 @@ async fn rejected_signed_grant_does_not_publish_or_advance_control() -> anyhow::
 #[tokio::test]
 async fn unreadable_existing_signed_intent_preserves_indeterminate_outcome() -> anyhow::Result<()> {
     let fixture = Fixture::new(DrainBehavior::Accept).await?;
+    let before_snapshot = fixture
+        .state
+        .supervisor
+        .lock(SupervisorLockClass::Read)
+        .await
+        .snapshot(&fixture.before.agent_id)
+        .context("pre-admission snapshot")?;
+    let before_transaction =
+        read_release_transaction(&fixture.run_root).context("pre-admission release transaction")?;
     let path = fixture
         .run_root
         .join(crate::signed_intent::SIGNED_INTENT_FILE);
     let unavailable_history = b"incomplete existing signed intent";
     std::fs::write(&path, unavailable_history).context("inject unreadable prior witness")?;
     let payload = fixture.invoke(fixture.grant.clone()).await;
-    assert!(read_intent(&fixture.run_root).is_err());
-    assert_eq!(
-        std::fs::read(&path).context("retain prior witness")?,
-        unavailable_history
-    );
+    let post = agent_status(&fixture.state, &fixture.before.agent_id)
+        .await
+        .context("post-admission status")?;
+
+    // An attempted durable publication consumes the revision even when the
+    // existing witness is unreadable. The lifecycle itself has not advanced.
+    let mut expected_snapshot = before_snapshot;
+    expected_snapshot.control_revision += 1;
+    {
+        let supervisor = fixture
+            .state
+            .supervisor
+            .lock(SupervisorLockClass::Read)
+            .await;
+        assert_eq!(
+            supervisor.snapshot(&fixture.before.agent_id),
+            Some(expected_snapshot.clone())
+        );
+        assert!(supervisor.production_recovery_required(&fixture.before.agent_id)?);
+    }
+    let mut expected_status = fixture.before.clone();
+    expected_status.control_fence.state_digest = post.control_fence.state_digest.clone();
+    assert_eq!(post, expected_status);
+    assert_ne!(post.control_fence, fixture.before.control_fence);
     assert_eq!(
         payload,
         SupervisordPayload::Error {
             code: "operation_indeterminate".to_string(),
             message: "signed operation outcome is indeterminate; refresh before retry".to_string(),
-            actual: Some(fixture.before.clone()),
+            actual: Some(post.clone()),
         }
+    );
+    assert_eq!(
+        fixture.invoke(fixture.grant.clone()).await,
+        SupervisordPayload::Error {
+            code: "stale_control_fence".to_string(),
+            message: "selected Agent changed; refresh before retry".to_string(),
+            actual: Some(post.clone()),
+        }
+    );
+    let refreshed = handle_request(
+        Arc::clone(&fixture.state),
+        SupervisordMethod::SignedUpgrade {
+            fence: post.control_fence.clone(),
+            grant: fixture.grant.clone(),
+            h7_envelope: fixture.envelope.clone(),
+        },
+    )
+    .await;
+    assert_eq!(
+        refreshed,
+        SupervisordPayload::Error {
+            code: "signed_intent_recovery_required".to_string(),
+            message: "resolve the quarantined production mutation before admitting another signed transition"
+                .to_string(),
+            actual: Some(post.clone()),
+        }
+    );
+    assert_eq!(
+        agent_status(&fixture.state, &fixture.before.agent_id)
+            .await
+            .context("status after rejected retries")?,
+        post
+    );
+    {
+        let supervisor = fixture
+            .state
+            .supervisor
+            .lock(SupervisorLockClass::Read)
+            .await;
+        assert_eq!(
+            supervisor.snapshot(&fixture.before.agent_id),
+            Some(expected_snapshot)
+        );
+        assert!(supervisor.production_recovery_required(&fixture.before.agent_id)?);
+    }
+    assert!(read_intent(&fixture.run_root).is_err());
+    assert_eq!(
+        std::fs::read(&path).context("retain prior witness after rejected retries")?,
+        unavailable_history
+    );
+    assert_eq!(
+        read_release_transaction(&fixture.run_root).context("retained release transaction")?,
+        before_transaction
     );
     assert!(
         fixture

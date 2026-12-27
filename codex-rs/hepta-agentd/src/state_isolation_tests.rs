@@ -427,13 +427,16 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
         panic!("expected released run receipt");
     };
     assert_eq!(released.phase, crate::AgentRunPhase::Succeeded);
+    assert_eq!(released, terminal);
+    let journal_path = state.identity.home_root.join("runtime-codex-effects.jsonl");
+    let journal_before = fs::read(&journal_path).expect("released durable run history");
 
     let status = state
         .response(
             /*request_id*/ 18,
             /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStatus {
-                run_id: released.run_id,
+                run_id: released.run_id.clone(),
             },
         )
         .await
@@ -441,7 +444,30 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     let AgentdPayload::RunStatus { run } = status.payload else {
         panic!("expected run status");
     };
-    assert!(run.is_none());
+    assert_eq!(run, Some(released.clone()));
+    let duplicate = state
+        .response(
+            /*request_id*/ 19,
+            /*spawn_generation*/ 1,
+            crate::AgentdMethod::RunReleaseClosed {
+                run_id: released.run_id.clone(),
+                expected_revision: released.revision,
+            },
+        )
+        .await
+        .expect("idempotent release of the same closed run");
+    let AgentdPayload::RunReceipt(duplicate) = duplicate.payload else {
+        panic!("expected duplicate release receipt");
+    };
+    let mut expected = released;
+    expected.idempotent = true;
+    assert_eq!(duplicate, expected);
+    assert_eq!(state.active_run_count().expect("active runs"), 0);
+    assert_eq!(state.unresolved_run_count().expect("unresolved runs"), 0);
+    assert_eq!(
+        fs::read(&journal_path).expect("retained durable run history"),
+        journal_before
+    );
 }
 
 #[cfg(unix)]

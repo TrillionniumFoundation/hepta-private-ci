@@ -331,15 +331,39 @@ async fn released_and_readmitted_run_cannot_reuse_an_old_observation() {
         )
         .unwrap();
     assert!(f.state.revalidate_current_objective(&proof).is_err());
-    f.state
+    let released = f
+        .state
         .runs
         .lock()
         .unwrap()
         .remove_closed_run("run.current", cancelled.revision)
         .unwrap();
+    assert_eq!(released, cancelled);
     assert!(f.state.checked_current_objective("run.current").is_err());
-    f.state.start_current_run_start_record(&f.record).unwrap();
-    let replacement = f.state.checked_current_objective("run.current").unwrap();
+    assert!(matches!(
+        f.state.start_current_run_start_record(&f.record),
+        Err(AgentdError::Protocol(message))
+            if message == "agent run lifecycle rejected: Conflict"
+    ));
+    assert_eq!(
+        f.state.runs.lock().unwrap().run("run.current"),
+        Some(cancelled.clone())
+    );
+    assert_eq!(f.state.active_run_count().unwrap(), 0);
+    assert_eq!(f.state.unresolved_run_count().unwrap(), 0);
+    // The durable owner retains the released identity; a new admission uses a fresh ID.
+    let next = f
+        .state
+        .objective_runtime
+        .get()
+        .unwrap()
+        .publish_fresh_test_run(&f.record, "run.current.next", f.state.identity(), &f.key);
+    f.state.start_current_run_start_record(&next).unwrap();
+    let replacement = f
+        .state
+        .checked_current_objective("run.current.next")
+        .unwrap();
+    assert_ne!(replacement.snapshot().run_id, proof.snapshot().run_id);
     assert_eq!(
         replacement.snapshot().run_revision,
         proof.snapshot().run_revision
@@ -347,4 +371,10 @@ async fn released_and_readmitted_run_cannot_reuse_an_old_observation() {
     assert!(replacement.snapshot().run_incarnation > proof.snapshot().run_incarnation);
     assert_ne!(replacement.binding_digest(), proof.binding_digest());
     assert!(f.state.revalidate_current_objective(&proof).is_err());
+    assert!(f.state.checked_current_objective("run.current").is_err());
+    assert_eq!(
+        f.state.runs.lock().unwrap().run("run.current"),
+        Some(cancelled)
+    );
+    assert_eq!(f.state.active_run_count().unwrap(), 1);
 }
