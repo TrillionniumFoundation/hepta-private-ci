@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.cloud-qiqian-current-readiness.requests.v1",
+  "authorization": "Root explicitly authorized ordinary necessary credential refresh and current readiness; no further user confirmation requested",
+  "execution_owner": "Root only",
+  "requests": [
+    {
+      "provider": "colab",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+        "args": [
+          "-I",
+          "-B",
+          "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/bootstrap_fixed.py",
+          "compute",
+          "evaluate",
+          "--provider",
+          "colab",
+          "--account",
+          "qiqian",
+          "--accelerator",
+          "cpu",
+          "--timeout",
+          "600",
+          "--json"
+        ],
+        "cwd": "/home/qian-qi",
+        "env": {},
+        "timeout_seconds": 240,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 10,
+        "idempotency_key": "ndu-qiqian-colab-readiness-current-282018-v2"
+      },
+      "dispatch_rule": "Root verifies this exact H operation key has not an unresolved existing acceptance; an existing job/request identity is observed, not relaunched under a different key.",
+      "actual_H": null,
+      "result": null
+    },
+    {
+      "provider": "kaggle",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+        "args": [
+          "-I",
+          "-B",
+          "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/bootstrap_fixed.py",
+          "compute",
+          "evaluate",
+          "--provider",
+          "kaggle",
+          "--account",
+          "qiqian",
+          "--accelerator",
+          "cpu",
+          "--timeout",
+          "600",
+          "--json"
+        ],
+        "cwd": "/home/qian-qi",
+        "env": {},
+        "timeout_seconds": 240,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 10,
+        "idempotency_key": "ndu-qiqian-kaggle-readiness-current-282018-v2"
+      },
+      "dispatch_rule": "Root verifies this exact H operation key has not an unresolved existing acceptance; an existing job/request identity is observed, not relaunched under a different key.",
+      "actual_H": null,
+      "result": null
+    }
+  ],
+  "order": [
+    "colab",
+    "kaggle"
+  ],
+  "provider_process_bound": {
+    "each_provider_launcher_call_seconds": 90,
+    "maximum_launcher_calls_per_evaluate": 2,
+    "H_seconds": 240,
+    "scientific_eligibility_timeout_argument": 600,
+    "argument_600_is_not_the_probe_wall_timeout": true,
+    "HTTP_request_count_bound_proved": false,
+    "MemoryMax_is_an_enforced_cap_not_a_success_guarantee": true
+  },
+  "effects": {
+    "Router_local": "Existing private state dirs/SQLite schema-WAL and transient request/account locks may be touched by ordinary Router construction.",
+    "colab": "Normal cached credential/keyring access and any established SDK refresh; inventory/readiness metadata calls. No explicit allocate/submit/run operation is requested.",
+    "kaggle": "Existing OAuth loader may invoke mutation=True refresh and atomically update its selected credentials file; quota/introspection/readiness metadata calls. No notebook submit/execute is requested.",
+    "secrets": "Agent never reads token/keyring/accounts contents; credential loading occurs only inside the existing ordinary route. Retain original H stdout/stderr privately, publish only current evaluated provider fields and reviewed safe failure diagnostics; no tokens, signed URLs or raw provider stderr.",
+    "account_scope": "qiqian only; no tomas adoption route, account rotation, permission/route changes or credential replacement."
+  },
+  "identity_semantics": {
+    "H_idempotency": "Exact H key binds this one evaluation invocation.",
+    "assessment_key": "Base evaluate generates a fresh internal assessment-UUID once; CLI evaluate has no --request-id option. Do not rerun a transport-uncertain evaluation with a new H key.",
+    "inspect": "compute inspect --request-id applies only to an already existing original Router job/request ID. It is not a lookup API for H job IDs or unretained assessment UUIDs.",
+    "unknown_result": "Observe original H status/read using exact job_id and digest; if only accepted request/operation ID exists, observe that original owned identity. Preserve remote_effect_unknown=true where reported."
+  },
+  "known_prior_scope": {
+    "original_provider_evaluations": "Root previously reported both complete H0/dualEOF with provider blocked outcomes; no exact IDs recovered in this current cache.",
+    "kaggle_refresh_error": {
+      "job_id": "1a2b341df6a-d253-317d5",
+      "request_digest": "6b8c20de05b39964e6c58374dbce874730d154ec83ad51d7854c74f75fe266e0",
+      "Root_reported_H": "H1 complete/durable/terminal/dualEOF",
+      "error": "HTTP_ERROR/refresh/401/UNAUTHENTICATED",
+      "remote_effect_unknown": true
+    },
+    "global_owned_history_scanned": false,
+    "current_unresolved_same_H_evidence": "none supplied; Root checks its exact pending-launch ledger before new dispatch"
+  },
+  "conditional_inspect_template": {
+    "use_only_for_exact_existing_router_id": true,
+    "request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/bootstrap_fixed.py",
+        "compute",
+        "inspect",
+        "--request-id",
+        null
+      ],
+      "cwd": "/home/qian-qi",
+      "timeout_seconds": 240,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "nice": 10,
+      "idempotency_key": null
+    },
+    "not_dispatched": true
+  },
+  "source_pins": [
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/bootstrap_fixed.py",
+      "bytes": 4523,
+      "sha256": "460f386f11e9d3fbc17c018095e80c6fa315fe5e4c77fd8ecdc431b4acd0ddb4",
+      "version": "66306:42074159:4523:1798291306603646235:1798291306603646235",
+      "lines": 91
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-readiness-diagnostics-29c21622-v2/account_launcher.py",
+      "bytes": 6492,
+      "sha256": "d8878b6334da77b09ca6c2ef2bb6c93d6747960f469668227869aad9ca0ac618",
+      "version": "66306:42081442:6492:1798291314610831059:1798291314610831059",
+      "lines": 99
+    },
+    {
+      "path": "/home/qian-qi/.config/hepta-colab/release-map.json",
+      "bytes": 34386,
+      "sha256": "6993bbe1787e429c6c19584ac75a164e67f7b9c06969cb3dcee614eee995ccd2",
+      "version": "66306:35525739:34386:1798291419152909543:1798291419172909427",
+      "lines": 414
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/runtime-files.json",
+      "bytes": 2355,
+      "sha256": "7bbfd9f861dd2340c0c963c1b6ca68023fd1a87d8d8d241be888a9b6171bf9ed",
+      "version": "66306:42081275:2355:1798291313931592734:1798291313931592734",
+      "lines": 29
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/hepta_compute_adoption.py",
+      "bytes": 27201,
+      "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1",
+      "version": "66306:42074395:27201:1798291306698653481:1798291306698653481",
+      "lines": 412
+    },
+    {
+      "path": "/home/qian-qi/.hepta-colab-releases/readiness-diagnostics-control-29c21622-v2/release_dispatcher.py",
+      "bytes": 31582,
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+      "version": "66306:36311872:31582:1798291314207590736:1798291314207590736",
+      "lines": 615
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2/hepta_compute_base.py",
+      "bytes": 134515,
+      "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+      "version": "66306:42074396:134515:1798291306719123023:1798291306719123023",
+      "lines": 2233
+    }
+  ],
+  "current_credentials_or_ready_claimed": false,
+  "new_H_by_agent": 0,
+  "Git_calls": 0
+}
