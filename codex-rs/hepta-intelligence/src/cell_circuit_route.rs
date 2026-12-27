@@ -193,6 +193,42 @@ impl CellCircuitRoutePolicyV1 {
             .router
             .evaluate(batch)
             .map_err(CellCircuitRouteErrorV1::Head)?;
+        self.decision_from_router_output(batch, output, batch_roster_digest(batch))
+    }
+
+    /// Evaluate one complete immutable router for 1..=32 policies, preserving
+    /// each policy's original candidate, margin, edge and decision bindings.
+    /// All router values must match before numerical evaluation starts; a hash
+    /// claim or shared cell identity alone is insufficient. No child executes
+    /// here, and the host still owns durable ordering and later authorization.
+    pub fn evaluate_routes_shared_router(
+        policies: &[Self],
+        batch: &SharedFeatureBatchV1,
+    ) -> Result<Vec<CellCircuitDecisionV1>, CellCircuitRouteErrorV1> {
+        if !(1..=32).contains(&policies.len()) {
+            return Err(CellCircuitRouteErrorV1::BranchCount);
+        }
+        let first = &policies[0];
+        if policies.iter().any(|policy| policy.router != first.router) {
+            return Err(CellCircuitRouteErrorV1::DecisionBinding);
+        }
+        let output = first
+            .router
+            .evaluate(batch)
+            .map_err(CellCircuitRouteErrorV1::Head)?;
+        let roster_digest = batch_roster_digest(batch);
+        policies
+            .iter()
+            .map(|policy| policy.decision_from_router_output(batch, output.clone(), roster_digest))
+            .collect()
+    }
+
+    fn decision_from_router_output(
+        &self,
+        batch: &SharedFeatureBatchV1,
+        output: CellHeadOutputV1,
+        roster_digest: Digest32,
+    ) -> Result<CellCircuitDecisionV1, CellCircuitRouteErrorV1> {
         let logits = &output.action_logits_q24;
         let winner = logits
             .iter()
@@ -209,7 +245,6 @@ impl CellCircuitRoutePolicyV1 {
             || self.abstain_edge.clone(),
             |i| self.branches[i].edge_id.clone(),
         );
-        let roster_digest = batch_roster_digest(batch);
         let mut decision_bytes = b"hepta.cell-circuit.decision.v1\0".to_vec();
         decision_bytes.extend_from_slice(self.policy_digest.as_array());
         decision_bytes.extend_from_slice(output.action_digest.as_array());
