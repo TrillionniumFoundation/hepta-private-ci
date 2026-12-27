@@ -1138,6 +1138,7 @@ async fn code_mode_excludes_mcp_servers_using_their_configured_identity(
         diagnostic_iteration,
         /*phase*/ "iteration.verified",
     );
+    test.shutdown_and_wait().await?;
 
     Ok(())
 }
@@ -1381,6 +1382,7 @@ async fn mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure(
         diagnostic_iteration,
         /*phase*/ "iteration.verified",
     );
+    test.shutdown_and_wait().await?;
 
     Ok(())
 }

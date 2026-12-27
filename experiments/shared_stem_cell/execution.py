@@ -295,15 +295,23 @@ class LocalEncoder:
         # Only the exact stock ModernBERT MLM's two physically tied Meta
         # weights may be restored from SHA256-verified ORIGINAL saved bytes.
         # All other missing/mismatched source tensors remain forbidden.
-        from multimodal_saved_tie_recovery_v18 import (
-            OriginalTieRecoveryError, recover_saved_tie,
-        )
+        if __package__:
+            from .multimodal_saved_tie_recovery_v18 import (
+                OriginalTieRecoveryError, recover_saved_tie,
+            )
+        else:
+            from multimodal_saved_tie_recovery_v18 import (
+                OriginalTieRecoveryError, recover_saved_tie,
+            )
         try:
             self.original_tied_source_recovery = recover_saved_tie(
                 loaded, info, root, manifest)
         except OriginalTieRecoveryError as exc:
             raise InputError("unproven original tied Embedding: " + str(exc)) from exc
-        from multimodal_meta_integrity_v14 import UnmaterializedCheckpoint, require_materialized
+        if __package__:
+            from .multimodal_meta_integrity_v14 import UnmaterializedCheckpoint, require_materialized
+        else:
+            from multimodal_meta_integrity_v14 import UnmaterializedCheckpoint, require_materialized
         try:
             require_materialized(loaded, info)
         except UnmaterializedCheckpoint as error:
@@ -336,11 +344,14 @@ class LocalEncoder:
         # A complete stock tied ModernBERT MLM can omit decoder.weight on
         # disk. Reconcile this ONE alias only after all saved bytes have been
         # compared and its source embedding is known to be serialized.
-        from multimodal_exact_tied_alias_v11 import MissingTensorError, reconcile_loading_report
+        if __package__:
+            from .multimodal_exact_tied_alias_v11 import MissingTensorError, reconcile_loading_report
+        else:
+            from multimodal_exact_tied_alias_v11 import MissingTensorError, reconcile_loading_report
         try:
             self.reconciled_tied_aliases = reconcile_loading_report(self.loaded, info, covered)
         except MissingTensorError as exc:
-            raise InputError("unproven saved-tensor omission: " + str(exc)) from exc
+            raise InputError("incomplete model load: unproven saved-tensor omission: " + str(exc)) from exc
         if any(k not in covered and (v.data_ptr(), tuple(v.shape)) not in pointers for k, v in state.items()):
             raise InputError("unverified loaded tensor")
         verify_snapshot(root, manifest)
@@ -378,7 +389,10 @@ class LocalEncoder:
         if length > self.maximum_tokens or length * len(texts) > 32768:
             raise InputError("token budget; no silent truncation")
         value = self.model(**encoded).last_hidden_state
-        from multimodal_native_pool_v7 import pool_hidden_state
+        if __package__:
+            from .multimodal_native_pool_v7 import pool_hidden_state
+        else:
+            from multimodal_native_pool_v7 import pool_hidden_state
         pooled = pool_hidden_state(value, encoded["attention_mask"], pooling)
         self.forward_calls += 1
         return pooled.detach().cpu().float().contiguous()

@@ -10,9 +10,14 @@ import hashlib
 from pathlib import Path
 import torch
 from safetensors import safe_open
-from multimodal_exact_tied_alias_v11 import (
-    DECODER, EMBEDDING, MODEL_CLASS, MODEL_MODULE, same_physical_view,
-)
+if __package__:
+    from .multimodal_exact_tied_alias_v11 import (
+        DECODER, EMBEDDING, MODEL_CLASS, MODEL_MODULE, same_physical_view,
+    )
+else:
+    from multimodal_exact_tied_alias_v11 import (
+        DECODER, EMBEDDING, MODEL_CLASS, MODEL_MODULE, same_physical_view,
+    )
 
 class OriginalTieRecoveryError(ValueError):
     pass
@@ -49,7 +54,10 @@ def recover_saved_tie(model, info: dict, root: Path, manifest: dict):
     require(type(manifest) is dict and manifest.get("kind") == "masked_lm"
             and type(manifest.get("files")) is dict,
             "source must be a fully pinned MLM material")
-    from public_stem_material_v8 import PINNED_RELEASES
+    if __package__:
+        from .public_stem_material_v8 import PINNED_RELEASES
+    else:
+        from public_stem_material_v8 import PINNED_RELEASES
     require(manifest.get("revision") == PINNED_RELEASES["mmbert-small"],
             "source revision not the reviewed immutable public mmBERT release")
     require(isinstance(root, Path) and root.is_dir() and not root.is_symlink(),

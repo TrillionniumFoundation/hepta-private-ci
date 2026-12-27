@@ -4459,7 +4459,7 @@ fn validate_stored_identity(value: &str) -> Result<(), MatrixDurableError> {
 }
 
 fn validate_sync_token(value: &str) -> Result<(), MatrixDurableError> {
-    if !(1..=4096).contains(&value.len()) || !value.bytes().all(|byte| byte.is_ascii_graphic()) {
+    if !sync_v2_tombstone::valid_sync_token(value) {
         return Err(MatrixDurableError::Invalid);
     }
     Ok(())
