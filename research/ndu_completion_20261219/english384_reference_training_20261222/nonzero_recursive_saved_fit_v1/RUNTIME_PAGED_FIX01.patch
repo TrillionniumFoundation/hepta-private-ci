@@ -1,0 +1,42 @@
+--- a/recursive_runtime.py
++++ b/recursive_runtime.py
+@@ -86,21 +86,41 @@
+              ("output_complete", "output_durable", "terminal_publication_confirmed"))
+          and all(status[k] is False for k in ("timed_out", "cancelled", "automatic_retry")),
+          "actual_fractions_terminal_status")
+-    streams = {}
+-    for name in ("stdout", "stderr"):
+-        row = read[name]
+-        need(type(row["bytes_hex"]) is str and len(row["bytes_hex"]) <= 4 << 20,
+-             "bounded_original_stream_encoding")
++    need(type(read) is dict and set(read) == {"schema", "host", "job_id",
++         "stdout_bytes", "stdout_sha256", "pages"}
++         and read["schema"] == "hepta.english384.fractions-original-read-pages.v1"
++         and read["host"] == "rog" and read["stdout_bytes"] == 143816
++         and read["stdout_bytes"] == len(raws["FRACTIONS_OBSERVATION.json"])
++         and read["stdout_sha256"] == pin(raws["FRACTIONS_OBSERVATION.json"])["sha256"]
++         and type(read["pages"]) is list and len(read["pages"]) == 9,
++         "nine_real_read_pages_complete_container")
++    chunks, cursor = [], 0
++    empty = {"bytes_hex": "", "eof": True, "next_offset": 0,
++             "offset": 0, "size": 0, "text": ""}
++    stream_fields = set(empty)
++    for i, page in enumerate(read["pages"]):
++        need(type(page) is dict and set(page) == {"audit_recorded", "job_id", "stderr", "stdout"}
++             and page["audit_recorded"] is True and page["job_id"] == h["job_id"]
++             and page["stderr"] == empty, "original_page_identity_and_empty_stderr")
++        row = page["stdout"]
++        count = min(16384, 143816 - cursor)
++        need(type(row) is dict and set(row) == stream_fields
++             and type(row["bytes_hex"]) is str and len(row["bytes_hex"]) == 2 * count
++             and row["offset"] == cursor and row["next_offset"] == cursor + count
++             and row["size"] == 143816 and row["eof"] is (i == 8),
++             "exact_contiguous_original_stdout_page")
+         raw = bytes.fromhex(row["bytes_hex"])
+-        need(row["offset"] == 0 and row["eof"] is True
+-             and row["size"] == row["next_offset"] == len(raw)
+-             and row["text"].encode("utf-8") == raw
+-             and status["log_bytes"][name]["seen"] == status["log_bytes"][name]["stored"] == len(raw)
++        need(len(raw) == count and type(row["text"]) is str
++             and row["text"].encode("utf-8") == raw, "original_hex_text_page_bytes")
++        chunks.append(raw)
