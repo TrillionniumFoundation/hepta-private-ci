@@ -1,0 +1,2147 @@
+{
+ "source_pins": {
+  "PROTOCOL.md": "e8a8547acce0b11862dad2de51f99da9db8ad38060830a57e9b5874fd205abfd",
+  "memory.py": "f12227da9355d28fc1be8a0398d3742b912ecf3276c3c5172f620442ea909b89",
+  "run.py": "8989b48223746b22b7515b162ff52c2ed04d0327675b9c61b438c9fcca22f292",
+  "../actuation_e6/policy.py": "ed817a7733eee5dd6d3584686a824d29b9b568d54034e73c6476f8e42d39b88d",
+  "../actuation_e6/certificate.py": "b0bd95ee996700076d7d0b1e0b8c5e6e3654bcc6a0da3b70ff2dc996b62c0d98",
+  "../actuation_e6/sparse_action.py": "55f5ca179933ee69828b77d6b672859e9c9071c865216444ee16c884784fa984",
+  "../actuation_e6/transfer.py": "d51f264be7bd162c3203a78834827e1e3871b1e6a2dfdd9e1cc4613a25753128",
+  "../actuation_e6/assessment.py": "c497c77245d966d8565f606322933d5b6af948f25a27591568ac17d8f5eb9e29",
+  "../innovation_e6/edits.py": "a93bd83674023619045579efc9b3ad493badcb046b5ab3ccd4bd12be67a56978",
+  "../neuron_evidence/experiment.py": "2c115f0bf53766671f0e6ca73ebddd11bdf59778dcc6f5c63ce79a208289e19c"
+ },
+ "public_model": {
+  "bytes": 161922,
+  "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+ },
+ "fit": {
+  "counts": {
+   "deterministic": 1017,
+   "base_match": 904,
+   "random_excluded": 7
+  },
+  "hits": [
+   709,
+   386,
+   904,
+   902,
+   641,
+   392,
+   648,
+   471,
+   660,
+   563,
+   653,
+   499,
+   669,
+   581,
+   694,
+   676,
+   648,
+   471,
+   660,
+   563,
+   655,
+   554,
+   681,
+   648,
+   660,
+   563,
+   678,
+   633,
+   737
+  ],
+  "winner": 2,
+  "template": [
+   0,
+   0,
+   4,
+   0
+  ]
+ },
+ "hashes": {
+  "iid": "8e6eb6d76ca2bac7ad13f64c76a888961f3000d7df9d6f3026b534ffbdccaeb7",
+  "stress": "027b9aac8bfe7583ef034ad6312a667d2d37417be887962c32ab31c13b72371e",
+  "mixed": "7806d59a39e2fbb8bc69a14c72084b65b74382417a15d2332c02a86436c2d241"
+ },
+ "banks": {
+  "legacy": {
+   "solve_seconds": 2.693999999969776e-06,
+   "compile_seconds": 0.21281904399999996,
+   "squared_levels": null,
+   "experts": 1,
+   "stored_words": 3,
+   "materialized_edits": 3,
+   "max_saved_square": "1587/4096",
+   "sha": "5ee7c77f743a29c8ddc6077182c905304a004ed440511ebcf0467f4cbebc2cc9"
+  },
+  "uniform": {
+   "solve_seconds": 1.1306999999960432e-05,
+   "compile_seconds": 8.400303017,
+   "squared_levels": [
+    0.0,
+    0.0625,
+    0.25,
+    0.5625,
+    1.0
+   ],
+   "experts": 33,
+   "stored_words": 20,
+   "materialized_edits": 89,
+   "max_saved_square": "507060240076534410375817288089601/1298074214633706907132624082305024",
+   "sha": "524e4c438b272b4dc5dc1bd08f8dc0f72adf7980cce4d6f88b4f2b7566f17b55",
+   "radius_lower": 0.3827327723043021,
+   "radius_squared": "354177486204915469516875/2417851639229258349412352",
+   "covered_corners": 54
+  },
+  "analytic": {
+   "solve_seconds": 2.5157000001385654e-05,
+   "compile_seconds": 6.732747264,
+   "squared_levels": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    1.0
+   ],
+   "experts": 29,
+   "stored_words": 20,
+   "materialized_edits": 77,
+   "max_saved_square": "507060240076534410375817288089601/1298074214633706907132624082305024",
+   "sha": "731a03561af161ba99e49569229822ca23a6859ce1376f6f729ea16ff514655c",
+   "radius_lower": 0.48412291826888215,
+   "radius_squared": "304236144045920576255992393912433/1298074214633706907132624082305024",
+   "covered_corners": 41
+  },
+  "gradient": {
+   "solve_seconds": 0.18375481700000051,
+   "compile_seconds": 6.644469115,
+   "squared_levels": [
+    0.0,
+    0.2,
+    0.4,
+    0.6000000000000001,
+    1.0
+   ],
+   "experts": 29,
+   "stored_words": 20,
+   "materialized_edits": 77,
+   "max_saved_square": "507060240076534410375817288089601/1298074214633706907132624082305024",
+   "sha": "731a03561af161ba99e49569229822ca23a6859ce1376f6f729ea16ff514655c",
+   "radius_lower": 0.48412291826888215,
+   "radius_squared": "304236144045920576255992393912433/1298074214633706907132624082305024",
+   "covered_corners": 41,
+   "gradient_trace": [
+    {
+     "step": 1,
+     "x": [
+      0.18,
+      0.375,
+      0.55,
+      0.3775293069918678
+     ],
+     "violation": 0.0
+    },
+    {
+     "step": 16,
+     "x": [
+      0.16953618562940823,
+      0.4265610397214882,
+      0.7870128824778481,
+      0.7017990521018903
+     ],
+     "violation": 0.1931904952136656
+    },
+    {
+     "step": 64,
+     "x": [
+      0.1917949688948771,
+      0.3992097147484826,
+      0.5966533872700119,
+      0.571071487430421
+     ],
+     "violation": 0.0
+    },
+    {
+     "step": 256,
+     "x": [
+      0.2000675735748469,
+      0.40035274282476485,
+      0.601999386255128,
+      0.6015025113620772
+     ],
+     "violation": 0.0021345334048219478
+    },
+    {
+     "step": 1024,
+     "x": [
+      0.19999999997910856,
+      0.399999999929524,
+      0.5999999996010121,
+      0.5999999996760582
+     ],
+     "violation": 7.504608046104977e-11
+    },
+    {
+     "step": 4096,
+     "x": [
+      0.2,
+      0.4,
+      0.6000000000000001,
+      0.6
+     ],
+     "violation": 0.0
+    }
+   ]
+  }
+ },
+ "plans": "fad896d9bafcfd9f284cda111cdb110aefad739c55b3e9138694fb4bbb434cb6",
+ "panels": {
+  "iid": {
+   "worlds": 1024,
+   "leaves": 3004,
+   "standalone_leaves": 2616,
+   "nodes": {
+    "nodes": 3479,
+    "opportunities": 907,
+    "accept_legacy": 808,
+    "accept_uniform": 907,
+    "accept_analytic": 907,
+    "accept_gradient": 907
+   },
+   "cpu_ns": {
+    "baseline_tree": 2272424493,
+    "single_raw": 1571980857,
+    "request": 3406517686,
+    "legacy": 380419930,
+    "uniform": 348580488,
+    "analytic": 269389766,
+    "gradient": 281618836,
+    "single_gate": 114883785,
+    "continuous": 685703529
+   },
+   "learned": {
+    "base": {
+     "metrics": {
+      "mean": 0.18323712992974345,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.047748477690111965,
+      "calls": 3.155285971382151,
+      "CVaR95": 1.1837999134948523,
+      "submit": 1.0,
+      "J": -0.14426570815779113
+     },
+     "delta": {
+      "mean": 0.0,
+      "accuracy": 0.0,
+      "fee": 0.0,
+      "calls": 0.0,
+      "CVaR95": 0.0,
+      "submit": 0.0,
+      "J": 0.0
+     },
+     "mean_gain": 0,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": false,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.14551954710850867,
+     "decoder_missed_leaves": 663,
+     "accelerated_mass": 0.0,
+     "stochastic_mass": 0.0
+    },
+    "positive": {
+     "metrics": {
+      "mean": 0.18800889107234253,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.042976716547512867,
+      "calls": 2.822426404301906,
+      "CVaR95": 1.1731410211991973,
+      "submit": 1.0,
+      "J": -0.13350062827047585
+     },
+     "delta": {
+      "mean": 0.004771761142599085,
+      "accuracy": 0.0,
+      "fee": -0.0047717611425990986,
+      "calls": -0.332859567080245,
+      "CVaR95": -0.010658892295654976,
+      "submit": 0.0,
+      "J": 0.010765079887315288
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14551954710850867,
+     "stochastic_mass": 0.0
+    },
+    "decoder": {
+     "metrics": {
+      "mean": 0.18800889107234253,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.042976716547512867,
+      "calls": 2.822426404301906,
+      "CVaR95": 1.1731410211991973,
+      "submit": 1.0,
+      "J": -0.13350062827047585
+     },
+     "delta": {
+      "mean": 0.004771761142599085,
+      "accuracy": 0.0,
+      "fee": -0.0047717611425990986,
+      "calls": -0.332859567080245,
+      "CVaR95": -0.010658892295654976,
+      "submit": 0.0,
+      "J": 0.010765079887315288
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14551954710850867,
+     "stochastic_mass": 0.0
+    },
+    "legacy": {
+     "metrics": {
+      "mean": 0.18756024630437068,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.04342536131548474,
+      "calls": 2.8369191939970033,
+      "CVaR95": 1.1750871170338495,
+      "submit": 1.0,
+      "J": -0.13458072489406173
+     },
+     "delta": {
+      "mean": 0.004323116374627234,
+      "accuracy": 0.0,
+      "fee": -0.004323116374627227,
+      "calls": -0.3183667773851475,
+      "CVaR95": -0.008712796461002759,
+      "submit": 0.0,
+      "J": 0.009684983263729408
+     },
+     "mean_gain": 259,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.012539664695097673,
+     "decoder_missed_leaves": 95,
+     "accelerated_mass": 0.13938829799520172,
+     "stochastic_mass": 0.0
+    },
+    "single_gate": {
+     "metrics": {
+      "mean": 0.1840136558872058,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.04697195173264959,
+      "calls": 3.1390309856868317,
+      "CVaR95": 1.1801579243474363,
+      "submit": 1.0,
+      "J": -0.14241613505652156
+     },
+     "delta": {
+      "mean": 0.0007765259574623595,
+      "accuracy": 0.0,
+      "fee": -0.0007765259574623734,
+      "calls": -0.016254985695319135,
+      "CVaR95": -0.0036419891474159805,
+      "submit": 0.0,
+      "J": 0.0018495731012695693
+     },
+     "mean_gain": 101,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.13178574894477332,
+     "decoder_missed_leaves": 437,
+     "accelerated_mass": 0.014510800331401168,
+     "stochastic_mass": 0.0
+    },
+    "uniform": {
+     "metrics": {
+      "mean": 0.18800889107234253,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.042976716547512867,
+      "calls": 2.822426404301906,
+      "CVaR95": 1.1731410211991973,
+      "submit": 1.0,
+      "J": -0.13350062827047585
+     },
+     "delta": {
+      "mean": 0.004771761142599085,
+      "accuracy": 0.0,
+      "fee": -0.0047717611425990986,
+      "calls": -0.332859567080245,
+      "CVaR95": -0.010658892295654976,
+      "submit": 0.0,
+      "J": 0.010765079887315288
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14551954710850867,
+     "stochastic_mass": 0.0
+    },
+    "analytic": {
+     "metrics": {
+      "mean": 0.18800889107234253,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.042976716547512867,
+      "calls": 2.822426404301906,
+      "CVaR95": 1.1731410211991973,
+      "submit": 1.0,
+      "J": -0.13350062827047585
+     },
+     "delta": {
+      "mean": 0.004771761142599085,
+      "accuracy": 0.0,
+      "fee": -0.0047717611425990986,
+      "calls": -0.332859567080245,
+      "CVaR95": -0.010658892295654976,
+      "submit": 0.0,
+      "J": 0.010765079887315288
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14551954710850867,
+     "stochastic_mass": 0.0,
+     "paired_contrasts": {
+      "base": {
+       "delta_J": 0.010765079887315288,
+       "paired_95": [
+        0.009188292741389627,
+        0.012625900961901353
+       ]
+      },
+      "positive": {
+       "delta_J": 0.0,
+       "paired_95": [
+        0.0,
+        0.0
+       ]
+      },
+      "continuous": {
+       "delta_J": 0.0,
+       "paired_95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "gradient": {
+     "metrics": {
+      "mean": 0.18800889107234253,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.042976716547512867,
+      "calls": 2.822426404301906,
+      "CVaR95": 1.1731410211991973,
+      "submit": 1.0,
+      "J": -0.13350062827047585
+     },
+     "delta": {
+      "mean": 0.004771761142599085,
+      "accuracy": 0.0,
+      "fee": -0.0047717611425990986,
+      "calls": -0.332859567080245,
+      "CVaR95": -0.010658892295654976,
+      "submit": 0.0,
+      "J": 0.010765079887315288
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14551954710850867,
+     "stochastic_mass": 0.0
+    },
+    "continuous": {
+     "metrics": {
+      "mean": 0.18800889107234253,
+      "accuracy": 0.6154928038099277,
+      "fee": 0.042976716547512867,
+      "calls": 2.822426404301906,
+      "CVaR95": 1.1731410211991973,
+      "submit": 1.0,
+      "J": -0.13350062827047585
+     },
+     "delta": {
+      "mean": 0.004771761142599085,
+      "accuracy": 0.0,
+      "fee": -0.0047717611425990986,
+      "calls": -0.332859567080245,
+      "CVaR95": -0.010658892295654976,
+      "submit": 0.0,
+      "J": 0.010765079887315288
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14551954710850867,
+     "stochastic_mass": 0.0
+    },
+    "single_raw": {
+     "metrics": {
+      "mean": 0.18111279847982795,
+      "accuracy": 0.6129377373920261,
+      "fee": 0.04476267630422414,
+      "calls": 3.1221497524179522,
+      "CVaR95": 1.1711289770387547,
+      "submit": 1.0,
+      "J": -0.14289094330404026
+     },
+     "delta": {
+      "mean": -0.002124331449915501,
+      "accuracy": -0.002555066417901597,
+      "fee": -0.002985801385887825,
+      "calls": -0.033136218964198605,
+      "CVaR95": -0.012670936456097515,
+      "submit": 0.0,
+      "J": 0.001374764853750876
+     },
+     "mean_gain": 133,
+     "mean_drop": 69,
+     "calls_up": 6,
+     "passes": false,
+     "minimum_world_gain": -0.15407235140996156
+    }
+   },
+   "independent": {
+    "base": {
+     "metrics": {
+      "mean": 0.06775887354194655,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04770326215284529,
+      "calls": 3.151207746928335,
+      "CVaR95": 1.186755028931035,
+      "submit": 1.0,
+      "J": -0.26044196116009555
+     },
+     "delta": {
+      "mean": 0.0,
+      "accuracy": 0.0,
+      "fee": 0.0,
+      "calls": 0.0,
+      "CVaR95": 0.0,
+      "submit": 0.0,
+      "J": 0.0
+     },
+     "mean_gain": 0,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": false,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.14377298379939912,
+     "decoder_missed_leaves": 663,
+     "accelerated_mass": 0.0,
+     "stochastic_mass": 0.0
+    },
+    "positive": {
+     "metrics": {
+      "mean": 0.07249377079233385,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04296836490245795,
+      "calls": 2.8212238791607436,
+      "CVaR95": 1.175729610380414,
+      "submit": 1.0,
+      "J": -0.2496508705943771
+     },
+     "delta": {
+      "mean": 0.004734897250387296,
+      "accuracy": 0.0,
+      "fee": -0.004734897250387338,
+      "calls": -0.3299838677675915,
+      "CVaR95": -0.011025418550620891,
+      "submit": 0.0,
+      "J": 0.010791090565718447
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14377298379939912,
+     "stochastic_mass": 0.0
+    },
+    "decoder": {
+     "metrics": {
+      "mean": 0.07249377079233385,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04296836490245795,
+      "calls": 2.8212238791607436,
+      "CVaR95": 1.175729610380414,
+      "submit": 1.0,
+      "J": -0.2496508705943771
+     },
+     "delta": {
+      "mean": 0.004734897250387296,
+      "accuracy": 0.0,
+      "fee": -0.004734897250387338,
+      "calls": -0.3299838677675915,
+      "CVaR95": -0.011025418550620891,
+      "submit": 0.0,
+      "J": 0.010791090565718447
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14377298379939912,
+     "stochastic_mass": 0.0
+    },
+    "legacy": {
+     "metrics": {
+      "mean": 0.07204458492762744,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.043417550767164345,
+      "calls": 2.835739125501018,
+      "CVaR95": 1.1776335861004819,
+      "submit": 1.0,
+      "J": -0.2507212028525032
+     },
+     "delta": {
+      "mean": 0.004285711385680888,
+      "accuracy": 0.0,
+      "fee": -0.004285711385680943,
+      "calls": -0.31546862142731724,
+      "CVaR95": -0.00912144283055305,
+      "submit": 0.0,
+      "J": 0.009720758307592337
+     },
+     "mean_gain": 259,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.012562121340274575,
+     "decoder_missed_leaves": 95,
+     "accelerated_mass": 0.13761947777665468,
+     "stochastic_mass": 0.0
+    },
+    "single_gate": {
+     "metrics": {
+      "mean": 0.06853588563157678,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04692625006321501,
+      "calls": 3.1349436200650516,
+      "CVaR95": 1.1829575879295415,
+      "submit": 1.0,
+      "J": -0.25855294755145913
+     },
+     "delta": {
+      "mean": 0.0007770120896302274,
+      "accuracy": 0.0,
+      "fee": -0.000777012089630276,
+      "calls": -0.01626412686328349,
+      "CVaR95": -0.0037974410014933735,
+      "submit": 0.0,
+      "J": 0.001889013608636414
+     },
+     "mean_gain": 101,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.13003272881928823,
+     "decoder_missed_leaves": 437,
+     "accelerated_mass": 0.014526503683202581,
+     "stochastic_mass": 0.0
+    },
+    "uniform": {
+     "metrics": {
+      "mean": 0.07249377079233385,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04296836490245795,
+      "calls": 2.8212238791607436,
+      "CVaR95": 1.175729610380414,
+      "submit": 1.0,
+      "J": -0.2496508705943771
+     },
+     "delta": {
+      "mean": 0.004734897250387296,
+      "accuracy": 0.0,
+      "fee": -0.004734897250387338,
+      "calls": -0.3299838677675915,
+      "CVaR95": -0.011025418550620891,
+      "submit": 0.0,
+      "J": 0.010791090565718447
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14377298379939912,
+     "stochastic_mass": 0.0
+    },
+    "analytic": {
+     "metrics": {
+      "mean": 0.07249377079233385,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04296836490245795,
+      "calls": 2.8212238791607436,
+      "CVaR95": 1.175729610380414,
+      "submit": 1.0,
+      "J": -0.2496508705943771
+     },
+     "delta": {
+      "mean": 0.004734897250387296,
+      "accuracy": 0.0,
+      "fee": -0.004734897250387338,
+      "calls": -0.3299838677675915,
+      "CVaR95": -0.011025418550620891,
+      "submit": 0.0,
+      "J": 0.010791090565718447
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14377298379939912,
+     "stochastic_mass": 0.0,
+     "paired_contrasts": {
+      "base": {
+       "delta_J": 0.010791090565718447,
+       "paired_95": [
+        0.009227171702346253,
+        0.012672419477739328
+       ]
+      },
+      "positive": {
+       "delta_J": 0.0,
+       "paired_95": [
+        0.0,
+        0.0
+       ]
+      },
+      "continuous": {
+       "delta_J": 0.0,
+       "paired_95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "gradient": {
+     "metrics": {
+      "mean": 0.07249377079233385,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04296836490245795,
+      "calls": 2.8212238791607436,
+      "CVaR95": 1.175729610380414,
+      "submit": 1.0,
+      "J": -0.2496508705943771
+     },
+     "delta": {
+      "mean": 0.004734897250387296,
+      "accuracy": 0.0,
+      "fee": -0.004734897250387338,
+      "calls": -0.3299838677675915,
+      "CVaR95": -0.011025418550620891,
+      "submit": 0.0,
+      "J": 0.010791090565718447
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14377298379939912,
+     "stochastic_mass": 0.0
+    },
+    "continuous": {
+     "metrics": {
+      "mean": 0.07249377079233385,
+      "accuracy": 0.5577310678473961,
+      "fee": 0.04296836490245795,
+      "calls": 2.8212238791607436,
+      "CVaR95": 1.175729610380414,
+      "submit": 1.0,
+      "J": -0.2496508705943771
+     },
+     "delta": {
+      "mean": 0.004734897250387296,
+      "accuracy": 0.0,
+      "fee": -0.004734897250387338,
+      "calls": -0.3299838677675915,
+      "CVaR95": -0.011025418550620891,
+      "submit": 0.0,
+      "J": 0.010791090565718447
+     },
+     "mean_gain": 283,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.14377298379939912,
+     "stochastic_mass": 0.0
+    },
+    "single_raw": {
+     "metrics": {
+      "mean": 0.06476242211393696,
+      "accuracy": 0.5547408462156185,
+      "fee": 0.04471927031729995,
+      "calls": 3.118069216959281,
+      "CVaR95": 1.1738312869930168,
+      "submit": 1.0,
+      "J": -0.25987609180391
+     },
+     "delta": {
+      "mean": -0.002996451428009597,
+      "accuracy": -0.0029902216317776453,
+      "fee": -0.0029839918355453396,
+      "calls": -0.03313852996905409,
+      "CVaR95": -0.012923741938018152,
+      "submit": 0.0,
+      "J": 0.0005658693561855221
+     },
+     "mean_gain": 126,
+     "mean_drop": 76,
+     "calls_up": 6,
+     "passes": false,
+     "minimum_world_gain": -0.1485879178552168
+    }
+   }
+  },
+  "stress": {
+   "worlds": 1024,
+   "leaves": 1606,
+   "standalone_leaves": 1596,
+   "nodes": {
+    "nodes": 2063,
+    "opportunities": 889,
+    "accept_legacy": 725,
+    "accept_uniform": 884,
+    "accept_analytic": 885,
+    "accept_gradient": 885,
+    "random": 52
+   },
+   "cpu_ns": {
+    "baseline_tree": 828712228,
+    "single_raw": 699620670,
+    "request": 806366163,
+    "legacy": 198569707,
+    "uniform": 248687679,
+    "analytic": 199251194,
+    "gradient": 179135836,
+    "single_gate": 44668963,
+    "continuous": 418792069
+   },
+   "learned": {
+    "base": {
+     "metrics": {
+      "mean": 0.08095806017290676,
+      "accuracy": 0.5694286969002769,
+      "fee": 0.05789933362764711,
+      "calls": 2.748737426207326,
+      "CVaR95": 1.2819491209757439,
+      "submit": 1.0,
+      "J": -0.2670165943331025
+     },
+     "delta": {
+      "mean": 0.0,
+      "accuracy": 0.0,
+      "fee": 0.0,
+      "calls": 0.0,
+      "CVaR95": 0.0,
+      "submit": 0.0,
+      "J": 0.0
+     },
+     "mean_gain": 0,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": false,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.2112580299172477,
+     "decoder_missed_leaves": 428,
+     "accelerated_mass": 0.0,
+     "stochastic_mass": 0.0
+    },
+    "positive": {
+     "metrics": {
+      "mean": 0.0991602607333668,
+      "accuracy": 0.5694286969002769,
+      "fee": 0.039697133067187064,
+      "calls": 2.124250695840444,
+      "CVaR95": 1.2271724181512873,
+      "submit": 1.0,
+      "J": -0.22887535076285945
+     },
+     "delta": {
+      "mean": 0.01820220056046004,
+      "accuracy": 0.0,
+      "fee": -0.018202200560460048,
+      "calls": -0.6244867303668822,
+      "CVaR95": -0.05477670282445657,
+      "submit": 0.0,
+      "J": 0.03814124357024304
+     },
+     "mean_gain": 268,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.017578125,
+     "decoder_missed_leaves": 60,
+     "accelerated_mass": 0.20200463867305915,
+     "stochastic_mass": 0.0
+    },
+    "decoder": {
+     "metrics": {
+      "mean": 0.10216573908170731,
+      "accuracy": 0.5686569411764903,
+      "fee": 0.03514814327127315,
+      "calls": 2.031674262526826,
+      "CVaR95": 1.2074210993209678,
+      "submit": 1.0,
+      "J": -0.22000627837380288
+     },
+     "delta": {
+      "mean": 0.021207678908800556,
+      "accuracy": -0.0007717557237865158,
+      "fee": -0.022751190356373963,
+      "calls": -0.7170631636805003,
+      "CVaR95": -0.07452802165477612,
+      "submit": 0.0,
+      "J": 0.04701031595929961
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.2112580299172477,
+     "stochastic_mass": 0.017578125
+    },
+    "legacy": {
+     "metrics": {
+      "mean": 0.09535849537331509,
+      "accuracy": 0.5694286969002769,
+      "fee": 0.04349889842723878,
+      "calls": 2.1753254177605594,
+      "CVaR95": 1.2512996256765365,
+      "submit": 1.0,
+      "J": -0.23921966522342464
+     },
+     "delta": {
+      "mean": 0.014400435200408332,
+      "accuracy": 0.0,
+      "fee": -0.014400435200408332,
+      "calls": -0.5734120084467667,
+      "CVaR95": -0.030649495299207352,
+      "submit": 0.0,
+      "J": 0.027796929109677848
+     },
+     "mean_gain": 242,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.05283253442011488,
+     "decoder_missed_leaves": 136,
+     "accelerated_mass": 0.18081272925294425,
+     "stochastic_mass": 0.0
+    },
+    "single_gate": {
+     "metrics": {
+      "mean": 0.08452622344890813,
+      "accuracy": 0.5694286969002769,
+      "fee": 0.05433117035164575,
+      "calls": 2.7158419036828514,
+      "CVaR95": 1.2575232605478313,
+      "submit": 1.0,
+      "J": -0.2570130107248782
+     },
+     "delta": {
+      "mean": 0.0035681632760013737,
+      "accuracy": 0.0,
+      "fee": -0.00356816327600136,
+      "calls": -0.032895522524474696,
+      "CVaR95": -0.024425860427912616,
+      "submit": 0.0,
+      "J": 0.010003583608224287
+     },
+     "mean_gain": 80,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.1886172147329139,
+     "decoder_missed_leaves": 368,
+     "accelerated_mass": 0.03055177252447446,
+     "stochastic_mass": 0.0
+    },
+    "uniform": {
+     "metrics": {
+      "mean": 0.10193563777408089,
+      "accuracy": 0.5686866659133021,
+      "fee": 0.03543769405252316,
+      "calls": 2.0369477000268255,
+      "CVaR95": 1.2088628643669104,
+      "submit": 1.0,
+      "J": -0.22064955531791497
+     },
+     "delta": {
+      "mean": 0.020977577601174136,
+      "accuracy": -0.0007420309869747843,
+      "fee": -0.022461639575123954,
+      "calls": -0.7117897261805006,
+      "CVaR95": -0.0730862566088335,
+      "submit": 0.0,
+      "J": 0.04636703901518752
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0013671875,
+     "decoder_missed_leaves": 4,
+     "accelerated_mass": 0.2112580299172477,
+     "stochastic_mass": 0.0166015625
+    },
+    "analytic": {
+     "metrics": {
+      "mean": 0.10211788751920732,
+      "accuracy": 0.5686569411764903,
+      "fee": 0.03519599483377314,
+      "calls": 2.0320648875268255,
+      "CVaR95": 1.2078470317795527,
+      "submit": 1.0,
+      "J": -0.2201645193009491
+     },
+     "delta": {
+      "mean": 0.021159827346300564,
+      "accuracy": -0.0007717557237865158,
+      "fee": -0.02270333879387397,
+      "calls": -0.7166725386805006,
+      "CVaR95": -0.07410208919619121,
+      "submit": 0.0,
+      "J": 0.046852075032153384
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.000390625,
+     "decoder_missed_leaves": 1,
+     "accelerated_mass": 0.2112580299172477,
+     "stochastic_mass": 0.017578125,
+     "paired_contrasts": {
+      "base": {
+       "delta_J": 0.046852075032153384,
+       "paired_95": [
+        0.04119868311863178,
+        0.05243613356537456
+       ]
+      },
+      "positive": {
+       "delta_J": 0.008710831461910346,
+       "paired_95": [
+        0.004752831204434037,
+        0.013486443875792677
+       ]
+      },
+      "continuous": {
+       "delta_J": -0.00015824092714622484,
+       "paired_95": [
+        -0.0004747227814388369,
+        0.0
+       ]
+      }
+     }
+    },
+    "gradient": {
+     "metrics": {
+      "mean": 0.10211788751920732,
+      "accuracy": 0.5686569411764903,
+      "fee": 0.03519599483377314,
+      "calls": 2.0320648875268255,
+      "CVaR95": 1.2078470317795527,
+      "submit": 1.0,
+      "J": -0.2201645193009491
+     },
+     "delta": {
+      "mean": 0.021159827346300564,
+      "accuracy": -0.0007717557237865158,
+      "fee": -0.02270333879387397,
+      "calls": -0.7166725386805006,
+      "CVaR95": -0.07410208919619121,
+      "submit": 0.0,
+      "J": 0.046852075032153384
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.000390625,
+     "decoder_missed_leaves": 1,
+     "accelerated_mass": 0.2112580299172477,
+     "stochastic_mass": 0.017578125
+    },
+    "continuous": {
+     "metrics": {
+      "mean": 0.10216573908170731,
+      "accuracy": 0.5686569411764903,
+      "fee": 0.03514814327127315,
+      "calls": 2.031674262526826,
+      "CVaR95": 1.2074210993209678,
+      "submit": 1.0,
+      "J": -0.22000627837380288
+     },
+     "delta": {
+      "mean": 0.021207678908800556,
+      "accuracy": -0.0007717557237865158,
+      "fee": -0.022751190356373963,
+      "calls": -0.7170631636805003,
+      "CVaR95": -0.07452802165477612,
+      "submit": 0.0,
+      "J": 0.04701031595929961
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.2112580299172477,
+     "stochastic_mass": 0.017578125
+    },
+    "single_raw": {
+     "metrics": {
+      "mean": 0.0865066677353176,
+      "accuracy": 0.5687200839778007,
+      "fee": 0.05093350022028395,
+      "calls": 2.7115450286828513,
+      "CVaR95": 1.2338101561153205,
+      "submit": 1.0,
+      "J": -0.24906132158034106
+     },
+     "delta": {
+      "mean": 0.005548607562410837,
+      "accuracy": -0.0007086129224761484,
+      "fee": -0.006965833407363162,
+      "calls": -0.037192397524474785,
+      "CVaR95": -0.04813896486042335,
+      "submit": 0.0,
+      "J": 0.01795527275276143
+     },
+     "mean_gain": 150,
+     "mean_drop": 8,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": -0.15568657196480465
+    }
+   },
+   "independent": {
+    "base": {
+     "metrics": {
+      "mean": 0.003035041035270067,
+      "accuracy": 0.5304456762718596,
+      "fee": 0.057856311508449006,
+      "calls": 2.7473733912945235,
+      "CVaR95": 1.2836815554169263,
+      "submit": 1.0,
+      "J": -0.3453590817319067
+     },
+     "delta": {
+      "mean": 0.0,
+      "accuracy": 0.0,
+      "fee": 0.0,
+      "calls": 0.0,
+      "CVaR95": 0.0,
+      "submit": 0.0,
+      "J": 0.0
+     },
+     "mean_gain": 0,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": false,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.2101446189899203,
+     "decoder_missed_leaves": 428,
+     "accelerated_mass": 0.0,
+     "stochastic_mass": 0.0
+    },
+    "positive": {
+     "metrics": {
+      "mean": 0.02122392543617951,
+      "accuracy": 0.5304456762718596,
+      "fee": 0.03966742710753958,
+      "calls": 2.1239433259306066,
+      "CVaR95": 1.2279684740534762,
+      "submit": 1.0,
+      "J": -0.3070076263364956
+     },
+     "delta": {
+      "mean": 0.018188884400909443,
+      "accuracy": 0.0,
+      "fee": -0.018188884400909426,
+      "calls": -0.6234300653639169,
+      "CVaR95": -0.0557130813634501,
+      "submit": 0.0,
+      "J": 0.03835145539541113
+     },
+     "mean_gain": 268,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.017578125,
+     "decoder_missed_leaves": 60,
+     "accelerated_mass": 0.20084495685549317,
+     "stochastic_mass": 0.0
+    },
+    "decoder": {
+     "metrics": {
+      "mean": 0.024324127005721223,
+      "accuracy": 0.5297213423132662,
+      "fee": 0.035118557620810995,
+      "calls": 2.0313693604977128,
+      "CVaR95": 1.2086057258441487,
+      "submit": 1.0,
+      "J": -0.2981409980602931
+     },
+     "delta": {
+      "mean": 0.021289085970451156,
+      "accuracy": -0.0007243339585933928,
+      "fee": -0.02273775388763801,
+      "calls": -0.7160040307968107,
+      "CVaR95": -0.07507582957277759,
+      "submit": 0.0,
+      "J": 0.04721808367161362
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.2101446189899203,
+     "stochastic_mass": 0.017578125
+    },
+    "legacy": {
+     "metrics": {
+      "mean": 0.017422367482184106,
+      "accuracy": 0.5304456762718596,
+      "fee": 0.043468985061534966,
+      "calls": 2.1750042207803006,
+      "CVaR95": 1.2535129809677334,
+      "submit": 1.0,
+      "J": -0.31770591996755226
+     },
+     "delta": {
+      "mean": 0.01438732644691404,
+      "accuracy": 0.0,
+      "fee": -0.01438732644691404,
+      "calls": -0.5723691705142229,
+      "CVaR95": -0.030168574449192853,
+      "submit": 0.0,
+      "J": 0.02765316176435445
+     },
+     "mean_gain": 242,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.052818707349693704,
+     "decoder_missed_leaves": 136,
+     "accelerated_mass": 0.1796668745057995,
+     "stochastic_mass": 0.0
+    },
+    "single_gate": {
+     "metrics": {
+      "mean": 0.0066020861336586545,
+      "accuracy": 0.5304456762718596,
+      "fee": 0.05428926641006042,
+      "calls": 2.7144886291977417,
+      "CVaR95": 1.2595741915176228,
+      "submit": 1.0,
+      "J": -0.3354363480377245
+     },
+     "delta": {
+      "mean": 0.0035670450983885877,
+      "accuracy": 0.0,
+      "fee": -0.003567045098388587,
+      "calls": -0.03288476209678182,
+      "CVaR95": -0.024107363899303458,
+      "submit": 0.0,
+      "J": 0.009922733694182229
+     },
+     "mean_gain": 80,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.18753361251457254,
+     "decoder_missed_leaves": 368,
+     "accelerated_mass": 0.030541012096782078,
+     "stochastic_mass": 0.0
+    },
+    "uniform": {
+     "metrics": {
+      "mean": 0.024093811732819374,
+      "accuracy": 0.5297509600674403,
+      "fee": 0.03540810840206099,
+      "calls": 2.036642797997713,
+      "CVaR95": 1.210219146919755,
+      "submit": 1.0,
+      "J": -0.2988274029770965
+     },
+     "delta": {
+      "mean": 0.021058770697549307,
+      "accuracy": -0.0006947162044192989,
+      "fee": -0.022448203106388016,
+      "calls": -0.7107305932968107,
+      "CVaR95": -0.07346240849717134,
+      "submit": 0.0,
+      "J": 0.046531678754810235
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0013671875000000001,
+     "decoder_missed_leaves": 4,
+     "accelerated_mass": 0.2101446189899203,
+     "stochastic_mass": 0.0166015625
+    },
+    "analytic": {
+     "metrics": {
+      "mean": 0.024276275443221224,
+      "accuracy": 0.5297213423132662,
+      "fee": 0.03516640918331099,
+      "calls": 2.031759985497713,
+      "CVaR95": 1.2091111350516772,
+      "submit": 1.0,
+      "J": -0.29831910817467516
+     },
+     "delta": {
+      "mean": 0.021241234407951157,
+      "accuracy": -0.0007243339585933928,
+      "fee": -0.02268990232513802,
+      "calls": -0.7156134057968107,
+      "CVaR95": -0.07457042036524908,
+      "submit": 0.0,
+      "J": 0.04703997355723155
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0003906250000000001,
+     "decoder_missed_leaves": 1,
+     "accelerated_mass": 0.2101446189899203,
+     "stochastic_mass": 0.017578125,
+     "paired_contrasts": {
+      "base": {
+       "delta_J": 0.04703997355723155,
+       "paired_95": [
+        0.0414374169845936,
+        0.052632486190652146
+       ]
+      },
+      "positive": {
+       "delta_J": 0.008688518161820424,
+       "paired_95": [
+        0.00474984158063161,
+        0.01337639942266495
+       ]
+      },
+      "continuous": {
+       "delta_J": -0.00017811011438206847,
+       "paired_95": [
+        -0.0005343303431463164,
+        0.0
+       ]
+      }
+     }
+    },
+    "gradient": {
+     "metrics": {
+      "mean": 0.024276275443221224,
+      "accuracy": 0.5297213423132662,
+      "fee": 0.03516640918331099,
+      "calls": 2.031759985497713,
+      "CVaR95": 1.2091111350516772,
+      "submit": 1.0,
+      "J": -0.29831910817467516
+     },
+     "delta": {
+      "mean": 0.021241234407951157,
+      "accuracy": -0.0007243339585933928,
+      "fee": -0.02268990232513802,
+      "calls": -0.7156134057968107,
+      "CVaR95": -0.07457042036524908,
+      "submit": 0.0,
+      "J": 0.04703997355723155
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0003906250000000001,
+     "decoder_missed_leaves": 1,
+     "accelerated_mass": 0.2101446189899203,
+     "stochastic_mass": 0.017578125
+    },
+    "continuous": {
+     "metrics": {
+      "mean": 0.024324127005721223,
+      "accuracy": 0.5297213423132662,
+      "fee": 0.035118557620810995,
+      "calls": 2.0313693604977128,
+      "CVaR95": 1.2086057258441487,
+      "submit": 1.0,
+      "J": -0.2981409980602931
+     },
+     "delta": {
+      "mean": 0.021289085970451156,
+      "accuracy": -0.0007243339585933928,
+      "fee": -0.02273775388763801,
+      "calls": -0.7160040307968107,
+      "CVaR95": -0.07507582957277759,
+      "submit": 0.0,
+      "J": 0.04721808367161362
+     },
+     "mean_gain": 273,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.2101446189899203,
+     "stochastic_mass": 0.017578125
+    },
+    "single_raw": {
+     "metrics": {
+      "mean": 0.009477170458168892,
+      "accuracy": 0.5301844406067118,
+      "fee": 0.05089171075525451,
+      "calls": 2.7101917541977416,
+      "CVaR95": 1.2346683337585806,
+      "submit": 1.0,
+      "J": -0.32629183052345373
+     },
+     "delta": {
+      "mean": 0.006442129422898825,
+      "accuracy": -0.0002612356651477965,
+      "fee": -0.006964600753194494,
+      "calls": -0.037181637096781905,
+      "CVaR95": -0.04901322165834565,
+      "submit": 0.0,
+      "J": 0.019067251208452984
+     },
+     "mean_gain": 153,
+     "mean_drop": 5,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": -0.1104262583670748
+    }
+   }
+  },
+  "mixed": {
+   "worlds": 256,
+   "leaves": 650,
+   "standalone_leaves": 568,
+   "nodes": {
+    "nodes": 675,
+    "opportunities": 147,
+    "accept_legacy": 121,
+    "accept_uniform": 147,
+    "accept_analytic": 147,
+    "accept_gradient": 147,
+    "random": 2
+   },
+   "cpu_ns": {
+    "baseline_tree": 301359832,
+    "single_raw": 262609019,
+    "request": 601457848,
+    "legacy": 50831597,
+    "uniform": 45174918,
+    "analytic": 35382283,
+    "gradient": 29429280,
+    "single_gate": 11162747,
+    "continuous": 73678248
+   },
+   "learned": {
+    "base": {
+     "metrics": {
+      "mean": 0.12718220516835446,
+      "accuracy": 0.5961376195207979,
+      "fee": 0.06509303387324149,
+      "calls": 2.7556654388790665,
+      "CVaR95": 1.2835302313705341,
+      "submit": 1.0,
+      "J": -0.22125700706306972
+     },
+     "delta": {
+      "mean": 0.0,
+      "accuracy": 0.0,
+      "fee": 0.0,
+      "calls": 0.0,
+      "CVaR95": 0.0,
+      "submit": 0.0,
+      "J": 0.0
+     },
+     "mean_gain": 0,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": false,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.12029541882969703,
+     "decoder_missed_leaves": 113,
+     "accelerated_mass": 0.0,
+     "stochastic_mass": 0.0
+    },
+    "positive": {
+     "metrics": {
+      "mean": 0.13627491277380188,
+      "accuracy": 0.5961376195207979,
+      "fee": 0.05600032626779408,
+      "calls": 2.5326212208514303,
+      "CVaR95": 1.25142896969288,
+      "submit": 1.0,
+      "J": -0.20190854185793242
+     },
+     "delta": {
+      "mean": 0.00909270760544742,
+      "accuracy": 0.0,
+      "fee": -0.009092707605447406,
+      "calls": -0.2230442180276362,
+      "CVaR95": -0.03210126167765415,
+      "submit": 0.0,
+      "J": 0.019348465205137305
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.003906249999999999,
+     "decoder_missed_leaves": 3,
+     "accelerated_mass": 0.11892943482890074,
+     "stochastic_mass": 0.0
+    },
+    "decoder": {
+     "metrics": {
+      "mean": 0.13699803624854848,
+      "accuracy": 0.5959986929769212,
+      "fee": 0.05499934970529409,
+      "calls": 2.5130899708514303,
+      "CVaR95": 1.247991863893241,
+      "submit": 1.0,
+      "J": -0.2001308294332761
+     },
+     "delta": {
+      "mean": 0.009815831080194015,
+      "accuracy": -0.0001389265438767051,
+      "fee": -0.010093684167947398,
+      "calls": -0.2425754680276362,
+      "CVaR95": -0.03553836747729311,
+      "submit": 0.0,
+      "J": 0.02112617762979363
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.12029541882969703,
+     "stochastic_mass": 0.003906249999999999
+    },
+    "legacy": {
+     "metrics": {
+      "mean": 0.1341473579687698,
+      "accuracy": 0.5961376195207979,
+      "fee": 0.058127881072826126,
+      "calls": 2.5663804255041818,
+      "CVaR95": 1.2639014431898752,
+      "submit": 1.0,
+      "J": -0.20749180708374082
+     },
+     "delta": {
+      "mean": 0.006965152800415347,
+      "accuracy": 0.0,
+      "fee": -0.006965152800415361,
+      "calls": -0.18928501337488468,
+      "CVaR95": -0.01962878818065894,
+      "submit": 0.0,
+      "J": 0.013765199979328901
+     },
+     "mean_gain": 53,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.024774829652751674,
+     "decoder_missed_leaves": 23,
+     "accelerated_mass": 0.10313898017614906,
+     "stochastic_mass": 0.0
+    },
+    "single_gate": {
+     "metrics": {
+      "mean": 0.12981865187891867,
+      "accuracy": 0.5961376195207979,
+      "fee": 0.06245658716267729,
+      "calls": 2.727342074369462,
+      "CVaR95": 1.2686137392905024,
+      "submit": 1.0,
+      "J": -0.21460820368740155
+     },
+     "delta": {
+      "mean": 0.0026364467105642053,
+      "accuracy": 0.0,
+      "fee": -0.0026364467105641984,
+      "calls": -0.0283233645096046,
+      "CVaR95": -0.014916492080031762,
+      "submit": 0.0,
+      "J": 0.006648803375668172
+     },
+     "mean_gain": 29,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.09566239861718644,
+     "decoder_missed_leaves": 75,
+     "accelerated_mass": 0.025979614509604246,
+     "stochastic_mass": 0.0
+    },
+    "uniform": {
+     "metrics": {
+      "mean": 0.13699803624854848,
+      "accuracy": 0.5959986929769212,
+      "fee": 0.05499934970529409,
+      "calls": 2.5130899708514303,
+      "CVaR95": 1.247991863893241,
+      "submit": 1.0,
+      "J": -0.2001308294332761
+     },
+     "delta": {
+      "mean": 0.009815831080194015,
+      "accuracy": -0.0001389265438767051,
+      "fee": -0.010093684167947398,
+      "calls": -0.2425754680276362,
+      "CVaR95": -0.03553836747729311,
+      "submit": 0.0,
+      "J": 0.02112617762979363
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.12029541882969703,
+     "stochastic_mass": 0.003906249999999999
+    },
+    "analytic": {
+     "metrics": {
+      "mean": 0.13699803624854848,
+      "accuracy": 0.5959986929769212,
+      "fee": 0.05499934970529409,
+      "calls": 2.5130899708514303,
+      "CVaR95": 1.247991863893241,
+      "submit": 1.0,
+      "J": -0.2001308294332761
+     },
+     "delta": {
+      "mean": 0.009815831080194015,
+      "accuracy": -0.0001389265438767051,
+      "fee": -0.010093684167947398,
+      "calls": -0.2425754680276362,
+      "CVaR95": -0.03553836747729311,
+      "submit": 0.0,
+      "J": 0.02112617762979363
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.12029541882969703,
+     "stochastic_mass": 0.003906249999999999,
+     "paired_contrasts": {
+      "base": {
+       "delta_J": 0.02112617762979363,
+       "paired_95": [
+        0.015752484299546735,
+        0.0270453224510435
+       ]
+      },
+      "positive": {
+       "delta_J": 0.0017777124246563247,
+       "paired_95": [
+        0.0,
+        0.00587240390750266
+       ]
+      },
+      "continuous": {
+       "delta_J": 0.0,
+       "paired_95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "gradient": {
+     "metrics": {
+      "mean": 0.13699803624854848,
+      "accuracy": 0.5959986929769212,
+      "fee": 0.05499934970529409,
+      "calls": 2.5130899708514303,
+      "CVaR95": 1.247991863893241,
+      "submit": 1.0,
+      "J": -0.2001308294332761
+     },
+     "delta": {
+      "mean": 0.009815831080194015,
+      "accuracy": -0.0001389265438767051,
+      "fee": -0.010093684167947398,
+      "calls": -0.2425754680276362,
+      "CVaR95": -0.03553836747729311,
+      "submit": 0.0,
+      "J": 0.02112617762979363
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.12029541882969703,
+     "stochastic_mass": 0.003906249999999999
+    },
+    "continuous": {
+     "metrics": {
+      "mean": 0.13699803624854848,
+      "accuracy": 0.5959986929769212,
+      "fee": 0.05499934970529409,
+      "calls": 2.5130899708514303,
+      "CVaR95": 1.247991863893241,
+      "submit": 1.0,
+      "J": -0.2001308294332761
+     },
+     "delta": {
+      "mean": 0.009815831080194015,
+      "accuracy": -0.0001389265438767051,
+      "fee": -0.010093684167947398,
+      "calls": -0.2425754680276362,
+      "CVaR95": -0.03553836747729311,
+      "submit": 0.0,
+      "J": 0.02112617762979363
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.12029541882969703,
+     "stochastic_mass": 0.003906249999999999
+    },
+    "single_raw": {
+     "metrics": {
+      "mean": 0.12655902370544686,
+      "accuracy": 0.5908171517497122,
+      "fee": 0.055075279793977576,
+      "calls": 2.698339884578478,
+      "CVaR95": 1.2335613072552178,
+      "submit": 1.0,
+      "J": -0.20881470195414237
+     },
+     "delta": {
+      "mean": -0.0006231814629076016,
+      "accuracy": -0.005320467771085746,
+      "fee": -0.010017754079263912,
+      "calls": -0.05732555430058861,
+      "CVaR95": -0.04996892411531628,
+      "submit": 0.0,
+      "J": 0.012442305108927354
+     },
+     "mean_gain": 40,
+     "mean_drop": 20,
+     "calls_up": 2,
+     "passes": false,
+     "minimum_world_gain": -0.1717505904273673
+    }
+   },
+   "independent": {
+    "base": {
+     "metrics": {
+      "mean": 0.02906101756907264,
+      "accuracy": 0.5470248755434731,
+      "fee": 0.06498873351787385,
+      "calls": 2.752782822209455,
+      "CVaR95": 1.2872636797198453,
+      "submit": 1.0,
+      "J": -0.32028273058298323
+     },
+     "delta": {
+      "mean": 0.0,
+      "accuracy": 0.0,
+      "fee": 0.0,
+      "calls": 0.0,
+      "CVaR95": 0.0,
+      "submit": 0.0,
+      "J": 0.0
+     },
+     "mean_gain": 0,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": false,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.11994615586579024,
+     "decoder_missed_leaves": 113,
+     "accelerated_mass": 0.0,
+     "stochastic_mass": 0.0
+    },
+    "positive": {
+     "metrics": {
+      "mean": 0.038166370111623445,
+      "accuracy": 0.5470248755434731,
+      "fee": 0.05588338097532303,
+      "calls": 2.5299718987986486,
+      "CVaR95": 1.2556256465927715,
+      "submit": 1.0,
+      "J": -0.30103976052455594
+     },
+     "delta": {
+      "mean": 0.009105352542550803,
+      "accuracy": 0.0,
+      "fee": -0.00910535254255082,
+      "calls": -0.22281092341080644,
+      "CVaR95": -0.031638033127073806,
+      "submit": 0.0,
+      "J": 0.01924297005842729
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.00390625,
+     "decoder_missed_leaves": 3,
+     "accelerated_mass": 0.1185661492798427,
+     "stochastic_mass": 0.0
+    },
+    "decoder": {
+     "metrics": {
+      "mean": 0.038890643480890844,
+      "accuracy": 0.5468865239468569,
+      "fee": 0.054882404412823035,
+      "calls": 2.5104406487986486,
+      "CVaR95": 1.2522895164947174,
+      "submit": 1.0,
+      "J": -0.29928614213077503
+     },
+     "delta": {
+      "mean": 0.009829625911818202,
+      "accuracy": -0.00013835159661623742,
+      "fee": -0.010106329105050813,
+      "calls": -0.24234217341080644,
+      "CVaR95": -0.03497416322512792,
+      "submit": 0.0,
+      "J": 0.020996588452208198
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.11994615586579024,
+     "stochastic_mass": 0.00390625
+    },
+    "legacy": {
+     "metrics": {
+      "mean": 0.03603042443865869,
+      "accuracy": 0.5470248755434731,
+      "fee": 0.058019326648287795,
+      "calls": 2.563812965577573,
+      "CVaR95": 1.2673451281102108,
+      "submit": 1.0,
+      "J": -0.30644398724466976
+     },
+     "delta": {
+      "mean": 0.00696940686958605,
+      "accuracy": 0.0,
+      "fee": -0.006969406869586053,
+      "calls": -0.18896985663188204,
+      "CVaR95": -0.019918551609634516,
+      "submit": 0.0,
+      "J": 0.013838743338313475
+     },
+     "mean_gain": 53,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.02485669177892442,
+     "decoder_missed_leaves": 23,
+     "accelerated_mass": 0.10269383250091828,
+     "stochastic_mass": 0.0
+    },
+    "single_gate": {
+     "metrics": {
+      "mean": 0.031722001847210246,
+      "accuracy": 0.5470248755434731,
+      "fee": 0.062327749239736246,
+      "calls": 2.7242077014426673,
+      "CVaR95": 1.27182685577359,
+      "submit": 1.0,
+      "J": -0.3134767891106139
+     },
+     "delta": {
+      "mean": 0.002660984278137605,
+      "accuracy": 0.0,
+      "fee": -0.0026609842781376014,
+      "calls": -0.0285751207667877,
+      "CVaR95": -0.015436823946255451,
+      "submit": 0.0,
+      "J": 0.006805941472369348
+     },
+     "mean_gain": 29,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.09505846308295901,
+     "decoder_missed_leaves": 75,
+     "accelerated_mass": 0.02623137076678752,
+     "stochastic_mass": 0.0
+    },
+    "uniform": {
+     "metrics": {
+      "mean": 0.038890643480890844,
+      "accuracy": 0.5468865239468569,
+      "fee": 0.054882404412823035,
+      "calls": 2.5104406487986486,
+      "CVaR95": 1.2522895164947174,
+      "submit": 1.0,
+      "J": -0.29928614213077503
+     },
+     "delta": {
+      "mean": 0.009829625911818202,
+      "accuracy": -0.00013835159661623742,
+      "fee": -0.010106329105050813,
+      "calls": -0.24234217341080644,
+      "CVaR95": -0.03497416322512792,
+      "submit": 0.0,
+      "J": 0.020996588452208198
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.11994615586579024,
+     "stochastic_mass": 0.00390625
+    },
+    "analytic": {
+     "metrics": {
+      "mean": 0.038890643480890844,
+      "accuracy": 0.5468865239468569,
+      "fee": 0.054882404412823035,
+      "calls": 2.5104406487986486,
+      "CVaR95": 1.2522895164947174,
+      "submit": 1.0,
+      "J": -0.29928614213077503
+     },
+     "delta": {
+      "mean": 0.009829625911818202,
+      "accuracy": -0.00013835159661623742,
+      "fee": -0.010106329105050813,
+      "calls": -0.24234217341080644,
+      "CVaR95": -0.03497416322512792,
+      "submit": 0.0,
+      "J": 0.020996588452208198
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.11994615586579024,
+     "stochastic_mass": 0.00390625,
+     "paired_contrasts": {
+      "base": {
+       "delta_J": 0.020996588452208198,
+       "paired_95": [
+        0.01576213991820521,
+        0.02719155382432584
+       ]
+      },
+      "positive": {
+       "delta_J": 0.0017536183937809091,
+       "paired_95": [
+        0.0,
+        0.005784825733148543
+       ]
+      },
+      "continuous": {
+       "delta_J": 0.0,
+       "paired_95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "gradient": {
+     "metrics": {
+      "mean": 0.038890643480890844,
+      "accuracy": 0.5468865239468569,
+      "fee": 0.054882404412823035,
+      "calls": 2.5104406487986486,
+      "CVaR95": 1.2522895164947174,
+      "submit": 1.0,
+      "J": -0.29928614213077503
+     },
+     "delta": {
+      "mean": 0.009829625911818202,
+      "accuracy": -0.00013835159661623742,
+      "fee": -0.010106329105050813,
+      "calls": -0.24234217341080644,
+      "CVaR95": -0.03497416322512792,
+      "submit": 0.0,
+      "J": 0.020996588452208198
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.11994615586579024,
+     "stochastic_mass": 0.00390625
+    },
+    "continuous": {
+     "metrics": {
+      "mean": 0.038890643480890844,
+      "accuracy": 0.5468865239468569,
+      "fee": 0.054882404412823035,
+      "calls": 2.5104406487986486,
+      "CVaR95": 1.2522895164947174,
+      "submit": 1.0,
+      "J": -0.29928614213077503
+     },
+     "delta": {
+      "mean": 0.009829625911818202,
+      "accuracy": -0.00013835159661623742,
+      "fee": -0.010106329105050813,
+      "calls": -0.24234217341080644,
+      "CVaR95": -0.03497416322512792,
+      "submit": 0.0,
+      "J": 0.020996588452208198
+     },
+     "mean_gain": 63,
+     "mean_drop": 0,
+     "calls_up": 0,
+     "passes": true,
+     "minimum_world_gain": 0.0,
+     "decoder_miss_mass": 0.0,
+     "decoder_missed_leaves": 0,
+     "accelerated_mass": 0.11994615586579024,
+     "stochastic_mass": 0.00390625
+    },
+    "single_raw": {
+     "metrics": {
+      "mean": 0.027029498951730943,
+      "accuracy": 0.5409953983218525,
+      "fee": 0.05496129769197415,
+      "calls": 2.6952825796061424,
+      "CVaR95": 1.2377597073542637,
+      "submit": 1.0,
+      "J": -0.3093632536828964
+     },
+     "delta": {
+      "mean": -0.002031518617341698,
+      "accuracy": -0.006029477221620616,
+      "fee": -0.010027435825899697,
+      "calls": -0.05750024260331266,
+      "CVaR95": -0.04950397236558168,
+      "submit": 0.0,
+      "J": 0.010919476900086822
+     },
+     "mean_gain": 38,
+     "mean_drop": 22,
+     "calls_up": 2,
+     "passes": false,
+     "minimum_world_gain": -0.1959663131288651
+    }
+   }
+  }
+ },
+ "cpu_secs": {
+  "build": 23.781652886,
+  "plan": 15.060526774,
+  "score": 1.7280586980000052
+ }
+}
