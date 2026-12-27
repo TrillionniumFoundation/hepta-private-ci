@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 calendar_moment
+exports(moment_error)
+fn moment_error(value:u64,count:u64,total:u64,power:u64) -> (u64) effects(trap) entry(entry)
+block entry(value:u64,count:u64,total:u64,power:u64)
+  unit:u64 = const() {"value":1000000}
+  first:u64 = const() {"value":1}
+  cap:u64 = const() {"value":64}
+  a:bool = compare.le(value,unit)
+  b:bool = compare.ge(count,first)
+  c:bool = compare.le(count,cap)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid bounds(value,count,total,power,unit) bad()
+block bounds(x:u64,n:u64,s:u64,q:u64,m:u64)
+  mass:u64 = int.mul.checked(n,m)
+  ok:bool = compare.le(s,mass)
+  branch ok limit(x,n,s,q,m) bad()
+block limit(z:u64,k:u64,h:u64,j:u64,u:u64)
+  high:u64 = int.mul.checked(h,u)
+  fit:bool = compare.le(j,high)
+  branch fit variance(z,k,h,j) bad()
+block variance(current:u64,width:u64,sum:u64,squares:u64)
+  square:u64 = int.mul.checked(sum,sum)
+  target:u64 = int.mul.checked(width,squares)
+  legal:bool = compare.le(square,target)
+  branch legal evaluate(current,width,sum,squares) bad()
+block evaluate(v:u64,w:u64,r:u64,t:u64)
+  vv:u64 = int.mul.checked(v,v)
+  scale:u64 = int.mul.checked(w,vv)
+  positive:u64 = int.add.checked(t,scale)
+  cross:u64 = int.mul.checked(v,r)
+  negative:u64 = int.add.checked(cross,cross)
+  answer:u64 = int.sub.checked(positive,negative)
+  ret(answer)
+block bad()
+  rejected:u64 = const() {"value":18446744073709551615}
+  ret(rejected)
+end
