@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.hcsn.delivery-dev-only-review.v1",
+  "reviewed_files": [
+    {
+      "path": "/tmp/hcsn_stem49878/HCSN_Stem_Architecture_Audit_20261227_ZH.md",
+      "bytes": 49360,
+      "sha256": "efcae7d89065e46305d2eeedc8d77dd9c7b71795ae8cdcdf62593b8c7135b14c"
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/delivery/tools/hcsn/rsi_stem_20261227/README.md",
+      "bytes": 16275,
+      "sha256": "288da67d7b8417806fb84b5fa532748afef51ab824d163190b5f9843408bf1c4"
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/delivery/research/hcsn_rsi_stem_20261227/RUN_INDEX_stage64_128_192.json",
+      "bytes": 87706,
+      "sha256": "e828df4a51eebd029980fef4ff16f8e0004157084a35c074eacf4be8bc2e17db"
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/delivery/research/hcsn_rsi_stem_20261227/EVALUATION_PROTOCOL_v1.json",
+      "bytes": 5202,
+      "sha256": "2abe64007c496371ce85ad963732822652b43c3de05564ceb033e03c54a96b28"
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/delivery/research/hcsn_rsi_stem_20261227/shared_latent_gpu_qualification.json",
+      "bytes": 21806,
+      "sha256": "897313fc162ef8007c3b44adac1a467dda0a586406b9b9e7db113960e379e614"
+    },
+    {
+      "path": "/tmp/hcsn_stem49878/delivery/research/hcsn_rsi_stem_20261227/SOURCE_MANIFEST.json",
+      "bytes": 1392,
+      "sha256": "0289212cdc538dbfe5f67ce0c135269cfb21c2106b634b40161a37f3c9d467ca"
+    }
+  ],
+  "gpu_test_results_read": false,
+  "run_checks": [
+    {
+      "run": "0p1b_all_seed49878_v1",
+      "actual_parameters": 100780041,
+      "formula_exact": true,
+      "net_groups_sum_exact": true,
+      "changed_fraction_exact": true,
+      "attempts_equal_accept_plus_reject": true,
+      "sampler_presentations_exact": true,
+      "best_step": 64,
+      "best_score_is_saved_min": true,
+      "protocol_matches_best_checkpoint": true,
+      "frozen_sources_match_protocol": true
+    },
+    {
+      "run": "0p5b_all_seed49878_v1",
+      "actual_parameters": 503599113,
+      "formula_exact": true,
+      "net_groups_sum_exact": true,
+      "changed_fraction_exact": true,
+      "attempts_equal_accept_plus_reject": true,
+      "sampler_presentations_exact": true,
+      "best_step": 64,
+      "best_score_is_saved_min": true,
+      "protocol_matches_best_checkpoint": true,
+      "frozen_sources_match_protocol": true
+    },
+    {
+      "run": "1b_all_seed49878_v1",
+      "actual_parameters": 996582409,
+      "formula_exact": true,
+      "net_groups_sum_exact": true,
+      "changed_fraction_exact": true,
+      "attempts_equal_accept_plus_reject": true,
+      "sampler_presentations_exact": true,
+      "best_step": 64,
+      "best_score_is_saved_min": true,
+      "protocol_matches_best_checkpoint": true,
+      "frozen_sources_match_protocol": true
+    },
+    {
+      "run": "0p1b_head_seed49878_v1",
+      "actual_parameters": 100780041,
+      "formula_exact": true,
+      "net_groups_sum_exact": true,
+      "changed_fraction_exact": true,
+      "attempts_equal_accept_plus_reject": true,
+      "sampler_presentations_exact": true,
+      "best_step": 64,
+      "best_score_is_saved_min": true,
+      "protocol_matches_best_checkpoint": true,
+      "frozen_sources_match_protocol": true
+    }
+  ],
+  "requirements": {
+    "current_main": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+    "total": 35,
+    "unchanged": 35,
+    "all_blobs_equal": true
+  },
+  "shared_latent": {
+    "status": "passed",
+    "checkpoint_matches_100m_last64": true,
+    "full_width": 1024,
+    "train_events": 8,
+    "stream_vs_batch_abs": 0.013671875,
+    "cross_profile_bitwise_claim": false
+  },
+  "manifest_mismatches": [
+    {
+      "file": "qualify_runtime_contract.py",
+      "manifest_sha256": "a8505f4d8a8e4c5c97f07e151b29476524766aa6413eb3a97ac707454003e9ce",
+      "actual_sha256": "43de0df8593ff67e29ea192e3f8270970f1165b6e721128f9b862c70542b5437"
+    }
+  ],
+  "python_files_not_in_manifest": [
+    "checkpoint_runtime.py",
+    "collect_campaign_index.py",
+    "evaluate_frozen_campaign.py",
+    "qualify_checkpoint_runtime.py",
+    "qualify_shared_latent_runtime.py",
+    "shared_latent_runtime.py"
+  ],
+  "scope": "frozen development-stage evidence and protocol metadata; no evaluation result files read",
+  "documentation_findings": [
+    "F1 source manifest mismatch and missing independent delivery files",
+    "F2 latest-main pointer stale at 0de despite verified 9f refresh",
+    "F3 16 sandbox temporary links need relative URLs for Git publication",
+    "F4 README generic last.pt test command must be distinguished from frozen best.pt protocol",
+    "F5 presentation/unique-record counts refer to primary sampler and exclude guard/replay/evaluation",
+    "F6 unique quote timestamps do not establish statistical independence",
+    "F7 v1 drive4 shared projection and complete latent must be clearly scoped",
+    "F8 transferability language should remain a goal until role-transfer evidence exists"
+  ],
+  "edits_to_requested_documents": false
+}

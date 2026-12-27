@@ -1,0 +1,127 @@
+{
+  "schema": "hcsn.stem.scale-probe.v1",
+  "purpose": "engineering qualification only",
+  "torch": "2.14.1+cu130",
+  "hip": null,
+  "cuda": "13.0",
+  "device": "Tesla T4",
+  "dtype": "float16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "rows": [
+    {
+      "scale": "0.1B",
+      "config": {
+        "width": 1024,
+        "layers": 24,
+        "input_dim": 256,
+        "heads": {
+          "runtime_bridge": {
+            "dim": 256,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "parameters": 101287168,
+      "actual_tensor_bytes": 202574336,
+      "parameter_tensors": 196,
+      "initialization_seconds": 0.05159945599999105,
+      "forward_8_events_seconds": 0.8348099140000045,
+      "hidden_finite": true,
+      "states_finite": true,
+      "states_in_unit_interval": true,
+      "state_dtype": "torch.float32",
+      "streaming_max_abs_difference": 0.00146484375,
+      "peak_allocated_bytes": 214610432,
+      "peak_reserved_bytes": 236978176,
+      "allocated_device": "cuda:0",
+      "checkpoint_saved": false,
+      "training_updates": 0
+    },
+    {
+      "scale": "0.5B",
+      "config": {
+        "width": 2048,
+        "layers": 30,
+        "input_dim": 256,
+        "heads": {
+          "runtime_bridge": {
+            "dim": 256,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "parameters": 504613120,
+      "actual_tensor_bytes": 1009226240,
+      "parameter_tensors": 244,
+      "initialization_seconds": 0.03262953899999843,
+      "forward_8_events_seconds": 0.17560695200000964,
+      "hidden_finite": true,
+      "states_finite": true,
+      "states_in_unit_interval": true,
+      "state_dtype": "torch.float32",
+      "streaming_max_abs_difference": 0.001953125,
+      "peak_allocated_bytes": 1026341376,
+      "peak_reserved_bytes": 1291845632,
+      "allocated_device": "cuda:0",
+      "checkpoint_saved": false,
+      "training_updates": 0
+    },
+    {
+      "scale": "1B",
+      "config": {
+        "width": 2560,
+        "layers": 38,
+        "input_dim": 256,
+        "heads": {
+          "runtime_bridge": {
+            "dim": 256,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "parameters": 997849856,
+      "actual_tensor_bytes": 1995699712,
+      "parameter_tensors": 308,
+      "initialization_seconds": 0.055244882000010875,
+      "forward_8_events_seconds": 0.1416383069999938,
+      "hidden_finite": true,
+      "states_finite": true,
+      "states_in_unit_interval": true,
+      "state_dtype": "torch.float32",
+      "streaming_max_abs_difference": 0.001708984375,
+      "peak_allocated_bytes": 2017844736,
+      "peak_reserved_bytes": 2267021312,
+      "allocated_device": "cuda:0",
+      "checkpoint_saved": false,
+      "training_updates": 0
+    }
+  ],
+  "training_updates": 0
+}

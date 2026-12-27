@@ -1,0 +1,128 @@
+{
+  "schema": "hcsn.scale.execution.v1",
+  "host": "pocket4",
+  "phase": "untrained engineering qualification",
+  "rows": [
+    {
+      "scale": "0.1B",
+      "config": {
+        "width": 1024,
+        "layers": 24,
+        "input_dim": 256,
+        "heads": {
+          "runtime_bridge": {
+            "dim": 256,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1,
+        "rms_eps": 0.000001,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "parameters": 101287168,
+      "actual_tensor_bytes": 202574336,
+      "parameter_tensors": 196,
+      "initialization_seconds": 0.40852649199950974,
+      "forward_8_events_seconds": 0.7361933110005339,
+      "hidden_finite": true,
+      "states_finite": true,
+      "states_in_unit_interval": true,
+      "state_dtype": "torch.float32",
+      "streaming_max_abs_difference": 0.01171875,
+      "peak_allocated_bytes": 239645184,
+      "peak_reserved_bytes": 249561088,
+      "allocated_device": "cuda:0",
+      "checkpoint_saved": false,
+      "training_updates": 0
+    },
+    {
+      "scale": "0.5B",
+      "config": {
+        "width": 2048,
+        "layers": 30,
+        "input_dim": 256,
+        "heads": {
+          "runtime_bridge": {
+            "dim": 256,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1,
+        "rms_eps": 0.000001,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "parameters": 504613120,
+      "actual_tensor_bytes": 1009226240,
+      "parameter_tensors": 244,
+      "initialization_seconds": 0.3972361669984821,
+      "forward_8_events_seconds": 0.10308978499961086,
+      "hidden_finite": true,
+      "states_finite": true,
+      "states_in_unit_interval": true,
+      "state_dtype": "torch.float32",
+      "streaming_max_abs_difference": 0.01171875,
+      "peak_allocated_bytes": 1051376128,
+      "peak_reserved_bytes": 1304428544,
+      "allocated_device": "cuda:0",
+      "checkpoint_saved": false,
+      "training_updates": 0
+    },
+    {
+      "scale": "1B",
+      "config": {
+        "width": 2560,
+        "layers": 38,
+        "input_dim": 256,
+        "heads": {
+          "runtime_bridge": {
+            "dim": 256,
+            "kind": "mse"
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1,
+        "rms_eps": 0.000001,
+        "initial_boundary": 0.5,
+        "initial_ready": 0.5,
+        "scan_mode": "parallel",
+        "residual_scale": null,
+        "bias": true
+      },
+      "parameters": 997849856,
+      "actual_tensor_bytes": 1995699712,
+      "parameter_tensors": 308,
+      "initialization_seconds": 0.8509018470031151,
+      "forward_8_events_seconds": 0.1729974569971091,
+      "hidden_finite": true,
+      "states_finite": true,
+      "states_in_unit_interval": true,
+      "state_dtype": "torch.float32",
+      "streaming_max_abs_difference": 0.015625,
+      "peak_allocated_bytes": 2042879488,
+      "peak_reserved_bytes": 2285895680,
+      "allocated_device": "cuda:0",
+      "checkpoint_saved": false,
+      "training_updates": 0
+    }
+  ],
+  "training_updates": 0,
+  "notes": [
+    "A prior probe transposed layer/width and is rejected as target-scale evidence. The corrected probe asserts actual parameters within five percent of the requested scale.",
+    "These are cold single forward observations, not steady-state latency benchmarks.",
+    "Floating-point streaming differences are reported; exact bitwise equivalence is not claimed."
+  ]
+}
+

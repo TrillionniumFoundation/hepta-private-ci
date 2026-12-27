@@ -1,0 +1,447 @@
+{
+  "schema": "hepta.hcsn.checkpoint-runtime-qualification.v1",
+  "status": "passed_numeric_and_binding_qualification",
+  "runtime_manifest": {
+    "schema": "hepta.hcsn.trained-checkpoint-runtime.v1",
+    "checkpoint_path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/last.pt",
+    "checkpoint_sha256": "6eb5757d27fb55ccf7bae8c2c7db18d02f20ee3df70ba9a3a894d187551b81de",
+    "checkpoint_bytes": 202082913,
+    "weights_tensor_sha256": "1b6e8e15d6272e21efb8dde6c13b69e1302fe2d3fb1fb5d0f4fcc80bfbd82b75",
+    "parameters": 100780041,
+    "target_scale": true,
+    "training_steps": 16,
+    "accepted_edit_steps": 14,
+    "changed_tensors_from_initial": 184,
+    "training_dataset_sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293",
+    "training_source_hashes": {
+      "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+      "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+      "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+      "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+      "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+    },
+    "runtime_source_hashes": {
+      "checkpoint_runtime.py": "2dd8681e7d95e19ed3b10b85602b761a5dae229953c8941c9d743183905c387f",
+      "runtime_contract.py": "32403bd49042a41ec8b14a1ca5fa81c00ec71dd45fa19daece1d41ffd19abd53"
+    },
+    "normalization": {
+      "schema": "hepta.hcsn.stem.observed-campaign.v1",
+      "dataset_sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293",
+      "fitted_partition": "train",
+      "train_indices_sha256": "7bddda4ef62c425e055d9d1259386ec0ea8a71642347ce8a9853acf596ae335b",
+      "feature_mean": [
+        -0.002371532269005547,
+        0.0018276816318010163,
+        -0.0002726244660292002,
+        0.2222327031998221,
+        2.327720898725274,
+        261.36364194622485,
+        0,
+        0
+      ],
+      "feature_std": [
+        1.8609422905807171,
+        1.8592913778477727,
+        1.8541343645715591,
+        0.6075435015924376,
+        0.5533280093373034,
+        7269.660187822248,
+        1,
+        1
+      ],
+      "unchanged_indicator_columns": [
+        6,
+        7
+      ],
+      "standard_deviation_floor": 0.000001,
+      "value_mean_usd": -7.928616858637237,
+      "value_std_usd": 50.69770020160418,
+      "training_value_components": 371,
+      "input_clip_abs": 8,
+      "target_clipping": false,
+      "drive_semantics": "current observed normalized four-feature reconstruction",
+      "prediction_semantics": "next actually observed normalized four-feature prediction",
+      "value_semantics": "observed selected-behavior terminal USD; no counterfactual/policy gradient"
+    },
+    "normalization_digest": "199fb037ead162537829fd8e2696c55b488453116c5fcb629029a030f59039d1",
+    "profile": {
+      "schema": "hepta.hcsn.execution-profile.v1",
+      "batch_size": 1,
+      "chunk_size": 1,
+      "scan_mode": "parallel",
+      "dtype": "torch.bfloat16",
+      "state_dtype": "torch.float32",
+      "torch_version": "2.13.0+rocm7.14.0",
+      "device_type": "cuda",
+      "device": "cuda:0",
+      "device_name": "AMD Radeon 890M Graphics",
+      "hip_version": "7.14.60850",
+      "cuda_version": "None",
+      "deterministic_algorithms": false,
+      "float32_matmul_precision": "highest",
+      "cpu_threads": 1,
+      "cuda_matmul_allow_tf32": false,
+      "input_profile": "raw-f32/train-f64-normalization/clamp8/f32/nearest-even-q24/trained-dtype",
+      "bitwise_equivalence_across_profiles": false
+    },
+    "profile_digest": "3b1129bb8f66826406137e6c890c6e910208ee53d466a4cf0926c7a22eafc142",
+    "binding": {
+      "encoder_digest": "0e8b27cb654abec0e2a51f6d5d19961642869e3821f811bbf31e4bcf1f84bc4c",
+      "weights_digest": "1b6e8e15d6272e21efb8dde6c13b69e1302fe2d3fb1fb5d0f4fcc80bfbd82b75",
+      "generation": 1,
+      "observation_schema_digest": "7a37a7672e5f6d46fa63496d54b4c8374e4852eee7ee51bac546def0185348fe",
+      "feature_schema_digest": "14743ca2e515bd522ef3a4f1e45eaf95db24fea1eff5b58fd5c3d09ede7cab46",
+      "normalization_digest": "199fb037ead162537829fd8e2696c55b488453116c5fcb629029a030f59039d1",
+      "input_units_digest": "32f82de84341d98c31a64b33a14ecd0b69166a22b68377148aaa77847a216b75",
+      "objective_digest": "56d43adba3382ff08fc8e9949501445f150a5f07a1b7ce6c9ad999f1e9f97d44",
+      "input_width": 8,
+      "output_schema_digest": "c4f2af1fd469a0e0245d993c08bbc29e9f9ef3695c546e06a428bab0439a747a",
+      "output_width": 4,
+      "port": "shared_encoder_v1"
+    },
+    "action_and_uncertainty_trained": false,
+    "calibration_status": "unavailable",
+    "value_scope": "historical IB PAPER selected-behavior USD only",
+    "native_owner_admission": false,
+    "source_authentication": "external owner responsibility; these hashes bind bytes only"
+  },
+  "dataset_sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293",
+  "episodes": [
+    {
+      "episode_index": 26,
+      "event_count": 24,
+      "reference_profile": {
+        "schema": "hepta.hcsn.execution-profile.v1",
+        "batch_size": 1,
+        "chunk_size": 24,
+        "scan_mode": "parallel",
+        "dtype": "torch.bfloat16",
+        "state_dtype": "torch.float32",
+        "torch_version": "2.13.0+rocm7.14.0",
+        "device_type": "cuda",
+        "device": "cuda:0",
+        "device_name": "AMD Radeon 890M Graphics",
+        "hip_version": "7.14.60850",
+        "cuda_version": "None",
+        "deterministic_algorithms": false,
+        "float32_matmul_precision": "highest",
+        "cpu_threads": 1,
+        "cuda_matmul_allow_tf32": false,
+        "input_profile": "raw-f32/train-f64-normalization/clamp8/f32/nearest-even-q24/trained-dtype",
+        "bitwise_equivalence_across_profiles": false
+      },
+      "repeated_same_profile": {
+        "heads": {
+          "drive": {
+            "max_abs": 0,
+            "mean_abs": 0,
+            "numeric_bitwise_equal": true,
+            "q24_equal_on_in_range_components": true,
+            "q24_compared_components": 96,
+            "out_of_range_components": 0,
+            "q24_max_integer_difference": 0
+          },
+          "prediction": {
+            "max_abs": 0,
+            "mean_abs": 0,
+            "numeric_bitwise_equal": true,
+            "q24_equal_on_in_range_components": true,
+            "q24_compared_components": 96,
+            "out_of_range_components": 0,
+            "q24_max_integer_difference": 0
+          },
+          "value": {
+            "max_abs": 0,
+            "mean_abs": 0,
+            "numeric_bitwise_equal": true,
+            "q24_equal_on_in_range_components": true,
+            "q24_compared_components": 24,
+            "out_of_range_components": 0,
+            "q24_max_integer_difference": 0,
+            "max_inverse_usd_difference": 0
+          }
+        },
+        "final_state_max_abs": 0,
+        "reference_profile_digest": "ea4707c3e24b41579563277daf01d2e48a9bb64b461b32ce5f48e154e6f59a3b",
+        "candidate_profile_digest": "ea4707c3e24b41579563277daf01d2e48a9bb64b461b32ce5f48e154e6f59a3b"
+      },
+      "alternate_profiles": {
+        "chunk1_parallel_q24": {
+          "profile": {
+            "schema": "hepta.hcsn.execution-profile.v1",
+            "batch_size": 1,
+            "chunk_size": 1,
+            "scan_mode": "parallel",
+            "dtype": "torch.bfloat16",
+            "state_dtype": "torch.float32",
+            "torch_version": "2.13.0+rocm7.14.0",
+            "device_type": "cuda",
+            "device": "cuda:0",
+            "device_name": "AMD Radeon 890M Graphics",
+            "hip_version": "7.14.60850",
+            "cuda_version": "None",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "cpu_threads": 1,
+            "cuda_matmul_allow_tf32": false,
+            "input_profile": "raw-f32/train-f64-normalization/clamp8/f32/nearest-even-q24/trained-dtype",
+            "bitwise_equivalence_across_profiles": false
+          },
+          "comparison": {
+            "heads": {
+              "drive": {
+                "max_abs": 0.005859375,
+                "mean_abs": 0.0011414686838785808,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 98304
+              },
+              "prediction": {
+                "max_abs": 0.005859375,
+                "mean_abs": 0.0012194315592447917,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 98304
+              },
+              "value": {
+                "max_abs": 0.001953125,
+                "mean_abs": 0.0008799235026041666,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 24,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 32768,
+                "max_inverse_usd_difference": 0.09901894570625816
+              }
+            },
+            "final_state_max_abs": 0.0024206936359405518,
+            "reference_profile_digest": "ea4707c3e24b41579563277daf01d2e48a9bb64b461b32ce5f48e154e6f59a3b",
+            "candidate_profile_digest": "3b1129bb8f66826406137e6c890c6e910208ee53d466a4cf0926c7a22eafc142"
+          }
+        },
+        "chunk4_parallel_q24": {
+          "profile": {
+            "schema": "hepta.hcsn.execution-profile.v1",
+            "batch_size": 1,
+            "chunk_size": 4,
+            "scan_mode": "parallel",
+            "dtype": "torch.bfloat16",
+            "state_dtype": "torch.float32",
+            "torch_version": "2.13.0+rocm7.14.0",
+            "device_type": "cuda",
+            "device": "cuda:0",
+            "device_name": "AMD Radeon 890M Graphics",
+            "hip_version": "7.14.60850",
+            "cuda_version": "None",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "cpu_threads": 1,
+            "cuda_matmul_allow_tf32": false,
+            "input_profile": "raw-f32/train-f64-normalization/clamp8/f32/nearest-even-q24/trained-dtype",
+            "bitwise_equivalence_across_profiles": false
+          },
+          "comparison": {
+            "heads": {
+              "drive": {
+                "max_abs": 0.00390625,
+                "mean_abs": 0.0009473164876302084,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 65536
+              },
+              "prediction": {
+                "max_abs": 0.005859375,
+                "mean_abs": 0.0010430018107096355,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 98304
+              },
+              "value": {
+                "max_abs": 0.00390625,
+                "mean_abs": 0.0008290608723958334,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 24,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 65536,
+                "max_inverse_usd_difference": 0.19803789141251632
+              }
+            },
+            "final_state_max_abs": 0.0029743313789367676,
+            "reference_profile_digest": "ea4707c3e24b41579563277daf01d2e48a9bb64b461b32ce5f48e154e6f59a3b",
+            "candidate_profile_digest": "f8f6954a1bb3c386ab6c5c53e484b2b77c7d7f217938bd1cad2a407ab2ebb4f3"
+          }
+        },
+        "chunk24_sequential_q24": {
+          "profile": {
+            "schema": "hepta.hcsn.execution-profile.v1",
+            "batch_size": 1,
+            "chunk_size": 24,
+            "scan_mode": "sequential",
+            "dtype": "torch.bfloat16",
+            "state_dtype": "torch.float32",
+            "torch_version": "2.13.0+rocm7.14.0",
+            "device_type": "cuda",
+            "device": "cuda:0",
+            "device_name": "AMD Radeon 890M Graphics",
+            "hip_version": "7.14.60850",
+            "cuda_version": "None",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "cpu_threads": 1,
+            "cuda_matmul_allow_tf32": false,
+            "input_profile": "raw-f32/train-f64-normalization/clamp8/f32/nearest-even-q24/trained-dtype",
+            "bitwise_equivalence_across_profiles": false
+          },
+          "comparison": {
+            "heads": {
+              "drive": {
+                "max_abs": 0.005859375,
+                "mean_abs": 0.0011414686838785808,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 98304
+              },
+              "prediction": {
+                "max_abs": 0.005859375,
+                "mean_abs": 0.0012194315592447917,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 98304
+              },
+              "value": {
+                "max_abs": 0.001953125,
+                "mean_abs": 0.0008799235026041666,
+                "numeric_bitwise_equal": false,
+                "q24_equal_on_in_range_components": false,
+                "q24_compared_components": 24,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 32768,
+                "max_inverse_usd_difference": 0.09901894570625816
+              }
+            },
+            "final_state_max_abs": 0.0024206936359405518,
+            "reference_profile_digest": "ea4707c3e24b41579563277daf01d2e48a9bb64b461b32ce5f48e154e6f59a3b",
+            "candidate_profile_digest": "623ba6853f7cdca619ab2d2b25f3b18f489547d5fab6b7d5dcebba57c643a8bd"
+          }
+        },
+        "chunk24_parallel_training_float_input": {
+          "profile": {
+            "schema": "hepta.hcsn.execution-profile.v1",
+            "batch_size": 1,
+            "chunk_size": 24,
+            "scan_mode": "parallel",
+            "dtype": "torch.bfloat16",
+            "state_dtype": "torch.float32",
+            "torch_version": "2.13.0+rocm7.14.0",
+            "device_type": "cuda",
+            "device": "cuda:0",
+            "device_name": "AMD Radeon 890M Graphics",
+            "hip_version": "7.14.60850",
+            "cuda_version": "None",
+            "deterministic_algorithms": false,
+            "float32_matmul_precision": "highest",
+            "cpu_threads": 1,
+            "cuda_matmul_allow_tf32": false,
+            "input_profile": "training-raw-f32/train-f64-normalization/clamp8/f32/trained-dtype",
+            "bitwise_equivalence_across_profiles": false
+          },
+          "comparison": {
+            "heads": {
+              "drive": {
+                "max_abs": 0,
+                "mean_abs": 0,
+                "numeric_bitwise_equal": true,
+                "q24_equal_on_in_range_components": true,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 0
+              },
+              "prediction": {
+                "max_abs": 0,
+                "mean_abs": 0,
+                "numeric_bitwise_equal": true,
+                "q24_equal_on_in_range_components": true,
+                "q24_compared_components": 96,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 0
+              },
+              "value": {
+                "max_abs": 0,
+                "mean_abs": 0,
+                "numeric_bitwise_equal": true,
+                "q24_equal_on_in_range_components": true,
+                "q24_compared_components": 24,
+                "out_of_range_components": 0,
+                "q24_max_integer_difference": 0,
+                "max_inverse_usd_difference": 0
+              }
+            },
+            "final_state_max_abs": 0,
+            "reference_profile_digest": "ea4707c3e24b41579563277daf01d2e48a9bb64b461b32ce5f48e154e6f59a3b",
+            "candidate_profile_digest": "3a0bb54bd62d4a8f89b1753d685cc31e84d28e8a358aebfb2f9bfc2eb4cc464d"
+          }
+        }
+      },
+      "accepted_runtime_events": 24,
+      "runtime_vs_same_stream_profile_max_abs": {
+        "drive": 0,
+        "prediction": 0
+      },
+      "runtime_output_contract": {
+        "schema": "hepta.hcsn.trained-checkpoint-runtime.v1",
+        "authority": "advisory_only",
+        "decision": {
+          "status": "abstain",
+          "reason": "action_and_uncertainty_heads_not_trained",
+          "action_proposal": null,
+          "uncertainty": null,
+          "confidence_ppm": null,
+          "calibration_status": "unavailable"
+        },
+        "value_units": "USD",
+        "native_owner_receipt": null,
+        "shared_cell_count": 2
+      }
+    }
+  ],
+  "selected_behavior_usd_inverse_checks": 1,
+  "invalid_input_rejections": 3,
+  "stream_failures": [],
+  "seconds": 57.59072637999998,
+  "source_files": {
+    "checkpoint_runtime.py": "2dd8681e7d95e19ed3b10b85602b761a5dae229953c8941c9d743183905c387f",
+    "qualify_checkpoint_runtime.py": "b4d034c822feb7ad91f49221f486ad65309601899d096f08e409ebcd8f0c5db5",
+    "runtime_contract.py": "32403bd49042a41ec8b14a1ca5fa81c00ec71dd45fa19daece1d41ffd19abd53"
+  },
+  "semantics": {
+    "no_action_or_confidence_fabricated": true,
+    "fixed_runtime_chunk_size": 1,
+    "alternatives_measurement_only": true,
+    "bitwise_across_profiles_claim": false,
+    "source_timestamp_distinct_from_dispatch_monotonic": true,
+    "domain_representations_only": true,
+    "value_quality_or_calibration_proven": false,
+    "native_owner_admission": false,
+    "qualification_scope_ids": "explicit test-only identities, not owner authentication"
+  },
+  "raw_source_receipt": {
+    "host": "pocket4",
+    "path": "/home/alex/hcsn_stem49878/runs/0p1b_all_seed49878_v1/runtime_qualification_step16.json",
+    "bytes": 21058,
+    "sha256": "a6995d0c344ae86f326381932ee3cbb6b136a5bf0f1960b51bb105a5cb416a57"
+  }
+}

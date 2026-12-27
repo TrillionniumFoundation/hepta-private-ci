@@ -1,0 +1,23 @@
+{
+  "notes": [
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "output": "tools/hcsn/rsi_stem_20261227/runtime_contract.py:515: new blank line at EOF.\n",
+      "disposition": "retain exactly tested source bytes; only a terminal empty line, no trailing spaces or semantic change"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "output": "tools/hcsn/rsi_stem_20261227/qualify_runtime_contract.py:397: new blank line at EOF.\n",
+      "disposition": "retain exactly tested source bytes; only a terminal empty line, no trailing spaces or semantic change"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "output": "research/hcsn_rsi_stem_20261227/scale_probe_pocket_v2.json:128: new blank line at EOF.\n",
+      "disposition": "retain original qualification report bytes; only a terminal empty line; parsed JSON and numeric outcomes unchanged"
+    }
+  ],
+  "repository_just_fmt": "completed successfully in isolated ROG checkout; registry selects no formatter for this tools/hcsn Python path"
+}

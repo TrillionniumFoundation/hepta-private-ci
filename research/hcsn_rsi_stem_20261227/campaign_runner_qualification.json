@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "scope": "CPU tiny runner qualification with real historical data; no target-scale training claim",
+  "dataset_sha256": "f25324992ac906ca39e878207a837615558fa370d9f0c0caacc877c10acc04f1",
+  "tiny_parameters": 2473,
+  "resume_4_plus_4_equals_direct_8_every_tensor": true,
+  "trainer_state_equal": true,
+  "sampler_presentations_equal": true,
+  "guard_fixed_reference_preserved": true,
+  "test_only_explicit_after_stop": true,
+  "ablation_frozen_parameters": {
+    "head": {
+      "body": {
+        "elements": 2176,
+        "changed_elements": 0,
+        "tensors": 16,
+        "changed_tensors": 0
+      },
+      "input": {
+        "elements": 144,
+        "changed_elements": 0,
+        "tensors": 2,
+        "changed_tensors": 0
+      },
+      "heads": {
+        "elements": 153,
+        "changed_elements": 153,
+        "tensors": 6,
+        "changed_tensors": 6
+      },
+      "bias": {
+        "elements": 153,
+        "changed_elements": 9,
+        "tensors": 12,
+        "changed_tensors": 3
+      }
+    },
+    "body": {
+      "body": {
+        "elements": 2176,
+        "changed_elements": 1152,
+        "tensors": 16,
+        "changed_tensors": 16
+      },
+      "input": {
+        "elements": 144,
+        "changed_elements": 0,
+        "tensors": 2,
+        "changed_tensors": 0
+      },
+      "heads": {
+        "elements": 153,
+        "changed_elements": 0,
+        "tensors": 6,
+        "changed_tensors": 0
+      },
+      "bias": {
+        "elements": 153,
+        "changed_elements": 128,
+        "tensors": 12,
+        "changed_tensors": 8
+      }
+    }
+  },
+  "target_scale_actual_meta_counts": {
+    "0.1B": 100780041,
+    "0.5B": 503599113,
+    "1B": 996582409
+  },
+  "source_hashes": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a",
+    "weight_edit_train.py": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+    "guarded_edit.py": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+    "campaign_data.py": "99447c8302d156157d0a829ea11ec2f507fb1499fb3f516518a1750602da0e23",
+    "train_stem_campaign.py": "825180b0c5d166355e5bbad968b62c0e2dc29b5c6bf22d62a815efc8471741d6"
+  },
+  "resumed_checkpoint": {
+    "path": "/tmp/hcsn_stem49878/runner_qualification/frozen_v1/resumed/last.pt",
+    "bytes": 48134,
+    "sha256": "942fd384c1fbdeff014ce0ec686fd09d59c9eef90bfcb5e978003ec4eacb5aeb"
+  },
+  "direct_checkpoint": {
+    "path": "/tmp/hcsn_stem49878/runner_qualification/frozen_v1/direct/last.pt",
+    "bytes": 45254,
+    "sha256": "1b32bed76f01c331380fb79d4b8094d42dd08d47fd8aa4959af432e38f4defa1"
+  }
+}

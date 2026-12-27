@@ -1,0 +1,65 @@
+{
+  "scope": "synthetic numeric counterexamples; training-replay gate, not an RSI test result",
+  "trainer_sha256": "9fa8f1c392eee1731ed7847a8c3e45c84f7e0b9749de0519faaf077314078caf",
+  "guard_sha256": "35af9bc6971291a0d3529d4cc596e1e00d2704f96d8406e412813015e5499e4e",
+  "checks": {
+    "new_task_improves_old_task_degrades": {
+      "without_guard_accepted": true,
+      "guarded_accepted": false,
+      "all_candidates_improved_new_objective": true,
+      "guard_rejections": 4,
+      "rollback_bitwise": true
+    },
+    "backtracking_with_fixed_teacher": {
+      "accepted_alpha": 0.25,
+      "guard_acceptance_sequence": [
+        false,
+        false,
+        true
+      ],
+      "final_guard_heads": {
+        "value": {
+          "role": "Value",
+          "kind": "mse",
+          "units": "numerical_test_unit",
+          "objective_id": "test_objective",
+          "target_schema_id": "test_scalar_target_v1",
+          "normalization_id": "identity_training_scale",
+          "loss": 0.0012497504940256476,
+          "active_components": 6,
+          "prediction_drift": 0.00249950106566151,
+          "drift_components": 6,
+          "reference_loss": 0.0,
+          "loss_ceiling": 0.003,
+          "prediction_drift_ceiling": 0.0026,
+          "accepted": true
+        }
+      },
+      "reference_fixed": true
+    },
+    "mask_units_and_anchor_freeze": {
+      "value_components": 7,
+      "action_labels": 4,
+      "per_head_units_preserved": true,
+      "caller_tensor_mutation_isolated": true,
+      "manifest_snapshot_isolated": true
+    },
+    "guard_checkpoint": {
+      "torch_weights_only_roundtrip": true,
+      "original_teacher_and_baseline_preserved": true,
+      "changed_candidate_same_decision": true,
+      "altered_anchor_hash_rejected": true
+    },
+    "contract_and_partition_rejection": {
+      "mixed_units_rejected": true,
+      "development_validation_test_rejected": true
+    },
+    "guard_exception": {
+      "model_bitwise_restored": true,
+      "trainer_state_unchanged": true,
+      "caller_grad_mode_restored": true,
+      "exception_propagated": true
+    }
+  },
+  "all_passed": true
+}
