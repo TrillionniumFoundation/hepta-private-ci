@@ -1,0 +1,84 @@
+{
+  "a_intervals": "ceil(2/h), even, with both endpoints",
+  "a_radius": 0.5,
+  "actual_runs_allowed": 1,
+  "address_space_bytes": 268435456,
+  "arithmetic": "Python binary64, analytical Gaussian formulas, not rigorous directed intervals",
+  "automatic_retries": false,
+  "base_b_count": 17,
+  "base_b_radius": 0.16,
+  "base_nu": 0.2,
+  "cost_rate": 0.01,
+  "counterexample": {
+    "a_count": 257,
+    "b_count": 129,
+    "b_radius": 0.8,
+    "bump_center": 6,
+    "cost_rate": 0,
+    "h": 1,
+    "kappa": 0,
+    "nu": 1,
+    "rho": 0,
+    "sigma": 1
+  },
+  "cpu_seconds": 60,
+  "expectation_count_scope": "1567 operator q callbacks, 1698 analytical formula helpers including 2 auxiliary bump bounds",
+  "expected_expectation_evaluations": 1567,
+  "expected_formula_helper_calls": {
+    "bump_base": 258,
+    "expected_bump": 131,
+    "expected_u": 1309
+  },
+  "expected_formula_helper_calls_total": 1698,
+  "expected_operator_calls": 79,
+  "expected_payoff_entries": 131943,
+  "float_observation_tolerance": 1e-10,
+  "groups": [
+    "C01",
+    "M01",
+    "R01"
+  ],
+  "h_values": [
+    0.25,
+    0.125,
+    0.0625,
+    0.03125,
+    0.015625
+  ],
+  "hard_generator_bound_constant": 0.6,
+  "kappa": 0.03,
+  "new_models_media_targets_random_samples_or_remote_calls": 0,
+  "preserve_each_complete_operator_before_assertion": true,
+  "rho": 0.05,
+  "root_bisections": 64,
+  "root_bracket": [
+    -4,
+    4
+  ],
+  "schema": "ndu.isaacs-positive-reference.fixed-protocol.v1",
+  "sigma_values": [
+    0.0,
+    0.3,
+    1.0
+  ],
+  "sign_case": {
+    "a_count": 33,
+    "b_count": 17,
+    "h": 0.0625,
+    "sigma": [
+      1.0,
+      -1.0
+    ],
+    "x": 0.7
+  },
+  "smoothing_temperatures": "h^2/(100 log(grid_count))",
+  "soft_generator_bound_constant": 0.61,
+  "wall_seconds": 60,
+  "x_values": [
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0
+  ]
+}
