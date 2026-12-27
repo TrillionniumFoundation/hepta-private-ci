@@ -226,3 +226,40 @@ pub fn fit_terminal_cell_from_owner_v1(
     owner.revalidate_dataset_snapshot(&frozen.dataset, now)?;
     fit_tabular_operator_strict_v2(frozen.plan).map_err(TerminalCellError::Fit)
 }
+
+/// Fit only the outcomes of executable candidates. In the canonical policy
+/// an abstention is a disposition, not a selected action. Keep the entire
+/// original owner receipt, require the reserved option, and reject any
+/// selected abstention, including data from other collection protocols.
+/// All real actions must still pass the original strict estimator. A forecast
+/// supplies neither an outside-option value nor a counterfactual preference.
+pub fn fit_selected_forecast_from_owner_v1(
+    owner: &LedgerWriter,
+    mut frozen: FrozenTerminalCellV1,
+    now: u64,
+) -> Result<TabularOperatorArtifactV1, TerminalCellError> {
+    let plan = &mut frozen.plan;
+    let index = plan
+        .action_ids
+        .iter()
+        .position(|a| a.as_str() == "abstain")
+        .ok_or(TerminalCellError::Unsupported(
+            "reserved abstention missing",
+        ))?;
+    if plan.action_ids.len() < 2
+        || plan
+            .samples
+            .iter()
+            .any(|s| s.action_id.as_str() == "abstain")
+    {
+        return Err(TerminalCellError::Unsupported(
+            "selected abstention in forecast",
+        ));
+    }
+    plan.action_ids.remove(index);
+    // Commit to the original full profile, including the reserved entry.
+    let mut material = b"hepta.terminal-cell.selected-forecast.v1\0".to_vec();
+    material.extend_from_slice(plan.training_profile_digest.as_array());
+    plan.training_profile_digest = Digest32::of_bytes(&material);
+    fit_terminal_cell_from_owner_v1(owner, frozen, now)
+}

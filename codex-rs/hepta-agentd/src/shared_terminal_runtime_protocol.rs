@@ -91,6 +91,13 @@ pub enum SharedTerminalRuntimeRequestV1 {
         profile: TerminalCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
+    /// An analysis-only model. Never yields a Publish argument.
+    TrainForecast {
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
     Publish {
         candidate: Box<SharedTerminalCandidateV1>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -125,6 +132,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
     Candidate(Box<SharedTerminalCandidateV1>),
+    Forecast(Box<codex_hepta_bellman_operator::TabularOperatorArtifactV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
@@ -249,6 +257,18 @@ impl SharedTerminalRuntimeHandleV1 {
                 || manifest.predecessor_ids.len() > 64)
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainForecast {
+            profile,
+            dataset,
+            source_bindings,
+            ..
+        } = &request
+            && (!(2..=128).contains(&profile.action_ids.len())
+                || !(1..=4096).contains(&dataset.snapshot.source_record_digests.len())
+                || !(1..=4096).contains(&source_bindings.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding("forecast bounds"));
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..

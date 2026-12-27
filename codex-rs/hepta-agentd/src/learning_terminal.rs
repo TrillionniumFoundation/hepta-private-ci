@@ -4,6 +4,7 @@
 //! references) from the materialized encoded model.
 use std::time::Instant;
 
+use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_contracts::Sha256Digest;
@@ -118,6 +119,28 @@ impl AgentdTerminalDatasetV1 {
         })
     }
 
+    fn check_fit(
+        &self,
+        frozen: &Snapshot,
+        profile: &TerminalCellProfileV1,
+        bindings: usize,
+    ) -> Result<Digest32, Error> {
+        require_stage(frozen, Stage::Training)?;
+        let parent = &frozen.request.selected_bundle;
+        let acknowledged = &frozen.receipts[1];
+        if acknowledged.predecessor != self.predecessor
+            || acknowledged.observation != self.observation
+            || profile.objective_digest != frozen.request.envelope.objective_digest
+            || profile.generation != parent.generation.next().map_err(|_| INVALID)?
+            || profile.artifact_id == parent.artifact_id
+            || bindings > self.receipt.snapshot.source_record_digests.len()
+        {
+            return Err(INVALID);
+        }
+
+        Ok(self.receipt.snapshot.dataset_digest)
+    }
+
     /// Only a new Training reservation can initiate this call. A lost
     /// response requires external reconciliation. This method never retries.
     pub async fn fit(
@@ -128,19 +151,7 @@ impl AgentdTerminalDatasetV1 {
         profile: TerminalCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     ) -> Result<AgentdTerminalFitV1, Error> {
-        require_stage(frozen, Stage::Training)?;
-        let parent = &frozen.request.selected_bundle;
-        let acknowledged = &frozen.receipts[1];
-        if acknowledged.predecessor != self.predecessor
-            || acknowledged.observation != self.observation
-            || profile.objective_digest != frozen.request.envelope.objective_digest
-            || profile.generation != parent.generation.next().map_err(|_| INVALID)?
-            || profile.artifact_id == parent.artifact_id
-            || source_bindings.len() > self.receipt.snapshot.source_record_digests.len()
-        {
-            return Err(INVALID);
-        }
-        let dataset = self.receipt.snapshot.dataset_digest;
+        let dataset = self.check_fit(frozen, &profile, source_bindings.len())?;
         let rule = terminal_fit_rule_v1(&profile)?;
         let start = Instant::now();
         let Reply::Candidate(trained) = terminal
@@ -154,40 +165,119 @@ impl AgentdTerminalDatasetV1 {
         else {
             return Err(INVALID);
         };
-        let artifact = trained.artifact();
-        let bytes = encode_tabular_payload_v1(artifact).map_err(|_| INVALID)?;
-        let milliseconds = u64::try_from(start.elapsed().as_nanos().div_ceil(1_000_000))
-            .map_err(|_| INVALID)?
-            .max(1);
-        if artifact.dataset_digest != dataset
-            || bytes.len() as u64 > frozen.request.budget.maximum_artifact_bytes
-            || milliseconds > frozen.request.budget.maximum_training_milliseconds
-        {
-            return Err(INVALID);
-        }
-        let source_bundle = parent.digest().map_err(|_| INVALID)?;
-        let mut candidate = parent.clone();
-        candidate.generation = artifact.generation;
-        candidate.artifact_id = artifact.artifact_id.clone();
-        candidate.components.heads = Digest32::of_bytes(&bytes);
-        candidate.rollback_predecessor = Some(source_bundle);
-        candidate.training_lineage = Some(CellTrainingLineageV1 {
-            source_bundle,
-            dataset,
-            update_rule: rule,
-            evaluation_profile: frozen.request.evaluation_profile,
-        });
-        let observation = Observation::Training {
-            candidate: Box::new(candidate),
-            steps: 1,
-            milliseconds,
-            artifact_bytes: bytes.len() as u64,
-        };
+
+        let observation = training_observation(frozen, trained.artifact(), dataset, rule, start)?;
         Ok(AgentdTerminalFitV1 {
             trained,
             observation,
         })
     }
+
+    /// Request a factual prediction head only. The owner verifies the entire
+    /// signed choice set before fitting all non-reserved actions. This path
+    /// does not estimate the value of an alternative or yield a Publish token.
+    pub async fn fit_selected_forecast(
+        self,
+        terminal: &SharedTerminalRuntimeHandleV1,
+        frozen: &Snapshot,
+        policy_id: Sha256Digest,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    ) -> Result<AgentdSelectedForecastV1, Error> {
+        let dataset = self.check_fit(frozen, &profile, source_bindings.len())?;
+        if profile.producer_id != frozen.owners.trainer
+            || frozen.request.evaluation_profile != selected_forecast_evaluation_v1()
+        {
+            return Err(INVALID);
+        }
+        let rule = selected_forecast_rule_v1(&profile)?;
+        let start = Instant::now();
+        let Reply::Forecast(artifact) = terminal
+            .call(Request::TrainForecast {
+                policy_id,
+                dataset: self.receipt,
+                profile,
+                source_bindings,
+            })
+            .await?
+        else {
+            return Err(INVALID);
+        };
+        let observation = training_observation(frozen, &artifact, dataset, rule, start)?;
+        Ok(AgentdSelectedForecastV1 {
+            artifact,
+            observation,
+        })
+    }
+}
+
+fn training_observation(
+    frozen: &Snapshot,
+    artifact: &TabularOperatorArtifactV1,
+    dataset: Digest32,
+    rule: Digest32,
+    start: Instant,
+) -> Result<Observation, Error> {
+    let parent = &frozen.request.selected_bundle;
+    let bytes = encode_tabular_payload_v1(artifact).map_err(|_| INVALID)?;
+    let milliseconds = u64::try_from(start.elapsed().as_nanos().div_ceil(1_000_000))
+        .map_err(|_| INVALID)?
+        .max(1);
+    if artifact.dataset_digest != dataset
+        || bytes.len() as u64 > frozen.request.budget.maximum_artifact_bytes
+        || milliseconds > frozen.request.budget.maximum_training_milliseconds
+    {
+        return Err(INVALID);
+    }
+    let source_bundle = parent.digest().map_err(|_| INVALID)?;
+    let mut candidate = parent.clone();
+    candidate.generation = artifact.generation;
+    candidate.artifact_id = artifact.artifact_id.clone();
+    candidate.components.heads = Digest32::of_bytes(&bytes);
+    candidate.rollback_predecessor = Some(source_bundle);
+    candidate.training_lineage = Some(CellTrainingLineageV1 {
+        source_bundle,
+        dataset,
+        update_rule: rule,
+        evaluation_profile: frozen.request.evaluation_profile,
+    });
+    let observation = Observation::Training {
+        candidate: Box::new(candidate),
+        steps: 1,
+        milliseconds,
+        artifact_bytes: bytes.len() as u64,
+    };
+
+    Ok(observation)
+}
+
+pub struct AgentdSelectedForecastV1 {
+    pub artifact: Box<TabularOperatorArtifactV1>,
+    pub observation: Observation,
+}
+
+/// A held-out prediction error profile, separate from model action choice.
+pub fn selected_forecast_evaluation_v1() -> Digest32 {
+    Digest32::of_bytes(b"hepta.agentd.selected-forecast.absolute-error.v1\0")
+}
+
+/// Freeze the complete candidate universe and an explicit, separate training rule.
+pub fn selected_forecast_rule_v1(profile: &TerminalCellProfileV1) -> Result<Digest32, Error> {
+    let strict = terminal_fit_rule_v1(profile)?;
+    let ids = profile
+        .action_ids
+        .iter()
+        .collect::<std::collections::BTreeSet<_>>();
+    if ids.len() != profile.action_ids.len()
+        || ids.len() < 2
+        || !ids.iter().any(|id| id.as_str() == "abstain")
+        || !(1..=4096).contains(&profile.minimum_samples_per_action)
+    {
+        return Err(INVALID);
+    }
+    let mut material = b"hepta.agentd.selected-forecast.v1\0".to_vec();
+    material.extend_from_slice(strict.as_array());
+    Ok(Digest32::of_bytes(&material))
 }
 
 fn require_stage(frozen: &Snapshot, expected: Stage) -> Result<(), Error> {

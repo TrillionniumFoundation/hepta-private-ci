@@ -1,0 +1,375 @@
+{
+  "added": [
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_cell_enters_signed_control_and_appends_one_decision"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_cell_refuses_substituted_inputs_before_scoring"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_cell_without_authenticated_decision_cannot_admit"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_terminal_missing_label_survives_restart"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_terminal_selected_forecast_survives_restart"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_terminal_value_survives_restart"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::real_ready_admission_waiting_for_runs_lock_rejects_expiry_and_retains_policy_receipt"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_keeps_half_configuration_and_production_closed"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_rejects_provider_returned_substitution_before_runner"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::canonical_objective_handoff_uses_real_publication_and_exact_retry_stays_unready"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::prompt_registry::signed_objective_enumerates_original_prompt_owner_and_rejects_changed_publication_inputs"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::provider_budget::signed_objective_client_timeout_preserves_publication_and_refuses_late_work"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::provider_budget::signed_objective_equal_timeouts_preserve_publication_and_refuse_late_work"
+    ],
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::provider_budget::signed_objective_provider_timeout_retains_publication_without_admitting_late_work"
+    ],
+    [
+      "codex-hepta-agentd",
+      "config::intelligence_startup_tests::published_committed_owner_cannot_run_without_material_or_mix_sources"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::expired_completed_work_and_panicking_work_cannot_return_prepared_success"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::inherited_budget_reaches_real_owner_checks_without_a_second_permit"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::pending_owner_wait_rechecks_deadline_when_completion_and_timer_are_both_ready"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::published_budget_caps_both_signed_limits_and_never_restarts_elapsed_time"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::real_budget_expiry_after_start_closes_an_independently_live_coordinator_run"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::invocation_budget::tests::timed_out_and_dropped_invocation_workers_hold_all_slots_until_actual_completion"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intelligence_product::tests::expired_durable_window_precedes_owner_admission"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::cleanup_conflict_preserves_original_error_and_the_changed_record"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::cleanup_missing_run_preserves_original_error_and_does_not_create_a_record"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::failed_idempotent_attempt_preserves_every_existing_run_phase_and_revision"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::injected_budget_and_clock_errors_close_new_run_without_changing_the_error"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::real_mixed_attachment_failure_closes_new_run_and_keeps_the_tombstone"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::real_wall_clock_expiry_after_start_closes_new_run_before_returning_failure"
+    ],
+    [
+      "codex-hepta-agentd",
+      "lane_b_runtime::admission_cleanup::tests::successful_new_and_idempotent_attachment_keep_original_receipts"
+    ],
+    [
+      "codex-hepta-agentd",
+      "objective_deadline::tests::durable_deadline_rejects_expiry_without_rounding_up_or_overflow"
+    ],
+    [
+      "codex-hepta-agentd",
+      "objective_deadline::tests::preparation_uses_the_earlier_budget_or_durable_deadline"
+    ],
+    [
+      "codex-hepta-agentd",
+      "plasticity_runtime::lifetime_tests::admission_tests::plasticity_owner_rejects_each_closed_prerequisite_without_durable_writes"
+    ],
+    [
+      "codex-hepta-agentd",
+      "prompt_runtime::registry_read::tests::current_enumeration_cannot_backdate_an_expired_registered_realization"
+    ],
+    [
+      "codex-hepta-agentd",
+      "prompt_runtime::registry_read::tests::registry_read_and_bounded_enumeration_use_actual_admission_and_reject_revocation"
+    ],
+    [
+      "codex-hepta-agentd",
+      "prompt_runtime::registry_read::tests::registry_read_refuses_empty_busy_and_poisoned_original_owner"
+    ],
+    [
+      "codex-hepta-agentd::learning_runtime",
+      "learning_fit::support::terminal_support_allows_adoption_and_recovery"
+    ],
+    [
+      "codex-hepta-agentd::learning_runtime",
+      "learning_fit::support::terminal_support_allows_retention_and_recovery"
+    ],
+    [
+      "codex-hepta-agentd::learning_runtime",
+      "learning_fit::support::terminal_support_allows_second_generation_and_recovery"
+    ]
+  ],
+  "after_recovery_check": "05aecff08a8497044fed3fb44321ff6e94bd194e",
+  "before": "629afeff2d5266db81df78a7bff20f191a07da95",
+  "before_recovery_check": "0a481cccaf8517b23dc63c5198e8d5986f5d76c0",
+  "beyond_union": [
+    [
+      "codex-hepta-agentd",
+      "authbus_dispatch::tests::objective_input_tests::canonical_input::admission_deadline::published_commit::published_terminal_selected_forecast_survives_restart"
+    ]
+  ],
+  "blobs": 10497,
+  "candidate": "9d80547af386f7982af803a409713a2c1d99a218",
+  "changes": {
+    "codex-rs/hepta-agentd/src/learning_terminal.rs": "66c18280c35c7f98012bc08e2adcf5485c5837e53315f40b8a3fd571813cda29",
+    "codex-rs/hepta-agentd/src/lib.rs": "de7b54a7298bbd063153e7950bc45507c74b1313ddce78b367a6f782ae42113b",
+    "codex-rs/hepta-agentd/src/objective_published_commit_tests.rs": "bdb9e1ee65d8d45731506ebba04090a5d36377f436cc85790e331def802774a1",
+    "codex-rs/hepta-agentd/src/objective_published_learning_tests.rs": "9295e03a783ac6c18fc8bbb64bd69e0c23041b4fe37bc244192bb3f81b028084",
+    "codex-rs/hepta-agentd/src/objective_published_terminal_tests.rs": "d65cec383a95934787cc4bb5c96de211d81d331ee222f7ef5ab375e21fb903c4",
+    "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs": "a9788323241ebb5594867a019b9792cfb5aa3a5693929d63cb6b088a9bae6b11",
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs": "86b83fa9862396a1ac4109118595039898ad96ab004e3f97de13cf600ae14c07",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": "e502193990426d294b63c376e286800a62a751ed81229a5895a5d1415b3df2ad",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "f58e18938873f3ada4c127618101f33f8fda51aaf04a5ffd872d1f333543ea61",
+    "codex-rs/hepta-bellman-operator/src/lib.rs": "f6d18262f3c0a33512b893b02bd8ee85d27086c210dacfdcc728c69dd9a6b839",
+    "codex-rs/hepta-bellman-operator/src/owner_terminal.rs": "12b2999a077cfa0958c769d112f55c748188fd7eb3423ac7f030fc8af5c41193"
+  },
+  "cli": "6346b1f9c385e48bf10bc4870f0f9fb9c681dbeceee3d9197b6d439c580004cf",
+  "diff": [
+    "codex-rs/hepta-agentd/src/learning_terminal.rs",
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/objective_published_commit_tests.rs",
+    "codex-rs/hepta-agentd/src/objective_published_learning_tests.rs",
+    "codex-rs/hepta-agentd/src/objective_published_terminal_tests.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+    "codex-rs/hepta-bellman-operator/src/lib.rs",
+    "codex-rs/hepta-bellman-operator/src/owner_terminal.rs"
+  ],
+  "earlier": {
+    "bridge20Full": {
+      "common": 458,
+      "count": 458,
+      "missing": [],
+      "sha256": "234b6c67acdc52d27bb81368715f74ad7e8f44f706150bad1aa2639cec9ec4c5",
+      "test_sha256": "8bd54f9311efb0b99a62ba70e810febe87b2891200f574a2750bce3fd4b28883"
+    },
+    "canonFullB": {
+      "common": 432,
+      "count": 432,
+      "missing": [],
+      "sha256": "9df9c5c4de85bd576e866c0f976a37a8e0ccb71b825fac36af5b3e9ddc193de0",
+      "test_sha256": "845bf322fac6824f2c73ffb6c6bfaf971a279a53be4c647535ea490c2eb068ae"
+    },
+    "join19Full": {
+      "common": 347,
+      "count": 347,
+      "missing": [],
+      "sha256": "36de8b89ebb19e1504fc34cdf0ef3968f6f2d305a97acf096c44d0129e6c2be8",
+      "test_sha256": "61ba57dcf1d7ab395f0aa23cdbf28572ff4ad4a6b5e8478547a7efc7cdb0c5ba"
+    },
+    "ready19Full": {
+      "common": 433,
+      "count": 433,
+      "missing": [],
+      "sha256": "fbf9a5789b92efc8fa5dc312fd23eb385e43f673344cac65b8209bc2d3469ff5",
+      "test_sha256": "600bf28f7cc8f18134d34f014b6291508882a0393922447ef4adcadef25864ae"
+    },
+    "signed21Full": {
+      "common": 462,
+      "count": 462,
+      "missing": [],
+      "sha256": "2a2c313f319dd55e3c671a7e6f111f9ce422432d8c3aa6217abaab757f5dd8d5",
+      "test_sha256": "a17fc9d683d0012ba5c7e2ad461864505b88773cf11e61b26a6a6acd7b7129b2"
+    },
+    "support23Full": {
+      "common": 469,
+      "count": 469,
+      "missing": [],
+      "sha256": "416b2f41b4a91bbb6f7c2455268a9ee39f525b7c3b932fcffd2fed88086b8881",
+      "test_sha256": "726701e341795ac6bd207cb9135bc4d150ba6aa82069784b0c9b5a60af631052"
+    },
+    "terminal22Full": {
+      "common": 466,
+      "count": 466,
+      "missing": [],
+      "sha256": "1b3b38edce2fbbb32a98efeb93ab4716ce0667602e6c1e1a1888427d399d368e",
+      "test_sha256": "f9befddad24ff337525c8f9908aead6833ceed551a0c2628d751f3544971be3b"
+    }
+  },
+  "from_union": [],
+  "junit": {
+    "bytes": 102820,
+    "cases": 470,
+    "errors": 0,
+    "failures": 0,
+    "sha256": "793655fbec9c097680a1e86a9ca1efa607cf738d7de14cb211592d5e53654e87"
+  },
+  "logs": {
+    "forecast24A": {
+      "bytes": 63215,
+      "count": 0,
+      "sha256": "92120b458c6348bca9f3052d5a1f490e1c5a87e3bc215664d912d034773ed18a",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 98
+    },
+    "forecast24B": {
+      "bytes": 36276,
+      "count": 0,
+      "sha256": "3b39930dab9fed7a13ba67ef6b278f8dd0231db3fce04279687b04357e1437ad",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 104
+    },
+    "forecast24Bellman": {
+      "bytes": 11926,
+      "count": 67,
+      "sha256": "2ff5b3047911090dc18aa2ae18c232e6623445e66c216d80811be4f1cebf46cf",
+      "summary": [
+        "Summary [   0.041s] 67 tests run: 67 passed, 0 skipped"
+      ],
+      "test_sha256": "225598a88cd32d319695295fa7aec9e42cccc6daa1eaa7fdf8373baf0c2cb202",
+      "warning_lines": 1
+    },
+    "forecast24BellmanFix": {
+      "bytes": 2386,
+      "count": 0,
+      "sha256": "7a6a6cd89ae75229f99cf433d0dfb51e49125501a94cfeff5eb63d1be25a8ca1",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 1
+    },
+    "forecast24C": {
+      "bytes": 36114,
+      "count": 0,
+      "sha256": "c7e1797b9d76d4bc472257c63313f8b91cc3986c947f42c49c7a688d9cd74545",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 104
+    },
+    "forecast24CLI": {
+      "bytes": 50084,
+      "count": 0,
+      "sha256": "7a78ff48b537264250e83e3565d8e80d7da37732da7ec97b3bdcaf2212833ea2",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 76
+    },
+    "forecast24D": {
+      "bytes": 36114,
+      "count": 0,
+      "sha256": "483e512378f1219d28c7eaafa950abc5a1c9c6cd19fb24b05daa490a2d52081a",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 104
+    },
+    "forecast24Fix": {
+      "bytes": 79590,
+      "count": 0,
+      "sha256": "fc9b771a315dbaecb01e5287a30eef46ebc816f4cbdc54777fbadf0ec1ab1605",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 122
+    },
+    "forecast24Fmt": {
+      "bytes": 0,
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": [],
+      "test_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "warning_lines": 0
+    },
+    "forecast24FocusB": {
+      "bytes": 66045,
+      "count": 20,
+      "sha256": "c1dbf42dfd1bc4c0f1e0c223087b7a31e97de298a30213d96b5d6ae197abdf2a",
+      "summary": [
+        "Summary [   2.595s] 21 tests run: 20 passed, 1 failed, 397 skipped"
+      ],
+      "test_sha256": "8aa2c48ff2a0d7cec6094037108e4b6f9c68a18adb0094b2f504a4c820faffbf",
+      "warning_lines": 96
+    },
+    "forecast24FocusC": {
+      "bytes": 37214,
+      "count": 21,
+      "sha256": "30a26a488b5a4727333268de3f3c7ca51ad0dd111b798acd6d4715b8d7918b19",
+      "summary": [
+        "Summary [   2.871s] 21 tests run: 21 passed, 397 skipped"
+      ],
+      "test_sha256": "5833c5a428a8145bc947e42fe434404ca1135cd17fc71ab64dccf1877584a4cf",
+      "warning_lines": 96
+    },
+    "forecast24Full": {
+      "bytes": 108073,
+      "count": 470,
+      "sha256": "765996d9196482f96ff600ee9ae7428eb04e95542953f9d05fab0e750a392d1c",
+      "summary": [
+        "Summary [  36.948s] 470 tests run: 470 passed, 13 skipped"
+      ],
+      "test_sha256": "cd8fc713ec4661863b1e140810264ffed88583c7cd85c0479ab96323ae77a523",
+      "warning_lines": 104
+    }
+  },
+  "paths": 10626,
+  "removed": [],
+  "style": {
+    "origin": "9d80547af386f7982af803a409713a2c1d99a218",
+    "scoped": {
+      "codex-rs/hepta-agentd/src/intelligence_cell_test_support.rs": {
+        "applied_in_this_tree": false,
+        "suggested": "69106530a8b1f646c4c792e85a2e3ec6f61f88d7db36bce1a430686a98278f39",
+        "tested": "a333d2562e81a8c4bae5e2607051a54328c3990a16d17603e829f9f5d6ecfb70"
+      }
+    },
+    "unrelated": [
+      "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+    ]
+  },
+  "union": 469
+}

@@ -1,6 +1,7 @@
 //! Carry the witnessed Decision and Observer result to a real frozen dataset
 //! and the two-action owner. One observed action is insufficient to fit a
-//! complete table. No fabricated target or training acknowledgement.
+//! complete table. A separate supervised head can estimate a factual outcome.
+use super::super::Case;
 use super::Reply;
 use super::Request;
 use super::TerminalRecord;
@@ -23,9 +24,12 @@ use crate::SignedDecisionReplayBindingV1;
 use crate::decision_replay_binding_payload_v1;
 use crate::terminal_fit_rule_v1;
 use codex_hepta_bellman_operator::LearnedOperatorError;
+use codex_hepta_bellman_operator::LoadedTabularOperatorV1;
 use codex_hepta_bellman_operator::StrictLearnedOperatorError;
+use codex_hepta_bellman_operator::TabularPayloadPinV1;
 use codex_hepta_bellman_operator::TerminalCellError;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
+use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_artifacts::FrozenLearningScopeV2;
 use codex_hepta_learning_artifacts::LearningIterationObservationV1 as Obs;
@@ -38,6 +42,7 @@ use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 use std::fs::File;
 use std::path::Path;
@@ -61,6 +66,7 @@ struct Training {
     starts: Vec<Stage>,
     reads: usize,
     pending: Option<Digest32>,
+    forecast: Option<(Digest32, Digest32)>,
 }
 
 impl Training {
@@ -85,7 +91,7 @@ impl Training {
         Ok(output)
     }
 
-    async fn fit(&mut self, snapshot: &Snapshot) -> TestResult<()> {
+    async fn fit(&mut self, snapshot: &Snapshot) -> TestResult<Option<(Obs, Digest32)>> {
         let frozen = self.frozen.take().ok_or("freeze missing")?;
         let source = &self.capture.binding;
         let binding = DecisionReplayBindingV1 {
@@ -108,6 +114,34 @@ impl Training {
             &decision_replay_binding_payload_v1(&binding)?,
         );
         let signatures = vec![SignedDecisionReplayBindingV1 { binding, evidence }];
+        if snapshot.request.evaluation_profile == crate::selected_forecast_evaluation_v1() {
+            let result = frozen
+                .fit_selected_forecast(
+                    &self.handle,
+                    snapshot,
+                    self.policy.clone(),
+                    self.profile.clone(),
+                    signatures,
+                )
+                .await?;
+            let artifact = result.artifact;
+            assert_eq!(artifact.cells.len(), 1);
+            let cell = &artifact.cells[0];
+            assert_eq!(cell.action_id, id("action.read"));
+            assert_eq!(cell.sensor_id, self.profile.sensor_id);
+            assert_eq!(cell.sample_count, 1);
+            assert_eq!(cell.mean_target, FixedQ32::ONE);
+            let data = encode_tabular_payload_v1(&artifact)?;
+            let path = self.storage.join("candidate");
+            let mut file = File::create_new(&path)?;
+            std::io::Write::write_all(&mut file, &data)?;
+            file.sync_all()?;
+            File::open(&self.storage)?.sync_all()?;
+            assert_eq!(std::fs::read(path)?, data);
+            let evidence = artifact.artifact_digest;
+            self.forecast = Some((evidence, artifact.training_profile_digest));
+            return Ok(Some((result.observation, evidence)));
+        }
         let failure = frozen
             .fit(
                 &self.handle,
@@ -129,7 +163,7 @@ impl Training {
         };
         assert_eq!(sensor, self.profile.sensor_id.as_str());
         assert_eq!(action, "abstain");
-        Ok(())
+        Ok(None)
     }
 }
 
@@ -169,10 +203,15 @@ impl AgentdLearningPortsV1 for Training {
             }
             Stage::Training => {
                 assert_eq!(snapshot.receipts.len(), 2);
-                self.fit(snapshot)
-                    .await
-                    .expect("owner must reject absent abstain observations");
-                assert!(!self.storage.join("candidate").exists());
+                let Some(verified) = self.fit(snapshot).await.expect("owner fit") else {
+                    assert!(!self.storage.join("candidate").exists());
+                    self.pending = Some(snapshot.head_digest);
+                    return None;
+                };
+                verified
+            }
+            Stage::Evaluation if self.forecast.is_some() => {
+                assert_eq!(snapshot.receipts.len(), 3);
                 self.pending = Some(snapshot.head_digest);
                 return None;
             }
@@ -195,7 +234,14 @@ impl AgentdLearningPortsV1 for Training {
         snapshot: &Snapshot,
     ) -> Option<Receipt> {
         assert_eq!(generation, self.capture.binding.run.generation);
-        assert_eq!(stage, Stage::Training);
+        assert_eq!(
+            stage,
+            if self.forecast.is_some() {
+                Stage::Evaluation
+            } else {
+                Stage::Training
+            }
+        );
         assert_eq!(self.pending, Some(snapshot.head_digest));
         self.reads += 1;
         None
@@ -211,6 +257,7 @@ struct Source {
     trust: Digest32,
     snapshot: Digest32,
     expiry: u64,
+    forecast: bool,
 }
 
 impl Source {
@@ -224,7 +271,11 @@ impl Source {
         request.budget.maximum_dataset_bytes = 65_536;
         request.budget.maximum_artifact_bytes = 65_536;
         request.budget.maximum_training_milliseconds = 5_000;
-        request.evaluation_profile = digest("published.independent.eval.required");
+        request.evaluation_profile = if self.forecast {
+            crate::selected_forecast_evaluation_v1()
+        } else {
+            digest("published.independent.eval.required")
+        };
         request.selected_bundle.components.heads = digest("fixture:model");
         request.selected_artifact_digest = request.selected_bundle.components.heads;
         let mut owners = fixture::owners();
@@ -244,7 +295,11 @@ impl Source {
             &request,
             &owners,
             LearningUpdateScopeV2::Cell,
-            terminal_fit_rule_v1(&profile).unwrap(),
+            if self.forecast {
+                crate::selected_forecast_rule_v1(&profile).unwrap()
+            } else {
+                terminal_fit_rule_v1(&profile).unwrap()
+            },
         )
         .unwrap();
         (
@@ -265,8 +320,9 @@ pub(super) async fn exercise(
     keys: TerminalRecord,
     capture: Capture,
     verifier: Arc<LearningEvidenceVerifierV1>,
-    censored: bool,
+    case: Case,
 ) -> String {
+    let censored = case == Case::Censored;
     let source = Source {
         agent: id(state.identity().agent_id.as_str()),
         run: capture.binding.observation.run_id.clone(),
@@ -275,6 +331,7 @@ pub(super) async fn exercise(
         trust: verifier.trust_digest(),
         snapshot: capture.binding.decision_snapshot_digest,
         expiry: now_ms().unwrap() / 1000 + 120,
+        forecast: case == Case::Forecast,
     };
     let (binding, profile) = source.prepare();
     assert_eq!(
@@ -297,7 +354,31 @@ pub(super) async fn exercise(
     let worker = tokio::spawn(runtime.run(Arc::clone(state), cancel.clone()));
     // Compare a fresh strict bind with the unchanged legacy path, at the
     // same Decision and Outcome. Deferral must not even reserve Experience.
-    let bound = if censored {
+    let bound = if source.forecast {
+        // The strict coverage check must refuse the forecast's scope even
+        // though all fields in the terminal profile are identical.
+        assert!(matches!(
+            lane.try_bind_terminal_v1(owner, capture.clone(), profile.clone())
+                .await,
+            Err(crate::AgentdLearningErrorV1::Rejected(
+                codex_hepta_learning_artifacts::LearningIterationError::UpdateScopeMismatch
+            ))
+        ));
+        let super_rw = |storage: &Path, name: &str| {
+            File::options()
+                .read(true)
+                .write(true)
+                .open(storage.join(name))
+                .unwrap()
+        };
+        let owner = Owner::recover(
+            super_rw(&storage, "training"),
+            super_rw(&storage, "training-witness"),
+            source.prepare().0,
+        )
+        .unwrap();
+        lane.bind(owner, capture.clone()).await
+    } else if censored {
         lane.try_bind_terminal_v1(owner, capture.clone(), profile.clone())
             .await
             .map(|_| ())
@@ -345,6 +426,7 @@ pub(super) async fn exercise(
         starts: Vec::new(),
         reads: 0,
         pending: None,
+        forecast: None,
     };
     if censored {
         assert_eq!(
@@ -364,19 +446,25 @@ pub(super) async fn exercise(
         for _ in 0..2 {
             assert_eq!(
                 lane.drive(&mut ports).await.unwrap(),
-                Progress::Pending(Stage::Training)
+                Progress::Pending(if source.forecast {
+                    Stage::Evaluation
+                } else {
+                    Stage::Training
+                })
             );
         }
-        assert_eq!(
-            ports.starts,
-            [Stage::Experience, Stage::Dataset, Stage::Training]
-        );
+        let mut expected = vec![Stage::Experience, Stage::Dataset, Stage::Training];
+        if source.forecast {
+            expected.push(Stage::Evaluation);
+        }
+        assert_eq!(ports.starts, expected);
         assert_eq!(ports.reads, 1);
     }
     cancel.cancel();
     worker.await.unwrap().unwrap();
+    let (observed, training_profile) = ports.forecast.unwrap_or((Digest32::ZERO, Digest32::ZERO));
     format!(
-        "{} {} {} {} {} {}",
+        "{} {} {} {} {} {} {observed} {training_profile}",
         source.agent.as_str(),
         source.objective,
         source.trust,
@@ -389,7 +477,9 @@ pub(super) async fn exercise(
 pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censored: bool) {
     let expected = std::env::var("HEPTA_PUBLISHED_TEST_TRAINING").unwrap();
     let fields = expected.split_ascii_whitespace().collect::<Vec<_>>();
-    assert_eq!(fields.len(), 6);
+    assert_eq!(fields.len(), 8);
+    let artifact: Digest32 = fields[6].parse().unwrap();
+    let training: Digest32 = fields[7].parse().unwrap();
     let source = Source {
         agent: id(fields[0]),
         run,
@@ -398,8 +488,9 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
         trust: fields[2].parse().unwrap(),
         snapshot: fields[3].parse().unwrap(),
         expiry: fields[4].parse().unwrap(),
+        forecast: !artifact.is_zero(),
     };
-    let (binding, _) = source.prepare();
+    let (binding, profile) = source.prepare();
     let open = |name| File::open(storage.join(name)).unwrap();
     let wrong = Source {
         completed: digest("other.outcome"),
@@ -419,7 +510,7 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
         return;
     }
     assert_eq!(journal.head_digest, fields[5].parse::<Digest32>().unwrap());
-    assert_eq!(journal.receipts.len(), 2);
+    assert_eq!(journal.receipts.len(), if source.forecast { 3 } else { 2 });
     assert!(!recovered.needs_first_dispatch().unwrap());
     let Obs::Dataset {
         snapshot_digest,
@@ -431,9 +522,55 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
     };
     assert_eq!(*rows, 2);
     assert_eq!(*snapshot_digest, journal.receipts[1].evidence_digest);
-    assert!(!candidate_path.exists());
+    let stage = if source.forecast {
+        let Obs::Training {
+            candidate,
+            artifact_bytes,
+            ..
+        } = &journal.receipts[2].observation
+        else {
+            panic!("missing trained forecast")
+        };
+        let data = std::fs::read(candidate_path).unwrap();
+        assert_eq!(*artifact_bytes, data.len() as u64);
+        assert_eq!(candidate.components.heads, Digest32::of_bytes(&data));
+        assert_eq!(journal.receipts[2].evidence_digest, artifact);
+        let lineage = candidate.training_lineage.as_ref().unwrap();
+        assert_eq!(
+            lineage.update_rule,
+            crate::selected_forecast_rule_v1(&profile).unwrap()
+        );
+        assert_ne!(lineage.update_rule, terminal_fit_rule_v1(&profile).unwrap());
+        assert_eq!(
+            lineage.evaluation_profile,
+            crate::selected_forecast_evaluation_v1()
+        );
+        assert_eq!(lineage.dataset, *snapshot_digest);
+        let pin = TabularPayloadPinV1 {
+            payload_digest: candidate.components.heads,
+            artifact_digest: artifact,
+            objective_digest: profile.objective_digest,
+            dataset_digest: *snapshot_digest,
+            sensor_core_digest: profile.run_snapshot_digest,
+            training_profile_digest: training,
+            generation: profile.generation,
+        };
+        let head = LoadedTabularOperatorV1::from_pinned_payload(&data, &pin).unwrap();
+        assert!(LoadedTabularOperatorV1::from_pinned_payload(&data[1..], &pin).is_err());
+        assert_eq!(
+            head.predict(&profile.sensor_id, &id("action.read"))
+                .unwrap()
+                .value,
+            FixedQ32::ONE
+        );
+        assert!(head.predict(&profile.sensor_id, &id("abstain")).is_err());
+        Stage::Evaluation
+    } else {
+        assert!(!candidate_path.exists());
+        Stage::Training
+    };
     assert_eq!(
         recovered.reserve(now_ms().unwrap() / 1000).unwrap(),
-        crate::AgentdLearningActionV1::ReadBack(Stage::Training)
+        crate::AgentdLearningActionV1::ReadBack(stage)
     );
 }

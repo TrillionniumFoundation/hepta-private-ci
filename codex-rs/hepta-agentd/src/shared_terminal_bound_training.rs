@@ -4,6 +4,7 @@
 use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
+use codex_hepta_bellman_operator::fit_selected_forecast_from_owner_v1;
 use codex_hepta_bellman_operator::fit_terminal_cell_from_owner_v1;
 use codex_hepta_bellman_operator::freeze_terminal_cell_from_owner_v1;
 use codex_hepta_contracts::Sha256Digest;
@@ -89,6 +90,12 @@ impl SharedTerminalCandidateV1 {
     }
 }
 
+#[derive(Clone, Copy)]
+pub(crate) enum TerminalFitTarget {
+    Complete,
+    Forecast,
+}
+
 impl AgentdSharedReplayHostV1 {
     /// Train from separately attested production Decisions. The caller supplies
     /// signatures from their original Generator; this host owns no signing key.
@@ -116,6 +123,26 @@ impl AgentdSharedReplayHostV1 {
         bindings: Vec<SignedDecisionReplayBindingV1>,
         now: u64,
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        Self::fit_bound_target(
+            source,
+            ledger,
+            dataset,
+            profile,
+            bindings,
+            now,
+            TerminalFitTarget::Complete,
+        )
+    }
+
+    pub(crate) fn fit_bound_target(
+        source: SharedExperienceUseV1,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        profile: TerminalCellProfileV1,
+        bindings: Vec<SignedDecisionReplayBindingV1>,
+        now: u64,
+        target: TerminalFitTarget,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
         // Bound and validate the actual profile before materializing owner records.
         let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
         let records = ledger.read_dataset_records(dataset, now)?;
@@ -128,7 +155,12 @@ impl AgentdSharedReplayHostV1 {
             &bindings,
             now,
         )?;
-        let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
+        let artifact = match target {
+            TerminalFitTarget::Complete => fit_terminal_cell_from_owner_v1(ledger, frozen, now)?,
+            TerminalFitTarget::Forecast => {
+                fit_selected_forecast_from_owner_v1(ledger, frozen, now)?
+            }
+        };
         SharedTerminalCandidateV1::from_artifact(
             artifact,
             dataset,

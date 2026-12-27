@@ -45,6 +45,7 @@ use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 use bound_training::SharedTerminalSourceRelationV1;
+pub(crate) use bound_training::TerminalFitTarget;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {

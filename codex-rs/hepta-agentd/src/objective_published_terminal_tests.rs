@@ -47,8 +47,9 @@ pub(super) async fn finish(
     signed: TerminalRecord,
     attached: crate::AgentRunReceipt,
     event: Digest32,
-    censored: bool,
+    case: super::Case,
 ) -> (Digest32, String) {
+    let censored = case == super::Case::Censored;
     let identity = state.identity();
     let run = id(&attached.run_id);
     let read = |r: &codex_hepta_types::StableId,
@@ -321,7 +322,7 @@ pub(super) async fn finish(
         signed,
         capture,
         Arc::new(sink.with_writer(|w| w.verifier().clone()).unwrap()),
-        censored,
+        case,
     )
     .await;
     cancellation.cancel();
@@ -388,9 +389,20 @@ pub(super) fn check_child(
 ) {
     let before = || {
         let dir = path.parent().unwrap();
-        assert!(!dir.join("candidate").try_exists().unwrap());
-        ["ledger", "witness", "training", "training-witness"]
-            .map(|name| std::fs::read(dir.join(name)).unwrap())
+        [
+            "ledger",
+            "witness",
+            "training",
+            "training-witness",
+            "candidate",
+        ]
+        .map(|name| match std::fs::read(dir.join(name)) {
+            Ok(data) => Some(data),
+            Err(error) if name == "candidate" && error.kind() == std::io::ErrorKind::NotFound => {
+                None
+            }
+            Err(error) => panic!("failed to read {name}: {error}"),
+        })
     };
     let original = before();
     let child = std::process::Command::new(std::env::current_exe().unwrap())

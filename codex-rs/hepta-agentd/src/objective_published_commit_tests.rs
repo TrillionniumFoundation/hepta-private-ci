@@ -13,6 +13,7 @@ mod terminal;
 enum Case {
     Good,
     Valued,
+    Forecast,
     Censored,
     Substituted,
     Unverified,
@@ -157,7 +158,10 @@ async fn exercise(case: Case) {
                 .len()
                 > 0
         );
-        if matches!(case, Case::Good | Case::Valued | Case::Censored) {
+        if matches!(
+            case,
+            Case::Good | Case::Valued | Case::Censored | Case::Forecast
+        ) {
             let ObjectiveStartOutcome::Admitted { receipt } = result.expect("admission") else {
                 panic!("expected a durable canonical admission");
             };
@@ -174,7 +178,7 @@ async fn exercise(case: Case) {
                         retained,
                         status.unwrap(),
                         snapshot.records()[0].event_digest,
-                        case == Case::Censored,
+                        case,
                     )
                     .await,
                 );
@@ -195,6 +199,8 @@ async fn exercise(case: Case) {
         drop(fixture.state);
         let name = if case == Case::Censored {
             "published_terminal_missing_label_survives_restart"
+        } else if case == Case::Forecast {
+            "published_terminal_selected_forecast_survives_restart"
         } else {
             "published_terminal_value_survives_restart"
         };
@@ -236,5 +242,12 @@ async fn published_terminal_value_survives_restart() {
 async fn published_terminal_missing_label_survives_restart() {
     if !terminal::inspect_child() {
         exercise(Case::Censored).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_selected_forecast_survives_restart() {
+    if !terminal::inspect_child() {
+        exercise(Case::Forecast).await;
     }
 }

@@ -29,6 +29,7 @@ pub use owner_terminal::FrozenTerminalCellV1;
 pub use owner_terminal::TerminalCellError;
 pub use owner_terminal::TerminalCellProfileV1;
 pub use owner_terminal::fit_artifact_credit_cell_from_owner_v1;
+pub use owner_terminal::fit_selected_forecast_from_owner_v1;
 pub use owner_terminal::fit_terminal_cell_from_owner_v1;
 pub use owner_terminal::freeze_terminal_cell_from_owner_v1;
 mod learned;

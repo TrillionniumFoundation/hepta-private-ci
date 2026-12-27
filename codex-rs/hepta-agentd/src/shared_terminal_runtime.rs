@@ -22,6 +22,7 @@ use crate::PublishedHcsnPenPhaseModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
+use crate::shared_terminal_cell::TerminalFitTarget;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_runtime_credit.rs"]
@@ -241,6 +242,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
+                            | SharedTerminalRuntimeReplyV1::Forecast(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
                             | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
@@ -294,6 +296,11 @@ impl SharedTerminalRuntimeOwnerV1 {
                     candidate.revalidate_ledger(writer, clock.now()?)
                 })
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+        };
+        let target = if matches!(&request, Request::TrainForecast { .. }) {
+            TerminalFitTarget::Forecast
+        } else {
+            TerminalFitTarget::Complete
         };
         Ok(match request {
             Request::PrepareNativeTerminal {
@@ -446,7 +453,13 @@ impl SharedTerminalRuntimeOwnerV1 {
                     .await?;
                 Reply::Candidate(Box::new(candidate))
             }
-            Request::TrainBound {
+            Request::TrainForecast {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            }
+            | Request::TrainBound {
                 policy_id,
                 dataset,
                 profile,
@@ -456,19 +469,25 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let candidate = learning.with_writer(|writer| {
                     Self::require_admission(state, cancellation)
                         .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
-                    AgentdSharedReplayHostV1::fit_bound_from_source(
+                    AgentdSharedReplayHostV1::fit_bound_target(
                         source,
                         writer,
                         &dataset,
                         profile,
                         source_bindings,
                         clock.now()?,
+                        target,
                     )
                 })??;
                 self.replay
                     .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
                     .await?;
-                Reply::Candidate(Box::new(candidate))
+                match target {
+                    TerminalFitTarget::Complete => Reply::Candidate(Box::new(candidate)),
+                    TerminalFitTarget::Forecast => {
+                        Reply::Forecast(Box::new(candidate.artifact().clone()))
+                    }
+                }
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay
