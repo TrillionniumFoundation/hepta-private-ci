@@ -38,15 +38,15 @@ def build(args):
 
 
 def reorder(stream,g,order,noise):
-    used = set()
+    used = [0]*12
     for j in shuffled(order,len(stream)):
         f,row = stream[j]
-        if noise and f not in used:
+        if noise and used[f]<(5 if noise==2 else 1):
             (c,l,r),a = row[0]
-            other = g[(f+1)%12][0]
+            other = g[f^1 if noise==2 else (f+1)%12][0]
             observed = (c,l,other) if c==0 else (c,other,r)
             row = [(observed,a)]+row[1:]
-        used.add(f)
+        used[f] += 1
         yield j,f,row
 
 
@@ -59,8 +59,8 @@ def recipients(i,network):
     return tuple(j for j in range(N) if j!=i)
 
 
-def play(scores,g,stream,order,method,network,noise):
-    peers = [Node(scores,method) for _ in range(N)]
+def play(scores,g,stream,order,method,network,noise,factory=Node,inspect=None):
+    peers = [factory(scores,method) for _ in range(N)]
     ids = list(reorder(stream,g,order,noise))
     catalog = set(map(tuple,g))
     wins = calls = grouped = malformed = useful = 0
@@ -98,6 +98,8 @@ def play(scores,g,stream,order,method,network,noise):
             curves.append([t+1,wins,calls,grouped,malformed,useful,traffic])
     need(traffic==packets*16+arrivals*2,"wire")
     learned = [sum(node.group(x) in catalog for x in range(60)) for node in peers]
+    if inspect is not None:
+        inspect(peers)
     if method=="clique":
         need(malformed==0,"cross-group clique")
     return dict(wins=wins,calls=calls,net=100*wins-calls,grouped=grouped,invalid=malformed,
