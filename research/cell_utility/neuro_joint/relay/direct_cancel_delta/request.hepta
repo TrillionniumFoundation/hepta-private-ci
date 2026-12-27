@@ -1,0 +1,147 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_status_delta_v1
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(input)
+  room:usize = buffer.len(output)
+  width:usize = const() {"value":16}
+  need:usize = const() {"value":24}
+  length:bool = compare.ge(size,width)
+  enough:bool = compare.ge(room,need)
+  fits:bool = bool.and(length,enough)
+  branch fits parse(input,output,size,width) short()
+block parse(i:readbuf,o:mutbuf,len:usize,start:usize)
+  z:usize = const() {"value":0}
+  w:usize = const() {"value":4}
+  v:usize = const() {"value":8}
+  t:usize = const() {"value":12}
+  a:u64 = call(i,z,w) {"function":"hr_read"}
+  b:u64 = call(i,w,w) {"function":"hr_read"}
+  c:u64 = call(i,v,w) {"function":"hr_read"}
+  variant:u64 = call(i,t,w) {"function":"hr_read"}
+  one:u64 = const() {"value":1}
+  ok1:bool = compare.ge(a,one)
+  ok2:bool = compare.ge(b,one)
+  ok3:bool = compare.ge(c,one)
+  ok4:bool = compare.le(variant,one)
+  ok5:bool = bool.and(ok1,ok2)
+  ok6:bool = bool.and(ok3,ok4)
+  valid:bool = bool.and(ok5,ok6)
+  branch valid limit(i,o,len,start,a,b,c,variant) invalid()
+block limit(li:readbuf,lo:mutbuf,ln:usize,lp:usize,la:u64,lb:u64,lc:u64,lmode:u64)
+  max:u64 = const() {"value":4294967295}
+  sum:u64 = int.add.wrap(la,lb)
+  h:u64 = int.add.wrap(sum,lc)
+  left:u64 = int.sub.wrap(max,h)
+  n:usize = int.sub.wrap(ln,lp)
+  span:u64 = int.cast(n) {"mode":"wrap"}
+  state:bool = compare.le(h,max)
+  endok:bool = compare.le(span,left)
+  safe:bool = bool.and(state,endok)
+  branch safe loop(li,lo,ln,lp,la,lb,lc,h,lmode) wide()
+block loop(ri:readbuf,ro:mutbuf,rn:usize,rp:usize,ra:u64,rb:u64,rc:u64,rh:u64,rm:u64)
+  done:bool = compare.eq(rp,rn)
+  branch done save(ro,ra,rb,rc) parse_item(ri,ro,rn,rp,ra,rb,rc,rh,rm)
+block parse_item(pi:readbuf,po:mutbuf,pn:usize,pp:usize,pa:u64,pb:u64,pc:u64,ph:u64,pm:u64)
+  raw:u8 = buffer.load(pi,pp)
+  label:u64 = int.cast(raw) {"mode":"wrap"}
+  two:u64 = const() {"value":2}
+  good:bool = compare.le(label,two)
+  branch good next(pi,po,pn,pp,pa,pb,pc,ph,pm,label) class_error()
+block next(ni:readbuf,no:mutbuf,nn:usize,np:usize,na:u64,nb:u64,nc:u64,nh:u64,nm:u64,y:u64)
+  first:u64 = const() {"value":0}
+  second:u64 = const() {"value":1}
+  third:u64 = const() {"value":2}
+  stride:usize = const() {"value":1}
+  da:u64 = call(na,nh,y,first,nm) {"function":"step"}
+  db:u64 = call(nb,nh,y,second,nm) {"function":"step"}
+  dc:u64 = call(nc,nh,y,third,nm) {"function":"step"}
+  pos:usize = int.add.wrap(np,stride)
+  total:u64 = int.add.wrap(nh,second)
+  jump loop(ni,no,nn,pos,da,db,dc,total,nm)
+block save(out:mutbuf,sa:u64,sb:u64,sc:u64)
+  off0:usize = const() {"value":0}
+  off8:usize = const() {"value":8}
+  off16:usize = const() {"value":16}
+  ack1:u32 = call(out,off0,sa) {"function":"hr_write"}
+  ack2:u32 = call(out,off8,sb) {"function":"hr_write"}
+  ack3:u32 = call(out,off16,sc) {"function":"hr_write"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block short()
+  short_code:u32 = const() {"value":102}
+  ret(short_code)
+block invalid()
+  invalid_code:u32 = const() {"value":100}
+  ret(invalid_code)
+block wide()
+  wide_code:u32 = const() {"value":103}
+  ret(wide_code)
+block class_error()
+  class_code:u32 = const() {"value":101}
+  ret(class_code)
+end
+
+fn step(a:u64,h:u64,k:u64,j:u64,m:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,h:u64,k:u64,j:u64,m:u64)
+  hit:bool = compare.eq(k,j)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  branch hit mode(a,h,m,one) mode(a,h,m,zero)
+block mode(ma:u64,mh:u64,mv:u64,my:u64)
+  nil:u64 = const() {"value":0}
+  direct:bool = compare.eq(mv,nil)
+  branch direct add(ma,my) gradient(ma,mh,my)
+block add(aa:u64,ay:u64)
+  answer:u64 = int.add.wrap(aa,ay)
+  ret(answer)
+block gradient(ga:u64,gh:u64,gy:u64)
+  unit:u64 = const() {"value":1}
+  total:u64 = int.add.wrap(gh,unit)
+  base:u64 = int.mul.wrap(total,ga)
+  impulse:u64 = int.mul.wrap(gh,gy)
+  positive:u64 = int.add.wrap(base,impulse)
+  residual:u64 = int.sub.wrap(positive,ga)
+  result:u64 = int.div.checked(residual,gh)
+  ret(result)
+end
+
+fn hr_read(input:readbuf, offset:usize, width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf, offset:usize, width:usize)
+  zero:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  jump loop(input,offset,width,zero,empty,empty)
+block loop(li:readbuf,lp:usize,lw:usize,ln:usize,ls:u64,lv:u64)
+  raw:u8 = buffer.load(li,lp)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  part:u64 = int.shl.checked(byte,ls)
+  value:u64 = bit.or(lv,part)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(ls,eight)
+  done:bool = compare.eq(next,lw)
+  branch done finish(value) loop(li,next_at,lw,next,next_shift,value)
+block finish(result:u64)
+  ret(result)
+end
+
+fn hr_write(output:mutbuf, offset:usize, value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf, offset:usize, value:u64)
+  zero:usize = const() {"value":0}
+  jump loop(output,offset,value,zero)
+block loop(lo:mutbuf,lp:usize,lv:u64,ln:usize)
+  byte:u8 = int.cast(lv) {"mode":"wrap"}
+  _ = buffer.store(lo,lp,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  width:usize = const() {"value":8}
+  shift:u64 = const() {"value":8}
+  remain:u64 = int.shr.checked(lv,shift)
+  done:bool = compare.eq(next,width)
+  branch done finish() loop(lo,next_at,remain,next)
+block finish()
+  result:u32 = const() {"value":0}
+  ret(result)
+end
