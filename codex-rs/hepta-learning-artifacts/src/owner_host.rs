@@ -67,6 +67,9 @@ mod pft_sidecars;
 mod publication_capacity;
 #[path = "owner_publication_history.rs"]
 mod publication_history;
+pub use publication_history::ArtifactPublicationHistoryBindingV1;
+pub use publication_history::ArtifactPublicationHistoryV1;
+pub use publication_history::MAX_PUBLICATION_HISTORY_BYTES_V1;
 
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
