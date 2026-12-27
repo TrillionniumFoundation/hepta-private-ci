@@ -1,0 +1,68 @@
+hia-asm.v1 hepta.hia.program.v8 grow
+exports(matches,correct)
+fn matches(state:u64,scope:u64,value:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,scope:u64,value:u64)
+  limit:u64 = const() {"value":1023}
+  masked:u64 = bit.and(value,scope)
+  a:bool = compare.le(state,limit)
+  b:bool = compare.le(scope,limit)
+  c:bool = compare.eq(masked,value)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid lookup(state,scope,value) bad()
+block lookup(input:u64,mask:u64,pattern:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  actual:u64 = bit.and(input,mask)
+  yes:bool = compare.eq(actual,pattern)
+  result:u64 = select(yes,one,zero)
+  ret(result)
+block bad()
+  refuse:u64 = const() {"value":18446744073709551615}
+  ret(refuse)
+end
+fn correct(point:u64,errors:u64,fitted:u64,count:u64,prior:u64,rule:u64) -> (u64) effects(trap) entry(entry)
+block entry(point:u64,errors:u64,fitted:u64,count:u64,prior:u64,rule:u64)
+  bound:u64 = const() {"value":4096000000}
+  maximum:u64 = const() {"value":3000}
+  low:u64 = const() {"value":1}
+  high:u64 = const() {"value":2048}
+  modes:u64 = const() {"value":2}
+  a:bool = compare.le(point,bound)
+  b:bool = compare.le(count,maximum)
+  c:bool = compare.ge(prior,low)
+  d:bool = compare.le(prior,high)
+  e:bool = compare.le(rule,modes)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  both:bool = bool.and(ab,cd)
+  good:bool = bool.and(both,e)
+  branch good size(point,errors,fitted,count,prior,rule,bound) bad()
+block size(x:u64,y:u64,r:u64,n:u64,p:u64,k:u64,lim:u64)
+  mass:u64 = int.mul.checked(n,lim)
+  ygood:bool = compare.le(y,mass)
+  rgood:bool = compare.le(r,mass)
+  allowed:bool = bool.and(ygood,rgood)
+  branch allowed fit(x,y,r,n,p,k,lim) bad()
+block fit(base:u64,target:u64,total:u64,samples:u64,weight:u64,mode:u64,cap:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  same:bool = compare.eq(mode,zero)
+  residual:bool = compare.eq(mode,one)
+  den:u64 = int.add.checked(samples,weight)
+  slope:u64 = select(residual,den,weight)
+  compensation:u64 = select(residual,total,zero)
+  shift:u64 = int.mul.checked(slope,base)
+  positive:u64 = int.add.checked(shift,target)
+  under:bool = compare.lt(positive,compensation)
+  safe:u64 = select(under,compensation,positive)
+  top:u64 = int.sub.checked(safe,compensation)
+  result:u64 = int.div.checked(top,den)
+  over:bool = compare.gt(result,cap)
+  clipped:u64 = select(over,cap,result)
+  output:u64 = select(same,base,clipped)
+  ret(output)
+block bad()
+  refuse:u64 = const() {"value":18446744073709551615}
+  ret(refuse)
+end
