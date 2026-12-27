@@ -6,6 +6,12 @@
 
 ## 12 月 27 日最新结论
 
+[七类进入同一运行表](CELL_POPULATION.md) · [四代规则交换和 T4](SPLITRISK_RESULTS.md) · [记忆的可保证覆盖](LOWERFLOW_RESULTS.md) · [主干增量](main_t6_static_index.json)
+
+在 4096 条合成谱系中，局部改进器在更新后的参数上三次后续规则转移都未达到事前门槛。另一次有界扰动试验提供了可利用的记忆效果。历史信息将可保证双窗口收益的决策数从 83 提到 218，去重后是 82 到 86 条谱系。后者增加了可见信息且每代从相同起点选择，不能作为递归改进通过的证据。
+
+[主干 481fb232](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/481fb232efb01f4a55fa7ec2593378ed544fce54/research/cell_system_review_20261227/t6/static_math)在上次 99697ead 后改动 22 个路径，净增 17 个。按同一清点口径为 21518 个路径、359707541 字节。三个旧 T6 共同标量目标全域严格凹的结论和[本分支全域检查](TIED_DOMAIN.md)相符，保留原停止标签。主干静态复核不覆盖本分支的[二维独立控制](UNTIED_DOMAIN.md)或新实验。
+
 [本轮架构判断与主干八项核对](SYSTEM_DEC27.md) · [职责和内核实际绑定](CELL_FAMILY.md) · [阶段宿主](PANEL_HOST.md) · [新宿主跨机结果](ROUTED_RESULTS.md) · [插件对照](CATALOG_RESULTS.md) · [结算对照](ATOMIC_RESULTS.md)
 
 [固定步长反例](CURVATURE.md) · [Colab 与两机 HIA](CURVATURE_RESULTS.md) · [整数区间复核](CURVATURE_INTERVAL.md) · [共享参数全域证明](TIED_DOMAIN.md) · [解除共享的收益与反例](UNTIED_DOMAIN.md) · [局部分化下限](SEASON_LOCAL.md)
