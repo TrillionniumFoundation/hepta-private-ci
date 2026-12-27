@@ -23,7 +23,7 @@ pub(super) fn maximum(
             record_revision,
             |source, output, workspace| {
                 codex_utils_hia_native::ndu_aggregation(source, output, workspace)
-                    .map_err(|_| RecallErrorV1::Arithmetic)
+                    .map_err(|_| RecallErrorV1::NativeBoundary)
             },
         )
     }
@@ -80,38 +80,38 @@ pub(super) fn maximum_with(
     let mut workspace = [0; 16];
     let written = invoke(&source, &mut output, &mut workspace)?;
     if written != 64 {
-        return Err(RecallErrorV1::Arithmetic);
+        return Err(RecallErrorV1::NativeBoundary);
     }
     for (index, expected) in [1, 1, 0, update_count, u64::MAX, 0].into_iter().enumerate() {
         if word(&output, index)? != expected {
-            return Err(RecallErrorV1::Arithmetic);
+            return Err(RecallErrorV1::NativeBoundary);
         }
     }
     let present = word(&output, /*index*/ 6)?;
     let raw = word(&output, /*index*/ 7)? as i64;
     if updates.is_empty() {
         if present != 0 || raw != 0 {
-            return Err(RecallErrorV1::Arithmetic);
+            return Err(RecallErrorV1::NativeBoundary);
         }
         return Ok(None);
     }
     // Admit only a present input value. The selected maximum is computed by
     // the locked kernel; this is a membership check, not a Rust maximum fold.
     if present != 1 || !updates.contains(&raw) {
-        return Err(RecallErrorV1::Arithmetic);
+        return Err(RecallErrorV1::NativeBoundary);
     }
     Ok(Some(FixedQ32::from_raw(raw)))
 }
 
 #[cfg(any(feature = "hia-native", test))]
 fn word(bytes: &[u8], index: usize) -> Result<u64, RecallErrorV1> {
-    let start = index.checked_mul(8).ok_or(RecallErrorV1::Arithmetic)?;
-    let end = start.checked_add(8).ok_or(RecallErrorV1::Arithmetic)?;
+    let start = index.checked_mul(8).ok_or(RecallErrorV1::NativeBoundary)?;
+    let end = start.checked_add(8).ok_or(RecallErrorV1::NativeBoundary)?;
     Ok(u64::from_le_bytes(
         bytes
             .get(start..end)
-            .ok_or(RecallErrorV1::Arithmetic)?
+            .ok_or(RecallErrorV1::NativeBoundary)?
             .try_into()
-            .map_err(|_| RecallErrorV1::Arithmetic)?,
+            .map_err(|_| RecallErrorV1::NativeBoundary)?,
     ))
 }

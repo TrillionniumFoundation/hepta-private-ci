@@ -25,7 +25,7 @@ pub(super) fn collect(
 ) -> Result<BTreeMap<EngramSupportV1, FixedQ32>, RecallErrorV1> {
     collect_with(union, engram, |source, output, workspace| {
         codex_utils_hia_native::ndu_aggregation(source, output, workspace)
-            .map_err(|_| RecallErrorV1::Arithmetic)
+            .map_err(|_| RecallErrorV1::NativeBoundary)
     })
 }
 
@@ -99,22 +99,22 @@ pub(super) fn collect_with(
         let mut output = vec![0xa5; 48 + 16 * keys.len()];
         let mut workspace = vec![0; 16 * keys.len()];
         let written = invoke(&source, &mut output, &mut workspace)?;
-        if usize::try_from(written).map_err(|_| RecallErrorV1::Arithmetic)? != output.len() {
-            return Err(RecallErrorV1::Arithmetic);
+        if usize::try_from(written).map_err(|_| RecallErrorV1::NativeBoundary)? != output.len() {
+            return Err(RecallErrorV1::NativeBoundary);
         }
         for (index, expected) in [1, slots, 0, update_count, u64::MAX, 0]
             .into_iter()
             .enumerate()
         {
             if word(&output, index)? != expected {
-                return Err(RecallErrorV1::Arithmetic);
+                return Err(RecallErrorV1::NativeBoundary);
             }
         }
         for (slot, key) in keys.iter().enumerate() {
             let present = word(&output, 6 + 2 * slot)?;
             let raw = word(&output, 7 + 2 * slot)? as i64;
             if present != 1 || raw < 0 || raw > FixedQ32::ONE.raw() || touched[slot] != (raw > 0) {
-                return Err(RecallErrorV1::Arithmetic);
+                return Err(RecallErrorV1::NativeBoundary);
             }
             values.insert(key.clone(), FixedQ32::from_raw(raw));
         }
@@ -125,10 +125,12 @@ pub(super) fn collect_with(
 }
 
 fn word(bytes: &[u8], index: usize) -> Result<u64, RecallErrorV1> {
-    let start = index.checked_mul(8).ok_or(RecallErrorV1::Arithmetic)?;
-    let end = start.checked_add(8).ok_or(RecallErrorV1::Arithmetic)?;
-    let value = bytes.get(start..end).ok_or(RecallErrorV1::Arithmetic)?;
+    let start = index.checked_mul(8).ok_or(RecallErrorV1::NativeBoundary)?;
+    let end = start.checked_add(8).ok_or(RecallErrorV1::NativeBoundary)?;
+    let value = bytes.get(start..end).ok_or(RecallErrorV1::NativeBoundary)?;
     Ok(u64::from_le_bytes(
-        value.try_into().map_err(|_| RecallErrorV1::Arithmetic)?,
+        value
+            .try_into()
+            .map_err(|_| RecallErrorV1::NativeBoundary)?,
     ))
 }

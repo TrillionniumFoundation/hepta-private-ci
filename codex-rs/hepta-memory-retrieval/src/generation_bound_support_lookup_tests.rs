@@ -245,7 +245,7 @@ fn support_lookup_rejects_complete_malformed_replies_without_mutating_receipts()
                     Ok(64)
                 },
             );
-            assert_eq!(actual, Err(RecallErrorV1::Arithmetic));
+            assert_eq!(actual, Err(RecallErrorV1::NativeBoundary));
             assert_eq!(receipt, before);
         }
         for written in [0, 63, 65, u32::MAX] {
@@ -259,18 +259,20 @@ fn support_lookup_rejects_complete_malformed_replies_without_mutating_receipts()
                         Ok(written)
                     }
                 ),
-                Err(RecallErrorV1::Arithmetic)
+                Err(RecallErrorV1::NativeBoundary)
             );
         }
-        assert_eq!(
-            support_lookup::maximum_with(
-                &receipt,
-                &query.record_id,
-                query.record_revision,
-                |_, _, _| Err(RecallErrorV1::Arithmetic)
-            ),
-            Err(RecallErrorV1::Arithmetic)
-        );
+        for error in [RecallErrorV1::Arithmetic, RecallErrorV1::NativeBoundary] {
+            assert_eq!(
+                support_lookup::maximum_with(
+                    &receipt,
+                    &query.record_id,
+                    query.record_revision,
+                    |_, _, _| Err(error.clone())
+                ),
+                Err(error)
+            );
+        }
         assert_eq!(receipt, before);
     }
     let mut wide = raw_receipt(&vec![-1; crate::MAX_ACTIVE_NODES + 1]);
@@ -374,7 +376,16 @@ fn support_lookup_keeps_original_error_priority_and_late_rejection_atomic() {
     // The third query is the second record, after the first record has been
     // looked up twice. A last-field rejection precedes the existing final
     // digest check and cannot expose any partial mutation of the packet.
-    for bridge_error in [false, true] {
+    enum Refusal {
+        Domain,
+        Invocation,
+        MalformedReply,
+    }
+    for refusal in [
+        Refusal::Domain,
+        Refusal::Invocation,
+        Refusal::MalformedReply,
+    ] {
         let mut value = good.clone();
         value.packet_digest = digest("nonzero-stale-packet");
         let before = value.clone();
@@ -390,15 +401,21 @@ fn support_lookup_keeps_original_error_priority_and_late_rejection_atomic() {
             }
             let (_, reply) = original_frame(receipt, id, revision);
             support_lookup::maximum_with(receipt, id, revision, |_, output, _| {
-                if bridge_error {
-                    return Err(RecallErrorV1::Arithmetic);
+                match refusal {
+                    Refusal::Domain => return Err(RecallErrorV1::Arithmetic),
+                    Refusal::Invocation => return Err(RecallErrorV1::NativeBoundary),
+                    Refusal::MalformedReply => {}
                 }
                 output.copy_from_slice(&reply);
                 output[56..64].copy_from_slice(&i64::MIN.to_le_bytes());
                 Ok(64)
             })
         });
-        assert_eq!(actual, Err(RecallErrorV1::Arithmetic));
+        let expected = match refusal {
+            Refusal::Domain => RecallErrorV1::Arithmetic,
+            Refusal::Invocation | Refusal::MalformedReply => RecallErrorV1::NativeBoundary,
+        };
+        assert_eq!(actual, Err(expected));
         assert_eq!(
             queries,
             vec![
