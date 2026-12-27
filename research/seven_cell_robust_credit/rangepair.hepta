@@ -1,0 +1,68 @@
+hia-asm.v1 hepta.hia.program.v8 rangepair
+exports(rangepair)
+fn rangepair(extrema:u64,sums:u64,history:u64) -> (u64) effects(trap) entry(entry)
+block entry(extrema:u64,sums:u64,history:u64)
+  shift:u64 = const() {"value":32}
+  radix:u64 = const() {"value":4294967296}
+  bits:u64 = const() {"value":48}
+  tag:u64 = const() {"value":281474976710656}
+  last:u64 = const() {"value":524288}
+  maxsum:u64 = const() {"value":6291456}
+  first:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  minx:u64 = int.shr.checked(extrema,shift)
+  lhs:u64 = int.mul.checked(minx,radix)
+  maxx:u64 = int.sub.checked(extrema,lhs)
+  aa:u64 = int.shr.checked(sums,shift)
+  upper:u64 = int.mul.checked(aa,radix)
+  bb:u64 = int.sub.checked(sums,upper)
+  count:u64 = int.shr.checked(history,bits)
+  part:u64 = int.mul.checked(count,tag)
+  delta:u64 = int.sub.checked(history,part)
+  a:bool = compare.le(minx,maxx)
+  b:bool = compare.le(maxx,last)
+  c:bool = compare.le(aa,maxsum)
+  d:bool = compare.le(bb,maxsum)
+  e:bool = compare.le(first,count)
+  f:bool = compare.le(count,three)
+  range:bool = bool.and(a,b)
+  input:bool = bool.and(c,d)
+  sample:bool = bool.and(e,f)
+  both:bool = bool.and(range,input)
+  accept:bool = bool.and(both,sample)
+  branch accept verify(minx,maxx,aa,bb,count,delta) reject()
+block verify(x:u64,y:u64,av:u64,bv:u64,n:u64,w:u64)
+  eleven:u64 = const() {"value":11}
+  cap:u64 = const() {"value":9895604649984}
+  left:u64 = int.mul.checked(x,eleven)
+  right:u64 = int.mul.checked(y,eleven)
+  low:u64 = int.add.checked(left,y)
+  high:u64 = int.add.checked(right,x)
+  top:u64 = int.mul.checked(cap,n)
+  within:bool = compare.le(w,top)
+  from:bool = compare.le(low,av)
+  until:bool = compare.le(av,high)
+  ok:bool = bool.and(from,until)
+  allowed:bool = bool.and(within,ok)
+  branch allowed blend(x,y,av,bv,n,w) reject()
+block blend(l:u64,h:u64,s:u64,t:u64,k:u64,p:u64)
+  threshold:u64 = const() {"value":10455720000}
+  scale:u64 = const() {"value":4294967296}
+  two:u64 = const() {"value":2}
+  triple:u64 = const() {"value":3}
+  factor:u64 = const() {"value":24}
+  cutoff:u64 = int.mul.checked(k,threshold)
+  noisy:bool = compare.le(cutoff,p)
+  mid:u64 = int.add.checked(l,h)
+  value:u64 = int.mul.checked(mid,factor)
+  test:u64 = int.mul.checked(t,two)
+  mix:u64 = int.add.checked(value,test)
+  packed:u64 = int.add.checked(scale,mix)
+  avg:u64 = int.add.checked(s,t)
+  base:u64 = int.mul.checked(avg,triple)
+  result:u64 = select(noisy,packed,base)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
