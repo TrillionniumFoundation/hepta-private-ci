@@ -611,3 +611,6 @@
 +            "new_encoder": 0, "new_P_step": 0, "CALTEST": 0, "model_constructor": 0,
 +            "production_adopted": False, "physical_or_population_claim": False,
 +            "io_after_all_output_readbacks": dict(IO), "cleanup_errors": list(CLEANUP),
+             "elapsed_seconds": time.monotonic() - STARTED}
+         print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+     return 0 if success else 1
