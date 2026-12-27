@@ -1,0 +1,406 @@
+{
+  "cohorts": {
+    "AAA/claude": 13,
+    "AAA/gpt": 13,
+    "AAA/o4": 13,
+    "AAA/three": 78,
+    "AAR/claude": 39,
+    "AAR/gpt": 39,
+    "AAR/o4": 39,
+    "AAR/three": 234,
+    "AAT/claude": 39,
+    "AAT/gpt": 39,
+    "AAT/o4": 39,
+    "AAT/three": 234,
+    "AR/claude": 78,
+    "AR/gpt": 78,
+    "AR/o4": 78,
+    "AR/three": 468,
+    "ARR/claude": 39,
+    "ARR/gpt": 39,
+    "ARR/o4": 39,
+    "ARR/three": 234,
+    "ART/claude": 78,
+    "ART/gpt": 78,
+    "ART/o4": 78,
+    "ART/three": 468,
+    "ATT/claude": 39,
+    "ATT/gpt": 39,
+    "ATT/o4": 39,
+    "ATT/three": 234,
+    "RRR/claude": 13,
+    "RRR/gpt": 13,
+    "RRR/o4": 13,
+    "RRR/three": 78,
+    "RRT/claude": 39,
+    "RRT/gpt": 39,
+    "RRT/o4": 39,
+    "RRT/three": 234,
+    "RTT/claude": 39,
+    "RTT/gpt": 39,
+    "RTT/o4": 39,
+    "RTT/three": 234,
+    "T/claude": 78,
+    "T/gpt": 78,
+    "T/o4": 78,
+    "T/three": 468,
+    "TTT/claude": 13,
+    "TTT/gpt": 13,
+    "TTT/o4": 13,
+    "TTT/three": 78
+  },
+  "files": {
+    "actions.py": "bd4be10f41ce779a0d7a7fe313c18f1aea4082328274ec683a61273710379615",
+    "score.py": "1657ba5309855cbfb398f9205ed74937d65747403c0ccda7a19cdae4df34d302",
+    "test_actions.py": "f622656dc593465a0acfa20c5ee331df4b14feb53b8f6ef0803804f1e5404db8"
+  },
+  "policies": [
+    "pure",
+    "base",
+    "H",
+    "rate"
+  ],
+  "tapes": {
+    "claude": {
+      "lookup": {
+        "mms_issue": {
+          "coarse": 36,
+          "counters": {
+            "batches": 1191,
+            "hidden_calls": 2876,
+            "hidden_results": 3109,
+            "parallel": 0,
+            "predicted": 1191,
+            "reply": 2692,
+            "results": 1191,
+            "user_only_read": 80,
+            "user_only_write": 10,
+            "users": 2692
+          },
+          "fine": 430,
+          "signature": "69ffa9de9135e3547f13f9fa359e230ba47cfd6d700b62c59bf44f019b0ac4e9",
+          "steps": 1191,
+          "tasks": 49
+        },
+        "mobile_data_issue": {
+          "coarse": 28,
+          "counters": {
+            "batches": 999,
+            "hidden_calls": 1313,
+            "hidden_results": 1509,
+            "parallel": 0,
+            "predicted": 999,
+            "reply": 1559,
+            "results": 999,
+            "user_only_read": 38,
+            "user_only_write": 8,
+            "users": 1559
+          },
+          "fine": 244,
+          "signature": "db08b681ddf3165ca60cb7fb2f403ed178f39d59b419e11dc3e31d9c92b09288",
+          "steps": 999,
+          "tasks": 36
+        },
+        "service_issue": {
+          "coarse": 19,
+          "counters": {
+            "batches": 931,
+            "hidden_calls": 992,
+            "hidden_results": 1003,
+            "incomplete": 1,
+            "parallel": 0,
+            "predicted": 930,
+            "reply": 1126,
+            "results": 930,
+            "user_only_read": 10,
+            "users": 1126
+          },
+          "fine": 212,
+          "signature": "d05096e63c26e6d72f43bacc0c27cf14aab71ba80e5f9041ea471dd81e33d4e0",
+          "steps": 930,
+          "tasks": 29
+        }
+      },
+      "service_lookup": {
+        "mms_issue": {
+          "coarse": 37,
+          "counters": {
+            "batches": 1191,
+            "hidden_calls": 2876,
+            "hidden_results": 3109,
+            "parallel": 0,
+            "predicted": 1191,
+            "reply": 2692,
+            "results": 1191,
+            "user_only_read": 80,
+            "user_only_write": 10,
+            "users": 2692
+          },
+          "fine": 431,
+          "signature": "8a8f11d2e9ffc919ba39829b7849ce25443b5a033d66e3b6336b20c0f89ab55a",
+          "steps": 1191,
+          "tasks": 49
+        },
+        "mobile_data_issue": {
+          "coarse": 30,
+          "counters": {
+            "batches": 999,
+            "hidden_calls": 1313,
+            "hidden_results": 1509,
+            "parallel": 0,
+            "predicted": 999,
+            "reply": 1559,
+            "results": 999,
+            "user_only_read": 38,
+            "user_only_write": 8,
+            "users": 1559
+          },
+          "fine": 245,
+          "signature": "a6bc9e6b1b0d4b06570a411929710bde1063867f54c704b5e34c3f8cc8ddb4e1",
+          "steps": 999,
+          "tasks": 36
+        },
+        "service_issue": {
+          "coarse": 19,
+          "counters": {
+            "batches": 931,
+            "hidden_calls": 992,
+            "hidden_results": 1003,
+            "incomplete": 1,
+            "parallel": 0,
+            "predicted": 930,
+            "reply": 1126,
+            "results": 930,
+            "user_only_read": 10,
+            "users": 1126
+          },
+          "fine": 212,
+          "signature": "b94a6bf6cbae41993329e1c1e760ee984c76e21c7561778b8c865cdb9b2c6c5e",
+          "steps": 930,
+          "tasks": 29
+        }
+      }
+    },
+    "gpt": {
+      "lookup": {
+        "mms_issue": {
+          "coarse": 18,
+          "counters": {
+            "batches": 967,
+            "hidden_calls": 2847,
+            "hidden_results": 3208,
+            "incomplete": 1,
+            "parallel": 12,
+            "predicted": 966,
+            "reply": 2649,
+            "results": 987,
+            "users": 2649
+          },
+          "fine": 404,
+          "signature": "774ad55184bfe33691ddb6bc7cc1336acf3d4bb2c37dd456d61551e9684f1d74",
+          "steps": 966,
+          "tasks": 49
+        },
+        "mobile_data_issue": {
+          "coarse": 21,
+          "counters": {
+            "batches": 1133,
+            "hidden_calls": 1300,
+            "hidden_results": 1449,
+            "incomplete": 2,
+            "parallel": 20,
+            "predicted": 1131,
+            "reply": 1602,
+            "results": 1154,
+            "users": 1602
+          },
+          "fine": 540,
+          "signature": "355b30493079349dfa4683f5469049221a1ed1aafc15bd5c3566596d3b547ecb",
+          "steps": 1131,
+          "tasks": 36
+        },
+        "service_issue": {
+          "coarse": 16,
+          "counters": {
+            "batches": 897,
+            "hidden_calls": 928,
+            "hidden_results": 930,
+            "parallel": 0,
+            "predicted": 897,
+            "reply": 993,
+            "results": 897,
+            "users": 993
+          },
+          "fine": 230,
+          "signature": "ebc5a1ab7e1484d0e9e60dd74d3c6e45d729021b1417b6bf39452ce9b6faaff0",
+          "steps": 897,
+          "tasks": 29
+        }
+      },
+      "service_lookup": {
+        "mms_issue": {
+          "coarse": 18,
+          "counters": {
+            "batches": 967,
+            "hidden_calls": 2847,
+            "hidden_results": 3208,
+            "incomplete": 1,
+            "parallel": 12,
+            "predicted": 966,
+            "reply": 2649,
+            "results": 987,
+            "users": 2649
+          },
+          "fine": 404,
+          "signature": "774ad55184bfe33691ddb6bc7cc1336acf3d4bb2c37dd456d61551e9684f1d74",
+          "steps": 966,
+          "tasks": 49
+        },
+        "mobile_data_issue": {
+          "coarse": 21,
+          "counters": {
+            "batches": 1133,
+            "hidden_calls": 1300,
+            "hidden_results": 1449,
+            "incomplete": 2,
+            "parallel": 20,
+            "predicted": 1131,
+            "reply": 1602,
+            "results": 1154,
+            "users": 1602
+          },
+          "fine": 540,
+          "signature": "355b30493079349dfa4683f5469049221a1ed1aafc15bd5c3566596d3b547ecb",
+          "steps": 1131,
+          "tasks": 36
+        },
+        "service_issue": {
+          "coarse": 16,
+          "counters": {
+            "batches": 897,
+            "hidden_calls": 928,
+            "hidden_results": 930,
+            "parallel": 0,
+            "predicted": 897,
+            "reply": 993,
+            "results": 897,
+            "users": 993
+          },
+          "fine": 230,
+          "signature": "3453800139e9d6392c12ed596433a39cb15341875ddaa7596b12768a1b47cf7d",
+          "steps": 897,
+          "tasks": 29
+        }
+      }
+    },
+    "o4": {
+      "lookup": {
+        "mms_issue": {
+          "coarse": 84,
+          "counters": {
+            "batches": 1773,
+            "hidden_calls": 2843,
+            "hidden_results": 3070,
+            "parallel": 0,
+            "predicted": 1773,
+            "reply": 2221,
+            "results": 1773,
+            "users": 2221
+          },
+          "fine": 1034,
+          "signature": "7820e35a5ab5477452ff9cd2bf2c5fb733dd0044075624a090ac8aa89c2d0dbe",
+          "steps": 1773,
+          "tasks": 49
+        },
+        "mobile_data_issue": {
+          "coarse": 70,
+          "counters": {
+            "batches": 1331,
+            "hidden_calls": 1627,
+            "hidden_results": 1837,
+            "parallel": 0,
+            "predicted": 1331,
+            "reply": 1470,
+            "results": 1331,
+            "users": 1470
+          },
+          "fine": 708,
+          "signature": "b85087392c3d69d556aa3e23e3763e904845bb48deb076febba3afbbadb1b327",
+          "steps": 1331,
+          "tasks": 36
+        },
+        "service_issue": {
+          "coarse": 55,
+          "counters": {
+            "batches": 948,
+            "hidden_calls": 577,
+            "hidden_results": 597,
+            "parallel": 0,
+            "predicted": 948,
+            "reply": 783,
+            "results": 948,
+            "users": 783
+          },
+          "fine": 407,
+          "signature": "965a3f0c5a1c09107667d64cf9803f209864d1d8d5531ca79baa0a9d428756e8",
+          "steps": 948,
+          "tasks": 29
+        }
+      },
+      "service_lookup": {
+        "mms_issue": {
+          "coarse": 84,
+          "counters": {
+            "batches": 1773,
+            "hidden_calls": 2843,
+            "hidden_results": 3070,
+            "parallel": 0,
+            "predicted": 1773,
+            "reply": 2221,
+            "results": 1773,
+            "users": 2221
+          },
+          "fine": 1034,
+          "signature": "7820e35a5ab5477452ff9cd2bf2c5fb733dd0044075624a090ac8aa89c2d0dbe",
+          "steps": 1773,
+          "tasks": 49
+        },
+        "mobile_data_issue": {
+          "coarse": 70,
+          "counters": {
+            "batches": 1331,
+            "hidden_calls": 1627,
+            "hidden_results": 1837,
+            "parallel": 0,
+            "predicted": 1331,
+            "reply": 1470,
+            "results": 1331,
+            "users": 1470
+          },
+          "fine": 708,
+          "signature": "b85087392c3d69d556aa3e23e3763e904845bb48deb076febba3afbbadb1b327",
+          "steps": 1331,
+          "tasks": 36
+        },
+        "service_issue": {
+          "coarse": 55,
+          "counters": {
+            "batches": 948,
+            "hidden_calls": 577,
+            "hidden_results": 597,
+            "parallel": 0,
+            "predicted": 948,
+            "reply": 783,
+            "results": 948,
+            "users": 783
+          },
+          "fine": 407,
+          "signature": "e67697ee758a42547d323847db50a952f3a8ebd7c45b4cfe23fea11179d1eaa4",
+          "steps": 948,
+          "tasks": 29
+        }
+      }
+    }
+  },
+  "train": "068b47daccad592ae1d13d8fff105f3cd9e998a37741c5a9a882ba82c07f65e5"
+}
