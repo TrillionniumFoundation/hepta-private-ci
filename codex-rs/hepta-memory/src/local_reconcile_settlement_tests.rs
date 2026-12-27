@@ -34,7 +34,7 @@ async fn native_reconciliation_retains_both_errors_when_rollback_is_unacknowledg
     let actual = scenario().await;
     sqlx::query(
         "CREATE TRIGGER reconcile_force_rollback BEFORE INSERT ON cognitive_local_events
-         WHEN NEW.kind LIKE 'reconcile_%'
+         WHEN NEW.event_kind LIKE 'reconcile_%'
          BEGIN SELECT RAISE(ROLLBACK, 'native reconciliation rollback probe'); END",
     )
     .execute(&actual.store.pool)
@@ -48,8 +48,14 @@ async fn native_reconciliation_retains_both_errors_when_rollback_is_unacknowledg
     let LocalLeaseOutboxError::Store(CognitiveStoreError::Unavailable(reason)) = error else {
         return Err(format!("unexpected native reconciliation error: {error:?}").into());
     };
-    assert!(reason.contains("native reconciliation rollback probe"));
-    assert!(reason.contains("cannot rollback - no transaction is active"));
+    assert!(
+        reason.contains("native reconciliation rollback probe"),
+        "{reason}"
+    );
+    assert!(
+        reason.contains("cannot rollback - no transaction is active"),
+        "{reason}"
+    );
     assert!(!actual.store.commit_gate.commit_allowed());
     assert_eq!(snapshot(&actual.store).await, before);
     assert_eq!(
