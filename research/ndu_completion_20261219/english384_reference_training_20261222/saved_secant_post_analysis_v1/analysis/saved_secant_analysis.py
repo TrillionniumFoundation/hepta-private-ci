@@ -607,3 +607,124 @@ def analyze_saved(records, state, tick):
         for j in (0, 1):
             check(root_mean({g: risk[g][j] for g in gids}) ==
                       unpack(audit["candidate"]["root"]["risk"][j])
+                  and root_mean({g: base_risk[g][j] for g in gids}) ==
+                      unpack(audit["baseline"]["root"]["risk"][j]),
+                  "separate saved root risk identity")
+        comparison = audit["comparison"]
+        lower = sub(sub(oracle_root, baseline_root), Eroot)
+        check(comparison["root_law_changed"] is False
+              and comparison["fit_table_only"] is True
+              and comparison["population_or_failure_law_claim"] is False
+              and comparison["beats_original_cheap_baseline"] is None
+              and comparison["same_mu"] == "uniform original64 fit atoms"
+              and unpack(comparison["oracle_minus_policy"]) == Droot
+              and unpack(comparison["gap_upper"]) == Eroot
+              and unpack(comparison["exact_recursive_gain"]) == Groot
+              and [unpack(v) for v in comparison["per_output_risk_delta"]] == riskroot
+              and unpack(comparison["baseline_relative_gain_lower"]) == lower
+              and comparison["positive_lower_bound"] is (lower > ZERO)
+              and comparison["arithmetic_quality_passed"] is (
+                  Groot > ZERO and all(x <= ZERO for x in riskroot)),
+              "exact original comparison fields, not a new adoption gate")
+        for g in sorted(gids, key=int):
+            state["transports"][g] = {
+                "weights": {name: pub(weights[name][g]) for name in weights},
+                "oracle_regret_contribution": pub(mul(weights["regret"][g], local[g])),
+                "baseline_gain_contribution": pub(mul(weights["gain"][g], local_gain[g])),
+                "risk_contributions": [pub(mul(weights["probability"][g], x)) for x in local_risk[g]],
+                "common_offset_slack_contribution": pub(mul(weights["coarse"][g],
+                    unpack(state["nodes"][g]["common_offset_slack"]))),
+                "action_envelope_slack_contribution": pub(mul(weights["coarse"][g],
+                    unpack(state["nodes"][g]["action_envelope_slack"]))),
+                "Lipschitz_slack_contribution": pub(mul(weights["coarse"][g],
+                    unpack(state["nodes"][g]["local_Lipschitz_slack"])))}
+        state["root"] = {
+            "oracle_minus_policy": pub(Droot), "exact_regret_transport": pub(transported_D),
+            "original_coarse_gap_upper": pub(Eroot),
+            "range_error_gap_upper": pub(root_mean(span_bound)),
+            "exact_local_L_gap_upper": pub(root_mean(exact_local_L)),
+            "common_offset_slack": pub(offset_slack),
+            "action_envelope_slack": pub(envelope_slack), "Lipschitz_slack": pub(lip_slack),
+            "exact_recursive_gain": pub(Groot), "exact_gain_transport": pub(transported_G),
+            "per_output_risk_delta": [pub(v) for v in riskroot],
+            "probability_risk_transport": [pub(v) for v in transported_risk],
+            "original_baseline_relative_gain_lower": pub(lower),
+            "original_comparison": dict(comparison), "all_root_identities": True,
+            "weights_are_probabilities": {"regret": False, "gain": False, "coarse": False,
+                                        "probability": "node reach probabilities; summed over depths need not be one"}}
+        state["phases"]["positive_forward_transport"] = "completed"
+        w["phase"] = "finite_representation_diagnostics"
+        classes, collision_groups, positive_value_spread = [], 0, 0
+        maximum_alias_lower = ZERO
+        for feature_key, bucket in groups_by_feature.items():
+            clock()
+            charge("representation_classes")
+            members = sorted(bucket["groups"], key=int)
+            shared_mask = list(feature_key[1])
+            legal = [a for a, yes in enumerate(shared_mask) if yes]
+            check(all(list(q[g]) == legal for g in members), "shared physical menu")
+            check(all(estimates[g] == estimates[members[0]]
+                      and actions[g] == actions[members[0]] for g in members),
+                  "identical complete800 inputs cannot select hidden-group actions")
+            ranges, unavoidable = {}, ZERO
+            for a in legal:
+                charge("representation_action_slots")
+                low_q, high_q = min(q[g][a] for g in members), max(q[g][a] for g in members)
+                spread = sub(high_q, low_q)
+                half = div(spread, rat(2))
+                unavoidable = max(unavoidable, half)
+                ranges[str(a)] = {"min": pub(low_q), "max": pub(high_q), "spread": pub(spread)}
+            # This is a local representability diagnostic. It is not a new policy
+            # and its minimax value is not claimed to be a global regret lower bound.
+            local_minimax = min(max(sub(vstar[g], q[g][a]) for g in members) for a in legal)
+            actual_max_regret = max(local[g] for g in members)
+            actual_error = max(unpack(state["nodes"][g]["delta"]) for g in members)
+            check(actual_error >= unavoidable and actual_max_regret >= local_minimax,
+                  "finite same-input scalar and action impossibility bounds")
+            if len(members) > 1:
+                collision_groups += 1
+            if unavoidable > ZERO:
+                positive_value_spread += 1
+            maximum_alias_lower = max(maximum_alias_lower, unavoidable)
+            classes.append({
+                "class": len(classes), "representative_design_row": bucket["representative_row"],
+                "rows": bucket["rows"], "original_groups": members,
+                "histories": [list(nodes[g]["history"]) for g in members],
+                "legal_mask": shared_mask, "q_star_ranges": ranges,
+                "uniform_Q_approximation_error_lower": pub(unavoidable),
+                "actual_max_Q_error": pub(actual_error),
+                "local_common_action_minimax_regret": pub(local_minimax),
+                "actual_max_local_regret": pub(actual_max_regret),
+                "global_regret_lower_claim": False})
+        check(sum(row["rows"] for row in classes) == 320
+              and len(classes) == w["representation_classes"], "complete finite representation partition")
+        state["representation"] = {
+            "same_input_definition": "all800 saved Q24 words plus exact four-entry legal mask",
+            "classes": classes, "classes_containing_distinct_observed_groups": collision_groups,
+            "classes_with_nonzero_Qstar_spread": positive_value_spread,
+            "maximum_finite_alias_Q_error_lower": pub(maximum_alias_lower),
+            "no_state_or_LR_RL_merge_performed": True,
+            "absence_of_alias_is_not_general_sufficiency": True,
+            "linear_capacity_optimization_encoder_quantization_not_separately_identified": True,
+            "no_new_fit_or_action_table": True}
+        state["phases"]["finite_representation_diagnostics"] = "completed"
+        state["work_scope"] = {
+            "new_exact_rational_post_analysis": True,
+            "saved_one_step_checks_not_recursive_teacher_or_rollout": True,
+            "signed_gain_and_two_risks_use_distinct_transports": True,
+            "original_nominal_paid_fees_preserved_in_saved_values": True,
+            "new_physical_paid_Emit_calls": 0,
+            "Fraction_internal_gcd_calls": None,
+            "Fraction_internal_integer_instruction_count": None,
+            "recorded_counts": "explicit wrapper arithmetic, rational parses, input words, nodes, edges and guards",
+            "max_pre_reduction_bits_is_conservative_operand_bound": True,
+            "actual_physical_energy_or_price": None}
+        clock()
+        w["phase"] = "complete"
+        state["complete"] = True
+    except BaseException as exc:
+        state["complete"] = False
+        if state["first_error"] is None:
+            state["first_error"] = {"type": type(exc).__name__, "message": str(exc)[:2000],
+                                    "phase": w["phase"]}
+    return state
