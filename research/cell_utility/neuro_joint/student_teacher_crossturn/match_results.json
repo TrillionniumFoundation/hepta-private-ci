@@ -1,0 +1,2333 @@
+{
+  "panels": {
+    "by_ordinal": {
+      "airline": {
+        "comparisons": {
+          "average": {
+            "changed": 28.6666666667,
+            "gained": 14.0,
+            "improvement": -0.0398503294,
+            "leave_one_max": -0.0371821036,
+            "leave_one_min": -0.0420364016,
+            "losses": 6,
+            "lost": 14.0,
+            "ties": 0,
+            "wins": 0
+          },
+          "blend": {
+            "changed": 287.0,
+            "gained": 106.3333333333,
+            "improvement": -0.0618228815,
+            "leave_one_max": -0.0427815211,
+            "leave_one_min": -0.0742679221,
+            "losses": 5,
+            "lost": 138.6666666667,
+            "ties": 0,
+            "wins": 1
+          },
+          "central": {
+            "changed": 0.0,
+            "gained": 0.0,
+            "improvement": 0.0,
+            "leave_one_max": 0.0,
+            "leave_one_min": 0.0,
+            "losses": 0,
+            "lost": 0.0,
+            "ties": 6,
+            "wins": 0
+          },
+          "claude": {
+            "changed": 81.0,
+            "gained": 38.6666666667,
+            "improvement": 0.1186944305,
+            "leave_one_max": 0.1435788811,
+            "leave_one_min": 0.0774105924,
+            "losses": 1,
+            "lost": 41.0,
+            "ties": 0,
+            "wins": 5
+          },
+          "device": {
+            "changed": 141.4444444444,
+            "gained": 70.0,
+            "improvement": 0.0113112985,
+            "leave_one_max": 0.0136421459,
+            "leave_one_min": 0.0089435796,
+            "losses": 1,
+            "lost": 58.7777777778,
+            "ties": 0,
+            "wins": 5
+          },
+          "frequency": {
+            "changed": 81.0,
+            "gained": 38.6666666667,
+            "improvement": -0.0176804385,
+            "leave_one_max": -0.0125658147,
+            "leave_one_min": -0.0262847465,
+            "losses": 5,
+            "lost": 41.0,
+            "ties": 0,
+            "wins": 1
+          },
+          "gpt": {
+            "changed": 248.0,
+            "gained": 145.6666666667,
+            "improvement": 0.0433536327,
+            "leave_one_max": 0.0645283291,
+            "leave_one_min": 0.028609172,
+            "losses": 1,
+            "lost": 91.0,
+            "ties": 0,
+            "wins": 5
+          },
+          "o4": {
+            "changed": 74.6666666667,
+            "gained": 39.3333333333,
+            "improvement": -0.0669286389,
+            "leave_one_max": -0.0472307328,
+            "leave_one_min": -0.0818414368,
+            "losses": 5,
+            "lost": 34.6666666667,
+            "ties": 0,
+            "wins": 1
+          },
+          "permuted": {
+            "changed": 115.3333333333,
+            "gained": 65.0,
+            "improvement": 0.0177113086,
+            "leave_one_max": 0.0223230532,
+            "leave_one_min": 0.0130346297,
+            "losses": 1,
+            "lost": 45.6666666667,
+            "ties": 0,
+            "wins": 5
+          },
+          "reply": {
+            "changed": 355.0,
+            "gained": 156.0,
+            "improvement": 0.023639763,
+            "leave_one_max": 0.0775233179,
+            "leave_one_min": -0.011736613,
+            "losses": 2,
+            "lost": 153.3333333333,
+            "ties": 0,
+            "wins": 4
+          },
+          "rule": {
+            "changed": 332.6666666667,
+            "gained": 141.3333333333,
+            "improvement": 0.0154092315,
+            "leave_one_max": 0.0593133467,
+            "leave_one_min": -0.0093551551,
+            "losses": 2,
+            "lost": 145.6666666667,
+            "ties": 0,
+            "wins": 4
+          },
+          "target": {
+            "changed": 238.6666666667,
+            "gained": 74.3333333333,
+            "improvement": -0.081325573,
+            "leave_one_max": -0.043653684,
+            "leave_one_min": -0.098719039,
+            "losses": 5,
+            "lost": 126.6666666667,
+            "ties": 0,
+            "wins": 1
+          },
+          "uniform": {
+            "changed": 355.0,
+            "gained": 156.0,
+            "improvement": -0.002433372,
+            "leave_one_max": 0.0220363126,
+            "leave_one_min": -0.0261412581,
+            "losses": 3,
+            "lost": 153.3333333333,
+            "ties": 0,
+            "wins": 3
+          }
+        },
+        "complete_owners": 6,
+        "diagnostic_counts": {
+          "claude": 193,
+          "failed": 242,
+          "gpt": 107,
+          "o4": 136,
+          "succeeded": 194
+        },
+        "exact_summary": "28bef3c29bd0100016aef36e84b1050e075433ae791a523d76b26c4ca57cd073",
+        "labels": 436,
+        "metrics": {
+          "average": {
+            "accuracy": 0.435547727,
+            "brier": 0.6292497093,
+            "confusion": [
+              [
+                24.6666666667,
+                167.3333333333,
+                0.0
+              ],
+              [
+                27.0,
+                170.0,
+                0.0
+              ],
+              [
+                0.6666666667,
+                46.3333333333,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4464831804,
+            "micro_brier": 0.6333693011,
+            "micro_slices": {
+              "claude": 0.600823137,
+              "failed": 0.6511891874,
+              "gpt": 0.6489062601,
+              "o4": 0.667332206,
+              "succeeded": 0.6111403708
+            }
+          },
+          "blend": {
+            "accuracy": 0.5332498502,
+            "brier": 0.6072771571,
+            "confusion": [
+              [
+                98.0,
+                94.0,
+                0.0
+              ],
+              [
+                68.0,
+                129.0,
+                0.0
+              ],
+              [
+                40.6666666667,
+                6.3333333333,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5206422018,
+            "micro_brier": 0.6247718556,
+            "micro_slices": {
+              "claude": 0.6262863344,
+              "failed": 0.6732226397,
+              "gpt": 0.5520530882,
+              "o4": 0.6798351916,
+              "succeeded": 0.5643332487
+            }
+          },
+          "central": {
+            "accuracy": 0.4360263587,
+            "brier": 0.6691000386,
+            "confusion": [
+              [
+                38.6666666667,
+                153.3333333333,
+                0.0
+              ],
+              [
+                41.0,
+                156.0,
+                0.0
+              ],
+              [
+                1.3333333333,
+                45.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4464831804,
+            "micro_brier": 0.6745326187,
+            "micro_slices": {
+              "claude": 0.6458601402,
+              "failed": 0.6962632406,
+              "gpt": 0.6829433818,
+              "o4": 0.7086049473,
+              "succeeded": 0.6474253481
+            }
+          },
+          "claude": {
+            "accuracy": 0.4379169192,
+            "brier": 0.7877944692,
+            "confusion": [
+              [
+                0.0,
+                192.0,
+                0.0
+              ],
+              [
+                0.0,
+                197.0,
+                0.0
+              ],
+              [
+                0.0,
+                47.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4518348624,
+            "micro_brier": 0.7746446606,
+            "micro_slices": {
+              "claude": 0.6659903463,
+              "failed": 0.7788203514,
+              "gpt": 0.935274076,
+              "o4": 0.8024603607,
+              "succeeded": 0.7694358092
+            }
+          },
+          "device": {
+            "accuracy": 0.4237137401,
+            "brier": 0.6804113372,
+            "confusion": [
+              [
+                63.5555555556,
+                128.4444444444,
+                0.0
+              ],
+              [
+                77.1111111111,
+                119.8888888889,
+                0.0
+              ],
+              [
+                13.1111111111,
+                33.8888888889,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4207441386,
+            "micro_brier": 0.6848451482,
+            "micro_slices": {
+              "claude": 0.654695052,
+              "failed": 0.7042331083,
+              "gpt": 0.6938513992,
+              "o4": 0.7205458814,
+              "succeeded": 0.6606601671
+            }
+          },
+          "frequency": {
+            "accuracy": 0.4379169192,
+            "brier": 0.6514196001,
+            "confusion": [
+              [
+                0.0,
+                192.0,
+                0.0
+              ],
+              [
+                0.0,
+                197.0,
+                0.0
+              ],
+              [
+                0.0,
+                47.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4518348624,
+            "micro_brier": 0.6536393115,
+            "micro_slices": {
+              "claude": 0.6038460901,
+              "failed": 0.6692438791,
+              "gpt": 0.6951100171,
+              "o4": 0.6916740633,
+              "succeeded": 0.63417382
+            }
+          },
+          "gpt": {
+            "accuracy": 0.3345487404,
+            "brier": 0.7124536713,
+            "confusion": [
+              [
+                50.0,
+                142.0,
+                0.0
+              ],
+              [
+                107.0,
+                90.0,
+                0.0
+              ],
+              [
+                10.0,
+                37.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.3211009174,
+            "micro_brier": 0.7323320046,
+            "micro_slices": {
+              "claude": 0.744928028,
+              "failed": 0.7902680594,
+              "gpt": 0.6077676469,
+              "o4": 0.8124596056,
+              "succeeded": 0.6600612558
+            }
+          },
+          "o4": {
+            "accuracy": 0.4311222828,
+            "brier": 0.6021713998,
+            "confusion": [
+              [
+                72.0,
+                120.0,
+                0.0
+              ],
+              [
+                79.0,
+                118.0,
+                0.0
+              ],
+              [
+                2.0,
+                45.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4357798165,
+            "micro_brier": 0.6200755268,
+            "micro_slices": {
+              "claude": 0.6454328465,
+              "failed": 0.6628913667,
+              "gpt": 0.5407382972,
+              "o4": 0.646510239,
+              "succeeded": 0.566666077
+            }
+          },
+          "permuted": {
+            "accuracy": 0.3998393783,
+            "brier": 0.6868113472,
+            "confusion": [
+              [
+                27.6666666667,
+                164.3333333333,
+                0.0
+              ],
+              [
+                49.3333333333,
+                147.6666666667,
+                0.0
+              ],
+              [
+                3.3333333333,
+                43.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4021406728,
+            "micro_brier": 0.6928858563,
+            "micro_slices": {
+              "claude": 0.6547543479,
+              "failed": 0.712886843,
+              "gpt": 0.7017554414,
+              "o4": 0.7400206763,
+              "succeeded": 0.6679361719
+            }
+          },
+          "reply": {
+            "accuracy": 0.473926865,
+            "brier": 0.6927398017,
+            "confusion": [
+              [
+                192.0,
+                0.0,
+                0.0
+              ],
+              [
+                197.0,
+                0.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4403669725,
+            "micro_brier": 0.7262996942,
+            "micro_slices": {
+              "claude": 0.8350604491,
+              "failed": 0.7947658402,
+              "gpt": 0.4937694704,
+              "o4": 0.7549019608,
+              "succeeded": 0.6408934708
+            }
+          },
+          "rule": {
+            "accuracy": 0.4821573966,
+            "brier": 0.6845092701,
+            "confusion": [
+              [
+                162.0,
+                30.0,
+                0.0
+              ],
+              [
+                160.0,
+                37.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4564220183,
+            "micro_brier": 0.7102446483,
+            "micro_slices": {
+              "claude": 0.7780656304,
+              "failed": 0.7782369146,
+              "gpt": 0.531152648,
+              "o4": 0.7549019608,
+              "succeeded": 0.6254295533
+            }
+          },
+          "source": {
+            "accuracy": 0.4360263587,
+            "brier": 0.6691000386,
+            "confusion": [
+              [
+                38.6666666667,
+                153.3333333333,
+                0.0
+              ],
+              [
+                41.0,
+                156.0,
+                0.0
+              ],
+              [
+                1.3333333333,
+                45.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4464831804,
+            "micro_brier": 0.6745326187,
+            "micro_slices": {
+              "claude": 0.6458601402,
+              "failed": 0.6962632406,
+              "gpt": 0.6829433818,
+              "o4": 0.7086049473,
+              "succeeded": 0.6474253481
+            }
+          },
+          "target": {
+            "accuracy": 0.575989678,
+            "brier": 0.5877744656,
+            "confusion": [
+              [
+                144.0,
+                48.0,
+                0.0
+              ],
+              [
+                94.0,
+                103.0,
+                0.0
+              ],
+              [
+                39.0,
+                8.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5665137615,
+            "micro_brier": 0.6121419709,
+            "micro_slices": {
+              "claude": 0.6481750061,
+              "failed": 0.6754939951,
+              "gpt": 0.5247389798,
+              "o4": 0.6297724432,
+              "succeeded": 0.533115219
+            }
+          },
+          "uniform": {
+            "accuracy": 0.473926865,
+            "brier": 0.6666666667,
+            "confusion": [
+              [
+                192.0,
+                0.0,
+                0.0
+              ],
+              [
+                197.0,
+                0.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4403669725,
+            "micro_brier": 0.6666666667,
+            "micro_slices": {
+              "claude": 0.6666666667,
+              "failed": 0.6666666667,
+              "gpt": 0.6666666667,
+              "o4": 0.6666666667,
+              "succeeded": 0.6666666667
+            }
+          }
+        },
+        "owners": 6,
+        "primary": false
+      },
+      "retail": {
+        "comparisons": {
+          "average": {
+            "changed": 462.3333333333,
+            "gained": 325.6666666667,
+            "improvement": -0.0002870746,
+            "leave_one_max": 0.0058009452,
+            "leave_one_min": -0.0041413108,
+            "losses": 12,
+            "lost": 132.6666666667,
+            "ties": 0,
+            "wins": 11
+          },
+          "blend": {
+            "changed": 1614.0,
+            "gained": 803.6666666667,
+            "improvement": 0.0146648448,
+            "leave_one_max": 0.0262971766,
+            "leave_one_min": -0.0007503159,
+            "losses": 10,
+            "lost": 788.6666666667,
+            "ties": 0,
+            "wins": 13
+          },
+          "central": {
+            "changed": 0.0,
+            "gained": 0.0,
+            "improvement": 0.0,
+            "leave_one_max": 0.0,
+            "leave_one_min": 0.0,
+            "losses": 0,
+            "lost": 0.0,
+            "ties": 23,
+            "wins": 0
+          },
+          "claude": {
+            "changed": 46.0,
+            "gained": 7.6666666667,
+            "improvement": 0.0112866836,
+            "leave_one_max": 0.013578401,
+            "leave_one_min": 0.0064132374,
+            "losses": 9,
+            "lost": 38.3333333333,
+            "ties": 0,
+            "wins": 14
+          },
+          "device": {
+            "changed": 518.0,
+            "gained": 303.6666666667,
+            "improvement": 0.0415381779,
+            "leave_one_max": 0.048238635,
+            "leave_one_min": 0.0376263314,
+            "losses": 4,
+            "lost": 210.7777777778,
+            "ties": 0,
+            "wins": 19
+          },
+          "frequency": {
+            "changed": 713.6666666667,
+            "gained": 502.0,
+            "improvement": 0.0632499805,
+            "leave_one_max": 0.0744899737,
+            "leave_one_min": 0.0559102802,
+            "losses": 4,
+            "lost": 205.6666666667,
+            "ties": 0,
+            "wins": 19
+          },
+          "gpt": {
+            "changed": 755.6666666667,
+            "gained": 539.0,
+            "improvement": 0.0982750436,
+            "leave_one_max": 0.1080183886,
+            "leave_one_min": 0.0910147298,
+            "losses": 3,
+            "lost": 208.6666666667,
+            "ties": 0,
+            "wins": 20
+          },
+          "o4": {
+            "changed": 459.3333333333,
+            "gained": 212.3333333333,
+            "improvement": -0.0243621723,
+            "leave_one_max": -0.0213040732,
+            "leave_one_min": -0.0280742414,
+            "losses": 17,
+            "lost": 246.0,
+            "ties": 0,
+            "wins": 6
+          },
+          "permuted": {
+            "changed": 1136.0,
+            "gained": 752.3333333333,
+            "improvement": 0.1313348059,
+            "leave_one_max": 0.148055741,
+            "leave_one_min": 0.1196539248,
+            "losses": 2,
+            "lost": 363.0,
+            "ties": 0,
+            "wins": 21
+          },
+          "reply": {
+            "changed": 713.6666666667,
+            "gained": 502.0,
+            "improvement": 0.1695610223,
+            "leave_one_max": 0.181184922,
+            "leave_one_min": 0.1601377756,
+            "losses": 1,
+            "lost": 205.6666666667,
+            "ties": 0,
+            "wins": 22
+          },
+          "rule": {
+            "changed": 1527.6666666667,
+            "gained": 758.0,
+            "improvement": 0.0361424992,
+            "leave_one_max": 0.0555284742,
+            "leave_one_min": 0.0210249825,
+            "losses": 7,
+            "lost": 761.6666666667,
+            "ties": 0,
+            "wins": 16
+          },
+          "target": {
+            "changed": 1515.6666666667,
+            "gained": 796.0,
+            "improvement": 0.078545862,
+            "leave_one_max": 0.0843875024,
+            "leave_one_min": 0.0662783107,
+            "losses": 5,
+            "lost": 614.0,
+            "ties": 0,
+            "wins": 18
+          },
+          "uniform": {
+            "changed": 713.6666666667,
+            "gained": 502.0,
+            "improvement": 0.1500978576,
+            "leave_one_max": 0.1594291838,
+            "leave_one_min": 0.141242381,
+            "losses": 1,
+            "lost": 205.6666666667,
+            "ties": 0,
+            "wins": 22
+          }
+        },
+        "complete_owners": 23,
+        "diagnostic_counts": {
+          "claude": 1018,
+          "failed": 904,
+          "gpt": 741,
+          "o4": 884,
+          "succeeded": 1739
+        },
+        "exact_summary": "6c23ac087eea0746675939529640d72c3215a51f433c56e4b4f92f34087dce48",
+        "labels": 2643,
+        "metrics": {
+          "average": {
+            "accuracy": 0.5084252072,
+            "brier": 0.5162817345,
+            "confusion": [
+              [
+                1158.6666666667,
+                83.3333333333,
+                0.0
+              ],
+              [
+                1092.3333333333,
+                186.6666666667,
+                0.0
+              ],
+              [
+                120.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5090175306,
+            "micro_brier": 0.5206449303,
+            "micro_slices": {
+              "claude": 0.5595012608,
+              "failed": 0.5256569714,
+              "gpt": 0.4692588417,
+              "o4": 0.5189722462,
+              "succeeded": 0.5180394759
+            }
+          },
+          "blend": {
+            "accuracy": 0.5855027462,
+            "brier": 0.5312336539,
+            "confusion": [
+              [
+                680.6666666667,
+                561.3333333333,
+                0.0
+              ],
+              [
+                436.3333333333,
+                842.6666666667,
+                0.0
+              ],
+              [
+                102.3333333333,
+                19.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5763652415,
+            "micro_brier": 0.5385933565,
+            "micro_slices": {
+              "claude": 0.5240011289,
+              "failed": 0.5435751419,
+              "gpt": 0.4939277239,
+              "o4": 0.5928378377,
+              "succeeded": 0.5360036302
+            }
+          },
+          "central": {
+            "accuracy": 0.5700817115,
+            "brier": 0.5165688091,
+            "confusion": [
+              [
+                1036.3333333333,
+                205.6666666667,
+                0.0
+              ],
+              [
+                777.0,
+                502.0,
+                0.0
+              ],
+              [
+                116.0,
+                6.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5820406104,
+            "micro_brier": 0.518857821,
+            "micro_slices": {
+              "claude": 0.5503027049,
+              "failed": 0.5221227704,
+              "gpt": 0.466459066,
+              "o4": 0.5265688907,
+              "succeeded": 0.517160573
+            }
+          },
+          "claude": {
+            "accuracy": 0.579110399,
+            "brier": 0.5278554927,
+            "confusion": [
+              [
+                1054.0,
+                188.0,
+                0.0
+              ],
+              [
+                764.0,
+                515.0,
+                0.0
+              ],
+              [
+                116.0,
+                6.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5936435868,
+            "micro_brier": 0.5206290304,
+            "micro_slices": {
+              "claude": 0.5618234799,
+              "failed": 0.5221284903,
+              "gpt": 0.4661237612,
+              "o4": 0.5188784137,
+              "succeeded": 0.5198495526
+            }
+          },
+          "device": {
+            "accuracy": 0.5485643254,
+            "brier": 0.558106987,
+            "confusion": [
+              [
+                1043.2222222222,
+                198.7777777778,
+                0.0
+              ],
+              [
+                876.7777777778,
+                402.2222222222,
+                0.0
+              ],
+              [
+                117.7777777778,
+                4.2222222222,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.546895363,
+            "micro_brier": 0.5625919059,
+            "micro_slices": {
+              "claude": 0.6050606808,
+              "failed": 0.568248532,
+              "gpt": 0.5041186877,
+              "o4": 0.5626998719,
+              "succeeded": 0.5596513711
+            }
+          },
+          "frequency": {
+            "accuracy": 0.4805368353,
+            "brier": 0.5798187896,
+            "confusion": [
+              [
+                1242.0,
+                0.0,
+                0.0
+              ],
+              [
+                1279.0,
+                0.0,
+                0.0
+              ],
+              [
+                122.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4699205448,
+            "micro_brier": 0.5864527102,
+            "micro_slices": {
+              "claude": 0.6501590484,
+              "failed": 0.59551412,
+              "gpt": 0.5175484877,
+              "o4": 0.5708474801,
+              "succeeded": 0.5817422361
+            }
+          },
+          "gpt": {
+            "accuracy": 0.4685533366,
+            "brier": 0.6148438527,
+            "confusion": [
+              [
+                1205.0,
+                37.0,
+                0.0
+              ],
+              [
+                1276.0,
+                3.0,
+                0.0
+              ],
+              [
+                120.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4570563753,
+            "micro_brier": 0.6363452721,
+            "micro_slices": {
+              "claude": 0.7202201874,
+              "failed": 0.6498292254,
+              "gpt": 0.5421220031,
+              "o4": 0.6187375555,
+              "succeeded": 0.6293357875
+            }
+          },
+          "o4": {
+            "accuracy": 0.5935582587,
+            "brier": 0.4922066368,
+            "confusion": [
+              [
+                824.0,
+                418.0,
+                0.0
+              ],
+              [
+                531.0,
+                748.0,
+                0.0
+              ],
+              [
+                115.0,
+                7.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5947786606,
+            "micro_brier": 0.4930348473,
+            "micro_slices": {
+              "claude": 0.4788219325,
+              "failed": 0.4927778459,
+              "gpt": 0.4555290378,
+              "o4": 0.5408409017,
+              "succeeded": 0.4931684466
+            }
+          },
+          "permuted": {
+            "accuracy": 0.4395399898,
+            "brier": 0.647903615,
+            "confusion": [
+              [
+                991.6666666667,
+                250.3333333333,
+                0.0
+              ],
+              [
+                1121.6666666667,
+                157.3333333333,
+                0.0
+              ],
+              [
+                107.3333333333,
+                14.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4347332577,
+            "micro_brier": 0.6408142464,
+            "micro_slices": {
+              "claude": 0.7235716997,
+              "failed": 0.6490232259,
+              "gpt": 0.5861062069,
+              "o4": 0.5913703207,
+              "succeeded": 0.6365468987
+            }
+          },
+          "reply": {
+            "accuracy": 0.4805368353,
+            "brier": 0.6861298314,
+            "confusion": [
+              [
+                1242.0,
+                0.0,
+                0.0
+              ],
+              [
+                1279.0,
+                0.0,
+                0.0
+              ],
+              [
+                122.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4699205448,
+            "micro_brier": 0.6967461218,
+            "micro_slices": {
+              "claude": 0.8061558612,
+              "failed": 0.7109144543,
+              "gpt": 0.5958164642,
+              "o4": 0.6553544495,
+              "succeeded": 0.6893808702
+            }
+          },
+          "rule": {
+            "accuracy": 0.6139553584,
+            "brier": 0.5527113082,
+            "confusion": [
+              [
+                986.0,
+                256.0,
+                0.0
+              ],
+              [
+                723.0,
+                556.0,
+                0.0
+              ],
+              [
+                120.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5834279228,
+            "micro_brier": 0.5832387439,
+            "micro_slices": {
+              "claude": 0.6155861166,
+              "failed": 0.5980825959,
+              "gpt": 0.451417004,
+              "o4": 0.6564856712,
+              "succeeded": 0.5755223308
+            }
+          },
+          "source": {
+            "accuracy": 0.5700817115,
+            "brier": 0.5165688091,
+            "confusion": [
+              [
+                1036.3333333333,
+                205.6666666667,
+                0.0
+              ],
+              [
+                777.0,
+                502.0,
+                0.0
+              ],
+              [
+                116.0,
+                6.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5820406104,
+            "micro_brier": 0.518857821,
+            "micro_slices": {
+              "claude": 0.5503027049,
+              "failed": 0.5221227704,
+              "gpt": 0.466459066,
+              "o4": 0.5265688907,
+              "succeeded": 0.517160573
+            }
+          },
+          "target": {
+            "accuracy": 0.5045528933,
+            "brier": 0.5951146711,
+            "confusion": [
+              [
+                265.6666666667,
+                976.3333333333,
+                0.0
+              ],
+              [
+                188.3333333333,
+                1090.6666666667,
+                0.0
+              ],
+              [
+                10.3333333333,
+                111.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5131794678,
+            "micro_brier": 0.5939606168,
+            "micro_slices": {
+              "claude": 0.5493971363,
+              "failed": 0.5924266106,
+              "gpt": 0.5827240842,
+              "o4": 0.6546980532,
+              "succeeded": 0.594758053
+            }
+          },
+          "uniform": {
+            "accuracy": 0.4805368353,
+            "brier": 0.6666666667,
+            "confusion": [
+              [
+                1242.0,
+                0.0,
+                0.0
+              ],
+              [
+                1279.0,
+                0.0,
+                0.0
+              ],
+              [
+                122.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4699205448,
+            "micro_brier": 0.6666666667,
+            "micro_slices": {
+              "claude": 0.6666666667,
+              "failed": 0.6666666667,
+              "gpt": 0.6666666667,
+              "o4": 0.6666666667,
+              "succeeded": 0.6666666667
+            }
+          }
+        },
+        "owners": 23,
+        "primary": false
+      }
+    },
+    "by_ordinal_and_owners": {
+      "airline": {
+        "comparisons": {
+          "average": {
+            "changed": 31.0,
+            "gained": 22.0,
+            "improvement": -0.0198270049,
+            "leave_one_max": -0.0123445844,
+            "leave_one_min": -0.0272529121,
+            "losses": 5,
+            "lost": 6.6666666667,
+            "ties": 0,
+            "wins": 1
+          },
+          "blend": {
+            "changed": 156.0,
+            "gained": 67.3333333333,
+            "improvement": -0.0160166711,
+            "leave_one_max": -0.0059394322,
+            "leave_one_min": -0.0313432979,
+            "losses": 4,
+            "lost": 81.3333333333,
+            "ties": 0,
+            "wins": 2
+          },
+          "central": {
+            "changed": 0.0,
+            "gained": 0.0,
+            "improvement": 0.0,
+            "leave_one_max": 0.0,
+            "leave_one_min": 0.0,
+            "losses": 0,
+            "lost": 0.0,
+            "ties": 6,
+            "wins": 0
+          },
+          "claude": {
+            "changed": 353.0,
+            "gained": 160.6666666667,
+            "improvement": 0.0149708638,
+            "leave_one_max": 0.0398821715,
+            "leave_one_min": -0.0374077615,
+            "losses": 4,
+            "lost": 148.3333333333,
+            "ties": 0,
+            "wins": 2
+          },
+          "device": {
+            "changed": 127.1111111111,
+            "gained": 66.7777777778,
+            "improvement": 0.0611953969,
+            "leave_one_max": 0.0668950008,
+            "leave_one_min": 0.0538907355,
+            "losses": 0,
+            "lost": 45.2222222222,
+            "ties": 0,
+            "wins": 6
+          },
+          "frequency": {
+            "changed": 83.0,
+            "gained": 48.6666666667,
+            "improvement": -0.0287587643,
+            "leave_one_max": -0.021264859,
+            "leave_one_min": -0.0368369102,
+            "losses": 5,
+            "lost": 31.3333333333,
+            "ties": 0,
+            "wins": 1
+          },
+          "gpt": {
+            "changed": 114.0,
+            "gained": 64.3333333333,
+            "improvement": 0.1329224789,
+            "leave_one_max": 0.147755645,
+            "leave_one_min": 0.1233598965,
+            "losses": 0,
+            "lost": 46.0,
+            "ties": 0,
+            "wins": 6
+          },
+          "o4": {
+            "changed": 83.0,
+            "gained": 48.6666666667,
+            "improvement": 0.2173786137,
+            "leave_one_max": 0.2663509669,
+            "leave_one_min": 0.1807412731,
+            "losses": 1,
+            "lost": 31.3333333333,
+            "ties": 0,
+            "wins": 5
+          },
+          "permuted": {
+            "changed": 89.0,
+            "gained": 39.6666666667,
+            "improvement": -0.0281765939,
+            "leave_one_max": -0.0191964576,
+            "leave_one_min": -0.0375004352,
+            "losses": 4,
+            "lost": 43.6666666667,
+            "ties": 0,
+            "wins": 2
+          },
+          "reply": {
+            "changed": 83.0,
+            "gained": 48.6666666667,
+            "improvement": 0.0761195841,
+            "leave_one_max": 0.0929894445,
+            "leave_one_min": 0.0536922459,
+            "losses": 1,
+            "lost": 31.3333333333,
+            "ties": 0,
+            "wins": 5
+          },
+          "rule": {
+            "changed": 105.3333333333,
+            "gained": 56.3333333333,
+            "improvement": 0.0678890526,
+            "leave_one_max": 0.0821834213,
+            "leave_one_min": 0.0561808913,
+            "losses": 1,
+            "lost": 46.0,
+            "ties": 0,
+            "wins": 5
+          },
+          "target": {
+            "changed": 138.6666666667,
+            "gained": 47.3333333333,
+            "improvement": -0.0288457519,
+            "leave_one_max": -0.0195191365,
+            "leave_one_min": -0.0495782831,
+            "losses": 5,
+            "lost": 85.0,
+            "ties": 0,
+            "wins": 1
+          },
+          "uniform": {
+            "changed": 83.0,
+            "gained": 48.6666666667,
+            "improvement": 0.0500464492,
+            "leave_one_max": 0.0979151543,
+            "leave_one_min": 0.0158683492,
+            "losses": 1,
+            "lost": 31.3333333333,
+            "ties": 0,
+            "wins": 5
+          }
+        },
+        "complete_owners": 6,
+        "diagnostic_counts": {
+          "claude": 193,
+          "failed": 242,
+          "gpt": 107,
+          "o4": 136,
+          "succeeded": 194
+        },
+        "exact_summary": "f3af912b042a0c6b6155644acad1ecfb07bd2b325b0f9cc36672a19f53dca5ab",
+        "labels": 436,
+        "metrics": {
+          "average": {
+            "accuracy": 0.4756267131,
+            "brier": 0.5967932126,
+            "confusion": [
+              [
+                166.6666666667,
+                25.3333333333,
+                0.0
+              ],
+              [
+                169.6666666667,
+                27.3333333333,
+                0.0
+              ],
+              [
+                46.3333333333,
+                0.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4449541284,
+            "micro_brier": 0.619873071,
+            "micro_slices": {
+              "claude": 0.6586336798,
+              "failed": 0.6740081942,
+              "gpt": 0.4870080159,
+              "o4": 0.6694007432,
+              "succeeded": 0.5523436906
+            }
+          },
+          "blend": {
+            "accuracy": 0.5287432919,
+            "brier": 0.6006035465,
+            "confusion": [
+              [
+                151.6666666667,
+                40.3333333333,
+                0.0
+              ],
+              [
+                125.3333333333,
+                71.6666666667,
+                0.0
+              ],
+              [
+                42.6666666667,
+                4.3333333333,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5122324159,
+            "micro_brier": 0.6250650796,
+            "micro_slices": {
+              "claude": 0.6583331114,
+              "failed": 0.6924137892,
+              "gpt": 0.4968796321,
+              "o4": 0.6787056146,
+              "succeeded": 0.5410527717
+            }
+          },
+          "central": {
+            "accuracy": 0.5059650786,
+            "brier": 0.6166202175,
+            "confusion": [
+              [
+                160.6666666667,
+                31.3333333333,
+                0.0
+              ],
+              [
+                148.3333333333,
+                48.6666666667,
+                0.0
+              ],
+              [
+                44.0,
+                3.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4801223242,
+            "micro_brier": 0.6450304077,
+            "micro_slices": {
+              "claude": 0.6927363624,
+              "failed": 0.7098384735,
+              "gpt": 0.4809095253,
+              "o4": 0.7064545633,
+              "succeeded": 0.5641873565
+            }
+          },
+          "claude": {
+            "accuracy": 0.4379169192,
+            "brier": 0.6315910813,
+            "confusion": [
+              [
+                0.0,
+                192.0,
+                0.0
+              ],
+              [
+                0.0,
+                197.0,
+                0.0
+              ],
+              [
+                0.0,
+                47.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4518348624,
+            "micro_brier": 0.6301499505,
+            "micro_slices": {
+              "claude": 0.5655338633,
+              "failed": 0.643931838,
+              "gpt": 0.6997385054,
+              "o4": 0.6670979611,
+              "succeeded": 0.6129581114
+            }
+          },
+          "device": {
+            "accuracy": 0.4506485849,
+            "brier": 0.6778156144,
+            "confusion": [
+              [
+                129.8888888889,
+                62.1111111111,
+                0.0
+              ],
+              [
+                139.1111111111,
+                57.8888888889,
+                0.0
+              ],
+              [
+                32.4444444444,
+                14.5555555556,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4306829766,
+            "micro_brier": 0.7016720378,
+            "micro_slices": {
+              "claude": 0.7444949849,
+              "failed": 0.7585470506,
+              "gpt": 0.5577609648,
+              "o4": 0.7541253909,
+              "succeeded": 0.6307248569
+            }
+          },
+          "frequency": {
+            "accuracy": 0.473926865,
+            "brier": 0.5878614532,
+            "confusion": [
+              [
+                192.0,
+                0.0,
+                0.0
+              ],
+              [
+                197.0,
+                0.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4403669725,
+            "micro_brier": 0.6111824249,
+            "micro_slices": {
+              "claude": 0.6507080227,
+              "failed": 0.6657672875,
+              "gpt": 0.4855625211,
+              "o4": 0.6539242583,
+              "succeeded": 0.5430920293
+            }
+          },
+          "gpt": {
+            "accuracy": 0.4707958778,
+            "brier": 0.7495426964,
+            "confusion": [
+              [
+                146.0,
+                46.0,
+                0.0
+              ],
+              [
+                152.0,
+                45.0,
+                0.0
+              ],
+              [
+                45.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4380733945,
+            "micro_brier": 0.7875015724,
+            "micro_slices": {
+              "claude": 0.8687906508,
+              "failed": 0.8658829856,
+              "gpt": 0.5239824244,
+              "o4": 0.8794703715,
+              "succeeded": 0.6897268198
+            }
+          },
+          "o4": {
+            "accuracy": 0.473926865,
+            "brier": 0.8339988312,
+            "confusion": [
+              [
+                192.0,
+                0.0,
+                0.0
+              ],
+              [
+                197.0,
+                0.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4403669725,
+            "micro_brier": 0.8942282035,
+            "micro_slices": {
+              "claude": 1.0642202306,
+              "failed": 1.0295608166,
+              "gpt": 0.4782215259,
+              "o4": 0.9802888893,
+              "succeeded": 0.7254112325
+            }
+          },
+          "permuted": {
+            "accuracy": 0.5106478034,
+            "brier": 0.5884436236,
+            "confusion": [
+              [
+                151.3333333333,
+                40.6666666667,
+                0.0
+              ],
+              [
+                135.0,
+                62.0,
+                0.0
+              ],
+              [
+                43.0,
+                4.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4892966361,
+            "micro_brier": 0.6109012993,
+            "micro_slices": {
+              "claude": 0.6408553218,
+              "failed": 0.6641192837,
+              "gpt": 0.5039050805,
+              "o4": 0.6525738661,
+              "succeeded": 0.5445159785
+            }
+          },
+          "reply": {
+            "accuracy": 0.473926865,
+            "brier": 0.6927398017,
+            "confusion": [
+              [
+                192.0,
+                0.0,
+                0.0
+              ],
+              [
+                197.0,
+                0.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4403669725,
+            "micro_brier": 0.7262996942,
+            "micro_slices": {
+              "claude": 0.8350604491,
+              "failed": 0.7947658402,
+              "gpt": 0.4937694704,
+              "o4": 0.7549019608,
+              "succeeded": 0.6408934708
+            }
+          },
+          "rule": {
+            "accuracy": 0.4821573966,
+            "brier": 0.6845092701,
+            "confusion": [
+              [
+                162.0,
+                30.0,
+                0.0
+              ],
+              [
+                160.0,
+                37.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4564220183,
+            "micro_brier": 0.7102446483,
+            "micro_slices": {
+              "claude": 0.7780656304,
+              "failed": 0.7782369146,
+              "gpt": 0.531152648,
+              "o4": 0.7549019608,
+              "succeeded": 0.6254295533
+            }
+          },
+          "source": {
+            "accuracy": 0.5059650786,
+            "brier": 0.6166202175,
+            "confusion": [
+              [
+                160.6666666667,
+                31.3333333333,
+                0.0
+              ],
+              [
+                148.3333333333,
+                48.6666666667,
+                0.0
+              ],
+              [
+                44.0,
+                3.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4801223242,
+            "micro_brier": 0.6450304077,
+            "micro_slices": {
+              "claude": 0.6927363624,
+              "failed": 0.7098384735,
+              "gpt": 0.4809095253,
+              "o4": 0.7064545633,
+              "succeeded": 0.5641873565
+            }
+          },
+          "target": {
+            "accuracy": 0.575989678,
+            "brier": 0.5877744656,
+            "confusion": [
+              [
+                144.0,
+                48.0,
+                0.0
+              ],
+              [
+                94.0,
+                103.0,
+                0.0
+              ],
+              [
+                39.0,
+                8.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5665137615,
+            "micro_brier": 0.6121419709,
+            "micro_slices": {
+              "claude": 0.6481750061,
+              "failed": 0.6754939951,
+              "gpt": 0.5247389798,
+              "o4": 0.6297724432,
+              "succeeded": 0.533115219
+            }
+          },
+          "uniform": {
+            "accuracy": 0.473926865,
+            "brier": 0.6666666667,
+            "confusion": [
+              [
+                192.0,
+                0.0,
+                0.0
+              ],
+              [
+                197.0,
+                0.0,
+                0.0
+              ],
+              [
+                47.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4403669725,
+            "micro_brier": 0.6666666667,
+            "micro_slices": {
+              "claude": 0.6666666667,
+              "failed": 0.6666666667,
+              "gpt": 0.6666666667,
+              "o4": 0.6666666667,
+              "succeeded": 0.6666666667
+            }
+          }
+        },
+        "owners": 6,
+        "primary": false
+      },
+      "retail": {
+        "comparisons": {
+          "average": {
+            "changed": 462.3333333333,
+            "gained": 325.6666666667,
+            "improvement": -0.0002870746,
+            "leave_one_max": 0.0058009452,
+            "leave_one_min": -0.0041413108,
+            "losses": 12,
+            "lost": 132.6666666667,
+            "ties": 0,
+            "wins": 11
+          },
+          "blend": {
+            "changed": 721.0,
+            "gained": 439.6666666667,
+            "improvement": 0.029069555,
+            "leave_one_max": 0.0425602209,
+            "leave_one_min": 0.0218721177,
+            "losses": 7,
+            "lost": 276.6666666667,
+            "ties": 0,
+            "wins": 16
+          },
+          "central": {
+            "changed": 0.0,
+            "gained": 0.0,
+            "improvement": 0.0,
+            "leave_one_max": 0.0,
+            "leave_one_min": 0.0,
+            "losses": 0,
+            "lost": 0.0,
+            "ties": 23,
+            "wins": 0
+          },
+          "claude": {
+            "changed": 46.0,
+            "gained": 7.6666666667,
+            "improvement": 0.0112866836,
+            "leave_one_max": 0.013578401,
+            "leave_one_min": 0.0064132374,
+            "losses": 9,
+            "lost": 38.3333333333,
+            "ties": 0,
+            "wins": 14
+          },
+          "device": {
+            "changed": 518.0,
+            "gained": 303.6666666667,
+            "improvement": 0.0415381779,
+            "leave_one_max": 0.048238635,
+            "leave_one_min": 0.0376263314,
+            "losses": 4,
+            "lost": 210.7777777778,
+            "ties": 0,
+            "wins": 19
+          },
+          "frequency": {
+            "changed": 713.6666666667,
+            "gained": 502.0,
+            "improvement": 0.0632499805,
+            "leave_one_max": 0.0744899737,
+            "leave_one_min": 0.0559102802,
+            "losses": 4,
+            "lost": 205.6666666667,
+            "ties": 0,
+            "wins": 19
+          },
+          "gpt": {
+            "changed": 755.6666666667,
+            "gained": 539.0,
+            "improvement": 0.0982750436,
+            "leave_one_max": 0.1080183886,
+            "leave_one_min": 0.0910147298,
+            "losses": 3,
+            "lost": 208.6666666667,
+            "ties": 0,
+            "wins": 20
+          },
+          "o4": {
+            "changed": 459.3333333333,
+            "gained": 212.3333333333,
+            "improvement": -0.0243621723,
+            "leave_one_max": -0.0213040732,
+            "leave_one_min": -0.0280742414,
+            "losses": 17,
+            "lost": 246.0,
+            "ties": 0,
+            "wins": 6
+          },
+          "permuted": {
+            "changed": 1136.0,
+            "gained": 752.3333333333,
+            "improvement": 0.1313348059,
+            "leave_one_max": 0.148055741,
+            "leave_one_min": 0.1196539248,
+            "losses": 2,
+            "lost": 363.0,
+            "ties": 0,
+            "wins": 21
+          },
+          "reply": {
+            "changed": 713.6666666667,
+            "gained": 502.0,
+            "improvement": 0.1695610223,
+            "leave_one_max": 0.181184922,
+            "leave_one_min": 0.1601377756,
+            "losses": 1,
+            "lost": 205.6666666667,
+            "ties": 0,
+            "wins": 22
+          },
+          "rule": {
+            "changed": 1527.6666666667,
+            "gained": 758.0,
+            "improvement": 0.0361424992,
+            "leave_one_max": 0.0555284742,
+            "leave_one_min": 0.0210249825,
+            "losses": 7,
+            "lost": 761.6666666667,
+            "ties": 0,
+            "wins": 16
+          },
+          "target": {
+            "changed": 770.0,
+            "gained": 485.6666666667,
+            "improvement": 0.0548898666,
+            "leave_one_max": 0.0681756143,
+            "leave_one_min": 0.0477617014,
+            "losses": 6,
+            "lost": 274.6666666667,
+            "ties": 0,
+            "wins": 17
+          },
+          "uniform": {
+            "changed": 713.6666666667,
+            "gained": 502.0,
+            "improvement": 0.1500978576,
+            "leave_one_max": 0.1594291838,
+            "leave_one_min": 0.141242381,
+            "losses": 1,
+            "lost": 205.6666666667,
+            "ties": 0,
+            "wins": 22
+          }
+        },
+        "complete_owners": 23,
+        "diagnostic_counts": {
+          "claude": 1018,
+          "failed": 904,
+          "gpt": 741,
+          "o4": 884,
+          "succeeded": 1739
+        },
+        "exact_summary": "4fd400584c125b63422d99cb53745288654981f1af43b294b02d782fe19ac762",
+        "labels": 2643,
+        "metrics": {
+          "average": {
+            "accuracy": 0.5084252072,
+            "brier": 0.5162817345,
+            "confusion": [
+              [
+                1158.6666666667,
+                83.3333333333,
+                0.0
+              ],
+              [
+                1092.3333333333,
+                186.6666666667,
+                0.0
+              ],
+              [
+                120.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5090175306,
+            "micro_brier": 0.5206449303,
+            "micro_slices": {
+              "claude": 0.5595012608,
+              "failed": 0.5256569714,
+              "gpt": 0.4692588417,
+              "o4": 0.5189722462,
+              "succeeded": 0.5180394759
+            }
+          },
+          "blend": {
+            "accuracy": 0.5307022155,
+            "brier": 0.5456383641,
+            "confusion": [
+              [
+                1044.6666666667,
+                197.3333333333,
+                0.0
+              ],
+              [
+                948.3333333333,
+                330.6666666667,
+                0.0
+              ],
+              [
+                119.3333333333,
+                2.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5203682684,
+            "micro_brier": 0.5571060388,
+            "micro_slices": {
+              "claude": 0.5833622162,
+              "failed": 0.5668263049,
+              "gpt": 0.5000738496,
+              "o4": 0.5746762464,
+              "succeeded": 0.5520530655
+            }
+          },
+          "central": {
+            "accuracy": 0.5700817115,
+            "brier": 0.5165688091,
+            "confusion": [
+              [
+                1036.3333333333,
+                205.6666666667,
+                0.0
+              ],
+              [
+                777.0,
+                502.0,
+                0.0
+              ],
+              [
+                116.0,
+                6.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5820406104,
+            "micro_brier": 0.518857821,
+            "micro_slices": {
+              "claude": 0.5503027049,
+              "failed": 0.5221227704,
+              "gpt": 0.466459066,
+              "o4": 0.5265688907,
+              "succeeded": 0.517160573
+            }
+          },
+          "claude": {
+            "accuracy": 0.579110399,
+            "brier": 0.5278554927,
+            "confusion": [
+              [
+                1054.0,
+                188.0,
+                0.0
+              ],
+              [
+                764.0,
+                515.0,
+                0.0
+              ],
+              [
+                116.0,
+                6.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5936435868,
+            "micro_brier": 0.5206290304,
+            "micro_slices": {
+              "claude": 0.5618234799,
+              "failed": 0.5221284903,
+              "gpt": 0.4661237612,
+              "o4": 0.5188784137,
+              "succeeded": 0.5198495526
+            }
+          },
+          "device": {
+            "accuracy": 0.5485643254,
+            "brier": 0.558106987,
+            "confusion": [
+              [
+                1043.2222222222,
+                198.7777777778,
+                0.0
+              ],
+              [
+                876.7777777778,
+                402.2222222222,
+                0.0
+              ],
+              [
+                117.7777777778,
+                4.2222222222,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.546895363,
+            "micro_brier": 0.5625919059,
+            "micro_slices": {
+              "claude": 0.6050606808,
+              "failed": 0.568248532,
+              "gpt": 0.5041186877,
+              "o4": 0.5626998719,
+              "succeeded": 0.5596513711
+            }
+          },
+          "frequency": {
+            "accuracy": 0.4805368353,
+            "brier": 0.5798187896,
+            "confusion": [
+              [
+                1242.0,
+                0.0,
+                0.0
+              ],
+              [
+                1279.0,
+                0.0,
+                0.0
+              ],
+              [
+                122.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4699205448,
+            "micro_brier": 0.5864527102,
+            "micro_slices": {
+              "claude": 0.6501590484,
+              "failed": 0.59551412,
+              "gpt": 0.5175484877,
+              "o4": 0.5708474801,
+              "succeeded": 0.5817422361
+            }
+          },
+          "gpt": {
+            "accuracy": 0.4685533366,
+            "brier": 0.6148438527,
+            "confusion": [
+              [
+                1205.0,
+                37.0,
+                0.0
+              ],
+              [
+                1276.0,
+                3.0,
+                0.0
+              ],
+              [
+                120.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4570563753,
+            "micro_brier": 0.6363452721,
+            "micro_slices": {
+              "claude": 0.7202201874,
+              "failed": 0.6498292254,
+              "gpt": 0.5421220031,
+              "o4": 0.6187375555,
+              "succeeded": 0.6293357875
+            }
+          },
+          "o4": {
+            "accuracy": 0.5935582587,
+            "brier": 0.4922066368,
+            "confusion": [
+              [
+                824.0,
+                418.0,
+                0.0
+              ],
+              [
+                531.0,
+                748.0,
+                0.0
+              ],
+              [
+                115.0,
+                7.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5947786606,
+            "micro_brier": 0.4930348473,
+            "micro_slices": {
+              "claude": 0.4788219325,
+              "failed": 0.4927778459,
+              "gpt": 0.4555290378,
+              "o4": 0.5408409017,
+              "succeeded": 0.4931684466
+            }
+          },
+          "permuted": {
+            "accuracy": 0.4395399898,
+            "brier": 0.647903615,
+            "confusion": [
+              [
+                991.6666666667,
+                250.3333333333,
+                0.0
+              ],
+              [
+                1121.6666666667,
+                157.3333333333,
+                0.0
+              ],
+              [
+                107.3333333333,
+                14.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4347332577,
+            "micro_brier": 0.6408142464,
+            "micro_slices": {
+              "claude": 0.7235716997,
+              "failed": 0.6490232259,
+              "gpt": 0.5861062069,
+              "o4": 0.5913703207,
+              "succeeded": 0.6365468987
+            }
+          },
+          "reply": {
+            "accuracy": 0.4805368353,
+            "brier": 0.6861298314,
+            "confusion": [
+              [
+                1242.0,
+                0.0,
+                0.0
+              ],
+              [
+                1279.0,
+                0.0,
+                0.0
+              ],
+              [
+                122.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4699205448,
+            "micro_brier": 0.6967461218,
+            "micro_slices": {
+              "claude": 0.8061558612,
+              "failed": 0.7109144543,
+              "gpt": 0.5958164642,
+              "o4": 0.6553544495,
+              "succeeded": 0.6893808702
+            }
+          },
+          "rule": {
+            "accuracy": 0.6139553584,
+            "brier": 0.5527113082,
+            "confusion": [
+              [
+                986.0,
+                256.0,
+                0.0
+              ],
+              [
+                723.0,
+                556.0,
+                0.0
+              ],
+              [
+                120.0,
+                2.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5834279228,
+            "micro_brier": 0.5832387439,
+            "micro_slices": {
+              "claude": 0.6155861166,
+              "failed": 0.5980825959,
+              "gpt": 0.451417004,
+              "o4": 0.6564856712,
+              "succeeded": 0.5755223308
+            }
+          },
+          "source": {
+            "accuracy": 0.5700817115,
+            "brier": 0.5165688091,
+            "confusion": [
+              [
+                1036.3333333333,
+                205.6666666667,
+                0.0
+              ],
+              [
+                777.0,
+                502.0,
+                0.0
+              ],
+              [
+                116.0,
+                6.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5820406104,
+            "micro_brier": 0.518857821,
+            "micro_slices": {
+              "claude": 0.5503027049,
+              "failed": 0.5221227704,
+              "gpt": 0.466459066,
+              "o4": 0.5265688907,
+              "succeeded": 0.517160573
+            }
+          },
+          "target": {
+            "accuracy": 0.5101474346,
+            "brier": 0.5714586757,
+            "confusion": [
+              [
+                1034.3333333333,
+                207.6666666667,
+                0.0
+              ],
+              [
+                986.0,
+                293.0,
+                0.0
+              ],
+              [
+                114.3333333333,
+                7.6666666667,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.5022070879,
+            "micro_brier": 0.5801404698,
+            "micro_slices": {
+              "claude": 0.6142662987,
+              "failed": 0.5917116899,
+              "gpt": 0.5262593377,
+              "o4": 0.5860067876,
+              "succeeded": 0.5741252984
+            }
+          },
+          "uniform": {
+            "accuracy": 0.4805368353,
+            "brier": 0.6666666667,
+            "confusion": [
+              [
+                1242.0,
+                0.0,
+                0.0
+              ],
+              [
+                1279.0,
+                0.0,
+                0.0
+              ],
+              [
+                122.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "micro_accuracy": 0.4699205448,
+            "micro_brier": 0.6666666667,
+            "micro_slices": {
+              "claude": 0.6666666667,
+              "failed": 0.6666666667,
+              "gpt": 0.6666666667,
+              "o4": 0.6666666667,
+              "succeeded": 0.6666666667
+            }
+          }
+        },
+        "owners": 23,
+        "primary": false
+      }
+    }
+  },
+  "source": "f342434d50c492f2a4cff00064707029463daed3cfa94ecbeee583e374839c69"
+}
