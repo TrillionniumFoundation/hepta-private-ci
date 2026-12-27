@@ -1,0 +1,68 @@
+hia-asm.v1 hepta.hia.program.v8 dayprob
+exports(dayprob)
+fn dayprob(prior:u64,left:u64,right:u64,share:u64) -> (u64) effects(trap) entry(entry)
+block entry(prior:u64,left:u64,right:u64,share:u64)
+  top:u64 = const() {"value":65536}
+  maximum:u64 = const() {"value":8191}
+  unit:u64 = const() {"value":16}
+  v:bool = compare.le(prior,top)
+  l:bool = compare.le(left,maximum)
+  r:bool = compare.le(right,maximum)
+  good:bool = compare.le(share,unit)
+  ranges:bool = bool.and(l,r)
+  arg:bool = bool.and(v,good)
+  valid:bool = bool.and(arg,ranges)
+  branch valid parts(prior,left,right,share) reject()
+block parts(q:u64,ls:u64,rs:u64,weight:u64)
+  massbit:u64 = const() {"value":4096}
+  radix:u64 = const() {"value":64}
+  last:u64 = const() {"value":56}
+  zero:u64 = const() {"value":0}
+  light:u64 = const() {"value":4}
+  heavy:u64 = const() {"value":16}
+  model:u64 = int.div.checked(ls,massbit)
+  basel:u64 = int.mul.checked(model,massbit)
+  countl:u64 = int.sub.checked(ls,basel)
+  bl:u64 = int.div.checked(countl,radix)
+  multl:u64 = int.mul.checked(bl,radix)
+  nl:u64 = int.sub.checked(countl,multl)
+  boundedl:bool = compare.le(nl,last)
+  subsetl:bool = compare.le(bl,nl)
+  okl:bool = bool.and(boundedl,subsetl)
+  smalll:bool = compare.le(model,zero)
+  wl:u64 = select(smalll,light,heavy)
+  moder:u64 = int.div.checked(rs,massbit)
+  baser:u64 = int.mul.checked(moder,massbit)
+  countr:u64 = int.sub.checked(rs,baser)
+  br:u64 = int.div.checked(countr,radix)
+  multr:u64 = int.mul.checked(br,radix)
+  nr:u64 = int.sub.checked(countr,multr)
+  boundedr:bool = compare.le(nr,last)
+  subsetr:bool = compare.le(br,nr)
+  okr:bool = bool.and(boundedr,subsetr)
+  smallr:bool = compare.le(moder,zero)
+  wr:u64 = select(smallr,light,heavy)
+  both:bool = bool.and(okl,okr)
+  branch both score(q,nl,bl,wl,nr,br,wr,weight) reject()
+block score(p:u64,sizel:u64,positivel:u64,pricel:u64,sizer:u64,positiver:u64,pricer:u64,alpha:u64)
+  scale:u64 = const() {"value":65536}
+  full:u64 = const() {"value":16}
+  offsetl:u64 = int.mul.checked(pricel,p)
+  addl:u64 = int.mul.checked(scale,positivel)
+  totall:u64 = int.add.checked(offsetl,addl)
+  denoml:u64 = int.add.checked(pricel,sizel)
+  probl:u64 = int.div.checked(totall,denoml)
+  offsetr:u64 = int.mul.checked(pricer,p)
+  addr:u64 = int.mul.checked(scale,positiver)
+  totalr:u64 = int.add.checked(offsetr,addr)
+  denomr:u64 = int.add.checked(pricer,sizer)
+  probr:u64 = int.div.checked(totalr,denomr)
+  older:u64 = int.sub.checked(full,alpha)
+  retained:u64 = int.mul.checked(probl,older)
+  added:u64 = int.mul.checked(probr,alpha)
+  result:u64 = int.add.checked(retained,added)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
