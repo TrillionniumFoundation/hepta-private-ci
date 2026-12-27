@@ -9,6 +9,7 @@
 | 工作 | 实际结果 | 来源 |
 |---|---|---|
 | 有序多 head 执行 | runtime tuple、预算、FinalUse、双 WAL 和恢复；184 项测试通过 | [实现](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9fb449a1759fb908a86ac178ee921e80976a2d50)、[验证](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b8b53b027548497d8736aeacba10cce273dcd081) |
+| worker → neuron owner | 实际双 WAL 读回、live owner token、原截止与 journal/witness publication；原三库 762 通过/1 失败，负控修正后定向 5/5 | [源码与原始验证](neuron_owner_bridge/DELIVERY.zh-CN.md) |
 | Objective 材料交接 | 验签、接纳、持久化材料传入 provider，返回时核对 exact inputs；269 项测试通过 | [交付](../cell_system_audit_20261226/objective_canonical_handoff/) |
 | 空 signal 上下文修复 | 在迭代之前检查 policy/window/artifact；真实红绿测试与 86 项通过记录 | [证据](../cell_system_audit_20261226/generator_context_binding/) |
 | 固定 native ELF 精化 | q32_mul 全 128 位、plasticity_delta 全 384 位输入，独立内部 pointer ABI 和调用组合 | [证明状态](../../tools/cells/hia_plasticity_q32_20261226/independent_refinement/PROOF_STATUS.json) |
@@ -46,7 +47,7 @@ T4 已完成 24 个已知两状态任务族、每族 12 个训练世界与 32 �
 
 T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.00464673163514，单位传播 0.0474297895186，共享广播 -0.0137860169080。正确递归对单位传播为 0 胜、24 负；共享广播有一个任务族低于初始状态。这些结果完整保留。
 
-初始点事后诊断显示单位传播梯度范数平均约为正确递归的 3.98 倍，平均余弦相似度约 0.99756。下一轮 T5 正在准备新任务族上的 raw × L2 normalized 对照，分离更新方向与幅度；当前诊断尚未解决因果问题。所有评估数据由同一操作者控制，属于开发评估。
+初始点事后诊断显示单位传播梯度范数平均约为正确递归的 3.98 倍，平均余弦相似度约 0.99756。T5 已于 `781f9b6a390f4c5bef07219d1363055d9b66efc8` 冻结新任务族上的 raw × L2 normalized 对照，20 次预检 native 调用通过，随后向 HeptaRuntime Colab 发起执行；学习结果仍待收集。该实验分离更新方向与幅度，当前诊断尚未解决因果问题。所有评估数据由同一操作者控制，属于开发评估。
 
 ## 七类职责的验收出口
 
@@ -57,19 +58,21 @@ T4 平均评估 NDU：正确递归 -0.00401800092385，固定折扣 -0.004646731
 | PRED | 预测缺口及 T1/T2 结果已定位 | 训练、校准的未来预测替换零值通道 |
 | CTRL | NDU 数值契约与递归信用推导 | 实际模型估计、约束控制和 feedback |
 | VERIFY | Rust 全对象重算、固定机器码证明、身份负控 | 独立评价、数据隔离及生产注册 |
-| ACT | FinalUse、实际 worker 执行与持久回执 | 当前 owner、真实 neuron tick 与 canonical 接续 |
+| ACT | FinalUse、实际 worker 执行、双 WAL 及真实 neuron owner journal/witness | canonical 接续、冷 owner 恢复及生产入口 |
 | LEARN | native scalar delta、完整候选和模型内信用实验 | 真实 eligibility/propensity、独立采用与多代改进器 |
 
 以一个共同生命周期契约、两个计算模板和七个功能谱系作为工程起点。七不是已证明的最优数量；分化数、实例数和共享计算需要同预算消融。主线十一类 role、七种 owner façade 和七职责属于不同层级。
 
 保留 DecisionCell → Circuit → Organ → CNS 及 owner/journal/outbox/CAS/FinalUse/recovery 骨架，针对真实输入、执行绑定、反馈及独立评价接缝重构。
 
-当前实现路径把实际 neuron request 与 immutable source、完整模型 tuple、scope、Objective/NDU 一次性绑定，经原 worker 与双 WAL 读回，再由 neuron owner 提交 journal/witness，在原 canonical deadline 内恢复。普通 SequenceReader 的 source-use digest 不能代替 neuron tick 的 semantic digest；异步读回也不能漏计原执行延迟。
+已推送的执行路径把实际 neuron request 与 immutable source、完整模型 tuple、scope、Objective/NDU 一次性绑定，经原 worker 与双 WAL 读回，再由 neuron owner 提交 journal/witness，在原 canonical deadline 内恢复。普通 SequenceReader 的 source-use digest 不能代替 neuron tick 的 semantic digest；异步读回也不能漏计原执行延迟。
 
 ## 覆盖与 Git 状态
 
-已无重叠合入 main 至 bf0c17bac93e3cabe991dc5b399316f579554117：[增量记录](main_increments/bf0c17.json)。该批 252 个路径包含 research 197、tools 55，codex-rs tree 与先前主线相同。
+已无重叠合入 main 至 `0de78184cdf6892155b0ca6e9b15789409c3c99c`。前一批 [bf0c17 增量](main_increments/bf0c17.json) 为 252 路径；新一批 [0de78184 增量](main_increments/0de78184.json) 为 4 提交、40 个 HCSN 路径。主线这两批的 codex-rs tree 均未改变，本分支新增的 neuron 连接保留。
 
-审计代理补齐了原缺失的 2,129 个 research blob，并读取核验 20,321 个唯一 blob。完整字节覆盖、结构扫描、语义审阅与私有非 Git 证据分别记录。当前语义审计正核对 HCSN、WSP 与系统规格的最新状态和历史结论。
+新 HCSN 记录将物理可行目标、双通道实际下降和共同曲率度量分开验证。其共同曲率固定实例在八步内将 Margin SSE 从约 3.89475 降至 3.44239，Risk 从约 0.0404244 降至 0.0301668；全部混合系数为零，实际选择预条件 Risk 端点。原总误差下降但 Risk 恶化的结果也保留。这仍是解析导数优化和固定模型证据，详见 [当前 HCSN 审计](../hcsn_audit_20261227/README.md)。
+
+审计代理在截至 bf0c17 的三个固定快照补齐了原缺失的 2,129 个 research blob，并读取核验 20,321 个唯一 blob。新增 0de78184 增量另行补录。完整字节覆盖、结构扫描、语义审阅与私有非 Git 证据分别记录。当前语义审计正核对 HCSN、WSP 与系统规格的最新状态和历史结论。
 
 完成项已推到 research/cell-system-20261226-3aaa，进入 [PR #8815](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8815)。最新所读 architecture、blocking CI、canary 尚 pending/queued；推送与合入受保护 main 分别报告。

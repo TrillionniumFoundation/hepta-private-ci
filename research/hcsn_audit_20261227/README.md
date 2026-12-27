@@ -38,6 +38,9 @@ a targeted substantive HCSN review, not execution of every branch or crate.
 | Finite-cascade layer scaling and explicit transient amplification | [scaled_cascade_20261227](../../tools/hcsn/scaled_cascade_20261227/README.md) | [24 checks](../../tools/hcsn/scaled_cascade_20261227/results/local/QUALIFICATION.json), [trajectories](../../tools/hcsn/scaled_cascade_20261227/results/local/TRAJECTORIES.npz) |
 | Fixed two-dimensional inputs, six shared control parameters and forward-sensitivity Gauss-Newton over 64 steps | [forward_tangent_edit_20261227](../../tools/hcsn/forward_tangent_edit_20261227/README.md) | [35 final checks](../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json), [trajectories](../../tools/hcsn/forward_tangent_edit_20261227/results/final_verified/TRAJECTORIES.npz) |
 | Matched forward/reverse gradients and identical projected-gradient optimization, with all candidates counted | [forward_reverse_cost_20261227](../../tools/hcsn/forward_reverse_cost_20261227/README.md) | [20 checks](../../tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json), [trajectories](../../tools/hcsn/forward_reverse_cost_20261227/results/local/TRAJECTORIES.npz) |
+| Physically reachable external targets, exact shared-control range condition and retained channel tradeoff | [feasible_target_control_20261227](../../tools/hcsn/feasible_target_control_20261227/RESULT.md) | [24 checks](../../tools/hcsn/feasible_target_control_20261227/results/prespecified/QUALIFICATION.json), [trajectories](../../tools/hcsn/feasible_target_control_20261227/results/prespecified/TRAJECTORIES.npz) |
+| Common descent in the retained subspace, actual per-channel acceptance and complete rejection costs | [pareto_shared_control_20261227](../../tools/hcsn/pareto_shared_control_20261227/RESULT.md) | [24 checks](../../tools/hcsn/pareto_shared_control_20261227/results/prespecified/QUALIFICATION.json), [independent review](../../tools/hcsn/pareto_shared_control_20261227/REVIEW.md) |
+| Common positive-definite curvature metric, two actual loss gates and fully counted factorization/solves | [curvature_pareto_control_20261227](../../tools/hcsn/curvature_pareto_control_20261227/RESULT.md) | [32 checks](../../tools/hcsn/curvature_pareto_control_20261227/results/prespecified/QUALIFICATION.json), [independent review](../../tools/hcsn/curvature_pareto_control_20261227/REVIEW.md) |
 
 The contraction field bounds use interval arithmetic, followed by exact rational
 matrix inequalities. Actual binary64 trajectories and VJPs are also measured.
@@ -82,6 +85,37 @@ ordering, 1.31202 s and 1.40556 s. Both observations, all 23 candidates per
 route and the 54-root-evaluation difference are retained. Twenty checks verify
 matching gradients, decisions and numerical trajectories. These small shared-CPU
 measurements do not establish a general training-speed advantage.
+
+A separately prespecified follow-up constructs a physically reachable target
+trajectory without hidden shared teacher weights. Its actual per-time free
+replay agrees within 3.33e-16, while the original six-parameter learner reduces
+total SSE from 3.935174259 to 0.293059355 and increases Risk SSE from
+0.040424373 to 0.071342307. Pointwise infeasibility is therefore not necessary
+for the observed channel tradeoff. The 24 checks and 15 source identities retain
+both outcomes. Injective output geometry makes exact shared-control range
+membership necessary and sufficient for zero output SSE in this fixed class;
+the measured control-fit residual 3.48843498 is a numerical diagnostic, not an
+output-loss lower bound. The diagnostic fit is never used as initialization.
+
+Using the same saved feasible targets and original initialization, established
+two-objective MGDA with actual per-channel acceptance decreases margin SSE to
+3.892693340 and Risk SSE to 0.035746145. Eight updates pass both gates, but
+margin improves only 0.0528%, and 61 main-training candidates include 53
+rejections. The fixed wrong-derivative negative control rejects all 17 actual
+candidates. The 24 checks, 22 source identities and independent review preserve
+all costs and limited progress. This is derivative-based constrained common
+descent, not a new gradient algorithm or a training-speed advantage.
+
+The final prespecified follow-up uses one common positive-definite curvature
+metric and the same two actual gates. Its eight updates are accepted at alpha=1,
+reducing margin SSE to 3.442388019 and Risk SSE to 0.030166789. All eight mixing
+coefficients equal zero: this fixture chooses the preconditioned Risk-gradient
+endpoint, with measured Margin improvement. Main candidate count falls to eight;
+eight Cholesky factorizations and sixteen two-right-hand-side triangular solves
+are counted explicitly. The 32 checks and 23 source identities also retain
+17 rejected wrong-derivative candidates, including one whose total loss improves
+but Risk loss worsens. This establishes the observed common improvements and
+work counts, not a global Pareto/NDU optimum or a matched-quality speed result.
 
 ## Runtime and HIA
 
@@ -137,6 +171,15 @@ external goals. [SVG](figures/fixed_dimension_trajectory_learning.svg),
 [plot_forward_tangent.py](figures/plot_forward_tangent.py),
 [source values](figures/fixed_dimension_trajectory_learning_sources.json).
 
+![Feasible-target losses and full candidate counts](figures/feasible_channel_tradeoff.png)
+
+The three frozen methods share targets and initialization. Separate channel
+values show the tradeoff, and candidate counts include rejected attempts.
+The common-metric run's Risk endpoint and additional matrix work are explicit.
+[SVG](figures/feasible_channel_tradeoff.svg),
+[plot_channel_tradeoff.py](figures/plot_channel_tradeoff.py),
+[source values](figures/feasible_channel_tradeoff_sources.json).
+
 ## Reproduction
 
 Use Python 3 with NumPy, SciPy and mpmath. Each qualification records the
@@ -151,6 +194,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/temporal_target_edit_20261227/quali
 PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/scaled_cascade_20261227/qualify.py --out /tmp/hcsn-scaled-cascade-new
 PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/forward_tangent_edit_20261227/qualify.py --out /tmp/hcsn-forward-tangent-new
 PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/forward_reverse_cost_20261227/compare.py --out /tmp/hcsn-forward-reverse-new
+PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/feasible_target_control_20261227/run.py --out /tmp/hcsn-feasible-target-new
+PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/pareto_shared_control_20261227/qualify.py --out /tmp/hcsn-pareto-new
+PYTHONDONTWRITEBYTECODE=1 python3 tools/hcsn/curvature_pareto_control_20261227/qualify.py --out /tmp/hcsn-curvature-new
 python3 research/hcsn_audit_20261227/validate_delivery.py --output /tmp/hcsn-delivery-new.json
 ```
 
@@ -180,6 +226,10 @@ toolchain and sparse-checkout limitations are recorded in the research report.
 | `4e636d94938096d9e3571ebcd03cf7c4a807c165` | Fixed-dimensional forward sensitivities and shared-control Gauss-Newton |
 | `67eb35aecc0f6878160b84f378fb83bc7749bbf7` | Original fixed-dimensional training records and final 35 checks |
 | `369d8da58bc97708a870e6cde91664215c93a795` | Matched differentiation costs, target-geometry obstruction and joint-loss bound |
+| `bf0c17bac93e3cabe991dc5b399316f579554117` | Integrated fixed-dimensional results, honest channel plots and seven-group delivery checks |
+| `9c85655f93dc465e3d43d9d441bf73a2a71721d2` | Physically reachable targets, shared-control theorem, single-run tradeoff and independent review |
+| `2f810e42325f3f62a1a154f1bf48e18c3c60be58` | Actual two-channel common descent, failed-candidate costs and independent review |
+| `be02ff2c7531e4d6d78022974bfcceecf5b89b91` | Common-curvature updates, exact candidate outcomes and independent saved-data reviews |
 
 The concurrent WSP commit `c1024d731ec166ea1ba421d9ef15415785da47c6` is retained
 in main's ancestry. Updates use expected-head checks without force pushing.
