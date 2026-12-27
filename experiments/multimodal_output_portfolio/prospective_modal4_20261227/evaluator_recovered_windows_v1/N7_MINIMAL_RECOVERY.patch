@@ -1,0 +1,174 @@
+--- original_cpu_v1/DEPENDENCIES_PINNED.json
++++ actual_window_amended/DEPENDENCIES_PINNED.json
+@@ -20,6 +20,14 @@
+       "members": 25,
+       "prefix": "dependencies/window",
+       "source_manifest_sha256": "afc89ebf1ae501a0c40b4511f447f6c080801fa7907629ef1c0c566e2a632003"
++    },
++    "WINDOW_RUNTIME_RECOVERY": {
++      "actual_execution_source_reference": "sha256:ce2abc2d1b6a965cf6029eb82c3f794351eb5fc0beca927f2de7a55e98dd3dcf",
++      "members": 29,
++      "original_plan_and_selection_producer_manifest": "afc89ebf1ae501a0c40b4511f447f6c080801fa7907629ef1c0c566e2a632003",
++      "pre_execution_Git_commit_claimed": false,
++      "prefix": "dependencies/window_recovery",
++      "source_manifest_sha256": "ce2abc2d1b6a965cf6029eb82c3f794351eb5fc0beca927f2de7a55e98dd3dcf"
+     },
+     "bridge": {
+       "files": {
+--- original_cpu_v1/PLAN.json
++++ actual_window_amended/PLAN.json
+@@ -4,7 +4,7 @@
+   "automatic_stage_chain_or_retry": false,
+   "bounds_are_not_measured_costs": true,
+   "control_archive_bytes": 67108864,
+-  "root": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-cpu-v1",
++  "root": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-cpu-recovered-windows-v1",
+   "schema": "ndu.modal4.n7.execution-plan.v2",
+   "stages": {
+     "G": {
+@@ -14,7 +14,7 @@
+         2100
+       ],
+       "minimum_free_bytes": 21474836480,
+-      "normal_key": "ndu-prospective-n7-generation-first-29c21622-cpu-v1",
++      "normal_key": "ndu-prospective-n7-generation-first-29c21622-cpu-recovered-windows-v1",
+       "normal_seconds": 2400,
+       "output": "first_generation_q1",
+       "science_archive_bytes": 8589934592,
+@@ -27,7 +27,7 @@
+         2100
+       ],
+       "minimum_free_bytes": 1073741824,
+-      "normal_key": "ndu-prospective-n7-readback-first-29c21622-cpu-v1",
++      "normal_key": "ndu-prospective-n7-readback-first-29c21622-cpu-recovered-windows-v1",
+       "normal_seconds": 2400,
+       "output": "first_generation_readback_q1",
+       "science_archive_bytes": 268435456,
+@@ -40,7 +40,7 @@
+         1500
+       ],
+       "minimum_free_bytes": 10737418240,
+-      "normal_key": "ndu-prospective-n7-scoring-first-29c21622-cpu-v1",
++      "normal_key": "ndu-prospective-n7-scoring-first-29c21622-cpu-recovered-windows-v1",
+       "normal_seconds": 1800,
+       "output": "first_scoring_q1",
+       "science_archive_bytes": 4294967296,
+@@ -53,7 +53,7 @@
+         300
+       ],
+       "minimum_free_bytes": 134217728,
+-      "normal_key": "ndu-prospective-n7-target-install-first-29c21622-cpu-v1",
++      "normal_key": "ndu-prospective-n7-target-install-first-29c21622-cpu-recovered-windows-v1",
+       "normal_seconds": 480,
+       "output": "first_target_install_q1",
+       "science_archive_bytes": 16777216,
+--- original_cpu_v1/source/n7_contract.py
++++ actual_window_amended/source/n7_contract.py
+@@ -1,23 +1,24 @@
+ """Finite N7 G/R/S contract. Limits are not measured runtime claims."""
+ from pathlib import Path
+ 
+-PROFILE='ndu.modal4.prospective-evaluator.cpu.v1'
+-ROOT='/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-cpu-v1'
++PROFILE='ndu.modal4.prospective-evaluator.cpu-recovered-windows.v1'
++ROOT='/home/qian-qi/work/ndu-modal4-prospective-evaluator-29c21622-cpu-recovered-windows-v1'
+ WINDOW_SOURCE='afc89ebf1ae501a0c40b4511f447f6c080801fa7907629ef1c0c566e2a632003'
++WINDOW_RECOVERY_SOURCE='ce2abc2d1b6a965cf6029eb82c3f794351eb5fc0beca927f2de7a55e98dd3dcf'
+ BRIDGE_SOURCE='9e46e4fb0b15e9150cf598ce8e18d146ac605640be5c581b4f5fb689ac55f268'
+ B2_SOURCE='128951c08f6d2bb6d4127ec041bd16feb087842b118dd6054710c7884a126ec0'
+ PYTHON='/usr/bin/python3.14'
+ STAGES={
+- 'G':{'output':'first_generation_q1','normal_key':'ndu-prospective-n7-generation-first-29c21622-cpu-v1',
++ 'G':{'output':'first_generation_q1','normal_key':'ndu-prospective-n7-generation-first-29c21622-cpu-recovered-windows-v1',
+       'work_seconds':1800,'child_wait_seconds':2160,'normal_seconds':2400,
+       'cpu_seconds':[2040,2100],'science_archive_bytes':8<<30,'minimum_free_bytes':20<<30},
+- 'R':{'output':'first_generation_readback_q1','normal_key':'ndu-prospective-n7-readback-first-29c21622-cpu-v1',
++ 'R':{'output':'first_generation_readback_q1','normal_key':'ndu-prospective-n7-readback-first-29c21622-cpu-recovered-windows-v1',
+       'work_seconds':1800,'child_wait_seconds':2160,'normal_seconds':2400,
+       'cpu_seconds':[2040,2100],'science_archive_bytes':256<<20,'minimum_free_bytes':1<<30},
+- 'T':{'output':'first_target_install_q1','normal_key':'ndu-prospective-n7-target-install-first-29c21622-cpu-v1',
++ 'T':{'output':'first_target_install_q1','normal_key':'ndu-prospective-n7-target-install-first-29c21622-cpu-recovered-windows-v1',
+       'work_seconds':180,'child_wait_seconds':360,'normal_seconds':480,
+       'cpu_seconds':[240,300],'science_archive_bytes':16<<20,'minimum_free_bytes':128<<20},
+- 'S':{'output':'first_scoring_q1','normal_key':'ndu-prospective-n7-scoring-first-29c21622-cpu-v1',
++ 'S':{'output':'first_scoring_q1','normal_key':'ndu-prospective-n7-scoring-first-29c21622-cpu-recovered-windows-v1',
+       'work_seconds':1200,'child_wait_seconds':1560,'normal_seconds':1800,
+       'cpu_seconds':[1440,1500],'science_archive_bytes':4<<30,'minimum_free_bytes':10<<30}}
+ ADDRESS_SPACE=2<<30
+--- original_cpu_v1/source/n7_upstream.py
++++ actual_window_amended/source/n7_upstream.py
+@@ -7,18 +7,20 @@
+ from pe_contract import EPISODES,PARTICIPANTS,PROFILE,digest
+ from pe_public import preparation_plan,admit
+ from n7_artifacts import argument
+-from n7_contract import WINDOW_SOURCE
++from n7_contract import WINDOW_SOURCE,WINDOW_RECOVERY_SOURCE
++from n7_recovered_windows import source_admission,collected_admission
+ 
+ 
+-def window_collect(binding,freeze,*,dependency_root):
++def window_collect(binding,freeze,*,source_root,preparation_plan):
+     fields={'original_root','staged_root','job_id','normal_key','normal_originals',
+         'receipt','archive','result','transport_receipt'}
+     if type(binding) is not dict or set(binding)!=fields:raise ValueError('Actual complete collected-window transport')
+     original=Path(binding['original_root']);local=Path(binding['staged_root'])
++    recovery_context=source_admission(source_root,preparation_plan)
+     proof=normal(binding['normal_originals'],expected_job=binding['job_id'],expected_key=binding['normal_key'])
+     args=proof['request']['args']
+     if (proof['request']['host']!='desktop' or argument(args,'--phase')!='collect'
+-            or argument(args,'--source-manifest')!=WINDOW_SOURCE
++            or argument(args,'--source-manifest')!=WINDOW_RECOVERY_SOURCE
+             or argument(args,'--output')!=str(original)):
+         raise ValueError('Actual frozen desktop collect job; no codec replay on ROG')
+     transport=parse(external(binding['transport_receipt'],1<<20))
+@@ -34,15 +36,15 @@
+     if any(binding[k]['path']!=str(p) for k,p in expected.items()):raise ValueError('Exact staged original products')
+     receipt=parse(external(binding['receipt'],2<<20));archive=require_archive(receipt['archive'])
+     if (receipt['passed'] is not True or receipt['error'] is not None or receipt['phase']!='collect'
+-            or receipt['source_manifest_sha256']!=WINDOW_SOURCE
++            or receipt['source_manifest_sha256']!=WINDOW_RECOVERY_SOURCE
+             or archive['archive_record']!={k:binding['archive'][k] for k in ('bytes','sha256')}):
+         raise ValueError('Successful collected public archive, not seven unadmitted fragments')
+     verify_archive(binding['archive']['path'],archive['archive_record'],archive['members'],cap=16<<20)
+     expanded=verify_expanded(local,archive['members'],cap=16<<20)
+     result=parse(external(binding['result'],16<<20));process=parse(read(local/'PROCESS.json',1<<20))
+-    after=parse(read(local/'SOURCE_AFTER.json',1<<20));files=source(dependency_root,WINDOW_SOURCE)
++    after=parse(read(local/'SOURCE_AFTER.json',1<<20));files=recovery_context['files']
+     if (process['status']!='PASSED' or process['error'] is not None or process['finalization_errors']
+-            or after!={'source_manifest_sha256':WINDOW_SOURCE,'files':files,'unchanged':True}
++            or after!={'source_manifest_sha256':WINDOW_RECOVERY_SOURCE,'files':files,'unchanged':True}
+             or result['schema']!='ndu.modal4.prospective-seven-window-readback.v2'
+             or result['passed'] is not True or result['model_freeze_identity']!=freeze['identity']
+             or result['all7_original_windows_complete'] is not True
+@@ -65,10 +67,11 @@
+             or gpu['private_descriptor_or_target_content_or_paths_present'] is not False
+             or {k:gpu['source_public_manifest'][k] for k in ('bytes','sha256')}!={k:public_pin[k] for k in ('bytes','sha256')}):
+         raise ValueError('Exact public-only observed/GPU manifests and participant units')
++    amendment=collected_admission(recovery_context,binding,proof,receipt,result,after,public,local_root=local)
+     return public,gpu,{'normal':proof,'archive':binding['archive'],'expanded':expanded,
+         'original_root':str(original),'staged_root':str(local),'result':binding['result'],
+         'public_manifest':public_pin,'gpu_input_manifest':gpu_pin,
+-        'selection':result['selection'],'source_after':after}
++        'selection':result['selection'],'source_after':after,'producer_source_amendment':amendment}
+ 
+ 
+ def cpu_admit(binding,*,source_root,output,expected_lock):
+@@ -102,7 +105,7 @@
+         raise ValueError('Same complete predeclared window/encoder plan in JSON representation')
+     for value in pins.values():external(value,4<<20)
+     public,gpu,window=window_collect(binding['window_collect'],freeze,
+-        dependency_root=Path(source_root)/'dependencies/window')
++        source_root=source_root,preparation_plan=plan)
+     selection=window['selection']['normal'];sel=normal(binding['selection_normal_originals'],
+         expected_job=selection['job_id'],expected_key=selection['request']['idempotency_key'])
+     pubraw=external(binding['selection_publication'],1<<20);publication=parse(pubraw)
+@@ -149,7 +152,8 @@
+         'sources_after_unchanged':True,'model_and_plan_published_before_new_public_preparation':True,
+         'encoder_lock_matches_plan':True,'private_supervision_excluded_from_generator':True,
+         'window':window,'cpu':encoded,'encoder_backend':'desktop-cpu-f32','transfer':transfer,
+-        'operator_window_and_historical_CSV_exposure_not_erased':True}
++        'operator_window_and_historical_CSV_exposure_not_erased':True,
++        'window_producer_source_amendment':window['producer_source_amendment']}
+     audit_pin=save(output/'UPSTREAM_ADMISSION.json',audit)
+     public_binding={'schema':'ndu.modal4.prospective-public-input.v1','profile':PROFILE,
+         'preparation_plan_identity':plan['identity'],'model_freeze_identity':freeze['identity'],

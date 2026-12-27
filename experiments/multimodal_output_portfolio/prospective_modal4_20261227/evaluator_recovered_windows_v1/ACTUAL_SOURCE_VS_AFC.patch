@@ -1,0 +1,75 @@
+--- original_afc/source/pp_admission.py
++++ actual_ce2/source/pp_admission.py
+@@ -70,6 +70,8 @@
+ 
+ 
+ def admit_phase(binding,*,source_sha,phase,ordinal=None):
++    from recovery_lineage import inherited_phase
++    source_root,source_sha=inherited_phase(binding,phase,source_sha)
+     required={'root','job_id','normal_key','normal_originals','result','receipt','archive'}
+     if type(binding) is not dict or set(binding)!=required:raise ValueError('Complete actual preparation phase')
+     root=Path(binding['root']);proof=normal(binding['normal_originals'],
+@@ -95,7 +97,7 @@
+     result_raw=external(binding['result'],16<<20)
+     if (process['status']!='PASSED' or process['error'] is not None or process['finalization_errors']
+             or after['source_manifest_sha256']!=source_sha or after['unchanged'] is not True
+-            or after['files']!=source(Path(__file__).resolve().parents[1],source_sha)
++            or after['files']!=source(source_root,source_sha)
+             or archive['members'].get('RESULT.json')!=pin(result_raw)):
+         raise ValueError('Successful actual process, source-after and archived complete result')
+     return parse(result_raw),{'normal':proof,'receipt':binding['receipt'],'archive':binding['archive'],
+--- original_afc/source/pp_contract.py
++++ actual_ce2/source/pp_contract.py
+@@ -3,7 +3,7 @@
+ import hashlib
+ import json
+ 
+-PROFILE = 'ndu.modal4.prospective-window-producer.v2'
++PROFILE = 'ndu.modal4.prospective-window-producer.v2r-native-link1'
+ EPISODES = ('P17_01','P17_02','P17_03','P17_04','P37_101','P37_102','P37_103')
+ PARTICIPANTS = ('P17',)*4 + ('P37',)*3
+ WEIGHTS = (Fraction(1,8),)*4 + (Fraction(1,6),)*3
+--- original_afc/source/run_prospective_windows.py
++++ actual_ce2/source/run_prospective_windows.py
+@@ -23,6 +23,8 @@
+     for k in ('binding-sha256','publication-sha256','source-manifest','published-commit'):
+         ap.add_argument('--'+k,required=True)
+     args=ap.parse_args();began=time.monotonic()
++    if args.phase not in ('window','collect'):
++        raise ValueError('Recovery inherits original select and HEAD; no new selection or HEAD')
+     if (args.phase=='window')!=(args.ordinal is not None) or (args.ordinal is not None and args.ordinal not in range(7)):
+         raise ValueError('Only one window stage has an exact fixed ordinal')
+     files=source(ROOT,args.source_manifest)
+@@ -67,6 +69,8 @@
+         'encoder_or_model_calls':0,'prospective_score_or_training_calls':0}
+     try:
+         out.put('BINDING.original.json',raw_binding);out.put('PUBLICATION.original.json',raw_publication)
++        from recovery_lineage import admit_recovery
++        out.json('RECOVERY_ADMISSION.json',admit_recovery(binding,publication,args,out))
+         metadata=parse(read(ROOT/'metadata'/'SEVEN_VIDEO_METADATA.json',65536));inventory(metadata)
+         from pp_admission import admit_export,admit_phase
+         frozen,checkpoint=admit_export(binding['checkpoint_export'])
+--- original_afc/source/vendor_window/codec_probe.py
++++ actual_ce2/source/vendor_window/codec_probe.py
+@@ -24,6 +24,9 @@
+     return json.loads(raw,object_pairs_hook=pairs,
+         parse_constant=lambda _:(_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+ def identity(path,cap=128*1024*1024):
++    from native_identity import LIBC, frozen_libc_identity
++    if str(path) == LIBC["path"]:
++        return frozen_libc_identity(path, cap)
+     p=Path(path)
+     if not p.is_absolute() or any(x.is_symlink() for x in (p,*p.parents)):
+         raise ValueError("Canonical nonsymlink identity file")
+--- original_afc/source/vendor_window/range_cohort_runtime.py
++++ actual_ce2/source/vendor_window/range_cohort_runtime.py
+@@ -14,7 +14,8 @@
+ def checked(record,cap):
+     if type(record) is not dict or set(record)!={"path","bytes","sha256"}:
+         raise ValueError("Exact external file descriptor")
+-    raw=stable(Path(record["path"]),cap)
++    from native_identity import LIBC, read_frozen_libc
++    raw = read_frozen_libc(record, cap) if record["path"] == LIBC["path"] else stable(Path(record["path"]), cap)
+     if descriptor(raw)!={k:record[k] for k in ("bytes","sha256")}:raise ValueError("Bound original changed")
+     return raw
+ def terminal(value):
