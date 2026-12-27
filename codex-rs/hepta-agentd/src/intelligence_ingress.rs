@@ -141,7 +141,7 @@ impl AgentdIntelligenceInvocationV1 {
         self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
-        provider: &dyn AgentdIntelligenceInvocationProviderV1,
+        provider: crate::intelligence_run_binding::RunPorts<'_>,
         runner: &crate::AgentdIntelligenceProductRunnerV1,
     ) -> Result<PreparedInvocation, AgentdError> {
         self.validate(identity, record)?;
@@ -174,7 +174,7 @@ impl AgentdIntelligenceInvocationV1 {
                         "agentd.intelligence.ambiguous_policy_source".to_string(),
                     ));
                 }
-                let cell = provider.canonical_cell_stage_v3(identity, record)?;
+                let (cell, evaluator) = provider.open_stage(identity, record)?;
                 let scopes = cell.scopes();
                 let agent_id = identity.agent_id.to_string();
                 if !scopes.compatible()
@@ -189,14 +189,7 @@ impl AgentdIntelligenceInvocationV1 {
                         "agentd.intelligence.cell_scope_mismatch".to_string(),
                     ));
                 }
-                let evaluation =
-                    provider
-                        .selected_evaluation(identity, record)?
-                        .ok_or_else(|| {
-                            AgentdError::Invalid(
-                                "agentd.intelligence.selected_evaluation_required".to_string(),
-                            )
-                        })?;
+                let evaluation = evaluator.selected_evaluation(identity, record)?;
                 let prepared = runner
                     .prepare_canonical_cell_v3_for_run_start(
                         record,

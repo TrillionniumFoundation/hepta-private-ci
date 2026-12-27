@@ -35,7 +35,7 @@ pub(crate) struct AgentdState {
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
-        std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+        std::sync::OnceLock<crate::intelligence_run_binding::InvocationSource>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
     pub(crate) cognitive_retrieval_context:
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
@@ -683,7 +683,7 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let (invocation, ports) = provider.build(&self.identity, record)?;
         let episode_id = invocation.request.run_id.clone();
         let run_snapshot_digest = invocation.request.snapshot.digest();
         let crate::intelligence_ingress::PreparedInvocation {
@@ -691,7 +691,7 @@ impl AgentdState {
             intuition_product,
             intuition_request,
         } = invocation
-            .prepare_for_host(&self.identity, record, provider.as_ref(), runner)
+            .prepare_for_host(&self.identity, record, ports, runner)
             .await?;
 
         let policy_now = self.require_current_run_start(record)?;

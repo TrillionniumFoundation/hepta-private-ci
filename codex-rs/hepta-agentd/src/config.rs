@@ -94,8 +94,7 @@ pub struct AgentdConfig {
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
-    intelligence_invocation_provider:
-        Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    intelligence_invocation_provider: Option<crate::intelligence_run_binding::InvocationSource>,
 }
 
 impl AgentdConfig {
@@ -591,8 +590,40 @@ impl AgentdConfig {
     /// existing ObjectiveStart product ingress.  The provider is never
     /// constructed from request bytes.
     pub fn with_intelligence_invocation_provider(
-        mut self,
+        self,
         provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+    ) -> Result<Self, AgentdError> {
+        self.with_invocation_source(crate::intelligence_run_binding::InvocationSource::Provider(
+            provider,
+        ))
+    }
+
+    /// Install a runner and a trusted factory together. The factory receives the
+    /// original authenticated record once per preparation attempt. It must derive
+    /// current owner material without executing a Cell or evaluating a candidate.
+    /// Replays still need the original owners' durable deduplication and readback.
+    pub fn with_committed_intelligence_v1(
+        self,
+        runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
+        open: impl Fn(
+            &AgentdIdentity,
+            &codex_hepta_learning_ledger::RunStartRecordV1,
+        ) -> Result<crate::AgentdCommittedRunV1, AgentdError>
+        + Send
+        + Sync
+        + 'static,
+    ) -> Result<Self, AgentdError> {
+        self.with_intelligence_product_runner(runner)?
+            .with_invocation_source(
+                crate::intelligence_run_binding::InvocationSource::Committed(std::sync::Arc::new(
+                    open,
+                )),
+            )
+    }
+
+    fn with_invocation_source(
+        mut self,
+        provider: crate::intelligence_run_binding::InvocationSource,
     ) -> Result<Self, AgentdError> {
         if self.intelligence_invocation_provider.is_some() {
             return Err(AgentdError::Invalid(
@@ -605,7 +636,7 @@ impl AgentdConfig {
 
     pub(crate) fn intelligence_invocation_provider(
         &self,
-    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
+    ) -> Option<crate::intelligence_run_binding::InvocationSource> {
         self.intelligence_invocation_provider.clone()
     }
 

@@ -1,5 +1,6 @@
 //! Exercise the same policy dispatch used by ObjectiveStart, including host identity.
 use super::selected_evaluation::ReturnMode;
+use super::selected_evaluation::add_alternate;
 use super::selected_evaluation::selected_port;
 use super::selected_evaluation::two_actions;
 use super::*;
@@ -9,8 +10,19 @@ use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
 use crate::AgentdIntelligenceInvocationV1;
 use crate::AgentdRunStartPolicySourceV1;
+use crate::intelligence_run_binding::InvocationSource;
 use codex_hepta_learning_ledger::RunStartRecordV1;
+use std::sync::Arc;
 use std::sync::Mutex;
+
+#[path = "intelligence_run_journal_tests.rs"]
+mod journal;
+
+#[derive(Clone, Copy)]
+enum Source<'a> {
+    Provider,
+    Committed(&'a journal::Batch),
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) enum Mode {
@@ -25,6 +37,7 @@ pub(super) enum Mode {
 
 struct Provider {
     mode: Mode,
+    invocation: Mutex<Option<AgentdIntelligenceInvocationV1>>,
     cell: Mutex<Option<Box<dyn AgentdCellStageV1>>>,
     selected: Mutex<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>>,
 }
@@ -35,7 +48,11 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
         _identity: &AgentdIdentity,
         _record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        panic!("the invocation has already been obtained")
+        self.invocation
+            .lock()
+            .expect("one invocation")
+            .take()
+            .ok_or_else(|| AgentdError::Invalid("duplicate build".to_string()))
     }
 
     fn run_start_policy_source(&self) -> AgentdRunStartPolicySourceV1 {
@@ -80,11 +97,31 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
 }
 
 pub(super) async fn exercise(mode: Mode) {
+    exercise_source(mode, Source::Provider).await;
+}
+
+async fn exercise_source(mode: Mode, source: Source<'_>) {
     use codex_hepta_contracts::AgentId;
     use codex_hepta_fleet::ResourceBudget;
     use codex_hepta_paths::HeptaFleetRoot;
 
-    let mut fixture = if mode == Mode::Alternate {
+    let mut fixture = if matches!(source, Source::Committed(_)) {
+        let mut owners = owner_bindings();
+        let evaluator = owners
+            .iter_mut()
+            .find(|owner| owner.owner_id == id("learning.eval"))
+            .expect("evaluation owner");
+        evaluator.key_digest = super::evaluation_tests::fixture_evaluator_key_digest();
+        if mode != Mode::Alternate {
+            evaluator.key_epoch = 1;
+        }
+        let current = journal::current_fixture(owners).await;
+        if mode == Mode::Alternate {
+            add_alternate(current)
+        } else {
+            current
+        }
+    } else if mode == Mode::Alternate {
         two_actions()
     } else {
         let mut owners = owner_bindings();
@@ -96,6 +133,10 @@ pub(super) async fn exercise(mode: Mode) {
         evaluator.key_epoch = 1;
         fixture_with_owners(owners)
     };
+    if matches!(source, Source::Committed(_)) && mode == Mode::Alternate {
+        fixture.request.run_id = id("run:committed-alternate");
+        fixture.inputs.intuition_request.decision_id = fixture.request.run_id.clone();
+    }
     let mut eval_binding = AgentdEvaluationBindingV1 {
         run_id: fixture.request.run_id.clone(),
         objective_digest: fixture.request.snapshot.objective_digest(),
@@ -119,6 +160,11 @@ pub(super) async fn exercise(mode: Mode) {
     // The original Cell success case must also work without any prebuilt input.
     fixture.inputs.signed_evaluation = (mode != Mode::Cell).then(|| signed_evaluation.clone());
     let selected = match mode {
+        Mode::Foreign if matches!(source, Source::Committed(_)) => Some(selected_port(
+            vec![signed_evaluation],
+            Arc::clone(&observed),
+            ReturnMode::Exact,
+        )),
         Mode::Cell | Mode::Alternate => {
             let mut qualified = vec![signed_evaluation];
             if mode == Mode::Alternate {
@@ -169,6 +215,10 @@ pub(super) async fn exercise(mode: Mode) {
     record.admission.deadline_unix_micros = (wall_clock_ms().expect("clock") + 60_000) * 1000;
     record.authentication.expires_at_ms = record.admission.deadline_unix_micros / 1000;
 
+    let record = match source {
+        Source::Provider => record,
+        Source::Committed(_) => journal::publish_and_reopen(&root, &fixture, record),
+    };
     let authority = root.join("authority.json");
     write_authority_file(
         &authority,
@@ -207,20 +257,43 @@ pub(super) async fn exercise(mode: Mode) {
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
-    let provider = Provider {
-        mode,
-        cell: Mutex::new(match mode {
-            Mode::Missing | Mode::Supplied => None,
-            Mode::Cell
-            | Mode::Alternate
-            | Mode::Foreign
-            | Mode::EvaluationError
-            | Mode::AbsentEvaluation => Some(cell),
-        }),
-        selected: Mutex::new(selected),
+    let factory = match source {
+        Source::Provider => InvocationSource::Provider(Arc::new(Provider {
+            mode,
+            invocation: Mutex::new(Some(invocation)),
+            cell: Mutex::new(match mode {
+                Mode::Missing | Mode::Supplied => None,
+                Mode::Cell
+                | Mode::Alternate
+                | Mode::Foreign
+                | Mode::EvaluationError
+                | Mode::AbsentEvaluation => Some(cell),
+            }),
+            selected: Mutex::new(selected),
+        })),
+        Source::Committed(batch) => batch.stage((
+            identity.clone(),
+            record.clone(),
+            crate::AgentdCommittedRunV1 {
+                request: invocation.request,
+                inputs: invocation.inputs,
+                cell: crate::AgentdCanonicalCellStageV3::Single(
+                    crate::AgentdCanonicalCellStageV2::Sparse(cell),
+                ),
+                evaluation: selected.expect("obligatory evaluation port"),
+            },
+        )),
     };
+    let (invocation, ports) = factory
+        .build(&identity, &record)
+        .expect("open for RunStart");
+    if let Source::Committed(batch) = source {
+        batch.after_build(&identity, &record).await;
+        assert!(invocation.inputs.signed_evaluation.is_none());
+        assert!(invocation.intuition_product.is_none());
+    }
     let result = invocation
-        .prepare_for_host(&identity, &record, &provider, &runner)
+        .prepare_for_host(&identity, &record, ports, &runner)
         .await;
     let expected = match mode {
         Mode::Missing => Some("missing cell"),
@@ -311,4 +384,19 @@ async fn committed_host_requires_selected_evaluator_despite_prebuilt_material() 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn committed_host_uses_actual_alternate_despite_prebuilt_original() {
     exercise(Mode::Alternate).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn reopened_runs_evaluate_only_the_selected_action() {
+    let batch = journal::Batch::new(/*size*/ 2);
+    tokio::join!(
+        exercise_source(Mode::Cell, Source::Committed(&batch)),
+        exercise_source(Mode::Alternate, Source::Committed(&batch)),
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn reopened_run_rejects_foreign_cell_before_execution_or_evaluation() {
+    let batch = journal::Batch::new(/*size*/ 1);
+    exercise_source(Mode::Foreign, Source::Committed(&batch)).await;
 }

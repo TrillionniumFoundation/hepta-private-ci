@@ -312,3 +312,68 @@ async fn independently_configured_policy_host_does_not_require_canonical_compone
         .with_objective_profile_file(profile);
     stopped_before_runtime(&temp, config, NEXT_CONFIGURATION_ERROR).await;
 }
+
+#[tokio::test]
+async fn committed_pair_does_not_open_a_run_on_startup() {
+    let (temp, config) = fixture();
+    let selected = runner(&config);
+    let profile = config.identity().home_root.join("unopened-profile.json");
+    let config = config
+        .with_committed_intelligence_v1(selected, |_, _| panic!("no authenticated run"))
+        .expect("install pair")
+        .with_objective_profile_file(profile);
+    stopped_before_runtime(&temp, config, NEXT_CONFIGURATION_ERROR).await;
+}
+
+#[test]
+fn committed_pair_cannot_replace_or_mix_with_an_existing_source() {
+    let (_temp, config) = fixture();
+    let selected = runner(&config);
+    let calls = Arc::new(AtomicUsize::new(0));
+    let provider = Arc::new(UnusedProvider(Arc::clone(&calls)));
+    let configured = config
+        .with_intelligence_invocation_provider(provider.clone())
+        .expect("first provider");
+    assert!(matches!(
+        configured.with_committed_intelligence_v1(selected, |_, _| panic!("no run")),
+        Err(AgentdError::Invalid(message))
+            if message == "intelligence invocation provider already configured"
+    ));
+    let (_other, config) = fixture();
+    let selected = runner(&config);
+    let paired = config
+        .with_committed_intelligence_v1(selected, |_, _| panic!("no run"))
+        .expect("installed pair");
+    assert!(matches!(
+        paired.with_intelligence_invocation_provider(provider),
+        Err(AgentdError::Invalid(message))
+            if message == "intelligence invocation provider already configured"
+    ));
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+}
+
+#[test]
+fn configured_factory_error_never_uses_a_supplied_policy() {
+    let (_temp, config) = fixture();
+    let selected = runner(&config);
+    let identity = config.identity().clone();
+    let record = crate::objective_runtime::test_run_start_record(
+        "run.unavailable",
+        /*sequence*/ 1,
+        codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled,
+    );
+    let expected = record.clone();
+    let expected_identity = identity.clone();
+    let config = config
+        .with_committed_intelligence_v1(selected, move |owner, run| {
+            assert_eq!(owner, &expected_identity);
+            assert_eq!(run, &expected);
+            Err(AgentdError::Invalid("owner not ready".to_string()))
+        })
+        .expect("installed pair");
+    let source = config.intelligence_invocation_provider().expect("source");
+    assert!(matches!(
+        source.build(&identity, &record),
+        Err(AgentdError::Invalid(message)) if message == "owner not ready"
+    ));
+}

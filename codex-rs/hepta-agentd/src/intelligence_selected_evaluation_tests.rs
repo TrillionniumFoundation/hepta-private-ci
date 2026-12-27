@@ -25,7 +25,10 @@ pub(super) fn two_actions() -> Fixture {
         .find(|owner| owner.owner_id == id("learning.eval"))
         .expect("evaluation owner")
         .key_digest = fixture_evaluator_key_digest();
-    let mut value = fixture_with_owners(owners);
+    add_alternate(fixture_with_owners(owners))
+}
+
+pub(super) fn add_alternate(mut value: Fixture) -> Fixture {
     for (name, utility, support) in [
         ("abstain", FixedQ32::ZERO, "abstain-support"),
         (
