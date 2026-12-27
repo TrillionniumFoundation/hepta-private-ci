@@ -40,3 +40,18 @@
 +        need(len(raw) == count and type(row["text"]) is str
 +             and row["text"].encode("utf-8") == raw, "original_hex_text_page_bytes")
 +        chunks.append(raw)
++        cursor += count
++    streams = {"stdout": b"".join(chunks), "stderr": b""}
++    need(cursor == 143816 and streams["stdout"] == raws["FRACTIONS_OBSERVATION.json"],
++         "whole_stdout_equals_nine_original_pages_no_late_notice")
++    for name, raw in streams.items():
++        need(status["log_bytes"][name]["seen"] == status["log_bytes"][name]["stored"] == len(raw)
+              and status["log_errors"][name] is None and status["log_synced"][name] is True
+-             and status["log_truncated"][name] is False, "original_extension_full_stream:" + name)
+-        streams[name] = raw
+-    need(streams["stdout"] == raws["FRACTIONS_OBSERVATION.json"] and streams["stderr"] == b"",
+-         "whole_stdout_equals_observation_no_late_notice")
++             and status["log_truncated"][name] is False, "full_paged_stream_terminal_log:" + name)
+     need(report["schema"] == "hepta.english384.fractions-closure-observation.v1"
+          and report["complete"] is report["passed"] is True and report["first_error"] is None
+          and report["errors"] == report["cleanup_errors"] == []

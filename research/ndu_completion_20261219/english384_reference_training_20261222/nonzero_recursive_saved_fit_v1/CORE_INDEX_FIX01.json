@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.english384.nonzero-critic-core.fix01.v1",
+  "status": "source-only; actual fractions evidence accepted; new nonzero scientific execution remains null",
+  "files": [
+    {
+      "name": "minilm_start.py",
+      "blob_sha": "8a0358dfd6f41c6092b334456caa5591521efec3",
+      "bytes": 38725,
+      "sha256": "d3f20f44880cbc3ab4478304fee8410e2648412ec656b831821651383b8259dd"
+    },
+    {
+      "name": "refit_recursive_critic.py",
+      "blob_sha": "338345bff06056641cb84c1b9cd7095a6adffe88",
+      "bytes": 25187,
+      "sha256": "4a532c95991e1dfa10854349afb26288be8f05408dfc1ed6c3fe3278e7700daf"
+    },
+    {
+      "name": "recursive_runtime.py",
+      "blob_sha": "77895760484ac2b1c6c34ec1d187ae2598ffd605",
+      "bytes": 9980,
+      "sha256": "7ee854fb903f2b3cbaf624bd38fb05fe78a68edb8604fe75b52ca3417312fc4c"
+    },
+    {
+      "name": "ENTRY_DELTA.patch",
+      "blob_sha": "3348df50a8a33fda1ee6ac5505bd33369f5c5585",
+      "bytes": 17149,
+      "sha256": "9a1f06e9d57831fc52184dfa150d541292740372934508fa912877171c33b29d"
+    },
+    {
+      "name": "ADAPTER_DELTA.patch",
+      "blob_sha": "2dd0e94f07ea68a842d591b4ddc729d0306d4c5e",
+      "bytes": 19952,
+      "sha256": "7d5bd4954e90a9ea0a05a42fa0e75236d9bffe86b20a49095f0e5aee72921022"
+    },
+    {
+      "name": "RECURSIVE_OBJECTIVE.json",
+      "blob_sha": "a426a9c064df36b7c37155ff98f142593a99c0d5",
+      "bytes": 1782,
+      "sha256": "c2b5028c6c0ee7b1c3dc5086d92a6c426937485a15fa01d40aeb9fdab13989d4"
+    },
+    {
+      "name": "SAVED_INPUTS.json",
+      "blob_sha": "fe6d798bd38c920141bfc9a294aad23174d8bebd",
+      "bytes": 94148,
+      "sha256": "84bcd8117ec3f64d7c6a8f2a658c47f8ee5926b16a9061156eaf93d20624e9cb"
+    },
+    {
+      "name": "RUNTIME_PAGED_FIX01.patch",
+      "blob_sha": "9c78af1bef3fde4c0586da7b40949871c5724674",
+      "bytes": 3600,
+      "sha256": "02bb18e78026da09963c51afb5281febbf481c11a3a5ce30b94bdecab1ecc608"
+    },
+    {
+      "name": "FRACTIONS_ACTUAL_JOIN.json",
+      "blob_sha": "bd50aa12db25c5d574527b1f84110957f4990b25",
+      "bytes": 1687,
+      "sha256": "d61b44c6bd623b5494f7e64c2c9eb7de9c4f8ae234aceb800076935aedab31c6"
+    }
+  ],
+  "parents": {
+    "stable_index": "435ab4d0833dd998b01818bc965472f4066b9920",
+    "stable_source_publication": "67dd8dba974e64fd4f4364115ed6a4a186bdfa55",
+    "stable_actual_publication": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+    "entry": {
+      "name": "minilm_start.py",
+      "blob_sha": "8b6369e80ac6698449dad6fa0bc7efe8d665ea74",
+      "bytes": 36323,
+      "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
+    },
+    "adapter": {
+      "name": "refit_saved_critic.py",
+      "blob_sha": "36c59192c5dd78a0634729e9301e4bd601cdd971",
+      "bytes": 11813,
+      "sha256": "54d2638d76d57bb06d44e747afd6364bec2aec4cc39d185466317770a33e43cf"
+    },
+    "bridge_index": "bd8f753d3b902b207b325c30b69b569484ddbb18",
+    "bridge": {
+      "blob_sha": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+      "bytes": 16206,
+      "sha256": "e94aa33b4fe90e07ca7fd2d9a98579b455b1f49449e8da9200b2be597fe4881b"
+    },
+    "operator": {
+      "name": "english_pair_recursive.py",
+      "blob_sha": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+      "bytes": 19787,
+      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa"
+    }
+  },
+  "delta": {
+    "entry": {
+      "hunks": 18,
+      "added": 71,
+      "removed": 39,
+      "bidirectional_exact": true
+    },
+    "adapter": {
+      "hunks": 7,
+      "added": 221,
+      "removed": 19,
+      "bidirectional_exact": true
+    },
+    "recursive_runtime": {
+      "new_lines": 179,
+      "FIX01": {
+        "hunks": 1,
+        "added": 33,
+        "removed": 13
+      },
+      "parent": {
+        "name": "recursive_runtime.py",
+        "blob_sha": "619c3f658d138fa29f543876f66916a08987edbb",
+        "bytes": 8634,
+        "sha256": "66e8daf742ee618fed0ce100bc434f1cc352df8ca50ec8cb7fccf99f902b211d"
+      },
+      "patch": {
+        "name": "RUNTIME_PAGED_FIX01.patch",
+        "blob_sha": "9c78af1bef3fde4c0586da7b40949871c5724674",
+        "bytes": 3600,
+        "sha256": "02bb18e78026da09963c51afb5281febbf481c11a3a5ce30b94bdecab1ecc608"
+      },
+      "candidate_executed": false
+    }
+  },
+  "scope": {
+    "new_root": "/dev/shm/ndu-english384-recursive-critic-282018167c22-v1",
+    "selected_original_members": 270,
+    "selected_original_bytes": 3385870,
+    "teacher": 1,
+    "fit_updates": 200,
+    "critic_fits": 1,
+    "typed_heads": 8,
+    "design_rows": 320,
+    "design_columns": 800,
+    "legal_targets": 896,
+    "full_q32_readout_rows": 320,
+    "head_integer_calls": 2560,
+    "task_reader_calls": 0,
+    "P_step_calls": 0,
+    "encoder_calls": 0,
+    "calibration_rows": 0,
+    "test_rows": 0,
+    "old_operator_12_60_replay": 0,
+    "old_nonzero_8_37_replay": 0
+  },
+  "unit_join": "Only unscaled original recursive teacher Qstar enters unchanged critic_fit and teacher_rounding_certificate. Every scaled bridge target is compared exactly with Qstar/64 once, never passed through a second division.",
+  "selection": "Original exact integer critic projections/control/clip plus utility_scale64. Unique legal maximum else action3 Abstain. Explicit selected_rows passed to frozen audit, including any nonzero alpha.",
+  "runtime": {
+    "old182_unchanged": true,
+    "observation_index": "d8d78a84acfed778e41fda8a24589c592f599093",
+    "extension_field": {
+      "schema": "hepta.english384.approved-fractions-extension.v1",
+      "accepted_by_Root": true,
+      "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
+      "H": {
+        "job_id": "1a2b4ac040b-d253-360c5",
+        "request_digest": "364c343789f3bc92713f55b579861c747433309bb3925f9e55b96587d20d5e03",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal": true,
+        "stdout_eof": true,
+        "stderr_eof": true
+      },
+      "inputs": {
+        "FRACTIONS_OBSERVATION.json": {
+          "bytes": 143816,
+          "sha256": "b7edec22c63761cdc3a192ded5b5ecc67100a17a6c85f418c77ed77633fc2d34"
+        },
+        "FRACTIONS_H_STATUS.json": {
+          "bytes": 737,
+          "sha256": "80e58592ec36eeb859030f6fd39a35e58b1816e825d9317f2f5b011f8a3c00a8"
+        },
+        "FRACTIONS_H_READ.json": {
+          "bytes": 449675,
+          "sha256": "9feb7639f877dcf5753bfcf975ff8a8ec9c7106fe462a7d30aa8c66aa13d073b"
+        }
+      },
+      "approved_files": {
+        "/usr/lib/python3.14/_collections_abc.py": {
+          "bytes": 32089,
+          "sha256": "50beebb1f309d83fd3af45f0e4c98c9dbfe0edd2f40edc8dc79e5cf0072cfbea"
+        },
+        "/usr/lib/python3.14/abc.py": {
+          "bytes": 6538,
+          "sha256": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287"
+        },
+        "/usr/lib/python3.14/codecs.py": {
+          "bytes": 36840,
+          "sha256": "718f39b3ea68fe934214d789c5bce3005fa828040b03a72d2f715fc5e2647b7e"
+        },
+        "/usr/lib/python3.14/fractions.py": {
+          "bytes": 41453,
+          "sha256": "7a95f1c506c9ac4b2277df5f2bdd9d61cc67b520c45021a5a961939770221ef6"
+        },
+        "/usr/lib/python3.14/genericpath.py": {
+          "bytes": 6247,
+          "sha256": "cdac5a68dd738051e0d66fc81d5947d6a1776248fc6fe862253477608d870ec4"
+        },
+        "/usr/lib/python3.14/importlib/_bootstrap_external.py": {
+          "bytes": 57685,
+          "sha256": "b9af1fb7b625030cf5ee06b39aeb7838c2a30c97ddee09410286b7afbd8b7098"
+        },
+        "/usr/lib/python3.14/os.py": {
+          "bytes": 41959,
+          "sha256": "1494f3b93c6714d7a511963586f2b392dc92f3181c0d1ead82c621a4b0aad969"
+        },
+        "/usr/lib/python3.14/posixpath.py": {
+          "bytes": 18813,
+          "sha256": "8a5bc2b6674e76efe0f507b873a41d746beba466a191153ed18a7580ef6e08e1"
+        },
+        "/usr/lib/python3.14/stat.py": {
+          "bytes": 6308,
+          "sha256": "07217986d9b2172b509dab3578d18ac05ba768b418e1f1e8c90e38a8f7c2b3c6"
+        },
+        "/usr/lib/python3.14/zipimport.py": {
+          "bytes": 33466,
+          "sha256": "4de64633a484e16c39fdb46a3f939ce7c577b14a6e9ee49b79871ec1880b4597"
+        }
+      }
+    },
+    "required": "Original full read/status/observation and explicit Root-approved exact file delta; all old and new bytes preflighted BEFORE importing refit_recursive_critic/fractions. Fresh full before/after Epoch mandatory.",
+    "paged_evidence_schema": "hepta.english384.fractions-original-read-pages.v1",
+    "approved_extra_files": 10,
+    "approved_extra_bytes": 281398
+  },
+  "failure": "All parent I/O/cleanup/late-output gates retained; nested teacher/fit/export/readout/audit prefix persists. Arithmetic quality false is retained and does not become production adoption.",
+  "actual": {
+    "new_H": null,
+    "runtime_extension": {
+      "publication": "11c32083aee44949a287bb1afeb5555dbb2d53bb",
+      "H": {
+        "job_id": "1a2b4ac040b-d253-360c5",
+        "request_digest": "364c343789f3bc92713f55b579861c747433309bb3925f9e55b96587d20d5e03",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal": true,
+        "stdout_eof": true,
+        "stderr_eof": true
+      },
+      "new_scientific_epoch": null
+    },
+    "teacher": null,
+    "fit": null,
+    "typed_heads": null,
+    "audit": null,
+    "Root_acceptance": null
+  },
+  "predecessor": {
+    "name": "CORE_INDEX.json",
+    "blob_sha": "c3d48e956e2849860d932b3191b7118ce13114b7",
+    "bytes": 6210,
+    "sha256": "cef55241e7c702bcae3709f109db9e189137fd6cf3519d3819d20934482729a0"
+  }
+}
