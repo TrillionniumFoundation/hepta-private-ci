@@ -1,0 +1,36 @@
+{
+  "schema": "ndu.new7.saved-numeric-readback.protocol.v2",
+  "scope": "After successful fixed S and separate full provenance readback; only SCORING_RETURN, PUBLIC_METRICS and frozen REGISTRATION",
+  "source_manifest_sha256": "b5d505caa296524028fa8638a149f7960a04a0fc87645b6d59f892cad98d0395",
+  "context_weights": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/6",
+    "1/6",
+    "1/6"
+  ],
+  "primary_metric": "Original raw-log F64 external CE; Direct fixed static15; Joint NDU separately",
+  "decimal_precision": 80,
+  "absolute_tolerance": "4e-14",
+  "checks": {
+    "hard_joint_exact": 280,
+    "hard_modality_values": 1120,
+    "static_net_exact": 224,
+    "C0_reference": 28,
+    "paid_Stop_exact": 56
+  },
+  "keeps_all_positive_and_negative_paid_margins": true,
+  "normalized_real_menu_bound_not_IEEE_bound": true,
+  "source_coefficient_and_forward_maps_not_recomputed": true,
+  "new_model_native_codec_encoder_optimizer_FD_DP_target_source_calls": 0,
+  "no_change_to_candidates_or_original_S": true,
+  "no_numerical_fallback_or_adaptive_tolerance": true,
+  "whole_S_normal_and_archive_validation_owned_by_separate_reader": true,
+  "lineage": {
+    "prior_source_sha256": "faebaafad701980cd51a0c7966f825afadb65a4e5ce3e665b2cc50eb2a32a70e",
+    "prior_source_actual_scoring_output_reads": 0,
+    "change": "Separate strict and weak paid-versus-Stop comparisons; only weak dominance is required for equality of the menu upper bound and Stop."
+  }
+}
