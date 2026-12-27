@@ -1,0 +1,589 @@
+{
+  "candidate_imports_performed": 0,
+  "entry": "research/run_hard_ndu.py",
+  "inactive_original_helpers": [
+    {
+      "inactive_external_import": "integration_math",
+      "retained_original_module": "adaptive_actor_math"
+    },
+    {
+      "inactive_external_import": "nobj_support",
+      "retained_original_module": "native_adaptive_actor_entry"
+    }
+  ],
+  "reachable_modules": {
+    "a72_composed_original": {
+      "bytes": 12884,
+      "imports": [
+        "a72g_contract",
+        "actor72_io",
+        "json",
+        "pathlib"
+      ],
+      "path": "prior_c/runner/a72_composed_original.py",
+      "sha256": "fb4d413241b11b69ae149c4ae5737ed20dc43a3562065352c31814e5e483d0ee"
+    },
+    "a72_success": {
+      "bytes": 6120,
+      "imports": [
+        "actor72_io",
+        "json",
+        "pathlib"
+      ],
+      "path": "prior_c/runner/a72_success.py",
+      "sha256": "b74e81038bf97345e1f0b360bb4f156e719d6d44e7f9eacb51916e46cba70b7d"
+    },
+    "a72g_contract": {
+      "bytes": 4732,
+      "imports": [
+        "fractions"
+      ],
+      "path": "prior_c/source/a72g_contract.py",
+      "sha256": "9d6c3c56b8a2b4018c0781ddef389cf084fc3ba6b7673bde7023fca6f0e52202"
+    },
+    "a72g_typed": {
+      "bytes": 5793,
+      "imports": [
+        "dataclasses",
+        "initial_walsh_field",
+        "io",
+        "learned_mass_readout",
+        "memory_codec",
+        "n4_fraction",
+        "natural400_adaptive_actor_core",
+        "natural400_heads",
+        "natural400_input",
+        "natural400_kernel",
+        "natural400_media",
+        "natural400_readout",
+        "numpy",
+        "qvi_batch",
+        "struct"
+      ],
+      "path": "prior_c/source/a72g_typed.py",
+      "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
+    },
+    "actor72_external_ce": {
+      "bytes": 8267,
+      "imports": [
+        "actor72_hard_cache",
+        "actor72_support",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_objective_adaptive_actor_native",
+        "numpy"
+      ],
+      "path": "prior_c/source/actor72_external_ce.py",
+      "sha256": "9c13533427886cccef649a38a9d1a414c4b319b085b0ee5e4ea546471fffc3e1"
+    },
+    "actor72_hard_cache": {
+      "bytes": 17671,
+      "imports": [
+        "actor72_support",
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "json",
+        "math",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_terminal",
+        "numpy"
+      ],
+      "path": "prior_c/source/actor72_hard_cache.py",
+      "sha256": "e638699c040e585523ec90589aa1eb66c579bce628e3ddc76bb2b7cd8f42395a"
+    },
+    "actor72_io": {
+      "bytes": 10177,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "stat",
+        "zipfile"
+      ],
+      "path": "prior_c/runner/actor72_io.py",
+      "sha256": "d0bcb897b150d4ff37a7d3a394889feefa09c2e4c7ba90174cdf67dcd42f7b37"
+    },
+    "actor72_support": {
+      "bytes": 5601,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "math",
+        "numpy",
+        "struct"
+      ],
+      "path": "prior_c/source/actor72_support.py",
+      "sha256": "14f32fcceabefb9ca23a5a4f4c197ebccbc03b745acb14487bd54fc3e32b8158"
+    },
+    "ca_admission": {
+      "bytes": 10846,
+      "imports": [
+        "a72_composed_original",
+        "a72_success",
+        "actor72_io",
+        "ca_contract",
+        "json",
+        "pathlib"
+      ],
+      "path": "prior_audit/ca_admission.py",
+      "sha256": "9ed16df9c951b67a21c5d7ef789feb15bc86994304e4073901b41f0bcc6b35f9"
+    },
+    "ca_contract": {
+      "bytes": 1570,
+      "imports": [
+        "pathlib"
+      ],
+      "path": "prior_audit/ca_contract.py",
+      "sha256": "daa41fc2de364b7dc87d74bfce79b1c5cfa8f6fe93a8f24d93a170ce7870eb7a"
+    },
+    "hard_ndu_actor": {
+      "bytes": 11971,
+      "imports": [
+        "actor72_external_ce",
+        "actor72_hard_cache",
+        "actor72_support",
+        "fractions",
+        "native_c0_client",
+        "native_weighted_adapter",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_objective_adaptive_actor_native",
+        "natural400_terminal",
+        "numpy"
+      ],
+      "path": "research/hard_ndu_actor.py",
+      "sha256": "f2dbe73fd8537cf0e6b4af6e8578141d0ee254bceee923e7536f3b713e407a3d"
+    },
+    "hcsn_weighted_adapter": {
+      "bytes": 6659,
+      "imports": [
+        "dataclasses",
+        "hashlib",
+        "math",
+        "numbers",
+        "pathlib",
+        "types"
+      ],
+      "path": "native/hcsn_weighted_adapter.py",
+      "sha256": "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+    },
+    "hn_contract": {
+      "bytes": 3305,
+      "imports": [
+        "pathlib"
+      ],
+      "path": "research/hn_contract.py",
+      "sha256": "11c54ee1dd49b4d3e5379c1c3d586a470248289f0f2b6e92567ca2c817791592"
+    },
+    "hn_prior": {
+      "bytes": 10802,
+      "imports": [
+        "a72_composed_original",
+        "a72g_typed",
+        "actor72_hard_cache",
+        "actor72_io",
+        "actor72_support",
+        "ca_admission",
+        "ca_contract",
+        "hn_recording",
+        "json",
+        "n4_return_reader",
+        "natural400_adaptive_actor_core",
+        "pathlib"
+      ],
+      "path": "research/hn_prior.py",
+      "sha256": "5320084ecba031b043aeda9369ac42d3a595b3b8a2dae1e4ef7d84fa67bf882b"
+    },
+    "hn_readback": {
+      "bytes": 7370,
+      "imports": [
+        "a72g_typed",
+        "actor72_support",
+        "hashlib",
+        "hn_contract",
+        "n4_return_reader"
+      ],
+      "path": "research/hn_readback.py",
+      "sha256": "0c42fafab573d2c3cc29584e76a7cfe31a943bf0503f6d6fb9f926355a4c8626"
+    },
+    "hn_recording": {
+      "bytes": 4215,
+      "imports": [
+        "actor72_support",
+        "dataclasses",
+        "hn_contract"
+      ],
+      "path": "research/hn_recording.py",
+      "sha256": "e832e43bd3bf22a41bc7693efb8c88bfa7e9116c78121d7574aff62dbdb4b5e6"
+    },
+    "hn_study": {
+      "bytes": 9700,
+      "imports": [
+        "actor72_hard_cache",
+        "actor72_support",
+        "fractions",
+        "hard_ndu_actor",
+        "hn_contract",
+        "math",
+        "native_c0_client",
+        "native_weighted_adapter",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_objective_adaptive_actor_native",
+        "natural400_terminal",
+        "ndu_weighted_driver",
+        "numpy"
+      ],
+      "path": "research/hn_study.py",
+      "sha256": "09e79029dd327524c6b06c844c5d90a92ddc92e3351b34ff6512c2e658d64498"
+    },
+    "initial_walsh_field": {
+      "bytes": 12659,
+      "imports": [
+        "dataclasses",
+        "natural400_common",
+        "numpy",
+        "qvi_batch",
+        "re"
+      ],
+      "path": "prior_c/vendor/initial_walsh_field.py",
+      "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+    },
+    "learned_mass_readout": {
+      "bytes": 9223,
+      "imports": [
+        "dataclasses",
+        "natural400_common",
+        "natural400_readout",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/learned_mass_readout.py",
+      "sha256": "9522da2c72fdc7d9d205e4f544181542ce7d1c74eb1ecc5683591c7285a0947c"
+    },
+    "memory_codec": {
+      "bytes": 5971,
+      "imports": [
+        "dataclasses",
+        "hashlib",
+        "math",
+        "neural_media_codecs",
+        "struct",
+        "zlib"
+      ],
+      "path": "prior_c/vendor/memory_codec.py",
+      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+    },
+    "n4_fraction": {
+      "bytes": 1613,
+      "imports": [
+        "fractions",
+        "math",
+        "re"
+      ],
+      "path": "prior_c/vendor/n4_fraction.py",
+      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+    },
+    "n4_retention": {
+      "bytes": 27898,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "io",
+        "n4_fraction",
+        "n4_return_pack",
+        "numpy",
+        "os",
+        "pathlib",
+        "struct",
+        "time",
+        "types"
+      ],
+      "path": "prior_c/vendor/n4_retention.py",
+      "sha256": "a48c195109cdcf7bc6a59d41111be12e1b5ae1c1b45aa4d32f49f83396287417"
+    },
+    "n4_return_pack": {
+      "bytes": 32272,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "json",
+        "math",
+        "n4_fraction",
+        "os",
+        "pathlib",
+        "re",
+        "struct",
+        "time"
+      ],
+      "path": "prior_c/vendor/n4_return_pack.py",
+      "sha256": "8ed2470ef0c2a978b06353e04f2d66fc90353ed16f91e287deb049d299b82174"
+    },
+    "n4_return_reader": {
+      "bytes": 11361,
+      "imports": [
+        "ast",
+        "hashlib",
+        "n4_fraction",
+        "n4_return_pack",
+        "numpy",
+        "os",
+        "pathlib",
+        "re",
+        "stat",
+        "struct"
+      ],
+      "path": "prior_c/vendor/n4_return_reader.py",
+      "sha256": "c78d8eb561ba17fc47a5c0891a3e56b48d928df5dc3d5797bd1241946a4d6fa6"
+    },
+    "native_c0_client": {
+      "bytes": 13439,
+      "imports": [
+        "hashlib",
+        "math",
+        "os",
+        "pathlib",
+        "resource",
+        "selectors",
+        "stat",
+        "struct",
+        "subprocess",
+        "time"
+      ],
+      "path": "native/native_c0_client.py",
+      "sha256": "1190eef338fe41929130711a5b1f99ce44930c4f865f40f8678dbce5b476f18c"
+    },
+    "native_weighted_adapter": {
+      "bytes": 11039,
+      "imports": [
+        "dataclasses",
+        "hashlib",
+        "hcsn_weighted_adapter",
+        "json",
+        "math",
+        "native_c0_client",
+        "sys",
+        "weakref"
+      ],
+      "path": "native/native_weighted_adapter.py",
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6"
+    },
+    "natural400_adaptive_actor_core": {
+      "bytes": 22581,
+      "imports": [
+        "dataclasses",
+        "initial_walsh_field",
+        "learned_mass_readout",
+        "natural400_common",
+        "natural400_heads",
+        "natural400_input",
+        "natural400_kernel",
+        "natural400_learned_composed",
+        "natural400_media",
+        "numpy",
+        "qvi_batch"
+      ],
+      "path": "prior_c/vendor/natural400_adaptive_actor_core.py",
+      "sha256": "00c3dfd80215b152126b386a5ed52a8a154e5cc88cb6ff36220924e59d6679aa"
+    },
+    "natural400_common": {
+      "bytes": 1156,
+      "imports": [
+        "hashlib",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_common.py",
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "natural400_heads": {
+      "bytes": 4196,
+      "imports": [
+        "dataclasses",
+        "natural400_common",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_heads.py",
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    },
+    "natural400_input": {
+      "bytes": 4190,
+      "imports": [
+        "dataclasses",
+        "natural400_common",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_input.py",
+      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+    },
+    "natural400_kernel": {
+      "bytes": 3442,
+      "imports": [
+        "dataclasses",
+        "hashlib",
+        "numpy",
+        "qvi_batch"
+      ],
+      "path": "prior_c/vendor/natural400_kernel.py",
+      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+    },
+    "natural400_learned_composed": {
+      "bytes": 4360,
+      "imports": [
+        "dataclasses",
+        "learned_mass_readout",
+        "natural400_common",
+        "natural400_heads",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_learned_composed.py",
+      "sha256": "450bf638677400a9f2197a900b213948e1d516925e8851352bc5ba9205f81a32"
+    },
+    "natural400_media": {
+      "bytes": 4464,
+      "imports": [
+        "dataclasses",
+        "hashlib",
+        "memory_codec",
+        "natural400_common",
+        "neural_media_codecs",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_media.py",
+      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+    },
+    "natural400_objective_adaptive_actor_native": {
+      "bytes": 24358,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "hashlib",
+        "math",
+        "native_c0_client",
+        "native_weighted_adapter",
+        "natural400_adaptive_actor_core",
+        "natural400_common",
+        "natural400_terminal",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "path": "prior_c/vendor/natural400_objective_adaptive_actor_native.py",
+      "sha256": "23b4fde3168831fb7bc8775109df65f269cc64ddd107d07e81c177adbf3f10cb"
+    },
+    "natural400_readout": {
+      "bytes": 3691,
+      "imports": [
+        "dataclasses",
+        "natural400_common",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_readout.py",
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "natural400_runtime": {
+      "bytes": 7450,
+      "imports": [
+        "hashlib",
+        "json",
+        "numpy",
+        "os",
+        "pathlib",
+        "platform",
+        "re",
+        "resource",
+        "sys"
+      ],
+      "path": "prior_c/vendor/natural400_runtime.py",
+      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+    },
+    "natural400_terminal": {
+      "bytes": 18422,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "math",
+        "memory_codec",
+        "natural400_common",
+        "natural400_media",
+        "neural_media_codecs",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/natural400_terminal.py",
+      "sha256": "9b7f03c8f91084f4258869e42d1773279278ade9687573f50866ca52a7c054d0"
+    },
+    "ndu_weighted_driver": {
+      "bytes": 16665,
+      "imports": [
+        "dataclasses",
+        "fractions",
+        "functools",
+        "math",
+        "sys"
+      ],
+      "path": "prior_c/vendor/ndu_weighted_driver.py",
+      "sha256": "12ac94cab9321c63c553d930e0962def3068386294599b066e7791bf96e7f4fd"
+    },
+    "neural_media_codecs": {
+      "bytes": 7793,
+      "imports": [
+        "fractions",
+        "hashlib",
+        "math",
+        "struct",
+        "zlib"
+      ],
+      "path": "prior_c/vendor/neural_media_codecs.py",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "qvi_batch": {
+      "bytes": 15187,
+      "imports": [
+        "dataclasses",
+        "math",
+        "numpy"
+      ],
+      "path": "prior_c/vendor/qvi_batch.py",
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "run_hard_ndu": {
+      "bytes": 14056,
+      "imports": [
+        "actor72_io",
+        "argparse",
+        "hn_contract",
+        "hn_prior",
+        "hn_readback",
+        "hn_recording",
+        "hn_study",
+        "json",
+        "n4_retention",
+        "n4_return_pack",
+        "natural400_runtime",
+        "numpy",
+        "os",
+        "pathlib",
+        "resource",
+        "shutil",
+        "sys",
+        "time",
+        "traceback"
+      ],
+      "path": "research/run_hard_ndu.py",
+      "sha256": "b750f011f578fe9c388b212c8b7545449d807a56a3bc26d22e12736bd8718405"
+    }
+  },
+  "scope": "AST import closure, not executed module or scientific qualification",
+  "search_order": [
+    "research",
+    "native",
+    "prior_audit",
+    "prior_c/runner",
+    "prior_c/source",
+    "prior_c/vendor"
+  ],
+  "unresolved_active_imports": []
+}
