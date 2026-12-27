@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.profiled-warm-root-actual-review.v1",
+  "checks": [
+    {
+      "name": "first_single_entry",
+      "passed": true
+    },
+    {
+      "name": "complete_first_result",
+      "passed": true
+    },
+    {
+      "name": "all_assertions",
+      "passed": true
+    },
+    {
+      "name": "aggregate_caps",
+      "passed": true
+    },
+    {
+      "name": "same_ordinary_budget",
+      "passed": true
+    },
+    {
+      "name": "ordinary_gap",
+      "passed": true
+    },
+    {
+      "name": "retained_expected_failures",
+      "passed": true
+    },
+    {
+      "name": "source_binding",
+      "passed": true
+    }
+  ],
+  "source_freeze_commit": "0001ab8959427bdcbc568aa97bad21bc04ef832f",
+  "result": {
+    "bytes": 315649,
+    "sha256": "2330678b640aa058a3ef8f4910d4dc13874915ed53632e18eac314a9370d4ea9",
+    "within_frozen_bytes_cap": true
+  },
+  "solver_calls": 9,
+  "independent_assertions": 2321,
+  "aggregate_arithmetic": {
+    "operations": 28565,
+    "gcd_steps": 388713
+  },
+  "ordinary": {
+    "old": {
+      "status": "budget_exhausted",
+      "updates": 8,
+      "profile_returns": 121,
+      "gap": "134188593111202202271/9605432416781155733608960",
+      "gap_approx": 0.000013970073109542495
+    },
+    "current": {
+      "status": "optimal_within_tolerance",
+      "updates": 3,
+      "profile_returns": 45,
+      "trial_returns": 41,
+      "bisections": 36,
+      "cache_hits": 1,
+      "endpoint_reuses": 2,
+      "gap": "5284852692735062955080792425345846684655609949487869771459/2658663590897175850729658296222776040036037010623154181114156810240",
+      "gap_approx": 1.987785408740513e-9,
+      "eta": "108/659",
+      "q": [
+        "4426884071804/5902512140573",
+        "1475628068769/5902512140573"
+      ]
+    }
+  },
+  "scope": "Fixed analytic algebraic optimization cases only. Same 8-update/12-bisection and exact arithmetic caps. No timing benchmark, model training, statistical coverage, Q24 update, or deployment claimed. iteration_zero intentionally remains budget_exhausted; invalid_mean_bounds intentionally rejected."
+}
