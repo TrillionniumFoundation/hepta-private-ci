@@ -89,6 +89,7 @@ impl AgentdAuthorityMemoryPolicyV1 for Policy {
         // authority writer below may issue the plan's records.
         Ok(AgentdUnissuedMemoryMaterialsV1 {
             request: explicit.request,
+            maximum_final_request_tokens: explicit.maximum_final_request_tokens,
             admissions: explicit.admissions,
             observation: (),
         })
@@ -620,5 +621,79 @@ async fn authority_material_factory_failure_keeps_the_claim_before_any_issue() {
     assert_eq!(policy.calls.load(Ordering::SeqCst), 0);
     assert_eq!(registry.frontier().unwrap(), before);
     assert_eq!(cut_digest(&test).await, memory_cut);
+    test.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn physical_memory_authority_preserves_the_original_smaller_host_window_clamp() {
+    let (test, model, source) = physical_probe(None).await;
+    let host = Host::new();
+    let directory = tempfile::tempdir().expect("authority directory");
+    let registry = Arc::new(
+        AuthorityLeaseRegistry::open_state_dir_with_frontier_store(
+            &directory.path().join("authority"),
+            "physical-material-owner".into(),
+            Arc::new(Frontier(Mutex::new(
+                AuthorityLeaseFrontier::for_empty_epoch(1).unwrap(),
+            ))),
+        )
+        .expect("original persistent authority"),
+    );
+    let policy = Policy::new();
+    let template = Materials::new(
+        &source,
+        &registry,
+        Arc::clone(&policy),
+        1,
+        digest("qualification.physical-scope"),
+        digest("qualification.physical-domain"),
+        2,
+    )
+    .expect("actual source and original issuer");
+    let materials = prepare_materials(&template, &policy, &host, "physical-authority-window");
+    let adapters = Arc::new(Physical {
+        policy: Arc::clone(&policy),
+        materials,
+    });
+    let contributor = source
+        .physical_input(host.scope(), "lemon".to_owned(), 4, adapters)
+        .expect("original physical consumer");
+    let memory_cut = cut_digest(&test).await;
+    let before = registry.frontier().unwrap();
+    // The generic authority's original 16,384 cap remains admitted. The
+    // physical compiler narrows it to this actual host's smaller window.
+    let mut request = host.input("physical-authority-window");
+    request.model_context_window = Some(8192);
+    let (proposal, evidence) = contributor
+        .prepare_attempt(request)
+        .await
+        .expect("explicit issuer precedes the unchanged read-only compiler");
+    assert_eq!(policy.calls.load(Ordering::SeqCst), 1);
+    assert_eq!(evidence.rank_predictions().model_pin(), &model.pin);
+    let original = evidence.memory_observations().unwrap()[0].clone();
+    let after = registry.frontier().unwrap();
+    assert_eq!(
+        after.store_revision,
+        before.store_revision + original.candidates.len() as u64
+    );
+    let attempt = prepared(proposal, "independent qualification instruction");
+    assert!(attempt.body.len() < 8192);
+    attempt
+        .guard
+        .revalidate_for_provider_attempt(attempt.binding.clone())
+        .await
+        .expect("original final-use guard");
+    attempt
+        .observer
+        .observe_encoded_body(&attempt.body)
+        .await
+        .expect("original complete encoded-body consumer");
+    let reads = evidence.memory_observations().unwrap();
+    assert_eq!(reads.len(), 5);
+    assert_eq!(reads[0], original);
+    assert_eq!(policy.calls.load(Ordering::SeqCst), 1);
+    assert_eq!(registry.frontier().unwrap(), after);
+    assert_eq!(cut_digest(&test).await, memory_cut);
+    assert!(evidence.terminal_observation().unwrap().is_none());
     test.stop().await;
 }

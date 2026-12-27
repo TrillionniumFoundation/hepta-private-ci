@@ -272,9 +272,12 @@ impl AgentdState {
                 text: input.user_text,
                 text_elements: Vec::new(),
             }],
-            // client_id matches pending Core persistence; it is not durable
-            // idempotency. RunStart's actual Inserted receipt fences this route.
-            client_id: None,
+            // Match this original publication's exact Core persistence admission.
+            // Durable idempotency still belongs to RunStart's Appended receipt.
+            client_id: Some(format!(
+                "hepta-objective-memory:{}",
+                objective.publication().record_digest
+            )),
         });
         let outcome = tokio::time::timeout_at(
             deadline,

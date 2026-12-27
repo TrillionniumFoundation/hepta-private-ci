@@ -412,9 +412,11 @@ fn actual_complete_request_cannot_widen_the_original_prompt_token_budget() -> Re
         );
         assert!(original.compiled().serialization.serialized_token_count() <= 512);
         let actual_tokens = test.adapters.final_request_bytes.load(Ordering::SeqCst);
+        let complete_request_limit =
+            usize::try_from(test.adapters.qualification_profile().maximum_context_tokens)?;
         assert!(
-            actual_tokens > 512 && actual_tokens < 16_384,
-            "the explicit fixture tokenizer measures the entire body, which fits the independent Memory limit only"
+            actual_tokens > 512 && actual_tokens < complete_request_limit,
+            "the explicit fixture tokenizer measures the entire body, which fits the independent complete-request cap only"
         );
         assert!(actual_posts(&server).await.is_empty());
         let current = test

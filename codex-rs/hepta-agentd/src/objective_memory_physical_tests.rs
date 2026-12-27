@@ -669,3 +669,169 @@ async fn physical_memory_contributor_is_active_only_for_its_original_thread_and_
         .expect("original source remains usable only in its pinned scope");
     test.stop().await;
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn physical_memory_keeps_its_reservation_separate_from_complete_request_limits() {
+    let (test, _model, source) = physical_probe(None).await;
+    let host = Host::new();
+    let contributor = source
+        .physical_input(
+            host.scope(),
+            "lemon".to_owned(),
+            4,
+            Arc::new(Adapters::new()),
+        )
+        .expect("original source");
+    let before = cut_digest(&test).await;
+    for (name, final_cap, window, accepted) in [
+        ("separate-memory-budget", 16_384, 65_536, true),
+        ("complete-request-budget", 4096, 65_536, false),
+        ("actual-model-window", 16_384, 4096, false),
+    ] {
+        let mut input = host.input(name);
+        input.model_context_window = Some(window);
+        let read = contributor
+            .read_for_materials(input)
+            .await
+            .expect("original read");
+        let mut materials = crate::AgentdMemoryPhysicalAdaptersV1::compilation_materials(
+            read.prepared_adapters(),
+            read.memory(),
+            read.rank_predictions(),
+            read.request(),
+        )
+        .expect("explicit fixture materials");
+        materials.request.token_budget = 4096;
+        materials.maximum_final_request_tokens = final_cap;
+        let (proposal, evidence) = read.compile(materials).await.expect("bounded Memory");
+        assert!(proposal.claimed_token_count() <= 999);
+        let attempt = prepared(proposal, &"independent host ".repeat(384));
+        assert!(attempt.body.len() > 4096);
+        assert!(attempt.body.len() < 16_384);
+        attempt
+            .guard
+            .revalidate_for_provider_attempt(attempt.binding.clone())
+            .await
+            .expect("original final-use guard");
+        let observed = attempt.observer.observe_encoded_body(&attempt.body).await;
+        if accepted {
+            observed.expect("Memory reservation does not cap unrelated host content");
+            let proof = evidence
+                .final_request_proof()
+                .unwrap()
+                .expect("complete proof");
+            proof
+                .validate_for(&attempt.body)
+                .expect("exact complete bytes");
+            assert_eq!(
+                proof.tokenization().token_count(),
+                attempt.body.len() as u64
+            );
+            assert_eq!(evidence.memory_observations().unwrap().len(), 5);
+            attempt
+                .observer
+                .observe_terminal(EncodedRequestTerminal::Completed {
+                    response_id: "separate-budget-response".to_owned(),
+                })
+                .await
+                .expect("one actual observer terminal");
+            assert!(evidence.terminal_observation().unwrap().is_some());
+        } else {
+            let error = observed.expect_err("original independent complete request cap");
+            assert!(error.to_string().contains("complete token budget"));
+            assert!(evidence.final_request_proof().unwrap().is_none());
+            assert!(evidence.terminal_observation().unwrap().is_none());
+        }
+        assert_eq!(cut_digest(&test).await, before);
+    }
+    test.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn physical_memory_rejects_reservation_and_unadmitted_complete_caps_independently() {
+    let (test, _model, source) = physical_probe(None).await;
+    let host = Host::new();
+    let contributor = source
+        .physical_input(
+            host.scope(),
+            "lemon".to_owned(),
+            4,
+            Arc::new(Adapters::new()),
+        )
+        .expect("original source");
+    let before = cut_digest(&test).await;
+    for (name, memory_budget, final_cap) in [
+        ("memory-reservation-exhausted", 1, 16_384),
+        ("empty-complete-cap", 4096, 0),
+        ("complete-cap-above-selected-profile", 4096, 65_537),
+    ] {
+        let read = contributor
+            .read_for_materials(host.input(name))
+            .await
+            .expect("original bounded read");
+        let mut materials = crate::AgentdMemoryPhysicalAdaptersV1::compilation_materials(
+            read.prepared_adapters(),
+            read.memory(),
+            read.rank_predictions(),
+            read.request(),
+        )
+        .expect("explicit fixture materials");
+        materials.request.token_budget = memory_budget;
+        materials.maximum_final_request_tokens = final_cap;
+        assert!(read.compile(materials).await.is_err(), "{name}");
+        assert_eq!(cut_digest(&test).await, before);
+    }
+    test.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn physical_memory_source_identity_binds_the_effective_complete_cap() {
+    let (test, _model, source) = physical_probe(None).await;
+    let host = Host::new();
+    let contributor = source
+        .physical_input(
+            host.scope(),
+            "lemon".to_owned(),
+            4,
+            Arc::new(Adapters::new()),
+        )
+        .expect("original physical source");
+    let before = cut_digest(&test).await;
+    for (name, window, expected_cap, compared_cap, same_binding) in [
+        ("source-budget", 65_536, 16_384, 8192, false),
+        ("source-window-clamp", 8192, 8192, 8192, true),
+    ] {
+        let mut input = host.input(name);
+        input.model_context_window = Some(window);
+        let read = contributor
+            .read_for_materials(input)
+            .await
+            .expect("original read");
+        let original_memory = read.memory().observation().clone();
+        let mut materials = crate::AgentdMemoryPhysicalAdaptersV1::compilation_materials(
+            read.prepared_adapters(),
+            read.memory(),
+            read.rank_predictions(),
+            read.request(),
+        )
+        .expect("explicit original fixture materials");
+        materials.request.token_budget = 4096;
+        materials.maximum_final_request_tokens = 16_384;
+        let (proposal, evidence) = read.compile(materials).await.expect("original compilation");
+        assert_eq!(evidence.memory_observations().unwrap()[0], original_memory);
+        let proposed_binding = proposal.source_binding_sha256().clone();
+        // No provider use follows. The exclusive test comparison keeps this
+        // exact Memory/Context receipt, payload and all other identity inputs.
+        drop(proposal);
+        let mut original_input = host.input(name);
+        original_input.model_context_window = Some(window);
+        let (effective_cap, retained_binding, changed_binding) = evidence
+            .compare_source_budget_for_test(&original_input, compared_cap)
+            .expect("all original final-use handles were dropped");
+        assert_eq!(effective_cap, expected_cap);
+        assert_eq!(retained_binding, proposed_binding);
+        assert_eq!(changed_binding == retained_binding, same_binding);
+        assert_eq!(cut_digest(&test).await, before);
+    }
+    test.stop().await;
+}

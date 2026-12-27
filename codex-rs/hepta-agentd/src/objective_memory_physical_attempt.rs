@@ -96,6 +96,36 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> MemoryAttempt<A> {
         }
     }
 
+    #[cfg(test)]
+    pub(super) fn compare_source_budget_for_test(
+        mut self,
+        input: &codex_extension_api::EphemeralModelInputContext<'_>,
+        other_cap: u64,
+    ) -> Result<
+        (
+            u64,
+            codex_extension_api::ModelProviderSha256Digest,
+            codex_extension_api::ModelProviderSha256Digest,
+        ),
+        AgentdError,
+    > {
+        let original_cap = self.compilation.maximum_final_request_tokens;
+        let original = super::source_binding(
+            &self.compilation,
+            &self.payload,
+            input,
+            &self.identity.configuration,
+        )?;
+        self.compilation.maximum_final_request_tokens = other_cap;
+        let changed = super::source_binding(
+            &self.compilation,
+            &self.payload,
+            input,
+            &self.identity.configuration,
+        )?;
+        Ok((original_cap, original, changed))
+    }
+
     pub(super) fn terminal_observation(
         &self,
     ) -> Result<Option<ProviderBoundDeliveryReceiptV2>, AgentdError> {

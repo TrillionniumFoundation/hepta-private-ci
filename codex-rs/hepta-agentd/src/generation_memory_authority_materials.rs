@@ -43,6 +43,8 @@ use super::issue_context_admission_record_v1;
 /// The policy's exact plan before issuance. It cannot supply a snapshot.
 pub struct AgentdUnissuedMemoryMaterialsV1<O> {
     pub request: ContextCompilationRequestV2,
+    /// Retained complete request cap from the original selected owners.
+    pub maximum_final_request_tokens: u64,
     pub admissions: Vec<AgentdMemoryContextAdmissionV1>,
     pub observation: O,
 }
@@ -229,6 +231,8 @@ impl<P: AgentdAuthorityMemoryPolicyV1> AgentdAuthorityGenerationMaterialsV1<P> {
             || plan.request.authority_domain_digest != self.domain
             || plan.request.admission_verifier_digest != self.verifier_digest()
             || &plan.request.model_profile != profile
+            || plan.maximum_final_request_tokens == 0
+            || plan.maximum_final_request_tokens > profile.maximum_context_tokens
             || profile.tokenizer_digest != identity.identity_digest()
             || identity.provider_id() != request.provider_id
             || identity.model() != request.model
@@ -468,6 +472,7 @@ impl<P: AgentdAuthorityMemoryPolicyV1> AgentdGenerationMemoryMaterialOwnerV1
             verify_admission_snapshot_v2(self.reader.initial_snapshot()?, self).map_err(invalid)?;
         let result = AgentdMemoryPhysicalMaterialsV1 {
             request: plan.request.clone(),
+            maximum_final_request_tokens: plan.maximum_final_request_tokens,
             admissions: plan
                 .admissions
                 .iter()

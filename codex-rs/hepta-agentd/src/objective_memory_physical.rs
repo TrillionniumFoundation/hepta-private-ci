@@ -59,6 +59,9 @@ use encoding::MemoryPayload;
 /// The existing ranker's raw FixedQ32 targets are not Context expected values.
 pub struct AgentdMemoryPhysicalMaterialsV1 {
     pub request: ContextCompilationRequestV2,
+    /// Complete provider request cap, independent of the Memory-only budget.
+    /// The selected profile, actual model window and original Prompt may only narrow it.
+    pub maximum_final_request_tokens: u64,
     pub admissions: Vec<AgentdMemoryContextAdmissionV1>,
     pub snapshot: VerifiedAdmissionSnapshotV2,
     pub provider_tokenizer_identity: ExactTokenizerIdentityV2,
@@ -152,6 +155,19 @@ pub struct AgentdMemoryPhysicalInputV1<A: AgentdMemoryPhysicalAdaptersV1> {
 pub struct AgentdMemoryPhysicalEvidenceV1<A: AgentdMemoryPhysicalAdaptersV1>(Arc<MemoryAttempt<A>>);
 
 impl<A: AgentdMemoryPhysicalAdaptersV1> AgentdMemoryPhysicalEvidenceV1<A> {
+    // Unit tests consume this evidence only after dropping the proposal's guard
+    // and observer. No live attempt or production API can change its budget.
+    #[cfg(test)]
+    pub(crate) fn compare_source_budget_for_test(
+        self,
+        input: &EphemeralModelInputContext<'_>,
+        other_cap: u64,
+    ) -> Result<(u64, ModelProviderSha256Digest, ModelProviderSha256Digest), AgentdError> {
+        Arc::try_unwrap(self.0)
+            .map_err(|_| invalid("budget regression requires an unshared retired attempt"))?
+            .compare_source_budget_for_test(input, other_cap)
+    }
+
     pub fn attempt_id(&self) -> &str {
         &self.0.identity.attempt_id
     }
@@ -288,6 +304,7 @@ fn compile_memory<A: AgentdMemoryPhysicalAdaptersV1>(
 ) -> Result<MemoryCompilation, AgentdError> {
     let AgentdMemoryPhysicalMaterialsV1 {
         request,
+        maximum_final_request_tokens,
         admissions,
         snapshot,
         provider_tokenizer_identity,
@@ -305,7 +322,14 @@ fn compile_memory<A: AgentdMemoryPhysicalAdaptersV1>(
             "Memory-only compilation or explicit provider/tokenizer binding differs",
         ));
     }
-    let mut maximum_final_request_tokens = request.token_budget;
+    if maximum_final_request_tokens == 0
+        || maximum_final_request_tokens > request.model_profile.maximum_context_tokens
+    {
+        return Err(invalid(
+            "complete request cap exceeds the admitted model profile",
+        ));
+    }
+    let mut maximum_final_request_tokens = maximum_final_request_tokens;
     if let Some(window) = input.model_context_window {
         maximum_final_request_tokens = maximum_final_request_tokens
             .min(u64::try_from(window).map_err(|_| invalid("actual model context window"))?);
@@ -371,7 +395,7 @@ fn source_binding(
 ) -> Result<ModelProviderSha256Digest, AgentdError> {
     let pin = compiled.predictions.model_pin();
     let actual = configuration.configuration();
-    let mut bytes = b"hepta.objective-memory-physical-source.v1".to_vec();
+    let mut bytes = b"hepta.objective-memory-physical-source.v2".to_vec();
     for part in [
         input.attempt_id,
         input.thread_id,
@@ -408,6 +432,7 @@ fn source_binding(
     }
     bytes.extend_from_slice(&pin.generation.get().to_be_bytes());
     bytes.extend_from_slice(&configuration.incarnation().to_be_bytes());
+    bytes.extend_from_slice(&compiled.maximum_final_request_tokens.to_be_bytes());
     ModelProviderSha256Digest::parse(Digest32::of_bytes(&bytes).to_string()).map_err(policy_error)
 }
 

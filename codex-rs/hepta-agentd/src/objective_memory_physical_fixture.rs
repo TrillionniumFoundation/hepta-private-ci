@@ -290,6 +290,11 @@ impl AgentdMemoryPhysicalAdaptersV1 for Adapters {
         }
         Ok(AgentdMemoryPhysicalMaterialsV1 {
             request,
+            // Canonical host fixtures account for the complete encoded request.
+            maximum_final_request_tokens: self
+                .canonical_prompt
+                .get()
+                .map_or(16_384, |(profile, _)| profile.maximum_context_tokens),
             snapshot,
             provider_tokenizer_identity: self.identity.clone(),
             // These are explicit fixture values, independent of the raw targets.

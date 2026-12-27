@@ -76,6 +76,7 @@ pub struct AgentdCanonicalMemoryPolicyObservationV1 {
     classification: AgentdMemoryClassificationObservationV1,
     values: AgentdMemoryContextValuesV1,
     request: ContextCompilationRequestV2,
+    maximum_final_request_tokens: u64,
     admissions: Vec<(ContextAdmissionRecordV2, FixedQ32)>,
     issued_unix_ms: u64,
     expires_unix_ms: u64,
@@ -352,6 +353,18 @@ impl AgentdAuthorityMemoryPolicyV1 for AgentdCanonicalMemoryPolicyV1 {
                 expected_value: *value,
             });
         }
+        // Memory owns only its reservation. The full body retains the original
+        // Prompt request limit, selected profile and actual host window.
+        let mut maximum_final_request_tokens = receipt
+            .token_upper_bound()
+            .min(self.prompt.model_profile().maximum_context_tokens);
+        if let Some(window) = request.model_context_window {
+            maximum_final_request_tokens = maximum_final_request_tokens
+                .min(u64::try_from(window).map_err(|_| invalid("actual model context window"))?);
+        }
+        if maximum_final_request_tokens == 0 {
+            return Err(invalid("the original complete request cap is empty"));
+        }
         let compiled_request = ContextCompilationRequestV2 {
             compilation_id: identity::compilation_id(
                 &original.snapshot.run_id,
@@ -376,6 +389,7 @@ impl AgentdAuthorityMemoryPolicyV1 for AgentdCanonicalMemoryPolicyV1 {
             .collect();
         let plan = AgentdUnissuedMemoryMaterialsV1 {
             request: compiled_request.clone(),
+            maximum_final_request_tokens,
             admissions,
             observation: AgentdCanonicalMemoryPolicyObservationV1 {
                 source: owned_copy(memory),
@@ -390,6 +404,7 @@ impl AgentdAuthorityMemoryPolicyV1 for AgentdCanonicalMemoryPolicyV1 {
                 classification,
                 values,
                 request: compiled_request,
+                maximum_final_request_tokens,
                 admissions: observed_admissions,
                 issued_unix_ms: issued,
                 expires_unix_ms: expires,
@@ -410,6 +425,7 @@ impl AgentdAuthorityMemoryPolicyV1 for AgentdCanonicalMemoryPolicyV1 {
             || !Weak::ptr_eq(&self.classification, &observed.classification_owner)
             || !Weak::ptr_eq(&self.values, &observed.value_owner)
             || materials.request != observed.request
+            || materials.maximum_final_request_tokens != observed.maximum_final_request_tokens
             || materials.admissions.len() != observed.admissions.len()
             || materials
                 .admissions
