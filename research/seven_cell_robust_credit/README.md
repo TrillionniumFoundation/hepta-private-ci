@@ -4,7 +4,13 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
-## 12 月 27 日 15:48 UTC 进展
+## 12 月 27 日后续核对
+
+**[七族当前取舍、阻塞项和实验顺序](CELL_STATUS.md)** · [两机七族编辑及三次 HIA 调用](FIELD_DUO.md) · [T4 系数和插值上界](FIELD_BASE.md) · [信用原生核对](CREDIT_NATIVE.md) · [对象级信用拟合](ARTIFACT_CREDIT.md)
+
+[四代可达性](SPLIT_FRONTIER.md) · [全部拒绝阈值](VETO_SWEEP.md) · [新面板](VISIBLE_HISTORY.md) · [云端复算](HISTORY_T4.md) · [权重全域与重置](WEIGHT_GROUPS.md) · [训练器加速](DYADIC_ONLINE.md)
+
+## 12 月 27 日 15:48 UTC 历史截面
 
 **[七类细胞、HIA 开发与递归改进的当前判断](PRESENT.md)** 汇总主干至 beab161a 的增量和研究分支至 99a6681b 的核对结果。新增[信用查回](CREDIT_HISTORY.md)与[共用终端队列](TERMINAL_CREDIT.md)的 Rust 源码，仍待原生验收。既有成绩对应下方各版。
 
