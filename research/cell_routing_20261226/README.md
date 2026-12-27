@@ -11,7 +11,7 @@
 | [扩大 Cell 数与减少通信](MASSIVE_FOURTH_CIRCUITS.md) | 同样 114 条示范拆成 64 片，精确解不变。第四批按原四边图补发八个方向，动作分歧从 33 降至 9，新语仍比固定环少 9 条 |
 | [什么有用工作可以承诺](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/00fe72e250e3745c6d1a20eba01783b82900ee91/qualification/cell-routing-20261226/ARRIVAL_FOURTH.md) | 第四批新语言多 14 条，允许单个教师退出时保底降到 0。开发最优的固定图移到新语言后参与者净值为 1、−3、1、9，仍有人退出更有利 |
 
-[当前进度与九臂留出复查](PROGRESS_2.md) · [原始审计](AUDIT.md) · [接口与证据](HEPTA_SOURCES.md) · [链端接口](CHAIN_SOURCES.md) · [来源与论文](RELATED.md)
+[两仓提交时间、复核方法与验收边界](VERIFICATION.md) · [当前进度与九臂留出复查](PROGRESS_2.md) · [原始审计](AUDIT.md) · [接口与证据](HEPTA_SOURCES.md) · [链端接口](CHAIN_SOURCES.md) · [来源与论文](RELATED.md)
 
 ## 按实验查证
 
