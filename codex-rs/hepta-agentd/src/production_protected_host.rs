@@ -30,6 +30,8 @@ impl AgentdProductionWriterHost {
         checkpoint: AgentdProtectedCheckpointInputs<T>,
     ) -> Result<(Self, Arc<ProtectedCognitiveCheckpoint<T>>), AgentdError> {
         let lease_id = lease_id.into();
+        // Keep the current config's original File and verifier through the
+        // initial check, recovery awaits, checkpoint binding and writer creation.
         let verifier = config.retain_production_verifier(verifier);
         let binding = CognitiveCheckpointWriterBinding {
             lease_id: lease_id.clone(),

@@ -241,6 +241,7 @@ pub struct AgentdConfig {
     resident_learning_delivery: Option<crate::AgentdRootResidentDeliveryV3>,
     terminal_learning_bootstrap: Option<crate::TerminalLearningRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    native_capture_bootstrap: Option<crate::NativeCaptureProcessBootstrapV1>,
     cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
     neuron_generation_bootstrap: Option<crate::NeuronGenerationRuntimeBootstrapV2>,
     circuit_task_bootstrap: Option<crate::CircuitTaskRuntimeBootstrapV1>,
@@ -454,6 +455,7 @@ impl AgentdConfig {
             resident_learning_delivery: None,
             terminal_learning_bootstrap: None,
             shared_terminal_bootstrap: None,
+            native_capture_bootstrap: None,
             cell_evidence_bootstrap: None,
             neuron_generation_bootstrap: None,
             circuit_task_bootstrap: None,
@@ -998,6 +1000,11 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
+        if self.native_capture_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "capture-only owner already configured".into(),
+            ));
+        }
         bootstrap.require_identity(&self.identity)?;
         let host = self.intuition_policy_host.as_ref().ok_or_else(|| {
             AgentdError::Invalid(
@@ -1020,6 +1027,29 @@ impl AgentdConfig {
         self.shared_terminal_bootstrap
             .take()
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+    }
+
+    pub fn with_native_capture_process(
+        mut self,
+        bootstrap: crate::NativeCaptureProcessBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.native_capture_bootstrap.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+            || self.intuition_policy_host.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "learning owner already configured".into(),
+            ));
+        }
+        self.native_capture_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_native_capture_process(
+        &mut self,
+    ) -> Option<crate::NativeCaptureProcessBootstrapV1> {
+        self.native_capture_bootstrap.take()
     }
 
     /// Transfer an existing Cell journal to the real host's read-only task.
@@ -1146,6 +1176,11 @@ impl AgentdConfig {
         mut self,
         host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
     ) -> Result<Self, AgentdError> {
+        if self.native_capture_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "capture-only owner already configured".into(),
+            ));
+        }
         host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         if self.intuition_policy_host.is_some() {

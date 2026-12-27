@@ -57,6 +57,8 @@ async fn unstarted_host(temp: &TempDir) -> TestResult<CognitiveTestHost> {
         cancellation: CancellationToken::new(),
         control_task: None,
         app_server_task: None,
+        #[cfg(unix)]
+        restart: None,
     })
 }
 

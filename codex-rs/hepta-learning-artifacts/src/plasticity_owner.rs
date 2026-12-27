@@ -7,12 +7,23 @@
 //! It deliberately does not select, activate, or route a candidate.  A
 //! retained candidate remains in the registry's `Candidate` state until an
 //! independently authenticated selector records activation elsewhere.
+//!
+//! ArtifactRegistry and this owner are in-memory projections. The CAS writer
+//! supplies the file receipt; no atomic transaction spans that write and the
+//! registry assignment, and this module supplies no durable registry recovery.
+//! Caller identities and evidence digests are structural bindings, not proof of
+//! independent observers, measured effects, signed CURRENT, or product authority.
+//! The host owns the exclusive lease and private directory requirements.
 
 use std::error::Error;
 use std::fmt;
 use std::path::Path;
 
+use codex_hepta_cell_roles::CellRoleMetricProfileV1;
+use codex_hepta_cell_roles::CellRoleMetricReceiptV1;
 use codex_hepta_cell_roles::PlasticityCandidateQualificationReceiptV1;
+use codex_hepta_cell_roles::ROLE_METRIC_DECISION_SCHEMA_V1;
+use codex_hepta_cell_roles::RoleMetricAcceptancePolicyV1;
 use codex_hepta_cell_roles::RoleMetricDecisionDispositionV1;
 use codex_hepta_cell_roles::RoleMetricDecisionReceiptV1;
 use codex_hepta_types::Digest32;
@@ -29,9 +40,9 @@ use crate::StateChange;
 pub const PLASTICITY_CANDIDATE_OWNER_SCHEMA_V1: &str =
     "hepta.learning.plasticity-candidate-owner.v1";
 
-/// Lifecycle of a materialized Plasticity candidate.  `Retained` means that
-/// an independent evaluator accepted the evidence for continued eligibility;
-/// it is intentionally not an activation or promotion state.
+/// Lifecycle of a materialized Plasticity candidate. Retained records supplied
+/// evaluator evidence locally; it is not authentication, activation, promotion,
+/// or a durable publication of registry eligibility.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PlasticityCandidatePhaseV1 {
     Prepared,
@@ -53,9 +64,10 @@ impl PlasticityCandidatePhaseV1 {
     }
 }
 
-/// Receipt emitted after candidate bytes and the candidate registry event are
-/// both durable.  The CAS receipt carries the writer signature; this receipt
-/// binds that signed write to the candidate manifest and fenced predecessor.
+/// Receipt emitted after the CAS write and in-memory registry assignment.
+/// The CAS receipt carries the writer signature. This receipt binds that write
+/// to the candidate manifest and registry fence; it does not prove that the
+/// registry, this owner, or both stores were persisted atomically.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityCandidateMaterializationReceiptV1 {
     pub schema: &'static str,
@@ -125,9 +137,9 @@ impl PlasticityCandidateMaterializationReceiptV1 {
     }
 }
 
-/// Receipt for an independent evaluator disposition.  Retain changes only
-/// this owner phase; quarantine appends a durable registry event.  Neither
-/// operation activates a route or changes the selected artifact.
+/// Receipt for a supplied evaluator disposition. Retain changes this owner
+/// phase; quarantine appends an in-memory registry event. Neither operation
+/// persists a registry, activates a route, or changes the selected artifact.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityCandidateDispositionReceiptV1 {
     pub schema: &'static str,
@@ -197,8 +209,9 @@ impl PlasticityCandidateDispositionReceiptV1 {
     }
 }
 
-/// Receipt proving that the immutable predecessor remains the rollback target
-/// after a quarantined candidate is removed from eligibility.
+/// Receipt of an in-memory eligibility check: the predecessor is eligible and
+/// the quarantined candidate is not. No runtime restore, disk rollback,
+/// power-loss recovery, or no-resurrection evidence is produced.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityCandidateRollbackReceiptV1 {
     pub schema: &'static str,
@@ -278,8 +291,8 @@ impl From<ProductionOwnerError> for PlasticityCandidateOwnerErrorV1 {
     }
 }
 
-/// Candidate-specific owner that joins CAS materialization and registry
-/// lifecycle under one expected-head fence.
+/// Candidate-specific owner that joins CAS materialization and an in-memory
+/// registry under an expected-head comparison. Cloning does not acquire a lease.
 #[derive(Clone, Debug)]
 pub struct PlasticityCandidateOwnerV1 {
     operation_id: StableId,
@@ -346,9 +359,10 @@ impl PlasticityCandidateOwnerV1 {
     }
 
     /// Register and write the exact candidate bytes.  Registry mutation is
-    /// staged on a clone, so a failed payload write leaves the caller's
-    /// registry untouched. A successful write commits both the registry event
-    /// and the signed CAS receipt to the owner state.
+    /// staged on a clone, so a failed payload write leaves the caller's registry
+    /// untouched. A successful write records its signed receipt and the staged
+    /// registry locally. Failure can leave a CAS file requiring reconciliation;
+    /// Prepared is not proof of filesystem absence or a completed rollback.
     #[allow(clippy::too_many_arguments)]
     pub fn materialize(
         &mut self,
@@ -375,12 +389,7 @@ impl PlasticityCandidateOwnerV1 {
             return Err(PlasticityCandidateOwnerErrorV1::CandidateUnavailable);
         }
         let mut staged = registry.clone();
-        let event_id = StableId::new(format!(
-            "{}:register:{}",
-            self.operation_id.as_str(),
-            self.manifest.artifact_id.as_str()
-        ))
-        .map_err(|_| PlasticityCandidateOwnerErrorV1::InvalidManifest)?;
+        let event_id = self.event_id("register")?;
         staged.append(ArtifactEvent::Register {
             event_id,
             manifest: self.manifest.clone(),
@@ -423,8 +432,9 @@ impl PlasticityCandidateOwnerV1 {
         Ok(receipt)
     }
 
-    /// Retain the candidate after an independent evaluator has supplied a
-    /// non-empty evidence digest. No registry event or activation is emitted.
+    /// Record a non-empty evidence digest under the supplied evaluator identity.
+    /// This checks structural identity separation; it does not authenticate an
+    /// observer or evaluate a policy. No registry event or activation is emitted.
     pub fn retain(
         &mut self,
         registry: &ArtifactRegistry,
@@ -439,9 +449,11 @@ impl PlasticityCandidateOwnerV1 {
         )
     }
 
-    /// Production retain path. The qualification receipt and the separately
-    /// evaluated metric decision must agree on the candidate and metric
-    /// receipt; only a policy `Pass` may keep the candidate eligible.
+    /// Check supplied qualification and decision bindings against the actual
+    /// materialization receipt. This method has no policy/metric inputs and
+    /// cannot recompute thresholds or authenticate evidence. Use retain_with_policy
+    /// to additionally replay the current typed policy. Both remain local and
+    /// authority-free; a supplied Pass is not production qualification.
     pub fn retain_evaluated(
         &mut self,
         registry: &ArtifactRegistry,
@@ -471,12 +483,7 @@ impl PlasticityCandidateOwnerV1 {
     ) -> Result<PlasticityCandidateDispositionReceiptV1, PlasticityCandidateOwnerErrorV1> {
         self.validate_disposition_inputs(registry, &evaluator_id, evidence_digest)?;
         let mut staged = registry.clone();
-        let event_id = StableId::new(format!(
-            "{}:quarantine:{}",
-            self.operation_id.as_str(),
-            self.manifest.artifact_id.as_str()
-        ))
-        .map_err(|_| PlasticityCandidateOwnerErrorV1::ReceiptBinding)?;
+        let event_id = self.event_id("quarantine")?;
         staged.append(ArtifactEvent::Quarantine(StateChange {
             event_id,
             artifact_id: self.manifest.artifact_id.clone(),
@@ -495,9 +502,9 @@ impl PlasticityCandidateOwnerV1 {
         Ok(receipt)
     }
 
-    /// Production quarantine path. A failed or insufficient decision may be
-    /// quarantined, while the same independent evidence binding is required
-    /// before the registry is mutated.
+    /// Structurally bind the supplied decision before in-memory quarantine.
+    /// This conservative disposition may also quarantine a supplied Pass; it
+    /// does not authenticate evidence or replay policy without the full inputs.
     pub fn quarantine_evaluated(
         &mut self,
         registry: &mut ArtifactRegistry,
@@ -515,6 +522,52 @@ impl PlasticityCandidateOwnerV1 {
             self.evaluator_id.clone(),
             qualification.qualification_digest,
         )
+    }
+
+    /// Replay the exact current policy, profile and metric receipt before the
+    /// local retain disposition. The observations and observer independence
+    /// still require separate host evidence; this never grants authority.
+    pub fn retain_with_policy(
+        &mut self,
+        registry: &ArtifactRegistry,
+        qualification: &PlasticityCandidateQualificationReceiptV1,
+        decision: &RoleMetricDecisionReceiptV1,
+        policy: &RoleMetricAcceptancePolicyV1,
+        profile: &CellRoleMetricProfileV1,
+        metrics: &CellRoleMetricReceiptV1,
+    ) -> Result<PlasticityCandidateDispositionReceiptV1, PlasticityCandidateOwnerErrorV1> {
+        decision
+            .validate_against(policy, profile, metrics)
+            .map_err(|_| PlasticityCandidateOwnerErrorV1::MetricDecisionBinding)?;
+        if metrics.evaluator_id != self.evaluator_id
+            || profile.no_change_baseline_digest != qualification.no_change_baseline_digest
+            || profile.future_window_digest != qualification.future_window_digest
+        {
+            return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
+        }
+        self.retain_evaluated(registry, qualification, decision)
+    }
+
+    /// Replay the same typed policy inputs before an in-memory quarantine.
+    pub fn quarantine_with_policy(
+        &mut self,
+        registry: &mut ArtifactRegistry,
+        qualification: &PlasticityCandidateQualificationReceiptV1,
+        decision: &RoleMetricDecisionReceiptV1,
+        policy: &RoleMetricAcceptancePolicyV1,
+        profile: &CellRoleMetricProfileV1,
+        metrics: &CellRoleMetricReceiptV1,
+    ) -> Result<PlasticityCandidateDispositionReceiptV1, PlasticityCandidateOwnerErrorV1> {
+        decision
+            .validate_against(policy, profile, metrics)
+            .map_err(|_| PlasticityCandidateOwnerErrorV1::MetricDecisionBinding)?;
+        if metrics.evaluator_id != self.evaluator_id
+            || profile.no_change_baseline_digest != qualification.no_change_baseline_digest
+            || profile.future_window_digest != qualification.future_window_digest
+        {
+            return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
+        }
+        self.quarantine_evaluated(registry, qualification, decision)
     }
 
     pub fn rollback(
@@ -549,6 +602,28 @@ impl PlasticityCandidateOwnerV1 {
         self.rollback = Some(receipt.clone());
         self.phase = PlasticityCandidatePhaseV1::RolledBack;
         Ok(receipt)
+    }
+
+    fn event_id(&self, phase: &str) -> Result<StableId, PlasticityCandidateOwnerErrorV1> {
+        let legacy = format!(
+            "{}:{phase}:{}",
+            self.operation_id.as_str(),
+            self.manifest.artifact_id.as_str()
+        );
+        if let Ok(id) = StableId::new(legacy) {
+            return Ok(id);
+        }
+        // Preserve every valid legacy ID; only overlong composites use this
+        // framed namespace, disjoint from the legacy colon-separated form.
+        let mut bytes = b"hepta.plasticity.registry-event.v2".to_vec();
+        push_id(&mut bytes, &self.operation_id);
+        push_id(&mut bytes, &self.manifest.artifact_id);
+        bytes.extend_from_slice(&(phase.len() as u64).to_be_bytes());
+        bytes.extend_from_slice(phase.as_bytes());
+        bytes.extend_from_slice(digest_manifest(&self.manifest).as_array());
+        let digest = Digest32::of_bytes(&bytes);
+        StableId::new(format!("plasticity-event.{digest}"))
+            .map_err(|_| PlasticityCandidateOwnerErrorV1::InvalidManifest)
     }
 
     fn disposition(
@@ -636,10 +711,17 @@ impl PlasticityCandidateOwnerV1 {
     ) -> Result<(), PlasticityCandidateOwnerErrorV1> {
         codex_hepta_cell_roles::verify_plasticity_candidate_qualification_v1(qualification)
             .map_err(|_| PlasticityCandidateOwnerErrorV1::QualificationBinding)?;
+        let materialization = self
+            .materialization
+            .as_ref()
+            .ok_or(PlasticityCandidateOwnerErrorV1::CandidateUnavailable)?;
+        materialization.validate()?;
         if qualification.candidate_id != self.manifest.artifact_id
             || qualification.candidate_snapshot_digest != self.manifest.content_digest
+            || qualification.candidate_generation != self.manifest.generation
+            || qualification.proposer_id != self.producer_id
             || qualification.evaluator_id != self.evaluator_id
-            || qualification.candidate_artifact_receipt_digest.is_zero()
+            || qualification.candidate_artifact_receipt_digest != materialization.receipt_digest
         {
             return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
         }
@@ -651,10 +733,34 @@ impl PlasticityCandidateOwnerV1 {
         let predecessor = registry
             .manifest(predecessor_id)
             .ok_or(PlasticityCandidateOwnerErrorV1::CandidateUnavailable)?;
-        if qualification.rollback_predecessor_digest != predecessor.content_digest {
+        if qualification.rollback_predecessor_digest != predecessor.content_digest
+            || qualification.selected_snapshot_digest != predecessor.content_digest
+            || qualification.baseline_generation != predecessor.generation
+            || [
+                qualification.trust_region_digest,
+                qualification.no_change_baseline_digest,
+                qualification.retention_receipt_digest,
+                qualification.forgetting_receipt_digest,
+                qualification.rollback_receipt_digest,
+                qualification.resource_receipt_digest,
+                qualification.future_window_digest,
+                qualification.metric_profile_digest,
+                qualification.metric_receipt_digest,
+            ]
+            .iter()
+            .any(|digest| digest.is_zero())
+        {
             return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
         }
-        if decision.metric_receipt_digest != qualification.metric_receipt_digest
+        if decision.schema != ROLE_METRIC_DECISION_SCHEMA_V1
+            || decision.cell_id != qualification.cell_id
+            || decision.policy_digest.is_zero()
+            || decision.decision_digest.is_zero()
+            || decision.decision_digest != decision.content_digest()
+            || (decision.disposition == RoleMetricDecisionDispositionV1::Pass
+                && (!decision.failed_metrics.is_empty()
+                    || !decision.insufficient_metrics.is_empty()))
+            || decision.metric_receipt_digest != qualification.metric_receipt_digest
             || decision.profile_digest != qualification.metric_profile_digest
             || decision.generation != qualification.candidate_generation
             || decision.role != codex_hepta_types::CellRoleV1::Plasticity

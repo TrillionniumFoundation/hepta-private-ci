@@ -30,6 +30,8 @@ use serde_json::Value;
 use tokio_util::sync::CancellationToken;
 use url::Url;
 
+#[cfg(not(windows))]
+use super::MATRIX_SESSION_MAX_BYTES;
 use crate::MatrixIngress;
 use crate::MatrixOutboundIdentity;
 use crate::MatrixOutboundTransport;
@@ -41,8 +43,6 @@ use crate::MatrixSidecarConfig;
 use crate::MatrixSidecarConfigError;
 use crate::MatrixTransportError;
 use crate::sync::MatrixSyncComposer;
-#[cfg(not(windows))]
-use super::MATRIX_SESSION_MAX_BYTES;
 
 const MATRIX_ROOM_MESSAGE_EVENT_TYPE: &str = "m.room.message";
 const MATRIX_ROOM_ENCRYPTED_EVENT_TYPE: &str = "m.room.encrypted";
@@ -51,11 +51,9 @@ const MATRIX_ROOM_ENCRYPTED_EVENT_TYPE: &str = "m.room.encrypted";
 // startup paths may otherwise consume several transport attempts and their
 // individual timeouts before matrixd can bind its control socket.
 const MATRIX_STARTUP_REQUEST_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
-// Opening four encrypted stores performs strong local KDFs and schema
-// migrations before the client can make any request. The request deadline must
-// not also be their aggregate budget. Keep one startup deadline across local
-// initialization, authentication, and any fresh-client fallback; individual
-// requests retain the shorter timeout above.
+// Preserve the original five-second bound for each local client build and
+// authentication phase. One absolute startup deadline also covers initialization,
+// authentication and any fresh-client fallback.
 const MATRIX_STARTUP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 const MATRIX_MIN_SUCCESSFUL_SYNC_INTERVAL: std::time::Duration =
     std::time::Duration::from_millis(/*millis*/ 100);
@@ -84,7 +82,9 @@ impl MatrixSdkClient {
     ) -> Result<Self, MatrixSdkError> {
         verify_session_identity(&config, &session)?;
         let startup_deadline = tokio::time::Instant::now() + MATRIX_STARTUP_TIMEOUT;
-        let sidecar = Self::build_until(layout, config, store_passphrase, startup_deadline).await?;
+        let build_deadline =
+            startup_deadline.min(tokio::time::Instant::now() + MATRIX_STARTUP_REQUEST_TIMEOUT);
+        let sidecar = Self::build_until(layout, config, store_passphrase, build_deadline).await?;
         Self::authenticate_until(
             startup_deadline,
             sidecar.client.restore_session(session.clone()),
@@ -121,7 +121,9 @@ impl MatrixSdkClient {
         device_display_name: Option<&str>,
         startup_deadline: tokio::time::Instant,
     ) -> Result<(Self, MatrixSession), MatrixSdkError> {
-        let sidecar = Self::build_until(layout, config, store_passphrase, startup_deadline).await?;
+        let build_deadline =
+            startup_deadline.min(tokio::time::Instant::now() + MATRIX_STARTUP_REQUEST_TIMEOUT);
+        let sidecar = Self::build_until(layout, config, store_passphrase, build_deadline).await?;
         let mut login = sidecar
             .client
             .matrix_auth()
@@ -160,8 +162,10 @@ impl MatrixSdkClient {
         let diagnostic_started = std::time::Instant::now();
         #[cfg(test)]
         startup_diagnostics::event("login_or_restore", diagnostic_started, "start");
+        let build_deadline =
+            startup_deadline.min(tokio::time::Instant::now() + MATRIX_STARTUP_REQUEST_TIMEOUT);
         let sidecar =
-            Self::build_until(layout, config.clone(), store_passphrase, startup_deadline).await?;
+            Self::build_until(layout, config.clone(), store_passphrase, build_deadline).await?;
         #[cfg(test)]
         startup_diagnostics::event("login_or_restore_build", diagnostic_started, "ready");
 

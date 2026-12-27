@@ -63,6 +63,14 @@ impl CellParameterBundleOwnerV1 {
         &self.records
     }
 
+    /// Return the immutable receipts in sequence order for durable snapshots.
+    #[must_use]
+    pub fn receipts(&self) -> Vec<CellParameterBundleReceiptV1> {
+        let mut receipts: Vec<_> = self.receipts.values().cloned().collect();
+        receipts.sort_by_key(|receipt| receipt.sequence);
+        receipts
+    }
+
     pub(super) fn receipts_in_order(&self) -> Vec<&CellParameterBundleReceiptV1> {
         let mut receipts: Vec<_> = self.receipts.values().collect();
         receipts.sort_unstable_by_key(|receipt| receipt.sequence);

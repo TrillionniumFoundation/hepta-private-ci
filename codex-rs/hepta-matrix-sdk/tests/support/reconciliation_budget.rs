@@ -41,6 +41,7 @@ async fn crashed_last_attempt_is_parked_after_reclaim_without_another_network_re
         (1, 1, 0, 0)
     );
     assert!(transport.txn_ids()?.is_empty());
+    assert_eq!(authorizer.sequence.load(Ordering::SeqCst), 0);
     let unresolved = reopened
         .snapshot(/*now_ms*/ 100_000, /*queue_limit*/ 10)
         .await?

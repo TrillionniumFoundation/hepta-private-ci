@@ -5,6 +5,7 @@ use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::IntelligenceAuthorityRollbackGuardV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_cognitive_process_bootstrap_v1;
+use codex_hepta_agentd::load_native_capture_process_bootstrap_v1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -45,6 +46,8 @@ fn main() -> anyhow::Result<()> {
             let mut cognitive_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
+            let mut native_capture_descriptor: Option<PathBuf> = None;
+            let mut native_capture_descriptor_digest: Option<Digest32> = None;
             let mut objective_profile = None;
             let mut checkpointed_objective_profile = None;
             let mut checkpointed_objective_checkpoint = None;
@@ -102,6 +105,21 @@ fn main() -> anyhow::Result<()> {
                         Some(value.parse::<Digest32>().map_err(|error| {
                             anyhow::anyhow!("invalid cognitive descriptor digest: {error}")
                         })?);
+                } else if flag == "--native-capture-descriptor" {
+                    anyhow::ensure!(
+                        native_capture_descriptor.is_none(),
+                        "duplicate --native-capture-descriptor"
+                    );
+                    native_capture_descriptor = Some(path.into());
+                } else if flag == "--native-capture-descriptor-digest" {
+                    anyhow::ensure!(
+                        native_capture_descriptor_digest.is_none(),
+                        "duplicate --native-capture-descriptor-digest"
+                    );
+                    let value = path
+                        .into_string()
+                        .map_err(|_| anyhow::anyhow!("capture digest must be UTF-8"))?;
+                    native_capture_descriptor_digest = Some(value.parse::<Digest32>()?);
                 } else if flag == "--plasticity-bootstrap-descriptor" {
                     anyhow::ensure!(
                         plasticity_bootstrap_descriptor.is_none(),
@@ -385,6 +403,18 @@ fn main() -> anyhow::Result<()> {
                 ),
             }
 
+            match (native_capture_descriptor, native_capture_descriptor_digest) {
+                (None, None) => {}
+                (Some(path), Some(digest)) => {
+                    let owner =
+                        load_native_capture_process_bootstrap_v1(&path, digest, config.identity())
+                            .await?;
+                    config = config.with_native_capture_process(owner)?;
+                }
+                _ => anyhow::bail!(
+                    "--native-capture-descriptor and its digest must be supplied together"
+                ),
+            }
             if let Some(provider) = borrowed_provider_auth_store {
                 codex_hepta_agentd::run_with_borrowed_provider_auth_store(
                     config, arg0_paths, provider,

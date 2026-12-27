@@ -308,6 +308,7 @@ mod tests {
     use super::super::ResourceGrant;
     use super::super::WorkerRequest;
     use super::*;
+    use pretty_assertions::assert_eq;
 
     #[derive(Default)]
     struct BatchMock {
@@ -785,5 +786,24 @@ mod tests {
                 Err(Error::IndeterminateLifecycle)
             );
         }
+    }
+    #[test]
+    fn batch_receipt_preserves_loaded_residency_against_underreporting_driver() {
+        let mut worker = worker(BatchMock {
+            reported_resident_bytes: Some(0),
+            ..BatchMock::default()
+        });
+        let results = worker
+            .run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.1", 'b'), feature("request.2", 'c')],
+            )
+            .expect("two-row batch");
+        assert_eq!(results.len(), 2);
+        assert!(results.iter().all(|row| row.observed_memory_bytes == 1024));
+        assert_eq!(worker.driver.batches, 1);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(!worker.poisoned);
     }
 }

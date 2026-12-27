@@ -84,10 +84,31 @@ pub fn validate(input: &str) -> Result<(), Error> {
 /// key tags are transparent, as in the previous Value accessors. Application
 /// tags on values are retained as non-scalar values, rather than silently lost.
 pub fn scalar_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
+    scalar_mapping_with_checked_fields(input, &[])
+}
+
+/// Extract scalar frontmatter while rejecting unsupported tags on selected fields.
+/// Field names are matched after trimming, as in imported metadata. Root and key
+/// tags, standard YAML tags, and unselected extension fields retain the behavior
+/// of [`scalar_mapping`]. Aliases retain the tag of their referenced value.
+pub fn scalar_mapping_with_checked_fields(
+    input: &str,
+    checked_fields: &[&str],
+) -> Result<Option<ScalarMapping>, Error> {
     let root: Node = from_str(input)?;
     let Kind::Mapping(entries) = root.kind else {
         return Ok(None);
     };
+    for (key, value) in &entries {
+        if let Kind::String(key) = &key.kind
+            && checked_fields.contains(&key.trim())
+            && value.application_tag.is_some()
+        {
+            return Err(serde::de::Error::custom(
+                "known frontmatter fields must not have unsupported YAML tags",
+            ));
+        }
+    }
     let fields = entries
         .into_iter()
         .filter_map(|(key, value)| {

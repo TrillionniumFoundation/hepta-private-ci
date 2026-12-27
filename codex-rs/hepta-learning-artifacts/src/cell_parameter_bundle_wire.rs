@@ -112,7 +112,7 @@ pub struct CellParameterBundleReceiptWireV1 {
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
-pub(crate) struct CellParameterBundleOwnerSnapshotWireV1 {
+pub struct CellParameterBundleOwnerSnapshotWireV1 {
     pub scope_digest: String,
     pub head_digest: String,
     pub records: Vec<CellParameterBundleWireV1>,
@@ -186,7 +186,7 @@ pub fn decode_cell_parameter_bundle_wire_v1(
     Ok(bundle)
 }
 
-pub(crate) fn encode_cell_parameter_bundle_owner_snapshot_v1(
+pub fn encode_cell_parameter_bundle_owner_snapshot_v1(
     owner: &CellParameterBundleOwnerV1,
 ) -> Result<Vec<u8>, CellParameterBundleWireErrorV1> {
     let snapshot = CellParameterBundleOwnerSnapshotWireV1 {
@@ -206,7 +206,7 @@ pub(crate) fn encode_cell_parameter_bundle_owner_snapshot_v1(
     bounded_json(&snapshot)
 }
 
-pub(crate) fn decode_cell_parameter_bundle_owner_snapshot_v1(
+pub fn decode_cell_parameter_bundle_owner_snapshot_v1(
     bytes: &[u8],
 ) -> Result<CellParameterBundleOwnerSnapshotWireV1, CellParameterBundleWireErrorV1> {
     let snapshot: CellParameterBundleOwnerSnapshotWireV1 = decode_json(bytes)?;
@@ -215,6 +215,23 @@ pub(crate) fn decode_cell_parameter_bundle_owner_snapshot_v1(
         || snapshot.records.len() != snapshot.receipts.len()
     {
         return Err(CellParameterBundleWireErrorV1::Limit);
+    }
+    let scope_digest = parse_digest(&snapshot.scope_digest, "scope digest")?;
+    let head_digest = parse_digest(&snapshot.head_digest, "head digest")?;
+    if scope_digest.is_zero() {
+        return Err(CellParameterBundleWireErrorV1::InvalidField("scope digest"));
+    }
+    for record in &snapshot.records {
+        let bundle = record.clone().try_into_bundle()?;
+        bundle
+            .validate()
+            .map_err(CellParameterBundleWireErrorV1::Bundle)?;
+    }
+    for receipt in &snapshot.receipts {
+        let _ = receipt.try_into_receipt()?;
+    }
+    if snapshot.records.is_empty() && !head_digest.is_zero() {
+        return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
     }
     Ok(snapshot)
 }

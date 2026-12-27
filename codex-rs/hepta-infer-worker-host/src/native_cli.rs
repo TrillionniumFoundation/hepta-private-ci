@@ -11,8 +11,12 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 #[derive(Debug, Eq, PartialEq)]
 pub(super) enum Invocation {
     Help,
+    Decision(Box<decision::NativeDecisionCliOptions>),
     Run(Box<NativeCliOptions>),
 }
+
+#[path = "native_decision_cli.rs"]
+mod decision;
 
 #[derive(Debug, Eq, PartialEq)]
 pub(super) struct NativeCliOptions {
@@ -26,6 +30,7 @@ pub(super) struct NativeCliOptions {
     pub context_query: Option<String>,
     pub context_delivery: NativeContextDelivery,
     pub final_use_authority_config: PathBuf,
+    pub native_capture_config: Option<(PathBuf, String)>,
     pub observed_turn_output: Option<PathBuf>,
     pub capture_record_path: Option<PathBuf>,
     pub remember_dev_owner: bool,
@@ -49,6 +54,14 @@ pub(super) struct OutputGenerationCliOptions {
 }
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
+    let mut arguments = arguments.into_iter().peekable();
+    if arguments
+        .peek()
+        .is_some_and(|first| first == "capture-decision")
+    {
+        arguments.next();
+        return decision::parse(arguments).map(|options| Invocation::Decision(Box::new(options)));
+    }
     let mut socket = None;
     let mut agent_id = None;
     let mut generation = None;
@@ -59,6 +72,8 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut context_query = None;
     let mut context_delivery = "attach".to_string();
     let mut final_use_authority_config = None;
+    let mut native_capture_config = None;
+    let mut native_capture_digest = None;
     let mut observed_turn_output = None;
     let mut capture_record_path = None;
     let mut remember_dev_owner = false;
@@ -70,7 +85,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut output_generation_session_id = None;
     let mut native_profile_selected = false;
     let mut timeout_ms = 120_000_u64;
-    let mut args = arguments.into_iter();
+    let mut args = arguments;
     while let Some(flag) = args.next() {
         if flag == "--help" {
             return Ok(Invocation::Help);
@@ -112,6 +127,18 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                 if capture_record_path.replace(PathBuf::from(value)).is_some() {
                     return Err("capture record destination must be supplied only once".into());
                 }
+            }
+            "--native-capture-config" => {
+                if native_capture_config.is_some() {
+                    return Err("duplicate --native-capture-config".into());
+                }
+                native_capture_config = Some(PathBuf::from(value));
+            }
+            "--native-capture-config-digest" => {
+                if native_capture_digest.is_some() {
+                    return Err("duplicate --native-capture-config-digest".into());
+                }
+                native_capture_digest = Some(value);
             }
             "--intelligence-run-id" => intelligence_run_id = Some(value),
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
@@ -188,7 +215,8 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                         .into(),
                 );
             }
-            if observed_turn_output.is_some() || capture_record_path.is_some() || remember_dev_owner {
+            if observed_turn_output.is_some() || capture_record_path.is_some() || remember_dev_owner
+            {
                 return Err(
                     "output generation requires separate per-step observation/capture ownership"
                         .into(),
@@ -212,6 +240,18 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         }
     };
     let journal = journal.ok_or("--journal is required")?;
+    let native_capture_config = match (native_capture_config, native_capture_digest) {
+        (None, None) => None,
+        (Some(path), Some(digest)) if path.is_absolute() && intelligence.is_some() => {
+            Some((path, digest))
+        }
+        (Some(_), Some(_)) => {
+            return Err(
+                "native capture requires an absolute configuration and intelligence handoff".into(),
+            );
+        }
+        _ => return Err("--native-capture-config and its digest must be supplied together".into()),
+    };
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
     }
@@ -227,6 +267,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         context_delivery,
         final_use_authority_config: final_use_authority_config
             .ok_or("--final-use-authority-config is required")?,
+        native_capture_config,
         intelligence,
         observed_turn_output,
         capture_record_path,

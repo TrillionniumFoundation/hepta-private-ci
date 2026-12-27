@@ -24,13 +24,14 @@ REQUIREMENTS = {
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
-    "codex-hepta-agentd": ("codex", "hepta-joint-propose"),
+    "codex-hepta-agentd": ("codex", "hepta-infer-worker", "hepta-joint-propose"),
     "codex-hepta-neuron": ("hepta-joint-propose",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),
     "codex-code-mode-host": ("codex-code-mode-host", "code-mode-host"),
     "test_arg0_preflight": ("codex-arg0", "arg0"),
+    "hepta-infer-worker": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
     "hepta-joint-propose": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),

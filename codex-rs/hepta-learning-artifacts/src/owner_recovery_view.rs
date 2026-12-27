@@ -53,9 +53,16 @@ pub(super) fn read_publication_checkpoints(
                 Err(error) => return Err(error.into()),
             }
         }
-        if !path.exists() {
-            missing_seen = true;
-            continue;
+        match fs::symlink_metadata(&path) {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                missing_seen = true;
+                continue;
+            }
+            Err(error) => return Err(error.into()),
+            Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_file() => {
+                return Err(ArtifactOwnerHostError::PathBoundary);
+            }
+            Ok(_) => {}
         }
         if missing_seen {
             return Err(ArtifactOwnerHostError::CheckpointGap);

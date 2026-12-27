@@ -210,23 +210,37 @@ impl ArtifactPublicationTransactionV1 {
             .records()
             .last()
             .ok_or(ArtifactPublicationError::RegistryProjectionMismatch)?;
-        if record.predecessor_chain_digest != self.intent.expected_registry_predecessor_head {
-            return Err(ArtifactPublicationError::RegistryPredecessorMismatch);
-        }
-        let ArtifactEvent::Register { manifest: v1, .. } = &record.event else {
-            return Err(ArtifactPublicationError::RegistryProjectionMismatch);
-        };
-        if v1
-            != &crate::published_manifest::project_published_manifest_v2(
-                &self.intent.admission.validated_manifest,
-            )
-        {
-            return Err(ArtifactPublicationError::RegistryProjectionMismatch);
+        if matches!(&record.event, ArtifactEvent::Register { .. }) {
+            if record.predecessor_chain_digest != self.intent.expected_registry_predecessor_head {
+                return Err(ArtifactPublicationError::RegistryPredecessorMismatch);
+            }
+            let ArtifactEvent::Register { manifest: v1, .. } = &record.event else {
+                return Err(ArtifactPublicationError::RegistryProjectionMismatch);
+            };
+            if v1
+                != &crate::published_manifest::project_published_manifest_v2(
+                    &self.intent.admission.validated_manifest,
+                )
+            {
+                return Err(ArtifactPublicationError::RegistryProjectionMismatch);
+            }
+        } else {
+            self.validate_registry_projection(registry)?;
         }
 
         self.registry_receipt = Some(receipt);
         self.phase = ArtifactPublicationPhaseV1::RegistryDurable;
         self.refresh_state_digest();
+        Ok(())
+    }
+
+    /// Validate the complete V2 projection and the bounded state suffix.
+    /// This observation neither advances a phase nor grants publication authority.
+    pub fn validate_registry_projection(
+        &self,
+        registry: &ArtifactRegistry,
+    ) -> Result<(), ArtifactPublicationError> {
+        crate::publication_registry_suffix::validate_registry_suffix(&self.intent, registry)?;
         Ok(())
     }
 
@@ -481,6 +495,7 @@ pub enum ArtifactPublicationError {
     PayloadMismatch,
     RegistryPredecessorMismatch,
     RegistryProjectionMismatch,
+    UnsupportedMultiPredecessorLineage,
     RegistryReceiptMismatch,
     WitnessReceiptMismatch,
     AcknowledgementTime,
@@ -502,6 +517,7 @@ impl StdError for ArtifactPublicationError {
             | Self::PayloadMismatch
             | Self::RegistryPredecessorMismatch
             | Self::RegistryProjectionMismatch
+            | Self::UnsupportedMultiPredecessorLineage
             | Self::RegistryReceiptMismatch
             | Self::WitnessReceiptMismatch
             | Self::AcknowledgementTime
@@ -914,3 +930,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "publication_tests.rs"]
+mod original_publication_tests;

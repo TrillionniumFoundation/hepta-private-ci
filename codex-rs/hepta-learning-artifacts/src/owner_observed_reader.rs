@@ -33,6 +33,8 @@ impl ArtifactOwnerCurrentReaderV1 {
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             required_current_head,
             observation_fence: Some(observation_fence),
+            #[cfg(target_os = "linux")]
+            complete_withdrawals: None,
         })
     }
 

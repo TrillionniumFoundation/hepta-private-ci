@@ -6,6 +6,7 @@ use crate::AgentdNotesPreviousRecoveryLaunch;
 use crate::notes_recovery_process::ProcessRecoveryChannel;
 use codex_hepta_memory::NotesRecoveryChannel;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 use std::io::BufRead;
 use std::io::BufReader;
 use std::os::fd::FromRawFd;
@@ -187,10 +188,36 @@ fn read_document(path: &Path) -> Result<serde_json::Value, Box<dyn Error>> {
     Ok(serde_json::from_slice(&bytes)?)
 }
 
+#[derive(Clone, Copy)]
+enum CheckpointInput {
+    CurrentV2,
+    LegacyV1,
+}
+
 #[tokio::test]
 #[ignore = "requires explicitly isolated Xvfb and pinned durable Session/App/recovery binaries"]
 async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
 -> Result<(), Box<dyn Error>> {
+    run_original_owner_checkpoint_recovery(CheckpointInput::CurrentV2).await
+}
+
+#[tokio::test]
+#[ignore = "requires explicitly isolated Xvfb and pinned durable Session/App/recovery binaries"]
+async fn notes_actual_app_legacy_checkpoint_original_owner_reopen_and_helper_ack_restart()
+-> Result<(), Box<dyn Error>> {
+    run_original_owner_checkpoint_recovery(CheckpointInput::LegacyV1).await
+}
+
+async fn run_original_owner_checkpoint_recovery(
+    checkpoint_input: CheckpointInput,
+) -> Result<(), Box<dyn Error>> {
+    let started = Instant::now();
+    let stage = |name: &str| {
+        eprintln!(
+            "HEPTA_NOTES_CRASH_STAGE {name} elapsed_ms={}",
+            started.elapsed().as_millis()
+        );
+    };
     if std::env::var("TRILL_NOTES_PROBE_ISOLATED").as_deref() != Ok("1")
         || std::env::var_os("DISPLAY").is_none()
     {
@@ -208,6 +235,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
     let session_sha = Sha256Digest::for_bytes(&fs::read(&session_binary)?);
     let app_sha = Sha256Digest::for_bytes(&fs::read(&app_binary)?);
     let helper_sha = Sha256Digest::for_bytes(&fs::read(&helper_binary)?);
+    stage("companion_binaries_pinned");
     let NotesHostFixture {
         directory,
         config,
@@ -217,6 +245,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         final_use,
         primary_device,
     } = notes_host_fixture().await?;
+    stage("original_owner_prepared");
     let state = directory.path().join("durable-notes");
     let authority = operations.authority.clone();
     let verifier = operations.verifier.clone();
@@ -238,9 +267,12 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
             },
         )
         .await?;
+    stage("old_session_bootstrapped");
     old_session.instance = Some(old.session_instance.clone());
     let (host, _) = operations.attach(Arc::new(host)).await?;
+    stage("original_dispatcher_attached");
     let old_first_frame = old_session.wait_for_notes_layout(&old).await?;
+    stage("old_notes_first_frame");
     let app_pidfd = retained_app_pidfd(&old_session, &old)?;
     let operation_id = "notes-real-crash-original-owner";
     let text = "Original Hepta owner survives Notes crash / 中文";
@@ -267,6 +299,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         .await?;
     assert_eq!(lost.state, LocalOutcomeState::Indeterminate);
     assert!(lost.target_receipt.is_none());
+    stage("original_effect_reply_lost");
     let old_document = document_path(&state, &old);
     let deadline = Instant::now() + Duration::from_secs(/*secs*/ 5);
     loop {
@@ -281,6 +314,31 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         tokio::time::sleep(Duration::from_millis(/*millis*/ 25)).await;
     }
     kill_and_observe_reap(&old_session, app_pidfd)?;
+    stage("actual_app_killed_and_reaped");
+    let mut checkpoint = read_document(&old_document)?;
+    assert_eq!(checkpoint["format"], "trill.notes.checkpoint");
+    assert_eq!(checkpoint["schema_version"], 2);
+    let legacy_bytes = if matches!(checkpoint_input, CheckpointInput::LegacyV1) {
+        // The actual App is dead. Reproduce only the historical file envelope;
+        // original text, revision, target and exact receipts remain unchanged.
+        checkpoint
+            .as_object_mut()
+            .ok_or("checkpoint object")?
+            .remove("format");
+        checkpoint["schema_version"] = serde_json::json!(1);
+        let bytes = serde_json::to_vec(&checkpoint)?;
+        let mut file = fs::OpenOptions::new()
+            .write(true)
+            .truncate(true)
+            .open(&old_document)?;
+        std::io::Write::write_all(&mut file, &bytes)?;
+        file.sync_all()?;
+        fs::File::open(old_document.parent().ok_or("checkpoint directory")?)?.sync_all()?;
+        stage("historical_checkpoint_envelope_prepared");
+        Some(bytes)
+    } else {
+        None
+    };
     assert_eq!(effect_probe.effect_attempts.load(Ordering::SeqCst), 1);
     assert_eq!(effect_probe.complete_fault_writes.load(Ordering::SeqCst), 1);
     let issuer_requests = issuer.requests.load(Ordering::SeqCst);
@@ -299,6 +357,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
     drop(runtime);
     let store = Arc::try_unwrap(store).map_err(|_| "original read-side store is still retained")?;
     store.close().await;
+    stage("original_writer_closed");
     let reopened = AgentdProductionWriterHost::open_with_recovery(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&cut),
@@ -308,6 +367,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         generation,
     )
     .await?;
+    stage("original_writer_reopened_at_exact_cut");
     assert_eq!(
         reopened.writer().status(operation_id).await?,
         LocalOutcomeState::Indeterminate
@@ -319,6 +379,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         .await?;
     current_session.instance = Some(current.session_instance.clone());
     let current_first_frame = current_session.wait_for_notes_layout(&current).await?;
+    stage("current_notes_first_frame");
     assert_ne!(old, current);
     let current_document = document_path(&state, &current);
     let fresh = fs::read(&current_document)?;
@@ -354,6 +415,14 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         )
         .await?;
     process.start()?;
+    stage("previous_recovery_helper_started");
+    if let Some(bytes) = &legacy_bytes {
+        assert_eq!(
+            fs::read(&old_document)?,
+            *bytes,
+            "opening legacy data must not rewrite it"
+        );
+    }
     assert_eq!(
         host.destination_count(),
         1,
@@ -373,8 +442,11 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         host.writer().status(operation_id).await?,
         LocalOutcomeState::Committed
     );
+    stage("original_operation_reconciled_and_committed");
     assert!(traffic.dropped.load(Ordering::SeqCst));
     let retired = read_document(&old_document)?;
+    assert_eq!(retired["format"], "trill.notes.checkpoint");
+    assert_eq!(retired["schema_version"], 2);
     assert!(retired["pending_receipt"].is_null());
     assert_eq!(retired["retired_receipt"]["operation_id"], operation_id);
     assert_eq!(retired["revision"], 1);
@@ -387,6 +459,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         0
     );
     assert_eq!(process.starts_for_test(), 2);
+    stage("helper_restarted_and_retirement_replayed");
     let observed = traffic
         .observed
         .lock()
@@ -439,6 +512,8 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
             .is_err()
     );
     let evidence = serde_json::json!({"schema_version":1,"profile":"test-authority-original-sqlite-owner-real-notes-crash",
+        "checkpoint_input":if matches!(checkpoint_input, CheckpointInput::LegacyV1) {"legacy_v1"} else {"current_v2"},
+        "checkpoint_schema_after_retirement":2,"legacy_checkpoint_open_preserved_bytes":legacy_bytes.is_some(),
         "production_authority":false,"native_kernel_qualified":false,"power_loss_qualified":false,"pixels_qualified":false,
         "session_sha256":session_sha.as_str(),"app_sha256":app_sha.as_str(),"recovery_helper_sha256":helper_sha.as_str(),
         "old_target":old,"current_target":current,"operation_id":operation_id,
@@ -464,6 +539,7 @@ async fn notes_actual_app_crash_original_owner_reopen_and_helper_ack_restart()
         )?;
     }
     eprintln!("HEPTA_NOTES_CRASH_OWNER_QUALIFICATION={evidence}");
+    stage("qualification_evidence_retained");
     drop(host);
     drop(traffic);
     drop(process);

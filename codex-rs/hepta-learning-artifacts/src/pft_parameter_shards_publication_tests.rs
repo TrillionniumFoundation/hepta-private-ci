@@ -812,3 +812,6 @@ fn partial_sidecar_io_retains_prepared_and_fences_unrelated_operations() {
         .fixture("exact recovery succeeds");
     assert_eq!(owner.recovery_required(), None);
 }
+
+#[path = "owner_pending_retirement_pft_tests.rs"]
+mod retirement_tests;

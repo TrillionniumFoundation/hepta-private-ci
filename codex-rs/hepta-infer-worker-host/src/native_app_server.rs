@@ -27,6 +27,8 @@ use codex_app_server_protocol::ServerNotification;
 use codex_app_server_protocol::ThreadItem;
 use codex_app_server_protocol::ThreadReadLiveParams;
 use codex_app_server_protocol::ThreadReadLiveResponse;
+use codex_app_server_protocol::ThreadReadParams;
+use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
 use codex_app_server_protocol::ThreadUnsubscribeParams;
@@ -48,6 +50,7 @@ use codex_hepta_codex_adapter::TURN_START_METHOD_ID;
 use codex_hepta_codex_adapter::adapt_observed_event;
 use codex_hepta_codex_adapter::adapt_observed_server_rejection;
 use codex_hepta_codex_adapter::adapt_observed_thread_read_live_reconciliation;
+use codex_hepta_codex_adapter::adapt_observed_thread_read_reconciliation;
 use codex_hepta_codex_adapter::adapt_request;
 use codex_hepta_codex_adapter::request_digest as codex_request_digest;
 use codex_hepta_contracts::AgentId;
@@ -101,6 +104,8 @@ mod control;
 mod control_backend;
 #[path = "native_generation.rs"]
 mod generation;
+#[path = "native_reconciliation_history.rs"]
+mod reconciliation_history;
 #[path = "native_recovery.rs"]
 mod recovery;
 #[cfg(all(test, unix))]
@@ -238,6 +243,13 @@ use tokio::time::timeout;
 use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
+// Fixed semantics of the persistent-history admission domain, shared with
+// request construction. Embedding-owned policies retain their own authority.
+const PERSISTENT_HISTORY_POLICY: [(&str, bool); 2] = [
+    ("features.memories", false),
+    ("memories.generate_memories", false),
+];
+
 const MAX_PROMPT_BYTES: usize = 32 * 1024;
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 const MAX_STOP_REASON_BYTES: usize = 4096;
@@ -269,30 +281,35 @@ fn append_stop_reason(existing: Option<String>, note: String) -> String {
 
 #[cfg(test)]
 struct FinalRevalidationTestHook {
+    request_id: &'static str,
     reached: tokio::sync::Notify,
     release: tokio::sync::Notify,
 }
 
 #[cfg(test)]
 static FINAL_REVALIDATION_TEST_HOOK: std::sync::OnceLock<
-    std::sync::Mutex<Option<std::sync::Arc<FinalRevalidationTestHook>>>,
+    std::sync::Mutex<
+        std::collections::BTreeMap<&'static str, std::sync::Arc<FinalRevalidationTestHook>>,
+    >,
 > = std::sync::OnceLock::new();
 
 #[cfg(test)]
 fn install_final_revalidation_test_hook(hook: std::sync::Arc<FinalRevalidationTestHook>) {
-    *FINAL_REVALIDATION_TEST_HOOK
-        .get_or_init(|| std::sync::Mutex::new(None))
+    let previous = FINAL_REVALIDATION_TEST_HOOK
+        .get_or_init(|| std::sync::Mutex::new(std::collections::BTreeMap::new()))
         .lock()
-        .expect("final revalidation test hook lock") = Some(hook);
+        .expect("final revalidation test hook lock")
+        .insert(hook.request_id, hook);
+    assert!(previous.is_none(), "duplicate final revalidation test hook");
 }
 
 #[cfg(test)]
-async fn pause_before_final_revalidation_for_test() {
+async fn pause_before_final_revalidation_for_test(request_id: &str) {
     let hook = FINAL_REVALIDATION_TEST_HOOK
-        .get_or_init(|| std::sync::Mutex::new(None))
+        .get_or_init(|| std::sync::Mutex::new(std::collections::BTreeMap::new()))
         .lock()
         .expect("final revalidation test hook lock")
-        .take();
+        .remove(request_id);
     if let Some(hook) = hook {
         hook.reached.notify_one();
         hook.release.notified().await;
@@ -329,13 +346,15 @@ pub struct NativeWorkerConfig {
     pub timeout: Duration,
 }
 
-/// A real provider client. Each new request uses a fresh ephemeral thread
-/// behind the exact Agent identity. The control journal owns dispatch identity,
-/// local slot admission and settlement; duplicate requests never start a turn.
+/// A real provider client. New requests use fresh ephemeral threads by default.
+/// Persistent thread history requires explicit local-owner opt-in. The control
+/// journal owns dispatch identity, local admission and settlement; duplicates
+/// never start another turn.
 pub struct AppServerModelDriver {
     config: NativeWorkerConfig,
     turn_start_authorizer: Option<Arc<dyn TurnStartAuthorizer>>,
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
+    persistent_thread_history: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -381,7 +400,21 @@ impl AppServerModelDriver {
             config,
             turn_start_authorizer: None,
             observation_owner: None,
+            persistent_thread_history: false,
         })
+    }
+
+    /// Explicitly retain this driver's new thread histories in the exact Agent's
+    /// existing Codex history store for later reconciliation. Prompts, attached
+    /// context and responses may be retained; default drivers remain ephemeral.
+    /// This mode requests ordinary automatic memories be disabled. Independent
+    /// host policies still apply; it cannot guarantee no background work or fees.
+    /// It grants no Hepta capture, training, sharing, replay or payment authority.
+    /// Recovery still requires an actually readable, exactly correlated terminal;
+    /// a completed notification alone does not prove durable history.
+    pub fn with_persistent_thread_history(mut self) -> Self {
+        self.persistent_thread_history = true;
+        self
     }
 
     /// Attach the trusted-host final-use port. The production CLI requires this
@@ -402,8 +435,9 @@ impl AppServerModelDriver {
     }
 
     /// Reconcile a previously prepared/dispatched operation without issuing a
-    /// new turn/start. Only an opaque thread/readLive response from the current
-    /// exact-generation Agent/App Server may settle the durable record.
+    /// new turn/start. Ephemeral recovery uses the consumed-publication barrier
+    /// of thread/readLive; explicit persistent history uses thread/read. Both
+    /// require an opaque response from the exact-generation Agent/App Server.
     pub(super) async fn reconcile_existing(
         &self,
         record: &NativeRunRecord,
@@ -535,36 +569,75 @@ impl AppServerModelDriver {
             return Err("durable runtime.codex request digest mismatch during recovery".into());
         }
 
-        let observed = match timeout(
-            RPC_TIMEOUT,
-            client.request_typed_observed_response::<ThreadReadLiveResponse>(
-                ClientRequest::ThreadReadLive {
-                    request_id: RequestId::Integer(20),
-                    params: ThreadReadLiveParams {
-                        thread_id: dispatch.thread_id.clone(),
-                        session_id: session_id.to_string(),
+        let (thread, receipt) = if self.persistent_thread_history {
+            let observed = match timeout(
+                RPC_TIMEOUT,
+                client.request_typed_observed_response::<ThreadReadResponse>(
+                    ClientRequest::ThreadRead {
+                        request_id: RequestId::Integer(20),
+                        params: ThreadReadParams {
+                            thread_id: dispatch.thread_id.clone(),
+                            include_turns: true,
+                        },
                     },
-                },
-            ),
-        )
-        .await
-        {
-            Ok(Ok(observed)) => observed,
-            _ => {
+                ),
+            )
+            .await
+            {
+                Ok(Ok(observed)) => observed,
+                _ => {
+                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                    return Ok(None);
+                }
+            };
+            if observed.response().thread.ephemeral
+                || observed.response().thread.model_provider != dispatch.model_provider
+            {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                return Ok(None);
+                return Err(
+                    "reconciled persistent history identity does not match durable dispatch".into(),
+                );
             }
+            let receipt = adapt_observed_thread_read_reconciliation(
+                &intent,
+                &record.request.request_id,
+                &expected_input,
+                &observed,
+            )?;
+            (observed.into_response().thread, receipt)
+        } else {
+            let observed = match timeout(
+                RPC_TIMEOUT,
+                client.request_typed_observed_response::<ThreadReadLiveResponse>(
+                    ClientRequest::ThreadReadLive {
+                        request_id: RequestId::Integer(20),
+                        params: ThreadReadLiveParams {
+                            thread_id: dispatch.thread_id.clone(),
+                            session_id: session_id.to_string(),
+                        },
+                    },
+                ),
+            )
+            .await
+            {
+                Ok(Ok(observed)) => observed,
+                _ => {
+                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                    return Ok(None);
+                }
+            };
+            if observed.response().thread.model_provider != dispatch.model_provider {
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                return Err("reconciled model provider does not match durable dispatch".into());
+            }
+            let receipt = adapt_observed_thread_read_live_reconciliation(
+                &intent,
+                &record.request.request_id,
+                &expected_input,
+                &observed,
+            )?;
+            (observed.into_response().thread, receipt)
         };
-        if observed.response().thread.model_provider != dispatch.model_provider {
-            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-            return Err("reconciled model provider does not match durable dispatch".into());
-        }
-        let receipt = adapt_observed_thread_read_live_reconciliation(
-            &intent,
-            &record.request.request_id,
-            &expected_input,
-            &observed,
-        )?;
         let Some(receipt) = receipt else {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Ok(None);
@@ -574,7 +647,13 @@ impl AppServerModelDriver {
             .as_ref()
             .ok_or("reconciled terminal receipt omitted turn id")?
             .as_str();
-        let turn = validation::reconciled_turn(record, &observed.response().thread.turns, turn_id)?;
+        let turn = match validation::reconciled_turn(record, &thread.turns, turn_id) {
+            Ok(turn) => turn,
+            Err(error) => {
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                return Err(error);
+            }
+        };
 
         let output_text = match collect_agent_output(&turn.items) {
             Ok(text) => text.unwrap_or_default(),
@@ -594,7 +673,7 @@ impl AppServerModelDriver {
             ),
             _ => {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                return Err("thread/readLive reconciliation produced nonterminal status".into());
+                return Err("thread history reconciliation produced nonterminal status".into());
             }
         };
         let mut output = NativeRunOutput {
@@ -619,7 +698,10 @@ impl AppServerModelDriver {
                     .to_string(),
             ),
         };
-        retain_reconciled_native_facts(&mut output, record.observation.as_ref());
+        if let Err(error) = reconciliation_history::retain_local_history(record, &mut output) {
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err(error);
+        }
         let _ =
             verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT).await;
         downgrade_for_owner_loss(&mut output);
@@ -724,7 +806,13 @@ impl AppServerModelDriver {
                     cwd: health.workspace.to_str().map(str::to_string),
                     approval_policy: Some(AskForApproval::Never),
                     sandbox: Some(SandboxMode::ReadOnly),
-                    ephemeral: Some(true),
+                    ephemeral: Some(!self.persistent_thread_history),
+                    config: self.persistent_thread_history.then(|| {
+                        PERSISTENT_HISTORY_POLICY
+                            .into_iter()
+                            .map(|(key, value)| (key.to_string(), serde_json::Value::Bool(value)))
+                            .collect()
+                    }),
                     environments: Some(Vec::new()),
                     ..Default::default()
                 },
@@ -732,12 +820,16 @@ impl AppServerModelDriver {
         )
         .await
         .map_err(|error| format!("App Server thread/start RPC timed out: {error}"))??;
+        if started.thread.ephemeral == self.persistent_thread_history {
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err("provider substituted the requested thread history mode".into());
+        }
         if started.model != self.config.model {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("provider substituted the requested model".into());
         }
         // Recheck the actual generation after connecting and creating the
-        // ephemeral thread. Only now acquire the retrieval result that will be
+        // thread. Only now acquire the retrieval result that will be
         // attached to turn/start. Agentd performs exact owner-cut, candidate
         // and retrieval-context revalidation before returning this value, so
         // preparatory provider I/O cannot leave an older context parked across
@@ -1022,7 +1114,7 @@ impl AppServerModelDriver {
                 .as_ref()
                 .is_some_and(|capture| capture.has_finite_cell_inputs_for_test())
         {
-            pause_before_final_revalidation_for_test().await;
+            pause_before_final_revalidation_for_test(request_id).await;
         }
         if let Some(snapshot) = context.as_ref() {
             let revalidated = match owner.revalidate_cognitive_context(snapshot).await {

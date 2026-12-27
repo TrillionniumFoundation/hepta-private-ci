@@ -466,6 +466,7 @@ fn maximum_retained_shape_leaves_room_for_durable_cancellation() {
             RunRecord {
                 snapshot: snapshot(&id),
                 incarnation: u64::try_from(index + 1).unwrap(),
+                instance: Arc::new(()),
                 revision: if closed { 3 } else { 2 },
                 phase: if closed {
                     RunPhase::Cancelled
@@ -629,4 +630,60 @@ fn checksum_valid_incarnation_aliases_and_counter_drift_are_rejected() {
             Err(AgentRunError::PersistenceUnavailable)
         ));
     }
+}
+
+#[test]
+fn capture_pin_survives_live_journal_transactions_but_not_cold_reopen() {
+    let home = Home::new();
+    let mut owner = create(&home);
+    owner
+        .start_run(/*now_ms*/ 100, snapshot("run.1"))
+        .expect("actual admitted run");
+    let (_, admitted_pin) = owner
+        .run_with_snapshot("run.1")
+        .expect("pin from the actual retained owner");
+    let attached = owner
+        .attach_context(
+            /*now_ms*/ 200,
+            /*expected_revision*/ 1,
+            attachment(),
+        )
+        .expect("real journal transaction");
+    let (receipt, attached_pin) = owner
+        .run_with_snapshot("run.1")
+        .expect("same live run after journal commit");
+    assert_eq!(receipt, attached);
+    assert!(admitted_pin.same_instance(&attached_pin));
+    let before_retry = std::fs::read(home.path()).expect("actual committed journal");
+    assert!(
+        owner
+            .attach_context(
+                /*now_ms*/ 200,
+                /*expected_revision*/ 1,
+                attachment()
+            )
+            .expect("exact retry")
+            .idempotent
+    );
+    assert_eq!(
+        std::fs::read(home.path()).expect("journal after exact retry"),
+        before_retry
+    );
+    let encoded = serde_json::to_value(owner.runs.get("run.1").expect("actual retained run"))
+        .expect("qualification journal record");
+    assert!(
+        encoded.get("instance").is_none(),
+        "a live capability cannot be serialized as replayable authority"
+    );
+    drop(owner);
+    let restored = reopen(&home);
+    let (receipt, restored_pin) = restored
+        .run_with_snapshot("run.1")
+        .expect("actual cold journal restoration");
+    assert_eq!(receipt, attached);
+    assert_eq!(restored_pin.snapshot, attached_pin.snapshot);
+    assert!(
+        !restored_pin.same_instance(&attached_pin),
+        "equal retained snapshot content cannot authorize an old live pin"
+    );
 }

@@ -754,3 +754,17 @@ mod clock_recovery_tests;
 
 #[path = "typed_candidate_owner_positive_tests.rs"]
 mod typed_candidate_owner_positive_tests;
+
+#[path = "owner_service_complete_withdrawal_original_tests.rs"]
+mod complete_withdrawal_original;
+#[cfg(unix)]
+#[path = "owner_current_closure_tests.rs"]
+mod current_closure_tests;
+#[cfg(unix)]
+#[path = "owner_drain_staging_original_tests.rs"]
+mod original_drain_staging;
+#[path = "owner_service_original_frontier_tests.rs"]
+mod original_frontier;
+#[cfg(unix)]
+#[path = "owner_pending_retirement_tests.rs"]
+mod retirement_tests;

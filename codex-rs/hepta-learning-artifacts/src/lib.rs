@@ -81,6 +81,7 @@ pub use production_owner::ArtifactCasLatencySnapshotV1;
 pub use production_owner::ArtifactCasOwnerV1;
 pub use production_owner::ArtifactLoadReceiptV1;
 pub use production_owner::ArtifactWriteReceiptV1;
+pub use production_owner::CELL_DEFINITION_REGISTRY_SCHEMA_V1;
 pub use production_owner::CellDefinitionOwnerV1;
 pub use production_owner::CellDefinitionPublicationReceiptV1;
 pub use production_owner::CellDefinitionRecordV1;
@@ -117,6 +118,7 @@ pub use typed_role::TypedRoleStepReceiptV1;
 pub use typed_role::is_generic_learned_role;
 
 mod admin;
+mod admission_storage;
 mod admission_v3;
 mod cell_bundle;
 mod cell_head_bundle;
@@ -153,6 +155,7 @@ mod pft_parameter_shards;
 mod pin_accounting;
 mod pinned;
 mod publication;
+mod publication_registry_suffix;
 mod published_manifest;
 mod registry;
 mod selected;
@@ -200,8 +203,12 @@ pub use cell_parameter_bundle::CellParameterBundlePublishRequestV1;
 pub use cell_parameter_bundle::CellParameterBundleReceiptV1;
 pub use cell_parameter_bundle::CellParameterBundleV1;
 pub use cell_parameter_bundle_owner::CellParameterBundleOwnerV1;
+pub use cell_parameter_bundle_wire::CellParameterBundleOwnerSnapshotWireV1;
 pub use cell_parameter_bundle_wire::CellParameterBundleWireErrorV1;
+pub use cell_parameter_bundle_wire::CellParameterBundleWireV1;
+pub use cell_parameter_bundle_wire::decode_cell_parameter_bundle_owner_snapshot_v1;
 pub use cell_parameter_bundle_wire::decode_cell_parameter_bundle_wire_v1;
+pub use cell_parameter_bundle_wire::encode_cell_parameter_bundle_owner_snapshot_v1;
 pub use cell_parameter_bundle_wire::encode_cell_parameter_bundle_wire_v1;
 pub use closure_v2::ArtifactClosureError;
 pub use closure_v2::ArtifactLifecycleEventV1;
@@ -445,3 +452,28 @@ pub use storage::write_registry_snapshot;
 pub use storage::write_registry_snapshot_beneath;
 pub use storage_hygiene::OrphanCleanupDispositionV1;
 pub use storage_hygiene::cleanup_zero_length_orphan_beneath;
+
+pub use admission_storage::ArtifactAdmissionReceiptV3;
+pub use admission_storage::read_artifact_admission;
+pub use admission_storage::read_artifact_admission_by_digest;
+pub use admission_storage::read_artifact_admission_by_manifest_digest;
+pub use admission_storage::write_artifact_admission_beneath;
+pub use owner_host::ArtifactCurrentClosureV1;
+pub use owner_host::ArtifactCurrentClosureWithdrawalV1;
+#[cfg(target_os = "linux")]
+pub use owner_host::ArtifactOwnerReadErrorV1;
+pub use owner_host::ArtifactPublicationRetirementV1;
+#[cfg(target_os = "linux")]
+pub use owner_host::ArtifactReadLocalProgramV1;
+#[cfg(target_os = "linux")]
+pub use owner_host::ArtifactReadProcessV1;
+#[cfg(target_os = "linux")]
+pub use owner_host::ArtifactReadSessionPolicyV1;
+#[cfg(target_os = "linux")]
+pub use owner_host::ArtifactRootReadClientV1;
+pub use owner_host::ArtifactWithdrawnCurrentClosureV1;
+#[cfg(target_os = "linux")]
+pub use owner_host::RootArtifactCurrentReadV1;
+pub use owner_service::ArtifactPublicationHeadPreviewV1;
+pub use owner_service::LearningArtifactPublicationStatusV1;
+pub use pinned::VerifiedCurrentRegistryUseWindowV1;

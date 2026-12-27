@@ -46,6 +46,7 @@ use ed25519_dalek::SigningKey;
 use crate::ArtifactCasOwnerV1;
 use crate::ArtifactRegistry;
 use crate::ArtifactWriteReceiptV1;
+use crate::DurableStateError;
 use crate::DurableStateOwnerV1;
 use crate::ProductionOwnerError;
 use crate::StateCheckpointOwnerV1;
@@ -295,9 +296,42 @@ pub struct DecisionCellOwnerV1 {
     phase: DecisionCellPhaseV1,
     host_evidence_digest: Option<Digest32>,
     observer_evidence_digest: Option<Digest32>,
+    durability_recovery_required: bool,
 }
 
 impl DecisionCellOwnerV1 {
+    /// Whether this handle needs an explicit, authenticated file reopen.
+    /// Clones are staging snapshots, not independent host writer leases.
+    #[must_use]
+    pub fn durability_recovery_required(&self) -> bool {
+        self.durability_recovery_required
+    }
+
+    fn require_durable_ready(&self) -> Result<(), DecisionCellOwnerErrorV1> {
+        if self.durability_recovery_required {
+            return Err(DurableStateError::RecoveryRequired.into());
+        }
+        Ok(())
+    }
+
+    fn persist_candidate(
+        &mut self,
+        path: impl AsRef<std::path::Path>,
+        mut candidate: Self,
+        expected_digest: Option<Digest32>,
+    ) -> Result<(), DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
+        match candidate.persist_state_if_digest(path, expected_digest) {
+            Ok(_) => {
+                *self = candidate;
+                Ok(())
+            }
+            Err(error) => {
+                self.durability_recovery_required |= candidate.durability_recovery_required;
+                Err(error)
+            }
+        }
+    }
     pub fn new(
         definition: CellDefinitionV2,
         profile: CanonicalPolicyProfileV1,
@@ -391,6 +425,7 @@ impl DecisionCellOwnerV1 {
             },
             host_evidence_digest: None,
             observer_evidence_digest: None,
+            durability_recovery_required: false,
         })
     }
 
@@ -465,25 +500,32 @@ impl DecisionCellOwnerV1 {
     /// this DecisionCell. The policy artifact remains in CAS; this snapshot
     /// is the state half of the restart contract.
     pub fn persist_state(
-        &self,
+        &mut self,
         path: impl AsRef<Path>,
     ) -> Result<Digest32, DecisionCellOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist(
-            path,
-            &self.state_owner.snapshot(),
-        )?)
+        self.require_durable_ready()?;
+        let result = DurableStateOwnerV1::persist(path, &self.state_owner.snapshot());
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn persist_state_if_digest(
-        &self,
+        &mut self,
         path: impl AsRef<Path>,
         expected_digest: Option<Digest32>,
     ) -> Result<Digest32, DecisionCellOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist_if_digest(
+        self.require_durable_ready()?;
+        let result = DurableStateOwnerV1::persist_if_digest(
             path,
             &self.state_owner.snapshot(),
             expected_digest,
-        )?)
+        );
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn set_host_observer_evidence(
@@ -510,6 +552,7 @@ impl DecisionCellOwnerV1 {
         registry: &ArtifactRegistry,
         relative: impl AsRef<Path>,
     ) -> Result<DecisionArtifactLoadReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         let payload = decision_policy_artifact_payload_v1(&self.profile)?;
         let (bytes, cas_receipt) = self.artifact_owner.load_candidate(
@@ -558,6 +601,7 @@ impl DecisionCellOwnerV1 {
         uncertainty_ppm: u32,
         ood_ppm: u32,
     ) -> Result<CellRoleStepV1<DecisionResultV1>, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         if self.phase != DecisionCellPhaseV1::Ready {
             return Err(DecisionCellOwnerErrorV1::InvalidPhase(self.phase));
@@ -615,6 +659,7 @@ impl DecisionCellOwnerV1 {
     pub fn commit_successor_state(
         &mut self,
     ) -> Result<StateCommitReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         if self.phase != DecisionCellPhaseV1::Running {
             return Err(DecisionCellOwnerErrorV1::InvalidPhase(self.phase));
@@ -649,11 +694,14 @@ impl DecisionCellOwnerV1 {
         &mut self,
         path: impl AsRef<Path>,
     ) -> Result<StateCommitReceiptV1, DecisionCellOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot = DurableStateOwnerV1::predecessor_for_snapshot(
+            path.as_ref(),
+            &self.state_owner.snapshot(),
+        )?;
         let mut candidate = self.clone();
         let receipt = candidate.commit_successor_state()?;
-        candidate.persist_state_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -661,6 +709,7 @@ impl DecisionCellOwnerV1 {
         &self,
         expected: &CellRoleStepV1<DecisionResultV1>,
     ) -> Result<(), DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         let last = self
             .last
             .as_ref()
@@ -676,6 +725,7 @@ impl DecisionCellOwnerV1 {
     pub fn recover_restart(
         &mut self,
     ) -> Result<DecisionStateRecoveryReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         let loaded = self
             .loaded
@@ -696,6 +746,7 @@ impl DecisionCellOwnerV1 {
     }
 
     pub fn rollback(&mut self) -> Result<DecisionRollbackReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         let last = self
             .last
@@ -728,15 +779,19 @@ impl DecisionCellOwnerV1 {
         &mut self,
         path: impl AsRef<Path>,
     ) -> Result<DecisionRollbackReceiptV1, DecisionCellOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot = DurableStateOwnerV1::predecessor_for_snapshot(
+            path.as_ref(),
+            &self.state_owner.snapshot(),
+        )?;
         let mut candidate = self.clone();
         let receipt = candidate.rollback()?;
-        candidate.persist_state_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
     pub fn tombstone(&mut self) -> Result<DecisionTombstoneReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         if self.phase == DecisionCellPhaseV1::Tombstoned {
             return Err(DecisionCellOwnerErrorV1::Tombstoned);
         }
@@ -776,15 +831,19 @@ impl DecisionCellOwnerV1 {
         &mut self,
         path: impl AsRef<Path>,
     ) -> Result<DecisionTombstoneReceiptV1, DecisionCellOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot = DurableStateOwnerV1::predecessor_for_snapshot(
+            path.as_ref(),
+            &self.state_owner.snapshot(),
+        )?;
         let mut candidate = self.clone();
         let receipt = candidate.tombstone()?;
-        candidate.persist_state_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
     pub fn retire(&mut self) -> Result<(), DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         if self.phase == DecisionCellPhaseV1::Running {
             return Err(DecisionCellOwnerErrorV1::InvalidPhase(self.phase));

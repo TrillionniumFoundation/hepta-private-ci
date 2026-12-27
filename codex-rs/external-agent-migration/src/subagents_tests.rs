@@ -42,28 +42,13 @@ fn safe_yaml_raw_duplicates_tags_and_nonmapping_roots_are_rejected() {
     for raw in [
         "name: first\nname: second\ndescription: Review",
         "name: analyst\ndescription: &d safe\ndescription: *d",
+        "name: analyst\ndescription: !unreviewed tagged",
+        "name: !unreviewed analyst\ndescription: Review",
         "[name, description]",
     ] {
         let document = parse_document_content(&format!("---\n{raw}\n---\nBody.\n"));
         assert!(document.frontmatter_error.is_some(), "{raw}");
         assert!(document.frontmatter.is_empty(), "{raw}");
-        assert!(agent_metadata(&document).is_none(), "{raw}");
-    }
-
-    // Tagged values remain valid YAML but cannot supply a required scalar field.
-    for (raw, key) in [
-        (
-            "name: analyst\ndescription: !unreviewed tagged",
-            "description",
-        ),
-        ("name: !unreviewed analyst\ndescription: Review", "name"),
-    ] {
-        let document = parse_document_content(&format!("---\n{raw}\n---\nBody.\n"));
-        assert!(document.frontmatter_error.is_none(), "{raw}");
-        assert!(
-            matches!(document.frontmatter.get(key), Some(FrontmatterValue::Other)),
-            "{raw}",
-        );
         assert!(agent_metadata(&document).is_none(), "{raw}");
     }
 }

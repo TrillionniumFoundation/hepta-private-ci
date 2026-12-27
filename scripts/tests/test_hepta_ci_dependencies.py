@@ -881,7 +881,7 @@ class RuntimeBinaryTests(unittest.TestCase):
             (
                 "hepta-infer-worker-host",
                 "codex-hepta-infer-worker-host",
-                ["hepta-joint-propose"],
+                ["hepta-infer-worker", "hepta-joint-propose"],
             ),
             (
                 "rmcp-client",
@@ -1084,6 +1084,8 @@ class RuntimeBinaryTests(unittest.TestCase):
             "os.environ",
             {
                 "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex",
+                "CARGO_BIN_EXE_hepta-infer-worker": "/unverified/worker",
+                "CARGO_BIN_EXE_hepta_infer_worker": "/unverified/worker",
                 "CARGO_BIN_EXE_hepta-joint-propose": "/unverified/joint",
                 "CARGO_BIN_EXE_hepta_joint_propose": "/unverified/joint",
             },
@@ -1114,12 +1116,14 @@ class RuntimeBinaryTests(unittest.TestCase):
                     "-p",
                     "codex-hepta-infer-worker-host",
                     "--bin",
+                    "hepta-infer-worker",
+                    "--bin",
                     "hepta-joint-propose",
                     "--message-format=json-render-diagnostics",
                 ],
             ],
         )
-        artifact, joint = result["runtime_binary_artifacts"]
+        artifact, worker, joint = result["runtime_binary_artifacts"]
         self.assertEqual(artifact["target"], "codex")
         self.assertEqual(
             self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]
@@ -1132,6 +1136,15 @@ class RuntimeBinaryTests(unittest.TestCase):
         )
         self.assertEqual(
             self.test_environment["CARGO_BIN_EXE_hepta_joint_propose"], joint["path"]
+        )
+
+        self.assertEqual(worker["target"], "hepta-infer-worker")
+        self.assertEqual(worker["package"], "codex-hepta-infer-worker-host")
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_hepta-infer-worker"], worker["path"]
+        )
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_hepta_infer_worker"], worker["path"]
         )
 
     def test_arg0_shard_builds_and_binds_only_its_normal_main_fixture(self):

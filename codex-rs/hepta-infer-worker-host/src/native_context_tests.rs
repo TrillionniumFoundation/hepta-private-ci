@@ -242,6 +242,7 @@ async fn delivery_off_withholds_physical_context_but_keeps_revalidation_and_repl
     assert_eq!(durable.native_record("delivery-withhold"), Some(&withheld));
 
     let hook = Arc::new(FinalRevalidationTestHook {
+        request_id: "withheld-revocation",
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });

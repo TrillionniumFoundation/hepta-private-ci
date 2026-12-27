@@ -155,6 +155,7 @@ async fn run_with_admitted_evidence_store(
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let cell_evidence_runtime = config.take_cell_evidence_runtime();
+    let native_capture_process = config.take_native_capture_process();
     let mut learning_iteration = config.take_learning_iteration_bootstrap();
     let circuit_learning_delivery = learning_iteration
         .as_mut()
@@ -906,6 +907,15 @@ async fn run_with_admitted_evidence_store(
                 "cell-evidence-owner",
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
+        }
+        if let Some(owner) = native_capture_process {
+            let server = crate::native_capture_process_server::NativeCaptureProcessServerV1::bind(
+                owner,
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await?;
+            tasks.spawn_required("native-capture-owner", server.run())?;
         }
         if let Some(bootstrap) = neuron_generation {
             crate::neuron_generation_service::spawn_neuron_generation_service(

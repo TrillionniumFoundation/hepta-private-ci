@@ -737,3 +737,6 @@ fn prepared_original_publication_cannot_cross_a_durable_stop_or_reopen_its_conti
         stop
     );
 }
+
+#[path = "owner_complete_preparation_tests.rs"]
+mod complete_profile;

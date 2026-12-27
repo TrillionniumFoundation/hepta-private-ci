@@ -20,6 +20,8 @@ use codex_hepta_types::Digest32;
 
 pub(super) struct OwnerDurableControls {
     withdrawals: Option<DurableWithdrawalFloor>,
+    #[cfg(not(unix))]
+    portable_withdrawals: Option<crate::owner_host::PortableWithdrawalFloorV1>,
     pub(super) initial_draining: bool,
     drain_durable: bool,
     drain_uncertain: bool,
@@ -68,11 +70,22 @@ impl OwnerDurableControls {
         if let Some(floor) = &self.withdrawals {
             floor.require_complete(frontier)?;
         }
+        #[cfg(not(unix))]
+        if let Some(floor) = &self.portable_withdrawals {
+            floor.require_complete(frontier)?;
+        }
         Ok(())
     }
 
     pub(super) fn has_withdrawal_floor(&self) -> bool {
-        self.withdrawals.is_some()
+        #[cfg(unix)]
+        {
+            self.withdrawals.is_some()
+        }
+        #[cfg(not(unix))]
+        {
+            self.withdrawals.is_some() || self.portable_withdrawals.is_some()
+        }
     }
 
     pub(super) fn open(
@@ -82,6 +95,7 @@ impl OwnerDurableControls {
         binding: Digest32,
         frontier: &DatasetWithdrawalRegistry,
         require_durable_withdrawals: bool,
+        portable_floor: bool,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
         let root =
             std::fs::canonicalize(root).map_err(LearningArtifactOwnerServiceError::ControlIo)?;
@@ -99,10 +113,12 @@ impl OwnerDurableControls {
             trust.withdrawal_scope_digest,
             binding,
         );
-        let withdrawals = if require_durable_withdrawals
-            || floor
-                .exists()
-                .map_err(LearningArtifactOwnerServiceError::ControlIo)?
+        let use_modern_floor = cfg!(unix) || !portable_floor;
+        let withdrawals = if use_modern_floor
+            && (require_durable_withdrawals
+                || floor
+                    .exists()
+                    .map_err(LearningArtifactOwnerServiceError::ControlIo)?)
         {
             // A compatibility reopen cannot silently discard an existing floor.
             // The separately authenticated supplied frontier must extend it.
@@ -113,9 +129,26 @@ impl OwnerDurableControls {
         } else {
             None
         };
+        #[cfg(not(unix))]
+        let portable_withdrawals = if portable_floor {
+            let floor = crate::owner_host::PortableWithdrawalFloorV1::new(
+                &root,
+                &trust.registry_id,
+                trust.withdrawal_scope_digest,
+                binding,
+            );
+            floor.validate(frontier)?;
+            Some(floor)
+        } else {
+            None
+        };
         let withdrawal_uncertain = withdrawals.is_some();
+        #[cfg(not(unix))]
+        let withdrawal_uncertain = withdrawal_uncertain || portable_withdrawals.is_some();
         Ok(Self {
             withdrawals,
+            #[cfg(not(unix))]
+            portable_withdrawals,
             initial_draining,
             drain_durable: initial_draining,
             drain_uncertain: false,
@@ -182,7 +215,7 @@ impl LearningArtifactOwnerService {
     /// withdrawal floor. Compatibility mode without a floor returns false.
     #[must_use]
     pub fn withdrawal_frontier_is_durable(&self) -> bool {
-        self.controls.withdrawals.is_some() && self.withdrawals_settled()
+        self.controls.has_withdrawal_floor() && self.withdrawals_settled()
     }
 
     pub(super) fn withdrawals_settled(&self) -> bool {
@@ -214,6 +247,12 @@ impl LearningArtifactOwnerService {
             floor
                 .persist(&self.withdrawal_registry)
                 .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
+            self.controls.withdrawal_uncertain = false;
+        }
+        #[cfg(not(unix))]
+        if let Some(floor) = &self.controls.portable_withdrawals {
+            self.controls.withdrawal_uncertain = true;
+            floor.persist(&self.withdrawal_registry)?;
             self.controls.withdrawal_uncertain = false;
         }
         Ok(())

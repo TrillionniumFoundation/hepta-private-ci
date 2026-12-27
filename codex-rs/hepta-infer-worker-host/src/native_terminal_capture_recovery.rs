@@ -12,7 +12,6 @@ use std::time::Duration;
 use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
 use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
 use codex_hepta_agentd::SharedTerminalRuntimeReplyV1;
-use codex_hepta_agentd::SharedTerminalRuntimeRequestV1;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRecordV1;
 use codex_hepta_types::Digest32;
@@ -20,6 +19,7 @@ use tokio::time::Instant;
 use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
+use super::CaptureEndpointV1;
 use super::NativeDurableCaptureV1;
 use super::NativeObserverResponseStateV1;
 use super::Result;
@@ -35,7 +35,7 @@ use super::validate_request;
 /// The original ledger owner and Observer identity remain mandatory. No
 /// current training policy, signed Decision, or physical driver is required.
 pub struct NativeDurableCaptureRecoveryV1 {
-    pub(super) runtime: SharedTerminalRuntimeHandleV1,
+    pub(super) runtime: CaptureEndpointV1,
     pub(super) observer: UnixNativeTerminalObserverV1,
     pub(super) timeout: Duration,
 }
@@ -50,7 +50,7 @@ impl NativeDurableCaptureRecoveryV1 {
             return Err("durable capture timeout must be positive and at most 30 seconds".into());
         }
         Ok(Self {
-            runtime,
+            runtime: CaptureEndpointV1::Local(runtime),
             observer,
             timeout,
         })
@@ -126,13 +126,11 @@ impl NativeDurableCaptureRecoveryV1 {
             }
         }
         let signed = signed_response(&record, &self.observer)?;
-        let history = self
-            .runtime
-            .call(SharedTerminalRuntimeRequestV1::HistoricalOutcome {
-                predecessor: record.request.expected_predecessor.parse()?,
-                outcome: Box::new(signed.outcome),
-                evidence: Box::new(signed.outcome_evidence),
-            });
+        let history = self.runtime.historical(
+            record.request.ledger_binding_digest.parse()?,
+            record.request.expected_predecessor.parse()?,
+            signed,
+        );
         let reply = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Ok(stored(&record, "historical receipt query cancelled")),

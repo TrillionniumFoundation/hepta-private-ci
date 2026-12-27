@@ -515,7 +515,15 @@ fn sha256_bytes(value: &[u8]) -> String {
 }
 
 #[cfg(unix)]
-fn read_private_config(path: &Path) -> Result<Vec<u8>> {
+pub(crate) fn read_private_config(path: &Path) -> Result<Vec<u8>> {
+    open_private_config(path).map(|(_, bytes)| bytes)
+}
+
+/// Return the exact protected descriptor together with its bounded bytes.
+/// Retaining this file permits syncing an existing IPC intent before its one
+/// send; these public claims supply no signing or model-use authority.
+#[cfg(unix)]
+pub(crate) fn open_private_config(path: &Path) -> Result<(std::fs::File, Vec<u8>)> {
     use std::os::unix::fs::MetadataExt;
     use std::os::unix::fs::OpenOptionsExt;
 
@@ -544,11 +552,11 @@ fn read_private_config(path: &Path) -> Result<Vec<u8>> {
     if bytes.len() > MAX_CONFIG_BYTES {
         return Err("final-use authority config exceeds 64 KiB".into());
     }
-    Ok(bytes)
+    Ok((file, bytes))
 }
 
 #[cfg(not(unix))]
-fn read_private_config(_path: &Path) -> Result<Vec<u8>> {
+pub(crate) fn read_private_config(_path: &Path) -> Result<Vec<u8>> {
     Err("runtime.codex final-use authority configuration requires Unix".into())
 }
 

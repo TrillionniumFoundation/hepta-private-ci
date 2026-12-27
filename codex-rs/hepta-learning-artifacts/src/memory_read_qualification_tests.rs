@@ -3,11 +3,9 @@ use crate::ArtifactEvent;
 use crate::ArtifactKind;
 use crate::ArtifactManifest;
 use crate::CellParameterBundleManifestV1;
-use crate::MemoryReadStepReceiptV1;
 use crate::StateCommitReceiptV1;
 use crate::test_support::FixtureValue;
-use codex_hepta_cell_roles::CellRoleStepV1;
-use codex_hepta_cell_roles::MemoryReadResultV1;
+use codex_hepta_cell_roles::CellAdapterContextV1;
 use codex_hepta_cell_roles::RoleQualificationFaultKindV1;
 use codex_hepta_cell_roles::RoleQualificationOwnerErrorV1;
 use codex_hepta_memory_retrieval::RetrievalReceipt;
@@ -15,12 +13,12 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellCapabilityProfileV1;
 use codex_hepta_types::CellPersistenceClassV1;
 use codex_hepta_types::CellRoleV1;
-use codex_hepta_types::CellStepStatusV1;
 use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).fixture("id")
@@ -119,7 +117,11 @@ fn registry(manifest: &CellParameterBundleManifestV1) -> ArtifactRegistry {
 }
 
 #[derive(Clone, Debug)]
-struct FixtureExecutor;
+struct FixtureExecutor {
+    artifact: MemoryReadArtifactV1,
+    artifact_owner: MemoryReadArtifactOwnerV1,
+    state_bytes: Vec<u8>,
+}
 
 impl MemoryReadQualificationStepExecutorV1 for FixtureExecutor {
     fn execute_step(
@@ -128,37 +130,18 @@ impl MemoryReadQualificationStepExecutorV1 for FixtureExecutor {
         input_frontier_digest: Digest32,
         predecessor_state_digest: Digest32,
     ) -> Result<MemoryReadQualificationExecutionV1, MemoryReadQualificationExecutorErrorV1> {
-        let state_bytes = b"memory-read-successor-v2".to_vec();
-        let capability_digest = definition
-            .capability_digest()
-            .map_err(|_| MemoryReadQualificationExecutorErrorV1::Binding("capability"))?;
-        let step = codex_hepta_types::CellStepReceiptV1 {
+        let context = CellAdapterContextV1 {
             cell_id: definition.cell_id.clone(),
             generation: definition.generation,
             scope_digest: definition.scope_digest,
             role: CellRoleV1::MemoryRead,
-            capability_digest,
+            capability_digest: definition
+                .capability_digest()
+                .map_err(|_| MemoryReadQualificationExecutorErrorV1::Binding("capability"))?,
             input_frontier_digest,
             state_predecessor_digest: predecessor_state_digest,
-            state_successor_digest: Digest32::of_bytes(&state_bytes),
-            output_digest: digest(/*seed*/ 30),
-            uncertainty_ppm: 0,
-            ood_ppm: 0,
             resource_receipt_digest: digest(/*seed*/ 31),
             evidence_digest: digest(/*seed*/ 32),
-            status: CellStepStatusV1::Accepted,
-            authority: AuthorityPosture::DENY_ALL,
-        };
-        let result = MemoryReadResultV1 {
-            recall_receipt_digest: digest(/*seed*/ 33),
-            snapshot_digest: digest(/*seed*/ 34),
-            result_count: 1,
-            omitted_count: 0,
-            freshness_bound_digest: digest(/*seed*/ 35),
-        };
-        let role_step = CellRoleStepV1 {
-            result: result.clone(),
-            receipt: step,
         };
         let retrieval = RetrievalReceipt {
             query_id: id("query.memory-read"),
@@ -168,20 +151,13 @@ impl MemoryReadQualificationStepExecutorV1 for FixtureExecutor {
             omitted_count: 0,
             authority: AuthorityPosture::DENY_ALL,
         };
-        let receipt = MemoryReadStepReceiptV1 {
-            artifact_digest: digest(/*seed*/ 40),
-            query_digest: input_frontier_digest,
-            retrieval_receipt_digest: retrieval.receipt_digest,
-            cell_step_receipt: role_step.receipt.clone(),
-            replay_digest: digest(/*seed*/ 41),
-        };
+        let execution = self
+            .artifact_owner
+            .execute(&self.artifact, &context, input_frontier_digest, &retrieval)
+            .map_err(|_| MemoryReadQualificationExecutorErrorV1::Binding("adapter"))?;
         Ok(MemoryReadQualificationExecutionV1 {
-            execution: MemoryReadExecutionV1 {
-                result,
-                role_step,
-                receipt,
-            },
-            state_bytes,
+            execution,
+            state_bytes: self.state_bytes.clone(),
         })
     }
 }
@@ -212,23 +188,31 @@ fn setup() -> (
             definition.clone(),
             manifest,
             bytes,
-            /*host_evidence_digest*/ None,
-            /*observer_evidence_digest*/ None,
+            None,
+            None,
         )
         .fixture("materialized");
-    let mut state_owner =
-        DurableMemoryReadStateOwnerV1::new(definition.clone(), id("state.memory-read"), key)
-            .fixture("state owner");
+    let mut state_owner = DurableMemoryReadStateOwnerV1::new(
+        definition.clone(),
+        id("state.memory-read"),
+        key.clone(),
+    )
+    .fixture("state owner");
     let initial = state_owner
         .seed_initial_state(
             id("genesis.memory-read"),
             b"memory-read-genesis".to_vec(),
-            /*host_evidence_digest*/ None,
-            /*observer_evidence_digest*/ None,
+            None,
+            None,
         )
         .fixture("initial state");
     let state_path = root.join("state.snapshot");
     state_owner.persist(&state_path).fixture("state snapshot");
+    let executor = FixtureExecutor {
+        artifact: materialized.artifact.clone(),
+        artifact_owner: artifact_owner.clone(),
+        state_bytes: state_owner.reload(&initial).fixture("initial bytes"),
+    };
     let owner = MemoryReadQualificationOwnerV1::new(
         definition,
         materialized.artifact,
@@ -242,11 +226,13 @@ fn setup() -> (
         state_owner,
         state_path,
         initial.clone(),
-        FixtureExecutor,
-        /*host_evidence_digest*/ None,
-        /*observer_evidence_digest*/ None,
+        executor,
+        None,
+        None,
     )
-    .fixture("qualification owner");
+    .fixture("qualification owner")
+    .with_state_recovery_key(key)
+    .fixture("existing state recovery key");
     (owner, root, initial)
 }
 
@@ -282,6 +268,45 @@ fn memory_read_qualification_refuses_external_faults() {
     assert_eq!(
         owner.exercise_fault(RoleQualificationFaultKindV1::RouteFence),
         Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
+    );
+    std::fs::remove_dir_all(root).expect("cleanup");
+}
+
+#[test]
+fn memory_read_qualification_preserves_state_and_reopens_exact_retry() {
+    let (mut owner, root, initial) = setup();
+    let artifact = owner.reload_artifact().expect("artifact reload");
+    let first = owner.step(digest(/*seed*/ 60)).expect("normal retrieval");
+    let committed = owner.current_state().clone();
+    assert_eq!(
+        artifact.origin,
+        RoleQualificationEvidenceOriginV1::RepositoryQualification
+    );
+    assert_eq!(first.state_predecessor_digest, initial.state_digest);
+    assert_eq!(first.state_successor_digest, initial.state_digest);
+    assert_eq!(
+        owner
+            .state_owner
+            .reload(&committed)
+            .expect("signed state bytes"),
+        b"memory-read-genesis".to_vec()
+    );
+    assert!(!first.authority.grants_any());
+
+    let repeated = owner.step(digest(/*seed*/ 60)).expect("exact retry");
+    assert_eq!(repeated, first);
+    assert_eq!(owner.current_state(), &committed);
+    let reopened = DurableMemoryReadStateOwnerV1::reopen(
+        &owner.state_path,
+        owner.definition.clone(),
+        owner.state_owner.owner_id().clone(),
+        SigningKey::from_bytes(&[43; 32]),
+    )
+    .expect("authenticated file reopen");
+    assert_eq!(reopened.snapshot(), owner.state_owner.snapshot());
+    assert_eq!(
+        reopened.reload(&committed).expect("reopened exact bytes"),
+        b"memory-read-genesis".to_vec()
     );
     std::fs::remove_dir_all(root).expect("cleanup");
 }

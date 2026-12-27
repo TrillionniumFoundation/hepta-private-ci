@@ -851,6 +851,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)
         .await?;
     let hook = Arc::new(FinalRevalidationTestHook {
+        request_id: RACE_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -907,6 +908,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .seed_verified_memory("worker-final-use-correction-race", CORRECTION_MEMORY)
         .await?;
     let correction_hook = Arc::new(FinalRevalidationTestHook {
+        request_id: CORRECTION_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -1116,6 +1118,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .await;
         let before_send = (!oversized).then(|| {
             Arc::new(FinalRevalidationTestHook {
+                request_id,
                 reached: tokio::sync::Notify::new(),
                 release: tokio::sync::Notify::new(),
             })
@@ -1576,3 +1579,16 @@ mod final_answer_tests;
 
 #[path = "native_turn_memory_tests.rs"]
 mod memory_tests;
+
+#[cfg(unix)]
+#[path = "native_original_cognitive_history_tests.rs"]
+mod original_cognitive_history_tests;
+#[cfg(unix)]
+#[path = "native_persistent_history_tests.rs"]
+mod persistent_history_tests;
+#[cfg(unix)]
+#[path = "native_reconciliation_physical_tests.rs"]
+mod reconciliation_physical_tests;
+#[cfg(unix)]
+#[path = "native_turn_replay_physical_tests.rs"]
+mod replay_physical_tests;

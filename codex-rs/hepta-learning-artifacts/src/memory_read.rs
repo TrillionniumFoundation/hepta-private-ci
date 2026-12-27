@@ -396,6 +396,7 @@ pub struct DurableMemoryReadStateOwnerV1 {
     definition: CellDefinitionV2,
     owner_id: StableId,
     state: StateCheckpointOwnerV1,
+    durability_recovery_required: bool,
 }
 
 #[derive(Debug)]
@@ -435,6 +436,39 @@ impl From<DurableStateError> for DurableMemoryReadStateOwnerErrorV1 {
 }
 
 impl DurableMemoryReadStateOwnerV1 {
+    /// Whether this handle needs an explicit, authenticated file reopen.
+    /// Clones are staging snapshots, not independent host writer leases.
+    #[must_use]
+    pub fn durability_recovery_required(&self) -> bool {
+        self.durability_recovery_required
+    }
+
+    fn require_durable_ready(&self) -> Result<(), DurableMemoryReadStateOwnerErrorV1> {
+        if self.durability_recovery_required {
+            return Err(DurableStateError::RecoveryRequired.into());
+        }
+        Ok(())
+    }
+
+    fn persist_candidate(
+        &mut self,
+        path: impl AsRef<std::path::Path>,
+        mut candidate: Self,
+        expected_digest: Option<Digest32>,
+    ) -> Result<(), DurableMemoryReadStateOwnerErrorV1> {
+        self.require_durable_ready()?;
+        match candidate.persist_if_digest(path, expected_digest) {
+            Ok(_) => {
+                *self = candidate;
+                Ok(())
+            }
+            Err(error) => {
+                self.durability_recovery_required |= candidate.durability_recovery_required;
+                Err(error)
+            }
+        }
+    }
+
     pub fn new(
         definition: CellDefinitionV2,
         owner_id: StableId,
@@ -451,6 +485,7 @@ impl DurableMemoryReadStateOwnerV1 {
             definition,
             owner_id: owner_id.clone(),
             state: StateCheckpointOwnerV1::new(owner_id, signing_key)?,
+            durability_recovery_required: false,
         })
     }
 
@@ -471,6 +506,7 @@ impl DurableMemoryReadStateOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableMemoryReadStateOwnerErrorV1> {
+        self.require_durable_ready()?;
         if state_bytes.is_empty() {
             return Err(DurableMemoryReadStateOwnerErrorV1::Binding("initial state"));
         }
@@ -494,7 +530,9 @@ impl DurableMemoryReadStateOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableMemoryReadStateOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         if expected_snapshot.is_some() {
             return Err(DurableMemoryReadStateOwnerErrorV1::Binding(
                 "initial checkpoint exists",
@@ -507,8 +545,7 @@ impl DurableMemoryReadStateOwnerV1 {
             host_evidence_digest,
             observer_evidence_digest,
         )?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -520,6 +557,7 @@ impl DurableMemoryReadStateOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableMemoryReadStateOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.validate_step(&execution.role_step.receipt, &state_bytes)?;
         Ok(self.state.commit(
             operation_id,
@@ -542,7 +580,9 @@ impl DurableMemoryReadStateOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateCommitReceiptV1, DurableMemoryReadStateOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         let mut candidate = self.clone();
         let receipt = candidate.commit_execution(
             operation_id,
@@ -551,8 +591,7 @@ impl DurableMemoryReadStateOwnerV1 {
             host_evidence_digest,
             observer_evidence_digest,
         )?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -567,22 +606,29 @@ impl DurableMemoryReadStateOwnerV1 {
     }
 
     pub fn persist(
-        &self,
+        &mut self,
         path: impl AsRef<std::path::Path>,
     ) -> Result<Digest32, DurableMemoryReadStateOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist(path, &self.state.snapshot())?)
+        self.require_durable_ready()?;
+        let result = DurableStateOwnerV1::persist(path, &self.state.snapshot());
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn persist_if_digest(
-        &self,
+        &mut self,
         path: impl AsRef<std::path::Path>,
         expected_digest: Option<Digest32>,
     ) -> Result<Digest32, DurableMemoryReadStateOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist_if_digest(
-            path,
-            &self.state.snapshot(),
-            expected_digest,
-        )?)
+        self.require_durable_ready()?;
+        let result =
+            DurableStateOwnerV1::persist_if_digest(path, &self.state.snapshot(), expected_digest);
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn reopen(
@@ -604,16 +650,20 @@ impl DurableMemoryReadStateOwnerV1 {
             .ok_or(DurableMemoryReadStateOwnerErrorV1::Binding(
                 "active state head",
             ))?;
+        let active_generation = snapshot
+            .entries
+            .iter()
+            .filter(|(receipt, _)| {
+                receipt.cell_id == owner.definition.cell_id && receipt.state_digest == active_head
+            })
+            .map(|(receipt, _)| receipt.generation)
+            .max();
         if snapshot.active_heads.len() != 1
             || snapshot.entries.iter().any(|(receipt, _)| {
                 receipt.cell_id != owner.definition.cell_id
                     || receipt.state_schema_digest != owner.definition.state_schema_digest
             })
-            || !snapshot.entries.iter().rev().any(|(receipt, _)| {
-                receipt.cell_id == owner.definition.cell_id
-                    && receipt.state_digest == active_head
-                    && receipt.generation == owner.definition.generation
-            })
+            || active_generation != Some(owner.definition.generation)
         {
             return Err(DurableMemoryReadStateOwnerErrorV1::Binding(
                 "checkpoint definition",
@@ -630,6 +680,7 @@ impl DurableMemoryReadStateOwnerV1 {
         &mut self,
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, DurableMemoryReadStateOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.validate_receipt(receipt)?;
         Ok(self.state.rollback(&self.definition.cell_id, receipt)?)
     }
@@ -639,11 +690,12 @@ impl DurableMemoryReadStateOwnerV1 {
         path: impl AsRef<std::path::Path>,
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, DurableMemoryReadStateOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         let mut candidate = self.clone();
         let bytes = candidate.rollback(receipt)?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(bytes)
     }
 
@@ -651,6 +703,7 @@ impl DurableMemoryReadStateOwnerV1 {
         &mut self,
         reason_digest: Digest32,
     ) -> Result<StateTombstoneReceiptV1, DurableMemoryReadStateOwnerErrorV1> {
+        self.require_durable_ready()?;
         Ok(self.state.tombstone(
             self.definition.cell_id.clone(),
             self.definition.generation,
@@ -663,11 +716,12 @@ impl DurableMemoryReadStateOwnerV1 {
         path: impl AsRef<std::path::Path>,
         reason_digest: Digest32,
     ) -> Result<StateTombstoneReceiptV1, DurableMemoryReadStateOwnerErrorV1> {
-        let expected_snapshot = DurableStateOwnerV1::snapshot_digest(path.as_ref())?;
+        self.require_durable_ready()?;
+        let expected_snapshot =
+            DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
         let mut candidate = self.clone();
         let receipt = candidate.tombstone(reason_digest)?;
-        candidate.persist_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -1164,5 +1218,62 @@ mod tests {
         let mut self_evaluation = metrics;
         self_evaluation.evaluator_id = self_evaluation.proposer_id.clone();
         assert!(owner.record(&artifact, &profile, &self_evaluation).is_err());
+    }
+
+    #[test]
+    fn reopen_rejects_older_definition_for_byte_identical_new_generation() {
+        let mut original_definition = definition();
+        original_definition.generation = Generation::new(1).expect("generation");
+        let mut current_definition = original_definition.clone();
+        current_definition.generation = Generation::new(2).expect("generation");
+        let key = SigningKey::from_bytes(&[72; 32]);
+        let owner_id = id("owner.memory_read.generation-fence");
+        let mut state =
+            StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("signed state owner");
+        let bytes = b"byte-identical-generation-state".to_vec();
+        let first = state
+            .commit(
+                id("operation.memory_read.generation.1"),
+                original_definition.cell_id.clone(),
+                original_definition.generation,
+                original_definition.state_schema_digest,
+                Digest32::ZERO,
+                bytes.clone(),
+                None,
+                None,
+            )
+            .expect("first generation");
+        let second = state
+            .commit(
+                id("operation.memory_read.generation.2"),
+                current_definition.cell_id.clone(),
+                current_definition.generation,
+                current_definition.state_schema_digest,
+                first.state_digest,
+                bytes.clone(),
+                None,
+                None,
+            )
+            .expect("same bytes next generation");
+        assert_eq!(first.state_digest, second.state_digest);
+        let directory = tempfile::tempdir().expect("temporary state directory");
+        let path = directory.path().join("state.snapshot");
+        DurableStateOwnerV1::persist(&path, &state.snapshot()).expect("signed snapshot");
+        assert!(matches!(
+            DurableMemoryReadStateOwnerV1::reopen(
+                &path,
+                original_definition,
+                owner_id.clone(),
+                key.clone(),
+            ),
+            Err(DurableMemoryReadStateOwnerErrorV1::Binding(
+                "checkpoint definition"
+            ))
+        ));
+        let reopened =
+            DurableMemoryReadStateOwnerV1::reopen(&path, current_definition, owner_id, key)
+                .expect("current generation reopen");
+        assert_eq!(reopened.reload(&second).expect("current bytes"), bytes);
+        assert!(reopened.reload(&first).is_err());
     }
 }

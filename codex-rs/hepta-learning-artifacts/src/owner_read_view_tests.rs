@@ -418,3 +418,6 @@ fn original_read_view_never_keeps_the_writer_fence() {
         before.receipt()
     );
 }
+
+#[path = "owner_original_read_profile_tests.rs"]
+mod original_profile;

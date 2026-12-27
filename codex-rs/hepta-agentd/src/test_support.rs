@@ -133,6 +133,16 @@ pub struct SeededMemory {
     expected_revision: u64,
 }
 
+#[cfg(unix)]
+struct CognitiveHostRestart {
+    identity: AgentdIdentity,
+    registry: FleetRegistry,
+    executable: PathBuf,
+    model_tools: AppServerModelToolProfile,
+    drain: codex_app_server::AppServerDrainHandle,
+    state: std::sync::Weak<AgentdState>,
+}
+
 pub struct CognitiveTestHost {
     _root: PathBuf,
     agent_id: AgentId,
@@ -141,6 +151,8 @@ pub struct CognitiveTestHost {
     cancellation: CancellationToken,
     control_task: Option<JoinHandle<Result<(), crate::AgentdError>>>,
     app_server_task: Option<JoinHandle<std::io::Result<()>>>,
+    #[cfg(unix)]
+    restart: Option<CognitiveHostRestart>,
 }
 
 impl CognitiveTestHost {
@@ -267,6 +279,15 @@ impl CognitiveTestHost {
             cancellation: CancellationToken::new(),
             control_task: None,
             app_server_task: None,
+            #[cfg(unix)]
+            restart: Some(CognitiveHostRestart {
+                identity: identity.clone(),
+                registry: registry.clone(),
+                executable: executable.clone(),
+                model_tools,
+                drain: state.app_server_drain_handle(),
+                state: Arc::downgrade(&state),
+            }),
         };
         let startup: TestResult<()> = async {
             let control = AgentdControlServer::bind(
@@ -333,6 +354,133 @@ impl CognitiveTestHost {
         .await;
         host.finish_startup(startup).await?;
         Ok(host)
+    }
+
+    /// Close both owned fixture transports, observing the App Server's real
+    /// task-completion ACK, then start a fresh control/App Server lifetime over
+    /// the same registered Agent, generation, home and cognitive store. This
+    /// exports no State or production restart capability to a test consumer.
+    #[cfg(unix)]
+    pub async fn restart_app_server(&mut self) -> TestResult<()> {
+        let restart = self
+            .restart
+            .as_ref()
+            .ok_or("fixture restart owner is missing")?;
+        let identity = restart.identity.clone();
+        let registry = restart.registry.clone();
+        let executable = restart.executable.clone();
+        let model_tools = restart.model_tools;
+        let drain = restart.drain.clone();
+        let previous_state = restart.state.clone();
+        let deadline = tokio::time::Instant::now() + READY_TIMEOUT;
+        let task = self
+            .app_server_task
+            .as_mut()
+            .ok_or("fixture App Server task is missing")?;
+        drain.request_drain();
+        // Keep each handle registered across Pending and cancellation. A task
+        // abort or zero running-turn count cannot stand in for this ACK.
+        let result = tokio::time::timeout_at(deadline, task).await?;
+        drop(self.app_server_task.take());
+        result??;
+        if !drain.completed() {
+            return Err("fixture App Server did not acknowledge complete shutdown".into());
+        }
+
+        self.cancellation.cancel();
+        let task = self
+            .control_task
+            .as_mut()
+            .ok_or("fixture control task is missing")?;
+        let result = tokio::time::timeout_at(deadline, task).await?;
+        drop(self.control_task.take());
+        result??;
+        if previous_state.upgrade().is_some() {
+            return Err("previous fixture State remains owned after shutdown ACK".into());
+        }
+
+        // Rebuild the ordinary State so its one-shot drain belongs to the new
+        // server. The old drain is never reset or replaced inside a live owner.
+        let state = Arc::new(AgentdState::new(
+            identity.clone(),
+            registry,
+            EVENT_CAPACITY,
+        )?);
+        state.attach_cognitive_store(Arc::clone(&self.store))?;
+        state.refresh_generation()?;
+        state.mark_runtime_prerequisites_ready()?;
+        self.cancellation = CancellationToken::new();
+        let restart = self
+            .restart
+            .as_mut()
+            .ok_or("fixture restart owner is missing")?;
+        restart.drain = state.app_server_drain_handle();
+        restart.state = Arc::downgrade(&state);
+        let control = tokio::time::timeout_at(
+            deadline,
+            AgentdControlServer::bind(
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                self.cancellation.clone(),
+            ),
+        )
+        .await??;
+        self.control_task = Some(tokio::spawn(control.run()));
+        self.app_server_task = Some(tokio::spawn(run_app_server(
+            identity.clone(),
+            Arg0DispatchPaths {
+                codex_self_exe: Some(executable),
+                ..Arg0DispatchPaths::default()
+            },
+            CognitiveRuntime::Available(Arc::clone(&self.store)),
+            Arc::clone(&state),
+            /*production_writer_host*/ None,
+            AppServerSocket::Bind,
+            model_tools,
+        )));
+
+        tokio::time::timeout_at(deadline, async {
+            loop {
+                if self
+                    .app_server_task
+                    .as_ref()
+                    .is_some_and(JoinHandle::is_finished)
+                {
+                    let result = self
+                        .app_server_task
+                        .take()
+                        .ok_or("registered App Server task is missing")?
+                        .await?;
+                    return Err(format!("restarted fixture App Server exited: {result:?}").into());
+                }
+                match tokio::net::UnixStream::connect(&identity.app_server_socket).await {
+                    Ok(stream) => {
+                        drop(stream);
+                        break;
+                    }
+                    Err(_) => tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await,
+                }
+            }
+            state.mark_app_server_ready()?;
+            let client = AgentdClient::new(
+                identity.control_socket,
+                identity.agent_id,
+                identity.spawn_generation,
+            )?;
+            loop {
+                if client
+                    .health()
+                    .await
+                    .is_ok_and(|health| health.ready && !health.fenced)
+                {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
+            }
+            Ok::<(), Box<dyn StdError + Send + Sync>>(())
+        })
+        .await??;
+        Ok(())
     }
 
     pub fn agent_id(&self) -> &AgentId {

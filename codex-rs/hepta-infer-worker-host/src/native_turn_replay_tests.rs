@@ -135,7 +135,12 @@ fn now_seconds() -> Result<i64> {
 async fn native_turn_replay_rejects_context_external_inputs_and_expanded_memory() -> Result<()> {
     let directory = tempfile::tempdir()?;
     let owner = capture_tests::config().agent_id;
-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
+    let fleet_root = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)?;
+    #[cfg(not(windows))]
+    std::fs::create_dir(&fleet_root)?;
+    let layout = HeptaFleetRoot::parse(fleet_root.canonicalize()?)?
         .layout()
         .agent(&owner);
     let store = CognitiveStore::open(&layout).await?;
@@ -186,7 +191,12 @@ async fn native_turn_replay_revalidates_exact_memory_cell_workspace_and_withdraw
 {
     let directory = tempfile::tempdir()?;
     let observed = fixture_observation(FixtureInput::Plain)?;
-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
+    let fleet_root = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)?;
+    #[cfg(not(windows))]
+    std::fs::create_dir(&fleet_root)?;
+    let layout = HeptaFleetRoot::parse(fleet_root.canonicalize()?)?
         .layout()
         .agent(observed.owner());
     let store = CognitiveStore::open(&layout).await?;
@@ -395,7 +405,12 @@ async fn native_v1_replay_cannot_carry_a_new_final_answer_projection() -> Result
         .map_err(|_| "fixture final answer not captured")?;
     assert_eq!(final_answer.observed_turn_digest(), observed.digest());
     let directory = tempfile::tempdir()?;
-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
+    let fleet_root = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)?;
+    #[cfg(not(windows))]
+    std::fs::create_dir(&fleet_root)?;
+    let layout = HeptaFleetRoot::parse(fleet_root.canonicalize()?)?
         .layout()
         .agent(observed.owner());
     let store = CognitiveStore::open(&layout).await?;

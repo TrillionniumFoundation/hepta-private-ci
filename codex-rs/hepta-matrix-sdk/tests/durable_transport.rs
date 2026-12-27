@@ -2084,3 +2084,7 @@ mod reconciliation_budget;
 #[cfg(unix)]
 #[path = "support/outbound_boundaries.rs"]
 mod outbound_boundaries;
+
+#[cfg(unix)]
+#[path = "support/store_path_rejection.rs"]
+mod store_path_rejection;

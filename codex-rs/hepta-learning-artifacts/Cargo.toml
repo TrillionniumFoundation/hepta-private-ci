@@ -22,6 +22,16 @@ ed25519-dalek = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+codex-hepta-contracts = { path = "../hepta-contracts" }
+rustix = { workspace = true, features = ["event", "net"] }
+
+[target.'cfg(not(unix))'.dependencies]
+tempfile = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
+
 [dev-dependencies]
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }

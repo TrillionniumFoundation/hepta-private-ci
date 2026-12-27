@@ -162,43 +162,75 @@ impl UnixNativeTerminalObserverV1 {
         })
     }
 
+    /// Check the protected endpoint before a provider dispatch, without sending
+    /// a capture, signing challenge, or admission claim to the Observer.
+    pub(super) async fn preflight_endpoint(
+        &self,
+        deadline: Instant,
+        cancellation: &CancellationToken,
+    ) -> Result<()> {
+        #[cfg(unix)]
+        {
+            let connect = async {
+                let before = self.check_path()?;
+                let stream = tokio::net::UnixStream::connect(&self.config.socket).await?;
+                if stream.peer_cred()?.uid() != self.config.uid || self.check_path()? != before {
+                    return Err("Observer peer or endpoint changed before dispatch".into());
+                }
+                Ok(())
+            };
+            tokio::select! {
+                biased;
+                _ = cancellation.cancelled() => Err("Observer preflight cancelled".into()),
+                result = timeout_at(deadline.min(Instant::now() + self.config.timeout), connect) =>
+                    result.map_err(|_| "Observer preflight timed out")?,
+            }
+        }
+        #[cfg(not(unix))]
+        {
+            let _ = (deadline, cancellation);
+            Err("native Observer transport requires Unix".into())
+        }
+    }
+
     #[cfg(unix)]
-    async fn exchange_bytes(&self, request: Vec<u8>) -> Result<Vec<u8>> {
+    fn check_path(&self) -> Result<(u64, u64)> {
         use std::os::unix::fs::FileTypeExt;
         use std::os::unix::fs::MetadataExt;
+        let socket = std::fs::symlink_metadata(&self.config.socket)?;
+        if !socket.file_type().is_socket()
+            || socket.uid() != self.config.uid
+            || socket.mode() & 0o077 != 0
+        {
+            return Err("Observer socket identity or private mode".into());
+        }
+        let parent = self
+            .config
+            .socket
+            .parent()
+            .ok_or("Observer socket parent")?;
+        let caller = rustix::process::geteuid().as_raw();
+        for directory in parent.ancestors() {
+            let metadata = std::fs::symlink_metadata(directory)?;
+            let uid = metadata.uid();
+            let trusted = uid == 0 || uid == caller || uid == self.config.uid;
+            let sticky_root = uid == 0 && metadata.mode() & 0o1000 != 0;
+            if !metadata.is_dir() || !trusted || (metadata.mode() & 0o022 != 0 && !sticky_root) {
+                return Err("Observer socket ancestry is not protected".into());
+            }
+        }
+        Ok((socket.dev(), socket.ino()))
+    }
+
+    #[cfg(unix)]
+    async fn exchange_bytes(&self, request: Vec<u8>) -> Result<Vec<u8>> {
         use tokio::io::AsyncReadExt;
         use tokio::io::AsyncWriteExt;
 
-        let check_path = || -> Result<(u64, u64)> {
-            let socket = std::fs::symlink_metadata(&self.config.socket)?;
-            if !socket.file_type().is_socket()
-                || socket.uid() != self.config.uid
-                || socket.mode() & 0o077 != 0
-            {
-                return Err("Observer socket identity or private mode".into());
-            }
-            let parent = self
-                .config
-                .socket
-                .parent()
-                .ok_or("Observer socket parent")?;
-            let caller = rustix::process::geteuid().as_raw();
-            for directory in parent.ancestors() {
-                let metadata = std::fs::symlink_metadata(directory)?;
-                let uid = metadata.uid();
-                let trusted = uid == 0 || uid == caller || uid == self.config.uid;
-                let sticky_root = uid == 0 && metadata.mode() & 0o1000 != 0;
-                if !metadata.is_dir() || !trusted || (metadata.mode() & 0o022 != 0 && !sticky_root)
-                {
-                    return Err("Observer socket ancestry is not protected".into());
-                }
-            }
-            Ok((socket.dev(), socket.ino()))
-        };
-        let before = check_path()?;
+        let before = self.check_path()?;
         let mut stream = tokio::net::UnixStream::connect(&self.config.socket).await?;
         let peer = stream.peer_cred()?;
-        if peer.uid() != self.config.uid || check_path()? != before {
+        if peer.uid() != self.config.uid || self.check_path()? != before {
             return Err("connected Observer peer or socket changed".into());
         }
         stream
@@ -214,7 +246,7 @@ impl UnixNativeTerminalObserverV1 {
         }
         let mut response = vec![0; size];
         stream.read_exact(&mut response).await?;
-        if stream.peer_cred()?.uid() != self.config.uid || check_path()? != before {
+        if stream.peer_cred()?.uid() != self.config.uid || self.check_path()? != before {
             return Err("Observer peer or socket changed during response".into());
         }
         Ok(response)

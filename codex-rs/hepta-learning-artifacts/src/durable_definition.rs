@@ -1,11 +1,19 @@
-//! File-backed publication owner for `CellDefinitionV2`.
+//! File-backed metadata registry for `CellDefinitionV2`.
 //!
-//! `CellDefinitionOwnerV1` already enforces generation monotonicity and
-//! computes the registry chain.  This wrapper gives that owner a durable
-//! reload boundary.  The file is a versioned, length-delimited snapshot and
-//! is replaced with a synced temporary file on each appended publication.
-//! Definitions are decoded and re-published during open, so the in-memory
-//! chain is rebuilt rather than trusting persisted digests.
+//! This module preserves the original versioned snapshot and definition digests.
+//! It does not publish a signed CURRENT head, select an artifact, or grant effect
+//! authority. Product callers must retain their existing authorization, withdrawal
+//! and final-use checks.
+//!
+//! The host must hold its exclusive writer lease across open and every publication,
+//! and protect the registry directory. A checked predecessor is not an atomic
+//! inter-process compare-and-swap or a replacement for that lease. The owner does
+//! not acquire or manufacture a product writer fence.
+//!
+//! Successful writes require file and directory synchronization. A persistence
+//! error stops this handle's write admission until an explicit reopen succeeds.
+//! Reopen verifies and synchronizes the committed file; it never promotes or
+//! deletes a leftover staging file. No platform's directory-sync failure is ignored.
 
 use std::fmt;
 use std::fs;
@@ -38,6 +46,10 @@ const MAX_FILE_BYTES: u64 = 128 * 1024 * 1024;
 #[derive(Debug)]
 pub enum DurableDefinitionOwnerError {
     Io(std::io::Error),
+    /// A persistence attempt did not confirm a durable terminal result.
+    Indeterminate(std::io::Error),
+    /// Reopen the authenticated snapshot before this handle may publish again.
+    RecoveryRequired,
     InvalidSnapshot(&'static str),
     InvalidField(String),
     PredecessorMismatch {
@@ -64,7 +76,10 @@ impl From<std::io::Error> for DurableDefinitionOwnerError {
 
 impl From<crate::HostDurabilityError> for DurableDefinitionOwnerError {
     fn from(error: crate::HostDurabilityError) -> Self {
-        Self::Durability(error)
+        match error {
+            crate::HostDurabilityError::Indeterminate(error) => Self::Indeterminate(error),
+            other => Self::Durability(other),
+        }
     }
 }
 
@@ -80,6 +95,7 @@ impl From<ProductionOwnerError> for DurableDefinitionOwnerError {
 pub struct DurableCellDefinitionOwnerV1 {
     path: PathBuf,
     owner: CellDefinitionOwnerV1,
+    recovery_required: bool,
 }
 
 impl DurableCellDefinitionOwnerV1 {
@@ -97,32 +113,41 @@ impl DurableCellDefinitionOwnerV1 {
             // competing owner, and requires supported directory durability.
             crate::durable_write_new_v1(&path, &bytes)?;
         }
-        let bytes = read_snapshot_bytes(&path)?;
-        let owner = decode_snapshot(&bytes)?;
-        Ok(Self { path, owner })
+        let (file, owner) = read_snapshot(&path)?;
+        // Authenticate and synchronize the exact retained file before serving it.
+        file.sync_all()
+            .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+        let parent = path
+            .parent()
+            .ok_or(DurableDefinitionOwnerError::InvalidSnapshot(
+                "registry path has no parent",
+            ))?;
+        crate::sync_directory_v1(parent)?;
+        Ok(Self {
+            path,
+            owner,
+            recovery_required: false,
+        })
     }
 
     pub fn publish(
         &mut self,
         definition: CellDefinitionV2,
     ) -> Result<CellDefinitionPublicationReceiptV1, DurableDefinitionOwnerError> {
-        let mut candidate = self.owner.clone();
-        let receipt = candidate.publish(definition)?;
-        if receipt.disposition == DefinitionPublicationDispositionV1::Appended {
-            persist_snapshot(&self.path, &candidate)?;
-            self.owner = candidate;
-        }
-        Ok(receipt)
+        self.publish_if_head(definition, self.owner.head_digest())
     }
 
-    /// Publish only when both the in-memory and persisted registry heads still
-    /// equal `expected_head_digest`.  This is the registry predecessor fence
-    /// used by callers holding a single-writer lease.
+    /// Check both the in-memory and persisted registry heads before publication,
+    /// including an idempotent replay. The host's exclusive writer lease must
+    /// remain held through the final directory synchronization.
     pub fn publish_if_head(
         &mut self,
         definition: CellDefinitionV2,
         expected_head_digest: Digest32,
     ) -> Result<CellDefinitionPublicationReceiptV1, DurableDefinitionOwnerError> {
+        if self.recovery_required {
+            return Err(DurableDefinitionOwnerError::RecoveryRequired);
+        }
         let actual_memory_head = self.owner.head_digest();
         if actual_memory_head != expected_head_digest {
             return Err(DurableDefinitionOwnerError::PredecessorMismatch {
@@ -130,13 +155,38 @@ impl DurableCellDefinitionOwnerV1 {
                 actual: actual_memory_head,
             });
         }
+        let (_, persisted) = read_snapshot(&self.path)?;
+        let actual_head = persisted.head_digest();
+        if actual_head != expected_head_digest {
+            return Err(DurableDefinitionOwnerError::PredecessorMismatch {
+                expected: expected_head_digest,
+                actual: actual_head,
+            });
+        }
+
         let mut candidate = self.owner.clone();
         let receipt = candidate.publish(definition)?;
         if receipt.disposition == DefinitionPublicationDispositionV1::Appended {
-            persist_snapshot_if_head(&self.path, &candidate, expected_head_digest)?;
+            let bytes = encode_snapshot(candidate.records())?;
+            let temp = self.path.with_extension("snapshot.tmp");
+            if temp == self.path {
+                return Err(DurableDefinitionOwnerError::InvalidSnapshot(
+                    "temporary path aliases registry",
+                ));
+            }
+            reject_symlink(&self.path)?;
+            reject_symlink(&temp)?;
+            self.recovery_required = true;
+            persist_snapshot(&self.path, &temp, &bytes)?;
             self.owner = candidate;
+            self.recovery_required = false;
         }
         Ok(receipt)
+    }
+
+    #[must_use]
+    pub fn recovery_required(&self) -> bool {
+        self.recovery_required
     }
 
     #[must_use]
@@ -171,30 +221,10 @@ fn reject_symlink(path: &Path) -> Result<(), DurableDefinitionOwnerError> {
     }
 }
 
-fn persist_snapshot_if_head(
-    path: &Path,
-    owner: &CellDefinitionOwnerV1,
-    expected_head_digest: Digest32,
-) -> Result<(), DurableDefinitionOwnerError> {
-    reject_symlink(path)?;
-    let actual_head_digest = if path.exists() {
-        let bytes = read_snapshot_bytes(path)?;
-        decode_snapshot(&bytes)?.head_digest()
-    } else {
-        Digest32::ZERO
-    };
-    if actual_head_digest != expected_head_digest {
-        return Err(DurableDefinitionOwnerError::PredecessorMismatch {
-            expected: expected_head_digest,
-            actual: actual_head_digest,
-        });
-    }
-    persist_snapshot(path, owner)
-}
-
 fn persist_snapshot(
     path: &Path,
-    owner: &CellDefinitionOwnerV1,
+    temp: &Path,
+    bytes: &[u8],
 ) -> Result<(), DurableDefinitionOwnerError> {
     reject_symlink(path)?;
     let parent = path
@@ -202,36 +232,40 @@ fn persist_snapshot(
         .ok_or(DurableDefinitionOwnerError::InvalidSnapshot(
             "registry path has no parent",
         ))?;
-    let bytes = encode_snapshot(owner.records())?;
-    // Verify the platform and parent before creating any staging file. The
-    // caller retains its writer lease around the predecessor check and publish.
+    // Keep the current host profile and real-directory preflight.
     crate::sync_directory_v1(parent)?;
-    let temp = path.with_extension("snapshot.tmp");
-    reject_symlink(&temp)?;
-    crate::durable_write_new_v1(&temp, &bytes)?;
-    fs::rename(&temp, path)?;
-    // A failed directory sync is an unacknowledged publication. Leave the
-    // original on-disk state available for the owner to reopen and reconcile.
-    crate::sync_directory_v1(parent)?;
+    reject_symlink(temp)?;
+    crate::durable_write_new_v1(temp, bytes)?;
+    fs::rename(temp, path).map_err(DurableDefinitionOwnerError::Indeterminate)?;
+    crate::sync_directory_v1(parent).map_err(|error| match error {
+        crate::HostDurabilityError::Io(error)
+        | crate::HostDurabilityError::Indeterminate(error) => {
+            DurableDefinitionOwnerError::Indeterminate(error)
+        }
+        other => DurableDefinitionOwnerError::Durability(other),
+    })?;
     Ok(())
 }
 
-fn read_snapshot_bytes(path: &Path) -> Result<Vec<u8>, DurableDefinitionOwnerError> {
+fn read_snapshot(
+    path: &Path,
+) -> Result<(File, CellDefinitionOwnerV1), DurableDefinitionOwnerError> {
     reject_symlink(path)?;
-    let mut file = File::open(path)?;
+    let mut file = fs::OpenOptions::new()
+        .read(/*read*/ true)
+        .write(/*write*/ true)
+        .open(path)?;
     if file.metadata()?.len() > MAX_FILE_BYTES {
         return Err(DurableDefinitionOwnerError::InvalidSnapshot(
             "snapshot too large",
         ));
     }
     let mut bytes = Vec::new();
-    Read::take(&mut file, MAX_FILE_BYTES + 1).read_to_end(&mut bytes)?;
-    if bytes.len() as u64 > MAX_FILE_BYTES {
-        return Err(DurableDefinitionOwnerError::InvalidSnapshot(
-            "snapshot too large",
-        ));
-    }
-    Ok(bytes)
+    Read::by_ref(&mut file)
+        .take(MAX_FILE_BYTES + 1)
+        .read_to_end(&mut bytes)?;
+    let owner = decode_snapshot(&bytes)?;
+    Ok((file, owner))
 }
 
 fn encode_snapshot(
@@ -242,9 +276,9 @@ fn encode_snapshot(
             "too many definitions",
         ));
     }
-    let mut output = Vec::with_capacity(MAGIC.len() + 4 + records.len() * 512);
-    output.extend_from_slice(MAGIC);
-    put_u32(&mut output, records.len() as u32);
+    let mut output = Vec::new();
+    extend_snapshot(&mut output, MAGIC)?;
+    extend_snapshot(&mut output, &(records.len() as u32).to_be_bytes())?;
     for record in records {
         let payload = encode_record(record)?;
         if payload.len() > MAX_RECORD_BYTES {
@@ -252,10 +286,23 @@ fn encode_snapshot(
                 "definition record too large",
             ));
         }
-        put_u32(&mut output, payload.len() as u32);
-        output.extend_from_slice(&payload);
+        extend_snapshot(&mut output, &(payload.len() as u32).to_be_bytes())?;
+        extend_snapshot(&mut output, &payload)?;
     }
     Ok(output)
+}
+
+fn extend_snapshot(output: &mut Vec<u8>, bytes: &[u8]) -> Result<(), DurableDefinitionOwnerError> {
+    let length = output.len().checked_add(bytes.len()).ok_or(
+        DurableDefinitionOwnerError::InvalidSnapshot("snapshot too large"),
+    )?;
+    if length > MAX_FILE_BYTES as usize {
+        return Err(DurableDefinitionOwnerError::InvalidSnapshot(
+            "snapshot too large",
+        ));
+    }
+    output.extend_from_slice(bytes);
+    Ok(())
 }
 
 fn decode_snapshot(bytes: &[u8]) -> Result<CellDefinitionOwnerV1, DurableDefinitionOwnerError> {
@@ -285,7 +332,12 @@ fn decode_snapshot(bytes: &[u8]) -> Result<CellDefinitionOwnerV1, DurableDefinit
             ));
         }
         let (definition, expected) = decode_record(cursor.take(length)?)?;
-        owner.publish(definition)?;
+        let receipt = owner.publish(definition)?;
+        if receipt.disposition != DefinitionPublicationDispositionV1::Appended {
+            return Err(DurableDefinitionOwnerError::InvalidSnapshot(
+                "definition snapshot record was not appended",
+            ));
+        }
         let actual = owner
             .records()
             .last()
@@ -725,6 +777,89 @@ mod tests {
             .expect("successor");
         let _ = fs::remove_file(path);
     }
+
+    #[test]
+    fn persisted_head_is_checked_before_idempotent_replay() {
+        let directory = tempfile::tempdir().expect("private fixture directory");
+        let path = directory.path().join("definitions.snapshot");
+        let mut stale = DurableCellDefinitionOwnerV1::open(&path).expect("first owner");
+        let first = stale
+            .publish(definition(/*generation*/ 1))
+            .expect("first definition");
+        let mut successor = DurableCellDefinitionOwnerV1::open(&path).expect("replacement owner");
+        successor
+            .publish_if_head(definition(/*generation*/ 2), first.head_digest)
+            .expect("replacement publication");
+        let current_bytes = fs::read(&path).expect("replacement bytes");
+        assert!(matches!(
+            stale.publish(definition(/*generation*/ 1)),
+            Err(DurableDefinitionOwnerError::PredecessorMismatch { expected, actual })
+                if expected == first.head_digest && actual == successor.head_digest()
+        ));
+        assert_eq!(fs::read(&path).expect("unchanged bytes"), current_bytes);
+        assert_eq!(stale.head_digest(), first.head_digest);
+        assert!(!stale.recovery_required());
+    }
+
+    #[test]
+    fn failed_definition_staging_fences_handle_and_preserves_both_files() {
+        let directory = tempfile::tempdir().expect("private fixture directory");
+        let path = directory.path().join("definitions.snapshot");
+        let mut owner = DurableCellDefinitionOwnerV1::open(&path).expect("open");
+        owner.publish(definition(/*generation*/ 1)).expect("first");
+        let confirmed = owner.snapshot();
+        let bytes = fs::read(&path).expect("confirmed file");
+        let staging = path.with_extension("snapshot.tmp");
+        fs::write(&staging, b"retained unconfirmed staging").expect("fixture obstruction");
+        assert!(matches!(
+            owner.publish(definition(/*generation*/ 2)),
+            Err(DurableDefinitionOwnerError::Durability(
+                crate::HostDurabilityError::ExistingTarget
+            ))
+        ));
+        assert!(owner.recovery_required());
+        assert_eq!(owner.snapshot(), confirmed);
+        assert_eq!(fs::read(&path).expect("unchanged committed file"), bytes);
+        assert_eq!(
+            fs::read(&staging).expect("retained staging"),
+            b"retained unconfirmed staging"
+        );
+        assert!(matches!(
+            owner.publish(definition(/*generation*/ 1)),
+            Err(DurableDefinitionOwnerError::RecoveryRequired)
+        ));
+        drop(owner);
+        let mut reopened = DurableCellDefinitionOwnerV1::open(&path).expect("authenticated reopen");
+        assert!(!reopened.recovery_required());
+        assert_eq!(reopened.snapshot(), confirmed);
+        assert_eq!(
+            fs::read(&staging).expect("no implicit staging cleanup"),
+            b"retained unconfirmed staging"
+        );
+        assert_eq!(
+            reopened
+                .publish(definition(/*generation*/ 1))
+                .expect("confirmed replay")
+                .disposition,
+            DefinitionPublicationDispositionV1::IdempotentReplay
+        );
+    }
+
+    #[test]
+    fn duplicate_serialized_definition_is_not_a_second_publication() {
+        let mut owner = CellDefinitionOwnerV1::new();
+        owner
+            .publish(definition(/*generation*/ 1))
+            .expect("first definition");
+        let record = owner.records()[0].clone();
+        let bytes = encode_snapshot(&[record.clone(), record]).expect("bounded encoded fixture");
+        assert!(matches!(
+            decode_snapshot(&bytes),
+            Err(DurableDefinitionOwnerError::InvalidSnapshot(
+                "definition snapshot record was not appended"
+            ))
+        ));
+    }
 }
 
 #[cfg(all(test, not(unix)))]
@@ -740,3 +875,7 @@ fn unsupported_definition_writer_leaves_no_snapshot() {
     ));
     assert!(!path.exists());
 }
+
+#[cfg(all(test, unix))]
+#[path = "durable_definition_positive_tests.rs"]
+mod positive_tests;

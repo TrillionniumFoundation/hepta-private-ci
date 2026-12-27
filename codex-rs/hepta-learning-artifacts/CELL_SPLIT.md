@@ -7,7 +7,9 @@ compatibility, inheritance binding, payload size and the split evaluation
 subject. The manifest accepts a host-supplied payload digest and never treats a
 digest alone as proof that bytes exist.
 
-`CellArtifactPublicationV1` is a fenced, all-or-nothing publication seam:
+`CellArtifactPublicationV1` stages an all-or-nothing child-set update in the
+compatibility registry. This is an in-memory transaction, not a multi-file atomic
+commit or a replacement for authenticated CURRENT publication:
 
 1. `begin` verifies the parent parameters artifact, exact successor generation,
    child identities and the pre-evaluation split subject digest.
@@ -37,3 +39,31 @@ Filesystem writer leases, signed CURRENT witnesses, containing-directory sync,
 multi-file atomic rename and target-host reopen evidence remain external host
 responsibilities. The receipts are explicit inputs to the owner and are not
 manufactured by tests.
+
+## Restored ownership boundaries
+
+The current `CellParameterBundleV1` and its owner keep their existing component,
+generation and successor rollback contracts. The restored
+`CellParameterBundleManifestV1` is a distinct split-derived sidecar; neither type
+is substituted for the other.
+
+The restored CAS and signed checkpoint receipts bind exact bytes and owner
+history. Their optional host and observer digests do not authenticate external
+evidence, establish physical qualification, or replace the current signed
+CURRENT, withdrawal and final-use checks. Repository qualification still reports
+its repository origin and cannot become production authorization.
+
+State snapshot publication requires an existing protected directory and a host
+exclusive writer lease across construction, comparison, publication and recovery.
+An existing file must match the complete live owner before-image before a
+persisted transition. Encoding and reads retain the original format and limits,
+with the total file bound checked before each append and after a bounded read.
+Success requires both file and parent-directory synchronization. An indeterminate
+write leaves the live owner unchanged and blocks further steps and writes through
+that handle until an authenticated file reopen confirms the committed state.
+Clones are staging snapshots, not additional independent writer leases. No
+staging file is promoted or deleted during reopen. A platform that cannot perform
+the required directory synchronization returns an error.
+
+The source retains the original qualification controls. Restoring their source
+does not mean they have been executed on the current tree.

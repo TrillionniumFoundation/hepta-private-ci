@@ -66,14 +66,27 @@ impl CurrentArtifactStoreV1<'_> {
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok(VerifiedCurrentRegistryViewV1::new(
+        let mut view = VerifiedCurrentRegistryViewV1::new(
             receipt,
             registry,
             current.witness_digest,
             current.trust_digest,
             current.signed.clone(),
             self.verifier.current_validity(&current.signed, now)?,
-        ))
+        );
+        let signer = self
+            .verifier
+            .head_signers
+            .get(&current.signed.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        view.bind_use_window(
+            crate::VerifiedCurrentRegistryUseWindowV1::from_verified_head(
+                &current.signed.witness,
+                signer,
+                now,
+            ),
+        );
+        Ok(view)
     }
 
     pub(super) fn discover_current_head(

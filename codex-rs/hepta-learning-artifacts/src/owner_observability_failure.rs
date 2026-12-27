@@ -54,7 +54,9 @@ impl LearningArtifactOwnerServiceError {
     pub fn failure_class(&self) -> ArtifactOwnerFailureClassV1 {
         match self {
             Self::Host(error) => classify_host_error(error),
-            Self::Publication(_) => ArtifactOwnerFailureClassV1::PublicationRejected,
+            Self::Publication(_) | Self::DatasetRevocation(_) => {
+                ArtifactOwnerFailureClassV1::PublicationRejected
+            }
             Self::ControlIo(_) | Self::WithdrawalDurabilityUnknown => {
                 ArtifactOwnerFailureClassV1::PersistenceUnknown
             }
@@ -103,10 +105,13 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
         ArtifactOwnerHostError::CheckpointMissing | ArtifactOwnerHostError::CheckpointGap => {
             ArtifactOwnerFailureClassV1::RecoveryRequired
         }
-        ArtifactOwnerHostError::CheckpointMismatch => {
+        ArtifactOwnerHostError::RetirementMismatch
+        | ArtifactOwnerHostError::CurrentClosureMismatch
+        | ArtifactOwnerHostError::CheckpointMismatch => {
             ArtifactOwnerFailureClassV1::CorruptDurableState
         }
-        ArtifactOwnerHostError::InvalidTrust
+        ArtifactOwnerHostError::ProvenanceMismatch
+        | ArtifactOwnerHostError::InvalidTrust
         | ArtifactOwnerHostError::InvalidKey
         | ArtifactOwnerHostError::UnknownSigner
         | ArtifactOwnerHostError::InvalidSignature
@@ -115,11 +120,20 @@ fn classify_host_error(error: &ArtifactOwnerHostError) -> ArtifactOwnerFailureCl
             ArtifactOwnerFailureClassV1::UnauthorizedOrIntegrity
         }
         ArtifactOwnerHostError::Storage(error) => classify_storage_error(*error),
-        ArtifactOwnerHostError::ParameterShards(_)
+        ArtifactOwnerHostError::PublicationRetired
+        | ArtifactOwnerHostError::RetirementNotPermitted
+        | ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement
+        | ArtifactOwnerHostError::CurrentClosureNotPermitted
+        | ArtifactOwnerHostError::ParameterShards(_)
         | ArtifactOwnerHostError::ShardedPayloadRequired
         | ArtifactOwnerHostError::LegacyShardedCheckpoint
         | ArtifactOwnerHostError::Publication(_)
         | ArtifactOwnerHostError::Registry(_) => ArtifactOwnerFailureClassV1::PublicationRejected,
+        ArtifactOwnerHostError::WithdrawalFloorConflict
+        | ArtifactOwnerHostError::RetirementFrontierConflict
+        | ArtifactOwnerHostError::CurrentClosureFrontierConflict => {
+            ArtifactOwnerFailureClassV1::WithdrawalFrontier
+        }
         ArtifactOwnerHostError::InternalInvariant => ArtifactOwnerFailureClassV1::InternalInvariant,
     }
 }

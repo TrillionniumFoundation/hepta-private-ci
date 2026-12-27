@@ -482,3 +482,6 @@ fn acknowledged_revocation_does_not_supply_a_publication_receipt() {
 
 #[path = "owner_revocation_current_tests.rs"]
 mod current_tests;
+
+#[path = "owner_complete_revocation_tests.rs"]
+mod complete_profile;

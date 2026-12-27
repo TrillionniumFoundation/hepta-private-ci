@@ -163,7 +163,10 @@ fn frontmatter_end(rest: &str) -> Option<(usize, usize)> {
 fn parse_frontmatter(
     raw_frontmatter: &str,
 ) -> (BTreeMap<String, FrontmatterValue>, Option<String>) {
-    let mapping = match codex_utils_yaml::scalar_mapping(raw_frontmatter) {
+    let mapping = match codex_utils_yaml::scalar_mapping_with_checked_fields(
+        raw_frontmatter,
+        &["name", "description", "permissionMode", "effort"],
+    ) {
         Ok(parsed) => parsed,
         Err(err) => return (BTreeMap::new(), Some(err.to_string())),
     };
@@ -325,3 +328,7 @@ mod normalized_metadata_regression_tests;
 #[cfg(test)]
 #[path = "subagents_yaml_tests.rs"]
 mod yaml_tests;
+
+#[cfg(test)]
+#[path = "subagents_control_tag_tests.rs"]
+mod control_tag_tests;

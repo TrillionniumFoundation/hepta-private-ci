@@ -95,6 +95,7 @@ members = [
     "hepta-matrix-protocol",
     "hepta-matrixd",
     "hepta-native-gateway",
+    "hepta-native-journal",
     "hepta-operator-acceptance",
     "hepta-paths",
     "hepta-runtime",
@@ -686,6 +687,19 @@ opt-level = 2
 debug-assertions = true
 overflow-checks = true
 
+# Matrix store reopening performs the full passphrase KDF for four stores.
+# Optimize its generic consumer and SHA-256 implementation while retaining
+# debug checks. The test and ci-test profiles inherit these dev overrides.
+[profile.dev.package."matrix-sdk-store-encryption@0.20.1"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.dev.package."sha2@0.11.3"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
 [profile.dev-small]
 inherits = "dev"
 opt-level = 0
@@ -727,6 +741,11 @@ serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }
 aws-config = { path = "third_party/aws-config-1.12.0" }
 i18n-config = { path = "third_party/i18n-config-0.4.8" }
 bm25 = { path = "third_party/bm25-2.3.2-stable-hash" }
+# Preserve the original maintained macro, hash, syntax, and listener adapters.
+paste = { path = "third_party/paste-compat" }
+starlark_map = { path = "third_party/starlark_map-0.14.2-stable-hash" }
+starlark_syntax = { path = "third_party/starlark_syntax-0.14.2-maintained" }
+wasm_evt_listener = { path = "third_party/wasm_evt_listener-0.1.0-maintained" }
 secret-service = { path = "third_party/secret-service-6.0.0" }
 zbus-secret-service-keyring-store = { path = "third_party/zbus-secret-service-keyring-store-1.0.1" }
 age = { path = "third_party/age-0.11.5-i18n" }
@@ -746,7 +765,9 @@ imbl = { path = "third_party/imbl-6.1.0" }
 # Matrix SDK exposes anymap2 in its event handler API. Keep that
 # API stable while replacing the unmaintained implementation with anymap3.
 anymap2 = { path = "third_party/anymap2-compat" }
-# Align SQLx with upstream Matrix SQLite on libsqlite3-sys 0.39.1.
+# Retain bounded cipher initialization outside the async executor on Matrix 0.20.1.
+matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.20.1" }
+# Align SQLx with Matrix SQLite on libsqlite3-sys 0.39.1.
 # The SQLx compatibility vendor also carries formatting and import-order
 # changes; its Rust syntax and comments were compared separately with the
 # published 0.9.0 crate.

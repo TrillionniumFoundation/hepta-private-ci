@@ -222,6 +222,7 @@ impl AgentdConfig {
             || self.plasticity_bootstrap.is_some()
             || self.learning_iteration_bootstrap.is_some()
             || self.terminal_learning_bootstrap.is_some()
+            || self.native_capture_bootstrap.is_some()
             || self.episodic_snapshot_import.is_some()
             || self.neuron_generation_bootstrap.is_some()
             || self.intuition_policy_host.is_some()

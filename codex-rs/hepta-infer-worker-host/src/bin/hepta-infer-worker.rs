@@ -8,10 +8,12 @@ use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
 use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
 use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
 use codex_hepta_infer_worker_host::native_app_server::NativeContextDelivery;
+use codex_hepta_infer_worker_host::native_app_server::NativeDurableTerminalLearningV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationAdmissionV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationProfileV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationProfileV2;
 use codex_hepta_infer_worker_host::native_app_server::NativeGenerationStatusV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceLearningRunV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
 use codex_hepta_infer_worker_host::native_app_server::NativeTurnCaptureCapacityV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeTurnObservationOwnerV1;
@@ -39,6 +41,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             println!(
                 "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--context-delivery attach|withhold] [--timeout-ms N] [--observed-turn-output ABSOLUTE_NEW_PATH] [--capture-native-turn-record ABSOLUTE_NEW_FILE] [--remember-native-turn-with-dev-owner] [--output-generation-profile ABSOLUTE_JSON --output-generation-session-id N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port. Withhold retains retrieval and final owner revalidation; only explicit context attachment is suppressed.\n--journal must name an absolute private Unix WAL; its sibling metrics journal must recover before serving.\n--observed-turn-output opts into a private Unix file under an existing private owner directory with no symlink ancestors. Its capture status is reported separately on stderr; stdout remains the model result. Journal replay never creates a fresh capture. Export failure does not retry the model.\n--capture-native-turn-record is plain-input only and publishes a bounded private record in an existing canonical mode 0700 owner directory. File export grants no Memory, Replay or training permission. --remember-native-turn-with-dev-owner makes one explicit private Provisional write through a separately configured owner; an unknown result must never be retried automatically.\nOutput generation executes a fixed text/JSON structure contract and cannot be combined with --context-query, --intelligence-*, or native turn observation/capture/persistence options.\nProfile schema 1 generates on Emit; schema 2 explicitly seals the last observed native candidate locally without another model call."
             );
+            println!(
+                "Native process capture is an explicit intelligence-only opt-in: --native-capture-config ABSOLUTE_JSON --native-capture-config-digest HEX. It requires the existing capture owner, Replay source, original Generator Decision and independent Observer. In this mode stdout wraps the original physical output with a separate capture status; a capture receipt grants no new model use."
+            );
+            println!(
+                "Linux explicit Generator intent: hepta-infer-worker capture-decision --operation admit|history --config ABSOLUTE_JSON --config-digest HEX. This separate command never dispatches a provider or creates a Generator signature; retain the original configuration for history after any unknown reply."
+            );
+            return Ok(());
+        }
+        cli::Invocation::Decision(options) => {
+            let result = codex_hepta_infer_worker_host::run_native_capture_decision_command_v1(
+                &options.config,
+                options.digest.parse()?,
+                options.operation,
+            )
+            .await?;
+            println!("{}", serde_json::to_string(&result)?);
             return Ok(());
         }
         cli::Invocation::Run(options) => *options,
@@ -116,14 +134,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         .transpose()?;
     let final_use_authorizer =
         UnixFinalUseAuthorizer::open_production(&options.final_use_authority_config)?;
-    let mut driver = AppServerModelDriver::new(NativeWorkerConfig {
+    let config = NativeWorkerConfig {
         agentd_socket: options.agentd_socket,
         agent_id,
         generation: options.generation,
         model: options.model,
         timeout: Duration::from_millis(options.timeout_ms),
-    })?
-    .with_turn_start_authorizer(Arc::new(final_use_authorizer));
+    };
+    let learning = options
+        .native_capture_config
+        .map(|(path, digest)| {
+            NativeDurableTerminalLearningV1::open_process(&path, digest.parse()?, &config)
+        })
+        .transpose()?;
+    let mut driver = AppServerModelDriver::new(config)?
+        .with_turn_start_authorizer(Arc::new(final_use_authorizer));
     if let Some(owner) = &observation_owner {
         driver = driver.with_observation_owner(Arc::clone(owner))?;
     }
@@ -182,8 +207,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         }
         return Ok(());
     }
-    let result = match intelligence {
-        Some(binding) => {
+    let mut capture_status = None;
+    let result = match (intelligence, learning.as_ref()) {
+        (Some(binding), Some(learning)) => driver
+            .run_intelligence_with_durable_learning(
+                &mut control,
+                NativeIntelligenceLearningRunV1 {
+                    admission,
+                    prompt,
+                    context_query: options.context_query,
+                    intelligence: binding,
+                },
+                Some(learning),
+                &cancellation,
+            )
+            .await
+            .map(|result| {
+                capture_status = Some(result.capture.process_status());
+                result.output
+            }),
+        (Some(binding), None) => {
             driver
                 .run_intelligence(
                     &mut control,
@@ -195,7 +238,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 )
                 .await
         }
-        None if options.context_delivery == NativeContextDelivery::Withhold => {
+        (None, None) if options.context_delivery == NativeContextDelivery::Withhold => {
             driver
                 .run_with_context_delivery(
                     &mut control,
@@ -209,7 +252,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 )
                 .await
         }
-        None => {
+        (None, None) => {
             driver
                 .run(
                     &mut control,
@@ -220,6 +263,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 )
                 .await
         }
+        (None, Some(_)) => Err("native capture requires an intelligence handoff".into()),
     };
     signal_task.abort();
     let output = match result {
@@ -232,7 +276,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         }
     };
     let metrics_committed = control.flush_production_metrics();
-    println!("{}", serde_json::to_string(&output)?);
+    if let Some(capture) = capture_status {
+        println!(
+            "{}",
+            serde_json::to_string(&serde_json::json!({"output":&output, "capture":capture}))?
+        );
+    } else {
+        println!("{}", serde_json::to_string(&output)?);
+    }
     if let (Some(file), Some(owner)) = (&mut observed_turn_output, &observation_owner) {
         eprintln!("{}", file.finish(owner));
     }
