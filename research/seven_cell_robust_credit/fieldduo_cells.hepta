@@ -1,0 +1,50 @@
+hia-asm.v1 hepta.hia.program.v8 fieldduo
+exports(field_duo)
+fn field_duo(a:u64,b:u64,x:u64,y:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,x:u64,y:u64)
+  q:u64 = const() {"value":134217728}
+  limit:u64 = const() {"value":144115188344291328}
+  aok:bool = compare.le(a,limit)
+  bok:bool = compare.le(b,limit)
+  xok:bool = compare.le(x,q)
+  yok:bool = compare.le(y,q)
+  values:bool = bool.and(aok,bok)
+  weights:bool = bool.and(xok,yok)
+  valid:bool = bool.and(values,weights)
+  branch valid unpack(a,b,x,y) reject()
+block unpack(c:u64,d:u64,w:u64,v:u64)
+  radix:u64 = const() {"value":536870912}
+  cap:u64 = const() {"value":268435456}
+  ca:u64 = int.div.checked(c,radix)
+  da:u64 = int.div.checked(d,radix)
+  cp:u64 = int.mul.checked(ca,radix)
+  dp:u64 = int.mul.checked(da,radix)
+  cb:u64 = int.sub.checked(c,cp)
+  db:u64 = int.sub.checked(d,dp)
+  cok:bool = compare.le(cb,cap)
+  dok:bool = compare.le(db,cap)
+  safe:bool = bool.and(cok,dok)
+  branch safe blend(ca,cb,da,db,w,v) reject()
+block blend(p:u64,r:u64,s:u64,t:u64,u:u64,z:u64)
+  unit:u64 = const() {"value":134217728}
+  half:u64 = const() {"value":67108864}
+  base:u64 = const() {"value":536870912}
+  iu:u64 = int.sub.checked(unit,u)
+  iz:u64 = int.sub.checked(unit,z)
+  pa:u64 = int.mul.checked(p,iu)
+  rb:u64 = int.mul.checked(r,u)
+  sc:u64 = int.mul.checked(s,iz)
+  td:u64 = int.mul.checked(t,z)
+  left:u64 = int.add.checked(pa,rb)
+  right:u64 = int.add.checked(sc,td)
+  up:u64 = int.add.checked(left,half)
+  down:u64 = int.add.checked(right,half)
+  high:u64 = int.div.checked(up,unit)
+  low:u64 = int.div.checked(down,unit)
+  top:u64 = int.mul.checked(high,base)
+  both:u64 = int.add.checked(top,low)
+  ret(both)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
