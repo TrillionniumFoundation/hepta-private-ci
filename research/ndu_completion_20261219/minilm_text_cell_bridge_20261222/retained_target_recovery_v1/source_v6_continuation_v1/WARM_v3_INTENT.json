@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.minilm.source-v6-warm-capture-intent.v1",
+  "source_publication": "727efee4031720f11a949c5fa3d2b00d4416cb33",
+  "required_materializations": {
+    "desktop": {
+      "passed": true,
+      "job_id": "1a2b77aa531-d253-3d985",
+      "receipt": {
+        "bytes": 48562,
+        "sha256": "d9205aceb7591adf996ccfc38aa6d38131919046b6512622c3e4811bb0cb1898"
+      },
+      "new_payloads": 27,
+      "old_source_preserved": true
+    },
+    "rog": {
+      "passed": true,
+      "job_id": "1a2b77ac7e4-d253-3d98d",
+      "receipt": {
+        "bytes": 46235,
+        "sha256": "cb5541586caa7ac0c60d261c29db31682cd3ea96f3b522713d5b39645c76e1d2"
+      },
+      "new_payloads": 27,
+      "old_source_preserved": true
+    }
+  },
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      {
+        "source_file": "source_v6/warm_inventory.py",
+        "pin": {
+          "bytes": 54235,
+          "sha256": "a5e232e41db7f1c96213401586103451b98131781b1965c397ab4a582f9b20ff"
+        }
+      }
+    ],
+    "cwd": "/home/qian-qi/.cache",
+    "env": {},
+    "stdin": {
+      "bytes": 30810,
+      "sha256": "9c89fba4b9377bc59d39edea3855dbb08521c0fc22e48bca58bd088fd09d23d7",
+      "template": "WARM_CAPTURE_INPUT.template.json",
+      "changes": {
+        "approved": true,
+        "source_publication": "727efee4031720f11a949c5fa3d2b00d4416cb33"
+      }
+    },
+    "timeout_seconds": 1200,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-mm384-warm-content-admission-desktop-282018-v3"
+  },
+  "actual": null
+}
