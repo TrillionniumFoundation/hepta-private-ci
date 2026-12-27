@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.hia.carry-execution-request.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "x230",
+    "executable": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/artifact_carry_run_v1/pycache",
+      "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/source_carry_v1/run_isolated_hia.py",
+      "--mode",
+      "artifact",
+      "--source-freeze-sha",
+      "32530221bf357433f5c407ae053a4520509bf21c26953096303aacd1c02bf750"
+    ],
+    "cwd": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-hia-checked-arithmetic-282018-v4-artifact-carry-v1"
+  },
+  "requires": [
+    "Root acceptance of this exact-source four-query lemma result and runtime identities",
+    "Root acceptance of exact private materialization; preserve both failed original proof runs",
+    "Same original Core, object, ELF and all original required claims; no 40-query replay"
+  ],
+  "source_freeze": {
+    "bytes": 9963,
+    "sha256": "32530221bf357433f5c407ae053a4520509bf21c26953096303aacd1c02bf750"
+  },
+  "output_root": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/artifact_carry_run_v1",
+  "mode": "artifact",
+  "scope": {
+    "validate_safe_core_artifact": 1,
+    "profile_version": 4,
+    "timeout_ms": 60000,
+    "final_refinement_strategy": "terminal-cross-product.v1",
+    "first_queries": 4,
+    "structural_queries": 3,
+    "terminal_cells": 174,
+    "total_queries": 181,
+    "all_cells_required": true,
+    "cells_pruned": 0,
+    "foreign_buffer_exports": [],
+    "artifact_layout": null,
+    "scalar_instruction_profile": null,
+    "target_ELF_executed": false
+  },
+  "actual": null
+}

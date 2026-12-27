@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hia.carry-execution-request.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "x230",
+    "executable": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/carry_lemma_run_v1/pycache",
+      "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/source_carry_v1/run_isolated_hia.py",
+      "--mode",
+      "lemma",
+      "--source-freeze-sha",
+      "32530221bf357433f5c407ae053a4520509bf21c26953096303aacd1c02bf750"
+    ],
+    "cwd": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4",
+    "timeout_seconds": 30,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "idempotency_key": "ndu-hia-checked-arithmetic-282018-v4-carry-lemma-v1"
+  },
+  "requires": [
+    "Root source review and exact create-only materialization acceptance",
+    "No prior attempt with this stable key or output namespace"
+  ],
+  "source_freeze": {
+    "bytes": 9963,
+    "sha256": "32530221bf357433f5c407ae053a4520509bf21c26953096303aacd1c02bf750"
+  },
+  "output_root": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/carry_lemma_run_v1",
+  "mode": "lemma",
+  "scope": {
+    "queries": 4,
+    "shared_seconds": 12,
+    "per_query_ms": 2000,
+    "checks": 21,
+    "expected": [
+      "unsat",
+      "unsat",
+      "sat",
+      "sat"
+    ],
+    "full_original_SMT_pin_verified": true,
+    "target_ELF_executed": false
+  },
+  "actual": null
+}
