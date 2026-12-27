@@ -196,3 +196,19 @@ q-c-s>0,\quad u_L\le0,\quad u_R\le0
 ## 7. 对非零递归NDU的边界
 
 (A9)在当前f0、终值费用线性合同下成立。非零Φ后必须沿同一真实P、同一joint kernel、停止/paid顺序重算(A10)，不能在递归值外面随意减费用。cost-known只能减少输入不确定性，不能授予translation invariance。
+
+有限共同值盒上，若同一可行目录的operator B保序、Lipschitz，baseline continuation估计误差E_child和backup误差d给
+\[
+|\widehat B_a(\widehat V_B)-B_a(V_B)|
+\le d_a+L_a\max_c E_c.
+\tag{A13}
+\]
+两边分别加上baseline本点误差即可得到advantage保守下界。候选后继真实改变量有负项时，必须按已证明的正运输/signed界传播；不能把负gain乘较小导数界。风险的条件资本另用同一联合law作期望塔，零频可能分支不免除硬资源门。完整策略同μ最终门仍保留(A11)的逐输出风险比较，但utility改用真实递归值差。
+
+本稿没有将非零convex Φ称作风险厌恶CRRA，也没有修改runtime正在冻结的非零200步后继。原cheap baseline的0 P调用只在本文f0评价中可直接使用；Φ依赖trueP后，若将cheap程序加入非零目录，必须另明trueP演化、Refine时长及收费合同，不能从共同付费baseline根值机械减去5/4096。连续全模态、一般NN全局最优、未知运行失败law和物理价格均未由此闭合。
+
+## 8. 固定源检查如何执行
+
+唯一拟议调用为run_fit_audit：先核269原fit输入和四个stable输出；构造原320×800，核896合法标签、896成对action差、四个最终凸目标；随后用原rollout完成64 baseline+64 learned的保存特征评估，固定完整输出后才读fit.outcomes。所有父方法原字，0训练、0encoder、0新teacher、0CAL/TEST、0旧资格重放。保存模式沿父字段可能名为saved-calibration，外层另标saved-fit-only和split=fit，不能据旧枚举名称声称读取了calibration。
+
+source prefix在任何首错处保留；未完成episode仍在program_state中，comparison亦使用调用方预先持有的字典保留已完成行。128次原rollout分别计attempt/return；其实际trueP与critic分数逐次接回320行审计表。成功前要完成四最终目标原件等式、所有固定结构计数与输出大小门。最后complete只在这些检查后置true。新请求需要Root独立读源码后决定执行；本交付没有任何新运行结果。
