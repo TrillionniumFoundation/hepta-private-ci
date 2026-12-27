@@ -1,0 +1,147 @@
+# 正式模型：初值、输出过程、NDU 与最优组合
+
+## 1. 初值和共同状态
+
+令输入为 \(x=(x^{text},x^{audio},x^{image},x^{video})\)，encoder 输出
+
+\[
+S_0=E_\phi(x,\mathrm{mask},\mathrm{timestamp},\mathrm{provenance}).
+\]
+
+控制状态宜包含
+
+\[
+X_t=(S_t,h_t,z_t^{1:M},B_t,\ell_t,\beta_t),
+\]
+
+分别表示共同语义状态、HCSN 记忆、各模态生成状态、剩余资源、执行历史摘要和必要的信念状态。缺失模态、可见坐标、时间同步、数据来源进入状态。压缩向量若没有保留决策所需信息，就应加入历史或信念状态；encoder 输出本身不自动满足 Markov 条件。
+
+控制 \(a_t\) 包含生成强度、计算份额、路由、候选分布、查证和停止。可行域 \(\mathcal A(X_t)\) 同时规定预算、时限、可用接口和输出约束。
+
+一般前向过程写为
+
+\[
+dX_t=b_\theta(t,X_t,a_t)\,dt+
+\sigma_\theta(t,X_t,a_t)\,dW_t+
+\int k_\theta(t,X_{t-},a_t,\xi)\,\widetilde N(dt,d\xi).
+\]
+
+可以选择确定性 ODE、扩散或事件驱动的混合系统。采用随机过程时，必须给出噪声、时间单位和条件信息的具体含义。已有离散神经程序并不因符号替换就成为经过证明的 SDE。
+
+共同状态保留跨模态依赖，模态生成头负责实际输出。生成的文字可以通过离散 flow、masked refinement 或自回归头实现；图像、声音和视频可采用连续 latent flow 或其他适配动力学。控制层决定何时、在哪个生成过程上投入额外计算。
+
+## 2. 递归效用与固定目标
+
+在停止时刻 \(\tau\)，固定外部准则 \(J\) 评价实际可解码输出 \(D(X_\tau)\)。一个可分析的模型为
+
+\[
+\begin{aligned}
+Y_t={}&G_J(D(X_\tau),O_\tau)
++\int_t^\tau[f_\psi(s,X_s,a_s,Y_s,Z_s,U_s)-c_J(s,X_s,a_s)]\,ds\\
+&-\int_t^\tau Z_s\,dW_s
+-\int_t^\tau\!\int U_s(\xi)\,\widetilde N(ds,d\xi)
+-(M_\tau-M_t).
+\end{aligned}
+\]
+
+\(O_\tau\) 是独立观察到的结果，\(c_J\) 是固定成本映射。若所选 filtration 有完整 martingale 表示，可令额外正交项 \(M=0\)；否则保留它或更换有证据支持的表示。效用 \(Y\)、连续噪声敏感度 \(Z\) 和跳跃敏感度 \(U\) 都不是模型参数梯度。
+
+目标为 \(\sup_{\pi,\tau}Y_0^\pi\)。学习时更新获准的模型和控制参数，而 \(J\)、终端观察规则和硬约束固定。critic 预测固定外部目标；让它在优化时修改评分标准会使目标变成自我抬分。
+
+该形式借鉴连续时间随机微分效用。存在、唯一性、比较原理需要与具体 driver 匹配的有界性、可积性、Lipschitz／单调性或二次增长条件，任意神经 driver 不自动具备这些性质。
+来源：[Duffie–Epstein, Econometrica, 1992](https://www.darrellduffie.com/uploads/1/4/8/0/148007615/duffieepstein1992.pdf)。
+
+终端质量可以覆盖语义正确、跨模态一致、时序同步、完整性等要求。应保留单项分数、联合分数和实际费用，避免某个高分模态掩盖另一模态失败。风险敏感的递归结构可表达尾部失败厌恶，但其系数和量纲必须固定。
+
+## 3. HJB、停止与 Merton 类比
+
+在 Markov、足够光滑且选定表示成立时，带停止的控制方程为
+
+\[
+\max\left\{
+G_{\rm stop}(t,x)-V(t,x),\
+\partial_tV+\sup_{a\in\mathcal A(x)}
+[\mathcal L^aV+f_\psi(t,x,a,V,\sigma_a^\top\nabla V,U_V)-c_J(t,x,a)]
+\right\}=0.
+\]
+
+\(\mathcal L^a\) 包括对应扩散和跳跃生成元，\(U_V(\xi)=V(t,x+k)-V(t,x)\)。实际文本解码、工具调用和边界切换常常缺少全局光滑性，应使用对应的离散动态规划、有限条件律或明确的非光滑解概念。
+
+Merton 模型可迁移四个要点：预算进入状态，机会成本进入控制，未来价值改变当前配置，风险与相关性影响选择。金融资产收益和多模态输出质量不同，不能直接将某个质量协方差代入金融公式就宣称获得全局最优。
+来源：[Merton, Journal of Economic Theory, 1971](https://www.sfu.ca/~kkasa/Merton_71.pdf)。
+
+### 一个可实现的局部闭式子问题
+
+冻结价值梯度，令控制相关漂移为 \(Ba\)、即时边际收益为 \(g^\top a\)、资源或正则成本为 \(\tfrac12a^\top Ra\)，其中 \(R\succ0\)，并假定本局部模型的噪声不依赖控制。则
+
+\[
+\max_{a\in\mathcal A(x)}
+(B^\top\nabla V+g)^\top a-\tfrac12a^\top Ra
+\]
+
+通过完成平方得到
+
+\[
+a^\star=\operatorname{Proj}^{R}_{\mathcal A(x)}
+\left[R^{-1}(B^\top\nabla V+g)\right].
+\]
+
+这给出预算多面体、单纯形或 box 约束下的配置器。实际实现采用稳定线性求解，避免显式求逆。若噪声依赖控制，价值 Hessian 和 driver 风险项也进入二次形式；若最终二次项不再负定，上式不适用。
+
+## 4. 条件协方差、信息和时间单位
+
+对事件增量 \(m\) 与后继效用，按条件信息中心化：
+
+\[
+\Sigma_k=\mathbb E[m_c m_c^\top\mid\mathcal F_k],\quad
+B_k=\mathbb E[u_c m_c^\top\mid\mathcal F_k],\quad
+Z_k\Sigma_k=B_k.
+\]
+
+只有 \(\Sigma_k=dt_kI\) 时才能化为 \(Z_k=B_k/dt_k\)。一般协方差或协方差率不能省略；奇异矩阵需要新的受支持子空间定义和残差验证。这一点已写入仓库的 NDU 规范，直接影响多模态相关噪声的估计。
+
+训练标签可以使用之后观察到的结果，推理特征不能包含未来或私有终端答案。文本标签对齐、可见值、原缺失掩码和 codec 身份应固定。多窗口来自同一视频或参与者时，应保留组依赖，不能按窗口独立抽样来夸大泛化证据。
+
+推理时间 \(t\) 和学习时间 \(s\) 分开。一次运行使用固定参数快照；权重更新写入候选版本，评价后供下一代选择。训练、评价、迁移和推理分别记账，共享物理工作只计一次。
+来源：[NDU_FBSDE_SPEC.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c185339f0bdc1cfcd72ea3b63c2d217d32781984/docs/learning/NDU_FBSDE_SPEC.md)。
+
+## 5. 连续路径和硬输出的梯度
+
+连续生成状态可用 unroll、隐式微分、VJP 或适当的 adjoint 传播梯度。真正的硬输出应优化其条件分布，或采用声明清楚的监督代理；argmax 后的字节不能被视为普通平滑张量。
+
+有限联合输出支持上的终端为
+
+\[
+C(q)=-\frac1\eta\log\sum_jq_je^{-\eta G_j}.
+\]
+
+令 \(\rho_j=q_je^{-\eta G_j}/\sum_iq_ie^{-\eta G_i}\)，则在固定支持和可微参数化下
+
+\[
+\nabla_\theta C=
+\sum_j\rho_j\nabla_\theta G_j
+-\frac1\eta\sum_j\rho_j\nabla_\theta\log q_j.
+\]
+
+固定硬输出包的分数对应第一项为零，第二项仍提供分布参数梯度。本轮有限支持实验使用精确枚举。扩大支持后，随机估计需要另行处理覆盖、方差和偏差；样本自归一化比值通常不是有限样本无偏估计。
+
+### KL 近端控制
+
+设 \(r_j=e^{-\eta G_j}\)。求解
+
+\[
+q^+=\arg\min_q\left\{\langle r,q\rangle+\tau^{-1}{\rm KL}(q\|q^0)\right\}
+\]
+
+得到 \(q_j^+\propto q_j^0e^{-\tau r_j}\)。由于 \(q^0\) 可行，
+
+\[
+\langle r,q^+\rangle+\tau^{-1}{\rm KL}(q^+\|q^0)
+\leq\langle r,q^0\rangle,
+\]
+
+故同一固定支持、分数和费用下终端 CE 不下降。根值改善还需要每层递归聚合的比较性质。
+
+投影回共享神经网络参数后，逐终端单调性可能丢失。本轮使用逐终端 total variation 和单边损失包络，逐层传播到根值，严格结果见实验章节。新增根级可加成本必须小于已证明的净增益余量；一般递归成本需要经过相应敏感度传播再比较。
+
+训练目标可组合语义／重建监督、递归效用和物理一致性。encoder 不会因获得初值角色而自动理解原始模态。仅给出输入和最终输出通常无法唯一识别中间动力学或权重，需要数据、先验和更多过程约束。
