@@ -206,78 +206,75 @@ impl CognitiveStore {
         }
         let key = policy_id(self.owner_agent_id(), request)?;
         let (purpose, scope, recipient) = request.purpose.parts()?;
-        let mut tx = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let memory = self
-            .latest_memory_tx(&mut tx, owner, &request.memory_id)
-            .await?;
-        if memory.id.revision != request.memory_revision || !valid_memory(&memory, time) {
-            return Err(CognitiveStoreError::Conflict(
-                "shared source is not current verified evidence".into(),
-            ));
-        }
-        let previous: Option<i64> = sqlx::query_scalar(
-            "SELECT MAX(revision) FROM shared_experience_use_events WHERE policy_id = ?",
-        )
-        .bind(key.as_str())
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(unavailable)?;
-        let previous = previous.unwrap_or(0);
-        if expected_revision.checked_add(1) == u64::try_from(previous).ok() {
-            let same: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM shared_experience_use_events WHERE policy_id=? AND revision=? AND revoked=0 AND expires_at=? AND content_sha256=?")
-                .bind(key.as_str()).bind(previous).bind(request.expires_at_unix_seconds).bind(memory.content_sha256.as_str())
-                .fetch_one(&mut *tx).await.map_err(unavailable)?;
-            if same == 1 {
-                tx.commit().await.map_err(unavailable)?;
-                return Ok(SharedExperienceUseV1 {
-                    policy_id: key,
-                    policy_revision: previous as u64,
-                    owner_id: self.owner_agent_id().clone(),
-                    consumer: request.consumer.clone(),
-                    purpose: request.purpose.clone(),
-                    expires_at_unix_seconds: request.expires_at_unix_seconds,
-                    memory,
-                });
+        let mut tx = self.begin_write_transaction().await?;
+        let result = async {
+            let memory = self
+                .latest_memory_tx(tx.transaction(), owner, &request.memory_id)
+                .await?;
+            if memory.id.revision != request.memory_revision || !valid_memory(&memory, time) {
+                return Err(CognitiveStoreError::Conflict(
+                    "shared source is not current verified evidence".into(),
+                ));
             }
-        }
-        if u64::try_from(previous).map_err(unavailable)? != expected_revision
-            || previous >= MAX_POLICY_REVISIONS
-        {
-            return Err(CognitiveStoreError::Conflict(
-                "shared use policy predecessor".into(),
-            ));
-        }
-        if previous == 0 {
-            let count: i64 = sqlx::query_scalar(
-                "SELECT COUNT(DISTINCT policy_id) FROM shared_experience_use_events",
+            let previous: Option<i64> = sqlx::query_scalar(
+                "SELECT MAX(revision) FROM shared_experience_use_events WHERE policy_id = ?",
             )
-            .fetch_one(&mut *tx)
+            .bind(key.as_str())
+            .fetch_one(tx.connection())
             .await
             .map_err(unavailable)?;
-            if count >= MAX_POLICY_IDENTITIES {
-                return Err(CognitiveStoreError::Invalid("shared use capacity".into()));
+            let previous = previous.unwrap_or(0);
+            if expected_revision.checked_add(1) == u64::try_from(previous).ok() {
+                let same: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM shared_experience_use_events WHERE policy_id=? AND revision=? AND revoked=0 AND expires_at=? AND content_sha256=?")
+                    .bind(key.as_str()).bind(previous).bind(request.expires_at_unix_seconds).bind(memory.content_sha256.as_str())
+                    .fetch_one(tx.connection()).await.map_err(unavailable)?;
+                if same == 1 {
+                    return Ok(SharedExperienceUseV1 {
+                        policy_id: key,
+                        policy_revision: previous as u64,
+                        owner_id: self.owner_agent_id().clone(),
+                        consumer: request.consumer.clone(),
+                        purpose: request.purpose.clone(),
+                        expires_at_unix_seconds: request.expires_at_unix_seconds,
+                        memory,
+                    });
+                }
             }
-        }
-        let revision = previous + 1;
-        sqlx::query("INSERT INTO shared_experience_use_events (policy_id,revision,revoked,memory_id,memory_revision,content_sha256,consumer_agent_id,consumer_workspace_sha256,purpose,parameter_scope,artifact_consumer_id,expires_at) VALUES (?,?,0,?,?,?,?,?,?,?,?,?)")
-            .bind(key.as_str()).bind(revision).bind(request.memory_id.as_str()).bind(i64::try_from(request.memory_revision).map_err(unavailable)?)
-            .bind(memory.content_sha256.as_str()).bind(request.consumer.agent_id().as_str()).bind(request.consumer.workspace_sha256().as_str())
-            .bind(purpose).bind(scope).bind(recipient).bind(request.expires_at_unix_seconds)
-            .execute(&mut *tx).await.map_err(unavailable)?;
-        tx.commit().await.map_err(unavailable)?;
-        Ok(SharedExperienceUseV1 {
-            policy_id: key,
-            policy_revision: revision as u64,
-            owner_id: self.owner_agent_id().clone(),
-            consumer: request.consumer.clone(),
-            purpose: request.purpose.clone(),
-            expires_at_unix_seconds: request.expires_at_unix_seconds,
-            memory,
-        })
+            if u64::try_from(previous).map_err(unavailable)? != expected_revision
+                || previous >= MAX_POLICY_REVISIONS
+            {
+                return Err(CognitiveStoreError::Conflict(
+                    "shared use policy predecessor".into(),
+                ));
+            }
+            if previous == 0 {
+                let count: i64 = sqlx::query_scalar(
+                    "SELECT COUNT(DISTINCT policy_id) FROM shared_experience_use_events",
+                )
+                .fetch_one(tx.connection())
+                .await
+                .map_err(unavailable)?;
+                if count >= MAX_POLICY_IDENTITIES {
+                    return Err(CognitiveStoreError::Invalid("shared use capacity".into()));
+                }
+            }
+            let revision = previous + 1;
+            sqlx::query("INSERT INTO shared_experience_use_events (policy_id,revision,revoked,memory_id,memory_revision,content_sha256,consumer_agent_id,consumer_workspace_sha256,purpose,parameter_scope,artifact_consumer_id,expires_at) VALUES (?,?,0,?,?,?,?,?,?,?,?,?)")
+                .bind(key.as_str()).bind(revision).bind(request.memory_id.as_str()).bind(i64::try_from(request.memory_revision).map_err(unavailable)?)
+                .bind(memory.content_sha256.as_str()).bind(request.consumer.agent_id().as_str()).bind(request.consumer.workspace_sha256().as_str())
+                .bind(purpose).bind(scope).bind(recipient).bind(request.expires_at_unix_seconds)
+                .execute(tx.connection()).await.map_err(unavailable)?;
+            Ok(SharedExperienceUseV1 {
+                policy_id: key,
+                policy_revision: revision as u64,
+                owner_id: self.owner_agent_id().clone(),
+                consumer: request.consumer.clone(),
+                purpose: request.purpose.clone(),
+                expires_at_unix_seconds: request.expires_at_unix_seconds,
+                memory,
+            })
+        }.await;
+        tx.finish(result).await
     }
 
     /// Owner-backed read checks policy and Memory head in one coherent transaction.
@@ -416,50 +413,47 @@ impl CognitiveStore {
         owner: &CognitiveAccess,
         receipt: &SharedExperienceUseV1,
     ) -> Result<(), CognitiveStoreError> {
-        let mut tx = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        self.latest_memory_tx(&mut tx, owner, &receipt.memory.id.memory_id)
-            .await?;
-        if receipt.owner_id != *self.owner_agent_id()
-            || receipt.policy_revision > MAX_POLICY_REVISIONS as u64
-        {
-            return Err(CognitiveStoreError::Conflict(
-                "invalid shared policy owner/revision".into(),
-            ));
-        }
-        let head: Option<i64> = sqlx::query_scalar(
-            "SELECT MAX(revision) FROM shared_experience_use_events WHERE policy_id=?",
-        )
-        .bind(receipt.policy_id.as_str())
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(unavailable)?;
-        if head == Some(receipt.policy_revision as i64 + 1) {
-            let revoked: i64 = sqlx::query_scalar(
-                "SELECT revoked FROM shared_experience_use_events WHERE policy_id=? AND revision=?",
+        let mut tx = self.begin_write_transaction().await?;
+        let result = async {
+            self.latest_memory_tx(tx.transaction(), owner, &receipt.memory.id.memory_id)
+                .await?;
+            if receipt.owner_id != *self.owner_agent_id()
+                || receipt.policy_revision > MAX_POLICY_REVISIONS as u64
+            {
+                return Err(CognitiveStoreError::Conflict(
+                    "invalid shared policy owner/revision".into(),
+                ));
+            }
+            let head: Option<i64> = sqlx::query_scalar(
+                "SELECT MAX(revision) FROM shared_experience_use_events WHERE policy_id=?",
             )
             .bind(receipt.policy_id.as_str())
-            .bind(head)
-            .fetch_one(&mut *tx)
+            .fetch_one(tx.connection())
             .await
             .map_err(unavailable)?;
-            if revoked == 1 {
-                tx.commit().await.map_err(unavailable)?;
-                return Ok(());
+            if head == Some(receipt.policy_revision as i64 + 1) {
+                let revoked: i64 = sqlx::query_scalar(
+                    "SELECT revoked FROM shared_experience_use_events WHERE policy_id=? AND revision=?",
+                )
+                .bind(receipt.policy_id.as_str())
+                .bind(head)
+                .fetch_one(tx.connection())
+                .await
+                .map_err(unavailable)?;
+                if revoked == 1 {
+                    return Ok(());
+                }
             }
-        }
-        if head != Some(receipt.policy_revision as i64) {
-            return Err(CognitiveStoreError::Conflict(
-                "shared use policy predecessor".into(),
-            ));
-        }
-        sqlx::query("INSERT INTO shared_experience_use_events SELECT policy_id,revision+1,1,memory_id,memory_revision,content_sha256,consumer_agent_id,consumer_workspace_sha256,purpose,parameter_scope,artifact_consumer_id,expires_at FROM shared_experience_use_events WHERE policy_id=? AND revision=?")
-            .bind(receipt.policy_id.as_str()).bind(receipt.policy_revision as i64).execute(&mut *tx).await.map_err(unavailable)?;
-        tx.commit().await.map_err(unavailable)?;
-        Ok(())
+            if head != Some(receipt.policy_revision as i64) {
+                return Err(CognitiveStoreError::Conflict(
+                    "shared use policy predecessor".into(),
+                ));
+            }
+            sqlx::query("INSERT INTO shared_experience_use_events SELECT policy_id,revision+1,1,memory_id,memory_revision,content_sha256,consumer_agent_id,consumer_workspace_sha256,purpose,parameter_scope,artifact_consumer_id,expires_at FROM shared_experience_use_events WHERE policy_id=? AND revision=?")
+                .bind(receipt.policy_id.as_str()).bind(receipt.policy_revision as i64).execute(tx.connection()).await.map_err(unavailable)?;
+            Ok(())
+        }.await;
+        tx.finish(result).await
     }
 }
 
