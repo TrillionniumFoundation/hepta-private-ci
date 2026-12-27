@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE139.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a73469e951d74318b3c26c930c82317c21407ed4/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE139.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0349269b0bb2b8aa439cf75049d9e2b9b72f2be4/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -293,6 +293,8 @@
 [01:38 复核](UPDATE139.md) 把两次不同的 E6 构造分开。首个方案直接转移后 41 个环境的决策时序改变。Chain 五次操作只对应两个不同的采用输出。
 
 [逐条采纳与可达上限](ORDER_ADMIT.md) 在全体未见的 213 条上，候选中只有 3 条含正确答案，本机已全部答对这 3 条。调整选路不足以改变该结果。
+
+[按相似度上界减少查询](ORDER_LAZY.md) 将 1,641 次逻辑访问降到 466 次。756 条决定和 2,268 次退出对照均与相应全查一致。
 
 ## 阻碍真实部署的证据缺口
 
