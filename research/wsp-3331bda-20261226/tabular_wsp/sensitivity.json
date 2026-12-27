@@ -1,0 +1,64 @@
+{
+  "anomalies": [
+    {
+      "bounds": [
+        0.8087350704807115,
+        0.8091450977654444
+      ],
+      "dataset": "rain_tomorrow",
+      "delta": 3.490584148391207e-07,
+      "published_inside": true,
+      "split": 4
+    },
+    {
+      "bounds": [
+        0.6702675532750405,
+        0.6703599374021909
+      ],
+      "dataset": "rain_tomorrow_blind",
+      "delta": -1.1635280505739587e-07,
+      "published_inside": true,
+      "split": 1
+    }
+  ],
+  "code": "64ec6762f8cdc58d8f26e90db3af58ce7d83ab9cc18c3f0c8e50bf4bb1ef8db1",
+  "heads": {
+    "blind": {
+      "independent_box_means": [
+        0.7006750471016884,
+        0.7692925288384861
+      ],
+      "raw_above_1e_12": 1,
+      "raw_max": 0.0007440703318171149,
+      "raw_mean": 1.6534896262602554e-05,
+      "rounded_above_1e_12": 0,
+      "rounded_max": 0.0,
+      "rounded_mean": 0.0
+    },
+    "named": {
+      "independent_box_means": [
+        0.7562030539364677,
+        0.8060032907945385
+      ],
+      "raw_above_1e_12": 2,
+      "raw_max": 0.0005701813678247181,
+      "raw_mean": 1.2668197608592082e-05,
+      "rounded_above_1e_12": 0,
+      "rounded_max": 0.0,
+      "rounded_mean": 0.0
+    }
+  },
+  "lower_bound_positive_if_three_blind_mean_below": 0.9745732422271338,
+  "missing_blind_counterfactual": [
+    -0.008475585924288728,
+    0.3248577474090446
+  ],
+  "radius": 1.4210854715202004e-14,
+  "replay": "52d77dafeaccd52c6aab9ca456ffa1805ae7081b4fa07058a201b234afac6423",
+  "warm_numpy32": {
+    "above_1e_10": 3,
+    "max_abs": 0.016920877025738745,
+    "mean_abs": 0.00020237651930409884,
+    "n": 100
+  }
+}
