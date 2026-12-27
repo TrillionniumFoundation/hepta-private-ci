@@ -73,7 +73,7 @@ Cell V1 输入上限 512，drive/prediction 各 1..256 个 Q24 值；宽 latent 
 
 三档各通过 18 项冻结功能检查，涵盖真实调用、独立 RK4 小块参考、数值界、顺序/并行/流式一致、因果性、历史作用、编辑与回滚。另列的 CPU/GPU 诊断也通过。输入为四条各六事件序列及附加变换，未测语言、多模态、通用任务质量。报告见 [qualification](direct_stem/remote_evidence/qualification)。
 
-v1 冷加载/回滚比较来自相同默认初态的重放，不自动覆盖在途状态、生产 owner fencing 或跨代迁移。后续独立会话实验引用自己的结果。
+v1 冷加载/回滚比较来自相同默认初态的重放。新增 [session v1.2](direct_stem/local_session_v1/README.md) 在当前 reporting v2 源栈上用真实未编辑 0.1B 进行了三个独立 CPU 进程的 3+4 事件保存/续算：hidden、七个 heads 和最终 b/ready 原始字节一致，十项身份拒绝及 16 项单元测试通过。它覆盖同机同 profile 本地 continuation；生产 owner fencing、跨代迁移、编辑后头和其他尺度仍按各自合同验收。
 
 ## 6. 真实编辑、PFT 和 HIA
 
@@ -82,6 +82,8 @@ CPU 对 ACT 头执行有限锚点保护编辑：偏置增广后，令 r 为新 k
 PFT 在这里区分推理时间与编辑时间，明确状态、可控参数、保护边界、可达性、选择准则和完整成本。它没有给出任意输入输出唯一决定十亿语义权重的定理。论文中的 data context、optimizer/edit memory、field closure 和 value transfer 条件仍需满足。见 [HCSN_PFT_AUDIT.md](HCSN_PFT_AUDIT.md)。
 
 HIA 分别承担数值核的真实执行。三状态插值/完整 phase 的证据不能转给两状态事件模型。两状态仿射核使用独立 bounded Q24 profile；矩阵、channel/指数、RMS、gate、头和大工件加载仍需完整接通。参数、encoder、preprocessing、projection、状态、Core/机器码、profile、generation 必须共同绑定。
+
+当前 [两状态原生核](hia_renewal/README.md) 的 13,800 字节 ELF 已执行 268 个服务案例和 6,144 步独立长轨迹；native 与任意精度整数参考完全一致，对 Float64 递推的最大状态差约 1.34e-6。同一真实物理系数序列的 Q24 统一状态误差界为 8.69235e-6，未包含任意外部系数准备误差。Float32 原始行和舍入预算显式声明，量化后仍执行精确整数 guards。最新资格脚本显式检查并拒绝优化模式和已有输出目录，历史结果和首个失败保留。
 
 ## 7. 质量与下一验收
 
