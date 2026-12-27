@@ -8,6 +8,7 @@ mod parse;
 mod synchronous;
 
 use crate::connection::LogSettings;
+use crate::connection::SqliteConnectionObserver;
 pub use auto_vacuum::SqliteAutoVacuum;
 pub use journal_mode::SqliteJournalMode;
 pub use locking_mode::SqliteLockingMode;
@@ -91,6 +92,7 @@ pub struct SqliteConnectOptions {
     pub(crate) thread_name: Arc<DebugFn<dyn Fn(u64) -> String + Send + Sync + 'static>>,
 
     pub(crate) optimize_on_close: OptimizeOnClose,
+    pub(crate) connection_observer: Option<Arc<dyn SqliteConnectionObserver>>,
 
     #[cfg(feature = "regexp")]
     pub(crate) register_regexp_function: bool,
@@ -215,6 +217,7 @@ impl SqliteConnectOptions {
             command_channel_size: 50,
             row_channel_size: 50,
             optimize_on_close: OptimizeOnClose::Disabled,
+            connection_observer: None,
             #[cfg(feature = "regexp")]
             register_regexp_function: false,
         }
@@ -227,6 +230,16 @@ impl SqliteConnectOptions {
     /// preferred for simple use cases.
     pub fn filename(mut self, filename: impl AsRef<Path>) -> Self {
         self.filename = Cow::Owned(filename.as_ref().to_owned());
+        self
+    }
+
+    /// Observe each physical SQLite open and its acknowledged close.
+    ///
+    /// The observer is shared by connection-option clones, including reconnects.
+    /// Refusal happens before SQLite opens the file. This does not replace the
+    /// original connection shutdown result or acknowledge a pool-wide close.
+    pub fn connection_observer(mut self, observer: Arc<dyn SqliteConnectionObserver>) -> Self {
+        self.connection_observer = Some(observer);
         self
     }
 
