@@ -19,7 +19,7 @@ def digest(path):
 def source_pins():
     names = ("program.py", "consumer.py", "upstream/config.py", "upstream/model.py",
              "qualify.py", "qualification_helpers.py", "qualification_reference.py",
-             "head_patch.py", "qualification_protocol.json", "../foundation_20261227/artifacts.py")
+             "head_patch.py", "failure_recording.py", "qualification_protocol.json", "../foundation_20261227/artifacts.py")
     return {name: digest(HERE/name) for name in names}
 
 

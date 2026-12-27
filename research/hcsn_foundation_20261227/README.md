@@ -36,6 +36,8 @@ python -m tools.hcsn.direct_stem_20261227.qualify --model /absolute/new/model --
 
 其余规模用 0.5B 或 1B。输出必须是新路径。构造仅依赖 NumPy；消费者资格还需 Torch，精度/设备/source 与历史记录分别绑定。后续可靠性改动不能追溯改写冻结 v1 的数值结果。
 
+当前资格器已升级为报告可靠性 v2：保存异常前累积数组，以合法 JSON 明示 NaN/Inf，并标注 CPU/GPU 比较为独立诊断。12 项故障注入测试通过；真实 CPU smoke 正常完成，另一次在实际前向之后注入异常的运行保留了数组、traceback 和 NaN 诊断。三档 GPU 历史结果仍绑定 v1 @9f307033，没有重标为 v2 新结果。见 [v2 集成回执](direct_stem/reporting_v2/integration_result.json)。
+
 ## 不同实验族与完成范围
 
 direct_stem_20261227 是两状态稠密事件主候选。foundation_20261227 的四维格点场、紧凑场、稀疏规则及预算控制器是三状态数值组件。两者都有历史约 0.1B/0.5B/1B 工件，但输入、计数、方程和任务不同，不能混算。
