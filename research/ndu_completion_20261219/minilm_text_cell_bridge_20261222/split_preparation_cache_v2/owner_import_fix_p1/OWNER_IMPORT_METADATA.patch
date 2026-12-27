@@ -670,3 +670,483 @@
 +        "added": 228,
          "removed": 0,
          "forward_exact": true,
+         "reverse_exact": true
+@@ -204,7 +204,7 @@
+       {
+         "name": "materialize_split_prepare.py",
+         "bytes": 19627,
+-        "sha256": "7b1f8a673a9e0f84ec57ae69c41f19509f43057379502cbf2e4d98936b9c0a34",
++        "sha256": "50a6105a8526a0e277bc29aa5a3c2ffb1797689c792c00a76d3b4a6d5f8e88a8",
+         "hunks": 1,
+         "added": 453,
+         "removed": 0,
+@@ -212,9 +212,9 @@
+         "reverse_exact": true
+       }
+     ],
+-    "old_paths": "All eight preparation/materializer paths are new. Five separately named qualification files relocate through QUALIFICATION_RELOCATION.patch.json.",
++    "old_paths": "Eight preparation/materializer files are reproduced under the explicit P1 successor repository prefix. Parent originals remain immutable. The actual P1 parent-to-child delta is OWNER_IMPORT_FIX.patch.",
+     "hunks": 8,
+-    "added": 2353,
++    "added": 2410,
+     "removed": 0
+   },
+   "material_join": {
+@@ -270,14 +270,14 @@
+   "preparation_source": {
+     "files": 13,
+     "with_freeze": 14,
+-    "source_payload_bytes": 4998507,
++    "source_payload_bytes": 5001681,
+     "source_freeze": {
+-      "bytes": 1999,
+-      "sha256": "48edc498afddfc92fc7764ce397a428accbcf43601cac65eeb4cb17ad8969cb9"
++      "bytes": 2000,
++      "sha256": "62d1fb580876b764f6ef615b9b0f8de17eb835c94225fcbcbccacd92ec52ed2b"
+     },
+     "source_bundle": {
+-      "bytes": 5526025,
+-      "sha256": "331ab76968678c7f83ea9f38a36745e05d1342f21c47fcd37ff8707044496521"
++      "bytes": 5529375,
++      "sha256": "9ce26756cc2d9c1921bf09737e9b72f3e1d0c30d4fdb7fcebdfc82215bc4bb74"
+     },
+     "compile_only_count": 8,
+     "Owner_source_unmodified": true
+@@ -301,7 +301,7 @@
+     },
+     {
+       "point": "Original Owner",
+-      "result": "Only optional local Git invokes the exact f63107c source once; expected15 runtime objects/current97 profile plus five manifests/seven fixed are full-read before/after. No Cargo, model or ELF call is present in this package."
++      "result": "Only optional local Git invokes the exact f63107c source once; expected15 runtime objects/current97 profile plus five manifests/seven fixed are full-read before/after. No Cargo, model or ELF call is present in this package. P1 corrects its install-before-byte_inputs import path: verified original helper definitions load from the unchanged bundle before the verified Owner code. Four helper bindings are compared by object identity; an existing module name is rejected. Full regression execution is pending."
+     },
+     {
+       "point": "Optional reverse workspace",
+@@ -388,7 +388,7 @@
+     },
+     "preparation_retained_storage": {
+       "source_bundle_per_host_cap": 8388608,
+-      "source_payload_per_host_actual": 4998507,
++      "source_payload_per_host_actual": 5001681,
+       "received_material_parts_upper": 455255282,
+       "received_workspace_parts_upper": 111091630,
+       "received_build_parts_upper": 1093730304,
+@@ -405,6 +405,7 @@
+     "actual_metadata_not_observed": true
+   },
+   "required_future_verification": [
++    "P1 isolated module-definition regression remains unexecuted. Only the actual new H0 and complete output can prove real definition loading; static lexical balance is not a Python parser or test.",
+     "Root must provide the actual published desktop observer raw JSON, full pins and H rather than inferred metadata. Source-only observation success does not satisfy fresh capacity.",
+     "Actual local Git directory is unknown; source existence/matches and accepted locate outputs remain unknown. No implicit network fetch or retry is allowed.",
+     "Real Python compile-only has not yet run for these preparation files. Actual create-only operations, gzip runtime, Owner extraction and scientific host operation remain pending.",
+@@ -412,7 +413,7 @@
+     "Original13 qualification still has zero executed operations in this package. Cross-host ELF loading and scientific results cannot be inferred from transport byte equality."
+   ],
+   "actuals": null,
+-  "version": "common-cache-v2",
++  "version": "common-cache-v2-owner-import-p1",
+   "current_shared_qualification_source": {
+     "count": 21,
+     "bytes": 2129306,
+@@ -540,9 +541,584 @@
+     },
+     "not_re_fetched_during_author_Git_pause": true
+   },
++  "P1_source_diff": {
++    "pin": {
++      "bytes": 5748,
++      "sha256": "bb3be93b12e061862065959ed431bf4a321ed96aedbf2dc63a947e3fae1838c0"
++    },
++    "targets": [
++      {
++        "name": "split_git_export.py",
++        "hunks": 3,
++        "added": 62,
++        "removed": 5
++      },
++      {
++        "name": "materialize_split_prepare.py",
++        "hunks": 1,
++        "added": 2,
++        "removed": 2
++      }
++    ],
++    "hunks": 4,
++    "added": 64,
++    "removed": 7,
++    "forward_reverse_exact": true
++  },
++  "P1_regression": {
++    "source": {
++      "bytes": 12196,
++      "sha256": "67f9f47fd777381f5106b18fb8be5b6c1e600d66bfd038df25da5ebb5246a48c"
++    },
++    "input": {
++      "bytes": 61554,
++      "sha256": "75b8232b36c6f123933e139367b0f99eefd0fa9d79fa80a1d8b003e3f91d39fa"
++    },
++    "request": {
++      "bytes": 81582,
++      "sha256": "907b76784bf5b24b355bf32da3bad0976d4ff287ea1a3e1f0052d3aa95a16f37"
++    },
++    "lexical": {
++      "lines": 246,
++      "bracket_pairs": 275,
++      "string_tokens": 218,
++      "comment_lines": 0,
++      "balanced": true,
++      "no_tabs_or_CR": true,
++      "final_LF": true,
++      "not_a_Python_parser": true
++    },
++    "executed": false,
++    "actual": null,
++    "scope": "Exact actual loader AST and original pure module definitions; zero Owner.run/Git/scientific calls. Not filesystem or process-owner qualification."
++  },
++  "parent_binding_checks_retained": {
++    "parent_index": "14f1547179929af6cba72893d378390300edeb43",
++    "checks": {
++      "checks": 94,
++      "passed": true,
++      "scope": "Static cached source/pin/path/budget joins only; no candidate execution."
++    },
++    "source_only": true,
++    "note": "Historical checks did not catch P1; they are not a claim that the old package had no import defect."
++  },
+   "final_binding_checks": {
+-    "checks": 94,
++    "checks": 128,
+     "passed": true,
+-    "scope": "Static cached source/pin/path/budget joins only; no candidate execution."
+-  }
++    "scope": "Static source/pin/path/cost joins only; no Python parser, module, Owner or candidate execution."
++  },
++  "P1_binding_rows": [
++    {
++      "name": "native_count",
++      "passed": true
++    },
++    {
++      "name": "freeze_count",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:CACHE_LINK_PAIRS.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:CACHE_LINK_PAIRS.json",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:CACHE_LINK_PAIRS.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:COMMON_FIXED_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:COMMON_FIXED_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:COMMON_FIXED_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:MATERIALS.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:MATERIALS.json",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:MATERIALS.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:SOURCE_DELTA_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:SOURCE_DELTA_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:SOURCE_DELTA_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:SOURCE_FREEZE.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:SOURCE_FREEZE.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:SOURCE_MAP.template.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:SOURCE_MAP.template.json",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:SOURCE_MAP.template.json",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:owned_command.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:owned_command.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:owned_command.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:run_split_prepare.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:run_split_prepare.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:run_split_prepare.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:split_build_transfer.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:split_build_transfer.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:split_build_transfer.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:split_git_export.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:split_git_export.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:split_git_export.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:split_install.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:split_install.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:split_install.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:split_materials.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:split_materials.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:split_materials.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:split_pack.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:split_pack.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:split_pack.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_content:split_prepare_io.py",
++      "passed": true
++    },
++    {
++      "name": "bundle_pin:split_prepare_io.py",
++      "passed": true
++    },
++    {
++      "name": "freeze_pin:split_prepare_io.py",
++      "passed": true
++    },
++    {
++      "name": "native_bytes",
++      "passed": true
++    },
++    {
++      "name": "Owner_unchanged",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:CACHE_LINK_PAIRS.json",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:COMMON_FIXED_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:MATERIALS.json",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:SOURCE_DELTA_BUNDLE.json",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:SOURCE_MAP.template.json",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:owned_command.py",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:run_split_prepare.py",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:split_build_transfer.py",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:split_install.py",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:split_materials.py",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:split_pack.py",
++      "passed": true
++    },
++    {
++      "name": "unchanged_native:split_prepare_io.py",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:desktop_locate",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:desktop_locate",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:rog_locate",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:rog_locate",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:desktop_git_export",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:desktop_git_export",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:rog_pack_materials",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:rog_pack_materials",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:desktop_install",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:desktop_install",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:rog_install",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:rog_install",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:desktop_pack_build",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:desktop_pack_build",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:rog_receive_build",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:rog_receive_build",
++      "passed": true
++    },
++    {
++      "name": "config_freeze:desktop_pack_workspace",
++      "passed": true
++    },
++    {
++      "name": "config_not_approved:desktop_pack_workspace",
++      "passed": true
++    },
++    {
++      "name": "request_count",
++      "passed": true
++    },
++    {
++      "name": "request_freeze:desktop_locate",
++      "passed": true
++    },
++    {
++      "name": "request_pending:desktop_locate",
++      "passed": true
++    },
++    {
++      "name": "new_key:desktop_locate",
++      "passed": true
++    },
++    {
++      "name": "request_freeze:rog_locate",
++      "passed": true
++    },
++    {
++      "name": "request_pending:rog_locate",
++      "passed": true
++    },
++    {
++      "name": "new_key:rog_locate",
++      "passed": true
++    },
++    {
