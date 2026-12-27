@@ -1,0 +1,270 @@
+hia-asm.v1 hepta.hia.program.v8 poll_sparse
+fn choose(frame:readbuf,flags:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,flags:mutbuf)
+  width:usize = buffer.len(frame)
+  rows:usize = buffer.len(flags)
+  cap:usize = const() {"value":4096}
+  mult:usize = const() {"value":9}
+  expect:usize = int.mul.wrap(rows,mult)
+  bounded:bool = compare.le(rows,cap)
+  same:bool = compare.eq(expect,width)
+  shape:bool = bool.and(bounded,same)
+  branch shape size(frame,flags,rows) malformed()
+block size(inbuf:readbuf,outbuf:mutbuf,n:usize)
+  z:usize = const() {"value":0}
+  empty:bool = compare.eq(n,z)
+  branch empty done() validate(inbuf,outbuf,z)
+block validate(src:readbuf,dst:mutbuf,pos:usize)
+  vat0d:usize = const() {"value":0}
+  vat0:usize = int.add.wrap(pos,vat0d)
+  vat0b:u8 = buffer.load(src,vat0)
+  vc0:u32 = int.cast(vat0b) {"mode":"wrap"}
+  vat1d:usize = const() {"value":1}
+  vat1:usize = int.add.wrap(pos,vat1d)
+  vat1b:u8 = buffer.load(src,vat1)
+  vs0:u32 = int.cast(vat1b) {"mode":"wrap"}
+  vat2d:usize = const() {"value":2}
+  vat2:usize = int.add.wrap(pos,vat2d)
+  vat2b:u8 = buffer.load(src,vat2)
+  vp0:u32 = int.cast(vat2b) {"mode":"wrap"}
+  vat3d:usize = const() {"value":3}
+  vat3:usize = int.add.wrap(pos,vat3d)
+  vat3b:u8 = buffer.load(src,vat3)
+  vc1:u32 = int.cast(vat3b) {"mode":"wrap"}
+  vat4d:usize = const() {"value":4}
+  vat4:usize = int.add.wrap(pos,vat4d)
+  vat4b:u8 = buffer.load(src,vat4)
+  vs1:u32 = int.cast(vat4b) {"mode":"wrap"}
+  vat5d:usize = const() {"value":5}
+  vat5:usize = int.add.wrap(pos,vat5d)
+  vat5b:u8 = buffer.load(src,vat5)
+  vp1:u32 = int.cast(vat5b) {"mode":"wrap"}
+  vat6d:usize = const() {"value":6}
+  vat6:usize = int.add.wrap(pos,vat6d)
+  vat6b:u8 = buffer.load(src,vat6)
+  vc2:u32 = int.cast(vat6b) {"mode":"wrap"}
+  vat7d:usize = const() {"value":7}
+  vat7:usize = int.add.wrap(pos,vat7d)
+  vat7b:u8 = buffer.load(src,vat7)
+  vs2:u32 = int.cast(vat7b) {"mode":"wrap"}
+  vat8d:usize = const() {"value":8}
+  vat8:usize = int.add.wrap(pos,vat8d)
+  vat8b:u8 = buffer.load(src,vat8)
+  vp2:u32 = int.cast(vat8b) {"mode":"wrap"}
+  max:u32 = const() {"value":68}
+  ok0:bool = compare.le(vs0,vc0)
+  m0:u32 = int.add.wrap(vc0,vp0)
+  ok1:bool = compare.le(vs1,vc1)
+  m1:u32 = int.add.wrap(vc1,vp1)
+  ok2:bool = compare.le(vs2,vc2)
+  m2:u32 = int.add.wrap(vc2,vp2)
+  m01:u32 = int.add.wrap(m0,m1)
+  total:u32 = int.add.wrap(m01,m2)
+  valid_n:bool = compare.le(total,max)
+  ok01:bool = bool.and(ok0,ok1)
+  ok2n:bool = bool.and(ok2,valid_n)
+  good:bool = bool.and(ok01,ok2n)
+  vrows:usize = buffer.len(dst)
+  once:usize = const() {"value":1}
+  single:bool = compare.eq(vrows,once)
+  nil:u32 = const() {"value":0}
+  first_empty:bool = compare.eq(m01,nil)
+  fast:bool = bool.and(single,first_empty)
+  branch good validated(src,dst,pos,fast,m2,vs2,vp2) invalid()
+block validated(ss:readbuf,dd:mutbuf,ip:usize,shortcut:bool,nn:u32,ww:u32,qq:u32)
+  branch shortcut sparse(ss,dd,ip,ip,nn,ww,qq) next(ss,dd,ip)
+block next(a:readbuf,b:mutbuf,i:usize)
+  stride:usize = const() {"value":9}
+  start:usize = const() {"value":0}
+  advance:usize = int.add.wrap(i,stride)
+  stop:usize = buffer.len(a)
+  complete:bool = compare.eq(advance,stop)
+  branch complete apply(a,b,start,start) validate(a,b,advance)
+block apply(in0:readbuf,outbuf0:mutbuf,base:usize,j:usize)
+  sh0:u8 = buffer.load(in0,base)
+  sh2d:usize = const() {"value":2}
+  sh2i:usize = int.add.wrap(base,sh2d)
+  sh2:u8 = buffer.load(in0,sh2i)
+  sh3d:usize = const() {"value":3}
+  sh3i:usize = int.add.wrap(base,sh3d)
+  sh3:u8 = buffer.load(in0,sh3i)
+  sh5d:usize = const() {"value":5}
+  sh5i:usize = int.add.wrap(base,sh5d)
+  sh5:u8 = buffer.load(in0,sh5i)
+  sh02:u8 = int.add.wrap(sh0,sh2)
+  sh35:u8 = int.add.wrap(sh3,sh5)
+  shsum:u8 = int.add.wrap(sh02,sh35)
+  shzero:u8 = const() {"value":0}
+  shflag:bool = compare.eq(shsum,shzero)
+  branch shflag onepeer(in0,outbuf0,base,j) general(in0,outbuf0,base,j)
+block onepeer(x0:readbuf,y0:mutbuf,i0:usize,o0:usize)
+  sh6d:usize = const() {"value":6}
+  sh6i:usize = int.add.wrap(i0,sh6d)
+  sh6:u8 = buffer.load(x0,sh6i)
+  sh7d:usize = const() {"value":7}
+  sh7i:usize = int.add.wrap(i0,sh7d)
+  sh7:u8 = buffer.load(x0,sh7i)
+  sh8d:usize = const() {"value":8}
+  sh8i:usize = int.add.wrap(i0,sh8d)
+  sh8:u8 = buffer.load(x0,sh8i)
+  sh68:u8 = int.add.wrap(sh6,sh8)
+  shn:u32 = int.cast(sh68) {"mode":"wrap"}
+  shs:u32 = int.cast(sh7) {"mode":"wrap"}
+  shp:u32 = int.cast(sh8) {"mode":"wrap"}
+  jump sparse(x0,y0,i0,o0,shn,shs,shp)
+block sparse(x1:readbuf,y1:mutbuf,i1:usize,o1:usize,spn:u32,sps:u32,spp:u32)
+  spone:u32 = const() {"value":1}
+  spdenom:u32 = int.add.wrap(spn,spone)
+  spthreshold:u32 = const() {"value":72}
+  spbase:u32 = const() {"value":75}
+  spfactor:u32 = const() {"value":132}
+  spcompare:u32 = int.mul.wrap(spthreshold,spdenom)
+  spwins:u32 = int.mul.wrap(spfactor,sps)
+  sppending:u32 = int.mul.wrap(spfactor,spp)
+  splo:u32 = int.add.wrap(spwins,spbase)
+  sphi:u32 = int.add.wrap(splo,sppending)
+  splarger:bool = compare.gt(splo,spcompare)
+  spsmaller:bool = compare.le(sphi,spcompare)
+  sptwo:u8 = const() {"value":2}
+  spfive:u8 = const() {"value":5}
+  spzero:u8 = const() {"value":0}
+  sptest:u8 = select(spsmaller,spzero,spfive)
+  spout:u8 = select(splarger,sptwo,sptest)
+  jump store(x1,y1,i1,o1,spout)
+block general(gx:readbuf,gy:mutbuf,gidx:usize,goutput:usize)
+  aat0d:usize = const() {"value":0}
+  aat0:usize = int.add.wrap(gidx,aat0d)
+  aat0b:u8 = buffer.load(gx,aat0)
+  ac0:u32 = int.cast(aat0b) {"mode":"wrap"}
+  aat1d:usize = const() {"value":1}
+  aat1:usize = int.add.wrap(gidx,aat1d)
+  aat1b:u8 = buffer.load(gx,aat1)
+  as0:u32 = int.cast(aat1b) {"mode":"wrap"}
+  aat2d:usize = const() {"value":2}
+  aat2:usize = int.add.wrap(gidx,aat2d)
+  aat2b:u8 = buffer.load(gx,aat2)
+  ap0:u32 = int.cast(aat2b) {"mode":"wrap"}
+  aat3d:usize = const() {"value":3}
+  aat3:usize = int.add.wrap(gidx,aat3d)
+  aat3b:u8 = buffer.load(gx,aat3)
+  ac1:u32 = int.cast(aat3b) {"mode":"wrap"}
+  aat4d:usize = const() {"value":4}
+  aat4:usize = int.add.wrap(gidx,aat4d)
+  aat4b:u8 = buffer.load(gx,aat4)
+  as1:u32 = int.cast(aat4b) {"mode":"wrap"}
+  aat5d:usize = const() {"value":5}
+  aat5:usize = int.add.wrap(gidx,aat5d)
+  aat5b:u8 = buffer.load(gx,aat5)
+  ap1:u32 = int.cast(aat5b) {"mode":"wrap"}
+  aat6d:usize = const() {"value":6}
+  aat6:usize = int.add.wrap(gidx,aat6d)
+  aat6b:u8 = buffer.load(gx,aat6)
+  ac2:u32 = int.cast(aat6b) {"mode":"wrap"}
+  aat7d:usize = const() {"value":7}
+  aat7:usize = int.add.wrap(gidx,aat7d)
+  aat7b:u8 = buffer.load(gx,aat7)
+  as2:u32 = int.cast(aat7b) {"mode":"wrap"}
+  aat8d:usize = const() {"value":8}
+  aat8:usize = int.add.wrap(gidx,aat8d)
+  aat8b:u8 = buffer.load(gx,aat8)
+  ap2:u32 = int.cast(aat8b) {"mode":"wrap"}
+  scale:u32 = const() {"value":132}
+  one:u32 = const() {"value":1}
+  zero:u32 = const() {"value":0}
+  prior0:u32 = const() {"value":72}
+  count0:u32 = int.add.wrap(ac0,ap0)
+  d0:u32 = int.add.wrap(count0,one)
+  base0:u32 = int.mul.wrap(as0,scale)
+  l0:u32 = int.add.wrap(base0,prior0)
+  remain0:u32 = int.mul.wrap(ap0,scale)
+  u0:u32 = int.add.wrap(l0,remain0)
+  idle0:bool = compare.eq(ap0,zero)
+  active0:bool = compare.ne(ap0,zero)
+  prior1:u32 = const() {"value":68}
+  count1:u32 = int.add.wrap(ac1,ap1)
+  d1:u32 = int.add.wrap(count1,one)
+  base1:u32 = int.mul.wrap(as1,scale)
+  l1:u32 = int.add.wrap(base1,prior1)
+  remain1:u32 = int.mul.wrap(ap1,scale)
+  u1:u32 = int.add.wrap(l1,remain1)
+  idle1:bool = compare.eq(ap1,zero)
+  active1:bool = compare.ne(ap1,zero)
+  prior2:u32 = const() {"value":75}
+  count2:u32 = int.add.wrap(ac2,ap2)
+  d2:u32 = int.add.wrap(count2,one)
+  base2:u32 = int.mul.wrap(as2,scale)
+  l2:u32 = int.add.wrap(base2,prior2)
+  remain2:u32 = int.mul.wrap(ap2,scale)
+  u2:u32 = int.add.wrap(l2,remain2)
+  idle2:bool = compare.eq(ap2,zero)
+  active2:bool = compare.ne(ap2,zero)
+  l0x1:u32 = int.mul.wrap(l0,d1)
+  u0x1:u32 = int.mul.wrap(u0,d1)
+  l0x2:u32 = int.mul.wrap(l0,d2)
+  u0x2:u32 = int.mul.wrap(u0,d2)
+  l1x0:u32 = int.mul.wrap(l1,d0)
+  u1x0:u32 = int.mul.wrap(u1,d0)
+  l1x2:u32 = int.mul.wrap(l1,d2)
+  u1x2:u32 = int.mul.wrap(u1,d2)
+  l2x0:u32 = int.mul.wrap(l2,d0)
+  u2x0:u32 = int.mul.wrap(u2,d0)
+  l2x1:u32 = int.mul.wrap(l2,d1)
+  u2x1:u32 = int.mul.wrap(u2,d1)
+  lower01:bool = compare.ge(l0x1,u1x0)
+  upper01:bool = compare.ge(u0x1,u1x0)
+  higher01:bool = bool.or(idle1,upper01)
+  lower02:bool = compare.ge(l0x2,u2x0)
+  upper02:bool = compare.ge(u0x2,u2x0)
+  higher02:bool = bool.or(idle2,upper02)
+  forced0:bool = bool.and(lower01,lower02)
+  top0:bool = bool.and(higher01,higher02)
+  ask0:bool = bool.and(top0,active0)
+  lower12:bool = compare.ge(l1x2,u2x1)
+  upper12:bool = compare.ge(u1x2,u2x1)
+  higher12:bool = bool.or(idle2,upper12)
+  lower10:bool = compare.gt(l1x0,u0x1)
+  upper10:bool = compare.gt(u1x0,u0x1)
+  higher10:bool = bool.or(idle0,upper10)
+  forced1:bool = bool.and(lower12,lower10)
+  top1:bool = bool.and(higher12,higher10)
+  ask1:bool = bool.and(top1,active1)
+  lower20:bool = compare.gt(l2x0,u0x2)
+  upper20:bool = compare.gt(u2x0,u0x2)
+  higher20:bool = bool.or(idle0,upper20)
+  lower21:bool = compare.gt(l2x1,u1x2)
+  upper21:bool = compare.gt(u2x1,u1x2)
+  higher21:bool = bool.or(idle1,upper21)
+  forced2:bool = bool.and(lower20,lower21)
+  top2:bool = bool.and(higher20,higher21)
+  ask2:bool = bool.and(top2,active2)
+  code0:u8 = const() {"value":0}
+  code1:u8 = const() {"value":1}
+  code2:u8 = const() {"value":2}
+  code3:u8 = const() {"value":3}
+  code4:u8 = const() {"value":4}
+  code5:u8 = const() {"value":5}
+  out4:u8 = select(ask1,code4,code5)
+  out3:u8 = select(ask0,code3,out4)
+  out2:u8 = select(forced2,code2,out3)
+  out1:u8 = select(forced1,code1,out2)
+  out0:u8 = select(forced0,code0,out1)
+  jump store(gx,gy,gidx,goutput,out0)
+block store(x:readbuf,y:mutbuf,idx:usize,output:usize,res:u8)
+  _ = buffer.store(y,output,res)
+  step:usize = const() {"value":1}
+  jump:usize = const() {"value":9}
+  new_idx:usize = int.add.wrap(idx,jump)
+  new_out:usize = int.add.wrap(output,step)
+  bound:usize = buffer.len(y)
+  final:bool = compare.eq(new_out,bound)
+  branch final done() apply(x,y,new_idx,new_out)
+block done()
+  rc0:u32 = const() {"value":0}
+  ret(rc0)
+block malformed()
+  rc100:u32 = const() {"value":100}
+  ret(rc100)
+block invalid()
+  rc101:u32 = const() {"value":101}
+  ret(rc101)
+end
