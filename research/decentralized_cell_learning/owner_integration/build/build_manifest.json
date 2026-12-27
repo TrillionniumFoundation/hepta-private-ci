@@ -1,0 +1,75 @@
+{
+  "base_commit": "0629f1bed38265c4c9adeb2f5a62d3af7efe4b1e",
+  "binaries": {
+    "final_use_forward_tests": {
+      "bytes": 35413576,
+      "sha256": "afff876ff213a6e43e65f8265e310256dbf4d7e78f74e68e3ed695eb50a9969b"
+    },
+    "final_use_test_issuer": {
+      "bytes": 14669608,
+      "sha256": "bd4b82b43312abe5e458958a14ca3ddfe2e5d97808abc55d743cc9063254f253"
+    },
+    "native_owner_probe": {
+      "bytes": 33544992,
+      "sha256": "21bb2d48c23e9f1196595ee5553063efd7c8168a6559b377c8796c0c8c21a251"
+    }
+  },
+  "build_command": "python3 unchanged/build_probe.py --workspace /home/qq/hepta-dcl-13e483/source --out /home/qq/hepta-dcl-13e483/owner_integration_build",
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_RELEASE_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qq/hepta-dcl-13e483/target",
+    "TMPDIR": "/home/qq/hepta-dcl-13e483/tmp"
+  },
+  "cargo_build_arguments": [
+    "build",
+    "--locked",
+    "--offline",
+    "--message-format=json",
+    "-p",
+    "codex-hepta-neuron",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "-p",
+    "codex-hepta-contracts",
+    "--all-targets"
+  ],
+  "existing_qualification_tests_executed": 4,
+  "host": "ai395",
+  "initial_failure_cause": "/tmp writes fail with errno 122 EDQUOT; no owner production change",
+  "initial_failure_preserved": true,
+  "jobs": {
+    "build": "1a2b6f4050f-d253-3ca9a",
+    "diagnostic": "1a2b6f74f1c-d253-3cb07",
+    "initial_qualification": "1a2b6f56089-d253-3cac8",
+    "preflight_missing_qualification_directory": "1a2b6f2e932-d253-3ca71",
+    "qualification": "1a2b6f92968-d253-3cb57",
+    "runtime_path_repair": "1a2b6f8c545-d253-3cb43",
+    "source_transfer": "1a2b6f38700-d253-3ca80"
+  },
+  "original_build_probe_unmodified": true,
+  "owner_crate_diff_exit_code": 0,
+  "owner_crates_or_dependencies_modified": false,
+  "private_keys_in_evidence": false,
+  "private_runtime_in_evidence": false,
+  "profile": "hepta.ridge-owner-integration.build.v1",
+  "qualification_process_invocations": 27,
+  "repository_toolchain_pin": "1.96.0",
+  "retry_same_native_binaries": true,
+  "rustup_toolchain_override": "1.99.0",
+  "source_files": {
+    "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+    "codex-rs/Cargo.toml": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+    "codex-rs/hepta-contracts/src/final_use.rs": "760d6745e47b3bc6ee50b40b389e61cc6709feebc0ba622acdcb42711021fa60",
+    "codex-rs/hepta-contracts/src/final_use_claim.rs": "ab9e59c8977d6b827f4fe3e126645ab4cc7d9bf567d6c495e7540fb15b4dd43f",
+    "codex-rs/hepta-contracts/src/final_use_store.rs": "daae1cb895478377603f9001418b0d16f664da0e5042de88e7680fc584f98610",
+    "codex-rs/hepta-learning-artifacts/src/owner_service.rs": "c6d624bbd9de3de9ddc2c43fb2c05fd73092b8459d1fe1bb5fe8f23421cbf428",
+    "codex-rs/hepta-learning-artifacts/src/pinned.rs": "e0aac76fa84abaf85688247b7bcc6cb36bd0ddd10f77037ef3b5f54bf615f71a",
+    "codex-rs/hepta-neuron/src/cell_head.rs": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+    "codex-rs/hepta-neuron/src/head_ridge.rs": "1ba585a5cbecacaa66fcd288ce8c6e8e59f3f9141c945465ff037da3b1a57f34",
+    "codex-rs/hepta-types/src/digest.rs": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+  },
+  "workspace_test_suite_executed": false
+}

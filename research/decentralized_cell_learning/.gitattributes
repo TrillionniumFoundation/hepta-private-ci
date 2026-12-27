@@ -4,3 +4,9 @@ inventory/** linguist-generated=true
 figures/*.svg linguist-generated=true
 native_validation/logs/** linguist-generated=true
 native_batch_validation/logs/** linguist-generated=true
+hcsn_comparison/results/** linguist-generated=true
+hcsn_comparison/gn_direction/results/** linguist-generated=true
+owner_integration/results/** linguist-generated=true
+# Captured process streams retain their exact bytes, including final blank lines.
+owner_integration/**/*.stdout -whitespace linguist-generated=true
+owner_integration/**/*.stderr -whitespace linguist-generated=true
