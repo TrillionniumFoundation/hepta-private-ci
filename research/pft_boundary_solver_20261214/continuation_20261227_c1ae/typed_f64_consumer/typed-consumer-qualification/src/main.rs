@@ -1,0 +1,196 @@
+//! Frozen-cache qualification. Uses the real artifact loader and Neuron crate.
+//! The Agentd helper is compiled verbatim; the Agentd actor is not started.
+
+#[path = "../../hepta-agentd/src/pft_vocabulary_shard_adapter.rs"]
+mod adapter;
+mod rejections;
+
+use std::error::Error;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Write;
+use std::path::Path;
+use std::str::FromStr;
+use std::time::Instant;
+
+use codex_hepta_learning_artifacts::PftBoundaryBindingV1;
+use codex_hepta_learning_artifacts::PftParameterShardRetentionReceiptV1;
+use codex_hepta_neuron::PFT_FEATURES_V1;
+use codex_hepta_neuron::PFT_VOCABULARY_V1;
+use codex_hepta_neuron::PftVocabularyCorrectionPinV1;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use serde_json::Value;
+use serde_json::json;
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+fn digest(value: &Value, key: &str) -> Result<Digest32> {
+    Ok(Digest32::from_str(
+        value[key].as_str().ok_or("missing digest string")?,
+    )?)
+}
+
+fn checked_read(path: &Path, bytes: u64, expected: Digest32) -> Result<Vec<u8>> {
+    let mut file = File::open(path)?;
+    if file.metadata()?.len() != bytes || bytes > 96 * 50_304 * 8 {
+        return Err("input length rejected".into());
+    }
+    let mut out = Vec::new();
+    Read::by_ref(&mut file)
+        .take(bytes + 1)
+        .read_to_end(&mut out)?;
+    if out.len() as u64 != bytes || Digest32::of_bytes(&out) != expected {
+        return Err("input bytes rejected".into());
+    }
+    Ok(out)
+}
+
+fn decode_f64(bytes: &[u8]) -> Result<Vec<f64>> {
+    if !bytes.len().is_multiple_of(8) {
+        return Err("F64 width rejected".into());
+    }
+    bytes
+        .chunks_exact(8)
+        .map(|chunk| Ok(f64::from_le_bytes(chunk.try_into()?)))
+        .collect()
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.len() != 3 {
+        return Err(
+            "usage: qualifier PROFILE_DIRECTORY PREPARED_DIRECTORY OUTPUT_DIRECTORY".into(),
+        );
+    }
+    let profile_dir = Path::new(&args[0]);
+    let data_dir = Path::new(&args[1]);
+    let output_dir = Path::new(&args[2]);
+    let started = Instant::now();
+    let profile: Value = serde_json::from_slice(&std::fs::read(profile_dir.join("PIN.json"))?)?;
+    let pin = PftVocabularyCorrectionPinV1 {
+        manifest_digest: digest(&profile["pin"], "manifest_digest")?,
+        base_checkpoint_digest: digest(&profile["pin"], "base_checkpoint_digest")?,
+        feature_contract_digest: digest(&profile["pin"], "feature_contract_digest")?,
+        vocabulary_digest: digest(&profile["pin"], "vocabulary_digest")?,
+        owner_payload_digests: [
+            digest(&profile["pin"], "owner_0_payload_digest")?,
+            digest(&profile["pin"], "owner_1_payload_digest")?,
+        ],
+    };
+    for (name, expected) in [
+        ("FEATURE_CONTRACT.json", pin.feature_contract_digest),
+        ("VOCABULARY_CONTRACT.json", pin.vocabulary_digest),
+    ] {
+        if Digest32::of_bytes(&std::fs::read(profile_dir.join(name))?) != expected {
+            return Err("declared feature or vocabulary identity rejected".into());
+        }
+    }
+    let b = &profile["binding"];
+    let binding = PftBoundaryBindingV1 {
+        operation_id: StableId::new(b["operation_id"].as_str().ok_or("operation id")?)?,
+        request_digest: digest(b, "request_digest")?,
+        training_code_digest: digest(b, "training_code_digest")?,
+        runtime_tuple_digest: digest(b, "runtime_tuple_digest")?,
+        graph_digest: digest(b, "graph_digest")?,
+        variable_metric_digest: digest(b, "variable_metric_digest")?,
+        residual_metric_digest: digest(b, "residual_metric_digest")?,
+        variable_layout_digest: digest(b, "variable_layout_digest")?,
+        batch_measure_digest: digest(b, "batch_measure_digest")?,
+        base_checkpoint_digest: digest(b, "base_checkpoint_digest")?,
+        dataset_digest: digest(b, "dataset_digest")?,
+        boundary_digest: digest(b, "boundary_digest")?,
+        target_generation: Generation::new(b["target_generation"].as_u64().ok_or("generation")?)?,
+        outer_step_budget: b["outer_step_budget"].as_u64().ok_or("step budget")?,
+        logical_owners: b["logical_owners"].as_u64().ok_or("owners")?.try_into()?,
+        trainable_parameters: b["trainable_parameters"].as_u64().ok_or("parameters")?,
+    };
+    let manifest = checked_read(
+        &profile_dir.join("READER_MANIFEST.bin"),
+        /*bytes*/ 342,
+        pin.manifest_digest,
+    )?;
+    let receipt = PftParameterShardRetentionReceiptV1 {
+        binding: binding.clone(),
+        manifest_digest: pin.manifest_digest,
+    };
+    let model = adapter::load_pft_vocabulary_from_authorized_files_v1(
+        &binding,
+        &pin,
+        &manifest,
+        &receipt,
+        vec![
+            File::open(data_dir.join("owner_0.f64le.bin"))?,
+            File::open(data_dir.join("owner_1.f64le.bin"))?,
+        ],
+    )?;
+    let load_seconds = started.elapsed().as_secs_f64();
+    let prepared: Value = serde_json::from_slice(&std::fs::read(data_dir.join("PREPARED.json"))?)?;
+    let mut arrays = Vec::new();
+    for (name, count) in [
+        ("base.f64le.bin", 96 * PFT_VOCABULARY_V1),
+        ("phi.f64le.bin", 96 * PFT_FEATURES_V1),
+    ] {
+        let raw = checked_read(
+            &data_dir.join(name),
+            (count * 8) as u64,
+            digest(&prepared["files"][name], "sha256")?,
+        )?;
+        arrays.push(decode_f64(&raw)?);
+    }
+    let mut output = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(output_dir.join("rust_logits.f64le.bin"))?;
+    let evaluation = Instant::now();
+    for (base, phi) in arrays[0]
+        .chunks_exact(PFT_VOCABULARY_V1)
+        .zip(arrays[1].chunks_exact(PFT_FEATURES_V1))
+    {
+        let logits = model.forward(pin.input_binding_digest(), base, phi.try_into()?)?;
+        if logits.authority != AuthorityPosture::DENY_ALL
+            || logits.manifest_digest != pin.manifest_digest
+            || logits.input_binding_digest != pin.input_binding_digest()
+            || logits.logits.len() != PFT_VOCABULARY_V1
+        {
+            return Err("output contract rejected".into());
+        }
+        for value in logits.logits {
+            output.write_all(&value.to_le_bytes())?;
+        }
+    }
+    output.sync_all()?;
+    let evaluation_seconds = evaluation.elapsed().as_secs_f64();
+    let checks = rejections::run(&binding, &pin, &manifest, &receipt, data_dir, &model)?;
+    if checks.values().any(|value| !value) {
+        return Err("rejection qualification failed".into());
+    }
+    let report = json!({
+        "schema": "pft.typed-f64-rust-qualification.v1",
+        "rows": 96,
+        "vocabulary": PFT_VOCABULARY_V1,
+        "features": PFT_FEATURES_V1,
+        "manifest_sha256": pin.manifest_digest.to_string(),
+        "input_binding_sha256": pin.input_binding_digest().to_string(),
+        "schema_sha256": PftVocabularyCorrectionPinV1::schema_digest().to_string(),
+        "rejections": checks,
+        "authority": "DENY_ALL",
+        "production_actor_started": false,
+        "registry_changed": false,
+        "load_seconds": load_seconds,
+        "forward_and_output_seconds": evaluation_seconds,
+        "elapsed_seconds": started.elapsed().as_secs_f64()
+    });
+    let mut report_file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(output_dir.join("RUST_REPORT.json"))?;
+    serde_json::to_writer_pretty(&mut report_file, &report)?;
+    report_file.write_all(b"\n")?;
+    report_file.sync_all()?;
+    println!("{}", serde_json::to_string(&report)?);
+    Ok(())
+}

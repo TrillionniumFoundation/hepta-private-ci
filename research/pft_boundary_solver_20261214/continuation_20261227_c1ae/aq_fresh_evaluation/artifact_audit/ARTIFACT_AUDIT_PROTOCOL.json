@@ -1,0 +1,125 @@
+{
+  "allowed_artifact_reads": [
+    "RESULTS.json",
+    "COMPLETION.json",
+    "LAUNCH_RECEIPT.json",
+    "FINAL_MANIFEST.json",
+    "FRESH_INPUTS.npz",
+    "NATIVE_SCORES.npz",
+    "BINDING.json",
+    "SOURCE_MANIFEST.json",
+    "CALLS.jsonl"
+  ],
+  "arithmetic": {
+    "candidate_names": {
+      "euclidean": "original stored AE",
+      "weighted": "AQ"
+    },
+    "engine": "Python binary64 scalar math.exp/log and math.fsum after exact native binary32 decoding",
+    "kl_direction": "parent probability times (parent log probability minus candidate log probability)",
+    "nll_output": "parent/AE/AQ per-row and per-task NLL; mean NLL; delta NLL, worst two, KL; no text/token/label echo",
+    "normalizer": "max shift; log(fsum(exp(score-max)))",
+    "task_aggregation": "two rows per task; eight tasks equally weighted",
+    "worst_two": "largest two task delta NLL, arithmetic mean"
+  },
+  "artifact_io": "Read regular files using no-follow directory/file descriptors. No directory traversal/listing, output files, network, subprocess, model imports, evaluator imports or NPZ extraction. JSON receipt only on stdout.",
+  "audit_comparison_tolerance": {
+    "absolute": 1e-10,
+    "gate_boundary_disagreement": "Preserve both Boolean decisions, fail audit consistency, retain all numeric values.",
+    "purpose": "agreement with original saved native metrics and recomputation of saved F64/native gap; never changes a scientific gate"
+  },
+  "audit_source": {
+    "bytes": 33958,
+    "name": "audit_artifacts.py",
+    "sha256": "a5dd81bbe768ab89c314fd86d616bba1f85710c72106b01e76f32abccc3eddf1"
+  },
+  "evidence_limits": "Source and candidate identities, omitted validation/log bytes, actual instruction history and global no-other-runs history are not independently reexecuted or measured by this artifact-only script. Source-manifest claims and original F64 diagnostics retain their provenance scope. External controller job accounting remains separate.",
+  "execution_checks": "Exact original source/protocol/binding; six ordered phase start/end pairs; binding event before validation event; two backbone calls, four head calls, 48 head rows, 1024 tokens, one AQ head copy, zero gradient/optimizer calls; one recorded launch and stage attempt; no automatic retry or recorded restart.",
+  "execution_scope": "One explicitly dispatched read-only audit process after review/freeze; no retry. Stdlib Python with -B. External supervisor should bound the process to 120 seconds and preserve stdout/stderr and exit code outside evaluation; audit is not scientific reevaluation.",
+  "external_anchor_required": "--final-manifest-sha256 from original supervisor stdout or separately verified receipt; do not derive the expected value solely from the same untrusted directory.",
+  "frozen_evaluation": {
+    "binding_commit": "3282f8ec127ca3aca00a2d0b4a683b7a11d60659",
+    "binding_sha256": "60086b2d5f614ce055811b907d598c7fc7f06b34bb82a171456f820ab0079d7b",
+    "construction_result_commit": "9c6a95edc220021af828db888ba555263b9cc29f",
+    "protocol_sha256": "ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50",
+    "source_commit": "381592a13f9d834dbf6aadf393692fa9af7f5a7d"
+  },
+  "never_open_or_rehash": [
+    "dataset_cache/validation-00000-of-00001.parquet",
+    "MAIN.stdout",
+    "MAIN.stderr",
+    "original model/weights/source files",
+    "any fresh selection source"
+  ],
+  "npz_contract": {
+    "decoded_fresh_members": [
+      "labels",
+      "tasks"
+    ],
+    "fresh_keys": [
+      "hidden",
+      "labels",
+      "tasks",
+      "selected_tokens"
+    ],
+    "labels_tasks_dtype": "<i8",
+    "labels_tasks_shape": [
+      16
+    ],
+    "native_coordinates_total": 2414592,
+    "native_dtype": "<f4",
+    "native_keys": [
+      "parent",
+      "euclidean",
+      "weighted"
+    ],
+    "native_shape": [
+      16,
+      50304
+    ],
+    "numpy_scipy_required": false,
+    "rows_per_task": 2,
+    "task_ids": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007
+    ]
+  },
+  "observation_status": "Evaluator result summary was communicated before final audit freeze. This is a post-observation consistency audit, not blinded preregistration; no numeric scientific threshold is chosen from the result.",
+  "original_six_gates": {
+    "construction_and_native_conditions": "Exact 18 copied gates match fixed committed construction result; no reconstruction or weight reread.",
+    "fresh_eight_mean_nonincrease": {
+      "mean_delta_nll_max": 0
+    },
+    "fresh_parent_to_AQ_kl": {
+      "mean_kl_max": 0.01
+    },
+    "fresh_worst_two_mean_nonincrease": {
+      "worst_two_mean_delta_nll_max": 0
+    },
+    "independent_full_vocab_scores": {
+      "matvec_reexecuted": false,
+      "original_recorded_max_abs_error_max": 0.0002,
+      "recorded_coordinates": 2414592,
+      "recorded_rows": 48
+    },
+    "independent_metrics": {
+      "also_verify_original_reported_gaps": true,
+      "original_F64_summary_vs_scalar_native_abs_difference_max": 0.0001
+    }
+  },
+  "schema": "pft.aq_fresh.scalar_artifact_audit.protocol.v1",
+  "static_validation": "AST parsed/compiled without import or execution; 10 source hashes and protocol/binding constants compared to already local frozen metadata; no completed evaluation artifacts read.",
+  "status_at_freeze": "Static source review only; auditor has not executed on evaluation artifacts.",
+  "status_semantics": {
+    "delivery_complete": "Original supervisor completion flag; not replaced by scientific primary_success.",
+    "exit_0": "All identity, accounting and metric-consistency audit checks pass. Primary scientific success may still be false.",
+    "exit_2": "Invalid/missing artifacts, contract mismatch or metric/gate disagreement. Failure JSON is emitted if argument parsing succeeded.",
+    "primary_success": "All six original scientific gates; failed gates retained."
+  }
+}

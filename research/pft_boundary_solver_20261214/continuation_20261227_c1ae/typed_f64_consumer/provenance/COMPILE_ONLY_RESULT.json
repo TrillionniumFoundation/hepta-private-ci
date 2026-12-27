@@ -1,0 +1,109 @@
+{
+  "actual_agentd_adapter_compiled": true,
+  "binary": {
+    "bytes": 847456,
+    "sha256": "1eb7cbf483c778636c4d4e3fc7fef6b356a1343a334f5673ae504c6843ca4aea"
+  },
+  "build_source_inventory": {
+    "bytes": 50763,
+    "sha256": "d91eaf5afa10fe0b87eb9f35d4cc67a53b4214dfa05a058c5247e80a16bf7289"
+  },
+  "cargo_build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--offline",
+      "--release",
+      "-p",
+      "codex-pft-typed-consumer-qualification"
+    ],
+    "exit_code": 0,
+    "new_package": [
+      "codex-pft-typed-consumer-qualification",
+      "0.0.0"
+    ],
+    "reported_wall_seconds": 22.65,
+    "resolved_packages": 72,
+    "third_party_package_versions_absent_from_root_lock": []
+  },
+  "compile_job_id": "1a2b8bd3766-49c7-8ea",
+  "cost_limitation": "Systemd transient unit was already collected at resource inventory; final CPU/RSS counters cannot be reconstructed from the not-found unit. Wall time is retained; later frozen builder records subprocess rusage.",
+  "exit_code": 0,
+  "explicit_existing_toolchain": "stable-x86_64-unknown-linux-gnu",
+  "formatted_production_files": {
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 16410,
+      "sha256": "279afc83460471761acd07a5b408d323d591e71327273076a32179602c2bbefe"
+    },
+    "codex-rs/hepta-agentd/src/pft_vocabulary_shard_adapter.rs": {
+      "bytes": 4861,
+      "sha256": "9365a65c910c292513c45269165171be4b309257e6804d72e59ac36697fdc811"
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 19257,
+      "sha256": "14079c309fe6b53f75e6ab031d5caf73ddc46abf6e82ddc2bb2bca0f9ae260e3"
+    },
+    "codex-rs/hepta-neuron/src/pft_vocabulary_correction.rs": {
+      "bytes": 8699,
+      "sha256": "bb93b6bfac46193fabc4940f12d868986c2b34aea396270fda9a364a99a53726"
+    }
+  },
+  "full_agentd_built": false,
+  "inventory_job_id": "1a2b8bf19f0-49c7-909",
+  "just_fmt": {
+    "exit_code": 0,
+    "scope": "four changed production files in isolated source checkout"
+  },
+  "mock_loader": false,
+  "patch": {
+    "bytes": 16566,
+    "sha256": "0e55496f806794d8169b7aee7e9d4a9ced29d83dd258d3ff6613015005baa87f"
+  },
+  "preparation_and_build_wall_seconds": 27.040205294964835,
+  "raw_build_receipt": {
+    "bytes": 25234,
+    "sha256": "6a9e685ebd0ce55cf74124d8dd5e3ae67b28f2bada027658740d3e537b121601"
+  },
+  "repo_toolchain_pin": "1.96.0",
+  "requested_resources": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 900
+  },
+  "retained_cpu_usage_seconds": null,
+  "retained_peak_memory_bytes": null,
+  "root_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "root_workspace_dependencies_changed": false,
+  "schema": "pft.typed-f64.compile-only-public.v1",
+  "scientific_execution": false,
+  "scientific_qualification_status": "not_executed_pending_root_frozen_commit_and_GO",
+  "slice_lock": {
+    "bytes": 16086,
+    "sha256": "7a3ffe5619c7b61b433637a48002a2252ee4358e608622193f00a3d9bd653b3f"
+  },
+  "source_commit": "328e66142a284dcd274444601352c32578bdbcec",
+  "source_preparation_job_id": "1a2b8bb0d0f-49c7-8c7",
+  "status": "compiled",
+  "tool_versions": {
+    "cargo": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+    },
+    "just": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "just 1.58.0"
+    },
+    "rustc": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+    },
+    "rustfmt": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "rustfmt 1.11.0-stable (0ef1bc3860 2026-11-09)"
+    }
+  }
+}

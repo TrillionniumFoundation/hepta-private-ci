@@ -1,0 +1,30 @@
+{
+  "correction_feature_columns": 9,
+  "input_token_ids": "original fixed context token IDs; context length 128",
+  "model_config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "model_name": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "output_head_rows": 50304,
+  "owner_token_ranges_half_open": [
+    [
+      0,
+      25152
+    ],
+    [
+      25152,
+      50304
+    ]
+  ],
+  "row_order": "output-head row r is logit vocabulary ID r for 0 <= r < 50304; preserve padded/unused head rows, never reduce to tokenizer vocabulary size",
+  "schema": "hepta.pft.vocabulary-contract.v1",
+  "source": {
+    "bytes": 5843,
+    "sha256": "523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91"
+  },
+  "tokenizer": {
+    "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+    "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+  },
+  "tokenizer_implementation": "tokenizers.Tokenizer.from_file(tokenizer.json)"
+}

@@ -1,0 +1,132 @@
+{
+  "acceptance": {
+    "all_outputs_finite": true,
+    "authority": "DENY_ALL",
+    "features": 9,
+    "full_logit_max_abs_error": 1e-08,
+    "negative_cases": 16,
+    "owner_concatenation_equals_original_central": true,
+    "owner_raw_bytes_exact": true,
+    "rows": 96,
+    "vocabulary": 50304
+  },
+  "basis_raw_sha256": "8a27a1a4a757964fa5efec23d46ef635f02895e145ffe6fc56d9208a3dd78f04",
+  "build_scope": "A four-real-crate slice compiles actual hepta-types, learning-artifacts, infer-core, and neuron sources plus the exact Agentd adapter. It does not compile or start the complete Agentd actor dependency graph.",
+  "correction_training": {
+    "evaluations": 201,
+    "method": "fixed-step gradient descent, not a local-constraint linear-solver handoff",
+    "protocol_sha256": "672805a6f5017517532a4bdd36a5d6e51b11755365fe09af3e80eb9ddac6a81e",
+    "run_id": "1f033436637026c322093153a936d0e0817161f7b221dc35f4d66677254c0195",
+    "source_commit": "b452cc5667a82501dd8273c396fa8b78f8b3a29a",
+    "train_py_sha256": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d",
+    "updates": 200
+  },
+  "execution": {
+    "backbone_calls": 0,
+    "blas_threads": 1,
+    "cpu_quota_percent": 200,
+    "held_out_access": false,
+    "memory_max_bytes": 1073741824,
+    "new_independent_samples": 0,
+    "no_retry_after_scientific_failure": true,
+    "production_activation": false,
+    "registry_writes": false,
+    "retraining": false,
+    "runs": 1,
+    "timeout_seconds": 300
+  },
+  "feature_contract_sha256": "c3f3f4cd290405f38bc0dff92518d0c09377fbcf580302a1e04dd1cbb5283f09",
+  "inputs": {
+    "central": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 3622016,
+        "sha256": "b22fe26b867dd50563caeb81dbb3d09abb079fd53f3fca7d7556588e3214018d"
+      },
+      "original_source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+      "shape": [
+        50304,
+        9
+      ]
+    },
+    "fit": {
+      "file": {
+        "bytes": 17810025,
+        "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+      },
+      "members_read": [
+        "train_z",
+        "train_phi",
+        "protection_z",
+        "protection_phi"
+      ],
+      "rows": {
+        "protection": 32,
+        "train": 64
+      },
+      "source_commit": "9c6a95edc220021af828db888ba555263b9cc29f"
+    },
+    "peer_0": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 1811072,
+        "sha256": "3a9f1244473bb30efd94780ed3e1b31d758550a858eee45d214dd2d3a5cfc7b7"
+      },
+      "raw": {
+        "bytes": 1810944,
+        "sha256": "31ee857c0676ec6a66d233a7660ca2b03c754e9b641e9ff14ad5b97a1c6b04fc"
+      },
+      "shape": [
+        25152,
+        9
+      ],
+      "token_range": [
+        0,
+        25152
+      ]
+    },
+    "peer_1": {
+      "dtype": "<f8",
+      "file": {
+        "bytes": 1811072,
+        "sha256": "dc68c3dc9648f0e62ef5acc28b085319174f6ec130f7d20ed6ab01c522f3b708"
+      },
+      "raw": {
+        "bytes": 1810944,
+        "sha256": "1352c0185d13f3267b288f107ad9c61678f31645f3da40162079b16940f26652"
+      },
+      "shape": [
+        25152,
+        9
+      ],
+      "token_range": [
+        25152,
+        50304
+      ]
+    }
+  },
+  "negative_cases": [
+    "swapped_owners",
+    "wrong_retention_receipt",
+    "wrong_layout",
+    "altered_manifest",
+    "short_tensor",
+    "f32_size_tensor",
+    "tampered_payload",
+    "nan_tensor_after_byte_verification",
+    "infinite_tensor_after_byte_verification",
+    "wrong_input_binding",
+    "short_base_logits",
+    "nan_base_logits",
+    "infinite_phi",
+    "phi_norm_violation",
+    "wrong_constant_feature",
+    "finite_input_arithmetic_overflow"
+  ],
+  "reference": "Recompute base + phi @ original_central_B200.T with frozen NumPy bytes. Existing prior full-logit equality is archival evidence; this explicit recomputation is a cross-language replay, not an independent dataset.",
+  "schema": "pft.typed-f64.cached-forward-protocol.v1",
+  "scope": "Actual real byte loader -> raw-F64LE correction tensor -> base+B*phi. No actor activation or CURRENT publication. No complete-model or new held-out claim.",
+  "source_base_commit": "328e66142a284dcd274444601352c32578bdbcec",
+  "source_comparison_commit": "a26a5fafe0f63b1bcc783fdf2ee72533194ae29b",
+  "vocabulary_contract_sha256": "91a703d2e4a4ee042d7aab3664ec2726f856aef6b7381ef975b62efbe5374dd5"
+}
