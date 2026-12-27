@@ -98,8 +98,12 @@ After the extraction above, run from this Git checkout with the frozen commit
 `9f1ae4287ce04762858634d5551618aa94c6cfb4` available in its object database:
 
 ```text
-python3 -B research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.py --repo . --attempt TASK_DIR/t6 --old-t5 TASK_DIR/t5/results --remote-evidence research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.remote.json --output TASK_DIR/t6-independent-review.json
+python3 -B research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.py --repo REPOSITORY_ABSOLUTE_PATH --attempt TASK_DIR/t6 --old-t5 TASK_DIR/t5/results --remote-evidence research/cell_system_review_20261227/t6/local/independent/hepta-cell-222d-t6-results-review.remote.json --output TASK_DIR/t6-independent-review.json
 ```
+
+`REPOSITORY_ABSOLUTE_PATH` must be the absolute path of this checkout; the
+retained verifier compares resolved file paths against that repository root.
+`TASK_DIR` is the absolute temporary directory printed by the extraction script.
 
 The verifier checks frozen Git blobs, all native journal returns using a
 separate integer oracle, all saved candidate decisions, high-precision
