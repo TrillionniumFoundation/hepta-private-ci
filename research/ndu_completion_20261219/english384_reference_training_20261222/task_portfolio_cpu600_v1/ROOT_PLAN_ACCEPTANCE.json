@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.FIT64.task-cpu600-normal-plan-acceptance.v1",
+  "request_id": "ndu-colab-ndu272-cpu600-282018-v1",
+  "provision_key": "hc-e415c418f87d8d41a7eedec32ad823ced12f4d3e",
+  "intent_sha256": "977939bb862b2b23ac7cfcc24ff4279d27d1e3f4cc915e345d0edf0b666db7d7",
+  "code_sha256": "32e12ef4778c3ce9032fb7872f48ca25b1fa1a5e4a1d0491acc4268500b9a44e",
+  "account": {
+    "email_hash": "73e2555a13ef0c08791b37180c1675c440782648c53a8ec07a431d5ac4f7cea6",
+    "canonical_router_hash": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+    "actual_router_hash": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+    "same_bound_account": true,
+    "rule": "router SHA256('colab:' + casefold(trim(email))); prior public record SHA256(email) is distinct redaction identity"
+  },
+  "scientific_artifacts": [
+    "SCIENCE_INDEX.json",
+    "SCIENCE_SUMMARY.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json",
+    "science.frames"
+  ],
+  "physical_input_total_bytes": 2894470,
+  "provider_zip": {
+    "bytes": 2895377,
+    "sha256": "b1991e649b52d56dc37fb28a5fb836c5991c40aa07c094cf1908093c4e56d994"
+  },
+  "plan_effects_empty": true,
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "execution_scope": "normal original Router.execute and the same existing provision key; original manager owns idempotence and ownership checks",
+  "scientific_actual_pending": true
+}
