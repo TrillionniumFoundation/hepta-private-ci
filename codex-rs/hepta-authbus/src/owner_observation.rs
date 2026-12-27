@@ -50,7 +50,9 @@ struct Record {
 }
 
 fn with_record<T>(record: &Mutex<Record>, f: impl FnOnce(&mut Record) -> T) -> T {
-    let mut value = record.lock().unwrap_or_else(|poison| poison.into_inner());
+    let mut value = record
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     f(&mut value)
 }
 

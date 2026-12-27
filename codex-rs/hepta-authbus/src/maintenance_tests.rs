@@ -876,6 +876,21 @@ async fn maintenance_checkpoint_failure_retains_committed_expiry_and_recovers_on
             .count(),
         1
     );
+    let quota_before_reopen = fixture
+        .owner
+        .read()
+        .quota_snapshot(&reservations[2].quota_key)
+        .await
+        .unwrap();
+    assert_eq!(
+        (
+            quota_before_reopen.limit,
+            quota_before_reopen.available,
+            quota_before_reopen.reserved,
+            quota_before_reopen.consumed,
+        ),
+        (3, 1, 2, 0)
+    );
     let Fixture {
         owner,
         key: _,
@@ -890,33 +905,49 @@ async fn maintenance_checkpoint_failure_retains_committed_expiry_and_recovers_on
     )
     .await
     .expect("actual owner recovery");
+    // Restart preserves the committed expiry and drains the remaining held
+    // reservation at the persisted trusted-time floor.
     for old in &before_reopen[..2] {
+        let mut expected = old.clone();
+        if old.state == ReservationState::Held {
+            expected.state = ReservationState::Expired;
+            expected.revision += 1;
+            expected.updated_at_ms = 3_000;
+        } else {
+            assert_eq!(old.state, ReservationState::Expired);
+        }
         assert_eq!(
             reopened
                 .read()
                 .reservation(&old.reservation_id)
                 .await
                 .unwrap(),
-            *old
+            expected
         );
     }
+    let mut expected_dispatch = before_reopen[2].clone();
+    assert_eq!(expected_dispatch.state, ReservationState::DispatchAttempted);
+    expected_dispatch.state = ReservationState::Indeterminate;
+    expected_dispatch.revision += 1;
     assert_eq!(
         reopened
             .read()
             .reservation(&reservations[2].reservation_id)
             .await
-            .unwrap()
-            .state,
-        ReservationState::Indeterminate
+            .unwrap(),
+        expected_dispatch
     );
+    let mut expected_quota = quota_before_reopen;
+    expected_quota.available += 1;
+    expected_quota.reserved -= 1;
+    expected_quota.revision += 1;
     assert_eq!(
         reopened
             .read()
             .quota_snapshot(&reservations[2].quota_key)
             .await
-            .unwrap()
-            .reserved,
-        2
+            .unwrap(),
+        expected_quota
     );
     reopened.host.store.pool.close().await;
 }

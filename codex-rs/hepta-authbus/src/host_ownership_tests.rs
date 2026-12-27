@@ -110,11 +110,18 @@ async fn failed_revoke_and_retire_preserve_exact_previous_state() {
             .await
             .expect("before");
         assert_eq!(before.state, expected_state);
-        let sql = format!(
-            "CREATE TRIGGER inject_state_failure BEFORE UPDATE ON authbus_issuer_registry
-            WHEN NEW.state = '{target}' BEGIN SELECT RAISE(ABORT, 'injected state failure'); END"
-        );
-        sqlx::query(&sql)
+        let sql = match target {
+            "revoked" => {
+                "CREATE TRIGGER inject_state_failure BEFORE UPDATE ON authbus_issuer_registry
+            WHEN NEW.state = 'revoked' BEGIN SELECT RAISE(ABORT, 'injected state failure'); END"
+            }
+            "retired" => {
+                "CREATE TRIGGER inject_state_failure BEFORE UPDATE ON authbus_issuer_registry
+            WHEN NEW.state = 'retired' BEGIN SELECT RAISE(ABORT, 'injected state failure'); END"
+            }
+            _ => unreachable!("only revoked and retired states are tested"),
+        };
+        sqlx::query(sql)
             .execute(&host.host.store.pool)
             .await
             .expect("fault");
@@ -318,12 +325,14 @@ async fn checkpoint_faults_are_isolated_between_owner_instances() {
     let b = right.bootstrap().await;
     a.host
         .set_checkpoint_failpoint(CheckpointStage::TemporaryCreated);
-    let (failed, successful) = tokio::join!(
-        a.admin()
-            .enroll_issuer(IssuerPurpose::Message, issuer("issuer:a", /*generation*/ 1)),
-        b.admin()
-            .enroll_issuer(IssuerPurpose::Message, issuer("issuer:b", /*generation*/ 1))
-    );
+    let (failed, successful) = {
+        let a_admin = a.admin();
+        let b_admin = b.admin();
+        tokio::join!(
+            a_admin.enroll_issuer(IssuerPurpose::Message, issuer("issuer:a", /*generation*/ 1)),
+            b_admin.enroll_issuer(IssuerPurpose::Message, issuer("issuer:b", /*generation*/ 1))
+        )
+    };
     assert!(failed.is_err());
     assert!(successful.is_ok());
     a.host.set_checkpoint_failpoint(CheckpointStage::Disabled);
