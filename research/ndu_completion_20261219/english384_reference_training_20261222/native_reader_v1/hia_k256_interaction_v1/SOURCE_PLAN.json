@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.hia.k256-j.source-plan.v1",
+  "core_operations": 34,
+  "blocks": 3,
+  "functions": 1,
+  "source_bytes": 12706,
+  "source_sha256": "030bae1685ddd0bc51ae90938cea47f417d1fba797d632bf50ec90f7495dd5c3",
+  "source_lines": 563,
+  "source_actual_native_calls": 0,
+  "workload_cases": 102,
+  "original_python_rows": 88,
+  "rounding_and_extreme_cases": 10,
+  "invalid_range_cases": 4,
+  "full_numerator_magnitude_bound": "126116183198924800",
+  "numerator_less_than_2_power57": true,
+  "maximum_J_absolute": "962190118400",
+  "full_input_domain": "two u64 offset-encoded inputs; valid iff both <=16Q; invalid inputs trap bounds",
+  "semantic_formula": "return two-complement u64 of -RNE_even(7*(p_left+8192)*(p_right+8192)/131072)",
+  "fixture_publication": "993d4125ac9d6a07903980597e603ff946c31649",
+  "source_contract_only": true,
+  "expected_whole_model_speedup": null,
+  "production_adoption": false
+}

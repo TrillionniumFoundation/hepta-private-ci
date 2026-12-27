@@ -398,3 +398,166 @@
               ],
               "attrs": {}
             },
+            {
+              "op": "compare.eq",
+              "args": [
+                "remainder",
+                "half"
+              ],
+              "out": [
+                {
+                  "name": "at_half",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "quotient",
+                "one"
+              ],
+              "out": [
+                {
+                  "name": "odd_bit",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "odd_bit",
+                "zero"
+              ],
+              "out": [
+                {
+                  "name": "odd",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "at_half",
+                "odd"
+              ],
+              "out": [
+                {
+                  "name": "odd_tie",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "above_half",
+                "odd_tie"
+              ],
+              "out": [
+                {
+                  "name": "round_up",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "round_up",
+                "one",
+                "zero"
+              ],
+              "out": [
+                {
+                  "name": "increment",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": [
+                "quotient",
+                "increment"
+              ],
+              "out": [
+                {
+                  "name": "magnitude",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.sub.wrap",
+              "args": [
+                "zero",
+                "magnitude"
+              ],
+              "out": [
+                {
+                  "name": "negative_magnitude",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "left_negative",
+                "right_negative"
+              ],
+              "out": [
+                {
+                  "name": "same_sign",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "same_sign",
+                "negative_magnitude",
+                "magnitude"
+              ],
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        },
+        {
+          "id": "reject",
+          "params": [],
+          "ops": [],
+          "term": {
+            "op": "trap",
+            "code": "bounds"
+          }
+        }
+      ]
+    }
+  ]
+}
