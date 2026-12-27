@@ -160,6 +160,37 @@ workspace_root_test(
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
 
+# Exercise the real host across cloned handles and multiple destinations with
+# the same explicit writer qualification profile used by the Cargo test.
+rust_test(
+    name = "hepta-agentd-grant-capacity-qualification-test-bin",
+    srcs = ["tests/production_writer_grant_capacity.rs"],
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "production_writer_grant_capacity",
+    crate_root = "tests/production_writer_grant_capacity.rs",
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-grant-capacity-qualification-test",
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    test_bin = ":hepta-agentd-grant-capacity-qualification-test-bin",
+    test_threads = 1,
+    visibility = ["//visibility:public"],
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
 # Caller evidence inspected by the Hepta contracts tests.
 exports_files(
     [

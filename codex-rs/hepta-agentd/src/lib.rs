@@ -36,6 +36,7 @@ mod evidence_host;
 mod evidence_trust;
 mod generation_memory_adapter;
 mod generation_memory_authority;
+mod grant_provider_worker;
 pub use generation_memory_adapter::AgentdGenerationMemoryAdaptersV1;
 pub use generation_memory_adapter::AgentdGenerationMemoryMaterialOwnerV1;
 pub use generation_memory_authority::AgentdAuthorityAdmissionReaderV1;
