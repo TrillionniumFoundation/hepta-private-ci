@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.minilm.warm-target-execution-fields.v1",
+  "scope": "Exact source-only fields for producer, source_v4 materializations, third stage/second Cargo and unchanged first scientific 8+4+1. No actual acceptance is filled here.",
+  "source": {
+    "root": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v4",
+    "files": 25,
+    "Python_files": 15,
+    "freeze": {
+      "bytes": 3500,
+      "sha256": "4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947"
+    },
+    "numeric_source_files": {
+      "qualification/memory-cell-v6/v6/__init__.py": {
+        "bytes": 84,
+        "sha256": "e48c0b6136220a43e666e0616e415b365f4041f4ce1211846d9a144d7073bfed"
+      },
+      "qualification/memory-cell-v6/v6/encoder.py": {
+        "bytes": 8226,
+        "sha256": "8b4442722f476f972cb8473e781702e769aeeaafb17a7b30e4b1fda0b0a04873"
+      },
+      "qualification/memory-cell-v6/v6/minilm_text_frontend.py": {
+        "bytes": 7883,
+        "sha256": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0"
+      },
+      "qualification/memory-cell-v6/v6/minilm_text_real_checks.py": {
+        "bytes": 6709,
+        "sha256": "7bd3e7a00210c3466eb8c4dec69c8d449360ab570815dbd0f6b3c12b16e7b1fd"
+      }
+    },
+    "Owner": {
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+    }
+  },
+  "old": {
+    "source": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v3",
+    "target": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v2/target",
+    "failed_output": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v2",
+    "source_AND_outputs_preserved": true,
+    "first_stage_ordinal": 1,
+    "first_actual_Cargo_stage_ordinal": 2
+  },
+  "producer": {
+    "source": {
+      "bytes": 53399,
+      "sha256": "20e0069b0d9ed472a5f5994f54aa2a4ba7a58ec2af7c2b3e0f0dcf7b94fc5bc3"
+    },
+    "request": "WARM_CAPTURE_REQUEST.template.json",
+    "input": "WARM_CAPTURE_INPUT.template.json",
+    "Root_fill": [
+      "approved",
+      "source_publication",
+      "accepted_closed_build"
+    ],
+    "root": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/warm_target_admission_v1",
+    "actual_H": null,
+    "actual_publication": null,
+    "actual_outputs": null
+  },
+  "materializer": {
+    "source": {
+      "bytes": 64375,
+      "sha256": "d4196364809301fb0a209e3c2a4265bddc7ce9d5e1d2324e8f480f6fb052396f"
+    },
+    "configs": "MATERIALIZE_CONFIGS.template.json",
+    "requests": "MATERIALIZE_REQUESTS.template.json",
+    "Root_fill_only": [
+      "approved",
+      "source_publication"
+    ],
+    "must_recompute_argv_CONFIG_SHA_after_fill": true,
+    "hosts": [
+      "desktop",
+      "rog"
+    ],
+    "expected_new_payloads_per_host": 27,
+    "expected_bytes_per_host": 2263799,
+    "expected_compile_only": 15,
+    "expected_receipt": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v4_materialization_v1/MATERIALIZATION_RECEIPT.json",
+    "actuals": null
+  },
+  "build": {
+    "AUTH_path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/AUTH_build_v3.json",
+    "AUTH_template": "AUTH_build_v3.template.json",
+    "request": "BUILD_REQUEST.template.json",
+    "new_required_object": "accepted_warm",
+    "accepted_warm_exact_fields": [
+      "schema",
+      "accepted_by_Root",
+      "source_host",
+      "H",
+      "source_publication",
+      "actual_publication",
+      "source_pin",
+      "output_root",
+      "manifest_pin",
+      "result_pin",
+      "target_manifest_pin",
+      "decoded_manifest_pin",
+      "original_closed_build"
+    ],
+    "actual_Cargo_attempt_ordinal": 2,
+    "actual_stage_attempt_ordinal": 3,
+    "owner_commands_if_complete": 11,
+    "original_test_function_and_work": [
+      "one cargo test --lib --locked --offline --no-run --profile ci-test --target x86_64-unknown-linux-gnu -j1 --message-format=json",
+      "one --list --format terse",
+      "one --list --ignored --format terse",
+      "eight exact pure tests; no original unrelated test reruns"
+    ],
+    "whole_output_expected_members_without_MANIFEST": 57,
+    "whole_output_expected_with_MANIFEST": 58,
+    "output": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v3",
+    "artifact": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v3/execution_artifacts/worker_host_lib_test",
+    "actual": null
+  },
+  "integration": {
+    "host": "rog",
+    "AUTH": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/AUTH_integration_v1.json",
+    "argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v4/minilm_start.py",
+      "integration",
+      "4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947",
+      "<approved AUTH raw SHA>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v4",
+    "compiler_profile": {
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "profile_path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/COMPILER_PROFILE.rog.actual.json",
+    "code_work_seconds": 540,
+    "code_final_seconds": 580,
+    "Owner_commands": 2,
+    "sequence": [
+      "real_ort4: original ROG observed venv numeric child, 180-second Owner ceiling; numeric work160/final175; four actual forward attempts/returns",
+      "real_cell_exact: transferred retained ELF, original ignored exact Cell test, 120-second ceiling; two original packets and exactly two Cell records"
+    ],
+    "extra_AUTH": [
+      "accepted_build",
+      "accepted_observation",
+      "numeric_binding",
+      "scopes"
+    ],
+    "source_freeze": {
+      "bytes": 3500,
+      "sha256": "4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947"
+    },
+    "numeric_binding_path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/NUMERIC_BINDING.source_v4.actual.json",
+    "numeric_binding_pin": {
+      "bytes": 47938,
+      "sha256": "ba71ee4ceddbd65f4a4df0cf18146f531f83d634b6f37dfc33fdbfed9dfda5d7"
+    },
+    "warm_gate_calls": 0,
+    "warm_module_imported": false,
+    "actual": null
+  },
+  "accepted_build_exact_fields": [
+    "schema",
+    "source_host",
+    "destination_host",
+    "H",
+    "source_publication",
+    "source_freeze",
+    "result",
+    "manifest",
+    "artifact",
+    "transfer_receipt"
+  ],
+  "transfer_receipt_exact_fields": [
+    "schema",
+    "accepted_by_Root",
+    "source_host",
+    "destination_host",
+    "source_H",
+    "source_publication",
+    "source_freeze",
+    "source_result",
+    "source_manifest",
+    "source_artifact",
+    "destination",
+    "transport_evidence",
+    "source_unchanged_at_transport",
+    "destination_full_readback",
+    "destination_directory_fsync",
+    "complete",
+    "first_error",
+    "cleanup_errors"
+  ],
+  "transfer": {
+    "schema": "hepta.minilm.split-build-transfer.v1",
+    "source": "desktop",
+    "destination": "rog",
+    "inputs": [
+      "desktop_RESULT.json",
+      "desktop_MANIFEST.json",
+      "TRANSFER_RECEIPT.json",
+      "worker_host_lib_test"
+    ],
+    "source_elf": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/build_run_v3/execution_artifacts/worker_host_lib_test",
+    "destination_elf": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_build_v1/worker_host_lib_test",
+    "identity": "same whole bytes; separate host-local metadata; destination nlink1/mode0755; full file and evidence before/after",
+    "actuals": null,
+    "whole_selected_source_freeze": {
+      "bytes": 3500,
+      "sha256": "4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947"
+    },
+    "maximum_four_file_bytes": 554762240,
+    "transport_512MiB_not_assumed_sufficient": true,
+    "use_actual_retained_ELF_bytes_or_separately_bounded_transfer_stages": true,
+    "never_transfer": [
+      "build_run_v2/target",
+      "cargo_home"
+    ]
+  },
+  "scopes": {
+    "number": 2,
+    "known_cached_source_preflight": "Both invocation_digest calls precede first forward. request_id=text-emit-{index}, principal_id=subject, purpose_id=reader, scope_id=scope, generation=1, authority_epoch=1, expires_at_ms strictly greater than current epoch milliseconds.",
+    "exact_AUTH_value": "Reuse original full scope template and bind fresh authorised expiration; actual raw template not recovered in the current common bundle."
+  },
+  "fixed_fields": {
+    "hardware_AUTH_field_required": false,
+    "AUTH_common_exactly_original_12_plus_accepted_warm_for_build": true,
+    "compiler_profile_files_unchanged": true,
+    "HOST_EPOCHS_original_v3_bytes": true,
+    "default_features_and_lock": true,
+    "Owner_original_bytes": true,
+    "resource_floors_and_cadence_unchanged": true,
+    "old_initial_true_cache_function_unchanged": true
+  },
+  "original_negative_results_retained": true,
+  "future_actuals": null
+}

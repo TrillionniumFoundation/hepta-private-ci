@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.minilm.warm-target-source-v4-build-request-template.v1",
+  "dispatchable": false,
+  "AUTH_path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/AUTH_build_v3.json",
+  "AUTH_template_pin": {
+    "bytes": 2168,
+    "sha256": "bbff18e4cb759d17c281ff499725b86b42dd16d4df7f60124508bd3fb69ff3dc"
+  },
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v4/minilm_start.py",
+      "build",
+      "4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947",
+      "<ROOT_APPROVED_AUTH_RAW_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v4",
+    "env": {},
+    "stdin": "",
+    "timeout_seconds": 1800,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "nice": 10,
+    "idempotency_key": "ndu-mm384-original11-warm-build-v3-desktop-282018-v1"
+  },
+  "expected_this_stage_Owner_commands": 11,
+  "expected_Cargo_attempt_ordinal": 2,
+  "expected_build_stage_attempt_ordinal": 3,
+  "original_8_pure_tests_still_first": true,
+  "actual": null
+}
