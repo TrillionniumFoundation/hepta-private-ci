@@ -1,5 +1,7 @@
 # 两仓进度复查
 
+第 55 次起的[后续主线、候选与分支清点](PROGRESS_2.md)。
+
 2026-12-26 11:16–11:22 UTC。最初的[主线及研究分支审计](AUDIT.md)和[链侧审计](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/984e9c48f3d3c491d9154bef586d7b9cea9a9450/qualification/cell-routing-20261226/AUDIT.md)保留原始时点。两条 main 仍为 da9e4800 和 660e56dd。这里另外读取四条正在推进的研究分支，以及六项集成或研究候选。不是第二次全量分支枚举。
 
 ## 六个候选
