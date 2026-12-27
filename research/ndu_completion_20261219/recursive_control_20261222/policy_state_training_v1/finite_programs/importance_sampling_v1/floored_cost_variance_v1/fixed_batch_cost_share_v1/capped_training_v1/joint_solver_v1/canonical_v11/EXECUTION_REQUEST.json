@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.joint-capped-training-single-entry-request.v1.1",
+  "execution_identity": "joint-capped-training-fw-seven-fixed-v1.1",
+  "status": "source_only_pending_Root_review",
+  "load_order": [
+    {
+      "filename": "FLOORED_CV_ARITHMETIC.js",
+      "bytes": 6638,
+      "sha256": "2ccbaa7463d9456f44651b49f1bcfe8de0e948dc236d81e231c9b67928f53529",
+      "lines": 191,
+      "source": "parent_bundle_same_named_member"
+    },
+    {
+      "filename": "JOINT_TRAINING_VALUE.js",
+      "bytes": 6356,
+      "sha256": "06edd35fd5df5d938d93fdc8803c7c73a70e29f6f8fc1cadf3378b2ea235b1c5",
+      "lines": 130,
+      "source": "parent_bundle_same_named_member"
+    },
+    {
+      "filename": "JOINT_CAPPED_FW.js",
+      "bytes": 9157,
+      "sha256": "989ad47ca698a0f813b083de17a0c27a0815fa58c297514a90fb675a8a7ad393",
+      "lines": 199,
+      "source": "parent_bundle_same_named_member"
+    },
+    {
+      "filename": "JOINT_CHECK_ARITHMETIC.js",
+      "bytes": 2556,
+      "sha256": "39689e3bc89df2b7b5ccccb143a8f0311e8d148fc755e513920c5f9796e747bc",
+      "lines": 60,
+      "source": "parent_bundle_same_named_member"
+    },
+    {
+      "filename": "JOINT_CAPPED_CHECKS.js",
+      "bytes": 21619,
+      "sha256": "f5eb9c8b568bc1610f9f6e678dce47eb030248ff6719ffe8eeb2810e7415889e",
+      "lines": 377,
+      "source": "this_bundle"
+    }
+  ],
+  "entry": "runJointCappedTrainingChecks(solveJointCappedTraining)",
+  "entry_invocations": 1,
+  "maximum_solver_attempts": 7,
+  "fixed_cases_file": "FIXED_CASES.json",
+  "verification_path_rows": 9,
+  "inputs": "embedded_fixed_cases_match_FIXED_CASES_json_no_external_data",
+  "caps": {
+    "per_solver": {
+      "N": 4,
+      "n": 64,
+      "reduced_bits": 2048,
+      "intermediate_bits": 4097,
+      "counted_operations": 600000,
+      "gcd_steps": 4000000,
+      "iterations": 32,
+      "line_bisections": 16,
+      "history_bytes": 1048576
+    },
+    "per_independent_checker": {
+      "reduced_bits": 2048,
+      "intermediate_bits": 4097,
+      "counted_operations": 600000,
+      "gcd_steps": 4000000,
+      "assertions": 4000
+    },
+    "aggregate": {
+      "counted_operations": 4800000,
+      "gcd_steps": 32000000
+    },
+    "complete_result_json_bytes": 16777216
+  },
+  "retained_outputs": [
+    "RESULT.json",
+    "EXECUTION.json"
+  ],
+  "result_policy": "Retain the first returned object in full before interpreting verification_passed; keep failure prefixes and all per-case statuses. Never equate verification_passed with every valid solver case converged.",
+  "input_data_sources": 0,
+  "old_fixture_invocations": 0,
+  "root_solver_invocations": 0,
+  "LP_solver_invocations": 0,
+  "RNG_calls": 0,
+  "model_calls": 0,
+  "H_calls": 0,
+  "retry_policy": "none; any changed source or budget requires a separately frozen successor, with this first actual result preserved",
+  "runtime": "Root's current V8 evaluator; no new process/provider/model requested",
+  "actual_start": null,
+  "actual_result": null,
+  "theoretical_source": {
+    "commit": "10db4253a1fcd19d66ac27b32d1ac87eb11d4d30",
+    "blob": "39fbc7fcf2878a801f99c0f1d9eab7160b832b62",
+    "bytes": 9130,
+    "sha256": "6deb34e6fbcc543c44b1216318c0598064da4a2fb694f51b2bee4f693fd1e57f"
+  },
+  "arithmetic_parent": {
+    "bundle_blob": "71c61c1af71d3aaa30ab4b4d34219fb1cbb5b64a",
+    "bundle_bytes": 59275,
+    "bundle_sha256": "8cfd77b449312bea4c7d95e62523f31a685abc13fddfe69b78813a04dc1c851a",
+    "member": {
+      "filename": "FLOORED_CV_ARITHMETIC.js",
+      "bytes": 6638,
+      "sha256": "2ccbaa7463d9456f44651b49f1bcfe8de0e948dc236d81e231c9b67928f53529",
+      "lines": 191
+    }
+  },
+  "source_parent": {
+    "blob": "153b195f916a64a3c948afceb04a9350f3ecbaa7",
+    "bytes": 168861,
+    "sha256": "c3901d3ceba87fb527cc721402db6176c35cfe830865c0eda6cea102a5939f17"
+  },
+  "fixed_cases_source": "parent_bundle:FIXED_CASES.json_byte_identical",
+  "change": "Only the independent checker expected-gradient text 2926/4613 -> 418/659. The canonical read gate, other four sources, seven fixed science inputs, all budgets and outputs are unchanged.",
+  "predecessor_failure_record": "FIRST_EXECUTION_FAILURE.json"
+}
