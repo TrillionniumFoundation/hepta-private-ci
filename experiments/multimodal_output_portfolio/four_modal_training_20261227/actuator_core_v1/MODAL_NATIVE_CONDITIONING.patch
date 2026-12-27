@@ -1,0 +1,53 @@
+--- original_native_weighted_adapter.py
++++ modal_native_adapter.py
+@@ -8,7 +8,7 @@
+ import hcsn_weighted_adapter as original
+ from native_c0_client import NativeClient, digest, fword
+ 
+-PROFILE="hepta.hcsn.native-weighted-regression-c0.research.v1"
++PROFILE="hepta.hcsn.modal4-native-c0.research.v1"
+ _CLIENTS=weakref.WeakKeyDictionary()
+ _STEPS=weakref.WeakKeyDictionary()
+ 
+@@ -40,7 +40,7 @@
+     profile:str=PROFILE
+ 
+ def admit(adapter,qvi,*,live=False):
+-    if type(adapter) is not NativeWeightedAdapter or adapter not in _CLIENTS:
++    if type(adapter) is not ModalNativeAdapter or adapter not in _CLIENTS:
+         raise TypeError("Live exact native research adapter required")
+     client=_CLIENTS[adapter]
+     if adapter.native_binding!=client.public_binding() or client.failed or (live and client.closed):
+@@ -51,7 +51,7 @@
+         raise ValueError("Exact physical QVI module required")
+     return adapter
+ 
+-class NativeWeightedAdapter(original.HcsnWeightedAdapter):
++class ModalNativeAdapter(original.HcsnWeightedAdapter):
+     """Same full-state preference map and cubic kernel, new numeric law profile.
+ 
+     Only plain binding data are public. Popen, callbacks and live native
+@@ -79,16 +79,15 @@
+             raise ValueError("Original continuation box required")
+         if type(conditioning) is not dict or set(conditioning)!={"tree_identity",
+             "owner_identity","input_identity","node_identity","kernel_source_id","path","action",
+-            "probability_words"}:
++            "probability_words","actuator_owner_identity","critic_owner_identity",
++            "resource_policy_identity","modal_output_root_identity"}:
+             raise ValueError("Complete actual-tree conditioning binding")
+         for name in ("tree_identity","owner_identity","input_identity",
+-                     "node_identity","kernel_source_id"):digest(conditioning[name])
+-        if (type(conditioning["path"]) is not tuple or len(conditioning["path"])>1
+-            or any(type(x) is not tuple or len(x)!=2 or type(x[0]) is not int
+-                   or type(x[1]) is not int or x[0] not in (1,2) or x[1] not in (-1,1)
+-                   for x in conditioning["path"])
+-            or type(conditioning["action"]) is not int or conditioning["action"] not in (1,2)):
+-            raise ValueError("Actual internal-node path/action required")
++                     "node_identity","kernel_source_id","actuator_owner_identity","critic_owner_identity",
++                     "resource_policy_identity","modal_output_root_identity"):digest(conditioning[name])
++        if (type(conditioning["path"]) is not tuple or conditioning["path"] != ()
++            or type(conditioning["action"]) is not int or conditioning["action"] not in (1,2,3,4)):
++            raise ValueError("New root-only four-modal action conditioning required")
+         pvalues=tuple(original._finite(x,"kernel p") for x in probabilities_plus)
+         if conditioning["probability_words"]!=tuple(fword(p) for p in pvalues):
+             raise ValueError("Kernel probability words differ")

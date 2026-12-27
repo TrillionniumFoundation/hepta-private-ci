@@ -1,0 +1,36 @@
+{
+  "implementation_status": "design_only_not_applied",
+  "not_requested_or_performed": [
+    "service modification",
+    "runtime rebuild or restart",
+    "new launch probe",
+    "replay scientific job"
+  ],
+  "prerequisite": "Bind the actual installed controller and compiled helper source before applying a production change.",
+  "proposed_fields": {
+    "automatic_retry": false,
+    "evidence": "full bounded original transport result or error/ACK artifact, plus bytes/SHA; preserve actual partial extent on interruption",
+    "installed_sources": "controller binary/source and compiled helper identity actually observed",
+    "logical_outcome": "launch_unknown until positive trusted launch or terminal evidence",
+    "observed_stage": [
+      "ssh_prepare",
+      "ssh_spawn",
+      "ssh_io",
+      "helper_exit",
+      "json_decode",
+      "ack_validation",
+      "outcome_publication",
+      "unknown"
+    ],
+    "original_job_id": "same existing identity",
+    "original_request_digest": "same complete digest"
+  },
+  "schema": "hepta.launch-diagnostic-proposal.v1",
+  "unchanged_requirements": [
+    "No new key automatically",
+    "No credential or SSH policy changes",
+    "No weakened private-directory/ACK gate",
+    "No false historical no-execution inference",
+    "Do not replace returned originals with only a diagnostic label"
+  ]
+}

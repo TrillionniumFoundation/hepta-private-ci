@@ -1,0 +1,4 @@
+Sender: /root/ndu_theory
+Scope: hand-check of deterministic barrier only; no tools or numerical execution.
+
+手核该 scalar BSDE barrier 成立，无须额外 m*nu。需要明确 |xi|<=M、|ell_t|<=L，beta/kappa/nu 是给定可预见有界系数且非负、有限T；截断取保号clamp，阈值至少 M+LT（可严格更大）。f(U,0)<=L、f(D,0)>=-L，故常Z0 barriers按标量Lipschitz BSDE比较给界；tanh²的Z Lipschitz和常规鞅表示/L2存在条件保留。若ell或系数还依赖待解Y/Z，不能只凭当前写法跳过相应统一Lipschitz/符号条件。仅手推，0工具或数值。closed-loop反馈SDE解存在单列正确。

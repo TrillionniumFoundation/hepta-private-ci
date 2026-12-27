@@ -1,0 +1,61 @@
+{
+  "candidate_imports": 0,
+  "checks": [
+    {
+      "finding": "For fixed positive normalized masses and nonzero d, the RHS child derivatives are p_minus+(2A/d)tanh(z)sech^2(z) and p_plus-(2A/d)tanh(z)sech^2(z). The exact maximum absolute nonlinear factor is 2/(3sqrt(3)); d may have either sign. Thus both are nonnegative everywhere iff min(p)*abs(d)>=4A/(3sqrt(3)), equivalently 27*min(p)^2*d^2>=16*A^2. Failure permits an attainable finite z with a negative derivative, so necessity as well as sufficiency is established.",
+      "id": "SHARP-IFF"
+    },
+    {
+      "finding": "Fprime=1+rho+3*kappa*y^2>=1 gives a unique real implicit root. Under the sharp gate, both output partials are nonnegative and their sum is 1/Fprime<=1/(1+rho). Integrating along the line segment yields the global sup-norm bound. Strict positivity of the RHS partial lower bound does not imply a uniform positive lower bound for output partials when kappa>0 and |y| is unbounded; the manuscript correctly says RHS.",
+      "id": "ROOT-AND-LIPSCHITZ"
+    },
+    {
+      "finding": "For symmetric weights and innovation separation 2sqrt(h), substituting A_h=nu*h gives 27*h>=16*nu^2*h^2, hence nu^2*h<=27/16. Scaling rho, cubic and A by h and innovations by sqrt(h) is internally consistent. One-time entry/encoder fees must not be charged at every mesh step.",
+      "id": "TIME-SCALE"
+    },
+    {
+      "finding": "The constant-terminal example c/(1+rho)^n versus c/(1+beta*T/n)^n is exact for the declared linear no-running-payoff example. It shows a change in the mathematical problem, not an error of the existing fixed-h experiment.",
+      "id": "FIXED-RHO"
+    },
+    {
+      "finding": "Bounded time second/spatial fourth and required mixed derivatives, together with uniformly bounded coefficients/expanded quantities, give m=phi+h(phi_t+b phi_x+sigma^2 phi_xx/2)+O(h^2) and z=sigma phi_x+O(h). The monotone cubic bounds y, then y-phi=O(h); substitution gives the stated O(h) residual and O(h^2) one-step consistency defect.",
+      "id": "LOCAL-EXPANSION"
+    },
+    {
+      "finding": "With finite controls and a common uniform consistency constant, max preserves sup-norm nonexpansiveness. The assumed bounded classical PDE solution yields e_n<=e_{n+1}+C*h^2 and e_0<=e_N+C*T*h. An actual full operator error eta_n adds through sum eta_n. This reasoning does not prove the classical solution exists or identify it with a BSDE control value.",
+      "id": "MAX-AND-GLOBAL"
+    },
+    {
+      "finding": "The script uses Fraction decoding of pinned saved F64 words and exact raw-mass normalization. Its polynomial identity (u-1/3)^2*(4/3-u)=4/27-u+2u^2-u^3 is consistent with the derivative maximum. The eight saved gates and nine meshes are explicitly finite saved-data checks, not the proof of universal time convergence. I did not rerun them.",
+      "id": "EXACT-SCRIPT"
+    }
+  ],
+  "git_ref_changes": 0,
+  "required_source_change": null,
+  "reviewer": "/root/repo_audit",
+  "schema": "repo-audit.two-atom-time-scaling.static-review.v1",
+  "scientific_calls": 0,
+  "scope_notes": [
+    "The new scheme explicitly uses a maximum over actions. Current finite-policy action CE is a different operator: for Q_u=V+h*f_u+O(h^2) and fixed normalized policy, its first-order generator is the policy-weighted mean, not max. Recovering max requires the declared unrestricted control optimization; a positive action floor would instead constrain that optimization. Do not label the current fixed-policy experiment as this HJB discretization.",
+    "The monotonicity comparison freezes state, law, coefficients and controls. Parameter derivatives that change those objects are outside the two-child derivative calculation.",
+    "The proof is real arithmetic with exact C0 solves and no space interpolation. Hard terminal discontinuities, stopping boundaries, multidimensional noise, unbounded controls, full IEEE errors, and SDE/BSDE admissibility/DPP require separate analysis, as the manuscript states.",
+    "Nonnegative beta permits rho_h=0 and a nonexpansive constant one; no strict contraction is assumed in the finite-horizon global estimate."
+  ],
+  "script_executions": 0,
+  "source_changes": 0,
+  "source_pins": [
+    {
+      "bytes": 7183,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_time_scaling_v1/TIME_SCALING_AND_MONOTONICITY_ZH.md",
+      "sha256": "d3329c12e4a971596c9d502e5fffec4e037d31cb2a1f9c4f078826eb33a4a58a"
+    },
+    {
+      "bytes": 4532,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_time_scaling_v1/exact_scaling_checks.py",
+      "sha256": "88d662b8bd10fd69cfee545f030079c47fba58cee062a49065b3a6dd044d36da"
+    }
+  ],
+  "source_read": "Both supplied documents/code fully read; candidate check script not imported or executed.",
+  "status": "NO_DETERMINISTIC_MATHEMATICAL_BLOCKER_IN_STATED_CONDITIONAL_SCOPE",
+  "target_reads": 0
+}

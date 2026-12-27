@@ -1,0 +1,79 @@
+{
+  "source_scope": "pinned repository, not attested installed service",
+  "stages": [
+    {
+      "finding": "The durable local identity and full request digest are published before the remote launch call.",
+      "function": "start_job_with_policy",
+      "lines": [
+        4773,
+        4925
+      ],
+      "source": "jobs.rs",
+      "stage": "local intent"
+    },
+    {
+      "finding": "The normal operator path uses the fixed helper with a separate 20-second deadline; scientific timeout is a different field.",
+      "function": "launch_record_with_entry",
+      "lines": [
+        4414,
+        4512
+      ],
+      "source": "jobs.rs",
+      "stage": "operator launch"
+    },
+    {
+      "finding": "Configured SSH and a single deadline cover preparation, queueing, transport, helper exit and JSON decode; helper failure details are available in the resulting error.",
+      "function": "run_python_json_with_entry / decode_python_json",
+      "lines": [
+        567,
+        660
+      ],
+      "source": "ssh.rs",
+      "stage": "SSH and JSON"
+    },
+    {
+      "finding": "Strict private directory traversal and launch lock precede request/runner/backend staging. File API or health success does not test this entire path.",
+      "function": "PRIVATE_DIRECTORY_CODE / START_CODE",
+      "lines": [
+        2420,
+        2530,
+        2581,
+        2655
+      ],
+      "source": "jobs.rs",
+      "stage": "private remote directory"
+    },
+    {
+      "finding": "Both invalid ACK values and all errors collapse to a generic unknown; original transport or ACK details are not retained in this returned outcome.",
+      "function": "preserve_launch_outcome",
+      "lines": [
+        4275,
+        4319
+      ],
+      "source": "jobs.rs",
+      "stage": "outcome retention"
+    },
+    {
+      "finding": "Ordinary uncertain operator reuse is observation only; it does not silently submit a replacement.",
+      "function": "reconcile_retry_allowed / start_job_with_policy",
+      "lines": [
+        4344,
+        4360,
+        4809,
+        4868
+      ],
+      "source": "jobs.rs",
+      "stage": "same key"
+    },
+    {
+      "finding": "This repository version accepts v1 only as reused retirement, and uses v2 for fresh management publications. The actual fresh-v1 ACK therefore cannot identify this version as the deployed service.",
+      "function": "retain_retirement_outcome",
+      "lines": [
+        5199,
+        5240
+      ],
+      "source": "jobs.rs",
+      "stage": "retirement version"
+    }
+  ]
+}

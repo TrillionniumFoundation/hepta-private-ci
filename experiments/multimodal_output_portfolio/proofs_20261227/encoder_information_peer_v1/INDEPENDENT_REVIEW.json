@@ -1,0 +1,96 @@
+{
+  "additional_boundaries": [
+    "For native C0, the state-defined operator must include the joint innovation/payoff law needed for C and B, not only a marginal reward distribution. The manuscript condition4 can cover this when read as the full operator identity.",
+    "If terminal utility is not determined by S_T, g(s) must mean the prescribed terminal conditional evaluation or the state must be enlarged; it cannot silently mean the ordinary conditional mean for an arbitrary nonlinear terminal risk convention.",
+    "The adaptive construction uses the same single F for static and adaptive payoffs. It is not an assertion about adding an additional C0 level or free observations in the existing Hepta graph.",
+    "Section5 actual T claims remain based on the cited original publication and root review. This peer did not newly read the actual scientific arrays, execute a consumer, or expand the independent actual approval scope."
+  ],
+  "clarifications_to_make_explicit": [
+    {
+      "exact_counterexample_to_outside_fee_transfer": {
+        "A": "arbitrary nonnegative, equal branches give zero penalty",
+        "kappa": 0,
+        "outside_threshold": "c<1/4",
+        "paid_outside_value": "1/2-c",
+        "rho": 1,
+        "static_value": "1/4",
+        "terminal_deduction_threshold": "c<1/2"
+      },
+      "id": "COST-LOCATION",
+      "original_equations_not_algebraically_wrong": true,
+      "priority": "necessary_to_prevent_transfer_to_wrong_fee_contract",
+      "statement": "The c<1/2 statement is correct for the explicitly displayed terminal-net outcomes1-c. State explicitly that c is a branch terminal-utility deduction inside the common F inverse. If an actual observation/entry fee is paid outside the non-cash-additive C0, the paid value instead is F^{-1}(1)-c, and the strict threshold is c<F^{-1}(1)-F^{-1}(1/2). These are different contracts."
+    },
+    {
+      "example": "With two equally likely visible states, payoff1 for action0 in the first and action1 in the second, the unrestricted Markov value is1. A policy class restricted to one common constant action has value1/2 even though per-state actions, laws and costs have the claimed Markov form.",
+      "id": "POLICY-PASTING",
+      "original_induction_valid_under_standard_unrestricted_interpretation": true,
+      "priority": "necessary_for_application_to_restricted_neural_policy_classes",
+      "statement": "Specify all state-admissible history policies and closure under statewise continuation pasting, with no additional cross-history coupling omitted from S. The full DP is a control relaxation if a shared neural parameterization cannot realize every statewise maximizing action. Monotonicity alone does not supply representability. If randomized action selection is included, its aggregation must also be defined and shown not to exceed the best pure-action value; normalized CE has that property."
+    }
+  ],
+  "findings": [
+    {
+      "conclusion": "correct",
+      "id": "ENCODER-SUFFICIENCY",
+      "proof_check": "For each positive-probability encoding class, equality of conditional laws makes every bounded measurable action payoff expectation depend only on Z. Conversely, a measurable event with p1<c<p2 gives the convex maximum max(c,p); Jensen is strict in that class because there is positive mass on both sides of c. Additional class members cannot cancel the nonnegative full-information gain. Randomizing the two actions has a linear objective in its mixing weight and does not remove the strict gap."
+    },
+    {
+      "conclusion": "correct_for_the_unrestricted_rectangular_history_policy_class",
+      "id": "STATE-CLOSURE",
+      "proof_check": "Once every next-state conditional operator and terminal conditional value is state-defined, child monotonicity permits pointwise replacement by optimal continuations. Finite actions and backward induction produce a maximizing Markov policy. This argument uses the ability to paste those continuation policies at different states/histories."
+    },
+    {
+      "conclusion": "correct_for_entire_continuum_not_only_grid",
+      "id": "STATIC-OPTIMUM",
+      "proof_check": "For every w in[0,1], the two gross outcomes have mean1/2. The nonnegative tanh-squared penalty makes the cubic RHS at most1/2; w=1/2 attains equality. Since Fprime>=1 and F is onto, F^{-1}(1/2) is the exact optimal static value for all w. No numerical cubic solution or child-monotonicity assumption is needed for this direct argument."
+    },
+    {
+      "conclusion": "correct_with_declared_terminal_net_payoff_cost",
+      "id": "ADAPTIVE-OPTIMUM",
+      "proof_check": "After observing Omega, the specified feasible policy gives both terminal net outcomes1-c and zero risk penalty. Every paid allocation has each outcome<=1-c, so its mean-minus-penalty cannot exceed1-c. Thus the paid optimum is F^{-1}(1-c), and strict advantage over the full static continuum is exactly c<1/2. Optional free static fallback gives the max of the two values."
+    },
+    {
+      "conclusion": "correct",
+      "id": "NO-INFORMATION",
+      "proof_check": "When a free static output gives both outcomes1 and further work cannot improve either output, any positive common terminal deduction makes the paid RHS below1. The example is a negative instance, not a universal claim that dynamics cannot help."
+    },
+    {
+      "conclusion": "correct",
+      "id": "FIXED-EVALUATOR",
+      "proof_check": "Changing the scorer/preference/cost convention changes the optimization problem. A constant score1 can hit the score range bound without increasing output quality; this does not assert that all recursive NDU values equal1."
+    },
+    {
+      "conclusion": "scope_accurate",
+      "id": "SCRIPT",
+      "proof_check": "The script checks the two-input1/4,3/4 example,65 exact static means and4 exact RHS cost comparisons. It does not evaluate tanh or a cubic root, does not prove a continuum merely from the grid, and does not access a model or original targets. The continuous static proof is in the document."
+    }
+  ],
+  "git_writes": 0,
+  "new_targets": 0,
+  "original_source_modified": false,
+  "remote_calls": 0,
+  "reviewer": "/root/repo_audit",
+  "schema": "repo-audit.state-information.static-peer.v1",
+  "scientific_calls": 0,
+  "scope": {
+    "full_check_script_read": true,
+    "full_document_read": true,
+    "new_actual_T_or_modal_result_readback": false,
+    "script_import_or_execution": false
+  },
+  "script_runs": 0,
+  "source_pins": [
+    {
+      "bytes": 9145,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_state_information_v1/ENCODER_AND_ADAPTIVE_VALUE_ZH.md",
+      "sha256": "8540e6f23cda89b55e377621d14ec9c3fae45c4a2c35d7795eea3a88d3c8fba4"
+    },
+    {
+      "bytes": 2357,
+      "path": "/workspace/scratch/29c21622cfa1/root_ndu_state_information_v1/exact_finite_checks.py",
+      "sha256": "a14ae19dbd2b55458f8b0bbc5b2c64f26d4b269945c39cb15d606ad473d96988"
+    }
+  ],
+  "status": "ALGEBRA_AND_FINITE_PROOFS_CONSISTENT_WITH_TWO_EXPLICIT_SCOPE_CLARIFICATIONS"
+}
