@@ -420,3 +420,386 @@ async fn current_replay_finalization_keeps_inherited_history_and_peer_guard() ->
         .reopen_terminal(&temp, LocalLeaseState::Released)
         .await
 }
+
+// Additional coverage is separate from the original three Stage 1 regressions.
+mod coverage_extensions {
+    use super::*;
+    use pretty_assertions::assert_eq;
+
+    const UNTOUCHED: &str = "operation:untouched-predecessor";
+
+    type PeerEvent = (
+        i64,
+        String,
+        String,
+        String,
+        i64,
+        String,
+        String,
+        String,
+        String,
+        String,
+        String,
+    );
+    type PeerOutbox = (
+        i64,
+        String,
+        String,
+        String,
+        String,
+        i64,
+        String,
+        String,
+        String,
+        String,
+        String,
+        String,
+    );
+    type PeerJournal = (Vec<PeerEvent>, Vec<PeerOutbox>);
+
+    async fn peer_journal(store: &CognitiveStore, lease_id: &str) -> TestResult<PeerJournal> {
+        let options = SqliteConnectOptions::new()
+            .filename(store.path())
+            .read_only(true);
+        let mut reader = SqliteConnection::connect_with(&options).await?;
+        let events = sqlx::query_as(
+            "SELECT event_sequence, event_id, occurrence_key, owner_agent_id,
+                    generation, fencing_token, event_kind, payload_json,
+                    payload_sha256, previous_sha256, event_sha256
+             FROM cognitive_local_events
+             WHERE lease_id = ? AND occurrence_key = ? ORDER BY event_sequence",
+        )
+        .bind(lease_id)
+        .bind(UNTOUCHED)
+        .fetch_all(&mut reader)
+        .await?;
+        let outbox = sqlx::query_as(
+            "SELECT outbox_sequence, outbox_id, event_id, occurrence_key, owner_agent_id,
+                    generation, fencing_token, topic, payload_json,
+                    payload_sha256, previous_sha256, outbox_sha256
+             FROM cognitive_local_outbox
+             WHERE lease_id = ? AND occurrence_key = ? ORDER BY outbox_sequence",
+        )
+        .bind(lease_id)
+        .bind(UNTOUCHED)
+        .fetch_all(&mut reader)
+        .await?;
+        reader.close().await?;
+        Ok((events, outbox))
+    }
+
+    fn reopened_final_use(temp: &TempDir, issuer: &SigningKey) -> FinalUseAuthority {
+        FinalUseAuthority::open_state_dir(
+            &temp.path().join("final-use-real-target"),
+            "real-target-final-use-owner".to_string(),
+            issuer.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 111,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )
+        .expect("reopen the existing final-use authority")
+    }
+
+    fn counted_target(store: &CognitiveStore) -> TestResult<Arc<CountedLostAck>> {
+        Ok(Arc::new(CountedLostAck {
+            inner: LostAckTarget {
+                inner: CognitiveSourceOutboxTarget::new(
+                    store.clone(),
+                    CognitiveAccess::agent_private(store.owner_agent_id().clone()),
+                )?,
+            },
+            dispatches: AtomicUsize::new(0),
+            observations: AtomicUsize::new(0),
+        }))
+    }
+
+    #[tokio::test]
+    async fn lost_ack_cold_reopen_reconciles_without_redispatch() -> TestResult<()> {
+        let temp = TempDir::new()?;
+        let fixture = Handoff::new(&temp, "production:h4:inherited-cold-cut").await?;
+        assert_eq!(
+            fixture.writer.status(INHERITED).await?,
+            LocalOutcomeState::Indeterminate
+        );
+        assert_eq!(fixture.target.observations.load(Ordering::SeqCst), 0);
+        let first_dispatches = fixture.target.dispatches.load(Ordering::SeqCst);
+        assert_eq!(first_dispatches, 1);
+        let authority = fixture.writer.authority().clone();
+        let lease_id = fixture.writer.lease_id().to_string();
+        let head = fixture.store.inspect_local_lease_head(&lease_id).await?;
+        let cut = fixture.store.recovery_anchor().await?;
+        let Handoff {
+            store: old_store,
+            writer,
+            dispatcher,
+            target,
+            original,
+        } = fixture;
+        drop(dispatcher);
+        drop(target);
+        drop(writer);
+        old_store.close().await;
+
+        // No old owner, target, cursor or SQLite pool survives this cut.
+        let reopened = store(&temp).await;
+        assert_eq!(reopened.recovery_anchor().await?, cut);
+        assert_eq!(reopened.inspect_local_lease_head(&lease_id).await?, head);
+        let writer = ProductionDurableWriter::open(
+            reopened.clone(),
+            authority,
+            &AllowVerifier,
+            &lease_id,
+            2,
+        )
+        .await?;
+        assert_eq!(reopened.recovery_anchor().await?, cut);
+        assert_eq!(reopened.inspect_local_lease_head(&lease_id).await?, head);
+        let target = counted_target(&reopened)?;
+        let issuer = SigningKey::from_bytes(&[94; 32]);
+        let dispatcher = ProductionFinalUseOutboxDispatcher::attach(
+            reopened_final_use(&temp, &issuer),
+            target.clone(),
+        );
+        let fixture = Handoff {
+            store: reopened,
+            writer,
+            dispatcher,
+            target,
+            original,
+        };
+        assert_eq!(
+            fixture.writer.status(INHERITED).await?,
+            LocalOutcomeState::Indeterminate
+        );
+        assert!(
+            fixture
+                .writer
+                .recover_inherited_queued(INHERITED)
+                .await?
+                .is_none()
+        );
+        assert_eq!(fixture.store.recovery_anchor().await?, cut);
+        assert!(fixture.writer.release().await.is_err());
+        assert_eq!(fixture.store.recovery_anchor().await?, cut);
+
+        assert_eq!(fixture.dispatcher.reconcile(&fixture.writer, 8).await?, 1);
+        assert_eq!(
+            fixture.writer.status(INHERITED).await?,
+            LocalOutcomeState::Committed
+        );
+        assert_eq!(fixture.target.observations.load(Ordering::SeqCst), 1);
+        assert_eq!(fixture.target.dispatches.load(Ordering::SeqCst), 0);
+        assert_eq!(
+            first_dispatches + fixture.target.dispatches.load(Ordering::SeqCst),
+            1
+        );
+        fixture.assert_original_journal().await?;
+        let settled = fixture.store.recovery_anchor().await?;
+        assert_eq!(fixture.dispatcher.reconcile(&fixture.writer, 8).await?, 0);
+        assert_eq!(fixture.store.recovery_anchor().await?, settled);
+        assert_eq!(fixture.target.observations.load(Ordering::SeqCst), 1);
+        let receipt = fixture
+            .writer
+            .release()
+            .await
+            .expect("cold-reopened settled inherited occurrence must allow release");
+        assert_eq!(receipt.generation, 2);
+        assert_eq!(receipt.state, "released");
+        assert!(!receipt.external_effect);
+        assert_eq!(fixture.target.dispatches.load(Ordering::SeqCst), 0);
+        fixture
+            .reopen_terminal(&temp, LocalLeaseState::Released)
+            .await
+    }
+
+    async fn handoff_with_untouched_peer(
+        temp: &TempDir,
+        label: &str,
+    ) -> TestResult<(Handoff, ProductionQueuedReceipt, PeerJournal)> {
+        let store = store(temp).await;
+        let owner = store.owner_agent_id().clone();
+        let mut old_authority = production_authority(owner.clone());
+        old_authority.lease_expires_at_unix_seconds = unix_seconds() + 5;
+        let expiry = old_authority.lease_expires_at_unix_seconds;
+        let old = ProductionDurableWriter::open(
+            store.clone(),
+            old_authority.clone(),
+            &AllowVerifier,
+            label,
+            1,
+        )
+        .await?;
+        let (draft, payload) = source_payload(INHERITED, b"one-real-destination-write");
+        let original = old
+            .prepare_operation(
+                operation(&owner, INHERITED, &payload, &draft, None),
+                COGNITIVE_SOURCE_TOPIC_V1,
+                &payload,
+            )
+            .await?;
+        let (peer_draft, peer_payload) = source_payload(UNTOUCHED, b"separate-never-dispatched");
+        let peer = old
+            .prepare_operation(
+                operation(&owner, UNTOUCHED, &peer_payload, &peer_draft, None),
+                COGNITIVE_SOURCE_TOPIC_V1,
+                &peer_payload,
+            )
+            .await?;
+        assert_ne!(original.event_id, peer.event_id);
+        assert_ne!(original.outbox_id, peer.outbox_id);
+        assert_ne!(original.payload_sha256, peer.payload_sha256);
+        let peer_before = peer_journal(&store, label).await?;
+        assert_eq!(peer_before.0.len(), 1);
+        assert_eq!(peer_before.1.len(), 1);
+        assert_eq!(peer_before.0[0].4, 1);
+        assert_eq!(peer_before.0[0].6, "admitted");
+        assert_eq!(peer_before.0[0].1, peer.event_id);
+        assert_eq!(peer_before.1[0].1, peer.outbox_id);
+        assert_eq!(peer_before.1[0].2, peer.event_id);
+        assert_eq!(peer_before.1[0].5, 1);
+        let old_head = store
+            .inspect_local_lease_head(label)
+            .await?
+            .head
+            .ok_or("old peer head missing")?;
+        drop(old);
+        let expiring = store
+            .reopen_host_bound_lease(
+                old_head.clone(),
+                old_authority.authority_epoch,
+                old_authority.owner_epoch,
+                expiry,
+            )
+            .await?;
+        tokio::time::timeout(Duration::from_secs(10), async {
+            while unix_seconds() < expiry {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        })
+        .await?;
+        let terminal = expiring.expire_lease().await?;
+        assert_eq!(terminal.state, LocalLeaseState::RolledBack);
+        assert_eq!(terminal.previous_sha256, old_head.lease_sha256);
+        let counts = expiring.snapshot_counts().await?;
+        assert_eq!(
+            (counts.lease_rows, counts.event_rows, counts.outbox_rows),
+            (2, 2, 2)
+        );
+        drop(expiring);
+        let authority = ProductionAuthorityLease::from_verified_parts(
+            owner,
+            Sha256Digest::for_bytes(b"untouched-peer-next-grant"),
+            old_authority.authority_epoch,
+            old_authority.owner_epoch + 1,
+            unix_seconds() + 3_600,
+            ProductionAuthorityToken::from_verified_bytes(b"untouched-peer-next-token".to_vec())?,
+        )?;
+        let writer =
+            ProductionDurableWriter::open(store.clone(), authority, &AllowVerifier, label, 2)
+                .await?;
+        let successor = store
+            .inspect_local_lease_head(label)
+            .await?
+            .head
+            .ok_or("successor peer head missing")?;
+        assert_eq!(successor.generation, 2);
+        assert_eq!(successor.previous_sha256, terminal.lease_sha256);
+        let inherited = writer
+            .recover_inherited_queued(INHERITED)
+            .await?
+            .ok_or("touched inherited occurrence missing")?;
+        assert_eq!(inherited.inherited_from_generation, Some(1));
+        assert_eq!(inherited.event_id, original.event_id);
+        assert_eq!(inherited.outbox_id, original.outbox_id);
+        assert_eq!(inherited.payload_sha256, original.payload_sha256);
+        assert_eq!(peer_journal(&store, label).await?, peer_before);
+        let target = counted_target(&store)?;
+        let issuer = SigningKey::from_bytes(&[94; 32]);
+        let dispatcher =
+            ProductionFinalUseOutboxDispatcher::attach(final_use(temp, &issuer), target.clone());
+        let binding = writer
+            .final_use_binding(&inherited, COGNITIVE_SOURCE_DESTINATION_V1)
+            .await?;
+        let signed = signed_final_use(&issuer, binding.clone(), "untouched-peer-grant");
+        let dispatched = dispatcher
+            .dispatch(&writer, &signed, &binding, inherited.clone())
+            .await?;
+        assert_eq!(dispatched.state, LocalOutcomeState::Indeterminate);
+        assert!(matches!(
+            target
+                .inner
+                .inner
+                .observe_terminal(&dispatched.request)
+                .await,
+            CognitiveSourceTerminalObservation::Applied { .. }
+        ));
+        assert_eq!(target.dispatches.load(Ordering::SeqCst), 1);
+        let duplicate_cut = store.recovery_anchor().await?;
+        assert!(
+            dispatcher
+                .dispatch(&writer, &signed, &binding, inherited)
+                .await
+                .is_err()
+        );
+        assert_eq!(store.recovery_anchor().await?, duplicate_cut);
+        assert_eq!(target.dispatches.load(Ordering::SeqCst), 1);
+        assert_eq!(peer_journal(&store, label).await?, peer_before);
+        Ok((
+            Handoff {
+                store,
+                writer,
+                dispatcher,
+                target,
+                original,
+            },
+            peer,
+            peer_before,
+        ))
+    }
+
+    #[tokio::test]
+    async fn untouched_predecessor_remains_isolated_during_touched_recovery() -> TestResult<()> {
+        let temp = TempDir::new()?;
+        let label = "production:h4:untouched-predecessor";
+        let (fixture, peer, peer_before) = handoff_with_untouched_peer(&temp, label).await?;
+        let pending = fixture.store.recovery_anchor().await?;
+        assert!(fixture.writer.release().await.is_err());
+        assert_eq!(fixture.store.recovery_anchor().await?, pending);
+        fixture.settle().await?;
+        assert_eq!(peer_journal(&fixture.store, label).await?, peer_before);
+
+        // Read-only inherited lookup must preserve the untouched g1 identity;
+        // it does not claim the peer, append a g2 row or dispatch its payload.
+        let settled = fixture.store.recovery_anchor().await?;
+        let still_queued = fixture
+            .writer
+            .recover_inherited_queued(UNTOUCHED)
+            .await?
+            .ok_or("the separate predecessor must remain recoverable")?;
+        assert_eq!(still_queued.inherited_from_generation, Some(1));
+        assert_eq!(still_queued.event_id, peer.event_id);
+        assert_eq!(still_queued.outbox_id, peer.outbox_id);
+        assert_eq!(still_queued.payload_sha256, peer.payload_sha256);
+        assert_eq!(fixture.store.recovery_anchor().await?, settled);
+        assert_eq!(peer_journal(&fixture.store, label).await?, peer_before);
+        let receipt =
+            fixture.writer.release().await.expect(
+                "settled inherited occurrence must leave an untouched predecessor isolated",
+            );
+        assert_eq!(receipt.generation, 2);
+        assert_eq!(receipt.state, "released");
+        assert!(!receipt.external_effect);
+        assert_eq!(fixture.target.dispatches.load(Ordering::SeqCst), 1);
+        assert_eq!(fixture.target.observations.load(Ordering::SeqCst), 1);
+        assert_eq!(peer_journal(&fixture.store, label).await?, peer_before);
+        fixture
+            .reopen_terminal(&temp, LocalLeaseState::Released)
+            .await?;
+        let reopened = store(&temp).await;
+        assert_eq!(peer_journal(&reopened, label).await?, peer_before);
+        reopened.close().await;
+        Ok(())
+    }
+}
