@@ -1,0 +1,156 @@
+{
+  "artifacts": {
+    "GO_MANIFEST.json": {
+      "bytes": 901,
+      "sha256": "1b84054e4cf518580ce99804e657b5b42608fc4dd995cfd65ac9b81e79a36793"
+    },
+    "SUPERVISOR.py": {
+      "bytes": 10415,
+      "sha256": "79d121f8f4c73ba481de984dc6c85250febbcf1398b4ad3fef7290d90c3e9ab3"
+    },
+    "outputs/FROZEN_INPUTS.json": {
+      "bytes": 4528,
+      "sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7"
+    },
+    "outputs/MEASURE.json": {
+      "bytes": 6454,
+      "sha256": "1ceb9f0b657f212e815369793310d38efadd770772a34c05513ad5f18ab73357"
+    },
+    "outputs/RESULTS.json": {
+      "bytes": 688934,
+      "sha256": "a4e513e291affc6a8b7bad74dbb9e195900ad0754a717ea40574c36cfb7760b7"
+    },
+    "outputs/SOURCE_HASHES.json": {
+      "bytes": 991,
+      "sha256": "e5e5c707f077ee791e71e2b61aebe3c787d8b588011a8a3c2f6cd186ebf85d88"
+    },
+    "staged_inputs/NONLINEAR_FIXTURES.json": {
+      "bytes": 27290,
+      "sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297"
+    },
+    "staged_sources/ARTIFICIAL_INPUTS.json": {
+      "bytes": 1082,
+      "sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5"
+    },
+    "staged_sources/PROTOCOL.json": {
+      "bytes": 11563,
+      "sha256": "5b757525f5bb30546ff9b3304732e72312c0587348ce7a87f63721034ca76cfe"
+    },
+    "staged_sources/adapter.py": {
+      "bytes": 12991,
+      "sha256": "10709bc47aec09a54e8f05041cfcf858462cb7beed8a0744efe644ec67098fad"
+    },
+    "staged_sources/audit.py": {
+      "bytes": 25043,
+      "sha256": "48625fafcb4f000f7d2a70d31d75a13339a7d501edc97e9e84786aa682100646"
+    },
+    "staged_sources/qualify.py": {
+      "bytes": 12515,
+      "sha256": "df90f1be9c3cde316f687e53e3979d9187a82a955263794a9a04fa4e765d0ea7"
+    },
+    "staged_sources/solver.py": {
+      "bytes": 14862,
+      "sha256": "4434e5aaf5a8fa30185771389522728c53c2febe89df480c94bff31158ca31cd"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.txt": {
+      "bytes": 199,
+      "sha256": "d5ec534a12e78d7d6b7db7a2a47a630bc5e02731448611e82919d948a3fb4f69"
+    }
+  },
+  "child_pid": 12,
+  "child_system_cpu_seconds": 0.051599000000000006,
+  "child_user_cpu_seconds": 0.49091599999999996,
+  "children_peak_rss_kib_after_run": 30184,
+  "children_rss_scope": "Cumulative children maximum includes staging git processes; the child's own internal MEASURE reports its process peak.",
+  "deadline_scope": "Staging and child wait; evidence hashing and receipt finalization may follow timeout.",
+  "error": null,
+  "execution_profile": "multitarget_v1",
+  "external_deadline_exceeded": false,
+  "external_deadline_seconds": 60.0,
+  "finished_utc": "2026-12-27T19:06:40.014082+00:00",
+  "fixture": {
+    "bytes": 27290,
+    "sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297"
+  },
+  "interpretation": "One new fixed artificial six-target case; no natural held-out evidence and no repeated candidate selection.",
+  "launch_count": 1,
+  "launcher_python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "postrun_artifact_hash_wall_seconds": 0.004485058001591824,
+  "process_finished_utc": "2026-12-27T19:06:40.009563+00:00",
+  "process_start_to_exit_wall_seconds": 0.5663669950008625,
+  "process_started_utc": "2026-12-27T19:06:39.443165+00:00",
+  "profile_scientific_attempt_sequence_index": 1,
+  "relative_arguments": [
+    "staged_sources/qualify.py",
+    "--authorization-manifest",
+    "GO_MANIFEST.json",
+    "--output-dir",
+    "outputs",
+    "--fixture",
+    "staged_inputs/NONLINEAR_FIXTURES.json",
+    "--runtime-label",
+    "local"
+  ],
+  "return_code": 1,
+  "runtime": "local Linux",
+  "schema": "hepta.pft.protected-matrix-free-multitarget-external-supervisor.v1",
+  "scope": {
+    "excluded": "Supervisor interpreter startup and this receipt's own final serialization/write. Preliminary interactive source review was separate and not timed by this supervisor.",
+    "included": "Frozen source/input Git reads, working-byte comparisons, hashing, staging, GO creation, one child launch-to-exit, stdout/stderr and postrun artifact hashing.",
+    "rerun_policy": "No automatic retry or source/target/threshold modification."
+  },
+  "source_commit": "44f8fa6e4e05bca1a347cba2a08407ddecc8b167",
+  "source_files": {
+    "ARTIFICIAL_INPUTS.json": {
+      "bytes": 1082,
+      "sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5"
+    },
+    "PROTOCOL.json": {
+      "bytes": 11563,
+      "sha256": "5b757525f5bb30546ff9b3304732e72312c0587348ce7a87f63721034ca76cfe"
+    },
+    "adapter.py": {
+      "bytes": 12991,
+      "sha256": "10709bc47aec09a54e8f05041cfcf858462cb7beed8a0744efe644ec67098fad"
+    },
+    "audit.py": {
+      "bytes": 25043,
+      "sha256": "48625fafcb4f000f7d2a70d31d75a13339a7d501edc97e9e84786aa682100646"
+    },
+    "qualify.py": {
+      "bytes": 12515,
+      "sha256": "df90f1be9c3cde316f687e53e3979d9187a82a955263794a9a04fa4e765d0ea7"
+    },
+    "solver.py": {
+      "bytes": 14862,
+      "sha256": "4434e5aaf5a8fa30185771389522728c53c2febe89df480c94bff31158ca31cd"
+    }
+  },
+  "staging": {
+    "component_wall_seconds": {
+      "git_blob_reads": 0.04436848699697293,
+      "sha256": 0.0002104500017594546,
+      "working_reads": 0.002795740991132334,
+      "write_fsync": 0.012045420004142215
+    },
+    "note": "Total is inclusive of the separately listed components and metadata writes.",
+    "source_and_input_bytes": 105346,
+    "total_wall_seconds": 0.06217371999809984
+  },
+  "started_utc": "2026-12-27T19:06:39.380403+00:00",
+  "supervisor_sha256": "79d121f8f4c73ba481de984dc6c85250febbcf1398b4ad3fef7290d90c3e9ab3",
+  "supervisor_wall_through_receipt_preparation_seconds": 0.633688837999216,
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

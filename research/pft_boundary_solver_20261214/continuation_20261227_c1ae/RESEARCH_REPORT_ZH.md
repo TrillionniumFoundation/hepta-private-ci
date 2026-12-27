@@ -56,6 +56,22 @@ a(T)=\left(K^TWK+R/T\right)^{-1}
 
 这正是上式 λ=1/T 的选择问题，展示了“由监督目标形成边界，再求一个共享参数场”的可执行路线。它是无扩散、固定线性表示的特例；一般随机 FBSDE、随权重变化的表示和未知网络系数需要各自的求解与条件。此解释不另计为新的线性理论成果。
 
+本轮也完成带固定加性扩散的随机线性二次特例，而不把随机边界直接替换成确定性答案。设 da=u dt+Σ dB，原终端平方成本与运行成本不变，记 H=KᵀWK、b=KᵀWd、S=R⁻¹，则实际 FBSDE 为
+
+\[
+da_t=-S p_t\,dt+\Sigma\,dB_t,\qquad
+dp_t=Z_t\,dB_t,\qquad p_T=Ha_T-b.
+\]
+
+其反馈解为 p_t=P_ta_t−η_t，其中 P_t=H[I+(T−t)SH]⁻¹、η_t=[I+(T−t)HS]⁻¹b、Z_t=P_tΣ。完成平方给出所有有限能量适应控制中的唯一最优性；最优终态均值仍满足上述 ridge 方程，但终态协方差是
+
+\[
+C_T=\int_0^T(I+\tau SH)^{-1}\Sigma\Sigma^\top
+(I+\tau HS)^{-1}\,d\tau.
+\]
+
+因此有扩散时，“均值命中”与逐路径硬端点不同。标量固定噪声 σ≠0、控制成本 ρ>0、终端权重 λ 的最优成本含有 **(ρσ²/2) log(1+λT/ρ)**；令 λ→∞，可证明不存在使 a_T=d 几乎必然成立的有限能量适应控制。这个结论针对声明的固定扩散模型，并不排除无噪声、可控扩散、允许奇异控制或其他问题设定。完整 Riccati、状态转移、矩阵协方差、价值函数及硬端点证明见 [随机 LQ 边界附录](theory/STOCHASTIC_LQ_BOUNDARY_AND_WEIGHTS_ZH.md)。a₀ 是已知初始参数状态，文本 prompt 只通过 K、d 或损失进入目标；已知系数的最优过程仍不能提供未知大模型权重的唯一识别。
+
 因此，项目可以把目标明确设为：在任务约束、保留要求与计算成本下，选出一个有效的新权重场。即使可行权重不唯一，固定先验或最小改动原则仍能定义一个具体解。真正需要验证的是该选择在未见任务上的收益，以及取得表示、导数、通信和求解的总成本。
 
 边界选择还须固定信息条件。逐样本允许用目标答案生成独立控制，可以得到端点轨迹；面向未知答案的推理，需要把多样本约束落实到同一共享参数对象，并只消费推理时可获得的输入。端点目标、保留要求和外部效用应在共同版本中固定。统计量可归并说明所选经验目标的代数等价，泛化则取决于表示和数据条件。不同非线性 encoder 输出形状相同，也不意味着其坐标具有相同语义；合并需要共享表示或有效的坐标运输及误差条件。已有研究保留了未知非线性表示不可直接混合的反例，不能由一次分片求解绕过。
@@ -176,6 +192,21 @@ AQ 原构造保留原八个端点和 32 个保护约束，使用原 64 行训练
 
 科学调用台账为 1,071 次分类 oracle 操作，含 forward 22、JVP 348、VJP 245、小型保护求解 128、独立标量 forward 287 等；它们不能全部解释成模型前向。修复版子进程启动至退出 0.253325 秒，科学进程峰值 RSS 27356 KiB；源与输入 staging 5.238837 秒另列。原 v1 因 NumPy 布尔值不能被 JSON 编码而未保存数值结果；保留其退出 1、stderr 和源输入副本。v2 只修复编码函数，其他代码与协议不变；总尝试为一次程序失败加一次修复验证，不增加独立科学样本。[结果与执行身份](protected_matrix_free/execution_v2/RESULT_REVIEW_ZH.md)；[原失败记录](protected_matrix_free/execution_v1/RESULT_REVIEW_ZH.md)
 
+### 六目标表示分离：固定阻尼未达到冻结端点门
+
+为检验改变表示层的实际作用，另在提交 `44f8fa6e4e05bca1a347cba2a08407ddecc8b167` 事前冻结一个七输入、六目标人工案例，保留原 θ₀、27 个全部物理参数、R=0.25 参数球、真实保护和 20 步预算。强基线在固定 U 下使用全部 V,b，并在保护零空间内求最优最小二乘；独立审计还计算同一球及容差下的对偶下界。这个新人工任务随后只运行一次。[冻结协议及独立静审](protected_matrix_free_multitarget/PROTOCOL.json)
+
+| 实际结果 | 固定 U 强基线 | 全 27 参数，固定阻尼 |
+|---|---:|---:|
+| 独立真实目标残差 | 0.005344995276145994 | 2.348849536979787e−8 |
+| 独立真实保护残差 | 0 | 6.938893903907228e−18 |
+| 参数改动范数 | 0.06765425731447244 | 0.07651357605431704 |
+| 最终判定 | 保留不可约残差 | BUDGET_EXHAUSTED |
+
+独立固定 U 最小二乘不可约残差为 0.005344995276146019，F64 对偶下界代入值为 0.005344995274982991，三个预定分离门通过。全参数求解器明显降低了该人工目标的误差，但 **2.34885e−8 仍高于事前 2e−10 的端点门**：38 个具名检查中 36 个通过，`expected_solver_status` 和 `final_true_target_met` 失败，原 `representation_capacity_demonstrated=false` 保留。球内 witness 证明可达性，不能替代有限预算求解成功；浮点对偶代入也没有冒充区间下包络。[失败结果、基线及完整轨迹](protected_matrix_free_multitarget/execution_v1/RESULT_REVIEW_ZH.md)
+
+此次 20 次接受步均为 Armijo 全步，438 次 CG、32 次真实法向更新。分类 oracle 共 14,877 / 50,000，科学子进程启动至退出 0.566366995 秒，外层源/input staging、启动与收据准备合计 0.633688838 秒；它是单机小模型数值开发，不能用来估计大模型吞吐。后续算法对照需另行冻结，并明确沿用这个已经曝光的人工任务，不改变本版失败记录。
+
 ## 六、本轮推进二：两个参数 owner 的真实固定步训练
 
 原 Dec22 方案现已执行。输入是原冻结的 17,810,025 字节训练/保护缓存，没有读取新 held-out。50304×9 的共享读出参数按词表分成两块，各 peer 常驻、计算并更新自己的 25152×9 参数；中央启动器在 peer 臂中没有代写参数。训练 64 行、保护 32 行，固定 \(\mu=.1\)、\(\alpha=10/11\)，从零开始，200 次更新后再作第 201 次梯度评价。固定目标及精确梯度下，输入合同给 \(L\le1.1025020005<1.11\)、收缩系数 \(10/11\)、\(\|B_*\|<29\)，支持预先确定的 200 步预算。[冻结实现](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0cf32885d130afd83b7c44281ce7eda3e595da3f/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/peer_owned)
@@ -231,7 +262,7 @@ AQ 原构造保留原八个端点和 32 个保护约束，使用原 64 行训练
 
 当前实现值得复用，不能沿用旧审计的“只有测试调用者”判断。main 提交 `52232ed6968dfb1ab94af122ea11f635ae7b2725` 已有可配置的 Agentd shared-terminal owner 调用链：读取真实 ledger，冻结数据，训练候选，发布工件，再由 current registry 加载消费。其默认 bootstrap 仍为空，需要产品显式配置；源码存在和本轮实测线上启用是两类证据。[实际 owner 调用路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs)
 
-这条训练 profile 当前处理固定状态、固定 action set 的 terminal-value 表格，最多 128 个动作、4096 个源记录。要接入本轮 50304×9 读出场，须增加真实可加载的版本化参数工件：绑定 encoder、词表、特征坐标、目标、teacher、分片布局、数值尺度、前驱及评价。把数组交给已有 owner 生命周期是合理实施路线；直接给数组换一个 tabular 名称不能完成类型和消费语义。[当前训练范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-bellman-operator/src/owner_terminal.rs)
+这条既有训练 profile 处理固定状态、固定 action set 的 terminal-value 表格，最多 128 个动作、4096 个源记录。本轮已经另建 50304×9 读出场的 typed F64 profile、真实两片加载与数值消费接口，绑定 encoder、词表、特征坐标、目标、teacher、分片布局和数值格式。接下来需要将已验证接口接入完整 Agentd actor、在线 encoder→hidden→φ 来源、CURRENT 撤销/过期、独立选择以及下一 generation 加载恢复，使前驱、评价和实际消费处于同一生命周期。[原表格训练范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-bellman-operator/src/owner_terminal.rs)；[本轮 typed F64 接口与实测](typed_f64_consumer/execution_v1/RESULTS_ZH.md)
 
 本轮已实现并验证其中的数值消费部分。冻结提交 `bc2c16c9cfe96243f9ced3a86713308428c833cb` 为 Neuron 增加 F64 词表校正模块，为 Agentd 增加调用现有 `load_pft_parameter_shards_v1` 的 adapter，两个 lib 仅添加模块与导出。实际链路为授权文件、原 manifest/storage 复核、两个 25152×9 原始 F64 张量、完整 `base+Bφ` logits。冻结 profile 另绑定原 checkpoint、tokenizer、128×8 basis、hidden 提取及九维特征的归一化；B 没有被冒充为原 50304×128 输出头。[源码与 profile](typed_f64_consumer/README_ZH.md)
 
@@ -240,6 +271,14 @@ AQ 原构造保留原八个端点和 32 个保护约束，使用原 64 行训练
 Hepta Neuron 已有 Q24 sparse kernel、leak/clip、局部 top-k、侧抑制、有界 homeostasis，以及持久化、crash/reopen 等接线声明。它适合承担局部状态、冻结表示上的计算与候选生命周期；eligibility trace 的当前范围是对角局部 head，不能直接用作完整 dense 权重梯度。HCSN 若参与参数求解，也要明确神经状态与可编辑参数状态的映射，不能用一个电位状态图替代权重空间的实际控制通道。[Neuron 执行合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-neuron/EXECUTION.md)
 
 NDU 可以评价候选干预的未来收益、成本与继续训练价值。现有条件协方差构件求解 \(Z\Sigma=B\)，处理的是 utility 与创新增量之间的噪声敏感度；取得 \(dU/d\theta\) 仍须正确的 unroll、adjoint 或适用估计器。其外部目标、观察来源、行为策略和未来结果应固定，避免用候选自身的评分替代实际任务收益。推理时间与学习时间分开记录，拓扑变化则结束旧坐标 epoch 并声明状态迁移。[NDU 数值构件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md)；[学习与参数梯度合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/docs/learning/NDU_FBSDE_SPEC.md)
+
+本轮新增一个精确的控制方向识别条件。先建立共同 Markov 状态、值函数、Brownian driver 及足够正则性，使真实 Itô 系数满足 z=pᵀG；G 是状态扩散矩阵，不是增量回归中的协方差。若 D 是要作用的参数漂移通道，则 **对任意 p，仅凭 z 可以确定 g=pᵀD，当且仅当 range(D)⊆range(G)**。条件成立时 g=zG†D；一般情况下有完整恒等式
+
+\[
+g=zG^\dagger D+p^\top(I-GG^\dagger)D.
+\]
+
+第二项是噪声不可见方向，不能通过把协方差回归做得更准确而消去。可实施的条件性方案是预定义 D=GN：此时所需方向导数为 zN，并在成本最小化的二次运行成本下使用 −R_u⁻¹(zN)ᵀ。保护约束、固定状态掩码和非线性有限校正都要在同一可控子空间内建立；一次编辑保护也不等于整个随机路径的不变性。预定义、固定权重的不同局部效用可以在共同坐标下线性归并，但完整 critic、跨时梯度和净训练收益还需独立验证。[方向识别、缺项与误差界完整证明](theory/NDU_NOISE_AND_PARAMETER_CONTROL_ZH.md)；[独立复核](theory/NDU_NOISE_CONTROL_REVIEW_ZH.md)
 
 动态 Cell Split owner 尚未装入 canonical Agentd startup，状态迁移、shadow child、独立选择和路由切换仍有真实 adapter 与目标机资格要求。当前证据登记也保留 systemLearning=`L0_STATIC`、ndu=`D0_SPECIFIED_ONLY`、neuron=`N0_METAPHORICAL`。这些等级限定现有证据，没有抹去上述实现；本轮同机双 peer 成功也没有自动提升整个产品等级。[Cell Split 接线状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md)；[能力证据登记](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/docs/evidence/CLAIMS.json)
 
@@ -295,13 +334,13 @@ Runtime 已有独立 safetensors 候选编辑、恢复和有界 F32 linear forwa
 
 ## 九、剩余关键目标与下一步验收出口
 
-**第一，明确要解的共享模型类。** 继续使用低维可编辑参数族、可观察目标和可写控制通道，报告 rank、条件数、保留约束与实际非线性误差。面向更大模型时，优先扩展有意义的参数块与表示能力；单纯把已精确的读出再求一次，不会补回冻结表示缺失的信息。对一般唯一历史权重反演，应保留已证明的非唯一性，而采用明确的先验选择问题。
+**第一，扩展已验证的共享模型类。** 本轮已完成允许全部 27 个物理参数编辑的小模型资格；继续扩展表示任务和强读出基线对照，报告可观察 rank、条件数、保留约束与实际非线性误差。面向更大模型时，优先扩展有意义的参数块与表示能力；单纯把已精确的读出再求一次，不会补回冻结表示缺失的信息。对一般唯一历史权重反演，应保留已证明的非唯一性，而采用明确的先验选择问题。
 
 **第二，解决未见任务收益。** 冻结真实模型、输入信息、候选、预算和强基线后，在从未参与拟合或选择的新队列评价平均、尾部、保留能力及实际任务效用。已有八 token、tail 和共享场的成功与失败全部进入比较；新方案应解释它修复了哪类失败，而不是重复使用已曝光文章。NDU 还需独立未来结果和支持条件，训练目标下降不足以完成这一步。
 
 **第三，扩展多宿主结果并完成故障闭环。** 本轮已完成两个真实宿主、相同目标与实际参数 owner 的等价训练，成本按网络发送、等待、初始化、核验和回收分别保留。下一步是有代表性的网络与工作量，以及同质量的稳定资源比较。当前 PREPARED/COMMITTED 只覆盖无故障同步轮次，进程在局部提交后崩溃仍可能造成不同版本，需要独立的恢复或失败处置资格。
 
-**第四，连接产品 owner 与下一代工件。** 为共享读出建立可消费 profile，进入已有数据冻结、候选生成、独立选择、下一 generation 加载与恢复链。同步更新 PFT 工程引用的实际理论对象；当前 NDU spec 仍引用旧 ICLR R26/R29，需逐条核对条件后接入本轮 JMLR 版本，而非只替换链接。
+**第四，连接产品 owner 与下一代工件。** 将已完成的 typed F64 profile、原始分片 loader 和缓存 logits 消费者接入完整 Agentd actor 与在线表示来源，完成 CURRENT 撤销/过期、独立候选选择、下一 generation 加载与恢复。同步更新 PFT 工程引用的实际理论对象；当前 NDU spec 仍引用旧 ICLR R26/R29，需逐条核对条件后接入本轮 JMLR 版本，而非只替换链接。
 
 **第五，验证原生化的完整净收益。** 复用已经实现的 HIA 有界求解内核，保留独立数值参考，再逐步增加真实数据与多节点工作量。把表示提取、导数、求解、通信、候选检查、工件加载与故障成本一起计入。当前已取得局部数学闭合、真实同机和两宿主参数持有实验；广域高效训练、完整 foundation model 泛化与全部原目标 blocker 仍需上述证据。
 
