@@ -19,6 +19,9 @@ PACKAGES = (
     ('scaled_cascade_20261227', 'results/local/QUALIFICATION.json'),
     ('forward_tangent_edit_20261227', 'results/final_verified/QUALIFICATION.json'),
     ('forward_reverse_cost_20261227', 'results/local/QUALIFICATION.json'),
+    ('feasible_target_control_20261227', 'results/prespecified/QUALIFICATION.json'),
+    ('pareto_shared_control_20261227', 'results/prespecified/QUALIFICATION.json'),
+    ('curvature_pareto_control_20261227', 'results/prespecified/QUALIFICATION.json'),
 )
 
 
@@ -31,6 +34,7 @@ def validate():
     documents.extend((AUDIT / 'runtime').rglob('*.md'))
     documents.append(HCSN / 'hia_q30_boundary_20261222/README.md')
     sources = [*sorted(AUDIT.glob('*.py')), *sorted((AUDIT / 'figures').glob('*.py'))]
+    sources.extend((AUDIT / 'runtime').glob('review_*_saved.py'))
     for folder, receipt in PACKAGES:
         path = HCSN / folder / receipt
         data = json.loads(path.read_text())

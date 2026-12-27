@@ -2,7 +2,7 @@
   "schema": "hepta.hcsn.research-progress.v1",
   "client_date": "2026-12-27",
   "baseline_commit": "c56c787266bb3f56fc28bab0330014bd4688e9c8",
-  "latest_scientific_stage": "369d8da58bc97708a870e6cde91664215c93a795",
+  "latest_scientific_stage": "be02ff2c7531e4d6d78022974bfcceecf5b89b91",
   "all_original_goals_closed": false,
   "twenty_hours_of_continuous_research_claimed": false,
   "items": [
@@ -127,6 +127,27 @@
       "result": "Same fixed task and identical projected-GD/Armijo paths; 20 checks and 13 source bindings. Five-sample complete-gradient medians 50.269 ms forward and 45.555 ms reverse; opposite single-optimization timing also retained.",
       "scope": "Two current local CPU implementations and one synthetic task. Full Step tape on both routes, separate root counts and all candidates; no general training-time advantage.",
       "evidence": "../../tools/hcsn/forward_reverse_cost_20261227/results/local/QUALIFICATION.json"
+    },
+    {
+      "id": "physically_reachable_shared_targets",
+      "status": "completed_with_explicit_scope",
+      "result": "One prespecified 64-step trial, 24 checks and 15 identities: per-time physical free replay within 3.33e-16; fixed-six-parameter total SSE 3.935174259 to 0.293059355 while Risk SSE rises 0.040424373 to 0.071342307. Exact zero-SSE shared-control range equivalence proved for the stated injective identity-head class.",
+      "scope": "Synthetic target construction, fixed physical coefficients and retained shared affine controls. Numerical raw-control fit residual 3.48843498 is not an output-loss bound, exact nonmembership proof or global optimum. All original targets and negative outcomes retained.",
+      "evidence": "../../tools/hcsn/feasible_target_control_20261227/results/prespecified/QUALIFICATION.json"
+    },
+    {
+      "id": "actual_two_channel_descent",
+      "status": "conditionally_closed",
+      "result": "Known MGDA in the retained subspace with two separate actual free-run Armijo/resolved-decrease gates. One prespecified 24-check trial, 22 identities, eight accepted updates: margin SSE 3.894749886 to 3.892693340 and Risk SSE 0.040424373 to 0.035746145. All 17 wrong-derivative candidates rejected.",
+      "scope": "Fixed synthetic task and gradients. Margin improves only 0.0528%; 61 main candidates include 53 rejections. Zero minimum-norm combination gives only an exact-arithmetic first-order condition in the retained subspace; finite search failure is not stationarity. No global Pareto/NDU, fitting or speed superiority.",
+      "evidence": "../../tools/hcsn/pareto_shared_control_20261227/results/prespecified/QUALIFICATION.json"
+    },
+    {
+      "id": "common_curvature_two_channel_update",
+      "status": "conditionally_closed",
+      "result": "One fixed follow-up, 32 checks and 23 sources: both actual SSEs decrease across eight alpha=1 updates; margin 3.894749886 to 3.442388019 and Risk 0.040424373 to 0.030166789. Main candidate count is eight; eight Cholesky and sixteen two-RHS triangular solves are counted.",
+      "scope": "Same single synthetic target and initialization. Every mixing coefficient is zero: this fixture selects the preconditioned Risk endpoint while actual Margin decreases. No interior-mixture evidence, global Pareto/NDU guarantee, arbitrary-task preservation or matched-quality speed advantage. All earlier adverse outcomes remain unchanged.",
+      "evidence": "../../tools/hcsn/curvature_pareto_control_20261227/results/prespecified/QUALIFICATION.json"
     }
   ]
 }
