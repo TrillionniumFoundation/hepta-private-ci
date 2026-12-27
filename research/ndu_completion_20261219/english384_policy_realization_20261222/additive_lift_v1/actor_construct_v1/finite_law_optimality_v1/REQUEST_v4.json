@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.FIT64.finite-law-audit-cache-request.v4",
+  "mode": "cache-only-independent-BigInt-verification",
+  "original": {
+    "envelope_blob": "eb48d890fcb1ed80693181ddb4672977cfb6b835",
+    "bytes": 4795858,
+    "sha256": "a97cce7f51fc7b4e306f5e5bf6fcaba307d79c02231749a7d0ba39d366e0d82a"
+  },
+  "baseline": {
+    "blob": "79803d36c814c38a4443c267cbdc9a198817a197",
+    "bytes": 1506244,
+    "sha256": "14389ec6575117a63bd0f0b9ecd853743f335764e2e73ddb39a12519c4370f95"
+  },
+  "sources": [
+    {
+      "name": "FINITE_LAW_ARITHMETIC.js",
+      "bytes": 6596,
+      "sha256": "5474d4f17f21792b9d3a535c7253294ebc536cf7df922a5bd6655b6cdeff446b",
+      "lines": 128
+    },
+    {
+      "name": "FINITE_LAW_GRAPH.js",
+      "bytes": 14765,
+      "sha256": "153dc69fc3a9290cb4bd1639da9bd70c9bfc96f63cb6cb2f16613fd7566bc89a",
+      "lines": 222
+    },
+    {
+      "name": "FINITE_LAW_BASELINE.js",
+      "bytes": 9439,
+      "sha256": "175ab168cd7a955fee571c5562cf576c2609e58008ba515dd6345fdc6ab0563c",
+      "lines": 120
+    },
+    {
+      "name": "FINITE_LAW_ZERO.js",
+      "bytes": 2902,
+      "sha256": "4a5f50f85977d172f18c1133e6c21a7e25ce43ec7dbdace00dcd85a5a7524db9",
+      "lines": 45
+    },
+    {
+      "name": "FINITE_LAW_DRIVER.js",
+      "bytes": 3846,
+      "sha256": "5eef0897b16864aea2d8571a32800ea01e809214e312f863b525ef88aab84093",
+      "lines": 61
+    }
+  ],
+  "entry": "runFiniteLawAudit",
+  "new_H_calls": 0,
+  "new_parameters": 0,
+  "new_Reader_calls": 0,
+  "new_model_calls": 0,
+  "original_scientific_entry_reexecution": 0,
+  "source_of_flow_formula": "common_clock_reference.py",
+  "source_flow_sha256": "7d846af8c44807b65ebc9185abc0c7034b2476107347d1daf61f13d9ceafeeed",
+  "claimed_audit": "All 3368 frozen graph nodes, 11 original prefix programs, saved zero-risk continuations, and actual baseline closure.",
+  "successor": {
+    "reason": "After all 2,848 scalar backups matched, a theorem-metadata literal 66/2^96 was correctly rejected by the generic canonical-fraction reader.",
+    "change": "The zero-tail audit first retains the exact saved literal equality gate, then normalizes the fixed known 66/2^96 internally for its comparison. Canonical value input parser unchanged.",
+    "prior_results_retained": true,
+    "scientific_inputs_unchanged": true,
+    "limits_unchanged_from_v3": true
+  }
+}
