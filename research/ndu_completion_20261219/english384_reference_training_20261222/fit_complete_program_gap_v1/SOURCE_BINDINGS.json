@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.english384.fit-cost-gap-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "publication_prefix": "research/ndu_completion_20261219/english384_reference_training_20261222/fit_complete_program_gap_v1/",
+  "scope": "Frozen f0 reference, original64 fit worlds, current stable master/export. Complete-program fee/risk diagnosis only; no candidate changes.",
+  "execution_status": {
+    "module_compiled": false,
+    "module_invoked": false,
+    "fit_or_model_run": false,
+    "calibration_or_test_contents_read": false,
+    "new_metrics_computed": false,
+    "normal_ref_writes": 0,
+    "ordinary_host_actions": 0
+  },
+  "source_parents": [
+    {
+      "name": "english_pair_math.py",
+      "blob_sha": "b29f218ea73b73a065c147381ddf64ddbd823594",
+      "bytes": 7124,
+      "sha256": "487f9f55e20cfb862b43979eed0df9f044b7ace49026e71005a34adda735f90c",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "unchanged_imported_runtime_parent"
+    },
+    {
+      "name": "english_pair_fit.py",
+      "blob_sha": "adef4898506466d96e14e4b4e5393aa9f29d66eb",
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "unchanged_imported_runtime_parent"
+    },
+    {
+      "name": "english384_head_export.py",
+      "blob_sha": "f60fdadfc5ea5aa283585f3f5026507b9ab64021",
+      "bytes": 5609,
+      "sha256": "f8a2af2bdbd4076b8436b1e68348be1b8f06533f6bfecb8e74ff28ba18072fc2",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "unchanged_imported_runtime_parent"
+    },
+    {
+      "name": "english_pair_reference.py",
+      "blob_sha": "a9ff8ae53ab5f0810d46d86fa5069b03a964a2df",
+      "bytes": 22467,
+      "sha256": "26f0547bfcde1e753eaedac0296bc41064e480233918f0049734b923ee04810b",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "unchanged_imported_runtime_parent"
+    },
+    {
+      "name": "english_critic_conditioned.py",
+      "blob_sha": "88fea676f01da443eaa4f05d80158474e028b721",
+      "bytes": 17566,
+      "sha256": "3079df6ee7e377b24decb72d1171482cf003c49161632e2e0e2104c3bad0f897",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "read_only_objective_and_lineage"
+    },
+    {
+      "name": "english_critic_certificates.py",
+      "blob_sha": "38cabc3b01a09a63b7ddb1f730f31d1e479de2db",
+      "bytes": 4714,
+      "sha256": "9b71e446c2b52322a81e45ca922774c38178c7db178d7bbcf508437e50af33a3",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "read_only_objective_and_lineage"
+    },
+    {
+      "name": "refit_saved_critic.py",
+      "blob_sha": "36c59192c5dd78a0634729e9301e4bd601cdd971",
+      "bytes": 11813,
+      "sha256": "54d2638d76d57bb06d44e747afd6364bec2aec4cc39d185466317770a33e43cf",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "read_only_objective_and_lineage"
+    },
+    {
+      "name": "REFERENCE_OBJECTIVE.json",
+      "blob_sha": "8cf34e9b59c83703c00c8568462180bcebb2eb43",
+      "bytes": 2365,
+      "sha256": "0cb9b96034008a1347e0e353e25c5856567b167012b3a2a46b31eb6ac5af7b8f",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "read_only_objective_and_lineage"
+    },
+    {
+      "name": "NORMALIZATION.json",
+      "blob_sha": "4630cb3779f55d82ee2f17c7c521ab7562836edf",
+      "bytes": 3295,
+      "sha256": "4835097e3c90849f464d9f8b396255270664173f3b67b2700fdf31b3e3f11017",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "read_only_objective_and_lineage"
+    },
+    {
+      "name": "SAVED_INPUTS.json",
+      "blob_sha": "9e8db05a3523d266811884aaf149b8abc37d60c2",
+      "bytes": 93381,
+      "sha256": "f3c1c613e1102e0a545a3b579391c5e173f713099ea75678a63aab93bdd24c5d",
+      "origin": "Git_blob",
+      "full_bytes_retrieved_and_hash_equal": true,
+      "role": "input_names_and_pins"
+    }
+  ],
+  "actual_stable": {
+    "normal_ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+    "manifest": {
+      "blob_sha": "a6c5656576ad28d5976b0d7e0ff4d471b7e97b7c",
+      "bytes": 4151,
+      "sha256": "2f61e95138630d84b0dc58be4d958eee5ee56b430cbb949495443e5e26b269af"
+    },
+    "selected_outputs": [
+      {
+        "name": "TRAIN_CRITIC.json",
+        "blob_sha": "3089738a0d378b33ee1c1fa9d48172b48c6f88fc",
+        "bytes": 938010,
+        "sha256": "2cd9c0c90efd6d7483f4a1db8e43891ccd2a8b561547c01fdc5c8f1b9c9e94cc",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/TRAIN_CRITIC.json",
+        "full_bytes_retrieved_and_hash_equal": true,
+        "inspection": "structure/provenance and recorded result fields only; no recomputation or new predictions"
+      },
+      {
+        "name": "CRITIC_Q24.json",
+        "blob_sha": "8882ae623f4a0a8ba9bee39bee046b74369f088c",
+        "bytes": 17213,
+        "sha256": "6cddebb200fde4443025d084faa2adac9a6a72866f381564ad5c3ac8dcbfac91",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/CRITIC_Q24.json",
+        "full_bytes_retrieved_and_hash_equal": true,
+        "inspection": "structure/provenance and recorded result fields only; no recomputation or new predictions"
+      },
+      {
+        "name": "CRITIC_QUANTIZATION_CERTIFICATE.json",
+        "blob_sha": "9691401ddd1ccc93ac6dffe343f1c70409241abf",
+        "bytes": 2128,
+        "sha256": "f4ea5b55a698c8ab6f79d76385cc95db7ca089c5ecf920c505eb45d481a13cb1",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/CRITIC_QUANTIZATION_CERTIFICATE.json",
+        "full_bytes_retrieved_and_hash_equal": true,
+        "inspection": "structure/provenance and recorded result fields only; no recomputation or new predictions"
+      },
+      {
+        "name": "TEACHER_F64_ROUNDING.json",
+        "blob_sha": "76db7f38716bcdcc1c3906f46393499e83f7b1a9",
+        "bytes": 142,
+        "sha256": "233d2a8c5a41a030217d9d3dff5a0bc95836571a96c5d09694f750e68f58b380",
+        "lines": 1,
+        "ref": "07df16632c2399d004f030a4ebc9b99d1bf658e9",
+        "path": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/actual/original_run_v1/TEACHER_F64_ROUNDING.json",
+        "full_bytes_retrieved_and_hash_equal": true,
+        "inspection": "structure/provenance and recorded result fields only; no recomputation or new predictions"
+      }
+    ],
+    "not_a_new_actual": "Original fitted weights and certificates are inputs; the new audit has no result yet."
+  },
+  "original_fit_provenance": [
+    {
+      "name": "DATA_MANIFEST.json",
+      "ref": "7807d5b59aafee220dd6e4976254560c4c30fa6d",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/extracted_nonzero_fit_inputs/DATA_MANIFEST.json",
+      "blob_sha": "d14f5351a8533cae054c567bda4ac4f8d1175008",
+      "bytes": 1285,
+      "sha256": "6f30820b501421d7414f421d1d2a3de840f184217a3c24252be53ee0a2ae1bf7",
+      "lines": 1,
+      "full_bytes_retrieved_and_hash_equal": true,
+      "inspection": "schema/lineage; no fitted predictions, error rates or risk diagnostics computed"
+    },
+    {
+      "name": "fit.outcomes.jsonl",
+      "ref": "e9dc7511adabebb2b70c110ee93a1115d49cc30c",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/extracted_nonzero_fit_inputs/fit.outcomes.jsonl",
+      "blob_sha": "79b9f1de54e4f573cafda7a60becbf9b6e079a2b",
+      "bytes": 10112,
+      "sha256": "212fc39fffc004c3b99c7a5ee80ea7baee4f7d4e275e285104c32390fd98898b",
+      "lines": 64,
+      "full_bytes_retrieved_and_hash_equal": true,
+      "inspection": "schema/lineage; no fitted predictions, error rates or risk diagnostics computed"
+    }
+  ],
+  "original_archive_manifest": {
+    "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+    "bytes": 232415,
+    "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42",
+    "lines": 1,
+    "full_bytes_retrieved_and_hash_equal": true,
+    "scope": "Only archive member identities inspected, not CAL/TEST contents."
+  },
+  "frozen_additional_member": {
+    "name": "FIT_TASK_SCORES.json",
+    "bytes": 3027,
+    "sha256": "6234212b5686546b156b2f6cb6cbac49f4d9d4b40b3632427c44ed1fbd46b651",
+    "acquisition_status": "pin read from original full MF; actual member content not fetched by this author for the present task. Root supplies the already retained exact member."
+  },
+  "source_semantics": [
+    {
+      "source": "english_pair_math.py",
+      "functions": [
+        "terminal_utility",
+        "controls",
+        "nominal_budget",
+        "legal",
+        "invariant"
+      ],
+      "claim": "Fixed abstract fees, exact limits, five ordered histories and32 controls."
+    },
+    {
+      "source": "english_pair_fit.py",
+      "functions": [
+        "teacher",
+        "critic_projections",
+        "critic_scores",
+        "preference_step"
+      ],
+      "claim": "Original conditional teacher charges d+1 decisions/d P at terminal; integer clip and readout unchanged."
+    },
+    {
+      "source": "english_pair_reference.py",
+      "functions": [
+        "critic_fit",
+        "rollout"
+      ],
+      "claim": "Original320x800 design and parent baseline0critic/0P branch; cached64+64 uses this original function, not a rewritten selector."
+    },
+    {
+      "source": "english_critic_conditioned.py",
+      "functions": [
+        "fit_matrix",
+        "column_objective"
+      ],
+      "claim": "Only its objective and actual master contract are consumed. No calls to fitter or old800 objective evaluations."
+    },
