@@ -1,0 +1,98 @@
+--- source_v5/byte_inputs.py
++++ source_v6/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT / "source_v5"
++SOURCE = ROOT / "source_v6"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- source_v5/minilm_numeric.py
++++ source_v6/minilm_numeric.py
+@@ -88,7 +88,7 @@
+                 "approved_fixed_integration")
+         OUTPUT.mkdir(mode=0o700)
+         made = True
+-        binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.source_v5.actual.json", work,
++        binding, binding_row = read_json(ROOT/"NUMERIC_BINDING.source_v6.actual.json", work,
+                                          auth["numeric_binding"], 4 << 20)
+         binding_pin = binding_row["pin"]
+         require(binding["schema"] == "hepta.minilm.inputs-and-current-epoch.v1"
+@@ -159,7 +159,7 @@
+             try:
+                 model_snapshot(binding, final, record["model_after"])
+                 require(record["model_before"] == record["model_after"], "same_model_before_after")
+-                actual, _, _ = bio.read_file(ROOT/"NUMERIC_BINDING.source_v5.actual.json", final, 4 << 20)
++                actual, _, _ = bio.read_file(ROOT/"NUMERIC_BINDING.source_v6.actual.json", final, 4 << 20)
+                 require(actual == binding_pin, "same_numeric_input_binding_after")
+             except BaseException as exc:
+                 record_error(record, exc)
+--- source_v5/minilm_start.py
++++ source_v6/minilm_start.py
+@@ -9,7 +9,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-mm384-split-282018-v2")
+-SOURCE = ROOT/"source_v5"
++SOURCE = ROOT/"source_v6"
+ OBS = {"opens": 0, "requested_bytes": 0, "returned_bytes": 0, "files": {}}
+ 
+ 
+--- source_v5/run_minilm.py
++++ source_v6/run_minilm.py
+@@ -297,7 +297,7 @@
+         and summary["constructor_attempts"] == summary["constructor_returns"] == 1
+         and summary["forward_attempts"] == summary["forward_returns"] == 0,
+         "actual_observer_child_terminal_summary")
+-    binding, row = read_json(ROOT/"NUMERIC_BINDING.source_v5.actual.json", deadline,
++    binding, row = read_json(ROOT/"NUMERIC_BINDING.source_v6.actual.json", deadline,
+                              auth["numeric_binding"], 4 << 20)
+     observed["inputs"]["numeric_binding"] = row
+     expected = decode(raw["numeric/NUMERIC_BINDING.candidate.json"])
+--- source_v5/warm_inventory.py
++++ source_v6/warm_inventory.py
+@@ -15,7 +15,7 @@
+ # The latest failed output differs from the retained Cargo target directory.
+ TARGET = ROOT / "build_run_v2/target"
+ CACHE = ROOT / "cargo_home"
+-OUTPUT = ROOT / "warm_target_admission_v2"
++OUTPUT = ROOT / "warm_target_admission_v3"
+ PYTHON = Path("/usr/bin/python3.12")
+ FREEZE_PIN = {"bytes":3500,"sha256":"4d7875967f433658dc8b941169d61954a04c779318d2bb6c4b6bb685fbc28947"}
+ PYTHON_PIN = {"bytes":8014048,"sha256":"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"}
+@@ -214,17 +214,26 @@
+     result = decode(kept["RESULT.json"])
+     receipt_name = "commands/cargo_worker_host_lib.receipt.json"
+     receipt = decode(kept[receipt_name])
++    # The outer failure precedes receipt attachment; the durable receipt is joined above.
++    outer_error = {"type": "RuntimeError", "message": "owned_command_failed:cargo_worker_host_lib"}
++    owner_error = {"type": "RuntimeError", "message": "absolute_deadline"}
+     need(result["schema"] == "hepta.minilm.qualification-result.v1" and
+-         result["stage"] == "build" and result["passed"] is False and result["tests"] == [] and
++         result["stage"] == "build" and result["passed"] is False and result["artifact"] is None and
++         result["tests"] == [] and result["cleanup_errors"] == [] and
+          result["source_freeze"] == FREEZE_PIN and len(result["commands"]) == 1 and
+-         result["first_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"},
+-         "exact_unfinished_original_Cargo_stage")
++         result["first_error"] == outer_error, "exact_unfinished_original_Cargo_stage")
+     command = result["commands"][0]
+-    need(command["name"] == "cargo_worker_host_lib" and
+-         command["receipt_pin"] == rows[receipt_name]["pin"] and
+-         command["complete"] is False and receipt["schema"] == "ndu.owner.cargo-build-command.v3" and
++    need(type(command) is dict and set(command) == {
++             "argv", "complete", "expected_exit", "name", "owner_exception", "receipt",
++             "receipt_pin", "stderr_pin", "stdout_pin", "validation_error"} and
++         command["name"] == "cargo_worker_host_lib" and command["complete"] is False and
++         type(command["expected_exit"]) is int and command["expected_exit"] == 0 and
++         command["owner_exception"] == outer_error and command["validation_error"] == owner_error and
++         all(command[key] is None for key in ("receipt", "receipt_pin", "stderr_pin", "stdout_pin")),
++         "exact_original_outer_failure_with_unattached_receipt")
++    need(receipt["schema"] == "ndu.owner.cargo-build-command.v3" and
+          receipt["returncode"] == -9 and receipt["passed"] is False and
+-         receipt["first_error"] == {"type": "RuntimeError", "message": "absolute_deadline"} and
++         receipt["first_error"] == owner_error and
+          receipt["cleanup_error"] is None and receipt["eof"] == {"stdout": True, "stderr": True} and
+          all(receipt.get(k) is True for k in
+              ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent")),
