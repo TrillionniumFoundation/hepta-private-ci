@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.cost-share-v2.1-exact-parent-reconstruction.v1",
+  "parent": {
+    "filename": "COST_SHARE_LINE_SEARCH.js",
+    "blob": "e174e1e8a846498679b36e6f6b8da333097b3d3c",
+    "bytes": 12237,
+    "sha256": "256de55fe25d486c1d4673f1ab67e2fae537e87930fbfdc2a381941cf5f4dad3"
+  },
+  "successor": {
+    "filename": "COST_SHARE_LINE_SEARCH_V2_1.js",
+    "bytes": 12398,
+    "sha256": "20c42c09802f500e6398d796a1fd47d8d8ab1391bd3bbba7570ae0155bfa3ee9"
+  },
+  "patch": {
+    "bytes": 1094,
+    "sha256": "82c8ed5bdd86ce7b77e2c5da2c3860476d3273fcaee54417edd572d75ed518bc",
+    "hunks": 2,
+    "additions": 4,
+    "deletions": 1,
+    "forward_reverse_exact": true
+  },
+  "reverse_by_removing_new_record_and_reverting_schema": true,
+  "only_changes": [
+    "result schema",
+    "serialize last complete trial before increment/return"
+  ],
+  "parent_HARD_DEFAULT_numeric_operations_and_comparisons_unchanged": true,
+  "new_solver_invocations": 0,
+  "new_checker_invocations": 0,
+  "fixed_cases": [
+    {
+      "id": "operations_179",
+      "operations": 179,
+      "evaluations": 1,
+      "updates": 0,
+      "line_searches": 1,
+      "trial_attempts": 1,
+      "trial_returns": 1,
+      "bisections": 0,
+      "history_length": 1,
+      "pending_iteration": 0,
+      "status": "budget_exhausted",
+      "reason": "rational_operations"
+    },
+    {
+      "id": "operations_180",
+      "operations": 180,
+      "evaluations": 1,
+      "updates": 0,
+      "line_searches": 1,
+      "trial_attempts": 1,
+      "trial_returns": 1,
+      "bisections": 0,
+      "history_length": 1,
+      "pending_iteration": 0,
+      "status": "budget_exhausted",
+      "reason": "rational_operations"
+    },
+    {
+      "id": "operations_2000",
+      "operations": 2000,
+      "evaluations": 2,
+      "updates": 1,
+      "line_searches": 2,
+      "trial_attempts": 52,
+      "trial_returns": 51,
+      "bisections": 48,
+      "history_length": 2,
+      "pending_iteration": 1,
+      "status": "budget_exhausted",
+      "reason": "rational_operations"
+    },
+    {
+      "id": "normal",
+      "operations": 1120,
+      "evaluations": 2,
+      "updates": 1,
+      "line_searches": 1,
+      "trial_attempts": 26,
+      "trial_returns": 26,
+      "bisections": 24,
+      "history_length": 2,
+      "pending_iteration": null,
+      "status": "optimal_within_tolerance",
+      "reason": null
+    },
+    {
+      "id": "history_bytes_1",
+      "operations": 140,
+      "evaluations": 0,
+      "updates": 0,
+      "line_searches": 0,
+      "trial_attempts": 0,
+      "trial_returns": 0,
+      "bisections": 0,
+      "history_length": 0,
+      "pending_iteration": null,
+      "status": "budget_exhausted",
+      "reason": "history_bytes"
+    }
+  ]
+}
