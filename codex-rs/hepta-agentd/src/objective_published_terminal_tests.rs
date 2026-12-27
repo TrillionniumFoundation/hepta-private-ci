@@ -27,6 +27,8 @@ use codex_hepta_types::FixedQ32;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
+#[path = "objective_published_use_tests.rs"]
+mod consumption;
 #[path = "objective_published_learning_tests.rs"]
 mod learning;
 
@@ -150,11 +152,20 @@ async fn compare(
     std::fs::File::open(storage).unwrap().sync_all().unwrap();
     assert_eq!(std::fs::read(&path).unwrap(), trial.commitment().as_array());
     let (label, expected) = match case {
-        super::Case::Improve => (FixedQ32::ONE, Disposition::Qualified),
-        super::Case::Retain => (FixedQ32::ZERO, Disposition::NoUpdate),
+        super::Case::Improve | super::Case::UseCandidate => (FixedQ32::ONE, Disposition::Qualified),
+        super::Case::Retain | super::Case::UseParent => (FixedQ32::ZERO, Disposition::NoUpdate),
         _ => panic!("unexpected independent trial"),
     };
-    let observed = observe(&fixture.state, &sink, retained, status, event, case, label).await;
+    let observed = observe(
+        &fixture.state,
+        &sink,
+        retained,
+        status,
+        event,
+        case,
+        (label, None),
+    )
+    .await;
     assert!(
         AgentdForecastTrialV1::open(frozen, profile, fit, &observed.signed.prepared, &sink)
             .is_err()
@@ -194,7 +205,7 @@ async fn observe(
     attached: crate::AgentRunReceipt,
     event: Digest32,
     case: super::Case,
-    label: FixedQ32,
+    (label, answer): (FixedQ32, Option<Digest32>),
 ) -> Captured {
     let censored = case == super::Case::Censored;
     let identity = state.identity();
@@ -337,7 +348,8 @@ async fn observe(
         codex_request_digest: digest("signed.fixture.request"),
         source_admission_digest: digest("signed.fixture.source"),
         correlation_digest: digest("signed.fixture.correlation"),
-        output_digest: digest("read action completed under the published request"),
+        output_digest: answer
+            .unwrap_or_else(|| digest("read action completed under the published request")),
         output_tokens: Some(7),
         physical_status: NativeTerminalPhysicalStatusV1::Completed,
         boundary: NativeTerminalBoundaryV1::Succeeded,
@@ -494,7 +506,16 @@ pub(super) async fn finish(
         cancellation,
         actor,
         head,
-    } = observe(state, sink, signed, attached, event, case, FixedQ32::ONE).await;
+    } = observe(
+        state,
+        sink,
+        signed,
+        attached,
+        event,
+        case,
+        (FixedQ32::ONE, None),
+    )
+    .await;
     let training = learning::exercise(
         state,
         handle,
@@ -576,12 +597,23 @@ pub(super) fn check_child(
             "training-witness",
             "candidate",
             "before-observation",
+            "chosen",
+            "handoff",
+            "answer",
+            "use-ledger",
         ]
         .map(|name| match std::fs::read(dir.join(name)) {
             Ok(data) => Some(data),
             Err(error)
-                if matches!(name, "candidate" | "before-observation")
-                    && error.kind() == std::io::ErrorKind::NotFound =>
+                if matches!(
+                    name,
+                    "candidate"
+                        | "before-observation"
+                        | "chosen"
+                        | "handoff"
+                        | "answer"
+                        | "use-ledger"
+                ) && error.kind() == std::io::ErrorKind::NotFound =>
             {
                 None
             }

@@ -16,6 +16,8 @@ enum Case {
     Forecast,
     Improve,
     Retain,
+    UseCandidate,
+    UseParent,
     Censored,
     Substituted,
     Unverified,
@@ -23,7 +25,10 @@ enum Case {
 
 impl Case {
     fn compare(self) -> bool {
-        matches!(self, Self::Improve | Self::Retain)
+        matches!(self, Self::Improve | Self::Retain) || self.consume()
+    }
+    fn consume(self) -> bool {
+        matches!(self, Self::UseCandidate | Self::UseParent)
     }
     fn forecast(self) -> bool {
         self == Self::Forecast || self.compare()
@@ -191,6 +196,8 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
                 | Case::Forecast
                 | Case::Improve
                 | Case::Retain
+                | Case::UseCandidate
+                | Case::UseParent
         ) {
             let ObjectiveStartOutcome::Admitted { receipt } = result.expect("admission") else {
                 panic!("expected a durable canonical admission");
@@ -251,6 +258,10 @@ async fn exercise(case: Case) {
         drop(fixture.state);
         let name = if case == Case::Censored {
             "published_terminal_missing_label_survives_restart"
+        } else if case == Case::UseCandidate {
+            "published_terminal_uses_selected_forecast_after_selection"
+        } else if case == Case::UseParent {
+            "published_terminal_uses_original_confidence_after_no_update"
         } else if case == Case::Improve {
             "published_terminal_forecast_improves_on_independent_episode"
         } else if case == Case::Retain {
@@ -319,5 +330,19 @@ async fn published_terminal_forecast_improves_on_independent_episode() {
 async fn published_terminal_forecast_retains_on_independent_episode() {
     if !terminal::inspect_child() {
         exercise(Case::Retain).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_uses_selected_forecast_after_selection() {
+    if !terminal::inspect_child() {
+        exercise(Case::UseCandidate).await;
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn published_terminal_uses_original_confidence_after_no_update() {
+    if !terminal::inspect_child() {
+        exercise(Case::UseParent).await;
     }
 }

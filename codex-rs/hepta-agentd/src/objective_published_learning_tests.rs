@@ -225,6 +225,23 @@ impl AgentdLearningPortsV1 for Training {
                 )
                 .await
             }
+
+            Stage::Proposal if self.case == Case::UseCandidate => {
+                super::consumption::propose(snapshot)
+            }
+            Stage::Selection if self.case.consume() => {
+                super::consumption::select(&self.storage, snapshot)
+            }
+            Stage::NextUse if self.case.consume() => {
+                super::consumption::consume(
+                    &self.storage,
+                    snapshot,
+                    self.case,
+                    &self.profile,
+                    self.forecast.unwrap().1,
+                )
+                .await
+            }
             Stage::Proposal | Stage::Selection if self.case.compare() => {
                 assert_eq!(snapshot.receipts.len(), 4);
                 self.pending = Some(snapshot.head_digest);
@@ -475,36 +492,64 @@ pub(super) async fn exercise(
         assert!(!ports.storage.join("candidate").exists());
     } else {
         bound.expect("unmodified observed run");
-        for _ in 0..2 {
+        if case.consume() {
+            let Progress::Complete(completed) = lane.drive(&mut ports).await.unwrap() else {
+                panic!("task C did not consume selection")
+            };
+            let mut expected = vec![
+                Stage::Experience,
+                Stage::Dataset,
+                Stage::Training,
+                Stage::Evaluation,
+            ];
+            if case == Case::UseCandidate {
+                expected.push(Stage::Proposal);
+            }
+            expected.extend([Stage::Selection, Stage::NextUse]);
+            assert_eq!(ports.starts, expected);
+            assert_eq!(ports.reads, 0);
+            assert_eq!(completed.receipts.len(), expected.len());
+            ports.pending = Some(completed.head_digest);
             assert_eq!(
                 lane.drive(&mut ports).await.unwrap(),
-                Progress::Pending(if case == Case::Improve {
-                    Stage::Proposal
-                } else if case == Case::Retain {
-                    Stage::Selection
-                } else if source.forecast {
-                    Stage::Evaluation
-                } else {
-                    Stage::Training
-                })
+                Progress::Complete(completed)
             );
-        }
-        let mut expected = vec![Stage::Experience, Stage::Dataset, Stage::Training];
-        if source.forecast {
-            expected.push(Stage::Evaluation);
-            if case == Case::Improve {
-                expected.push(Stage::Proposal);
-            } else if case == Case::Retain {
-                expected.push(Stage::Selection);
+            assert_eq!(ports.starts, expected);
+            assert_eq!(ports.reads, 0);
+        } else {
+            for _ in 0..2 {
+                assert_eq!(
+                    lane.drive(&mut ports).await.unwrap(),
+                    Progress::Pending(if case == Case::Improve {
+                        Stage::Proposal
+                    } else if case == Case::Retain {
+                        Stage::Selection
+                    } else if source.forecast {
+                        Stage::Evaluation
+                    } else {
+                        Stage::Training
+                    })
+                );
             }
+            let mut expected = vec![Stage::Experience, Stage::Dataset, Stage::Training];
+            if source.forecast {
+                expected.push(Stage::Evaluation);
+                if case == Case::Improve {
+                    expected.push(Stage::Proposal);
+                } else if case == Case::Retain {
+                    expected.push(Stage::Selection);
+                }
+            }
+            assert_eq!(ports.starts, expected);
+            assert_eq!(ports.reads, 1);
         }
-        assert_eq!(ports.starts, expected);
-        assert_eq!(ports.reads, 1);
     }
     cancel.cancel();
     worker.await.unwrap().unwrap();
     let (observed, training_profile) = ports.forecast.unwrap_or((Digest32::ZERO, Digest32::ZERO));
     let evaluation = match case {
+        Case::UseCandidate => "used",
+        Case::UseParent => "kept",
         Case::Improve => "win",
         Case::Retain => "retain",
         _ => "none",
@@ -524,7 +569,11 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
     let expected = std::env::var("HEPTA_PUBLISHED_TEST_TRAINING").unwrap();
     let fields = expected.split_ascii_whitespace().collect::<Vec<_>>();
     assert_eq!(fields.len(), 9);
-    assert!(matches!(fields[8], "win" | "retain" | "none"));
+    assert!(matches!(
+        fields[8],
+        "win" | "retain" | "none" | "used" | "kept"
+    ));
+    let consumed = matches!(fields[8], "used" | "kept");
     let artifact: Digest32 = fields[6].parse().unwrap();
     let training: Digest32 = fields[7].parse().unwrap();
     let source = Source {
@@ -548,7 +597,7 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
     assert!(Owner::recover(open("training"), open("training-witness"), other).is_err());
     let mut recovered =
         Owner::recover(open("training"), open("training-witness"), binding).unwrap();
-    assert!(recovered.selected().unwrap().is_none());
+    assert_eq!(recovered.selected().unwrap().is_some(), consumed);
     let journal = recovered.snapshot().unwrap();
     let candidate_path = storage.join("candidate");
     if censored {
@@ -560,7 +609,9 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
     assert_eq!(journal.head_digest, fields[5].parse::<Digest32>().unwrap());
     assert_eq!(
         journal.receipts.len(),
-        if source.compare {
+        if consumed {
+            if fields[8] == "used" { 7 } else { 6 }
+        } else if source.compare {
             4
         } else if source.forecast {
             3
@@ -640,7 +691,7 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
                 crate::selected_forecast_evaluation_v1()
             );
             assert!(!journal.receipts[3].evidence_digest.is_zero());
-            if fields[8] == "win" {
+            if matches!(fields[8], "win" | "used") {
                 assert_eq!(*disposition, Disposition::Qualified);
                 Stage::Proposal
             } else {
@@ -654,6 +705,14 @@ pub(super) fn recover(storage: &Path, run: StableId, completed: Digest32, censor
         assert!(!candidate_path.exists());
         Stage::Training
     };
+    if consumed {
+        super::consumption::recover(storage, journal, fields[8] == "kept");
+        assert_eq!(
+            recovered.reserve(now_ms().unwrap() / 1000).unwrap(),
+            crate::AgentdLearningActionV1::Complete
+        );
+        return;
+    }
     assert_eq!(
         recovered.reserve(now_ms().unwrap() / 1000).unwrap(),
         crate::AgentdLearningActionV1::ReadBack(stage)
