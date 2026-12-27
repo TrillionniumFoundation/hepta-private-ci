@@ -1,0 +1,70 @@
+hia-asm.v1 hepta.hia.program.v8 context_gate
+exports(context_key,pair_risk)
+fn context_key(older:u64,recent:u64,peers:u64,rule:u64) -> (u64) effects(trap) entry(entry)
+block entry(older:u64,recent:u64,peers:u64,rule:u64)
+  week:u64 = const() {"value":37000000}
+  other:u64 = const() {"value":666000000}
+  last:u64 = const() {"value":3}
+  a:bool = compare.le(older,week)
+  b:bool = compare.le(recent,week)
+  c:bool = compare.le(peers,other)
+  d:bool = compare.le(rule,last)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid forecast(older,recent,peers,rule) bad()
+block forecast(x:u64,y:u64,p:u64,k:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  unit:u64 = const() {"value":18}
+  offset:u64 = const() {"value":666000000}
+  left:u64 = int.mul.checked(x,unit)
+  right:u64 = int.mul.checked(y,unit)
+  sum:u64 = int.add.checked(left,right)
+  double:u64 = int.add.checked(right,right)
+  both:u64 = int.add.checked(sum,offset)
+  now:u64 = int.add.checked(double,offset)
+  wide:u64 = int.add.checked(p,p)
+  pooled:u64 = int.add.checked(wide,offset)
+  triple:u64 = int.add.checked(now,right)
+  trend:u64 = int.sub.checked(triple,left)
+  first:bool = compare.le(k,zero)
+  local:bool = compare.le(k,one)
+  pool:bool = compare.le(k,two)
+  keep:u64 = select(first,both,now)
+  change:u64 = select(pool,pooled,trend)
+  score:u64 = select(local,keep,change)
+  ret(score)
+block bad()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn pair_risk(left:u64,right:u64,actual_left:u64,actual_right:u64) -> (u64) effects(trap) entry(entry)
+block entry(left:u64,right:u64,actual_left:u64,actual_right:u64)
+  forecast_limit:u64 = const() {"value":2664000000}
+  week:u64 = const() {"value":37000000}
+  a:bool = compare.le(left,forecast_limit)
+  b:bool = compare.le(right,forecast_limit)
+  c:bool = compare.le(actual_left,week)
+  d:bool = compare.le(actual_right,week)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid square(left,right,actual_left,actual_right) bad()
+block square(h:u64,j:u64,z:u64,t:u64)
+  scale:u64 = const() {"value":36}
+  forward:u64 = int.mul.checked(t,scale)
+  reverse:u64 = int.mul.checked(z,scale)
+  positive:u64 = int.add.checked(h,forward)
+  negative:u64 = int.add.checked(j,reverse)
+  up:bool = compare.ge(positive,negative)
+  hi:u64 = select(up,positive,negative)
+  lo:u64 = select(up,negative,positive)
+  gap:u64 = int.sub.checked(hi,lo)
+  cost:u64 = int.mul.checked(gap,gap)
+  ret(cost)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
