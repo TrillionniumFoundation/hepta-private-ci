@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.english384.recursive-saved-objective.v1",
+  "objective": "hepta.english-pair.refine-y-recursive.v1",
+  "terminal_reference": {
+    "bytes": 2365,
+    "sha256": "0cb9b96034008a1347e0e353e25c5856567b167012b3a2a46b31eb6ac5af7b8f"
+  },
+  "terminal_costs": "Original English-pair terminal_utility: minus(eL+eR+encoder/32+task_reader/1024+decisions/4096+preference/4096)",
+  "Phi": "y+(4-P_left-P_right)*y*(y+4)/256",
+  "Phi_implementation": {
+    "name": "english_pair_recursive.py",
+    "blob_sha": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+    "bytes": 19787,
+    "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa"
+  },
+  "P_domain": [
+    -1,
+    1
+  ],
+  "value_domain": [
+    -4,
+    0
+  ],
+  "dt": "One original Refine, exactly one logical second; no flow subdivision",
+  "root_law": "uniform same64 original fit atoms; whole observed transcript/history/P/budget conditional groups",
+  "true_P": "fixed original FIT_P_STATES and PREFERENCE_Q32; never set to P0 for evaluation",
+  "actor": "original full384+384+32; original clip +/-1/16 then utility_scale64; unique legal maximum else Abstain",
+  "supervised_targets": "unscaled exact Qstar to original critic_fit, which divides once by64",
+  "baseline": "common-scored-paid fixed L then R then Emit; not original cheap f0 baseline",
+  "training": "one new critic, stable200 fixed updates; zero task/P/encoder fits or forwards",
+  "physical_scope": "offline saved teacher, new numerical fit, Python integer reader and finite policy audit; no live paid Emit/Rust/Cell",
+  "failure_scope": "nominal successful complete directory only; unsupplied production failure law remains unknown",
+  "production_objective_overwritten": false,
+  "adoption": false,
+  "natural_IID_claim": false
+}
