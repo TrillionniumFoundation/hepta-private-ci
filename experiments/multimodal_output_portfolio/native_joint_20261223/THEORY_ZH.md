@@ -79,6 +79,37 @@ Merton 给出的是动态随机控制的组织方式：状态、可行控制、�
 
 只有局部收益、风险、约束和状态依赖满足相应凹性等条件时，Hamiltonian 才能化为可解 QP。经典常机会集和幂效用下的逆协方差比例解，不是多模态生成器的通用最优权重公式。文字、图像、音频和视频的原始输出也没有共同的线性加法空间。
 
+### 3.1 纯时间重参数化的终态不变性
+
+2026-12-27 补充一个模型结构检查。对每个模态 `m`，固定条件 `c`、初值
+`z_m^0` 和向量场 `v_m`，假设内在时间上的初值问题
+
+\[
+\frac{d\bar z_m(s)}{ds}=v_m(s,\bar z_m(s),c),\qquad
+\bar z_m(0)=z_m^0
+\]
+
+在 `[0,1]` 上有唯一解。非负可积分配 `a_m(t)` 只改变内在时间：
+
+\[
+\tau_m(t)=\int_0^t a_m(r)dr,\qquad
+\dot z_m(t)=a_m(t)v_m(\tau_m(t),z_m(t),c).
+\]
+
+如果所有可行调度都满足 `tau_m(T)=1`，且控制不改变向量场、初值、decoder
+或模态间交互，则最终输出与调度无关。证明是链式法则和初值问题唯一性给出
+`z_m(t)=bar_z_m(tau_m(t))`，所以 `z_m(T)=bar_z_m(1)`。固定随机初值的每个
+seed 后结论逐点成立，因而外生 seed 的分布相同时，终端联合分布也相同。
+
+因此，对只依赖最终输出的效用，纯时间分配本身不能提供质量改进。实际延迟、
+能耗、流式输出时间和内生 preference 的路径仍可能影响完整 NDU；把这些量
+纳入目标后，就不满足上述纯终态评价条件。有限步积分误差、预算导致未完成、
+反馈改变 drift/noise、跨模态耦合及合法停止/reset 也可能使终态改变。
+
+实验应明确控制实际改变了哪一项。一个必要的对照是在相同 seed、相同内在
+终点和独立精确流上比较调度；数值步长造成的质量差异应随相应求解误差收敛。
+这个命题检查模型中是否存在有效控制通道，不给出真实生成任务的增益结论。
+
 ## 4. 本轮原生实现的精确子问题
 
 固定正风险参数 `eta`，对同一个已观测 `(state, action)`，联合模型保留原子：
@@ -169,14 +200,32 @@ e^{-\eta\,lower}-e^{-\eta\,upper},\qquad
 e^{-\eta\,upper}.
 \]
 
-使用有界函数的 TV 不等式和 `log` 在该正区间的导数上界可得：
+令 `R=upper-lower`、`A=exp(-eta*upper)`、`B=exp(-eta*lower)`，并记两套
+指数矩为 `M` 和 `Mhat`。有界函数的 TV 不等式给出
+`|M-Mhat|<=delta(B-A)`。两个矩都不小于 `A`，因此较大矩与较小矩之比至多
+`1+delta(B-A)/A`，从而得到更紧的统一误差界：
 
 \[
 |\mathcal C_\eta(x;p)-\mathcal C_\eta(x;\widehat p)|
-\leq \frac{e^{\eta(upper-lower)}-1}{\eta}\,\delta.
+\leq \omega_\eta(R,\delta)
+:=\frac{\log\left(1+\delta(e^{\eta R}-1)\right)}{\eta}.
 \]
 
-再由 certainty equivalent 位于 payoff 的最小值与最大值之间，可将右端与 `upper-lower` 取较小值。该界揭示风险强度或 payoff 范围增大时，模型质量误差会被显著放大；单纯降低 Bellman 拟合残差并不足够。
+2026-12-27 的这项加强替换原来的 `min(R,delta*expm1(eta*R)/eta)` 上界。
+因为 `log(1+x)<=x`、`0<=delta<=1`，新界总不大于原界。它在仅给定
+`eta,R,delta` 时是紧的：取 `p` 的全部质量位于 `upper`，而 `phat` 把其中
+`delta` 的质量移到 `lower`，上述矩比和效用差都恰好取等。
+
+边界为 `omega(R,0)=0`、`omega(R,1)=R`，风险中性极限是
+`lim_{eta->0} omega_eta(R,delta)=delta*R`。例如 `eta=4,R=3,delta=0.01`
+时，原截断界为 `3`，新界约为 `1.849`。风险强度和 payoff 范围仍会放大模型
+误差；单纯降低 Bellman 拟合残差并不足够。
+
+原生 `joint_entropic_tv_modulus_f64_v1` 实现这个实数模量的 F64 近似，使用
+小参数展开和对数域计算处理小 eta、大 `eta*R` 以及极小概率质量。它是独立的
+数值工具，不从经验拟合中推断真实 TV 界；它也没有有向舍入包络，因此不填写
+现有估值的 `population_error_bound` 或 `numerical_error_bound`。严格数值
+上界需要额外误差余量。逐层有效的 `omega` 可以作为下一节误差和中的一项。
 
 上述界需要一个有依据的真实律误差 `delta`。仅用经验样本估计出的 support、非零 digest 或训练损失，不能证明未观测稀有事件不存在。
 
