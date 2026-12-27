@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.hcsn.stem.value-role-calibration.v1",
+  "status": "materialized",
+  "checkpoint": {
+    "path": "/home/alex/hcsn_stem49878/value_phase_results/0p1b_step16/calibrated_model.pt",
+    "sha256": "3a8122163cfa928cfbcc3b29113ea60db42ca9d138f7f1c10980e1d4b2fd103e",
+    "bytes": 201624559
+  },
+  "lineage": {
+    "schema": "hepta.hcsn.stem.value-role-calibration.v1",
+    "phase": "materialized_value_head_calibration",
+    "parent_checkpoint": {
+      "path": "/home/alex/hcsn_stem49878/value_phase_results/0p1b_step16/base_checkpoint.pt",
+      "sha256": "6eb5757d27fb55ccf7bae8c2c7db18d02f20ee3df70ba9a3a894d187551b81de",
+      "bytes": 202082913
+    },
+    "patch": {
+      "path": "/home/alex/hcsn_stem49878/value_phase_results/0p1b_step16/fit/value_head_patch.npz",
+      "sha256": "2f772013673878c889a15fac5fef0fc39c2226273c4cfba5967f5cc606e42dc5"
+    },
+    "selection": {
+      "alpha": null,
+      "family": "mean",
+      "oof_mse_usd2": 3124.1316696617478
+    },
+    "selection_sha256": "7a76c0086f6a353fc50cdbaae97fed3fd962b4443e83d3bac40d34fe7f712e85",
+    "source_hashes": {
+      "value_role_phase.py": "e623d344f6c727c4599b46dfa21a23946869f33521fe563097e972885e843b15",
+      "value_role_ridge.py": "5748051d9351a54651a7b4ccba2a7b11f361900f8083779bf0c42860c474e277"
+    },
+    "normalization_digest": "199fb037ead162537829fd8e2696c55b488453116c5fcb629029a030f59039d1",
+    "changed_tensors": {
+      "heads.value.weight": {
+        "elements": 1024,
+        "changed_elements": 1024,
+        "parent_sha256": "d55686c2847c87b3f3e66a5889abc224ca0568164b890eae6f877a2dde83bd65",
+        "patched_sha256": "d360434be111395be02bafefd7ef7a703602adf385bf23a64dcaf7a0ff1861cd",
+        "max_abs_change": 0.031494140625
+      },
+      "heads.value.bias": {
+        "elements": 1,
+        "changed_elements": 1,
+        "parent_sha256": "1b4cbbb6e451e9c3c49e6674a19f70eca89a32e42c4ee1a837e9c186fe624a19",
+        "patched_sha256": "b014ae1547213c27193a194ec4d7175d8c0a57c1ed11db3a7286488ac8430958",
+        "max_abs_change": 0.041259765625
+      }
+    },
+    "other_tensors_unchanged": 198,
+    "existing_campaign_resume_compatible": false,
+    "external_test_used": false,
+    "prior_training_steps": 16
+  },
+  "metrics": {
+    "train": {
+      "patched_materialized_head_cpu": {
+        "count": 371,
+        "mse_usd2": 2570.256805731736,
+        "rmse_usd": 50.69770020160418,
+        "mae_usd": 26.747752930517144,
+        "bias_usd": -1.4194259746376717e-7,
+        "residual_centered_mse_usd2": 2570.256805731736
+      },
+      "parent_materialized_gpu_from_collection": {
+        "count": 371,
+        "mse_usd2": 3072.060618707673,
+        "rmse_usd": 55.426172686806304,
+        "mae_usd": 34.41994557014948,
+        "bias_usd": -7.491153979886706,
+        "residual_centered_mse_usd2": 3015.9432307573
+      },
+      "parent_recomputed_cpu": {
+        "count": 371,
+        "mse_usd2": 3072.0606262200013,
+        "rmse_usd": 55.426172754575084,
+        "mae_usd": 34.41994558969598,
+        "bias_usd": -7.491154006790279,
+        "residual_centered_mse_usd2": 3015.9432378665497
+      }
+    },
+    "retrospective_development": {
+      "patched_materialized_head_cpu": {
+        "count": 9,
+        "mse_usd2": 245.77542003614386,
+        "rmse_usd": 15.677226158863176,
+        "mae_usd": 12.470695469114515,
+        "bias_usd": 0.26603277524312335,
+        "residual_centered_mse_usd2": 245.70464659864027
+      },
+      "parent_materialized_gpu_from_collection": {
+        "count": 9,
+        "mse_usd2": 439.8710513039441,
+        "rmse_usd": 20.973103044231298,
+        "mae_usd": 18.57069606507085,
+        "bias_usd": -13.619998954982178,
+        "residual_centered_mse_usd2": 254.36667977022853
+      },
+      "parent_recomputed_cpu": {
+        "count": 9,
+        "mse_usd2": 439.8710609098125,
+        "rmse_usd": 20.973103273235758,
+        "mae_usd": 18.570696274439495,
+        "bias_usd": -13.619999223285252,
+        "residual_centered_mse_usd2": 254.36668206752165
+      }
+    }
+  },
+  "parent_gpu_vs_cpu_prediction_max_abs_normalized": 0,
+  "selected_head_actual_changed_elements": 1025,
+  "frozen_body_and_other_heads": true,
+  "evaluation": "fixed collected hidden features; patched low-precision head executed on CPU; full runtime admission is separate"
+}
