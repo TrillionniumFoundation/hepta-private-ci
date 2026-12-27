@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.pft.nonlinear-shared-boundary-qualification.v1",
+  "date": "2026-12-27",
+  "purpose": "Qualify an analytic whole-ball curvature bound and local nonlinear boundary iteration for the explicitly declared two-factor tanh adapter.",
+  "cases": [
+    {"seed": 2701, "field_rows": 2},
+    {"seed": 2702, "field_rows": 3},
+    {"seed": 2703, "field_rows": 4}
+  ],
+  "feature_width": 4,
+  "hidden_width": 3,
+  "vocabulary_size": 12,
+  "vocabulary_groups": 3,
+  "panel_rows": 3,
+  "parameter_initialization_scale": 0.2,
+  "feature_scale": 0.4,
+  "backbone_logit_scale": 0.7,
+  "parameter_ball_cap": 0.2,
+  "radius_rule": "min(cap, sigma0/(4*L_at_cap))",
+  "residual_rule": "norm(r0)=sigma*radius/2; negative first one or two loss coordinates, remaining coordinates unchanged",
+  "basis_rule": "fixed orthonormal right-singular-vector row-space basis of initial full-parameter Jacobian",
+  "newton_tolerance": 2e-13,
+  "max_newton_steps": 6,
+  "directional_difference_step": 1e-5,
+  "directional_derivative_absolute_tolerance": 2e-9,
+  "arithmetic": "binary64 NumPy; the analytic statements are real-arithmetic proofs and this run is a numerical qualification, not an interval proof",
+  "required_checks": [
+    "Full vocabulary and exact grouped loss agree",
+    "Manual derivative agrees with independent finite differences",
+    "The analytic radius, singular-value and movement hypotheses hold",
+    "All accepted iterates remain in the fixed parameter ball",
+    "True nonlinear residual obeys curvature remainder plus measured linear arithmetic residual and stated floating comparison slack",
+    "Final target residual reaches tolerance",
+    "Central and distributed JVP/VJP field operators agree",
+    "A deliberately stale peer is rejected and its hypothetical update respects the expanded error bound",
+    "Insufficient local-Gram messages have distinct correct updates",
+    "Rank-deficient and out-of-domain configurations do not pass the theorem gate"
+  ],
+  "excluded_claims": [
+    "Real backbone quality improvement",
+    "Fresh-prompt generalization",
+    "Physical decentralized execution",
+    "Whole-training speed improvement",
+    "One-shot recovery of unknown original weights",
+    "Global uniqueness of nonlinear weights"
+  ]
+}
