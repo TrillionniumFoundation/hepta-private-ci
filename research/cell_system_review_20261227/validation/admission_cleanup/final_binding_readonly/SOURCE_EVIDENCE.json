@@ -1,0 +1,477 @@
+{
+  "schema": "hepta.cell.final-binding-source-evidence.v1",
+  "candidate_local_commit": "2299b6cbecfb5a3b78511c01e60124926b85c6db",
+  "dependency_source": "exact 9f1ae4287ce04762858634d5551618aa94c6cfb4 checkout with 3bb prerequisite; listed dependency files are unchanged by v4/v5",
+  "references": [
+    {
+      "id": "F1",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/state.rs",
+      "bytes": 36112,
+      "sha256": "713370e2bbbc68f99e0bbcd04d89851286600c9dba71e768a3bfb8a4e37e11f9",
+      "anchors": [
+        {
+          "symbol": "pub(crate) async fn start_canonical_intelligence",
+          "lines": [
+            664
+          ]
+        },
+        {
+          "symbol": "let outcome = runner",
+          "lines": [
+            717
+          ]
+        },
+        {
+          "symbol": "prepare_published_for_run_start",
+          "lines": [
+            718
+          ]
+        },
+        {
+          "symbol": "self.admit_prepared_canonical_intelligence",
+          "lines": [
+            726
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/state_canonical_admission.rs",
+      "bytes": 6931,
+      "sha256": "741dd2542fbef5d5630a7c1c85dc7601658331bed96f600becc380c976f09b3b",
+      "anchors": [
+        {
+          "symbol": "let authenticated_intuition",
+          "lines": [
+            17
+          ]
+        },
+        {
+          "symbol": "let admission =",
+          "lines": [
+            31
+          ]
+        },
+        {
+          "symbol": "let admitted =",
+          "lines": [
+            64
+          ]
+        },
+        {
+          "symbol": "let attached =",
+          "lines": [
+            80
+          ]
+        },
+        {
+          "symbol": "complete_context_admission",
+          "lines": [
+            112
+          ]
+        },
+        {
+          "symbol": "finish_canonical_admission",
+          "lines": [
+            132
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intuition_policy_serving.rs",
+      "bytes": 19953,
+      "sha256": "048dcca9a968ad63643306def95ad1fc6ddfe991e149d18dd92388402f7bcf80",
+      "anchors": [
+        {
+          "symbol": "pub(crate) fn authenticate_canonical_intuition",
+          "lines": [
+            76
+          ]
+        },
+        {
+          "symbol": "require_outcome_parity(",
+          "lines": [
+            141,
+            152,
+            336,
+            549,
+            557
+          ]
+        },
+        {
+          "symbol": "ProductionDispositionV1::Selected(_) if committed.learning.is_none()",
+          "lines": [
+            158
+          ]
+        },
+        {
+          "symbol": "fn require_outcome_parity",
+          "lines": [
+            336
+          ]
+        },
+        {
+          "symbol": "fn require_decision_parity",
+          "lines": [
+            363
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "bytes": 45847,
+      "sha256": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7",
+      "anchors": [
+        {
+          "symbol": "pub struct PreparedAgentdIntuitionDecisionV3",
+          "lines": [
+            158
+          ]
+        },
+        {
+          "symbol": "pub struct AgentdIntuitionDecisionReceiptV2",
+          "lines": [
+            203
+          ]
+        },
+        {
+          "symbol": "pub fn prepare_v3",
+          "lines": [
+            450
+          ]
+        },
+        {
+          "symbol": "pub(crate) fn commit_v3_with_clock",
+          "lines": [
+            558
+          ]
+        },
+        {
+          "symbol": "Ok((Some(record_id), Some(receipt)))",
+          "lines": [
+            636
+          ]
+        },
+        {
+          "symbol": "(None, None) =>",
+          "lines": [
+            640
+          ]
+        },
+        {
+          "symbol": "service_receipt_digest: Digest32::of_bytes",
+          "lines": [
+            660
+          ]
+        },
+        {
+          "symbol": "fn production_decision_from_authenticated",
+          "lines": [
+            686
+          ]
+        },
+        {
+          "symbol": "fn product_host_binding_digest",
+          "lines": [
+            949
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+      "bytes": 6857,
+      "sha256": "3eb45c25d013e6e2c25ba4f68386bf1268ec9a75c1deed29602c74b4641a1a5e",
+      "anchors": [
+        {
+          "symbol": "pub(crate) fn finish_canonical_admission",
+          "lines": [
+            44
+          ]
+        },
+        {
+          "symbol": "fn bind_admitted_outcome",
+          "lines": [
+            76
+          ]
+        },
+        {
+          "symbol": "if receipt.service_receipt_digest.is_zero()",
+          "lines": [
+            80
+          ]
+        },
+        {
+          "symbol": "let rows =",
+          "lines": [
+            108
+          ]
+        },
+        {
+          "symbol": "let snapshot =",
+          "lines": [
+            124
+          ]
+        },
+        {
+          "symbol": "serde_json::to_vec",
+          "lines": [
+            144,
+            158,
+            164
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "bytes": 29760,
+      "sha256": "997ca2423bfd7d69e6e1e03a842b52f5a5b270ce279ecfa4588173a44008d1f3",
+      "anchors": [
+        {
+          "symbol": "pub struct PreparedAgentdIntelligenceRunV1",
+          "lines": [
+            564
+          ]
+        },
+        {
+          "symbol": "pub fn run_snapshot",
+          "lines": [
+            585
+          ]
+        },
+        {
+          "symbol": "pub fn context_attachment",
+          "lines": [
+            590
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "bytes": 20628,
+      "sha256": "d9b93a68dc7d43eb9ef6c190ed3becfba796d0a1437859bd9288a5c1d80e06a2",
+      "anchors": [
+        {
+          "symbol": "pub(crate) async fn prepare_published_for_run_start",
+          "lines": [
+            131
+          ]
+        },
+        {
+          "symbol": "let run_snapshot =",
+          "lines": [
+            235
+          ]
+        },
+        {
+          "symbol": "let context_attachment =",
+          "lines": [
+            246
+          ]
+        },
+        {
+          "symbol": "Ok(AgentdIntelligenceProductOutcomeV1::Ready",
+          "lines": [
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "source_root": "/workspace/scratch/222d543d0b06/candidate-v5-admission-cleanup",
+      "repository_path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+      "bytes": 26148,
+      "sha256": "673f332a3a4f3b084c11e5e248a9849fca1113819cdfbdb0db6ceea953a779dc",
+      "anchors": [
+        {
+          "symbol": "struct RunRecord",
+          "lines": [
+            137
+          ]
+        },
+        {
+          "symbol": "pub fn start_run",
+          "lines": [
+            193
+          ]
+        },
+        {
+          "symbol": "pub fn attach_context",
+          "lines": [
+            269
+          ]
+        },
+        {
+          "symbol": "record.phase = RunPhase::ContextAttached",
+          "lines": [
+            305
+          ]
+        },
+        {
+          "symbol": "pub fn recover_indeterminate",
+          "lines": [
+            433
+          ]
+        },
+        {
+          "symbol": "fn receipt",
+          "lines": [
+            728
+          ]
+        },
+        {
+          "symbol": "terminal_observed: record.phase.terminal_observed()",
+          "lines": [
+            741
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "source_root": "/tmp/hepta-ci-prepare-subject-222d",
+      "repository_path": "codex-rs/hepta-types/src/identity.rs",
+      "bytes": 13353,
+      "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+      "anchors": [
+        {
+          "symbol": "pub struct AuthorityPosture",
+          "lines": [
+            314
+          ]
+        },
+        {
+          "symbol": "pub const fn grants_any",
+          "lines": [
+            275,
+            321,
+            356
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "source_root": "/tmp/hepta-ci-prepare-subject-222d",
+      "repository_path": "codex-rs/hepta-intuition/src/production.rs",
+      "bytes": 25307,
+      "sha256": "79ef0919947c8cd21ba3fd8c91a6919d64081a7188a4b875d78203da92f23b1e",
+      "anchors": [
+        {
+          "symbol": "pub fn decide_calibrated_v4",
+          "lines": [
+            246
+          ]
+        },
+        {
+          "symbol": "authority: AuthorityPosture::DENY_ALL",
+          "lines": [
+            291
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "source_root": "/tmp/hepta-ci-prepare-subject-222d",
+      "repository_path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "bytes": 9219,
+      "sha256": "320157ed6445b1a348025d16cae53eb2aabbb89791eedaa4a7a1ef05f03a38b2",
+      "anchors": [
+        {
+          "symbol": "pub fn decide_authenticated_intuition_with_proof_v3",
+          "lines": [
+            160
+          ]
+        },
+        {
+          "symbol": "let decision = decide_calibrated_v4",
+          "lines": [
+            202
+          ]
+        },
+        {
+          "symbol": "authentication_digest: Digest32::of_bytes",
+          "lines": [
+            237
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "source_root": "/tmp/hepta-ci-prepare-subject-222d",
+      "repository_path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "bytes": 47023,
+      "sha256": "64f2f5a57515153f92076fdc6eff2db69cf57962b9d540bfd86bc85e87d41f8e",
+      "anchors": [
+        {
+          "symbol": "pub struct AgentRunSnapshot",
+          "lines": [
+            142
+          ]
+        },
+        {
+          "symbol": "pub struct AgentContextAttachment",
+          "lines": [
+            156
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "source_root": "/tmp/hepta-ci-prepare-subject-222d",
+      "repository_path": "codex-rs/hepta-types/src/digest.rs",
+      "bytes": 4681,
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+      "anchors": [
+        {
+          "symbol": "pub struct Digest32",
+          "lines": [
+            13,
+            18
+          ]
+        },
+        {
+          "symbol": "pub const ZERO",
+          "lines": [
+            31
+          ]
+        },
+        {
+          "symbol": "pub fn of_bytes",
+          "lines": [
+            37
+          ]
+        },
+        {
+          "symbol": "pub fn is_zero",
+          "lines": [
+            89
+          ]
+        }
+      ]
+    }
+  ],
+  "rust_executed": false,
+  "candidate_modified": false
+}

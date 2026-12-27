@@ -1,3 +1,5 @@
+最新状态见 [ADMISSION_PROGRESS.zh-CN.md](ADMISSION_PROGRESS.zh-CN.md)。下文是 v4 发布时的历史快照，后续状态以该增量为准。
+
 # 工程候选快照：源码已复核，等待标准 Rust 门
 
 T8 单次冻结实验与独立数值复核已发布至 main `45e73287911be25fc8e1f72aa9bbe87410b9f690`。本快照补充实际工程候选、独立源审和 CI 启动记录；生产源码尚未采用这些候选。

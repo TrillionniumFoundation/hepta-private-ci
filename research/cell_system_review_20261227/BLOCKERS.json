@@ -190,11 +190,11 @@
       "status": "v4_source_reviewed_pending_standard_rust_gate"
     },
     {
-      "evidence": "validation/ENGINEERING_STATUS.zh-CN.md",
+      "evidence": "validation/admission_cleanup/v5/DELIVERY.zh-CN.md",
       "id": "canonical_post_start_admission_cleanup",
-      "result_or_exit": "New Admitted state may remain after a later fallible check; existing cancel mechanism identified.",
-      "scope": "Admitted cannot dispatch directly; preserve preexisting idempotent runs and committed policy receipt.",
-      "status": "open_followup_in_development"
+      "result_or_exit": "Seven source files and eight regression sources frozen; independent source and Git checks complete, no Rust execution.",
+      "scope": "Only this new unchanged Admitted run; preserve idempotent old runs and committed policy receipt.",
+      "status": "v5_source_reviewed_pending_standard_rust_gate"
     },
     {
       "evidence": "validation/ordinary_learning_readiness/validation/ROOT_SOURCE_REVIEW.json",
@@ -202,6 +202,13 @@
       "result_or_exit": "Four-file 876d4c candidate uses existing complete readiness; real-queue and unchanged durable-file regressions authored, not Rust executed.",
       "scope": "Dequeue admission only; ordinary learning trigger, concurrent-revocation atomicity and clock contract remain open.",
       "status": "source_reviewed_pending_standard_rust_gate"
+    },
+    {
+      "evidence": "review/ordinary_learning_slice/ORDINARY_LEARNING_SLICE_DESIGN.md",
+      "id": "ordinary_learning_single_owner_and_typed_adoption",
+      "result_or_exit": "Ordinary caller, real independent credit, same-writer live frontier, typed codec and cold-next-use remain disconnected.",
+      "scope": "Historical-credit recovery plan is not a completed learning loop.",
+      "status": "source_audited_open"
     }
   ],
   "date": "2026-12-27",

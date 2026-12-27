@@ -4,7 +4,7 @@
 
 2026-12-27，America/New_York。审计主线 `0de78184cdf6892155b0ca6e9b15789409c3c99c`；生产修复进入 main 的提交 `5856de889c00228937033eb31539485e67934990`；T5 在新数据生成前发布协议/源码的提交 `90a03492417982213b6230476bd33c8f20499831`。
 
-最新工程候选与串行标准门见 [ENGINEERING_STATUS.zh-CN.md](validation/ENGINEERING_STATUS.zh-CN.md)。T8 结果已推送并读回 main `45e7328`；预算/锁修复处于已源审、未通过新 Rust 门的阶段。
+最新工程候选与串行标准门见 [ENGINEERING_STATUS.zh-CN.md](validation/ENGINEERING_STATUS.zh-CN.md)。T8 结果已推送并读回 main `45e7328`；v5 准入清理与 ordinary-learning 宿主审计已交付；新增 Rust 标准门仍待实际执行。
 
 ## 判断与交付
 
