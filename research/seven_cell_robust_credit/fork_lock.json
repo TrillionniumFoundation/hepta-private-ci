@@ -1,0 +1,119 @@
+{
+  "ref": "9f30703313a5e8f9f50860792524c18e8f3fc642",
+  "dependencies": {
+    "direct_stem_20261227/__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+    "direct_stem_20261227/consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "direct_stem_20261227/program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "direct_stem_20261227/upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+    "direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "foundation_20261227/__init__.py": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8",
+    "foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+  },
+  "models": {
+    "0.1B": {
+      "payloads": "72e7ee475d459781e6b5cbff9c8de2710748a1ff7ed2cf3784a214c8d1ea78a0",
+      "count": 208,
+      "manifest": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+      "scalars": 100824092,
+      "width": 1024
+    },
+    "0.5B": {
+      "payloads": "4295b89e6629da18cf96b86f9001fb0178d11bdcd7461b51f201db34ed8e2503",
+      "count": 256,
+      "manifest": "9e48b7a60f8d9eac98f5240f4d80238af743a3bd3c931d153becc04c102a0b19",
+      "scalars": 503687196,
+      "width": 2048
+    },
+    "1B": {
+      "payloads": "30c26bd9e9d2b60803f0ce0c8f16b7111aa0c9d37c69899a242571cdc14006eb",
+      "count": 320,
+      "manifest": "cddaf10db9f1777ae98ad6207e9f95698c7668cbbedad9695ce529e28135631b",
+      "scalars": 996692508,
+      "width": 2560
+    }
+  },
+  "panel": {
+    "arms": [
+      "current",
+      "MEM",
+      "MEM_minus_input",
+      "hidden",
+      "hidden_minus_input",
+      "first_state",
+      "last_state",
+      "across_layers"
+    ],
+    "cases": [
+      {
+        "delay": 0,
+        "inputs": "2cd6487e4efa2fb2e602ba10dfce61f94c4f0b0f6413f504201b6bbbb6b6f1dc",
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "seed": 31872654,
+        "shape": [
+          84,
+          2,
+          4,
+          3,
+          32
+        ]
+      },
+      {
+        "delay": 4,
+        "inputs": "4f986cfd590b18c52582be1aa8889f57e411cae813b1a89952480b19d0062803",
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "seed": 31872655,
+        "shape": [
+          84,
+          2,
+          4,
+          7,
+          32
+        ]
+      },
+      {
+        "delay": 12,
+        "inputs": "11c34edec7ec94cc6e7783bbcc70b0fc3532a20a0f6a7cdaf87aeffc02b954c2",
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "seed": 31872656,
+        "shape": [
+          84,
+          2,
+          4,
+          15,
+          32
+        ]
+      },
+      {
+        "delay": 32,
+        "inputs": "58cfed13338fdecd176dcf3dc104b82b7af56fc232425989a574b6ed6846781b",
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "seed": 31872657,
+        "shape": [
+          84,
+          2,
+          4,
+          35,
+          32
+        ]
+      }
+    ],
+    "ridge": [
+      0.0001,
+      0.01,
+      1
+    ],
+    "scales": [
+      "0.1B",
+      "0.5B",
+      "1B"
+    ],
+    "splits": [
+      24,
+      12,
+      48
+    ]
+  },
+  "panel_sha256": "d19b177cdbd8e309f24182b1387c91110e2ca15b7f7111e8bc45ada0135a706e",
+  "worker_sha256": "a5cead532f465a320c8a033b8c83c97efff588892f91ed73bb4227dead1642d6"
+}
