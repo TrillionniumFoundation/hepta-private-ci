@@ -123,7 +123,7 @@ impl JointPortfolioValuatorV1 {
         control: &WorkControlV1,
     ) -> Result<JointEmissionDecisionV1, JointEmissionError> {
         control
-            .checkpoint(0)
+            .checkpoint(/*completed_operations*/ 0)
             .map_err(JointPortfolioError::WorkControl)?;
         let before = session.snapshot();
         let specs = session.action_specs().map_err(JointPortfolioError::Owner)?;
