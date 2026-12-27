@@ -1,7 +1,7 @@
-//! Close both original Ledger owners before recovering their original files.
-//! Memory remains the same current owner. Dataset-only callers keep a fresh
-//! unused artifact fixture. Publication recovery supplies a separately anchored
-//! opener for the original artifact directory after the old actor is closed.
+//! Close the original Ledger and source Memory owners before reopening them.
+//! Source Memory reopens its registered source-agent database after the old
+//! connection pool has closed. Dataset-only callers keep a fresh unused artifact
+//! fixture; publication recovery separately anchors the original artifacts.
 
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -133,6 +133,12 @@ pub(super) async fn cold_reopen_with_artifacts(
         cancellation,
         owner,
     } = fixture;
+    let source_agent_id = source.owner_agent_id().clone();
+    let source_record = registry
+        .load_agent(&source_agent_id)
+        .expect("original registered source Memory owner");
+    let source_path = source.path().to_path_buf();
+    let old_source = Arc::downgrade(&source);
     let old_learning = Arc::downgrade(&learning);
     let old_retrieval = Arc::downgrade(&sink);
     let old_state = Arc::downgrade(&state);
@@ -153,6 +159,25 @@ pub(super) async fn cold_reopen_with_artifacts(
         old_state.upgrade().is_none(),
         "no old state grants currentness"
     );
+
+    let source = Arc::try_unwrap(source)
+        .unwrap_or_else(|_| panic!("all old source Memory handles are released"));
+    source.close().await;
+    assert!(
+        old_source.upgrade().is_none(),
+        "no old source Memory Arc survives the closed pool"
+    );
+    assert!(
+        source_path.is_file(),
+        "recovery opens the existing source database without replacing it"
+    );
+    let source = Arc::new(
+        CognitiveStore::open(&source_record.layout)
+            .await
+            .expect("reopen the original source Memory after pool closure"),
+    );
+    assert_eq!(source.owner_agent_id(), &source_agent_id);
+    assert_eq!(source.path(), source_path.as_path());
 
     let learning = Arc::new(IntuitionPolicyLearningSink::new(recover_writer(
         &root.path().join("learning"),
@@ -214,7 +239,7 @@ pub(super) async fn cold_reopen_with_artifacts(
         "native.terminal".into(),
         identity.agent_id.clone(),
     )
-    .expect("current original Memory owner");
+    .expect("fresh current owner of the original source Memory");
     let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
         identity.agent_id.clone(),
         generation,

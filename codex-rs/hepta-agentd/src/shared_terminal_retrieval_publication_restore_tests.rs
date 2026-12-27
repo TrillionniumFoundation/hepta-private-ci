@@ -601,6 +601,46 @@ async fn cold_publication_refuses_current_memory_withdrawal_and_retains_the_real
 }
 
 #[tokio::test]
+async fn cold_publication_reopens_revoked_source_memory_and_retains_the_real_ack() {
+    let case = prepare().await;
+    let source_path = case.fixture.capture.fixture.source.path().to_path_buf();
+    let old_source = std::sync::Arc::downgrade(&case.fixture.capture.fixture.source);
+    case.fixture
+        .capture
+        .fixture
+        .source
+        .revoke_shared_experience(&case.fixture.capture.access, &case.fixture.capture.source)
+        .await
+        .expect("persist source withdrawal before closing the original pool");
+    let ReopenedCase {
+        fixture,
+        task,
+        history,
+        receipt,
+        ..
+    } = reopen(case, /*anchored*/ true).await;
+    assert!(
+        old_source.upgrade().is_none(),
+        "the historical source Arc was released before fresh admission"
+    );
+    assert_eq!(fixture.capture.fixture.source.path(), source_path.as_path());
+    let root = fixture.capture.fixture.root.path().join("artifacts");
+    let before = (fixture.bytes(), durable_bytes(&root));
+    let error = fixture
+        .capture
+        .fixture
+        .handle
+        .call(request(&fixture, &history))
+        .await
+        .err()
+        .expect("the reopened original source still enforces its persisted withdrawal");
+    require_original_ack(&error, &receipt);
+    assert_eq!((fixture.bytes(), durable_bytes(&root)), before);
+    fixture.capture.fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[tokio::test]
 async fn cold_publication_refuses_current_learning_trust_revocation_and_retains_the_real_ack() {
     let ReopenedCase {
         fixture,
