@@ -1,0 +1,64 @@
+{
+  "exact_acceptance": "all stored row delta_bias + sum(abs(delta_hidden)) <= 0, plus original saved-support verification",
+  "existing_L1_v_budget": "1/2",
+  "existing_stored_L2_budget": "1",
+  "family_independent_coordinates": 49,
+  "full_Actor_or_BLAS_guarantee": false,
+  "head_eligible_coordinates": 147,
+  "holdout_reads": 0,
+  "menus_fixed_before_calls": [
+    {
+      "roundoff_reserve": "0",
+      "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "roundoff_reserve": "1/16777216",
+      "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "new_constraint": "sum(u_hidden) - v_bias <= -reserve; u_j >= abs(v_j)",
+  "production_writes": 0,
+  "purpose": "Isolate the cost of the sufficient all-hidden-box one-way condition.",
+  "same_original_TRAIN_support_and_objective": true,
+  "schema": "hepta.wsp.monotone-cone-train.protocol.v1",
+  "source_and_input_pins": {
+    "inputs": {
+      "archive": {
+        "bytes": 1080062,
+        "sha256": "c8a335587e30959f6bd02e75f6bc98d91c7a28500131e03c27b82fd65fed2c65"
+      },
+      "checkpoint": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "selected": {
+        "bytes": 184016,
+        "sha256": "40fd80b1abb5f8ec8505a98296b27aad6bef917753d61889a1474bd0e0388e58"
+      }
+    },
+    "sources": {
+      "shared147_recovery_v2.py": {
+        "bytes": 9735,
+        "sha256": "1540ac874ab6f81d1300e6ae6accfd2a8330fad7ea28d8eb77a7cefccd35384b"
+      },
+      "solve_safe_subset.py": {
+        "bytes": 10254,
+        "sha256": "703550f6836f294c7712bd7bebb0770274928a8d1a08ddcd81d25a71df2b0350"
+      }
+    }
+  }
+}

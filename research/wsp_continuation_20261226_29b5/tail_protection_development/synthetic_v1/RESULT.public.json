@@ -1,0 +1,65 @@
+{
+  "CPU_seconds": 0.260861595,
+  "Hepta_PMFs": 0,
+  "Hepta_model_calls": 0,
+  "checks": {
+    "atom_safe_CVaR_and_subgradient": 280,
+    "common_upper_hinge": 7494,
+    "history_fee_upper_sample_mechanics": 4,
+    "new_family_exact_log_bound": 1,
+    "per_world_CVaR_equality_not_mixture_equality": 1,
+    "side_only_and_fee_cap_rule": 72,
+    "single_world_tail_counterexample": 1,
+    "small_tail_mass_is_not_sufficient": 1,
+    "strict_tail_equality": 2421,
+    "weak_atom_not_equality": 1,
+    "weak_tail_nonincrease": 4972
+  },
+  "completed": true,
+  "counterexamples": {
+    "per_world_equal_CVaR": {
+      "candidate_mixture_CVaR": "11/10",
+      "parent_mixture_CVaR": "-7/10"
+    },
+    "single_world_tail": {
+      "candidate_CVaR": "6/5",
+      "parent_CVaR": "-2/5"
+    }
+  },
+  "finite_toy_laws": 70,
+  "new_worlds": 0,
+  "planned_family": {
+    "coordinates": 20,
+    "exact_family_error_upper": "2100981381647373218892291085186870093785869340346353096411313093371494400000000000000/3144861424643673428925998525910110094215703451310934080291674958548910904172223192699453",
+    "log_upper": 11,
+    "mean_range": [
+      -2,
+      2
+    ],
+    "new_samples_or_alpha_spent": false,
+    "nominal_alpha": "1/1000",
+    "planned_total_using_exact_bound": "457460043236231805468273627635203659285039815622068635821938163218399265660286737154921525343085294327385689571988099929417342723008724915705532601881841242753154765747351547587587180342817919521077/9372726348620164964915789603148595088212014583335080795199301709521273593711919184686152289343613996386731367843647748985633879276249106447467262809663315439274630728828356842135408013648972619507700",
+    "planned_total_using_nominal": "1464519699129498113941959034892557095818576224356037104411344638268143593854625030853100781464069970764846720099/29803304766225544911944884677396143322162745842842973308976309843407249375369468794011260417816895853252300009000",
+    "pooled_bounds_derived_from_two_cohorts": true,
+    "previous_registered_error_upper": "143471639436327256903001415021516095249641347851319413110236832842473634447925556205908952104625307491159442009/2980330476622554491194488467739614332216274584284297330897630984340724937536946879401126041781689585325230000900",
+    "tail_mass_range": [
+      0,
+      1
+    ]
+  },
+  "population_qualification": false,
+  "schema": "hepta.tail-guard.exact-synthetic-qualification.v1",
+  "sources": {
+    "qualify_tail_preserving_math.py": {
+      "bytes": 5062,
+      "sha256": "3b2aea4a94596089128fe054ef343a17bf9d734c26fa1e5fb779212edd53a550"
+    },
+    "tail_preserving_math.py": {
+      "bytes": 6184,
+      "sha256": "912982d57cd89f4179ed3a9012227c683c4bc24e182d94a46470a05f788c689d"
+    }
+  },
+  "total_checks": 15248,
+  "training_or_candidate_changes": 0,
+  "wall_seconds": 0.26086276792921126
+}

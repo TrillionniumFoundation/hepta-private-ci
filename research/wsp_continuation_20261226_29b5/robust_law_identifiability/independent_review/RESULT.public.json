@@ -1,0 +1,57 @@
+{
+  "CPU_seconds": 0.015657344999999996,
+  "cases": {
+    "negative": {
+      "row_count": 33,
+      "stored_generator_norm_exactly_recomputed": true,
+      "stored_outward_rational_endpoints_enclose_internal_interval": true,
+      "stored_semigroup_padding_direction_correct": true
+    },
+    "positive": {
+      "row_count": 33,
+      "stored_generator_norm_exactly_recomputed": true,
+      "stored_outward_rational_endpoints_enclose_internal_interval": true,
+      "stored_semigroup_padding_direction_correct": true
+    }
+  },
+  "completed": true,
+  "inputs": {
+    "RESULT.public.json": {
+      "bytes": 6364,
+      "sha256": "6a3ad9c70dc60f7c690e26825d8353f737a8c083ad3a2578f643c1423d1a4e9b"
+    },
+    "negative_RATES_AND_BOUNDS.private.json": {
+      "bytes": 46809,
+      "sha256": "b371f4d17d85843af992c66a30f83b126e1bccb9edb30936b55b2692fcb88bb0"
+    },
+    "positive_RATES_AND_BOUNDS.private.json": {
+      "bytes": 46810,
+      "sha256": "cd438dca3bb123341c00730f6438231d01f4cb0722965de7a4fd3e6499ff5476"
+    },
+    "qualify_law_ambiguity.py": {
+      "bytes": 9094,
+      "sha256": "cd5cd112206157c452eb40ab682e7121a3818495ee9a64209aad2cb1e249cdf8"
+    }
+  },
+  "material_bound_direction_error_found": false,
+  "new_Actor_calls": 0,
+  "new_CTMC_or_Poisson_propagations": 0,
+  "new_parameter_cases": 0,
+  "new_worlds": 0,
+  "readback_checks": 80,
+  "reviewed_source": {
+    "bytes": 9094,
+    "sha256": "cd5cd112206157c452eb40ab682e7121a3818495ee9a64209aad2cb1e249cdf8"
+  },
+  "schema": "hepta.independent-stored-ctmc-review.v1",
+  "static_findings": {
+    "directed_state_propagation": "Nonnegative incoming coefficients preserve lower floor and upper ceil enclosures; upper clipping at one is safe for a probability coordinate.",
+    "display_scope": "display uses nearest binary64 and is explicitly not an outward endpoint; use exact numerator/denominator or additionally round displayed decimals outward.",
+    "duhamel_error": "Both exact-rate semigroups are Markov contractions; event error <= t*max_row_L1(Q-Qhat). No missing amplification factor is required.",
+    "offdiagonal_rates_define_conservative_generator": "Diagonal is rebuilt as the exact negative row sum; the proof concerns this CTMC.",
+    "poisson_normalization": "lower numerator/exp_upper and upper numerator/exp_lower are conservative. 1-partial/exp_upper bounds omitted Poisson mass from above.",
+    "quantized_generator_is_markov": "Nonnegative integer row counts sum to 2^40 and Qhat=rate*(P-I).",
+    "scipy_scope": "Observed SciPy inclusion does not constitute a machine-level proof of the original rounded diagonal or expm implementation.",
+    "two_example_hull_scope": "The reported hull encloses only the two examples. It is not an outer interval for the whole admissible parameter domain."
+  }
+}
