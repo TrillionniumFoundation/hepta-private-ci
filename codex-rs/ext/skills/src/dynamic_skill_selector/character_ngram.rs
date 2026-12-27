@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::collections::HashSet;
 
 use super::CheapSkillSelection;
@@ -53,12 +54,13 @@ impl CheapSkillSelector for CharacterNgramSkillSelector {
 
         // Only query grams contribute to the score. Keep their original order,
         // including when summing floating-point terms to break near ties.
+        let index = QueryIndex::new(&query_grams);
         let mut frequencies = vec![0usize; query_grams.len()];
         let prepared = documents
             .iter()
             .take(MAX_CANDIDATES)
             .map(|document| {
-                let weights = field_weights(document, &query_grams);
+                let weights = field_weights(document, &index);
                 for (frequency, &weight) in frequencies.iter_mut().zip(&weights) {
                     *frequency += usize::from(weight != 0);
                 }
@@ -109,23 +111,82 @@ impl CheapSkillSelector for CharacterNgramSkillSelector {
     }
 }
 
-fn field_weights(document: &SkillSelectionDocument<'_>, query: &[String]) -> Vec<u8> {
+// A membership test is sufficient until more than MAX_DOCUMENT_GRAMS
+// occurrences have been seen. At that point distinct entries could be
+// truncated, so recompute using the ordered, deduplicating path.
+struct QueryIndex<'a> {
+    grams: &'a [String],
+    positions: HashMap<&'a [u8], usize>,
+    pairs: [u64; 64],
+}
+
+impl<'a> QueryIndex<'a> {
+    fn new(grams: &'a [String]) -> Self {
+        let mut pairs = [0u64; 64];
+        let mut positions = HashMap::with_capacity(grams.len());
+        for (index, gram) in grams.iter().enumerate() {
+            let bytes = gram.as_bytes();
+            // The query builder emits distinct grams with at least two bytes.
+            pairs[usize::from(bytes[0] & 63)] |= 1 << (bytes[1] & 63);
+            positions.insert(bytes, index);
+        }
+        Self {
+            grams,
+            positions,
+            pairs,
+        }
+    }
+
+    fn scan_ascii(&self, text: &str, bit: u8, weights: &mut [u8]) -> bool {
+        let mut remaining = MAX_DOCUMENT_GRAMS;
+        for term in text.split_ascii_whitespace().take(MAX_DOCUMENT_TERMS) {
+            let first = if term.len() > MIN_GRAM_CHARS {
+                MIN_GRAM_CHARS + 1
+            } else {
+                MIN_GRAM_CHARS
+            };
+            for size in first..=MAX_GRAM_CHARS.min(term.len()) {
+                let grams = term.as_bytes().windows(size);
+                if grams.len() > remaining {
+                    return false;
+                }
+                remaining -= grams.len();
+                for gram in grams {
+                    if self.pairs[usize::from(gram[0] & 63)] & (1 << (gram[1] & 63)) == 0 {
+                        continue;
+                    }
+                    if let Some(&i) = self.positions.get(gram) {
+                        weights[i] |= bit;
+                    }
+                }
+            }
+        }
+        true
+    }
+}
+
+fn field_weights(document: &SkillSelectionDocument<'_>, index: &QueryIndex<'_>) -> Vec<u8> {
     let fields = [
         document.name,
         document.short_description.unwrap_or_default(),
         document.description,
     ];
-    let mut weights = vec![0u8; query.len()];
+    let mut weights = vec![0u8; index.grams.len()];
     for (text, weight) in fields.into_iter().zip(FIELD_WEIGHTS) {
         if text.is_empty() {
             continue;
         }
         let (text, _) = bounded(text, MAX_DOCUMENT_BYTES);
         let normalized = normalized_text(text);
+        if normalized.is_ascii() && index.scan_ascii(&normalized, weight, &mut weights) {
+            continue;
+        }
+        // Any bits already set come from the first 512 occurrences, hence
+        // also belong to the first 512 distinct grams. OR is idempotent.
         let seen = document_grams(&normalized);
-        for (gram, value) in query.iter().zip(&mut weights) {
+        for (gram, value) in index.grams.iter().zip(&mut weights) {
             if seen.contains(gram.as_bytes()) {
-                *value += weight;
+                *value |= weight;
             }
         }
     }

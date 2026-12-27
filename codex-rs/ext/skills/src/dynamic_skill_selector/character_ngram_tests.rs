@@ -117,7 +117,10 @@ fn each_gram_contributes_at_most_once_per_field() {
         ..document(/*id*/ 9, "reading", "温度 reading")
     };
     let query = ["rea", "温度", "di", "absent"].map(str::to_string);
-    assert_eq!(vec![13, 5, 0, 0], field_weights(&doc, &query));
+    assert_eq!(
+        vec![13, 5, 0, 0],
+        field_weights(&doc, &QueryIndex::new(&query))
+    );
 }
 
 #[test]
@@ -134,5 +137,48 @@ fn non_matching_grams_still_take_space() {
     assert_eq!(
         CharacterNgramSkillSelector.select("terminal", &docs[1..], /*limit*/ 2),
         CharacterNgramSkillSelector.select("terminal", &docs, /*limit*/ 2),
+    );
+}
+
+#[test]
+fn repeated_ascii_grams_before_fallback_are_not_counted_twice() {
+    let text = format!("{}東京", "xy ".repeat(256));
+    let query = ["xy", "abc", "東京", "aaa", "zz"].map(str::to_string);
+    let index = QueryIndex::new(&query);
+    let repeated = format!("{} zz", "aaaaa abc ".repeat(100));
+    let doc = SkillSelectionDocument {
+        short_description: Some(&repeated),
+        ..document(/*id*/ 7, "abc abc", &text)
+    };
+    assert_eq!(vec![1, 12, 0, 4, 4], field_weights(&doc, &index));
+}
+
+#[test]
+fn ascii_prefix_presence_does_not_imply_membership() {
+    let query = ["hello", "cd", "33", "ab1"].map(str::to_string);
+    let index = QueryIndex::new(&query);
+    let doc = document(/*id*/ 8, "hellos", "abcde 333 abc123");
+    assert_eq!(vec![8, 0, 0, 0], field_weights(&doc, &index));
+}
+
+#[test]
+fn occurrence_budget_is_inclusive_and_preserves_the_term_limit() {
+    let query = ["aaa", "aa", "zz"].map(str::to_string);
+    let index = QueryIndex::new(&query);
+    for n in 82..=88 {
+        // Each aaaaa contributes six occurrences but only three distinct grams.
+        let text = format!("{}aa zz", "aaaaa ".repeat(n));
+        let mut weights = vec![0; query.len()];
+        assert_eq!(
+            6 * n + 2 <= MAX_DOCUMENT_GRAMS,
+            index.scan_ascii(&text, 4, &mut weights)
+        );
+        let doc = document(/*id*/ 2, "", &text);
+        assert_eq!(vec![1, 1, 1], field_weights(&doc, &index));
+    }
+    let text = format!("{}zz", "aa ".repeat(MAX_DOCUMENT_TERMS));
+    assert_eq!(
+        vec![0, 1, 0],
+        field_weights(&document(/*id*/ 1, "", &text), &index)
     );
 }
