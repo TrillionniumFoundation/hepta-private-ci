@@ -1,0 +1,1361 @@
+{
+  "schema": "hepta.audit.final-main-readback.v1",
+  "report_generated_utc": "2026-12-27 18:17:05 UTC",
+  "timezone": "America/New_York",
+  "scope": {
+    "branch_reads_per_repository": 1,
+    "pinned_followup_only": true,
+    "continuous_head_polling": false,
+    "read_only": true,
+    "new_model_or_rust_or_native_executions": 0,
+    "large_weight_downloads": 0,
+    "repository_or_slot_changes": false,
+    "pushes": 0,
+    "method": "One branch API read for each main, one bounded Hepta compare, selected source and retained report reads. Metadata arithmetic and SHA256 checks only; no model construction or inference."
+  },
+  "repositories": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "branch": "main",
+      "previous_reviewed_head": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+      "observed_head": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "tree": "4d78c211552513a567c9c60e68584c6d02c7c996",
+      "commit_date_utc": "2026-12-27T18:08:16Z",
+      "subject": "test(hcsn): retain actual v2 qualifier success and injected-failure evidence",
+      "changed": true,
+      "branch_api": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches/main",
+      "compare": {
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/compare/f28e1197b52d6351b4fd90cd3e5409912c761b93...5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+        "status": "ahead",
+        "ahead_by": 12,
+        "behind_by": 0,
+        "total_commits": 12,
+        "merge_base": "f28e1197b52d6351b4fd90cd3e5409912c761b93",
+        "returned_changed_files": 46,
+        "too_large": null,
+        "paths_outside_research_and_direct_stem": [],
+        "files": [
+          {
+            "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+            "status": "modified",
+            "additions": 50,
+            "deletions": 107
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+            "status": "added",
+            "additions": 35,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md",
+            "status": "modified",
+            "additions": 6,
+            "deletions": 2
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/README.md",
+            "status": "added",
+            "additions": 45,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json",
+            "status": "added",
+            "additions": 74,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md",
+            "status": "added",
+            "additions": 118,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+            "status": "added",
+            "additions": 137,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_SOURCE_MANIFEST.json",
+            "status": "added",
+            "additions": 11,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_TEST_RESULTS.json",
+            "status": "added",
+            "additions": 35,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_V2.md",
+            "status": "added",
+            "additions": 63,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.json",
+            "status": "added",
+            "additions": 109,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md",
+            "status": "added",
+            "additions": 90,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_REVIEW.md",
+            "status": "added",
+            "additions": 109,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_REVIEW_EVIDENCE.json",
+            "status": "added",
+            "additions": 185,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/V2_PATCH_VALIDATION.json",
+            "status": "added",
+            "additions": 22,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+            "status": "added",
+            "additions": 117,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/direct_event_reports.zip",
+            "status": "added",
+            "additions": 0,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/qualifier_v2_failure_recording.patch",
+            "status": "added",
+            "additions": 195,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+            "status": "added",
+            "additions": 3065,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda_artifacts/head_edit.json",
+            "status": "added",
+            "additions": 25,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda_artifacts/head_edit.npz",
+            "status": "added",
+            "additions": 0,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+            "status": "added",
+            "additions": 3575,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda_artifacts/head_edit.json",
+            "status": "added",
+            "additions": 25,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda_artifacts/head_edit.npz",
+            "status": "added",
+            "additions": 0,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+            "status": "added",
+            "additions": 4255,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda_artifacts/head_edit.json",
+            "status": "added",
+            "additions": 25,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda_artifacts/head_edit.npz",
+            "status": "added",
+            "additions": 0,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+            "status": "added",
+            "additions": 38,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/reporting_v2/injected_failure.json",
+            "status": "added",
+            "additions": 676,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/reporting_v2/integration_result.json",
+            "status": "added",
+            "additions": 29,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/reporting_v2/smoke_cpu.json",
+            "status": "added",
+            "additions": 2465,
+            "deletions": 0
+          },
+          {
+            "path": "research/hcsn_foundation_20261227/direct_stem/smoke_cpu_load.json",
+            "status": "added",
+            "additions": 51,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/__init__.py",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/build_scales.py",
+            "status": "added",
+            "additions": 77,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+            "status": "added",
+            "additions": 147,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/failure_recording.py",
+            "status": "added",
+            "additions": 225,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/head_patch.py",
+            "status": "added",
+            "additions": 74,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/program.py",
+            "status": "added",
+            "additions": 259,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/qualification_helpers.py",
+            "status": "added",
+            "additions": 160,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/qualification_input_freeze.json",
+            "status": "added",
+            "additions": 16,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/qualification_protocol.json",
+            "status": "added",
+            "additions": 98,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/qualification_reference.py",
+            "status": "added",
+            "additions": 158,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/qualify.py",
+            "status": "added",
+            "additions": 293,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/test_failure_recording.py",
+            "status": "added",
+            "additions": 185,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/test_program.py",
+            "status": "added",
+            "additions": 124,
+            "deletions": 0
+          },
+          {
+            "path": "tools/hcsn/direct_stem_20261227/test_qualification.py",
+            "status": "added",
+            "additions": 104,
+            "deletions": 0
+          }
+        ]
+      }
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "branch": "main",
+      "previous_reviewed_head": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "observed_head": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+      "tree": "2cf04cbc100c84c59eb8c834532816dcbf116673",
+      "commit_date_utc": "2026-12-24T11:46:56Z",
+      "subject": "privacy: record public evidence projection and held validation boundaries",
+      "changed": false,
+      "changed_paths": [],
+      "branch_api": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/branches/main",
+      "interpretation": "Main is unchanged at this one read. This does not re-census or negate separately published research branches."
+    }
+  ],
+  "revision_correction": {
+    "previous_conclusion_scope": "At f28e1197, direct_stem_20261227 contained only upstream source and lacked the new program/artifact/evaluation publication.",
+    "current_conclusion": "At 5e69c9d7, program.py, consumer.py, qualifier/protocol/reference, construction receipts, three full-scale JSON qualifications, manifest/report archive and actual small head edits are published. The missing-program-and-report blocker is no longer current.",
+    "not_inferred": "Multi-GB base NPY arrays and raw GPU output NPZ remain on Pocket4 according to the pinned reports. This readback did not independently load or re-hash them; publication of their identities is separate from physical remote verification."
+  },
+  "direct_stem": {
+    "architecture": "Existing input-conditioned two-state boundary/ready renewal HCSNStem, populated with a new deterministic DCT-based CPU program. Separate from both the old RSI learned models and the four-coordinate x/v/b numerical fields.",
+    "program_inspection": {
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+      "imports": "NumPy and checkpoint/config utilities; no Torch/model-forward/optimizer call in the constructor.",
+      "input_dim": 32,
+      "heads": "Seven four-dimensional dimensionless coordinate probes.",
+      "assignment": "Orthonormal DCT basis, fixed permutations/scales, analytic biases, input left-inverse probe heads; explicit float32 arrays, no padding.",
+      "source_model": "RSI branch @143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "interpretation": "All declared numerical weights are constructed; stored scalar count is not independent learned knowledge."
+    },
+    "consumer_inspection": {
+      "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+      "sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+      "scope": "Strict source/config/layout/count checks; meta allocation then complete CPU assignment; gradients disabled and CPU RNG checked unchanged; explicit finite F32 event/state domains.",
+      "provenance_limit": "Loader metadata/source integrity does not authenticate historical execution or independently recompute all generator coefficients."
+    },
+    "construction_receipt": {
+      "schema": "hepta.hcsn.direct-stem.cpu-construction.v1",
+      "models": [
+        {
+          "preset": "0.1B",
+          "output": "/home/alex/hcsn_direct_c7da57679085/models/0.1B",
+          "counts": {
+            "physical_bytes": 403322992,
+            "parameter_scalars": 100824092,
+            "buffer_scalars": 0,
+            "materialized_scalars": 100824092,
+            "nonzero_buffer_scalars": 0,
+            "chunks": 208,
+            "nonzero_parameter_scalars": 100798464
+          },
+          "manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+          "compiler_source_sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+          "construction_wall_seconds": 8.817627832002472,
+          "torch_imported": false,
+          "model_forward_calls": 0,
+          "optimizer_steps": 0,
+          "gpu_visibility": {
+            "CUDA_VISIBLE_DEVICES": "",
+            "HIP_VISIBLE_DEVICES": "",
+            "ROCR_VISIBLE_DEVICES": ""
+          },
+          "interpretation": "All F32 arrays assigned by the fixed analytic program; no task-quality claim."
+        },
+        {
+          "preset": "0.5B",
+          "output": "/home/alex/hcsn_direct_c7da57679085/models/0.5B",
+          "counts": {
+            "parameter_scalars": 503687196,
+            "buffer_scalars": 0,
+            "nonzero_parameter_scalars": 503623680,
+            "materialized_scalars": 503687196,
+            "physical_bytes": 2014812272,
+            "chunks": 496,
+            "nonzero_buffer_scalars": 0
+          },
+          "manifest_sha256": "9e48b7a60f8d9eac98f5240f4d80238af743a3bd3c931d153becc04c102a0b19",
+          "compiler_source_sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+          "construction_wall_seconds": 28.13602519700362,
+          "torch_imported": false,
+          "model_forward_calls": 0,
+          "optimizer_steps": 0,
+          "gpu_visibility": {
+            "CUDA_VISIBLE_DEVICES": "",
+            "HIP_VISIBLE_DEVICES": "",
+            "ROCR_VISIBLE_DEVICES": ""
+          },
+          "interpretation": "All F32 arrays assigned by the fixed analytic program; no task-quality claim."
+        },
+        {
+          "preset": "1B",
+          "output": "/home/alex/hcsn_direct_c7da57679085/models/1B",
+          "counts": {
+            "nonzero_parameter_scalars": 996436992,
+            "chunks": 776,
+            "materialized_scalars": 996692508,
+            "buffer_scalars": 0,
+            "physical_bytes": 3986869360,
+            "parameter_scalars": 996692508,
+            "nonzero_buffer_scalars": 0
+          },
+          "manifest_sha256": "cddaf10db9f1777ae98ad6207e9f95698c7668cbbedad9695ce529e28135631b",
+          "compiler_source_sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+          "construction_wall_seconds": 57.14258308999706,
+          "torch_imported": false,
+          "model_forward_calls": 0,
+          "optimizer_steps": 0,
+          "gpu_visibility": {
+            "CUDA_VISIBLE_DEVICES": "",
+            "HIP_VISIBLE_DEVICES": "",
+            "ROCR_VISIBLE_DEVICES": ""
+          },
+          "interpretation": "All F32 arrays assigned by the fixed analytic program; no task-quality claim."
+        }
+      ]
+    },
+    "scale_qualifications": [
+      {
+        "preset": "0.1B",
+        "source_path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+        "git_blob": "5183fa65a5914822ecf935264d8874daa2d1b895",
+        "parameters": 100824092,
+        "nonzero_parameters": 100798464,
+        "physical_npy_bytes": 403322992,
+        "parameter_tensors": 208,
+        "chunks": 208,
+        "manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+        "status": "completed",
+        "passed": true,
+        "functional_gates": 18,
+        "gate_results": {
+          "independent_small_block": true,
+          "actual_parameter_inventory": true,
+          "proved_actual_hidden_bound": true,
+          "bound_declaration": true,
+          "all_parameter_sites_consumed": true,
+          "invalid_numeric_ports_rejected": true,
+          "cpu_protected_head_candidate": true,
+          "parallel_vs_sequential": true,
+          "streamed_vs_sequential": true,
+          "future_cannot_change_prefix": true,
+          "causal_history_reaches_hidden": true,
+          "finite_state_and_hidden_ranges": true,
+          "declared_numeric_probe_meaning": true,
+          "cold_reload_exact_same_profile": true,
+          "edited_full_consumer": true,
+          "rollback_exact": true,
+          "no_gradient_or_optimizer": true,
+          "base_checkpoint_unchanged": true
+        },
+        "cpu_gpu_diagnostic": {
+          "passed": true,
+          "atol": 0.0002,
+          "rtol": 0.00002,
+          "maximum_absolute_difference": 7.450580596923828e-7,
+          "contributes_to_functional_gate_total": false
+        },
+        "claims": {
+          "semantic_quality_claim": false,
+          "NDU_quality_claim": false,
+          "calibration_claim": false,
+          "production_admission": false
+        },
+        "input_shape": [
+          4,
+          6,
+          32
+        ],
+        "input_sha256": "20a14aaf86a01af189ae195e897af5b894a0785ff31fbf7600b821486c33383f",
+        "protocol_sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+        "qualifier_source_sha256": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+        "full_loaded_bytes_verified_by_author": true,
+        "raw_outputs": {
+          "path": "/home/alex/hcsn_direct_c7da57679085/qualification/0.1B_cuda_artifacts/numerical_outputs.npz",
+          "sha256": "cde283c57ebbda74b3486e62ec34fe90a2b1b83dc128fa76ad24ae2b67ac24d5",
+          "bytes": 6495015
+        },
+        "profile": {
+          "device": "cuda",
+          "dtype": "float32",
+          "state_dtype": "float32",
+          "cpu_threads": 2,
+          "python": "3.14.4",
+          "numpy": "2.4.1",
+          "torch": "2.13.0+rocm7.14.0",
+          "chunk": 1,
+          "tf32": false,
+          "cross_profile_bitwise_equality_claim": false,
+          "device_name": "AMD Radeon 890M Graphics",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392
+        },
+        "edit": {
+          "passed": true,
+          "anchor_max_difference": 1.4551915228366852e-11,
+          "new_key_shift": 0.03125125169754028,
+          "requested_shift": 0.03125,
+          "head": "ACT",
+          "assignment_device": "cpu"
+        },
+        "causal_history": {
+          "passed": true,
+          "hidden_max_difference": 0.00006463931640610099,
+          "state_max_difference": 0.15012258291244507,
+          "identical_current_inputs": true,
+          "minimum": 1e-8,
+          "scope": "Finite numerical history dependence, not useful long-term memory"
+        },
+        "cold_reload": {
+          "passed": true,
+          "atol": 0,
+          "rtol": 0,
+          "maximum_absolute_difference": 0
+        },
+        "rollback": {
+          "passed": true,
+          "atol": 0,
+          "rtol": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      {
+        "preset": "0.5B",
+        "source_path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+        "git_blob": "358f2c81af8bac7c847a82866263cdbe9f628480",
+        "parameters": 503687196,
+        "nonzero_parameters": 503623680,
+        "physical_npy_bytes": 2014812272,
+        "parameter_tensors": 256,
+        "chunks": 496,
+        "manifest_sha256": "9e48b7a60f8d9eac98f5240f4d80238af743a3bd3c931d153becc04c102a0b19",
+        "status": "completed",
+        "passed": true,
+        "functional_gates": 18,
+        "gate_results": {
+          "independent_small_block": true,
+          "actual_parameter_inventory": true,
+          "proved_actual_hidden_bound": true,
+          "bound_declaration": true,
+          "all_parameter_sites_consumed": true,
+          "invalid_numeric_ports_rejected": true,
+          "cpu_protected_head_candidate": true,
+          "parallel_vs_sequential": true,
+          "streamed_vs_sequential": true,
+          "future_cannot_change_prefix": true,
+          "causal_history_reaches_hidden": true,
+          "finite_state_and_hidden_ranges": true,
+          "declared_numeric_probe_meaning": true,
+          "cold_reload_exact_same_profile": true,
+          "edited_full_consumer": true,
+          "rollback_exact": true,
+          "no_gradient_or_optimizer": true,
+          "base_checkpoint_unchanged": true
+        },
+        "cpu_gpu_diagnostic": {
+          "passed": true,
+          "atol": 0.0002,
+          "rtol": 0.00002,
+          "maximum_absolute_difference": 0.0000010132789611816406,
+          "contributes_to_functional_gate_total": false
+        },
+        "claims": {
+          "semantic_quality_claim": false,
+          "NDU_quality_claim": false,
+          "calibration_claim": false,
+          "production_admission": false
+        },
+        "input_shape": [
+          4,
+          6,
+          32
+        ],
+        "input_sha256": "20a14aaf86a01af189ae195e897af5b894a0785ff31fbf7600b821486c33383f",
+        "protocol_sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+        "qualifier_source_sha256": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+        "full_loaded_bytes_verified_by_author": true,
+        "raw_outputs": {
+          "path": "/home/alex/hcsn_direct_c7da57679085/qualification/0.5B_cuda_artifacts/numerical_outputs.npz",
+          "sha256": "21f37aebf95b2f9b32d5575eb6ef46f0d75435fe3151898b046849aec7719081",
+          "bytes": 15469735
+        },
+        "profile": {
+          "device": "cuda",
+          "dtype": "float32",
+          "state_dtype": "float32",
+          "cpu_threads": 2,
+          "python": "3.14.4",
+          "numpy": "2.4.1",
+          "torch": "2.13.0+rocm7.14.0",
+          "chunk": 1,
+          "tf32": false,
+          "cross_profile_bitwise_equality_claim": false,
+          "device_name": "AMD Radeon 890M Graphics",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392
+        },
+        "edit": {
+          "passed": true,
+          "anchor_max_difference": 2.9103830456733704e-11,
+          "new_key_shift": 0.031249165534973145,
+          "requested_shift": 0.03125,
+          "head": "ACT",
+          "assignment_device": "cpu"
+        },
+        "causal_history": {
+          "passed": true,
+          "hidden_max_difference": 0.00006169779226183891,
+          "state_max_difference": 0.12615066766738892,
+          "identical_current_inputs": true,
+          "minimum": 1e-8,
+          "scope": "Finite numerical history dependence, not useful long-term memory"
+        },
+        "cold_reload": {
+          "passed": true,
+          "atol": 0,
+          "rtol": 0,
+          "maximum_absolute_difference": 0
+        },
+        "rollback": {
+          "passed": true,
+          "atol": 0,
+          "rtol": 0,
+          "maximum_absolute_difference": 0
+        }
+      },
+      {
+        "preset": "1B",
+        "source_path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+        "git_blob": "08f8490c9b5232fb2883c2cc0d712e60cd7b0e53",
+        "parameters": 996692508,
+        "nonzero_parameters": 996436992,
+        "physical_npy_bytes": 3986869360,
+        "parameter_tensors": 320,
+        "chunks": 776,
+        "manifest_sha256": "cddaf10db9f1777ae98ad6207e9f95698c7668cbbedad9695ce529e28135631b",
+        "status": "completed",
+        "passed": true,
+        "functional_gates": 18,
+        "gate_results": {
+          "independent_small_block": true,
+          "actual_parameter_inventory": true,
+          "proved_actual_hidden_bound": true,
+          "bound_declaration": true,
+          "all_parameter_sites_consumed": true,
+          "invalid_numeric_ports_rejected": true,
+          "cpu_protected_head_candidate": true,
+          "parallel_vs_sequential": true,
+          "streamed_vs_sequential": true,
+          "future_cannot_change_prefix": true,
+          "causal_history_reaches_hidden": true,
+          "finite_state_and_hidden_ranges": true,
+          "declared_numeric_probe_meaning": true,
+          "cold_reload_exact_same_profile": true,
+          "edited_full_consumer": true,
+          "rollback_exact": true,
+          "no_gradient_or_optimizer": true,
+          "base_checkpoint_unchanged": true
+        },
+        "cpu_gpu_diagnostic": {
+          "passed": true,
+          "atol": 0.0002,
+          "rtol": 0.00002,
+          "maximum_absolute_difference": 0.000002384185791015625,
+          "contributes_to_functional_gate_total": false
+        },
+        "claims": {
+          "semantic_quality_claim": false,
+          "NDU_quality_claim": false,
+          "calibration_claim": false,
+          "production_admission": false
+        },
+        "input_shape": [
+          4,
+          6,
+          32
+        ],
+        "input_sha256": "20a14aaf86a01af189ae195e897af5b894a0785ff31fbf7600b821486c33383f",
+        "protocol_sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+        "qualifier_source_sha256": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+        "full_loaded_bytes_verified_by_author": true,
+        "raw_outputs": {
+          "path": "/home/alex/hcsn_direct_c7da57679085/qualification/1B_cuda_artifacts/numerical_outputs.npz",
+          "sha256": "2d9af7277444f98ccac46656d0e5d57150ba4d188be5614050575f73339970c2",
+          "bytes": 23807933
+        },
+        "profile": {
+          "device": "cuda",
+          "dtype": "float32",
+          "state_dtype": "float32",
+          "cpu_threads": 2,
+          "python": "3.14.4",
+          "numpy": "2.4.1",
+          "torch": "2.13.0+rocm7.14.0",
+          "chunk": 1,
+          "tf32": false,
+          "cross_profile_bitwise_equality_claim": false,
+          "device_name": "AMD Radeon 890M Graphics",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392
+        },
+        "edit": {
+          "passed": true,
+          "anchor_max_difference": 1.1920928955078125e-7,
+          "new_key_shift": 0.03125041723251343,
+          "requested_shift": 0.03125,
+          "head": "ACT",
+          "assignment_device": "cpu"
+        },
+        "causal_history": {
+          "passed": true,
+          "hidden_max_difference": 0.0000700126402080059,
+          "state_max_difference": 0.12915220856666565,
+          "identical_current_inputs": true,
+          "minimum": 1e-8,
+          "scope": "Finite numerical history dependence, not useful long-term memory"
+        },
+        "cold_reload": {
+          "passed": true,
+          "atol": 0,
+          "rtol": 0,
+          "maximum_absolute_difference": 0
+        },
+        "rollback": {
+          "passed": true,
+          "atol": 0,
+          "rtol": 0,
+          "maximum_absolute_difference": 0
+        }
+      }
+    ],
+    "independent_metadata_checks": [
+      {
+        "scale": "0.1B",
+        "layers": 24,
+        "width": 1024,
+        "record_count": 208,
+        "reported_tensor_count": 208,
+        "sum_numel": 100824092,
+        "sum_shape_product": 100824092,
+        "formula_parameter_count": 100824092,
+        "reported_assigned_scalars": 100824092,
+        "all_counts_match": true,
+        "all_f32": true,
+        "all_grad_disabled": true,
+        "functional_gates": 18,
+        "all_gates_pass": true,
+        "cpu_gpu_diagnostic_pass": true,
+        "diagnostic_is_separate_from_gates": true,
+        "max_cpu_gpu_abs_difference": 7.450580596923828e-7,
+        "check_scope": "Cross-check of retained JSON metadata and declared tensor shapes, not a new tensor load or model execution."
+      },
+      {
+        "scale": "0.5B",
+        "layers": 30,
+        "width": 2048,
+        "record_count": 256,
+        "reported_tensor_count": 256,
+        "sum_numel": 503687196,
+        "sum_shape_product": 503687196,
+        "formula_parameter_count": 503687196,
+        "reported_assigned_scalars": 503687196,
+        "all_counts_match": true,
+        "all_f32": true,
+        "all_grad_disabled": true,
+        "functional_gates": 18,
+        "all_gates_pass": true,
+        "cpu_gpu_diagnostic_pass": true,
+        "diagnostic_is_separate_from_gates": true,
+        "max_cpu_gpu_abs_difference": 0.0000010132789611816406,
+        "check_scope": "Cross-check of retained JSON metadata and declared tensor shapes, not a new tensor load or model execution."
+      },
+      {
+        "scale": "1B",
+        "layers": 38,
+        "width": 2560,
+        "record_count": 320,
+        "reported_tensor_count": 320,
+        "sum_numel": 996692508,
+        "sum_shape_product": 996692508,
+        "formula_parameter_count": 996692508,
+        "reported_assigned_scalars": 996692508,
+        "all_counts_match": true,
+        "all_f32": true,
+        "all_grad_disabled": true,
+        "functional_gates": 18,
+        "all_gates_pass": true,
+        "cpu_gpu_diagnostic_pass": true,
+        "diagnostic_is_separate_from_gates": true,
+        "max_cpu_gpu_abs_difference": 0.000002384185791015625,
+        "check_scope": "Cross-check of retained JSON metadata and declared tensor shapes, not a new tensor load or model execution."
+      }
+    ],
+    "retained_full_scale_process_cost": {
+      "schema": "hepta.hcsn.direct-event-stem.external-process-cost.v1",
+      "models": [
+        {
+          "preset": "0.1B",
+          "exit_code": 0,
+          "child_wall_seconds": 10.672394453999004,
+          "child_cpu_seconds": 75.29504800000001,
+          "stdout": "{\"status\": \"completed\", \"passed\": true, \"output\": \"/home/alex/hcsn_direct_c7da57679085/qualification/0.1B_cuda.json\", \"error\": null}\n",
+          "output": "/home/alex/hcsn_direct_c7da57679085/qualification/0.1B_cuda.json",
+          "status": "completed",
+          "passed": true,
+          "error": null
+        },
+        {
+          "preset": "0.5B",
+          "exit_code": 0,
+          "child_wall_seconds": 26.106991115004348,
+          "child_cpu_seconds": 166.489143,
+          "stdout": "{\"status\": \"completed\", \"passed\": true, \"output\": \"/home/alex/hcsn_direct_c7da57679085/qualification/0.5B_cuda.json\", \"error\": null}\n",
+          "output": "/home/alex/hcsn_direct_c7da57679085/qualification/0.5B_cuda.json",
+          "status": "completed",
+          "passed": true,
+          "error": null
+        },
+        {
+          "preset": "1B",
+          "exit_code": 0,
+          "child_wall_seconds": 52.57665713800088,
+          "child_cpu_seconds": 282.31443399999995,
+          "stdout": "{\"status\": \"completed\", \"passed\": true, \"output\": \"/home/alex/hcsn_direct_c7da57679085/qualification/1B_cuda.json\", \"error\": null}\n",
+          "output": "/home/alex/hcsn_direct_c7da57679085/qualification/1B_cuda.json",
+          "status": "completed",
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    "protocol_scope": "Functional numerical qualification of a directly assigned event/state HCSNStem. No semantic, calibration, NDU, general foundation quality or architecture superiority claim.",
+    "available_evidence_index": {
+      "remote_host": "pocket4",
+      "root": "/home/alex/hcsn_direct_c7da57679085",
+      "raw_outputs_location": "Remote originals retained; this index binds exact file bytes.",
+      "files": [
+        {
+          "path": "qualification/0.1B_cuda.json",
+          "bytes": 80723,
+          "sha256": "94d6d68cd99c0771c5a4331fe83f5121836ab48d66a22607aa6fb74c7b3fdf25"
+        },
+        {
+          "path": "qualification/0.1B_cuda_artifacts/head_edit.json",
+          "bytes": 1478,
+          "sha256": "f3b0b9b86b8e3747a7eff0066c137576f9981e02bca9b7783da1a61f73ed065d"
+        },
+        {
+          "path": "qualification/0.1B_cuda_artifacts/head_edit.npz",
+          "bytes": 33806,
+          "sha256": "b5d2516e73030d3a8f454286e9df489a9438baa53daf94c427aac48f2fe20ee9"
+        },
+        {
+          "path": "qualification/0.1B_cuda_artifacts/numerical_outputs.npz",
+          "bytes": 6495015,
+          "sha256": "cde283c57ebbda74b3486e62ec34fe90a2b1b83dc128fa76ad24ae2b67ac24d5"
+        },
+        {
+          "path": "qualification/0.1B_stderr.txt",
+          "bytes": 110,
+          "sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48"
+        },
+        {
+          "path": "qualification/0.1B_stdout.txt",
+          "bytes": 133,
+          "sha256": "844be48c9311ce9b553cb2dbec251d3f0a979f711ac28b55be37526ff78fb10f"
+        },
+        {
+          "path": "qualification/0.5B_cuda.json",
+          "bytes": 92767,
+          "sha256": "983fc857beaff835d132537b5198b211cc659785192e23ac5a968bbb6b6aeb07"
+        },
+        {
+          "path": "qualification/0.5B_cuda_artifacts/head_edit.json",
+          "bytes": 1478,
+          "sha256": "3fb9cac96cf1940dbdd606a14691aeafce8c572ba663d2568555783cfd0b0ef0"
+        },
+        {
+          "path": "qualification/0.5B_cuda_artifacts/head_edit.npz",
+          "bytes": 66574,
+          "sha256": "6c2938da78d8509275cbca3aa071a00e6d943cf5dd6dd13e1c2b7587bcd66eb0"
+        },
+        {
+          "path": "qualification/0.5B_cuda_artifacts/numerical_outputs.npz",
+          "bytes": 15469735,
+          "sha256": "21f37aebf95b2f9b32d5575eb6ef46f0d75435fe3151898b046849aec7719081"
+        },
+        {
+          "path": "qualification/0.5B_stderr.txt",
+          "bytes": 110,
+          "sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48"
+        },
+        {
+          "path": "qualification/0.5B_stdout.txt",
+          "bytes": 133,
+          "sha256": "98d849854a6121f735e887246d74f3fa16c5688d0117cd98fa9bf66fd18db1fb"
+        },
+        {
+          "path": "qualification/1B_cuda.json",
+          "bytes": 108813,
+          "sha256": "173f5360b86f730ec419962b41ab9dff53810199d8945a10716506f0544adc24"
+        },
+        {
+          "path": "qualification/1B_cuda_artifacts/head_edit.json",
+          "bytes": 1478,
+          "sha256": "6825c12f87997d65fb5d46eb0ba2e14d08417bd6d289c4ef1ccc3a749155dd75"
+        },
+        {
+          "path": "qualification/1B_cuda_artifacts/head_edit.npz",
+          "bytes": 82958,
+          "sha256": "65a4bb91fc15e8acafa7eb75254e1a05788510d222265451b2efab194566b37d"
+        },
+        {
+          "path": "qualification/1B_cuda_artifacts/numerical_outputs.npz",
+          "bytes": 23807933,
+          "sha256": "2d9af7277444f98ccac46656d0e5d57150ba4d188be5614050575f73339970c2"
+        },
+        {
+          "path": "qualification/1B_stderr.txt",
+          "bytes": 110,
+          "sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48"
+        },
+        {
+          "path": "qualification/1B_stdout.txt",
+          "bytes": 131,
+          "sha256": "b6aebbb979297f7f54ffc65d45284652202cbd34cee7a1d3676ad8da1a676b8f"
+        },
+        {
+          "path": "qualification/full_scale_execution.json",
+          "bytes": 1499,
+          "sha256": "6de482cd3d23f8bdc7ed94596c210aa1dff31b424371a94d1befa81806918688"
+        },
+        {
+          "path": "qualification/smoke_cuda.json",
+          "bytes": 36394,
+          "sha256": "7e4ef2a0c9a19dfbab28904b4d40fd1382ce4b8141d75afe4194089b6cc0db89"
+        },
+        {
+          "path": "qualification/smoke_cuda_artifacts/head_edit.json",
+          "bytes": 1476,
+          "sha256": "cddc89144c755457524eb64119c24c0963d58d4fd94b581276699153d90c566b"
+        },
+        {
+          "path": "qualification/smoke_cuda_artifacts/head_edit.npz",
+          "bytes": 3086,
+          "sha256": "89c38a3a87235086c82e178ea1859dfb0c967fbafd60f60b464bd116cfcfaf72"
+        },
+        {
+          "path": "qualification/smoke_cuda_artifacts/numerical_outputs.npz",
+          "bytes": 120939,
+          "sha256": "da463d31814cc7e0181d20563c4691548c3d001b834545764b4a0626b0b4e7d6"
+        },
+        {
+          "path": "qualification/unit_stderr.txt",
+          "bytes": 1617,
+          "sha256": "4437c4363b7ad27b34c40b9764b5be83b2108bd7833c08a48a3b034f5806eeaf"
+        },
+        {
+          "path": "qualification/unit_stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "reports_zip": {
+        "path": "/home/alex/hcsn_direct_c7da57679085/direct_event_reports.zip",
+        "bytes": 139788,
+        "sha256": "30abe7acdd114943e1f9601ee63e4bda21c2a36841d73e2b366ed87b26a65c09"
+      }
+    },
+    "meaning": "Retained author results establish a bounded numerically qualified directly assigned event-stem candidate. This reviewer read all three full JSON reports, cross-checked tensor shape/count arithmetic and raw report digests, but executed no new model test."
+  },
+  "v1_v2_reporting": {
+    "frozen_v1_commit": "9f30703313a5e8f9f50860792524c18e8f3fc642",
+    "frozen_v1_qualifier_sha256": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+    "current_v2_qualifier_sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+    "errata": [
+      "CPU/GPU diagnostic lies outside the top-level 18 functional gates; all three actual diagnostics independently report pass.",
+      "v1 could lose accumulated raw arrays on exceptions; completed v1 runs saved their raw output and retain the old source identity.",
+      "A tiny historical fixture temporarily initialized a random Linear before zeroing; this does not describe the direct large-model construction path."
+    ],
+    "current_source_change": "qualify.py records accumulated outputs during execution, finalizes after success/exception, and labels CPU/GPU comparison as diagnostic-only. Numerical model/protocol source identities remain separated from report-reliability changes.",
+    "retained_test_result": {
+      "tests_run": 12,
+      "passed": true,
+      "failures": 0,
+      "errors": 0,
+      "new_execution_by_this_reviewer": false
+    },
+    "integration": {
+      "schema": "hepta.hcsn.reporting-v2.actual-qualifier-integration.v1",
+      "checks": {
+        "normal_passed": true,
+        "failure_status": true,
+        "traceback_preserved": true,
+        "nan_diagnostic_explicit": true,
+        "raw_arrays_preserved": true,
+        "cpu_only": true,
+        "full_scale_v1_rerun": false
+      },
+      "passed": true,
+      "raw_array_keys": [
+        "inputs",
+        "cpu.hidden",
+        "cpu.state",
+        "cpu.head.PERC",
+        "cpu.head.MEM",
+        "cpu.head.PRED",
+        "cpu.head.CTRL",
+        "cpu.head.VERIFY",
+        "cpu.head.ACT",
+        "cpu.head.LEARN"
+      ],
+      "qualifier_sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+      "model": "smoke",
+      "source": "/home/alex/hcsn_direct_c7da57679085/source_v2",
+      "output": "/home/alex/hcsn_direct_c7da57679085/qualification_v2"
+    },
+    "injected_failure": {
+      "status": "failed",
+      "passed": false,
+      "error_type": "RuntimeError",
+      "error": "injected failure after actual CPU forward",
+      "traceback_present": true,
+      "raw_outputs": {
+        "path": "/home/alex/hcsn_direct_c7da57679085/qualification_v2/injected_failure_artifacts/numerical_outputs.npz",
+        "sha256": "11c4bc2d377fe9290f1af9029989ba094e9650a84bd349bc971a4d167c0af24c",
+        "bytes": 15009,
+        "format": "npz",
+        "arrays": {
+          "inputs": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              32
+            ],
+            "nbytes": 3072
+          },
+          "cpu.hidden": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              64
+            ],
+            "nbytes": 6144
+          },
+          "cpu.state": {
+            "dtype": "float32",
+            "shape": [
+              2,
+              2,
+              4,
+              64
+            ],
+            "nbytes": 4096
+          },
+          "cpu.head.PERC": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          },
+          "cpu.head.MEM": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          },
+          "cpu.head.PRED": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          },
+          "cpu.head.CTRL": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          },
+          "cpu.head.VERIFY": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          },
+          "cpu.head.ACT": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          },
+          "cpu.head.LEARN": {
+            "dtype": "float32",
+            "shape": [
+              4,
+              6,
+              4
+            ],
+            "nbytes": 384
+          }
+        },
+        "supplied_arrays": 10,
+        "persisted_arrays": 10
+      },
+      "failure_recording": {
+        "schema": "hepta.hcsn.failure-recording.v1",
+        "nonfinite_json_tag": "__hcsn_nonfinite_float__",
+        "errors": [],
+        "raw_dtype_conversion": false,
+        "numeric_checks_recomputed": false,
+        "storage_required_writable": true
+      }
+    },
+    "interpretation": "The injected-failure report remains failed. Twelve retained recorder tests and a real CPU smoke/injection integration support the bounded reporting repair; they do not relabel the old full-scale v1 GPU results as v2 executions."
+  },
+  "production_and_pouw": {
+    "hepta_production_runtime_files_changed": false,
+    "chain_main_changed": false,
+    "canonical_provider_newly_closed": false,
+    "production_owner_CAS_newly_closed": false,
+    "production_learning_cutover_newly_closed": false,
+    "production_PoUW_newly_closed": false,
+    "source_evidence": "Every changed Hepta path is research/direct_stem; all three new full-scale reports explicitly set production_admission, semantic_quality_claim, NDU_quality_claim and calibration_claim to false. Chain main remains the exact previous commit.",
+    "remaining_scope": "Actual user-agent outcomes, independent utility, semantic/multimodal frontends, persistent memory, owner/generation admission and in-flight session migration, long-term task retention, useful-work evaluation and deployed next-use are not demonstrated by this fixed numeric probe qualification."
+  },
+  "digest_checks": [
+    {
+      "bytes": 80723,
+      "matches_expected": true,
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+      "sha256": "94d6d68cd99c0771c5a4331fe83f5121836ab48d66a22607aa6fb74c7b3fdf25"
+    },
+    {
+      "bytes": 92767,
+      "matches_expected": true,
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+      "sha256": "983fc857beaff835d132537b5198b211cc659785192e23ac5a968bbb6b6aeb07"
+    },
+    {
+      "bytes": 108813,
+      "matches_expected": true,
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+      "sha256": "173f5360b86f730ec419962b41ab9dff53810199d8945a10716506f0544adc24"
+    },
+    {
+      "bytes": 12274,
+      "matches_expected": true,
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562"
+    },
+    {
+      "bytes": 8760,
+      "matches_expected": true,
+      "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+      "sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db"
+    },
+    {
+      "bytes": 17368,
+      "matches_expected": true,
+      "path": "tools/hcsn/direct_stem_20261227/qualify.py",
+      "sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b"
+    },
+    {
+      "bytes": 4911,
+      "matches_expected": true,
+      "path": "tools/hcsn/direct_stem_20261227/qualification_protocol.json",
+      "sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834"
+    }
+  ],
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/README.md",
+      "git_blob": "cd2ed965f64c6a94329f540e009fe528451738c9",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/README.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+      "git_blob": "d93c8f3e2686bd6a15bd98776a06e58c731aad4d",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/ARCHITECTURE.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+      "git_blob": "42969aea6f6ece445b8c36304d9f227396d36561",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md",
+      "git_blob": "8bc6b5585a35c9e06f6f2109b421bdae647e2daf",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md",
+      "git_blob": "a41dc30ff9b8184f826e00e844007bd26434a7a3",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_REVIEW.md",
+      "git_blob": "bc498641bcda9053b1cf19a7a767c014c2956f7b",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_REVIEW.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+      "git_blob": "7b139482a7603d18def3ec071a77160a7245bf17",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/construction_receipt.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+      "git_blob": "09a45f333c12afbca9c89d3299d68d5f68e9ac6e",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/reporting_v2/integration_result.json",
+      "git_blob": "8f0ba7e82301345f4c7c435504ab00ec53678130",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/reporting_v2/integration_result.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/V2_PATCH_VALIDATION.json",
+      "git_blob": "42308e224f45dc8533ffae23cc728fb75310aaf2",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/V2_PATCH_VALIDATION.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+      "git_blob": "39e349d6b79c369ffa180a86a735c30bdb3e3305",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_V2.md",
+      "git_blob": "c586d7b7e929641d368f3fcf1f77afa457eede6b",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_V2.md"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "tools/hcsn/direct_stem_20261227/program.py",
+      "git_blob": "e7350cec2264428df460ec605a3f2a3ac7a60668",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/tools/hcsn/direct_stem_20261227/program.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+      "git_blob": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/tools/hcsn/direct_stem_20261227/consumer.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "tools/hcsn/direct_stem_20261227/qualify.py",
+      "git_blob": "1664470457b6ac584b6df37df2f960398c0e5b03",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/tools/hcsn/direct_stem_20261227/qualify.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "tools/hcsn/direct_stem_20261227/qualification_protocol.json",
+      "git_blob": "e9ff67969a7f3f525a8d8555b0e892720b2205e1",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/tools/hcsn/direct_stem_20261227/qualification_protocol.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+      "git_blob": "5183fa65a5914822ecf935264d8874daa2d1b895",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+      "git_blob": "358f2c81af8bac7c847a82866263cdbe9f628480",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+      "git_blob": "08f8490c9b5232fb2883c2cc0d712e60cd7b0e53",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/reporting_v2/injected_failure.json",
+      "git_blob": "b1cadc8e40d7629668f2b17a23ef6bf7759dc913",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/reporting_v2/injected_failure.json"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5e69c9d713231f8183bcbe9a71bac6103880fcf4",
+      "path": "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_TEST_RESULTS.json",
+      "git_blob": "7c43fa2c1ac3dfa369bfdc9aa88e9e2bdc2c83c8",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e69c9d713231f8183bcbe9a71bac6103880fcf4/research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_TEST_RESULTS.json"
+    }
+  ],
+  "limits": [
+    "No ongoing HEAD chase; these conclusions are pinned to the single observed heads.",
+    "No claim that all 46 files were line-by-line audited; constructor/consumer and report control paths were inspected, and retained JSON evidence parsed.",
+    "No independent re-execution or physical validation of the remote multi-GB checkpoint/NPZ artifacts in this task.",
+    "No semantic foundation completion, general backpropagation replacement advantage or production PoUW closure inferred."
+  ]
+}
