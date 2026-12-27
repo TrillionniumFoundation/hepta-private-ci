@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.hcsn.worker-solver-extension.independent-review.v1",
+  "reviewer": "weight_edit_review",
+  "scope": "Source audit and independent rerun of synthetic qualification; no real labels/dev/test/future metrics read.",
+  "source_hashes": {
+    "solver_candidates.py": "e80e248498e0078e1a6c0ff344ce80e4a3c5d6f14576fb870dbf8de1b5980c97",
+    "fit_solver_admissible.py": "063f948cc872f0af5a06f422974ff7408a7c6764fff2dea16de72f2e5dcd8361",
+    "qualify_solver_extension.py": "63aa2271a8cc26430ce3296161d2d67efe3bc537e2e76643c621424aecdd62f6"
+  },
+  "qualification": {
+    "schema": "hepta.hcsn.worker-cost-solver-extension-synthetic-qualification.v1",
+    "passed": true,
+    "source_hashes": {
+      "solver_candidates.py": "e80e248498e0078e1a6c0ff344ce80e4a3c5d6f14576fb870dbf8de1b5980c97",
+      "fit_solver_admissible.py": "063f948cc872f0af5a06f422974ff7408a7c6764fff2dea16de72f2e5dcd8361",
+      "qualify_solver_extension.py": "63aa2271a8cc26430ce3296161d2d67efe3bc537e2e76643c621424aecdd62f6"
+    },
+    "checks": {
+      "known_spd_original_irls_converges": true,
+      "direct_scalar_newton_matches": true,
+      "all_valid_candidate_parameters_bitwise_match_original": true,
+      "all_valid_statistics_exact": true,
+      "all_alphas_attempted_in_all_three_synthetic_folds": true,
+      "all_failed_fold_receipts_retained": true,
+      "failed_classifier_cost_is_retained": true,
+      "nonconverged_candidate_cannot_rank_even_with_full_counts": true,
+      "unrelated_errors_propagate": true,
+      "selected_full_training_failure_is_fatal": true,
+      "old_decoder_and_pooling_ast_exact": true
+    },
+    "original_irls_gradient_max_abs": 9.967859870840812e-12,
+    "direct_reference_weight_error": 9.398537503813031e-12,
+    "actual_research_labels_read": false,
+    "gpu_used": false,
+    "synthetic_only": true
+  },
+  "blocking_source_correctness_findings": [],
+  "findings": [
+    "Successful candidate coefficients/statistics match original numerics bitwise on fixture.",
+    "Only exact original PCG nonconvergence rejects a whole classifier candidate; cost stays independent.",
+    "Every alpha attempted in each TRAIN fold; rejected/partial candidates cannot rank.",
+    "Selected full-training failure remains fatal without fallback or reselection.",
+    "Original IRLS, grid, rank threshold, tolerance, decoder and pooling unchanged.",
+    "Dense eigen/direct-solve diagnostics never supply training updates.",
+    "Other errors, including nonpositive curvature and final Newton gate, propagate."
+  ],
+  "limits": [
+    "Applicability/freeze protocol was not yet available at inspected path; execution requires verified frozen source bindings.",
+    "Actual 1B TRAIN fixture diagnostics not rerun; no claim about eligibility/model quality.",
+    "Optional dense diagnostics may add CPU work or fail; they do not relax acceptance."
+  ],
+  "gpu_used": false,
+  "raw_records_read": false,
+  "future_metrics_read": false
+}

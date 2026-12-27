@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.hcsn.worker-cost-solver-admissibility-extension.v1",
+  "date_user_timezone": "2026-12-27 America/New_York",
+  "source_files": {
+    "solver_candidates.py": "e80e248498e0078e1a6c0ff344ce80e4a3c5d6f14576fb870dbf8de1b5980c97",
+    "fit_solver_admissible.py": "063f948cc872f0af5a06f422974ff7408a7c6764fff2dea16de72f2e5dcd8361",
+    "run_segment_solver_admissible.py": "27973e83e788fe3ac1e6d143df7f2fd0f8c0b62888978bc1504b2bed16246e8c",
+    "qualify_solver_extension.py": "63aa2271a8cc26430ce3296161d2d67efe3bc537e2e76643c621424aecdd62f6",
+    "fit_admissible.py": "0b422e7315bb9d92bbd65af4aabbe0032ede524ca643c916ee924f2f60ea3847"
+  },
+  "original_numeric_sources": {
+    "common.py": "a16e1282c1747409203c6175a7a271df18e99ec6f90c9456a847842d2967591b",
+    "data.py": "6f5c32a76aca28e1986ef79fd9808a7487dd8a4acd5b82acf8dd2331ee2b15d5",
+    "fit.py": "18ea33b015c5155cde0376afa9376d90b867b3db85e152eecddeacc039ab4d67",
+    "phase.py": "0c8f7c11718db8ac06375ec466a2e2540521b1ecc0001a2d6f89556a8ff5bcc4"
+  },
+  "plan_sha256": "f38776908f6915a60f5413c04f0819e8483766160bbcd6674907cc88593ac393",
+  "previous_decoder_gate_protocol_sha256": "c35f6340962753efcdbdea1c5facc1d7dbac266a29db2bdc486c8efd9fbdd2bd",
+  "applicable_arms": [
+    "1b_transfer",
+    "0p5b_initial",
+    "1b_initial"
+  ],
+  "trigger_job_id": "1a2b7b48b22-d253-3dfe2",
+  "trigger": "Complete 1B feature cache followed by original first TRAIN-fold PCG nonconvergence; no 1B selection or development metric produced",
+  "identified_error": "IRLS conjugate-gradient solve did not converge",
+  "diagnostic_full_report": {
+    "path": "/home/alex/hcsn_stem49878/worker_cost_phase_v1/numerical_probe_v1/1b_fold1_solver_diagnostic.json",
+    "sha256": "26fd297484ce2e3cc41dc677d03a744c60bc2f2826fe2acbb13818ee3817d4b0"
+  },
+  "diagnostic_event_sha256": "00fc4f4786194775fa9fa649ef4b04feb79dded3a055430d3cb205ee2c696c9b",
+  "original_failed_job_log_receipt_sha256": "99433a648951ea6e2403b797e695c56c98f30f826044677b78f56644b6853c38",
+  "diagnosis": "Original 544-dimensional SPD Newton system, 500-step PCG cap, condition number about 7.80e7; true and recursive residuals agree, slightly above the unchanged acceptance gate; direct linear solve is diagnostic only",
+  "qualification": {
+    "path": "results/solver_extension_qualification_v1.json",
+    "sha256": "c0dae96d644d8b6fb0dcdbef2f3bbda48832f6052e498babf8763e8cb16664ed",
+    "passed": true,
+    "runtime": {
+      "python": "3.12.16",
+      "torch": "2.10.0+cpu",
+      "numpy": "2.3.5",
+      "threads": 2
+    },
+    "scope": "Synthetic numerical/control-flow checks only; not target-scale GPU qualification"
+  },
+  "all_alphas_attempted_in_every_training_fold": true,
+  "any_named_solver_failure_rejects_whole_classifier_candidate": true,
+  "cost_candidates_independent": true,
+  "all_failure_fold_diagnostics_retained": true,
+  "partial_fold_ranking_forbidden": true,
+  "selected_full_training_refit_failure_remains_fatal": true,
+  "unrelated_errors_propagate": true,
+  "direct_diagnostic_solution_used_for_training": false,
+  "original_grid_or_solver_iterations_or_tolerances_changed": false,
+  "existing_completed_weights_or_sources_modified": false,
+  "previous_completed_arm_development_results_exist": true,
+  "development_used_to_design_solver_gate": false,
+  "future_metrics_read_by_training_agent": false,
+  "retrospective_worker_test_read": false,
+  "numerical_rejection_is_algorithm_specific_not_a_statistical_infeasibility_claim": true
+}
