@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.ndu.actor-cost-and-grid-peer.root-review.v1",
+  "complete": true,
+  "source_only": true,
+  "peer_bundle": {
+    "blob": "8cf7eb2077e8e4dc65af8a0a0ddaed255c049cf4",
+    "bytes": 16978,
+    "sha256": "81d3d019bb74cd264254c8e651ef3950c375cbf3d538cb9cc8efb5188f2e6a43"
+  },
+  "original_source_joins": [
+    {
+      "path": "source_v1/common_clock_reference.py",
+      "bytes": 18142,
+      "sha256": "7d846af8c44807b65ebc9185abc0c7034b2476107347d1daf61f13d9ceafeeed",
+      "pass": true
+    },
+    {
+      "path": "source_v1/english_pair_fit.py",
+      "bytes": 10797,
+      "sha256": "6daad6bb2cff740ec70d4383c770e07ec0cc4a2e24c282e6c7bc4f39549a25b4",
+      "pass": true
+    },
+    {
+      "path": "source_v1/actor_reader.py",
+      "bytes": 6124,
+      "sha256": "66fadc253e3c445684473d6001d0bd4ade86e257234d393c359042290d166c52",
+      "pass": true
+    },
+    {
+      "path": "CONTRACT_ZH.md",
+      "bytes": 9865,
+      "sha256": "ab993f50d37b29d4fa84d59c7574a2069493e0c1bfce3486016d0d9b4672ad2e",
+      "pass": true
+    },
+    {
+      "path": "BUDGET.json",
+      "bytes": 2979,
+      "sha256": "830ff6cd1e33c99276864c9b06586141ef24d06392960e60e792e8d44e5b97f0",
+      "pass": true
+    }
+  ],
+  "reviewed": [
+    "Both manuscripts read in full; independent source-only grid review retained as written before qualification actual",
+    "Original router and critic reserve eight critic heads plus four controls, not eight task heads",
+    "Actor retained verifier acceptance joined separately; original pending statuses remain unchanged",
+    "State-erasure theorem requires identical execution law, paid/reserved/held state, outputs and complete live lifecycle",
+    "F_E derivative is positive and <=E on [-4,0], with E=exp(4ad)>=1",
+    "Duration derivative is a*F*(F+4); magnitude <=4a on the common box",
+    "One-sided decomposition uses original E and requires nonnegative terminal fees and extra held-a time",
+    "Full prefix plus deadline exponent <=31/32 gives Gamma<3",
+    "Costs and delays must not alter feasible paths, inputs, outcomes or laws; deadline jumps invalidate the perturbation premise",
+    "Strict lower gap uses accepted retained intervals, not rounded decimal or a new policy evaluation",
+    "Grid cost guarantee means ratio of expectations when cost is random; no ratio-of-random-variables claim"
+  ],
+  "retained_value_comparison": {
+    "bytes": 20725,
+    "sha256": "82f61a851c7d3feb98bac728382a676590a27bd8fd47e1ecf0bba5510efcf0eb",
+    "accepted_commit": "877feda3aeebb0769e93dce00d16da0eb722d29a",
+    "gap_lower": [
+      "21177215078063702773319556223",
+      "2535301200456458802993406410752"
+    ],
+    "strict_sufficient_combined_cost_time_bound": [
+      "21177215078063702773319556223",
+      "7605903601369376408980219232256"
+    ],
+    "condition": "Kmax + 3*Dmax/32 < gap_lower/3"
+  },
+  "existing_actuals": {
+    "grid": "bf290f1d69c54d409bb0c68f5444d3cf4f5243fc",
+    "actor_integer_verifier": "f757df0973ae4f3df12351bb650adf1f4c0819ae"
+  },
+  "new_numeric_experiment": false,
+  "new_solver_calls": 0,
+  "new_actor_calls": 0,
+  "new_Reader_calls": 0,
+  "new_DP_calls": 0,
+  "new_flow_calls": 0,
+  "new_H_calls": 0,
+  "physical_costs_measured": false,
+  "physical_clock_calibrated": false,
+  "live_service_integration_proven": false
+}
