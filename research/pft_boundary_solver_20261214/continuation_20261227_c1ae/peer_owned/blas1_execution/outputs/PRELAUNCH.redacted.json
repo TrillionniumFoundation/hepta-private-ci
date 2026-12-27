@@ -1,0 +1,94 @@
+{
+  "diagnostic_id": "cd90998ba415b2d82602503e23b8f3679a59ad2e015dcd38d8b142d01d8c55bb",
+  "diagnostic_protocol_sha256": "6723ba91f36c0b1045e62b208bc9fc3b1a01401a7b51509a218a47f3964b5719",
+  "environment": {
+    "affinity": [
+      0,
+      1
+    ],
+    "blas": [
+      {
+        "getter": "openblas_get_num_threads",
+        "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3",
+        "threads": 1
+      },
+      {
+        "getter": "openblas_get_num_threads",
+        "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3",
+        "threads": 1
+      },
+      {
+        "getter": "openblas_get_num_threads",
+        "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so",
+        "threads": 1
+      }
+    ],
+    "boot_sha256": "96e9c0b90f5fd06d0d972deb72ee27ea664335cc7e4834924e5d1183e49da6a7",
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b88d50e4-49c7-4b7.service\n",
+    "exclusive_host": false,
+    "host_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+    "loadavg": [
+      3.18896484375,
+      7.0986328125,
+      9.1142578125
+    ],
+    "numpy": "2.3.5",
+    "pid": 3528790,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "external_cpu_quota_percent_required": 200,
+  "kind": "single_sequential_post_observation_configuration_diagnostic",
+  "new_backbone_backward": 0,
+  "new_backbone_forward": 0,
+  "new_held_out_accesses": 0,
+  "original_input": {
+    "bytes": 17810025,
+    "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+  },
+  "original_staged_files": {
+    "block_0.npz": {
+      "bytes": 21137622,
+      "sha256": "969f2ea886a239e3487463501786250e3dfbfad0be5cbeb4e84418a228452025"
+    },
+    "block_1.npz": {
+      "bytes": 21137622,
+      "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+    },
+    "teacher.npz": {
+      "bytes": 25757150,
+      "sha256": "1dfa484a2c5c5f8b47913fefde31aadd6da71fe4743a74c94c768d24b1783a3a"
+    }
+  },
+  "physical_training_hosts": 1,
+  "prelaunch_wall_seconds": 0.23775587906129658,
+  "reference_run_id": "b5e230e8ffbf692f7df98bd1b8d87e7074fe4ac7bd21f7f388cc00c6cdc3de37",
+  "reference_source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+  "scientific_worker_launches": 0,
+  "source_sha256": {
+    "blas1_baseline.py": "4c566af16df933c748bc9abc5e15f791ab478786c446bc642f95c805caa40423",
+    "checks.py": "cca46cad59b4fb1842d0f921ed633d8389a49f8532aefe1b02aa20db12b126ee",
+    "math_core.py": "50e412d190db5232f0e15dd7eecaadd30732bbb99c6ba38fd25ce188b297f57d",
+    "measure.py": "8f2f09c2ddfad8c47ce19162c94cd406ae643397605b5cd3b765d98feb45c264",
+    "run.py": "c7b6544eeb24b3e52412ec2a3d475971a8c5d58ae6bf33d9f48ba52a9123c717",
+    "train.py": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d",
+    "wire.py": "766af2d57644de39af4f4b76465194b3b41c9f84f68f53452606f7f08b0bb10b"
+  },
+  "status": "started",
+  "worker_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "<diagnostic_task>/source/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/peer_owned/blas1_baseline.py",
+    "--worker",
+    "--stage",
+    "<reference_task>/outputs/staging",
+    "--inputs",
+    "<reference_task>/inputs/FIT_INPUTS.npz",
+    "--reference-central",
+    "<reference_task>/outputs/central",
+    "--out",
+    "<diagnostic_task>/outputs/worker",
+    "--protocol-sha256",
+    "6723ba91f36c0b1045e62b208bc9fc3b1a01401a7b51509a218a47f3964b5719"
+  ]
+}

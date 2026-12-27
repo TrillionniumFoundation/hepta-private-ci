@@ -1,0 +1,106 @@
+{
+  "actual_git_head": "4bb772eb2d2b10c3bc56682c783fb5f91c45e103",
+  "cost_scope": "Diagnostic setup, worker supervision and post-worker audit; excludes this final receipt and manifest serialization/hash.",
+  "execution_checks_passed": 7,
+  "execution_checks_total": 7,
+  "full_original_measure_py_equivalent_receipt": false,
+  "interpretation": "A separately frozen single post-observation BLAS1 configuration diagnostic. Original results and all frozen reference inputs remain unchanged.",
+  "job_id": "1a2b88d50e4-49c7-4b7",
+  "numerical_checks_passed": 5,
+  "numerical_checks_total": 5,
+  "original_reference_inputs_reverified_after_run": 8,
+  "preserved_artifacts": {
+    "PROTOCOL.json": {
+      "bytes": 4745,
+      "sha256": "ddcddde5dbbaa6ec99ef02f301b085fa09fc2c3311a0b0b81a32403c1d6e6384"
+    },
+    "SYNTHETIC_CHECKS.json": {
+      "bytes": 1259,
+      "sha256": "295bc57fe2cdf9dc5d4bd7c410b6490237701ee8655eeca078258f058beae928"
+    }
+  },
+  "protocol": {
+    "bytes": 6724,
+    "sha256": "6723ba91f36c0b1045e62b208bc9fc3b1a01401a7b51509a218a47f3964b5719"
+  },
+  "raw_launch_preflight_sha256": "6507b48df9974bffdd199cf437a197329fa9dfb657d944027a0068d5b81edc09",
+  "raw_runtime_request_sha256": "dd857a91c64b096e63cc762bd69c7fd695c7ecb8e581387ca0a43c8244e17ae5",
+  "remote_branch_observation": "4bb772eb2d2b10c3bc56682c783fb5f91c45e103\trefs/heads/research/pft-shared-field-inverse-20261227-c1ae",
+  "requested_resource_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 600
+  },
+  "schema": "hepta.pft.blas1-execution-identity.v1",
+  "scientific_worker_launches": 1,
+  "source_clean_after": true,
+  "source_clean_before": true,
+  "source_commit": "4bb772eb2d2b10c3bc56682c783fb5f91c45e103",
+  "source_files": {
+    "blas1_baseline.py": {
+      "bytes": 18222,
+      "sha256": "4c566af16df933c748bc9abc5e15f791ab478786c446bc642f95c805caa40423"
+    },
+    "checks.py": {
+      "bytes": 6809,
+      "sha256": "cca46cad59b4fb1842d0f921ed633d8389a49f8532aefe1b02aa20db12b126ee"
+    },
+    "math_core.py": {
+      "bytes": 7792,
+      "sha256": "50e412d190db5232f0e15dd7eecaadd30732bbb99c6ba38fd25ce188b297f57d"
+    },
+    "measure.py": {
+      "bytes": 1786,
+      "sha256": "8f2f09c2ddfad8c47ce19162c94cd406ae643397605b5cd3b765d98feb45c264"
+    },
+    "run.py": {
+      "bytes": 13532,
+      "sha256": "c7b6544eeb24b3e52412ec2a3d475971a8c5d58ae6bf33d9f48ba52a9123c717"
+    },
+    "train.py": {
+      "bytes": 13058,
+      "sha256": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d"
+    },
+    "wire.py": {
+      "bytes": 4382,
+      "sha256": "766af2d57644de39af4f4b76465194b3b41c9f84f68f53452606f7f08b0bb10b"
+    }
+  },
+  "terminal": {
+    "at_unix_ms": 1798392611546,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b88d50e4-49c7-4b7",
+    "launch_nonce": "6609bce7827a5d1f406e266fd9b588c7",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

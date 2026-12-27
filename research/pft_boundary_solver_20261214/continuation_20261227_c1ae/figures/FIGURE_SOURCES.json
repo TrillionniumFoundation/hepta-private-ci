@@ -1,0 +1,124 @@
+{
+  "independent_final_gradient_l2": 4.534382580915832e-10,
+  "matplotlib_version": "3.10.8",
+  "maximum_saved_gradient_trace_gap": 0.0,
+  "nonlinear_points": [
+    {
+      "intervention_coordinates": 2,
+      "residuals": [
+        0.0003426800492179155,
+        1.120896544627483e-06,
+        7.977825157010908e-12,
+        4.440892098500626e-16
+      ],
+      "seed": 2701,
+      "steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stored_parameters": 27
+    },
+    {
+      "intervention_coordinates": 3,
+      "residuals": [
+        0.0001347659750670328,
+        8.293372247259571e-08,
+        3.7718836707487344e-14
+      ],
+      "seed": 2702,
+      "steps": [
+        0,
+        1,
+        2
+      ],
+      "stored_parameters": 27
+    },
+    {
+      "intervention_coordinates": 4,
+      "residuals": [
+        4.668069909053975e-05,
+        7.874905946517153e-09,
+        8.881784197001252e-16
+      ],
+      "seed": 2703,
+      "steps": [
+        0,
+        1,
+        2
+      ],
+      "stored_parameters": 27
+    }
+  ],
+  "optional_blas1": {
+    "scope": "Additional completed local configuration; not an independent repeat.",
+    "source": {
+      "bytes": 8724,
+      "path": "peer_owned/blas1_execution/outputs/RESULTS.redacted.json",
+      "sha256": "cf99b026706e8e3473b0f24aadd3406926d5280a84e11a52ac89b8249f0b5767"
+    },
+    "wall_seconds": 11.247207345906645,
+    "wall_time_field": "worker_arm.whole_arm_wall_seconds"
+  },
+  "outputs": [
+    {
+      "bytes": 440167,
+      "path": "figures/parameter_field_results.png",
+      "sha256": "ad35a956a75334b19f82a23b08adbf395dc2e4c26f93ddab437f3612fec24433"
+    },
+    {
+      "bytes": 54223,
+      "path": "figures/parameter_field_results.svg",
+      "sha256": "08c657817f8f05781ea647e4780c10f814a9e2fe59cd6bfdf7d901f5d19a9314"
+    }
+  ],
+  "saved_final_gradient_l2": 4.5343826161794097e-10,
+  "schema": "hepta.pft.scientific-figure.v1",
+  "scope": "Archived data only; no training, fitting, held-out access, interpolation of missing points, or speedup generalization.",
+  "script_sha256": "be3e888906c03d9688e6e14233892ed3fe50983d5907f008a8dd6d123b733c84",
+  "source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+  "sources": [
+    {
+      "bytes": 7196,
+      "path": "nonlinear/NONLINEAR_RESULTS.json",
+      "sha256": "eae55b994b9d23d1b1f568f0c9b1a77d8e7d8139c6180efc7780731163a1ba81"
+    },
+    {
+      "bytes": 5385,
+      "path": "peer_owned/execution/outputs/RESULTS.json",
+      "sha256": "63c64162bdccb638f437a97c87188deb92babe8e7d22933cc7c37b9f6cb119c1"
+    },
+    {
+      "bytes": 132036,
+      "path": "peer_owned/execution/outputs/central/TRACE.json",
+      "sha256": "87cac665914d90baee05dca73c499ba5139ad3ca034a6a7567b23a73fe69229e"
+    },
+    {
+      "bytes": 125621,
+      "path": "peer_owned/execution/outputs/peer_0/TRACE.json",
+      "sha256": "b816f9436a6010d6c5234ae8bc220a1abc4588d0f0234afa10a968ee507008c6"
+    },
+    {
+      "bytes": 125634,
+      "path": "peer_owned/execution/outputs/peer_1/TRACE.json",
+      "sha256": "a8c092cb0ad5b1798aeed26275e6f2878e52ff8e0cf4b562f9f3fdde45ab6483"
+    },
+    {
+      "bytes": 8724,
+      "path": "peer_owned/blas1_execution/outputs/RESULTS.redacted.json",
+      "sha256": "cf99b026706e8e3473b0f24aadd3406926d5280a84e11a52ac89b8249f0b5767"
+    }
+  ],
+  "training_trace_points_per_arm": 201,
+  "wall_time_labels": [
+    "Central\n2 BLAS threads",
+    "Central\n1 BLAS thread",
+    "Two peers\n1 thread each"
+  ],
+  "wall_time_seconds": [
+    14.55380761390552,
+    11.247207345906645,
+    7.721043456112966
+  ]
+}

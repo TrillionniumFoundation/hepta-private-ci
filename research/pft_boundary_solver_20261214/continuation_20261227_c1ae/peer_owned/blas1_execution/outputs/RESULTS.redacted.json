@@ -1,0 +1,238 @@
+{
+  "all_checks_passed": true,
+  "audit_complete_gradient_evaluations": 1,
+  "audit_rows": 96,
+  "audit_wall_seconds": 0.475364200072363,
+  "diagnostic_id": "cd90998ba415b2d82602503e23b8f3679a59ad2e015dcd38d8b142d01d8c55bb",
+  "diagnostic_protocol_sha256": "6723ba91f36c0b1045e62b208bc9fc3b1a01401a7b51509a218a47f3964b5719",
+  "driver_cost_before_final_receipt": {
+    "peak_rss_kib": 205440,
+    "scope": "Diagnostic setup, worker supervision and post-worker audit; excludes this final receipt and manifest serialization/hash.",
+    "system_seconds": 0.111568,
+    "user_seconds": 0.449603,
+    "wall_seconds": 11.960664144949988
+  },
+  "environment": {
+    "affinity": [
+      0,
+      1
+    ],
+    "blas": [
+      {
+        "getter": "openblas_get_num_threads",
+        "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3",
+        "threads": 1
+      },
+      {
+        "getter": "openblas_get_num_threads",
+        "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3",
+        "threads": 1
+      },
+      {
+        "getter": "openblas_get_num_threads",
+        "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so",
+        "threads": 1
+      }
+    ],
+    "boot_sha256": "96e9c0b90f5fd06d0d972deb72ee27ea664335cc7e4834924e5d1183e49da6a7",
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b88d50e4-49c7-4b7.service\n",
+    "exclusive_host": false,
+    "host_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+    "loadavg": [
+      3.18896484375,
+      7.0986328125,
+      9.1142578125
+    ],
+    "numpy": "2.3.5",
+    "pid": 3528790,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "execution_checks": {
+    "fixed_round_budget": true,
+    "no_worker_failure_file": true,
+    "observed_worker_blas1": true,
+    "same_host_and_affinity": true,
+    "teacher_arrays_exact": true,
+    "worker_artifacts_complete": true,
+    "worker_exit_success": true
+  },
+  "external_cpu_quota_percent_required": 200,
+  "historical_wall_comparison": {
+    "blas1_to_original_central_blas2_ratio": 0.772801705524844,
+    "blas1_to_original_two_peer_ratio": 1.4566952523757546,
+    "original_central_blas2_seconds": 14.55380761390552,
+    "original_two_peer_seconds": 7.721043456112966,
+    "scope": "One later sequential configuration observation on a nonexclusive host; not randomized repetition or an intrinsic decentralization effect."
+  },
+  "independent": {
+    "cpu_seconds": 0.22429388,
+    "gradient_l2": 4.534382580915831e-10,
+    "objective": 4.42134168618327,
+    "objective_gap_bound_from_diagnostic": 1.0280312695056457e-18,
+    "parameter_error_bound_from_diagnostic": 4.5343825809158305e-09,
+    "protection_literal_loss": 0.0011645436282509255,
+    "regularizer": 0.058148312975536465,
+    "rigorous_floating_point_enclosure": false,
+    "teacher_mass_max_abs_error": 1.887379141862766e-15,
+    "training_ce": 4.362028829579483,
+    "training_correct": 23,
+    "wall_seconds": 0.22477680281735957
+  },
+  "kind": "single_sequential_post_observation_configuration_diagnostic",
+  "new_backbone_backward": 0,
+  "new_backbone_forward": 0,
+  "new_held_out_accesses": 0,
+  "numerical_checks": {
+    "independent_gradient": true,
+    "independent_objective": true,
+    "objective_matches_original_independent": true,
+    "parameters_match_original_central": true,
+    "terminal_residual": true
+  },
+  "numerical_values": {
+    "gradient_l2_difference_from_declared": 6.448502899971565e-17,
+    "gradient_max_abs_difference_from_declared": 1.8895610987348932e-17,
+    "objective_abs_difference_from_declared": 1.7763568394002505e-15,
+    "objective_abs_difference_from_original_independent": 0.0,
+    "parameter_l2_difference_from_original_central": 0.0,
+    "parameter_max_abs_difference_from_original_central": 0.0
+  },
+  "observed_round_budget": {
+    "gradient_evaluations": 201,
+    "trace_rows": 201,
+    "updates": 200
+  },
+  "original_input": {
+    "bytes": 17810025,
+    "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+  },
+  "original_staged_files": {
+    "block_0.npz": {
+      "bytes": 21137622,
+      "sha256": "969f2ea886a239e3487463501786250e3dfbfad0be5cbeb4e84418a228452025"
+    },
+    "block_1.npz": {
+      "bytes": 21137622,
+      "sha256": "89a059ad666cb48bbd25c6ad33abaf464ec97a1f90c024cfb15db21037b29571"
+    },
+    "teacher.npz": {
+      "bytes": 25757150,
+      "sha256": "1dfa484a2c5c5f8b47913fefde31aadd6da71fe4743a74c94c768d24b1783a3a"
+    }
+  },
+  "physical_training_hosts": 1,
+  "prelaunch_wall_seconds": 0.23775587906129658,
+  "protocol_completed": true,
+  "reference_run_id": "b5e230e8ffbf692f7df98bd1b8d87e7074fe4ac7bd21f7f388cc00c6cdc3de37",
+  "reference_source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+  "scientific_worker_launches": 1,
+  "source_sha256": {
+    "blas1_baseline.py": "4c566af16df933c748bc9abc5e15f791ab478786c446bc642f95c805caa40423",
+    "checks.py": "cca46cad59b4fb1842d0f921ed633d8389a49f8532aefe1b02aa20db12b126ee",
+    "math_core.py": "50e412d190db5232f0e15dd7eecaadd30732bbb99c6ba38fd25ce188b297f57d",
+    "measure.py": "8f2f09c2ddfad8c47ce19162c94cd406ae643397605b5cd3b765d98feb45c264",
+    "run.py": "c7b6544eeb24b3e52412ec2a3d475971a8c5d58ae6bf33d9f48ba52a9123c717",
+    "train.py": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d",
+    "wire.py": "766af2d57644de39af4f4b76465194b3b41c9f84f68f53452606f7f08b0bb10b"
+  },
+  "status": "completed",
+  "teacher_identity_audit": {
+    "exact_array_checks": {
+      "lp0": true,
+      "mass": true,
+      "q": true
+    },
+    "max_abs_differences": {
+      "lp0": 0.0,
+      "mass": 0.0,
+      "q": 0.0
+    },
+    "original_teacher_sha256": "1dfa484a2c5c5f8b47913fefde31aadd6da71fe4743a74c94c768d24b1783a3a",
+    "reconstruction_scope": "One post-worker load_inputs reconstruction; worker used the original staged T/C and mass."
+  },
+  "worker_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "<diagnostic_task>/source/research/pft_boundary_solver_20261214/continuation_20261227_c1ae/peer_owned/blas1_baseline.py",
+    "--worker",
+    "--stage",
+    "<reference_task>/outputs/staging",
+    "--inputs",
+    "<reference_task>/inputs/FIT_INPUTS.npz",
+    "--reference-central",
+    "<reference_task>/outputs/central",
+    "--out",
+    "<diagnostic_task>/outputs/worker",
+    "--protocol-sha256",
+    "6723ba91f36c0b1045e62b208bc9fc3b1a01401a7b51509a218a47f3964b5719"
+  ],
+  "worker_arm": {
+    "exit_code": 0,
+    "pid": 3528803,
+    "reaped_child_system_seconds": 5.533975,
+    "reaped_child_user_seconds": 5.591916,
+    "shutdown": "already_exited",
+    "whole_arm_wall_seconds": 11.247207345906645
+  },
+  "worker_summary": {
+    "artifacts_saved": true,
+    "completed": true,
+    "cpu_seconds": 10.80013198,
+    "environment": {
+      "affinity": [
+        0,
+        1
+      ],
+      "blas": [
+        {
+          "getter": "openblas_get_num_threads",
+          "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3",
+          "threads": 1
+        },
+        {
+          "getter": "openblas_get_num_threads",
+          "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/liblapack.so.3",
+          "threads": 1
+        },
+        {
+          "getter": "openblas_get_num_threads",
+          "library": "/usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so",
+          "threads": 1
+        }
+      ],
+      "boot_sha256": "96e9c0b90f5fd06d0d972deb72ee27ea664335cc7e4834924e5d1183e49da6a7",
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2b88d50e4-49c7-4b7.service\n",
+      "configuration_adapter": {
+        "actual_getter_validation": "math_core.environment(1)",
+        "current_expected_blas_threads": 1,
+        "name": "reference_central_profile2_to_observed_blas1",
+        "reference_expected_blas_threads": 2
+      },
+      "exclusive_host": false,
+      "host_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+      "loadavg": [
+        3.18896484375,
+        7.0986328125,
+        9.1142578125
+      ],
+      "numpy": "2.3.5",
+      "pid": 3528803,
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+      "python": "3.14.4"
+    },
+    "gradient_evaluations": 201,
+    "last_persisted_checkpoint": {
+      "file": "checkpoint_B200.npy",
+      "sha256": "b22fe26b867dd50563caeb81dbb3d09abb079fd53f3fca7d7556588e3214018d",
+      "step": 200
+    },
+    "loop_completed": true,
+    "peak_rss_kib": 300684,
+    "process_system_seconds": 5.513546,
+    "process_user_seconds": 5.567471,
+    "step": 200,
+    "updates": 200,
+    "wall_seconds": 10.826961035141721
+  }
+}

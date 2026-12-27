@@ -38,7 +38,7 @@ a_*=(\sum_iK_i^TW_iK_i+\lambda R)^{-1}
 (\sum_iK_i^TW_id_i+\lambda Ra_0).
 \]
 
-各节点可汇总充分统计量，保留本地原始数据。精确硬边界还要求目标属于可达值域；稳定性取决于有效奇异值，低残差不能替代可辨识性。已有研究已完成这些线性结果、有限参数图的非二次边界势和路径误差推导，本轮沿用而不重复登记。[既有结果与未闭合项](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/REPORT.zh-CN.md)
+这里要求 W_i 为半正定权重，λ>0，且括号内系统正定（例如 R 正定）。各节点可汇总充分统计量，保留本地原始数据。精确硬边界还要求目标属于可达值域；稳定性取决于有效奇异值，低残差不能替代可辨识性。已有研究已完成这些线性结果、有限参数图的非二次边界势和路径误差推导，本轮沿用而不重复登记。[既有结果与未闭合项](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/REPORT.zh-CN.md)
 
 边界选择还须固定信息条件。逐样本允许用目标答案生成独立控制，可以得到端点轨迹；面向未知答案的推理，需要把多样本约束落实到同一共享参数对象，并只消费推理时可获得的输入。端点目标、保留要求和外部效用应在共同版本中固定。统计量可归并说明所选经验目标的代数等价，泛化则取决于表示和数据条件。不同非线性 encoder 输出形状相同，也不意味着其坐标具有相同语义；合并需要共享表示或有效的坐标运输及误差条件。已有研究保留了未知非线性表示不可直接混合的反例，不能由一次分片求解绕过。
 
@@ -114,6 +114,12 @@ a_*=(\sum_iK_i^TW_iK_i+\lambda R)^{-1}
 
 完整 driver 从启动到退出为 **26.057796379 秒**，进程树 user/system CPU 分别为 27.262769/10.199776 秒；包括导入、源检查、准备、两臂、独立核验、序列化与最终 hash。最大报告单进程 RSS 为 321668 KiB，并非同时总内存。这些窗口包含臂内成本，不能重复相加。新增 backbone forward/backward 均为零，指复用既有缓存；历史缓存生成成本依然存在。本次没有新增未见质量证据。[完整生命周期计量](peer_owned/execution/MEASURE.json)
 
+### 单线程中央后验诊断
+
+为检验上述差别是否主要来自中央 BLAS 两线程配置，又单独冻结 `4bb772eb2d2b10c3bc56682c783fb5f91c45e103` 和新协议 `6723ba91…`，实际运行一次单线程中央诊断。原六个训练源文件、原协议和原输入保持逐字节不变。新 worker 的完整臂耗时 **11.247207346 秒**，是原中央两线程的 **0.7728017 倍**，也是原双 peer 的 **1.4566953 倍**。它保留 200 次更新和 201 次评价，七项执行门与五项数值门全部通过；终态参数与原中央完全一致，独立梯度范数仍为 **4.5343825809e−10**。根端另外回读并比较了全部 201 条日志，参数状态、梯度摘要、归一化摘要、目标与梯度范数均与原中央一致。[后验诊断结果](peer_owned/blas1_execution/outputs/RESULTS.redacted.json)；[独立回读](peer_owned/blas1_execution/INDEPENDENT_READBACK.json)
+
+因此，两线程中央并非最强已测单进程配置；加入单线程基线后，原双 peer 的优势仍存在于这些记录中。三次顺序观测来自非独占宿主，既没有随机交错重复，也没有隔离宿主负载、缓存和实现差异，不能把差值归因于去中心化本身。此诊断 driver 的 **11.960664145 秒**只到最终收据写出之前，口径不同于原 `measure.py` 的完整生命周期，不能混为同一种总成本。原始结果、单线程结果和各自限制均保留。
+
 ## 七、Hepta Neuron、NDU 与 Cell 的实际位置
 
 当前实现值得复用，不能沿用旧审计的“只有测试调用者”判断。main 提交 `52232ed6968dfb1ab94af122ea11f635ae7b2725` 已有可配置的 Agentd shared-terminal owner 调用链：读取真实 ledger，冻结数据，训练候选，发布工件，再由 current registry 加载消费。其默认 bootstrap 仍为空，需要产品显式配置；源码存在和本轮实测线上启用是两类证据。[实际 owner 调用路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs)
@@ -147,3 +153,13 @@ Runtime 已有独立 safetensors 候选编辑、恢复和有界 F32 linear forwa
 **第四，连接产品 owner 与下一代工件。** 为共享读出建立可消费 profile，进入已有数据冻结、候选生成、独立选择、下一 generation 加载与恢复链。同步更新 PFT 工程引用的实际理论对象；当前 NDU spec 仍引用旧 ICLR R26/R29，需逐条核对条件后接入本轮 JMLR 版本，而非只替换链接。
 
 **第五，验证原生化的完整净收益。** 先选已验证的小算子部署 HIA，保留独立数值参考，再逐步增加真实数据与多节点工作量。把表示提取、导数、求解、通信、候选检查、工件加载与故障成本一起计入。当前已取得局部数学闭合和真实同机参数持有实验；广域高效训练、完整 foundation model 泛化与全部原目标 blocker 仍需上述证据。
+
+## 十、相关已发表研究与必要比较
+
+- [Maximum Principle Based Algorithms for Deep Learning，JMLR 2018](https://jmlr.org/papers/v18/17-653.html)：将训练转为状态、协态与 Hamiltonian 控制求解，说明替代常规参数梯度更新的路线有严格基础；前后向轨迹和 Hamiltonian 求解仍需要计算。
+- [Fed3R，ICML 2024](https://proceedings.mlr.press/v235/fani-24a.html)：在预训练特征上闭式求 ridge 分类器，是本研究可加统计和直接 readout 求解的必要基线。作者另外区分后续特征微调。
+- [Aligned Diffusion Schrödinger Bridges，UAI 2023](https://proceedings.mlr.press/v216/somnath23a.html)：端点数据具有配对关系时，应保留该信息；仅匹配边缘分布会改变问题。
+- [DiLoCo scaling，NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/99acb4c087266e80b547aed79247266b-Abstract-Conference.html) 与 [Factored Gossip DiLoCo，ICML 2026](https://proceedings.mlr.press/v306/hewa-koneputugodage26a.html)：真实低带宽训练已有低频同步和近似混合基线；新的效益主张应匹配模型、token、调参、网络与质量。
+- [Backward SDEs-based Diffusion for Physics-Constrained Generation，ICML 2026](https://proceedings.mlr.press/v306/wang26c.html)：在冻结 score-SDE 系数下，由终端约束反求先验状态；这是状态反演的正结果，不能当作未知模型权重的识别定理。
+
+本节核对的是上述官方出版页面及其可读取的原文范围。各论文的唯一性、收敛与经验效率依赖各自信息条件；应用到本研究需重新建立对应关系。
