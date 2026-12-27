@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.grid-profiled-root-actual-review.v1",
+  "source_freeze_commit": "d8422d23a0ebf7e6b5ec24773808e54cdac093cf",
+  "checks": [
+    {
+      "name": "unique_complete",
+      "passed": true
+    },
+    {
+      "name": "four_solves",
+      "passed": true
+    },
+    {
+      "name": "all_assertions",
+      "passed": true
+    },
+    {
+      "name": "one_explicit_value_probe",
+      "passed": true
+    },
+    {
+      "name": "fixed_result_bound",
+      "passed": true
+    },
+    {
+      "name": "aggregate_bounds",
+      "passed": true
+    },
+    {
+      "name": "scope",
+      "passed": true
+    }
+  ],
+  "aggregate_arithmetic": {
+    "operations": 4863,
+    "gcd_steps": 8053
+  },
+  "result": {
+    "bytes": 92555,
+    "sha256": "5a7e8ff6a0141cd658e91867a57469d2bdbcccc63a05c6d4557f7e58673ac61d",
+    "within_output_cap": true
+  },
+  "scope": "Four fixed algebraic optimizer cases and one separately counted F=0 value probe. No actual parameter update or sampling, no cost/statistical bound calibration, no model/NDU improvement or deployment claim."
+}
