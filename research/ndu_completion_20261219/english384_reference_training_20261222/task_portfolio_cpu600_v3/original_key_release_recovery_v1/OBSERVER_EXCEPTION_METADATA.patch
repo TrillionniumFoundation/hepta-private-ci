@@ -1,0 +1,27 @@
+--- a/colab_original_release_observer_v1.py
++++ b/colab_original_release_observer_v2.py
+@@ -157,7 +157,7 @@
+         try:
+             if event == "line" and frame.f_lineno in MILESTONE_LINES.get(name, ()):
+                 self.lines.add((name, frame.f_lineno, frame.f_code.co_name))
+-            if event == "exception" and not isinstance(arg[1], (StopIteration, GeneratorExit, SystemExit)):
++            if event == "exception":
+                 self.event_count += 1
+                 self.events.append({
+                     "sequence": self.event_count, "source": name,
+@@ -234,10 +234,13 @@
+                 runpy.run_path(plan.command[5], run_name="__main__")
+                 rc = 0
+             except SystemExit as exc:
+-                rc = 0 if exc.code is None else exc.code if type(exc.code) is int else 2
++                rc = 0 if exc.code is None else int(exc.code) if isinstance(exc.code, int) else 1
++            except KeyboardInterrupt as exc:
++                out["uncaught_original_exception"] = safe_exception(exc)
++                rc = 130
+             except BaseException as exc:
+                 out["uncaught_original_exception"] = safe_exception(exc)
+-                rc = 2
++                rc = 1
+             finally:
+                 sys.settrace(None)
+         out["original_exit_code"] = rc
