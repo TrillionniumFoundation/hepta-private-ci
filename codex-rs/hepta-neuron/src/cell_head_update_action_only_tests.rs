@@ -268,3 +268,132 @@ fn one_hot_retention_refuses_wrong_action_even_when_squared_error_improves() -> 
     assert_eq!(learner.attempt_receipt(), Some(&receipt));
     Ok(())
 }
+
+#[test]
+fn action_only_and_statistics_reject_parent_anchor_objective_before_fit() -> TestResult {
+    let mut f = fixture()?;
+    let statistics = CellHeadActionOnlyStatisticsV1::from_samples(
+        &f.binding,
+        &f.supervision,
+        &f.data.data.scope,
+        &f.data.parent,
+        &f.data.data.training,
+    )?;
+    assert!(
+        CellHeadUpdateLearnerV1::new_for_action_only_with_objective(
+            &f.binding,
+            &f.supervision,
+            &f.data.parent,
+            &f.data.data,
+            &f.data.plan,
+            f.data.objective,
+            &f.data.anchors,
+        )
+        .is_ok()
+    );
+    assert!(
+        CellHeadUpdateLearnerV1::new_for_action_only_statistics_with_objective(
+            &f.binding,
+            &f.supervision,
+            &f.data.parent,
+            &f.data.data,
+            &f.data.plan,
+            &statistics,
+            f.data.objective,
+            &f.data.anchors,
+        )
+        .is_ok()
+    );
+    f.data.anchors = vec![CellHeadRetentionAnchorV1 {
+        row_id: d("unsupported-action-only-anchor"),
+        source_digest: d("unsupported-action-only-anchor-source"),
+        features: features(
+            f.data.parent.head(),
+            f.data.parent.head().generation(),
+            vec![Q / 7, Q / 5],
+        )?,
+    }];
+    f.data.objective = CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight: 4.0 };
+    assert!(matches!(
+        CellHeadUpdateLearnerV1::new_for_action_only_with_objective(
+            &f.binding,
+            &f.supervision,
+            &f.data.parent,
+            &f.data.data,
+            &f.data.plan,
+            f.data.objective,
+            &f.data.anchors,
+        ),
+        Err(CellExecutionError::InvalidInput)
+    ));
+    assert!(matches!(
+        CellHeadUpdateLearnerV1::new_for_action_only_statistics_with_objective(
+            &f.binding,
+            &f.supervision,
+            &f.data.parent,
+            &f.data.data,
+            &f.data.plan,
+            &statistics,
+            f.data.objective,
+            &f.data.anchors,
+        ),
+        Err(CellExecutionError::InvalidInput)
+    ));
+    Ok(())
+}
+
+#[test]
+fn action_only_explicit_objective_refuses_each_unsupported_component() -> TestResult {
+    let f = fixture()?;
+    let statistics = CellHeadActionOnlyStatisticsV1::from_samples(
+        &f.binding,
+        &f.supervision,
+        &f.data.data.scope,
+        &f.data.parent,
+        &f.data.data.training,
+    )?;
+    let anchors = vec![CellHeadRetentionAnchorV1 {
+        row_id: d("unsupported-action-only-anchor"),
+        source_digest: d("unsupported-action-only-anchor-source"),
+        features: features(
+            f.data.parent.head(),
+            f.data.parent.head().generation(),
+            vec![Q / 7, Q / 5],
+        )?,
+    }];
+    for (objective, has_anchors) in [
+        (CellHeadUpdateObjectiveV1::Ridge, true),
+        (
+            CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight: 4.0 },
+            false,
+        ),
+    ] {
+        let selected = if has_anchors { &anchors[..] } else { &[] };
+        assert!(matches!(
+            CellHeadUpdateLearnerV1::new_for_action_only_with_objective(
+                &f.binding,
+                &f.supervision,
+                &f.data.parent,
+                &f.data.data,
+                &f.data.plan,
+                objective,
+                selected,
+            ),
+            Err(CellExecutionError::InvalidInput)
+        ));
+        assert!(matches!(
+            CellHeadUpdateLearnerV1::new_for_action_only_statistics_with_objective(
+                &f.binding,
+                &f.supervision,
+                &f.data.parent,
+                &f.data.data,
+                &f.data.plan,
+                &statistics,
+                objective,
+                selected,
+            ),
+            Err(CellExecutionError::InvalidInput)
+        ));
+    }
+    Ok(())
+}

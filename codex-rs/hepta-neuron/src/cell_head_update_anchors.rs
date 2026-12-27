@@ -148,3 +148,54 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         Ok(learner)
     }
 }
+
+impl<'a> CellHeadUpdateLearnerV1<'a> {
+    /// Compatibility entry for an explicitly supplied action-only objective.
+    /// Parent-output anchors remain unsupported on this path. The separate
+    /// ordinary objective constructor does not authorize action-only fitting.
+    pub fn new_for_action_only_with_objective(
+        binding: &crate::CellActionHeadBindingV1,
+        supervision: &crate::CellActionHeadTrainingSpecV1,
+        parent: &'a CellHeadArtifactV1,
+        data: &'a CellHeadUpdateDatasetV1,
+        plan: &'a CellHeadUpdatePlanV1,
+        objective: CellHeadUpdateObjectiveV1,
+        anchors: &[CellHeadRetentionAnchorV1],
+    ) -> Result<Self, CellExecutionError> {
+        // Preserve the original parent/context refusal before considering the
+        // objective. The remaining original pre-objective checks also refuse
+        // with InvalidInput; no fit, retained state, or owner is created here.
+        supervision.context_digest(
+            binding,
+            &data.scope,
+            parent,
+            crate::cell_head_ridge::TargetChannels::ActionOnlyOneHot,
+        )?;
+        if !matches!(objective, CellHeadUpdateObjectiveV1::Ridge) || !anchors.is_empty() {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        Self::new_for_action_only(binding, supervision, parent, data, plan)
+    }
+
+    /// The same original refusal for a complete, independently validated
+    /// action-only statistics input. A refused objective cannot enter the fit.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new_for_action_only_statistics_with_objective(
+        binding: &crate::CellActionHeadBindingV1,
+        supervision: &crate::CellActionHeadTrainingSpecV1,
+        parent: &'a CellHeadArtifactV1,
+        data: &'a CellHeadUpdateDatasetV1,
+        plan: &'a CellHeadUpdatePlanV1,
+        statistics: &'a crate::CellHeadActionOnlyStatisticsV1,
+        objective: CellHeadUpdateObjectiveV1,
+        anchors: &[CellHeadRetentionAnchorV1],
+    ) -> Result<Self, CellExecutionError> {
+        statistics
+            .validate_update_inputs(binding, supervision, &data.scope, parent, &data.training)
+            .map_err(|_| CellExecutionError::InvalidInput)?;
+        if !matches!(objective, CellHeadUpdateObjectiveV1::Ridge) || !anchors.is_empty() {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        Self::new_for_action_only_statistics(binding, supervision, parent, data, plan, statistics)
+    }
+}

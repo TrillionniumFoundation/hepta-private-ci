@@ -19,6 +19,9 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         if !(1..=1024 * 1024).contains(&max_bytes) {
             return Err(LockedFileCasErrorV1::Capacity);
         }
+        self.file
+            .check_process()
+            .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
         let observed = (|| {
             let position = self.file.stream_position().map_err(io_error)?;
             let read = (|| {

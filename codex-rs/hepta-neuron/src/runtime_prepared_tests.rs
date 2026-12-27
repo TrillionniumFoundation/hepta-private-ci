@@ -313,3 +313,6 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
 #[cfg(unix)]
 #[path = "runtime_durable_tests.rs"]
 mod durable_tests;
+
+#[path = "runtime_terminal_prepared_tests.rs"]
+mod terminal_prepared_tests;

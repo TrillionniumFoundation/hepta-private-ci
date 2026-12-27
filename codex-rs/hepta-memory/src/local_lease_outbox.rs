@@ -3930,7 +3930,8 @@ pub(crate) async fn load_lease_chain(
         if sequence != u64::try_from(index + 1).unwrap_or(u64::MAX) {
             return Err(corrupt("lease sequence is not contiguous"));
         }
-        let owner = parse_agent(row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(row, "owner_agent_id", expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("local lease journal contains a foreign owner"));
         }
@@ -4049,12 +4050,12 @@ pub(crate) async fn load_lease_chain(
 /// release, rollback, or timeout expiry while rejecting forged rows that carry
 /// a generation/fence never granted by the lease journal. `load_lease_chain`
 /// validates every row's digest and transition shape before this helper is
-/// called, and the set deduplicates the terminal copy of each tuple.
+/// called, and the per-generation sets deduplicate the terminal copy of each tuple.
 async fn active_lease_fences(
     transaction: &mut Transaction<'_, Sqlite>,
     lease_id: &str,
     expected_owner: &AgentId,
-) -> Result<BTreeSet<(u64, String)>, LocalLeaseOutboxError> {
+) -> Result<BTreeMap<u64, BTreeSet<String>>, LocalLeaseOutboxError> {
     let rows = sqlx::query(
         "SELECT owner_agent_id, generation, fencing_token
          FROM cognitive_local_leases
@@ -4064,9 +4065,10 @@ async fn active_lease_fences(
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
-    let mut fences = BTreeSet::new();
+    let mut fences = BTreeMap::new();
     for row in rows {
-        let owner = parse_agent(&row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(&row, "owner_agent_id", expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("lease fence history contains a foreign owner"));
         }
@@ -4076,7 +4078,10 @@ async fn active_lease_fences(
             .try_get("fencing_token")
             .map_err(crate::cognitive_store::unavailable)?;
         validate_text(&fencing_token, "fencing token", /*max_bytes*/ 256)?;
-        fences.insert((generation, fencing_token));
+        fences
+            .entry(generation)
+            .or_insert_with(BTreeSet::new)
+            .insert(fencing_token);
     }
     Ok(fences)
 }
@@ -4281,7 +4286,11 @@ async fn verify_operation_ledger(
             outbox_id: row
                 .try_get("outbox_id")
                 .map_err(crate::cognitive_store::unavailable)?,
-            owner_agent_id: parse_agent(&row, "owner_agent_id")?,
+            owner_agent_id: row_digest::agent_from_row_with_expected(
+                &row,
+                "owner_agent_id",
+                expected_owner,
+            )?,
             generation: read_u64(&row, "generation")?,
             fencing_token: row
                 .try_get("fencing_token")
@@ -4526,7 +4535,7 @@ async fn verify_event_chain(
     // after a terminal outcome and `current_outcome` would silently downgrade
     // the occurrence back to a non-terminal/quarantined state.
     let mut outcome_states = BTreeMap::new();
-    let mut seen_kinds = BTreeSet::new();
+    let mut seen_kinds = BTreeMap::new();
     let mut events = Vec::with_capacity(rows.len());
     for (index, row) in rows.iter().enumerate() {
         let sequence = read_u64(row, "event_sequence")?;
@@ -4539,7 +4548,8 @@ async fn verify_event_chain(
         let occurrence_key: String = row
             .try_get("occurrence_key")
             .map_err(crate::cognitive_store::unavailable)?;
-        let owner = parse_agent(row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(row, "owner_agent_id", expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("event journal contains a foreign owner"));
         }
@@ -4552,7 +4562,10 @@ async fn verify_event_chain(
             "event fencing token",
             /*max_bytes*/ 256,
         )?;
-        if !lease_fences.contains(&(generation, fencing_token.clone())) {
+        if !lease_fences
+            .get(&generation)
+            .is_some_and(|tokens| tokens.contains(fencing_token.as_str()))
+        {
             return Err(corrupt(
                 "event row references a generation/fencing token never active in the lease history",
             ));
@@ -4569,10 +4582,12 @@ async fn verify_event_chain(
             Sha256Digest::for_bytes(payload_json.as_bytes()),
             "event payload digest mismatch",
         )?;
-        let previous_sha256 = digest_from_row(row, "previous_sha256")?;
-        if previous_sha256 != previous {
-            return Err(corrupt("event previous digest mismatch"));
-        }
+        let previous_sha256 = row_digest::checked_digest_from_row(
+            row,
+            "previous_sha256",
+            previous.clone(),
+            "event previous digest mismatch",
+        )?;
         let event_sha256 = row_digest::checked_digest_from_row(
             row,
             "event_sha256",
@@ -4649,11 +4664,24 @@ pub(crate) async fn verify_event_chain_integrity(
 /// contains a duplicate kind or a transition after a terminal outcome.
 fn advance_outcome_state(
     states: &mut BTreeMap<String, LocalOutcomeState>,
-    seen_kinds: &mut BTreeSet<(String, String)>,
+    seen_kinds: &mut BTreeMap<String, Vec<String>>,
     occurrence_key: &str,
     kind: &str,
 ) -> Result<(), LocalLeaseOutboxError> {
-    if !seen_kinds.insert((occurrence_key.to_string(), kind.to_string())) {
+    let inserted = if let Some(kinds) = seen_kinds.get_mut(occurrence_key) {
+        if kinds.iter().any(|seen| seen == kind) {
+            false
+        } else {
+            kinds.push(kind.to_string());
+            true
+        }
+    } else {
+        let mut kinds = Vec::with_capacity(/*capacity*/ 4);
+        kinds.push(kind.to_string());
+        seen_kinds.insert(occurrence_key.to_string(), kinds);
+        true
+    };
+    if !inserted {
         return Err(corrupt(format!(
             "occurrence {occurrence_key} contains duplicate {kind} transition"
         )));
@@ -4718,7 +4746,11 @@ fn advance_outcome_state(
             )));
         }
     };
-    states.insert(occurrence_key.to_string(), next);
+    if let Some(state) = states.get_mut(occurrence_key) {
+        *state = next;
+    } else {
+        states.insert(occurrence_key.to_string(), next);
+    }
     Ok(())
 }
 
@@ -4751,7 +4783,7 @@ fn ensure_no_unresolved_outcomes_except(
     excluded_occurrence: Option<&str>,
 ) -> Result<(), LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
-    let mut seen_kinds = BTreeSet::new();
+    let mut seen_kinds = BTreeMap::new();
     let mut current_occurrences = BTreeSet::new();
     for event in events {
         // A successor outcome still depends on its predecessor admission.
@@ -4832,7 +4864,8 @@ async fn verify_outbox_chain(
         let occurrence_key: String = row
             .try_get("occurrence_key")
             .map_err(crate::cognitive_store::unavailable)?;
-        let owner = parse_agent(row, "owner_agent_id")?;
+        let owner =
+            row_digest::agent_from_row_with_expected(row, "owner_agent_id", expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("outbox contains a foreign owner"));
         }
@@ -4845,7 +4878,10 @@ async fn verify_outbox_chain(
             "outbox fencing token",
             /*max_bytes*/ 256,
         )?;
-        if !lease_fences.contains(&(generation, fencing_token.clone())) {
+        if !lease_fences
+            .get(&generation)
+            .is_some_and(|tokens| tokens.contains(fencing_token.as_str()))
+        {
             return Err(corrupt(
                 "outbox row references a generation/fencing token never active in the lease history",
             ));
@@ -4862,10 +4898,12 @@ async fn verify_outbox_chain(
             Sha256Digest::for_bytes(payload_json.as_bytes()),
             "outbox payload digest mismatch",
         )?;
-        let previous_sha256 = digest_from_row(row, "previous_sha256")?;
-        if previous_sha256 != previous {
-            return Err(corrupt("outbox previous digest mismatch"));
-        }
+        let previous_sha256 = row_digest::checked_digest_from_row(
+            row,
+            "previous_sha256",
+            previous.clone(),
+            "outbox previous digest mismatch",
+        )?;
         let outbox_sha256 = row_digest::checked_digest_from_row(
             row,
             "outbox_sha256",
@@ -5427,7 +5465,7 @@ async fn current_outcome(
     .await
     .map_err(crate::cognitive_store::unavailable)?;
     let mut states = BTreeMap::new();
-    let mut seen_kinds = BTreeSet::new();
+    let mut seen_kinds = BTreeMap::new();
     for row in rows {
         let event = checked_event_row(lease_id, &row)?;
         if event.owner_agent_id != *owner {

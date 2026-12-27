@@ -85,7 +85,7 @@ pub(super) fn canonical_controls(
         .unwrap();
         let selector = roles.evidence(
             /*index*/ 3,
-            &eval::selection_signing_payload_v1(prepared.receipt()).unwrap(),
+            &eval::selection_signing_payload_v3(prepared.receipt()).unwrap(),
             micros(),
         );
         let early = eval::admit_self_evolution_selection_v1(
@@ -133,7 +133,7 @@ pub(super) fn canonical_controls(
         .unwrap();
         let selector = roles.evidence(
             /*index*/ 3,
-            &eval::selection_signing_payload_v1(prepared.receipt()).unwrap(),
+            &eval::selection_signing_payload_v2(prepared.receipt()).unwrap(),
             micros(),
         );
         let compatibility =

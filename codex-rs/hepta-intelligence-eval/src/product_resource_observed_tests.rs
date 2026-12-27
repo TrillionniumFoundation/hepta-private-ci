@@ -7,11 +7,26 @@ fn original_bundle_observation_profile_requires_its_own_attestation_and_reaches_
     let temporal = fixture.produce().expect("real product resource producer");
     let (qualification, bundle, evidence) = fixture.qualify(&temporal);
     let original_resource_evidence = fixture.resource_evidence.clone();
+    // The producer seals canonical metric order. The pre-freeze fixture order
+    // remains a concrete mismatch at this exact observation boundary.
+    assert!(matches!(
+        crate::cell_split_resource_observation_signing_payload_v2(
+            &temporal,
+            &fixture.resources,
+            &bundle,
+            &fixture.original.roles,
+            &fixture.timing,
+            fixture.profile.minimum_future_window_micros,
+        ),
+        Err(crate::CellSplitEvaluationErrorV1::Binding(
+            "sealed product bundle"
+        ))
+    ));
     let payload = crate::cell_split_resource_observation_signing_payload_v2(
         &temporal,
         &fixture.resources,
         &bundle,
-        &fixture.original.roles,
+        &temporal.product_plan.metric_roles,
         &fixture.timing,
         fixture.profile.minimum_future_window_micros,
     )
@@ -34,7 +49,7 @@ fn original_bundle_observation_profile_requires_its_own_attestation_and_reaches_
                 temporal: &temporal,
                 qualification: &qualification,
                 bundle: bundle.clone(),
-                roles: fixture.original.roles.clone(),
+                roles: temporal.product_plan.metric_roles.clone(),
                 evidence: &evidence,
                 timing: &fixture.timing,
                 resources: &fixture.resources,

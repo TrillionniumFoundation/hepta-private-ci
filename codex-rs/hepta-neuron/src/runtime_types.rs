@@ -415,6 +415,14 @@ pub enum NeuronRuntimeError {
     RecoveryWitnessMismatch,
     PendingReconciliation,
     NduStaleAfterEffect,
+    Terminal(crate::NeuronTerminalStoreErrorV1),
+    TerminalAfterCommit {
+        anchor: JournalAnchor,
+        error: crate::NeuronTerminalStoreErrorV1,
+    },
+    CommittedResultUnavailable {
+        anchor: JournalAnchor,
+    },
     /// A caller-supplied model callback is not a product inference-control adapter.
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),
@@ -436,6 +444,12 @@ impl fmt::Display for NeuronRuntimeError {
 }
 
 impl StdError for NeuronRuntimeError {}
+
+impl From<crate::NeuronTerminalStoreErrorV1> for NeuronRuntimeError {
+    fn from(error: crate::NeuronTerminalStoreErrorV1) -> Self {
+        Self::Terminal(error)
+    }
+}
 
 impl From<crate::NeuronRuntimeBindingErrorV2> for NeuronRuntimeError {
     fn from(error: crate::NeuronRuntimeBindingErrorV2) -> Self {
@@ -618,4 +632,16 @@ pub(crate) fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), Neuro
     bytes.extend_from_slice(&length.to_be_bytes());
     bytes.extend_from_slice(raw);
     Ok(())
+}
+
+pub(crate) fn body_digest_for_profile(
+    head_digest: Digest32,
+    generation: Generation,
+    input: &NeuronTickInputV1,
+) -> Digest32 {
+    let mut bytes = b"hepta.neuron.body-binding.v1".to_vec();
+    bytes.extend_from_slice(head_digest.as_array());
+    bytes.extend_from_slice(&generation.get().to_be_bytes());
+    bytes.extend_from_slice(&input.body_generation.unwrap_or(/*default*/ 0).to_be_bytes());
+    Digest32::of_bytes(&bytes)
 }

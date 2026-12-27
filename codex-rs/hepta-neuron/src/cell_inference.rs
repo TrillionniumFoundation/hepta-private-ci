@@ -14,6 +14,7 @@ use crate::NeuronModelPort;
 use crate::NeuronModelRequestV1;
 use crate::cell::CellPreparationModeV1;
 use crate::cell::prepare_from_snapshot;
+use crate::cell_binding::canonical_cell_step_request_digest_v1;
 use crate::cell_binding::semantic_request_digest;
 use crate::cell_types::*;
 use crate::runtime_types::validate_model_output;
@@ -183,13 +184,13 @@ pub fn recover_cell_inference(
     readback: &mut impl CellInferenceReadbackPortV1,
     now_micros: u64,
 ) -> Result<InferredCellStepV1, CellExecutionError> {
+    let digest = canonical_cell_step_request_digest_v1(definition, &input)?;
     let pending = owner
         .pending_inference(&input.scope)?
         .ok_or(CellExecutionError::InferenceNotAdmitted)?;
     if now_micros < pending.admitted_at_micros {
         return Err(CellExecutionError::DeadlineExceeded);
     }
-    let digest = semantic_request_digest(definition.semantic_digest()?, &input);
     if pending.operation_id != input.operation_id || pending.semantic_request_digest != digest {
         return Err(CellExecutionError::OperationConflict);
     }

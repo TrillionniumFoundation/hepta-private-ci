@@ -7,7 +7,7 @@ fn shadow_rechecks_current_witness_before_model_dispatch() {
     let fixture = Fixture::new();
     let native = native_config();
     let witness = MemoryWitness::default();
-    let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
         fixture.file(),
         native.clone(),
         scope(),
@@ -65,7 +65,7 @@ fn shadow_witness_change_during_model_does_not_append_a_frame() {
     let fixture = Fixture::new();
     let native = native_config();
     let witness = MemoryWitness::default();
-    let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
         fixture.file(),
         native.clone(),
         scope(),
@@ -95,7 +95,7 @@ fn shadow_checks_registered_scope_and_durable_frontier_before_another_model_call
     let fixture = Fixture::new();
     let native = native_config();
     let witness = MemoryWitness::default();
-    let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
         fixture.file(),
         native.clone(),
         scope(),

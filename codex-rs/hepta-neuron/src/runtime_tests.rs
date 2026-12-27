@@ -950,3 +950,12 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     checked(recovered.tick(&mut model, input(5, final_anchor.checkpoint_digest)));
     assert_eq!(model.calls, 1);
 }
+
+#[path = "runtime_chain_recovery_tests.rs"]
+mod chain_recovery_tests;
+
+#[path = "runtime_terminal_tests.rs"]
+mod terminal_tests;
+
+#[path = "runtime_shadow_original_tests.rs"]
+mod shadow_original_tests;

@@ -91,3 +91,45 @@ async fn digest_comparison_preserves_original_sqlite_and_format_errors() -> Test
     connection.close().await?;
     Ok(())
 }
+
+#[tokio::test]
+async fn owner_comparison_preserves_sqlite_and_canonical_identity_errors() -> TestResult {
+    let mut connection = SqliteConnection::connect(":memory:").await?;
+    let expected = codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d53")?;
+    for stored in [
+        expected.as_str(),
+        "018f4f72-5f8f-7cc1-8f55-df9fb3aa2d54",
+        "",
+        "018F4F72-5F8F-7CC1-8F55-DF9FB3AA2D53",
+        "018f4f72-5f8f-0cc1-8f55-df9fb3aa2d53",
+        "018f4f72-5f8f-9cc1-8f55-df9fb3aa2d53",
+        "018f4f72-5f8f-7cc1-7f55-df9fb3aa2d53",
+        "018f4f72_5f8f-7cc1-8f55-df9fb3aa2d53",
+        "018f4f72-5f8f-7cc1-8f55-df9fb3aa2d5\0",
+    ] {
+        let row = sqlx::query("SELECT ? AS owner")
+            .bind(stored)
+            .fetch_one(&mut connection)
+            .await?;
+        let original = super::super::parse_agent(&row, "owner").map_err(|error| error.to_string());
+        let actual = super::agent_from_row_with_expected(&row, "owner", &expected)
+            .map_err(|error| error.to_string());
+        assert_eq!(actual, original);
+    }
+    for query in [
+        "SELECT NULL AS owner",
+        "SELECT 7 AS owner",
+        "SELECT 1.25 AS owner",
+        "SELECT x'616263' AS owner",
+        "SELECT CAST(x'80' AS TEXT) AS owner",
+        "SELECT 'missing' AS another_column",
+    ] {
+        let row = sqlx::query(query).fetch_one(&mut connection).await?;
+        let original = super::super::parse_agent(&row, "owner").map_err(|error| error.to_string());
+        let actual = super::agent_from_row_with_expected(&row, "owner", &expected)
+            .map_err(|error| error.to_string());
+        assert_eq!(actual, original);
+    }
+    connection.close().await?;
+    Ok(())
+}

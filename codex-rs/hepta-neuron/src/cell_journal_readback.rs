@@ -79,7 +79,11 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
         let replayed = replay_journal(&mut file, &header, &specs, max_records, Some(head))?;
         if !replayed.complete || replayed.head != Some(head) {
-            return Err(CellExecutionError::CommitUncertain);
+            return Err(if current.is_some() {
+                CellExecutionError::AcknowledgedHistoryMissing
+            } else {
+                CellExecutionError::CommitUncertain
+            });
         }
         let readback = Self {
             _file: file,

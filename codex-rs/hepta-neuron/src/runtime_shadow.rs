@@ -150,37 +150,6 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
-    pub fn bootstrap_shadow(
-        file: File,
-        native: SparseConfig,
-        scope: JournalScope,
-        max_records: usize,
-        config: NeuronShadowConfigV1,
-        witness: W,
-    ) -> Result<NeuronShadowRuntimeV1<W>, NeuronRuntimeError> {
-        NeuronShadowRuntimeV1::bootstrap_shadow(file, native, scope, max_records, config, witness)
-    }
-
-    pub fn recover_shadow(
-        file: File,
-        native: SparseConfig,
-        scope: JournalScope,
-        max_records: usize,
-        config: NeuronShadowConfigV1,
-        anchor: JournalAnchor,
-        witness: W,
-    ) -> Result<NeuronShadowRuntimeV1<W>, NeuronRuntimeError> {
-        NeuronShadowRuntimeV1::recover_shadow(
-            file,
-            native,
-            scope,
-            max_records,
-            config,
-            anchor,
-            witness,
-        )
-    }
-
     /// Existing calibrated owners cannot be relabelled as shadow owners.
     pub fn tick_shadow(
         &mut self,

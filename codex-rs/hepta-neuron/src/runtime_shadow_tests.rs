@@ -8,7 +8,7 @@ fn shadow_advances_actual_journal_and_recovers_without_calibrated_publication() 
     let native = native_config();
     let config = NeuronShadowConfigV1::from(&runtime_config(&native));
     let witness = MemoryWitness::default();
-    let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
         fixture.file(),
         native.clone(),
         scope(),
@@ -33,7 +33,7 @@ fn shadow_advances_actual_journal_and_recovers_without_calibrated_publication() 
     let anchor = checked(runtime.current_anchor()).expect("committed shadow anchor");
     assert_eq!(checked(witness.current()), Some(anchor));
     drop(runtime);
-    let mut recovered = checked(NeuronRuntime::recover_shadow(
+    let mut recovered = checked(crate::NeuronShadowRuntimeV1::recover_shadow(
         fixture.file(),
         native,
         scope(),
@@ -54,7 +54,7 @@ fn shadow_witness_reconciliation_keeps_one_model_call_and_rejects_another_tick()
     let native = native_config();
     let config = NeuronShadowConfigV1::from(&runtime_config(&native));
     let witness = MemoryWitness::default();
-    let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
         fixture.file(),
         native,
         scope(),
@@ -89,7 +89,7 @@ fn shadow_identity_failure_does_not_commit_and_calibrated_profile_cannot_enter_s
     let fixture = Fixture::new();
     let native = native_config();
     let calibrated = runtime_config(&native);
-    let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
+    let mut runtime = checked(crate::NeuronShadowRuntimeV1::bootstrap_shadow(
         fixture.file(),
         native.clone(),
         scope(),

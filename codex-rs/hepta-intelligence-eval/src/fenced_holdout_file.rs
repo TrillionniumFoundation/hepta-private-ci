@@ -6,6 +6,12 @@
 //! independently retained minimum anchor and fails closed on rollback.
 //! Every load and CAS replays the same physical grammar. Observed uncertainty
 //! poisons this handle; the poison is not a persistent cross-process fence.
+//!
+//! On Unix, constructors take sole cooperative lock-management authority.
+//! Externally prelocked or active aliases are unsupported; passive references
+//! are supported. Acquired locks are explicitly released on constructor error
+//! and owner drop. Fork-inherited stores cannot perform operations.
+//! Non-Unix owners also explicitly unlock on drop, without the Unix registry.
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -84,6 +90,14 @@ pub struct LockedFileFinalHoldoutCasStoreV1 {
 }
 
 impl LockedFileFinalHoldoutCasStoreV1 {
+    /// Takes sole cooperative lock-management authority over this file.
+    ///
+    /// On Unix, passive aliases are supported; externally prelocked files or
+    /// active aliases that lock, unlock, write, or act as owners are unsupported.
+    /// Successful acquisition is explicitly released on constructor error and
+    /// final owner drop. Unlock failure quarantines the local reservation.
+    /// Fork-inherited stores cannot perform operations. A child must exec before
+    /// creating stores if the process registry was initialized before fork.
     pub fn create(file: File, binding: Digest32) -> Result<Self, LockedFileCasErrorV1> {
         let mut file = acquire(file, binding)?;
         if file.metadata().map_err(io_error)?.len() != 0 {
@@ -116,6 +130,15 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         Ok(store)
     }
 
+    /// Takes sole cooperative lock-management authority over this file.
+    ///
+    /// On Unix, passive aliases are supported; externally prelocked files or
+    /// active aliases that lock, unlock, write, or act as owners are unsupported.
+    /// Successful acquisition is explicitly released on constructor error and
+    /// final owner drop. Unlock failure quarantines the local reservation.
+    /// Fork-inherited stores cannot perform operations. A child must exec before
+    /// creating stores if the process registry was initialized before fork.
+    ///
     /// Recover the original physical history against the retained minimum
     /// prefix. This never initializes, repairs or advances an external anchor.
     pub fn recover(
@@ -218,6 +241,7 @@ impl LockedFileFinalHoldoutCasStoreV1 {
 
     /// Last physically verified anchor, suitable as a retained recovery floor.
     /// This metadata accessor is not a fresh CURRENT read; load checks the file.
+    /// Cached metadata is not proof of current ownership after fork.
     #[must_use]
     pub fn anchor(&self) -> Option<FinalHoldoutCasAnchorV1> {
         self.state.as_ref().map(record_anchor)

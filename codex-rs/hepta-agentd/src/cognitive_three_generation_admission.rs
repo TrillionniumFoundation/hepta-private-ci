@@ -405,7 +405,7 @@ pub(super) fn evaluate(
     )?;
     let selector = roles.evidence(
         /*index*/ 3,
-        &eval::selection_signing_payload_v1(prepared.receipt()).unwrap(),
+        &eval::selection_signing_payload_v3(prepared.receipt()).unwrap(),
         micros(),
     );
     let selected =

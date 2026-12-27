@@ -48,6 +48,7 @@ pub(crate) struct NativeCaptureProcessServerV1 {
 }
 
 impl NativeCaptureProcessServerV1 {
+    #[cfg(unix)]
     pub(crate) async fn bind(
         owner: NativeCaptureProcessBootstrapV1,
         state: Arc<AgentdState>,
@@ -67,6 +68,18 @@ impl NativeCaptureProcessServerV1 {
             cancellation,
             capture_lane: Arc::new(Semaphore::new(1)),
         })
+    }
+
+    #[cfg(not(unix))]
+    pub(crate) async fn bind(
+        owner: NativeCaptureProcessBootstrapV1,
+        state: Arc<AgentdState>,
+        _cancellation: CancellationToken,
+    ) -> Result<Self, AgentdError> {
+        owner.require_identity(state.identity())?;
+        Err(AgentdError::Invalid(
+            "native capture process requires Unix".to_owned(),
+        ))
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {

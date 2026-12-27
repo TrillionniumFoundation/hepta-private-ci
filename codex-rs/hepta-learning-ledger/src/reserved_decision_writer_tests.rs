@@ -443,7 +443,9 @@ fn current_trust_rotation_cannot_rebind_original_reservation_or_erase_history() 
 #[test]
 fn reserved_decision_lost_ack_reconciles_only_the_original_signed_attempt() {
     let fixture = Fixture::new();
-    let mut writer = fixture.writer();
+    let mut writer = fixture.writer_with_trust(activated_trust_until(
+        /*expires_at*/ 100, /*now*/ 50,
+    ));
     let request = reserved_request(&mut writer);
     let evidence = sign_reserved(&writer, &request);
     drop(writer);

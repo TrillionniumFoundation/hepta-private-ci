@@ -11,6 +11,7 @@ use std::collections::BTreeMap;
 use std::error::Error;
 use std::fmt;
 use std::fs::File;
+use std::io::Seek;
 use std::io::Write;
 
 use codex_hepta_types::CellCachePolicyV1;
@@ -150,6 +151,7 @@ pub enum CellStateMigrationErrorV1 {
     ReceiptMismatch(StableId),
     FenceMismatch,
     InvalidState,
+    InvalidPayloadFile,
     BatchCommitMismatch,
     UnsupportedPolicy(&'static str),
     Io(std::io::ErrorKind),
@@ -227,6 +229,10 @@ impl CellStateMigrationV1 {
     /// the owner can reject a child vector projected with a different mapping.
     /// The child vector must still carry the exact acknowledged parent digest;
     /// this is the common migration boundary for both kernels.
+    ///
+    /// The caller must supply projections from the admitted kernel, not from
+    /// an untrusted producer. Public payloads and self-digests bind structure;
+    /// they cannot prove the numeric values came from the parent checkpoint.
     pub fn begin_from_children(
         operation_id: StableId,
         contract: &CellSplitV1,
@@ -240,7 +246,7 @@ impl CellStateMigrationV1 {
         if parent_anchor.sequence == 0 || parent_anchor.checkpoint_digest.is_zero() {
             return Err(CellStateMigrationErrorV1::InvalidParentAnchor);
         }
-        let bound_plan = CellStateSplitPlanV1::from_contract(
+        let bound_plan = CellStateSplitPlanV1::from_pre_evaluation_contract(
             contract,
             plan.temporal_partitions.clone(),
             plan.activation_partitions.clone(),
@@ -249,6 +255,17 @@ impl CellStateMigrationV1 {
         if bound_plan != *plan {
             return Err(CellStateMigrationErrorV1::InvalidContract);
         }
+        let temporal_width = plan
+            .temporal_partitions
+            .iter()
+            .try_fold(0_usize, |total, part| total.checked_add(part.len()))
+            .ok_or(CellStateMigrationErrorV1::InvalidContract)?;
+        let activation_width = plan
+            .activation_partitions
+            .iter()
+            .try_fold(0_usize, |total, part| total.checked_add(part.len()))
+            .ok_or(CellStateMigrationErrorV1::InvalidContract)?;
+        plan.validate_dimensions(temporal_width, activation_width)?;
         if children.len() != contract.children.len() {
             return Err(CellStateMigrationErrorV1::ChildCount);
         }
@@ -267,7 +284,22 @@ impl CellStateMigrationV1 {
             .collect::<std::collections::BTreeSet<_>>();
         let mut seen = std::collections::BTreeSet::new();
         for child in &children {
+            let child_index = plan
+                .child_cell_ids
+                .iter()
+                .position(|id| id == &child.child_cell_id)
+                .ok_or_else(|| {
+                    CellStateMigrationErrorV1::UnknownChild(child.child_cell_id.clone())
+                })?;
             if child.parent_cell_id != contract.parent_cell_id
+                || child.sequence != parent_anchor.sequence
+                || child.child_scope != plan.child_scopes[child_index]
+                || child.parent_scope != contract.parent_scope_digest
+                || child.temporal_q24.len() != plan.temporal_partitions[child_index].len()
+                || child.activation_q24.len() != plan.activation_partitions[child_index].len()
+                || child.activity_q24.len() != child.activation_q24.len()
+                || child.threshold_q24.len() != child.activation_q24.len()
+                || child.eligibility_q24.len() != child.activation_q24.len()
                 || child.parent_generation != contract.predecessor_generation
                 || child.candidate_generation != contract.successor_generation
                 || child.parent_checkpoint_digest != parent_anchor.checkpoint_digest
@@ -346,7 +378,9 @@ impl CellStateMigrationV1 {
     /// Write one child object to a host-created file and sync it before
     /// returning a receipt. The host must create the file exclusively and sync
     /// its directory; this API never opens paths or overwrites an existing CAS
-    /// object.
+    /// object. The host must retain exclusive access to the empty regular
+    /// file through publication and discard any partial file after an error.
+    /// Directory durability and the atomic batch remain host preconditions.
     pub fn persist_child_state(
         &self,
         child_cell_id: &StableId,
@@ -360,6 +394,14 @@ impl CellStateMigrationV1 {
             .iter()
             .find(|child| &child.child_cell_id == child_cell_id)
             .ok_or_else(|| CellStateMigrationErrorV1::UnknownChild(child_cell_id.clone()))?;
+        let metadata = file
+            .metadata()
+            .map_err(|error| CellStateMigrationErrorV1::Io(error.kind()))?;
+        if !metadata.is_file() || metadata.len() != 0 {
+            return Err(CellStateMigrationErrorV1::InvalidPayloadFile);
+        }
+        file.rewind()
+            .map_err(|error| CellStateMigrationErrorV1::Io(error.kind()))?;
         let bytes = encode_child_state(child);
         file.write_all(&bytes)
             .map_err(|error| CellStateMigrationErrorV1::Io(error.kind()))?;

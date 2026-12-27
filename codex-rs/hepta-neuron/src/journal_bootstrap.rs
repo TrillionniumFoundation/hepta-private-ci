@@ -69,3 +69,24 @@ impl SparseJournal {
         )
     }
 }
+
+impl SparseJournal {
+    pub(crate) fn recover_sealed_successor(
+        &self,
+        file: File,
+        max_records: usize,
+    ) -> Result<Self, JournalError> {
+        if self.poisoned {
+            return Err(JournalError::Poisoned);
+        }
+        let seed = self.current.as_ref().ok_or(JournalError::InvalidAnchor)?;
+        Self::open_successor_with_policy(
+            file,
+            self.config.clone(),
+            self.scope,
+            max_records,
+            seed,
+            RecoveryPolicy::SealedPrefix,
+        )
+    }
+}

@@ -991,3 +991,30 @@ pub use cell_journal::CellOriginalJournalFilesV1;
 pub use cell_journal::CellOriginalJournalObservationV1;
 #[cfg(target_os = "linux")]
 pub use cell_journal::observe_original_guarded_cell_v1;
+
+mod local_checkpoint_binding;
+
+mod terminal_store;
+
+mod trained_cell_v5;
+
+pub use local_checkpoint_binding::NeuronLocalCheckpointBindingV1;
+pub use runtime::NeuronShadowRuntime;
+pub use terminal_store::NeuronTerminalStoreErrorV1;
+pub use trained_cell_v5::MAX_TRAINED_CELL_BYTES_V5;
+pub use trained_cell_v5::MAX_TRAINED_CELLS_V5;
+pub use trained_cell_v5::TRAINED_CELL_CLASSES_V5;
+pub use trained_cell_v5::TRAINED_CELL_ENCODER_WIDTH_V5;
+pub use trained_cell_v5::TRAINED_CELL_WIDTH_V5;
+pub use trained_cell_v5::TrainedCellBundleV5;
+pub use trained_cell_v5::TrainedCellErrorV5;
+pub use trained_cell_v5::TrainedCellHeadV5;
+pub use trained_cell_v5::TrainedCellInputBindingV5;
+pub use trained_cell_v5::TrainedCellModeV5;
+pub use trained_cell_v5::TrainedCellOutputV5;
+pub use trained_cell_v5::trained_cell_compatibility_digest_v5;
+pub use trained_cell_v5::trained_cell_normalization_digest_v5;
+
+#[cfg(all(test, unix))]
+#[path = "cell_state_migration_positive_tests.rs"]
+mod cell_state_migration_positive_tests;
