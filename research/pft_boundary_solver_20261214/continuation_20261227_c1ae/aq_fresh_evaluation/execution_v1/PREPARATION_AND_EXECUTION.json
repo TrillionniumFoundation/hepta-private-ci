@@ -1,0 +1,95 @@
+{
+  "schema": "pft.aq-preparation.selected-receipts.v1",
+  "input_preparation_attempts": 2,
+  "scientific_evaluation_attempts": 1,
+  "dependency_restore": "../DEPENDENCY_RESTORE.json",
+  "input_restores": [
+    {
+      "runtime_job": "1a2b8b02601-49c7-7da",
+      "original_receipt": {
+        "bytes": 30135,
+        "sha256": "16ae1f54dd0d95810e1550e440998a6269cfa8e6d72661bbd11722379c208b66"
+      },
+      "selected": {
+        "schema": "pft.aq-fresh.byte-restoration.v1",
+        "success": false,
+        "error": {
+          "message": "whole restoration deadline exceeded; partials retained",
+          "type": "TimeoutError"
+        },
+        "ready_for_separate_evaluation": false,
+        "scientific_evaluate_started": false,
+        "validation_file_accesses_by_script": 0,
+        "deadline_seconds": 300,
+        "preparation_wall_seconds": 300.0033134468831,
+        "preparation_cpu_seconds": 0.6408097389999999,
+        "downloaded_artifact_body_bytes": 21096085,
+        "reused_verified_bytes": 0,
+        "local_assembly_bytes_written": 15216652,
+        "network_automatic_retries": 0,
+        "model_imports_or_forwards": 0,
+        "restore_script": {
+          "bytes": 23719,
+          "sha256": "424efe5693f90f4dad22b4f3ac3fc421a5fd4f5538f1ac6c07060f8cc793d21a"
+        },
+        "source_commit": "381592a13f9d834dbf6aadf393692fa9af7f5a7d",
+        "construction_result_commit": "9c6a95edc220021af828db888ba555263b9cc29f",
+        "binding_commit": "3282f8ec127ca3aca00a2d0b4a683b7a11d60659",
+        "binding_sha256": "60086b2d5f614ce055811b907d598c7fc7f06b34bb82a171456f820ab0079d7b",
+        "http_tls_wire_bytes": null,
+        "transfer_scope": "Final artifact-response body bytes only; HTTP/TLS headers, redirect bodies, TCP/IP overhead and lower-layer retransmissions unmeasured."
+      }
+    },
+    {
+      "runtime_job": "1a2b8b709cb-49c7-86f",
+      "original_receipt": {
+        "bytes": 18310,
+        "sha256": "eaad77134ad6be1cfda6f53cba5b4a496f6b06a6ee015f4a0125402ce21953c3"
+      },
+      "selected": {
+        "schema": "pft.aq-fresh.byte-restoration.v1",
+        "success": true,
+        "ready_for_separate_evaluation": true,
+        "required_files_verified": 28,
+        "scientific_evaluate_started": false,
+        "validation_file_accesses_by_script": 0,
+        "deadline_seconds": 900,
+        "preparation_wall_seconds": 84.28141568694264,
+        "preparation_cpu_seconds": 0.389434265,
+        "downloaded_artifact_body_bytes": 45480713,
+        "reused_verified_bytes": 15853205,
+        "local_assembly_bytes_written": 15214928,
+        "network_automatic_retries": 0,
+        "model_imports_or_forwards": 0,
+        "restore_script": {
+          "bytes": 23719,
+          "sha256": "424efe5693f90f4dad22b4f3ac3fc421a5fd4f5538f1ac6c07060f8cc793d21a"
+        },
+        "source_commit": "381592a13f9d834dbf6aadf393692fa9af7f5a7d",
+        "construction_result_commit": "9c6a95edc220021af828db888ba555263b9cc29f",
+        "binding_commit": "3282f8ec127ca3aca00a2d0b4a683b7a11d60659",
+        "binding_sha256": "60086b2d5f614ce055811b907d598c7fc7f06b34bb82a171456f820ab0079d7b",
+        "http_tls_wire_bytes": null,
+        "transfer_scope": "Final artifact-response body bytes only; HTTP/TLS headers, redirect bodies, TCP/IP overhead and lower-layer retransmissions unmeasured."
+      }
+    }
+  ],
+  "manual_preparation_continuation": {
+    "automatic_scientific_retry": false,
+    "new_preparation_deadline_seconds": 900,
+    "preserved_partial": {
+      "bytes": 5242880,
+      "sha256": "944505192b4fe9ca86784b70e42d57b74edbc2f12052b80dc9766edf99d9b360"
+    },
+    "prior_restore_receipt_sha256": "16ae1f54dd0d95810e1550e440998a6269cfa8e6d72661bbd11722379c208b66",
+    "prior_runtime_job_id": "1a2b8b02601-49c7-7da",
+    "reason": "Observed raw archive transfer exceeded 300-second preparation deadline; completed exact files are reused, failed partial preserved, remaining input preparation receives 900 seconds. Scientific protocol unchanged.",
+    "schema": "pft.aq.manual-preparation-continuation.v1",
+    "scientific_evaluations_started": 0,
+    "validation_file_accesses": 0
+  },
+  "combined_input_restoration_wall_seconds": 384.28472913382575,
+  "combined_input_restore_response_body_bytes": 66576798,
+  "complete_evaluation_child_wall_seconds": 10.04125928785652,
+  "scope": "Separate dependency, input-restore, evaluation-child and delivery windows. HTTP/TLS/TCP headers and retransmissions unmeasured. Input restore failure is not a scientific retry."
+}

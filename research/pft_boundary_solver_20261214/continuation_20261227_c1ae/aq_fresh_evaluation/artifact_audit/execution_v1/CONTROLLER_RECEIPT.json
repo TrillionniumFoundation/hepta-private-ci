@@ -1,0 +1,77 @@
+{
+  "H_status": {
+    "at_unix_ms": 1798396559771,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b8c9b49f-49c7-992",
+    "launch_nonce": "bac578e8c634b758129623a63446bbc7",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 235,
+        "stored": 235
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "audit_job_launches": 1,
+  "automatic_retry": false,
+  "controller_dispatch_unix_ms": 1798396555752,
+  "controller_elapsed_through_receipt_ready_seconds": 60.618,
+  "controller_receipt_ready_unix_ms": 1798396616370,
+  "controller_terminal_observed_unix_ms": 1798396580764,
+  "elapsed_scope": "Controller dispatch, waiting/other bounded work before status observation, H status/log reads and four artifact downloads through receipt construction; not pure audit compute.",
+  "frozen_audit_commit": "bc2c16c9cfe96243f9ced3a86713308428c833cb",
+  "host_alias": "rog",
+  "idempotency_key": "c1ae-aq-artifact-audit-v1-bc2c16c9cfe9",
+  "job_id": "1a2b8c9b49f-49c7-992",
+  "request_digest": "5e4ef7565c20f2cbd6d015978e9b1a358eeef8568f783a0f630af7f2727dae81",
+  "reused": false,
+  "schema": "pft.aq_fresh.scalar_artifact_audit.controller.v1",
+  "scientific_model_runs": 0,
+  "source_path_scope": "Configured rog host taskroot/artifact-audit-v1; no remote absolute path treated as a controller-local path.",
+  "transfer_files": {
+    "AUDIT.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "version": "66306:53744954:0:1798396559148488418:1798396559148488418"
+    },
+    "AUDIT.stdout.json": {
+      "bytes": 47758,
+      "sha256": "71bbba3b69dc9e1aaca239911c5269971533c467a650e54522c91693a19f05d8",
+      "version": "66306:53744948:47758:1798396559667490559:1798396559667490559"
+    },
+    "OUTER_RECEIPT.json": {
+      "bytes": 4887,
+      "sha256": "b68a6a405598ae43439a4d0b42f33fbea68824eccaf438e06d8a9956691fe2a3",
+      "version": "66306:53744955:4887:1798396559715302668:1798396559715302668"
+    },
+    "RUN_PLAN.json": {
+      "bytes": 1122,
+      "sha256": "134831466fbdc394cb65d62bd0a763e583599008069795e108e75a182e71ec26",
+      "version": "66306:53744940:1122:1798396556987779993:1798396556987779993"
+    }
+  }
+}

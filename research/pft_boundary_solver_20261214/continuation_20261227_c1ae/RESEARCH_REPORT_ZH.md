@@ -78,11 +78,41 @@ a(T)=\left(K^TWK+R/T\right)^{-1}
 
 完整 tail 相对旧均值字段改善了样本尾部，但平均 NLL 高于父模型，尾部也劣于 bias；冻结主门 `primary_success=false`。不同特征参数化下同一系数正则不等于同一函数正则，不能据此证明全部上下文特征无用。这批队列已曝光，后续须使用独立新队列；它与更早测试集的绝对 NLL 不能横向替换。[阶段 B 完整核对](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/continuation_20261222/shared_field_generalization_0bf8_v1/task_tail_fresh_validation_v1/RESULT_REVIEW_ZH.md)
 
-### 协方差加权头的已有构造与待补验证
+### 协方差加权头：fresh8 已完成，两个质量门失败
 
-继续审读到同一研究分支的 AQ 构造结果：对原八个端点和 32 个保护约束不作改动，使用原 64 行训练 hidden 的未中心化协方差，直接求出加权最小改动输出头。F64 缓存 logit 扰动风险从 **0.6198376660** 降为 **0.3131409573**，降低约 **49.48%**；F32 原生八 token 输出和保护门仍通过，18 项构造/原生检查合格。代价是 Frobenius 扰动增大，且该二次风险不是语言 NLL，也不是新任务效用。[已提交构造结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/continuation_20261222/shared_field_generalization_0bf8_v1/covariance_head_fixed_endpoint_v1/RESULTS_CONSTRUCT_ZH.md)
+AQ 原构造保留原八个端点和 32 个保护约束，使用原 64 行训练 hidden 的未中心化二阶矩，直接求出加权最小改动输出头。理想 F64 缓存 logit 扰动风险从 **0.6198376660** 降为 **0.3131409573**，降低约 **49.48%**；F32 原生八 token 输出、保护条件和全部 18 项构造/原生检查通过。Frobenius 扰动随之增大；这些构造结果不直接决定新文章的 NLL。[已提交构造结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c6a95edc220021af828db888ba555263b9cc29f/research/pft_boundary_solver_20261214/continuation_20261222/shared_field_generalization_0bf8_v1/covariance_head_fixed_endpoint_v1/RESULTS_CONSTRUCT_ZH.md)
 
-本轮已从固定 Git 对象恢复实际 50304×128 F32 权重，核验完整数组 SHA 和九个绑定工件；没有重构候选或重新拟合。原先冻结的八篇新文章评估尚待执行，当前 `primary_success=null`。本轮发布 [BINDING.json](aq_fresh_evaluation/BINDING.json) 和 [归档回读](aq_fresh_evaluation/ARCHIVE_READBACK.json)，作为任何 validation 文件访问之前的身份门。验证会读取原 validation parquet、重现并排除旧 32 个任务，再评估固定种子的八个新任务；不是只读取八篇原始文本。原执行目录已清理，必要模型及依赖的恢复成本另记。
+本轮从固定 Git 对象恢复实际 50304×128 F32 权重及九个绑定工件，没有重新构造或拟合候选。原源码 **381592a13f9d834dbf6aadf393692fa9af7f5a7d**、科学协议 SHA **ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50**、候选构造提交 **9c6a95edc220021af828db888ba555263b9cc29f** 和发布 binding 的提交 **3282f8ec127ca3aca00a2d0b4a683b7a11d60659** 均保持不变。已发布 [BINDING.json](aq_fresh_evaluation/BINDING.json) 的原始 SHA 为 **60086b2d5f614ce055811b907d598c7fc7f06b34bb82a171456f820ab0079d7b**，在 validation 文件首次访问前核验；[归档回读](aq_fresh_evaluation/ARCHIVE_READBACK.json) 保留实际参数身份。
+
+原先冻结的 **8 篇新文章、各 2 个位置，共 16 行**评价现已唯一执行完成。评估按原种子和排除规则重现旧 32 篇队列并排除，读取的是原 validation parquet 并进行固定选择，不能把 I/O 描述成只读八篇原始文本。AE 是冻结参考，AQ 是唯一主候选；下表使用同一面板，负 ΔNLL 表示相对 Parent 改善。[原始 RESULTS.json](aq_fresh_evaluation/execution_v1/RESULTS.json)
+
+| 实际指标 | AE | AQ |
+|---|---:|---:|
+| 平均 NLL（Parent 为 6.0483506260567665） | 6.054316671417205 | 6.053654801892327 |
+| 相对 Parent 的平均 ΔNLL | +0.005966045360438527 | **+0.005304175835559631** |
+| 最差两任务平均 ΔNLL | +0.023642893595466896 | **+0.02268287088603982** |
+| Parent→候选平均 KL | 0.0011445327067688784 | 0.0011580295598940678 |
+| 改善 / 恶化任务数 | 2 / 6 | 3 / 5 |
+| 新面板实际 native logit 平方扰动风险 | 0.3515549789494503 | 0.3315033857775341 |
+
+**原六个科学验收门有 4 个通过；平均 NLL 非增门、最差两任务平均 NLL 非增门失败，primary_success=false。** 子进程 exit 0、delivery_complete=true 表示执行和交付完成，不改变这一科学结果。构造/native 条件、KL≤0.01、独立全词表分数和独立指标检查四门通过；没有改阈值、候选、种子或任务聚合方式。[COMPLETION.json](aq_fresh_evaluation/execution_v1/COMPLETION.json)；[RESULTS.json](aq_fresh_evaluation/execution_v1/RESULTS.json)
+
+本次新增真实模型工作为 **2 次 backbone、4 次 head 调用 / 48 行 head 输出、1024 个输入 token、0 次 gradient/optimizer**。完整科学子进程 wall **10.04125928785652 秒**，回收 user/system CPU 分别 **4.994807 / 0.766420 秒**，报告的非加性 maxRSS 为 **743960 KiB**；包括导入、模型加载、固定选择、三头实际分数、原独立 F64 对照及子进程结果/完成文件写出。外层监督器收据、最终 manifest、派发和回收另计。[完整生命周期 LAUNCH_RECEIPT.json](aq_fresh_evaluation/execution_v1/LAUNCH_RECEIPT.json)
+
+恢复成本与科学子进程分别记账，以下准备窗口均不能算作零成本，也不包含在上述 10.041259 秒内：
+
+| 准备阶段 | 实际墙钟，秒 | 结果与范围 |
+|---|---:|---|
+| 原精确依赖恢复 | 333.6254613981582 | 单列环境准备 |
+| 输入恢复 attempt 1 | 300.0033134468831 | 超时失败，原失败与 partial 留存 |
+| 输入恢复 attempt 2 | 84.28141568694264 | 必要 28 文件恢复成功，不重跑构造 |
+
+两次输入准备均为 **0 次 validation 访问**；合计收到 **66,576,798 字节响应正文**，不是 HTTP/TLS 网络 wire 总量。恢复尝试属于输入准备，科学 evaluate 保持一次执行；准备失败不能从成本与作业记录中删去。[恢复范围与失败保留约定](aq_fresh_evaluation/README_RESTORE_ZH.md)
+
+另按冻结审计源码 **bc2c16c9cfe96243f9ced3a86713308428c833cb** 单独执行一次只读工件回算：仅核验九个许可工件，从三组实际 F32 native scores 和 16 个 labels/tasks 用标量 math.fsum/logsumexp 重算。**226 项身份、事件/调用计数与数值一致性检查通过，最大 native 指标差 8.881784197001252e−16；独立重现相同的 4/6 门和 primary_success=false。** 该审计没有模型 forward、重新选择、权重修改或原 parquet 访问，也没有重复原 48 次 F64 matvec；继承的构造和 F64 诊断范围单独标注。其完整子进程 wall 为 **0.5650756149552763 秒**，CPU 限额 100%、MemoryMax 512 MiB，实际使用标准库 Python 3.14.4；这与科学评价的原环境分开记录。[独立审计结果](aq_fresh_evaluation/artifact_audit/execution_v1/AUDIT.stdout.json)；[审计监督收据](aq_fresh_evaluation/artifact_audit/execution_v1/OUTER_RECEIPT.json)
+
+新增的[输出风险与 NLL 事后诊断](theory/OUTPUT_RISK_AND_NLL_ZH.md)证明了有限改动恒等式 ΔCE=(p−e_y)ᵀδ+KL(p‖q)、softmax Hessian≤½I 和 KL≤¼min_c‖δ−c1‖²，并给出固定 hidden 下的 trace 风险及有条件的分布转移界。本次 AQ 标签方向项均值约 **+0.004146146275665563**，加上正 KL 后产生已观测的正 ΔNLL；新面板 logit 风险比 AE 低约 5.70%，KL 却略增。原缓存的 49.48% 风险下降不能替代标签方向或新分布覆盖条件。后续应另行固定 CE/任务尾部与保护目标、新候选和未暴露队列，不能使用推理时未知标签；**本次八篇队列已经曝光，原失败结果保留。**
+
 
 ## 五、本轮推进一：非线性参数块的有效区域与边界求解
 
@@ -120,11 +150,31 @@ a(T)=\left(K^TWK+R/T\right)^{-1}
 
 ### 新增：矩阵自由求解、非线性保护与全局化
 
-本轮进一步推导了完整可微训练映射的 JVP/VJP 组合界，以及真实非线性保护的法向校正。若保护 Jacobian 最小奇异值至少为 γ，且梯度 Lipschitz 常数为 L_C，切向步满足 ‖s‖≤γ/(4L_C)，固定法向迭代的收缩系数至多 5/16，实际校正大小不超过 (L_C/γ)‖s‖²。这样才能把线性零空间保护推进到真实有限步；仅有 DC(a)s=0 并不能保持非线性边界。
+本轮进一步推导了完整可微训练映射的 JVP/VJP 组合界，以及真实非线性保护的法向校正。若保护 Jacobian 最小奇异值至少为 γ，且该 Jacobian 的 Lipschitz 常数为 L_C，切向步满足 ‖s‖≤γ/(4L_C)，固定法向迭代的收缩系数至多 5/16，实际校正大小不超过 (L_C/γ)‖s‖²。这样才能把线性零空间保护推进到真实有限步；仅有 DC(a)s=0 并不能保持非线性边界。
 
 对真实固定目标、统一正定搜索度量和可复核的投影残差，带回缩 Armijo 在明确的紧次水平集及有效域条件下收敛到一阶驻点。只有额外采用纯边界目标，并在迭代区域持续满足 **JPJᵀ≥σ²I**，才可推出真实目标残差趋零。该条件衡量保护后剩余的可用控制方向；加 ridge 使线性系统可逆并不能替代它。证明同时给出了有限精度误差、预算耗尽、驻点未解和非一致 owner 的拒绝条件。[完整新推导与算法](theory/MATRIX_FREE_PROTECTED_GLOBALIZATION_ZH.md)
 
-矩阵自由节省的是完整 Jacobian 存储，仍需模型导数和真实回放。不同数据的行分片通常每次算子作用要聚合参数维向量；参数列分片可归约较小的 field 向量，但全模型激活与伴随通信仍存在。上述新增文件是数学与算法成果，没有把三例低维实验或已有 HCSN 收据改记为全模型训练验证。[具体通信与成本](DISTRIBUTED_COST_MODEL_ZH.md)
+矩阵自由节省的是完整 Jacobian 存储，仍需模型导数和真实回放。不同数据的行分片通常每次算子作用要聚合参数维向量；参数列分片可归约较小的 field 向量，但全模型激活与伴随通信仍存在。[具体通信与成本](DISTRIBUTED_COST_MODEL_ZH.md)
+
+独立审阅还补全了近可行基点的条件：保护残差很小，并不能保证该点的 Jacobian 满行秩。修订稿单独要求实际基点的 γ_a>0，并在法向回放前检查包含整个试探与校正的参数球。当前 tanh 实例的偏置导数是 I₃，因而所有点均有 DDᵀ≥I₃，独立满足这项条件。[更正记录与独立审阅](theory/GLOBALIZATION_INDEPENDENT_REVIEW_ZH.md)
+
+### 全 27 参数的真实非线性保护资格
+
+本轮新增实现允许全部 U、V、b 的 27 个坐标更新，求解器只用 JVP/VJP 和三维保护 Gram。正常例的两个目标输入给出六个组 logit，一个保护输入给出三个真实非线性保护输出；固定 witness 只生成目标，不传给求解器。源码修复版冻结于 `9ee3c96ff5904a0eb5193ba62563c4c5b58f9445`，真实结果为：
+
+| 同一冻结两例 | 正常可达例 | 零初始化例 |
+|---|---:|---:|
+| 返回状态 | TARGET_MET | STATIONARY_UNSOLVED |
+| 接受步数 | 3 | 0 |
+| 独立目标残差 L2 | 1.7641209708e−11 | 8.6800729542e−4 |
+| 独立保护残差 L2 | 1.1607743887e−12 | 0 |
+| 独立最终投影梯度 L2 | 2.8810071381e−12 | 0 |
+
+正常例第一步的纯切向候选实际保护误差为 5.5743936002e−5，经三次法向更新降至 4.8644219508e−13；全程共四次法向更新、18 次 CG。两个算例加两个固定拒绝条件合计 **58/58 个具名检查通过**。零初始化虽有可达 witness，当前位置投影梯度仍为零；实现保留“局部驻点但未解”，没有用零步伪装成功。[完整数值与轨迹](protected_matrix_free/execution_v2/outputs/RESULTS.json)
+
+固定 U、允许全部 V,b 的保护零空间最小二乘是强基线。它在正常例的独立目标/保护残差为 8.33e−17/6.21e−17，本体及验证耗时约 0.000390 秒，优于本次全参数求解器；后者的参数改动范数较小，但没有全参数最小改动的全局最优性证明。本试验核对实际非线性保护与失败处置，尚未展示编辑表示层相对强读出的必要性。
+
+科学调用台账为 1,071 次分类 oracle 操作，含 forward 22、JVP 348、VJP 245、小型保护求解 128、独立标量 forward 287 等；它们不能全部解释成模型前向。修复版子进程启动至退出 0.253325 秒，科学进程峰值 RSS 27356 KiB；源与输入 staging 5.238837 秒另列。原 v1 因 NumPy 布尔值不能被 JSON 编码而未保存数值结果；保留其退出 1、stderr 和源输入副本。v2 只修复编码函数，其他代码与协议不变；总尝试为一次程序失败加一次修复验证，不增加独立科学样本。[结果与执行身份](protected_matrix_free/execution_v2/RESULT_REVIEW_ZH.md)；[原失败记录](protected_matrix_free/execution_v1/RESULT_REVIEW_ZH.md)
 
 ## 六、本轮推进二：两个参数 owner 的真实固定步训练
 
@@ -182,6 +232,10 @@ a(T)=\left(K^TWK+R/T\right)^{-1}
 当前实现值得复用，不能沿用旧审计的“只有测试调用者”判断。main 提交 `52232ed6968dfb1ab94af122ea11f635ae7b2725` 已有可配置的 Agentd shared-terminal owner 调用链：读取真实 ledger，冻结数据，训练候选，发布工件，再由 current registry 加载消费。其默认 bootstrap 仍为空，需要产品显式配置；源码存在和本轮实测线上启用是两类证据。[实际 owner 调用路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs)
 
 这条训练 profile 当前处理固定状态、固定 action set 的 terminal-value 表格，最多 128 个动作、4096 个源记录。要接入本轮 50304×9 读出场，须增加真实可加载的版本化参数工件：绑定 encoder、词表、特征坐标、目标、teacher、分片布局、数值尺度、前驱及评价。把数组交给已有 owner 生命周期是合理实施路线；直接给数组换一个 tabular 名称不能完成类型和消费语义。[当前训练范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-bellman-operator/src/owner_terminal.rs)
+
+本轮已实现并验证其中的数值消费部分。冻结提交 `bc2c16c9cfe96243f9ced3a86713308428c833cb` 为 Neuron 增加 F64 词表校正模块，为 Agentd 增加调用现有 `load_pft_parameter_shards_v1` 的 adapter，两个 lib 仅添加模块与导出。实际链路为授权文件、原 manifest/storage 复核、两个 25152×9 原始 F64 张量、完整 `base+Bφ` logits。冻结 profile 另绑定原 checkpoint、tokenizer、128×8 basis、hidden 提取及九维特征的归一化；B 没有被冒充为原 50304×128 输出头。[源码与 profile](typed_f64_consumer/README_ZH.md)
+
+四个真实仓库 crate 加逐字 Agentd adapter 已编译。冻结后 304 个编译输入与原二进制逐字核对，再执行唯一一次 96 行缓存资格：**4,829,184 个 logits 最大绝对差 1.7763568394e−15**，六个总体验收和其中包含的 16 个拒绝案例全部通过。原两 owner 参数拼接与中央 checkpoint 相同，输出保持 DENY_ALL。子进程启动至退出 2.468352229 秒，实际 cgroup 为两 CPU/1 GiB，memory.peak 为 407883776 字节。没有新增训练或 validation 访问；完整 Agentd actor、在线 encoder→φ、CURRENT 撤销/过期及下一 generation 消费仍需接上已有生命周期。[真实跨语言结果](typed_f64_consumer/execution_v1/RESULTS_ZH.md)
 
 Hepta Neuron 已有 Q24 sparse kernel、leak/clip、局部 top-k、侧抑制、有界 homeostasis，以及持久化、crash/reopen 等接线声明。它适合承担局部状态、冻结表示上的计算与候选生命周期；eligibility trace 的当前范围是对角局部 head，不能直接用作完整 dense 权重梯度。HCSN 若参与参数求解，也要明确神经状态与可编辑参数状态的映射，不能用一个电位状态图替代权重空间的实际控制通道。[Neuron 执行合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/52232ed6968dfb1ab94af122ea11f635ae7b2725/codex-rs/hepta-neuron/EXECUTION.md)
 

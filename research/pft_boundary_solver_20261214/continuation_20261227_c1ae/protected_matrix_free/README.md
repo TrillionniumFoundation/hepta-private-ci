@@ -1,6 +1,6 @@
 # 全 27 参数、矩阵自由、非线性保护求解：实现与执行身份
 
-日期：2026-12-27。本目录包含预先声明的资格方案、v1 的一次失败执行，以及仅修复输出编码的后续源码。每一实现版本须先审阅、Git 冻结，再以匹配的外部 GO 文件运行。v1 原始记录完整保留；编码修复版尚未执行，不能因记录层修复就宣称数值通过。目标、阈值、循环与预算保持原冻结协议。
+日期：2026-12-27。本目录包含预先声明的资格方案、v1 的一次记录层失败执行，以及仅修复输出编码后、重新冻结并获 GO 的 v2 资格。v2 两例完成，58 个具名检查全部通过；正常例达到目标和保护容差，驻点例正确报告未解。总计两次科学进程启动，v1 原始记录完整保留。同两例的实现修复重放不增加独立科学样本数，目标、阈值、循环与预算保持原冻结协议。
 
 ## 1. 与已经完成的工作相比，新增什么
 
@@ -131,15 +131,15 @@ Z_*=\arg\min_Z\|\Phi_tQZ-\Delta T\|_F^2,
 
 汇总通过布尔不算作额外一个检查；报告具名检查总数、实际通过数及完成案例数。实现当前是否通过，只能由冻结后的真实记录回答。
 
-## 7. v1 失败与仅编码修复的身份
+## 7. v1 失败与 v2 编码修复资格的身份
 
 | 身份 | 源与执行状态 | 可据此得出的结论 |
 |---|---|---|
 | v1 | 冻结 commit c44d85c5fbc85df8d17e4d86fff071e0f9d00b48；外层记录一次进程启动，退出码 1 | 最终 JSON 编码遇到 NumPy 布尔，科学结果未落盘；不能判数值通过 |
-| 编码修复稿，待 v2 冻结/GO | 仅 qualify.py 的 encode_json 添加严格 NumPy 标量转换；其余模块 AST 与四个源/协议文件字节未变 | 只有静态修复证据，尚无第二次执行 |
+| v2 | 冻结 commit 9ee3c96ff5904a0eb5193ba62563c4c5b58f9445；仅 encode_json 添加严格 NumPy 标量转换；本版本一次启动，退出码 0 | 正常例三接受步，驻点例零步未解；58/58 具名检查通过；原始结果与完整成本已保存 |
 
-原始 stderr、外层收据、精确源和输入副本均保存在 [execution_v1](execution_v1/RESULT_REVIEW_ZH.md)。输出目录为空，不能把源码中的预期结果当成实际残差、基线效果或具名检查值。
+v1 原始 stderr、外层收据、精确源和输入副本均保存在 [execution_v1](execution_v1/RESULT_REVIEW_ZH.md)。该版本输出目录为空，不能把源码中的预期结果当成实际残差、基线效果或具名检查值。v2 的实际科学结果见 [RESULTS.json](execution_v2/outputs/RESULTS.json)、[MEASURE.json](execution_v2/outputs/MEASURE.json) 与 [RESULT_REVIEW_ZH.md](execution_v2/RESULT_REVIEW_ZH.md)。
 
-[ENCODING_FIX.diff](ENCODING_FIX.diff) 给出完整代码差异，[ENCODING_FIX_REVIEW.json](ENCODING_FIX_REVIEW.json) 给出 AST 和摘要核对。修复只允许 NumPy scalar 转成内建 scalar；其他未知类型仍拒绝，allow_nan=False 保持。原 [DRAFT_SOURCE_HASHES.json](DRAFT_SOURCE_HASHES.json) 保留为 v1 冻结前记录；后续冻结须使用编码修复审读文件中的新源码摘要。
+[ENCODING_FIX.diff](ENCODING_FIX.diff) 给出完整代码差异，[ENCODING_FIX_REVIEW.json](ENCODING_FIX_REVIEW.json) 保留修复执行前的 AST 和摘要核对身份。修复只允许 NumPy scalar 转成内建 scalar；其他未知类型仍拒绝，allow_nan=False 保持。原 [DRAFT_SOURCE_HASHES.json](DRAFT_SOURCE_HASHES.json) 保留为 v1 冻结前记录；v2 使用新源码摘要并由外部 GO 绑定 9ee3。
 
-只有新的明确 GO 才能进行 v2。若再次运行同两例，应标为记录层程序缺陷修复后的新实现验证；原 v1 不抹掉，同案例重放不增加独立科学样本数。
+v2 已按新的明确 GO 完成一次执行，没有自动重试。正常例独立目标残差为 1.7641209707709327e-11、保护残差为 1.1607743886582643e-12；零初始化例目标残差仍为 8.680072954225601e-4，投影梯度为零，因此返回 STATIONARY_UNSOLVED。强固定 U 读出基线在正常例直接解出且本次更快；此资格不提供新求解器优于基线的结论。完整 58 项见 [NAMED_CHECKS.json](execution_v2/NAMED_CHECKS.json)，汇总布尔不另计一项。

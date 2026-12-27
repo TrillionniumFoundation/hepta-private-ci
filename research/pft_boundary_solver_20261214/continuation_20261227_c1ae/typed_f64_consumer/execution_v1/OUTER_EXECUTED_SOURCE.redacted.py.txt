@@ -1,0 +1,57 @@
+# Redacted display copy; private task paths replaced. Exact executed source identity is recorded separately.
+import time
+entry_ns=time.monotonic_ns()
+import hashlib,json,os,pathlib,resource,subprocess,sys,traceback
+root=pathlib.Path('/TASK_TYPED')
+source=root/'frozen_source_bc2c16c9'
+q=source/'research/pft_boundary_solver_20261214/continuation_20261227_c1ae/typed_f64_consumer'
+out=root/'qualification_bc2c16c9_v1'
+out.mkdir(exist_ok=False)
+def identity(p):
+ with p.open('rb') as f:return {'bytes':p.stat().st_size,'sha256':hashlib.file_digest(f,'sha256').hexdigest()}
+def write(name,obj):
+ with (out/name).open('x') as f:json.dump(obj,f,sort_keys=True,indent=2,allow_nan=False);f.write('\n')
+def resources():
+ entries=pathlib.Path('/proc/self/cgroup').read_text().splitlines()
+ c=next(line.split(':',2)[2] for line in entries if line.startswith('0::'))
+ path=pathlib.Path('/sys/fs/cgroup')/c.lstrip('/')
+ values={}
+ for name in ['cpu.max','cpu.stat','memory.max','memory.current','memory.peak']:
+  p=path/name
+  values[name]=p.read_text().strip() if p.exists() else None
+ return {'cgroup':c,'values':values}
+pre=json.loads((root/'FROZEN_SOURCE_PREFLIGHT.private.json').read_text())
+assert pre['status']=='verified' and pre['frozen_commit']=='bc2c16c9cfe96243f9ced3a86713308428c833cb'
+assert identity(q/'SOURCE_MANIFEST.json')['sha256']=='e32905d60cb995c0a1a26c7032006adb3b932fb17d3fe473c0365b3b927101f4'
+assert identity(q/'profile/PROFILE.json')['sha256']=='a83676c348a272a7c09dc73a0d97d2ba3651e38dac42e561818190ca583b30f9'
+binary=root/'target/release/codex-pft-typed-consumer-qualification'
+assert identity(binary)=={'bytes':847456,'sha256':'1eb7cbf483c778636c4d4e3fc7fef6b356a1343a334f5673ae504c6843ca4aea'}
+before=resources()
+cpu=before['values']['cpu.max'].split()
+assert cpu[0]!='max' and int(cpu[0])/int(cpu[1])==2
+assert int(before['values']['memory.max'])==1073741824
+thread_env={name:os.environ.get(name) for name in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS']}
+assert all(value=='1' for value in thread_env.values())
+old=pathlib.Path('/TASK_ORIGINAL_BASELINE')
+tcp=pathlib.Path('/TASK_TCP')
+argv=['/usr/bin/python3','-B',str(q/'qualify_cached_forward.py'),'--profile',str(q/'profile'),'--profile-sha256','a83676c348a272a7c09dc73a0d97d2ba3651e38dac42e561818190ca583b30f9','--binary',str(binary),'--binary-sha256','1eb7cbf483c778636c4d4e3fc7fef6b356a1343a334f5673ae504c6843ca4aea','--fit',str(old/'inputs/FIT_INPUTS.npz'),'--peer-0',str(tcp/'peer_0/worker/checkpoint_B200.npy'),'--peer-1',str(tcp/'recovered_peer_1/worker/checkpoint_B200.npy'),'--central',str(old/'outputs/central/checkpoint_B200.npy'),'--out',str(out/'run')]
+write('LAUNCH.private.json',{'schema':'pft.typed-f64.outer-launch.v1','frozen_commit':pre['frozen_commit'],'profile_sha256':'a83676c348a272a7c09dc73a0d97d2ba3651e38dac42e561818190ca583b30f9','binary':identity(binary),'source_manifest':identity(q/'SOURCE_MANIFEST.json'),'source_preflight':identity(root/'FROZEN_SOURCE_PREFLIGHT.private.json'),'resource_before':before,'thread_environment':thread_env,'argv':argv,'entry_monotonic_ns':entry_ns,'scientific_run_count':1,'new_independent_samples':0})
+returncode=None;started_ns=None;ended_ns=None
+try:
+ with (out/'QUALIFIER_STDOUT.txt').open('xb') as stdout,(out/'QUALIFIER_STDERR.txt').open('xb') as stderr:
+  started_ns=time.monotonic_ns()
+  completed=subprocess.run(argv,env=os.environ.copy(),stdout=stdout,stderr=stderr,timeout=285,check=False)
+  ended_ns=time.monotonic_ns();returncode=completed.returncode
+except BaseException as e:
+ ended_ns=time.monotonic_ns()
+ write('OUTER_FAILURE.private.json',{'schema':'pft.typed-f64.outer-failure.v1','error_type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()})
+ raise
+finally:
+ after=resources();own=resource.getrusage(resource.RUSAGE_SELF);child=resource.getrusage(resource.RUSAGE_CHILDREN)
+ write('OUTER_MEASUREMENT.private.json',{'schema':'pft.typed-f64.outer-measurement.v1','frozen_commit':pre['frozen_commit'],'returncode':returncode,'entry_monotonic_ns':entry_ns,'child_started_monotonic_ns':started_ns,'child_returned_monotonic_ns':ended_ns,'outer_entry_through_child_exit_seconds':None if ended_ns is None else (ended_ns-entry_ns)/1e9,'child_launch_through_exit_seconds':None if started_ns is None or ended_ns is None else (ended_ns-started_ns)/1e9,'timer_scope':'One controller monotonic clock; child process creation, interpreter imports, source and input checks, raw conversion, Rust execution, reference calculation, results, output hashing, failure handling, and child process exit. Final outer receipt writes are outside these timers. Git source preparation was a separate retained phase.','resource_before':before,'resource_after_child':after,'self_cpu_seconds':own.ru_utime+own.ru_stime,'child_cpu_seconds':child.ru_utime+child.ru_stime,'self_peak_rss_kib':own.ru_maxrss,'max_child_peak_rss_kib':child.ru_maxrss,'rss_scope':'Separate maxima, not simultaneous aggregate; cgroup memory.peak is retained separately.','scientific_run_count':1,'automatic_retry':False})
+ files={p.relative_to(out).as_posix():identity(p) for p in sorted(out.rglob('*')) if p.is_file()}
+ write('OUTER_MANIFEST.json',{'schema':'pft.typed-f64.outer-files.v1','files':files,'snapshot_atomic':False,'successful_child_exit':returncode==0})
+if returncode!=0:sys.exit(returncode if returncode and returncode>0 else 1)
+result=json.loads((out/'run/RESULTS.json').read_text())
+assert result['all_checks_passed']
+print(json.dumps({'status':'completed','all_checks_passed':result['all_checks_passed'],'rows':result['rows'],'maximum_absolute_logit_difference':result['maximum_absolute_logit_difference'],'outer_path':str(out),'new_independent_samples':0}))

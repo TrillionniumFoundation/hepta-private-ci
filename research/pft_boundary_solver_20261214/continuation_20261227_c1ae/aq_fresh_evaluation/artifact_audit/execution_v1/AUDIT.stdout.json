@@ -1,0 +1,1813 @@
+{
+  "array_contract": {
+    "decoded_fresh_members": [
+      "labels",
+      "tasks"
+    ],
+    "rows": 16,
+    "rows_per_task": 2,
+    "score_coordinates": 2414592,
+    "score_dtype": "<f4",
+    "tasks": 8,
+    "vocabulary": 50304
+  },
+  "audit_attempts_in_this_process": 1,
+  "audit_consistent": true,
+  "audit_cost_scope": "After CLI parsing through checks; process startup and final stdout serialization are excluded. External supervisor should record complete process lifecycle separately.",
+  "audit_cpu_seconds": 0.47576291200000004,
+  "audit_wall_seconds": 0.48697194806300104,
+  "automatic_retry": false,
+  "binding_sha256": "60086b2d5f614ce055811b907d598c7fc7f06b34bb82a171456f820ab0079d7b",
+  "checks": [
+    {
+      "name": "binding_exact_raw_identity",
+      "passed": true
+    },
+    {
+      "name": "binding_exact_published_content",
+      "passed": true
+    },
+    {
+      "name": "results_schema",
+      "passed": true
+    },
+    {
+      "name": "results_source_commit",
+      "passed": true
+    },
+    {
+      "name": "results_protocol_sha256",
+      "passed": true
+    },
+    {
+      "name": "results_stage",
+      "passed": true
+    },
+    {
+      "name": "results_no_automatic_retry",
+      "passed": true
+    },
+    {
+      "name": "completion_schema",
+      "passed": true
+    },
+    {
+      "name": "completion_source_commit",
+      "passed": true
+    },
+    {
+      "name": "completion_protocol_sha256",
+      "passed": true
+    },
+    {
+      "name": "completion_stage",
+      "passed": true
+    },
+    {
+      "name": "completion_no_automatic_retry",
+      "passed": true
+    },
+    {
+      "name": "launch_schema",
+      "passed": true
+    },
+    {
+      "name": "launch_source_commit",
+      "passed": true
+    },
+    {
+      "name": "launch_protocol_sha256",
+      "passed": true
+    },
+    {
+      "name": "launch_stage",
+      "passed": true
+    },
+    {
+      "name": "launch_no_automatic_retry",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_commit",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_protocol",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_file_set",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_boundary_core.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_boundary_core.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_build_candidate.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_build_candidate.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_data_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_data_model.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_evaluate_fresh.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_evaluate_fresh.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_execution_support.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_execution_support.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_independent_checks.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_independent_checks.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_launch_stage.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_launch_stage.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_metric_core.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_metric_core.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_prior_run_boundary.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_prior_run_boundary.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_identity_run_stage.py",
+      "passed": true
+    },
+    {
+      "name": "source_manifest_path_run_stage.py",
+      "passed": true
+    },
+    {
+      "name": "completion_manifest_file_set",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_CALLS.jsonl",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_NATIVE_SCORES.npz",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_FRESH_INPUTS.npz",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_dataset_cache/validation-00000-of-00001.parquet",
+      "passed": true
+    },
+    {
+      "name": "completion_final_manifest_agreement_RESULTS.json",
+      "passed": true
+    },
+    {
+      "name": "one_recorded_launch",
+      "passed": true
+    },
+    {
+      "name": "one_recorded_stage_attempt",
+      "passed": true
+    },
+    {
+      "name": "no_recorded_scientific_restart",
+      "passed": true
+    },
+    {
+      "name": "execution_complete_independent_of_primary_success",
+      "passed": true
+    },
+    {
+      "name": "construction_commit",
+      "passed": true
+    },
+    {
+      "name": "results_binding_sha",
+      "passed": true
+    },
+    {
+      "name": "AQ_identity",
+      "passed": true
+    },
+    {
+      "name": "AQ_final_full_state",
+      "passed": true
+    },
+    {
+      "name": "unchanged_backbone",
+      "passed": true
+    },
+    {
+      "name": "parent_backbone_identity",
+      "passed": true
+    },
+    {
+      "name": "parent_full_state_identity",
+      "passed": true
+    },
+    {
+      "name": "construction_gates_copied_from_committed_result",
+      "passed": true
+    },
+    {
+      "name": "binding_before_validation_flag",
+      "passed": true
+    },
+    {
+      "name": "binding_then_validation_events",
+      "passed": true
+    },
+    {
+      "name": "fixed_fresh_identity",
+      "passed": true
+    },
+    {
+      "name": "fresh_article_count",
+      "passed": true
+    },
+    {
+      "name": "excluded_development_count",
+      "passed": true
+    },
+    {
+      "name": "excluded_previous_stage_count",
+      "passed": true
+    },
+    {
+      "name": "new_evaluation_article_count",
+      "passed": true
+    },
+    {
+      "name": "fixed_primary_candidate",
+      "passed": true
+    },
+    {
+      "name": "fixed_reference_candidates",
+      "passed": true
+    },
+    {
+      "name": "validation_did_not_change_candidate_or_thresholds",
+      "passed": true
+    },
+    {
+      "name": "results_zero_gradients",
+      "passed": true
+    },
+    {
+      "name": "results_zero_optimizers",
+      "passed": true
+    },
+    {
+      "name": "completion_zero_gradients",
+      "passed": true
+    },
+    {
+      "name": "completion_zero_optimizers",
+      "passed": true
+    },
+    {
+      "name": "completed_counts_known",
+      "passed": true
+    },
+    {
+      "name": "fresh_evaluation_after_construction_commit",
+      "passed": true
+    },
+    {
+      "name": "manual_model_counts",
+      "passed": true
+    },
+    {
+      "name": "instrumented_model_counts",
+      "passed": true
+    },
+    {
+      "name": "model_accounting_verified",
+      "passed": true
+    },
+    {
+      "name": "final_counts",
+      "passed": true
+    },
+    {
+      "name": "ledger_operation_counts",
+      "passed": true
+    },
+    {
+      "name": "ledger_nonnested",
+      "passed": true
+    },
+    {
+      "name": "ledger_whole_child_receipt",
+      "passed": true
+    },
+    {
+      "name": "phase_start_0",
+      "passed": true
+    },
+    {
+      "name": "phase_completion_0",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_phase_times_0",
+      "passed": true
+    },
+    {
+      "name": "phase_ledger_match_0",
+      "passed": true
+    },
+    {
+      "name": "phase_start_1",
+      "passed": true
+    },
+    {
+      "name": "phase_completion_1",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_phase_times_1",
+      "passed": true
+    },
+    {
+      "name": "phase_ledger_match_1",
+      "passed": true
+    },
+    {
+      "name": "phase_start_2",
+      "passed": true
+    },
+    {
+      "name": "phase_completion_2",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_phase_times_2",
+      "passed": true
+    },
+    {
+      "name": "phase_ledger_match_2",
+      "passed": true
+    },
+    {
+      "name": "phase_start_3",
+      "passed": true
+    },
+    {
+      "name": "phase_completion_3",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_phase_times_3",
+      "passed": true
+    },
+    {
+      "name": "phase_ledger_match_3",
+      "passed": true
+    },
+    {
+      "name": "phase_start_4",
+      "passed": true
+    },
+    {
+      "name": "phase_completion_4",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_phase_times_4",
+      "passed": true
+    },
+    {
+      "name": "phase_ledger_match_4",
+      "passed": true
+    },
+    {
+      "name": "phase_start_5",
+      "passed": true
+    },
+    {
+      "name": "phase_completion_5",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_phase_times_5",
+      "passed": true
+    },
+    {
+      "name": "phase_ledger_match_5",
+      "passed": true
+    },
+    {
+      "name": "frozen_row_order",
+      "passed": true
+    },
+    {
+      "name": "native_head_set",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1000",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1000.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1000.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1000.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1000.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1001",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1001.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1001.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1001.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1001.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1002",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1002.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1002.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1002.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1002.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1003",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1003.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1003.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1003.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1003.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1004",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1004.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1004.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1004.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1004.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1005",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1005.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1005.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1005.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1005.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1006",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1006.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1006.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1006.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1006.kl",
+      "passed": true
+    },
+    {
+      "name": "euclidean_task_identity_1007",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1007.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1007.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1007.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.task_1007.kl",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.mean_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.worst_quarter_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.mean_kl",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.worst_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_euclidean.max_logit_change",
+      "passed": true
+    },
+    {
+      "name": "euclidean_improved_tasks",
+      "passed": true
+    },
+    {
+      "name": "euclidean_worsened_tasks",
+      "passed": true
+    },
+    {
+      "name": "euclidean_argmax_changes",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1000",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1000.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1000.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1000.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1000.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1001",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1001.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1001.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1001.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1001.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1002",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1002.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1002.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1002.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1002.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1003",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1003.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1003.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1003.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1003.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1004",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1004.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1004.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1004.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1004.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1005",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1005.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1005.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1005.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1005.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1006",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1006.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1006.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1006.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1006.kl",
+      "passed": true
+    },
+    {
+      "name": "weighted_task_identity_1007",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1007.parent_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1007.edited_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1007.delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.task_1007.kl",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.mean_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.worst_quarter_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.mean_kl",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.worst_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_weighted.max_logit_change",
+      "passed": true
+    },
+    {
+      "name": "weighted_improved_tasks",
+      "passed": true
+    },
+    {
+      "name": "weighted_worsened_tasks",
+      "passed": true
+    },
+    {
+      "name": "weighted_argmax_changes",
+      "passed": true
+    },
+    {
+      "name": "original_F64_score_audit_heads",
+      "passed": true
+    },
+    {
+      "name": "original_F64_coordinates_parent",
+      "passed": true
+    },
+    {
+      "name": "original_F64_error_nonnegative_parent",
+      "passed": true
+    },
+    {
+      "name": "original_F64_coordinates_euclidean",
+      "passed": true
+    },
+    {
+      "name": "original_F64_error_nonnegative_euclidean",
+      "passed": true
+    },
+    {
+      "name": "original_F64_coordinates_weighted",
+      "passed": true
+    },
+    {
+      "name": "original_F64_error_nonnegative_weighted",
+      "passed": true
+    },
+    {
+      "name": "original_F64_metric_heads",
+      "passed": true
+    },
+    {
+      "name": "original_F64_metric_coordinates_euclidean",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_F64_reported_gap.euclidean.mean_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_F64_reported_gap.euclidean.worst_quarter_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_F64_reported_gap.euclidean.mean_kl",
+      "passed": true
+    },
+    {
+      "name": "original_F64_metric_coordinates_weighted",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_F64_reported_gap.weighted.mean_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_F64_reported_gap.weighted.worst_quarter_delta_nll",
+      "passed": true
+    },
+    {
+      "name": "numeric_agreement_F64_reported_gap.weighted.mean_kl",
+      "passed": true
+    },
+    {
+      "name": "reported_exact_six_gate_set",
+      "passed": true
+    },
+    {
+      "name": "saved_gates_match_original_thresholds",
+      "passed": true
+    },
+    {
+      "name": "scalar_gates_match_original_gates",
+      "passed": true
+    },
+    {
+      "name": "reported_primary_success",
+      "passed": true
+    },
+    {
+      "name": "completion_primary_success",
+      "passed": true
+    }
+  ],
+  "event_order_scope": "Source-bound recorded phase/event order; not OS-level proof of all file accesses. This auditor does not reopen validation or repeat selection.",
+  "execution": {
+    "child_exit_code": 0,
+    "compute_succeeded": true,
+    "delivery_complete": true,
+    "required_files_present": true,
+    "status": "completed",
+    "timed_out": false
+  },
+  "execution_complete": true,
+  "external_final_manifest_sha256": "bb61ec6fc1336941f43389898e678295c72953da6e9ae8453923901a2e40470d",
+  "failed_audit_checks": [],
+  "gate_evaluation": {
+    "failed_scalar_gates": [
+      "fresh_eight_mean_nonincrease",
+      "fresh_worst_two_mean_nonincrease"
+    ],
+    "from_saved_original_metrics": {
+      "construction_and_native_conditions": true,
+      "fresh_eight_mean_nonincrease": false,
+      "fresh_parent_to_AQ_kl": true,
+      "fresh_worst_two_mean_nonincrease": false,
+      "independent_full_vocab_scores": true,
+      "independent_metrics": true
+    },
+    "from_scalar_native_and_source_bound_F64_diagnostics": {
+      "construction_and_native_conditions": true,
+      "fresh_eight_mean_nonincrease": false,
+      "fresh_parent_to_AQ_kl": true,
+      "fresh_worst_two_mean_nonincrease": false,
+      "independent_full_vocab_scores": true,
+      "independent_metrics": true
+    },
+    "gate_evidence_scope": {
+      "construction_and_native_conditions": "Inherited fixed committed construction gates; no weights reopened.",
+      "fresh_three_quality_gates": "Independently recomputed from saved F32 native scores and labels/tasks.",
+      "independent_full_vocab_scores": "Threshold/count check of source-bound original 48 F64 matvec diagnostics.",
+      "independent_metrics": "Original F64 metric summaries versus new scalar native summaries; no F64 matvec repeated."
+    },
+    "reported": {
+      "construction_and_native_conditions": true,
+      "fresh_eight_mean_nonincrease": false,
+      "fresh_parent_to_AQ_kl": true,
+      "fresh_worst_two_mean_nonincrease": false,
+      "independent_full_vocab_scores": true,
+      "independent_metrics": true
+    },
+    "reported_primary_success": false,
+    "scalar_primary_success": false
+  },
+  "max_abs_native_metric_difference": 8.881784197001252e-16,
+  "native_agreement_abs_tolerance": 1e-10,
+  "numeric_comparison_abs_differences": {
+    "F64_reported_gap.euclidean.mean_delta_nll": 0.0,
+    "F64_reported_gap.euclidean.mean_kl": 0.0,
+    "F64_reported_gap.euclidean.worst_quarter_delta_nll": 0.0,
+    "F64_reported_gap.weighted.mean_delta_nll": 0.0,
+    "F64_reported_gap.weighted.mean_kl": 0.0,
+    "F64_reported_gap.weighted.worst_quarter_delta_nll": 0.0,
+    "euclidean.max_logit_change": 0.0,
+    "euclidean.mean_delta_nll": 7.025630077706069e-17,
+    "euclidean.mean_kl": 4.575333167888829e-17,
+    "euclidean.task_1000.delta_nll": 0.0,
+    "euclidean.task_1000.edited_nll": 0.0,
+    "euclidean.task_1000.kl": 2.710505431213761e-20,
+    "euclidean.task_1000.parent_nll": 0.0,
+    "euclidean.task_1001.delta_nll": 4.440892098500626e-16,
+    "euclidean.task_1001.edited_nll": 0.0,
+    "euclidean.task_1001.kl": 1.929879867024198e-16,
+    "euclidean.task_1001.parent_nll": 8.881784197001252e-16,
+    "euclidean.task_1002.delta_nll": 2.220446049250313e-16,
+    "euclidean.task_1002.edited_nll": 0.0,
+    "euclidean.task_1002.kl": 1.6024508109335756e-16,
+    "euclidean.task_1002.parent_nll": 0.0,
+    "euclidean.task_1003.delta_nll": 0.0,
+    "euclidean.task_1003.edited_nll": 0.0,
+    "euclidean.task_1003.kl": 2.05239471251506e-16,
+    "euclidean.task_1003.parent_nll": 0.0,
+    "euclidean.task_1004.delta_nll": 0.0,
+    "euclidean.task_1004.edited_nll": 0.0,
+    "euclidean.task_1004.kl": 6.201636426617085e-17,
+    "euclidean.task_1004.parent_nll": 0.0,
+    "euclidean.task_1005.delta_nll": 4.440892098500626e-16,
+    "euclidean.task_1005.edited_nll": 0.0,
+    "euclidean.task_1005.kl": 2.0383000842727483e-16,
+    "euclidean.task_1005.parent_nll": 0.0,
+    "euclidean.task_1006.delta_nll": 1.0408340855860843e-16,
+    "euclidean.task_1006.edited_nll": 2.220446049250313e-16,
+    "euclidean.task_1006.kl": 1.121336096893133e-16,
+    "euclidean.task_1006.parent_nll": 0.0,
+    "euclidean.task_1007.delta_nll": 0.0,
+    "euclidean.task_1007.edited_nll": 0.0,
+    "euclidean.task_1007.kl": 2.631900773708562e-17,
+    "euclidean.task_1007.parent_nll": 0.0,
+    "euclidean.worst_delta_nll": 4.440892098500626e-16,
+    "euclidean.worst_quarter_delta_nll": 2.220446049250313e-16,
+    "weighted.max_logit_change": 0.0,
+    "weighted.mean_delta_nll": 1.474514954580286e-17,
+    "weighted.mean_kl": 3.729655473350135e-17,
+    "weighted.task_1000.delta_nll": 0.0,
+    "weighted.task_1000.edited_nll": 0.0,
+    "weighted.task_1000.kl": 2.710505431213761e-20,
+    "weighted.task_1000.parent_nll": 0.0,
+    "weighted.task_1001.delta_nll": 4.440892098500626e-16,
+    "weighted.task_1001.edited_nll": 0.0,
+    "weighted.task_1001.kl": 1.932048271369169e-16,
+    "weighted.task_1001.parent_nll": 8.881784197001252e-16,
+    "weighted.task_1002.delta_nll": 4.440892098500626e-16,
+    "weighted.task_1002.edited_nll": 8.881784197001252e-16,
+    "weighted.task_1002.kl": 5.718759884046354e-16,
+    "weighted.task_1002.parent_nll": 0.0,
+    "weighted.task_1003.delta_nll": 0.0,
+    "weighted.task_1003.edited_nll": 0.0,
+    "weighted.task_1003.kl": 4.5997277167697526e-17,
+    "weighted.task_1003.parent_nll": 0.0,
+    "weighted.task_1004.delta_nll": 0.0,
+    "weighted.task_1004.edited_nll": 0.0,
+    "weighted.task_1004.kl": 8.673617379884035e-19,
+    "weighted.task_1004.parent_nll": 0.0,
+    "weighted.task_1005.delta_nll": 4.440892098500626e-16,
+    "weighted.task_1005.edited_nll": 0.0,
+    "weighted.task_1005.kl": 1.9168694409543718e-16,
+    "weighted.task_1005.parent_nll": 0.0,
+    "weighted.task_1006.delta_nll": 1.1796119636642288e-16,
+    "weighted.task_1006.edited_nll": 2.220446049250313e-16,
+    "weighted.task_1006.kl": 5.44811591673966e-17,
+    "weighted.task_1006.parent_nll": 0.0,
+    "weighted.task_1007.delta_nll": 4.440892098500626e-16,
+    "weighted.task_1007.edited_nll": 8.881784197001252e-16,
+    "weighted.task_1007.kl": 1.212341316746135e-16,
+    "weighted.task_1007.parent_nll": 0.0,
+    "weighted.worst_delta_nll": 4.440892098500626e-16,
+    "weighted.worst_quarter_delta_nll": 2.220446049250313e-16
+  },
+  "original_F64_score_audit_not_reexecuted": {
+    "euclidean": {
+      "coordinates_checked": 804864,
+      "max_abs_difference": 1.082106720673437e-05
+    },
+    "parent": {
+      "coordinates_checked": 804864,
+      "max_abs_difference": 1.082106720673437e-05
+    },
+    "weighted": {
+      "coordinates_checked": 804864,
+      "max_abs_difference": 1.082106720673437e-05
+    }
+  },
+  "protocol_sha256": "ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50",
+  "recorded_counts": {
+    "instrumented": {
+      "backbone_calls": 2,
+      "full_model_calls": 0,
+      "head_module_calls": 3,
+      "head_module_rows": 32,
+      "input_tokens": 1024
+    },
+    "ledger": {
+      "independent_full_softmax_metric_evaluations": 2,
+      "independent_full_vocab_row_matvecs": 48,
+      "independent_full_vocab_score_coordinates": 2414592,
+      "independent_metric_edited_rows": 32,
+      "independent_metric_full_vocabulary_normalizer_rows": 64,
+      "native_full_softmax_metric_evaluations": 2,
+      "native_metric_edited_rows": 32,
+      "native_metric_full_vocabulary_normalizer_rows": 64
+    },
+    "manual": {
+      "backbone_backward_calls": 0,
+      "backbone_calls": 2,
+      "full_model_calls": 0,
+      "functional_head_calls": 1,
+      "functional_head_rows": 16,
+      "head_calls": 4,
+      "head_parameter_writes": 1,
+      "head_rows": 48,
+      "input_tokens": 1024,
+      "optimizer_steps": 0
+    }
+  },
+  "recorded_evaluation_costs": {
+    "child_and_reaped_descendants_system_seconds": 0.76642,
+    "child_and_reaped_descendants_user_seconds": 4.994807,
+    "child_lifecycle_wall_seconds": 10.04125928785652,
+    "children_maxrss_kib_nonadditive": 743960,
+    "clock": "CLOCK_MONOTONIC on this ROG host boot; UTC bounds are not the duration source",
+    "external_costs": "H dispatch/staging, wrapper preflight and final wrapper artifacts are separate from child lifecycle.",
+    "measurement_scope": "Child interpreter launch through reaping, including imports, all science, checks, I/O and child final reports.",
+    "wrapper_cpu_before_final_receipt_seconds": 0.012901797,
+    "wrapper_wall_before_final_receipt_seconds": 10.042532210005447
+  },
+  "recorded_runtime": {
+    "runtime_after": {
+      "actual_openblas_getters_available": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "boot_id_sha256": "96e9c0b90f5fd06d0d972deb72ee27ea664335cc7e4834924e5d1183e49da6a7",
+      "effective_cgroup_cpu_budget": 2.0,
+      "exclusive_host": false,
+      "hostname_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+      "openblas_thread_counts": [
+        2,
+        2
+      ],
+      "process_threads": 11,
+      "requested_blas_threads": 2
+    },
+    "runtime_before": {
+      "actual_openblas_getters_available": true,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "boot_id_sha256": "96e9c0b90f5fd06d0d972deb72ee27ea664335cc7e4834924e5d1183e49da6a7",
+      "effective_cgroup_cpu_budget": 2.0,
+      "exclusive_host": false,
+      "hostname_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+      "openblas_thread_counts": [
+        2,
+        2
+      ],
+      "process_threads": 5,
+      "requested_blas_threads": 2
+    }
+  },
+  "saved_F64_versus_scalar_native_abs_differences": {
+    "euclidean.mean_delta_nll": 9.856772295938065e-08,
+    "euclidean.mean_kl": 2.0848831182090563e-08,
+    "euclidean.worst_quarter_delta_nll": 4.1490018398704365e-07,
+    "weighted.mean_delta_nll": 5.499389572199975e-11,
+    "weighted.mean_kl": 5.434798553034803e-11,
+    "weighted.worst_quarter_delta_nll": 9.985230198239492e-09
+  },
+  "scalar_native_metrics": {
+    "euclidean": {
+      "argmax_changes": 1,
+      "improved_tasks": 2,
+      "max_logit_change": 0.7903947830200195,
+      "mean_delta_nll": 0.0059660453604384565,
+      "mean_edited_nll": 6.054316671417205,
+      "mean_kl": 0.0011445327067688327,
+      "mean_parent_nll": 6.0483506260567665,
+      "row_metrics": [
+        {
+          "delta_nll": -0.0006101142829706419,
+          "edited_nll": 10.882632217665142,
+          "kl": 0.0001823413364434246,
+          "parent_nll": 10.883242331948113,
+          "row": 0,
+          "task": 1000
+        },
+        {
+          "delta_nll": 0.0016522479484679664,
+          "edited_nll": 4.606401618480779,
+          "kl": 0.00013501861416414908,
+          "parent_nll": 4.604749370532311,
+          "row": 1,
+          "task": 1000
+        },
+        {
+          "delta_nll": -0.008356402734333024,
+          "edited_nll": 7.373987571570557,
+          "kl": 0.004080665496568331,
+          "parent_nll": 7.38234397430489,
+          "row": 2,
+          "task": 1001
+        },
+        {
+          "delta_nll": 0.0003824354842110189,
+          "edited_nll": 2.55125474942197,
+          "kl": 0.00021862745092937055,
+          "parent_nll": 2.550872313937759,
+          "row": 3,
+          "task": 1001
+        },
+        {
+          "delta_nll": 0.00016803061936876418,
+          "edited_nll": 2.4865206567121567,
+          "kl": 4.106661934623643e-05,
+          "parent_nll": 2.486352626092788,
+          "row": 4,
+          "task": 1002
+        },
+        {
+          "delta_nll": 0.0009681962387215748,
+          "edited_nll": 3.4844443055871794,
+          "kl": 4.2576154463867695e-05,
+          "parent_nll": 3.483476109348458,
+          "row": 5,
+          "task": 1002
+        },
+        {
+          "delta_nll": 0.0009797499281756217,
+          "edited_nll": 15.206030131537519,
+          "kl": 0.0002229425074629882,
+          "parent_nll": 15.205050381609343,
+          "row": 6,
+          "task": 1003
+        },
+        {
+          "delta_nll": 0.005767196043148015,
+          "edited_nll": 3.771739727880739,
+          "kl": 0.0004138762281565238,
+          "parent_nll": 3.765972531837591,
+          "row": 7,
+          "task": 1003
+        },
+        {
+          "delta_nll": 0.03567935436270098,
+          "edited_nll": 8.06925979499627,
+          "kl": 0.0023217882653590073,
+          "parent_nll": 8.03358044063357,
+          "row": 8,
+          "task": 1004
+        },
+        {
+          "delta_nll": 3.8636676143788407e-05,
+          "edited_nll": 4.595769474577189,
+          "kl": 4.510413537722032e-05,
+          "parent_nll": 4.595730837901045,
+          "row": 9,
+          "task": 1004
+        },
+        {
+          "delta_nll": 0.0651461011476604,
+          "edited_nll": 4.311798641612637,
+          "kl": 0.009267601433854284,
+          "parent_nll": 4.246652540464977,
+          "row": 10,
+          "task": 1005
+        },
+        {
+          "delta_nll": -0.0062925178046384644,
+          "edited_nll": 12.958779052357269,
+          "kl": 0.0008316872560839567,
+          "parent_nll": 12.965071570161907,
+          "row": 11,
+          "task": 1005
+        },
+        {
+          "delta_nll": -0.00022194788838625357,
+          "edited_nll": 3.105337473161021,
+          "kl": 0.00024885059518355387,
+          "parent_nll": 3.1055594210494073,
+          "row": 12,
+          "task": 1006
+        },
+        {
+          "delta_nll": 0.0007500295315402972,
+          "edited_nll": 0.06214460630627903,
+          "kl": 0.0001009923233561122,
+          "parent_nll": 0.06139457677473873,
+          "row": 13,
+          "task": 1006
+        },
+        {
+          "delta_nll": 0.0001986181772384299,
+          "edited_nll": 4.896661208597697,
+          "kl": 2.8504807001350758e-05,
+          "parent_nll": 4.896462590420459,
+          "row": 14,
+          "task": 1007
+        },
+        {
+          "delta_nll": -0.0007928876800331608,
+          "edited_nll": 8.506305512210885,
+          "kl": 0.0001308800845509463,
+          "parent_nll": 8.507098399890918,
+          "row": 15,
+          "task": 1007
+        }
+      ],
+      "task_rows": [
+        {
+          "delta_nll": 0.0005210668327486623,
+          "edited_nll": 7.744516918072961,
+          "kl": 0.00015867997530378685,
+          "parent_nll": 7.743995851240212,
+          "task": 1000
+        },
+        {
+          "delta_nll": -0.0039869836250610025,
+          "edited_nll": 4.962621160496264,
+          "kl": 0.0021496464737488508,
+          "parent_nll": 4.966608144121325,
+          "task": 1001
+        },
+        {
+          "delta_nll": 0.0005681134290451695,
+          "edited_nll": 2.985482481149668,
+          "kl": 4.182138690505206e-05,
+          "parent_nll": 2.9849143677206227,
+          "task": 1002
+        },
+        {
+          "delta_nll": 0.0033734729856618184,
+          "edited_nll": 9.48888492970913,
+          "kl": 0.00031840936780975603,
+          "parent_nll": 9.485511456723467,
+          "task": 1003
+        },
+        {
+          "delta_nll": 0.017858995519422383,
+          "edited_nll": 6.33251463478673,
+          "kl": 0.001183446200368114,
+          "parent_nll": 6.314655639267308,
+          "task": 1004
+        },
+        {
+          "delta_nll": 0.029426791671510966,
+          "edited_nll": 8.635288846984952,
+          "kl": 0.005049644344969121,
+          "parent_nll": 8.605862055313441,
+          "task": 1005
+        },
+        {
+          "delta_nll": 0.0002640408215770218,
+          "edited_nll": 1.58374103973365,
+          "kl": 0.00017492145926983302,
+          "parent_nll": 1.583476998912073,
+          "task": 1006
+        },
+        {
+          "delta_nll": -0.00029713475139736545,
+          "edited_nll": 6.701483360404291,
+          "kl": 7.969244577614852e-05,
+          "parent_nll": 6.701780495155688,
+          "task": 1007
+        }
+      ],
+      "worsened_tasks": 6,
+      "worst_delta_nll": 0.029426791671510966,
+      "worst_quarter_delta_nll": 0.023642893595466674
+    },
+    "parent": {
+      "mean_nll": 6.0483506260567665,
+      "row_metrics": [
+        {
+          "nll": 10.883242331948113,
+          "row": 0,
+          "task": 1000
+        },
+        {
+          "nll": 4.604749370532311,
+          "row": 1,
+          "task": 1000
+        },
+        {
+          "nll": 7.38234397430489,
+          "row": 2,
+          "task": 1001
+        },
+        {
+          "nll": 2.550872313937759,
+          "row": 3,
+          "task": 1001
+        },
+        {
+          "nll": 2.486352626092788,
+          "row": 4,
+          "task": 1002
+        },
+        {
+          "nll": 3.483476109348458,
+          "row": 5,
+          "task": 1002
+        },
+        {
+          "nll": 15.205050381609343,
+          "row": 6,
+          "task": 1003
+        },
+        {
+          "nll": 3.765972531837591,
+          "row": 7,
+          "task": 1003
+        },
+        {
+          "nll": 8.03358044063357,
+          "row": 8,
+          "task": 1004
+        },
+        {
+          "nll": 4.595730837901045,
+          "row": 9,
+          "task": 1004
+        },
+        {
+          "nll": 4.246652540464977,
+          "row": 10,
+          "task": 1005
+        },
+        {
+          "nll": 12.965071570161907,
+          "row": 11,
+          "task": 1005
+        },
+        {
+          "nll": 3.1055594210494073,
+          "row": 12,
+          "task": 1006
+        },
+        {
+          "nll": 0.06139457677473873,
+          "row": 13,
+          "task": 1006
+        },
+        {
+          "nll": 4.896462590420459,
+          "row": 14,
+          "task": 1007
+        },
+        {
+          "nll": 8.507098399890918,
+          "row": 15,
+          "task": 1007
+        }
+      ],
+      "task_rows": [
+        {
+          "nll": 7.743995851240212,
+          "task": 1000
+        },
+        {
+          "nll": 4.966608144121325,
+          "task": 1001
+        },
+        {
+          "nll": 2.9849143677206227,
+          "task": 1002
+        },
+        {
+          "nll": 9.485511456723467,
+          "task": 1003
+        },
+        {
+          "nll": 6.314655639267308,
+          "task": 1004
+        },
+        {
+          "nll": 8.605862055313441,
+          "task": 1005
+        },
+        {
+          "nll": 1.583476998912073,
+          "task": 1006
+        },
+        {
+          "nll": 6.701780495155688,
+          "task": 1007
+        }
+      ]
+    },
+    "weighted": {
+      "argmax_changes": 1,
+      "improved_tasks": 3,
+      "max_logit_change": 0.6839714050292969,
+      "mean_delta_nll": 0.005304175835559646,
+      "mean_edited_nll": 6.053654801892327,
+      "mean_kl": 0.0011580295598941051,
+      "mean_parent_nll": 6.0483506260567665,
+      "row_metrics": [
+        {
+          "delta_nll": -0.0005663515973228783,
+          "edited_nll": 10.88267598035079,
+          "kl": 0.00015826116307297551,
+          "parent_nll": 10.883242331948113,
+          "row": 0,
+          "task": 1000
+        },
+        {
+          "delta_nll": 0.001296400670269371,
+          "edited_nll": 4.60604577120258,
+          "kl": 0.0001045502071250831,
+          "parent_nll": 4.604749370532311,
+          "row": 1,
+          "task": 1000
+        },
+        {
+          "delta_nll": -0.007536500024022175,
+          "edited_nll": 7.374807474280868,
+          "kl": 0.003722405712159194,
+          "parent_nll": 7.38234397430489,
+          "row": 2,
+          "task": 1001
+        },
+        {
+          "delta_nll": 0.000535369834545385,
+          "edited_nll": 2.5514076837723043,
+          "kl": 0.00012400267383039335,
+          "parent_nll": 2.550872313937759,
+          "row": 3,
+          "task": 1001
+        },
+        {
+          "delta_nll": 0.0001705098190765142,
+          "edited_nll": 2.4865231359118645,
+          "kl": 4.149273480903315e-05,
+          "parent_nll": 2.486352626092788,
+          "row": 4,
+          "task": 1002
+        },
+        {
+          "delta_nll": -0.0003155546623885286,
+          "edited_nll": 3.4831605546860693,
+          "kl": 1.6266914601164382e-05,
+          "parent_nll": 3.483476109348458,
+          "row": 5,
+          "task": 1002
+        },
+        {
+          "delta_nll": 0.001129736784108104,
+          "edited_nll": 15.206180118393451,
+          "kl": 0.00023712744801923974,
+          "parent_nll": 15.205050381609343,
+          "row": 6,
+          "task": 1003
+        },
+        {
+          "delta_nll": -0.0006292662122975301,
+          "edited_nll": 3.7653432656252934,
+          "kl": 3.818776347002925e-05,
+          "parent_nll": 3.765972531837591,
+          "row": 7,
+          "task": 1003
+        },
+        {
+          "delta_nll": 0.03816599456526504,
+          "edited_nll": 8.071746435198834,
+          "kl": 0.0027205276531205823,
+          "parent_nll": 8.03358044063357,
+          "row": 8,
+          "task": 1004
+        },
+        {
+          "delta_nll": -0.003517058184415056,
+          "edited_nll": 4.59221377971663,
+          "kl": 9.280256567164591e-05,
+          "parent_nll": 4.595730837901045,
+          "row": 9,
+          "task": 1004
+        },
+        {
+          "delta_nll": 0.06584224530248939,
+          "edited_nll": 4.312494785767466,
+          "kl": 0.009453865385765717,
+          "parent_nll": 4.246652540464977,
+          "row": 10,
+          "task": 1005
+        },
+        {
+          "delta_nll": -0.009759698139180983,
+          "edited_nll": 12.955311872022726,
+          "kl": 0.0013378587248267422,
+          "parent_nll": 12.965071570161907,
+          "row": 11,
+          "task": 1005
+        },
+        {
+          "delta_nll": 0.00031109596450695776,
+          "edited_nll": 3.1058705170139143,
+          "kl": 0.0003570562151192185,
+          "parent_nll": 3.1055594210494073,
+          "row": 12,
+          "task": 1006
+        },
+        {
+          "delta_nll": 0.0003641948146833468,
+          "edited_nll": 0.06175877158942208,
+          "kl": 1.9249023091096474e-05,
+          "parent_nll": 0.06139457677473873,
+          "row": 13,
+          "task": 1006
+        },
+        {
+          "delta_nll": 9.287902110433066e-05,
+          "edited_nll": 4.896555469441563,
+          "kl": 6.720447545603667e-06,
+          "parent_nll": 4.896462590420459,
+          "row": 14,
+          "task": 1007
+        },
+        {
+          "delta_nll": -0.0007171845874669458,
+          "edited_nll": 8.50638121530345,
+          "kl": 9.809832607796408e-05,
+          "parent_nll": 8.507098399890918,
+          "row": 15,
+          "task": 1007
+        }
+      ],
+      "task_rows": [
+        {
+          "delta_nll": 0.0003650245364732463,
+          "edited_nll": 7.744360875776685,
+          "kl": 0.0001314056850990293,
+          "parent_nll": 7.743995851240212,
+          "task": 1000
+        },
+        {
+          "delta_nll": -0.003500565094738395,
+          "edited_nll": 4.963107579026586,
+          "kl": 0.0019232041929947935,
+          "parent_nll": 4.966608144121325,
+          "task": 1001
+        },
+        {
+          "delta_nll": -7.25224216560072e-05,
+          "edited_nll": 2.984841845298967,
+          "kl": 2.8879824705098767e-05,
+          "parent_nll": 2.9849143677206227,
+          "task": 1002
+        },
+        {
+          "delta_nll": 0.000250235285905287,
+          "edited_nll": 9.485761692009373,
+          "kl": 0.0001376576057446345,
+          "parent_nll": 9.485511456723467,
+          "task": 1003
+        },
+        {
+          "delta_nll": 0.01732446819042499,
+          "edited_nll": 6.331980107457732,
+          "kl": 0.001406665109396114,
+          "parent_nll": 6.314655639267308,
+          "task": 1004
+        },
+        {
+          "delta_nll": 0.028041273581654202,
+          "edited_nll": 8.633903328895096,
+          "kl": 0.00539586205529623,
+          "parent_nll": 8.605862055313441,
+          "task": 1005
+        },
+        {
+          "delta_nll": 0.0003376453895951523,
+          "edited_nll": 1.583814644301668,
+          "kl": 0.0001881526191051575,
+          "parent_nll": 1.583476998912073,
+          "task": 1006
+        },
+        {
+          "delta_nll": -0.00031215278318130757,
+          "edited_nll": 6.701468342372507,
+          "kl": 5.240938681178387e-05,
+          "parent_nll": 6.701780495155688,
+          "task": 1007
+        }
+      ],
+      "worsened_tasks": 5,
+      "worst_delta_nll": 0.028041273581654202,
+      "worst_quarter_delta_nll": 0.022682870886039597
+    }
+  },
+  "schema": "pft.aq_fresh.scalar_artifact_audit.v1",
+  "scope": {
+    "artifact_read_allowlist": [
+      "RESULTS.json",
+      "COMPLETION.json",
+      "LAUNCH_RECEIPT.json",
+      "FINAL_MANIFEST.json",
+      "FRESH_INPUTS.npz",
+      "NATIVE_SCORES.npz",
+      "BINDING.json",
+      "SOURCE_MANIFEST.json",
+      "CALLS.jsonl"
+    ],
+    "artifact_writes": 0,
+    "delivery_claim": "Original supervisor flag; independent SHA verification covers only nine allowlisted artifacts.",
+    "manifest_entries_never_opened_or_rehashed": [
+      "dataset_cache/validation-00000-of-00001.parquet",
+      "MAIN.stdout",
+      "MAIN.stderr"
+    ],
+    "model_calls": 0,
+    "new_task_selections": 0,
+    "not_blinded": true,
+    "one_launch_claim": "Only this source-bound receipt/ledger; external global job accounting is separate.",
+    "original_validation_accesses": 0,
+    "output": "JSON on stdout only",
+    "primary_success_is_distinct_from_delivery_and_audit_consistency": true,
+    "scalar_engine": "stdlib NPY binary32 parser; Python binary64 math.fsum and math.exp/log",
+    "scientific_gate_thresholds_changed": false,
+    "source_files_and_weights_not_reopened": true
+  },
+  "source_commit": "381592a13f9d834dbf6aadf393692fa9af7f5a7d",
+  "verified_artifact_identities": {
+    "BINDING.json": {
+      "bytes": 1739,
+      "sha256": "60086b2d5f614ce055811b907d598c7fc7f06b34bb82a171456f820ab0079d7b"
+    },
+    "CALLS.jsonl": {
+      "bytes": 1628,
+      "sha256": "fc1956b2596f0d6af10a865499761461824d8126c2fb6fd60006adf3d40b4d81"
+    },
+    "COMPLETION.json": {
+      "bytes": 1551,
+      "sha256": "919ec778d887b0eabba443c30c6f19dfd7e668ac0be02f4ecd2edd65ec8f8882"
+    },
+    "FINAL_MANIFEST.json": {
+      "bytes": 1666,
+      "sha256": "bb61ec6fc1336941f43389898e678295c72953da6e9ae8453923901a2e40470d"
+    },
+    "FRESH_INPUTS.npz": {
+      "bytes": 10690,
+      "sha256": "6f97b2fc12d947e48ccb10019c8a06a36a2ae0a08e59df96e809b85f5904cf47"
+    },
+    "LAUNCH_RECEIPT.json": {
+      "bytes": 1182,
+      "sha256": "eb4bb20437c167af7f9b5515d3256e91bae8b1dda91fd0bd190782af4c56c3c2"
+    },
+    "NATIVE_SCORES.npz": {
+      "bytes": 8907539,
+      "sha256": "024376145ebb3b09fba5cc981101d6aabcf7f8b08a7bf5fb8a66253fd51283d0"
+    },
+    "RESULTS.json": {
+      "bytes": 43051,
+      "sha256": "6ab299243b900066b0d0328ce7a5d705fe06a2eeafe9e36118b589e949509ebd"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 2584,
+      "sha256": "7e3b69263705adc41fac3d87cd272a987f246ecd5038cb13a74ef06a57313964"
+    }
+  }
+}
