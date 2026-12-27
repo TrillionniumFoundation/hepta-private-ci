@@ -1,0 +1,358 @@
+{
+  "all_graphs": {
+    "complete_result_capture": {
+      "arrays": 0,
+      "bytes_values": 0,
+      "class_descriptors": 0,
+      "descriptor_visits": 15589,
+      "fixed_depth_cap": 256,
+      "fixed_visit_cap": 4000000,
+      "frame_sequence": 1431,
+      "frame_sha256": "ab5147b09d7aca0b9ae84265e804d8015687a4d2c1e7485ac866df81ae20082a",
+      "graph": "graph:094041666a376398785f4fc325adf3503dd0225a0a45d641f4ef1f1dc5264818",
+      "manifest_sha256": "dffd20e3ebc790eb820b03fc9d92d2d48a53713d0bbd2cf28a2b887b90086244",
+      "max_depth": 6,
+      "name": "snapshot_000821_worker_complete_result",
+      "object_references": 16,
+      "unique_object_descriptors": 2142
+    },
+    "count": 1111,
+    "maximum_actual_depth": 10,
+    "maximum_actual_descriptor_visits": 109420,
+    "unique_immutable_NPY_buffers": 4135,
+    "unique_immutable_NPY_bytes": 213025936
+  },
+  "chain_local": {
+    "comparisons": 614,
+    "declared_gate": "abs(actual-word - exact-reference) <= 2^-42 * (1 + abs(exact-reference))",
+    "exact_zero_errors": 460,
+    "gate_changed_after_observation": false,
+    "maximum_absolute_error": {
+      "display_float": 1.3858735395282322e-17,
+      "exact": {
+        "denominator": "40564819207303340847894502572032",
+        "numerator": "562177095751483"
+      },
+      "label": "C0 posterior credit 20"
+    },
+    "maximum_fraction_of_declared_tolerance": {
+      "display_float": 5.078226056010485e-05,
+      "exact": {
+        "denominator": "48687888001086737281399888795451",
+        "numerator": "2472481014592389149183967232"
+      },
+      "label": "C0 posterior credit 20"
+    }
+  },
+  "comparison_count_semantics": "960 native local and 614 bookkeeping comparisons are included within the 9167 total checks; they are not extra scientific calls.",
+  "gradient_blocks": [
+    {
+      "bytes": 98304,
+      "c_order_sha256": "be2b9be258dceaa9931c3a1aec315b618f9ff36d168408df61630c182ed4c2fd",
+      "dtype": "<f8",
+      "name": "gradient/stem_w",
+      "original_offset": 0,
+      "shape": [
+        4,
+        4,
+        768
+      ]
+    },
+    {
+      "bytes": 128,
+      "c_order_sha256": "41da120a8fe54549f8d72d9976e4330f23665b3ee05612d52df4074309f95077",
+      "dtype": "<f8",
+      "name": "gradient/stem_b",
+      "original_offset": 98304,
+      "shape": [
+        4,
+        4
+      ]
+    },
+    {
+      "bytes": 800,
+      "c_order_sha256": "3f55ae495129155c92f5f2877b87a1b69b55cb27891193e62e0056cd047d5a69",
+      "dtype": "<f8",
+      "name": "gradient/fusion_w",
+      "original_offset": 98432,
+      "shape": [
+        5,
+        20
+      ]
+    },
+    {
+      "bytes": 40,
+      "c_order_sha256": "4f232903fc676fd6e344d235a6341dd20b616de2ed67b538b98c5f4cf521486c",
+      "dtype": "<f8",
+      "name": "gradient/fusion_b",
+      "original_offset": 99232,
+      "shape": [
+        5
+      ]
+    },
+    {
+      "bytes": 2105344,
+      "c_order_sha256": "1d92a0ba8c709653946f752c517131e3458acacdb5b00fd1cfddefb30328b646",
+      "dtype": "<f8",
+      "name": "gradient/head_w0",
+      "original_offset": 99272,
+      "shape": [
+        16448,
+        16
+      ]
+    },
+    {
+      "bytes": 131584,
+      "c_order_sha256": "2ed9061da8e8d6187fc65be5d3c84b8ea3b6288cb408d8c2399b5e441594d1a6",
+      "dtype": "<f8",
+      "name": "gradient/head_b0",
+      "original_offset": 2204616,
+      "shape": [
+        16448
+      ]
+    },
+    {
+      "bytes": 393216,
+      "c_order_sha256": "03c56134fde34acf1a2b58430f0ff47434acc9cb592cf3f6a3184d50c53e3af3",
+      "dtype": "<f8",
+      "name": "gradient/head_w1",
+      "original_offset": 2336200,
+      "shape": [
+        3072,
+        16
+      ]
+    },
+    {
+      "bytes": 24576,
+      "c_order_sha256": "1d4f74b2d625c64edb8e46c7ecfc124423ed3a5a8596c158627a48e921b60841",
+      "dtype": "<f8",
+      "name": "gradient/head_b1",
+      "original_offset": 2729416,
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "bytes": 2048000,
+      "c_order_sha256": "890b496bbb8b0a9c4c2b90b344117cd03c5c875c0c7f65c7c8d09b793002befb",
+      "dtype": "<f8",
+      "name": "gradient/head_w2",
+      "original_offset": 2753992,
+      "shape": [
+        16000,
+        16
+      ]
+    },
+    {
+      "bytes": 128000,
+      "c_order_sha256": "a02af5af80a6be1882e83869e89e23c4d8b8355d845a057b8311d40571955706",
+      "dtype": "<f8",
+      "name": "gradient/head_b2",
+      "original_offset": 4801992,
+      "shape": [
+        16000
+      ]
+    },
+    {
+      "bytes": 1572864,
+      "c_order_sha256": "e06682a0c066b475bfb33c76b0a64d6992fc70cb0a43f3e4b3c885021c627f5e",
+      "dtype": "<f8",
+      "name": "gradient/head_w3",
+      "original_offset": 4929992,
+      "shape": [
+        12288,
+        16
+      ]
+    },
+    {
+      "bytes": 98304,
+      "c_order_sha256": "56358b98cf98881d4f5fafae72767c6f49d0e7d86aacddee219c46c964ed9473",
+      "dtype": "<f8",
+      "name": "gradient/head_b3",
+      "original_offset": 6502856,
+      "shape": [
+        12288
+      ]
+    },
+    {
+      "bytes": 608,
+      "c_order_sha256": "5ecac139f331ec4f36d50f8e1e7f6969fa0e71f39883bec892076f11194ff3d6",
+      "dtype": "<f8",
+      "name": "gradient/body",
+      "original_offset": 6601160,
+      "shape": [
+        76
+      ]
+    },
+    {
+      "bytes": 384,
+      "c_order_sha256": "00698cbed8ba7d222db823e54ea82c85f5cd16b3562d47b2c969a1d4e237c2a6",
+      "dtype": "<f8",
+      "name": "gradient/adapter",
+      "original_offset": 6601768,
+      "shape": [
+        8,
+        6
+      ]
+    },
+    {
+      "bytes": 80,
+      "c_order_sha256": "4006162c15f9abe2b6b09511a5cedaa45c40c974ed066743a66a77e5cf4ae74e",
+      "dtype": "<f8",
+      "name": "gradient/driver_raw",
+      "original_offset": 6602152,
+      "shape": [
+        2,
+        5
+      ]
+    },
+    {
+      "bytes": 360,
+      "c_order_sha256": "1a5a501932bd3705c1b39e658dc23822b5bc802e9345b9561dd696922174304f",
+      "dtype": "<f8",
+      "name": "gradient/actor_w",
+      "original_offset": 6602232,
+      "shape": [
+        15,
+        3
+      ]
+    },
+    {
+      "bytes": 24,
+      "c_order_sha256": "f3d4474b6065f81150a0ff4846ffd7af2b402b117ed3217c0c2a175cc0ef556e",
+      "dtype": "<f8",
+      "name": "gradient/actor_b",
+      "original_offset": 6602592,
+      "shape": [
+        3
+      ]
+    },
+    {
+      "bytes": 3136,
+      "c_order_sha256": "c629f7d69c9ac50fd42b463c04c62bf10d86821cc34cb5303085ab7520822b25",
+      "dtype": "<f8",
+      "name": "gradient/initial_gain",
+      "original_offset": 6602616,
+      "shape": [
+        8,
+        49
+      ]
+    },
+    {
+      "bytes": 3136,
+      "c_order_sha256": "4fd27bdc6edfcfe951c8941ae27bb9a38fd3fb32fc084f7975afc4f1a153a1f8",
+      "dtype": "<f8",
+      "name": "gradient/initial_bias",
+      "original_offset": 6605752,
+      "shape": [
+        8,
+        49
+      ]
+    },
+    {
+      "bytes": 64,
+      "c_order_sha256": "d28423e708076fa4a0fd7542ce21b72878a4a3be0738902916c6cbdff7d8c9e9",
+      "dtype": "<f8",
+      "name": "gradient/initial_mix",
+      "original_offset": 6608888,
+      "shape": [
+        8
+      ]
+    },
+    {
+      "bytes": 25088,
+      "c_order_sha256": "becb12c25078d90f9ab1a0bb7cfec91f51d0987f197bbc4aa9bb6534bdc9e902",
+      "dtype": "<f8",
+      "name": "gradient/readout_potentials",
+      "original_offset": 6608952,
+      "shape": [
+        8,
+        8,
+        49
+      ]
+    },
+    {
+      "bytes": 64,
+      "c_order_sha256": "f9b14f51f38a3b2abc6e06eda0c6d45c6de082a25df429dda201a70e60b30e52",
+      "dtype": "<f8",
+      "name": "gradient/readout_mix",
+      "original_offset": 6634040,
+      "shape": [
+        8
+      ]
+    }
+  ],
+  "native_exact_local": {
+    "comparisons": 960,
+    "declared_gate": "abs(actual-word - exact-reference) <= 2^-42 * (1 + abs(exact-reference))",
+    "exact_zero_errors": 156,
+    "gate_changed_after_observation": false,
+    "maximum_absolute_error": {
+      "display_float": 2.0096394566771494e-16,
+      "exact": {
+        "denominator": "6582018229284824168619876730229402019930943462534319453394436096",
+        "numerator": "1322748353813904741673837062707073695625591724777"
+      },
+      "label": "L14/covariance"
+    },
+    "maximum_fraction_of_declared_tolerance": {
+      "display_float": 0.0008278490652734167,
+      "exact": {
+        "denominator": "10141204801825835554883459483457",
+        "numerator": "8395386915937803121350148096"
+      },
+      "label": "L4/mean_increment"
+    }
+  },
+  "not_claimed": [
+    "Entire physical adjoint independently reexecuted",
+    "Hard codec derivative",
+    "Calibrated product costs",
+    "Cross-request finite difference oracle",
+    "New performance or generalization result",
+    "Complete IEEE numerical error bound",
+    "Derivative of external CE or hard codec",
+    "Four-modality continuous resource allocation",
+    "Successful START tool response when the real response timed out"
+  ],
+  "original_callback_counts": {
+    "native_c0_reverse:request": 20,
+    "native_c0_reverse:returned": 20,
+    "native_c0_scalar:request": 20,
+    "native_c0_scalar:returned": 20,
+    "native_numeric:request": 42,
+    "native_numeric:returned": 42,
+    "native_worker_start:request": 1,
+    "native_worker_start:returned": 1,
+    "native_worker_terminal:returned": 1
+  },
+  "original_primitive_scope": {
+    "FD": 0,
+    "dynamic_tree": 1,
+    "encoder": 0,
+    "hard_score": 0,
+    "input_decodes": 8,
+    "private_target": 0,
+    "qvi_ticks_batch": 320,
+    "scalar_LINEARIZE": 20,
+    "scalar_VJP": 20,
+    "whole_graph_vjp": 1
+  },
+  "original_values": {
+    "external_CE": {
+      "display": 0.7369757659767522,
+      "f64_le": "06129a334e95e73f"
+    },
+    "recursive_NDU": {
+      "display": 0.6514275765435341,
+      "f64_le": "cbf11ea57ed8e43f"
+    }
+  },
+  "passed": true,
+  "result_source": {
+    "bytes": 1519,
+    "path": "/workspace/scratch/29c21622cfa1/repo_audit_runtime_v3_typed_delivery_v2/v2/originals/READBACK_RESULT.json",
+    "sha256": "f8249c6e73d7b23ca4092bb641aa98e9960984722dca7378eebe4a4bc0d3c305"
+  },
+  "schema": "ndu.runtime-v3.saved-readonly-findings.v1"
+}

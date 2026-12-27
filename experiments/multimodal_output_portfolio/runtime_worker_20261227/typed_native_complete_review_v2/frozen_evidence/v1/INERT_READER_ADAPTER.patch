@@ -1,0 +1,29 @@
+--- accepted_T_v2/tba_typed.py
++++ Runtime_readonly_v1/rva_typed.py
+@@ -29,7 +29,7 @@
+         if type(v) is not dict:raise TypeError('Original typed descriptor required')
+         keys=set(v)
+         if keys in (n4_fraction.FIELDS,{'python_float_hex','ieee754_le_hex'},
+-                    {'numpy_scalar_dtype','raw_hex'},{'python_bytes','length'}):continue
++                    {'numpy_scalar_dtype','raw_hex'},{'python_bytes','length'},{'module','source_file','sha256'}):continue
+         if keys=={'object_ref'}:refs+=1;continue
+         objects+=1
+         if keys=={'object_id','array'}:continue
+@@ -62,7 +62,7 @@
+     header=ast.literal_eval(raw[8+width:offset].decode("utf8" if ver==(3,0) else "latin1"))
+     dtype=np.dtype(header["descr"]);shape=header["shape"]
+     if dtype.hasobject or dtype.fields is not None or dtype.str!=row["dtype"] or list(shape)!=row["shape"]:raise ValueError("Original safe numeric array")
+-    if ARRAY_BYTES+len(raw)>128<<20:raise ValueError("Fixed128MiB unique content cache")
++    if ARRAY_BYTES+len(raw)>256<<20:raise ValueError("Fixed256MiB unique content cache")
+     a=np.ndarray(shape=shape,dtype=dtype,buffer=raw,offset=offset,order="F" if header["fortran_order"] else "C")
+     a.setflags(write=False);ARRAY_CACHE[key]=a;ARRAY_BYTES+=len(raw)
+     return a
+@@ -107,6 +107,8 @@
+             if type(raw) is not bytes or len(raw) != value["length"]:
+                 raise ValueError("Original immutable payload words")
+             return raw
++        if keys == {"module", "source_file", "sha256"}:
++            return dict(value)
+         if keys == {"object_ref"}:
+             token = value["object_ref"]
+             if token in active or token not in seen:

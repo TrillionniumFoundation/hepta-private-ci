@@ -1,0 +1,93 @@
+--- v1/run_runtime_readonly.py
++++ v2/run_runtime_readonly.py
+@@ -11,7 +11,7 @@
+ 
+ def main():
+     p=argparse.ArgumentParser();p.add_argument('--source-manifest',required=True);p.add_argument('--input-sha256',required=True);a=p.parse_args()
+-    root=SOURCE.parent;out=root/'first_readback_v1';out.mkdir(exist_ok=False);c.OUT=out
++    root=SOURCE.parent;out=root/'first_readback_v2';out.mkdir(exist_ok=False);c.OUT=out
+     resource.setrlimit(resource.RLIMIT_CPU,(190,200));resource.setrlimit(resource.RLIMIT_AS,(2<<30,2<<30));resource.setrlimit(resource.RLIMIT_FSIZE,(64<<20,64<<20));resource.setrlimit(resource.RLIMIT_NOFILE,(256,256))
+     result=None;error=None;st=time.monotonic();before=resource.getrusage(resource.RUSAGE_SELF)
+     try:
+@@ -23,7 +23,7 @@
+         after=c.stream_identity(science/'records/RETURNS.frames',journal_pin);c.check('original journal immutable through audit',prior_journal==after)
+         for name,pin in mf['files'].items():c.read(SOURCE/name,pin,1<<20)
+         c.check('no forbidden modules imported',not any(x=='torch' or x=='transformers' or x.startswith(('natural400_','native_c0_','native_weighted_','qvi_batch','ndu_weighted_')) for x in sys.modules))
+-        result={'schema':'ndu.runtime-v3.independent-typed-native-readonly.v1','passed':True,'original_runtime_normal_status':'SUCCEEDED_UNCHANGED','original_runtime_normal_job':b['original_normal_job'],'inherited_root_archive_array_audit':b['local_inputs']['inputs/ROOT_SUCCESS_V3_ARCHIVE_AND_ARRAY_READBACK.json'],'original_journal':journal_pin,'original_source_manifest':profile['scientific_source_manifest'],'original_dispatch_manifest':b['local_inputs']['inputs/DISPATCH_RESULT.json'],'actual_calls':610,'typed_captures':1111,'events':322,'frames':1433,'ACK_groups':64,'array_native_result':outcome,'source_and_original_inputs_unchanged':True,'new_scientific_native_codec_target_encoder_LP_calls':0,'source_candidate_imports':0,'checks':len(c.CHECKS),'scope':'Complete original typed graphs, original wire/primal/reverse pairing, exact saved-word two-atom local consistency and48actor aggregation. Full physical adjoint not reexecuted; no hard-codec/global IEEE proof or performance claim.'}
++        result={'schema':'ndu.runtime-v3.independent-typed-native-readonly.v2','passed':True,'original_runtime_normal_status':'SUCCEEDED_UNCHANGED','original_runtime_normal_job':b['original_normal_job'],'inherited_root_archive_array_audit':b['local_inputs']['inputs/ROOT_SUCCESS_V3_ARCHIVE_AND_ARRAY_READBACK.json'],'original_journal':journal_pin,'original_source_manifest':profile['scientific_source_manifest'],'original_dispatch_manifest':b['local_inputs']['inputs/DISPATCH_RESULT.json'],'actual_calls':610,'typed_captures':1111,'events':322,'frames':1433,'ACK_groups':64,'array_native_result':outcome,'source_and_original_inputs_unchanged':True,'new_scientific_native_codec_target_encoder_LP_calls':0,'source_candidate_imports':0,'checks':len(c.CHECKS),'scope':'Complete original typed graphs, original wire/primal/reverse pairing, exact saved-word two-atom local consistency and48actor aggregation. Full physical adjoint not reexecuted; no hard-codec/global IEEE proof or performance claim.'}
+         c.jsonout('READBACK_RESULT.json',result)
+     except BaseException as e:
+         error={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()};c.jsonout('FAILURE.json',error)
+@@ -33,7 +33,7 @@
+         process={'schema':'ndu.independent.readonly.process.v1','passed':result is not None and error is None,'error':error,'wall_seconds':time.monotonic()-st,'user_seconds':usage.ru_utime-before.ru_utime,'system_seconds':usage.ru_stime-before.ru_stime,'max_rss_KiB':usage.ru_maxrss,'audit_normal_job_id':os.environ.get('HEPTA_RUNTIME_JOB_ID'),'new_scientific_calls':0}
+         c.jsonout('PROCESS.json',process)
+         rows={'files':{p.relative_to(out).as_posix():c.identity(p.read_bytes()) for p in sorted(out.rglob('*')) if p.is_file()}}
+-        c.put(out/'FILE_MANIFEST.json',c.canonical(rows));archive=root/'first_readback_v1.original.zip'
++        c.put(out/'FILE_MANIFEST.json',c.canonical(rows));archive=root/'first_readback_v2.original.zip'
+         with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+             for p in sorted(out.rglob('*')):
+                 if p.is_file():z.write(p,p.relative_to(out).as_posix())
+--- v1/rva_admission.py
++++ v2/rva_admission.py
+@@ -1,6 +1,6 @@
+ """Pinned successful original Runtime and root archive-array audit admission."""
+ from pathlib import Path
+-import hashlib
++import hashlib,zipfile
+ import rva_common as c
+ 
+ def admit(root,source,a):
+@@ -10,8 +10,21 @@
+     for name,pin in mf['files'].items():c.read(source/name,pin,1<<20)
+     raw=(root/'INPUT_BINDING.json').read_bytes();c.check('input binding bytes',hashlib.sha256(raw).hexdigest()==a.input_sha256);b=c.parse(raw)
+     original={}
++    # Prior failed independent audit is retained as FAILED; not scientific failure.
+     for name,pin in b['local_inputs'].items():original[name]=c.parse(c.read(root/name,pin,2<<20))
+     c.normal(*(original['inputs/'+n] for n in ('NORMAL_REQUEST.json','NORMAL_START.tool.json','NORMAL_STATUS.tool.json','NORMAL_LOGS.tool.json')),b['original_normal_job'])
++    prior=b['prior_readonly_failure'];status=c.unwrap(original['inputs/PRIOR_STATUS.tool.json']);logs=c.unwrap(original['inputs/PRIOR_LOGS.tool.json'])
++    c.check('prior readonly failed original preserved',status['job_id']==prior['job'] and status['state']=='failed' and status['exit_code']==1 and status['output_complete'] and status['output_durable'] and not status['timed_out'] and logs['job_id']==prior['job'])
++    for stream in ('stdout','stderr'):
++        row=logs[stream];raw0=bytes.fromhex(row['bytes_hex']);c.check('prior failed full '+stream,row['offset']==0 and row['eof'] and row['next_offset']==row['size']==len(raw0) and status['log_bytes'][stream]=={'seen':len(raw0),'stored':len(raw0)})
++    c.read(prior['archive']['path'],{k:prior['archive'][k] for k in ('bytes','sha256')},1<<20)
++    with zipfile.ZipFile(prior['archive']['path']) as z:
++        names0=z.namelist();m0=c.parse(z.read('FILE_MANIFEST.json'))['files'];c.check('prior all25 archived members',len(names0)==25 and len(set(names0))==25 and set(names0)==set(m0)|{'FILE_MANIFEST.json'})
++        for n in names0:
++            data=z.read(n)
++            if n!='FILE_MANIFEST.json':c.check('prior archived '+n,c.identity(data)==m0[n])
++        f0=c.parse(z.read('FAILURE.json'));c.check('exact prior ABI failure',f0==original['inputs/PRIOR_FAILURE.original.json'] and f0['message']=='Readonly check: scalar coefficient/increment originals 2')
++        for n in ('FAILURE.json','PROCESS.json','FILE_MANIFEST.json'):c.put(c.OUT/'prior_readonly_failed'/n,z.read(n))
+     qreq=c.unwrap(original['inputs/READONLY_V2_REQUEST.tool.json'])
+     c.normal(qreq,*(original['inputs/'+n] for n in ('READONLY_V2_START.tool.json','READONLY_V2_STATUS.tool.json','READONLY_V2_LOGS.tool.json')),b['inherited_archive_audit_normal_job'])
+     accepted=original['inputs/ROOT_SUCCESS_V3_ARCHIVE_AND_ARRAY_READBACK.json']
+--- v1/rva_native.py
++++ v2/rva_native.py
+@@ -27,14 +27,16 @@
+             if phase=='request':check('reverse request balanced',rp is None);rp=(name,frame,v)
+             else:check('reverse returned after original request',rp is not None and frame>rp[1]);reverse.append((rp,(name,frame,v)));rp=None
+     check('42 sequential native transactions',sorted(num)==list(range(1,43)) and pending is None and rp is None)
+-    commands=Counter();stdout=0
++    commands=Counter();stdout=0;public_binding=None
+     for seq in range(1,43):
+         check('numeric pair '+str(seq),set(num[seq])=={'request','returned'})
+         rn,rf,r=num[seq]['request'];sn,sf,s=num[seq]['returned'];rb=bytes.fromhex(r['raw_hex']);sb=bytes.fromhex(s['raw_hex']);stdout+=len(sb)
+         request=rb[:-1].decode('ascii').split('\t');response=sb[:-1].decode('ascii').split('\t');cmd=r['command'];commands[cmd]+=1
+         check('exact raw wire '+str(seq),rf<sf and rb.endswith(b'\n') and sb.endswith(b'\n') and b'\r' not in rb+sb and len(rb)<=2048 and len(sb)<=2048 and request[:2]==[cmd,str(seq)] and s['command']==cmd and hashlib.sha256(rb[:-1]).hexdigest()==r['request_sha256'] and hashlib.sha256(sb).hexdigest()==s['return_sha256'] and response[:4]==['OK',str(seq),cmd,r['request_sha256']] and response[-1]=='DENY_ALL')
+         wire.append({'sequence':seq,'command':cmd,'request_capture':rn,'return_capture':sn,'request_frame':rf,'return_frame':sf,'request_sha256':r['request_sha256'],'return_sha256':s['return_sha256'],'request_raw_hex':r['raw_hex'],'return_raw_hex':s['raw_hex']})
+-        if cmd=='HELLO':check('HELLO ABI',seq==1 and len(response)==10 and request[2:]==['ndu.native-c0.numeric.v1'] and response[4]=='ndu.native-c0.numeric.v1' and response[6:9]==['1000000','1024','4096'])
++        if cmd=='HELLO':
++            public_binding=dict(binding,covariance_profile_digest=response[5])
++            check('HELLO ABI',seq==1 and len(response)==10 and request[2:]==['ndu.native-c0.numeric.v1'] and response[4]=='ndu.native-c0.numeric.v1' and response[6:9]==['1000000','1024','4096'])
+         elif cmd=='QUIT':check('QUIT all20 contexts',seq==42 and request==['QUIT','42'] and len(response)==6 and response[4]=='20')
+         elif cmd=='LINEARIZE':
+             check('LINEARIZE ABI',len(request)==9 and len(response)==22 and response[4]==str(seq))
+@@ -68,7 +70,9 @@
+         pure={k:x for k,x in step_map[h].items() if k!='__retained_class__'}
+         check('scalar original batch state '+str(h),eq(s,pure))
+         check('scalar retained domains '+str(h),s['profile']=='hepta.hcsn.native-weighted-regression-c0.research.v1' and s['denominator']>0 and s['monotonicity_margin']>0 and not v['old_closed_step_reused'] and not v['covariance_forced_to_one'])
+-        check('scalar coefficient/increment originals '+str(h),eq(r['coefficients'],s['coefficients']) and eq(r['increment_probability_derivatives'],s['increment_probability_derivatives']) and tuple(binding0['raw_weight_words'])==p['input_words'][:2] and tuple(binding0['increment_words'])==p['input_words'][2:4] and tuple(binding0['child_words'])==p['input_words'][4:] and binding0['native_binding']==binding)
++        checks0={'coefficients':eq(r['coefficients'],s['coefficients']),'increment_derivatives':eq(r['increment_probability_derivatives'],s['increment_probability_derivatives']),'raw_weight_words':tuple(binding0['raw_weight_words'])==p['input_words'][:2],'increment_words':tuple(binding0['increment_words'])==p['input_words'][2:4],'child_words':tuple(binding0['child_words'])==p['input_words'][4:],'HELLO_public_binding':binding0['native_binding']==public_binding}
++        for label,passed in checks0.items():check('scalar original '+str(h)+'/'+label,passed)
++        check('scalar coefficient/increment originals '+str(h),eq(r['coefficients'],s['coefficients']) and eq(r['increment_probability_derivatives'],s['increment_probability_derivatives']) and tuple(binding0['raw_weight_words'])==p['input_words'][:2] and tuple(binding0['increment_words'])==p['input_words'][2:4] and tuple(binding0['child_words'])==p['input_words'][4:] and binding0['native_binding']==public_binding)
+         rho,k,A=map(f,s['coefficients']);u=f(s['value']);D=f(s['denominator']);m=f(s['mean']);cb=s['coefficient_derivatives']
+         close('scalar denominator '+str(h),s['denominator'],1+rho+3*k*u*u,rows)
+         close('scalar coefficient rho '+str(h),cb[0],-u/D,rows);close('scalar coefficient cubic '+str(h),cb[1],-u**3/D,rows)

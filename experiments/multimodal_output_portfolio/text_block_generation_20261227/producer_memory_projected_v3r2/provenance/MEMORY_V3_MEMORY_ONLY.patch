@@ -1,0 +1,464 @@
+--- parent_v2/source/PROTOCOL.json
++++ memory_v3/source/PROTOCOL.json
+@@ -47,6 +47,13 @@
+   ],
+   "full_actual_hard_outputs_required": 96,
+   "initial_bundle_seal_before_scientific_text_targets": 12,
++  "memory_readback_revision": {
++    "cache_bytes": 134217728,
++    "cache_entries": 32768,
++    "direct_projection_applied": false,
++    "revision": 3,
++    "scientific_counts_changed": false
++  },
+   "named_calls": {
+     "T_action_CE": 12,
+     "T_context_CE": 12,
+--- parent_v2/source/SOURCE_PINS.json
++++ memory_v3/source/SOURCE_PINS.json
+@@ -81,12 +81,6 @@
+       "origin": "/workspace/scratch/29c21622cfa1/ndu_text_block_owner_source_v1/source/text_block_generation.py",
+       "sha256": "97d4994fad35b861b7b785a046c42d3fc50c2e9c86a401c6cad65b0a0050f12e"
+     },
+-    "source/vendor/a72g_typed.py": {
+-      "arithmetic_modified": false,
+-      "bytes": 5793,
+-      "origin": "/workspace/scratch/29c21622cfa1/ndu_missing_text_hard_head_profile_v2/source/legacy/source/a72g_typed.py",
+-      "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
+-    },
+     "source/vendor/actor72_io.py": {
+       "arithmetic_modified": false,
+       "bytes": 10177,
+@@ -266,6 +260,21 @@
+       "bytes": 6878,
+       "origin": "/workspace/scratch/29c21622cfa1/ndu_text_block_owner_source_v1/vendor/video_residual.py",
+       "sha256": "7992733fc8922298b63bdefd63e512fe0d614eb60ee8814ccc57ca08adaddbac"
++    }
++  },
++  "modified_inherited": {
++    "source/vendor/a72g_typed.py": {
++      "current": {
++        "bytes": 14490,
++        "sha256": "342a470c84460ba407b3379701eefed79cc16bb4a571c6476ce1b144647c580f"
++      },
++      "numeric_formulas_changed": false,
++      "parent": {
++        "arithmetic_modified": false,
++        "bytes": 5793,
++        "origin": "/workspace/scratch/29c21622cfa1/ndu_missing_text_hard_head_profile_v2/source/legacy/source/a72g_typed.py",
++        "sha256": "f01ab1d65afe771edfd407a46fd5fd85a754af4b1c7d8e2136a816890b643a28"
++      }
+     }
+   },
+   "range_target_source": {
+--- parent_v2/source/runner/run_text_block.py
++++ memory_v3/source/runner/run_text_block.py
+@@ -2,6 +2,7 @@
+ import time
+ ENTERED=time.monotonic()
+ import argparse
++import gc
+ import json
+ import os
+ from pathlib import Path
+@@ -26,7 +27,7 @@
+         raise ValueError("Separate create-only copied-source science directory")
+     os.umask(0o077); out.mkdir(parents=False,exist_ok=False)
+     errors=[]; failure=None; passed=False; sf=None; store=meter=envstate=None
+-    result=candidates=readback=owners=None; result_name=None; close=None
++    result=candidates=readback=owners=saved_summary=None; result_name=None; close=None
+     work_start=work_seconds=None; finish_attempted=False
+     setup={"source":False,"environment":False,"native_copy_admitted":False,"cohort_binding_received":False,
+            "study_returned":False,"owner_words_saved":False,"group_closed":False,"complete_readback":False}
+@@ -146,6 +147,21 @@
+             "new_compile_runs":0,"new_encoder_calls":0,"all_inputs_development":True,"automatic_retry":False,"automatic_adoption":False}
+         try: save(out/"PROCESS.json",process)
+         except BaseException as e: error_row(errors,"process_retention",e)
++        # Numerical originals already live in the closed journal/checkpoints.
++        # These Python graphs are not archive inputs. Release on both paths
++        # before the unchanged streaming SHA/CRC/EOF checks, within2GiB.
++        result=candidates=readback=owners=saved_summary=None
++        try:
++            collected=gc.collect()
++            save(out/"READBACK_MEMORY_RELEASE.json",{
++                "schema":"ndu.T.readback-memory-release.v3",
++                "scientific_return_received":process["scientific_return_received"],
++                "large_actual_and_decoded_graph_locals_released":True,
++                "gc_unreachable_objects_collected":collected,
++                "archive_member_read_bytes":1<<20,
++                "archive_memory_or_success_guaranteed":False,
++                "original_journal_and_checkpoints_unchanged":True})
++        except BaseException as e:error_row(errors,"readback_memory_release",e)
+         try: archive=preserve(out,out.parent/"science.original.zip",1024<<20)
+         except BaseException as e:
+             error_row(errors,"science_archive",e); archive={"preservation_passed":False,"within_fixed_cap":False}
+--- parent_v2/source/runner/tb2_artifacts.py
++++ memory_v3/source/runner/tb2_artifacts.py
+@@ -4,10 +4,8 @@
+ import io,hashlib,math,struct
+ import numpy as np
+ from actor72_io import save,write
+-from actor72_support import digest
+ from n4_return_reader import read_captures,read_events
+-from a72g_typed import decode_capture
+-from tb2_recording import inert
++from a72g_typed import decode_capture,ImmutableNPYCache,assert_original_words
+ from tb2_counts import EXPECTED,NAMED_CALLS,CAPTURES,EVENTS,FRAMES,assert_actual
+ 
+ def save_T_owners(result,out):
+@@ -37,24 +35,44 @@
+         or close['failed_frames_recorded'] or close['failed_frames_durable']):
+         raise ValueError('Exact complete successful storage frontier')
+     roles=Counter();pins={};native=[];requests={};initial_frame=final_frame=None;result_found=False
+-    for name,cap in read_captures(store.root,names):
+-        m=cap['manifest'];pin={'manifest_sha256':m['frame']['manifest_sha256'],
+-            'frame_sha256':m['frame']['sha256'],'frame_sequence':m['frame_sequence'],
+-            'capture_sequence':m['capture_sequence']};pins[name]=pin
+-        # Full typed expansion, including original request/return arrays and
+-        # every dataclass field. No owner constructors or candidate functions.
+-        value=decode_capture(cap,actual_actor24_classes=False)
+-        call=m['computation_returned']
+-        if call is not None:
+-            if call['phase']!='T_v2':raise ValueError('Unexpected scientific phase')
+-            if call['role']=='actual_return_before_any_assert':roles[call['operation']]+=1
+-            elif call['role']=='before_actual_call':requests.setdefault(call['operation'],[]).append(m['frame_sequence'])
+-        if name.endswith('_INITIAL_GENERATION_certificate'):initial_frame=m['frame_sequence']
+-        if name.endswith('_FINAL_GENERATION_certificate'):final_frame=m['frame_sequence']
+-        if name.endswith('_native_original'):native.append(value)
+-        if name==result_name:
+-            if digest(value)!=digest(inert(result)):raise ValueError('Complete typed result differs from actual return')
+-            result_found=True
++    cache=ImmutableNPYCache();iterator=read_captures(store.root,names)
++    value=cap=None;comparison=None;read_failure=None
++    try:
++        for name,cap in iterator:
++            m=cap['manifest'];pin={'manifest_sha256':m['frame']['manifest_sha256'],
++                'frame_sha256':m['frame']['sha256'],'frame_sequence':m['frame_sequence'],
++                'capture_sequence':m['capture_sequence']};pins[name]=pin
++            # The original framing reader still rereads/hashes every referenced
++            # content. Share only completely checked immutable NPY buffers.
++            value=decode_capture(cap,actual_actor24_classes=False,array_cache=cache)
++            call=m['computation_returned']
++            if call is not None:
++                if call['phase']!='T_v2':raise ValueError('Unexpected scientific phase')
++                if call['role']=='actual_return_before_any_assert':roles[call['operation']]+=1
++                elif call['role']=='before_actual_call':requests.setdefault(call['operation'],[]).append(m['frame_sequence'])
++            if name.endswith('_INITIAL_GENERATION_certificate'):initial_frame=m['frame_sequence']
++            if name.endswith('_FINAL_GENERATION_certificate'):final_frame=m['frame_sequence']
++            if name.endswith('_native_original'):native.append(value)
++            if name==result_name:
++                comparison=assert_original_words(value,result)
++                result_found=True
++            # Do not keep the previous decoded graph while the next expands.
++            value=cap=None
++    except BaseException as e:
++        read_failure=e
++        try:e.add_note('T v3 readback cache before release: '+str(cache.report()))
++        except BaseException:pass  # Optional diagnostics never replace first failure.
++        raise
++    finally:
++        try:iterator.close()
++        except BaseException as e:
++            if read_failure is None:raise
++            try:read_failure.add_note('Additional reader close failure: '+repr(e))
++            except BaseException:pass
++        finally:
++            value=cap=None
++            cache_report=cache.close()
++            read_failure=None
+     save(out/'ALL_CAPTURE_IDENTITIES.json',pins)
+     if dict(roles)!=EXPECTED or not result_found:raise ValueError('Every complete actual return graph')
+     events=list(read_events(store.root));save(out/'COMPLETE_ORIGINAL_EVENTS.json',events)
+@@ -76,6 +94,7 @@
+         'initial_seal_frame':initial_frame,'final_seal_frame':final_frame,
+         'target_payload_request_frames':requests['target_payload_read'],
+         'all_capture_typed_words_expanded':CAPTURES,'source_scientific_replay_calls':0,
++        'immutable_readback_cache':cache_report,'complete_original_word_equality':comparison,
+         'new_target_replay_reads':0,'archive_and_normal_success_still_required':True}
+     save(out/'COMPLETE_RETURN_READBACK.json',answer);return answer
+ 
+--- parent_v2/source/vendor/a72g_typed.py
++++ memory_v3/source/vendor/a72g_typed.py
+@@ -1,11 +1,182 @@
+ """Interpret retained typed words without forward, constructors or resealing."""
+-from dataclasses import fields
++from dataclasses import fields, is_dataclass
++from fractions import Fraction
++import ast
++import hashlib
+ import io
++import math
++import re
+ import struct
+ import numpy as np
+ import n4_fraction
++from n4_return_reader import check_npy
+ 
+ INERT = "__retained_class__"
++
++
++class ImmutableNPYCache:
++    """One explicitly scoped readback; no object-id or writable-array cache.
++
++    Every appearance is independently checked against its complete NPY bytes
++    and declaration. A hit shares only an identical immutable bytes-backed
++    ndarray. The cache is never used to restore a live numerical owner.
++    """
++    CAP_BYTES = 128 << 20
++    CAP_ENTRIES = 32768
++
++    def __init__(self):
++        self.entries = {}
++        self.bytes = self.hits = self.misses = self.appearances = 0
++        self.closed = False
++
++    def array(self, raw, row):
++        if self.closed:
++            raise ValueError("Closed readback cache")
++        if (type(raw) is not bytes or len(raw) > 16 << 20
++                or type(row) is not dict or set(row) != {"content", "bytes", "dtype", "shape"}
++                or type(row["content"]) is not str
++                or re.fullmatch(r"npy:[0-9a-f]{64}", row["content"]) is None):
++            raise ValueError("Bounded complete immutable NPY content")
++        check_npy(raw, row)
++        key = row["content"]
++        if hashlib.sha256(raw).hexdigest() != key[4:]:
++            raise ValueError("Original NPY content identity differs")
++        self.appearances += 1
++        if key in self.entries:
++            previous, result = self.entries[key]
++            if (raw != previous or result.dtype.str != row["dtype"]
++                    or list(result.shape) != row["shape"] or result.flags.writeable):
++                raise ValueError("Cached complete NPY bytes/declaration differ")
++            self.hits += 1
++            return result
++        if (self.bytes + len(raw) > self.CAP_BYTES
++                or len(self.entries) >= self.CAP_ENTRIES):
++            raise ValueError("Fixed128MiB/32768 immutable NPY cache bound")
++        # check_npy above has checked magic/version, exact header fields,
++        # dimensions, dtype and the complete, no-trailing-bytes body length.
++        version = tuple(raw[6:8])
++        width = 2 if version == (1, 0) else 4
++        offset = 8 + width + int.from_bytes(raw[8:8 + width], "little")
++        header = ast.literal_eval(raw[8 + width:offset].decode(
++            "utf8" if version == (3, 0) else "latin1"))
++        result = np.ndarray(shape=header["shape"], dtype=np.dtype(header["descr"]),
++                            buffer=raw, offset=offset,
++                            order="F" if header["fortran_order"] else "C")
++        result.setflags(write=False)
++        self.entries[key] = (raw, result)
++        self.bytes += len(raw); self.misses += 1
++        return result
++
++    def report(self):
++        return {"schema": "ndu.T.immutable-readback-cache.v3",
++                "unique_NPY_bytes": self.bytes, "unique_contents": self.misses,
++                "array_appearances": self.appearances, "cache_hits": self.hits,
++                "cap_bytes": self.CAP_BYTES, "cap_entries": self.CAP_ENTRIES,
++                "closed": self.closed, "held_entries": len(self.entries),
++                "held_NPY_bytes": 0 if self.closed else self.bytes,
++                "every_appearance_hash_and_declaration_checked": True,
++                "backing_storage_is_original_immutable_bytes": True}
++
++    def close(self):
++        self.entries.clear()
++        self.closed = True
++        return self.report()
++
++
++def assert_original_words(decoded, original):
++    """Compare the full saved graph to the actual return without inert copies.
++
++    This is ordered, typed, signed-zero-preserving equality, not a model call
++    or a new owner seal. Pair memoization only avoids rechecking an already
++    completely matched pair; alias topology is not part of the old digest.
++    """
++    memo, active = set(), set()
++    visits = matches = arrays = array_bytes = max_depth = 0
++
++    def walk(saved, actual, depth=0):
++        nonlocal visits, matches, arrays, array_bytes, max_depth
++        visits += 1
++        max_depth = max(max_depth, depth)
++        if visits > 2_000_000 or depth > 48:
++            raise ValueError("Original bounded identity traversal2M/depth48")
++        t = type(actual)
++        dataclass_value = not isinstance(actual, type) and is_dataclass(actual)
++        compound = dataclass_value or t in (tuple, list, dict, np.ndarray)
++        pair = (id(saved), id(actual))
++        if compound:
++            if pair in active:
++                raise ValueError("No cyclic original equality graph")
++            if pair in memo:
++                matches += 1
++                return
++            active.add(pair)
++        if dataclass_value:
++            members = fields(actual)
++            keys = (INERT,) + tuple(f.name for f in members)
++            if (type(saved) is not dict or tuple(saved) != keys
++                    or saved[INERT] != t.__module__ + "." + t.__qualname__):
++                raise ValueError("Original dataclass and all ordered fields differ")
++            for f in members:
++                walk(saved[f.name], getattr(actual, f.name), depth + 1)
++        elif type(saved) is not t:
++            raise TypeError("Original saved/actual value type differs")
++        elif actual is None or t is bool:
++            if saved is not actual:
++                raise ValueError("Original scalar differs")
++        elif t is int:
++            if actual.bit_length() > 4096 or saved != actual:
++                raise ValueError("Original bounded integer differs")
++        elif t is float:
++            if math.isnan(actual) or struct.pack("<d", saved) != struct.pack("<d", actual):
++                raise ValueError("Original exact F64 word differs or is NaN")
++        elif t is Fraction:
++            if (actual.numerator.bit_length() > 4096 or actual.denominator.bit_length() > 4096
++                    or saved != actual):
++                raise ValueError("Original bounded Fraction differs")
++        elif t in (str, bytes):
++            size = len(actual.encode("utf8")) if t is str else len(actual)
++            if size > (1 << 20 if t is str else 16 << 20) or saved != actual:
++                raise ValueError("Original complete string/payload words differ")
++        elif t is np.ndarray:
++            if (actual.dtype.hasobject or actual.nbytes > 16 << 20
++                    or saved.dtype != actual.dtype or saved.shape != actual.shape):
++                raise ValueError("Original array type/shape differs")
++            # At most two16MiB fallback C-order copies; usual contiguous
++            # arrays use zero-copy views and1MiB comparisons instead.
++            def octets(a):
++                if a.flags.c_contiguous and a.size:
++                    return memoryview(a).cast("B")
++                return memoryview(a.tobytes(order="C"))
++            a, b = octets(saved), octets(actual)
++            for start in range(0, len(a), 1 << 20):
++                if a[start:start + (1 << 20)] != b[start:start + (1 << 20)]:
++                    raise ValueError("Original array raw words differ")
++            arrays += 1; array_bytes += actual.nbytes
++        elif t in (tuple, list):
++            if len(saved) != len(actual):
++                raise ValueError("Original sequence length differs")
++            for a, b in zip(saved, actual):
++                walk(a, b, depth + 1)
++        elif t is dict:
++            if len(saved) != len(actual):
++                raise ValueError("Original ordered mapping length differs")
++            for (ak, av), (bk, bv) in zip(saved.items(), actual.items()):
++                walk(ak, bk, depth + 1); walk(av, bv, depth + 1)
++        else:
++            raise TypeError("Unsupported original identity value: " + t.__name__)
++        if compound:
++            active.remove(pair); memo.add(pair)
++
++    try:
++        walk(decoded, original)
++        return {"passed": True, "visits": visits, "max_depth": max_depth,
++                "memoized_pair_hits": matches, "unique_compound_pairs": len(memo),
++                "arrays_compared": arrays, "array_word_bytes_compared": array_bytes,
++                "complete_ordered_typed_words": True,
++                "original_model_seal_recomputed": False}
++    finally:
++        memo.clear(); active.clear()
++        walk = None  # Break the recursive closure cycle on either exit path.
+ 
+ def _classes():
+     import natural400_adaptive_actor_core as core
+@@ -25,7 +196,7 @@
+               media.ObservedPacket, memory.Memory, q.State, q.Step, q.Rollout)
+     return {c.__module__ + "." + c.__qualname__: c for c in values}
+ 
+-def decode_capture(capture, *, actual_actor24_classes=False):
++def decode_capture(capture, *, actual_actor24_classes=False, array_cache=None):
+     """Actual classes require a separately authenticated original actor24 capture.
+ 
+     Only its saved fields and seals are restored. No initializer/forward runs;
+@@ -34,6 +205,9 @@
+     """
+     if type(actual_actor24_classes) is not bool:
+         raise TypeError("Explicit restoration role")
++    if array_cache is not None and (type(array_cache) is not ImmutableNPYCache
++                                   or actual_actor24_classes is not False):
++        raise TypeError("Scoped cache is only for inert saved-word verification")
+     allowed = _classes() if actual_actor24_classes else {}
+     seen, active = {}, set()
+     count = 0
+@@ -79,7 +253,8 @@
+             raw = capture["array_bytes"][row["content"]]
+             if len(raw) > 16 << 20:
+                 raise ValueError("Bounded retained numerical array")
+-            result = np.load(io.BytesIO(raw), allow_pickle=False, max_header_size=65536)
++            result = (np.load(io.BytesIO(raw), allow_pickle=False, max_header_size=65536)
++                      if array_cache is None else array_cache.array(raw, row))
+             if (type(result) is not np.ndarray or result.dtype.hasobject
+                     or result.dtype.str != row["dtype"] or list(result.shape) != row["shape"]):
+                 raise ValueError("Array declaration differs")
+@@ -116,4 +291,8 @@
+             raise ValueError("No opaque module/Path/loader or unsupported descriptor")
+         active.remove(token); seen[token] = result
+         return result
+-    return walk(capture["value"])
++    try:
++        return walk(capture["value"])
++    finally:
++        seen.clear(); active.clear()
++        walk = None  # Release the last graph without waiting for cyclic GC.
+--- parent_v2/execution/PLAN.json
++++ memory_v3/execution/PLAN.json
+@@ -2,6 +2,7 @@
+   "automatic_adoption": false,
+   "automatic_retry": false,
+   "create_only": true,
++  "direct_projection_applied": false,
+   "expected_counts": {
+     "captures": 3063,
+     "events": 2,
+@@ -10,7 +11,8 @@
+     "snapshots": 647
+   },
+   "one_normal_one_child_only": true,
+-  "profile_root": "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2",
++  "producer_revision": 3,
++  "profile_root": "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v3",
+   "resources": {
+     "address_space_bytes": 2147483648,
+     "archive_bytes": 1073741824,
+@@ -29,6 +31,6 @@
+   },
+   "schema": "ndu.text-block.execution.v2",
+   "science_entry": "runner/run_text_block.py",
+-  "source_manifest_sha256": "d91aa2491f27987668e898cab9d7c4e6820d7925529e31c6bbd2abdd1d7fe4cd",
++  "source_manifest_sha256": "4c223b1cac4e6403b86dac67389a23f0206ed1243b23e40353ed7c85fe4a0e8d",
+   "source_preparation_is_not_scientific_execution": true
+ }
+--- parent_v2/execution/tb2_success.py
++++ memory_v3/execution/tb2_success.py
+@@ -46,6 +46,29 @@
+         or readback['native_commands']!=['HELLO']+['LINEARIZE']*8+['QUIT']
+         or readback['native_terminal']['exit_code']!=0 or readback['native_terminal']['failed']):
+         raise ValueError('Complete frame graph and one fresh8-primal native session')
++    cache=readback['immutable_readback_cache'];equality=readback['complete_original_word_equality']
++    if (cache['schema']!='ndu.T.immutable-readback-cache.v3' or cache['closed'] is not True
++        or cache['held_entries']!=0 or cache['held_NPY_bytes']!=0
++        or cache['cap_bytes']!=128<<20 or cache['cap_entries']!=32768
++        or not 0<=cache['unique_NPY_bytes']<=cache['cap_bytes']
++        or not 0<=cache['unique_contents']<=cache['cap_entries']
++        or cache['array_appearances']!=cache['cache_hits']+cache['unique_contents']
++        or cache['every_appearance_hash_and_declaration_checked'] is not True
++        or cache['backing_storage_is_original_immutable_bytes'] is not True
++        or equality['passed'] is not True or equality['complete_ordered_typed_words'] is not True
++        or not 0<equality['visits']<=2_000_000 or not 0<=equality['max_depth']<=48
++        or equality['original_model_seal_recomputed'] is not False):
++        raise ValueError('Complete bounded original words and released immutable cache')
++    released=json.loads(read(out/'READBACK_MEMORY_RELEASE.json',65536))
++    if (released['schema']!='ndu.T.readback-memory-release.v3'
++        or released['scientific_return_received'] is not True
++        or released['large_actual_and_decoded_graph_locals_released'] is not True
++        or type(released['gc_unreachable_objects_collected']) is not int
++        or released['gc_unreachable_objects_collected']<0
++        or released['archive_member_read_bytes']!=1<<20
++        or released['archive_memory_or_success_guaranteed'] is not False
++        or released['original_journal_and_checkpoints_unchanged'] is not True):
++        raise ValueError('Separate archive preparation memory-release original')
+     if not 0<=result['work_seconds']<protocol['resources']['science_seconds']:
+         raise ValueError('Original bounded work interval')
+     if result['planned_semantic_counts']!=protocol['semantic_counts']:
