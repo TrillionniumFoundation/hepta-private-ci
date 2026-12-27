@@ -1,0 +1,124 @@
+{
+  "ref": "9f30703313a5e8f9f50860792524c18e8f3fc642",
+  "dependencies": {
+    "direct_stem_20261227/__init__.py": "ca75a155f355a7ec3ac6484fc2621089d977007d71f94a23adba49c063a48eeb",
+    "direct_stem_20261227/consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "direct_stem_20261227/program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "direct_stem_20261227/upstream/__init__.py": "b52478f9ea218c2334c2a1ecd29cd6fcb87e18d2888985fc7dcce9f3b01f5bc0",
+    "direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "foundation_20261227/__init__.py": "fb3c4d1ae090bf803fbd0dbc105a764b99337713556f10012ad49199161c56a8",
+    "foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+  },
+  "models": {
+    "0.1B": {
+      "payloads": "72e7ee475d459781e6b5cbff9c8de2710748a1ff7ed2cf3784a214c8d1ea78a0",
+      "count": 208,
+      "manifest": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+      "scalars": 100824092,
+      "width": 1024
+    },
+    "0.5B": {
+      "payloads": "4295b89e6629da18cf96b86f9001fb0178d11bdcd7461b51f201db34ed8e2503",
+      "count": 256,
+      "manifest": "9e48b7a60f8d9eac98f5240f4d80238af743a3bd3c931d153becc04c102a0b19",
+      "scalars": 503687196,
+      "width": 2048
+    },
+    "1B": {
+      "payloads": "30c26bd9e9d2b60803f0ce0c8f16b7111aa0c9d37c69899a242571cdc14006eb",
+      "count": 320,
+      "manifest": "cddaf10db9f1777ae98ad6207e9f95698c7668cbbedad9695ce529e28135631b",
+      "scalars": 996692508,
+      "width": 2560
+    }
+  },
+  "panel": {
+    "arms": [
+      "current",
+      "first",
+      "first_zero",
+      "first_mean",
+      "first_diff",
+      "first_concat",
+      "last_diff",
+      "MEM_diff"
+    ],
+    "ridge": [
+      0.0001,
+      0.01,
+      1
+    ],
+    "rows": [
+      {
+        "actual": "f7b247dc1a4347751605cc5152a0c00ff3c14bdeb8f299bc37230e115e3644fa",
+        "gap": 0,
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "shadow": "65ffd69b7e8d16b4e3edd7b6d88c20bd185adba81c6681de74bbded795ddf5f0",
+        "shape": [
+          84,
+          2,
+          4,
+          3,
+          32
+        ]
+      },
+      {
+        "actual": "b89fc3b484091e608dbb3825abe4d0154c5fecc0e95fd4a7cbf8367bfeb28926",
+        "gap": 4,
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "shadow": "82371adb41d7e87e7e9630aece8c061c1b3656b4bd221bc47b574b2eddc8c80e",
+        "shape": [
+          84,
+          2,
+          4,
+          7,
+          32
+        ]
+      },
+      {
+        "actual": "c1692666b5979de9aaaf3d98475f776354408798346d66973a23b5b32aa692eb",
+        "gap": 12,
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "shadow": "f0ff1dda28d75e9c80df3cee0d38ea5e3bc4fa1b15b93b45b30a3cf8a99b56ec",
+        "shape": [
+          84,
+          2,
+          4,
+          15,
+          32
+        ]
+      },
+      {
+        "actual": "be6f80a4402289cdc938ed21756962b0e4346b45ef5de2122519112cb52b95a8",
+        "gap": 32,
+        "labels": "12f8406e8af30416ee61969ec6961050fa79830602fd7d8aa9a6d58c71306ab2",
+        "shadow": "6cc529d3a53848be5f9b3de95dafb171c6ab840cff9d6b50409da4cf2f1cca8d",
+        "shape": [
+          84,
+          2,
+          4,
+          35,
+          32
+        ]
+      }
+    ],
+    "scales": [
+      "0.1B",
+      "0.5B",
+      "1B"
+    ],
+    "seed": 97054136,
+    "splits": [
+      24,
+      12,
+      48
+    ]
+  },
+  "panel_sha256": "70ffa08897d98b6684ee25f4ac509b27303254c5dcd05cf7e681de3beeb45399",
+  "worker_sha256": "13776511b13c4cab6110c31103d9ee2eafb6345ad10877955a3edd8619462955",
+  "common": {
+    "fork_panel.py": "d19b177cdbd8e309f24182b1387c91110e2ca15b7f7111e8bc45ada0135a706e",
+    "fork_forward.py": "a5cead532f465a320c8a033b8c83c97efff588892f91ed73bb4227dead1642d6"
+  }
+}
