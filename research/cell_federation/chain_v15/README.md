@@ -36,3 +36,5 @@ The archived author publication summary was created before root's push and corre
 Root read C from Git and PR #1120 after the normal push at 2026-12-27T19:51:10Z. The complete 49-run API snapshot at 19:54:10Z contains **48 queued and one skipped**, with zero completed successes or failures. Pending work is not CI success; future registrations and results can differ.
 
 All private-original, full physical-worktree, authenticated-owner, historical-semantic and production qualification limits remain as stated in the original reports. Fixed public projections are not private original evidence. The archive preserves three explicit auxiliary path projections and their original/public digests; the four test terminal logs and independent review preserve original content identities. This integration only packages and checks bytes; it runs no training or test suite.
+
+The original push stderr contains whitespace emitted by GitHub. It is stored as lossless gzip to preserve every byte while satisfying the repository whitespace gate. ROOT_PUBLICATION.json retains its logical raw filename and digest; INTEGRATION_MANIFEST.json maps that raw stream to its compressed storage.
