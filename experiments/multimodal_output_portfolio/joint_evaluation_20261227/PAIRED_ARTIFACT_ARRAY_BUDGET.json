@@ -1,0 +1,373 @@
+{
+  "artifact_limit_bytes": 33554432,
+  "new_dataset_parsed": false,
+  "paired_four_shard_raw_array_bytes": 27121280,
+  "schema": "hepta.ndu.paired-shard-artifact-budget.v1",
+  "schemas": {
+    "r2": {
+      "actual": {
+        "forced_stop": {
+          "dtype": "bool",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "image": {
+          "dtype": "float32",
+          "shape": [
+            9,
+            2,
+            64
+          ]
+        },
+        "macs": {
+          "dtype": "int32",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "quality": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "route": {
+          "dtype": "int8",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "token": {
+          "dtype": "int8",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "trace_action": {
+          "dtype": "int8",
+          "shape": [
+            9,
+            2,
+            2
+          ]
+        },
+        "trace_controller_macs": {
+          "dtype": "int16",
+          "shape": [
+            9,
+            2,
+            2
+          ]
+        },
+        "trace_length": {
+          "dtype": "int8",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "trace_score_count": {
+          "dtype": "int8",
+          "shape": [
+            9,
+            2,
+            2
+          ]
+        },
+        "trace_scores": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2,
+            2,
+            2
+          ]
+        },
+        "trace_spent_before": {
+          "dtype": "int32",
+          "shape": [
+            9,
+            2,
+            2
+          ]
+        },
+        "trace_token": {
+          "dtype": "int8",
+          "shape": [
+            9,
+            2,
+            2
+          ]
+        },
+        "utility": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        }
+      },
+      "constant_strategy_name_bytes_per_shard": 1584,
+      "law": {
+        "conditional_ce": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "macs": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "moment": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "quality": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        },
+        "route_mass": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2,
+            5
+          ]
+        },
+        "utility": {
+          "dtype": "float64",
+          "shape": [
+            9,
+            2
+          ]
+        }
+      },
+      "npz_array_count": 24,
+      "per_input_row_bytes_including_two_int64_id_arrays": 3706
+    },
+    "r3": {
+      "actual": {
+        "image": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2,
+            64
+          ]
+        },
+        "macs": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "path_probability": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "quality": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "route": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "sampling_categories": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2,
+            4
+          ]
+        },
+        "sampling_choice": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2,
+            4
+          ]
+        },
+        "sampling_chosen_probability": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2,
+            4
+          ]
+        },
+        "sampling_count": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "token": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "trace_action": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2,
+            2
+          ]
+        },
+        "trace_action_probabilities": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2,
+            2,
+            3
+          ]
+        },
+        "trace_action_probability_count": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2,
+            2
+          ]
+        },
+        "trace_controller_macs": {
+          "dtype": "int16",
+          "shape": [
+            4,
+            2,
+            2
+          ]
+        },
+        "trace_length": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "trace_score_count": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2,
+            2
+          ]
+        },
+        "trace_scores": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2,
+            2,
+            2
+          ]
+        },
+        "trace_spent_before": {
+          "dtype": "int32",
+          "shape": [
+            4,
+            2,
+            2
+          ]
+        },
+        "trace_token": {
+          "dtype": "int8",
+          "shape": [
+            4,
+            2,
+            2
+          ]
+        },
+        "utility": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        }
+      },
+      "constant_strategy_name_bytes_per_shard": 736,
+      "law": {
+        "conditional_ce": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "macs": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "moment": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "quality": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        },
+        "route_mass": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2,
+            5
+          ]
+        },
+        "utility": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            2
+          ]
+        }
+      },
+      "npz_array_count": 30,
+      "per_input_row_bytes_including_two_int64_id_arrays": 3072
+    }
+  },
+  "scope": "Frozen source schema executed on original training first2 only; dataset_code99 diagnostic stream, no benchmark predictions"
+}

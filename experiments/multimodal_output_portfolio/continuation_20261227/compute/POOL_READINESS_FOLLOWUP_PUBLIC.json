@@ -1,0 +1,127 @@
+{
+  "content": {
+    "job_id": "1a2b6fd5fdc-d253-3cc02",
+    "response": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-27T10:13:10.651955+00:00",
+            "observed_at": "2026-12-27T10:13:08.968352+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "sunfo",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-27T10:13:11.954315+00:00",
+            "observed_at": "2026-12-27T10:13:08.968674+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "tomas",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-27T10:13:12.336018+00:00",
+            "observed_at": "2026-12-27T10:13:08.968901+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "qiqian",
+            "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+            "active_runtime_count": 0,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-27T10:13:23.114039+00:00",
+            "observed_at": "2026-12-27T10:13:08.969187+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          },
+          {
+            "account": "sunfo",
+            "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+            "active_runtime_count": 1,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [
+              "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+            ],
+            "completed_at": "2026-12-27T10:13:21.863751+00:00",
+            "observed_at": "2026-12-27T10:13:08.970143+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          },
+          {
+            "account": "tomas",
+            "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+            "active_runtime_count": 1,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [
+              "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+            ],
+            "completed_at": "2026-12-27T10:13:21.202116+00:00",
+            "observed_at": "2026-12-27T10:13:08.970328+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          }
+        ],
+        "elapsed_seconds": 14.147,
+        "observed_at": "2026-12-27T10:13:23.114627+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    "schema": "hepta.ndu.r2.pool-readiness-followup.v1",
+    "selected_ready_account": "qiqian",
+    "selection_rule": "Explicit ready account with active_runtime_count 0; no existing runtime binding/adoption."
+  },
+  "original_file_name": "POOL_READINESS_FOLLOWUP.json",
+  "original_sha256": "72867801947158b4d4a5fd1a7934d01f7b0af90c0f7943ed43e0844a59f4e27a",
+  "projection": {
+    "changed_json_pointers": [],
+    "note": "Original digest binds original receipt bytes, not this public JSON wrapper. Only listed paths/account identifier were replaced; original files are unchanged."
+  },
+  "schema": "hepta.ndu.compute-evidence-public-projection.v1"
+}
