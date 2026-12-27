@@ -61,19 +61,24 @@ native source CLI compiles the selected components. Closed HIAREL01 packages
 cover every locked module and platform policy; every returned source and
 object is checked. Missing or partial output cannot produce link receipts.
 
-With GNU startup selected, an inventory larger than 128 modules is partitioned
-in its locked order into contiguous packages. Every package retains the original
-128-member, 64 MiB wire and 1 MiB member bounds. The distinct
-`codex.hia.native-source-producer-batches.v1` receipt binds every original child
-receipt and its complete source/result packages. Cargo and portable source
-preparation replay the complete ordered union, current sources, staged objects
-and deterministic partition. The driver exposes component outputs only after
-every child succeeds and the aggregate passes its original 10-second child-CPU
-and 20-second cumulative wall limits. All children share one wall deadline;
-the fixed per-child startup limits remain unchanged. Native ELF startup and
-HIA source layout retain their original single-package route and its 128-member
-bound. Extending those selected paths is required for the complete native CI
-configuration, which continues to request all native backends.
+An inventory that exceeds either the 128-member or 64 MiB wire bound is
+partitioned in its locked order into contiguous packages. Every package retains
+those original bounds and the 1 MiB member bound. GNU startup uses the distinct
+`codex.hia.native-source-producer-batches.v1` receipt; selected native ELF startup
+uses `codex.hia.native-source-producer-batches.v2` and one captured HIA startup
+image shared by all children. Selected HIA source layout also supports these
+batches, with complete ordered layout emission and its own batch receipt.
+Each producer receipt binds every original child receipt and complete
+source/result package. Cargo and portable source preparation replay the ordered
+union, current sources, staged objects and deterministic partition.
+
+The driver exposes component outputs only after every child succeeds and the
+aggregate passes its original 10-second child-CPU and 20-second cumulative wall
+limits. All children share one wall deadline; the fixed per-child startup limits
+remain unchanged. Native layout continues to require explicit native startup
+selection. The Python host retains partitioning, cumulative budget admission,
+custody and receipts; full native delivery and actual product consumers have
+separate qualification gates.
 
 With the default GNU archive and ELF naming backends, this mode writes `codex.hia.native-build.v2`,
 a distinct `native-selfhost-source-bundle-v1` mode and v2 pure/FD link records.

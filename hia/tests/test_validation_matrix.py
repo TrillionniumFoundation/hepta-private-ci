@@ -194,6 +194,110 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual((result["status"], result["consumer_modes"], result["whole_product_qualified"]),
                          ("passed", ["default", "native"], False))
 
+    def test_agent_run_drain_is_required_only_with_its_selected_module(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        selected = {**self.data, "domain_abi_modules": ["agent_run_start_cancel"]}
+        gates = {"agent_run_start_cancel-abi": "native_calls", "agent-run-drain-abi": "native_calls"}
+        for mode in ("all", *matrix.MODES):
+            for complete in (False, True):
+                with self.subTest(mode=mode, complete=complete):
+                    before = matrix.plan(self.data, mode, True, complete_consumers=complete)
+                    after = matrix.plan(selected, mode, True, complete_consumers=complete)
+                    self.assertEqual(after, {**before,
+                        "stages": sorted([*before["stages"], *gates]),
+                        "reports": {**before["reports"], **gates}})
+
+    def test_agent_run_drain_pair_rejects_missing_duplicate_or_uncounted_gate(self):
+        self.data["domain_abi_modules"] = ["agent_run_start_cancel"]
+        self.write_pair()
+        gate = "agent-run-drain-abi"
+        self.assertIn(gate, self.summaries[0]["plan"]["stages"])
+        self.assertEqual(self.admit()["status"], "passed")
+        original = copy.deepcopy(self.summaries)
+        for mutation in ("missing", "duplicate", "renamed", "zero", "boolean", "wrong-counter", "old-plan"):
+            self.summaries = copy.deepcopy(original)
+            row = self.row(gate)
+            if mutation == "missing":
+                self.summaries[0]["stages"].remove(row)
+            elif mutation == "duplicate":
+                self.summaries[0]["stages"].append(copy.deepcopy(row))
+            elif mutation == "renamed":
+                row["name"] = "agent_run_drain-abi"
+            elif mutation == "wrong-counter":
+                row["result"]["checks"] = row["result"].pop("native_calls")
+            elif mutation == "old-plan":
+                self.summaries[0]["stages"].remove(row)
+                self.summaries[0]["plan"]["stages"].remove(gate)
+                del self.summaries[0]["plan"]["reports"][gate]
+            else:
+                row["result"]["native_calls"] = 0 if mutation == "zero" else True
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.admit()
+
+    def test_agent_run_drain_routes_current_profile_and_compiler_with_its_original_gate(self):
+        self.data["domain_abi_modules"] = ["agent_run_start_cancel"]
+        gates = {"agent_run_start_cancel-abi": "test_agent_run_start_cancel_abi.py",
+                 "agent-run-drain-abi": "test_agent_run_drain_abi.py"}
+        scripts = self.repo / "hia/tests"
+        scripts.mkdir()
+        # Execute only the argument/report fixtures, never claim a native ABI run.
+        for script in gates.values():
+            (scripts / script).write_text(
+                "import argparse, json\nfrom pathlib import Path\n"
+                "parser = argparse.ArgumentParser()\n"
+                "parser.add_argument('--library-dir', required=True)\n"
+                "parser.add_argument('--build-profile', choices=['current-locked'], required=True)\n"
+                "parser.add_argument('--rustc', required=True)\n"
+                "parser.add_argument('--report', type=Path, required=True)\n"
+                "args = parser.parse_args()\n"
+                "args.report.with_suffix('.capture.json').write_text(json.dumps(dict(\n"
+                "    script=Path(__file__).name, library_dir=args.library_dir,\n"
+                "    build_profile=args.build_profile, rustc=args.rustc)))\n"
+                "args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        compiler = self.root / "selected-rustc"
+        real_stage = validate.Run.stage
+        for mode in ("all", *matrix.MODES):
+            for failed in (None, "native-build", "rustc"):
+                with self.subTest(mode=mode, failed=failed):
+                    output = self.root / f"drain-route-{mode}-{failed}"
+                    output.mkdir()
+                    dependencies = {}
+
+                    def stage(run, name, command=None, **options):
+                        if name in gates:
+                            dependencies[name] = [row["name"] for row in options["depends"]]
+                            return real_stage(run, name, command, **options)
+                        result = {"temporary-directory": {"path": str(self.root)}, "manifest": self.data,
+                                  "rustc": {"path": str(compiler)},
+                                  "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+                        item = {"name": name, "status": "failed" if name == failed else "passed",
+                                "result": result}
+                        run.summary["stages"].append(item)
+                        return item
+
+                    with patch.object(validate.Run, "stage", stage), \
+                         patch.object(validate, "prepare_runtime_support", return_value=None), \
+                         patch.object(validate, "owner_tests"):
+                        returned = validate.validate(self.repo, output, self.root / "compiler", None,
+                                                     consumer_mode=mode)
+                    self.assertEqual(returned, 0 if failed is None else 1)
+                    summary = json.loads((output / "summary.json").read_text())
+                    for gate, script in gates.items():
+                        self.assertEqual(dependencies[gate], ["native-build", "rustc"])
+                        self.assertEqual(summary["plan"]["stages"].count(gate), 1)
+                        self.assertEqual(summary["plan"]["reports"][gate], "native_calls")
+                        rows = [row for row in summary["stages"] if row["name"] == gate]
+                        self.assertEqual(len(rows), 1)
+                        capture = output / "reports" / (gate + ".capture.json")
+                        if failed is None:
+                            self.assertEqual((rows[0]["status"], rows[0]["result"]["native_calls"]), ("passed", 1))
+                            self.assertEqual(json.loads(capture.read_text()), {
+                                "script": script, "library_dir": str(output / "native"),
+                                "build_profile": "current-locked", "rustc": str(compiler)})
+                        else:
+                            self.assertEqual((rows[0]["status"], rows[0]["dependencies"]), ("blocked", [failed]))
+                            self.assertFalse(capture.exists())
+
     def test_package_report_requires_the_current_full_plan_and_evidence_replay(self):
         self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
         self.write_pair(complete_consumers=True)
