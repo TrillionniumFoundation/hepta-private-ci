@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.hia.isolated-v4.targeted-root-acceptance.v1",
+  "accepted": true,
+  "original_process": {
+    "terminal": true,
+    "status": {
+      "at_unix_ms": 1798376626077,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b7998eb0-d253-3dc5f",
+      "launch_nonce": "ce1c3acc8036d4f4e9bf1bf5472826cb",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 760,
+          "stored": 760
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout_bytes": 760,
+    "stdout_sha256": "04ccacc5299962ce79c627e857f9abecb09dfc928a9e39172d1b1290f5287c33",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "report": [
+      {
+        "actual_checks": 216,
+        "actual_solver_queries": 40,
+        "bytes": 74266,
+        "complete": true,
+        "error": null,
+        "result": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/TARGETED_RESULT.json",
+        "sha256": "97b5e7f3508a3cafcd90af2fcebd47345889c47be996105e1de0efb227ff9270"
+      },
+      {
+        "first_error": null,
+        "late_errors": [],
+        "manifest": {
+          "bytes": 333,
+          "path": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/OUTPUT_MANIFEST.json",
+          "sha256": "b398bf305515e841d9bb0cf0e7ba7cc715badd90593c41142d5fd2917059945e"
+        },
+        "passed": true,
+        "result": {
+          "bytes": 59862,
+          "path": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/BOOTSTRAP_RESULT.json",
+          "sha256": "330eeeb6b5c574e79b11b9bf40439432306c505e5e2e1524d3fb4033d85b86e7"
+        }
+      }
+    ]
+  },
+  "whole_original_files": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/TARGETED_RESULT.json",
+      "sha256": "97b5e7f3508a3cafcd90af2fcebd47345889c47be996105e1de0efb227ff9270",
+      "size": 74266,
+      "version": "2053:4120601:74266:1798376625706168726:1798376625706168726"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/BOOTSTRAP_RESULT.json",
+      "sha256": "330eeeb6b5c574e79b11b9bf40439432306c505e5e2e1524d3fb4033d85b86e7",
+      "size": 59862,
+      "version": "2053:4120602:59862:1798376626004166794:1798376626004166794"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4/targeted_run_v1/OUTPUT_MANIFEST.json",
+      "sha256": "b398bf305515e841d9bb0cf0e7ba7cc715badd90593c41142d5fd2917059945e",
+      "size": 333,
+      "version": "2053:4120603:333:1798376626009166762:1798376626009166762"
+    }
+  ],
+  "actual_checks": 216,
+  "actual_solver_queries": 40,
+  "query_outcomes": {
+    "unsat": 29,
+    "sat": 11
+  },
+  "retained_query_bytes": 20300,
+  "all_query_strings_whole_hashed": true,
+  "sources_before_after": 56,
+  "runtime_before_after": 3,
+  "source_bundle_commit": "c9f56e689c9b73cb627d159cf347107ef279e8aa",
+  "bootstrap_commit": "7d9b67469c985e8a6aa22cb8675b31589c019a98",
+  "original_ELF_proof_complete": false
+}
