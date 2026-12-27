@@ -1,0 +1,168 @@
+{
+  "baseline": {
+    "candidate_count_per_case": 1,
+    "dual_bound": "For target shift T, protected row h, P=I-h^T h/(h h^T), A=H_target P, g=H_target h^T/(h h^T), any nonzero W gives residual >= max(0,(<W,T>-R||A^T W||_F-epsilon||g^T W||_2)/||W||_F) for readout edits of norm<=R and protection error<=epsilon. Use the independent left-space residual as W; evaluate ordinary F64 and report all terms.",
+    "dual_replay_evidence": "Persist W, the independent protected row h, target design H, desired shift T, all lower-bound terms, independent rank and singular values. This profile makes no new evaluation before freeze/GO; the parent fixed-task results are already exposed.",
+    "independent_irreducible_residual": "Independently form scalar hidden features and the protection projection; record the SVD left-space residual, rank, constrained stationarity and minimum-edit residual. Report actual best readout errors even when it solves the task.",
+    "information_parity": "Same frozen initialization, inputs and endpoint values as the nonlinear solver. It receives no witness parameters.",
+    "method": "Use the exact fixed-U protection-row nullspace, then one SVD-based least-squares solve for all allowed V,b coordinates. This minimizes the true target residual under the same hard protection and chooses the minimum-norm readout edit, including rank-deficient cases.",
+    "name": "fixed_U_full_readout_minimum_edit",
+    "rcond": 1e-12,
+    "representation_separation_gate": "All are required: independently observed fixed-U target rank is 3 (maximum allowed); independent unrestricted irreducible SVD residual exceeds target_l2_tolerance + existing baseline_optimality_absolute_tolerance (3.2e-9 total); the same-ball finite-protection dual lower bound also exceeds that same threshold. These are numerical qualification conditions, not assumed success or interval lower enclosures.",
+    "selection": "No candidate selection. Report rank, singular values, true target/protection residuals, parameter norm, domain result, all work and time even if this baseline solves exactly or fails.",
+    "structural_capacity": "At fixed U, each output has four affine readout coordinates. One nonzero protection row removes one coordinate, leaving at most three per output and nine total; six target rows require eighteen scalar observations. This dimension bound does not presume a nonzero residual for the fixed witness."
+  },
+  "cases": [
+    {
+      "expected_status": "TARGET_MET",
+      "initialization": "frozen_fixture_theta0",
+      "interpretation": "expected_status is the predeclared success criterion, not a predicted observation. All statuses and baseline outcomes are retained.",
+      "name": "six_target_representation",
+      "require_actual_nonlinear_correction": true,
+      "require_first_layer_change": true,
+      "require_readout_change": true,
+      "run_fixed_guards": true
+    }
+  ],
+  "cost_accounting": {
+    "external_wrapper_required": "The execution owner must additionally record whole-process launch-to-exit time and bundle/staging costs. Internal timings are not an end-to-end network or lifecycle benchmark.",
+    "numerical_meaning": "Binary64 numerical qualification. Arithmetic comparison slack is declared and logged; it is not an interval enclosure.",
+    "physical_distribution": "One process. No physical peer, transport, WAN or speedup claim.",
+    "record": [
+      "Every forward and linearization build, processed input rows, JVP and VJP call",
+      "Every protection-Gram column and small linear solve",
+      "CG iterations, actual residual recomputations, backtracks and normal corrections",
+      "Fixture loading and fixed witness construction",
+      "Full readout baseline construction and verification",
+      "Independent finite-difference and nonlinear replay checks",
+      "Internal wall and process CPU time, phase timings, peak process RSS, output serialization",
+      "All source/protocol/input hashes and exact Python/NumPy/BLAS information",
+      "Independent fixed-U irreducible residual, dual lower-bound terms and whole-ball scalar formula audit",
+      "Adaptive damping evaluation events and independent per-attempt schedule audits, including any rejected damping computation"
+    ]
+  },
+  "damping_schedule": {
+    "conditional_theory": "mu_k=O(||r_k||) supports a local quadratic bound only with uniform projected-Jacobian regularity, residual-range compatibility, O(||r||) steps, accurate protection and eventual full steps. Existing finite precision and fixed protection tolerances do not provide an unconditional asymptotic guarantee.",
+    "evaluation_order": "After existing target, outer-budget and stationarity gates, before each projected-CG attempt.",
+    "failure_policy": "Reject nonfinite/nonpositive computed damping, including underflow to zero; no damping floor, alternate target, retry or extra iterations.",
+    "initial_residual": "The native initial target residual from the first solver history row, fixed once; not a rolling denominator.",
+    "mu0_source": "solver.search_damping, unchanged at 1e-5",
+    "records": "Every evaluated ratio and actual mu, status, CG-use flag, actual CG arithmetic slack and true residual history. Existing CG curvature/conditioning failures and stationarity statuses remain unchanged.",
+    "rule": "mu_k = mu0 * min(1, current_target_residual_l2 / initial_target_residual_l2)",
+    "zero_initial_residual": "Handled first by the existing target gate; a nonpositive/nonfinite reference that survives that gate is an explicit numerical rejection."
+  },
+  "date": "2026-12-27",
+  "excluded_claims": [
+    "Recovery of unknown original model weights",
+    "Full FBSDE coefficient identification or backward-value solution",
+    "Foundation-model quality or fresh held-out generalization",
+    "A full-model scalability or decentralized efficiency result",
+    "An unconditional global optimum or boundary solvability guarantee",
+    "A speed advantage over the analytic readout baseline",
+    "27 independently identifiable weight directions",
+    "New natural held-out data or generalization from this artificial fixture",
+    "Baseline failure inferred from dimension count without actual residual evidence",
+    "Presumed superiority or guaranteed convergence of the all-parameter method",
+    "A new held-out test or independent artificial task after observing the fixed-damping failure",
+    "Unconditional convergence from residual-scaled damping alone",
+    "A result obtained by changing the old failed run or expanding its budget"
+  ],
+  "execution_gate": {
+    "freeze_manifest": "External JSON must bind authorization, source_commit, protocol_sha256, and exact sha256 for adapter.py, solver.py, audit.py, qualify.py, PROTOCOL.json and ARTIFICIAL_INPUTS.json. Inherited theta0 fixture bytes must separately match before scientific evaluation.",
+    "output_policy": "Require a new output directory; retain all trials, failures and baseline outcomes. Do not overwrite prior results.",
+    "required_authorization_value": "GO_PROTECTED_MATRIX_FREE_MULTITARGET_ADAPTIVE_V1"
+  },
+  "independent_checks": {
+    "adjoint_dot_absolute_tolerance": 2e-13,
+    "audit_points": "Full-coordinate finite differences at every base of an attempted projected-CG solve and both case endpoints; these bases are the initial point or a previously accepted iterate. Independent scalar nonlinear replay at every recorded normal-correction candidate. Duplicate derivative audits may be reused only with exact parameter-byte equality.",
+    "baseline_optimality_absolute_tolerance": 3e-09,
+    "damping_schedule": "Independently recompute mu from stored native observations and scalar-reference initial/current residuals. Check native versus scalar forward discrepancies against the inherited forward tolerance. Compare independent schedules using that tolerance propagated through the ratio plus inherited 128*machine-epsilon rounding scales; native norm/ratio metadata comparisons use the same inherited rounding factor. Use each recorded actual mu in the true projected normal-equation residual; independently check the recorded relative threshold and retain absolute CG slack.",
+    "dense_reference_scope": "The independent auditor may materialize a 21 by 27 finite-difference Jacobian and a 27 by 27 reference projection. Neither enters target construction, solver or baseline. Calls, bytes and times are separate cost items.",
+    "finite_difference_step": 1e-05,
+    "fixed_guard_checks": [
+      "Mismatched target/protection linearization snapshots are rejected before a shared step. The stale point is theta0 with coordinate zero increased by exactly 0.001.",
+      "A zero-budget ledger rejects an attempted operation before numerical work."
+    ],
+    "forward_reference_absolute_tolerance": 5e-15,
+    "full_coordinate_derivative_absolute_tolerance": 3e-09,
+    "minimum_changed_parameter_block_max_absolute": 1e-10,
+    "projected_linear_reference_absolute_tolerance": 3e-09,
+    "tangent_reference_absolute_tolerance": 3e-09,
+    "whole_ball_bounds": "Retain the inherited analytic whole-ball Hessian/Jacobian proof. Independently reevaluate its norm formulas using scalar fsum/sqrt, with the existing 128*machine-epsilon*(1+maximum bound) comparison tolerance; also check the protected bias derivative against I_3 in the coordinate audit."
+  },
+  "model": {
+    "editable_coordinates": "All 27 physical U,V,b coordinates; no fixed B or selected intervention subspace.",
+    "feature_width_with_bias": 5,
+    "group_count": 3,
+    "grouped_vocabulary_size": 12,
+    "hidden_width": 3,
+    "input_count": 7,
+    "input_geometry": "Four-dimensional dyadic cube vertices with appended constant feature 1. Seven distinct rows, every coordinate nonzero, squared norm exactly 2; the first five rows have exact rank 5 by row subtraction.",
+    "observation": "Actual group-logit shifts V tanh(U z) + b. F is the 18 coordinates on six fixed artificial target inputs. C is the three coordinates on the protected input.",
+    "parameter_count": 27,
+    "protection_spectral_lower_bound": "For one full group-logit output, the bias derivative is I_3, hence D D^T >= I_3 in exact arithmetic.",
+    "target_input_count": 6
+  },
+  "profile_changes": {
+    "extra_logging_and_audit": "Record actual mu and verify the schedule independently, accounting for inherited forward comparison error; added audit work consumes the same global oracle budget.",
+    "same_exposed_task": "Adapter and artificial input file are byte-identical; case name, theta0, witness, targets and all baseline/separation criteria are unchanged.",
+    "sole_search_update": "Per-step residual-scaled damping passed into the unchanged projected_cg implementation; no other step, normal map, line-search or stopping-threshold change.",
+    "solver_numeric_constants": "All prior numeric solver/tolerance/budget fields remain identical. solver.search_damping is the unchanged mu0=1e-5, not the per-step mu."
+  },
+  "purpose": "Controlled algorithm-development comparison on the same already-exposed six-target artificial task: change only the search damping schedule; preserve targets, initialization, witness rule, parameter radius, all numeric tolerances and budgets. No guaranteed convergence or new held-out claim.",
+  "runtime_profile": "Linux, Python 3.10 or later, NumPy binary64 and threadpoolctl enforcing one BLAS thread; record exact runtime/library versions.",
+  "schema": "hepta.pft.protected-matrix-free-multitarget-adaptive-protocol.v1",
+  "solver": {
+    "armijo_arithmetic_slack_factor": 128.0,
+    "armijo_factor": 0.0001,
+    "backtrack_factor": 0.5,
+    "linear_arithmetic_slack_factor": 128.0,
+    "max_backtracks": 20,
+    "max_cg_iterations": 64,
+    "max_normal_iterations": 40,
+    "max_outer_steps": 20,
+    "maximum_total_oracle_calls": 50000,
+    "method": "Projected Gauss-Newton with residual-scaled damping, unchanged matrix-free JVP/VJP, fixed-base D-dagger correction and actual nonlinear Armijo.",
+    "minimum_observed_protection_gram_eigenvalue": 0.5,
+    "normal_domain_rule": "E=base_protection_error+norm(D delta)+L_C*norm(delta)^2/2; require L_C*(norm(delta)+2E)<=1/2 and norm(theta-theta0)+norm(delta)+2E<=radius, using analytic gamma=1.",
+    "normal_map": "z <- z - (C(theta + delta + D^T solve(D D^T,z))-C0), with D fixed at the current accepted theta.",
+    "objective": "0.5 * squared Euclidean target-logit residual",
+    "parameter_ball_radius": 0.25,
+    "projected_linear_relative_factor": 0.1,
+    "protection_l2_tolerance": 2e-12,
+    "search_damping": 1e-05,
+    "stationary_projected_gradient_tolerance": 1e-14,
+    "statuses": [
+      "TARGET_MET",
+      "STATIONARY_UNSOLVED",
+      "DOMAIN_REJECTED",
+      "NUMERICAL_REJECTED",
+      "BUDGET_EXHAUSTED",
+      "INVALID_INPUT",
+      "STALE_LINEARIZATION"
+    ],
+    "target_l2_tolerance": 2e-10
+  },
+  "source_binding": {
+    "artificial_inputs_relative_path": "ARTIFICIAL_INPUTS.json",
+    "artificial_inputs_sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5",
+    "comparison_constructed_fixture_sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7",
+    "comparison_fixture_policy": "The inherited adapter, initialization, artificial inputs and witness rule remain byte/value identical. After authorized execution, compare the saved FROZEN_INPUTS bytes to this parent artifact; do not choose or adjust targets.",
+    "development_parent_source_commit": "44f8fa6e4e05bca1a347cba2a08407ddecc8b167",
+    "exposed_fixed_task": "Parent fixed-damping run completed with outer_iteration_budget at 20 steps. This is explicitly development on that same exposed task, not a new sample or blind validation.",
+    "fixture_case_index": 0,
+    "fixture_default_relative_path": "../nonlinear/NONLINEAR_FIXTURES.json",
+    "fixture_sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297",
+    "inherited_scope": "Only theta0 from the old normal case; old input rows and base logits are not reused.",
+    "previous_qualified_source_commit": "9ee3c96ff5904a0eb5193ba62563c4c5b58f9445",
+    "reuse_scope": "Known manual JVP/VJP and bounded solver mechanics are reused. The seven rational artificial inputs were fixed before the parent profile's target/rank evaluation and are now reused without selection after its outcome is known. No new natural held-out data or foundation-model evidence."
+  },
+  "stage": "SOURCE_DRAFT_REQUIRES_REVIEW_FREEZE_AND_EXPLICIT_GO",
+  "witness_rule": {
+    "U_direction": "reshape(arange(-7,8),(3,5))/14",
+    "V_direction": "reshape(arange(-4,5),(3,3))/8",
+    "amplitude": 0.05,
+    "construction": "The unchanged single amplitude/direction rule is applied to inherited theta0. U*=U0+amplitude*dU; V*=V0+amplitude*dV; b*=C(theta0)-V*tanh(U*z_protect). Targets are F(theta*) at the six fixed target rows. Witness parameters are not supplied to the solver or baseline as initialization or direction.",
+    "no_adaptation": "No seed sweep, target rescaling, alternate directions, fallback witness, or post-observation threshold adjustment."
+  }
+}

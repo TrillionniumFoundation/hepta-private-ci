@@ -1,0 +1,165 @@
+{
+  "artifacts": {
+    "GO_MANIFEST.json": {
+      "bytes": 919,
+      "sha256": "70a6f4c35eef4e1f31021aebf5f0cb87326b86c9087ae8bf52f86247aa319502"
+    },
+    "SUPERVISOR.py": {
+      "bytes": 12074,
+      "sha256": "c9d6f0b2c60c143ad5082fa54e02aa9760d33d2a194743d2b247caa3635e7c4b"
+    },
+    "outputs/FROZEN_INPUTS.json": {
+      "bytes": 4528,
+      "sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7"
+    },
+    "outputs/MEASURE.json": {
+      "bytes": 6658,
+      "sha256": "413383279b1cb24e37bd7fcd1f89a4516e83757111c57c6ce80c095a6cbf635d"
+    },
+    "outputs/RESULTS.json": {
+      "bytes": 218281,
+      "sha256": "c55bddc9fc6541dd8d8e69b5a9dd846e15ffafaeaa3e3c9ddd27a9a9f0af1c52"
+    },
+    "outputs/SOURCE_HASHES.json": {
+      "bytes": 991,
+      "sha256": "226fe8aa2b799abde8ab0b7c09b03d2c7af6472a94148af374f77c00888b018a"
+    },
+    "staged_inputs/NONLINEAR_FIXTURES.json": {
+      "bytes": 27290,
+      "sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297"
+    },
+    "staged_sources/ARTIFICIAL_INPUTS.json": {
+      "bytes": 1082,
+      "sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5"
+    },
+    "staged_sources/PROTOCOL.json": {
+      "bytes": 15123,
+      "sha256": "bb7d2c69b0b79642ae26a6023fda4d1ccd4023a3cbe2159ab75fd48c4c337107"
+    },
+    "staged_sources/adapter.py": {
+      "bytes": 12991,
+      "sha256": "10709bc47aec09a54e8f05041cfcf858462cb7beed8a0744efe644ec67098fad"
+    },
+    "staged_sources/audit.py": {
+      "bytes": 32262,
+      "sha256": "f85434ec8994e6669c29b1ea1b442fe1c4c9ce29f3b2b4ed0ddf2c029d2ae85c"
+    },
+    "staged_sources/qualify.py": {
+      "bytes": 12578,
+      "sha256": "56702e3cf20d2cb8d41631d3b42e4a7adb134c20650451b1589cd6d2ef1c656a"
+    },
+    "staged_sources/solver.py": {
+      "bytes": 17693,
+      "sha256": "33b7c253260fa2f7a6642ab89a2e3199ae20b7fab89ed57dd93bf3b199bd98f2"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.txt": {
+      "bytes": 198,
+      "sha256": "ffeedc0caeabb6fbfad5ffd00d862ead57a0c80cf0b844d84c54a69d6da45520"
+    }
+  },
+  "child_pid": 36,
+  "child_system_cpu_seconds": 0.04849299999999998,
+  "child_user_cpu_seconds": 0.212243,
+  "children_peak_rss_kib_after_run": 28436,
+  "children_rss_scope": "Cumulative children maximum includes staging git processes; the child's own internal MEASURE reports its process peak.",
+  "deadline_scope": "Staging and child wait; evidence hashing and receipt finalization may follow timeout.",
+  "error": null,
+  "execution_profile": "multitarget_adaptive_v1",
+  "external_deadline_exceeded": false,
+  "external_deadline_seconds": 60.0,
+  "finished_utc": "2026-12-27T19:41:52.064481+00:00",
+  "fixture": {
+    "bytes": 27290,
+    "sha256": "edb00004d83088a5d86f6d4fce25ee28952848c04842421ab5af69825cef6297"
+  },
+  "interpretation": "One adaptive attempt on the same exposed artificial six-target task, following the separately retained fixed-damping failure; not a new sample or held-out evaluation.",
+  "launch_count": 1,
+  "launcher_python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "postrun_artifact_hash_wall_seconds": 0.001614945002074819,
+  "process_finished_utc": "2026-12-27T19:41:52.062263+00:00",
+  "process_start_to_exit_wall_seconds": 0.2657518339983653,
+  "process_started_utc": "2026-12-27T19:41:51.796780+00:00",
+  "profile_scientific_attempt_sequence_index": 1,
+  "relative_arguments": [
+    "staged_sources/qualify.py",
+    "--authorization-manifest",
+    "GO_MANIFEST.json",
+    "--output-dir",
+    "outputs",
+    "--fixture",
+    "staged_inputs/NONLINEAR_FIXTURES.json",
+    "--runtime-label",
+    "local"
+  ],
+  "return_code": 0,
+  "runtime": "local Linux",
+  "same_six_target_task_scientific_attempt_sequence_index": 2,
+  "same_task_fixture_identity": {
+    "expected_parent_sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7",
+    "new_actual_sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7",
+    "parent_actual_sha256": "56056f74cf60f37c381f4cb17e5a8780b686042c48857426d9a8191dfea741a7",
+    "passed": true,
+    "raw_bytes_equal": true,
+    "wall_seconds": 0.0005711599987989757
+  },
+  "schema": "hepta.pft.protected-matrix-free-multitarget-adaptive-external-supervisor.v1",
+  "scope": {
+    "excluded": "Supervisor interpreter startup and this receipt's own final serialization/write. Preliminary interactive source review was separate and not timed by this supervisor.",
+    "included": "Frozen source/input Git reads, working-byte comparisons, hashing, staging, GO creation, one child launch-to-exit, stdout/stderr and postrun artifact hashing.",
+    "rerun_policy": "No automatic retry or source/target/threshold modification."
+  },
+  "source_commit": "4614e257736b56da80b77172d43aeb6a2313fe2b",
+  "source_files": {
+    "ARTIFICIAL_INPUTS.json": {
+      "bytes": 1082,
+      "sha256": "0a1d4982c47c9d49653241de518e34173eeb52081969a71e3218be0e638e90d5"
+    },
+    "PROTOCOL.json": {
+      "bytes": 15123,
+      "sha256": "bb7d2c69b0b79642ae26a6023fda4d1ccd4023a3cbe2159ab75fd48c4c337107"
+    },
+    "adapter.py": {
+      "bytes": 12991,
+      "sha256": "10709bc47aec09a54e8f05041cfcf858462cb7beed8a0744efe644ec67098fad"
+    },
+    "audit.py": {
+      "bytes": 32262,
+      "sha256": "f85434ec8994e6669c29b1ea1b442fe1c4c9ce29f3b2b4ed0ddf2c029d2ae85c"
+    },
+    "qualify.py": {
+      "bytes": 12578,
+      "sha256": "56702e3cf20d2cb8d41631d3b42e4a7adb134c20650451b1589cd6d2ef1c656a"
+    },
+    "solver.py": {
+      "bytes": 17693,
+      "sha256": "33b7c253260fa2f7a6642ab89a2e3199ae20b7fab89ed57dd93bf3b199bd98f2"
+    }
+  },
+  "staging": {
+    "component_wall_seconds": {
+      "git_blob_reads": 13.696409329000744,
+      "sha256": 0.0010834450004040264,
+      "working_reads": 0.010206356997514376,
+      "write_fsync": 0.017616041001019767
+    },
+    "note": "Total is inclusive of the separately listed components and metadata writes.",
+    "source_and_input_bytes": 119019,
+    "total_wall_seconds": 13.728430202001618
+  },
+  "started_utc": "2026-12-27T19:41:38.067599+00:00",
+  "supervisor_sha256": "c9d6f0b2c60c143ad5082fa54e02aa9760d33d2a194743d2b247caa3635e7c4b",
+  "supervisor_wall_through_receipt_preparation_seconds": 13.99689084000056,
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}
