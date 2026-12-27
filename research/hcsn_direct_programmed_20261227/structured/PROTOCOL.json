@@ -1,0 +1,24 @@
+{
+  "protocol": {
+    "schema": "hepta.hcsn.structured-qualification-protocol.v1",
+    "batch": 16,
+    "steps": 16,
+    "fixture_seed": 270127,
+    "hidden_equivalence_atol": 0.0002,
+    "state_equivalence_atol": 2e-05,
+    "semantic_atol": 0.0001,
+    "rule_atol": 0.0001,
+    "stream_atol": 0.0002,
+    "state_region_atol": 2e-06,
+    "warmups_per_model": 1,
+    "timing_trials_per_model": 5,
+    "timing_order": "alternating dense/structured then structured/dense",
+    "claim_scope": "Frozen authored operator and fixture; no generic task, training or scale gain claim"
+  },
+  "qualification_source_sha256": "b718682fef4299df5662e1233b33ad5b3db04f6280fc9625765c9051c5713a6f",
+  "hybrid_loader_sha256": "89a88f07b73dc55781a9ce2b2037e5b8418a109c8385aa204b44a858838543f1",
+  "frozen_before_first_hybrid_gpu_evaluation": true,
+  "prior_thresholds_unchanged": true,
+  "execution_mode": "fft_dense_out",
+  "added_gate": "both initial states must preserve all32 semantic axes within original dense evaluation1e-4"
+}

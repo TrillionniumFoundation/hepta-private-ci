@@ -1,0 +1,43 @@
+{
+  "schema": "hcsn.structured.diagnostic-failure.v1",
+  "status": {
+    "at_unix_ms": 1798393957452,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2b8a1ee3a-49c7-67f",
+    "launch_nonce": "f6f026c7ba78f72cd84dfdefe8b21889",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1336,
+        "stored": 1336
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stderr": "\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\nTraceback (most recent call last):\n  File \"/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/diagnose_structured.py\", line 90, in <module>\n    diagnose(args.parent, args.structured, args.output)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/diagnose_structured.py\", line 80, in diagnose\n    target.write_text(json.dumps(report, indent=2) + \"\\n\")\n                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/json/__init__.py\", line 242, in dumps\n    **kw).encode(obj)\n          ~~~~~~^^^^^\n  File \"/usr/lib/python3.14/json/encoder.py\", line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/usr/lib/python3.14/json/encoder.py\", line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\n                    f'is not JSON serializable')\nTypeError: Object of type int64 is not JSON serializable\nwhen serializing list item 0\nwhen serializing dict item 'maximum_at'\nwhen serializing dict item 'original_factorization'\n",
+  "source_sha256": "136c67538eabbdc16d4cf0fd6a75eed268a2c8e4a9c2615025b17f6fdd49bce7",
+  "fix": "Convert np.unravel_index scalar coordinates to Python int before JSON serialization; no algorithm, weights or tolerance change."
+}

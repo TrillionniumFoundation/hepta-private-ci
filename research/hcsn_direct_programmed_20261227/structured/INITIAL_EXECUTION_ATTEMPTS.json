@@ -1,0 +1,53 @@
+{
+  "schema": "hcsn.structured.initial-attempts.v1",
+  "attempts": [
+    {
+      "label": "initial local full-matrix DCT comparison",
+      "exit_code": 137,
+      "result": "Killed before producing qualification; rerun in bounded row blocks recorded in DCT_INDEX_REVIEW.json"
+    },
+    {
+      "label": "initial remote CPU factor construction",
+      "host": "pocket4",
+      "status": {
+        "at_unix_ms": 1798393093010,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2b894d60f-49c7-557",
+        "launch_nonce": "1d7154811f425c5c5d030133ff80ead1",
+        "log_bytes": {
+          "stderr": {
+            "seen": 1075,
+            "stored": 1075
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr": "Traceback (most recent call last):\n  File \"/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/compile_structured.py\", line 16, in <module>\n    from compile_weights import HERE, basis, canonical, digest\n  File \"/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/compile_weights.py\", line 19, in <module>\n    from config import HCSNConfig, parameter_manifest\nModuleNotFoundError: No module named 'config'\nTraceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['python3', '/home/alex/hcsn_direct_7ccdb09f/format_checkout/tools/hcsn/direct_programmed_stem_20261227/compile_structured.py', '--parent', '/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models/0p1B', '--output', '/home/alex/hcsn_direct_7ccdb09f/structured_v1/models/0p1B']' returned non-zero exit status 1.\n",
+      "result": "Missing upstream config.py in sparse worktree; failed before creating factors. Materialize pinned source before a new explicitly identified attempt."
+    }
+  ]
+}

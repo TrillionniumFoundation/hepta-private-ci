@@ -1,0 +1,158 @@
+{
+  "schema": "hcsn.structured.dct-index-review.v1",
+  "reference": "independent SciPy orthonormal IDCT versus row-blocked explicit float64 matrix",
+  "case_count": 24,
+  "maximum_error": 6.216693826388564e-13,
+  "execution_attempts": [
+    "Initial all-matrix local check was killed with exit137 before producing results. Repeated the identical comparison in64-row blocks to bound memory."
+  ],
+  "cases": [
+    {
+      "width": 64,
+      "layer": 0,
+      "multiplier": 3,
+      "max_error": 7.993605777301127e-15
+    },
+    {
+      "width": 64,
+      "layer": 0,
+      "multiplier": 5,
+      "max_error": 2.5118795932144167e-15
+    },
+    {
+      "width": 64,
+      "layer": 0,
+      "multiplier": 7,
+      "max_error": 6.925016116099414e-15
+    },
+    {
+      "width": 64,
+      "layer": 5,
+      "multiplier": 3,
+      "max_error": 8.232997616985926e-15
+    },
+    {
+      "width": 64,
+      "layer": 5,
+      "multiplier": 5,
+      "max_error": 2.8033131371785203e-15
+    },
+    {
+      "width": 64,
+      "layer": 5,
+      "multiplier": 7,
+      "max_error": 7.258083023486961e-15
+    },
+    {
+      "width": 1024,
+      "layer": 0,
+      "multiplier": 3,
+      "max_error": 2.1010970741031088e-13
+    },
+    {
+      "width": 1024,
+      "layer": 0,
+      "multiplier": 5,
+      "max_error": 7.635211907164319e-14
+    },
+    {
+      "width": 1024,
+      "layer": 0,
+      "multiplier": 7,
+      "max_error": 1.1052270210143433e-13
+    },
+    {
+      "width": 1024,
+      "layer": 5,
+      "multiplier": 3,
+      "max_error": 1.4671597270421444e-13
+    },
+    {
+      "width": 1024,
+      "layer": 5,
+      "multiplier": 5,
+      "max_error": 6.308842337432452e-14
+    },
+    {
+      "width": 1024,
+      "layer": 5,
+      "multiplier": 7,
+      "max_error": 1.392774784392259e-13
+    },
+    {
+      "width": 2048,
+      "layer": 0,
+      "multiplier": 3,
+      "max_error": 4.407030296249559e-13
+    },
+    {
+      "width": 2048,
+      "layer": 0,
+      "multiplier": 5,
+      "max_error": 1.6564527527407336e-13
+    },
+    {
+      "width": 2048,
+      "layer": 0,
+      "multiplier": 7,
+      "max_error": 2.839395385478838e-13
+    },
+    {
+      "width": 2048,
+      "layer": 5,
+      "multiplier": 3,
+      "max_error": 4.1464054412188034e-13
+    },
+    {
+      "width": 2048,
+      "layer": 5,
+      "multiplier": 5,
+      "max_error": 1.2909118218829008e-13
+    },
+    {
+      "width": 2048,
+      "layer": 5,
+      "multiplier": 7,
+      "max_error": 2.8493873927004643e-13
+    },
+    {
+      "width": 2560,
+      "layer": 0,
+      "multiplier": 3,
+      "max_error": 6.216693826388564e-13
+    },
+    {
+      "width": 2560,
+      "layer": 0,
+      "multiplier": 5,
+      "max_error": 1.6370932387488324e-13
+    },
+    {
+      "width": 2560,
+      "layer": 0,
+      "multiplier": 7,
+      "max_error": 4.1071313017226885e-13
+    },
+    {
+      "width": 2560,
+      "layer": 5,
+      "multiplier": 3,
+      "max_error": 4.742872761198669e-13
+    },
+    {
+      "width": 2560,
+      "layer": 5,
+      "multiplier": 5,
+      "max_error": 1.72702130374347e-13
+    },
+    {
+      "width": 2560,
+      "layer": 5,
+      "multiplier": 7,
+      "max_error": 3.867461906281733e-13
+    }
+  ],
+  "reproduction_script": "check_dct_indices.py",
+  "reproduction_script_sha256": "3d7f6e37ff8f0e9063e23d82bbc449ff2bee4321a78588bd4984976dd6ed0c0d",
+  "reproduction_note": "The original bounded-row execution used the same expressions inline; the retained script exposes that computation with a fresh output path."
+}

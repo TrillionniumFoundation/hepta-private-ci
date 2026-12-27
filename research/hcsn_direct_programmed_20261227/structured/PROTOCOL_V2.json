@@ -1,0 +1,21 @@
+{
+  "protocol": {
+    "schema": "hepta.hcsn.structured-qualification-protocol.v1",
+    "batch": 16,
+    "steps": 16,
+    "fixture_seed": 270127,
+    "hidden_equivalence_atol": 0.0002,
+    "state_equivalence_atol": 2e-05,
+    "rule_atol": 0.0001,
+    "stream_atol": 0.0002,
+    "state_region_atol": 2e-06,
+    "warmups_per_model": 1,
+    "timing_trials_per_model": 5,
+    "timing_order": "alternating dense/structured then structured/dense",
+    "claim_scope": "Frozen authored operator and fixture; no generic task, training or scale gain claim"
+  },
+  "qualification_source_sha256": "70ab95f9ae2cd5283634dca75bdc63c564bcd09c0a9e2039b3bb3741cd22f53c",
+  "frozen_before_first_gpu_evaluation": true,
+  "scope": "Execution compression of the existing known authored program, not new trained or semantic parameters.",
+  "source_revision": "v2: strict configuration, inventory, edit-source and shape checks; numerical thresholds unchanged"
+}

@@ -1,0 +1,1988 @@
+{
+  "schema": "hepta.hcsn.structured-construction.v1",
+  "source_bundle_sha256": "f992047a2dc617447349d342bfc467c1dfaf568b472b6fab744894634d857556",
+  "construction_device": "cpu",
+  "torch_imported": false,
+  "models": [
+    {
+      "schema": "hepta.hcsn.authored-structured.v1",
+      "parent_identity": "b12fc20fc044a8ceb3d70b0fc0cebf4513fd36a40b944cf114c485d789ae8d77",
+      "parent_manifest_sha256": "f8160721d05e1aa70e81a7a1b22b40b8a619ef48bb5bf3d221f9646dacaca348",
+      "parent_stored_parameters": 100807692,
+      "parent_tensor_payload_bytes": 403230768,
+      "config": {
+        "width": 1024,
+        "layers": 24,
+        "input_dim": 32,
+        "heads": {
+          "rules": {
+            "kind": "mse",
+            "dim": 12
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.375,
+        "initial_ready": 1.0,
+        "scan_mode": "sequential",
+        "residual_scale": null,
+        "bias": true
+      },
+      "preset": "0.1B",
+      "factor_path": "factors.npz",
+      "factor_sha256": "113f2e5b9f95b8e43a1f74bdc217a7da05f9e53cce491e2791c86dad04ee63a0",
+      "factor_file_bytes": 513228,
+      "stored_float32_scalars": 122916,
+      "factor_payload_bytes": 491664,
+      "inventory": {
+        "input_projection.weight": {
+          "shape": [
+            1024,
+            32
+          ],
+          "dtype": "float32"
+        },
+        "input_projection.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "heads.rules.weight": {
+          "shape": [
+            12,
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "heads.rules.bias": {
+          "shape": [
+            12
+          ],
+          "dtype": "float32"
+        },
+        "rotation.real": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "rotation.imag": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "alternating_sign": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "out_gains": {
+          "shape": [
+            24
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.drive.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.time.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.gate.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "float32"
+        }
+      },
+      "verified_parent_tensor_count": 196,
+      "verified_every_dense_matrix_against_construction": true,
+      "source_hashes": {
+        "compile_structured.py": "4e75bf6f99a6262808ad0b12d2b65059040c2e33aa9dc881b31c0785cdccd0ce",
+        "compile_weights.py": "48c68aa1a41d9d38347081a9731798f501ede7cb12121493ee7254c3446a14f8",
+        "evaluate.py": "fc6f16a84c3403a250568f3ea2d64cbd449f0556b3f8ab1e891b1b5ab0bb638d",
+        "rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+        "structured_model.py": "5d325f43e7328be6256e24fe35e079e3960f84f940ff34e8fb8f8f3fa6e4f466"
+      },
+      "upstream_source_hashes": {
+        "direct_programmed_stem_20261227/compile_weights.py": "48c68aa1a41d9d38347081a9731798f501ede7cb12121493ee7254c3446a14f8",
+        "direct_programmed_stem_20261227/rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+        "rsi_stem_20261227/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "rsi_stem_20261227/model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a"
+      },
+      "construction_device": "cpu",
+      "training_examples": 0,
+      "optimizer_steps": 0,
+      "gpu_weight_updates": 0,
+      "construction_seconds": 1.7692609709993121,
+      "scope": "Analytic factorization of the authored construction before FP32 rounding; stored FP32 forward is separately qualified, not bitwise identical.",
+      "general_foundation_capability": false,
+      "identity": "cb76a3fd5194048dc7409f1082676a43c6849242a18664f78165f10dc1fd7c50"
+    },
+    {
+      "schema": "hepta.hcsn.authored-structured.v1",
+      "parent_identity": "4b267ed532b8222d17e3d68c6d83790b61ae15932ceb9176ddc813ddc481f63d",
+      "parent_manifest_sha256": "03f4a44041c2bd579f51d431f157688986d619a473e38b39923e86954d3bd1b8",
+      "parent_stored_parameters": 503654412,
+      "parent_tensor_payload_bytes": 2014617648,
+      "config": {
+        "width": 2048,
+        "layers": 30,
+        "input_dim": 32,
+        "heads": {
+          "rules": {
+            "kind": "mse",
+            "dim": 12
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.375,
+        "initial_ready": 1.0,
+        "scan_mode": "sequential",
+        "residual_scale": null,
+        "bias": true
+      },
+      "preset": "0.5B",
+      "factor_path": "factors.npz",
+      "factor_sha256": "f0fcea42fec4cde290a14a29d2061d771efa5352a3d3d9ca57ecbe7c9992a4bc",
+      "factor_file_bytes": 1157100,
+      "stored_float32_scalars": 282666,
+      "factor_payload_bytes": 1130664,
+      "inventory": {
+        "input_projection.weight": {
+          "shape": [
+            2048,
+            32
+          ],
+          "dtype": "float32"
+        },
+        "input_projection.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "heads.rules.weight": {
+          "shape": [
+            12,
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "heads.rules.bias": {
+          "shape": [
+            12
+          ],
+          "dtype": "float32"
+        },
+        "rotation.real": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "rotation.imag": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "alternating_sign": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "out_gains": {
+          "shape": [
+            30
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.24.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.24.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.24.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.25.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.25.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.25.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.26.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.26.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.26.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.27.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.27.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.27.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.28.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.28.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.28.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.29.drive.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.29.time.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        },
+        "blocks.29.gate.bias": {
+          "shape": [
+            2048
+          ],
+          "dtype": "float32"
+        }
+      },
+      "verified_parent_tensor_count": 244,
+      "verified_every_dense_matrix_against_construction": true,
+      "source_hashes": {
+        "compile_structured.py": "4e75bf6f99a6262808ad0b12d2b65059040c2e33aa9dc881b31c0785cdccd0ce",
+        "compile_weights.py": "48c68aa1a41d9d38347081a9731798f501ede7cb12121493ee7254c3446a14f8",
+        "evaluate.py": "fc6f16a84c3403a250568f3ea2d64cbd449f0556b3f8ab1e891b1b5ab0bb638d",
+        "rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+        "structured_model.py": "5d325f43e7328be6256e24fe35e079e3960f84f940ff34e8fb8f8f3fa6e4f466"
+      },
+      "upstream_source_hashes": {
+        "direct_programmed_stem_20261227/compile_weights.py": "48c68aa1a41d9d38347081a9731798f501ede7cb12121493ee7254c3446a14f8",
+        "direct_programmed_stem_20261227/rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+        "rsi_stem_20261227/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "rsi_stem_20261227/model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a"
+      },
+      "construction_device": "cpu",
+      "training_examples": 0,
+      "optimizer_steps": 0,
+      "gpu_weight_updates": 0,
+      "construction_seconds": 21.52120465900225,
+      "scope": "Analytic factorization of the authored construction before FP32 rounding; stored FP32 forward is separately qualified, not bitwise identical.",
+      "general_foundation_capability": false,
+      "identity": "6bba6a7fe8766ad30ee25400a73174eee1b504753ed27efd86e545f1b178e7b9"
+    },
+    {
+      "schema": "hepta.hcsn.authored-structured.v1",
+      "parent_identity": "92890436a2e1c73d94e38c5287a802bd13e06876af550ae83b7a55101be7b2f9",
+      "parent_manifest_sha256": "f65899e349fcbb55c3a9d01978e07b877fb993af31ee7c94d0c63466660c3ea8",
+      "parent_stored_parameters": 996651532,
+      "parent_tensor_payload_bytes": 3986606128,
+      "config": {
+        "width": 2560,
+        "layers": 38,
+        "input_dim": 32,
+        "heads": {
+          "rules": {
+            "kind": "mse",
+            "dim": 12
+          }
+        },
+        "vocab_size": 8192,
+        "dt_min": 0.05,
+        "dt_max": 1.0,
+        "rms_eps": 1e-06,
+        "initial_boundary": 0.375,
+        "initial_ready": 1.0,
+        "scan_mode": "sequential",
+        "residual_scale": null,
+        "bias": true
+      },
+      "preset": "1B",
+      "factor_path": "factors.npz",
+      "factor_sha256": "f843b8f8f40f660b79aff1f53e09ba58f485de05a9b4879dcbe7a17a871064b7",
+      "factor_file_bytes": 1692012,
+      "stored_float32_scalars": 414770,
+      "factor_payload_bytes": 1659080,
+      "inventory": {
+        "input_projection.weight": {
+          "shape": [
+            2560,
+            32
+          ],
+          "dtype": "float32"
+        },
+        "input_projection.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "heads.rules.weight": {
+          "shape": [
+            12,
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "heads.rules.bias": {
+          "shape": [
+            12
+          ],
+          "dtype": "float32"
+        },
+        "rotation.real": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "rotation.imag": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "alternating_sign": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "out_gains": {
+          "shape": [
+            38
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.0.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.1.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.2.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.3.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.4.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.5.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.6.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.7.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.8.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.9.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.10.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.11.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.12.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.13.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.14.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.15.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.16.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.17.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.18.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.19.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.20.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.21.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.22.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.23.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.24.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.24.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.24.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.25.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.25.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.25.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.26.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.26.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.26.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.27.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.27.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.27.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.28.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.28.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.28.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.29.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.29.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.29.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.30.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.30.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.30.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.31.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.31.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.31.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.32.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.32.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.32.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.33.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.33.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.33.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.34.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.34.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.34.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.35.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.35.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.35.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.36.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.36.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.36.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.37.drive.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.37.time.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        },
+        "blocks.37.gate.bias": {
+          "shape": [
+            2560
+          ],
+          "dtype": "float32"
+        }
+      },
+      "verified_parent_tensor_count": 308,
+      "verified_every_dense_matrix_against_construction": true,
+      "source_hashes": {
+        "compile_structured.py": "4e75bf6f99a6262808ad0b12d2b65059040c2e33aa9dc881b31c0785cdccd0ce",
+        "compile_weights.py": "48c68aa1a41d9d38347081a9731798f501ede7cb12121493ee7254c3446a14f8",
+        "evaluate.py": "fc6f16a84c3403a250568f3ea2d64cbd449f0556b3f8ab1e891b1b5ab0bb638d",
+        "rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+        "structured_model.py": "5d325f43e7328be6256e24fe35e079e3960f84f940ff34e8fb8f8f3fa6e4f466"
+      },
+      "upstream_source_hashes": {
+        "direct_programmed_stem_20261227/compile_weights.py": "48c68aa1a41d9d38347081a9731798f501ede7cb12121493ee7254c3446a14f8",
+        "direct_programmed_stem_20261227/rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+        "rsi_stem_20261227/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "rsi_stem_20261227/model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a"
+      },
+      "construction_device": "cpu",
+      "training_examples": 0,
+      "optimizer_steps": 0,
+      "gpu_weight_updates": 0,
+      "construction_seconds": 24.913434119000158,
+      "scope": "Analytic factorization of the authored construction before FP32 rounding; stored FP32 forward is separately qualified, not bitwise identical.",
+      "general_foundation_capability": false,
+      "identity": "aae6059bfc70c3e75a4d29e15154b50c6f9303fb24798f8ed4f0fc3537f30504"
+    }
+  ]
+}
