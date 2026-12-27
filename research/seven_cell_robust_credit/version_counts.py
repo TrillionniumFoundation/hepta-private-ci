@@ -22,7 +22,7 @@ class Peer(Store):
     ask = Store.score
 
 
-def inspect(binary,source,kernel):
+def observe(binary,source,kernel,diagnostic):
     with TemporaryDirectory(prefix="vc-") as tmp,ExitStack() as stack:
         panel = Path(tmp)/"case"
         name = str(Path(tmp)/"s")
@@ -36,7 +36,7 @@ def inspect(binary,source,kernel):
         env = dict(os.environ,TMPDIR=tmp,RUST_MIN_STACK="8388608",HEPTA_TEST_CACHE_SOCKET=name,
                    HEPTA_TEST_CACHE_DEFERRED="1",HEPTA_TEST_CACHE_SLOT="0")
         env.pop("HEPTA_TEST_CACHE_PREPAID",None)
-        cmd = ["strace","-f","-qq","-z","-e","trace=execve",binary,"--ignored",
+        cmd = ["strace","-f","-qq",*diagnostic,binary,"--ignored",
                "--exact",TEST,"--test-threads=1"]
         transcript = sha256()
         child = stack.enter_context(subprocess.Popen(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE))
@@ -48,9 +48,14 @@ def inspect(binary,source,kernel):
             obs = session(data,0,desc["ids"],peers,False,transcript)
         out,err = reader.result()
         require(child.returncode==0 and b"1 passed" in out and len(obs["steps"])==17,"test")
-        tally = Counter(v.decode("ascii") for v in re.findall(rb'execve\("[^"]*/(lsb_release|getconf)",',err))
-        require(tally["lsb_release"]>0 and tally["getconf"]>0,"observed names")
-        return dict(probes=tally,receipt=obs["receipts"],transcript=transcript.hexdigest())
+        return dict(receipt=obs["receipts"],transcript=transcript.hexdigest()),err
+
+
+def inspect(binary,source,kernel):
+    report,err = observe(binary,source,kernel,["-z","-e","trace=execve"])
+    tally = Counter(v.decode("ascii") for v in re.findall(rb'execve\("[^"]*/(lsb_release|getconf)",',err))
+    require(tally["lsb_release"]>0 and tally["getconf"]>0,"observed names")
+    return dict(report,probes=tally)
 
 
 def compare(before,after,source,kernel):

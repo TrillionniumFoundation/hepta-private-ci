@@ -1,0 +1,247 @@
+{
+  "delta_calls": {
+    "fdatasync": [
+      -2,
+      -2
+    ],
+    "fsync": [
+      0,
+      0
+    ],
+    "newfstatat": [
+      -208,
+      86
+    ],
+    "openat": [
+      -251,
+      332
+    ],
+    "readlink": [
+      -2761,
+      -3265
+    ],
+    "statx": [
+      351,
+      -492
+    ]
+  },
+  "delta_cpu_us": {
+    "clock": 52856,
+    "value": -2476622
+  },
+  "details": {
+    "deep": {
+      "batches": [
+        {
+          "available_ns": [
+            3196387470,
+            3785490945
+          ],
+          "batch_ns": 27923646007,
+          "cpu_us": 6796384,
+          "mode": "value",
+          "passed": true,
+          "peak_bytes": 379621376,
+          "peak_tasks": 56,
+          "sum_ns": 27199673093,
+          "timely": 8
+        },
+        {
+          "available_ns": [
+            2301540480,
+            2577887136
+          ],
+          "batch_ns": 19625084971,
+          "cpu_us": 4776106,
+          "mode": "clock",
+          "passed": true,
+          "peak_bytes": 379486208,
+          "peak_tasks": 55,
+          "sum_ns": 19110961925,
+          "timely": 8
+        },
+        {
+          "available_ns": [
+            2311282286,
+            2476157644
+          ],
+          "batch_ns": 19399587691,
+          "cpu_us": 4712199,
+          "mode": "clock",
+          "passed": true,
+          "peak_bytes": 379486208,
+          "peak_tasks": 59,
+          "sum_ns": 18884542371,
+          "timely": 8
+        },
+        {
+          "available_ns": [
+            2319370945,
+            4278524363
+          ],
+          "batch_ns": 24602060694,
+          "cpu_us": 5295811,
+          "mode": "value",
+          "passed": false,
+          "peak_bytes": 379379712,
+          "peak_tasks": 70,
+          "sum_ns": 23977272698,
+          "timely": 7
+        }
+      ],
+      "image": "f6b33581537efb4536b241f325f9e972d226f8cfd91eaa1111041393e6c64f0d",
+      "late": [
+        {
+          "batch": 3,
+          "cpu_us": 645813,
+          "elapsed_ns": 4278524363,
+          "mode": "value",
+          "pressure": [
+            1445458,
+            833793,
+            0
+          ],
+          "slot": 2
+        }
+      ],
+      "passed": false,
+      "probe_shift_us": [
+        -1002,
+        790
+      ],
+      "timely": 31,
+      "total_cpu_us": 21580500,
+      "total_ns": 89172450087
+    },
+    "shallow": {
+      "batches": [
+        {
+          "available_ns": [
+            2306881495,
+            2589956358
+          ],
+          "batch_ns": 20179650318,
+          "cpu_us": 4856040,
+          "mode": "value",
+          "passed": true,
+          "peak_bytes": 379727872,
+          "peak_tasks": 58,
+          "sum_ns": 19481951032,
+          "timely": 8
+        },
+        {
+          "available_ns": [
+            2319838736,
+            2493252366
+          ],
+          "batch_ns": 19794292639,
+          "cpu_us": 4807986,
+          "mode": "clock",
+          "passed": true,
+          "peak_bytes": 379441152,
+          "peak_tasks": 61,
+          "sum_ns": 19286974245,
+          "timely": 8
+        },
+        {
+          "available_ns": [
+            2315821146,
+            2414756954
+          ],
+          "batch_ns": 19515538883,
+          "cpu_us": 4733175,
+          "mode": "clock",
+          "passed": true,
+          "peak_bytes": 379416576,
+          "peak_tasks": 59,
+          "sum_ns": 18995416812,
+          "timely": 8
+        },
+        {
+          "available_ns": [
+            2309958159,
+            2486731604
+          ],
+          "batch_ns": 19706335211,
+          "cpu_us": 4759533,
+          "mode": "value",
+          "passed": true,
+          "peak_bytes": 379707392,
+          "peak_tasks": 54,
+          "sum_ns": 19079592593,
+          "timely": 8
+        }
+      ],
+      "image": "f6b33581537efb4536b241f325f9e972d226f8cfd91eaa1111041393e6c64f0d",
+      "late": [],
+      "passed": true,
+      "probe_shift_us": [
+        -693,
+        452
+      ],
+      "timely": 32,
+      "total_cpu_us": 19156734,
+      "total_ns": 76843934682
+    }
+  },
+  "lower_cpu": false,
+  "pairs": [
+    [
+      "deep",
+      "value",
+      8,
+      6796384,
+      3785490945
+    ],
+    [
+      "shallow",
+      "value",
+      8,
+      4856040,
+      2589956358
+    ],
+    [
+      "shallow",
+      "clock",
+      8,
+      4807986,
+      2493252366
+    ],
+    [
+      "deep",
+      "clock",
+      8,
+      4776106,
+      2577887136
+    ],
+    [
+      "deep",
+      "clock",
+      8,
+      4712199,
+      2476157644
+    ],
+    [
+      "shallow",
+      "clock",
+      8,
+      4733175,
+      2414756954
+    ],
+    [
+      "shallow",
+      "value",
+      8,
+      4759533,
+      2486731604
+    ],
+    [
+      "deep",
+      "value",
+      7,
+      5295811,
+      4278524363
+    ]
+  ],
+  "passed": false
+}
