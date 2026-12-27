@@ -107,3 +107,37 @@ matching prebuilt artifact. Downloaded archives are cached under
 `codex-resources/zsh/bin/zsh`. Pass `--zsh-bin` to package a prebuilt, signed
 executable, or `--zsh-manifest` to use a different DotSlash manifest, such as
 the manifest published with a standalone zsh artifact release.
+
+
+## Qualified HIA component packages
+
+Package the exact production CLI admitted by a complete current native owner
+qualification with the canonical builder:
+
+```bash
+just assemble-codex-package --target x86_64-unknown-linux-gnu \
+  --hia-qualification /absolute/native-validation/summary.json \
+  --hia-compiler-root /absolute/qualified-hepta-source \
+  --package-dir /absolute/installed-hia-cli \
+  --archive-output /absolute/installed-hia-cli.tar.gz
+```
+
+The input must be a successful current `hia/validate.py` run in `native` or
+`default` consumer mode with the complete consumer gate enabled. Default mode
+retains the Rust reference feature mode. The source commit, tree, compiler lock,
+full plan, current target provenance, executable feature mode and retained
+artifact hashes must match. The ordinary matrix admission replays the selected
+native archive, naming, shared and source-layout gates, every prepared source
+batch, and applicable SQLite v6/v7 and complete consumer evidence.
+
+`--hia-compiler-root` supplies the exact compiler checkout required to replay a
+prepared native source producer. `--entrypoint-bin` cannot override the qualified
+CLI. Helpers and resources use the existing package builder and prebuilt helper
+flags. The selected CLI is copied unchanged; `hia-components.json` binds those
+installed bytes to the source and qualification summary.
+
+This profile supports the GNU Linux x86-64 `codex` variant and keeps the admitted
+CLI instead of rebuilding it with a different release profile. The package
+contains the product host and HIA components and records
+`whole_product_rewritten: false`. A successfully staged component package does
+not establish whole-product rewrite completion.

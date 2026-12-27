@@ -48,7 +48,7 @@ class MatrixTests(unittest.TestCase):
         return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True).strip()
 
     def write_pair(self, native_elf_naming=False, native_archive=False, native_source_producer=False,
-                   native_elf_shared=False):
+                   native_elf_shared=False, complete_consumers=False, native_source_layout=False):
         self.summaries = []
         self.prepared_reports = []
         for mode, path in zip(matrix.MODES, self.paths):
@@ -57,7 +57,8 @@ class MatrixTests(unittest.TestCase):
                 (root / name).mkdir(parents=True, exist_ok=True)
             plan = matrix.plan(self.data, mode, True, native_archive=native_archive,
                                native_elf_naming=native_elf_naming,
-                               native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared)
+                               native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared,
+                               complete_consumers=complete_consumers, native_source_layout=native_source_layout)
             rows = {name: {"name": name, "status": "passed", "result": {}} for name in plan["stages"]}
             # Routing and provenance fixture only, not a compiled build or resource witness.
             native_dir = root / "native"
@@ -192,6 +193,88 @@ class MatrixTests(unittest.TestCase):
         result = self.admit()
         self.assertEqual((result["status"], result["consumer_modes"], result["whole_product_qualified"]),
                          ("passed", ["default", "native"], False))
+
+    def test_package_report_requires_the_current_full_plan_and_evidence_replay(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        self.write_pair(complete_consumers=True)
+        with patch.object(validate, "manifest", return_value=self.data), \
+             patch.object(matrix, "check_evidence") as replay:
+            admitted = matrix.admit_package_report(self.repo, self.paths[1])
+            self.assertGreater(admitted["owner_runs"], 0)
+            replay.assert_called_once_with(self.repo, self.paths[1].parent, self.summaries[1])
+        # The real plan/coverage checks must reject missing raw ABI or owner work,
+        # even if both the top-level status and the remaining rows say passed.
+        original = copy.deepcopy(self.summaries)
+        self.row("hepta-source", 1)["result"]["revision"] = "0" * 40
+        self.save()
+        with patch.object(validate, "manifest", return_value=self.data), \
+             self.assertRaisesRegex(ValueError, "compiler pin"):
+            matrix.admit_package_report(self.repo, self.paths[1])
+        for stage in ("responses_dispatch-abi", "native-codex-utils-string"):
+            for shorten_plan in (False, True):
+                self.summaries = copy.deepcopy(original)
+                self.summaries[1]["stages"].remove(self.row(stage, 1))
+                if shorten_plan:
+                    self.summaries[1]["plan"]["stages"].remove(stage)
+                self.save()
+                with self.subTest(stage=stage, shorten_plan=shorten_plan), \
+                     patch.object(validate, "manifest", return_value=self.data), \
+                     self.assertRaisesRegex(ValueError, "plan changed|applicable stages"):
+                    matrix.admit_package_report(self.repo, self.paths[1])
+        self.write_pair()
+        with self.assertRaisesRegex(ValueError, "complete current"):
+            matrix.admit_package_report(self.repo, self.paths[1])
+
+    def test_package_prepared_producer_requires_current_compiler_and_actual_replay(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        self.write_pair(native_source_producer=True, complete_consumers=True)
+        with patch.object(validate, "manifest", return_value=self.data), \
+             self.assertRaisesRegex(ValueError, "exact compiler checkout"):
+            matrix.admit_package_report(self.repo, self.paths[1])
+        with patch.object(validate, "manifest", return_value=self.data), \
+             patch.object(preparation, "replay", side_effect=ValueError("changed actual producer")), \
+             self.assertRaisesRegex(ValueError, "changed actual producer"):
+            matrix.admit_package_report(self.repo, self.paths[1], self.repo)
+
+    def test_package_rejects_legacy_or_implicit_source_layout_options(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        self.write_pair(complete_consumers=True)
+        original = copy.deepcopy(self.summaries)
+        for value in (None, "false", 0):
+            self.summaries = copy.deepcopy(original)
+            if value is None:
+                del self.summaries[1]["plan"]["native_source_layout"]
+            else:
+                self.summaries[1]["plan"]["native_source_layout"] = value
+            self.save()
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "complete current"):
+                matrix.admit_package_report(self.repo, self.paths[1])
+
+    def test_package_selected_layout_cannot_borrow_passed_headers(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        self.write_pair(native_archive=True, native_elf_naming=True,
+                        native_source_producer=True, native_elf_shared=True,
+                        complete_consumers=True, native_source_layout=True)
+        with patch.object(validate, "manifest", return_value=self.data), \
+             patch.object(matrix, "check_evidence") as replay, \
+             self.assertRaisesRegex(ValueError, "source layout selection"):
+            matrix.admit_package_report(self.repo, self.paths[1], self.repo)
+        replay.assert_not_called()
+
+    def test_package_current_v6_v7_and_runtime_obligations_cannot_be_omitted(self):
+        self.data["owners"].append({"package": matrix.qualification.A.PACKAGE, "modules": []})
+        self.data.update(sqlite_durable_session_v6=True, sqlite_owned_resource_v7=True)
+        self.write_pair(complete_consumers=True)
+        original = copy.deepcopy(self.summaries)
+        for name in (matrix.sqlite_v6.STAGES[0], "sqlite-v6-container-lifecycle-controls",
+                     matrix.sqlite_v7.STAGES[0], matrix.sqlite_v7.RUNTIME):
+            self.summaries = copy.deepcopy(original)
+            self.summaries[1]["stages"].remove(self.row(name, 1))
+            self.save()
+            with self.subTest(stage=name), \
+                 patch.object(validate, "manifest", return_value=self.data), \
+                 self.assertRaisesRegex(ValueError, "applicable stages"):
+                matrix.admit_package_report(self.repo, self.paths[1])
 
     def test_missing_duplicate_or_wrong_mode_and_job_result_fail(self):
         for paths in ([], self.paths[:1], [self.paths[0], self.paths[0]]):
@@ -1030,6 +1113,31 @@ class SourceLayoutAdmissionTests(unittest.TestCase):
         self.report.write_text(json.dumps(value))
         with self.assertRaises(ValueError):
             matrix.admit_source_layout(self.repo, self.run, summary, True)
+
+    def test_native_aggregate_admission_is_available_from_the_isolated_matrix_entry(self):
+        value, summary = self.positive()
+        schema = "codex.hia.native-source-producer-batches.v2"
+        self.producer.write_text(json.dumps({"schema": schema}))
+        build = json.loads(self.build.read_bytes())
+        build.update(native_producer_batch_schema=schema,
+                     native_producer_receipt_sha256=matrix.digest(self.producer))
+        self.build.write_text(json.dumps(build))
+        summary_path = self.run / "summary.json"
+        summary_path.write_text(json.dumps(summary))
+        # This deliberately incomplete build must reach the real native admission.
+        # A missing tests directory import must not be hidden by this test runner.
+        code = ("import json, sys; from pathlib import Path; "
+                "sys.path[:0] = [sys.argv[1], sys.argv[5]]; import validation_matrix as matrix; "
+                "matrix.admit_source_layout(Path(sys.argv[2]), Path(sys.argv[3]), "
+                "json.loads(Path(sys.argv[4]).read_text()), True)")
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", code,
+                                 str(Path(matrix.__file__).resolve().parent), str(self.repo),
+                                 str(self.run), str(summary_path),
+                                 str(Path(provenance.__file__).resolve().parent)],
+                                capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("RuntimeError: native build schema/mode is not admitted", result.stderr)
+        self.assertNotIn("ModuleNotFoundError", result.stderr)
 
     def test_native_aggregate_requires_actual_children_not_only_rehashed_headers(self):
         import native_producer_admission

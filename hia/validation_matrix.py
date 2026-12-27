@@ -429,8 +429,9 @@ def admit_source_layout(repo, root, summary, selected):
              producer_schema == build.get("native_producer_batch_schema") == NATIVE_SCHEMA),
             "matrix selected source layout producer differs")
     if producer_schema == NATIVE_SCHEMA:
-        from native_producer_admission import admit
-        admit(root / "native", build, repo / "hia")
+        from native_source_preparation import official
+        admission = official(Path(__file__).resolve().parent / "tests", "native_producer_admission")
+        admission.admit(root / "native", build, repo / "hia")
     value = json.loads((root / "reports/native-source-layout-abi.json").read_bytes())
     require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True and
             value.get("skipped") == 0 and value.get("native_calls") == value.get("case_count") == 563 and
@@ -443,12 +444,16 @@ def admit_source_layout(repo, root, summary, selected):
             "source layout ABI evidence belongs to another build, selection or image")
 
 
-def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
+def _admit_reports(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
                native_source_producer=False, hepta_root=None, native_elf_shared=False,
-               complete_consumers=False, native_source_layout=False):
+               complete_consumers=False, native_source_layout=False, *,
+                   expected_modes=MODES, compiler_prepared=True):
     import validate
     require(job_result == "success", "one or more matrix jobs did not succeed")
-    require(len(paths) == 2, "exactly two matrix summaries are required")
+    require(expected_modes and len(set(expected_modes)) == len(expected_modes) and
+            set(expected_modes) <= set(MODES) and len(paths) == len(expected_modes),
+            "exactly the requested consumer reports are required")
+    require(type(compiler_prepared) is bool, "compiler preparation selection must be explicit")
     source = validate.source_state(repo)
     require(source["revision"] == revision, "aggregate checkout differs from the run commit")
     data = validate.manifest(repo)
@@ -459,18 +464,20 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
             (native_source_producer and native_elf_naming)),
             "matrix source layout requires the explicit prepared producer and ELF naming")
     seen, compiler, rust, producer_identity = set(), None, None, None
+    admitted_modes = {}
     for path in paths:
         summary = json.loads(path.read_text())
         mode = summary.get("consumer_mode")
-        require(mode in MODES and mode not in seen, "missing or duplicate consumer mode")
+        require(mode in expected_modes and mode not in seen, "missing or duplicate consumer mode")
         seen.add(mode)
         require(summary.get("schema") == "codex.hia.validation.v1" and
                 summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
                 "unsuccessful or overclaimed validation summary")
-        expected = plan(data, mode, True, native_archive, native_elf_naming,
+        expected = plan(data, mode, compiler_prepared, native_archive, native_elf_naming,
                         native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared,
                         complete_consumers=complete_consumers, native_source_layout=native_source_layout)
         admitted = coverage(summary, expected)
+        admitted_modes[mode] = admitted
         admit_source_layout(repo, path.parent, summary, native_source_layout)
         if native_archive:
             selection = summary.get("native_archive_selection", {})
@@ -565,13 +572,50 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
                     stages[selected + "-target-origin"]["result"].get("identity") == result["identity"],
                     "target origin/completion evidence differs")
         check_evidence(repo, path.parent, summary)
-    require(seen == set(MODES), "incomplete consumer mode coverage")
-    return {"schema": "codex.hia.consumer-matrix.v1", "status": "passed",
-            "input_identity": bound, "consumer_modes": list(MODES),
+    require(seen == set(expected_modes), "incomplete consumer mode coverage")
+    return {"status": "passed",
+            "input_identity": bound, "consumer_modes": list(expected_modes),
             "owner_packages": [owner["package"] for owner in data["owners"]],
             "native_source_identity": producer_identity,
             "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
-            "whole_product_qualified": False}
+            "whole_product_qualified": False}, admitted_modes
+
+
+def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
+               native_source_producer=False, hepta_root=None, native_elf_shared=False,
+               complete_consumers=False, native_source_layout=False):
+    require(job_result == "success", "one or more matrix jobs did not succeed")
+    require(len(paths) == 2, "exactly two matrix summaries are required")
+    result, _ = _admit_reports(
+        repo, paths, revision, job_result, native_archive, native_elf_naming,
+        native_source_producer, hepta_root, native_elf_shared, complete_consumers,
+        native_source_layout)
+    return {"schema": "codex.hia.consumer-matrix.v1", **result}
+
+
+def admit_package_report(repo, path, hepta_root=None):
+    """Re-admit one complete local owner report through the current matrix gates."""
+    import validate
+    summary = json.loads(path.read_text())
+    require(summary.get("schema") == "codex.hia.validation.v1" and
+            summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
+            "unsuccessful or overclaimed validation summary")
+    selected = summary.get("plan", {})
+    options = ("compiler_prepared", "native_archive", "native_elf_naming",
+               "native_source_preparation", "native_elf_shared", "native_source_layout")
+    require(all(type(selected.get(key)) is bool for key in options) and
+            selected.get("complete_consumer_gate_enabled") is True,
+            "packaging requires the complete current consumer qualification")
+    mode = summary.get("consumer_mode")
+    require(mode in MODES, "packaging requires one consumer mode")
+    source = validate.source_state(repo)
+    require(source.get("status") == "", "packaging requires the current clean source")
+    _, admitted = _admit_reports(
+        repo, [path], source["revision"], "success", selected["native_archive"],
+        selected["native_elf_naming"], selected["native_source_preparation"], hepta_root,
+        selected["native_elf_shared"], True, selected["native_source_layout"],
+        expected_modes=(mode,), compiler_prepared=selected["compiler_prepared"])
+    return admitted[mode]
 
 
 
