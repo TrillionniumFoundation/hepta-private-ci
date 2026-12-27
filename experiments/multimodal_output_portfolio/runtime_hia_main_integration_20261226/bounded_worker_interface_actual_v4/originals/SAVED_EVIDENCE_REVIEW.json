@@ -1,0 +1,59 @@
+{
+  "before_archive_work_seconds": 14.136396187124774,
+  "cargo_cpu_system_seconds": 0.84142,
+  "cargo_cpu_user_seconds": 10.053382000000001,
+  "checks": 983,
+  "compile_and_test_seconds": 13.440279513131827,
+  "full_original_member_index": {
+    "bytes": 276009,
+    "sha256": "bc9ec75466987fa9569885952773a223ce82a83f48bd4efb9575ac05a87c2e1a"
+  },
+  "job_id": "1a2b5a3cfe9-d253-39489",
+  "normal_created_to_terminal_ms": 16307,
+  "packing_domain_cases": 7,
+  "passed": true,
+  "peak_child_rss_kib": 212224,
+  "remote_archive": {
+    "all_members_crc_sha256_eof_verified": true,
+    "archive": {
+      "bytes": 4467626,
+      "nlink": 1,
+      "sha256": "448f9ffef0c2f8b05f2f75d6d69adf4a2e85212c1c6e9ef1e00ee9907837b3e1"
+    },
+    "members": 1236,
+    "path": "/home/qian-qi/work/ndu-bounded-numeric-worker-interface-29c21622-20261226-v1/COMPILATION_EVIDENCE.zip"
+  },
+  "result": {
+    "bytes": 2081,
+    "sha256": "50a3e218448ea640d5f9bcd2e5cb6f31512c924fe7f3608453bbe126f0ed02b3"
+  },
+  "review_scope": "Read all frozen source, 31 primary controls/domain originals plus 11 process/body originals and one binary native receipt; original host verified all 1236 ZIP members, independently full-file-SHA read. No local full 4.47MB ZIP download is claimed.",
+  "schema": "ndu.worker.saved-evidence-review.v1",
+  "scientific_dispatches": 0,
+  "source_manifest": {
+    "bytes": 42162,
+    "sha256": "8d6fdd1a00a2b7620ff267869f8056c4f63d26edfa965c0899e35cbb975f99c5"
+  },
+  "source_members_with_manifest": 226,
+  "target_reads": 0,
+  "test_harness_seconds": 10.3,
+  "tests": [
+    "actual_body_decode_is_lossless_and_ordered",
+    "actual_inspection_worker_returns_bound_native_receipt_and_complete_originals",
+    "actual_packing_domains_preserve_forced_emit_and_reject_mismatches",
+    "bounded_process_timeout_retains_failed_original_operation",
+    "complete_output_catalog_rejects_unlisted_or_changed_files",
+    "correctly_hashed_nonfinite_words_are_rejected",
+    "leaf_domain_and_path_order_are_checked_from_original_words",
+    "mp1_order_and_main_q24_are_rejected_before_registration",
+    "native_zero_exit_without_result_artifacts_is_not_success",
+    "one_changed_original_body_rejects_before_spawn",
+    "profile_route_and_outer_host_cannot_be_substituted",
+    "real_native_execution_trait_uses_same_process_path",
+    "registered_profile_error_is_a_real_failed_process_not_completed_receipt",
+    "returned_over_cap_stream_prefix_is_preserved_before_rejection",
+    "same_key_does_not_dispatch_a_second_process",
+    "symlink_body_is_not_an_immutable_cas_original",
+    "trailing_wire_and_impossible_length_do_not_allocate"
+  ]
+}

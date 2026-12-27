@@ -1,0 +1,141 @@
+--- review_v1/THEORY_ZH.md
++++ final_v1/THEORY_ZH.md
+@@ -69,3 +69,18 @@
+ ## 7. 真梯度与估计的后续接口边界
+ 
+ 本轮采用离散DP+有界共享权重构造，没有声称argmax梯度。若未来选定单个 missing byte 的有限随机化叶proposal q=softmax(z/τ)，并真的枚举94次硬score，则 G=Σqg、M=Σqm 的导数为 q(g−G)/τ及q(m−M)/τ。这是该有限随机化proposal目标的真实梯度，不是确定argmax目标，也不自动等于对整树随机NDU取期望后的梯度。G的bar必须来自完整fresh递归C0；外部CE的bar必须来自全context×path指数矩后验，二者不可混用。当前Gaussian antithetic的有限plug-in乘非线性C0/CE只作有偏提案；不能将其改进充当本轮硬验收。
++# 补充：匹配比较基准与本构造的动态上限
++
++本补充不改变固定两次 LP、46 个新硬 bundle、40 个 native LINEARIZE、任何门限或费用。`CORE_REVIEW_PACKET_V1.json` 是此前完整原稿；最终包另存逐字差分。
++
++`shared_dynamic` 的逐叶精确质量增量以原 `base_dynamic` 为基准；两个新静态的逐叶增量以原 `base_static` 为基准。相同固定正路径律及相同正 context 权重下，逐叶净收益不降且至少一叶严格升，给出相对这个匹配原模式的严格实数外部 CE 改善。它不自动证明动态胜过静态，更不证明超过 `2^-24` 的实数改善。机器 CE 可行门及机器 NDU 增益门则统一比较原 `base_static`。返回中分别写出两个 reference 字段，避免混读。
++
++若共享构造真正通过实际 head/codec 检查，则同一 context 的全部 21 动态终端和同 owner 静态拥有完全相同的新文本。若原动态各个非文本 modality 的质量分别不高于原静态，且更新未改非文本 payload，那么新动态的每个 modality 质量都不高于新静态。因此单调的 `G=sum(q)/8+min(q)/2` 也逐叶不高于新静态。实现逐一保存这 42 行原/新 modality、文本 payload 一致性、target-law 与精确费用差的检查；不能只由源码意图推断它们成立。
++
++在另行声明的归一化实数事件/动作律、非负 rho/kappa/A 和名义有理 tariff 下，设同一行静态 gross 为 S，且 `S-9/2000>0`。每个 Emit 值不大于 `S-9/2000`。若两 child 值均不大于这个正上界，则它们的归一化均值减非负风险罚不超过上界；`F(y)=(1+rho)y+kappa*y^3` 严格递增且在正上界处不低于该上界，故 C0 的逆根也不超过它，再扣 refine 费用只会降低。动作 CE 不超过最大 action 值。逆深度归纳后，动态根仍不超过 `S-9/2000`；动态 base init 比静态多 `1/2000`，setup/copy 与额外 root fee 相同，故任意这样的递归 NDU 都满足 `NDU_dynamic <= NDU_same_owner_static-1/2000`。此结论并不要求 C0 等于外部 CE。
++
++外部 CE 也逐路径满足同样的 `-1/2000` 上界；若还保留三个动作各至少 `1/16`、depth 2 强停，则每行 `E D>=1/8+1/64=9/64`。对相对于静态的非正质量变化与额外 `1+18D` 单位费用先逐行 Jensen，再用 CE 单调及公共平移，可得 `CE_dynamic <= CE_same_owner_static-113/64000`。无 floor 仍有前一个 `-1/2000` 上界。
++
++这些是条件实数命题，不将保存的普通 F64 log-policy 当作精确归一概率，也不将 PRICE 的机器词或普通 exp/cubic 误差当作名义有理费用。原机器图照常完整求值、保留 log 质量与费用原词；上述新增诊断不会伪造 IEEE 外包。若构造拒绝、文本未全部相同、原/新 modality 或费用前提未通过，则返回 `saved_premises_verified=false`，不输出条件数值上界。
++
++因此这次固定实验验证“共享硬文本头是否改善原硬质量、静态及固定基线”。在上述前提成立时，它在设计上不能突破有用 continuation 的障碍。后续真实动态优势需要路径特异生成改善、新可见信息或确实改变硬输出的资源动作；本实验不增加此类新矩阵。
+--- review_v1/mth_contract.py
++++ final_v1/mth_contract.py
+@@ -19,7 +19,9 @@
+ RESOURCES = {"normal_seconds": 300, "child_wait_seconds": 240,
+              "science_seconds": 180, "cpu_seconds_soft": 190, "cpu_seconds_hard": 200,
+              "address_space_bytes": 2 << 30, "raw_bytes": 512 << 20,
+-             "archive_bytes": 768 << 20, "cpu_quota_percent": 100, "nice": 15}
++             "archive_bytes": 768 << 20, "outer_archive_bytes": 1536 << 20,
++             "minimum_free_disk_bytes": 3 << 30,
++             "cpu_quota_percent": 100, "nice": 15}
+ COUNTS = {"text_alignments": 2, "solver_calls": 2,
+           "solver_variables": 18, "solver_inequalities": (44, 2),
+           "candidate_owners": 2, "head_forward_N2": 23,
+--- review_v1/mth_endpoint.py
++++ final_v1/mth_endpoint.py
+@@ -62,7 +62,10 @@
+         return {"profile": PROFILE+":head-endpoint", "original_control_tree": self.control_tree.identity,
+             "original_owner": self.control_tree.owner.identity, "candidate_owner": self.owner.identity,
+             "fixed_nontext_identity": fixed_nontext_identity(self.owner),
+-            "static": self.control_tree.static, "tapes": self.head_tapes, "emitted": self.emitted,
++            "static": self.control_tree.static,
++            "tapes":{p:{"owner_identity":t.owner_identity,"features":t.features,
++                "raws":t.raws,"outputs":t.outputs,"identity":t.identity}
++                for p,t in self.head_tapes.items()}, "emitted": self.emitted,
+             "new_QVI_encoder_kernel_actor_calls": 0, "new_target_accesses": 0}
+ 
+ 
+--- review_v1/mth_study.py
++++ final_v1/mth_study.py
+@@ -8,6 +8,65 @@
+ from mth_objective import evaluate_hard
+ from mth_meter import Patch, counts
+ from mth_pure import qualify
++
++
++def _shared_static_dominance(reference, endpoints, scores, objectives):
++    """Saved exact qualities verify premises, not the F64 transcendental graph.
++
++    The conclusion uses a separately declared normalized real policy/event law
++    and nominal rational tariff. It does not turn rounded log weights into
++    exactly normalized probabilities or certify actual machine CE intervals.
++    """
++    dynamic, static = scores["shared_dynamic"], scores["shared_static"]
++    rows=[]
++    for i in range(2):
++        old_static=reference["static_scores"]["exact_hard_scores"][()][i]
++        new_static=static["exact_hard_scores"][()][i]
++        text_payload=endpoints["shared_static"].emitted[()][i]["payloads"][0]
++        evidence=[]
++        for path in dynamic["exact_hard_scores"]:
++            old=reference["dynamic_scores"]["exact_hard_scores"][path][i]
++            new=dynamic["exact_hard_scores"][path][i]
++            old_modal=old["quality"]["per_modality"]
++            new_modal=new["quality"]["per_modality"]
++            sq=old_static["quality"]["per_modality"]
++            nsq=new_static["quality"]["per_modality"]
++            evidence.append({"path":path,
++                "original_nontext_no_better_than_static":all(old_modal[k]<=sq[k] for k in (1,2,3)),
++                "new_nontext_exactly_original":new_modal[1:]==old_modal[1:],
++                "static_nontext_exactly_original":nsq[1:]==sq[1:],
++                "new_text_payload_identical_to_same_owner_static":
++                    endpoints["shared_dynamic"].emitted[path][i]["payloads"][0]==text_payload,
++                "new_text_quality_identical_to_same_owner_static":new_modal[0]==nsq[0],
++                "new_joint_no_better_than_same_owner_static":new["gross_quality"]<=new_static["gross_quality"],
++                "same_target_law":new["target_identity"]==new_static["target_identity"],
++                "nominal_exact_path_fee_difference":new["fees"]["external_total_fee"]-new_static["fees"]["external_total_fee"],
++                "expected_fee_difference":F(1+18*len(path),2000)})
++        checks=all(all(r[k] for k in (
++            "original_nontext_no_better_than_static","new_nontext_exactly_original",
++            "static_nontext_exactly_original","new_text_payload_identical_to_same_owner_static",
++            "new_text_quality_identical_to_same_owner_static","new_joint_no_better_than_same_owner_static",
++            "same_target_law")) and r["nominal_exact_path_fee_difference"]==r["expected_fee_difference"]
++            for r in evidence)
++        rows.append({"row":i,"path_checks":tuple(evidence),"all_modal_and_fee_premises":bool(checks),
++            "static_gross_minus_nominal_emit_positive":new_static["gross_quality"]-F(9,2000)>0})
++    coefficients=tuple(s["coefficients"] for step in objectives["shared_dynamic"]["fresh_native_steps"].values()
++                       for s in step["scalar_steps"])
++    coefficient_check=bool(coefficients) and all(all(F.from_float(float(x))>=0 for x in c) for c in coefficients)
++    extra_equal=tuple(float(x).hex() for x in objectives["shared_dynamic"]["extra_root_fee"])==tuple(
++        float(x).hex() for x in objectives["shared_static"]["extra_root_fee"])
++    premises=all(r["all_modal_and_fee_premises"] and r["static_gross_minus_nominal_emit_positive"] for r in rows)
++    premises=bool(premises and coefficient_check and extra_equal)
++    return {"comparison_reference":"same_owner_shared_static","row_evidence":tuple(rows),
++        "nonnegative_saved_rho_kappa_A":coefficient_check,"same_extra_root_fee":bool(extra_equal),
++        "saved_premises_verified":premises,
++        "conditional_real_recursive_NDU_gap_upper":-F(1,2000) if premises else None,
++        "conditional_real_full_policy_external_CE_gap_upper":-F(1,2000) if premises else None,
++        "conditional_real_floor_external_CE_gap_upper":-F(113,64000) if premises else None,
++        "law_scope":"normalized real laws; closed actor floor 1/16 only for the floor bound",
++        "fee_scope":"nominal rational tariff and identical extra root fee; original machine fees retained separately",
++        "machine_logword_or_global_IEEE_bound_claimed":False,
++        "useful_continuation_breakthrough_possible_under_these_premises":False}
+ 
+ 
+ def _comparisons(reference, endpoints, scores, objectives, generation_seal):
+@@ -33,12 +92,15 @@
+         realized=generation_seal["realization"][key]["construction_usable"]
+         valid=bool(realized and all_nonnegative and machine_feasible and strict_gain)
+         records.append({"mode":key,"owner_identity":ep.owner.identity,
++            "exact_pointwise_quality_comparison_reference":"base_"+original,
++            "machine_feasibility_and_gain_comparison_reference":"base_static",
+             "exact_quality_changes":delta,"all_terminal_gross_nonnegative":bool(all_nonnegative),
+             "some_terminal_gross_strict":bool(any_strict),
+             "realized_proposed_texts":realized,"machine_CE_baseline_feasible":machine_feasible,
+             "machine_NDU_gain_over_original_static":o["recursive_ndu"]-b["recursive_ndu"],
+             "machine_threshold":NDU_MARGIN,"research_machine_gate_passed":valid,
+-            "strict_real_CE_from_pointwise_quality":bool(all_nonnegative and any_strict),
++            "strict_real_CE_over_matching_original_mode_from_pointwise_quality":bool(all_nonnegative and any_strict),
++            "real_CE_statement_requires_same_fixed_positive_normalized_path_and_context_law":True,
+             "real_CE_margin_of_2pow24_certified":False,
+             "real_recursive_NDU_gain_certified":False,
+             "hardware_or_heldout_gain_claimed":False})
+@@ -54,6 +116,7 @@
+     strongest_static=max(objectives[k]["recursive_ndu"] for k in
+                          ("base_static","shared_static","strong_static"))
+     return {"profile":PROFILE+":comparisons","records":tuple(records),
++        "conditional_same_owner_static_dominance":_shared_static_dominance(reference,endpoints,scores,objectives),
+         "fixed_menu":tuple(candidates),"selected_research_report":candidates[selected],
+         "same_owner_dynamic_minus_static":dynamic["recursive_ndu"]-objectives["shared_static"]["recursive_ndu"],
+         "shared_dynamic_minus_strongest_static":dynamic["recursive_ndu"]-strongest_static,

@@ -1,0 +1,60 @@
+{
+  "FD_contract": {
+    "absolute_tolerance": 5.960464477539063e-08,
+    "directions": [
+      "D0_emit_bias",
+      "D1_remaining_plus_bounded_mass"
+    ],
+    "endpoint_order": [
+      "D0_plus",
+      "D0_minus",
+      "D1_plus",
+      "D1_minus"
+    ],
+    "minimum_absolute_analytic_signal": 5.960464477539063e-08,
+    "relative_tolerance": 1.52587890625e-05,
+    "rule": "abs(fd-dot) <= atol + rtol*max(abs(fd),abs(dot))",
+    "step": 0.000244140625
+  },
+  "actual_normal_and_archives_separately_required": true,
+  "claims": {
+    "actor_parameter_words": 72,
+    "analytic_reverse_evaluations": 1,
+    "automatic_adoption": false,
+    "continuous_four_modality_allocation_implemented": false,
+    "fixed_central_FD_directions": 2,
+    "full_72_coordinate_FD_qualification": false,
+    "machine_outward_proof": false,
+    "new_codec": 0,
+    "new_cubic_solves": 100,
+    "new_encoder": 0,
+    "new_generation": 0,
+    "new_hard_scoring": 0,
+    "new_head": 0,
+    "new_linearize_scalars": 100,
+    "new_native_compile": 0,
+    "new_native_vjp_scalars": 20,
+    "new_physics": 0,
+    "new_recursive_primal_evaluations": 5,
+    "new_target_reads": 0,
+    "parameter_updates": 0,
+    "population_or_holdout_gain_claimed": false,
+    "same_owner_static_context_evaluations": 1,
+    "same_physical_owner_and_hard_cache": true
+  },
+  "complete_readback_file": {
+    "bytes": 354068,
+    "sha256": "2194e0205085ccb8ff91f2bed05161fc9c263ff95e18079221b9c4064f80235f"
+  },
+  "input_sha256": "a6bd15413672e90fb79696672b983c3b760bd29ea5b12cf5ba4bc34c2652b8a6",
+  "kernel_file": {
+    "bytes": 5761,
+    "sha256": "bac0a1fa455c38eea9da0cf9d43a03c64df35c5fbf05176417c44d2af8591001"
+  },
+  "passed": true,
+  "published_commit": "44133e5c7e31363d328297cdafa218616e08c344",
+  "role": "qualify_hard_ndu",
+  "schema": "ndu.actor72.hard-native-credit.fixed-two-fd.v1:result",
+  "source_manifest_sha256": "b810e02da3c7fa4e73d0ab21c0b6def2204a1da91b415d4835276e5b4b9c6381",
+  "work_wall_seconds": 5.340828081127256
+}
