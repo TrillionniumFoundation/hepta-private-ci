@@ -1,0 +1,496 @@
+{
+  "original": {
+    "path": "/home/qian-qi/work/ndu-natural400-accepted-text-pair-29c21622-20261226-v1/fresh_registry_inputs_v2/old_candidates.original.json",
+    "bytes": 37741,
+    "sha256": "0314e1f1ddef85a20be36131f64d56b3260a69198ade64211c5bbb7a0161f4ed"
+  },
+  "projection": {
+    "schema": "epic-kitchens-natural-candidate16-metadata-v1",
+    "status": "CANDIDATES_ONLY_MEDIA_NOT_RECEIVED_OR_ADMITTED",
+    "sources": {
+      "annotations": {
+        "train": {
+          "url": "https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-100-annotations/master/EPIC_100_train.csv",
+          "git_blob": "a7c4d226126f60bf1a15a7524092f7c731beeea9",
+          "sha256": "a3a7ef2e397bd8af12bd0496b09d61b1f2c1f3f6e1726fa86af50a27f4855e87",
+          "bytes": 8415872,
+          "data_rows": 67217
+        },
+        "validation": {
+          "url": "https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-100-annotations/master/EPIC_100_validation.csv",
+          "git_blob": "5683790a9b2e22834e3932849f9a8e40b4d273a3",
+          "sha256": "35f7932ba0a1127a96cac215a98d35398946f343e3cea9ad6688ed17eee9d75d",
+          "bytes": 1184998,
+          "data_rows": 9668
+        }
+      },
+      "metadata": [
+        {
+          "name": "video_info.csv",
+          "url": "https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-100-annotations/master/EPIC_100_video_info.csv",
+          "bytes": 27721,
+          "git_blob_computed": "be226d778c0c80dd68cddc041fac9f6761949cd2",
+          "sha256": "75fd040f6662cb407b4ca2eed4811ca94df280a1aba00b6bf8a5cd286deff382",
+          "expected_git": "be226d778c0c80dd68cddc041fac9f6761949cd2",
+          "media": false
+        },
+        {
+          "name": "splits.csv",
+          "url": "https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-download-scripts/master/data/epic_100_splits.csv",
+          "bytes": 58813,
+          "git_blob_computed": "10563a493bb97f4d173876bf8fb9e04c83faf1fb",
+          "sha256": "7f03f09311ebe28d9a4b4b825041dd476fdee8b828d725de2e0bd89d253593f8",
+          "expected_git": "10563a493bb97f4d173876bf8fb9e04c83faf1fb",
+          "media": false
+        },
+        {
+          "name": "publisher_md5.csv",
+          "url": "https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-download-scripts/master/data/md5.csv",
+          "bytes": 236630,
+          "git_blob_computed": "5bfdf8891aa1b52e28a19bc26500504bbb332dd5",
+          "sha256": "3f9c31899ff5807c8f0fed5d26a8fe62300f3f4c40dc3eea767345212c2e83c7",
+          "expected_git": "5bfdf8891aa1b52e28a19bc26500504bbb332dd5",
+          "media": false
+        },
+        {
+          "name": "annotation_license.txt",
+          "url": "https://raw.githubusercontent.com/epic-kitchens/epic-kitchens-100-annotations/master/license.txt",
+          "bytes": 481,
+          "git_blob_computed": "03889f6757f0b56e5194d4bfcb57dcb66a7abd41",
+          "sha256": "acb7384c3f73cc96367ac132bc0bd57efa38c4495c17781032a2cf1444b65ebe",
+          "expected_git": "03889f6757f0b56e5194d4bfcb57dcb66a7abd41",
+          "media": false
+        },
+        {
+          "name": "deposit55_readme.txt",
+          "url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/readme.txt",
+          "bytes": 4348,
+          "git_blob_computed": "587a5a74c79a9e424337b733c6e782d517128d76",
+          "sha256": "d20856a95913ee3dd22d9ef2953bc59b309350e276edaa3a79540c7bbacb8347",
+          "expected_git": null,
+          "media": false
+        },
+        {
+          "name": "deposit100_readme.txt",
+          "url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/readme.txt",
+          "bytes": 6466,
+          "git_blob_computed": "d98ee618d5a19cf07ab07a8fdfd194d405814a80",
+          "sha256": "4198f81adff3055373fbf635475992d5b2227df8f9796d670f3bcf08fa74e260",
+          "expected_git": null,
+          "media": false
+        }
+      ]
+    },
+    "selection_rule": {
+      "order": "validation then train; ascending exact decimal duration, tie video_id; one video per participant globally; earliest eligible action by start_timestamp then narration_id",
+      "counts": {
+        "train": 8,
+        "eval": 8
+      },
+      "action_min_duration_seconds": "6/5",
+      "target_utf8_min_bytes": 1,
+      "target_utf8_max_bytes": 63,
+      "window_seconds": "1/1",
+      "window_rule": "(action_start+action_stop-1)/2",
+      "minimum_margin_seconds": "1/10",
+      "use_model_outputs": false,
+      "unique_participants": 16,
+      "original_media_received": false,
+      "substitution_automatic": false
+    },
+    "selected": [
+      {
+        "id": "P03_26",
+        "duration": "11.127783",
+        "split": "validation",
+        "participant_id": "P03",
+        "annotation_source_line": 1652,
+        "window_start_seconds_exact": "413/200",
+        "window_end_seconds_exact": "613/200",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "f75be33b42cea0bfa7797e8269858acd",
+          "remote_path": "videos/test/P03/P03_26.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P03/P03_26.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 0,
+        "source_group": "participant:P03",
+        "license_version": "v55"
+      },
+      {
+        "id": "P26_30",
+        "duration": "15.281932999999999",
+        "split": "validation",
+        "participant_id": "P26",
+        "annotation_source_line": 7370,
+        "window_start_seconds_exact": "1009/200",
+        "window_end_seconds_exact": "1209/200",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "d82b31a32ef9c9d70007db924cd5e4ba",
+          "remote_path": "videos/test/P26/P26_30.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P26/P26_30.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 1,
+        "source_group": "participant:P26",
+        "license_version": "v55"
+      },
+      {
+        "id": "P28_23",
+        "duration": "25.158467",
+        "split": "validation",
+        "participant_id": "P28",
+        "annotation_source_line": 7845,
+        "window_start_seconds_exact": "167/100",
+        "window_end_seconds_exact": "267/100",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "44e1d2912847705a06f6323420badc8e",
+          "remote_path": "videos/test/P28/P28_23.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P28/P28_23.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 2,
+        "source_group": "participant:P28",
+        "license_version": "v55"
+      },
+      {
+        "id": "P32_07",
+        "duration": "28.97895",
+        "split": "validation",
+        "participant_id": "P32",
+        "annotation_source_line": 9568,
+        "window_start_seconds_exact": "107/20",
+        "window_end_seconds_exact": "127/20",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "cce60f4d73219357858f4384fdb3514b",
+          "remote_path": "videos/test/P32/P32_07.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P32/P32_07.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 3,
+        "source_group": "participant:P32",
+        "license_version": "v55"
+      },
+      {
+        "id": "P02_13",
+        "duration": "29.512817",
+        "split": "validation",
+        "participant_id": "P02",
+        "annotation_source_line": 1264,
+        "window_start_seconds_exact": "9/2",
+        "window_end_seconds_exact": "11/2",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "dde09322f56193dc943d3c72441a1fe4",
+          "remote_path": "videos/test/P02/P02_13.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P02/P02_13.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 4,
+        "source_group": "participant:P02",
+        "license_version": "v55"
+      },
+      {
+        "id": "P11_21",
+        "duration": "30.613916999999997",
+        "split": "validation",
+        "participant_id": "P11",
+        "annotation_source_line": 3912,
+        "window_start_seconds_exact": "136/25",
+        "window_end_seconds_exact": "161/25",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "0491e02bab6d233c111971b617d8ce1d",
+          "remote_path": "videos/test/P11/P11_21.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P11/P11_21.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 5,
+        "source_group": "participant:P11",
+        "license_version": "v55"
+      },
+      {
+        "id": "P04_26",
+        "duration": "36.88685",
+        "split": "validation",
+        "participant_id": "P04",
+        "annotation_source_line": 1747,
+        "window_start_seconds_exact": "59/20",
+        "window_end_seconds_exact": "79/20",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "a9db7de73d3242866d809ae4ff5d8f1d",
+          "remote_path": "videos/test/P04/P04_26.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P04/P04_26.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 6,
+        "source_group": "participant:P04",
+        "license_version": "v55"
+      },
+      {
+        "id": "P07_18",
+        "duration": "40.557183",
+        "split": "validation",
+        "participant_id": "P07",
+        "annotation_source_line": 2596,
+        "window_start_seconds_exact": "259/100",
+        "window_end_seconds_exact": "359/100",
+        "experimental_split": "eval",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "d2d3c1372623a12e6909177a0a26968c",
+          "remote_path": "videos/test/P07/P07_18.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P07/P07_18.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 7,
+        "source_group": "participant:P07",
+        "license_version": "v55"
+      },
+      {
+        "id": "P06_02",
+        "duration": "13.947267000000002",
+        "split": "train",
+        "participant_id": "P06",
+        "annotation_source_line": 23961,
+        "window_start_seconds_exact": "41/25",
+        "window_end_seconds_exact": "66/25",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "8257397310850023777b0d1ffe3187ad",
+          "remote_path": "videos/train/P06/P06_02.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P06/P06_02.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 8,
+        "source_group": "participant:P06",
+        "license_version": "v55"
+      },
+      {
+        "id": "P09_01",
+        "duration": "14.230882999999999",
+        "split": "train",
+        "participant_id": "P09",
+        "annotation_source_line": 29598,
+        "window_start_seconds_exact": "9/2",
+        "window_end_seconds_exact": "11/2",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "14e39421cb2d57341a8d69e1e63cfc9a",
+          "remote_path": "videos/test/P09/P09_01.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/test/P09/P09_01.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 9,
+        "source_group": "participant:P09",
+        "license_version": "v55"
+      },
+      {
+        "id": "P14_03",
+        "duration": "20.003317000000003",
+        "split": "train",
+        "participant_id": "P14",
+        "annotation_source_line": 34366,
+        "window_start_seconds_exact": "749/200",
+        "window_end_seconds_exact": "949/200",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "4f4cfedee131ecb481e5ab5bea8754e6",
+          "remote_path": "videos/train/P14/P14_03.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P14/P14_03.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 10,
+        "source_group": "participant:P14",
+        "license_version": "v55"
+      },
+      {
+        "id": "P08_25",
+        "duration": "21.6216",
+        "split": "train",
+        "participant_id": "P08",
+        "annotation_source_line": 29431,
+        "window_start_seconds_exact": "83/50",
+        "window_end_seconds_exact": "133/50",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "b93a2de9f03c1c1acbc0160f94faa520",
+          "remote_path": "videos/train/P08/P08_25.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P08/P08_25.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 11,
+        "source_group": "participant:P08",
+        "license_version": "v55"
+      },
+      {
+        "id": "P15_11",
+        "duration": "27.510817",
+        "split": "train",
+        "participant_id": "P15",
+        "annotation_source_line": 34711,
+        "window_start_seconds_exact": "1059/100",
+        "window_end_seconds_exact": "1159/100",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "2b58d26eff16fd2ab205d2cec04be35c",
+          "remote_path": "videos/train/P15/P15_11.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P15/P15_11.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 12,
+        "source_group": "participant:P15",
+        "license_version": "v55"
+      },
+      {
+        "id": "P16_02",
+        "duration": "55.70565",
+        "split": "train",
+        "participant_id": "P16",
+        "annotation_source_line": 34877,
+        "window_start_seconds_exact": "183/200",
+        "window_end_seconds_exact": "383/200",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "a37cd81d7dbede4d489edbc3aa30bdf0",
+          "remote_path": "videos/train/P16/P16_02.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P16/P16_02.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 13,
+        "source_group": "participant:P16",
+        "license_version": "v55"
+      },
+      {
+        "id": "P12_05",
+        "duration": "60.3603",
+        "split": "train",
+        "participant_id": "P12",
+        "annotation_source_line": 32867,
+        "window_start_seconds_exact": "299/100",
+        "window_end_seconds_exact": "399/100",
+        "experimental_split": "train",
+        "fps": "59.9400599400599",
+        "resolution": "1920x1440",
+        "publisher": {
+          "md5": "9f8685a4a936333638736519065d7996",
+          "remote_path": "videos/train/P12/P12_05.MP4",
+          "version": "55"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/3h91syskeag572hl6tvuovwv4d/videos/train/P12/P12_05.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 14,
+        "source_group": "participant:P12",
+        "license_version": "v55"
+      },
+      {
+        "id": "P22_105",
+        "duration": "68.94",
+        "split": "train",
+        "participant_id": "P22",
+        "annotation_source_line": 39260,
+        "window_start_seconds_exact": "741/200",
+        "window_end_seconds_exact": "941/200",
+        "experimental_split": "train",
+        "fps": "50.0",
+        "resolution": "1920x1080",
+        "publisher": {
+          "md5": "ae8fcef33aedc0d3708947b5359cab76",
+          "remote_path": "P22/videos/P22_105.MP4",
+          "version": "100"
+        },
+        "original_url": "https://data.bris.ac.uk/datasets/2g1n6qdydwa9u22shpxqzp0t8m/P22/videos/P22_105.MP4",
+        "media_received": false,
+        "media_sha256": null,
+        "media_size_bytes": null,
+        "candidate_index": 15,
+        "source_group": "participant:P22",
+        "license_version": "v100"
+      }
+    ],
+    "label_fields_not_exported": [
+      "annotation",
+      "annotation_csv_raw_line",
+      "target_utf8_bytes",
+      "target_utf8_hex",
+      "target_tokens_with_one_eos"
+    ],
+    "read_scope": "Complete previously retained old16 candidate JSON bytes parsed privately for exact identity/metadata projection; labels not returned or used; no new target payload was opened."
+  }
+}

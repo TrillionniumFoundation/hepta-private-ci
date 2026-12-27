@@ -1,0 +1,102 @@
+{
+  "schema": "natural400.fresh-prospective-phases.plan.v2",
+  "source_only": true,
+  "roles": {
+    "registry": {
+      "work_seconds": 30,
+      "cpu_seconds": 30,
+      "memory_bytes": 268435456,
+      "output_bytes": 8388608,
+      "return_raw_bytes": 0,
+      "archive_bytes": 16777216,
+      "free_bytes": 1073741824,
+      "normal_h_timeout_seconds": 90
+    },
+    "head": {
+      "work_seconds": 300,
+      "cpu_seconds": 90,
+      "memory_bytes": 268435456,
+      "output_bytes": 8388608,
+      "return_raw_bytes": 0,
+      "archive_bytes": 16777216,
+      "free_bytes": 1073741824,
+      "normal_h_timeout_seconds": 390
+    },
+    "get": {
+      "work_seconds": 1200,
+      "cpu_seconds": 1200,
+      "memory_bytes": 536870912,
+      "output_bytes": 8606711808,
+      "return_raw_bytes": 0,
+      "archive_bytes": 10737418240,
+      "free_bytes": 25769803776,
+      "normal_h_timeout_seconds": 1500
+    },
+    "prepare": {
+      "work_seconds": 300,
+      "cpu_seconds": 300,
+      "memory_bytes": 8589934592,
+      "output_bytes": 33554432,
+      "return_raw_bytes": 268435456,
+      "archive_bytes": 536870912,
+      "free_bytes": 2147483648,
+      "normal_h_timeout_seconds": 420
+    },
+    "encode": {
+      "work_seconds": 1200,
+      "cpu_seconds": 1200,
+      "memory_bytes": 8589934592,
+      "output_bytes": 8388608,
+      "return_raw_bytes": 2147483648,
+      "archive_bytes": 3221225472,
+      "free_bytes": 8589934592,
+      "normal_h_timeout_seconds": 1470
+    },
+    "generate_score": {
+      "work_seconds": 300,
+      "cpu_seconds": 300,
+      "memory_bytes": 2147483648,
+      "output_bytes": 33554432,
+      "return_raw_bytes": 536870912,
+      "archive_bytes": 1073741824,
+      "free_bytes": 4294967296,
+      "normal_h_timeout_seconds": 420
+    }
+  },
+  "operator": {
+    "host": "rog",
+    "normal_h_cpu_quota_percent": 100,
+    "nice": 15,
+    "one_h_process_per_phase": true,
+    "subprocesses_started_by_runner": 0
+  },
+  "real_generator_arms": [
+    "fixed_no_repair",
+    "fixed_repair",
+    "paid_router"
+  ],
+  "actual_bundles": 48,
+  "actual_hard_payloads": 192,
+  "new_foundation_forwards": 64,
+  "actual_qvi_ticks": 0,
+  "actual_actor_calls": 0,
+  "actual_innovation_calls": 0,
+  "actual_c0_calls": 0,
+  "root_authorization_before_each_phase": true,
+  "root_checks_prior_actual_exit0_full_archive": true,
+  "filename_control_after_failure": "Original output/key are immutable; no retry/substitution",
+  "deadlines": "Work admission/cooperative accounting. Normal h owns the outer process deadline; parent IO/scheduling is not hard real time.",
+  "hard_kill": "Retained completed frames/files and physical partial tail remain. A forced kill need not produce receipt or ZIP.",
+  "byte_bounds": "Accepted tensor layouts: processor <=16MiB, model whole returned tensors <=4MiB, pooling <=64KiB, all checked only after durable return. Unique byte content dedup is by SHA of complete bytes, not object id. This does not prove peak memory, acquisition completion, or successful arbitrary-library returns.",
+  "old_encoder_evidence": {
+    "result_sha256": "bc52939f7ee6257b274f58c6ac0300210ba2883e06c85ce6b6a440b7c610b7c3",
+    "forwards": 64,
+    "cpu_seconds": 467.640044,
+    "whole_wall_seconds": 501.2745171,
+    "peak_rss_bytes": 4990132224,
+    "old_saved_full_returns": false
+  },
+  "source_admission": "Exact SOURCE_MANIFEST, Python executable SHA and root-bound config/source/publication. Prior success statements are root authority, not independently signed or cryptographic.",
+  "actual_executable_and_model_directory_not_discovered": true,
+  "no_phase_authorized_by_this_plan": true
+}

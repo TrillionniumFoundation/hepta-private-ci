@@ -1,0 +1,110 @@
+{
+  "actual_scientific_returns_complete": true,
+  "automatic_adoption": false,
+  "development_rows": [
+    0,
+    1
+  ],
+  "fees_normative_not_hardware_calibrated": true,
+  "finite_menu": {
+    "automatic_adoption": false,
+    "baseline_source": "fresh actual original owner on these two development inputs",
+    "eligible": [
+      "base_static",
+      "shared_T_static",
+      "shared_T_dynamic"
+    ],
+    "finite_observed_F64_menu_only": true,
+    "fixed_order": [
+      "base_static",
+      "zero_T_static",
+      "zero_T_dynamic",
+      "shared_T_static",
+      "shared_T_dynamic",
+      "strong_direct_T"
+    ],
+    "gates": {
+      "shared_T_dynamic": {
+        "accepted_for_finite_menu": true,
+        "all_reachable_construction_usable": true,
+        "net_NDU_improvement_exceeds_margin": true,
+        "same_cohort_hard_CE_baseline": true
+      },
+      "shared_T_static": {
+        "accepted_for_finite_menu": true,
+        "all_reachable_construction_usable": true,
+        "net_NDU_improvement_exceeds_margin": true,
+        "same_cohort_hard_CE_baseline": true
+      },
+      "strong_direct_T": {
+        "accepted_for_finite_menu": false,
+        "all_reachable_construction_usable": false,
+        "net_NDU_improvement_exceeds_margin": false,
+        "same_cohort_hard_CE_baseline": false
+      },
+      "zero_T_dynamic": {
+        "accepted_for_finite_menu": false,
+        "all_reachable_construction_usable": true,
+        "net_NDU_improvement_exceeds_margin": false,
+        "same_cohort_hard_CE_baseline": false
+      },
+      "zero_T_static": {
+        "accepted_for_finite_menu": false,
+        "all_reachable_construction_usable": true,
+        "net_NDU_improvement_exceeds_margin": false,
+        "same_cohort_hard_CE_baseline": false
+      }
+    },
+    "independently_trained_same_capacity_Direct_in_menu": true,
+    "old_two_Stop_rows_or_old_baseline_reused": false,
+    "same_T_static_control_in_menu": true,
+    "selected_global_mode": "shared_T_static",
+    "unseen_quality_or_continuous_global_optimum": false
+  },
+  "fixed_objectives": {
+    "base_static": {
+      "CE": 0.7061913627944769,
+      "CE_hex": "0x1.6991ea0fd703ap-1",
+      "NDU": 0.7061913627944769,
+      "NDU_hex": "0x1.6991ea0fd703ap-1"
+    },
+    "shared_T_dynamic": {
+      "CE": 0.9503842590026772,
+      "CE_hex": "0x1.e698c3fe19714p-1",
+      "NDU": 0.8772577978871381,
+      "NDU_hex": "0x1.c127ef202c272p-1"
+    },
+    "shared_T_static": {
+      "CE": 0.9569392552150623,
+      "CE_hex": "0x1.e9f3f12ad0885p-1",
+      "NDU": 0.9569392552150624,
+      "NDU_hex": "0x1.e9f3f12ad0886p-1"
+    },
+    "strong_direct_T": {
+      "CE": 0.7056913627944769,
+      "CE_hex": "0x1.695060d88b3cfp-1",
+      "NDU": 0.705691362794477,
+      "NDU_hex": "0x1.695060d88b3d0p-1"
+    },
+    "zero_T_dynamic": {
+      "CE": 0.6991491894120657,
+      "CE_hex": "0x1.65f6e1ef19767p-1",
+      "NDU": 0.6515740961859326,
+      "NDU_hex": "0x1.4d9b1eb414244p-1"
+    },
+    "zero_T_static": {
+      "CE": 0.7056913627944769,
+      "CE_hex": "0x1.695060d88b3cfp-1",
+      "NDU": 0.705691362794477,
+      "NDU_hex": "0x1.695060d88b3d0p-1"
+    }
+  },
+  "new_scientific_calls": 0,
+  "no_whole_IEEE_error_enclosure": true,
+  "not_unseen_or_global_optimum": true,
+  "original_failure_is_post_return_readback_MemoryError": true,
+  "original_job": "1a2b61ca61a-d253-3a9f9",
+  "original_normal_status": "FAILED",
+  "schema": "ndu.T.independently-readback-outcome.v1",
+  "selected_global_mode": "shared_T_static"
+}

@@ -1,0 +1,53 @@
+--- v1/tba_admission.py
++++ v2/tba_admission.py
+@@ -16,6 +16,16 @@
+ def admit(binding,out,check,gate):
+     def inp(name):
+         raw=read(ROOT/'inputs'/name,1<<20,binding['inputs'][name]);write(out/'normal_and_authority'/name,raw);return raw
++    oldroot=Path('/home/qian-qi/work/ndu-text-block-readonly-29c21622-20261227-v1');oldout=oldroot/'first_readback_v1'
++    oldstart=tool(inp('V1_ACTUAL_START.tool.json'));oldstatus=tool(inp('V1_ACTUAL_STATUS.tool.json'));oldlogs=tool(inp('V1_ACTUAL_LOGS.tool.json'))
++    check('previous readonly audit remains failed',oldstart['job']['id']==oldstatus['job_id']==oldlogs['job_id']=='1a2b626814d-d253-3ac21' and oldstart['reused'] is False and oldstatus['state']=='failed' and oldstatus['exit_code']==1 and oldstatus['output_complete'] is True and oldstatus['output_durable'] is True and oldstatus['timed_out'] is False)
++    for stream,size in (('stdout',1606),('stderr',0)):
++        v=oldlogs[stream];data=bytes.fromhex(v['bytes_hex']);check('previous full readonly stream '+stream,v['offset']==0 and v['size']==v['next_offset']==len(data)==size and v['eof'] is True and v['text'].encode()==data and oldstatus['log_bytes'][stream]=={'seen':size,'stored':size})
++    prior=verify_archive(oldout,oldout.with_name(oldout.name+'.original.zip'),{'bytes':34537,'sha256':'66fadecf757d06fecf456e8547a9ccc4dbea0f77a36bd999dc4ed5d7625bab2a'},64<<20)
++    prior_checks=json.loads(read(oldout/'CHECKS.json',1<<20));prior_result=json.loads(oldlogs['stdout']['text'])
++    check('previous exact admission assertion',len(prior_checks['checks'])==84 and all(r['passed'] is True for r in prior_checks['checks'][:-1]) and prior_checks['checks'][-1]=={'check':'science complete archive/live/member/CRC','passed':False} and prior_result['passed'] is False and prior_result['error']['message']=='Read-only check failed: science complete archive/live/member/CRC')
++    check('previous audit source kept',manifest(oldroot/'source','SOURCE_MANIFEST.json','567c0a0b59eb9615b7f3f2290dea9aa1c484feb6a9ea6a4ec46e7f1380eb729e')==json.loads(read(oldout/'SOURCE_AFTER.json',65536))['files'])
++    save(out/'PREVIOUS_READONLY_FAILURE.json',{'job':oldstatus['job_id'],'archive':prior,'original_scientific_calls':0,'relabelled':False,'specific_fix':'Require exact original archive_verify MemoryError and new independent full archive verification, not false original success flags.'})
+     request=json.loads(inp('NORMAL_REQUEST.json'));start=tool(inp('NORMAL_START.tool.json'))
+     status=tool(inp('NORMAL_STATUS.tool.json'));logs=tool(inp('NORMAL_LOGS.tool.json'))
+     check('actual original failed normal',start['job']['id']==status['job_id']==logs['job_id']==JOB and start['reused'] is False and start['launch']['ok'] is True and status['state']=='failed' and status['exit_code']==1 and all(status[k] is True for k in ('output_complete','output_durable','terminal_publication_confirmed')) and all(status[k] is False for k in ('automatic_retry','cancelled','timed_out')))
+@@ -46,7 +56,12 @@
+       ('outer',OUTPUT,OUTPUT.with_name(OUTPUT.name+'.original.zip'),outer,OUTER,2<<30),
+       ('science',SCIENCE,OUTPUT/'science.original.zip',science,science['archive']['archive_record'],1<<30)):
+         gate();v=verify_archive(base,path,pin,cap)
+-        check(label+' complete archive/live/member/CRC',v==receipt['archive']['verification'] and receipt['archive']['archive_record']==pin and receipt['archive']['errors']==[] and all(receipt['archive'][k] is True for k in ('preservation_passed','within_fixed_cap','full_member_sha_and_eof_crc_checked')))
++        if label=='outer':
++            check('outer complete archive/live/member/CRC',v==receipt['archive']['verification'] and receipt['archive']['archive_record']==pin and receipt['archive']['errors']==[] and all(receipt['archive'][k] is True for k in ('preservation_passed','within_fixed_cap','full_member_sha_and_eof_crc_checked')))
++        else:
++            check('exact original science archive_verify MemoryError',record(OUTPUT/'science.RECEIPT.json',65536)=={'bytes':4554,'sha256':'455f3af9a43f7622c0a32e26ec18abef25ad16ebc5ef5e08ae8dad3272d5db5e'} and pin=={'bytes':85769439,'sha256':'bca4a8e7f4fe1a666ae916da5593e1ccfa2824bd7ae34ed214c2879c515bbe42'} and receipt['archive']['verification'] is None and receipt['archive']['errors']==[{'message':'','stage':'archive_verify','type':'MemoryError'}] and receipt['archive']['preservation_passed'] is False and receipt['archive']['full_member_sha_and_eof_crc_checked'] is False and receipt['archive']['within_fixed_cap'] is True and receipt['archive']['partial_originals_preserved'] is True)
++            check('independent science complete full archive verification',v['archive_record']==pin and v['full_member_sha_and_eof_crc_checked'] is True and v['members']==27)
++        save(out/(label.upper()+'_INDEPENDENT_FULL_ARCHIVE_REVIEW.json'),{'original_receipt_flags_preserved':receipt['archive'],'independent_readonly_verification':v,'original_science_status':'FAILED'})
+         check(label+' original failed receipt preserved',receipt['passed'] is False and receipt['error'] is not None and receipt['finalization_errors']==[] and receipt['automatic_retry'] is False)
+         archives[label]={'path':str(path),**v}
+     names=('PROCESS.json','FAILURE.json','ACTUAL_COUNTS.json','CAPTURE_LOCATORS.json','FINAL_RETURN_INDEX.original.json','CLOSE_RETURN.original.json','CLOSE_PREFIX.original.json','RETENTION_TIMING.json','SOURCE_AFTER.json','IMPORTED_SOURCES.json','ENVIRONMENT_BEFORE_RETURN.json','ENVIRONMENT_AFTER_RETURN_BEFORE_ASSERT.json','DISCOVERY_FILES_RETURN_BEFORE_ASSERT.json','ENVIRONMENT_PREFLIGHT_RETURN.json','NATIVE_BINDING.original.json','T_OWNER_IDENTITIES.json','FILE_MANIFEST.json')
+--- v1/tba_contract.py
++++ v2/tba_contract.py
+@@ -1,5 +1,5 @@
+ from pathlib import Path
+-ROOT=Path('/home/qian-qi/work/ndu-text-block-readonly-29c21622-20261227-v1')
++ROOT=Path('/home/qian-qi/work/ndu-text-block-readonly-29c21622-20261227-v2')
+ ORIGINAL=Path('/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2')
+ OUTPUT=ORIGINAL/'first_t_block_q1'
+ SCIENCE=OUTPUT/'science'
+--- v1/run_t_readonly.py
++++ v2/run_t_readonly.py
+@@ -11,7 +11,7 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--source-manifest',required=True);ap.add_argument('--binding-sha256',required=True);args=ap.parse_args()
+-    out=ROOT/'first_readback_v1';out.mkdir(exist_ok=False);os.umask(0o077)
++    out=ROOT/'first_readback_v2';out.mkdir(exist_ok=False);os.umask(0o077)
+     resource.setrlimit(resource.RLIMIT_CPU,(190,200));resource.setrlimit(resource.RLIMIT_AS,(2<<30,2<<30));resource.setrlimit(resource.RLIMIT_FSIZE,(64<<20,64<<20));resource.setrlimit(resource.RLIMIT_NOFILE,(256,256))
+     checks=[];errors=[];failure=None;passed=False;sf=None;stages={};started=time.monotonic()
+     def gate():

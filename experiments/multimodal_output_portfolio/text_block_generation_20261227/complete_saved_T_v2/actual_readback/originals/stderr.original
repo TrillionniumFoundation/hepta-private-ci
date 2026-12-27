@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/runner/run_text_block.py", line 93, in main
+    readback=readback_all(store,meter,result,result_name,close,out)
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/runner/tb2_artifacts.py", line 46, in readback
+    value=decode_capture(cap,actual_actor24_classes=False)
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 119, in decode_capture
+    return walk(capture["value"])
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 97, in walk
+    result[key] = walk(item, depth + 1)
+                  ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 88, in walk
+    result = tuple(walk(v, depth + 1) for v in value["tuple"])
+             ^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 88, in <genexpr>
+    result = tuple(walk(v, depth + 1) for v in value["tuple"])
+                   ~~~~^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 114, in walk
+    result[name] = walk(item, depth + 1)
+                   ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 114, in walk
+    result[name] = walk(item, depth + 1)
+                   ~~~~^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 88, in walk
+    result = tuple(walk(v, depth + 1) for v in value["tuple"])
+             ^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 88, in <genexpr>
+    result = tuple(walk(v, depth + 1) for v in value["tuple"])
+                   ~~~~^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-text-block-development-n2-29c21622-20261226-v2/first_t_block_q1/source/vendor/a72g_typed.py", line 82, in walk
+    result = np.load(io.BytesIO(raw), allow_pickle=False, max_header_size=65536)
+  File "/usr/lib/python3/dist-packages/numpy/lib/_npyio_impl.py", line 483, in load
+    return format.read_array(fid, allow_pickle=allow_pickle,
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             pickle_kwargs=pickle_kwargs,
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             max_header_size=max_header_size)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/lib/_format_impl.py", line 860, in read_array
+    array = numpy.ndarray(count, dtype=dtype)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.01 MiB for an array with shape (263168,) and data type float64
+
