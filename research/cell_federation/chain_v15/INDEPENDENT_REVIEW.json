@@ -1,0 +1,495 @@
+{
+  "schema": "chain-v15-independent-publication-review-v1",
+  "decision": "PASS_SCOPED_FIXED_V15_SOURCE_AND_PUBLICATION_CONTRACT_REVIEW",
+  "reviewer_agent": "/root/hepta_audit",
+  "author_agent": "/root/chain_audit",
+  "scope": "Independent read-only source, immutable Git identity, existing validation-log and publication-contract review of the exact S/C pair. This is not full private-corpus, cryptographic, model, native runtime or production qualification.",
+  "base_commit": "3a0fdcfcd6db255b7673aa4eede3fbf05effde34",
+  "source_checkpoint": {
+    "commit": "5d012b7f031e842dae9b8aab8b69414db271b92c",
+    "tree": "b2b479f93bdea506071434013e96b24167549481",
+    "parent": "3a0fdcfcd6db255b7673aa4eede3fbf05effde34"
+  },
+  "metadata_child": {
+    "commit": "1abac952215f75b797f7310232481ec464a22efd",
+    "tree": "e5bac255d18d84ad606664ec903ff6673ceb455b",
+    "parent": "5d012b7f031e842dae9b8aab8b69414db271b92c",
+    "changed_paths": [
+      "config/pon/pq-current-source-successor-v15.json",
+      "docs/security/PQ_CURRENT_SOURCE_SUCCESSOR_REVIEW_V15.json"
+    ]
+  },
+  "source_paths": [
+    ".github/workflows/cell-learning-business-readback.yml",
+    "README.md",
+    "docs/development/specs/pon/CELL_LEARNING_COMPLETION_REDACTED_VIEW_V1.md",
+    "scripts/cell_learning_completion_redacted_view.py",
+    "scripts/ci/check_pq_current_source_successor_v15.py",
+    "scripts/ci/project_boundary.py",
+    "scripts/ci/run_cell_learning_business_readback.py",
+    "scripts/ci/test_pq_current_source_successor_v15.py",
+    "scripts/ci/test_project_boundary.py",
+    "scripts/test_cell_learning_completion_join.py",
+    "scripts/test_cell_learning_completion_redacted_view.py",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ],
+  "source_identities": {
+    ".github/workflows/cell-learning-business-readback.yml": {
+      "bytes": 3545,
+      "git_blob": "a0f099a09e8465d4b553933a24a9ae9a4d947449",
+      "sha256": "1872194d9a6fbf1b5cc3854490b52d18804454125441c60111ed1d0c1b6444b4"
+    },
+    "README.md": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/development/specs/pon/CELL_LEARNING_COMPLETION_REDACTED_VIEW_V1.md": {
+      "bytes": 4756,
+      "git_blob": "cc4824da08f5ce17afdea98eabf1a5302f5309bb",
+      "sha256": "981ce5a59ca53822fb4b45c1c52e6cf378780901d5190419e2fd20aaf18bd889"
+    },
+    "scripts/cell_learning_completion_redacted_view.py": {
+      "bytes": 5116,
+      "git_blob": "0963c9b903154b690dc54166eb4db89308859e7a",
+      "sha256": "1834636b7a73de23362d37a676020e3ca63a2cded03d7d474c141cde31a98ace"
+    },
+    "scripts/ci/check_pq_current_source_successor_v15.py": {
+      "bytes": 43028,
+      "git_blob": "9a931a8bc2681881bf515511b676288775353c84",
+      "sha256": "88a2dac006a51f5ef7d35ba0c5abdeb04f8e6bcdf789a3d439117d90f1a033af"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 85346,
+      "git_blob": "64f8bddde5863c8b5f0825e12a9f30da506cc30a",
+      "sha256": "3086b0c803c10ec821973663351000bd1932542d43edb69a3846d11e20eabcf1"
+    },
+    "scripts/ci/run_cell_learning_business_readback.py": {
+      "bytes": 14736,
+      "git_blob": "22b7a8ece056441529331e80eef45b7031793a6d",
+      "sha256": "e762a6df9de82c33c6eec8fe547fda61cfb1200c82d37607423eedca830c7dc1"
+    },
+    "scripts/ci/test_pq_current_source_successor_v15.py": {
+      "bytes": 10032,
+      "git_blob": "cf99d5f4ee61c192f99fc2f8658dadc00c393115",
+      "sha256": "ca0f9e0141f047999242914b8403c96b342628473616b1f2b4fe3f3ebd7fbcf5"
+    },
+    "scripts/ci/test_project_boundary.py": {
+      "bytes": 70577,
+      "git_blob": "76826f1a1eedf0cb0a0b005faaee88cabcfd54c9",
+      "sha256": "fc7eb0e2b54b175181a80192fcaeb26d514ff971a73f8f7f20d5aa41e2d018a6"
+    },
+    "scripts/test_cell_learning_completion_join.py": {
+      "bytes": 13543,
+      "git_blob": "50c74b5a73fe15957e6a92f69c117c0bca1bbcf6",
+      "sha256": "45a6a7c9a58a2a0811c54e90d7cb4b05d759a1833dae1639a1d600f1c720f2b4"
+    },
+    "scripts/test_cell_learning_completion_redacted_view.py": {
+      "bytes": 8268,
+      "git_blob": "b9992da4caf030e1462822597ed20f299dffe31a",
+      "sha256": "498b6af40d12e199a10fbed012e978842d33cd9691bc333c6d37120cbc9065fb"
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+      "bytes": 474255,
+      "git_blob": "be3b5f3901bf97f71a46f0656f71628f875d291d",
+      "sha256": "36e049eba2df57d82cd60860d40c705fe93a6ca34cf9e9b9b35ec504995c0c77"
+    }
+  },
+  "manifest_identity": {
+    "bytes": 162389,
+    "git_blob": "6800cea87f840c61c5f055c9ff756adb4029dc6b",
+    "sha256": "94cad8b2201ade57c96bb28bdbdc84221568b2636de35fadec22e7dddeaf1cb8"
+  },
+  "review_identity": {
+    "bytes": 1717690,
+    "git_blob": "796dfd5cc1e1ce2cc6803f25e295b8be22458217",
+    "sha256": "0214271d318a33a6b7a0cbef4623d9cc77becc67f2fa31b3a57c3fdd96a5c3ce"
+  },
+  "current_delta_sha256": "fea6fa2742d8735208f8b0a61cc1ce854198164b33523806566dc64feb6baadc",
+  "counts": {
+    "source_delta": 12,
+    "prior_coverage": 662,
+    "current_coverage": 669,
+    "unchanged_prior_review_rows": 657,
+    "native_inventory": 1692,
+    "frozen_v2_v14_files": 52,
+    "author_frozen_unique_files_independently_checked": 57,
+    "retained_public_fixture_files_independently_checked": 32
+  },
+  "checks": [
+    {
+      "id": "V15-01",
+      "result": "PASS",
+      "finding": "Fixed V14 → S → C is an exact direct-parent chain. S changes exactly the reviewed 12 source paths; C changes only the two new V15 metadata files.",
+      "evidence": "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+    },
+    {
+      "id": "V15-02",
+      "result": "PASS",
+      "finding": "All 12 source byte identities in S and C match the independently reviewed pre-commit candidate. The committed and materialized versions agree.",
+      "evidence": "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+    },
+    {
+      "id": "V15-03",
+      "result": "PASS",
+      "finding": "The exact V15 coverage is 669 paths, from 662 in V14. The 12-path blob delta has the independently supplied canonical digest, all 657 unchanged prior rows and their referenced receipts remain identical, and changed rows bind the actual S binary diff hashes.",
+      "evidence": "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+    },
+    {
+      "id": "V15-04",
+      "result": "PASS",
+      "finding": "All 52 V2–V14 manifest/review/checker/test files retain their V14 Git identities. The author's full 57-file frozen roster also matches both current bytes and fixed V14 objects.",
+      "evidence": [
+        "chain-v15-independent/FINAL_SOURCE_PROBE.json",
+        "chain-v15-independent/FINAL_RECEIPT_PROBE.json"
+      ]
+    },
+    {
+      "id": "V15-05",
+      "result": "PASS",
+      "finding": "The native inventory was independently reconstructed from C's exact committed path metadata and matches all 1692 entries and the complete inventory bytes.",
+      "evidence": "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+    },
+    {
+      "id": "V15-06",
+      "result": "PASS",
+      "finding": "C restores the exact empty README blob required by the retained owner instruction. Only the new V15 route selects it. Old V11–V14 metadata and route constants keep the prior nonempty binding, and the original detailed-contract checker is unchanged.",
+      "evidence": [
+        "chain-v15-independent/FINAL_SOURCE_PROBE.json",
+        "recovery-chain-readme/MANIFEST.json"
+      ],
+      "source_locations": [
+        "scripts/ci/check_pq_current_source_successor_v15.py:138",
+        "scripts/ci/project_boundary.py:765-772",
+        "scripts/ci/test_pq_current_source_successor_v15.py:132-138"
+      ]
+    },
+    {
+      "id": "V15-07",
+      "result": "PASS",
+      "finding": "P2/R1 is closed on the fixed C sources: the strict collector expects exactly 23 tests, preserves the original parser AST, accepts the real 23-test log and refuses 13/22/24 or skipped-success variants. The unittest loader contains all 13 old controls and all 10 new controls.",
+      "evidence": [
+        "chain-v15-independent/CANDIDATE_PROBE.json",
+        "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+      ],
+      "source_locations": [
+        "scripts/ci/run_cell_learning_business_readback.py",
+        "scripts/test_cell_learning_completion_join.py",
+        "scripts/ci/test_pq_current_source_successor_v15.py:140-155"
+      ]
+    },
+    {
+      "id": "V15-08",
+      "result": "PASS",
+      "finding": "Both new reader/test files are included exactly once in the selected source inventory and in the existing workflow's pull-request path filter.",
+      "evidence": [
+        "chain-v15-independent/CANDIDATE_PROBE.json",
+        "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+      ]
+    },
+    {
+      "id": "V15-09",
+      "result": "PASS",
+      "finding": "The distinct public redacted-view reader and its tests retain the previously byte-reviewed source identities. All 32 original public fixture files checked in the earlier review remain byte-identical in C; the raw/private validator and its qualification namespace were not replaced.",
+      "evidence": [
+        "chain-redacted-independent-review.json",
+        "chain-v15-independent/FINAL_SOURCE_PROBE.json"
+      ]
+    },
+    {
+      "id": "V15-10",
+      "result": "PASS",
+      "finding": "V15 marker selection rejects partial markers and unknown future versions. The new route requires the exact V14 predecessor, exact 12-path delta, external digest and the exact two-phase source/metadata ancestry, without falling back to older routes.",
+      "source_locations": [
+        "scripts/ci/project_boundary.py:211-229",
+        "scripts/ci/project_boundary.py:683-775",
+        "scripts/ci/check_pq_current_source_successor_v15.py:302-436"
+      ],
+      "evidence": "chain-v15-independent/CANDIDATE_REVIEW.json"
+    },
+    {
+      "id": "V15-11",
+      "result": "PASS",
+      "finding": "The 10 new metadata receipts have valid canonical identities and each actual-log digest matches a retained log. Pre-commit boundary/integrity/graph observations remain source-null and explicitly scoped; only real checkpoint observations bind S.",
+      "evidence": "chain-v15-independent/FINAL_RECEIPT_PROBE.json"
+    },
+    {
+      "id": "V15-12",
+      "result": "PASS",
+      "finding": "The final structure-only result is pinned to C and its tree, reports PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO, and explicitly leaves private-original validation, complete physical worktree verification, owner authentication and all acceptance/activation fields false.",
+      "evidence": "chain-v15-independent/FINAL_RECEIPT_PROBE.json"
+    },
+    {
+      "id": "V15-13",
+      "result": "PASS",
+      "finding": "Actual final staged and local push preflights passed with matching retained stdout/stderr digests. Earlier source-only publication rejections and later missing-input failures remain distinguishable from those passing results.",
+      "evidence": "chain-v15-independent/FINAL_RECEIPT_PROBE.json"
+    },
+    {
+      "id": "V15-14",
+      "result": "PASS",
+      "finding": "The independent checks made no model/native/large-suite executions, no author-worktree edits and no commits or pushes. Source and receipt probes used fixed identities and checked that HEAD remained C.",
+      "evidence": [
+        "chain-v15-independent/FINAL_SOURCE_PROBE.json",
+        "chain-v15-independent/FINAL_RECEIPT_PROBE.json"
+      ]
+    }
+  ],
+  "blocking_findings": [],
+  "original_findings_closed": [
+    {
+      "id": "R1",
+      "severity": "P2",
+      "prior_review": {
+        "path": "chain-redacted-independent-review.json",
+        "sha256": "016ad9ca3cb0c4d76e003f5ac0ed6fef4f29177ae1f100b30d4592a889faf252"
+      },
+      "problem": "The collector expected 13 when the actual completion unittest entry correctly executed 23 controls.",
+      "resolution": "Exact expected count 23, unchanged strict count/no-skip parser, complete source/workflow coverage, and targeted negative controls; confirmed on byte-identical fixed C sources.",
+      "original_review_preserved": true
+    }
+  ],
+  "author_validation_observed": {
+    "checkpoint_tests": {
+      "source_commit": "5d012b7f031e842dae9b8aab8b69414db271b92c",
+      "v15_methods": 18,
+      "completion_methods": 23,
+      "skips": 0,
+      "stderr_sha256": {
+        "v15": "c57d2b9916ad72d8e7843c5daf0a387d5e7dd9dfe066ae62975110ffcf15faa9",
+        "completion": "621651bccafada67d49bfb3caee5a8fe00391c28e55ac0558c91adccd44d6ae3"
+      }
+    },
+    "precommit_candidate_tests": {
+      "boundary_methods": 59,
+      "source_integrity_methods": 43,
+      "tested_source_commit": null,
+      "scope": "Observed before S existed; matching candidate byte identities were later committed unchanged. These results are not relabeled as tests executed on S or C.",
+      "stderr_sha256": {
+        "boundary": "8130142bb4fcc1ae7a287e53023d470d1ba73bf83feeac327e876b3bc6a85621",
+        "source_integrity": "1db1ffca7083d02f1b4a5e773df723dd696ebc04f32adef6d1f74a90c29a0692"
+      }
+    },
+    "detailed_contracts": {
+      "independent_accepted": false,
+      "modules": 18,
+      "native_product_accepted": false,
+      "typed_operations": 39,
+      "wire_tags": 12
+    },
+    "cargo_metadata": {
+      "packages": 26,
+      "workspace_members": 26,
+      "command": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--no-deps",
+        "--format-version",
+        "1",
+        "--manifest-path",
+        "trillionnium/Cargo.toml"
+      ],
+      "scope": "Package metadata on a sparse checkout; no dependency build or complete auto-discovered target graph."
+    },
+    "inventory_rustfmt": {
+      "result": "PASS",
+      "scope": "Recorded rustfmt --check for the one changed inventory file; no full Rust build claimed."
+    },
+    "final_preflights": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--staged"
+        ],
+        "elapsed_seconds": 34.94877445802558,
+        "exit_code": 0,
+        "label": "metadata-staged-preflight-02",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4ecd41846db06096a936ab1a9cc626fbe5631ab165573bc740fae582c72f03d2"
+      },
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--push",
+          "origin",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+        ],
+        "elapsed_seconds": 25.82962970889639,
+        "exit_code": 0,
+        "label": "final-local-push-preflight",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d1d279c11e9478d4833abfb206d1eb4456a0a69fe28d5b159825386f75e67308"
+      },
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--staged"
+        ],
+        "elapsed_seconds": 9.787154917023145,
+        "exit_code": 0,
+        "label": "final-clean-staged-preflight",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4ecd41846db06096a936ab1a9cc626fbe5631ab165573bc740fae582c72f03d2"
+      }
+    ],
+    "structure_only": {
+      "committed_native_inventory_paths": 1692,
+      "cryptographic_acceptance": false,
+      "current_delta_entries": 12,
+      "current_delta_sha256": "fea6fa2742d8735208f8b0a61cc1ce854198164b33523806566dc64feb6baadc",
+      "current_source_advancements": 166,
+      "full_original_private_validator_executed": false,
+      "full_physical_worktree_verified": false,
+      "historical_semantics_qualified": false,
+      "manifest_sha256": "94cad8b2201ade57c96bb28bdbdc84221568b2636de35fadec22e7dddeaf1cb8",
+      "new_source_coverage_paths": 503,
+      "previous_v10_exact_bound": 642,
+      "previous_v10_manifest_sha256": "d79b7ce224c46a9e9a2b0c8618dc4afba99fbfcca56dade24c957518f1748329",
+      "previous_v11_exact_bound": 645,
+      "previous_v11_manifest_sha256": "a1311ff2aef59121b3c835bd85e587a9f7e07f697276489b95d02c72ae140e46",
+      "previous_v12_exact_bound": 650,
+      "previous_v12_manifest_sha256": "e2abfa5455c6b9a956b8096ff3aeabe516d42a9ab8751045c42e5f4593029051",
+      "previous_v13_exact_bound": 657,
+      "previous_v13_manifest_sha256": "ade210d9ac54f1733ac1bc31ad65123c2aabc33807bf12b302b7d78161210b21",
+      "previous_v14_exact_bound": 662,
+      "previous_v14_manifest_sha256": "6f9844512e1df8ed5cb46be6fd0428e5333c34d2f25c9621bcfb5afab162b0f2",
+      "previous_v9_exact_bound": 626,
+      "previous_v9_manifest_sha256": "1f1b4b9072f3059d9eab72833f5ad1d46de30bce3d6903394432b63f817d64d2",
+      "production_activation": false,
+      "public_projection_substitution_used": false,
+      "review_ledger_sha256": "0214271d318a33a6b7a0cbef4623d9cc77becc67f2fa31b3a57c3fdd96a5c3ce",
+      "review_owner_authenticated_here": false,
+      "schema": "trnm-pq-current-source-successor-check-v15-structure-only",
+      "status": "PASS_STRUCTURAL_CURRENT_SOURCE_HOLD_NO_GO",
+      "tested_commit": "1abac952215f75b797f7310232481ec464a22efd",
+      "tested_tree": "e5bac255d18d84ad606664ec903ff6673ceb455b",
+      "whole_chain_pq_qualified": false
+    },
+    "summary_identity": {
+      "bytes": 8079,
+      "sha256": "85bbdb6e271486de91922d2846ae84849b628ec8b995691450757986f2cbff3b"
+    },
+    "observed_log_directory": "chain-v15-publication/",
+    "new_suite_execution_by_reviewer": false
+  },
+  "retained_failed_or_refused_observations": [
+    {
+      "label": "detailed-contracts-01",
+      "kind": "missing-input failure",
+      "reason": "M00 specification absent in the sparse worktree",
+      "later": "detailed-contracts-02 passed without checker edits"
+    },
+    {
+      "label": "source-integrity-01",
+      "kind": "missing-input failure",
+      "reason": "43 methods, 16 errors from missing bounded_process module",
+      "later": "source-integrity-02 passed all 43 after exact dependency restoration"
+    },
+    {
+      "label": "source-graph",
+      "kind": "missing-input failure",
+      "reason": "Sparse crate targets absent",
+      "later": "source-graph-02 passed 26 package/26 member metadata after exact crate-root restoration"
+    },
+    {
+      "label": "source-only-local-push-refusal",
+      "kind": "expected negative control",
+      "reason": "S alone lacks complete V15 publication metadata",
+      "exit_code": 2
+    },
+    {
+      "label": "source-checkpoint-staged-publication-refusal",
+      "kind": "expected negative control",
+      "reason": "Incomplete explicit V15 publication paths",
+      "exit_code": 2
+    },
+    {
+      "label": "metadata-staged-preflight",
+      "kind": "missing-input failure",
+      "reason": "Missing blob e7a4003d1a4075edcd94f3750ff3b6505259581b",
+      "exit_code": 2,
+      "later": "metadata-staged-preflight-02 passed"
+    },
+    {
+      "label": "final-v15-structure-only",
+      "kind": "missing-history failure",
+      "reason": "Historical Git source identity unavailable in shallow repository",
+      "later": "final-v15-structure-only-02 passed after fixed-history unshallow, with the same C identity"
+    }
+  ],
+  "independent_operations": [
+    {
+      "host": "mac",
+      "job_id": "1a2b8f3d329-49c7-c54",
+      "state": "succeeded",
+      "exit_code": 0,
+      "purpose": "Bounded candidate parser/loader and source identity probes"
+    },
+    {
+      "host": "mac",
+      "job_id": "1a2b8fbdf57-49c7-ce2",
+      "state": "succeeded",
+      "exit_code": 0,
+      "purpose": "S direct ancestry, exact source bytes, old identities and observed logs"
+    },
+    {
+      "host": "mac",
+      "job_id": "1a2b907b62a-49c7-dad",
+      "state": "succeeded",
+      "exit_code": 0,
+      "purpose": "Fixed S/C direct ancestry, independent delta digest, 669 coverage, 1692 inventory re-render, 52 old files and 32 public fixture files"
+    },
+    {
+      "host": "mac",
+      "job_id": "1a2b90a3736-49c7-dd3",
+      "state": "succeeded",
+      "exit_code": 0,
+      "purpose": "57 frozen files, 10 new receipt identities and raw log hashes, final retained gate outputs"
+    }
+  ],
+  "qualification": {
+    "cryptographic_acceptance": false,
+    "historical_corpus_qualified": false,
+    "production_activation": false,
+    "public_projection_substitutes_original": false,
+    "whole_chain_pq_qualified": false
+  },
+  "limitations": [
+    "This decision concerns only the exact fixed S/C source and publication contract. It does not establish remote CI success.",
+    "No native execution, model training or large test suite was rerun by this reviewer.",
+    "The complete physical sparse worktree was not verified; the selected source, metadata, retained fixture and frozen-input paths described above were verified.",
+    "The original private evidence namespace and full private-original validator remain separate. Earlier private-profile refusal on the changed completion-test source is not promoted into acceptance.",
+    "No authenticated owner approval, historical semantic qualification, cryptographic acceptance or production activation is conferred by this independent agent review.",
+    "Empty-log hashes alone are not treated as proof of a command passing; the retained command/exit records and changed source identities were also read.",
+    "No author worktree source, metadata, Git refs or commits were modified by this review."
+  ],
+  "artifacts": [
+    {
+      "path": "chain-v15-independent/FINAL_SOURCE_PROBE.json",
+      "bytes": 26415,
+      "sha256": "1fd337563b67d6374e36ed6c95dd2b5630d5752b857dcc3152d34165a9e2cc26"
+    },
+    {
+      "path": "chain-v15-independent/final_source_probe.py",
+      "bytes": 8506,
+      "sha256": "021ca66e17d10022549631e2e7f0c89e0a1ddc2932d9f00a2c7a052aaaafbbef"
+    },
+    {
+      "path": "chain-v15-independent/final_source_probe_input.json",
+      "bytes": 30701,
+      "sha256": "4b0ec7be311ed4519cb2d14726eb8ac0a98fdccf1e64f5496905cfdf66d25f09"
+    },
+    {
+      "path": "chain-v15-independent/FINAL_RECEIPT_PROBE.json",
+      "bytes": 37380,
+      "sha256": "62ce188c0729e38611e0d4e2e7552a020b539cbe85b6e12eea5b17e1cc0233ac"
+    }
+  ],
+  "release_action_performed_by_reviewer": false,
+  "remote_ci_for_fixed_C_observed_by_reviewer": false
+}
