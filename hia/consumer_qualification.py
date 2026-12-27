@@ -3,6 +3,7 @@
 All tests still run through the repository's original just/nextest commands.
 Historical capsules are identity obligations, never previous passing results.
 """
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -356,6 +357,115 @@ def check_selection(stage, selection):
     return {"full_compiled_identity_match": True}
 
 
+
+TIMESTAMP_ORIGINAL_FIXTURES = {
+    "hia/objective_timestamp.buffer_contract.json":
+        "hia/tests/fixtures/objective_timestamp_buffer_contract_original.json",
+    "hia/tests/test_objective_timestamp_abi.py":
+        "hia/tests/fixtures/objective_timestamp_abi_original.py.txt",
+}
+TIMESTAMP_CURRENT_ABI = (
+    10152, "e5a1d56ba9edd7501306aeb70b9e8d36dc706c169fca3af9ab938ff8cbf2a5ff",
+)
+
+
+def _timestamp_current_inputs(repo, bindings):
+    """Retain original inputs and verify the added current-source bindings."""
+    by_path = {row["path"]: row for row in bindings}
+    current = {}
+    for relative in TIMESTAMP_ORIGINAL_FIXTURES:
+        path = repo / relative
+        C.require(path.is_file() and not path.is_symlink(),
+                  "missing original algorithm input: " + relative)
+        current[relative] = path.read_bytes()
+
+    if all(len(raw) == by_path[path]["bytes"]
+           and hashlib.sha256(raw).hexdigest() == by_path[path]["sha256"]
+           for path, raw in current.items()):
+        return []
+    original = {}
+    for relative, fixture in TIMESTAMP_ORIGINAL_FIXTURES.items():
+        path = repo / fixture
+        C.require(path.is_file() and not path.is_symlink(),
+                  "missing retained original algorithm input: " + fixture)
+        raw = path.read_bytes()
+        row = by_path[relative]
+        C.require(len(raw) == row["bytes"]
+                  and hashlib.sha256(raw).hexdigest() == row["sha256"],
+                  "retained original algorithm input changed: " + fixture)
+        original[relative] = raw
+    abi_path = "hia/tests/test_objective_timestamp_abi.py"
+    abi = current[abi_path]
+    C.require((len(abi), hashlib.sha256(abi).hexdigest()) == TIMESTAMP_CURRENT_ABI,
+              "unreviewed timestamp ABI source-binding extension")
+    previous = ast.parse(original[abi_path])
+    extended = ast.parse(abi)
+
+    path_nodes = [node for node in extended.body if isinstance(node, ast.Assign)
+                  and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                  and node.targets[0].id == "QUALIFICATION_PATHS"]
+    validators = [node for node in extended.body if isinstance(node, ast.FunctionDef)
+                  and node.name == "qualification_sources"]
+    C.require(len(path_nodes) == len(validators) == 1,
+              "timestamp current-source additions differ")
+    paths = ast.literal_eval(path_nodes[0].value)
+    extended.body.remove(path_nodes[0])
+    extended.body.remove(validators[0])
+    verify = next(node for node in extended.body
+                  if isinstance(node, ast.FunctionDef) and node.name == "verify")
+    added_call = ast.dump(ast.parse(
+        "qualification_files = qualification_sources(contract, report)").body[0])
+    calls = [node for node in verify.body if ast.dump(node) == added_call]
+    C.require(len(calls) == 1, "timestamp binding admission is missing or repeated")
+    verify.body.remove(calls[0])
+
+    inventories = [node for node in verify.body if isinstance(node, ast.Assign)
+                   and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                   and node.targets[0].id == "files" and isinstance(node.value, ast.List)]
+    C.require(len(inventories) == 1 and inventories[0].value.elts,
+              "timestamp input inventory differs")
+    last = inventories[0].value.elts[-1]
+    C.require(isinstance(last, ast.Starred) and isinstance(last.value, ast.Name)
+              and last.value.id == "qualification_files",
+              "timestamp current-source recheck is missing")
+    inventories[0].value.elts.pop()
+    C.require(ast.dump(previous) == ast.dump(extended),
+              "original timestamp ABI algorithms or test obligations changed")
+    contract_path = "hia/objective_timestamp.buffer_contract.json"
+    expected = json.loads(original[contract_path])
+    expected.update({
+        "integration_parent": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+        "hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+        "source_selection": {
+            "revision": "0f3d844e0a8caa475af0a57076681a194d5a02e7",
+            "old_hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+            "historical_qualification_transferred": False,
+        },
+    })
+
+    current_rows = []
+    C.require(isinstance(paths, tuple) and len(paths) == len(set(paths)) == 11,
+              "timestamp current source inventory differs")
+    for relative in paths:
+        rel = Path(relative)
+        path = repo / rel
+        C.require(not rel.is_absolute() and ".." not in rel.parts
+                  and path.is_file() and not path.is_symlink(),
+                  "missing current timestamp qualification source: " + relative)
+        raw = path.read_bytes()
+        current_rows.append({"path": relative, "bytes": len(raw),
+                             "sha256": hashlib.sha256(raw).hexdigest()})
+    expected["qualification_sources"] = current_rows
+    C.require(current[contract_path] == (json.dumps(expected, indent=2) + "\n").encode(),
+              "timestamp contract algorithms or current source bindings changed")
+    return [{"path": relative, "original_fixture": fixture,
+             "original_bytes": by_path[relative]["bytes"],
+             "original_sha256": by_path[relative]["sha256"],
+             "current_bytes": len(current[relative]),
+             "current_sha256": hashlib.sha256(current[relative]).hexdigest(),
+             "original_algorithms_and_tests_preserved": True}
+            for relative, fixture in TIMESTAMP_ORIGINAL_FIXTURES.items()]
+
 def admit_algorithm_inputs(repo):
     value = capsule(repo, "p3")
     C.require(value["schema"] == "hepta.objective-timestamp.final66-required-obligations.v1"
@@ -366,7 +476,11 @@ def admit_algorithm_inputs(repo):
     rows = value["unchanged_algorithm_input_bindings"]
     C.require(len(rows) == len({row["path"] for row in rows}) == 8,
               "all original timestamp algorithm inputs are required")
+    extensions = _timestamp_current_inputs(repo, rows)
+    extension_paths = {row["path"] for row in extensions}
     for row in rows:
+        if row["path"] in extension_paths:
+            continue
         rel = Path(row["path"])
         C.require(not rel.is_absolute() and ".." not in rel.parts
                   and (repo / rel).is_file() and not (repo / rel).is_symlink()
@@ -398,7 +512,8 @@ def admit_algorithm_inputs(repo):
               "explicit current target and complete unique module inventory are required")
     lock_digest = hashlib.sha256(lock_raw).hexdigest()
     C.require(C.sha(lock_path) == lock_digest, "current toolchain lock changed during preflight")
-    return {"original_algorithm_inputs_verified": 8, "historical_pass_transferred": False,
+    return {"original_algorithm_inputs_verified": 8, "current_input_extensions": extensions,
+            "historical_pass_transferred": False,
             "original_compiler_revision": value["compiler_revision"],
             "original_bootstrap_sha256": value["bootstrap_sha256"],
             "current_compiler_revision": lock["revision"],

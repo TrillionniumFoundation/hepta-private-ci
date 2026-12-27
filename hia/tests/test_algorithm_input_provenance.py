@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "hia"))
@@ -27,6 +28,8 @@ class AlgorithmInputProvenanceTests(unittest.TestCase):
         cls.capsule = qualification.capsule(ROOT, "p3")
         cls.lock = json.loads((ROOT / "hia/toolchain.json").read_bytes())
         cls.bindings = cls.capsule["unchanged_algorithm_input_bindings"]
+        cls.current_paths = [row["path"] for row in json.loads(
+            (ROOT / "hia/objective_timestamp.buffer_contract.json").read_bytes())["qualification_sources"]]
         if len(cls.bindings) != 8:
             raise AssertionError("the complete original algorithm inventory is required")
 
@@ -40,6 +43,8 @@ class AlgorithmInputProvenanceTests(unittest.TestCase):
             "hia/toolchain.json",
             "hia/tests/fixtures/" + relative,
             *(row["path"] for row in self.bindings),
+            *qualification.TIMESTAMP_ORIGINAL_FIXTURES.values(),
+            *self.current_paths,
         ):
             destination = self.repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -156,6 +161,109 @@ class AlgorithmInputProvenanceTests(unittest.TestCase):
         path.symlink_to(ROOT / row["path"])
         with self.assertRaises(ValueError):
             qualification.admit_algorithm_inputs(self.repo)
+
+
+    def test_current_extensions_retain_each_exact_original_input(self):
+        result = qualification.admit_algorithm_inputs(self.repo)
+        extensions = result["current_input_extensions"]
+        self.assertEqual({row["path"] for row in extensions},
+                         set(qualification.TIMESTAMP_ORIGINAL_FIXTURES))
+        for row in extensions:
+            raw = (self.repo / row["original_fixture"]).read_bytes()
+            self.assertEqual(len(raw), row["original_bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), row["original_sha256"])
+            self.assertIs(row["original_algorithms_and_tests_preserved"], True)
+        self.assertIs(result["current_build_qualified"], False)
+        self.assertIs(result["historical_pass_transferred"], False)
+
+    def test_exact_original_route_remains_available(self):
+        for relative, fixture in qualification.TIMESTAMP_ORIGINAL_FIXTURES.items():
+            (self.repo / relative).write_bytes((self.repo / fixture).read_bytes())
+        result = qualification.admit_algorithm_inputs(self.repo)
+        self.assertEqual(result["original_algorithm_inputs_verified"], 8)
+        self.assertEqual(result["current_input_extensions"], [])
+
+    def test_retained_original_extensions_cannot_be_changed_or_removed(self):
+        for fixture in qualification.TIMESTAMP_ORIGINAL_FIXTURES.values():
+            path = self.repo / fixture
+            original = path.read_bytes()
+            with self.subTest(path=fixture, mutation="changed"):
+                path.write_bytes(original + b"\n")
+                with self.assertRaises(ValueError):
+                    qualification.admit_algorithm_inputs(self.repo)
+            path.write_bytes(original)
+            with self.subTest(path=fixture, mutation="missing"):
+                path.unlink()
+                with self.assertRaises(ValueError):
+                    qualification.admit_algorithm_inputs(self.repo)
+            path.write_bytes(original)
+
+    def test_contract_extensions_cannot_change_algorithm_or_source_authority(self):
+        path = self.repo / "hia/objective_timestamp.buffer_contract.json"
+        original = path.read_bytes()
+        value = json.loads(original)
+        mutations = []
+        changed = copy.deepcopy(value)
+        changed["output"]["maximum_microseconds"] += 1
+        mutations.append(changed)
+        changed = copy.deepcopy(value)
+        changed["source_authority"]["fixture_sha256"] = "0" * 64
+        mutations.append(changed)
+        changed = copy.deepcopy(value)
+        changed["source_selection"]["historical_qualification_transferred"] = True
+        mutations.append(changed)
+        changed = copy.deepcopy(value)
+        changed["qualification_sources"].pop()
+        mutations.append(changed)
+        changed = copy.deepcopy(value)
+        changed["unrecognized_extension"] = True
+        mutations.append(changed)
+        for index, changed in enumerate(mutations):
+            with self.subTest(mutation=index):
+                path.write_text(json.dumps(changed, indent=2) + "\n")
+                with self.assertRaises(ValueError):
+                    qualification.admit_algorithm_inputs(self.repo)
+        path.write_bytes(original)
+
+    def test_a_reviewed_digest_cannot_hide_changed_original_abi_cases(self):
+        path = self.repo / "hia/tests/test_objective_timestamp_abi.py"
+        original = path.read_bytes()
+        changed = original.replace(b"for size in range(96):", b"for size in range(95):")
+        self.assertNotEqual(changed, original)
+        path.write_bytes(changed)
+        with mock.patch.object(qualification, "TIMESTAMP_CURRENT_ABI",
+                               (len(changed), hashlib.sha256(changed).hexdigest())):
+            with self.assertRaisesRegex(ValueError, "original timestamp ABI algorithms"):
+                qualification.admit_algorithm_inputs(self.repo)
+
+    def test_original_and_extended_inputs_cannot_be_mixed(self):
+        for relative, fixture in qualification.TIMESTAMP_ORIGINAL_FIXTURES.items():
+            path = self.repo / relative
+            current = path.read_bytes()
+            with self.subTest(path=relative):
+                path.write_bytes((self.repo / fixture).read_bytes())
+                with self.assertRaises(ValueError):
+                    qualification.admit_algorithm_inputs(self.repo)
+            path.write_bytes(current)
+
+    def test_current_binding_refresh_requires_the_actual_caller_bytes(self):
+        relative = "codex-rs/hepta-agentd/src/objective_runtime.rs"
+        caller = self.repo / relative
+        caller.write_bytes(caller.read_bytes() + b"\n// changed current caller\n")
+        with self.assertRaises(ValueError):
+            qualification.admit_algorithm_inputs(self.repo)
+        contract_path = self.repo / "hia/objective_timestamp.buffer_contract.json"
+        contract = json.loads(contract_path.read_bytes())
+        for row in contract["qualification_sources"]:
+            if row["path"] == relative:
+                raw = caller.read_bytes()
+                row.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+        contract_path.write_text(json.dumps(contract, indent=2) + "\n")
+        result = qualification.admit_algorithm_inputs(self.repo)
+        self.assertEqual(len(result["current_input_extensions"]), 2)
+        self.assertIs(result["current_build_qualified"], False)
+        self.assertIs(result["historical_pass_transferred"], False)
+
 
 
 if __name__ == "__main__":
