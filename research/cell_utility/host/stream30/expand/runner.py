@@ -82,7 +82,7 @@ async def episode(desk, reader, db, batch, lease, mode, model, contract, seed):
             supplements = dict(rows)
         require(list(supplements) == missing, "exact supplements")
         check(lease)
-        final.extend([[i, [] if not counts[i] else
+        final.extend([i, [] if not counts[i] else
                       receipt[i][1] if receipt[i][1] is not None else supplements[i]] for i in chosen)
         accepted = reader.call("finish", scope, final)
         require(accepted == [len(chosen), sum(counts[i] for i in chosen)], "consumer accepted")
