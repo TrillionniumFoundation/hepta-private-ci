@@ -491,3 +491,6 @@ fn role_bound_trace_retains_the_real_typed_checkpoint_across_reopen() {
     assert_eq!(model.features, vec![vec![4 * Q, 0], vec![0, 4 * Q]]);
     assert_eq!((model.calls, model.reads, encoder.0.get()), (2, 0, 2));
 }
+
+#[path = "cell_mixed_journal_tests.rs"]
+mod mixed;

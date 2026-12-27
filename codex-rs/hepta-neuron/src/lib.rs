@@ -44,6 +44,7 @@ mod cell_mem_result;
 #[cfg(test)]
 #[path = "cell_mem_tests.rs"]
 mod cell_mem_tests;
+mod cell_mixed;
 mod cell_owner;
 mod cell_population;
 mod cell_role;
@@ -204,6 +205,8 @@ pub use cell_mem_native::run_cell_mem;
 pub use cell_mem_owner::CellMemJournalPartitionV1;
 pub use cell_mem_result::CellMemResultMaterialV1;
 pub use cell_mem_result::MAX_CELL_MEM_RESULT_BYTES_V1;
+pub use cell_mixed::CellMixedCheckpointV1;
+pub use cell_mixed::CellMixedKernelV1;
 pub use cell_owner::CellPartitionOwnerV1;
 pub use cell_population::CellDeferredPreparationV1;
 pub use cell_population::CellDispatchTimingV1;
