@@ -10,6 +10,13 @@ import subprocess
 import sys
 import time
 
+from owned_rust_required import (
+    check_requirements,
+    load_contract,
+    parse_pass_records,
+    step_requirements,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE = ROOT / "codex-rs"
@@ -384,7 +391,7 @@ LANES.update(
                 ],
                 "arguments": ["--all-targets"],
                 "required_tests": [],
-                "provenance": "additional current package targets; not one of the 17 recorded a0 "
+                "provenance": "additional current package targets; not one of the 22 original a0 "
                 "commands",
             },
             {
@@ -396,12 +403,73 @@ LANES.update(
                     "--all-targets",
                 ],
                 "required_tests": [],
-                "provenance": "additional existing Cargo feature; not one of the 17 recorded a0 "
+                "provenance": "additional existing Cargo feature; not one of the 22 original a0 "
                 "commands",
             },
         ],
     }
 )
+
+LANES["runtime"] = [
+    {
+        "name": "core-original-current-all-targets",
+        "packages": ["codex-core"],
+        "arguments": ["--all-targets"],
+        "minimum_tests": 4105,
+        "original_receipt": {
+            "exit": 100,
+            "summary_ran": 4105,
+            "summary_passed": 4101,
+            "summary_failed": 4,
+            "individual_failure_identities_available": False,
+            "log_sha256": "dec0556f69649d7e0be2ab59ceaf79b414e14194b61b08af28f7acf61707f140",
+        },
+    },
+    {
+        "name": "worker-original-current-all-targets",
+        "packages": ["codex-hepta-infer-worker-host"],
+        "arguments": ["--all-targets"],
+        "original_receipt": {
+            "exit": 101,
+            "log_sha256": "efa18a4575859e7de797ee979fb938fc3511c8ae7bc7d870e76e98d259191dd3",
+        },
+    },
+    {
+        "name": "exec-original-current-all-targets",
+        "packages": ["codex-exec"],
+        "arguments": ["--all-targets"],
+        "minimum_tests": 140,
+        "original_receipt": {
+            "exit": 0,
+            "ran": 140,
+            "passed": 140,
+            "log_sha256": "5060e62b92442900a85f2cc5b83d0df2c99ce8c443976f438eff44c05b49cbda",
+        },
+    },
+    {
+        "name": "matrixd-original-current-all-targets",
+        "packages": ["codex-hepta-matrixd"],
+        "arguments": ["--all-targets"],
+        "minimum_tests": 103,
+        "original_receipt": {
+            "exit": 0,
+            "ran": 103,
+            "passed": 103,
+            "log_sha256": "258e626ef09cbe7b7e12e4f2111c0ce5c7ea043ec1606a85c40f45f2ba27ad97",
+        },
+    },
+]
+
+
+def command_for(step):
+    return [
+        "just",
+        "test",
+        "--locked",
+        *[arg for package in step["packages"] for arg in ("-p", package)],
+        *step["arguments"],
+        *COMMON,
+    ]
 
 
 def source_state():
@@ -446,6 +514,21 @@ def run_lane(lane, output):
         },
     }
     try:
+        contract = load_contract(ROOT)
+        declared = [
+            {"lane": key, "name": step["name"], "command": command_for(step)}
+            for key, steps in LANES.items()
+            for step in steps
+        ]
+        if declared != contract["ci_steps"]:
+            raise ValueError("native lanes differ from the reviewed command registry")
+        receipt["coverage"].update(
+            {
+                "input_identity": contract["input_identity"],
+                "complete_historical_required_name_inventory_available": True,
+            }
+        )
+        lane_results = []
         initial = source_state()
         receipt["source"] = initial
         for path, expected in SOURCE_PINS.items():
@@ -489,7 +572,7 @@ def run_lane(lane, output):
         artifacts = []
         helper_packages = (
             HELPER_PACKAGES
-            if lane == "owners"
+            if lane in ("owners", "runtime")
             else (("codex-hepta-neuron", "codex-arg0") if lane == "neuron" else ())
         )
         if helper_packages:
@@ -504,7 +587,7 @@ def run_lane(lane, output):
             plan = binary_plan(helper_packages)
             expected_helpers = (
                 EXPECTED_HELPERS
-                if lane == "owners"
+                if lane in ("owners", "runtime")
                 else {"hepta-joint-propose", "test_arg0_preflight"}
             )
             if {
@@ -526,15 +609,7 @@ def run_lane(lane, output):
             if source_state() != initial:
                 raise ValueError("source changed during real helper construction")
         for step in LANES[lane]:
-            packages = step["packages"]
-            command = [
-                "just",
-                "test",
-                "--locked",
-                *[arg for package in packages for arg in ("-p", package)],
-                *step["arguments"],
-                *COMMON,
-            ]
+            command = command_for(step)
             if artifacts:
                 # The existing producer rechecks all artifact paths and SHA values here.
                 environment = test_environment(artifacts, helper_packages, environment)
@@ -562,27 +637,24 @@ def run_lane(lane, output):
                 r"Summary\s+\[[^\]]+\]\s+(\d+) tests? run:\s+(\d+) passed[^\n]*", plain
             )
             counts = tuple(map(int, summaries[-1])) if summaries else None
-            pass_records = re.findall(
-                r"^\s*PASS\s+\[[^\]]+\]\s+(\S+)\s+(\S+)\s*$", plain, flags=re.MULTILINE
-            )
-            missing_required = [
-                name
-                for name in step.get("required_tests", [])
-                if not any(
-                    test == name or ("::" not in name and test.endswith("::" + name))
-                    for _, test in pass_records
-                )
-            ]
+            pass_records = parse_pass_records(plain)
+            required = step_requirements(contract, command, pass_records)
+            missing_required = required["missing"]
             passed = (
                 code == 0
                 and counts is not None
                 and counts[0] == counts[1]
                 and counts[0] > 0
+                and len(pass_records) == counts[1]
             )
             if "minimum_tests" in step:
-                passed = passed and counts[0] >= step["minimum_tests"]
+                passed = (
+                    passed and counts is not None and counts[0] >= step["minimum_tests"]
+                )
             if "exact_tests" in step:
-                passed = passed and counts[0] == step["exact_tests"]
+                passed = (
+                    passed and counts is not None and counts[0] == step["exact_tests"]
+                )
             passed = passed and not missing_required
             named_output = output / f"{step['name']}.passed-tests.json"
             named_output.write_text(
@@ -596,11 +668,10 @@ def run_lane(lane, output):
                 "log_sha256": hashlib.sha256(data).hexdigest(),
                 "counts": counts,
                 "passed": passed,
-                "required_tests": step.get("required_tests", []),
+                "original_step": required["original_step"],
+                "required_tests": required["required"],
                 "missing_required_tests": missing_required,
-                "required_name_coverage": "supplied names checked"
-                if step.get("required_tests", [])
-                else "historical names unavailable",
+                "required_name_coverage": "exact binary and full test identity; lane requirements checked after all commands",
                 "original_receipt": step.get("original_receipt"),
                 "provenance": step.get("provenance", "reviewed current owner lane"),
                 "passed_tests_sha256": hashlib.sha256(
@@ -608,6 +679,7 @@ def run_lane(lane, output):
                 ).hexdigest(),
             }
             receipt["steps"].append(result)
+            lane_results.append({**result, "pass_records": pass_records})
             if source_state() != initial:
                 raise ValueError(
                     "source or a guarded input changed during native execution"
@@ -615,8 +687,21 @@ def run_lane(lane, output):
             (output / "result.json").write_text(
                 json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
             )
+        coverage = check_requirements(contract, lane_results, lane)
+        coverage_path = output / "required-coverage.json"
+        coverage_path.write_text(
+            json.dumps(coverage, indent=2) + "\n", encoding="utf-8"
+        )
+        receipt["coverage"].update(
+            {key: value for key, value in coverage.items() if key != "requirements"}
+        )
+        receipt["coverage"]["report_sha256"] = hashlib.sha256(
+            coverage_path.read_bytes()
+        ).hexdigest()
         receipt["status"] = (
-            "passed" if all(step["passed"] for step in receipt["steps"]) else "failed"
+            "passed"
+            if coverage["verified"] and all(step["passed"] for step in receipt["steps"])
+            else "failed"
         )
     except BaseException as error:
         receipt["status"] = "failed"
@@ -632,7 +717,7 @@ def run_lane(lane, output):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit(
-            "usage: run-owned-rust-qualification.py capacity|memory|owners|learning|components|neuron|contracts"
+            "usage: run-owned-rust-qualification.py capacity|memory|owners|learning|components|neuron|contracts|runtime"
         )
     destination = Path(os.environ["RUNNER_TEMP"]) / "integration-native" / sys.argv[1]
     raise SystemExit(run_lane(sys.argv[1], destination))

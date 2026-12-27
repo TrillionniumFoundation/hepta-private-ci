@@ -1,0 +1,177 @@
+"""Exercise rejection boundaries for original nextest identity matching."""
+
+import copy
+import unittest
+
+from owned_rust_required import (
+    check_requirements,
+    parse_pass_records,
+    step_requirements,
+)
+
+
+class OriginalRequirementTests(unittest.TestCase):
+    def setUp(self):
+        self.command = ["just", "test", "--locked", "-p", "package", "--all-targets"]
+        self.binding = {
+            "index": 0,
+            "package": "package",
+            "name": "same_leaf",
+            "lane": "runtime",
+            "status": "bound",
+            "identity": ["package::integration", "original::same_leaf"],
+            "eligible_steps": ["original-command"],
+        }
+        self.contract = {
+            "input_identity": {"fixture": "identity"},
+            "requirements": [self.binding],
+            "original_steps": [
+                {
+                    "name": "original-command",
+                    "command": self.command,
+                    "required_bindings": [self.binding],
+                }
+            ],
+        }
+
+    def result(self, binary, test, command=None):
+        return [
+            {
+                "command": self.command if command is None else command,
+                "pass_records": [[binary, test]],
+            }
+        ]
+
+    def test_progress_alignment_and_ansi_keep_the_exact_binary_and_name(self):
+        text = (
+            "\x1b[32m        PASS\x1b[0m [   0.003s] (  7/319) package::integration original::first\n"
+            "        PASS [   0.004s] (318/319) package original::second\n"
+            "        PASS [   0.005s] package original::third\n"
+        )
+        self.assertEqual(
+            parse_pass_records(text),
+            [
+                ["package::integration", "original::first"],
+                ["package", "original::second"],
+                ["package", "original::third"],
+            ],
+        )
+
+    def test_fail_skip_summary_and_fragmented_lines_are_not_passes(self):
+        text = (
+            "FAIL [0.1s] (1/3) package original::same_leaf\n"
+            "SKIP [0.1s] (2/3) package original::same_leaf\n"
+            "Summary [0.1s] 3 tests run: 3 passed\n"
+            "PASS [0.1s] package\noriginal::same_leaf\n"
+        )
+        self.assertEqual(parse_pass_records(text), [])
+
+    def test_duplicate_pass_identity_refuses_a_retry_or_replayed_record(self):
+        with self.assertRaisesRegex(ValueError, "duplicate PASS"):
+            parse_pass_records("PASS [0.1s] package original::same_leaf\n" * 2)
+
+    def test_invalid_progress_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "invalid nextest progress"):
+            parse_pass_records("PASS [0.1s] (4/3) package original::same_leaf\n")
+
+    def test_same_leaf_in_wrong_binary_is_not_accepted(self):
+        report = check_requirements(
+            self.contract, self.result("package", "original::same_leaf")
+        )
+        self.assertEqual(report["passed"], 0)
+        self.assertFalse(report["verified"])
+
+    def test_same_binary_and_leaf_in_another_module_is_not_accepted(self):
+        report = check_requirements(
+            self.contract, self.result("package::integration", "other::same_leaf")
+        )
+        self.assertEqual(report["passed"], 0)
+        self.assertFalse(report["verified"])
+
+    def test_another_feature_command_cannot_satisfy_the_original_step(self):
+        changed = self.command + ["--features", "another-profile"]
+        report = check_requirements(
+            self.contract,
+            self.result("package::integration", "original::same_leaf", changed),
+        )
+        self.assertFalse(report["verified"])
+
+    def test_exact_original_identity_is_accepted(self):
+        report = check_requirements(
+            self.contract, self.result("package::integration", "original::same_leaf")
+        )
+        self.assertTrue(report["verified"])
+        self.assertEqual(
+            report["requirements"][0]["evidence"],
+            [
+                {
+                    "original_step": "original-command",
+                    "binary": "package::integration",
+                    "test": "original::same_leaf",
+                }
+            ],
+        )
+
+    def test_unknown_binding_fails_even_when_a_matching_leaf_passes(self):
+        self.binding["status"] = "unknown"
+        report = check_requirements(
+            self.contract, self.result("package::integration", "original::same_leaf")
+        )
+        self.assertEqual(report["unresolved"], 1)
+        self.assertFalse(report["verified"])
+
+    def test_ambiguous_original_name_does_not_select_the_first_matching_test(self):
+        self.binding["status"] = "ambiguous"
+        report = check_requirements(
+            self.contract, self.result("package::integration", "original::same_leaf")
+        )
+        self.assertEqual(report["requirements"][0]["status"], "ambiguous")
+        self.assertFalse(report["verified"])
+
+    def test_original_short_and_qualified_aliases_remain_distinct_input_records(self):
+        alias = copy.deepcopy(self.binding)
+        alias.update(index=1, name="original::same_leaf")
+        self.contract["requirements"].append(alias)
+        report = check_requirements(
+            self.contract, self.result("package::integration", "original::same_leaf")
+        )
+        self.assertEqual(report["required"], 2)
+        self.assertEqual(report["passed"], 2)
+
+    def test_original_per_command_requirement_checks_the_binary(self):
+        report = step_requirements(
+            self.contract, self.command, [["package", "original::same_leaf"]]
+        )
+        self.assertEqual(report["missing"], [self.binding])
+
+    def test_require_all_does_not_accept_one_of_two_original_identities(self):
+        self.binding.update(
+            status="require_all",
+            identities=[
+                ["package::integration", "original::same_leaf"],
+                ["package::integration", "restored::same_leaf"],
+            ],
+        )
+        report = check_requirements(
+            self.contract, self.result("package::integration", "original::same_leaf")
+        )
+        self.assertEqual(report["required"], 1)
+        self.assertEqual(report["required_identity_bindings"], 2)
+        self.assertEqual(report["requirements"][0]["passed_identity_count"], 1)
+        self.assertFalse(report["verified"])
+
+    def test_require_all_accepts_only_both_full_identities_in_the_original_step(self):
+        identities = [
+            ["package::integration", "original::same_leaf"],
+            ["package::integration", "restored::same_leaf"],
+        ]
+        self.binding.update(status="require_all", identities=identities)
+        results = [{"command": self.command, "pass_records": identities}]
+        report = check_requirements(self.contract, results)
+        self.assertTrue(report["verified"])
+        self.assertEqual(report["required"], 1)
+        self.assertEqual(report["unique_required_identities"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
