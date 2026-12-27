@@ -1,0 +1,75 @@
+{
+  "terminal": true,
+  "status": {
+    "at_unix_ms": 1798372587032,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "job_id": "1a2b75bf37e-d253-3d727",
+    "launch_nonce": "cf2fba83147eddc4452981966abff4e4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 523,
+        "stored": 523
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout_bytes": 523,
+  "stdout_sha256": "a55165703a7f4440347ce129a6514d37084c77a36e1313e7b88db881a744fae1",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "report": {
+    "error": {
+      "code": "NO_READY_ACCOUNT",
+      "details": {
+        "evaluation": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "authenticated": false,
+              "blockers": [
+                "ACCOUNT_OR_REQUEST_BUSY"
+              ],
+              "completed_at": "2026-12-27T11:56:27.008883+00:00",
+              "observed_at": "2026-12-27T11:56:27.008725+00:00",
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 0.001,
+          "observed_at": "2026-12-27T11:56:27.008963+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      }
+    },
+    "ok": false
+  }
+}
