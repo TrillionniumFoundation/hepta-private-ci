@@ -92,7 +92,7 @@ G=3/5+(1/32)\sum_m\mathrm{mean}\{\tanh(z_m)\}_{\text{原缺失坐标}},
 
 完整原档 SHA256 为 3988697144eecfe04e159adf1ddf9bd277267ff77d19a2060cd555e66d7b97d7，持续保存在 ROG。Git 保存源码、紧凑结果和完整档案的独立核验记录，未宣称上传了 937 MB 原档。
 
-四个方向不能替代全部 845,542 参数坐标的证明。输入嵌入导数不等于已反向进入基础 encoder 权重。本轮资格没有优化步骤或 hard codec 质量评价。
+四个方向不能替代全部 845,542 参数坐标的证明。输入嵌入导数不等于已反向进入基础 encoder 权重。本轮资格没有优化步骤或新 hard 输出的 codec 质量评价；输入准入实际执行了八次已有公开输入解码，因此不能把整个作业表述为 codec 调用为零。原 README 的过宽句子由 SCOPE_CORRECTION_ZH.md 单独更正，原源码和结果保留。
 来源：[实际 MM4 源码和独立读取证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d93e498ff4df653dc4f761618b120945caaeb176/experiments/multimodal_output_portfolio/mm4_native_reverse_20261227_9325)。
 
 ## 5. 新 SSE 监督终端：完整原档与独立复算
