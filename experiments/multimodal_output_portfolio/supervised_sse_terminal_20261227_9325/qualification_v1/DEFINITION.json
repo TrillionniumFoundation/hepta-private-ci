@@ -1,0 +1,166 @@
+{
+  "bindings": [
+    {
+      "alignment_rule_sha256": "731fe3fe720d01062bf801fe6c005ca431635f9c0302596f891be37437a22c61",
+      "baseline_output_identity": "24840b17a7f36ebb61df44ebc16cb38328d4f19e7621dc42f60cbec59f18d179",
+      "numeric_missing": [
+        [
+          0,
+          1,
+          17,
+          31
+        ],
+        [
+          0,
+          1,
+          17,
+          31
+        ],
+        [
+          0,
+          1,
+          17,
+          31
+        ]
+      ],
+      "numeric_target_codes": [
+        [
+          0,
+          63,
+          128,
+          255
+        ],
+        [
+          -32768,
+          -16000,
+          8000,
+          32767
+        ],
+        [
+          255,
+          128,
+          64,
+          0
+        ]
+      ],
+      "packet_identity": "04687f9594a5d11b4076d6cd4126267d16d2f8b1922c5fb617af132a2b153066",
+      "provenance": "synthetic-terminal-qualification",
+      "target_artifact_sha256": "5b50d96825636527a02299dccd8ef06f27695872951eb8a2e84baeb09ebad02e",
+      "text_labels": [
+        33,
+        61,
+        94,
+        126
+      ],
+      "text_positions": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "alignment_rule_sha256": "731fe3fe720d01062bf801fe6c005ca431635f9c0302596f891be37437a22c61",
+      "baseline_output_identity": "24840b17a7f36ebb61df44ebc16cb38328d4f19e7621dc42f60cbec59f18d179",
+      "numeric_missing": [
+        [
+          0,
+          1,
+          17,
+          31
+        ],
+        [
+          0,
+          1,
+          17,
+          31
+        ],
+        [
+          0,
+          1,
+          17,
+          31
+        ]
+      ],
+      "numeric_target_codes": [
+        [
+          0,
+          63,
+          128,
+          255
+        ],
+        [
+          -32768,
+          -16000,
+          8000,
+          32767
+        ],
+        [
+          255,
+          128,
+          64,
+          0
+        ]
+      ],
+      "packet_identity": "79058506f7de48c4dc4417e70c5c1ffad3a86e828fa99f2021f580e2b1b1b6db",
+      "provenance": "synthetic-terminal-qualification",
+      "target_artifact_sha256": "5b50d96825636527a02299dccd8ef06f27695872951eb8a2e84baeb09ebad02e",
+      "text_labels": [
+        33,
+        61,
+        94,
+        126
+      ],
+      "text_positions": [
+        1,
+        3,
+        5,
+        7
+      ]
+    }
+  ],
+  "codec_denominators": [
+    255.0,
+    65535.0,
+    255.0
+  ],
+  "codec_offsets": [
+    127.5,
+    0.0,
+    127.5
+  ],
+  "codec_scales": [
+    127.5,
+    32767.0,
+    127.5
+  ],
+  "full_numeric_lengths": [
+    3072,
+    16000,
+    12288
+  ],
+  "implementation_source_sha256": "bebda1936a1dca786368a60c256cc8d72ca3a205d96d22edee346e169634c8ff",
+  "joint": "mean(q)/2-tau*log(mean(exp(-q/tau)))/2",
+  "new_profile_not_L1_v1_or_v2": true,
+  "no_clipping": true,
+  "not_hard_text_or_joint_min_gradient": true,
+  "numeric": "1-sum_missing(((scale*output+offset-target)/D)^2)/full_length",
+  "profile": "ndu.mm4.fixed-supervised-sse-terminal.v3",
+  "shapes": [
+    [
+      64,
+      257
+    ],
+    [
+      3072
+    ],
+    [
+      16000
+    ],
+    [
+      12288
+    ]
+  ],
+  "tau": "1/32",
+  "text": "mean fixed-label softmax probability on ASCII 33..126"
+}
