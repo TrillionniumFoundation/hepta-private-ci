@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.cell.recursive-credit-bridge.protocol.v1",
+  "source_commit": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+  "source_bindings": [
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2"
+    },
+    {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17"
+    }
+  ],
+  "credit_model": {
+    "states": 2,
+    "actions": 2,
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "theta_pairs": [
+      [
+        "-1/2",
+        "1/3"
+      ],
+      [
+        "1/4",
+        "-2/5"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "9/10",
+        "-9/10"
+      ]
+    ],
+    "continuation_linear": "1/2",
+    "continuation_quadratic": [
+      "0",
+      "1/10"
+    ],
+    "reward": [
+      [
+        "1/8",
+        "3/8"
+      ],
+      [
+        "-1/8",
+        "1/4"
+      ]
+    ],
+    "terminal": [
+      "1/5",
+      "-1/10"
+    ],
+    "initial": [
+      "2/3",
+      "1/3"
+    ],
+    "transition": [
+      [
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ]
+      ],
+      [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "1/8",
+          "7/8"
+        ]
+      ]
+    ],
+    "behavior": [
+      [
+        "3/4",
+        "1/4"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ]
+    ],
+    "comparisons": [
+      "dual_number_unroll",
+      "recursive_adjoint",
+      "exact_offpolicy_prefix_enumeration"
+    ],
+    "negative_controls": [
+      "ordinary_occupancy_omits_recursive_derivative",
+      "behavior_missing_target_support",
+      "fixed_linear_discount_omits_nonlinear_recursive_derivative"
+    ]
+  },
+  "quantization": {
+    "scales_for_exhaustive_one_step": [
+      4,
+      8,
+      16
+    ],
+    "lower_scale_multiple": -2,
+    "upper_scale_multiple": 3,
+    "production_scale": 4294967296,
+    "path_horizons": [
+      1,
+      2,
+      8,
+      64,
+      512
+    ],
+    "seed": 20261227,
+    "paths_per_horizon": 4,
+    "clipping": "identical fixed bounds",
+    "rounding": "nearest ties-even",
+    "comparison": "exact rational recursion with identical represented inputs",
+    "claim": "arithmetic envelope and robust sign only; no model/statistical/outcome-authentication error bound",
+    "path_families": [
+      "i64 extreme instants with unit discount",
+      "zero instants with (S-1)/S discount and S//3 terminal",
+      "alternating signed one-quantum instants with half discount",
+      "seeded full-i64 instants and uniform integer discounts"
+    ]
+  },
+  "execution": {
+    "max_wall_seconds": 120,
+    "native_invocations": 0,
+    "production_mutations": 0
+  },
+  "research_boundary": "Finite exact arithmetic checks and analytic derivations; no newly registered NDU coefficient profile, learned-policy efficacy, future task gain or production authority."
+}
