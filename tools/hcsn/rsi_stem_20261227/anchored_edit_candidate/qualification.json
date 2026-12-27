@@ -1,0 +1,1674 @@
+{
+  "schema": "hepta.hcsn.anchored-linear-edit-synthetic-qualification.v1",
+  "source_sha256": "2758886e1d1c403178b28127e491dbb2a21af4ca944b102ac50b6e7941f9a2dd",
+  "qualification_source_sha256": "ab9072864b7be506d6f811a09cd06059d149b95beeafa3c25a9e0ade903ff655",
+  "theory": {
+    "path": "/workspace/scratch/49878d3f9741/hcsn_stem49878/delivery/research/hcsn_rsi_stem_20261227/OPERATOR_AND_EDITING_THEORY_ZH.md",
+    "sha256": "b6cc80a5fd8a007a7985bd210c944d028e3493d817e8c1821c7e8eff0e467c80",
+    "section": 6
+  },
+  "all_passed": true,
+  "case_groups": 11,
+  "cases": [
+    {
+      "name": "feasible_rank_deficient_minimum_norm",
+      "proof": "New second column is twice the first; free third coordinate increases squared norm by 13.",
+      "squared_norm_gap": 13.0,
+      "inputs_unchanged": true,
+      "result": {
+        "expected_delta": [
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.0,
+            2.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "max_abs_error": 0.0,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              2
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              2,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1.1000000000000001e-09
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1.4895204919483639e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 2.23606797749979,
+            "largest_singular_value": 2.23606797749979,
+            "smallest_retained_singular_value": 2.23606797749979,
+            "largest_discarded_singular_value": 0.0,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 3.3306690738754696e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 5.0,
+            "largest_singular_value": 4.47213595499958,
+            "smallest_retained_singular_value": 4.47213595499958,
+            "largest_discarded_singular_value": 0.0,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 4.47213595499958,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 2.220446049250313e-15,
+            "max_abs": 1.7763568394002505e-15,
+            "acceptance_limit": 1.1000000000000001e-09,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "minimum_norm_certificate": {
+            "solution_rule": "R V_retained diag(1/s_retained) U_retained^T; projection onto retained old nullspace",
+            "outside_retained_new_span_frobenius": 0.0,
+            "scope": "Unique exact minimum norm for a consistent declared-rank problem; FP64 residuals and original anchors are separately gated."
+          },
+          "delta_frobenius": 2.23606797749979,
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      }
+    },
+    {
+      "name": "incompatible_dependent_new_columns",
+      "proof": "The same input relation requires R[:,1] = 2*R[:,0]; 9 != 8.",
+      "result": {
+        "no_delta_exposed": true,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              2
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              2,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": null,
+          "actual_new_residual": null,
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1.4895204919483639e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 2.23606797749979,
+            "largest_singular_value": 2.23606797749979,
+            "smallest_retained_singular_value": 2.23606797749979,
+            "largest_discarded_singular_value": 0.0,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 3.3306690738754696e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 5.0,
+            "largest_singular_value": 4.47213595499958,
+            "smallest_retained_singular_value": 4.47213595499958,
+            "largest_discarded_singular_value": 0.0,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 4.47213595499958,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 0.4472135954999579,
+            "max_abs": 0.40000000000000124,
+            "acceptance_limit": 1.1816653826391969e-09,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "status": "rejected_infeasible_new_constraints"
+        }
+      }
+    },
+    {
+      "name": "full_old_span",
+      "proof": "P=0, so only delta=0 is admissible; half squared target norm is 50.",
+      "zero_hard": {
+        "expected_delta": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "max_abs_error": 0.0,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              3
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              2,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 3,
+            "maximum_possible_rank": 3,
+            "absolute_cutoff": 6.661338147750939e-16,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 0,
+          "projected_new_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 3.3306690738754696e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 5.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 0.0,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "minimum_norm_certificate": {
+            "solution_rule": "R V_retained diag(1/s_retained) U_retained^T; projection onto retained old nullspace",
+            "outside_retained_new_span_frobenius": 0.0,
+            "scope": "Unique exact minimum norm for a consistent declared-rank problem; FP64 residuals and original anchors are separately gated."
+          },
+          "delta_frobenius": 0.0,
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      },
+      "conflict": {
+        "no_delta_exposed": true,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              3
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              2,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": null,
+          "actual_new_residual": null,
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 3,
+            "maximum_possible_rank": 3,
+            "absolute_cutoff": 6.661338147750939e-16,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 0,
+          "projected_new_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 3.3306690738754696e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 5.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 0.0,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 10.0,
+            "max_abs": 8.0,
+            "acceptance_limit": 1.1000000000000001e-09,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "status": "rejected_infeasible_new_constraints"
+        }
+      },
+      "soft": {
+        "expected_delta": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "max_abs_error": 0.0,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              3
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              2,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 10.0,
+            "max_abs": 8.0
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "ridge_with_old_anchor_constraint",
+          "ridge": 2.0,
+          "new_singular_value_truncation": false,
+          "objective_rule": "0.5 * ||delta @ H1 - R||_F^2 + 0.5 * lambda * ||delta||_F^2",
+          "old_anchor_rank": {
+            "rank": 3,
+            "maximum_possible_rank": 3,
+            "absolute_cutoff": 6.661338147750939e-16,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 0,
+          "projected_new_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 3.3306690738754696e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 5.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 0.0,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "projected_stationarity": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "reference_scale": 50.0,
+            "acceptance_limit": 5.0100000000000005e-08,
+            "rule": "((delta @ H1 - R) @ H1.T + lambda * delta) P = 0"
+          },
+          "delta_frobenius": 0.0,
+          "objective": {
+            "half_squared_new_residual": 50.0,
+            "half_lambda_squared_delta_norm": 0.0,
+            "total": 50.0
+          },
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      }
+    },
+    {
+      "name": "no_anchors_closed_form",
+      "proof": "Coordinate gains s/(s^2+2) give [1,4/3,0]; objective = 17/3.",
+      "hard": {
+        "expected_delta": [
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            3.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "max_abs_error": 0.0,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              0
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              1,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 6e-10
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 0,
+            "absolute_cutoff": 0.0,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 0.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 3,
+          "projected_new_rank": {
+            "rank": 2,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1.4895204919483639e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 2.23606797749979,
+            "largest_singular_value": 2.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 2.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 2.23606797749979,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 6e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "minimum_norm_certificate": {
+            "solution_rule": "R V_retained diag(1/s_retained) U_retained^T; projection onto retained old nullspace",
+            "outside_retained_new_span_frobenius": 0.0,
+            "scope": "Unique exact minimum norm for a consistent declared-rank problem; FP64 residuals and original anchors are separately gated."
+          },
+          "delta_frobenius": 3.6055512754639896,
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      },
+      "soft": {
+        "expected_delta": [
+          [
+            1.0,
+            1.3333333333333333,
+            0.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.9999999999999998,
+            1.3333333333333333,
+            0.0
+          ]
+        ],
+        "max_abs_error": 2.220446049250313e-16,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              0
+            ],
+            "new_keys": [
+              3,
+              2
+            ],
+            "residual": [
+              1,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 2.4037008503093262,
+            "max_abs": 2.0
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "ridge_with_old_anchor_constraint",
+          "ridge": 2.0,
+          "new_singular_value_truncation": false,
+          "objective_rule": "0.5 * ||delta @ H1 - R||_F^2 + 0.5 * lambda * ||delta||_F^2",
+          "old_anchor_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 0,
+            "absolute_cutoff": 0.0,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 0.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 3,
+          "projected_new_rank": {
+            "rank": 2,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1.4895204919483639e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 2.23606797749979,
+            "largest_singular_value": 2.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 2.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 2.23606797749979,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "projected_stationarity": {
+            "frobenius": 6.280369834735101e-16,
+            "max_abs": 4.440892098500626e-16,
+            "reference_scale": 8.708171832199033,
+            "acceptance_limit": 8.808171832199033e-09,
+            "rule": "((delta @ H1 - R) @ H1.T + lambda * delta) P = 0"
+          },
+          "delta_frobenius": 1.6666666666666665,
+          "objective": {
+            "half_squared_new_residual": 2.888888888888889,
+            "half_lambda_squared_delta_norm": 2.7777777777777772,
+            "total": 5.666666666666666
+          },
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      }
+    },
+    {
+      "name": "new_rank_threshold_and_smooth_ridge",
+      "proof": "The hard cutoff changes numerical feasibility; positive ridge still uses the small nonzero singular direction.",
+      "below": {
+        "no_delta_exposed": true,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              2,
+              0
+            ],
+            "new_keys": [
+              2,
+              2
+            ],
+            "residual": [
+              1,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": 1e-08,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": null,
+          "actual_new_residual": null,
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 0,
+            "absolute_cutoff": 0.0,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 0.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1e-08,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": 5e-09,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 1.0,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 1.0,
+            "max_abs": 1.0,
+            "acceptance_limit": 2e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "status": "rejected_infeasible_new_constraints"
+        }
+      },
+      "above": {
+        "expected_delta": [
+          [
+            0.0,
+            50000000.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.0,
+            50000000.0
+          ]
+        ],
+        "max_abs_error": 0.0,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              2,
+              0
+            ],
+            "new_keys": [
+              2,
+              2
+            ],
+            "residual": [
+              1,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": 1e-08,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 2e-10
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 0,
+            "absolute_cutoff": 0.0,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 0.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 2,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1.0000000000000002e-08,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 1.0000000000000002,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 2e-08,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 50000000.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 1.0000000000000002,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 2e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "minimum_norm_certificate": {
+            "solution_rule": "R V_retained diag(1/s_retained) U_retained^T; projection onto retained old nullspace",
+            "outside_retained_new_span_frobenius": 0.0,
+            "scope": "Unique exact minimum norm for a consistent declared-rank problem; FP64 residuals and original anchors are separately gated."
+          },
+          "delta_frobenius": 50000000.0,
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      },
+      "smooth": {
+        "expected_delta": [
+          [
+            0.0,
+            192307692.3076923
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.0,
+            192307692.3076923
+          ]
+        ],
+        "max_abs_error": 0.0,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              2,
+              0
+            ],
+            "new_keys": [
+              2,
+              2
+            ],
+            "residual": [
+              1,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": 1e-08,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.03846153846153855,
+            "max_abs": 0.03846153846153855
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "ridge_with_old_anchor_constraint",
+          "ridge": 1e-18,
+          "new_singular_value_truncation": false,
+          "objective_rule": "0.5 * ||delta @ H1 - R||_F^2 + 0.5 * lambda * ||delta||_F^2",
+          "old_anchor_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 0,
+            "absolute_cutoff": 0.0,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 0.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1e-08,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": 5e-09,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 1.0,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "projected_stationarity": {
+            "frobenius": 4.3943970041879595e-25,
+            "max_abs": 4.3943970041879595e-25,
+            "reference_scale": 0.03846153865384624,
+            "acceptance_limit": 1.3846153865384624e-10,
+            "rule": "((delta @ H1 - R) @ H1.T + lambda * delta) P = 0"
+          },
+          "delta_frobenius": 192307692.3076923,
+          "objective": {
+            "half_squared_new_residual": 0.0007396449704142044,
+            "half_lambda_squared_delta_norm": 0.01849112426035503,
+            "total": 0.019230769230769235
+          },
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      }
+    },
+    {
+      "name": "discarded_old_direction_cannot_bypass_original_anchor_gate",
+      "proof": "Truncating old singular value 5e-9 would allow delta=e2, but its actual old-anchor change exceeds 1e-10.",
+      "result": {
+        "no_delta_exposed": true,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              2,
+              2
+            ],
+            "new_keys": [
+              2,
+              1
+            ],
+            "residual": [
+              1,
+              1
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": 1e-08,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 5e-09,
+            "max_abs": 5e-09,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.0,
+            "max_abs": 0.0
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 2,
+            "absolute_cutoff": 1e-08,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": 5e-09,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 1,
+          "projected_new_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 1,
+            "absolute_cutoff": 1e-08,
+            "requested_rtol": 1e-08,
+            "effective_rtol": 1e-08,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 1.0,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 2e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "minimum_norm_certificate": {
+            "solution_rule": "R V_retained diag(1/s_retained) U_retained^T; projection onto retained old nullspace",
+            "outside_retained_new_span_frobenius": 0.0,
+            "scope": "Unique exact minimum norm for a consistent declared-rank problem; FP64 residuals and original anchors are separately gated."
+          },
+          "delta_frobenius": 1.0,
+          "status": "rejected_original_anchor_preservation"
+        }
+      }
+    },
+    {
+      "name": "projector_cancellation_does_not_create_capacity",
+      "proof": "H1=3H0 lies entirely in the old span; reference-scale cutoff rejects roundoff-created directions.",
+      "result": {
+        "no_delta_exposed": true,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              1
+            ],
+            "new_keys": [
+              3,
+              1
+            ],
+            "residual": [
+              1,
+              1
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": null,
+          "actual_new_residual": null,
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 1,
+            "absolute_cutoff": 2.4924445086331347e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 3.7416573867739413,
+            "largest_singular_value": 3.7416573867739413,
+            "smallest_retained_singular_value": 3.7416573867739413,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 1,
+            "absolute_cutoff": 7.477333525899402e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 11.224972160321823,
+            "largest_singular_value": 8.558701406786109e-16,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": 8.558701406786109e-16,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 8.558701406786109e-16,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 1.0,
+            "max_abs": 1.0,
+            "acceptance_limit": 2e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "status": "rejected_infeasible_new_constraints"
+        }
+      }
+    },
+    {
+      "name": "constrained_ridge_reduced_analytic_solution",
+      "proof": "Known orthonormal old complement reduces to a direct 2x2 positive-definite solve; feasible perturbation gap equals 0.5 tr(D(VV^T+lambda I)D^T).",
+      "objective_gap": 0.3774511184457492,
+      "analytic_gap": 0.3774511184457488,
+      "result": {
+        "expected_delta": [
+          [
+            0.357795371498173,
+            -0.357795371498173,
+            0.6394640682095005
+          ],
+          [
+            -0.520706455542022,
+            0.520706455542022,
+            -0.292326431181486
+          ]
+        ],
+        "actual_delta": [
+          [
+            0.3577953714981731,
+            -0.35779537149817314,
+            0.6394640682095006
+          ],
+          [
+            -0.5207064555420221,
+            0.5207064555420221,
+            -0.29232643118148616
+          ]
+        ],
+        "max_abs_error": 1.6653345369377348e-16,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              3,
+              1
+            ],
+            "new_keys": [
+              3,
+              3
+            ],
+            "residual": [
+              2,
+              3
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 3.0435799305086056e-17,
+            "max_abs": 2.963017825459621e-17,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 1.0524317611342249,
+            "max_abs": 0.6662606577344696
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "ridge_with_old_anchor_constraint",
+          "ridge": 0.7,
+          "new_singular_value_truncation": false,
+          "objective_rule": "0.5 * ||delta @ H1 - R||_F^2 + 0.5 * lambda * ||delta||_F^2",
+          "old_anchor_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 1,
+            "absolute_cutoff": 6.661338147750939e-16,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 1.0,
+            "largest_singular_value": 1.0,
+            "smallest_retained_singular_value": 1.0,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 2,
+          "projected_new_rank": {
+            "rank": 2,
+            "maximum_possible_rank": 3,
+            "absolute_cutoff": 3.0526086291765613e-15,
+            "requested_rtol": null,
+            "effective_rtol": 6.661338147750939e-16,
+            "machine_rtol_floor": 6.661338147750939e-16,
+            "reference_scale": 4.582575694955841,
+            "largest_singular_value": 2.6173996751276274,
+            "smallest_retained_singular_value": 1.9102928939410806,
+            "largest_discarded_singular_value": 3.043698170088435e-17,
+            "retained_condition_number": 1.370156211871642,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 3.24037034920393,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "projected_stationarity": {
+            "frobenius": 2.6066608609096366e-15,
+            "max_abs": 1.4432899320127035e-15,
+            "reference_scale": 5.618719124570151,
+            "acceptance_limit": 5.7187191245701515e-09,
+            "rule": "((delta @ H1 - R) @ H1.T + lambda * delta) P = 0"
+          },
+          "delta_frobenius": 1.1369584505669732,
+          "objective": {
+            "half_squared_new_residual": 0.553806305922043,
+            "half_lambda_squared_delta_norm": 0.45243608141047836,
+            "total": 1.0062423873325215
+          },
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      }
+    },
+    {
+      "name": "explicit_augmented_bias_and_fp64_contract",
+      "proof": "delta_w+delta_b=0 and 2 delta_w+delta_b=3 imply [3,-3]. Bias is an ordinary penalized coordinate.",
+      "result": {
+        "expected_delta": [
+          [
+            3.0,
+            -3.0
+          ]
+        ],
+        "actual_delta": [
+          [
+            2.9999999999999996,
+            -2.999999999999999
+          ]
+        ],
+        "max_abs_error": 8.881784197001252e-16,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float32",
+            "new_keys": "float32",
+            "residual": "float32"
+          },
+          "shapes": {
+            "old_keys": [
+              2,
+              1
+            ],
+            "new_keys": [
+              2,
+              1
+            ],
+            "residual": [
+              1,
+              1
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "last_row_one",
+          "bias_penalized": true,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": {
+            "frobenius": 4.440892098500626e-16,
+            "max_abs": 4.440892098500626e-16,
+            "acceptance_limit": 1e-10
+          },
+          "actual_new_residual": {
+            "frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 4e-10
+          },
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 1,
+            "absolute_cutoff": 6.280369834735101e-16,
+            "requested_rtol": null,
+            "effective_rtol": 4.440892098500626e-16,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 1.4142135623730951,
+            "largest_singular_value": 1.4142135623730951,
+            "smallest_retained_singular_value": 1.4142135623730951,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 1,
+          "projected_new_rank": {
+            "rank": 1,
+            "maximum_possible_rank": 1,
+            "absolute_cutoff": 9.930136612989092e-16,
+            "requested_rtol": null,
+            "effective_rtol": 4.440892098500626e-16,
+            "machine_rtol_floor": 4.440892098500626e-16,
+            "reference_scale": 2.23606797749979,
+            "largest_singular_value": 0.7071067811865478,
+            "smallest_retained_singular_value": 0.7071067811865478,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": 1.0,
+            "strict_rank_rule": "singular_value > absolute_cutoff",
+            "reference_scale_rule": "max(Frobenius(original new_keys), largest singular value of projected keys)"
+          },
+          "projected_new_frobenius": 0.7071067811865478,
+          "explicit_square_projector_constructed": false,
+          "explicit_new_example_projector_constructed": false,
+          "hard_feasibility": {
+            "residual_frobenius": 0.0,
+            "max_abs": 0.0,
+            "acceptance_limit": 4e-10,
+            "condition": "R = R A^dagger A at declared numerical rank",
+            "decision_semantics": "Numerical consistency within the reported tolerance, not symbolic exact equality"
+          },
+          "minimum_norm_certificate": {
+            "solution_rule": "R V_retained diag(1/s_retained) U_retained^T; projection onto retained old nullspace",
+            "outside_retained_new_span_frobenius": 9.930136612989092e-16,
+            "scope": "Unique exact minimum norm for a consistent declared-rank problem; FP64 residuals and original anchors are separately gated."
+          },
+          "delta_frobenius": 4.242640687119284,
+          "status": "accepted_with_declared_numerical_tolerances"
+        }
+      }
+    },
+    {
+      "name": "public_input_contract_rejections",
+      "results": [
+        {
+          "case": "feature_dimension",
+          "raised": "ValueError",
+          "message": "old_keys and new_keys must have the same positive feature dimension"
+        },
+        {
+          "case": "target_columns",
+          "raised": "ValueError",
+          "message": "residual must have positive output dimension and one column per new key"
+        },
+        {
+          "case": "nonfinite_input",
+          "raised": "ValueError",
+          "message": "new_keys must contain only finite values after FP64 conversion"
+        },
+        {
+          "case": "complex_input",
+          "raised": "ValueError",
+          "message": "new_keys must be a two-dimensional real numeric array"
+        },
+        {
+          "case": "invalid_bias_row",
+          "raised": "ValueError",
+          "message": "last_row_one requires an exact final row of ones in both key matrices"
+        },
+        {
+          "case": "nonpositive_ridge",
+          "raised": "ValueError",
+          "message": "ridge must be a finite positive scalar"
+        }
+      ]
+    },
+    {
+      "name": "finite_inputs_with_unrepresentable_intermediate",
+      "proof": "The projected singular value exceeds float64 range; no usable delta is returned.",
+      "result": {
+        "no_delta_exposed": true,
+        "diagnostics": {
+          "schema": "hepta.hcsn.anchored-linear-edit-candidate.v1",
+          "compute_dtype": "float64",
+          "output_dtype": "float64",
+          "input_dtypes": {
+            "old_keys": "float64",
+            "new_keys": "float64",
+            "residual": "float64"
+          },
+          "shapes": {
+            "old_keys": [
+              1,
+              0
+            ],
+            "new_keys": [
+              1,
+              2
+            ],
+            "residual": [
+              1,
+              2
+            ]
+          },
+          "feature_contract": "One fixed feature map and identical normalization; examples are columns.",
+          "bias_mode": "none",
+          "bias_penalized": false,
+          "tolerances": {
+            "rank_atol": 0.0,
+            "rank_rtol": null,
+            "residual_atol": 1e-10,
+            "residual_rtol": 1e-10,
+            "anchor_atol": 1e-10,
+            "optimality_atol": 1e-10,
+            "optimality_rtol": 1e-09
+          },
+          "applied_to_model": false,
+          "actual_anchor_change": null,
+          "actual_new_residual": null,
+          "preservation_scope": "Declared finite anchors after explicit FP64 conversion; no guarantee outside these anchors.",
+          "rank_semantics": "Declared numerical ranks; original matrices are checked again before acceptance.",
+          "mode": "hard_minimum_frobenius",
+          "old_anchor_rank": {
+            "rank": 0,
+            "maximum_possible_rank": 0,
+            "absolute_cutoff": 0.0,
+            "requested_rtol": null,
+            "effective_rtol": 2.220446049250313e-16,
+            "machine_rtol_floor": 2.220446049250313e-16,
+            "reference_scale": 0.0,
+            "largest_singular_value": 0.0,
+            "smallest_retained_singular_value": null,
+            "largest_discarded_singular_value": null,
+            "retained_condition_number": null,
+            "strict_rank_rule": "singular_value > absolute_cutoff"
+          },
+          "available_feature_dimension": 1,
+          "status": "rejected_numerical_failure",
+          "failure": "FloatingPointError: projected singular values is not finite in float64"
+        }
+      }
+    }
+  ],
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.16",
+  "compute_dtype": "float64",
+  "device": "cpu",
+  "elapsed_seconds": 0.12625076099993748,
+  "real_model_weights_read_or_changed": false,
+  "real_records_or_test_read": false,
+  "model_quality_or_bp_replacement_established": false
+}
