@@ -4382,16 +4382,34 @@ fn ensure_no_unresolved_outcomes_except(
     fencing_token: &str,
     excluded_occurrence: Option<&str>,
 ) -> Result<(), LocalLeaseOutboxError> {
+    let current_admissions = events
+        .iter()
+        .filter(|event| {
+            event.generation == generation
+                && event.fencing_token == fencing_token
+                && event.kind == "admitted"
+        })
+        .map(|event| event.occurrence_key.as_str())
+        .collect::<BTreeSet<_>>();
+    let inherited = events
+        .iter()
+        .filter(|event| {
+            event.generation == generation
+                && event.fencing_token == fencing_token
+                && !current_admissions.contains(event.occurrence_key.as_str())
+        })
+        .map(|event| event.occurrence_key.as_str())
+        .collect::<BTreeSet<_>>();
     let mut states = BTreeMap::new();
     let mut seen_kinds = BTreeSet::new();
     for event in events {
-        // Historical generations remain part of the verified append-only
-        // chain, but their unresolved outcomes are no longer writable by a
-        // successor (the exact generation/fence is required for every
-        // outcome append).  Only the handle's current generation may block a
-        // normal release/rollback; expiry is the explicit quarantine path
-        // for an older generation.
-        if event.generation != generation || event.fencing_token != fencing_token {
+        // Both callers have verified the complete append-only chain. Keep
+        // untouched predecessor occurrences quarantined, but replay the
+        // actual history of an occurrence claimed/reconciled by this fence.
+        // Its admission remains under the predecessor; never synthesize one.
+        if (event.generation != generation || event.fencing_token != fencing_token)
+            && !inherited.contains(event.occurrence_key.as_str())
+        {
             continue;
         }
         advance_outcome_state(
