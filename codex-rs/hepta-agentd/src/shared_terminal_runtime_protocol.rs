@@ -11,6 +11,7 @@ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
@@ -55,6 +56,11 @@ pub enum SharedTerminalRuntimeRequestV1 {
         outcome: Box<AuthenticatedOutcomeV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    Credit {
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
     HistoricalDecision {
         predecessor: Digest32,
         decision: Box<ProductionDecisionV2>,
@@ -63,6 +69,11 @@ pub enum SharedTerminalRuntimeRequestV1 {
     HistoricalOutcome {
         predecessor: Digest32,
         outcome: Box<AuthenticatedOutcomeV1>,
+        evidence: Box<SignedLearningEvidenceV1>,
+    },
+    HistoricalCredit {
+        predecessor: Digest32,
+        batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
     Freeze {
@@ -246,6 +257,14 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
+            ));
+        }
+        if let SharedTerminalRuntimeRequestV1::Credit { batch, .. }
+        | SharedTerminalRuntimeRequestV1::HistoricalCredit { batch, .. } = &request
+            && !(1..=256).contains(&batch.allocations.len())
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "credit allocation count",
             ));
         }
         let (response, receive) = oneshot::channel();

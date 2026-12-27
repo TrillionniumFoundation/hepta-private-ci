@@ -1,0 +1,70 @@
+{
+  "hashes": {
+    "shared_terminal_runtime.rs": "0abab27419d6236697463f76e7b2acb6a1a387fc3a60a91732e69a8fc0093b9c",
+    "shared_terminal_runtime_protocol.rs": "0ec84cc5c43439469932282ec2492e5d7d703cba7ffb53dcaae34734d6c49d88",
+    "shared_terminal_runtime_tests.rs": "4a6e1bdaa2652c6ac01a575181e2c60d0f8df81945fef954b318b14b2351250a",
+    "shared_terminal_runtime_test_support.rs": "2366a1400178d2d80c27b235508d119dd53041772ff4f428fcf6824d3d502305",
+    "native_terminal_owners_test_support.rs": "a0c0c006f48bfcb0538c9eaf05e01d7f14af2164474f61b1e60d60fd1007f6ac",
+    "shared_terminal_runtime_credit.rs": "ffb54376911114ec0b496827b6136aed8bdd328c592affc607a6ff5c7ed698fc",
+    "shared_terminal_runtime_credit_tests.rs": "19d63c5e608c9cf5faa14554660dcf0d4c23ca200dcdff92a0adbb3a328404c4",
+    "intuition_policy.rs": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7"
+  },
+  "tests": [
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::credit_uses_existing_terminal_outcome_and_same_learning_owner",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::rejected_credit_preserves_ledger_and_witness_bytes",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::lost_credit_reply_reconciles_original_after_owner_restart",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::post_commit_admission_change_retains_actual_credit_receipt",
+    "intuition_policy::shared_terminal_runtime_tests::credit_tests::closed_runtime_prerequisite_rejects_credit_before_writer"
+  ],
+  "rejected": 9,
+  "schedules": {
+    "traces": 2420,
+    "stats": {
+      "W": 1496,
+      "Q": 924
+    },
+    "reply": {
+      "no-write": 250,
+      "unacknowledged": 51,
+      "changed-with-receipt": 27,
+      "ack": 24,
+      "lost": 2068
+    },
+    "read": {
+      "closed": 1688,
+      "poisoned": 68,
+      "changed-with-history": 34,
+      "none": 596,
+      "ack": 34
+    },
+    "cold": {
+      "none": 1722,
+      "pending": 349,
+      "ack": 349
+    },
+    "noneThenCommit": 168,
+    "noneAfterCommit": 0,
+    "changed": 27,
+    "lostCommit": 596,
+    "sample": {
+      "late": {
+        "trace": [
+          "sendQ",
+          "takeQ",
+          "sendW",
+          "lockQ",
+          "finishQ",
+          "takeW",
+          "lockW",
+          "append",
+          "witness",
+          "finishW"
+        ],
+        "valid": true,
+        "sync": true,
+        "answer": "none",
+        "after": "ack"
+      }
+    }
+  }
+}

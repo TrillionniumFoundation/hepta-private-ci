@@ -40,7 +40,7 @@ pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
-    keys: [SigningKey; 3],
+    keys: [SigningKey; 4],
 }
 
 impl Signing {
@@ -62,6 +62,7 @@ impl Signing {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
             LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::CreditAllocator if self.principals.len() == 4 => 3,
             _ => return Err("unsupported test role".into()),
         };
         let principal = &self.principals[index];
@@ -104,20 +105,35 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
-    std::fs::create_dir(path)?;
+    learning_files(path, mode, now, /*credit*/ false, /*recover*/ false)
+}
+
+pub(crate) fn learning_files(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    credit: bool,
+    recover: bool,
+) -> TestResult<(LedgerWriter, Signing)> {
+    if !recover {
+        std::fs::create_dir(path)?;
+    }
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[22; 32]),
         SigningKey::from_bytes(&[33; 32]),
+        SigningKey::from_bytes(&[44; 32]),
     ];
-    let names = ["generator", "observer", "evaluator"];
+    let names = ["generator", "observer", "evaluator", "credit-allocator"];
     let roles = [
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
         LearningEvidenceRoleV1::Evaluator,
+        LearningEvidenceRoleV1::CreditAllocator,
     ];
     let principals: Vec<_> = names
         .iter()
+        .take(if credit { 4 } else { 3 })
         .zip(&keys)
         .map(|(name, key)| {
             Ok(AuthenticatedPrincipalV1 {
@@ -182,8 +198,28 @@ pub(crate) fn learning(
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
-    let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
+    let (ledger, writable) = if recover {
+        let open = |name: &str| {
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(path.join(name))
+        };
+        let witness = LedgerWitnessStore::recover(open("witness")?, binding)?;
+        let anchor = witness.frontier()?.anchor;
+        let recovery = if anchor.sequence == 0 {
+            LedgerRecovery::Unacknowledged
+        } else {
+            LedgerRecovery::Acknowledged(anchor)
+        };
+        let ledger =
+            DurableLedger::recover(open("ledger")?, binding, /*max_records*/ 64, recovery)?;
+        (ledger, witness)
+    } else {
+        let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
+        let witness = LedgerWitnessStore::create(create("witness")?, binding)?;
+        (ledger, witness)
+    };
     let witness = match mode {
         WitnessMode::Writable => writable,
         WitnessMode::ReadOnly => {

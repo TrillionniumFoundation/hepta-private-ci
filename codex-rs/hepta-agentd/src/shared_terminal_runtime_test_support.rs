@@ -105,6 +105,14 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::build(mode, None).await
+    }
+
+    pub(super) async fn credit(path: &Path, epoch: u64, recover: bool) -> Self {
+        Self::build(WitnessMode::Writable, Some((path, epoch, recover))).await
+    }
+
+    async fn build(mode: WitnessMode, files: Option<(&Path, u64, bool)>) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -138,7 +146,14 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (learning, signing) = if let Some((path, epoch, recover)) = files {
+            let (writer, signing) =
+                owners::learning_files(path, mode, epoch, /*credit*/ true, recover)
+                    .expect("credit learning owner");
+            (Arc::new(IntuitionPolicyLearningSink::new(writer)), Signing(signing))
+        } else {
+            learning(&canonical.join("learning"), mode, now)
+        };
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),

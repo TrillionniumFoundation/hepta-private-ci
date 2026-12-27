@@ -24,6 +24,8 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_runtime_credit.rs"]
+mod credit;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -83,6 +85,8 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
+                    #[cfg(test)]
+                    drain_after_credit: false,
                 },
             },
             terminal,
@@ -135,6 +139,8 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    #[cfg(test)]
+    pub(crate) drain_after_credit: bool,
 }
 
 // Only this owner stores model bytes. A caller's cloneable slot contains no
@@ -186,6 +192,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                 return Ok(());
             };
             self.prune_models();
+            #[cfg(test)]
+            let inject_drain = self.drain_after_credit
+                && matches!(&command.request, SharedTerminalRuntimeRequestV1::Credit { .. });
             let result = match state.automation_admission_ready() {
                 Ok(true) if !cancellation.is_cancelled() => {
                     self.execute(command.request, &state, &cancellation).await
@@ -199,6 +208,10 @@ impl SharedTerminalRuntimeOwnerV1 {
                     Err(error.into())
                 }
             };
+            #[cfg(test)]
+            if inject_drain && result.is_ok() {
+                state.mark_draining()?;
+            }
             let result = match result {
                 Ok(reply) => {
                     if matches!(state.automation_admission_ready(), Ok(true))
@@ -375,6 +388,30 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::HistoricalAppend(receipt.map(Box::new))
             }
+            Request::Credit {
+                predecessor,
+                batch,
+                evidence,
+            } => self.credit(
+                credit::Operation::Append,
+                predecessor,
+                *batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
+            Request::HistoricalCredit {
+                predecessor,
+                batch,
+                evidence,
+            } => self.credit(
+                credit::Operation::Inspect,
+                predecessor,
+                *batch,
+                &evidence,
+                state,
+                cancellation,
+            )?,
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
