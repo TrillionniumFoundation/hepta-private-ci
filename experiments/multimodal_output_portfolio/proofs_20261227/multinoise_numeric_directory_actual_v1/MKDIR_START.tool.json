@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-c\",\n      \"from pathlib import Path\\nimport json\\np=Path('/home/qian-qi/work/ndu-multinoise-manufactured-29c21622-20261226-v1')\\nassert p.parent==Path('/home/qian-qi/work') and p.parent.is_dir()\\nassert not p.exists() and not p.is_symlink()\\np.mkdir(mode=0o700)\\nprint(json.dumps({'created':str(p),'numeric_calls':0,'target_reads':0}),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1798361366374,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b6b0bf66-d253-3c1aa\",\n    \"idempotency_key\": \"ndu-multinoise-directory-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b6b0bf66-d253-3c1aa\",\n    \"request_digest\": \"1e01eba07b585353a2914ebd9a311cd8d2f124b23c036eaec9d86cd56b2c9b9f\",\n    \"request_fingerprint\": 2162268370611229523,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b6b0bf66-d253-3c1aa\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b6b0bf66-d253-3c1aa\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

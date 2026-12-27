@@ -1,0 +1,56 @@
+{
+  "actual_runtime_seconds": null,
+  "actual_success": null,
+  "candidate_source": {
+    "bytes": 13294,
+    "sha256": "77775089bf54f42b0f43c192321dbe128f32407639f15a734287639760b41258"
+  },
+  "findings": {
+    "CFL": "Derivative bound4/(3sqrt3); sufficient nu^2*m*h<=27/16; nominal planned max0.1225",
+    "HJB": "Each substituted residual equals -gap, max zero; ell independent of solver Y/Z",
+    "global_order": "dx and h refined together, temporal order not independently identified",
+    "hot_loop": "Parenthesized cube multiplication; unchanged residual expression; no bitwise/speed guarantee",
+    "noise_Z": "Physical covariance h*sigma*sigma^T; denominator2sqrt(mh); nominal det0.40/0.43",
+    "periodic_roll": "Correct x+shift and ij axes",
+    "resources": "Internal220/230CPU, external240wall/2GiB/1CPU/nice15 unchanged upper bounds",
+    "retention": "12 local/outside/global completed originals, immediate fsync/readback, complete caught-failure summaries plus pending original",
+    "risk_models": "Matching kind in forcing/step; two separately fixed problems, not same-PDE quality comparison",
+    "root48": "Exact-real bracket only; ordinary F64 residual/width are not directed error certificates",
+    "termination": "SIGKILL may skip FAILURE; only actually completed original files can be claimed"
+  },
+  "full_IEEE_error_certificate": false,
+  "inverse_AST_only_parenthesized_cube_delta": true,
+  "new_local_outside_files": 4,
+  "no_candidate_import": true,
+  "no_model_native_encoder_target_or_START": true,
+  "no_numpy_or_numerical_function_execution": true,
+  "numerical_constants_AST_unchanged": [
+    "T",
+    "BETA",
+    "KAPPA",
+    "NU",
+    "GAMMA",
+    "AMPLITUDE",
+    "CENTER",
+    "M",
+    "ROOT_STEPS",
+    "GLOBAL_NS",
+    "LOCAL_NS",
+    "ACTIONS"
+  ],
+  "original_source": {
+    "bytes": 10901,
+    "sha256": "932c29165deb9ed30922311edb5834661bd947a272ae40e4b2d1c1eff308e0c3"
+  },
+  "planned_complete_summary_files": 12,
+  "predeclared_thresholds_AST_unchanged": true,
+  "schema": "ndu.multinoise.numeric-source-review.v1",
+  "static_counts": {
+    "global_scalar_updates": 920125440,
+    "inverse_invocations": 504,
+    "local_scalar_updates": 3932160,
+    "outside_scalar_updates": 192,
+    "total_scalar_updates": 924057792
+  },
+  "verdict": "No deterministic blocker in the fixed reviewed scope; root publication and actual bounded run still required"
+}

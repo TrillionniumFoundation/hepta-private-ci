@@ -1,0 +1,18 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-c",
+    "from pathlib import Path\nimport json\np=Path('/home/qian-qi/work/ndu-multinoise-manufactured-29c21622-20261226-v1')\nassert p.parent==Path('/home/qian-qi/work') and p.parent.is_dir()\nassert not p.exists() and not p.is_symlink()\np.mkdir(mode=0o700)\nprint(json.dumps({'created':str(p),'numeric_calls':0,'target_reads':0}),flush=True)\n"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "ndu-multinoise-directory-29c21622-20261226-v1",
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "timeout_seconds": 30
+}

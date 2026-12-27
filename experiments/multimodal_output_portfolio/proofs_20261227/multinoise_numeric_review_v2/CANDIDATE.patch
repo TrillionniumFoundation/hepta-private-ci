@@ -1,0 +1,107 @@
+--- original/numerical_study.py
++++ candidate/numerical_study.py
+@@ -14,7 +14,8 @@
+ import time
+ import numpy as np
+ 
+-PROFILE = "ndu.multinoise.manufactured.periodic.v1"
++PROFILE = "ndu.multinoise.manufactured.periodic.v2"
++PREDECESSOR_SOURCE = {"bytes": 10901, "sha256": "932c29165deb9ed30922311edb5834661bd947a272ae40e4b2d1c1eff308e0c3"}
+ T = 1.0
+ BETA = 0.2
+ KAPPA = 0.1
+@@ -42,6 +43,8 @@
+         f.write(data)
+         f.flush()
+         os.fsync(f.fileno())
++    if path.read_bytes() != data:
++        raise OSError("Complete JSON original readback differs")
+     return {"path": path.name, "bytes": len(data), "sha256": digest(data)}
+ 
+ 
+@@ -75,7 +78,7 @@
+     lo, hi = -bound, bound
+     for _ in range(ROOT_STEPS):
+         mid = (lo + hi) * 0.5
+-        fmid = (1.0 + beta * h) * mid + kappa * h * mid ** 3
++        fmid = (1.0 + beta * h) * mid + kappa * h * (mid * mid * mid)
+         choose = fmid < rhs
+         lo = np.where(choose, mid, lo)
+         hi = np.where(choose, hi, mid)
+@@ -201,19 +204,44 @@
+     plan = {"profile": PROFILE, "risk_models": ["component", "radial"], "global_n": GLOBAL_NS, "local_n": LOCAL_NS,
+             "grid_side": "4*n", "root_bisections": ROOT_STEPS, "actions": ACTIONS,
+             "beta": BETA, "kappa": KAPPA, "nu": NU, "m": M,
+-            "target_or_model_inputs": 0, "source_file": {"bytes": Path(__file__).stat().st_size, "sha256": digest(Path(__file__).read_bytes())},
++            "target_or_model_inputs": 0, "predecessor_source": PREDECESSOR_SOURCE,
++            "CPU_soft_hard_seconds": [220, 230], "external_normal_wall_cap_seconds": 240,
++            "limits_are_upper_bounds_not_completion_guarantees": True,
++            "planned_scalar_bisection_updates": {"global": 920125440, "local": 3932160, "outside": 192, "total": 924057792},
++            "each_risk_kind_has_its_own_fixed_external_forcing": True, "source_file": {"bytes": Path(__file__).stat().st_size, "sha256": digest(Path(__file__).read_bytes())},
+             "predeclared_checks": ["all finite and original files retained", "root residual <=1e-12", "finest global Linf < coarsest Linf /4", "last local ratio in[3,5]", "outside-CFL increased child decreases root"]}
+-    put_json(out / "PLAN.json", plan)
+     rows, local_rows, negative = [], {}, []
++    completed_return_files, pending_original = [], None
++    stage = "plan"
++
++    def retain_completed(name, value):
++        nonlocal pending_original
++        # An already-returned value is retained before a subsequent numerical entry.
++        pending_original = {"path": name, "value": value}
++        receipt = put_json(out / name, value)
++        completed_return_files.append(receipt)
++        pending_original = None
++        return receipt
++
+     try:
++        put_json(out / "PLAN.json", plan)
+         for kind in ("component", "radial"):
++            stage = "local:" + kind
+             local_rows[kind] = local_errors(kind)
+-            negative.append(outside_step_example(kind))
++            retain_completed(f"LOCAL_{kind}.original.json", local_rows[kind])
++            stage = "outside:" + kind
++            outside = outside_step_example(kind)
++            negative.append(outside)
++            retain_completed(f"OUTSIDE_{kind}.original.json", outside)
+             for n in GLOBAL_NS:
++                stage = f"global:{kind}:{n}"
+                 row = global_run(kind, n, out)
+-                put_json(out / f"ROW_{kind}_{n}.json", row)
+                 rows.append(row)
++                retain_completed(f"ROW_{kind}_{n}.json", row)
+                 print(json.dumps({"completed": [kind, n], "linf": row["linf_error"], "seconds": row["seconds"]}), flush=True)
++        stage = "final_checks"
++        if len(completed_return_files) != 12 or pending_original is not None:
++            raise RuntimeError("All twelve original local/outside/global returns required")
+         checks = []
+         for kind in ("component", "radial"):
+             r = [x for x in rows if x["kind"] == kind]
+@@ -223,6 +251,9 @@
+                        {"name": "outside_CFL_not_monotone", "passed": all(x["negative_change_demonstrates_failure"] for x in negative)}])
+         result = {"profile": PROFILE, "passed": all(x["passed"] for x in checks), "checks": checks,
+                   "global": rows, "local": local_rows, "outside_CFL": negative,
++                  "completed_return_files": completed_return_files,
++                  "predecessor_source": PREDECESSOR_SOURCE,
++                  "F64_root_width_and_residual_are_not_directed_real_enclosures": True,
+                   "wall_seconds": time.monotonic() - started, "peak_rss_KiB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                   "numpy_version": np.__version__, "python_version": sys.version,
+                   "model_target_encoder_native_calls": 0,
+@@ -232,7 +263,16 @@
+         if not result["passed"]:
+             raise RuntimeError("Predeclared numerical check failed; complete results retained")
+     except BaseException as error:
+-        put_json(out / "FAILURE.json", {"type": type(error).__name__, "message": str(error), "complete_global_rows": len(rows), "original_prefix_retained": True})
++        failure = {"type": type(error).__name__, "message": str(error), "stage": stage,
++                   "complete_global_rows": len(rows), "complete_local_kinds": sorted(local_rows),
++                   "complete_outside_returns": len(negative), "global": rows, "local": local_rows,
++                   "outside_CFL": negative, "completed_return_files": completed_return_files,
++                   "pending_original": pending_original, "prefix_not_relabelled_success": True,
++                   "normal_terminal_and_file_readback_separately_required": True}
++        try:
++            put_json(out / "FAILURE.json", failure)
++        except BaseException as retention_error:
++            error.add_note("Additional failure-original retention error: " + repr(retention_error))
+         raise
+ 
+ 

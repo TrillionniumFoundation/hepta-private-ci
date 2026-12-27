@@ -1,0 +1,7 @@
+{
+  "schema": "repo-audit.prospective-metadata-events.v1",
+  "events": [
+    {"operation": "read-only local metadata display probe", "status": "FAILED", "type": "KeyError", "message": "scope", "cause": "A display probe assumed every known_rows entry had scope, but the row schemas differ by cohort.", "source_changed": false, "scientific_or_payload_calls": 0},
+    {"operation": "read-only display correction", "status": "COMPLETE", "change": "Use actual historical_role and documented per-cohort fields; do not infer optional scope.", "source_changed": false, "scientific_or_payload_calls": 0}
+  ]
+}
