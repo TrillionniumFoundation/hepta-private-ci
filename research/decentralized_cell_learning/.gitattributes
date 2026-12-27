@@ -10,3 +10,5 @@ owner_integration/results/** linguist-generated=true
 # Captured process streams retain their exact bytes, including final blank lines.
 owner_integration/**/*.stdout -whitespace linguist-generated=true
 owner_integration/**/*.stderr -whitespace linguist-generated=true
+# Unified patches preserve context-line whitespace for exact source restoration.
+execution_sources/*.restore.patch -whitespace

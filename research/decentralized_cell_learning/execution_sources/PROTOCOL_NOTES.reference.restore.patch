@@ -1,0 +1,9 @@
+--- PROTOCOL_NOTES.md
++++ PROTOCOL_NOTES.reference.md.gz [decompressed]
+@@ -29,6 +28,0 @@
+-- A secondary local-average control assigns shard j the prior strength
+-  `4 * n_j / n` before sample-count-weighted parameter averaging. These local
+-  objectives sum to the same global objective, so this control separates unequal
+-  feature covariance from duplicating the entire regularizer at every shard.
+-  It was specified after the primary reference results and before executing the
+-  additional control. Both original local-average controls remain in the report.

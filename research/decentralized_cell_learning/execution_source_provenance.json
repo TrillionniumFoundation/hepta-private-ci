@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.executed-source-formatting.v1",
+  "schema": "hepta.executed-source-archive.v2",
   "files": [
     {
       "path": "circuit_growth.py",
@@ -14,6 +14,57 @@
       "committed_sha256": "329e3fcc6905a06e42071ae55edd3f9f663938c8ca49b9c0ce5e75d1888d51bd",
       "exact_executed_source": "execution_sources/batch_comparison.py.gz",
       "change": "Remove one empty line at end of file only; algorithm and every statement unchanged; no experiment rerun or result modification."
+    },
+    {
+      "path": "run_experiment.py",
+      "executed_sha256": "ead8725204cdf36687c6e089db2bccc7dfe7f743182b6be8d720172a247f56a9",
+      "committed_sha256": "75268f82d4c5fd059628476ed9dc775535943f5b36acbef5074b890a5aaf5dec",
+      "exact_executed_source": "execution_sources/run_experiment.reference.py.gz",
+      "archive_sha256": "3f18c8fd27c77351deb7576d35fd54131b92e736af47532cc0e3d72f81e7cf71",
+      "historical_record": "results/reference/results.json",
+      "historical_record_sha256": "e6d355bf3eb89a269006d0272aa24e8995cea2ab20f45d7e18ce52f7992ff98d",
+      "historical_record_field": "runner_sha256",
+      "recovery_base": "run_experiment.py",
+      "recovery_base_sha256": "75268f82d4c5fd059628476ed9dc775535943f5b36acbef5074b890a5aaf5dec",
+      "restoration_patch": "execution_sources/run_experiment.reference.restore.patch",
+      "restoration_patch_sha256": "b82166f2f656c8247d7b7b92315e970389c7c2800f905365be995a59cd80074d",
+      "recovery_method": "Reverse only the five known later proportional-prior-control edits: optional solve strength, its diagonal use, supplemental algebra field, local control construction, and report field.",
+      "candidate_restorations_verified": 1,
+      "change": "Historical bytes restored from the explicitly known later edit; exact original execution hash verified. This archive was created during delivery review, not claimed to have been captured before the original run. Original results and their hashes remain unchanged."
+    },
+    {
+      "path": "PROTOCOL_NOTES.md",
+      "executed_sha256": "c8ab02f5107387b865189284bfc91c9fadc52e7bd3b4e4187f298912d783309c",
+      "committed_sha256": "e8e2fcfaaa9563281294ebd7c2e7bf95ba54dd1185208ddd9f77f226bf356cde",
+      "exact_executed_source": "execution_sources/PROTOCOL_NOTES.reference.md.gz",
+      "archive_sha256": "91c608d9d1d5172d84ed979a13098cee62107c97881c257fa6536b4775bc3b3a",
+      "historical_record": "results/reference/results.json",
+      "historical_record_sha256": "e6d355bf3eb89a269006d0272aa24e8995cea2ab20f45d7e18ce52f7992ff98d",
+      "historical_record_field": "protocol_notes_sha256",
+      "recovery_base": "PROTOCOL_NOTES.md",
+      "recovery_base_sha256": "e8e2fcfaaa9563281294ebd7c2e7bf95ba54dd1185208ddd9f77f226bf356cde",
+      "restoration_patch": "execution_sources/PROTOCOL_NOTES.reference.restore.patch",
+      "restoration_patch_sha256": "8f540695b560c3258a4f7ef8f0c6db9ee73733821b498ff67871402fa6814a7b",
+      "recovery_method": "Remove only the later six-line secondary local-average control paragraph, leaving all preceding timing/stopping clarifications unchanged.",
+      "candidate_restorations_verified": 1,
+      "change": "Historical bytes restored from the explicitly known later edit; exact original execution hash verified. This archive was created during delivery review, not claimed to have been captured before the original run. Original results and their hashes remain unchanged."
+    },
+    {
+      "path": "circuit_growth.py",
+      "executed_sha256": "0e02507af6a34fe5847392ced55d892468aee99eb28612c412ab4814a67b5c8b",
+      "committed_sha256": "8235762481d67e5b5cfde58621a038cdeec2aa8a210dbe8f9c14598ebca6bb35",
+      "exact_executed_source": "execution_sources/circuit_growth.failed.py.gz",
+      "archive_sha256": "4386fe827afe515438b9d773dace4a30bc21d105a6ac7ce5e9ed2e4f81f68d59",
+      "historical_record": "results/circuit_execution_failure.json",
+      "historical_record_sha256": "24adeca93098670f02719b50c3622a287a7a1a7b74498f79ae967d2ef456db18",
+      "historical_record_field": "runner_sha256",
+      "recovery_base": "execution_sources/circuit_growth.py.gz [decompressed]",
+      "recovery_base_sha256": "63e3d024faf3fcb86c4d6c26ac7dc3fc95f3c8ea03c481df5e7d4f4f5db61d2f",
+      "restoration_patch": "execution_sources/circuit_growth.failed.restore.patch",
+      "restoration_patch_sha256": "34e12dd6dd935573c2836342a41cd81706c8cf2d4bfa8352b0eeb475828cf028",
+      "recovery_method": "Reverse the exact documented serialization repair: replace the prediction_-prefixed keyword dictionary with **predictions. No other byte changes.",
+      "candidate_restorations_verified": 1,
+      "change": "Historical bytes restored from the explicitly known later edit; exact original execution hash verified. This archive was created during delivery review, not claimed to have been captured before the original run. Original results and their hashes remain unchanged."
     }
   ]
 }
