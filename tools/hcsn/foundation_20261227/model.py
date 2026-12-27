@@ -10,7 +10,21 @@ import numpy as np
 from .artifacts import CheckpointReader
 from .hcsn_adapter import HCSNCell, HCSNState
 from .program import (CHANNELS, FAMILIES, GRIDS, MODEL_SCHEMA, coordinates,
-                      family_name, knowledge_field, specification, tensor_specs)
+                      family_name, knowledge_field, source_identity, specification,
+                      tensor_specs)
+
+
+def _unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate head patch JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _nonfinite_json_constant(value):
+    raise ValueError(f"nonfinite head patch JSON constant: {value}")
 
 
 class StructuredStem:
@@ -22,11 +36,22 @@ class StructuredStem:
         self.metadata = self.reader.manifest["metadata"]
         if self.metadata.get("schema") != MODEL_SCHEMA:
             raise ValueError("not a structured HCSN parameter-field model")
-        expected = specification(self.metadata.get("label"))
-        for key in ("grid", "stored_parameter_count", "channel_order", "coordinate_bounds",
-                    "coordinate_order", "families", "roles"):
-            if self.metadata.get(key) != expected[key]:
+        label = self.metadata.get("label")
+        if type(label) is not str or label not in GRIDS:
+            raise ValueError("unknown model scale")
+        expected = specification(label)
+        if set(self.metadata) != set(expected) | {"compiler_source_sha256"}:
+            raise ValueError("model metadata fields do not match the exact specification")
+        for key, value in expected.items():
+            actual = json.dumps(self.metadata[key], sort_keys=True, allow_nan=False)
+            if actual != json.dumps(value, sort_keys=True, allow_nan=False):
                 raise ValueError(f"model specification mismatch: {key}")
+        compiler = self.metadata["compiler_source_sha256"]
+        if (type(compiler) is not str or len(compiler) != 64
+                or any(char not in "0123456789abcdef" for char in compiler)):
+            raise ValueError("invalid compiler source identity")
+        if compiler != source_identity():
+            raise ValueError("checkpoint compiler source differs from the loaded program")
         if self.reader.manifest["counts"]["parameter_scalars"] != expected["stored_parameter_count"]:
             raise ValueError("actual scalar count differs from model specification")
         self.grid = tuple(self.metadata["grid"])
@@ -161,9 +186,33 @@ class StructuredStem:
         return payload
 
     def load_heads(self, path):
-        payload = json.loads(Path(path).read_text())
+        """Load an exact base-bound research patch, including explicit rollback.
+
+        The supplied generation may be older than the current local generation.
+        This is a local restore facility, not production monotone admission or a
+        quality/authority decision. A production owner must supply those gates.
+        """
+        with Path(path).open("rb") as stream:
+            raw = stream.read((1 << 20) + 1)
+        if len(raw) > 1 << 20:
+            raise ValueError("head patch exceeds its bounded JSON envelope")
+        payload = json.loads(raw, object_pairs_hook=_unique_json_object,
+                             parse_constant=_nonfinite_json_constant)
+        fields = {"schema", "base_digest", "model_digest", "generation", "shape", "dtype", "heads"}
+        if not isinstance(payload, dict) or set(payload) != fields:
+            raise ValueError("head patch fields do not match the exact schema")
         if payload.get("schema") != "hepta.hcsn.stem.head-patch.v1" or payload.get("base_digest") != self.base_digest:
             raise ValueError("head patch base identity mismatch")
+        shape = payload["shape"]
+        if (not isinstance(shape, list) or any(type(dim) is not int for dim in shape)
+                or shape != [7, 14, 14] or payload["dtype"] != "float32"):
+            raise ValueError("head patch declared shape or dtype mismatch")
+        heads = payload["heads"]
+        if (not isinstance(heads, list) or len(heads) != 7
+                or any(not isinstance(rows, list) or len(rows) != 14 for rows in heads)
+                or any(not isinstance(row, list) or len(row) != 14 for rows in heads for row in rows)
+                or any(type(value) not in (int, float) for rows in heads for row in rows for value in row)):
+            raise ValueError("head patch requires a numeric 7x14x14 array")
         value = np.asarray(payload["heads"], dtype=np.float32)
         if value.shape != (7,14,14) or not np.all(np.isfinite(value)):
             raise ValueError("invalid head coefficients")
