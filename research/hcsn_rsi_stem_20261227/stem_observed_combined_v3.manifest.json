@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.hcsn.stem.observed-combined.v3",
+  "source_files": [
+    {
+      "path": "/home/alex/hcsn_stem49878/data/attribution_observations_retrospective_v2.npz",
+      "sha256": "bb3a7dd0eb0171ef5d9233a1fdc552f2e15aab85b22de0da562231719b167f6e",
+      "bytes": 3556403,
+      "source_kind": "observation_request",
+      "windows": 6276,
+      "manifest_path": "/home/alex/hcsn_stem49878/data/attribution_observations_retrospective_v2.manifest.json",
+      "manifest_sha256": "9d02111f627db7a9d68c509cd25a54a425cc493e1b530169e97e8d4999dee317"
+    },
+    {
+      "path": "/home/alex/hcsn_stem49878/data/terminal_combined389_retrospective_v2.npz",
+      "sha256": "be20b14250a186a342666c9e0c2c84d16bbc25bcbf38f7886da4ff23ff12f88f",
+      "bytes": 317887,
+      "source_kind": "terminal_episode",
+      "windows": 389,
+      "manifest_path": "/home/alex/hcsn_stem49878/data/terminal_combined389_retrospective_v2.manifest.json",
+      "manifest_sha256": "1f15ddd154ac22bad407823f220a0c63fafc37e38910ed9e279def39568e5f73"
+    }
+  ],
+  "source_window_counts": {
+    "observation_request": 6276,
+    "terminal_episode": 389
+  },
+  "windows": 6665,
+  "timesteps_per_window": 24,
+  "event_presentations": 159960,
+  "unique_quote_timestamps": 74072,
+  "unique_exact_quote_histories": 6276,
+  "repeated_exact_quote_history_presentations": 389,
+  "repeated_exact_quote_history_rate": 0.05836459114778695,
+  "quote_event_repeat_presentation_rate": 0.5369342335583895,
+  "next_observation_targets": 153295,
+  "value_targets": 389,
+  "action_targets": 0,
+  "sample_weights_added": false,
+  "time_cutpoints_ms": [
+    1793137239082,
+    1793153231677
+  ],
+  "split": {
+    "train": {
+      "windows": 5269,
+      "source_counts": {
+        "observation_request": 4898,
+        "terminal_episode": 371
+      },
+      "unique_quote_timestamps": 56424,
+      "next_observation_targets": 121187,
+      "value_targets": 371,
+      "observation_time_min": 1791365194757,
+      "observation_time_max": 1793137211980
+    },
+    "development": {
+      "windows": 135,
+      "source_counts": {
+        "observation_request": 126,
+        "terminal_episode": 9
+      },
+      "unique_quote_timestamps": 1630,
+      "next_observation_targets": 3105,
+      "value_targets": 9,
+      "observation_time_min": 1793137239082,
+      "observation_time_max": 1793153206384
+    },
+    "test": {
+      "windows": 1261,
+      "source_counts": {
+        "observation_request": 1252,
+        "terminal_episode": 9
+      },
+      "unique_quote_timestamps": 16018,
+      "next_observation_targets": 29003,
+      "value_targets": 9,
+      "observation_time_min": 1793153231677,
+      "observation_time_max": 1793745112571
+    }
+  },
+  "cross_split_timestamp_intersections": {
+    "train_development": 0,
+    "train_test": 0,
+    "development_test": 0
+  },
+  "source_binding": "source_kind + source_id + source_index point into immutable v2 provenance; source_partition preserved",
+  "normalization": "none fitted; fit train only",
+  "events_raw_fields": [
+    "bid_relative_first_bps",
+    "ask_relative_first_bps",
+    "mid_relative_first_bps",
+    "spread_bps",
+    "log1p_delta_seconds",
+    "age_seconds",
+    "selected_side_final_only",
+    "selected_action_known_final_only"
+  ],
+  "next_observation_raw_fields": [
+    "bid_relative_first_bps",
+    "ask_relative_first_bps",
+    "mid_relative_first_bps",
+    "spread_bps"
+  ],
+  "value_units": "historical IB PAPER roundtrip USD after reported execution commissions",
+  "value_scope": "behavior-bound observed selected-side value only; no policy-gradient/counterfactual claim",
+  "outcome_time_limit": "terminal rows lack explicit settlement observed_at; retrospective partition only",
+  "exposure": "historical corpus; 54 value labels previously exposed; no prospective or blind holdout claim",
+  "availability": "all observation-only windows have value_mask false; no synthetic values or action labels",
+  "artifact": {
+    "path": "/home/alex/hcsn_stem49878/data/stem_observed_combined_v3.npz",
+    "bytes": 3843719,
+    "sha256": "d8acf5400b739f02de7d0723c6771e24d84d7e203ad5c9b8cea771ed71cb2293"
+  }
+}
