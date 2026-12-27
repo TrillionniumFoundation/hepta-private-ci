@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.minilm.exact-UTF8-byte-splices.v1",
+  "parent_index": "f1e3580856d5645fa0786a67840d723d06bbb0cb",
+  "old_root": "/dev/shm/ndu-mm384-split-282018-v1",
+  "new_root": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+  "semantics": "Require each full pinned parent, match exact old UTF-8 bytes at byte_offset, replace that span, then verify full new bytes/SHA. Reverse restores the exact parent. Offsets and lengths are UTF-8 bytes, not JS UTF-16 positions. Historical values are retained; metadata separately identifies the new selected root.",
+  "targets": [
+    {
+      "name": "byte_inputs.py",
+      "parent_blob": "42ba316e509643620ad52e282e35488e46a65a0b",
+      "parent_pin": {
+        "bytes": 9417,
+        "sha256": "55b48768093e59a931f4a8b11e2ed9517b00a5810356d34dabad8ff5dfb050d5"
+      },
+      "expected_new_blob": "3bd826793dac3344a432c0eeaebdd0453e919269",
+      "new_pin": {
+        "bytes": 9429,
+        "sha256": "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6"
+      },
+      "byte_offset": 234,
+      "delete_bytes": 33,
+      "insert_bytes": 45,
+      "old_utf8": "dev/shm/ndu-mm384-split-282018-v1",
+      "new_utf8": "home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "minilm_start.py",
+      "parent_blob": "929f1e820be9b6e587bfc0667d949a5c84918b72",
+      "parent_pin": {
+        "bytes": 3176,
+        "sha256": "57d63af4aec305767aa95fdb08adb3ceae48c1c7e13ea73183930f0629ef7a26"
+      },
+      "expected_new_blob": "1c5c7afe2088d7fdaaf23dc458567c69be5e50d3",
+      "new_pin": {
+        "bytes": 3188,
+        "sha256": "df3cb75987d3907c48f67aa842ca8d0ae0d35e60742b6a43a906207ed28a19be"
+      },
+      "byte_offset": 218,
+      "delete_bytes": 33,
+      "insert_bytes": 45,
+      "old_utf8": "dev/shm/ndu-mm384-split-282018-v1",
+      "new_utf8": "home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "split_host.py",
+      "parent_blob": "8df226e8b69bd8bf7d435a0b60e912b9b1d28b51",
+      "parent_pin": {
+        "bytes": 11427,
+        "sha256": "d2c2150cbe8595627ae93adb6337b05f635854a374935786d58e99fcbf9be6af"
+      },
+      "expected_new_blob": "7db73babf7d65d0ef287b792f7db4e06d1e89e5e",
+      "new_pin": {
+        "bytes": 11439,
+        "sha256": "7c134f3686f296f8175d352ca44a25054f9c16109211f37d1a498bf9349b7a4f"
+      },
+      "byte_offset": 481,
+      "delete_bytes": 33,
+      "insert_bytes": 45,
+      "old_utf8": "dev/shm/ndu-mm384-split-282018-v1",
+      "new_utf8": "home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "TREE.json",
+      "parent_blob": "03950e3236a1c7cbf5b8869a2f521c0c0312a2dd",
+      "parent_pin": {
+        "bytes": 1559853,
+        "sha256": "952036295d55891a50a533772f0ce965c7c06b0ecd895aeaff69e9e4faec4ff1"
+      },
+      "expected_new_blob": "1699f1f8d0a8a254a4e73de393ee8f1ca515e6ba",
+      "new_pin": {
+        "bytes": 1559865,
+        "sha256": "4d23c44dbc10b20ef39a791c5da1b115bff197e484bd91bbc15acbf501f7b0e9"
+      },
+      "byte_offset": 111,
+      "delete_bytes": 33,
+      "insert_bytes": 45,
+      "old_utf8": "dev/shm/ndu-mm384-split-282018-v1",
+      "new_utf8": "home/qian-qi/.cache/ndu-mm384-split-282018-v2",
+      "forward_exact": true,
