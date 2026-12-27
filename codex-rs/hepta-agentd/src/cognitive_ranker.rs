@@ -12,6 +12,7 @@ use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
 use codex_hepta_bellman_operator::LoadedTabularOperatorV1;
+#[cfg(not(feature = "hia-native"))]
 use codex_hepta_bellman_operator::TabularPayloadError;
 use codex_hepta_bellman_operator::TabularPayloadPinV1;
 use codex_hepta_contracts::AgentId;
