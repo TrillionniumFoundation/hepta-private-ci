@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.ndu.f2-plugin-bias-safe-step.root-source-review.v1",
+  "status": "FULL_SOURCE_REVIEWED_BEFORE_ONE_INVOCATION",
+  "source_bundle": {
+    "blob": "997e6ddf56b021ffddf7c8b699cf5c9ad4b50c84",
+    "bytes": 17424,
+    "sha256": "5bfece8352adaa33b0242c4dc45bff19b78ca1014f8031aba5e83bf5a336e6dd"
+  },
+  "source": "504f14ca24593d10142cb8d202049faf13cecaa9cc95b4283dcf2998298d8510",
+  "checks": [
+    "All 249 source lines and the full mathematical README read",
+    "Source bundle and both member bytes/hash bindings verified",
+    "F2 value, slope and law-changing score identities derived independently",
+    "All three biased quantities and their signed errors agree with the closed form",
+    "Global Hessian bound follows analytically from monotone denominator on the entire legal interval",
+    "Capped step and conservative lower bound are distinguished from the inapplicable unconstrained bound",
+    "BigInt-only mathematical values, bounded operations, no external input or I/O",
+    "Failure prefixes, partial flow outputs and work counters retained"
+  ],
+  "allowed_invocations": 1,
+  "fixed_fixtures": 2,
+  "fixed_flow_evaluations": 4,
+  "fixed_mathematical_assertions": 40,
+  "actual_result": null,
+  "scope": "A finite exact mathematical check, not model training, calibrated risk or natural multimodal performance."
+}
