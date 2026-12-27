@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.english384.common-clock-request-template.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/run_v1/pycache",
+      "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/source_v1/minilm_start.py",
+      "--source-freeze-sha",
+      "abe56598c20e2741ed9a6c50d8f8bdd35179075fcec36e9a3176709517ade6bb",
+      "--authority-sha",
+      null
+    ],
+    "cwd": "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 3221225472,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-english384-common-clock-joint-282018167c22-v1"
+  },
+  "authority_path": "/dev/shm/ndu-english384-common-clock-joint-282018167c22-v1/transport_v1/AUTH.common_clock.json",
+  "required_authority_slot": "request.args[9] is actual whole UTF8 SHA256 of Root-approved, create-only materialized authority",
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "bytes": 5185,
+    "sha256": "abe56598c20e2741ed9a6c50d8f8bdd35179075fcec36e9a3176709517ade6bb"
+  },
+  "required_materialization": "36 exact source files, approved AUTH and three accepted Fraction sidecars; full twice-hash receipt; run_v1 absent",
+  "allowed_authority_fields": [
+    "approved",
+    "source_publication",
+    "source_freeze",
+    "expires_at_ms"
+  ],
+  "existing_inputs": "270 exact original fit members + original MF/RESULT; all pins/metadata preserved",
+  "actual_H": null,
+  "actual_result": null,
+  "actual_root_acceptance": null,
+  "scientific_forwards": 0,
+  "task_fits": 0,
+  "preference_fits": 0,
+  "critic_fits": 1,
+  "fixed_updates": 200,
+  "scalar_teacher_calls": 1,
+  "post_export_original_integer_readout_rows": 320,
+  "nominal_policy_replays": 64,
+  "old_13_replayed": false,
+  "new_episode_profile": "T0 two sequential prefix services; post-prefix deadline9; Episode deadline11",
+  "risk_constrained_optimum_claimed": false,
+  "quality_or_production_adoption_implied_by_H0": false,
+  "same_run_witness": "fixed capital and unconstrained regret post-analysis, no new fit or rollout"
+}
