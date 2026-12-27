@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE155.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a92ba94b3daf3c88ce496e07dc8151c9b558b34c/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE159.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2270ee0b20b44415db659069dcb7570f435adf70/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -319,6 +319,8 @@
 [接手后失去教师答案](ORDER_CENSOR.md)重新生成下一批。共享在 24 种顺序中有一次总分转负。按过去得分选学生仅 8 种满足各项约束，全体未见任务没有接手。
 
 [抽查用提议长度](ORDER_LENGTHS.md)覆盖停止反馈的 72 组轨迹。发布聚合计数用于独立计算抽查功效，未公开逐请求记录。
+
+[02:55 两仓主干复查](UPDATE159.md)核对新增五臂时钟门。固定按比例混合不能保住原版平均回报。按各组等权重算，门控 Adam 的分布外占比临界值为 4.23% 和 5.15%。
 
 ## 阻碍真实部署的证据缺口
 
