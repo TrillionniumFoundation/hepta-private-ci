@@ -62,7 +62,7 @@ def propagate(sizes,y,k,decision):
 def trace(d,w,r):
     def decision(ix,prev,last,gap):
         parts = tuple(a[ix] for a in d["signal"])
-        z = design(w,parts,d["pos"][ix],prev,last,gap,"main")
+        z = d.get('transform',design)(w,parts,d["pos"][ix],prev,last,gap,"main")
         return compare(z,r)
     return propagate(d["sizes"],d["y"],r.shape[1],decision)
 

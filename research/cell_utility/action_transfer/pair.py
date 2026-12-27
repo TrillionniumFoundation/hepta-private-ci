@@ -20,7 +20,7 @@ def check(z,h,k,msg):
         need(np.array_equal(msg[2*g]+msg[2*g+1],stats(whole,k,h,g)),"pair statistics")
 
 
-def core(z,h,a,k,msg):
+def core(z,h,a,k,msg,project=None):
     total = sum(msg.values())
     rows,pooled = [],[]
     up = down = 0
@@ -35,7 +35,9 @@ def core(z,h,a,k,msg):
         for j in (p,p+1):
             w = basis(restore(packet,len(total)),z[1],k)
             d = source(z,h,a,j,w)
-            v = design(w,d["signal"],d["pos"],d["prev"],*d["hist"].T,"main")
+            if project is not None:
+                project(d)
+            v = d.get("transform",design)(w,d["signal"],d["pos"],d["prev"],*d["hist"].T,"main")
             item = equation(v,d["y"],k)
             up += item[2]
             rows.append(item)

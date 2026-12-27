@@ -44,7 +44,7 @@ def source(z,h,data,p,w):
 
 
 def given(d,w,r):
-    z = design(w,d["signal"],d["pos"],d["prev"],*d["hist"].T,"main")
+    z = d.get('transform',design)(w,d["signal"],d["pos"],d["prev"],*d["hist"].T,"main")
     return compare(z,r)
 
 
@@ -63,7 +63,7 @@ def roll(d,w,r,limit,expected=None):
         ix = np.flatnonzero(j<sizes)
         v = loc[ix]+j
         inp = tuple(row[v] for row in d["signal"])
-        block = design(w,inp,d["pos"][v],state[ix],last[ix],wait[ix],"main")
+        block = d.get('transform',design)(w,inp,d["pos"][v],state[ix],last[ix],wait[ix],"main")
         pred,margin = compare(block,r)
         now = np.where(margin>limit,pred,0)
         need(np.all(~live[ix]|(now==teacher[v])),"prefix")

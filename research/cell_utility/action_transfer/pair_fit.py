@@ -15,7 +15,7 @@ from .stack import history,packets
 from .pair import check,core,calibrate
 
 
-def filtered(a,k):
+def filtered(a,k,project=None):
     use = a["shard"]>=2
     rows = np.repeat(use,a["sizes"])
     lengths = np.diff(a["ptr"])
@@ -24,7 +24,7 @@ def filtered(a,k):
     z = layout(d,k,False)
     h = history(d["sizes"],d["y"],k)
     msg,_ = packets(z,h,k,range(2,8))
-    return core(z,h,d,k,msg)[-1]
+    return core(z,h,d,k,msg,project)[-1]
 
 
 def run(root):
