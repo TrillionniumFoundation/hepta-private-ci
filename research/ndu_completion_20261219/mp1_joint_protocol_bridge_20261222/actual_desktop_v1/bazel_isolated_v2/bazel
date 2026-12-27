@@ -1,0 +1,16 @@
+#!/usr/bin/python3.12
+import os
+import sys
+
+if sys.argv[1:] != ["mod", "deps", "--lockfile_mode=update"]:
+    raise SystemExit("fixed Bazel lock-update argv required")
+root = "/home/qian-qi/.cache/ndu-mp1-joint-protocol-282018-v1/bazel_isolated_v2"
+exe = "/home/qian-qi/.local/bin/bazelisk"
+os.execv(exe, [
+    exe,
+    "--output_user_root=" + root + "/user_root",
+    *sys.argv[1:],
+    "--repo_contents_cache=" + root + "/repo_contents",
+    "--repository_cache=" + root + "/downloads",
+    "--disk_cache=" + root + "/disk",
+])

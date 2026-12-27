@@ -1,0 +1,210 @@
+{
+  "schema": "mp1-joint-rust-actual-summary-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_head": "973ae6a0dd726a261dd856a994057681e576f7fb",
+  "candidate": {
+    "blob": "ac738d9da2f0006c4203e60e084c610690d6fb37",
+    "bytes": 543128,
+    "sha256": "714d9e3b7b4d06b47cec510b1414d687c835b48b634243be490cb67f7c3df70b"
+  },
+  "gates": [
+    {
+      "name": "bazel_isolated_gate",
+      "job_id": "1a2b9c27ab2-49c7-1945",
+      "exit_code": 0,
+      "full": true,
+      "durable": true,
+      "stdout": {
+        "bytes": 18,
+        "sha256": "3e7b29182cce6e36002b75542488111789f464957b5728ab4de90ab2cf4c4fe3"
+      },
+      "stderr": {
+        "bytes": 6338,
+        "sha256": "3feb31b15354def15f4de17b8872d8d7cc971d7d5b4fa77cee6d252ed1115152"
+      }
+    },
+    {
+      "name": "test",
+      "job_id": "1a2b9ca1782-49c7-19b8",
+      "exit_code": 0,
+      "full": true,
+      "durable": true,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 31581,
+        "sha256": "86f77c272318e6ff7dd7c8aa4b9fbf24f122b4175fd611745eb5986fc1ae8520"
+      }
+    },
+    {
+      "name": "fix",
+      "job_id": "1a2b9cb9fbb-49c7-19d4",
+      "exit_code": 0,
+      "full": true,
+      "durable": true,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 6554,
+        "sha256": "413f51903560d21a5c108fdb6bcd657edc9bbc1fe90dec603dd4d1a3843bb5a5"
+      }
+    },
+    {
+      "name": "fmt",
+      "job_id": "1a2b9cc3ee8-49c7-19e9",
+      "exit_code": 0,
+      "full": true,
+      "durable": true,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "tests": {
+    "summary": "     Summary [   2.522s] 171 tests run: 171 passed, 0 skipped",
+    "pass_lines": 171,
+    "new_case_lines": [
+      "        PASS [   0.008s] (164/171) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::joint_protocol::tests::clean_menu_uses_one_supported_action_and_original_emit_cost",
+      "        PASS [   0.008s] (165/171) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::joint_protocol::tests::complete_joint_menu_selects_once_and_stays_pending",
+      "        PASS [   0.008s] (166/171) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::joint_protocol::tests::invalid_law_and_stale_snapshot_leave_the_entire_owner_unchanged",
+      "        PASS [   0.009s] (167/171) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::joint_protocol::tests::joint_correlation_changes_choice_with_identical_marginals",
+      "        PASS [   0.008s] (168/171) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::joint_protocol::tests::original_protocol_requires_output_ack_after_joint_choice"
+    ],
+    "stderr_pin": {
+      "bytes": 31581,
+      "sha256": "86f77c272318e6ff7dd7c8aa4b9fbf24f122b4175fd611745eb5986fc1ae8520"
+    },
+    "stdout_pin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tests_after_fix_or_fmt": 0,
+  "final_files": [
+    {
+      "bytes": 540,
+      "candidate_equal": true,
+      "lines": 24,
+      "metadata": {
+        "st_ctime_ns": "1798412392970631151",
+        "st_dev": 2050,
+        "st_gid": 1000,
+        "st_ino": 55216265,
+        "st_mode": 33152,
+        "st_mtime_ns": "1798412392233654158",
+        "st_nlink": 1,
+        "st_size": 540,
+        "st_uid": 1000
+      },
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "sha256": "29860b0d254548cfea91746209578362d727f85595a3229a1317232dc7bb5ed5"
+    },
+    {
+      "bytes": 419858,
+      "candidate_equal": true,
+      "lines": 18835,
+      "metadata": {
+        "st_ctime_ns": "1798412393484615105",
+        "st_dev": 2050,
+        "st_gid": 1000,
+        "st_ino": 54553050,
+        "st_mode": 33152,
+        "st_mtime_ns": "1798412393367618757",
+        "st_nlink": 1,
+        "st_size": 419858,
+        "st_uid": 1000
+      },
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "a3960a2fb5ee30a470f064bc4e685e77b8d7b759dba6c9199ac65897e408dd71"
+    },
+    {
+      "bytes": 8164,
+      "candidate_equal": true,
+      "lines": 223,
+      "metadata": {
+        "st_ctime_ns": "1798412393952600494",
+        "st_dev": 2050,
+        "st_gid": 1000,
+        "st_ino": 55192358,
+        "st_mode": 33152,
+        "st_mtime_ns": "1798412393790605552",
+        "st_nlink": 1,
+        "st_size": 8164,
+        "st_uid": 1000
+      },
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "sha256": "f664793139bef3196b4ca4f6345bf97fddb0e1d17784bfb6cc2431a8530cb4e5"
+    },
+    {
+      "bytes": 10156,
+      "candidate_equal": true,
+      "lines": 247,
+      "metadata": {
+        "st_ctime_ns": "1798412393952600494",
+        "st_dev": 2050,
+        "st_gid": 1000,
+        "st_ino": 55192416,
+        "st_mode": 33152,
+        "st_mtime_ns": "1798412393952600494",
+        "st_nlink": 1,
+        "st_size": 10156,
+        "st_uid": 1000
+      },
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_joint_protocol.rs",
+      "sha256": "36f95464df324f9f67809f886de8e95f3b64f2e5a8d3ff0b1918c568fc3331a8"
+    },
+    {
+      "bytes": 7828,
+      "candidate_equal": false,
+      "lines": 226,
+      "metadata": {
+        "st_ctime_ns": "1798413502072044991",
+        "st_dev": 2050,
+        "st_gid": 1000,
+        "st_ino": 55216273,
+        "st_mode": 33152,
+        "st_mtime_ns": "1798413502072044991",
+        "st_nlink": 1,
+        "st_size": 7828,
+        "st_uid": 1000
+      },
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_joint_protocol_tests.rs",
+      "sha256": "7fac795d3602bf558a49bf14d0729f132b9d15def291f3bfd765ab392e8234b0"
+    }
+  ],
+  "module_lock": {
+    "bytes": 1750757,
+    "metadata": {
+      "st_ctime_ns": "1798412252244994254",
+      "st_dev": 2050,
+      "st_gid": 1000,
+      "st_ino": 53350746,
+      "st_mode": 33152,
+      "st_mtime_ns": "1798412252244994254",
+      "st_nlink": 1,
+      "st_size": 1750757,
+      "st_uid": 1000
+    },
+    "path": "MODULE.bazel.lock",
+    "sha256": "0e69d65397445cb33f2b811d46d221099452059e76433598586d646f7d8e6f29"
+  },
+  "final_delta": {
+    "files": 5,
+    "additions": 484,
+    "deletions": 1,
+    "candidate_to_final_hunks": 2,
+    "candidate_to_final_additions": 5,
+    "candidate_to_final_deletions": 2
+  },
+  "operation_count": 13,
+  "normal_ref_mutations": 0
+}

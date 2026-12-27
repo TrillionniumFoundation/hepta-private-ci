@@ -1,0 +1,23 @@
+--- a/codex-rs/hepta-ndu/src/modality_portfolio_joint_protocol_tests.rs
++++ b/codex-rs/hepta-ndu/src/modality_portfolio_joint_protocol_tests.rs
+@@ -76,7 +76,10 @@
+ }
+ 
+ fn call(current: &mut Option<SessionV1>, fields: &[String]) -> Result<String, JointProtocolError> {
+-    super::command(current, &fields.iter().map(String::as_str).collect::<Vec<_>>())
++    super::command(
++        current,
++        &fields.iter().map(String::as_str).collect::<Vec<_>>(),
++    )
+ }
+ 
+ #[test]
+@@ -178,7 +181,7 @@
+         fields[index] = value.into();
+         cases.push(fields);
+     }
+-    let mut duplicate = base.clone();
++    let mut duplicate = base;
+     duplicate[28] = duplicate[23].clone();
+     cases.push(duplicate);
+     for fields in cases {
