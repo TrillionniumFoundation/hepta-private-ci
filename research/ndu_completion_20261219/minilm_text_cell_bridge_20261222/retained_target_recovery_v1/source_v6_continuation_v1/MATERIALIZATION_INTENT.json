@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.minilm.source-v6-root-materialization-intent.v1",
+  "source_publication": "727efee4031720f11a949c5fa3d2b00d4416cb33",
+  "review": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/retained_target_recovery_v1/source_v6_continuation_v1/ROOT_SOURCE_REVIEW.json",
+  "hosts": {
+    "desktop": {
+      "host": "desktop",
+      "executable": "/usr/bin/python3.12",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        {
+          "file": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/retained_target_recovery_v1/source_v6_continuation_v1/materialize_source_v6.py",
+          "pin": {
+            "bytes": 33615,
+            "sha256": "0d30e7c0160b0976d48a19df27ddb5f989bd495331a1693b045169119e9fad9b"
+          }
+        },
+        "--config-sha",
+        "1512463d2f8ea215f6cd6385f907d5002ffe116564ca468eef4f07a6f2cdd35a"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "env": {},
+      "stdin": {
+        "bytes": 58466,
+        "sha256": "1512463d2f8ea215f6cd6385f907d5002ffe116564ca468eef4f07a6f2cdd35a",
+        "template": "MATERIALIZE_CONFIGS.template.json",
+        "changes": {
+          "approved": true,
+          "source_publication": "727efee4031720f11a949c5fa3d2b00d4416cb33"
+        }
+      },
+      "timeout_seconds": 120,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 10,
+      "idempotency_key": "ndu-mm384-source-v6-materialize-desktop-282018-v1",
+      "actual_dispatch": null,
+      "actual_result": null
+    },
+    "rog": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        {
+          "file": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/retained_target_recovery_v1/source_v6_continuation_v1/materialize_source_v6.py",
+          "pin": {
+            "bytes": 33615,
+            "sha256": "0d30e7c0160b0976d48a19df27ddb5f989bd495331a1693b045169119e9fad9b"
+          }
+        },
+        "--config-sha",
+        "5350242969a85545704e4ba0e1dc21b37c3a7f4e9172c314f8790d3b4fd3ae62"
+      ],
+      "cwd": "/home/qian-qi/.cache",
+      "env": {},
+      "stdin": {
+        "bytes": 58462,
+        "sha256": "5350242969a85545704e4ba0e1dc21b37c3a7f4e9172c314f8790d3b4fd3ae62",
+        "template": "MATERIALIZE_CONFIGS.template.json",
+        "changes": {
+          "approved": true,
+          "source_publication": "727efee4031720f11a949c5fa3d2b00d4416cb33"
+        }
+      },
+      "timeout_seconds": 120,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 10,
+      "idempotency_key": "ndu-mm384-source-v6-materialize-rog-282018-v1",
+      "actual_dispatch": null,
+      "actual_result": null
+    }
+  },
+  "original13_unchanged": true
+}
