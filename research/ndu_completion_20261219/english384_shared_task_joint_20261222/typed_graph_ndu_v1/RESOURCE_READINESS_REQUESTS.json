@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.joint96.resource-readiness-plan.v1",
+  "executed": false,
+  "source": {
+    "name": "provider_source/hepta_compute_base.py",
+    "bytes": 134515,
+    "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2"
+  },
+  "exact_interface": "Existing Router.evaluate via installed normal hepta-compute; no plan/execute/collect in this request pair.",
+  "normal_remote_scope": "Provider/account resource observations only; no allocation or science.",
+  "normal_local_effects": [
+    "Existing controller initialization and database access",
+    "Ordinary nonblocking account lock probe; no lock deletion or override",
+    "Official provider credential/token/quota cache refresh may occur; no auth configuration changes or secret output requested"
+  ],
+  "observations_are_not_reservations": true,
+  "no_automatic_account_rotation": true,
+  "no_Colab_origin_fix_or_success_inferred": true,
+  "requests": [
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "cwd": "/home/qian-qi",
+      "env": {},
+      "timeout_seconds": 240,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 10,
+      "idempotency_key": "ndu-joint96-readiness-colab-qiqian-rog-282018-v1"
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "cwd": "/home/qian-qi",
+      "env": {},
+      "timeout_seconds": 240,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 10,
+      "idempotency_key": "ndu-joint96-readiness-kaggle-qiqian-rog-282018-v1"
+    }
+  ],
+  "provider_observation_work": {
+    "accounts_per_call": 1,
+    "maximum_sequential_launcher_calls": 2,
+    "launcher_timeout_seconds": 90,
+    "launcher_stdout_cap": 4194304
+  },
+  "expected_routes": {
+    "colab": [
+      [
+        "manage",
+        "inventory"
+      ],
+      [
+        "manage",
+        "readiness"
+      ]
+    ],
+    "kaggle": [
+      [
+        "batch",
+        "quota"
+      ],
+      [
+        "batch",
+        "readiness",
+        "--request-id",
+        "assessment-<normal Router generated UUID>"
+      ]
+    ]
+  },
+  "interpretation": [
+    "ready=false with ACCOUNT_OR_REQUEST_BUSY does not establish credential failure",
+    "Save the original response once; no loop, unlocked account or replacement science request",
+    "ready=true is eligibility/readiness only; future source/runtime/provider/profile admission remains necessary",
+    "Prefer cloud when qualified and available; Kaggle needs its own compatible transport/runtime binding",
+    "If all cloud routes remain blocked, the frozen local -I -S -B request is independently qualified only after its own actual H"
+  ]
+}
