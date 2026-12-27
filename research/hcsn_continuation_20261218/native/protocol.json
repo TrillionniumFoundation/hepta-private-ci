@@ -1,0 +1,30 @@
+{
+  "schema": "hcsn.native.renewal-mac.q31.v1",
+  "source_ref": "665bc25d58735ef0386a850aac973df9d71dc903",
+  "source_path": "research/hcsn_moving_boundary_20261218/moving_boundary.py",
+  "source_sha256": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+  "fixed_profile": {
+    "nodes": 16,
+    "cutoff": 3.0,
+    "duration": 0.75,
+    "sigma": 0.6,
+    "relative_drift": -0.12,
+    "initial_margin": 0.38
+  },
+  "q_fractional_bits": 31,
+  "factor_range": [
+    0,
+    2147483648
+  ],
+  "accumulator_input_range": [
+    0,
+    4294967296
+  ],
+  "matrix_operation": "next_mass = mass @ (killed_kernel * target_weights)",
+  "adjoint_scope": "real fixed-matrix state VJP, signed cotangent split into two nonnegative lanes",
+  "integer_literal_derivative_claimed": false,
+  "kernel_preparation_native": false,
+  "case_count": 330,
+  "native_execution_observed": false,
+  "source_protocol_frozen_before_native_execution": true
+}

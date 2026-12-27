@@ -1,0 +1,375 @@
+{
+  "data_files": {
+    "train": {
+      "bytes": 6357543,
+      "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+    },
+    "validation": {
+      "bytes": 657209,
+      "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+    }
+  },
+  "delivery_status": "partial_after_failure",
+  "environment": {
+    "packages": {
+      "numpy": "2.4.6",
+      "pyarrow": "23.0.1",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.1"
+    },
+    "platform": "linux",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "requested_threads": 2
+  },
+  "error": {
+    "message": "'GPTNeoXForCausalLM' object has no attribute 'embed_out'",
+    "traceback": "Traceback (most recent call last):\n  File \"study_source/run_study.py\", line 333, in main\n    run(out, protocol, record)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"study_source/run_study.py\", line 128, in run\n    record['causal_probe'] = causal_probe(model, selections['train'][0])\n                             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"study_source/run_study.py\", line 59, in causal_probe\n    z = model.model.embed_out(h)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1972, in __getattr__\n    raise AttributeError(\n        f\"'{type(self).__name__}' object has no attribute '{name}'\"\n    )\nAttributeError: 'GPTNeoXForCausalLM' object has no attribute 'embed_out'\n",
+    "type": "AttributeError"
+  },
+  "events": [
+    {
+      "elapsed_seconds": 18.751678354000006,
+      "event": "read_dataset_train"
+    },
+    {
+      "elapsed_seconds": 20.15960211699999,
+      "event": "read_dataset_validation"
+    }
+  ],
+  "model": {
+    "files": {
+      "config.json": {
+        "bytes": 698,
+        "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+      },
+      "generation_config.json": {
+        "bytes": 111,
+        "sha256": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090"
+      },
+      "model.safetensors": {
+        "bytes": 28143920,
+        "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 441,
+        "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+      },
+      "tokenizer.json": {
+        "bytes": 2114042,
+        "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4834,
+        "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+      }
+    },
+    "hidden_size": 128,
+    "parameters": 14067712,
+    "requires_grad_count": 0,
+    "state_sha256_before": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6",
+    "vocabulary": 50304
+  },
+  "partitions": {
+    "development": [
+      {
+        "article_index": 17,
+        "article_sha256": "8a981c6525715ff9f54dc993e6287f8984730cac8052433454393d1b1edb3db8"
+      },
+      {
+        "article_index": 12,
+        "article_sha256": "9f94a2de5b79be03371ba649ec6b46361df4718c6836cb697ba1f689bb41fa12"
+      },
+      {
+        "article_index": 56,
+        "article_sha256": "2d32cbddec05194bc0c3b2f056bc21344c33a979a12c41aaa7f24c01db0dfcec"
+      },
+      {
+        "article_index": 18,
+        "article_sha256": "115b0d84ba8d28c177b01bb53af13d42a9c766155347d36b86083caae7b79fbf"
+      },
+      {
+        "article_index": 57,
+        "article_sha256": "b7f68f5a8bfebf3cff7078c822ebeb14a1afa1ae66b6d33cdfde9e1141672518"
+      },
+      {
+        "article_index": 9,
+        "article_sha256": "9c5f6692141e98dde1e57a76d85f234d503e7eb314f2cf7c3223d8b5035a57ae"
+      },
+      {
+        "article_index": 52,
+        "article_sha256": "c4db86eaff9eb6543afaea1c8a6f9b197a24ea98cafe20c4f4ff594f1b5ed4ed"
+      },
+      {
+        "article_index": 53,
+        "article_sha256": "0b4345a4fc89b614c4f1446b3e8a030b8fcfcbb9071cf28001259056ed940a2b"
+      },
+      {
+        "article_index": 58,
+        "article_sha256": "5ecb37f0f8f513073b9ef8a80165b483d611f63be4771e490864838e93eaaae6"
+      },
+      {
+        "article_index": 32,
+        "article_sha256": "82a91de2fa3bd97e7e923be4180ca53e4db2d2008270787b5f8a03cf02a012b0"
+      },
+      {
+        "article_index": 43,
+        "article_sha256": "b1b610c47f4980335df7300bcd0b58b3e5791004073ebce075fdab8f1f52e0fc"
+      },
+      {
+        "article_index": 51,
+        "article_sha256": "c731d8eb5332440fe838a217e7928d63d072dc5c915d9db413c88600933bde2b"
+      },
+      {
+        "article_index": 15,
+        "article_sha256": "d30727264c1fee336df7d329e08bdf520230713e87047f84f15f8316dc30325b"
+      },
+      {
+        "article_index": 37,
+        "article_sha256": "76b172c8afcce355ba9c3826350a6fcd9d1f8d51406783d14458e92a8709b0a4"
+      },
+      {
+        "article_index": 24,
+        "article_sha256": "ead820f5fd355ff74bcf1d27a9c1dc259d2fa0c586fe0b71d8c765b2024d9416"
+      },
+      {
+        "article_index": 59,
+        "article_sha256": "ed7bf5122f6638597993339067b8d25447c60a0b5cbada9ff2170c31e7fc66f0"
+      }
+    ],
+    "protection": [
+      {
+        "article_index": 90,
+        "article_sha256": "7331560e53fd7d057a795b1296c01f774c3db2f808b88525bc0d8466d3a11c55"
+      },
+      {
+        "article_index": 569,
+        "article_sha256": "ecd7369ada1fc1fdce7c605a0c2b26698c2729163b3a2aa8ca2dbcb359ef2374"
+      },
+      {
+        "article_index": 305,
+        "article_sha256": "26a01640003fdfff03f411e6d36621529aafb36d2690192b8b5c1f2a697bca51"
+      },
+      {
+        "article_index": 38,
+        "article_sha256": "45133e237b1a79df0171cfc5be0f04308f2237d005e7c892ae088a482dc6959e"
+      },
+      {
+        "article_index": 146,
+        "article_sha256": "dae90445e4fe2238adae61acb170c2fda520c863a36ed5f3186adf8fe54506f5"
+      },
+      {
+        "article_index": 21,
+        "article_sha256": "281574d92bb5c38036515b07b0d8de263726d6b98aa78e5b0850554fd1fb3a5f"
+      },
+      {
+        "article_index": 540,
+        "article_sha256": "4eae3b2cdc822652434ed99d313e11a176d05577140ab72b7259eb3d33736465"
+      },
+      {
+        "article_index": 491,
+        "article_sha256": "da342c72c9695e88a4cca6397f16bda70083e4136f80eaad043ffa14bee1ad1c"
+      },
+      {
+        "article_index": 312,
+        "article_sha256": "5c7f731156b2f94cc4b94e76b9cf765b094e162c013245f96de0f3c63905d22a"
+      },
+      {
+        "article_index": 617,
+        "article_sha256": "65d8ffe2e48ead8fed45eb3103810b6bb61f5cf075529ce5a7ad330c1959beea"
+      },
+      {
+        "article_index": 30,
+        "article_sha256": "44be958876ce05c75198ff4d5db185e2d0bb414e7be4162c64d1c6f9202b3fbd"
+      },
+      {
+        "article_index": 116,
+        "article_sha256": "9681ec63c8cebfc79f94e86b5e97e9cd63fb08b45a415e35408cea0522666cfb"
+      },
+      {
+        "article_index": 360,
+        "article_sha256": "5c6fffa85954d0ac5d46e4cec63c5c2d33e9e6fd76342b3331295c540c0dffd7"
+      },
+      {
+        "article_index": 433,
+        "article_sha256": "43ce2ee8fe194b61490450dd8df30782e5963752d76ee8f8f39486d8e7700c59"
+      },
+      {
+        "article_index": 170,
+        "article_sha256": "47f125e57855fe8aa4e41d99286bc24453dc8780855bbcb72beb3bcedc2d296c"
+      },
+      {
+        "article_index": 41,
+        "article_sha256": "be700d0a79f1bb1c6728dc3ca45a9f55f7ed2a829b8e886c4815136a10d66d11"
+      }
+    ],
+    "train": [
+      {
+        "article_index": 263,
+        "article_sha256": "683ffff145a0f13230978a0d751ee93e7514f4329639f9562ef7fe31a8e82833"
+      },
+      {
+        "article_index": 183,
+        "article_sha256": "8351ac64c322032013f57669d40b977e71bf465926e52acc8b55c3b4b32b0670"
+      },
+      {
+        "article_index": 251,
+        "article_sha256": "25a3e6393c64c921cccb14b059e09f35f2ca424bf5788b820f96f15ba7d4ef87"
+      },
+      {
+        "article_index": 155,
+        "article_sha256": "e3412fb0c3c88ecf593f63c5dfe94005ed0a41b350df9a4ff181d13bf6b52c97"
+      },
+      {
+        "article_index": 400,
+        "article_sha256": "c7c508f41d64b96473146add0cad1f3847f10baea579b138ad2816b4d94d2556"
+      },
+      {
+        "article_index": 70,
+        "article_sha256": "f98b5e0fc42a435d04c84e00c6a6b59faaa774a36fa8c2e5a34692d30aa143cc"
+      },
+      {
+        "article_index": 114,
+        "article_sha256": "7931d0ed1a14ad08ee1c47d5466827bbb3807b00f1410d5c8aefd5ce2a542229"
+      },
+      {
+        "article_index": 457,
+        "article_sha256": "342703fd8d71f37335921194eac84bd2a9dc3d902f881631541c3d1f80a901cc"
+      },
+      {
+        "article_index": 78,
+        "article_sha256": "2be0a3c1221783efa3b642a4be4afe713638821f8240a699444fdf91de0afe8d"
+      },
+      {
+        "article_index": 542,
+        "article_sha256": "2b9e07868e9d610f171695ce54f12c1d2fd2fcbd7bc281ac27bc0096dde301b0"
+      },
+      {
+        "article_index": 593,
+        "article_sha256": "f36deaa3e806a60edc478051631165b4003e1d55a8e81ef2befc6b6562e50f6d"
+      },
+      {
+        "article_index": 415,
+        "article_sha256": "8927bb05a60b6a7e9eb1e7aba238abba7167ad04c627cb30cf15df6190ea51f2"
+      },
+      {
+        "article_index": 576,
+        "article_sha256": "f225226ebe605cb3d86e8672d16cb28480d8a7947b033201147c2fa014c4a5b3"
+      },
+      {
+        "article_index": 86,
+        "article_sha256": "968b9b3c180838cbdfe0ad2eaef26340f3fc22bab6077ab07aeaa27d379aa2d6"
+      },
+      {
+        "article_index": 345,
+        "article_sha256": "f612d36a60ad953abc22b98a1736f4d23f69f48e5792eee9984eefd9b76b0931"
+      },
+      {
+        "article_index": 126,
+        "article_sha256": "cdfe9d474be0c92349bf6a3597d69908cdd1cbd0fe61cb2fa6b2c51400ba6100"
+      },
+      {
+        "article_index": 248,
+        "article_sha256": "4d1949935be2a0c25d179dfa772fba3756c28b86fdd23499ded6e70f366743af"
+      },
+      {
+        "article_index": 84,
+        "article_sha256": "b8b418aae2ff1b494379eada8b4a4f89ec638fd7b2aa8cdbbb1427684110fc27"
+      },
+      {
+        "article_index": 570,
+        "article_sha256": "75fa094e81ded706838af4f035beb793e79b5cad92f981972a4f4aa278a374d3"
+      },
+      {
+        "article_index": 545,
+        "article_sha256": "cb4a6a071fca4aa36ecc7f43bf0f56588f8ac59f03edf02905646fe977b2b6dd"
+      },
+      {
+        "article_index": 436,
+        "article_sha256": "ad596b6a28ae5ad7e33052f1b9e1771894ffe3557a5bc6e848174bdbf083ef64"
+      },
+      {
+        "article_index": 341,
+        "article_sha256": "2f50d3f138a0d3a776e528a6a77466cd962fb309974dd6d7dc1c8849b1e6718d"
+      },
+      {
+        "article_index": 504,
+        "article_sha256": "7e874595a94e5024ef742e46f26c1851a79e4523ab2af2179090cf6a1f5eab19"
+      },
+      {
+        "article_index": 142,
+        "article_sha256": "2d3153b14c8c9de130c2a4e493b07c9d97a03eb7a39301e01c1f89732aa2e0dd"
+      },
+      {
+        "article_index": 152,
+        "article_sha256": "13fa2723c35ddc0c2e793f2f43007ddeda8b96a465dd42037b9b13b0f1bb6c76"
+      },
+      {
+        "article_index": 108,
+        "article_sha256": "16fefc2e483bec858f3f0ba857d5b30ef794d0d483554966fe72d898daa77899"
+      },
+      {
+        "article_index": 24,
+        "article_sha256": "38001c3a2cd705995a34d90f7a212541a60f37c8c905575fc0a6d55ee4777f34"
+      },
+      {
+        "article_index": 57,
+        "article_sha256": "13a1afeb7752f6dac4c5bff33dba569b52f0713eea133f30d952a9674fea58e5"
+      },
+      {
+        "article_index": 299,
+        "article_sha256": "dd546f703fed42de397733b8bdbc441a3d2b60248b07be674157a9c5081153dd"
+      },
+      {
+        "article_index": 147,
+        "article_sha256": "389853679a01d35f01b33987f10d10ae080a05b1c1277893be55f5d0988c8cf3"
+      },
+      {
+        "article_index": 211,
+        "article_sha256": "70b966eae49186fe5c418bd4e98771e7f5ae776a89aa1e498b2f586ef8d5f727"
+      },
+      {
+        "article_index": 94,
+        "article_sha256": "ef2f0f3824c0ed79cccdb58df641ec08f5e14e360d7ce05a8095b362de3cbd21"
+      }
+    ]
+  },
+  "schema": "pft.shared-softmax.article-study.result.v1",
+  "scientific_execution_status": "failed",
+  "source_manifest": {
+    "PROTOCOL.json": {
+      "bytes": 5518,
+      "sha256": "75b4061bf51200d9f33323c9c666a3fca662fe44240d5251d1b1fe77e631c1b6"
+    },
+    "data_model.py": {
+      "bytes": 5336,
+      "sha256": "ffe02570cea20bf33b0bf89061cd1478be999b59df61f9e956e07d9b6d62fb2c"
+    },
+    "fit.py": {
+      "bytes": 5401,
+      "sha256": "6b34971911390523263f888f3f7ff95aeaaa37fe0a8913418d37114b74dde6f2"
+    },
+    "independent_study.py": {
+      "bytes": 13148,
+      "sha256": "b8514052088a10dba5439229b67866512008457fc73d6492158b2fd49c0d76f9"
+    },
+    "objective.py": {
+      "bytes": 5200,
+      "sha256": "511d83527a6f0a20293b9ce5a1bce9b07eca890f08c2251f62b39041442f47e0"
+    },
+    "run_study.py": {
+      "bytes": 21000,
+      "sha256": "63dcbaade12027b8e201a2d586e540c3599c5ed44bd44813c13a701380522aa3"
+    }
+  },
+  "status": "failed",
+  "timing": {
+    "entry_cpu_through_artifact_preparation_seconds": 14.639336563999999,
+    "entry_wall_through_artifact_preparation_seconds": 20.88208230799998,
+    "model_load_and_environment_seconds": 18.390824995999992,
+    "run_cpu_through_artifact_preparation_seconds": 13.985527157,
+    "run_wall_through_artifact_preparation_seconds": 20.454733996000016
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "official-cpu-reproduction-v1",
+  "request_id": "wsp77-weightloop-official-cpu-20261217-v1",
+  "finished_utc": "2026-12-17T17:57:21.197789+00:00",
+  "protocol_sha256": "7a5d2b4ec8e4e12b75c2361c58f00e72caf6b2cfe3b8087bd949fb04585ab33a",
+  "source_manifest_sha256": "d899815946254b8db1bdcfbfb38ad9bdd154283d16499effc2997f5d76f234b0",
+  "all_author_bytes_unmodified_after_run": true,
+  "commands": [
+    {
+      "name": "author_unittest18",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "/tmp/wsp77_weightloop_official_reproduction/upstream",
+      "exit_code": 0,
+      "status": "completed",
+      "wall_seconds": 0.9766253510024399,
+      "child_cpu_seconds": 0.9726469999999999,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8809c14e7226cb038ac8025ccd0e57788e9393f58f2ace1ac028944a647447aa"
+    },
+    {
+      "name": "author_feedback_demo",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "examples/feedback_demo.py",
+        "--output",
+        "/tmp/wsp77_weightloop_official_reproduction/run/demo"
+      ],
+      "cwd": "/tmp/wsp77_weightloop_official_reproduction/upstream",
+      "exit_code": 0,
+      "status": "completed",
+      "wall_seconds": 0.3291626440041,
+      "child_cpu_seconds": 0.28783699999999995,
+      "stdout_sha256": "be050fed138230c6ef54f1753dbca59a1907aefe8b3e882876a539fc779322a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "wall_seconds": 1.3199115909956163,
+  "child_cpu_seconds": 1.260484,
+  "status": "completed",
+  "scope": "Author 18 tests and synthetic planted demo; no four native scientific task fits, no Hepta model access, no new Hepta holdout or LLM calls."
+}

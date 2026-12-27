@@ -1,0 +1,503 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+   Compiling zeroize v1.9.1
+   Compiling semver v1.0.27
+   Compiling const-oid v0.9.6
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling subtle v2.6.1
+   Compiling der v0.7.10
+   Compiling rustc_version v0.4.1
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling signature v2.2.0
+   Compiling rustix v1.1.6
+   Compiling curve25519-dalek v4.1.3 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/third_party/curve25519-dalek-4.1.3)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+   Compiling linux-raw-sys v0.12.1
+   Compiling syn v3.0.3
+   Compiling syn v2.0.117
+   Compiling spki v0.7.3
+   Compiling pkcs8 v0.10.2
+warning: warning: saw package ID `path+file:///home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/third_party/curve25519-dalek-4.1.3#curve25519-dalek@4.1.3` which wasn't produced by cargo metadata
+   Compiling ed25519 v2.2.3
+   Compiling bitflags v2.13.2
+   Compiling codex-hepta-intuition v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-intuition)
+   Compiling libc v0.2.186
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+   Compiling getrandom v0.4.3
+   Compiling serde_derive v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+   Compiling codex-hepta-wire v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-wire)
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling codex-hepta-plasticity v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-plasticity)
+   Compiling fastrand v2.5.0
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:258:9
+    |
+258 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:270:9
+    |
+270 |         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:309:9
+    |
+309 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:322:9
+    |
+322 |         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:335:9
+    |
+335 |         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:68:5
+   |
+68 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:89:5
+   |
+89 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:432:13
+    |
+432 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:456:13
+    |
+456 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:479:28
+    |
+479 |         let c9_19: u32x8 = unsafe {
+    |                            ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:663:13
+    |
+663 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+   Compiling serde v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling ed25519-dalek v2.2.0
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-cognitive-types)
+   Compiling codex-hepta-contracts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-contracts)
+warning: `curve25519-dalek` (lib) generated 27 warnings
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-neuron)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-cognitive-read)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-learning-ledger)
+   Compiling codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-prompt-registry)
+   Compiling codex-hepta-ndu v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-ndu)
+   Compiling codex-hepta-kg v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-kg)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-prompt-optimizer)
+   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-context-compiler)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-intelligence-eval)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-learning-artifacts)
+   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-objective)
+   Compiling tempfile v3.27.0
+   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/repo/codex-rs/hepta-intelligence)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 36.94s
+────────────
+ Nextest run ID f29d6137-6993-4f32-b889-51638a248c0a with nextest profile: local
+    Starting 94 tests across 3 binaries
+        PASS [   0.008s] ( 1/94) codex-hepta-intelligence canonical::tests::legal_candidate_set_rejects_replay_identity_with_duplicate_semantics
+        PASS [   0.009s] ( 2/94) codex-hepta-intelligence canonical::tests::abstention_stops_before_context_and_evaluation
+        PASS [   0.009s] ( 3/94) codex-hepta-intelligence canonical::tests::key_rotation_and_wrong_owner_receipt_fail_closed
+        PASS [   0.009s] ( 4/94) codex-hepta-intelligence canonical::tests::canonical_selected_path_has_first_class_ndu_and_all_seven_owners
+        PASS [   0.008s] ( 5/94) codex-hepta-intelligence capability_snapshot::tests::absent_optional_capability_composes_without_neural_or_model_artifact
+        PASS [   0.009s] ( 6/94) codex-hepta-intelligence canonical::tests::owner_generation_change_between_call_and_publication_fails_closed
+        PASS [   0.010s] ( 7/94) codex-hepta-intelligence capability_snapshot::tests::declaration_reordering_is_stable_but_replacement_changes_actual_plan
+        PASS [   0.010s] ( 8/94) codex-hepta-intelligence capability_snapshot::tests::duplicate_unknown_and_wrong_owner_are_not_admitted
+        PASS [   0.009s] ( 9/94) codex-hepta-intelligence capability_snapshot::tests::optional_absence_keeps_existing_selection_and_hard_veto_semantics
+        PASS [   0.007s] (10/94) codex-hepta-intelligence capability_snapshot::tests::required_missing_and_fabricated_zero_artifact_reject
+        PASS [   0.008s] (11/94) codex-hepta-intelligence capability_snapshot::tests::optional_add_remove_is_explicit_and_does_not_weaken_requirements
+        PASS [   0.008s] (12/94) codex-hepta-intelligence capability_snapshot::tests::snapshot_binds_core_freshness_and_bounded_unique_requirements
+        PASS [   0.009s] (13/94) codex-hepta-intelligence cell_head_holdout::tests::future_features_and_incomplete_behavior_distribution_are_rejected
+        PASS [   0.010s] (14/94) codex-hepta-intelligence cell_head_policy_artifact::tests::action_order_and_abstention_are_executed_semantics
+        PASS [   0.010s] (15/94) codex-hepta-intelligence cell_head_policy_artifact::tests::every_truncated_prefix_and_trailing_data_are_rejected
+        PASS [   0.036s] (16/94) codex-hepta-intelligence cell_head_holdout::tests::missing_behavior_support_is_not_invented_for_real_abstention
+        PASS [   0.008s] (17/94) codex-hepta-intelligence cell_head_policy_artifact::tests::persisted_policy_reconstructs_exact_head_and_executes_the_same_q24_forward
+        PASS [   0.040s] (18/94) codex-hepta-intelligence cell_head_holdout::tests::file_owner_consumes_then_real_artifact_forwards_drive_existing_estimator
+        PASS [   0.041s] (19/94) codex-hepta-intelligence cell_head_holdout::tests::corrupted_model_is_rejected_after_consumption_without_any_head_call
+        PASS [   0.458s] (20/94) codex-hepta-intelligence evaluated_shadow::tests::durable_stage_records_a_decision_and_retries_after_reopen_without_new_bytes
+        PASS [   0.691s] (21/94) codex-hepta-intelligence evaluated_shadow::tests::abstention_and_slow_path_are_real_decisions_without_dispatch_or_outcome
+        PASS [   0.714s] (22/94) codex-hepta-intelligence evaluated_shadow::tests::host_failure_or_substituted_intuition_never_reaches_the_durable_stage
+        PASS [   0.512s] (23/94) codex-hepta-intelligence evaluated_shadow::tests::ledger_conflict_capacity_and_io_uncertainty_cannot_report_learning_recorded
+        PASS [   0.290s] (24/94) codex-hepta-intelligence evaluated_shadow::tests::old_signed_evidence_cannot_enter_a_recomputed_new_authority_epoch
+        PASS [   0.320s] (25/94) codex-hepta-intelligence evaluated_shadow::tests::segmented::bad_evaluator_signature_does_not_enter_ports_or_modify_a_segmented_journal
+        PASS [   0.084s] (26/94) codex-hepta-intelligence ndu_stochastic_admission::tests::current_artifact_and_independent_evidence_compose_to_deny_all_admission
+        PASS [   0.079s] (27/94) codex-hepta-intelligence ndu_stochastic_admission::tests::withdrawal_frontier_change_invalidates_previously_admitted_artifact
+        PASS [   0.010s] (28/94) codex-hepta-intelligence neuron_observation::tests::converts_q24_evidence_and_resource_cost_to_group_observation
+        PASS [   0.009s] (29/94) codex-hepta-intelligence neuron_observation::tests::rejects_invalid_evidence_before_group_use
+        PASS [   0.025s] (30/94) codex-hepta-intelligence neuron_runtime::tests::named_product_caller_runs_through_runtime_without_extra_authority
+        PASS [   0.031s] (31/94) codex-hepta-intelligence objective_run::tests::authenticated_objective_is_durable_before_product_receipt_returns
+        PASS [   0.024s] (32/94) codex-hepta-intelligence objective_run::tests::compiler_conflict_is_durably_published_without_runtime_snapshot
+        PASS [   0.030s] (33/94) codex-hepta-intelligence objective_run::tests::exact_product_retry_is_idempotent_and_semantic_drift_conflicts
+        PASS [   0.137s] (34/94) codex-hepta-intelligence outcome_credit_v2::tests::credit_failure_preserves_outcome_for_exact_reconciliation
+        PASS [   0.179s] (35/94) codex-hepta-intelligence outcome_credit_v2::tests::product_path_records_outcome_correction_then_conserved_credit
+        PASS [   0.737s] (36/94) codex-hepta-intelligence evaluated_shadow::tests::segmented::existing_consumer_continues_after_rotation_and_replays_old_run_after_recovery
+        PASS [   0.064s] (37/94) codex-hepta-intelligence outcome_credit_v2::tests::run_episode_mismatch_rejects_before_any_outcome_append
+        PASS [   0.010s] (38/94) codex-hepta-intelligence pipeline::tests::full_shadow_path_is_ordered_and_authority_free
+        PASS [   0.008s] (39/94) codex-hepta-intelligence pipeline::tests::invalid_budget_fails_before_any_port_call
+        PASS [   0.010s] (40/94) codex-hepta-intelligence pipeline::tests::ledger_failure_overrides_advisory_decision
+        PASS [   0.010s] (41/94) codex-hepta-intelligence pipeline::tests::mixed_snapshot_rejects_before_next_stage
+        PASS [   0.009s] (42/94) codex-hepta-intelligence pipeline::tests::optional_neuron_outage_uses_bounded_fallback
+        PASS [   0.009s] (43/94) codex-hepta-intelligence pipeline::tests::non_intuition_stage_cannot_report_an_advisory_decision
+        PASS [   0.009s] (44/94) codex-hepta-intelligence pipeline::tests::persisted_receipt_rejects_dispatch_without_required_stages
+        PASS [   0.009s] (45/94) codex-hepta-intelligence pipeline::tests::persisted_receipt_rejects_trace_mutation
+        PASS [   0.008s] (46/94) codex-hepta-intelligence pipeline::tests::raw_port_authority_widening_rejects_before_trusted_receipt
+        PASS [   0.010s] (47/94) codex-hepta-intelligence pipeline::tests::recomputed_digest_cannot_hide_a_missing_required_stage
+        PASS [   0.009s] (48/94) codex-hepta-intelligence pipeline::tests::required_objective_failure_is_terminal_and_receipted
+        PASS [   0.009s] (49/94) codex-hepta-intelligence pipeline::tests::slow_path_skips_context_and_dispatch_but_records_decision
+        PASS [   0.009s] (50/94) codex-hepta-intelligence pipeline::tests::trace_digest_is_deterministic_for_equal_port_receipts
+        PASS [   0.009s] (51/94) codex-hepta-intelligence pipeline_v2::tests::absent_core_is_rejected_even_when_manifest_omits_its_requirement
+        PASS [   0.009s] (52/94) codex-hepta-intelligence pipeline_v2::tests::abstention_does_not_dispatch_but_preserves_learning_stage
+        PASS [   0.008s] (53/94) codex-hepta-intelligence pipeline_v2::tests::existing_stage_engine_runs_without_neural_or_model_artifacts
+        PASS [   0.810s] (54/94) codex-hepta-intelligence evaluated_shadow::tests::tampered_product_receipt_or_expired_candidate_evidence_refuses_all_ports
+        PASS [   0.011s] (55/94) codex-hepta-intelligence pipeline_v2::tests::mixed_snapshot_receipt_still_fails_existing_engine_validation
+        PASS [   0.011s] (56/94) codex-hepta-intelligence pipeline_v2::tests::optional_add_remove_changes_routing_and_versioned_receipt
+        PASS [   0.008s] (57/94) codex-hepta-intelligence pipeline_v2::tests::self_consistent_wrong_owner_is_rejected_before_any_stage_call
+        PASS [   0.007s] (58/94) codex-hepta-intelligence plasticity_product::tests::product_writer_refuses_unanchored_nonempty_bootstrap
+        PASS [   0.010s] (59/94) codex-hepta-intelligence plasticity_product::tests::admission_payload_binds_current_frontiers_and_generator
+        PASS [   0.094s] (60/94) codex-hepta-intelligence plasticity_product_tests::anchor_commit_failure_poison_writer_after_durable_append
+        PASS [   0.109s] (61/94) codex-hepta-intelligence plasticity_product_tests::authenticated_product_path_generates_evaluates_appends_and_commits_anchor
+        PASS [   0.083s] (62/94) codex-hepta-intelligence plasticity_product_tests::no_admissible_update_is_independently_attested_and_durably_recorded
+        PASS [   0.178s] (63/94) codex-hepta-intelligence plasticity_product_tests::durable_v2_evaluation_digest_binds_governed_admission_context
+        PASS [   0.097s] (64/94) codex-hepta-intelligence plasticity_product_tests::product_path_rejects_generator_evaluator_controller_collision
+        PASS [   0.036s] (65/94) codex-hepta-intelligence plasticity_product_tests::product_path_rejects_tampered_frontier_witness
+        PASS [   0.061s] (66/94) codex-hepta-intelligence plasticity_product_tests::product_path_rejects_observer_evaluator_controller_collision
+        PASS [   0.195s] (67/94) codex-hepta-intelligence prompt_delivery::tests::compiler_rejects_registry_and_context_model_drift
+        PASS [   0.201s] (68/94) codex-hepta-intelligence prompt_delivery::tests::exercised_registry_payload_is_the_exact_context_attachment_input
+        PASS [   0.237s] (69/94) codex-hepta-intelligence prompt_delivery::tests::revocation_after_exercise_prevents_delivery_of_the_selected_realization
+        PASS [   0.193s] (70/94) codex-hepta-intelligence prompt_pipeline::tests::attachment_refresh_rejects_time_rollback_after_compilation
+        PASS [   0.215s] (71/94) codex-hepta-intelligence prompt_pipeline::tests::exercised_portfolio_counts_final_bytes_and_requires_provider_evidence
+        PASS [   0.203s] (72/94) codex-hepta-intelligence prompt_pipeline::tests::final_payload_framing_counts_against_the_real_budget
+        PASS [   0.167s] (73/94) codex-hepta-intelligence prompt_pipeline::tests::materialization_drift_after_compilation_blocks_attachment_preparation
+        PASS [   0.186s] (74/94) codex-hepta-intelligence prompt_pipeline::tests::serialization_without_selected_prompt_bytes_fails_closed
+        PASS [   0.239s] (75/94) codex-hepta-intelligence prompt_pipeline::tests::revocation_after_compilation_blocks_attachment_preparation
+        PASS [   0.015s] (76/94) codex-hepta-intelligence tests::canonical_candidate_limit_is_enforced
+        PASS [   0.010s] (77/94) codex-hepta-intelligence tests::duplicate_candidate_is_rejected
+        PASS [   0.008s] (78/94) codex-hepta-intelligence tests::hard_veto_is_never_overridden
+        PASS [   0.009s] (79/94) codex-hepta-intelligence tests::highest_eligible_candidate_is_selected_without_effect_authority
+        PASS [   0.007s] (80/94) codex-hepta-intelligence tests::no_eligible_candidate_abstains
+        PASS [   0.012s] (81/94) codex-hepta-intelligence tests::maximum_candidate_receipt_is_canonical_and_digest_complete
+        PASS [   0.009s] (82/94) codex-hepta-intelligence topology_canary_product::tests::payload_binds_every_caller_asserted_canary_fact
+        PASS [   0.010s] (83/94) codex-hepta-intelligence vertical_tests::candidate_outside_compiled_legal_actions_fails_closed
+        PASS [   0.010s] (84/94) codex-hepta-intelligence vertical_tests::objective_soft_dimensions_must_bind_the_ndu_profile
+        PASS [   0.176s] (85/94) codex-hepta-intelligence prompt_pipeline::tests::tokenizer_identity_and_registry_cost_drift_fail_closed
+        PASS [   0.012s] (86/94) codex-hepta-intelligence vertical_tests::omitted_cognitive_read_evidence_fails_closed
+        PASS [   0.010s] (87/94) codex-hepta-intelligence vertical_tests::selected_objective_profile_digest_cannot_be_replaced
+        PASS [   0.009s] (88/94) codex-hepta-intelligence vertical_tests::tampered_read_evidence_binding_fails_before_context_compilation
+        PASS [   0.011s] (89/94) codex-hepta-intelligence vertical_tests::vertical_facade_selects_only_a_legal_objective_action_without_authority
+        PASS [   0.060s] (90/94) codex-hepta-intelligence topology_product::tests::authenticated_topology_path_verifies_three_roles_and_persists_governed_record
+        PASS [   0.013s] (91/94) codex-hepta-intelligence vertical_tests::vertical_receipt_is_stable_under_canonical_input_reordering
+        PASS [   0.009s] (92/94) codex-hepta-intelligence::lane_f_shadow_vertical lane_f_native_shadow_vertical_closes_without_effect_authority
+        PASS [   2.882s] (93/94) codex-hepta-intelligence evaluated_shadow::tests::invalid_authentication_artifact_or_dataset_never_calls_any_port
+        PASS [   0.147s] (94/94) codex-hepta-intelligence::intuition_frozen_qualification frozen_model_and_data_produce_signed_current_generation_policy_decision
+────────────
+     Summary [   2.976s] 94 tests run: 94 passed, 0 skipped

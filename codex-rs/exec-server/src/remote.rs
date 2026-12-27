@@ -1006,18 +1006,54 @@ mod tests {
                 .local_addr()
                 .expect("registry listener should have an address")
         );
-        tokio::spawn(async move {
-            let (mut stream, _) = listener
-                .accept()
-                .await
-                .expect("registry request should connect");
-            stream
-                .write_all(
-                    b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 256\r\n\r\n{",
-                )
-                .await
-                .expect("registry response headers should write");
-            sleep(Duration::from_secs(1)).await;
+        let (release, released) = tokio::sync::oneshot::channel();
+        let (response_ready, mut response_written) = tokio::sync::oneshot::channel();
+        let server = tokio::spawn(async move {
+            tokio::time::timeout(Duration::from_secs(2), async move {
+                let (mut stream, _) = listener
+                    .accept()
+                    .await
+                    .expect("registry request should connect");
+                let mut request = [0_u8; 4096];
+                let mut used = 0;
+                let mut expected_length: Option<usize> = None;
+                loop {
+                    if expected_length.is_some_and(|length| used >= length) {
+                        break;
+                    }
+                    assert!(used < request.len(), "fixture POST exceeds its bound");
+                    let received = stream
+                        .read(&mut request[used..])
+                        .await
+                        .expect("registry POST should arrive before the response");
+                    assert_ne!(received, 0, "registry POST must be complete before EOF");
+                    used += received;
+                    if expected_length.is_none()
+                        && let Some(end) = request[..used].windows(4).position(|w| w == b"\r\n\r\n")
+                    {
+                        let headers = std::str::from_utf8(&request[..end])
+                            .expect("fixture request headers should be UTF-8");
+                        assert!(headers.starts_with("POST /cloud/environment/environment-requested/connect HTTP/1.1\r\n"));
+                        let body_length = headers.lines().filter_map(|line| line.split_once(':'))
+                            .find(|(name, _)| name.eq_ignore_ascii_case("content-length"))
+                            .expect("fixture POST should carry Content-Length").1.trim()
+                            .parse::<usize>().expect("fixture Content-Length should be an integer");
+                        let total = end.checked_add(4).and_then(|v| v.checked_add(body_length))
+                            .expect("fixture POST length should not overflow");
+                        assert!(total <= request.len(), "fixture POST exceeds its bound");
+                        expected_length = Some(total);
+                    }
+                }
+                assert_eq!(Some(used), expected_length, "fixture serves exactly one POST");
+                stream
+                    .write_all(
+                        b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 256\r\n\r\n{",
+                    )
+                    .await
+                    .expect("registry response headers should write");
+                response_ready.send(()).expect("response observer should remain live");
+                let _ = released.await;
+            }).await.expect("fixture server should finish within its own bound");
         });
         let mut client =
             EnvironmentRegistryClient::new(registry_url, static_registry_auth_provider())
@@ -1027,18 +1063,28 @@ mod tests {
             .expect("identity")
             .public_key();
 
-        let error = match client
+        let result = client
             .connect_environment("environment-requested", harness_public_key)
-            .await
-        {
+            .await;
+        let body_was_stalled = response_written.try_recv().is_ok();
+        let _ = release.send(());
+        server.await.expect("registry fixture should complete");
+        assert!(
+            body_was_stalled,
+            "partial response must precede the client result"
+        );
+        let error = match result {
             Ok(_) => panic!("stalled connect response body should time out"),
             Err(error) => error,
         };
 
-        assert!(matches!(
-            error,
-            ExecServerError::EnvironmentRegistryRequest(error) if error.is_timeout()
-        ));
+        assert!(
+            matches!(
+                &error,
+                ExecServerError::EnvironmentRegistryRequest(error) if error.is_timeout()
+            ),
+            "stalled response body should retain timeout classification: {error:?}"
+        );
     }
 
     #[tokio::test]

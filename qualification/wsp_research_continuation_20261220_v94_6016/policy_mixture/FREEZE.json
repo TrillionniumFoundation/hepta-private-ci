@@ -1,0 +1,783 @@
+{
+  "acceptance": "only complete RESULT and exact file readback with actual execution exit 0",
+  "alpha": "19/20",
+  "arms": [
+    "target012_quantization_guard_RN32",
+    "adam_anchor_occupancy_r0.0001_lr0.001_s1000_a0.25"
+  ],
+  "fixed_mixtures_to_report": 6,
+  "hypothesis": "risk is concave in law mixtures and NDU is bounded by best fixed-law unconstrained endpoint",
+  "independent_confirmation": false,
+  "input_compressed_bytes": 265708,
+  "input_count": 178,
+  "input_freeze_only_PMF_decodes": 0,
+  "inputs": {
+    "ALL_COMPARISONS.json.gz": {
+      "bytes": 68656,
+      "sha256": "4c689c1b791449cfc9ff98e810bb8ba4c63b57d7a9792665c023ea343d453063"
+    },
+    "worlds/development_000.json.gz": {
+      "bytes": 777,
+      "sha256": "cb218ef02e16ff017dcdd4376d417ea437eab071ac0586b9c331551f7f7946a2"
+    },
+    "worlds/development_001.json.gz": {
+      "bytes": 814,
+      "sha256": "d37749f8ae4f8bbc9929a25280775bedd083737994bf0ae455a61fda82bf54ea"
+    },
+    "worlds/development_002.json.gz": {
+      "bytes": 3003,
+      "sha256": "8b54e68e6df476e44f5fdda939bbc6c5d6ef48f26f2e537d49bb595193a3d377"
+    },
+    "worlds/development_003.json.gz": {
+      "bytes": 1350,
+      "sha256": "03902fd16b478a0a1cfe224f09a8928dd0ded716527eaf14a364889eacefcefa"
+    },
+    "worlds/development_004.json.gz": {
+      "bytes": 647,
+      "sha256": "cb809f33091121765e8788d2adc985e8ee018dcc21d46819f121b23ee6eca780"
+    },
+    "worlds/development_005.json.gz": {
+      "bytes": 1215,
+      "sha256": "1a6d7e76f3829698bb3002bc2d7eb45ee2ca734f0a36f26226cc9848904b6b93"
+    },
+    "worlds/development_006.json.gz": {
+      "bytes": 1983,
+      "sha256": "4b02a792af95f724d504812996b592574aee4885f6155020ea6f32ee7ec45b08"
+    },
+    "worlds/development_007.json.gz": {
+      "bytes": 1140,
+      "sha256": "639ac83324c8ac4497e410cc92f2deec84304d5620079e681683db70fc5af6d3"
+    },
+    "worlds/development_008.json.gz": {
+      "bytes": 1396,
+      "sha256": "7453d8c5f3e2f5701de87e16ddaafcab3cb9e970bf200a8cf41434b7a87f9004"
+    },
+    "worlds/development_009.json.gz": {
+      "bytes": 715,
+      "sha256": "34aac0cc33b10cbec49d3131dfea32ce6603c797e463cade3233e5748ed68afc"
+    },
+    "worlds/development_010.json.gz": {
+      "bytes": 4438,
+      "sha256": "3da6636883fbd1181a5538daad6aeb26db4953f03d5ff0454db98e004f2986f8"
+    },
+    "worlds/development_011.json.gz": {
+      "bytes": 479,
+      "sha256": "de0e17a31a71de7958da20f8297c4659cf2032fab7a2b2ba1784535567f22267"
+    },
+    "worlds/development_012.json.gz": {
+      "bytes": 482,
+      "sha256": "f656e6bcdfe882a9643521a2486c7d9d9a9455ac4bf787cfe1ebcb43905bf80a"
+    },
+    "worlds/development_013.json.gz": {
+      "bytes": 463,
+      "sha256": "91afac8ceb900474f5a337665fa5d17e6fb63c64f174d9c9fb0708ae5534ba96"
+    },
+    "worlds/development_014.json.gz": {
+      "bytes": 464,
+      "sha256": "2e7189aa95d968039720e081d4bdb9c37c20a39b3812bc64f08fc5998ee32869"
+    },
+    "worlds/development_015.json.gz": {
+      "bytes": 2535,
+      "sha256": "83e912515c8e961536a8191b57b940d06ddc111343ce717c55aa967265405a47"
+    },
+    "worlds/development_016.json.gz": {
+      "bytes": 1346,
+      "sha256": "59b9ac75f4e900defca4fb90e68a4405df8a5fa6a25b5543e5cc8106fdb57f14"
+    },
+    "worlds/development_017.json.gz": {
+      "bytes": 1247,
+      "sha256": "121dc4f96c43e6d8e071fbd7e018e8d9dc86796fb73bfef223605ae9b11255a9"
+    },
+    "worlds/development_018.json.gz": {
+      "bytes": 1065,
+      "sha256": "22382e0357803c98b5fecba0a1a3f723561cfd46c8e958859468866cea68059b"
+    },
+    "worlds/development_019.json.gz": {
+      "bytes": 586,
+      "sha256": "15f9b60fd1410766ce8cbc94ed526601e6d61b9762ee887c543c01c81c123d14"
+    },
+    "worlds/development_020.json.gz": {
+      "bytes": 1100,
+      "sha256": "556bd241c8a544d8dba9e1aadd62c7fee87eaaf992858a00a33d96e2b331eec6"
+    },
+    "worlds/development_021.json.gz": {
+      "bytes": 1392,
+      "sha256": "3682fa4a09ad33ed98247a3918702b13bbd153bde1d9258148506f93606013eb"
+    },
+    "worlds/development_022.json.gz": {
+      "bytes": 1407,
+      "sha256": "276e104bdaf4915343720d934be08c978b7186a0e0c5fa1b27561a10b5e5680d"
+    },
+    "worlds/development_023.json.gz": {
+      "bytes": 1023,
+      "sha256": "1923e4919932ddae559cd0621284fa482d1f2c8fcb49377b98430dc59233a623"
+    },
+    "worlds/development_024.json.gz": {
+      "bytes": 1240,
+      "sha256": "e76dd50f18e8ffb5d9489e0267e5a72083045d7625d59445acf30be71bf4a5d6"
+    },
+    "worlds/development_025.json.gz": {
+      "bytes": 1283,
+      "sha256": "df3734e2fc5e713a2b917f8d0ad869985027712c14412ed37e8f1b40fe1f0ca2"
+    },
+    "worlds/development_026.json.gz": {
+      "bytes": 485,
+      "sha256": "f74ae189e76cfdc1fb8770f33fa074288be03588e1a0dc0f193bc9f02de2b6fd"
+    },
+    "worlds/development_027.json.gz": {
+      "bytes": 507,
+      "sha256": "7eb52362d6b23adc4f606541618c1a7cb298de123e986418db51f3092aae2dc5"
+    },
+    "worlds/development_028.json.gz": {
+      "bytes": 486,
+      "sha256": "bf64308c72ae197e340f30dfde70492eee8909a1d5cad6a53cc66f714121e3a8"
+    },
+    "worlds/development_029.json.gz": {
+      "bytes": 638,
+      "sha256": "2bdcfa30eb69f8850724a313924c3209d473aaab311a9fb4f95c63d4a9228047"
+    },
+    "worlds/development_030.json.gz": {
+      "bytes": 810,
+      "sha256": "c2e4c96f31035fa3ef6aa947209dad2df104ccd31ea4cb9197c7816b6698a6a3"
+    },
+    "worlds/development_031.json.gz": {
+      "bytes": 747,
+      "sha256": "c343b9ccc0f7a7ad200b10da07cae674bf852ec7458f989f1181d6ecf5468ca2"
+    },
+    "worlds/development_032.json.gz": {
+      "bytes": 737,
+      "sha256": "485ec3b4c16c486c4907280d99e47c9c457715cee7a924eaf56800b89a75b08b"
+    },
+    "worlds/development_033.json.gz": {
+      "bytes": 1177,
+      "sha256": "177ed4ee0c811d49d68df7c4d976046774069f94d30380e35fbb3421979cd288"
+    },
+    "worlds/development_034.json.gz": {
+      "bytes": 1214,
+      "sha256": "4756d1f0453de7ede9ca3a0c46efa9d2cb6a85b163f914679309f4da88e8b656"
+    },
+    "worlds/development_035.json.gz": {
+      "bytes": 2565,
+      "sha256": "fdccc39b6e8087aca7c4e53177de0a70394deeb67af0b00d05c8b6eef304d0b9"
+    },
+    "worlds/development_036.json.gz": {
+      "bytes": 1337,
+      "sha256": "f8778b374ec2c69173a4d9a6e14772303061bcc81a7eabbcf69064caa06a6ee2"
+    },
+    "worlds/development_037.json.gz": {
+      "bytes": 1103,
+      "sha256": "e46feb73b5a6422aea2f8dfa0874b2cae736a5e6a244f18f9c3bfe0680808582"
+    },
+    "worlds/development_038.json.gz": {
+      "bytes": 1653,
+      "sha256": "f9c841a543b2c6824dcc0cb6502c01cf947201f272ce1480752b621545ece02f"
+    },
+    "worlds/development_039.json.gz": {
+      "bytes": 1386,
+      "sha256": "929ecc7261d847dca2169783398b86811025abd8bb3deb5386df97321e3c831f"
+    },
+    "worlds/development_040.json.gz": {
+      "bytes": 1163,
+      "sha256": "63b5e473d12e9411bbc07ee07c59edd943a3ab4f09daaa71b3a34c80d244098e"
+    },
+    "worlds/development_041.json.gz": {
+      "bytes": 739,
+      "sha256": "3f457bd6d770b0e000d603a773160b5eb502f3be1c55b7de62d40e0364fb61ae"
+    },
+    "worlds/development_042.json.gz": {
+      "bytes": 484,
+      "sha256": "2b51c6897083077f7f6a2944a5c613fdbde57008447a30e3b42660bde8476ba6"
+    },
+    "worlds/development_043.json.gz": {
+      "bytes": 717,
+      "sha256": "bc757da9582ffd327634a43ae7fa8d9e02cd9e62d012e104ea99090144c72bc0"
+    },
+    "worlds/development_044.json.gz": {
+      "bytes": 503,
+      "sha256": "7154db18c7f8695b809abdeb1851582b5cc569a6cac20f8d7546f8c1dffbf3f3"
+    },
+    "worlds/development_045.json.gz": {
+      "bytes": 756,
+      "sha256": "3845293ea04802905f6d1675d4463dd6d4539aff6084f78e5c06184d0925c248"
+    },
+    "worlds/development_046.json.gz": {
+      "bytes": 486,
+      "sha256": "7fb28d40a1b6faec2fb8288cd84fe496e8ca01d0783c38ac539f0cac280a474b"
+    },
+    "worlds/development_047.json.gz": {
+      "bytes": 510,
+      "sha256": "bf20d3704522f28c3e33e8bec55282d66490de6a14db21d408597696ef255a70"
+    },
+    "worlds/development_048.json.gz": {
+      "bytes": 730,
+      "sha256": "e4b1184a4b97fc40b35981ee6e51ca378d0d8b9b79565aebb80af37c6b0348df"
+    },
+    "worlds/development_049.json.gz": {
+      "bytes": 1553,
+      "sha256": "78265a0340a816460733783b40f710f6ce61407bcaa7c6176287c9ce7f531eec"
+    },
+    "worlds/development_050.json.gz": {
+      "bytes": 559,
+      "sha256": "240ede3efb971a5461d3f0176985614799b988eadb92b3f8e5db62b8ab1c92b5"
+    },
+    "worlds/development_051.json.gz": {
+      "bytes": 1326,
+      "sha256": "35a20a975f7b3cc39eb55b0302b334893b0e941f39df5e59762a29659734eb24"
+    },
+    "worlds/development_052.json.gz": {
+      "bytes": 779,
+      "sha256": "ad8671a91abebb10e71f01e3de8672f50914f59540395bb776864d32adbf04cf"
+    },
+    "worlds/development_053.json.gz": {
+      "bytes": 1288,
+      "sha256": "0c8dc6154074ac7ee4bfac01d9b811f7781fcca2611e32df8a8f51ce513c2418"
+    },
+    "worlds/development_054.json.gz": {
+      "bytes": 741,
+      "sha256": "4e737082b6db4d3ac2ae59a736122a2f26e3721bb19e4135bd860e26123bec86"
+    },
+    "worlds/development_055.json.gz": {
+      "bytes": 5318,
+      "sha256": "28a871fa3568f55b7cdcb0cc2ce6f99a3aacb77caf544874ba878353e59ead5f"
+    },
+    "worlds/development_056.json.gz": {
+      "bytes": 1641,
+      "sha256": "9a9651dd0c2be31e360a6966be5db3b5f299f4087466e4ff55c8aa3d83f0cf49"
+    },
+    "worlds/development_057.json.gz": {
+      "bytes": 785,
+      "sha256": "f36345d4cdbe9a0301d4f982b50df7caa44769ea3ca4f88db28809fddc02ed05"
+    },
+    "worlds/development_058.json.gz": {
+      "bytes": 1605,
+      "sha256": "847b99bf1ed040068986cf8d7a37534550747100b5a329fe9bb900cf17ca725a"
+    },
+    "worlds/development_059.json.gz": {
+      "bytes": 2681,
+      "sha256": "00342d6508d11d9bfec87c05557b6c45926a3447f59c6c73c486625f4e7575e2"
+    },
+    "worlds/development_060.json.gz": {
+      "bytes": 2078,
+      "sha256": "f7660da9cfd8dcbb52173448462d10ab235c600135bcd2b6f3fa34759603535c"
+    },
+    "worlds/development_061.json.gz": {
+      "bytes": 2087,
+      "sha256": "b8f29cfcb55ac9032805f9c082f711ef09a6395fbccce3cc7efb6d579a73da9c"
+    },
+    "worlds/development_062.json.gz": {
+      "bytes": 2142,
+      "sha256": "65d8fedfd888415a169367bc6cdd9a0f8e8e490a3e67d3c05dc2fe8cb8d08b74"
+    },
+    "worlds/development_063.json.gz": {
+      "bytes": 632,
+      "sha256": "5e52e8a15ba06360e1ecee28231604256a15cfe0e67bc430dbf5704e2fd90dcb"
+    },
+    "worlds/development_064.json.gz": {
+      "bytes": 1317,
+      "sha256": "03ad912081e7e0d56b4f899db15f5b8d9dfe509d553e92aac7e839df23bbe5ac"
+    },
+    "worlds/development_065.json.gz": {
+      "bytes": 924,
+      "sha256": "42e145471555a33bd597fa2a33f6077959cd4796fe05e51e23e77b770272f6f0"
+    },
+    "worlds/development_066.json.gz": {
+      "bytes": 1399,
+      "sha256": "ba930a58d8091884a43e86a45a35235337d830d3cfabda5f04f44dbf2131cf8d"
+    },
+    "worlds/development_067.json.gz": {
+      "bytes": 749,
+      "sha256": "f8270f2afaae196a9333bdc4decb85fd9b49401cafffd7eefc26224a01e8729b"
+    },
+    "worlds/development_068.json.gz": {
+      "bytes": 1128,
+      "sha256": "72f65a55f54dbd116f461ba6a81458f5acad687d1f276212e153e5cc044e133a"
+    },
+    "worlds/development_069.json.gz": {
+      "bytes": 1447,
+      "sha256": "549f1645e842e45ebc268b2192d2630c3f30f5d33dbe7a61e3f76c26e21dd9a2"
+    },
+    "worlds/development_070.json.gz": {
+      "bytes": 1698,
+      "sha256": "60e1d2e543e33b255796c632ea47b4cdac0435fcd84f5c6c66a5fa0a821b4c9a"
+    },
+    "worlds/development_071.json.gz": {
+      "bytes": 1976,
+      "sha256": "8ba688710c91517d26800191fea278d5cc3d65fe02d41dee075e469945f4c112"
+    },
+    "worlds/development_072.json.gz": {
+      "bytes": 1604,
+      "sha256": "aea0b606e07daafa6312c81c458830eb3d6dc1ca5f856b920e82b2da26ecf5ef"
+    },
+    "worlds/development_073.json.gz": {
+      "bytes": 2105,
+      "sha256": "b45cd24ff6dece5f8ba57acc241d3f4d8cc1a769b89e56ac87bad00c758c3a4a"
+    },
+    "worlds/development_074.json.gz": {
+      "bytes": 1587,
+      "sha256": "c65b9d43ac1101235e5bfba6dc9d8a9eefd7f463b4917873277b0c252393d661"
+    },
+    "worlds/development_075.json.gz": {
+      "bytes": 2762,
+      "sha256": "39f87c65963c34fc61188b13d39ebc7f4d3dd390d96178dfdc07ce2217f9fb01"
+    },
+    "worlds/development_076.json.gz": {
+      "bytes": 1210,
+      "sha256": "47ae562cc0f8bf8a6da5eeab842c24fc161d802634da1c1784c1d1cf7d3cfcd7"
+    },
+    "worlds/development_077.json.gz": {
+      "bytes": 1312,
+      "sha256": "b88777b639ac24e62a492b6838d6456f1eb23385ee5036014a0ab334220c8cb6"
+    },
+    "worlds/development_078.json.gz": {
+      "bytes": 1691,
+      "sha256": "972929a43c70d55e8529e436c17cf63458d21e9f51403e3eca57b75fd2e54f40"
+    },
+    "worlds/development_079.json.gz": {
+      "bytes": 1178,
+      "sha256": "d03b9976497816d385dc6d7ce5e880c470bea9bacf5014fdf1c8abbb33a6093c"
+    },
+    "worlds/development_080.json.gz": {
+      "bytes": 1560,
+      "sha256": "fb97e8711fe0c3036c9bdfa615637b95ddd9f6640a3c807b07390b89b37193ba"
+    },
+    "worlds/development_081.json.gz": {
+      "bytes": 777,
+      "sha256": "012e3a34aff72fc83e713683ac7d3261dba958d56ab59ffccaafe075147f5e55"
+    },
+    "worlds/development_082.json.gz": {
+      "bytes": 600,
+      "sha256": "7cb6573905a4076575309768f6c813c174e5a3fd68001c8c14902857690b49ae"
+    },
+    "worlds/development_083.json.gz": {
+      "bytes": 1413,
+      "sha256": "41c0a62d79a4d87e65cad1341a1728fe5940b44a9ab91c6555f509fdd9fa11c5"
+    },
+    "worlds/development_084.json.gz": {
+      "bytes": 1412,
+      "sha256": "e8f5885c2da365a5852ddddf1a981b0e768f919e7d0e1b3aabf8194a2bbaa411"
+    },
+    "worlds/development_085.json.gz": {
+      "bytes": 643,
+      "sha256": "8fa26a42490659dd4a2e6d457830399e5f4806a42954c7a6e30cf5fa7ccbbdb2"
+    },
+    "worlds/development_086.json.gz": {
+      "bytes": 3200,
+      "sha256": "fe7e99946d98db2e83c94933b4202e309eb8f3e9b5f5d9667ff8bd9cea850fee"
+    },
+    "worlds/development_087.json.gz": {
+      "bytes": 1552,
+      "sha256": "de156d32167ca61eab2f67db02c18073db34f417fc7a5e5451467b3cd3630fce"
+    },
+    "worlds/development_088.json.gz": {
+      "bytes": 784,
+      "sha256": "d05865431e32acc521a21e53725a88ce9b0475f275767b92ac96703566769554"
+    },
+    "worlds/development_089.json.gz": {
+      "bytes": 1206,
+      "sha256": "5396d2e1bb11c8688a2fc983a137ab592285c2ddac997d5a3cc848d5d76b9486"
+    },
+    "worlds/development_090.json.gz": {
+      "bytes": 3083,
+      "sha256": "a6c5aca963e30f519cee76b807679196822a98870046cf4a7810ac0aa79d1f78"
+    },
+    "worlds/development_091.json.gz": {
+      "bytes": 644,
+      "sha256": "e08ad92b505a530804c48f85d76c9e965eee4d50cad4d4735db2dddc73e8b1ef"
+    },
+    "worlds/development_092.json.gz": {
+      "bytes": 1552,
+      "sha256": "23116663870a91d28ac94730ae8db7d59ab1a9d893901a51ae665b97bfc442bb"
+    },
+    "worlds/development_093.json.gz": {
+      "bytes": 3696,
+      "sha256": "502d03c198dc6c26107ef05b6c1d32ad45af1cb6ce38d752aab18e0e61d181cd"
+    },
+    "worlds/development_094.json.gz": {
+      "bytes": 2054,
+      "sha256": "fc89332ebac70cf9d09774d133ab4ff8b6a6932970d0ce2d7ca47e12bd693607"
+    },
+    "worlds/development_095.json.gz": {
+      "bytes": 2791,
+      "sha256": "970f7a67921292994acdfad2952af15dafda7afe82d067a9d59749a39a206cb9"
+    },
+    "worlds/development_096.json.gz": {
+      "bytes": 1251,
+      "sha256": "230464d2973dc062f8d55561c880bb687205aeb3fb2c8baffb39520db1e734b0"
+    },
+    "worlds/development_097.json.gz": {
+      "bytes": 1090,
+      "sha256": "b6ea28e2e9b854948e06e718162716dfef3ceb898aa437850c3021c98a42c0f5"
+    },
+    "worlds/development_098.json.gz": {
+      "bytes": 925,
+      "sha256": "1996430f8867255209a9739ebbdb3413c5614e740c004c6f81ba3302ce8f11bb"
+    },
+    "worlds/development_099.json.gz": {
+      "bytes": 770,
+      "sha256": "24eec5160498fa7872fa85a9c3e2bc906807eda54ed95f6b66d69b8ef0b1ffe7"
+    },
+    "worlds/development_100.json.gz": {
+      "bytes": 1691,
+      "sha256": "e5bea7f978829ebaee950b1b686312e190ccbe09added9e8c61983be66797e56"
+    },
+    "worlds/development_101.json.gz": {
+      "bytes": 788,
+      "sha256": "47392c176575e3a2614553e686e246beddbb382929a1162fe7dc5b3b1a732c5e"
+    },
+    "worlds/development_102.json.gz": {
+      "bytes": 1352,
+      "sha256": "2d8542e159391db5a6539fcd8cc1677686d7cee9228f2280334830225a3896eb"
+    },
+    "worlds/development_103.json.gz": {
+      "bytes": 1655,
+      "sha256": "8fac8d6cb19abf7d5c95f133cee59cd341ffc23622e14d0053f8cf502fcef05d"
+    },
+    "worlds/development_104.json.gz": {
+      "bytes": 2249,
+      "sha256": "536da99b25662e298b3650173aaa5ed0bfaeb5fd05bf0c884b5896bc3992d923"
+    },
+    "worlds/development_105.json.gz": {
+      "bytes": 1103,
+      "sha256": "2f30aa4888d4cdb66cce524d10d8be778b67c11edf4dd21b9efcc2d5a49e3bfe"
+    },
+    "worlds/development_106.json.gz": {
+      "bytes": 652,
+      "sha256": "487389600369f84091a8637fbb75cfc06a2fcab4470db266c416e78b3ab0cde6"
+    },
+    "worlds/development_107.json.gz": {
+      "bytes": 2007,
+      "sha256": "fcb57fd727f2b377c78887d113eefccb82aaba25caee5b724324036b66ae92ce"
+    },
+    "worlds/development_108.json.gz": {
+      "bytes": 757,
+      "sha256": "04bb1f1b56b9b506e313626707aa9c5393fc2112155669afb357dd44284d890a"
+    },
+    "worlds/development_109.json.gz": {
+      "bytes": 1149,
+      "sha256": "af3032c18206f03ef22973352487f26a0c715bb8b92f935f57c92dbe5289d33c"
+    },
+    "worlds/development_110.json.gz": {
+      "bytes": 650,
+      "sha256": "fcdad63a8f7d659ef3b6c9b1ab607d41facbf83fcb48840c86645f2a128916c0"
+    },
+    "worlds/development_111.json.gz": {
+      "bytes": 1828,
+      "sha256": "de8d925b1b140ed5740840b76b1ac23b138de465194a2271386ca101c25cc5b2"
+    },
+    "worlds/development_112.json.gz": {
+      "bytes": 1458,
+      "sha256": "80915019c36cd70aab9656f3af281580739722ef57817a7892a2d66c1ba2d4e0"
+    },
+    "worlds/development_113.json.gz": {
+      "bytes": 791,
+      "sha256": "9c0cd83777041e2d45d44e8ec6e0b0efffadf08dd9e089ce004fa51968fbfae4"
+    },
+    "worlds/development_114.json.gz": {
+      "bytes": 738,
+      "sha256": "b7a7190964d718b31163782a7a2b92a71983e56304316968145fe7b12db75f94"
+    },
+    "worlds/development_115.json.gz": {
+      "bytes": 482,
+      "sha256": "fe4575d0cc071dcf801d2e1b9163fefcede2c6a9fa016e3816276527b8aa2782"
+    },
+    "worlds/development_116.json.gz": {
+      "bytes": 463,
+      "sha256": "b62f0d89fa13f5e38fafd34815e7f0b6094173b084f875dd88ab1a9c9f2c5ae6"
+    },
+    "worlds/development_117.json.gz": {
+      "bytes": 873,
+      "sha256": "67714980e06645beca72a15cf7f89b28fce520b7aa7d97bd321cc4f55dd7931a"
+    },
+    "worlds/development_118.json.gz": {
+      "bytes": 718,
+      "sha256": "7047335d4f7a994b0f5bba6529ff9ec7149bbbaa6a52ebe369fd73011698cf53"
+    },
+    "worlds/development_119.json.gz": {
+      "bytes": 489,
+      "sha256": "e026ccb1513417ba038dff54639f3f40ed3a26d20a761035de18bbc46092d1d5"
+    },
+    "worlds/development_120.json.gz": {
+      "bytes": 488,
+      "sha256": "06e4f3cba385ca04a8dacbfd151b4cd01a6acffe1d58a4a78b75afdeff3e6c31"
+    },
+    "worlds/development_121.json.gz": {
+      "bytes": 459,
+      "sha256": "1df5fdb3af96b052f0f2221514bd47e091bca203b01f24faece9aa75f2b922e6"
+    },
+    "worlds/development_122.json.gz": {
+      "bytes": 503,
+      "sha256": "0b7190af6edebd5a2bedfcac7442f91855f2e00210713db938ccf646096c68f2"
+    },
+    "worlds/development_123.json.gz": {
+      "bytes": 485,
+      "sha256": "9b5f06904a83e99aff769f98129ba06bbc65a841f3ae180d4a69ffaeb8874296"
+    },
+    "worlds/development_124.json.gz": {
+      "bytes": 717,
+      "sha256": "a02c87bc19787d69e755efdbde32bba64b3cdad578f290023526a58dc0f5214b"
+    },
+    "worlds/development_125.json.gz": {
+      "bytes": 483,
+      "sha256": "2cd6f70d5cd997fcf856c4fb17b572d064a98e711f247f6d0175e619af719edf"
+    },
+    "worlds/development_126.json.gz": {
+      "bytes": 1020,
+      "sha256": "55926a0542de7aee9d7ec01741ccf95731394c06c1d9e7fb10cfde8fe6782431"
+    },
+    "worlds/development_127.json.gz": {
+      "bytes": 717,
+      "sha256": "f0e7f7e9365103cc426cf57169d308109f042fd01e39000751f206d297e8d595"
+    },
+    "worlds/development_128.json.gz": {
+      "bytes": 1472,
+      "sha256": "b68d927d198e13fb6b24739cdb956b85bec296dbee8fcb88c0eb43e9fff87d7c"
+    },
+    "worlds/development_129.json.gz": {
+      "bytes": 486,
+      "sha256": "e6fc6cf311c3810d2e2aa6438ae1bf3e6350d1154862cc169e0ba48f8bc613c3"
+    },
+    "worlds/development_130.json.gz": {
+      "bytes": 1144,
+      "sha256": "8095813f394c0ed88c90870a2c83bb3acfa0e582922d7ef1efc51f13f31b9825"
+    },
+    "worlds/development_131.json.gz": {
+      "bytes": 732,
+      "sha256": "fc6179683ac51be0523ef5c3b7cdb123e4c05a24df64cbe66be0907d5a3aaa99"
+    },
+    "worlds/development_132.json.gz": {
+      "bytes": 508,
+      "sha256": "de7cbc32d7bb966d1ddfe8b64759a63ee10e2824e68977d1abd86488a46668f1"
+    },
+    "worlds/development_133.json.gz": {
+      "bytes": 475,
+      "sha256": "eb300ceee211c683f21e9b7002f976680a2ecffe6bb57dff048032a7441546b3"
+    },
+    "worlds/development_134.json.gz": {
+      "bytes": 777,
+      "sha256": "4eaf1d4bb901c0a519e50ea8202e4abd63ecabecc4b8208084cea2791a2e4d08"
+    },
+    "worlds/development_135.json.gz": {
+      "bytes": 479,
+      "sha256": "7566196d15582d4f2ef01b0b8ce516fcb1943a8524e098084fd5512f706a8c2a"
+    },
+    "worlds/development_136.json.gz": {
+      "bytes": 552,
+      "sha256": "9a25d33b90a94a6e3fbfee8a5af34949faf8813b45a881a1353767e053c0ddd7"
+    },
+    "worlds/development_137.json.gz": {
+      "bytes": 709,
+      "sha256": "eaed9fc34509d48a2fb3af7eedac90405d758e8cd4f09dbb4c9e6c5e5b04e632"
+    },
+    "worlds/development_138.json.gz": {
+      "bytes": 695,
+      "sha256": "bc06d09c1bf5ef60a035193630ecbe1a91138196632dd507c11e686916ec06e0"
+    },
+    "worlds/development_139.json.gz": {
+      "bytes": 693,
+      "sha256": "82664bc00792758acc6e9cec11c4c6a62c07b1294b92acb4918bab357d96ba87"
+    },
+    "worlds/development_140.json.gz": {
+      "bytes": 720,
+      "sha256": "a0dea3270187934acb9322ace087fa7f261c6a917ef26338d76759c1cf968bfa"
+    },
+    "worlds/development_141.json.gz": {
+      "bytes": 895,
+      "sha256": "2e0b363ea515c151624852646bf727d34fa4cbd5de60053c0c47c25abc86f824"
+    },
+    "worlds/development_142.json.gz": {
+      "bytes": 1370,
+      "sha256": "0aafa7f1473f3e0594a932030b164c5b09fb0e80124eff91af4b0f195d044633"
+    },
+    "worlds/development_143.json.gz": {
+      "bytes": 726,
+      "sha256": "569598ebf96c7b0cc65937f6a6e1521ba9f0d575c0e953036e253d9b405017e9"
+    },
+    "worlds/development_144.json.gz": {
+      "bytes": 488,
+      "sha256": "2fa9d402988abfbcca3dba24ea7587e621881a98b0abcf847e9bc691583577bb"
+    },
+    "worlds/development_145.json.gz": {
+      "bytes": 504,
+      "sha256": "e4378c18fde86751e231e3333bf99059098be3cbec80a7d117cbcfd84dbae968"
+    },
+    "worlds/development_146.json.gz": {
+      "bytes": 755,
+      "sha256": "27cdabaf1eacc94bf6202c57ea638a57c153602d3467d8fdaa02cd10d4230eef"
+    },
+    "worlds/development_147.json.gz": {
+      "bytes": 499,
+      "sha256": "c0e73b747d8fedabcea1c8fca6f3cd3c0657383c7b1f0311afbc0365e9f43e6f"
+    },
+    "worlds/development_148.json.gz": {
+      "bytes": 750,
+      "sha256": "77c9f17939851591e02db11f0c8c4bdbb03fba4eaab9bc349480d13bbe481690"
+    },
+    "worlds/development_149.json.gz": {
+      "bytes": 511,
+      "sha256": "092b0ed16b7d1db3ef93dd23d9f04d4394bbda4c60290c112a37407a9cae5aa2"
+    },
+    "worlds/development_150.json.gz": {
+      "bytes": 1510,
+      "sha256": "d1f87112d0fa5d3c2cd9ef650afe418ecd68faccf887392a253dd8d1393df964"
+    },
+    "worlds/development_151.json.gz": {
+      "bytes": 663,
+      "sha256": "6e8f5d4815c25e72195b70f3b053aaca193d22f20cd3b74f7dbd613130316b30"
+    },
+    "worlds/development_152.json.gz": {
+      "bytes": 889,
+      "sha256": "4c0e9ba699f41976ec373368a9e01119d0a8d0ae64efd13a6e6d61aa91baaffe"
+    },
+    "worlds/development_153.json.gz": {
+      "bytes": 766,
+      "sha256": "e90b0f5e64579bf5447c9ce6b00807766050ddc77ea48ead8b0dce35a5b5bb11"
+    },
+    "worlds/development_154.json.gz": {
+      "bytes": 463,
+      "sha256": "0dbafda2dd3762a5d31b55997e8c774d97273470140647cf3f01c7aab795b996"
+    },
+    "worlds/development_155.json.gz": {
+      "bytes": 507,
+      "sha256": "fec70df67dabad5f6f0b7196b1414e45c8acce9eb04614e8a5403e4be7ba42e7"
+    },
+    "worlds/development_156.json.gz": {
+      "bytes": 488,
+      "sha256": "6ba4cac2737b53ad59cd9cab0f230b95cf9358f291b56d9d1fffec6f6a57ff4d"
+    },
+    "worlds/development_157.json.gz": {
+      "bytes": 720,
+      "sha256": "cee06a9d29e5c0dee4179d20683d10d9c06ee0af26e08cb357ff5624f6ed758f"
+    },
+    "worlds/development_158.json.gz": {
+      "bytes": 461,
+      "sha256": "69fd4d7f9a2eff6ca7d4d8fa572b8e6ea3ea0c49d4f8e6c3b9cee56d5fa4e047"
+    },
+    "worlds/development_159.json.gz": {
+      "bytes": 488,
+      "sha256": "473a64ea72a19bcd263373f1c6b6856b8675aa53b7eb346e31e942afda18eee6"
+    },
+    "worlds/development_160.json.gz": {
+      "bytes": 720,
+      "sha256": "6abbb8f8b9144c240b63710604c9a05d10c8e2d34e6c0482e9e65966d6e2315d"
+    },
+    "worlds/development_161.json.gz": {
+      "bytes": 484,
+      "sha256": "5a15de6124d9b1b48770f1219db3f888ffcc70122e11d9fd2a2888bd87b426be"
+    },
+    "worlds/development_162.json.gz": {
+      "bytes": 759,
+      "sha256": "1e0165e6fa5a47385b6bc7892ffd28a6eb8b6f8bb8aeeacd193e0672dfd1959a"
+    },
+    "worlds/development_163.json.gz": {
+      "bytes": 706,
+      "sha256": "fe06a3d8429aa67e5e612a0a21aa2c98d58fc98357443ced95849dfa4318f474"
+    },
+    "worlds/development_164.json.gz": {
+      "bytes": 1252,
+      "sha256": "0d460422875ed5677c00c467e017b3ab9b970273bf96ba1f41c7c532c3f95b38"
+    },
+    "worlds/development_165.json.gz": {
+      "bytes": 1112,
+      "sha256": "9315ac863a283ba5c1e797d2a5fbf5bed2f7902ea669888e0214f7d854e94fac"
+    },
+    "worlds/development_166.json.gz": {
+      "bytes": 731,
+      "sha256": "9fc95fd4bf9a8ba9279998184f65c1ecfee4201e3bfc4b74f0cdb10fe73790ae"
+    },
+    "worlds/development_167.json.gz": {
+      "bytes": 484,
+      "sha256": "976e320374ccc7c6bc425db6c71fc21921b770090b577c90adaa64eb3a95a16c"
+    },
+    "worlds/development_168.json.gz": {
+      "bytes": 727,
+      "sha256": "964d226329fcba00c461498da31d4055d9446cc3cf25229f8d84ed114ae9421b"
+    },
+    "worlds/development_169.json.gz": {
+      "bytes": 781,
+      "sha256": "980516059b2bc83dbb91c51271b553e57e815e9a5f9e4e2899fede31e26b7056"
+    },
+    "worlds/development_170.json.gz": {
+      "bytes": 482,
+      "sha256": "54872458bd980bce7f89216bfece2a6d50c8ab3941ac90220acae0f09f07ce6d"
+    },
+    "worlds/development_171.json.gz": {
+      "bytes": 478,
+      "sha256": "573e6720de70779ccabd7d2ac4af03e84997cc91efd1550792d028ecee1b7d15"
+    },
+    "worlds/development_172.json.gz": {
+      "bytes": 475,
+      "sha256": "c00a41403f23031ed2bf830e3a0f89a77e7fba9a76c8c84c5120312e96e18d56"
+    },
+    "worlds/development_173.json.gz": {
+      "bytes": 723,
+      "sha256": "474f59ff61740a0f6668f2e8ec8a01e737ea7bfc0a281a907b789f82fd676bfa"
+    },
+    "worlds/development_174.json.gz": {
+      "bytes": 1174,
+      "sha256": "5f0d9680c4663c5536297a103634a23254a323ede34fdb70bbe69209e3b03037"
+    },
+    "worlds/development_175.json.gz": {
+      "bytes": 721,
+      "sha256": "faeeca27b42d0d875153a03b9ce0566081ce9ef8d3705180c3aa09c0e41a65cd"
+    },
+    "worlds/development_176.json.gz": {
+      "bytes": 755,
+      "sha256": "549f4c7cea65583e6069bfb572a367976f7e520d8dd1497ee1d03341488cfcaf"
+    }
+  },
+  "known_development_worlds_equal_weight": 177,
+  "laws": [
+    "learned",
+    "independent"
+  ],
+  "new_model_or_DP_or_solver_or_gradient_or_parameter_or_random_calls": 0,
+  "one_saved_PMF_analysis_no_retry": true,
+  "original_aggregate": {
+    "bytes": 68656,
+    "sha256": "4c689c1b791449cfc9ff98e810bb8ba4c63b57d7a9792665c023ea343d453063"
+  },
+  "per_world_endpoint_PMFs_to_check": 708,
+  "pooled_endpoint_metrics_to_check": 12,
+  "proof": {
+    "bytes": 6378,
+    "sha256": "cede98d65a6c02a1abdc300a9385f0dfa9578e31b8f0caabbd5ec75dd7d1e375"
+  },
+  "public_inputs": "existing published synthetic development metrics, no actual account or private checkpoint words",
+  "resources": {
+    "AS_bytes": 402653184,
+    "CPU_soft_hard": [
+      20,
+      21
+    ],
+    "cooperative_CPU_wall": [
+      18,
+      27
+    ],
+    "input_compressed_total_cap": 1048576,
+    "input_decoded_total_cap": 16777216,
+    "output_file_bytes": 2097152,
+    "signal_wall_seconds": 30
+  },
+  "schema": "root-v94-law-mixture-source-and-input-freeze-v1",
+  "scope_exclusions": [
+    "hard-constraint feasibility",
+    "robust multi-law objective",
+    "state/history-conditioned selector",
+    "weight interpolation",
+    "coupled simultaneous Call/Put payoff portfolio",
+    "unseen worlds"
+  ],
+  "source": {
+    "bytes": 11437,
+    "sha256": "2061b99513c26eca0887757c82b6a9482e3090741ff1d6fc570294cad005f560"
+  },
+  "source_builder": {
+    "bytes": 3246,
+    "sha256": "025b366774d80313af7270c0e8722fb9eeeb6d18668a86bb11257de697840cfb"
+  },
+  "weights": [
+    "1/4",
+    "1/2",
+    "3/4"
+  ]
+}

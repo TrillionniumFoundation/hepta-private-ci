@@ -1,0 +1,91 @@
+{
+  "CPU_seconds": 0.0005952130000000042,
+  "actual_saved_rows_read": 0,
+  "cases": [
+    {
+      "admission": {
+        "errors": [
+          "nonnegative integer entry counts"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "bool_false"
+    },
+    {
+      "admission": {
+        "errors": [
+          "nonnegative integer entry counts"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "float_zero"
+    },
+    {
+      "admission": {
+        "errors": [
+          "nonnegative integer entry counts",
+          "entry/worker count equality"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "negative"
+    },
+    {
+      "admission": {
+        "errors": [
+          "exact entry count keys",
+          "entry/worker count equality"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "empty"
+    },
+    {
+      "admission": {
+        "errors": [
+          "entry counts mapping required"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "list"
+    },
+    {
+      "admission": {
+        "errors": [
+          "exact entry count keys",
+          "entry/worker count equality"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "entry_extra_key"
+    },
+    {
+      "admission": {
+        "errors": [
+          "exact worker count keys",
+          "exact entry count keys"
+        ],
+        "passed": false,
+        "unknown_partial_work": true
+      },
+      "name": "both_extra_key"
+    }
+  ],
+  "malformed_cases_rejected": 7,
+  "new_Actor_or_model_or_solver_or_native_calls": 0,
+  "new_DP_calls": 0,
+  "previous_math_DP_repeated": false,
+  "source": {
+    "bytes": 2738,
+    "path": "/workspace/scratch/4f65de059a71/owner_inputs/bp4_belief_q_factorial_preparation/source/terminal_contract.py",
+    "sha256": "0c0d83ed5bea66cf2d7186a62fd7a42cd863f390d94148553e17f33a09b72432"
+  },
+  "status": "PASS_FOCUSED_ENTRY_COUNT_DELTA",
+  "valid_cases": 1
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.wsp.fresh-quote-label-clock-audit.v1",
+  "complete": true,
+  "read_only": true,
+  "network_requests": 0,
+  "started_at_ms": 1797261232814,
+  "started_at_utc": "2026-12-14T15:13:52.814000+00:00",
+  "finished_at_utc": "2026-12-14T15:14:13.875000+00:00",
+  "config_sha256": "4428063fc149344022ff55e33bfabedac98e7ef5324cd2ccc64a6b6003259bf9",
+  "source_sha256": {
+    "shadow_source.py": "d129a9520bbd9779e51d1174668e9dc949aa4ee4f48cd2e724c926596c3621c6",
+    "feed_health.py": "32d9f7d9908128a928fac7cfa613d48e50c8fc8ad9a58ee338a208a1bfdc7392",
+    "resident_feed.py": "8a4f2bcf460c82cbf7045edbe8e4770e7a543a00f53609c7b68deaee18f12e1c"
+  },
+  "configured_completed_history_sources": [],
+  "source_files_at_start": 3244,
+  "authenticated_endpoints": 3244,
+  "full_chains_verified": 1905,
+  "ended_older_files_bounded_without_full_reparse": 1339,
+  "source_bytes_fully_read": 283007035,
+  "source_errors": [],
+  "new_paths_during_scan": [],
+  "latest_valid_quote": {
+    "observed_at_ms": 1793768352990,
+    "received_at_ms": 1793768353041,
+    "source_prefix_sha256": "915a231b48999bdda258c1716df07aea2673ebc69c560718afa22e85169b19d0",
+    "source_chain_head": "a1dd7e2263fd684c3c9df347c620575eef87ee934096bbc521704c1a3ac01780",
+    "prefix_bytes": 157913,
+    "observed_at_utc": "2026-11-04T04:59:12.990000+00:00",
+    "received_at_utc": "2026-11-04T04:59:13.041000+00:00"
+  },
+  "latest_receipt_ms_among_verified_sources": 1793768353041,
+  "no_newer_valid_quote_in_observed_complete_prefixes": true,
+  "proof_scope": "Every unended source and every source whose authenticated last record could contain a quote newer than the incumbent was passed through the unmodified strict chain/authority parser. An older ended valid chain cannot contain a quote after its last record under that parser. Active sources are observed prefixes, not an atomic global snapshot.",
+  "last200_status_may_report_unknown_while_older_quote_exists": true,
+  "datasets_scanned": 116,
+  "dataset_bytes": 681390903,
+  "dataset_errors": [],
+  "last_existing_observed_label_by_horizon": {
+    "300": {
+      "anchor_ms": 1793768052663,
+      "outcome_observed_at_ms": 1793768352990,
+      "outcome_available_at_ms": 1793768353041,
+      "anchor_utc": "2026-11-04T04:54:12.663000+00:00",
+      "outcome_observed_utc": "2026-11-04T04:59:12.990000+00:00",
+      "outcome_available_utc": "2026-11-04T04:59:13.041000+00:00",
+      "dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+      "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+      "outcome_receipt_sha256": "af90647979ef312c8d201d439a2c7a472dbffaf71261896111a4e5e029ac21b0"
+    },
+    "900": {
+      "anchor_ms": 1793767436714,
+      "outcome_observed_at_ms": 1793768337647,
+      "outcome_available_at_ms": 1793768338026,
+      "anchor_utc": "2026-11-04T04:43:56.714000+00:00",
+      "outcome_observed_utc": "2026-11-04T04:58:57.647000+00:00",
+      "outcome_available_utc": "2026-11-04T04:58:58.026000+00:00",
+      "dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+      "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+      "outcome_receipt_sha256": "ee92c20a7b84a2c7a72da823c437c9b7a5bb507f1db8f02b3c297dcdbb4551ec"
+    }
+  },
+  "last_frozen_dataset": {
+    "dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+    "sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "bytes": 6280109,
+    "frozen_at_ms": 1793830500959,
+    "samples": 512,
+    "latest_observed_labels": {
+      "300": {
+        "anchor_ms": 1793768052663,
+        "outcome_observed_at_ms": 1793768352990,
+        "outcome_available_at_ms": 1793768353041,
+        "anchor_utc": "2026-11-04T04:54:12.663000+00:00",
+        "outcome_observed_utc": "2026-11-04T04:59:12.990000+00:00",
+        "outcome_available_utc": "2026-11-04T04:59:13.041000+00:00",
+        "dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+        "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+        "outcome_receipt_sha256": "af90647979ef312c8d201d439a2c7a472dbffaf71261896111a4e5e029ac21b0"
+      },
+      "900": {
+        "anchor_ms": 1793767436714,
+        "outcome_observed_at_ms": 1793768337647,
+        "outcome_available_at_ms": 1793768338026,
+        "anchor_utc": "2026-11-04T04:43:56.714000+00:00",
+        "outcome_observed_utc": "2026-11-04T04:58:57.647000+00:00",
+        "outcome_available_utc": "2026-11-04T04:58:58.026000+00:00",
+        "dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+        "dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+        "outcome_receipt_sha256": "ee92c20a7b84a2c7a72da823c437c9b7a5bb507f1db8f02b3c297dcdbb4551ec"
+      }
+    }
+  },
+  "label_scope": "Existing immutable dataset IDs and temporal receipt contracts; no label values published, no new class predictions, and source-prefix contents for all historical datasets were not revalidated in this pass.",
+  "private_catalog_sha256": "3697543cf1dbd576553f9775894991f1e822b3eda9ff272fc0243eeb120cb843",
+  "seconds": 21.061400266131386,
+  "peak_rss_bytes": 94429184,
+  "production_writes": false,
+  "market_actions": false,
+  "private_raw_result_sha256": "281c360deb877e646522e67ddc443d71a994fff958e70481c36ef7c621ce2a1a",
+  "source_paths_omitted_from_public_aggregate": true
+}

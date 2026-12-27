@@ -1,0 +1,266 @@
+{
+  "assumptions": {
+    "balanced_tree_depth": 4,
+    "cells": 16,
+    "full_vocabulary_classes": 50304,
+    "global_protection_gram_prepared": true,
+    "global_training_and_protection_normalization": true,
+    "hidden_dimension": 128,
+    "line_search_scalar_separate_collective": true,
+    "objective_scalar_packed_with_gradient": true,
+    "one_hop_model": "alpha_seconds + payload_bytes / bandwidth_bytes_per_second",
+    "parameter_state_replicated": true,
+    "per_coordinate_CG_dot_products": "local because whole global vectors are replicated; no hidden extra data-parallel scalar reductions",
+    "ridge_added_once_after_data_reduction": true,
+    "scalar_bytes": 8,
+    "store_and_forward_full_payload_per_level": true,
+    "synchronization_controls_and_failures": "separate unmeasured protocol term",
+    "writable_classes": 846
+  },
+  "break_even": {
+    "bandwidth_condition": "bandwidth > 997988032/(T_same_scope1-T_compute16-T_extra16-1408*alpha), only when denominator>0",
+    "full_condition": "1408*alpha+997988032/bandwidth+T_extra16+T_compute16 < T_same_scope1",
+    "idealized_shard_only_condition": "1408*alpha+997988032/bandwidth+additional_overhead < (15/16)*T_parallelizable1",
+    "interpretation": "T_compute16 includes replicated Q applications/Cholesky/triangular solves and max-cell shard work per dependent call. Mixed call count or total worker duration does not identify T_parallelizable1. No observed network latency/bandwidth supplied."
+  },
+  "candidate_rows": [
+    {
+      "accepted_steps": 3,
+      "all_backtracks_zero": true,
+      "cg_iterations": 4,
+      "core_oracle_calls": 18,
+      "id": "N_rho1e-01_beta16",
+      "known_training_calls": 19,
+      "oracle_counts": {
+        "directional_projection": 3,
+        "hessian_vector": 7,
+        "line_difference": 3,
+        "objective_gradient": 5
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6007,
+      "report_sha256": "ea74a66636a0731ee7efe14ef039a9b71b011518c8bb3d450212a135543f0476",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 3,
+      "all_backtracks_zero": true,
+      "cg_iterations": 4,
+      "core_oracle_calls": 18,
+      "id": "N_rho1e-01_beta256",
+      "known_training_calls": 19,
+      "oracle_counts": {
+        "directional_projection": 3,
+        "hessian_vector": 7,
+        "line_difference": 3,
+        "objective_gradient": 5
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6047,
+      "report_sha256": "c940c716a74acd34f769795e11eda1ba792565eea308ea6e600cb4bc0b32b486",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 3,
+      "all_backtracks_zero": true,
+      "cg_iterations": 4,
+      "core_oracle_calls": 18,
+      "id": "N_rho1e-06_beta16",
+      "known_training_calls": 19,
+      "oracle_counts": {
+        "directional_projection": 3,
+        "hessian_vector": 7,
+        "line_difference": 3,
+        "objective_gradient": 5
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6018,
+      "report_sha256": "a74100a81900b0b273b3525511b952273c98d2199b27e4b1f4bdfc03203124d8",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 3,
+      "all_backtracks_zero": true,
+      "cg_iterations": 4,
+      "core_oracle_calls": 18,
+      "id": "N_rho1e-06_beta256",
+      "known_training_calls": 19,
+      "oracle_counts": {
+        "directional_projection": 3,
+        "hessian_vector": 7,
+        "line_difference": 3,
+        "objective_gradient": 5
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6061,
+      "report_sha256": "697957703453f99deef084ac34266f440837d5a4b9185357fd6fdd58915ebf41",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 4,
+      "all_backtracks_zero": true,
+      "cg_iterations": 7,
+      "core_oracle_calls": 25,
+      "id": "N_rho1e-01_beta1",
+      "known_training_calls": 26,
+      "oracle_counts": {
+        "directional_projection": 4,
+        "hessian_vector": 11,
+        "line_difference": 4,
+        "objective_gradient": 6
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6865,
+      "report_sha256": "9824d883dc851ab46354ebd4896db29a5de0a08da033f6383a851ec73fd21433",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 5,
+      "all_backtracks_zero": true,
+      "cg_iterations": 11,
+      "core_oracle_calls": 33,
+      "id": "N_rho1e-06_beta1",
+      "known_training_calls": 34,
+      "oracle_counts": {
+        "directional_projection": 5,
+        "hessian_vector": 16,
+        "line_difference": 5,
+        "objective_gradient": 7
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 7747,
+      "report_sha256": "03cf011c4b77f78421ed0274a0eca234f6638f5fd490b027833005c7ad5593b7",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 5,
+      "all_backtracks_zero": true,
+      "cg_iterations": 11,
+      "core_oracle_calls": 33,
+      "id": "N_rho1e-03_beta1",
+      "known_training_calls": 34,
+      "oracle_counts": {
+        "directional_projection": 5,
+        "hessian_vector": 16,
+        "line_difference": 5,
+        "objective_gradient": 7
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 7733,
+      "report_sha256": "debd619ac9af0048a31379c3946af07167266567b6bc9ca83d186fbadff12083",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 3,
+      "all_backtracks_zero": true,
+      "cg_iterations": 4,
+      "core_oracle_calls": 18,
+      "id": "N_rho1e-03_beta16",
+      "known_training_calls": 19,
+      "oracle_counts": {
+        "directional_projection": 3,
+        "hessian_vector": 7,
+        "line_difference": 3,
+        "objective_gradient": 5
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6019,
+      "report_sha256": "15401f8271c2aef9d552cfb5e3839c6b6fd67e3eb77d4cbff186a145391efed9",
+      "true_residual_restarts": 0
+    },
+    {
+      "accepted_steps": 3,
+      "all_backtracks_zero": true,
+      "cg_iterations": 4,
+      "core_oracle_calls": 18,
+      "id": "N_rho1e-03_beta256",
+      "known_training_calls": 19,
+      "oracle_counts": {
+        "directional_projection": 3,
+        "hessian_vector": 7,
+        "line_difference": 3,
+        "objective_gradient": 5
+      },
+      "original_objective_postchecks_consumed": 1,
+      "report_bytes": 6052,
+      "report_sha256": "de75e532a30282acd4e25ac5c339d59d94146eb768f59db2bcaf4d1f5f11e437",
+      "true_residual_restarts": 0
+    }
+  ],
+  "communication": {
+    "conditional_core_communication_seconds": "1408*alpha + 997988032/bandwidth",
+    "core_link_payload_bytes": 3508550880,
+    "core_vector_collectives": 135,
+    "critical_path_bandwidth_numerator_bytes": 997988032,
+    "critical_path_latency_multiplier": 1408,
+    "direction_projection_network_collectives": 0,
+    "gradient_objective_scalars_packed": 59,
+    "line_difference_scalar_collectives": 32,
+    "one_additional_Delta_or_V_broadcast_link_payload_bytes": 12994560,
+    "one_additional_Delta_or_V_broadcast_seconds": "4*(alpha+866304/bandwidth)",
+    "one_vector_bytes": 866304,
+    "one_vector_link_payload_bytes": 25989120,
+    "packed_collective_count": 176,
+    "parameter_coordinates": 108288,
+    "postcheck_link_payload_bytes": 233904240,
+    "separate_unpacked_latency_multiplier": 1880,
+    "separate_unpacked_objective_collectives": 235,
+    "total_link_payload_bytes": 3742455120,
+    "total_scalar_payloads": 91,
+    "total_vector_collectives": 144,
+    "training_CE_postcheck_vector_collectives": 9,
+    "two_dense_Gram_initialization_link_payload_bytes_excluding_counts_headers": 7864320
+  },
+  "extra_terms_not_in_total": [
+    "Initial model/cache/shard/class-order/row-ID commitments and deployment",
+    "Gram matrices, RHS/target-norm if required for original quadratic diagnostics, sample counts and initial parent verification",
+    "Any extra Delta/V broadcast and step/stop/finite/error control messages",
+    "Independent training audits, actual FP32 installation/calibration, final evaluation, result artifact transfer",
+    "Nonlinear distributed-contribution verification, retries, recovery, failed or unknown execution cost",
+    "Local summation arithmetic, contention, encryption/transport framing and device staging"
+  ],
+  "final_test_loaded": false,
+  "model_executed": false,
+  "observed_totals": {
+    "accepted_steps": 32,
+    "cg_iterations": 53,
+    "core_oracle_calls": 199,
+    "directional_projection": 32,
+    "hessian_vector": 85,
+    "line_difference": 32,
+    "objective_gradient": 50,
+    "original_CE_postchecks": 9,
+    "training_mixed_calls": 208,
+    "true_residual_rechecks": 32
+  },
+  "oracle_evaluations_added": 0,
+  "quadratic_postcheck_note": "The 9 counted original CE postchecks return gradient+objective. Their accompanying JD diagnostics are outside this mixed CE ledger: with globally cached Gram, RHS and target squared norm they are local; literal shard-residual evaluation needs 9 additional scalar contributions, optionally packed into the same 9 postcheck collectives, plus initial statistic costs.",
+  "schema": "pft.cell-newton.fixed-observed-trace-communication-derivation.v1",
+  "scope": "Conditional replay of observed training oracle categories under a specified replicated-parameter, synchronous balanced tree reduce+broadcast algorithm. No distributed execution or unchanged-iteration guarantee.",
+  "source_files": {
+    "pft-moment-ce-counterexample/CELL_DISTRIBUTED_CE_NEWTON_PROTOCOL.zh-CN.md": {
+      "bytes": 5610,
+      "sha256": "945e5acc964ee3424478b5a556e5359f5107eba878dbc00165156e30d9f86b3b"
+    },
+    "pft-moment-ce-counterexample/CELL_PROTOCOL_REVISION_RELATION.json": {
+      "bytes": 602,
+      "sha256": "256d89c4fe08ad8c369a19a502110191e3d5a8d506e52dc11e901aeaf3900120"
+    },
+    "pft-newton-target/NEWTON_TRAINING_FROZEN.json": {
+      "bytes": 68206,
+      "sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774"
+    },
+    "pft-newton-target/ce_newton_reference.py": {
+      "bytes": 18385,
+      "sha256": "963d02e398b44c7e8eb1a615950fbbd3b6997b26ed122044c6cc739141eb8265"
+    },
+    "pft-newton-target/natural_newton_training.py": {
+      "bytes": 13943,
+      "sha256": "b2e2c38b406ce6b7294303a4c4a4ff15c4bd8e93efcf9f7c2e686e20c208d88e"
+    },
+    "pft-v5-sources/natural_objectives.py": {
+      "bytes": 13742,
+      "sha256": "9932bca4522aa4a36ed5cf0c7846576a413cba46b38eed09ad6869c3eee44c96"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "schema": "hepta.learn.a1.abi.v1",
+  "status": "SOURCE_CONTRACT_NOT_EXECUTED",
+  "platform": "Linux x86_64 SysV AMD64",
+  "entry": "f0",
+  "core_signature": {
+    "parameters": [
+      "readbuf",
+      "mutbuf",
+      "mutbuf"
+    ],
+    "return": "u32"
+  },
+  "ctypes_signature": {
+    "parameters": [
+      "void*",
+      "size_t",
+      "void*",
+      "size_t",
+      "void*",
+      "size_t"
+    ],
+    "return": "c_uint32",
+    "packed_u64_return": false
+  },
+  "byte_order": "little",
+  "word_bytes": 8,
+  "signed_data_encoding": "64-bit two's complement; explicit u64-to-i64 wrap before range checks",
+  "q_fraction_bits": 24,
+  "profile": {
+    "n": 16,
+    "d": 12,
+    "plastic_parameters": 25,
+    "whole_head_parameters": 49,
+    "mask": "all 16 rows present; no mask field or alternate mask profile",
+    "attention": "causal",
+    "modality": "Multimodal",
+    "coordinates": "x=y=0; time_i=i*160000 microseconds",
+    "q_and_k": "frozen during update; validated within [-Q,Q] in eligibility"
+  },
+  "header": {
+    "words": 24,
+    "fields_0_through_7": [
+      "role-specific 8-byte magic",
+      "version=1",
+      "role=1 eligibility or 2 update",
+      "rows or batch=16",
+      "width=12",
+      "plastic parameters=25",
+      "fraction bits=24",
+      "profile=1"
+    ],
+    "identity_words": {
+      "8": "payload binding (four u64 words)",
+      "12": "research context identity",
+      "16": "complete current head array identity",
+      "20": "eligibility: full source array identity; update: full parent head array identity"
+    },
+    "each_identity_nonzero": true,
+    "payload_binding": "host SHA256 of b'hepta.learn.a1.fixed16x12.v1\\0' + full little-endian input with words 8..11 zeroed",
+    "kernel_recomputes_sha": false,
+    "identity_is_authorization": false
+  },
+  "eligibility": {
+    "input_magic": "HPLAEI01",
+    "output_magic": "HPLAEO01",
+    "input_bytes": 2120,
+    "output_bytes": 1736,
+    "workspace_bytes": 0,
+    "input_word_layout": {
+      "query": [
+        24,
+        36
+      ],
+      "key": [
+        36,
+        48
+      ],
+      "value": [
+        48,
+        60
+      ],
+      "local": [
+        60,
+        72
+      ],
+      "bias": [
+        72,
+        73
+      ],
+      "x_row_major": [
+        73,
+        265
+      ]
+    },
+    "output_word_layout": {
+      "header": [
+        0,
+        24
+      ],
+      "phi": [
+        24,
+        49
+      ],
+      "query_rows": [
+        49,
+        65
+      ],
+      "key_rows": [
+        65,
+        81
+      ],
+      "causal_weights_row_major": [
+        81,
+        217
+      ]
+    },
+    "weight_order": "for i in 0..15, then k in 0..i",
+    "phi_nonbias_absolute_maximum": 174762,
+    "phi_bias": 16777216,
+    "source_coordinate_absolute_maximum": 349525
+  },
+  "update": {
+    "input_magic": "HPLAUI01",
+    "output_magic": "HPLAUO01",
+    "input_bytes": 5584,
+    "output_bytes": 592,
+    "workspace_bytes": 0,
+    "input_word_layout": {
+      "current_theta": [
+        24,
+        49
+      ],
+      "parent_theta": [
+        49,
+        74
+      ],
+      "records": [
+        74,
+        698
+      ]
+    },
+    "records": {
+      "count": 16,
+      "stride_words": 39,
+      "relative_layout": {
+        "source_identity": [
+          0,
+          4
+        ],
+        "eligibility_result_identity": [
+          4,
+          8
+        ],
+        "current_head_identity": [
+          8,
+          12
+        ],
+        "actual_score": [
+          12,
+          13
+        ],
+        "label": [
+          13,
+          14
+        ],
+        "phi": [
+          14,
+          39
+        ]
+      },
+      "head_identity_equals_header": true,
+      "source_and_eligibility_identities_nonzero": true,
+      "duplicate_source_identities_allowed": true,
+      "score_range": [
+        0,
+        16777216
+      ],
+      "label_values": [
+        0,
+        16777216
+      ]
+    },
+    "output_word_layout": {
+      "header": [
+        0,
+        24
+      ],
+      "new_theta": [
+        24,
+        49
+      ],
+      "integer_gradient": [
+        49,
+        74
+      ]
+    },
+    "order": "RNE per residual*phi/Q; RNE sixteen-product mean; RNE((theta-parent)/1024); sum; RNE((2*theta-gradient)/2); clip to legal parameter box",
+    "output_identity_refers_to": "the original complete input; a candidate head identity must be newly encoded by a later consumer"
+  },
+  "status_values": {
+    "eligibility_success": 1736,
+    "update_success": 592,
+    "invalid_input": 4294967295,
+    "insufficient_output": 4294967294
+  },
+  "refusal_precedence": [
+    "source length or workspace length -> invalid_input",
+    "short output -> insufficient_output",
+    "header/identity/range/record mismatch -> invalid_input"
+  ],
+  "successful_long_output": "accepted; all bytes after the role's exact output extent remain unchanged",
+  "normal_refusal": "source, output and workspace remain byte-identical",
+  "caller_preconditions": [
+    "live private source allocation",
+    "live disjoint output and workspace allocations",
+    "no concurrent input, library or frozen-source modification",
+    "matching frozen image and source manifest"
+  ],
+  "scope_limits": [
+    "not old two-state ABI",
+    "no bad-pointer/overlap/signal/power-loss atomicity claim",
+    "no R1 CURRENT load or owner commit in A1",
+    "no task-data training or RSI evidence"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "archive": "gaussian_channel_development_v1.tar.gz",
+  "archive_bytes": 40143,
+  "archive_sha256": "64e5184f1d5d5de6c98c7ba0849b384abcc367611581c63ddcad84ceac677dc0",
+  "current_source_sha256": "fc4c58a32941a4b0e2b23713244998a1ab7ce58e9ea0db413af8ee80248f7ef0",
+  "runs": [
+    {
+      "run": "gaussian_run_001",
+      "files_verified": [
+        "freeze.json",
+        "histories.json",
+        "points.json",
+        "source_snapshot.py",
+        "summary.json"
+      ],
+      "source_sha256": "498b2d8ff8df85b2101bf5b0eae18358943fc79cfab6edb7e5653a31ef5b859e",
+      "summary": {
+        "points": 48,
+        "point_comparisons": 192,
+        "point_failures": [],
+        "history_comparisons": 30,
+        "history_failures": [],
+        "point_max_absolute_error": 1.7763568394002505e-15,
+        "history_max_absolute_error": 5.775935285612377e-14,
+        "mass_max_absolute_residual": 2.220446049250313e-16,
+        "omitted_risk_boundary_term_max_error": 1.7603266338214973,
+        "science_seconds": 1.0269955290000325,
+        "passed": true,
+        "optimizer_steps": 0,
+        "training_examples": 0,
+        "feedback_solver_calls": 0
+      }
+    },
+    {
+      "run": "gaussian_run_002",
+      "files_verified": [
+        "endpoint_limits.json",
+        "freeze.json",
+        "histories.json",
+        "points.json",
+        "source_snapshot.py",
+        "summary.json"
+      ],
+      "source_sha256": "fc4c58a32941a4b0e2b23713244998a1ab7ce58e9ea0db413af8ee80248f7ef0",
+      "summary": {
+        "points": 48,
+        "point_comparisons": 192,
+        "point_failures": [],
+        "history_comparisons": 30,
+        "history_failures": [],
+        "endpoint_comparisons": 6,
+        "endpoint_failures": [],
+        "point_max_absolute_error": 1.7763568394002505e-15,
+        "history_max_absolute_error": 5.775935285612377e-14,
+        "mass_max_absolute_residual": 2.220446049250313e-16,
+        "omitted_risk_boundary_term_max_error": 1.7603266338214973,
+        "science_seconds": 1.055196598000066,
+        "passed": true,
+        "optimizer_steps": 0,
+        "training_examples": 0,
+        "feedback_solver_calls": 0
+      }
+    }
+  ],
+  "scope": "Deterministic theorem development identities; local CPU; no training, no feedback solver, no fresh qualification",
+  "run_002_change": "Explicit half-value absorption endpoint plus six small-time endpoint-limit checks; old quadrature outputs retained in run_001.",
+  "old_scientific_arrays_unchanged": {
+    "points.json": true,
+    "histories.json": true
+  },
+  "link_check_count": 10
+}

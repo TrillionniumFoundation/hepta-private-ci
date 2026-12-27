@@ -1,0 +1,36 @@
+{
+  "schema": "pft.actual-v2-npz-after-reset.v1",
+  "complete": false,
+  "official_reset_unix_seconds": 1797823818,
+  "started_unix_seconds": 1797823837.984598,
+  "quota_before": {
+    "limit": 5000,
+    "remaining": 4976,
+    "reset": 1797827419,
+    "used": 24
+  },
+  "old_result_sha256": "75ffebdc3e0b1a558e65af9405d61fbee4daf8687d9423ee14411de490a476f4",
+  "files": [
+    {
+      "case": "case_01",
+      "kind": "candidate",
+      "name": "case_01_path_probability_candidate.npz",
+      "bytes": 9312896,
+      "sha256": "cf1ee788a758f6fc2578c825fbdd3b8eab862dd6cd75fb425b2fb28ac03c7df2",
+      "expected_git_blob_sha": "d917ac6589827b34fb9488b0b49e7e9885c7b769",
+      "complete": false,
+      "post_attempts": 1,
+      "error": {
+        "type": "TimeoutExpired",
+        "message": "Command '['/opt/homebrew/bin/gh', 'api', '--hostname', 'github.com', 'repos/TrillionniumFoundation/hepta-private-ci/git/blobs', '--method', 'POST', '--input', '/Users/qianqi/HeptaRuntimeTasks/pft-aa90530a-public-npz-upload-v1/case_01/candidate/blob_request.json']' timed out after 180 seconds"
+      }
+    }
+  ],
+  "ref_updates": 0,
+  "new_authentication": false,
+  "model_loads": 0,
+  "array_members_read": 0,
+  "wall_seconds": 181.895981083,
+  "process_cpu_seconds": 0.053036,
+  "child_cpu_seconds": 0.22374499999999997
+}

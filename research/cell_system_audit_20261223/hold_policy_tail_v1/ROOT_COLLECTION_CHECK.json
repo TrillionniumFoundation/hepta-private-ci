@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.hold-policy-tail.root-collection-check.v1",
+  "status": "PASS",
+  "scope": "retained bytes and exact rational comparisons; no solver imports or re-execution",
+  "manifest_files": 30,
+  "rows": 3261,
+  "kind_counts": {
+    "adapter": 2748,
+    "hold_evaluation": 312,
+    "hold_oracle": 90,
+    "optimum_oracle": 48,
+    "rejection": 37,
+    "equal_budget_pair": 20,
+    "hold_variant_pair": 6
+  },
+  "derived_checks": {
+    "retained_hold_moment_equalities": 26236,
+    "retained_hold_cost_equalities": 9216,
+    "retained_action_interval_containments": 8280
+  },
+  "adapter_statuses": {
+    "exact_action": 1194,
+    "unresolved": 1371,
+    "epsilon_action": 51,
+    "formal_zero": 144
+  },
+  "adapter_status_scope": "2748 grid calls plus 12 returned equal-budget HOLD calls",
+  "adapter_grid_statuses": {
+    "exact_action": 1191,
+    "unresolved": 1362,
+    "epsilon_action": 51,
+    "formal_zero": 144
+  },
+  "by_discount": {
+    "0": {
+      "exact_action": 567,
+      "unresolved": 81,
+      "formal_zero": 36
+    },
+    "1/2": {
+      "exact_action": 300,
+      "unresolved": 309,
+      "epsilon_action": 51,
+      "formal_zero": 36
+    },
+    "9/10": {
+      "exact_action": 162,
+      "unresolved": 486,
+      "formal_zero": 36
+    },
+    "99/100": {
+      "exact_action": 165,
+      "unresolved": 495,
+      "formal_zero": 36
+    }
+  },
+  "strictly_tightened_action_upper_bounds": 5988,
+  "returned_positive_cases": 1245,
+  "max_actual_returned_regret": "0",
+  "equal_budget_outcomes": [
+    {
+      "implementation": "generic",
+      "outcome": "BudgetExceeded",
+      "count": 4
+    },
+    {
+      "implementation": "hold",
+      "outcome": "BudgetExceeded",
+      "count": 8
+    },
+    {
+      "implementation": "generic",
+      "outcome": "returned",
+      "count": 16
+    },
+    {
+      "implementation": "hold",
+      "outcome": "returned",
+      "count": 12
+    }
+  ],
+  "source_and_references_identical": true,
+  "cloud_released": true,
+  "new_native_calls": 0,
+  "new_reference_or_candidate_runs": 0,
+  "scientific_result_sha256": "15a4289c85cb1c1454dedec6d00d663ddfbbab803773c9d53323541defcba570"
+}

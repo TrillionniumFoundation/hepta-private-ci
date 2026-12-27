@@ -1,0 +1,123 @@
+{
+  "archive_sha256": "24fe6070d1f344be1f8b5d743557d3a11aa95ef938ff974808f896d63da04444",
+  "package_sha256": "d2e09e95f966f159970619001f93a2bc7673639a706302fb6890c005a876add2",
+  "source_manifest_sha256": "6a9eb20354cf2094f3e80d7e2a6d3fb7fc40eecee01cac1213a911af8f692101",
+  "files": [
+    {
+      "bytes": 5356,
+      "path": "ABI_V1.json",
+      "sha256": "91fd63e295bb08aa76169e38a3ad13a0cf34f186ee0558c2d18dd14ee3ad0318"
+    },
+    {
+      "bytes": 8440,
+      "path": "ARITHMETIC_BOUNDS_ZH.md",
+      "sha256": "abbce2283fb91c6afc28f2b53a12925c7fad425c7ce90a4d836a517d7ccb3ccd"
+    },
+    {
+      "bytes": 25190,
+      "path": "CASE_PLAN.json",
+      "sha256": "e5c6bdf1deccbacaa889b25ca320d48290927cb4f9393e07611e2e44fc7133e5"
+    },
+    {
+      "bytes": 4897,
+      "path": "PROTOCOL.json",
+      "sha256": "14a9164cc3ccea53bb5e45b1a3985436e6cb5f1ab67f97b4339f696572e0ce15"
+    },
+    {
+      "bytes": 7875,
+      "path": "README_ZH.md",
+      "sha256": "fd16d2ce8cf14334e0b4262d6999c3ba726034a1bc1e4f31c8b1ad9c0cba2424"
+    },
+    {
+      "bytes": 3400,
+      "path": "REFERENCE_PINS.json",
+      "sha256": "f30225f9fd8397b15d3ce57970e0846afac56540a11c8e87d34c74127dbcef8e"
+    },
+    {
+      "bytes": 7316,
+      "path": "build_hia.py",
+      "sha256": "f0949446f1b61bb6262bfb55e454c22ffc054db9d9f5252065a3c0f31f25f6cc"
+    },
+    {
+      "bytes": 5381,
+      "path": "build_reader.py",
+      "sha256": "01f631031a70f71077c7a1799b76f29e8e824ce0644e3dd853219d629bd09a6c"
+    },
+    {
+      "bytes": 9756,
+      "path": "cases.py",
+      "sha256": "1cc3a7103a65b4aee65bf5924778eeeacc903518b23afb25f7828595283303c3"
+    },
+    {
+      "bytes": 21876,
+      "path": "check_retained.py",
+      "sha256": "f54be927f890a7d92a6cefe8d288e81247c1c9cbbc2e3f2ba18b18bdb3ef1704"
+    },
+    {
+      "bytes": 3857,
+      "path": "custody.py",
+      "sha256": "e511c6a5dd25faa96cbc46f18fa27171a46ef455bf3e2cdf9a1406aaec54611e"
+    },
+    {
+      "bytes": 64289,
+      "path": "eligibility.hepta",
+      "sha256": "70c354f371a67ccdc5e896b99e8ac6bad5a5a7975142225e55dc8b6a882b1070"
+    },
+    {
+      "bytes": 8479,
+      "path": "emitter.py",
+      "sha256": "5b0b870aa23876c3f89c7f9127e84b3acbdf802f1b281a2c807474fea06e72ce"
+    },
+    {
+      "bytes": 3813,
+      "path": "fraction_oracle.py",
+      "sha256": "95127f9e0b6b2e1bf7d4235bc30c8dbb3ecedfdd09897d921447566840d924ab"
+    },
+    {
+      "bytes": 5696,
+      "path": "freeze_source.py",
+      "sha256": "965a5df8f9ce907a25286a12479303450d29a6b313038530fc262a559c7ce2f8"
+    },
+    {
+      "bytes": 6868,
+      "path": "generate_eligibility.py",
+      "sha256": "8c6b22e835280f6108e7a097ffa55e7540a1d4aa8e4b58a10ace8f07d1a4f911"
+    },
+    {
+      "bytes": 6645,
+      "path": "generate_update.py",
+      "sha256": "3fa8041711269de31c2669edc5faf713309f24adc82fee075f4ebc5af2fd21ba"
+    },
+    {
+      "bytes": 7082,
+      "path": "learn_a1_reader_numeric.rs",
+      "sha256": "dda95c9787cea86aaa0e7388c4e0cde19e38ae87579c0f4962b02117af43e7c7"
+    },
+    {
+      "bytes": 4312,
+      "path": "native_child.py",
+      "sha256": "59459602e89317ef66982f150088f8c253a3e2d175f5233fc18084fee22e45e3"
+    },
+    {
+      "bytes": 21530,
+      "path": "qualify.py",
+      "sha256": "c88afeffefaeaa08abd4f7836fc71741dca084347f001ae4555b8ab5c8a63bdd"
+    },
+    {
+      "bytes": 3508,
+      "path": "signed_oracle.py",
+      "sha256": "fe5961985bfc42f252af13562ce6f0f9fe0b2ec0b37cd281dbdf200c0ceb222b"
+    },
+    {
+      "bytes": 45140,
+      "path": "update.hepta",
+      "sha256": "a403303f68e64c947246e1b33e27fbf2f0f706381dcfbecfccb08d3e357dad08"
+    },
+    {
+      "bytes": 5992,
+      "path": "wire.py",
+      "sha256": "379f97ae0756a80f2addc1e6144e332e0466b06089826e272c8321e9389b6ebd"
+    }
+  ],
+  "script": "import sys,json,hashlib,tarfile,io\nfrom pathlib import Path\nr=json.load(sys.stdin);root=Path('/home/alex/work/cell-fcf2-learn-a1-native-20261223-v1')\ndef check(ok,msg):\n if not ok: raise RuntimeError(msg)\ndef ident(b): return {'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()}\nraw=(root/'A1_SOURCE_STATIC_V1.tar.gz').read_bytes()\ncheck(len(raw)==106952 and ident(raw)['sha256']==r['archive_sha256'],'archive')\npraw=(root/'A1_SOURCE_STATIC_V1_PACKAGE.json').read_bytes();check(ident(praw)['sha256']==r['package_sha256'],'package')\np=json.loads(praw)\nwith tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as t:\n ms=t.getmembers();check(len(ms)==46 and len({m.name for m in ms})==46,'members')\n check(all(m.isfile() and not Path(m.name).is_absolute() and '..' not in Path(m.name).parts for m in ms),'paths')\n data={m.name:t.extractfile(m).read() for m in ms}\ncheck(set(data)=={m['path'] for m in p['members']},'complete package')\nfor m in p['members']:\n x=ident(data[m['path']]);check(x['bytes']==m['bytes'] and x['sha256']==m['sha256'],'member '+m['path'])\ns=data['freeze-v1/SOURCE_MANIFEST_V1.json'];check(ident(s)['sha256']==r['source_manifest_sha256'],'source manifest')\nm=json.loads(s);check(m['file_count']==23 and m['files']==r['files'],'frozen source identities')\nfor f in m['files']:\n b=data['source/'+f['path']];i=ident(b);check(i['bytes']==f['bytes'] and i['sha256']==f['sha256'],'source '+f['path'])\ncheck(raw==(root/'A1_SOURCE_STATIC_V1.tar.gz').read_bytes(),'archive unchanged')\nout={'schema':'hepta.learn.a1.root-archive-review.v1','status':'PASS_EXISTING_ARTIFACTS_ONLY','archive':ident(raw),'source_manifest_sha256':r['source_manifest_sha256'],'member_count':46,'source_files':23,'members':{k:ident(v) for k,v in data.items()},'new_compiler_invocations':0,'new_native_application_calls':0,'new_reader_forwards':0,'new_oracle_executions':0,'public_data_reads':0}\ndest=root/'root-publication-v1';dest.mkdir(exist_ok=True)\nfor n,b in [('ROOT_ARCHIVE_REVIEW_V1.json',(json.dumps(out,indent=2,sort_keys=True)+'\\n').encode()),('check_archive_v1.py',r['script'].encode()),('REQUEST_V1.json',(json.dumps(r,indent=2,sort_keys=True)+'\\n').encode())]:\n with (dest/n).open('xb') as f:f.write(b)\nprint(json.dumps({k:v for k,v in out.items() if k!='members'}))\n"
+}

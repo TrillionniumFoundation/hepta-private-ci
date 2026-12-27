@@ -1,0 +1,115 @@
+{
+  "schema": "hcsn.har.research-profile-independent-static-review.v2",
+  "date": "2026-12-18",
+  "timezone": "America/New_York",
+  "static_ready": true,
+  "allocation_performed_by_review": false,
+  "scientific_execution_performed_by_review": false,
+  "cli_or_source_helpers_executed_by_review": false,
+  "input_sources": {
+    "research_profile_control.py": {
+      "bytes": 11320,
+      "sha256": "51eaf4c1a55b6574bff50632a55ba7247c22119bb225bb0e4ecaadc5f439ec02"
+    },
+    "cloud_control.py": {
+      "bytes": 10373,
+      "sha256": "927c154fa59a4648ec3e60d4d91d2a5adffb49cf99ab92d79cc93ef05a0a1451"
+    },
+    "HAR_RESEARCH_PROFILE_DISPATCH_V2.json": {
+      "bytes": 16422,
+      "sha256": "555b5508dea04f080ca22f0f725ee3372a1e3b5b048d8a710795333471df4473"
+    },
+    "HAR_RUNTIME_INPUT_RESOURCE_CONTRACTS.json": {
+      "bytes": 4596,
+      "sha256": "348488f1a19db576bec7ca5efbf3958443f3b447fefceafd47a995181550aac8"
+    },
+    "HAR_RESOURCE_PROFILE_DEFINITIONS.json": {
+      "bytes": 995,
+      "sha256": "9bf65c902e9cdbbddadabf1ab7a903f114a318968954528e8019dfaf112fbe95"
+    },
+    "prepare_archive_transfer.py": {
+      "bytes": 4160,
+      "sha256": "4d17094812aad15228c065c2e184e9e552336a3736bef8feae090d81fcf0a2a6"
+    },
+    "HAR_RESEARCH_PROFILE_STATIC_REVIEW_ZH.md": {
+      "bytes": 4716,
+      "sha256": "962a9d127b7732280e5ce57e403a04ac579f1de54a78c51ab38739a2cc2c0233"
+    }
+  },
+  "exact_cached_official_sources": {
+    "current_manage_colab.py": {
+      "bytes": 64212,
+      "sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6"
+    },
+    "colab_account_launcher.py": {
+      "bytes": 9050,
+      "sha256": "55a3cc7a5dced8da73b6047b360d0aafe45b3eb4add5784b2191eb54fc6478ce"
+    },
+    "hepta_colab.py": {
+      "bytes": 48719,
+      "sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e"
+    },
+    "resource_profiles.py": {
+      "bytes": 2591,
+      "sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1"
+    },
+    "remote_runner.py": {
+      "bytes": 11401,
+      "sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7"
+    },
+    "hepta_compute_base.py": {
+      "bytes": 115383,
+      "sha256": "bd9096289d9e1a8612488f96fb0c91c984e504fef07c0a77d5e7c3050c5ee5e9"
+    }
+  },
+  "resource_contract": {
+    "schema": "hepta-colab-resource-v1",
+    "name": "research-3600s-128m-v1",
+    "limits": {
+      "max_wall_seconds": 3600,
+      "max_artifact_bytes": 134217728,
+      "max_output_bytes": 8388608
+    },
+    "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+  },
+  "actual_submit_wall_seconds": 600,
+  "shared_science_budget_seconds": 480,
+  "seeds": [
+    {
+      "seed": 20261218,
+      "bytes": 48227,
+      "sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+      "payload_sha256": "83593f868a04ade83fb96f3abd3026c226c1cea7b2197ea367c17d46858a88e6",
+      "argv_static_consistent": true
+    },
+    {
+      "seed": 20261219,
+      "bytes": 48227,
+      "sha256": "9694173a9fd54e723055940adcb89e0f94bf573f700fb0336bc2a685840c9e9b",
+      "payload_sha256": "6409d425bcd0838bc0acd6cf1e396fb68ee730667c278482155927a1c397d2ba",
+      "argv_static_consistent": true
+    },
+    {
+      "seed": 20261220,
+      "bytes": 48228,
+      "sha256": "4b2c57a92c8d7a03d34f0f2a2d9cf9dad0d0e4ac257b598000d2b4b358278fcf",
+      "payload_sha256": "7aaab2a8b8fa030f187b36dd88dbd7444157a452932d407c7431c0b200772c9e",
+      "argv_static_consistent": true
+    }
+  ],
+  "prior_failure": {
+    "wrapper_receipt": {
+      "bytes": 5182,
+      "sha256": "37aef0be86f2f5819ef0b0d6e39183f311f9c4b246a5b6af959df77bd2a19432"
+    },
+    "scientific_execution_started": false,
+    "failure_type": "OSError"
+  },
+  "prior_qualification_summary": {
+    "bytes": 4302,
+    "sha256": "e87a4fa17f66fc1183bb1ddab5d5c2782de8377eceafab2b50d63fdc8aa99526"
+  },
+  "runtime_receipts_still_required": true,
+  "scientific_validation_still_required": true,
+  "scope": "Static source/argv/identity check; no allocation or training success claim"
+}

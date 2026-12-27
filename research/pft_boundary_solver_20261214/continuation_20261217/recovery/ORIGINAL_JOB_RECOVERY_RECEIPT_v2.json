@@ -1,0 +1,325 @@
+{
+  "assembled_at_utc": "2026-12-18T06:18:16.741094+00:00",
+  "controller_network_read_only_observation": {
+    "expected_tailscale_source_ipv4_100_77_61_24_present": false,
+    "full_unrelated_route_and_listener_inventory_kept_local_only": true,
+    "inference": "Absent configured Tailscale source IPv4 is consistent with errno 49 on that route. It does not explain all USB4 or Wi-Fi failures or prove a remote host reboot, migration, storage deletion or scientific outcome.",
+    "interfaces_command_exit": 0,
+    "network_changes_performed": false,
+    "relevant_route_lines": [
+      "10.77/24           link#15            UCS               bridge0      !",
+      "10.77.0.1          2.a8.d7.9c.3b.14   UHLWIi            bridge0   1168",
+      "10.77.0.2          2.77.0.0.0.2       UHLWIi            bridge0   1158",
+      "192.168.0.10       50:bb:b5:a4:3:18   UHLWIi                en0   1169"
+    ],
+    "routes_command_exit": 0,
+    "usb4_source_ipv4_10_77_0_3_present": true,
+    "wifi_source_ipv4_192_168_0_6_present": true
+  },
+  "fit": {
+    "all_events_count": 10,
+    "candidate_events": [
+      {
+        "candidate_complete": 1,
+        "converged": false,
+        "eligible": false,
+        "id": "B_rho1e-01_beta256",
+        "planned_candidates": 18,
+        "seconds": 31.823788181878626
+      },
+      {
+        "candidate_complete": 2,
+        "converged": false,
+        "eligible": false,
+        "id": "B_rho1e-01_beta1",
+        "planned_candidates": 18,
+        "seconds": 27.48034536279738
+      },
+      {
+        "candidate_complete": 3,
+        "converged": true,
+        "eligible": false,
+        "id": "D_rho1e-01_beta1",
+        "planned_candidates": 18,
+        "seconds": 2.67683216300793
+      },
+      {
+        "candidate_complete": 4,
+        "converged": false,
+        "eligible": false,
+        "id": "B_rho1e-01_beta16",
+        "planned_candidates": 18,
+        "seconds": 121.64009294705465
+      },
+      {
+        "candidate_complete": 5,
+        "converged": true,
+        "eligible": true,
+        "id": "D_rho1e-01_beta16",
+        "planned_candidates": 18,
+        "seconds": 3.191109926905483
+      },
+      {
+        "candidate_complete": 6,
+        "converged": true,
+        "eligible": false,
+        "id": "D_rho1e-03_beta1",
+        "planned_candidates": 18,
+        "seconds": 3.7223226230125874
+      },
+      {
+        "candidate_complete": 7,
+        "converged": false,
+        "eligible": false,
+        "id": "B_rho1e-06_beta1",
+        "planned_candidates": 18,
+        "seconds": 89.07384879211895
+      },
+      {
+        "candidate_complete": 8,
+        "converged": false,
+        "eligible": false,
+        "id": "B_rho1e-06_beta256",
+        "planned_candidates": 18,
+        "seconds": 39.69040941284038
+      },
+      {
+        "candidate_complete": 9,
+        "converged": true,
+        "eligible": false,
+        "id": "D_rho1e-06_beta1",
+        "planned_candidates": 18,
+        "seconds": 1.9104049219749868
+      }
+    ],
+    "created_unix_ms": 1797572754639,
+    "host": "rog",
+    "idempotency_key": "pft66c-natural14m-scientific-fit-ad34f475-20261217-v1",
+    "job_id": "1a287af7ccf-774e-464e",
+    "last_actual_file_info_error": {
+      "structured": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.1\", \"check_ssh_banner\": true, \"elapsed_ms\": 852.887, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"usb4\"}, {\"address\": \"192.168.0.10\", \"check_ssh_banner\": true, \"elapsed_ms\": 1202.83, \"errno\": null, \"error\": \"timed out\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": null, \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.118.166.22\", \"check_ssh_banner\": true, \"elapsed_ms\": 0.682, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 2056.471, \"error\": \"no eligible reachable endpoint\", \"peer\": \"rog\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+    },
+    "last_observed_contiguous_stdout_bytes": 1534,
+    "latest_health": {
+      "authenticated": false,
+      "diagnostics_redacted": true,
+      "host": "rog",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": false,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 3115.970792,
+      "status": "ssh_failed",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "launch_backend": "systemd",
+    "launch_state": "launched",
+    "read_stream_eof_is_only_current_file_eof_not_process_terminal": true,
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a287af7ccf-774e-464e",
+    "request_sha256": "c8996a8a08a6866116d32dc5d118a5c539c35e52b5cd84fe24f0c1a8949bf253",
+    "resubmitted": false,
+    "scientific_evaluation_started": false,
+    "selection_observed": false,
+    "stdout_sha256": "f33f986a5e74e0e1b444340d142831725e0a0c35cf4470b37c7143765037b4dd",
+    "systemd_unit": "hepta-runtime-job-1a287af7ccf-774e-464e",
+    "terminal_outcome_observed": false
+  },
+  "hia": {
+    "complete_artifacts_verified": false,
+    "cost": {
+      "contiguous_bytes": 163072,
+      "exact_args": {
+        "artifact": {
+          "id": "a-40b78e52ba67431e8376c572e38f4661",
+          "sha256": "ff921f9f64459e5456d621643a121e30e3d60210a5847ddc76e8a834f435d5b9",
+          "uri": "hia://artifacts/2cae965be0584344880c7ef7143092fb"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "cursor": "page-ecc2d239b4f034da554ac0268e96ba071ee53fc72305a883f4747ade3e590b5f",
+        "max_bytes": 65536
+      },
+      "last_read_error": {
+        "structured": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a287c4b7bf-774e-46ea'"
+      },
+      "observation": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "error": {
+          "code": "HIA_OPERATION_UNKNOWN",
+          "details_artifact": null,
+          "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+          "phase": "runtime_observation",
+          "retry_action": "observe_original"
+        },
+        "operation": {
+          "host": "x230",
+          "job_id": "1a287c4b7bf-774e-46ea",
+          "report_artifact": null,
+          "request_sha256": "ce6d5fa9c15f6e734a4d72e6aa9e65439bbcc55ce6f61ec27adb3016104ac473"
+        },
+        "request_id": "hia_ce6d5fa9c15f6e734a4d72e6aa9e65439bbcc55ce6f61ec27adb3016104ac473",
+        "status": "unknown"
+      },
+      "partial_sha256": "4acd2ff53da13466af0bd20fce0b2d8ac0a6b7262d9ea2d43e7e944957a96a66",
+      "pending_job": "1a287c4b7bf-774e-46ea",
+      "request_sha256": "ce6d5fa9c15f6e734a4d72e6aa9e65439bbcc55ce6f61ec27adb3016104ac473"
+    },
+    "evaluation_replayed": false,
+    "latest_health": {
+      "authenticated": false,
+      "diagnostics_redacted": true,
+      "host": "x230",
+      "measurement": "SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.",
+      "platform": "linux",
+      "reachable": false,
+      "schema": "hepta-host-health-v1",
+      "ssh_roundtrip_ms": 1230.9872500000001,
+      "status": "ssh_failed",
+      "timeout_ms": 10000,
+      "transport": "ssh"
+    },
+    "measurements": {
+      "contiguous_bytes": 260608,
+      "exact_args": {
+        "artifact": {
+          "id": "a-9dd774733f1544e991d048e435322810",
+          "sha256": "89eaa58e85159c40f3854b89ad22c8267911479bd9ceadb0575ad142362edd82",
+          "uri": "hia://artifacts/47f5f0d0bdeb47b985cee3fb60c6baf7"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "cursor": "page-a4dbfe269e513f2cbfea79da2dda63b5ace7a99ee7be2898f217ba6badb1979e",
+        "max_bytes": 65536
+      },
+      "last_read_error": {
+        "structured": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a287c0a9d9-774e-46bc'"
+      },
+      "observation": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "error": {
+          "code": "HIA_OPERATION_UNKNOWN",
+          "details_artifact": null,
+          "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+          "phase": "runtime_observation",
+          "retry_action": "observe_original"
+        },
+        "operation": {
+          "host": "x230",
+          "job_id": "1a287c0a9d9-774e-46bc",
+          "report_artifact": null,
+          "request_sha256": "0b28ce4c8a69429cc9a4700ebe9ca2c0699797da3c75c3e4963ec8059c1eff5a"
+        },
+        "request_id": "hia_0b28ce4c8a69429cc9a4700ebe9ca2c0699797da3c75c3e4963ec8059c1eff5a",
+        "status": "unknown"
+      },
+      "partial_sha256": "bd8d1ea24529ab82c7a30572fd08b3b36c5673c918b329f78afa3d117fc259e8",
+      "pending_job": "1a287c0a9d9-774e-46bc",
+      "request_sha256": "0b28ce4c8a69429cc9a4700ebe9ca2c0699797da3c75c3e4963ec8059c1eff5a"
+    }
+  },
+  "limits": {
+    "github_publication_paused_due_reported_rate_limit": true,
+    "missing_job_dir_does_not_prove_nonexecution": true,
+    "no_credentials_or_network_config_changes": true,
+    "target_physical_identity_or_job_storage_migration_established": false,
+    "unknown_jobs_not_replaced": true
+  },
+  "local_evidence_files": {
+    "original_fit_stdout_0_1534.bin": {
+      "bytes": 1534,
+      "sha256": "f33f986a5e74e0e1b444340d142831725e0a0c35cf4470b37c7143765037b4dd"
+    },
+    "raw_observations_v1.json": {
+      "bytes": 23559,
+      "sha256": "386de56a8d0c787b1a2ee6696d2226ea91ba3d1f6f014472a76e9e4760cf3fa0"
+    }
+  },
+  "registry_inventory_attempts": [
+    {
+      "has_more": true,
+      "inventory_complete": false,
+      "jobs": [],
+      "next_cursor": "pending:441c46384eb18dc727ee79c863598da04736e39a080f1e76b86f5210fec156c9:0",
+      "observation_atomic": false,
+      "observation_deadline_seconds": 30,
+      "observation_started_unix_ms": null,
+      "observer_mode": "continuous_background",
+      "snapshot_semantics": "registry_metadata_at_observation",
+      "snapshot_sha256": null,
+      "status_authoritative": false,
+      "total": null,
+      "validation_pending": true
+    },
+    {
+      "structured": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "text": "durable inventory source time budget exceeded; no partial inventory returned"
+    },
+    {
+      "has_more": true,
+      "inventory_complete": false,
+      "jobs": [],
+      "next_cursor": "pending:06775cc1e515a6394a89d836c6983f347afe49e361ea9225e3726ae3ee5afc09:0",
+      "observation_atomic": false,
+      "observation_deadline_seconds": 30,
+      "observation_started_unix_ms": null,
+      "observer_mode": "continuous_background",
+      "snapshot_semantics": "registry_metadata_at_observation",
+      "snapshot_sha256": null,
+      "status_authoritative": false,
+      "total": null,
+      "validation_pending": true
+    },
+    {
+      "structured": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "text": "durable inventory source entry bound exceeded"
+    }
+  ],
+  "schema": "pft66c.original-job-recovery-observation.v2",
+  "stream_observations": [
+    {
+      "eof_at_observation": true,
+      "next_offset": 207,
+      "offset": 0,
+      "ordinal": 1,
+      "reported_size": 207,
+      "sha256": "74e8dd837eccea4b68297026d0c7c84fab51b9e9db12c795f6cf2803f5341e5a"
+    },
+    {
+      "eof_at_observation": true,
+      "next_offset": 649,
+      "offset": 207,
+      "ordinal": 2,
+      "reported_size": 649,
+      "sha256": "651cde2bca24aaed9aa610aebf44d741a368d10113dddd548b1adf6e784ddb99"
+    },
+    {
+      "eof_at_observation": true,
+      "next_offset": 1534,
+      "offset": 649,
+      "ordinal": 3,
+      "reported_size": 1534,
+      "sha256": "f21e23cd00973d2f3795ab7c48db70b0e02c22702e57715ecb80ae26561625e0"
+    },
+    {
+      "eof_at_observation": true,
+      "next_offset": 1534,
+      "offset": 1534,
+      "ordinal": 4,
+      "reported_size": 1534,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "timestamp_scope": "Assembly time only; individual earlier observations retain their original tool fields and order. This is not an atomic snapshot."
+}

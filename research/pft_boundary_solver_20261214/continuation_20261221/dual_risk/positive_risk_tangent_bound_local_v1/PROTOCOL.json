@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.pft.positive-risk-tangent-bound.protocol.v1",
+  "source_and_input_sha256": {
+    "run_positive_risk_tangent_bound.py": "1edda429f2a1a7d5c186b971b0cecb184e6f89c12eddcb900b0b83fc877554e6",
+    "positive_risk_tangent_bound.py": "f10936256ba9924b3d9ddb7f2ac85c29b7e2b480eae8c3086a1b56e1c68c3c1a",
+    "zero_risk_minimum_energy_v3.py": "1cf78a41b7b9291b008e1c6df4f7ebe469f216f00b5d4a4a1ba9ac1af3498bf0",
+    "inputs/INPUTS.npz": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+    "zero_risk_minimum_energy_local_v3/RESULTS.json": "8d8dc1846d57e2a37eed72dc90e98ae63301d16617a718bff65dc253613f9728",
+    "zero_risk_minimum_energy_local_v3/CANDIDATE.npz": "a0ee3c6b430c6f4e9c42b0d662273b911dd1d828160107d676c1774c7b13bcc8",
+    "zero_risk_minimum_energy_local_v3/PROTOCOL.json": "237fb281f7e1d8a864634ed820ecb362db69503ee2f977fe14d654e4fef87a70",
+    "zero_risk_design_energy_local_v1/RESULTS.json": "e0b5ddcf7474aaaead9a120b9ffc2c2dfda506a9be0850919be6fc50b79b824c",
+    "zero_risk_design_energy_local_v1/CANDIDATE.npz": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02",
+    "zero_risk_design_energy_local_v1/PROTOCOL.json": "7c9fc55c4f5b9ca388bd59c0734b3d703fd5af6f37903b7912858f2fc99dbe1b"
+  },
+  "original_rho": 0.95,
+  "risk_budget": 2.5e-05,
+  "relaxed_protection_tolerance": 1e-05,
+  "risk_factor": "stack(exposed calibration64, exposed transfer32)/sqrt(96)",
+  "fixed_probability_multipliers": "retained accepted original95 and design951 reports",
+  "scalar_eta_optimization": "bounded monotone derivative root, no candidate refit",
+  "maximum_bracket_doublings": 80,
+  "maximum_root_iterations": 256,
+  "original_coordinate_recomputation": true,
+  "ordinary_F64_diagnostic": true,
+  "strict_interval_bound": false,
+  "unseen_panel_reads": 0,
+  "fresh64_access": false,
+  "new_model_forward_calls": 0,
+  "new_network_backprop_calls": 0,
+  "existing_run_files_modified": false
+}

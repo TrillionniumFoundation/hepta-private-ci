@@ -1,0 +1,197 @@
+{
+  "observed_utc": "2026-12-15T05:03:25.434067+00:00",
+  "initial_transport_evidence": "ACCESS.json",
+  "pocket4_access_recovered": true,
+  "actual_checkpoint_read_this_turn": true,
+  "actual_training_activation_replayed": true,
+  "source_readiness": "HOLD_NEW_FUSION_WINDOW",
+  "usable_windows": 0,
+  "total_windows": 24,
+  "live_training_or_trading_services_changed": false,
+  "model_source_mutated": false,
+  "stage0_recovered": false,
+  "stage1_read": false,
+  "stage2_read": false,
+  "public_first_hour": {
+    "time_utc": "2026-12-15T04:52:29.852298+00:00",
+    "url": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/05/05h_ticks.bi5",
+    "network_attempts": 1,
+    "origin_fallback": false,
+    "status": 200,
+    "bytes": 10475,
+    "sha256": "5dbac7db361513f878d018a68614e5492d1b1d0f2f781bf3cdc4f0cab876a1c5",
+    "published_bytes_match": true
+  },
+  "local_stage0_failure": {
+    "attempt_sha256": "45de36e02f46a5f939ae0fe0f8fa58d74f5f68eddd061928701e8ad8f8ab8b05",
+    "cached_file_hashes_are_not_validation": true,
+    "cached_files_at_failure": [
+      {
+        "bytes": 10475,
+        "path": "2026/09/05/05h_ticks.bi5",
+        "sha256": "5dbac7db361513f878d018a68614e5492d1b1d0f2f781bf3cdc4f0cab876a1c5"
+      },
+      {
+        "bytes": 18546,
+        "path": "2026/09/05/09h_ticks.bi5",
+        "sha256": "405e40a536087ef96f2e044aa4b9cfa04261f555309e65e02038b3d8fe6787c9"
+      }
+    ],
+    "complete": false,
+    "error": "CollectionFailed",
+    "hours": [
+      {
+        "bytes": 10475,
+        "complete": true,
+        "errors": [],
+        "observed": "2026-12-15T04:58:52.921422+00:00",
+        "path": "2026/09/05/05h_ticks.bi5",
+        "sha256": "5dbac7db361513f878d018a68614e5492d1b1d0f2f781bf3cdc4f0cab876a1c5",
+        "source": "cache"
+      },
+      {
+        "complete": false,
+        "errors": [
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "www"
+          },
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "datafeed"
+          }
+        ],
+        "path": "2026/09/05/06h_ticks.bi5"
+      },
+      {
+        "complete": false,
+        "errors": [
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "www"
+          },
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "datafeed"
+          }
+        ],
+        "path": "2026/09/05/07h_ticks.bi5"
+      },
+      {
+        "complete": false,
+        "errors": [
+          {
+            "code": 503,
+            "error": "HTTPError",
+            "retry_after": null,
+            "site": "www"
+          }
+        ],
+        "path": "2026/09/05/08h_ticks.bi5",
+        "stopped_after_peer_refusal": true
+      },
+      {
+        "bytes": 18546,
+        "complete": true,
+        "errors": [],
+        "observed": "2026-12-15T04:59:55.482707+00:00",
+        "path": "2026/09/05/09h_ticks.bi5",
+        "sha256": "405e40a536087ef96f2e044aa4b9cfa04261f555309e65e02038b3d8fe6787c9",
+        "source": "cache"
+      }
+    ],
+    "message": "not all locked hours available; no substitute dates",
+    "remaining_hours_not_dispatched": 83,
+    "stage": 0
+  },
+  "pocket4_same_source_probe": {
+    "job_id": "1a27813ac7f-10ced-1c783",
+    "url": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/05/06h_ticks.bi5",
+    "time_utc": "2026-12-15T05:01:25.961499+00:00",
+    "network_attempts": 1,
+    "origin_fallback": false,
+    "status": 200,
+    "bytes": 25401,
+    "sha256": "2481524aa0324ec63c3fade3f5bc59165114f1f5cd6c46cdfb2e0100e0066801",
+    "published_bytes_match": true
+  },
+  "later_followup": {
+    "actual_r18_reproduction_completed": true,
+    "r18_candidates_matching": 18,
+    "real_budget_run_state": "SUCCEEDED",
+    "real_budget_job_id": "1a2784d229d-10ced-1c97f",
+    "real_budget_exact_request_reconciled": true,
+    "real_budget_retried_launch": false,
+    "real_budget_candidates": 4,
+    "real_budget_candidates_passing_exact_and_trainer_norm": 4,
+    "real_budget_argmax_changes_each_of_935_rows": 0,
+    "real_budget_results_commit": "e90539ac25501a2bceda8b2d5a508ed9d6e03991",
+    "original_scan_request_ids_recovered": true,
+    "scan7_new_request_state": "COLLECTED",
+    "formal_local_scan_C_candidates": 64,
+    "formal_local_scan_C_optimization_trajectories": 16,
+    "scan_C_selection_sha256": "0428edde92b08778a655dc505c83fea8c1e412ec6a8235af779f84c5aa2997b5",
+    "scan_C_freeze_commit": "8bc33a377165789463f9b27851df00e8dfda1d38",
+    "public_program_replay_completed": true,
+    "frozen_final_comparison_submitted": false,
+    "frozen_final_comparison_metrics_computed": false,
+    "final_preflight_execution_state": "UNKNOWN_AFTER_MCP_TIMEOUT",
+    "F_scope": "The published public edit program uses unlabeled grammar forwards overlapping old-F inputs; no newly independent holdout claim.",
+    "local_stage0_verified_hours": 21,
+    "local_stage0_total_locked_hours": 88,
+    "last_completed_remote_helper_verified_hours": 19,
+    "full_remote_v5_archive_transferred": true,
+    "first_fit_day_all_five_clock_and_npz_hashes_match": true,
+    "full_stage0_complete": false,
+    "stage1_read": false,
+    "stage2_read": false,
+    "v6_submitted": false,
+    "v6_backfill_06_13_create_only_write_state": "UNKNOWN_AFTER_MCP_TIMEOUT",
+    "model_source_mutated": false,
+    "live_training_or_trading_services_changed": false,
+    "evidence": [
+      "checkpoint/r18_reproduction/summary.json",
+      "checkpoint/parent_budget/COMPLETION_RECEIPT.json",
+      "checkpoint/parent_budget/actual_result.json",
+      "scan_audit/cloud_recovery_followup.json",
+      "scan_audit/C_FREEZE.md",
+      "scan_audit/final64/preflight_transport.json",
+      "october/recovery_evidence/post_resume_4_observation.json",
+      "october/recovery_evidence/v6_preflight_control_failure.json",
+      "october/recovery_evidence/v6_backfill13_reconciliation.json"
+    ]
+  },
+  "historical_intermediate_followup": {
+    "actual_r18_reproduction_completed": true,
+    "r18_candidates_matching": 18,
+    "real_budget_run_state": "UNKNOWN_NO_FORMAL_JOB_RECEIPT",
+    "H_controller_local_inventory_also_timed_out": true,
+    "original_scan_request_ids_recovered": true,
+    "scan7_new_request_state": "COLLECTED",
+    "formal_local_scan_C_candidates": 48,
+    "new_scan_F_predictions": false,
+    "local_stage0_verified_hours": 13,
+    "remote_helper_reported_verified_hours": 19,
+    "full_remote_archive_transferred": false,
+    "first_fit_day_all_five_clock_and_npz_hashes_match": true,
+    "full_stage0_complete": false,
+    "stage1_read": false,
+    "stage2_read": false,
+    "evidence": [
+      "checkpoint/r18_reproduction/summary.json",
+      "checkpoint/parent_budget/execution_status.json",
+      "scan_audit/cloud_recovery_followup.json",
+      "october/recovery_evidence/first_fit_day_reconstruction.json",
+      "october/recovery_evidence/primary_resume_2_failure.json"
+    ]
+  },
+  "updated_at_utc": "2026-12-15T06:52:47.991792+00:00"
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "hcsn.stationary-reset-qvi.qualification.v1",
+  "scope": "Endogenous stationary impulse boundary, analytic derivatives and discounted-event integrals; no empirical training or time-varying optimality claim.",
+  "parameters": [
+    "drift",
+    "diffusion",
+    "discount",
+    "refractory",
+    "reset_level",
+    "reward_center",
+    "reward_slope",
+    "event_cost"
+  ],
+  "positive_cases": [
+    {
+      "id": "positive_drift",
+      "drift": 0.12,
+      "diffusion": 0.65,
+      "discount": 0.8,
+      "refractory": 0.25,
+      "reset_level": 1.1,
+      "reward_center": 0.1,
+      "reward_slope": 1.2,
+      "event_cost": 0.3
+    },
+    {
+      "id": "negative_drift",
+      "drift": -0.15,
+      "diffusion": 0.5,
+      "discount": 1.1,
+      "refractory": 0.4,
+      "reset_level": 0.9,
+      "reward_center": 0,
+      "reward_slope": 0.8,
+      "event_cost": 0.25
+    },
+    {
+      "id": "zero_drift",
+      "drift": 0,
+      "diffusion": 0.8,
+      "discount": 1.5,
+      "refractory": 0.3,
+      "reset_level": 1,
+      "reward_center": 0.2,
+      "reward_slope": 1,
+      "event_cost": 0.12
+    },
+    {
+      "id": "near_cycle_regime",
+      "drift": 0.05,
+      "diffusion": 0.6,
+      "discount": 1,
+      "refractory": 0.2,
+      "reset_level": -0.5,
+      "reward_center": 0,
+      "reward_slope": 1,
+      "event_cost": 0.02
+    },
+    {
+      "id": "higher_diffusion",
+      "drift": -0.3,
+      "diffusion": 1.4,
+      "discount": 0.4,
+      "refractory": 0.7,
+      "reset_level": 1.2,
+      "reward_center": 0.15,
+      "reward_slope": 1.6,
+      "event_cost": 0.4
+    }
+  ],
+  "domain_controls": [
+    {
+      "id": "zero_diffusion",
+      "base": "positive_drift",
+      "changes": {
+        "diffusion": 0
+      },
+      "expected_reason": "must be positive"
+    },
+    {
+      "id": "zero_event_cost",
+      "base": "positive_drift",
+      "changes": {
+        "event_cost": 0
+      },
+      "expected_reason": "must be positive"
+    },
+    {
+      "id": "immediate_cycle_regime",
+      "base": "near_cycle_regime",
+      "changes": {
+        "event_cost": 0.005
+      },
+      "expected_reason": "immediate-cycle regime"
+    },
+    {
+      "id": "rounded_unit_refractory_discount",
+      "base": "positive_drift",
+      "changes": {
+        "refractory": 1e-20
+      },
+      "expected_reason": "not strictly interior"
+    },
+    {
+      "id": "overflowing_discriminant",
+      "base": "positive_drift",
+      "changes": {
+        "drift": 1e+308
+      },
+      "expected_reason": "Derived discriminant"
+    },
+    {
+      "id": "underflowing_diffusion_variance",
+      "base": "positive_drift",
+      "changes": {
+        "diffusion": 1e-200
+      },
+      "expected_reason": "Derived diffusion variance"
+    }
+  ],
+  "qvi_margins": [
+    -1,
+    -0.2,
+    -0.000001,
+    0,
+    0.000001,
+    0.01,
+    0.1,
+    0.5,
+    2
+  ],
+  "gradient_margins": [
+    -0.25,
+    0.1,
+    0.5,
+    1.3
+  ],
+  "event_margins": [
+    0.1,
+    0.5,
+    1.3
+  ],
+  "c1_probes": [
+    0.0001,
+    0.000001,
+    1e-8
+  ],
+  "fd_relative_steps": [
+    0.000001,
+    5e-7
+  ],
+  "fd_absolute_tolerance": 2e-7,
+  "fd_relative_tolerance": 0.00002,
+  "root_absolute_tolerance": 2e-11,
+  "algebra_absolute_tolerance": 5e-12,
+  "qvi_absolute_tolerance": 2e-10,
+  "ode_state_margins": [
+    0.2,
+    0.7,
+    1.5
+  ],
+  "ode_state_step": 0.0001,
+  "ode_absolute_tolerance": 0.00002,
+  "quadrature_absolute_tolerance": 1e-11,
+  "quadrature_comparison_tolerance": 2e-9,
+  "quadrature_limit": 200,
+  "c1_roundoff_absolute_allowance": 1e-14,
+  "expected_positive_cases": 5,
+  "expected_domain_rejections": 6,
+  "expected_exact_api_rejections": 1,
+  "source_minimum_denominator": 1e-8,
+  "source_minimum_dimensionless_gap": 1e-10,
+  "no_training": true,
+  "no_case_selection": true,
+  "no_adaptive_thresholds": true,
+  "envelope_absolute_tolerance": 5e-11
+}

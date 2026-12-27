@@ -1,0 +1,64 @@
+{
+  "source_commit": "020701128df50632221f2c81f5c5ea9ece806256",
+  "parent_commit": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+  "repository": "/home/alex/hepta-cell-audit-aaa23-canary-v1/source",
+  "scope": [
+    "codex-rs/hepta-plasticity/src/topology_canary.rs",
+    "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+  ],
+  "commands": [
+    {
+      "label": "just-fmt",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "95db28a351a65fe6b274d38c3eac8ad2213c71f8"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "just-fmt-check",
+      "command": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "95db28a351a65fe6b274d38c3eac8ad2213c71f8"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "started_unix": 1797902546.7240303,
+  "changed_files": [
+    "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+      "sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+      "sha256": "b09f464158de74ecb86820de7596ce624f931afed4e700659afbcac7dc73c171"
+    }
+  ],
+  "matches_exact_formatter_files": true,
+  "completed_unix": 1797902548.4634116,
+  "status": "PASS_REPOSITORY_JUST_FMT"
+}

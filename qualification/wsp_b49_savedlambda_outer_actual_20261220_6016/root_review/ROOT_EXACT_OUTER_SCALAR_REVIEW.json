@@ -1,0 +1,70 @@
+{
+  "CPU_seconds": 0.004752285000000002,
+  "exact_clip_and_inverse_domain_conditions": true,
+  "maxrss_KiB": 11136,
+  "original_lambda_H_endpoint_norm_solver_model_DP_candidate_calls": 0,
+  "passed": true,
+  "result_sha256": "bde586464bcd02a0383501c840c54b602488d36500c9a07c37577ba358b9a2a7",
+  "same_previous_independent_g_and_radius": true,
+  "saved_output_pins": [
+    {
+      "bytes": 280,
+      "path": "SUPERVISOR_CLAIM.json",
+      "sha256": "b1301da9540ff4e55fc46ee8e3ea05eddd53c4dd8d20f7b857c924c8c81a85e9"
+    },
+    {
+      "bytes": 0,
+      "path": "child_stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 91,
+      "path": "child_stdout.log",
+      "sha256": "c1e8459124f738f660c4de559694fda019133e6807c0bfed34a1359dc91e13cd"
+    },
+    {
+      "bytes": 1478,
+      "path": "scientific/INTENT.json",
+      "sha256": "b2f78819d632ad224d40152f56a2b32109fb648af2a590aac2aa7e1b7607e424"
+    },
+    {
+      "bytes": 13827,
+      "path": "scientific/RESULT.json",
+      "sha256": "bde586464bcd02a0383501c840c54b602488d36500c9a07c37577ba358b9a2a7"
+    },
+    {
+      "bytes": 684106,
+      "path": "scientific/RHS_TRANSFER_TERMS.jsonl",
+      "sha256": "f89fc93370d4d02610fcf0ccd62c79760500c9a585f884f27a2a1c01c4144069"
+    }
+  ],
+  "scalar_equations": [
+    {
+      "exact_saved_scalar_relations_match": true,
+      "gap_display": 19987.425958229134,
+      "name": "A_saved_inward_cuts_without_storage_reserve",
+      "strict_gap_positive": true
+    },
+    {
+      "exact_saved_scalar_relations_match": true,
+      "gap_display": 19987.425958229134,
+      "name": "B_exact_positive_MU_necessary_outer",
+      "strict_gap_positive": true
+    },
+    {
+      "exact_saved_scalar_relations_match": true,
+      "gap_display": 19978.976715405195,
+      "name": "C_zero_margin_first_legal_necessary_outer",
+      "strict_gap_positive": true
+    },
+    {
+      "exact_saved_scalar_relations_match": true,
+      "gap_display": 19978.976714977267,
+      "name": "N_specified_native_B49_fixed_savedQ_necessary_outer",
+      "strict_gap_positive": true
+    }
+  ],
+  "schema": "hepta.root.saved-outer-scalar-review.v1",
+  "scope": "Independent saved aggregate relations and complete output bytes; does not re-sum original lambda/reserve terms, endpoints or B49 norm, and does not repeat original dual. Necessary-domain inclusion reviewed separately from full source.",
+  "wall_seconds": 0.004750425003294367
+}

@@ -1,0 +1,9 @@
+# 2026-12-20 研究续接：实际通过项与尚未执行项
+
+本次更新以原始输入、实际回执和源码身份区分证明、功能验收与模型质量。HIA原生KKT消费者已完成修复后的9工具/11RPC续验，5次KKT、2次新增patch和完整BP4恢复通过；D原质量门仍false。完整消费者和来源在hepta-runtime研究分支另行维护，本目录保留Root独立读取的实际结果。
+
+固定99条见证的终值聚合已执行；50-state实际head读回、30-pair理想隐藏立方体界和joint Q/Belief一次LP的方法已全文审阅。前两项还没有科学执行；joint取得正常Colab PLANNED，唯一执行已准入，尚未取得科学结果。准备文件不是复现结果。
+
+单单元Colab原job在private-stage之后发生ConnectionError，原IOPub确认当时scientific_child_started=false；源码和原事件账本证明未到达scientific wrapper dispatch。正常管理观察随后返回FIXED_RUNTIME_NOT_FOUND，原router账本仍RECONCILIATION_REQUIRED。原unknown没有被改写或换名重跑，详细证据在独立私有Library包保全。
+
+源码修复只改变规范工具名允许ASCII数字的校验，不改变原proof、owner、generation、预算或质量判定。未修改Pocket4生产权重，未发出交易指令。此提交保留父提交与并行R3原始恢复交付，未重写原失败。

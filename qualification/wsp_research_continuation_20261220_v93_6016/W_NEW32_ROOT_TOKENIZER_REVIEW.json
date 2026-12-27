@@ -1,0 +1,35 @@
+{
+  "schema": "wsp-new32-root-tokenizer-only-review-v1",
+  "decision": "AUTHORIZE_SAFE_EXACT_SOURCE_STAGE_THEN_ONE_FROZEN_TOKENIZER_QUALIFICATION",
+  "reviewer": "root",
+  "ready_sha256": "986f34e73fb382cc40876390696df9062a406b1193a9cff96e0bf91d13f6874c",
+  "request_sha256": "f5b380b570721d7f04b042d35c5c623bf8ab11700f885076ba4d49cf5c48851d",
+  "spec_sha256": "d58cac8c24874aca390507665dd2390c15fdb4b51dd9625b64ce4c55f1c56487",
+  "all_ready_pins_matched": 34,
+  "full_relevant_sources_read": [
+    "admit_new32_once.py",
+    "tokenizer_only_worker.py",
+    "benchmark_contract.py",
+    "tokenizer_contract.py",
+    "scoring.py"
+  ],
+  "independent_data_contract_passed": true,
+  "rows": 32,
+  "accepted_answers": 33,
+  "allowed_model_or_editor_or_gradient_calls": 0,
+  "maximum_tokenizer_calls": 462,
+  "maximum_model_loads": 0,
+  "maximum_logical_GETs": 25,
+  "maximum_optional_download_bytes": 53781293,
+  "local_workspace_downloads_authorized": false,
+  "allowed_mutation_scope": "new isolated remote source directory and declared new private environment only; existing cache read-only and exact hash verified",
+  "limitations": [
+    "CPU producer identity is separate from future GPU producer; repeat exact tokenizer view before target calls.",
+    "Per-process CPU limits and controller quota are not a 90-second aggregate CPU ceiling.",
+    "330-second cooperative check, socket30 and controller360 have different scopes.",
+    "Setup completed field alone does not qualify: require authoritative exit0, child exit0 and complete admission.",
+    "Any failure retains original artifacts and identity; no target calls, automatic retries, source or data changes authorized."
+  ],
+  "full_scientific_execution_authorized": false,
+  "source_review_has_no_new_tokenizer_or_target_calls": true
+}

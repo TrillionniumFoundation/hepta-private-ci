@@ -1,0 +1,148 @@
+{
+  "scope": "Linux Python port replay with BEGIN/RETURN fsync. No Rust owner or adoption.",
+  "python": "3.12.16",
+  "cases": {
+    "dual_parent": {
+      "pairs": [
+        {
+          "order": [
+            "fresh",
+            "reuse"
+          ],
+          "fresh": {
+            "total_ns": 1247507212,
+            "native_ns": 581598,
+            "median_response_ns": 57673522,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          },
+          "reuse": {
+            "total_ns": 112190626,
+            "native_ns": 285802,
+            "median_response_ns": 621237,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          }
+        },
+        {
+          "order": [
+            "reuse",
+            "fresh"
+          ],
+          "reuse": {
+            "total_ns": 150585801,
+            "native_ns": 244439,
+            "median_response_ns": 600806,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          },
+          "fresh": {
+            "total_ns": 1246902991,
+            "native_ns": 820326,
+            "median_response_ns": 57018764,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          }
+        },
+        {
+          "order": [
+            "fresh",
+            "reuse"
+          ],
+          "fresh": {
+            "total_ns": 1613529269,
+            "native_ns": 556298,
+            "median_response_ns": 68757215,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          },
+          "reuse": {
+            "total_ns": 120620203,
+            "native_ns": 352481,
+            "median_response_ns": 539093,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          }
+        },
+        {
+          "order": [
+            "reuse",
+            "fresh"
+          ],
+          "reuse": {
+            "total_ns": 115492407,
+            "native_ns": 208291,
+            "median_response_ns": 579214,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          },
+          "fresh": {
+            "total_ns": 1241207587,
+            "native_ns": 555076,
+            "median_response_ns": 56147496,
+            "calls": 21,
+            "files": 42,
+            "raw_response_mismatches": 0
+          }
+        }
+      ],
+      "ratio_of_medians": 10.564493793872339
+    },
+    "series": {
+      "pairs": [
+        {
+          "order": [
+            "fresh",
+            "reuse"
+          ],
+          "fresh": {
+            "total_ns": 13591484855,
+            "native_ns": 7470373,
+            "median_response_ns": 57346192,
+            "calls": 210,
+            "files": 420,
+            "raw_response_mismatches": 0
+          },
+          "reuse": {
+            "total_ns": 213136037,
+            "native_ns": 2505793,
+            "median_response_ns": 414606,
+            "calls": 210,
+            "files": 420,
+            "raw_response_mismatches": 0
+          }
+        },
+        {
+          "order": [
+            "reuse",
+            "fresh"
+          ],
+          "reuse": {
+            "total_ns": 159920449,
+            "native_ns": 2217561,
+            "median_response_ns": 349232,
+            "calls": 210,
+            "files": 420,
+            "raw_response_mismatches": 0
+          },
+          "fresh": {
+            "total_ns": 11832250431,
+            "native_ns": 7317040,
+            "median_response_ns": 52246083,
+            "calls": 210,
+            "files": 420,
+            "raw_response_mismatches": 0
+          }
+        }
+      ],
+      "ratio_of_medians": 68.1498278145471
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.wsp.B200-pre-fit-harness-failure.v1",
+  "source_sha256": "c8201e83854e60d8595d37b1a1a16c83be62a0320b8b1fa207f5a9f74cf0f4ef",
+  "protocol_sha256": "e69c157f6c8f114c4a0e44d1bf03b308c7598dd27663852b9ba18b9bdb0e8941",
+  "job_id": "1a275089f73-10ced-19a3e",
+  "request_digest": "35d0dfb0d2f30d3ad72666eee7de7ff495926a8e5d6a14d843e1ede40b733de1",
+  "exit_code": 1,
+  "output_complete": true,
+  "output_durable": true,
+  "stdout_bytes": 0,
+  "B200_fit_performed": false,
+  "C_F_metrics_evaluated": false,
+  "error": "PRICE_CALIBRATION_NONCAUSAL_TRAINING_ROW",
+  "cause": "The research replay used rows_for_training directly and omitted the original timed_rows enrichment of actual outcome availability. The production guard correctly rejected these incomplete rows.",
+  "correction": "Use the pinned original production training_rows_for_job, which derives availability from original immutable outcome receipts, and verify equality with candidate final-forward receipts. No production validator change, timestamp fabrication or model/algorithm/hyperparameter change."
+}

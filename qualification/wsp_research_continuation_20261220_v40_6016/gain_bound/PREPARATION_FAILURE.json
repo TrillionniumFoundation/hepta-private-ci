@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.hcsn.protected-gain-bound.preparation-failure.v1",
+  "source_preparation_exec_chunk": "373009",
+  "cause": "Relative original input paths copied without resolving the original source root. No protocol was created.",
+  "entry_before_protocol_exists": {
+    "chunk_id": "588d6e",
+    "wall_time_seconds": 0.155424379,
+    "exit_code": 1,
+    "original_token_count": 252,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/wsp601614-hcsn-protected-gain-bound-20261220-v1/bound_readout_gain.py\", line 81, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/tmp/wsp601614-hcsn-protected-gain-bound-20261220-v1/bound_readout_gain.py\", line 23, in main\n    pb=(ROOT/'PROTOCOL_FROZEN.json').read_bytes();p=json.loads(pb)\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/wsp601614-hcsn-protected-gain-bound-20261220-v1/PROTOCOL_FROZEN.json'\n"
+  },
+  "known_source_boundary": "worker line 23 reads protocol before output mkdir, CLAIM, input reads or scientific imports",
+  "LP_or_model_or_forward_calls": 0,
+  "scientific_claim_created": false,
+  "correction": "Resolve original paths and require successful protocol construction before the first scientific execution."
+}

@@ -1,0 +1,1201 @@
+{
+  "schema": "pft.full-parameter-inverse.independent-json-review.v1",
+  "review_status": "record_consistent",
+  "checks_count": 145,
+  "failed_checks": [],
+  "checks": [
+    {
+      "check": "protocol_and_frozen_manifest",
+      "passed": true
+    },
+    {
+      "check": "both_procedures_complete",
+      "passed": true
+    },
+    {
+      "check": "full_parent_state_restored",
+      "passed": true
+    },
+    {
+      "check": "scope/model_files_modified",
+      "passed": true
+    },
+    {
+      "check": "scope/final_data_loaded",
+      "passed": true
+    },
+    {
+      "check": "scope/fresh_holdout_claim",
+      "passed": true
+    },
+    {
+      "check": "scope/historical_weight_recovery_claim",
+      "passed": true
+    },
+    {
+      "check": "scope/global_optimum_claim",
+      "passed": true
+    },
+    {
+      "check": "scope/uniform_hessian_or_jacobian_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "scope/decentralized_speedup_claim",
+      "passed": true
+    },
+    {
+      "check": "scope/standard_multistep_backprop_training_speed_comparison",
+      "passed": true
+    },
+    {
+      "check": "scope/historical_runtime_qualification_transferred",
+      "passed": true
+    },
+    {
+      "check": "fixed_rows",
+      "passed": true
+    },
+    {
+      "check": "complete_parameter_count",
+      "passed": true
+    },
+    {
+      "check": "parameter_shapes",
+      "passed": true
+    },
+    {
+      "check": "aliases_cover_coordinates",
+      "passed": true
+    },
+    {
+      "check": "F32_parent_and_two_F64_J_rows",
+      "passed": true
+    },
+    {
+      "check": "snapshot_bytes",
+      "passed": true
+    },
+    {
+      "check": "all_J_blocks_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "J_block_shapes_and_array_hashes",
+      "passed": true
+    },
+    {
+      "check": "parent_artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "Gram_sum_and_symmetry",
+      "passed": true
+    },
+    {
+      "check": "Gram_eigenvalues",
+      "passed": true
+    },
+    {
+      "check": "registered_Gram_thresholds",
+      "passed": true
+    },
+    {
+      "check": "Gram_rank_condition_admission",
+      "passed": true
+    },
+    {
+      "check": "two_full_VJPs",
+      "passed": true
+    },
+    {
+      "check": "unused_gradient_slots_explicit_zero",
+      "passed": true
+    },
+    {
+      "check": "gradient_counts_bounded",
+      "passed": true
+    },
+    {
+      "check": "registered_sources_and_inputs_present",
+      "passed": true
+    },
+    {
+      "check": "only_two_calibration_npz_inputs",
+      "passed": true
+    },
+    {
+      "check": "pinned_model_and_runtime",
+      "passed": true
+    },
+    {
+      "check": "six_preregistered_arms_present",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/fixed_target",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/registered_admission",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/Gram_prediction_residual",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/inverse_linear_equation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/one_linear_solve",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/same_parent_and_restoration",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/all_parameter_words_read_back",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/installation_counts",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/parameter_norm_accounting",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/linear_block_aggregation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/residual_vectors_and_norms",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/predictions",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/three_term_decomposition",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/no_uniform_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/fixed_exposed_protection_panel",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__inverse/nonnegative_arm_cost",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/fixed_target",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/registered_admission",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/Gram_prediction_residual",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/gradient_ray_scale",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/same_parent_and_restoration",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/all_parameter_words_read_back",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/installation_counts",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/parameter_norm_accounting",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/linear_block_aggregation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/residual_vectors_and_norms",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/predictions",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/three_term_decomposition",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/no_uniform_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/fixed_exposed_protection_panel",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-3__gradient_ray/nonnegative_arm_cost",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/fixed_target",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/registered_admission",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/Gram_prediction_residual",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/inverse_linear_equation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/one_linear_solve",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/same_parent_and_restoration",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/all_parameter_words_read_back",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/installation_counts",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/parameter_norm_accounting",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/linear_block_aggregation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/residual_vectors_and_norms",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/predictions",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/three_term_decomposition",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/no_uniform_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/fixed_exposed_protection_panel",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__inverse/nonnegative_arm_cost",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/fixed_target",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/registered_admission",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/Gram_prediction_residual",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/gradient_ray_scale",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/same_parent_and_restoration",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/all_parameter_words_read_back",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/installation_counts",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/parameter_norm_accounting",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/linear_block_aggregation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/residual_vectors_and_norms",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/predictions",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/three_term_decomposition",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/no_uniform_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/fixed_exposed_protection_panel",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "epsilon_1e-2__gradient_ray/nonnegative_arm_cost",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/fixed_target",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/registered_admission",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/Gram_prediction_residual",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/inverse_linear_equation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/one_linear_solve",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/same_parent_and_restoration",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/all_parameter_words_read_back",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/installation_counts",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/parameter_norm_accounting",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/linear_block_aggregation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/residual_vectors_and_norms",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/predictions",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/three_term_decomposition",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/no_uniform_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/fixed_exposed_protection_panel",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__inverse/nonnegative_arm_cost",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/fixed_target",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/registered_admission",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/Gram_prediction_residual",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/gradient_ray_scale",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/same_parent_and_restoration",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/all_parameter_words_read_back",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/installation_counts",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/parameter_norm_accounting",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/linear_block_aggregation",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/residual_vectors_and_norms",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/predictions",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/three_term_decomposition",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/no_uniform_error_bound_claim",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/fixed_exposed_protection_panel",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/artifact_reported_readback",
+      "passed": true
+    },
+    {
+      "check": "epsilon_5e-2__gradient_ray/nonnegative_arm_cost",
+      "passed": true
+    },
+    {
+      "check": "all_arms_flag_matches_records",
+      "passed": true
+    },
+    {
+      "check": "registered_forward_stage_set",
+      "passed": true
+    },
+    {
+      "check": "each_forward_started_and_completed_once",
+      "passed": true
+    },
+    {
+      "check": "actual_totals_match_stages_and_accepted_arms",
+      "passed": true
+    },
+    {
+      "check": "loader_probe_count_separate",
+      "passed": true
+    },
+    {
+      "check": "complete_restoration_sequence",
+      "passed": true
+    },
+    {
+      "check": "same_six_installation_records",
+      "passed": true
+    },
+    {
+      "check": "parent_protection_scope",
+      "passed": true
+    },
+    {
+      "check": "cost_scope_and_order",
+      "passed": true
+    },
+    {
+      "check": "admitted_input_byte_accounting",
+      "passed": true
+    },
+    {
+      "check": "outer_result_identity",
+      "passed": true
+    },
+    {
+      "check": "outer_success_and_owned_group_stop",
+      "passed": true
+    },
+    {
+      "check": "outer_exact_scientific_sources",
+      "passed": true
+    },
+    {
+      "check": "nested_outer_wall_order",
+      "passed": true
+    }
+  ],
+  "protocol_id": "pft-full-parameter-inverse-20261219-v1",
+  "evaluated_arms": 6,
+  "all_registered_arms_evaluated": true,
+  "parameter_field": {
+    "canonical_parameter_tensors": 76,
+    "canonical_parameter_elements": 14067712,
+    "buffer_tensors": 1,
+    "parent_parameter_bytes": 56270848,
+    "parent_buffer_bytes": 16,
+    "full_parameter_buffer_sha256": "05e0a519073cb098d09d86a130d6aa6f58d6fe1aef3551265a479c9af13017a2"
+  },
+  "F64_jacobian_bytes": 225083392,
+  "parent_snapshot_bytes": 56270864,
+  "gram": [
+    [
+      114164.66072669662,
+      5664.013732180248
+    ],
+    [
+      5664.013732180248,
+      890523.2789287484
+    ]
+  ],
+  "recomputed_eigenvalues": [
+    114123.34046123955,
+    890564.5991942055
+  ],
+  "recomputed_rank": 2,
+  "recomputed_condition": 7.803527267909527,
+  "registered_gram_admission": {
+    "admitted": true,
+    "condition_limit": 100000000.0,
+    "condition_number": 7.803527267909527,
+    "eigenvalues": [
+      114123.34046123955,
+      890564.5991942055
+    ],
+    "numerical_rank": 2,
+    "rank_relative_tolerance": 1e-10,
+    "rank_threshold": 8.905645991942055e-05,
+    "status": "admitted"
+  },
+  "parent_log_probs": [
+    -2.4800569485505615,
+    -2.9836807151472398
+  ],
+  "parent_protection": {
+    "fresh_holdout_claim": false,
+    "full_vocabulary": 50304,
+    "labels_source": "previously exposed calibration",
+    "nll": 4.745803558281139,
+    "rows": 16,
+    "top1_accuracy": 0.25
+  },
+  "arms": [
+    {
+      "name": "epsilon_1e-3__inverse",
+      "epsilon": 0.001,
+      "method": "inverse",
+      "evaluated": true,
+      "parent_log_probs": [
+        -2.4800569485505615,
+        -2.9836807151472398
+      ],
+      "actual_log_probs": [
+        -2.479025383173431,
+        -2.9825990885842164
+      ],
+      "actual_change": [
+        0.001031565377130672,
+        0.0010816265630233524
+      ],
+      "actual_target_residual": [
+        3.156537713067207e-05,
+        8.162656302335234e-05
+      ],
+      "actual_residual_norm": 8.751724872507628e-05,
+      "relative_residual_norm": 0.06188404004429117,
+      "linear_fit_error_norm": 1.1870899830112957e-17,
+      "installation_linear_error_norm": 1.16249137839241e-05,
+      "actual_forward_minus_effective_linear_norm": 9.904443962342951e-05,
+      "decomposition_roundoff_norm_recomputed": 4.975826540806505e-19,
+      "installation": {
+        "backbone_changed_storage_words": 662064,
+        "changed_numeric_elements": 664765,
+        "changed_parameter_tensors": 61,
+        "changed_storage_words": 664777,
+        "effective_linear_change": [
+          0.000994354680047471,
+          0.0009898378652283546
+        ],
+        "effective_norm": 3.146771326983627e-06,
+        "effective_norm_squared": 9.902169784326296e-12,
+        "elements": 14067712,
+        "head_changed_storage_words": 2713,
+        "ideal_linear_change": [
+          0.0010000000000000117,
+          0.001000000000000002
+        ],
+        "ideal_norm": 3.1263195288396012e-06,
+        "ideal_norm_squared": 9.773873796403865e-12,
+        "installation_error_norm": 4.982902989486896e-07,
+        "installation_error_norm_squared": 2.4829322202637444e-13,
+        "installation_linear_error": [
+          -5.645319952540243e-06,
+          -1.0162134771647125e-05
+        ],
+        "maximum_installation_error": 1.1159297021664323e-08,
+        "parameter_tensors": 76
+      },
+      "protection": {
+        "fresh_holdout_claim": false,
+        "full_vocabulary": 50304,
+        "kl_candidate_to_parent_max": 5.826404430376671e-08,
+        "kl_candidate_to_parent_mean": 1.36901894326086e-08,
+        "kl_parent_to_candidate_max": 5.824647859327624e-08,
+        "kl_parent_to_candidate_mean": 1.3688978314470528e-08,
+        "labels_source": "previously exposed calibration",
+        "maximum_logit_change": 0.003938198089599609,
+        "minimum_parent_winner_margin": 0.011798858642578125,
+        "nll": 4.745807923319559,
+        "nll_change": 4.3650384196070036e-06,
+        "rows": 16,
+        "top1_accuracy": 0.25,
+        "top1_changes": 0
+      },
+      "wall_seconds": 4.153479130007327,
+      "cpu_seconds": 5.453260758999999,
+      "coefficient_cost": {
+        "cpu_seconds": 0.001110517999999061,
+        "wall_seconds": 0.004343269858509302
+      }
+    },
+    {
+      "name": "epsilon_1e-3__gradient_ray",
+      "epsilon": 0.001,
+      "method": "gradient_ray",
+      "evaluated": true,
+      "parent_log_probs": [
+        -2.4800569485505615,
+        -2.9836807151472398
+      ],
+      "actual_log_probs": [
+        -2.4798683873500336,
+        -2.9823350850660293
+      ],
+      "actual_change": [
+        0.0001885612005279036,
+        0.0013456300812104693
+      ],
+      "actual_target_residual": [
+        -0.0008114387994720964,
+        0.0003456300812104693
+      ],
+      "actual_residual_norm": 0.0008819824705323076,
+      "relative_residual_norm": 0.6236557858010591,
+      "linear_fit_error_norm": 0.0008586490402615097,
+      "installation_linear_error_norm": 3.6401832970055655e-05,
+      "actual_forward_minus_effective_linear_norm": 0.0002715304955637556,
+      "decomposition_roundoff_norm_recomputed": 3.428548309156935e-19,
+      "installation": {
+        "backbone_changed_storage_words": 430052,
+        "changed_numeric_elements": 431155,
+        "changed_parameter_tensors": 59,
+        "changed_storage_words": 431167,
+        "effective_linear_change": [
+          0.00014043911317451798,
+          0.001078397832539296
+        ],
+        "effective_norm": 1.2615340953428974e-06,
+        "effective_norm_squared": 1.5914682737126223e-12,
+        "elements": 14067712,
+        "head_changed_storage_words": 1115,
+        "ideal_linear_change": [
+          0.00014892510302552073,
+          0.0011137967226324689
+        ],
+        "ideal_norm": 1.2527298346657881e-06,
+        "ideal_norm_squared": 1.569332038661773e-12,
+        "installation_error_norm": 3.622402198869405e-07,
+        "installation_error_norm_squared": 1.31217976903739e-13,
+        "installation_linear_error": [
+          -8.485989851002773e-06,
+          -3.539889009317254e-05
+        ],
+        "maximum_installation_error": 5.426674617655034e-09,
+        "parameter_tensors": 76
+      },
+      "protection": {
+        "fresh_holdout_claim": false,
+        "full_vocabulary": 50304,
+        "kl_candidate_to_parent_max": 4.665290202920158e-07,
+        "kl_candidate_to_parent_mean": 3.9773658541009366e-08,
+        "kl_parent_to_candidate_max": 4.663905870638783e-07,
+        "kl_parent_to_candidate_mean": 3.9764350104969204e-08,
+        "labels_source": "previously exposed calibration",
+        "maximum_logit_change": 0.005461692810058594,
+        "minimum_parent_winner_margin": 0.012066841125488281,
+        "nll": 4.745568528872006,
+        "nll_change": -0.00023502940913289194,
+        "rows": 16,
+        "top1_accuracy": 0.25,
+        "top1_changes": 0
+      },
+      "wall_seconds": 2.012475593946874,
+      "cpu_seconds": 3.8882267630000005,
+      "coefficient_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 3.642798401415348e-05
+      }
+    },
+    {
+      "name": "epsilon_1e-2__inverse",
+      "epsilon": 0.01,
+      "method": "inverse",
+      "evaluated": true,
+      "parent_log_probs": [
+        -2.4800569485505615,
+        -2.9836807151472398
+      ],
+      "actual_log_probs": [
+        -2.4700550551725344,
+        -2.9732626388078467
+      ],
+      "actual_change": [
+        0.010001893378027038,
+        0.010418076339393068
+      ],
+      "actual_target_residual": [
+        1.8933780270378314e-06,
+        0.00041807633939306733
+      ],
+      "actual_residual_norm": 0.00041808062672247864,
+      "relative_residual_norm": 0.029562764623818634,
+      "linear_fit_error_norm": 1.138327606933978e-16,
+      "installation_linear_error_norm": 9.963772231299924e-07,
+      "actual_forward_minus_effective_linear_norm": 0.00041892497058816934,
+      "decomposition_roundoff_norm_recomputed": 2.9660071478213377e-18,
+      "installation": {
+        "backbone_changed_storage_words": 1044662,
+        "changed_numeric_elements": 1058393,
+        "changed_parameter_tensors": 63,
+        "changed_storage_words": 1058405,
+        "effective_linear_change": [
+          0.00999946663986356,
+          0.00999915839763814
+        ],
+        "effective_norm": 3.127068424542302e-05,
+        "effective_norm_squared": 9.778556931769474e-10,
+        "elements": 14067712,
+        "head_changed_storage_words": 13743,
+        "ideal_linear_change": [
+          0.010000000000000113,
+          0.010000000000000016
+        ],
+        "ideal_norm": 3.126319528839602e-05,
+        "ideal_norm_squared": 9.77387379640387e-10,
+        "installation_error_norm": 7.610221896948483e-07,
+        "installation_error_norm_squared": 5.791547732079416e-13,
+        "installation_linear_error": [
+          -5.333601365520793e-07,
+          -8.416023618725068e-07
+        ],
+        "maximum_installation_error": 3.336160708460653e-08,
+        "parameter_tensors": 76
+      },
+      "protection": {
+        "fresh_holdout_claim": false,
+        "full_vocabulary": 50304,
+        "kl_candidate_to_parent_max": 2.2756646633218576e-06,
+        "kl_candidate_to_parent_mean": 5.224906568004378e-07,
+        "kl_parent_to_candidate_max": 2.268834757390523e-06,
+        "kl_parent_to_candidate_mean": 5.217307916212798e-07,
+        "labels_source": "previously exposed calibration",
+        "maximum_logit_change": 0.021659374237060547,
+        "minimum_parent_winner_margin": 0.011297225952148438,
+        "nll": 4.745887965060625,
+        "nll_change": 8.440677948584607e-05,
+        "rows": 16,
+        "top1_accuracy": 0.25,
+        "top1_changes": 0
+      },
+      "wall_seconds": 2.495574034983292,
+      "cpu_seconds": 3.8942822730000017,
+      "coefficient_cost": {
+        "cpu_seconds": 0.0010002309999990189,
+        "wall_seconds": 6.78671058267355e-05
+      }
+    },
+    {
+      "name": "epsilon_1e-2__gradient_ray",
+      "epsilon": 0.01,
+      "method": "gradient_ray",
+      "evaluated": true,
+      "parent_log_probs": [
+        -2.4800569485505615,
+        -2.9836807151472398
+      ],
+      "actual_log_probs": [
+        -2.478535281475488,
+        -2.9717342981726356
+      ],
+      "actual_change": [
+        0.0015216670750732852,
+        0.01194641697460419
+      ],
+      "actual_target_residual": [
+        -0.008478332924926715,
+        0.0019464169746041902
+      ],
+      "actual_residual_norm": 0.00869888890749409,
+      "relative_residual_norm": 0.615104333527751,
+      "linear_fit_error_norm": 0.008586490402615096,
+      "installation_linear_error_norm": 5.2827818192398965e-06,
+      "actual_forward_minus_effective_linear_norm": 0.0008143157788430272,
+      "decomposition_roundoff_norm_recomputed": 1.0842021724855044e-18,
+      "installation": {
+        "backbone_changed_storage_words": 929056,
+        "changed_numeric_elements": 934522,
+        "changed_parameter_tensors": 62,
+        "changed_storage_words": 934534,
+        "effective_linear_change": [
+          0.001488205239443131,
+          0.011132788992520863
+        ],
+        "effective_norm": 1.2538215473024744e-05,
+        "effective_norm_squared": 1.572068472479971e-10,
+        "elements": 14067712,
+        "head_changed_storage_words": 5478,
+        "ideal_linear_change": [
+          0.001489251030255207,
+          0.011137967226324687
+        ],
+        "ideal_norm": 1.252729834665788e-05,
+        "ideal_norm_squared": 1.5693320386617728e-10,
+        "installation_error_norm": 6.544844098575701e-07,
+        "installation_error_norm_squared": 4.283498427466118e-13,
+        "installation_linear_error": [
+          -1.0457908120759974e-06,
+          -5.178233803824332e-06
+        ],
+        "maximum_installation_error": 1.4804481147048572e-08,
+        "parameter_tensors": 76
+      },
+      "protection": {
+        "fresh_holdout_claim": false,
+        "full_vocabulary": 50304,
+        "kl_candidate_to_parent_max": 1.8430170043417374e-06,
+        "kl_candidate_to_parent_mean": 2.303700206582699e-07,
+        "kl_parent_to_candidate_max": 1.8377693131970245e-06,
+        "kl_parent_to_candidate_mean": 2.2996288471553167e-07,
+        "labels_source": "previously exposed calibration",
+        "maximum_logit_change": 0.014942646026611328,
+        "minimum_parent_winner_margin": 0.011401176452636719,
+        "nll": 4.745806053011565,
+        "nll_change": 2.4947304257949554e-06,
+        "rows": 16,
+        "top1_accuracy": 0.25,
+        "top1_changes": 0
+      },
+      "wall_seconds": 1.620655242120847,
+      "cpu_seconds": 3.0190298019999986,
+      "coefficient_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 2.7943169698119164e-05
+      }
+    },
+    {
+      "name": "epsilon_5e-2__inverse",
+      "epsilon": 0.05,
+      "method": "inverse",
+      "evaluated": true,
+      "parent_log_probs": [
+        -2.4800569485505615,
+        -2.9836807151472398
+      ],
+      "actual_log_probs": [
+        -2.430250645918605,
+        -2.933116452399031
+      ],
+      "actual_change": [
+        0.04980630263195662,
+        0.05056426274820858
+      ],
+      "actual_target_residual": [
+        -0.00019369736804338011,
+        0.0005642627482085744
+      ],
+      "actual_residual_norm": 0.0005965828688479294,
+      "relative_residual_norm": 0.00843695584204191,
+      "linear_fit_error_norm": 5.809640460078946e-16,
+      "installation_linear_error_norm": 1.7142153733145116e-06,
+      "actual_forward_minus_effective_linear_norm": 0.0005976382339723263,
+      "decomposition_roundoff_norm_recomputed": 2.958287896705731e-17,
+      "installation": {
+        "backbone_changed_storage_words": 1147454,
+        "changed_numeric_elements": 1188683,
+        "changed_parameter_tensors": 71,
+        "changed_storage_words": 1188695,
+        "effective_linear_change": [
+          0.04999906338136849,
+          0.0499985642841911
+        ],
+        "effective_norm": 0.00015631734360415855,
+        "effective_norm_squared": 2.4435111911460565e-08,
+        "elements": 14067712,
+        "head_changed_storage_words": 41241,
+        "ideal_linear_change": [
+          0.05000000000000058,
+          0.05000000000000008
+        ],
+        "ideal_norm": 0.00015631597644197998,
+        "ideal_norm_squared": 2.4434684491009636e-08,
+        "installation_error_norm": 1.1815842397300072e-06,
+        "installation_error_norm_squared": 1.3961413155783394e-12,
+        "installation_linear_error": [
+          -9.366186320613277e-07,
+          -1.4357158089898493e-06
+        ],
+        "maximum_installation_error": 1.016798353704811e-07,
+        "parameter_tensors": 76
+      },
+      "protection": {
+        "fresh_holdout_claim": false,
+        "full_vocabulary": 50304,
+        "kl_candidate_to_parent_max": 5.2107893756377346e-05,
+        "kl_candidate_to_parent_mean": 1.2658878703774499e-05,
+        "kl_parent_to_candidate_max": 5.1329276437893934e-05,
+        "kl_parent_to_candidate_mean": 1.2567185866886101e-05,
+        "labels_source": "previously exposed calibration",
+        "maximum_logit_change": 0.10767364501953125,
+        "minimum_parent_winner_margin": 0.007479667663574219,
+        "nll": 4.747168284393049,
+        "nll_change": 0.001364726111909853,
+        "rows": 16,
+        "top1_accuracy": 0.25,
+        "top1_changes": 0
+      },
+      "wall_seconds": 1.8543276449199766,
+      "cpu_seconds": 3.1388126379999974,
+      "coefficient_cost": {
+        "cpu_seconds": 0.0,
+        "wall_seconds": 5.196710117161274e-05
+      }
+    },
+    {
+      "name": "epsilon_5e-2__gradient_ray",
+      "epsilon": 0.05,
+      "method": "gradient_ray",
+      "evaluated": true,
+      "parent_log_probs": [
+        -2.4800569485505615,
+        -2.9836807151472398
+      ],
+      "actual_log_probs": [
+        -2.4725268940159957,
+        -2.9274150315384118
+      ],
+      "actual_change": [
+        0.007530054534565789,
+        0.056265683608828
+      ],
+      "actual_target_residual": [
+        -0.042469945465434214,
+        0.006265683608827996
+      ],
+      "actual_residual_norm": 0.042929652443537115,
+      "relative_residual_norm": 0.6071169671361346,
+      "linear_fit_error_norm": 0.04293245201307549,
+      "installation_linear_error_norm": 2.551192021307325e-06,
+      "actual_forward_minus_effective_linear_norm": 0.0005844637042435714,
+      "decomposition_roundoff_norm_recomputed": 1.788112030672749e-17,
+      "installation": {
+        "backbone_changed_storage_words": 1102526,
+        "changed_numeric_elements": 1119046,
+        "changed_parameter_tensors": 63,
+        "changed_storage_words": 1119058,
+        "effective_linear_change": [
+          0.00744584224585902,
+          0.0556873185752991
+        ],
+        "effective_norm": 6.263996897883632e-05,
+        "effective_norm_squared": 3.923765713669576e-09,
+        "elements": 14067712,
+        "head_changed_storage_words": 16532,
+        "ideal_linear_change": [
+          0.007446255151276035,
+          0.05568983613162345
+        ],
+        "ideal_norm": 6.26364917332894e-05,
+        "ideal_norm_squared": 3.923330096654431e-09,
+        "installation_error_norm": 8.943264258741082e-07,
+        "installation_error_norm_squared": 7.998197560167568e-13,
+        "installation_linear_error": [
+          -4.1290541701616113e-07,
+          -2.5175563243313676e-06
+        ],
+        "maximum_installation_error": 5.954791034488466e-08,
+        "parameter_tensors": 76
+      },
+      "protection": {
+        "fresh_holdout_claim": false,
+        "full_vocabulary": 50304,
+        "kl_candidate_to_parent_max": 4.402927543277632e-05,
+        "kl_candidate_to_parent_mean": 5.3381370916832445e-06,
+        "kl_parent_to_candidate_max": 4.338266198181984e-05,
+        "kl_parent_to_candidate_mean": 5.288349834676395e-06,
+        "labels_source": "previously exposed calibration",
+        "maximum_logit_change": 0.07333910465240479,
+        "minimum_parent_winner_margin": 0.009545326232910156,
+        "nll": 4.746482564988539,
+        "nll_change": 0.0006790067073998429,
+        "rows": 16,
+        "top1_accuracy": 0.25,
+        "top1_changes": 0
+      },
+      "wall_seconds": 1.0238072299398482,
+      "cpu_seconds": 2.538509922000003,
+      "coefficient_cost": {
+        "cpu_seconds": 0.0009994689999999196,
+        "wall_seconds": 2.8763897716999054e-05
+      }
+    }
+  ],
+  "actual_counts": {
+    "calls_started": 14,
+    "calls_completed": 14,
+    "prompts_started": 126,
+    "input_token_visits_started": 16128
+  },
+  "autograd": {
+    "calls_completed": 2,
+    "calls_started": 2,
+    "cpu_seconds": 0.7211328180000001,
+    "parameter_blocks_requested": 152,
+    "unused_blocks_materialized_as_zero": [],
+    "wall_seconds": 0.5905998409725726
+  },
+  "loader_probe_separate": {
+    "backbone_calls": 2,
+    "input_token_visits": 32,
+    "maximum_abs_error": 6.67572021484375e-06,
+    "relative_frobenius": 3.8371154824518617e-07,
+    "synthetic_loader_probe_only": true,
+    "top1_equal": true
+  },
+  "restoration_count": 9,
+  "recorded_full_state_restored": true,
+  "cost": {
+    "admitted_file_bytes": 29085464,
+    "cpu_seconds": 32.550997998,
+    "peak_rss_after_loader": {
+      "bytes": 520142848,
+      "source": "getrusage process-lifetime peak RSS; Linux KiB converted to bytes"
+    },
+    "peak_rss_at_completion": {
+      "bytes": 960561152,
+      "source": "getrusage process-lifetime peak RSS; Linux KiB converted to bytes"
+    },
+    "scope": "source/input checks, loader probes, true autograd, both methods at three epsilons, restoration and artifact readback; launcher separately records complete child wall time",
+    "wall_seconds": 33.55371609213762
+  },
+  "probe_cost": {
+    "wall_seconds": 15.812421020120382,
+    "cpu_seconds": 25.718811641
+  },
+  "forward_stage_cost_sum": {
+    "wall_seconds": 0.8223851558286697,
+    "cpu_seconds": 2.486823119000002
+  },
+  "launcher_receipt_observed": false,
+  "source_admission_receipt_observed": false,
+  "outer_receipt_observed": true,
+  "outer_cost": {
+    "outer_wall_seconds": 39.53585210093297,
+    "supervised_wall_seconds": 37.07318006106652,
+    "wait4_cpu_user_seconds": 24.000401,
+    "wait4_cpu_system_seconds": 9.571416,
+    "wait4_cpu_total_seconds": 33.571816999999996,
+    "wait4_peak_rss_bytes": 960561152,
+    "sampled_group_rss_peak_bytes": 978505728,
+    "sampled_group_rss_scope": "sum of live member RSS; shared pages may be counted repeatedly",
+    "supervisor_cpu_seconds": 3.4102855969999997
+  },
+  "launcher_cost": null,
+  "execution_mode_caveat": {
+    "parent_observation_with_autograd_graph": true,
+    "candidate_observations_inference_mode": true,
+    "all_model_modules_in_evaluation_mode_by_frozen_source": true,
+    "same_parent_same_rows_zero_step_inference_control_in_original_protocol": false,
+    "measured_remainder_includes_nonlinearity_derivative_error_and_execution_numerics": true,
+    "measured_quotient_is_not_a_uniform_Hessian_bound": true
+  },
+  "review_limits": [
+    "No model rerun or raw tensor/Jacobian/NPZ artifact reacquisition; readback flags are frozen-runner reports.",
+    "Numeric crosschecks audit serialization and accounting, not rigorous floating-point enclosures or new admission gates.",
+    "All canonical parameters are covered; not every coordinate must numerically change after F32 storage.",
+    "Six fixed arms are reported; no winner selection, fresh holdout, global weight recovery, or training-speed conclusion.",
+    "All clocks describe nested scopes; do not sum arm, probe, child, and launcher times."
+  ],
+  "input_result": {
+    "filename": "FULL_PARAMETER_INVERSE_RESULT.json",
+    "bytes": 1338443,
+    "sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d"
+  },
+  "input_outer_receipt": {
+    "filename": "FULL_PARAMETER_OUTER_RESULT.json",
+    "bytes": 6895,
+    "sha256": "302faebb82c92bae124da36c2d3b0779c1b51d965006a0d302909a8a45c777fa"
+  },
+  "external_result_digest_checked": true,
+  "review_script_sha256": "f1f1b244aa59df72107531aa57ccf48df132cf98e7e4207afdebb97682c858de",
+  "frozen_scientific_source_manifest_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f"
+}

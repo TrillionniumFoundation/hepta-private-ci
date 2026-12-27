@@ -1,0 +1,74 @@
+{
+  "cases": [
+    "01_empty_preserves_56",
+    "02_recorded_costs_never_establish_science",
+    "03_whole_unit_budget_across_generations_and_E",
+    "04_queue_gap_excluded_but_calendar_retained",
+    "05_cancelled_cost_retained",
+    "06_unknown_batch_preserves_intervals_and_partial_costs",
+    "07_unresolved_unit_cannot_start_new_phase",
+    "08_reader_budget_charges_reserved_unknown_capacity",
+    "09_reader_limit_is_per_generation",
+    "10_worker_CPU_not_whole_tree",
+    "11_missing_CPU_not_zero",
+    "12_cgroup_peak_not_RSS",
+    "13_phase_peaks_are_maximum_not_sum",
+    "14_sampled_lower_bound_can_prove_violation",
+    "15_written_IO_is_not_retained_space",
+    "16_retained_output_limit",
+    "17_create_only_output_cannot_decrease",
+    "18_duplicate_phase_refused",
+    "19_reused_raw_receipt_refused",
+    "20_overlapping_unit_phases_refused",
+    "21_different_monotonic_domains_not_subtracted",
+    "22_foreign_seed_refused",
+    "23_boolean_counter_refused",
+    "24_inconsistent_exact_interval_refused",
+    "25_shared_cost_once_fixed_denominator",
+    "26_train_cannot_hide_as_engineering",
+    "27_all_three_E_slots_count_actual_invocations",
+    "28_upper_memory_bound_has_one_sided_meaning",
+    "29_unfinished_shared_work_not_free_or_exact",
+    "30_unidentified_CPU_cannot_be_known_lower_bound",
+    "31_scientific_completeness_does_not_claim_engineering"
+  ],
+  "files": {
+    "COST_CONTRACT_V1_ZH.md": {
+      "bytes": 4461,
+      "sha256": "69e247da958c69d4a3a547d170ca15001dfd0847d5e177e3c037aef07365dd3d"
+    },
+    "QUALIFICATION_PLAN_V1.json": {
+      "bytes": 1640,
+      "sha256": "6dc3d8955307fa8188502210733eec9b320a59f067c68702d7694b1461b651b8"
+    },
+    "cost_ledger.py": {
+      "bytes": 9428,
+      "sha256": "50a11e01b34483f9d042b75f184c4a72fd991d59e786dbc0aa99ddb17c962b9b"
+    },
+    "ledger_schema.py": {
+      "bytes": 6502,
+      "sha256": "a0b963d8def47bcc63c1f30f8797b0fec779787d262092d9e9c1b6552b72f5ed"
+    },
+    "qualification_cost_cases.py": {
+      "bytes": 13453,
+      "sha256": "286edab4c2b64a9bf6434040b5d8d17c69c8b0294e0bcf1ae40db3b53b639424"
+    },
+    "qualify_cost.py": {
+      "bytes": 5395,
+      "sha256": "efd775221e806c8e9f5e3a3182e068880fd462806d3220d588e186d0d1f9cd55"
+    }
+  },
+  "imports_of_candidate": 0,
+  "native_calls": 0,
+  "official_data_reads": 0,
+  "python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "qualification_runs": 0,
+  "reader_calls": 0,
+  "schema": "hepta.learn.study-ledger.cost-freeze.v1",
+  "training_runs": 0
+}

@@ -1,0 +1,80 @@
+{
+  "CPU_seconds": 2.305123827,
+  "actual_generated_retraction_candidates": 0,
+  "actual_quality_not_evaluated": true,
+  "all_nonconstant_parent_slacks_exceed_global_RN64_bounds": true,
+  "all_original_slacks_and_dual_terms_reproduced": true,
+  "all_original_source_input_bytes_unchanged": true,
+  "classification": "FIXED_GLOBAL_RETRACTION_RULE_EXCLUDED_BEFORE_CANDIDATE_CREATION",
+  "completed": true,
+  "constant_rows": 992,
+  "counts": {
+    "Actor_calls": 0,
+    "PMF_calls": 0,
+    "coefficient_terms": 184730,
+    "input_bytes": 17356258,
+    "model_gradient_steps": 0,
+    "native_HIA_calls": 0,
+    "new_serialized_checkpoint_candidates": 0,
+    "new_worlds": 0,
+    "output_bytes": 1399903,
+    "production_writes": 0,
+    "rows": 4133,
+    "solver_calls": 0
+  },
+  "declared_K": 64,
+  "derived_rounding_forecast": {
+    "RN64_linear_bound": 5.984142379768439e-18,
+    "RN64_quadratic_bound": 1.1812585361879123e-32,
+    "cross_term": 0.0019868256749141708,
+    "epsilon": 0.0004836021407933127,
+    "fixed_K": 64,
+    "ideal_line_objective": 0.002465616683960914,
+    "lower_bound_proves_original_gap_failure": true,
+    "new_candidate_actual_objective_or_gap_computed": false,
+    "new_serialized_candidate_created": false,
+    "original_gap_lower_bound": 9.778814493009401e-07,
+    "original_gap_threshold": 4.843108191793951e-09,
+    "original_gap_upper_bound": 9.778814493129083e-07,
+    "original_joint_norm2_upper_bound": 0.3176604885099234,
+    "parent_displacement_norm2": 0.14579231553534155,
+    "stored_objective_lower_bound": 0.0024656166839609078,
+    "stored_objective_upper_bound": 0.0024656166839609195,
+    "t_dyadic": 0.9995163978592067,
+    "upper_bound_guarantees_both_original_radii": true,
+    "upper_bound_guarantees_original_gap": false,
+    "upper_bound_guarantees_strict_parent_and_ray_improvement": true
+  },
+  "exit_code": 0,
+  "failed_anchor_ordinals": [],
+  "future_t_dyadic_exact": "18437823188784839323/18446744073709551616",
+  "job_id": "1a29fcb1fe9-d253-d3aa",
+  "nonconstant_rows": 3141,
+  "original_result": {
+    "bytes": 65974,
+    "sha256": "cdda98d0c5b82b9d59ae60e9e122d310ced9c66ab8e6c3b5a025d87c47d7ed4c"
+  },
+  "original_x_unchanged": true,
+  "positive_alpha_rows": 4133,
+  "rows_artifact": {
+    "logical": {
+      "bytes": 7424295,
+      "sha256": "de8f2d129cab3c58b7d5dbdbe14dfc8ec51f2f88065065b52ff827329f6939ba"
+    },
+    "stored": {
+      "bytes": 1399903,
+      "file": "ROWS_DIAGNOSTIC.private.json.gz",
+      "sha256": "12334e64c8d22d397e2147dc8157fc89cd49d8f6b797631938bd6ea4f9bb82ef"
+    }
+  },
+  "schema": "v98-fixed-retraction-precheck-public-summary-v1",
+  "scope": "One fixed whole-segment rounding-bound retraction rule is excluded by original gap; no impossibility claim about other local weight edits.",
+  "t_star_approx": 0.9995163978592067,
+  "total_rows": 4133,
+  "violated_alpha_zero": 0,
+  "violated_first_legal_count": 0,
+  "violated_half_margin_count": 19,
+  "wall_seconds": 2.3118654179852456,
+  "whole_process_CPU_seconds": 2.328532927,
+  "zero_alpha_rows": 0
+}

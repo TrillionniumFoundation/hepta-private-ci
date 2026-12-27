@@ -1,0 +1,698 @@
+{
+  "schema": "hepta.wsp.global-threshold-query-quantization.v1",
+  "source_sha256": "e32065f441c1d0b4311d29c843953692850721adb7a23a851c8ec637a318c828",
+  "dependencies": {
+    "global_reset.py": "cc1dc35afd27506b6a4635103e8b4de422366ee3b94f030ebed315fcb97a6746"
+  },
+  "arithmetic": "Exact Fraction; no machine rounding is hidden in these comparisons.",
+  "contract": "Exact carried prefix, fixed finite conditional law, monotone nearest query rounding only. Resets alter rights but not global discount.",
+  "existing_HIA_scope": "Existing machine tests cover a fixed 1/15 lattice. This new arbitrary-rational query wrapper has not been deployed in that entry.",
+  "gamma": "15/16",
+  "q_values": [
+    15,
+    240
+  ],
+  "rollout_cases": [
+    {
+      "name": "positive_loss",
+      "q": 15,
+      "horizon": 2,
+      "optimum": "1841/464",
+      "quantized_policy_value": "113317/28768",
+      "exact_regret": "825/28768",
+      "pointwise_accumulated_bound": "7/116",
+      "horizon_geometric_bound": "31/240",
+      "first_actions": {
+        "0": 1
+      },
+      "exact_terminal_history_value": "113317/28768",
+      "checks": {
+        "states": 2,
+        "nonconstant_choices": 2,
+        "certified_greedy": 1,
+        "differing_actions": 1,
+        "positive_local_regrets": 1
+      }
+    },
+    {
+      "name": "positive_loss",
+      "q": 240,
+      "horizon": 2,
+      "optimum": "1841/464",
+      "quantized_policy_value": "1841/464",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "1/464",
+      "horizon_geometric_bound": "31/3840",
+      "first_actions": {
+        "0": 1
+      },
+      "exact_terminal_history_value": "1841/464",
+      "checks": {
+        "states": 2,
+        "nonconstant_choices": 2,
+        "certified_greedy": 2,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "two_episode",
+      "q": 15,
+      "horizon": 2,
+      "optimum": "1697/2400",
+      "quantized_policy_value": "1697/2400",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "0",
+      "horizon_geometric_bound": "31/240",
+      "first_actions": {
+        "0": 1
+      },
+      "exact_terminal_history_value": "1697/2400",
+      "checks": {
+        "states": 4,
+        "nonconstant_choices": 4,
+        "certified_greedy": 4,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "two_episode",
+      "q": 240,
+      "horizon": 2,
+      "optimum": "1697/2400",
+      "quantized_policy_value": "1697/2400",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "0",
+      "horizon_geometric_bound": "31/3840",
+      "first_actions": {
+        "0": 1
+      },
+      "exact_terminal_history_value": "1697/2400",
+      "checks": {
+        "states": 4,
+        "nonconstant_choices": 4,
+        "certified_greedy": 4,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "eight_slot",
+      "q": 15,
+      "horizon": 8,
+      "optimum": "76365/131072",
+      "quantized_policy_value": "76365/131072",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "0",
+      "horizon_geometric_bound": "1732076671/4026531840",
+      "first_actions": {
+        "4": 0
+      },
+      "exact_terminal_history_value": "76365/131072",
+      "checks": {
+        "states": 22,
+        "nonconstant_choices": 4,
+        "certified_greedy": 4,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "eight_slot",
+      "q": 240,
+      "horizon": 8,
+      "optimum": "76365/131072",
+      "quantized_policy_value": "76365/131072",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "0",
+      "horizon_geometric_bound": "1732076671/64424509440",
+      "first_actions": {
+        "4": 0
+      },
+      "exact_terminal_history_value": "76365/131072",
+      "checks": {
+        "states": 22,
+        "nonconstant_choices": 4,
+        "certified_greedy": 4,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_0",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "5175/2048",
+      "quantized_policy_value": "5175/2048",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "3/64",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 0,
+        "1": 0
+      },
+      "exact_terminal_history_value": "5175/2048",
+      "checks": {
+        "states": 9,
+        "nonconstant_choices": 5,
+        "certified_greedy": 5,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_0",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "5175/2048",
+      "quantized_policy_value": "5175/2048",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "3/1024",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 0,
+        "1": 0
+      },
+      "exact_terminal_history_value": "5175/2048",
+      "checks": {
+        "states": 9,
+        "nonconstant_choices": 5,
+        "certified_greedy": 5,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_1",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "28529/8192",
+      "quantized_policy_value": "142581/40960",
+      "exact_regret": "1/640",
+      "pointwise_accumulated_bound": "3233/81920",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": -1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "142581/40960",
+      "checks": {
+        "states": 19,
+        "nonconstant_choices": 14,
+        "certified_greedy": 10,
+        "differing_actions": 1,
+        "positive_local_regrets": 1
+      }
+    },
+    {
+      "name": "random_1",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "28529/8192",
+      "quantized_policy_value": "28529/8192",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "3697/1310720",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": -1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "28529/8192",
+      "checks": {
+        "states": 20,
+        "nonconstant_choices": 13,
+        "certified_greedy": 11,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_2",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "17075561/5242880",
+      "quantized_policy_value": "17075561/5242880",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "16353/262144",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 0,
+        "1": 1
+      },
+      "exact_terminal_history_value": "17075561/5242880",
+      "checks": {
+        "states": 16,
+        "nonconstant_choices": 14,
+        "certified_greedy": 12,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_2",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "17075561/5242880",
+      "quantized_policy_value": "17075561/5242880",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "14625/4194304",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 0,
+        "1": 1
+      },
+      "exact_terminal_history_value": "17075561/5242880",
+      "checks": {
+        "states": 16,
+        "nonconstant_choices": 14,
+        "certified_greedy": 12,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_3",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "4013861/1048576",
+      "quantized_policy_value": "4013861/1048576",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "74597/1310720",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": -1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "4013861/1048576",
+      "checks": {
+        "states": 20,
+        "nonconstant_choices": 20,
+        "certified_greedy": 17,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_3",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "4013861/1048576",
+      "quantized_policy_value": "4013861/1048576",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "86117/20971520",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": -1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "4013861/1048576",
+      "checks": {
+        "states": 20,
+        "nonconstant_choices": 20,
+        "certified_greedy": 17,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_4",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "8420163/2621440",
+      "quantized_policy_value": "8420163/2621440",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "61/2560",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 1,
+        "1": -1
+      },
+      "exact_terminal_history_value": "8420163/2621440",
+      "checks": {
+        "states": 24,
+        "nonconstant_choices": 10,
+        "certified_greedy": 10,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_4",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "8420163/2621440",
+      "quantized_policy_value": "8420163/2621440",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "223/81920",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 1,
+        "1": -1
+      },
+      "exact_terminal_history_value": "8420163/2621440",
+      "checks": {
+        "states": 24,
+        "nonconstant_choices": 10,
+        "certified_greedy": 10,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_5",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "1176899/524288",
+      "quantized_policy_value": "1176899/524288",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "14327/163840",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "1176899/524288",
+      "checks": {
+        "states": 18,
+        "nonconstant_choices": 18,
+        "certified_greedy": 15,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_5",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "1176899/524288",
+      "quantized_policy_value": "1176899/524288",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "11831/2621440",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "1176899/524288",
+      "checks": {
+        "states": 18,
+        "nonconstant_choices": 18,
+        "certified_greedy": 17,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_6",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "29897041/10485760",
+      "quantized_policy_value": "29897041/10485760",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "3039/65536",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 1,
+        "1": 0
+      },
+      "exact_terminal_history_value": "29897041/10485760",
+      "checks": {
+        "states": 30,
+        "nonconstant_choices": 28,
+        "certified_greedy": 25,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_6",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "29897041/10485760",
+      "quantized_policy_value": "29897041/10485760",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "3915/1048576",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 1,
+        "1": 0
+      },
+      "exact_terminal_history_value": "29897041/10485760",
+      "checks": {
+        "states": 30,
+        "nonconstant_choices": 28,
+        "certified_greedy": 26,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_7",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "30189521/10485760",
+      "quantized_policy_value": "30189521/10485760",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "121347/1310720",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 0,
+        "1": 1
+      },
+      "exact_terminal_history_value": "30189521/10485760",
+      "checks": {
+        "states": 24,
+        "nonconstant_choices": 22,
+        "certified_greedy": 16,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_7",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "30189521/10485760",
+      "quantized_policy_value": "30189521/10485760",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "104337/20971520",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 0,
+        "1": 1
+      },
+      "exact_terminal_history_value": "30189521/10485760",
+      "checks": {
+        "states": 24,
+        "nonconstant_choices": 22,
+        "certified_greedy": 20,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_8",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "296931/81920",
+      "quantized_policy_value": "296931/81920",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "141/5120",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": -1,
+        "1": -1
+      },
+      "exact_terminal_history_value": "296931/81920",
+      "checks": {
+        "states": 18,
+        "nonconstant_choices": 7,
+        "certified_greedy": 7,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_8",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "296931/81920",
+      "quantized_policy_value": "296931/81920",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "219/81920",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": -1,
+        "1": -1
+      },
+      "exact_terminal_history_value": "296931/81920",
+      "checks": {
+        "states": 18,
+        "nonconstant_choices": 7,
+        "certified_greedy": 7,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_9",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "470497/327680",
+      "quantized_policy_value": "470497/327680",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "9179/163840",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 0,
+        "1": 1
+      },
+      "exact_terminal_history_value": "470497/327680",
+      "checks": {
+        "states": 28,
+        "nonconstant_choices": 15,
+        "certified_greedy": 13,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_9",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "470497/327680",
+      "quantized_policy_value": "470497/327680",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "10241/2621440",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 0,
+        "1": 1
+      },
+      "exact_terminal_history_value": "470497/327680",
+      "checks": {
+        "states": 28,
+        "nonconstant_choices": 15,
+        "certified_greedy": 14,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_10",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "1001659/327680",
+      "quantized_policy_value": "1001659/327680",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "40437/655360",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": -1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "1001659/327680",
+      "checks": {
+        "states": 17,
+        "nonconstant_choices": 14,
+        "certified_greedy": 12,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_10",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "1001659/327680",
+      "quantized_policy_value": "1001659/327680",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "33129/10485760",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": -1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "1001659/327680",
+      "checks": {
+        "states": 17,
+        "nonconstant_choices": 14,
+        "certified_greedy": 13,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    },
+    {
+      "name": "random_11",
+      "q": 15,
+      "horizon": 4,
+      "optimum": "630869/163840",
+      "quantized_policy_value": "630311/163840",
+      "exact_regret": "279/81920",
+      "pointwise_accumulated_bound": "72063/655360",
+      "horizon_geometric_bound": "14911/61440",
+      "first_actions": {
+        "0": 1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "630311/163840",
+      "checks": {
+        "states": 20,
+        "nonconstant_choices": 20,
+        "certified_greedy": 11,
+        "differing_actions": 1,
+        "positive_local_regrets": 1
+      }
+    },
+    {
+      "name": "random_11",
+      "q": 240,
+      "horizon": 4,
+      "optimum": "630869/163840",
+      "quantized_policy_value": "630869/163840",
+      "exact_regret": "0",
+      "pointwise_accumulated_bound": "53649/10485760",
+      "horizon_geometric_bound": "14911/983040",
+      "first_actions": {
+        "0": 1,
+        "1": 1
+      },
+      "exact_terminal_history_value": "630869/163840",
+      "checks": {
+        "states": 20,
+        "nonconstant_choices": 20,
+        "certified_greedy": 15,
+        "differing_actions": 0,
+        "positive_local_regrets": 0
+      }
+    }
+  ],
+  "nonzero_regret_cases": 3,
+  "lipschitz_action_pair_checks": 768,
+  "uniform_bound": "(sum_{t=0}^{T-1} gamma^t)/q <= 16/q; strong margin > 2*query_error certifies the greedy action.",
+  "planning": [
+    {
+      "q": 15,
+      "arbitrary_horizon_discounted_query_bound": "16/15"
+    },
+    {
+      "q": 240,
+      "arbitrary_horizon_discounted_query_bound": "1/15"
+    },
+    {
+      "q": 2400,
+      "arbitrary_horizon_discounted_query_bound": "1/150"
+    },
+    {
+      "q": 160000,
+      "arbitrary_horizon_discounted_query_bound": "1/10000"
+    }
+  ],
+  "limits": [
+    "Finite-law value, not a market profitability or distribution-confidence bound.",
+    "No bound for erroneous prefix carry is claimed without an additional threshold-error estimate.",
+    "A bounded geometric error sum does not construct an infinite-horizon circuit or solve long-history representation size.",
+    "Small grid loss is not mathematically monotone in q for every state or policy."
+  ]
+}

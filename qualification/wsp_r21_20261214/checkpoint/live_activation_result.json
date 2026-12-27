@@ -1,0 +1,74 @@
+{
+  "actual_pinned_class": true,
+  "broker_calls": 0,
+  "cache_hook_boundary": "features pre-LayerNorm; snapshot post_ln_z after pinned LayerNorm",
+  "device": "cpu",
+  "encoder_rerun": false,
+  "exact_old_cache_parity": true,
+  "gradients": false,
+  "head_base_tensors_match_live_base_exact": true,
+  "in_memory_source_rollback_exact": true,
+  "labels_read": false,
+  "layernorm_eps": 0.00001,
+  "layernorm_included": true,
+  "numpy_version": "2.4.1",
+  "observed_epoch": 1797310384.362851,
+  "parent_factor_restore_interventions": {
+    "1.A": {
+      "argmax_changes_vs_source": 0,
+      "centered_logit_max_abs": 0.00007758821759905134,
+      "probability_max_abs": 0.000018477439880371094,
+      "raw_logit_max_abs": 0.00009894371032714844
+    },
+    "1.B": {
+      "argmax_changes_vs_source": 0,
+      "centered_logit_max_abs": 0.00007831198828560966,
+      "probability_max_abs": 0.000018715858459472656,
+      "raw_logit_max_abs": 0.00011500716209411621
+    },
+    "3.A": {
+      "argmax_changes_vs_source": 0,
+      "centered_logit_max_abs": 0.0060449327741350445,
+      "probability_max_abs": 0.0014123320579528809,
+      "raw_logit_max_abs": 0.009073734283447266
+    },
+    "3.B": {
+      "argmax_changes_vs_source": 0,
+      "centered_logit_max_abs": 0.0071737851415361676,
+      "probability_max_abs": 0.0016468167304992676,
+      "raw_logit_max_abs": 0.012363433837890625
+    }
+  },
+  "parent_hidden_max_abs_vs_old_cache": 0,
+  "parent_probability_max_abs_vs_old_cache": 0,
+  "pins": {
+    "base": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "features": "72aed869035adf187ae3e600908c6e413fd55e76f895691bcea735b2fa65e117",
+    "model_source": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "scorer_state": "f91d2098bfe95a2edd4f0b03bee8bb0dd5ca09ad4451f393cbea4b7930fea58d",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "upstream_common": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f"
+  },
+  "production_writes": 0,
+  "rows": 32,
+  "saved_parent_factors_match_actual_parent_exact": true,
+  "schema": "hepta.wsp.live-training-activation-audit.v1",
+  "scope": "ORIGINAL_ALREADY_USED_TRAINING_ROWS_NO_HELDOUT_OR_ECONOMIC_CLAIM",
+  "seconds": 2.039107501041144,
+  "snapshot_bytes": 163494,
+  "snapshot_includes_labels": false,
+  "snapshot_rows": 4,
+  "snapshot_sha256": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+  "source_files_unchanged": true,
+  "source_probability_max_abs_vs_old_cache": 0,
+  "source_vs_parent": {
+    "argmax_changes_vs_source": 0,
+    "centered_logit_max_abs": 0.008102527686527798,
+    "probability_max_abs": 0.0018640756607055664,
+    "raw_logit_max_abs": 0.012753009796142578
+  },
+  "source_vs_parent_unchanged_764_hidden_channels_exact": true,
+  "threads": 2,
+  "torch_version": "2.13.0+rocm7.14.0"
+}

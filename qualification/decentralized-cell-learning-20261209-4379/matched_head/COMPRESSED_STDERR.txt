@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/4379076ac21a/hepta_action_edit_work/qualification/decentralized-cell-learning-20261209-4379/matched_head/compressed.py", line 115, in <module>
+    main(Path(sys.argv[1]))
+  File "/workspace/scratch/4379076ac21a/hepta_action_edit_work/qualification/decentralized-cell-learning-20261209-4379/matched_head/compressed.py", line 105, in main
+    checks.append([phase,j,check(x,q,a,merged,val)])
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4379076ac21a/hepta_action_edit_work/qualification/decentralized-cell-learning-20261209-4379/matched_head/compressed.py", line 48, in check
+    candidate=fit(x,q,a,counts)
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4379076ac21a/hepta_action_edit_work/qualification/decentralized-cell-learning-20261209-4379/matched_head/compressed.py", line 26, in fit
+    theta=np.linalg.solve(h,a.T@counts)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 471, in solve
+    r = gufunc(a, b, signature=signature)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 163, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

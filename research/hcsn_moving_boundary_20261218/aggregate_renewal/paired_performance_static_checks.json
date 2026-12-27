@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.hcsn.aggregate-paired-performance.static-checks.v1",
+  "utc": "2026-12-18T10:57:52.503817+00:00",
+  "runner_sha256": "ec7bbbbfed898475c7f03ea18bfae21bacd87d40460dc7f32c6b98a2cd344b2e",
+  "runner_ast_sha256": "2183e9736e8ffbb4ea8ab37edc8c00d77ad916ed9bb866ed7eadff358d3e827d",
+  "ast_parse_and_compile": true,
+  "scientific_calls": 0,
+  "timing_calls": 0,
+  "checks": [
+    {
+      "command": "ruff check --no-cache paired_performance.py (initial)",
+      "exit_code": 1,
+      "finding": "I001 import grouping only"
+    },
+    {
+      "command": "ruff check --no-cache --fix paired_performance.py",
+      "exit_code": 0,
+      "finding": "1 import grouping fixed; 0 remaining"
+    },
+    {
+      "command": "ruff format --no-cache paired_performance.py",
+      "exit_code": 0,
+      "finding": "1 file reformatted"
+    },
+    {
+      "command": "just fmt (codex-rs, absolute task venv tool)",
+      "exit_code": 0,
+      "finding": "No changed files need formatting"
+    },
+    {
+      "command": "ruff check --no-cache paired_performance.py (final)",
+      "exit_code": 0,
+      "finding": "All checks passed"
+    }
+  ],
+  "scientific_source_hashes_match_published_protocol": true,
+  "formal_timing_authorized_after_full_source_publication": true
+}

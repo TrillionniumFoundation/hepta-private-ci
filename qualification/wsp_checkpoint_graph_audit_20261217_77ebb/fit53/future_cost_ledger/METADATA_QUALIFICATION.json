@@ -1,0 +1,71 @@
+{
+  "base_source_sha256": "216eb7c6b3db086ac328823103dc96f594900d2919d7ddebf17168e80cb29964",
+  "cost_ledger": {
+    "initialization_timing": {
+      "cpu_seconds": 0.14810924400000003,
+      "wall_seconds": 0.14810873800161062
+    },
+    "schema": "hepta-fit53-cost-ledger-v1",
+    "scope": {
+      "additive": "Nested timing fields must not be summed. Completed world preparation entries omit preparations that failed before their ledger write.",
+      "budget": "Eight validation candidates per family is not equal total wall/CPU/FLOP, LLM or full-model-training budget.",
+      "fitting": "candidate_fitting.json reports fit-section timers. Quadratic setup is outside those timers; exact-section eigendecompositions also supply gradient step sizes.",
+      "initialization": "From the process timer origin through context/Actor/law/catalogue setup; included in process totals.",
+      "process_totals": "Existing total_cpu_seconds/total_wall_seconds start after protocol, parent and source-pin reads and before load_context. They exclude imports, wrapper startup and outer archive creation.",
+      "scoring": "Per-world score timers include all supplied models and both law recurrences; score timers exclude world preparation.",
+      "shared_work": "Context, graphs, features and probes are shared across candidate families and must not be charged once per family.",
+      "source_context": "One original load_context call. Its timing and counters are included in initialization and process totals.",
+      "world_preparation": "Enumeration, both law graphs, optional training features/targets, and input serialization. The timer ends before preparation-ledger serialization itself; all are included in process totals."
+    },
+    "source_context_counters": {
+      "execution_source_and_truth_byte_reads": 12,
+      "original_Actor_AST_loads": 1,
+      "original_context_loads": 1,
+      "original_definition_file_reads_by_loader": 7,
+      "truth_NPZ_container_loads": 1
+    },
+    "source_context_timing": {
+      "cpu_seconds": 0.11539511400000002,
+      "wall_seconds": 0.11539449699921533
+    },
+    "world_preparation": [
+      {
+        "cpu_seconds": 0.22590654500000007,
+        "features_requested": true,
+        "index": 0,
+        "phase": "metadata_fixture",
+        "split": "iid",
+        "states": 368,
+        "wall_seconds": 0.2288621100015007,
+        "world_id": "exposed-cost-ledger-qualification/e2243d27"
+      }
+    ]
+  },
+  "fixture_signature_sha256": "e2243d27c842370365b8ed3519989650542f5580da126aff48e3de71f3120f88",
+  "fixture_states": 368,
+  "fresh_generation_or_fitting_calls": 0,
+  "full_actor_predict_calls": 736,
+  "future_prepare_and_test_receipt_wiring": {
+    "prepare": 1,
+    "test": 1
+  },
+  "future_source_sha256": "d5f6827673e21e7296e5969ea02fcb54fd0fe25e4e2c4279e260cb2aa8c2f22a",
+  "metadata_json_roundtrip_matches": true,
+  "new_entropy_draws": 0,
+  "new_worlds": 0,
+  "old_frozen_files_unchanged": true,
+  "original_identities": {
+    "/tmp/wsp77ebb_fallback/fit53_fresh64/PROTOCOL_FROZEN.json": "d0b4157de4a61f76666688727ba96c1de401ceec5ae01d7addddca5bb58411aa",
+    "/tmp/wsp77ebb_fallback/fit53_fresh64/results/CANDIDATES_FROZEN.json": "eccc8b5dfed732390e892c868f1bc3c3f0c3dd49d4f64e7e0640fcb4ec1decd8",
+    "/tmp/wsp77ebb_fallback/fit53_fresh64/results/TEST_RESULTS.json": "b436ca3250b379f8f6a6bb1b96f98c781c5c6c9f4b7134afcf2a72028d6b59a2",
+    "/tmp/wsp77ebb_fallback/fit53_fresh64/run_experiment.py": "216eb7c6b3db086ac328823103dc96f594900d2919d7ddebf17168e80cb29964"
+  },
+  "patch_sha256": "669313c8f1a47054c39b6758e80830cb70d6571494feb784eae266734e394945",
+  "qualification_wall_seconds": 0.4667406389999087,
+  "schema": "fit53-cost-ledger-exposed-fixture-qualification-v1",
+  "scientific_comparison_performed": false,
+  "scope": "One previously exposed physical schedule, original complete Actor, no-edit only. No fresh holdout, new candidate or quality comparison.",
+  "score_result_contains_preparation": true,
+  "source_context_counters_match": true,
+  "world_preparation_file_matches_ledger": true
+}

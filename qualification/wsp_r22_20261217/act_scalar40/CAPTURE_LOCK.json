@@ -1,0 +1,102 @@
+{
+  "schema": "wsp.r22.closed-ACT40-source-capture-lock.v1",
+  "status": "FROZEN_BEFORE_NEW_CAPTURE",
+  "purpose": "One CPU capture of the original40 selected closed-ACT training states for a separately frozen scalar-B diagnosis; no new trial, labels, training, or quality selection.",
+  "source_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "base_manifest_sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+  "pinned_input_sha256": {
+    "job": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5",
+    "candidate": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "parent_act_capture": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3",
+    "parent_act_receipt": "4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68"
+  },
+  "closed_source_sha256": "450f0903302ff5d187d888e32a8aac69bfe8cb00eeaaa8c523cb8c11d1e41e19",
+  "closed_source_id": "42b35ca1ba056dd6d72d8c2fcdeb4dac8ff20304c9a2c181fe3fd6691fc9bf18",
+  "selected_order_digest": "b2622dc57a8a6c692d00ed9c54f42e7571fd0e0962d4a7578722512cb5f4fdd0",
+  "profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+  "temperature": 2688.9150390625,
+  "norm_reference_sha256": "15c6deef8b330261e7c0267fe94c94c00d23b705b8db7931b0dae30918dd0747",
+  "model_source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+  "resident_model_source_sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+  "dataset_source_sha256": "bdc75bbfbe2b6d6ff674d36b86ddc5502f263cb5cca7ba3f01fb9cb878fea22b",
+  "upstream_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+  "selection": {
+    "rows": 40,
+    "source": "Unchanged source.calibration_row_ids in exact original order",
+    "labels": "Original parent_correct20/20; private data, no relabeling",
+    "new_holdout": false,
+    "old_four_PRICE_states_reexecuted": false
+  },
+  "numeric": {
+    "device": "CPU",
+    "dtype": "F32",
+    "torch": "2.13.0+rocm7.14.0",
+    "numpy": "2.4.1",
+    "threads": 2,
+    "interop_threads": 1,
+    "batch_rows": 1,
+    "mode": "eval/no_grad",
+    "encode": "Original dataset.encode_rows(tokenizer,[closed_row]); raw default as original closed ACT branch",
+    "max_len": 1024,
+    "autocast": false,
+    "deterministic_algorithms": true,
+    "deterministic_algorithms_scope": "Explicit research CPU capture; not GPU training bit parity",
+    "allow_gpu": false
+  },
+  "original_input_guards": {
+    "closed_source_canonical_digest": true,
+    "original_selection_and_profile_check": true,
+    "labels_mature_by_original_cutoff": true,
+    "selected_original_file_pins": "All source.original_file_pins rehashed, ≤160files, ≤1MiB each, ≤32MiB total; no source regeneration or glob beyond pinned paths",
+    "runtime_python_sources": "All job-pinned Python sources before and after",
+    "parent_complete_factors_and_fixed_ACT_base": "Exact arrays from successful original parent capture",
+    "three_full_merged_parent_and_source_matrices": "Exact SHA against original full-profile capture",
+    "no_old40_activation_parity_available": true
+  },
+  "observations": [
+    "ACT input772",
+    "ACT first pre256",
+    "ACT hidden/final input256",
+    "ACT base-linear logits2",
+    "ACT final logits2",
+    "PRICE logits/probs7",
+    "token/mask SHA and counts",
+    "complete parent/source factors",
+    "all three complete merged matrices for original norm report"
+  ],
+  "resource": {
+    "memory_max_bytes": 4294967296,
+    "memavailable_before_import_and_model_min_bytes": 4294967296,
+    "threads": 2,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "timeout_seconds": 300,
+    "cooperative_seconds": 240,
+    "maximum_model_attempts": 40,
+    "expected_peak_reference_bytes": 2797170688,
+    "once_only": true,
+    "parent_review_before_dispatch": true
+  },
+  "outputs": {
+    "create_only": true,
+    "durable_private_row_npz": true,
+    "private_complete_snapshot": true,
+    "public_receipt_only_hashes_shapes_counts": true,
+    "optimizer_steps": 0,
+    "quality_metrics_computed_in_capture": false,
+    "production_writes": false
+  },
+  "exclusions": [
+    "No October/SCAN/T6",
+    "No new40 selection",
+    "No GPU parity claim",
+    "No redefinition of parent correctness",
+    "No automatic retry/new key after unknown launch",
+    "No source/candidate/production writes"
+  ]
+}

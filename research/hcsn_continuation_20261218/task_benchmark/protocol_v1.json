@@ -1,0 +1,225 @@
+{
+  "schema": "hcsn.har.label-only-benchmark.v1",
+  "status": "frozen",
+  "source_manifest": "TASK_SOURCE_MANIFEST.json",
+  "qualification_required": "passed CUDA FP32 gate with identical model.py SHA256",
+  "qualification": {
+    "protocol": "qualification_protocol_v1.json",
+    "source_manifest": "QUALIFICATION_SOURCE_MANIFEST.json",
+    "same_torch_cuda_version_and_capability": true
+  },
+  "data": {
+    "package": "dataset/uci_har_official_v1.npz",
+    "sha256": "9603bf9a53b8b5f4073d669b0d7737309cb75841a4a61ef21ca8c92a3d21aa34",
+    "split": "dataset/subject_split.json",
+    "training_subject_ids": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      11,
+      14,
+      15,
+      17,
+      19,
+      21,
+      22,
+      25,
+      26,
+      27,
+      28,
+      30
+    ],
+    "validation_subject_ids": [
+      7,
+      16,
+      23,
+      29
+    ],
+    "test_subject_ids": [
+      2,
+      4,
+      9,
+      10,
+      12,
+      13,
+      18,
+      20,
+      24
+    ],
+    "subset_counts": [
+      5962,
+      1390,
+      2947
+    ],
+    "signals": "author-preprocessed inertial windows, shape N by 128 by 9",
+    "supervision": "activity labels only; no teacher states, boundaries or trajectories",
+    "normalization": {
+      "fit": "training subjects only",
+      "axes": [
+        0,
+        1
+      ],
+      "ddof": 0,
+      "std_floor": 1e-06,
+      "statistics_dtype": "float64",
+      "model_input_dtype": "float32"
+    }
+  },
+  "models": {
+    "hcsn": {
+      "populations": 22,
+      "features": [
+        "kappa*x^2",
+        "C1_P0",
+        "renewal_mean",
+        "T*renewal_rate"
+      ],
+      "parameter_count": 102174
+    },
+    "gelu": {
+      "width": 88,
+      "approximate": "none",
+      "parameter_count": 102174
+    },
+    "lif": {
+      "width": 88,
+      "repeated_current_steps": 8,
+      "leak": 0.9,
+      "threshold": 1.0,
+      "reset": "subtractive, detached spike",
+      "surrogate": "max(1-abs(v-threshold),0)",
+      "parameter_count": 102174
+    },
+    "transformer": {
+      "width": 96,
+      "heads": 3,
+      "ff_width": 288,
+      "layers": 1,
+      "learned_positions": [
+        128,
+        96
+      ],
+      "dropout": 0.0,
+      "pooling": "mean",
+      "parameter_count": 107142
+    },
+    "shared_flat_normalization": "LayerNorm(88, eps=1e-5, affine=True)",
+    "hcsn_scope": "independent analytic feature populations; not a coupled moving-boundary density-state network"
+  },
+  "training": {
+    "seeds": [
+      20261218,
+      20261219,
+      20261220
+    ],
+    "epochs": 40,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "objective": "mean six-class cross entropy",
+    "scheduler": null,
+    "gradient_clipping": null,
+    "early_stopping": false,
+    "epoch_permutation": "NumPy default_rng(SeedSequence([seed, epoch, 731])).permutation; identical across models",
+    "checkpoint_selection": [
+      "maximum validation macro-F1",
+      "minimum validation cross entropy",
+      "earliest epoch"
+    ],
+    "validation_f1_thresholds": [
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "threshold_cost": "first actually observed epoch; cumulative training plus validation seconds, and separate science elapsed time",
+    "test_policy": "one evaluation of validation-selected checkpoint only after all 40 training and validation epochs; no test for partial jobs",
+    "save_every_epoch": "atomically replace current model+optimizer+RNG checkpoint; retain a separate validation-best model and its validation scores; all epoch metrics/selection/steps are retained; no automatic resume under v1",
+    "checkpoint_scope": "rolling checkpoint and validation-best checkpoint, not a history of all epoch weights"
+  },
+  "ridge": {
+    "features": "same seed's initial HCSN projection and initial LayerNorm; both frozen",
+    "feature_standardization": {
+      "fit": "training only",
+      "ddof": 0,
+      "std_floor": 1e-06
+    },
+    "targets": "six-dimensional one-hot activity label",
+    "objective": "(1/n)*||XW-Y||_F^2 + lambda*||W_nonintercept||_F^2; n is training-window count, not six times that count",
+    "lambdas": [
+      1e-06,
+      0.0001,
+      0.01,
+      1.0,
+      100.0
+    ],
+    "solve_dtype": "float64",
+    "selection": [
+      "maximum validation macro-F1",
+      "minimum validation cross entropy of raw readout scores",
+      "earliest lambda in the declared grid"
+    ],
+    "test_policy": "one evaluation only after the complete fixed lambda grid and validation selection",
+    "cost": "include feature extraction, train-only standardization, all solves and all validation candidates",
+    "claim_limit": "BP-free readout fit conditional on a fixed random analytic encoder; not BP-free representation learning"
+  },
+  "analysis": {
+    "requires_all_three_seeds_complete": true,
+    "paired_subject_cluster_bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261218,
+    "resampling": "sample nine official test subjects with replacement, preserve every window within each selected subject; share the same resamples across all methods and training seeds",
+    "statistic": "mean macro-F1 across the three fixed training seeds; HCSN-minus-each-comparator difference",
+    "interval": "2.5 and 97.5 percentiles; descriptive interval conditional on these three training seeds",
+    "test_artifacts": "one saved prediction/logit array per method and training seed with labels, subject IDs and official window indices",
+    "no_adaptation": "do not use test feedback to change this round's hyperparameters"
+  },
+  "execution": {
+    "provider_budget_seconds": 600,
+    "science_budget_seconds": 480,
+    "budget_unit": "one seed job containing all four neural models and ridge",
+    "prior_job_preparation": "Measure source restore, module import and any official-source download/parse before run(); pass their nonnegative elapsed_seconds and verified package_sha256 receipt. Deduct that elapsed time from the same 480-second science budget and retain the stages. A preexisting package has zero new dataset-preparation charge, but actual import/restore time is still counted.",
+    "model_order": {
+      "20261218": [
+        "hcsn",
+        "gelu",
+        "lif",
+        "transformer",
+        "ridge"
+      ],
+      "20261219": [
+        "gelu",
+        "lif",
+        "transformer",
+        "ridge",
+        "hcsn"
+      ],
+      "20261220": [
+        "lif",
+        "transformer",
+        "ridge",
+        "hcsn",
+        "gelu"
+      ]
+    },
+    "device": "CUDA required; no silent CPU training fallback",
+    "precision": "float32 neural compute; no AMP and no TF32",
+    "deterministic_algorithms": true,
+    "transformer_attention_backend": "explicit SDPA MATH; no optimal-Transformer speed claim",
+    "cublas_workspace_config": ":4096:8",
+    "data_workers": 0,
+    "torch_cpu_threads": 1,
+    "budget_checks": "batch, validation and ridge candidate boundaries; in-flight kernels may overrun",
+    "timeout_policy": "save current partial state and all completed records; mark later models not-started; no automatic retry or hidden additional budget",
+    "timing": "CUDA synchronized phase timing; include data hash/load/normalization, setup, train, validation, selection, checkpoints, ridge and test",
+    "resources": "record actual provider/device/software, peak CUDA allocated/reserved memory, all examples, updates and validation passes"
+  }
+}

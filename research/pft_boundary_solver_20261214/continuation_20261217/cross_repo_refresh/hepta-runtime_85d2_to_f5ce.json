@@ -1,0 +1,427 @@
+{
+  "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/compare/85d2d7347d953fddc0fa287110a31780a69fc857...f5ce8c804df681c18acb9dda39935d6480d788c5",
+  "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/compare/85d2d7347d953fddc0fa287110a31780a69fc857...f5ce8c804df681c18acb9dda39935d6480d788c5",
+  "permalink_url": "https://github.com/TrillionniumFoundation/hepta-runtime/compare/TrillionniumFoundation:85d2d73...TrillionniumFoundation:f5ce8c8",
+  "diff_url": "https://github.com/TrillionniumFoundation/hepta-runtime/compare/85d2d7347d953fddc0fa287110a31780a69fc857...f5ce8c804df681c18acb9dda39935d6480d788c5.diff",
+  "patch_url": "https://github.com/TrillionniumFoundation/hepta-runtime/compare/85d2d7347d953fddc0fa287110a31780a69fc857...f5ce8c804df681c18acb9dda39935d6480d788c5.patch",
+  "base_commit": {
+    "sha": "85d2d7347d953fddc0fa287110a31780a69fc857",
+    "node_id": "C_kwDOU4ANVdoAKDg1ZDJkNzM0N2Q5NTNmZGRjMGZhMjg3MTEwYTMxNzgwYTY5ZmM4NTc",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-18T05:58:19Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-18T05:58:19Z"
+      },
+      "message": "fix(hia): keep worker examples aligned with the registered catalog\n\nSix shipped ARM64 and selfhost worker examples still pinned the previous catalog, so the current provider would reject those profiles during catalog binding. Point them at the unchanged default catalog and add one regression check across all current worker examples.\n\nUpdate the agent entry documentation to describe twelve default tools, preserve the explicit eleven-tool c703 contract, and distinguish Linux-hosted ARM64 object delivery from execution on a target device.\n\nValidation: the new check identified all six stale examples before the fix; the complete offline HIA catalog/schema suite passes 17/17 after the fix. Full Rust and installed-worker qualification are not claimed by this local check. No live configuration, worker identity, producer semantics or deployment selection changed.",
+      "tree": {
+        "sha": "599cab913a5b8d68ee04443e3a17037915790e2e",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/trees/599cab913a5b8d68ee04443e3a17037915790e2e"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/commits/85d2d7347d953fddc0fa287110a31780a69fc857",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/85d2d7347d953fddc0fa287110a31780a69fc857",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/85d2d7347d953fddc0fa287110a31780a69fc857",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/85d2d7347d953fddc0fa287110a31780a69fc857/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "9c0ebc58cbd79907a56b9d5c2d1d84141f707a11",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/9c0ebc58cbd79907a56b9d5c2d1d84141f707a11",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/9c0ebc58cbd79907a56b9d5c2d1d84141f707a11"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "85d2d7347d953fddc0fa287110a31780a69fc857",
+    "node_id": "C_kwDOU4ANVdoAKDg1ZDJkNzM0N2Q5NTNmZGRjMGZhMjg3MTEwYTMxNzgwYTY5ZmM4NTc",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-18T05:58:19Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-18T05:58:19Z"
+      },
+      "message": "fix(hia): keep worker examples aligned with the registered catalog\n\nSix shipped ARM64 and selfhost worker examples still pinned the previous catalog, so the current provider would reject those profiles during catalog binding. Point them at the unchanged default catalog and add one regression check across all current worker examples.\n\nUpdate the agent entry documentation to describe twelve default tools, preserve the explicit eleven-tool c703 contract, and distinguish Linux-hosted ARM64 object delivery from execution on a target device.\n\nValidation: the new check identified all six stale examples before the fix; the complete offline HIA catalog/schema suite passes 17/17 after the fix. Full Rust and installed-worker qualification are not claimed by this local check. No live configuration, worker identity, producer semantics or deployment selection changed.",
+      "tree": {
+        "sha": "599cab913a5b8d68ee04443e3a17037915790e2e",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/trees/599cab913a5b8d68ee04443e3a17037915790e2e"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/commits/85d2d7347d953fddc0fa287110a31780a69fc857",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/85d2d7347d953fddc0fa287110a31780a69fc857",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/85d2d7347d953fddc0fa287110a31780a69fc857",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/85d2d7347d953fddc0fa287110a31780a69fc857/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "9c0ebc58cbd79907a56b9d5c2d1d84141f707a11",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/9c0ebc58cbd79907a56b9d5c2d1d84141f707a11",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/9c0ebc58cbd79907a56b9d5c2d1d84141f707a11"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 2,
+  "behind_by": 0,
+  "total_commits": 2,
+  "commits": [
+    {
+      "sha": "ef6656bd7b10f86974546f65c382bde3eea98d20",
+      "node_id": "C_kwDOU4ANVdoAKGVmNjY1NmJkN2IxMGY4Njk3NDU0NmY2NWMzODJiZGUzZWVhOThkMjA",
+      "commit": {
+        "author": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-12-18T07:13:28Z"
+        },
+        "committer": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-12-18T07:13:28Z"
+        },
+        "message": "fix(runtime): retain bounded worker launch diagnostics\n\nRecord supervisor and captured-descriptor facts before closing a failed worker launch. Preserve the original launch error, terminal witness, stream accounting and exit 127.\n\nAdd four read-only diagnostic regressions to both existing CI lanes. Local diagnostics pass 4/4 and existing workflow contract passes 6/6; full native qualification remains separate.",
+        "tree": {
+          "sha": "90e258f2397b1de16b434f66a9bc741dbe874887",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/trees/90e258f2397b1de16b434f66a9bc741dbe874887"
+        },
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/commits/ef6656bd7b10f86974546f65c382bde3eea98d20",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/ef6656bd7b10f86974546f65c382bde3eea98d20",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/ef6656bd7b10f86974546f65c382bde3eea98d20",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/ef6656bd7b10f86974546f65c382bde3eea98d20/comments",
+      "author": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "85d2d7347d953fddc0fa287110a31780a69fc857",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/85d2d7347d953fddc0fa287110a31780a69fc857",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/85d2d7347d953fddc0fa287110a31780a69fc857"
+        }
+      ]
+    },
+    {
+      "sha": "f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "node_id": "C_kwDOU4ANVdoAKGY1Y2U4YzgwNGRmNjgxYzE4YWNiOWRkYTM5OTM1ZDY0ODBkNzg4YzU",
+      "commit": {
+        "author": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-12-18T07:25:03Z"
+        },
+        "committer": {
+          "name": "Qian QI",
+          "email": "102159240+ProfHepta@users.noreply.github.com",
+          "date": "2026-12-18T07:25:03Z"
+        },
+        "message": "ci(hia): qualify an explicit current Hepta source pair\n\nReuse the existing audited integration body with an exact Hepta commit input. Direct events retain the original 21328 source; a separate caller selects 03b2 without inheriting historical results.\n\nPreserve all original build, cold, language, Typed, MCP, native and evidence steps and read-only permissions. Validate the source ID before checkout. YAML and body-preservation checks plus four admission cases pass locally; actual joint qualification remains a separate CI result.",
+        "tree": {
+          "sha": "57b7b3489740f66c4f692d42ff1ff5856abceeda",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/trees/57b7b3489740f66c4f692d42ff1ff5856abceeda"
+        },
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/commits/f5ce8c804df681c18acb9dda39935d6480d788c5",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/f5ce8c804df681c18acb9dda39935d6480d788c5/comments",
+      "author": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "ProfHepta",
+        "id": 102159240,
+        "node_id": "U_kgDOBhbTiA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ProfHepta",
+        "html_url": "https://github.com/ProfHepta",
+        "followers_url": "https://api.github.com/users/ProfHepta/followers",
+        "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+        "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+        "repos_url": "https://api.github.com/users/ProfHepta/repos",
+        "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "ef6656bd7b10f86974546f65c382bde3eea98d20",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/commits/ef6656bd7b10f86974546f65c382bde3eea98d20",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-runtime/commit/ef6656bd7b10f86974546f65c382bde3eea98d20"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "b54bc0a53a929593e17a6b0c9dab69cf3857007a",
+      "filename": ".github/workflows/ci.yml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/.github%2Fworkflows%2Fci.yml",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/.github%2Fworkflows%2Fci.yml",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/.github%2Fworkflows%2Fci.yml?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -82,6 +82,7 @@ jobs:\n           /usr/bin/python3 -B -m unittest discover -s scripts -p 'test_qualification_path_fence.py' -v\n           /usr/bin/python3 -B -m unittest discover -s scripts -p 'test_local_qualification.py' -v\n           /usr/bin/python3 -B tests/hia_mcp_catalog_tests.py -v\n+          /usr/bin/python3 -I -B hia/authoring/worker_terminal_failure_v1/exec_diagnostic_tests.py\n \n       - name: Format\n         run: cargo fmt --all -- --check\n@@ -374,6 +375,7 @@ jobs:\n           /usr/bin/python3 -B -m unittest discover -s scripts -p 'test_qualification_path_fence.py' -v\n           /usr/bin/python3 -B -m unittest discover -s scripts -p 'test_local_qualification.py' -v\n           /usr/bin/python3 -B tests/hia_mcp_catalog_tests.py -v\n+          /usr/bin/python3 -I -B hia/authoring/worker_terminal_failure_v1/exec_diagnostic_tests.py\n \n       - name: Format\n         run: cargo fmt --all -- --check"
+    },
+    {
+      "sha": "867f90c95005d5322e4e2e1bfe60daed82b5feca",
+      "filename": ".github/workflows/hia-audited-candidate-integration.yml",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 3,
+      "changes": 18,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/.github%2Fworkflows%2Fhia-audited-candidate-integration.yml",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/.github%2Fworkflows%2Fhia-audited-candidate-integration.yml",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/.github%2Fworkflows%2Fhia-audited-candidate-integration.yml?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -34,14 +34,20 @@ on:\n       - 'tests/test_hia_native_helper_mcp_integration.py'\n       - '.github/workflows/hia-audited-candidate-integration.yml'\n   workflow_dispatch:\n+  workflow_call:\n+    inputs:\n+      hepta_source_sha:\n+        description: Exact Hepta commit selected by the calling qualification workflow\n+        required: true\n+        type: string\n \n permissions:\n   contents: read\n \n env:\n-  # Freeze this feature pair; historical results retain their original source pins.\n-  # The exact producer must still pass all existing Runtime admission checks.\n-  HEPTA_SOURCE_SHA: '21328c9acefd6edc105cf92106026b15758ca11c'\n+  # Direct events retain the original feature pair. A reusable caller supplies\n+  # a separate exact source; its reports do not inherit the original qualification.\n+  HEPTA_SOURCE_SHA: ${{ inputs.hepta_source_sha || '21328c9acefd6edc105cf92106026b15758ca11c' }}\n   CARGO_INCREMENTAL: '0'\n   CARGO_PROFILE_DEV_DEBUG: '0'\n   CARGO_PROFILE_TEST_DEBUG: '0'\n@@ -57,6 +63,12 @@ jobs:\n     # cold replay, worker, proof and fixture-context limits remain unchanged.\n     timeout-minutes: 60\n     steps:\n+      - name: Require an exact Hepta source commit\n+        shell: bash\n+        run: |\n+          set -euo pipefail\n+          [[ \"$HEPTA_SOURCE_SHA\" =~ ^[0-9a-f]{40}$ ]]\n+\n       - name: Checkout exact Runtime candidate\n         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n         with:"
+    },
+    {
+      "sha": "470cd65c6c55c7baf2b818f81d7fe40791bc2773",
+      "filename": ".github/workflows/hia-source-pair-integration.yml",
+      "status": "added",
+      "additions": 46,
+      "deletions": 0,
+      "changes": 46,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/.github%2Fworkflows%2Fhia-source-pair-integration.yml",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/.github%2Fworkflows%2Fhia-source-pair-integration.yml",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/.github%2Fworkflows%2Fhia-source-pair-integration.yml?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -0,0 +1,46 @@\n+name: HIA explicit source pair integration\n+\n+on:\n+  push:\n+    branches:\n+      - main\n+    paths:\n+      - 'src/**'\n+      - 'Cargo.toml'\n+      - 'Cargo.lock'\n+      - 'vendor/**'\n+      - 'deploy/hia_mcp_catalog.py'\n+      - 'deploy/mcp_tool_contract.py'\n+      - 'deploy/contracts/hepta-hia-agent-native-v1.json'\n+      - 'tests/hia_mcp_catalog_tests.py'\n+      - 'tests/hia_native_helper_mcp_integration.py'\n+      - 'tests/test_hia_native_helper_mcp_integration.py'\n+      - '.github/workflows/hia-audited-candidate-integration.yml'\n+      - '.github/workflows/hia-source-pair-integration.yml'\n+  pull_request:\n+    branches:\n+      - main\n+    paths:\n+      - 'src/**'\n+      - 'Cargo.toml'\n+      - 'Cargo.lock'\n+      - 'vendor/**'\n+      - 'deploy/hia_mcp_catalog.py'\n+      - 'deploy/mcp_tool_contract.py'\n+      - 'deploy/contracts/hepta-hia-agent-native-v1.json'\n+      - 'tests/hia_mcp_catalog_tests.py'\n+      - 'tests/hia_native_helper_mcp_integration.py'\n+      - 'tests/test_hia_native_helper_mcp_integration.py'\n+      - '.github/workflows/hia-audited-candidate-integration.yml'\n+      - '.github/workflows/hia-source-pair-integration.yml'\n+  workflow_dispatch:\n+\n+permissions:\n+  contents: read\n+\n+jobs:\n+  source-pair:\n+    # An explicit source selection creates a new pair with its own actual gates.\n+    uses: ./.github/workflows/hia-audited-candidate-integration.yml\n+    with:\n+      hepta_source_sha: '03b2e88c5c4b512d72331cc9870909ef59ea5556'"
+    },
+    {
+      "sha": "72c86feb488fd4e81c697d774bef425b5dcaa877",
+      "filename": "docs/HIA_SOURCE_PAIR_INTEGRATION.md",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0,
+      "changes": 28,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/docs%2FHIA_SOURCE_PAIR_INTEGRATION.md",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/docs%2FHIA_SOURCE_PAIR_INTEGRATION.md",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/docs%2FHIA_SOURCE_PAIR_INTEGRATION.md?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -0,0 +1,28 @@\n+# Explicit Hepta / Runtime source-pair qualification\n+\n+The original audited workflow directly selects Hepta\n+`21328c9acefd6edc105cf92106026b15758ca11c`. Its historical results and direct\n+push/PR/manual behavior retain that source. A successful run with that source\n+does not qualify a different Hepta revision.\n+\n+`hia-source-pair-integration.yml` calls the same qualification body from the\n+same Runtime commit, selecting Hepta\n+`03b2e88c5c4b512d72331cc9870909ef59ea5556`. The input must be an exact lowercase\n+40-character commit ID. Both checkout identities are checked and preserved;\n+the caller does not use a moving `main` reference. No additional token or\n+secret is passed, and permissions remain read-only.\n+\n+The original Runtime build, source-admission controls, 180-second cold replay\n+and 3-second cleanup, language qualification, Typed prerequisites, real MCP/SSH\n+integration, stage outcomes and raw evidence retention remain unchanged.\n+Selecting a new source grants no bypass of Runtime admission or source binding.\n+\n+The new pair must obtain its own actual run results. A source contract or YAML\n+check only validates configuration. It does not establish that cold replay,\n+the candidate build or native integration succeeded. This existing integration\n+domain also does not prove full HIA business Worker closure, complete-pipeline\n+product selection, ARM target execution, or production activation.\n+\n+For a subsequent source update, change the explicit caller pin and retain the\n+resulting Runtime/Hepta commit and tree IDs plus all original outcomes. Compare\n+the tested pair with the desired installed pair before any deployment."
+    },
+    {
+      "sha": "81b275717b7525b418908f2ad145be2b84ce8701",
+      "filename": "hia/authoring/worker_terminal_failure_v1/exec_diagnostic_tests.py",
+      "status": "added",
+      "additions": 148,
+      "deletions": 0,
+      "changes": 148,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/hia%2Fauthoring%2Fworker_terminal_failure_v1%2Fexec_diagnostic_tests.py",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/hia%2Fauthoring%2Fworker_terminal_failure_v1%2Fexec_diagnostic_tests.py",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/hia%2Fauthoring%2Fworker_terminal_failure_v1%2Fexec_diagnostic_tests.py?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -0,0 +1,148 @@\n+# Copyright 2026 TrillionniumFoundation\n+# SPDX-License-Identifier: Apache-2.0\n+\"\"\"Normal read-only diagnostic checks; no Worker or executable is launched.\"\"\"\n+import ast\n+import errno\n+import fcntl\n+import importlib.util\n+import json\n+import os\n+from pathlib import Path\n+import re\n+import tempfile\n+import time\n+import unittest\n+from unittest import mock\n+\n+ROOT = Path(__file__).resolve().parents[3]\n+ENTRY = ROOT / \"src/mcp/runtime/hia_worker_entry.py\"\n+JOBS = ROOT / \"src/mcp/runtime/jobs.rs\"\n+spec = importlib.util.spec_from_file_location(\"worker_exec_diagnostic_candidate\", ENTRY)\n+entry = importlib.util.module_from_spec(spec)\n+spec.loader.exec_module(entry)\n+\n+\n+def runner_source():\n+    start, = re.findall(r'const START_CODE: &str = r#\"(.*?)\"#;', JOBS.read_text(), re.S)\n+    module = ast.parse(start)\n+    runner, = [node.value.value for node in ast.walk(module)\n+               if isinstance(node, ast.Assign) and any(\n+                   isinstance(target, ast.Name) and target.id == \"runner\"\n+                   for target in node.targets) and isinstance(node.value, ast.Constant)]\n+    return runner\n+\n+\n+def launch_failure_handler():\n+    module = ast.parse(runner_source())\n+    launches = [node for node in ast.walk(module) if isinstance(node, ast.Try)\n+                and any(isinstance(statement, ast.Assign)\n+                        and any(isinstance(target, ast.Name) and target.id == \"child\"\n+                                for target in statement.targets)\n+                        and isinstance(statement.value, ast.Call)\n+                        and isinstance(statement.value.func, ast.Attribute)\n+                        and statement.value.func.attr == \"Popen\"\n+                        for statement in node.body)]\n+    launch, = launches\n+    handler, = launch.handlers\n+    return compile(ast.fix_missing_locations(ast.Module(\n+        body=handler.body, type_ignores=[])), \"<actual-supervisor-failure-handler>\", \"exec\")\n+\n+\n+class WorkerExecDiagnosticTests(unittest.TestCase):\n+    def setUp(self):\n+        # Non-program data only. The descriptor is never passed to an exec API.\n+        self.raw = b\"read-only worker launch diagnostic metadata\\n\"\n+        self.fd = entry._hr_seal(self.raw)\n+        self.capture = entry.HiaCapturedWorkerEntry(\n+            self.fd, None, None, \"a\" * 64, \"b\" * 64, \"c\" * 64, time.monotonic() + 30)\n+        self.error = PermissionError(errno.EACCES, \"synthetic exec refusal\", self.capture.executable)\n+\n+    def tearDown(self):\n+        self.capture.close()\n+\n+    def test_actual_descriptor_metadata_is_retained_without_mutation(self):\n+        before = (os.fstat(self.fd), fcntl.fcntl(self.fd, fcntl.F_GET_SEALS),\n+                  fcntl.fcntl(self.fd, fcntl.F_GETFD), os.pread(self.fd, 4096, 0))\n+        result = self.capture.launch_diagnostic(self.error)\n+        after = (os.fstat(self.fd), fcntl.fcntl(self.fd, fcntl.F_GET_SEALS),\n+                 fcntl.fcntl(self.fd, fcntl.F_GETFD), os.pread(self.fd, 4096, 0))\n+        self.assertEqual(before, after)\n+        self.assertEqual(result[\"errno\"], errno.EACCES)\n+        self.assertFalse(result[\"execution_proved\"])\n+        self.assertFalse(result[\"permission_cause_determined\"])\n+        self.assertEqual(result[\"image_before\"], result[\"image_after\"])\n+        self.assertEqual(result[\"image_before\"][\"value\"][\"mode\"], 0o500)\n+        self.assertEqual(result[\"image_before\"][\"value\"][\"uid\"], os.geteuid())\n+        self.assertEqual(result[\"image_seals\"][\"value\"], 15)\n+        self.assertEqual(result[\"uid\"], os.getuid())\n+        self.assertEqual(result[\"euid\"], os.geteuid())\n+        self.assertEqual(result[\"gid\"], os.getgid())\n+        self.assertEqual(result[\"egid\"], os.getegid())\n+        self.assertLess(len(json.dumps(result)), 65536)\n+        self.assertNotIn(\"environ\", result)\n+\n+    def test_unavailable_kernel_metadata_remains_unavailable(self):\n+        with mock.patch.object(entry._hr_os, \"open\", side_effect=PermissionError(\n+                errno.EACCES, \"synthetic metadata refusal\")) as opened:\n+            result = self.capture.launch_diagnostic(self.error)\n+        self.assertEqual(result[\"errno\"], errno.EACCES)\n+        for observation in result[\"kernel_context\"].values():\n+            self.assertEqual(observation[\"status\"], \"unavailable\")\n+            self.assertEqual(observation[\"errno\"], errno.EACCES)\n+        self.assertEqual(result[\"process_status\"][\"status\"], \"unavailable\")\n+        self.assertEqual(result[\"image_seals\"][\"value\"], 15)\n+        allowed = {\"/proc/self/status\", \"/proc/self/attr/current\",\n+                   \"/proc/self/attr/apparmor/current\", \"/sys/kernel/security/lsm\",\n+                   \"/proc/sys/vm/memfd_noexec\", \"/proc/self/uid_map\", \"/proc/self/gid_map\"}\n+        self.assertEqual({call.args[0] for call in opened.call_args_list}, allowed)\n+\n+    def test_bounded_metadata_is_not_reported_as_complete(self):\n+        with tempfile.TemporaryFile() as stream:\n+            stream.write(b\"x\" * 8192)\n+            stream.seek(0)\n+            def read_only_fixture(path, flags):\n+                self.assertFalse(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT))\n+                if path == \"/proc/sys/vm/memfd_noexec\":\n+                    return os.dup(stream.fileno())\n+                raise FileNotFoundError(errno.ENOENT, \"synthetic unavailable metadata\")\n+            with mock.patch.object(entry._hr_os, \"open\", side_effect=read_only_fixture):\n+                result = self.capture.launch_diagnostic(self.error)\n+        selected = result[\"kernel_context\"][\"memfd_noexec\"]\n+        self.assertEqual(selected[\"status\"], \"observed\")\n+        self.assertFalse(selected[\"value\"][\"complete\"])\n+        self.assertEqual(len(selected[\"value\"][\"text\"]), 4096)\n+\n+    def test_actual_failure_handler_preserves_first_failure_and_exit(self):\n+        handler = launch_failure_handler()\n+        for diagnostic_write_fails in (False, True):\n+            with self.subTest(diagnostic_write_fails=diagnostic_write_fails):\n+                records = []\n+                terminals = []\n+                def atomic(name, value):\n+                    records.append((name, value))\n+                    if diagnostic_write_fails:\n+                        raise OSError(errno.EIO, \"synthetic diagnostic storage failure\")\n+                with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:\n+                    scope = {\"child\": None, \"selected_worker\": self.capture,\n+                             \"exc\": self.error, \"atomic\": atomic,\n+                             \"publish_terminal\": terminals.append, \"out\": out, \"err\": err,\n+                             \"os\": os, \"time\": time}\n+                    with self.assertRaises(SystemExit) as stopped:\n+                        exec(handler, scope)\n+                    self.assertEqual(stopped.exception.code, 127)\n+                    self.assertEqual(len(terminals), 1)\n+                    self.assertEqual(terminals[0][\"exit_code\"], 127)\n+                    self.assertEqual(terminals[0][\"launch_error\"], str(self.error))\n+                    self.assertTrue(terminals[0][\"output_complete\"])\n+                    self.assertTrue(terminals[0][\"output_durable\"])\n+                    err.seek(0)\n+                    self.assertEqual(err.read(), (str(self.error) + \"\\n\").encode())\n+                    out.seek(0)\n+                    self.assertEqual(out.read(), b\"\")\n+                self.assertEqual(len(records), 1)\n+                self.assertEqual(records[0][0], \"worker-release-launch-diagnostic.json\")\n+                self.assertEqual(records[0][1][\"errno\"], errno.EACCES)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main(verbosity=2)"
+    },
+    {
+      "sha": "a2395ac352ad338db6b6ac834837711601ddad30",
+      "filename": "src/mcp/runtime/hia_worker_entry.py",
+      "status": "modified",
+      "additions": 88,
+      "deletions": 0,
+      "changes": 88,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/src%2Fmcp%2Fruntime%2Fhia_worker_entry.py",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/src%2Fmcp%2Fruntime%2Fhia_worker_entry.py",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/src%2Fmcp%2Fruntime%2Fhia_worker_entry.py?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -269,6 +269,94 @@ def executable(self):\n     def inherited(self):\n         return (self.image, self.anchor)\n \n+    def launch_diagnostic(self, error):\n+        \"\"\"Read bounded supervisor/FD facts after a launch exception, before close.\n+\n+        This is diagnostic data only. It neither retries execution nor changes\n+        the selected image, credentials, process policy or original deadline.\n+        The supervisor context is not an observation of a successful child exec\n+        or a kernel explanation of which permission check refused the child.\n+        \"\"\"\n+        def observed(operation):\n+            try:\n+                return {\"status\": \"observed\", \"value\": operation()}\n+            except Exception as exc:\n+                return {\"status\": \"unavailable\", \"error_type\": type(exc).__name__,\n+                        \"errno\": getattr(exc, \"errno\", None)}\n+\n+        def bounded_text(path, maximum=4096):\n+            fd = _hr_os.open(path, _hr_os.O_RDONLY | _hr_os.O_CLOEXEC\n+                             | _hr_os.O_NONBLOCK | _hr_os.O_NOFOLLOW)\n+            try:\n+                chunks = []\n+                count = 0\n+                while count <= maximum:\n+                    chunk = _hr_os.read(fd, min(4096, maximum + 1 - count))\n+                    if not chunk:\n+                        return {\"text\": b\"\".join(chunks).decode(\"utf-8\", errors=\"replace\"),\n+                                \"complete\": True}\n+                    chunks.append(chunk)\n+                    count += len(chunk)\n+                raw = b\"\".join(chunks)\n+                return {\"text\": raw[:maximum].decode(\"utf-8\", errors=\"replace\"),\n+                        \"complete\": False}\n+            finally:\n+                _hr_os.close(fd)\n+\n+        def image_stat():\n+            info = _hr_os.fstat(self.image)\n+            return {\"device\": info.st_dev, \"inode\": info.st_ino,\n+                    \"uid\": info.st_uid, \"gid\": info.st_gid,\n+                    \"mode\": _hr_stat.S_IMODE(info.st_mode),\n+                    \"regular_file\": _hr_stat.S_ISREG(info.st_mode),\n+                    \"bytes\": info.st_size}\n+\n+        def process_status():\n+            source = bounded_text(\"/proc/self/status\", 16384)\n+            allowed = {\"Uid\", \"Gid\", \"NSpid\", \"NoNewPrivs\", \"Seccomp\", \"Seccomp_filters\"}\n+            values = {}\n+            for line in source[\"text\"].splitlines():\n+                name, separator, value = line.partition(\":\")\n+                if separator and name in allowed:\n+                    values[name] = value.strip()\n+            return {\"fields\": values, \"complete\": source[\"complete\"]}\n+\n+        result = {\n+            \"schema\": \"hepta.hia.worker-launch-diagnostic.v1\",\n+            \"scope\": \"supervisor_launch_failure_before_capture_close\",\n+            \"diagnostic_only\": True, \"execution_proved\": False,\n+            \"permission_cause_determined\": False,\n+            \"error_type\": type(error).__name__, \"errno\": getattr(error, \"errno\", None),\n+            \"target\": self.executable, \"pid\": _hr_os.getpid(),\n+            \"uid\": _hr_os.getuid(), \"euid\": _hr_os.geteuid(),\n+            \"gid\": _hr_os.getgid(), \"egid\": _hr_os.getegid(),\n+            \"observed_monotonic\": _hr_time.monotonic(),\n+            \"original_deadline_monotonic\": self.deadline,\n+            \"image_before\": observed(image_stat),\n+            \"image_seals\": observed(lambda: _hr_fcntl.fcntl(self.image, _hr_fcntl.F_GET_SEALS)),\n+            \"image_descriptor_flags\": observed(lambda: _hr_fcntl.fcntl(self.image, _hr_fcntl.F_GETFD)),\n+            \"image_filesystem_flags\": observed(lambda: _hr_os.fstatvfs(self.image).f_flag),\n+            \"image_link\": observed(lambda: _hr_os.readlink(self.executable)),\n+            \"process_status\": observed(process_status),\n+        }\n+        # Only fixed kernel metadata paths are read. Never capture environ,\n+        # command arguments, secret material, arbitrary paths or another process.\n+        paths = {\n+            \"lsm_current\": \"/proc/self/attr/current\",\n+            \"apparmor_current\": \"/proc/self/attr/apparmor/current\",\n+            \"active_lsms\": \"/sys/kernel/security/lsm\",\n+            \"memfd_noexec\": \"/proc/sys/vm/memfd_noexec\",\n+            \"uid_map\": \"/proc/self/uid_map\",\n+            \"gid_map\": \"/proc/self/gid_map\",\n+        }\n+        result[\"kernel_context\"] = {name: observed(lambda path=path: bounded_text(path))\n+                                    for name, path in paths.items()}\n+        result[\"namespaces\"] = {\n+            name: observed(lambda name=name: _hr_os.readlink(\"/proc/self/ns/\" + name))\n+            for name in (\"user\", \"mnt\", \"pid\", \"cgroup\")}\n+        result[\"image_after\"] = observed(image_stat)\n+        return result\n+\n     def close(self):\n         for name in (\"image\", \"anchor\", \"stdin\"):\n             fd = getattr(self, name)"
+    },
+    {
+      "sha": "34adb6f897d65a77440d13cb64b403a08b86aa46",
+      "filename": "src/mcp/runtime/jobs.rs",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0,
+      "changes": 7,
+      "blob_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/f5ce8c804df681c18acb9dda39935d6480d788c5/src%2Fmcp%2Fruntime%2Fjobs.rs",
+      "raw_url": "https://github.com/TrillionniumFoundation/hepta-runtime/raw/f5ce8c804df681c18acb9dda39935d6480d788c5/src%2Fmcp%2Fruntime%2Fjobs.rs",
+      "contents_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/contents/src%2Fmcp%2Fruntime%2Fjobs.rs?ref=f5ce8c804df681c18acb9dda39935d6480d788c5",
+      "patch": "@@ -2962,6 +2962,13 @@ except Exception as exc:\n     # A failed exec still owns two retained streams. Publish their exact\n     # counts and barriers before the terminal witness, just as for a child\n     # which ran; otherwise native observers cannot authenticate this failure.\n+    if selected_worker is not None:\n+        try:\n+            atomic(\"worker-release-launch-diagnostic.json\", selected_worker.launch_diagnostic(exc))\n+        except Exception:\n+            # Missing diagnostics remain missing. They cannot replace the\n+            # original failure or authorize another execution attempt.\n+            pass\n     diagnostic = (str(exc) + \"\\n\").encode(\"utf-8\", errors=\"replace\")\n     log_errors = {\"stdout\": None, \"stderr\": None}\n     log_bytes = {\"stdout\": {\"seen\": 0, \"stored\": 0},"
+    }
+  ]
+}

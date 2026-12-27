@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.research.mem-direct-stage-b-success-final-packaging-plan.v1",
+  "state": "FROZEN_NOT_EXECUTED",
+  "request": {
+    "host": "pocket4",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/stage-b-success-package-v1/package_stage_b_final_v1.py",
+      "--binding",
+      "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/stage-b-success-package-v1/PACKAGE_BINDING_V1.json",
+      "--binding-sha256",
+      "e4b43c78b63ca83a18c86068a85f9d3654f446b69f596ee66ca605e8f274fb48"
+    ],
+    "cwd": "/home/alex/work",
+    "env": {
+      "PATH": "/usr/bin:/bin"
+    },
+    "idempotency_key": "cell-fcf2-mem-direct-stage-b-success-final-package-20261224-v1",
+    "timeout_seconds": 240,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "script": {
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/stage-b-success-package-v1/package_stage_b_final_v1.py",
+    "bytes": 21516,
+    "sha256": "da62d41a51d2a97ae2121717c3650c3558fa33da99ed0c4d16c3c6a2c2c3f454"
+  },
+  "binding": {
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/stage-b-success-package-v1/PACKAGE_BINDING_V1.json",
+    "bytes": 8843,
+    "sha256": "e4b43c78b63ca83a18c86068a85f9d3654f446b69f596ee66ca605e8f274fb48"
+  },
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "limits": {
+    "inner_seconds": 180,
+    "outer_seconds": 240,
+    "memory_max_bytes": 536870912,
+    "maximum_archive_members": 4096,
+    "single_original_or_archive_file_bytes": 67108864,
+    "original_payload_file_bytes": 268435456,
+    "part_max_bytes": 524288,
+    "disk_reserve": "3 * actual selected payload bytes + 128MiB; reject before creating output if insufficient"
+  },
+  "output": "/home/alex/work/cell-fcf2-mem-direct-stage-b-success-delivery-20261224-v1",
+  "archive": "STAGE_B_SUCCESS_AND_FINAL_V1.tar.gz",
+  "small_transfer_index": "TRANSFER_INDEX_V1.json",
+  "git_destination_root": "research/cell_system_audit_20261223/mem_conditional_credit_v1/rust_stage_b_actual_v1/",
+  "publication_policy": "Root alone publishes parts/index/packaging under the already announced destination, without replacing previously published key originals.",
+  "selected_originals": [
+    "Complete source-only B preparation and the unchanged helper/script/GO/composition.",
+    "Original 5-pass collection: complete logs, unique UUID/JUnit, two tested sources and12 retained published parent sources, all frontiers/30guards.",
+    "Complete finalization directory including original scopefailed POST_FIX, both outside bytes, restoration, format/final snapshots/diffs/costs.",
+    "All eight original completed runtime job directories and actual authoritative status bodies.",
+    "Frozen B tests/patch/plans, collector/observer sources and peer review, restoration source/authorization/plan/parent originals.",
+    "Actual parent implementation commit39d15/tree52a and root-reported B publicationc96eb/tree6784; StageA715 archive is referenced, not repackaged."
+  ],
+  "checks": [
+    "All exact original h identities/request digests/launch nonces/terminal records; expected exit1 only for scope observer.",
+    "Actual5pass collection/final scope0 and two final file pins; restoration linkage and preservation of2+28 inputs.",
+    "Stable directory/file frontiers and full SHA256 for every selected original; reject duplicates/symlinks/hardlinks/special files.",
+    "Stream gzip/tar, then stream-read every archive member and verify type/length/SHA/coverage; all original frontiers unchanged.",
+    "Create at most512KiB contiguous parts; byte lengths and whole SHA equal exact concatenation; independent raw h exit0 required for delivery."
+  ],
+  "exclusions": [
+    "No live worktree/sharedtarget/current JUnit/Git ref reads or requirements.",
+    "No package binaries, official study, E payload or separate full StageA archive.",
+    "No build/test/list/format/native/model calls, no Git mutations, no retry or deletion."
+  ],
+  "final_tail": "Measured pack interval is sampled before final index/transfer writes; that write tail remains explicit and no original compile/test/unit intervals are added."
+}

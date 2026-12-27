@@ -1,0 +1,99 @@
+{
+  "schema": "hepta-batch-feature-diagnosis-original-formatter-v1",
+  "source_files": [
+    {
+      "path": "qualification/decentralized-cell-learning-20261209-4379/fixed_epoch_aggregation/inspect_saved_batch_features.py",
+      "bytes": 9004,
+      "sha256": "506f45695aa7a2fc383f88ed5196a4f4c636d606c0a8c5b88e327fb6cb1a4609"
+    },
+    {
+      "path": "qualification/decentralized-cell-learning-20261209-4379/fixed_epoch_aggregation/batch_feature_diagnosis_v1/README.zh-CN.md",
+      "bytes": 5115,
+      "sha256": "6a6330f8053cf7f282eb93debea491d7561840b7b3ee4003ab76f74a18f28151"
+    }
+  ],
+  "original_formatter_sources": [
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "path": "scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    }
+  ],
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init"
+      ],
+      "exit_code": 0,
+      "stdout": "\u5728 /home/qian-qi/HeptaRuntimeTasks/hepta-publish-authorized-4379-e02b/format-batch-feature-diag-v1-fixture/.git/ \u521d\u59cb\u5316\u7a7a\u7684 Git \u4ed3\u5e93\n",
+      "stderr": "\u63d0\u793a\uff1a\u4f7f\u7528 'master' \u4f5c\u4e3a\u521d\u59cb\u5206\u652f\u7684\u540d\u79f0\u3002\u8fd9\u4e2a\u9ed8\u8ba4\u5206\u652f\u540d\u79f0\u53ef\u80fd\u4f1a\u66f4\u6539\u3002\u8981\u5728\u65b0\u4ed3\u5e93\u4e2d\n\u63d0\u793a\uff1a\u914d\u7f6e\u4f7f\u7528\u521d\u59cb\u5206\u652f\u540d\uff0c\u5e76\u6d88\u9664\u8fd9\u6761\u8b66\u544a\uff0c\u8bf7\u6267\u884c\uff1a\n\u63d0\u793a\uff1a\n\u63d0\u793a\uff1a\tgit config --global init.defaultBranch <\u540d\u79f0>\n\u63d0\u793a\uff1a\n\u63d0\u793a\uff1a\u9664\u4e86 'master' \u4e4b\u5916\uff0c\u901a\u5e38\u9009\u5b9a\u7684\u540d\u5b57\u6709 'main'\u3001'trunk' \u548c 'development'\u3002\n\u63d0\u793a\uff1a\u53ef\u4ee5\u901a\u8fc7\u4ee5\u4e0b\u547d\u4ee4\u91cd\u547d\u540d\u521a\u521b\u5efa\u7684\u5206\u652f\uff1a\n\u63d0\u793a\uff1a\n\u63d0\u793a\uff1a\tgit branch -m <name>\n",
+      "wall_seconds": 0.004494938068091869
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "justfile",
+        "scripts/format.py",
+        "scripts/just-shell.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.004525685682892799
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "user.name=Hepta qualification formatter",
+        "-c",
+        "user.email=qualification@invalid",
+        "commit",
+        "-m",
+        "Original formatter fixture"
+      ],
+      "exit_code": 0,
+      "stdout": "[master \uff08\u6839\u63d0\u4ea4\uff09 b5c9fd4] Original formatter fixture\n 3 files changed, 814 insertions(+)\n create mode 100644 justfile\n create mode 100644 scripts/format.py\n create mode 100644 scripts/just-shell.py\n",
+      "stderr": "",
+      "wall_seconds": 0.007518998347222805
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "--",
+        "qualification/decentralized-cell-learning-20261209-4379/"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 0.00464221416041255
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": "",
+      "wall_seconds": 0.18767731171101332
+    }
+  ],
+  "fixture": "/home/qian-qi/HeptaRuntimeTasks/hepta-publish-authorized-4379-e02b/format-batch-feature-diag-v1-fixture",
+  "all_source_bytes_unchanged": true,
+  "changed_files": [],
+  "new_tests_or_model_or_solver_calls_after_formatter": 0
+}

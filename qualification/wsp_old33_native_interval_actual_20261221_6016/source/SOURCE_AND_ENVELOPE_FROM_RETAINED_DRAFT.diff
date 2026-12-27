@@ -1,0 +1,103 @@
+--- original/source/bind_old33_inputs.py
++++ local/source/bind_old33_inputs.py
+@@ -5,7 +5,7 @@
+ from rank_checkpoint_probes import parse_unique,bounded_gzip,canonical
+ from value_io import checked_file
+ 
+-KEY="wsp601614-old33q56-bellman-interval-20261221-v1"
++KEY="wsp601614-old33q56-inner-local-20261221-v1"
+ PRODUCER_KEY="wsp601614-support1-actual-value-fixed177-20261220-v1"
+ CASE="old33_08_train_07"
+ PREFIX="cases/008_old33_08_train_07/"
+--- original/entry.py
++++ local/entry.py
+@@ -5,8 +5,8 @@
+ from pathlib import Path,PurePosixPath
+ sys.dont_write_bytecode=True
+ HERE=Path(__file__).resolve().parent
+-PROTOCOL_SHA256="UNBOUND"
+-KEY="wsp601614-old33q56-bellman-interval-20261221-v1"
++PROTOCOL_SHA256="4fbe1afe43bd0fa8c8d62211773b483c3690393e61491a1e11a66c397a6fcb1d"
++KEY="wsp601614-old33q56-inner-local-20261221-v1"
+ ORDER=("runtime_guard","value_io","exact_words","rank_checkpoint_probes","bind_old33_inputs",
+        "catalog_safe_binding","aggregate_rank_interval","native_rank_head",
+        "interval_query_runner","old33_interval_worker","evidence_packets")
+--- original/run_once.py
++++ local/run_once.py
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+ """Independent bounded parent for one old33 sufficient rank-interval diagnostic; host venue draft; stdlib only."""
+-import hashlib,json,math,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
++import hashlib,json,math,os,resource,signal,stat,subprocess,sys,time,traceback,types,zipfile
+ from pathlib import Path
+-KEY="wsp601614-old33q56-bellman-interval-20261221-v1"
++KEY="wsp601614-old33q56-inner-local-20261221-v1"
+ THREAD_KEYS=("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS")
+ RU_FIELDS=("ru_utime","ru_stime","ru_maxrss","ru_ixrss","ru_idrss","ru_isrss","ru_minflt","ru_majflt","ru_nswap","ru_inblock","ru_oublock","ru_msgsnd","ru_msgrcv","ru_nsignals","ru_nvcsw","ru_nivcsw")
+ def need(ok,msg):
+@@ -54,6 +54,9 @@
+     e=json.loads(raw)
+     need(e["scientific_key"]==KEY and e["scientific_child_launches_max"]==1 and e["automatic_retry"] is False,"fixed sole execution contract")
+     need(e["minimum_free_bytes"]==536870912,"512 MiB execution free-space gate")
++    need(e["prior_cloud_account"]["scientific_wrapper_calls"]==0 and
++         e["prior_cloud_account"]["scientific_child_calls"]==0 and
++         e["cumulative_native_query_limit"]==28,"fixed prior-zero and cumulative account")
+     need(e["child_limits"]=={"cpu_seconds":[45,46],"wall_seconds":60,"address_space_bytes":1073741824,"file_bytes":4194304,"nofile":64,"nice":15,"affinity_count":1},"new independent scientific budget")
+     root=Path(e["execution_root"]);need(root.is_absolute() and not root.exists(),"create-only execution root")
+     root.mkdir(mode=0o700);control=root/"control";control.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+@@ -64,7 +67,8 @@
+         "child_pid":None,"child_wait4":None,"child_exit_code":None,"timeout":False,
+         "scientific_completed":False,"collection_complete":False,"automatic_retry":False,
+         "parent_initial_rusage":parent_initial,"parent_rusage_start":None,
+-        "existing_cloud_jobs_modified":False,"errors":[]}
++        "existing_cloud_jobs_modified":False,"prior_cloud_account":e["prior_cloud_account"],
++        "cumulative_native_query_limit":28,"saved_inverse_comparison":None,"errors":[]}
+     claim=Path(e["durable_claim"]);child=None;waited=False;start_wall=None;start_usage=None;retained=[]
+     def alarm_handler(signum,frame):raise TimeoutError("independent parent 120-second wall envelope")
+     def record_wait(pid,status,ru):
+@@ -83,13 +87,23 @@
+         write_new(control/"ENVELOPE_FROZEN.json",raw)
+         write_new(control/"PARENT_SOURCE.py",Path(__file__).read_bytes())
+         python_path=Path(e["python"]);need(str(python_path)==e["python_pin"]["path"] and python_path.resolve()==Path(sys.executable).resolve(),"same pinned interpreter")
+-        checked(e["python_pin"])
++        checked(e["python_pin"]);checked(e["parent_pin"])
++        need(Path(__file__).resolve()==Path(e["parent_pin"]["path"]),"frozen parent origin")
++        for original in e["retained_reference_pins"].values():checked(original)
++        comparison_raw=checked(e["comparison_source_pin"])
++        comparison=types.ModuleType("old33_saved_inverse_parent_only")
++        comparison.__file__=e["comparison_source_pin"]["path"]
++        exec(compile(comparison_raw,comparison.__file__,"exec",dont_inherit=True),comparison.__dict__)
+         for pin in e["input_pins"]:checked(pin)
+         for pin in e["runtime_pins"].values():checked(pin)
+         for pin in e["source_pins"].values():checked(pin)
+         checked(e["entry_pin"]);protocol=json.loads(checked(e["protocol_pin"]))
+         need(protocol["scientific_key"]==KEY and protocol["scientific_output_root"]==str(work/"scientific"),"exact output/key binding")
+-        need(protocol["limits"]["Actor_calls"]==0 and protocol["limits"]["DP_calls"]==0 and protocol["limits"]["native_calls"]==28 and protocol["limits"]["BFS_calls"]==0 and protocol["limits"]["native_rows"]==8932,"fixed complete319 inner28 workload only")
++        need(all(name in protocol["zero_budgets"] for name in ("Actor","new_value_DP","BFS"))
++             and protocol["limits"]["native_calls"]==28 and protocol["limits"]["native_rows"]==8932,
++             "fixed complete319 inner28 workload only")
++        inverse_reference=comparison.bind_saved_reference(e["saved_inverse_reference"],protocol,checked)
++        receipt["saved_inverse_reference_binding"]=write_new(control/"SAVED_INVERSE_REFERENCE_BINDING.json",canonical(inverse_reference))
+         need(time.process_time()<15,"metadata preflight CPU threshold")
+         fs=os.statvfs(root);need(fs.f_bavail*fs.f_frsize>=e["minimum_free_bytes"],"sufficient actual execution volume space")
+         allowed=sorted(os.sched_getaffinity(0));need(allowed,"available single CPU")
+@@ -181,10 +195,18 @@
+             receipt["sufficient_interval"]=r.get("interval")
+             receipt["empty_interval_is_global_value_exclusion"]=False
+             need(en.get("packet_retention",{}).get("byte_retention_complete") is True,"all fixed packets retained by entry")
++            if receipt["scientific_completed"]:
++                need(r["counts"]["native_head_call_intents"]<=28,"cumulative cloud0/local native cap")
++                compared=comparison.compare_completed(r,inverse_reference)
++                receipt["saved_inverse_comparison"]=write_new(work/"SAVED_INVERSE_COMPARISON.json",canonical(compared))
++                receipt["saved_inverse_all_relations_true"]=compared["all_relations_true"]
++                receipt["interval_comparison_not_a_native_query"]=True
+         for pin in e["input_pins"]:checked(pin)
+         for pin in e["runtime_pins"].values():checked(pin)
+         for pin in e["source_pins"].values():checked(pin)
+-        checked(e["entry_pin"]);checked(e["protocol_pin"])
++        checked(e["entry_pin"]);checked(e["protocol_pin"]);checked(e["parent_pin"])
++        checked(e["comparison_source_pin"])
++        for original in e["retained_reference_pins"].values():checked(original)
+         receipt["all_pinned_bytes_unchanged_after"]=True
+     except BaseException as error:
+         receipt["errors"].append({"stage":"launch_or_wait","type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()})

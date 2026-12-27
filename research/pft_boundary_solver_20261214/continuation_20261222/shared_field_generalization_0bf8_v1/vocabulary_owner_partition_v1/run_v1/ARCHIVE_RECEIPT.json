@@ -1,0 +1,137 @@
+{
+  "schema": "vocabulary-owner-v1-archive-receipt",
+  "metadata": {
+    "archive_cpu_seconds": 0.860447183,
+    "archive_path": "/home/qian-qi/HeptaRuntimeTasks/pft-vocab-0bf8-20261222-v1/vocabulary_owner_run_v1.tar.gz",
+    "archive_wall_seconds": 3.416958233108744,
+    "bytes": 48514250,
+    "original_manifest_files_checked": 20,
+    "original_manifest_sha256": "960da134d5f2aa7fbee292a68954b2bb519f266dedffd51651594097f18584fb",
+    "postprocessing_only": true,
+    "preserved_original_run_unchanged": true,
+    "scientific_recomputations": 0,
+    "sha256": "a82e30d11ccb28cbb42676d67a296e51b9e32527d1c53b174173297f8e01c47d",
+    "source_files_checked": 8
+  },
+  "start": {
+    "operation": "preserve_and_archive_original_trial_no_recomputation",
+    "started_unix_ms": 1797994433703,
+    "finished_unix_ms": 1797994434976,
+    "elapsed_ms": 1273,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import gzip,hashlib,json,pathlib,sys,tarfile,time\npayload=json.load(sys.stdin); root=pathlib.Path(payload['root']); run=root/'run_v1'\ndef sha(path):\n h=hashlib.sha256()\n with path.open('rb') as handle:\n  for block in iter(lambda:handle.read(1048576),b''): h.update(block)\n return h.hexdigest()\nmanifest_path=run/'FINAL_MANIFEST.json'\nif sha(manifest_path)!=payload['manifest_sha256']: raise ValueError('original manifest identity changed')\nmanifest=json.loads(manifest_path.read_text())\nfor name,spec in manifest['files'].items():\n path=run/name\n if path.is_symlink() or not path.is_file() or path.stat().st_size!=spec['bytes'] or sha(path)!=spec['sha256']: raise ValueError('original artifact mismatch: '+name)\nfor name,spec in payload['source_identities'].items():\n path=root/'source'/name\n if sha(path)!=spec['sha256'] or path.stat().st_size!=spec['bytes']: raise ValueError('frozen source changed: '+name)\npost=root/'postrun'; post.mkdir(exist_ok=False)\nfor name,text in payload['post_files'].items():\n if name!=pathlib.Path(name).name: raise ValueError('unsafe artifact name')\n (post/name).write_text(text,encoding='utf-8')\narchive=root/'vocabulary_owner_run_v1.tar.gz'\nstart_wall=time.perf_counter(); start_cpu=time.process_time()\nwith archive.open('xb') as raw:\n with gzip.GzipFile(filename='',mode='wb',compresslevel=1,fileobj=raw,mtime=0) as zipped:\n  with tarfile.open(fileobj=zipped,mode='w|') as tar:\n   for name in ['run_v1','source','postrun','SOURCE_STAGE_RECEIPT.json','run_v1.launch_guard.json']:\n    tar.add(root/name,arcname=name,recursive=True)\nresult={'archive_path':str(archive),'bytes':archive.stat().st_size,'sha256':sha(archive),'original_manifest_sha256':payload['manifest_sha256'],'original_manifest_files_checked':len(manifest['files']),'source_files_checked':len(payload['source_identities']),'archive_wall_seconds':time.perf_counter()-start_wall,'archive_cpu_seconds':time.process_time()-start_cpu,'scientific_recomputations':0,'preserved_original_run_unchanged':True,'postprocessing_only':True}\n(root/'ARCHIVE_METADATA.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+        ],
+        "created_unix_ms": 1797994434426,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2a0d1cf7a-d253-eadc",
+        "idempotency_key": "pft-vocab-0bf8-20261222-package-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0d1cf7a-d253-eadc",
+        "request_digest": "842a947198d71e1ddd60dc15c9901c1ce5b523bf9e9a0721188047f03c719f82",
+        "request_fingerprint": 9523587577644786000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2a0d1cf7a-d253-eadc"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a0d1cf7a-d253-eadc"
+      },
+      "local_record_pending": false,
+      "reused": false
+    }
+  },
+  "status": {
+    "operation": "archive_status",
+    "started_unix_ms": 1797994562201,
+    "finished_unix_ms": 1797994563910,
+    "elapsed_ms": 1709,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "at_unix_ms": 1797994438399,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0d1cf7a-d253-eadc",
+      "launch_nonce": "1aaba1e1467fdefef0bf41daf923167f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 551,
+          "stored": 551
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "read": {
+    "operation": "archive_read",
+    "started_unix_ms": 1797994562201,
+    "finished_unix_ms": 1797994563125,
+    "elapsed_ms": 924,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "audit_recorded": true,
+      "job_id": "1a2a0d1cf7a-d253-eadc",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b22617263686976655f6370755f7365636f6e6473223a20302e3836303434373138332c2022617263686976655f70617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d766f6361622d306266382d32303236313232322d76312f766f636162756c6172795f6f776e65725f72756e5f76312e7461722e677a222c2022617263686976655f77616c6c5f7365636f6e6473223a20332e3431363935383233333130383734342c20226279746573223a2034383531343235302c20226f726967696e616c5f6d616e69666573745f66696c65735f636865636b6564223a2032302c20226f726967696e616c5f6d616e69666573745f736861323536223a202239363064613133346435663261613766626565323932613638393534623262623531396632363664656466666435313635313539343039376631383538346662222c2022706f737470726f63657373696e675f6f6e6c79223a20747275652c20227072657365727665645f6f726967696e616c5f72756e5f756e6368616e676564223a20747275652c2022736369656e74696669635f7265636f6d7075746174696f6e73223a20302c2022736861323536223a202261383265333064313163636232386362623432363736643637613239366535316239653332353237643163353362313734313733323937663865303163343764222c2022736f757263655f66696c65735f636865636b6564223a20387d0a",
+        "eof": true,
+        "next_offset": 551,
+        "offset": 0,
+        "size": 551,
+        "text": "{\"archive_cpu_seconds\": 0.860447183, \"archive_path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-vocab-0bf8-20261222-v1/vocabulary_owner_run_v1.tar.gz\", \"archive_wall_seconds\": 3.416958233108744, \"bytes\": 48514250, \"original_manifest_files_checked\": 20, \"original_manifest_sha256\": \"960da134d5f2aa7fbee292a68954b2bb519f266dedffd51651594097f18584fb\", \"postprocessing_only\": true, \"preserved_original_run_unchanged\": true, \"scientific_recomputations\": 0, \"sha256\": \"a82e30d11ccb28cbb42676d67a296e51b9e32527d1c53b174173297f8e01c47d\", \"source_files_checked\": 8}\n"
+      }
+    }
+  },
+  "local_workspace_copy": {
+    "status": "unavailable",
+    "reason": "Executor became offline during optional local apply_patch copy; pending functions cell terminated. All originals, analysis, full receipt and archive are durably retained on ROG and key texts have Git blobs.",
+    "scientific_effects": "none; registered science had already succeeded and exited"
+  }
+}

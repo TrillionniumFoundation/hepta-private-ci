@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v8 room_risk
+exports(room_risk)
+fn room_risk(count:u64,positive:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,positive:u64)
+  cap:u64 = const() {"value":1048576}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(count,cap)
+  b:bool = compare.lt(positive,count)
+  c:bool = compare.lt(zero,positive)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok compute(count,positive) reject()
+block compute(n:u64,s:u64)
+  two:u64 = const() {"value":2}
+  unit:u64 = const() {"value":4194304}
+  bits:u64 = const() {"value":23}
+  neg:u64 = int.sub.checked(n,s)
+  half:u64 = int.div.checked(n,two)
+  scaled:u64 = int.mul.checked(s,unit)
+  combined:u64 = int.mul.checked(scaled,neg)
+  rnum:u64 = int.add.checked(combined,half)
+  risk:u64 = int.div.checked(rnum,n)
+  pnum:u64 = int.add.checked(scaled,half)
+  probability:u64 = int.div.checked(pnum,n)
+  upper:u64 = int.shl.checked(risk,bits)
+  packed:u64 = bit.or(upper,probability)
+  ret(packed)
+block reject()
+  error:u64 = const() {"value":0}
+  ret(error)
+end

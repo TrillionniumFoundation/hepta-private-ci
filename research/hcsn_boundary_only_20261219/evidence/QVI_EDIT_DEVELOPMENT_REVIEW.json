@@ -1,0 +1,116 @@
+{
+  "schema": "hcsn.qvi-boundary-edit.root-review.v1",
+  "scope": "Source review plus saved-array arithmetic and explicit one-dimensional nullspace formula; no optimization or fixed-point rerun.",
+  "final_run": "run_002",
+  "both_original_runs_preserved": true,
+  "unittests_in_each_run": 6,
+  "all_recorded_assertions_and_recomputations_agree": true,
+  "source_checks": [
+    {
+      "run": "run_001",
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_edit.py",
+      "sha256": "897177eeb731348751d5ee84a338d7019b74720ca6d3842765a96e0e866344a6"
+    },
+    {
+      "run": "run_001",
+      "path": "research/hcsn_boundary_only_20261219/test_qvi_boundary_edit.py",
+      "sha256": "060686880540c3ea814533b423d2afec452db8230ad851792fd5d24a05cadeef"
+    },
+    {
+      "run": "run_001",
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8"
+    },
+    {
+      "run": "run_001",
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6"
+    },
+    {
+      "run": "run_001",
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+    },
+    {
+      "run": "run_002",
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_edit.py",
+      "sha256": "ce1f31d74738848a96344535a4b5d716c302f5d25154dac1f06785249cbb87b1"
+    },
+    {
+      "run": "run_002",
+      "path": "research/hcsn_boundary_only_20261219/test_qvi_boundary_edit.py",
+      "sha256": "0a842c76cb19176d09442ec56a5e42a2230c3b0d397e50dbcc2f0179107520ca"
+    },
+    {
+      "run": "run_002",
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8"
+    },
+    {
+      "run": "run_002",
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6"
+    },
+    {
+      "run": "run_002",
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+    }
+  ],
+  "final_metrics": {
+    "nonzero_edit:result": {
+      "keep_error": 1.0103029524088925e-14,
+      "keep_prediction_change": 1.099120794378905e-14,
+      "new_target_error": 6.8833827526759706e-15,
+      "preservation_linear_residual": 5.356826093816392e-18,
+      "full_api_wall_seconds": 0.050341820999165066,
+      "counts": {
+        "svd_calls": 1,
+        "forward_solve_calls": 6,
+        "inverse_boundary_calls": 9
+      }
+    },
+    "masked_edit:result": {
+      "keep_error": 7.93809462606987e-15,
+      "keep_prediction_change": 7.771561172376096e-15,
+      "new_target_error": 8.770761894538737e-15,
+      "preservation_linear_residual": 6.661338147750952e-18,
+      "full_api_wall_seconds": 0.052842756995232776,
+      "counts": {
+        "svd_calls": 1,
+        "forward_solve_calls": 6,
+        "inverse_boundary_calls": 9
+      }
+    },
+    "verified_noop:result": {
+      "keep_error": 2.6645352591003757e-15,
+      "keep_prediction_change": 0.0,
+      "new_target_error": 0.0,
+      "preservation_linear_residual": 0.0,
+      "full_api_wall_seconds": 0.05483039200044004,
+      "counts": {
+        "svd_calls": 0,
+        "forward_solve_calls": 6,
+        "inverse_boundary_calls": 9
+      }
+    },
+    "verified_noop:default_mask_result": {
+      "keep_error": 2.6645352591003757e-15,
+      "keep_prediction_change": 0.0,
+      "new_target_error": 0.0,
+      "preservation_linear_residual": 0.0,
+      "full_api_wall_seconds": 0.054979658001684584,
+      "counts": {
+        "svd_calls": 0,
+        "forward_solve_calls": 6,
+        "inverse_boundary_calls": 9
+      }
+    }
+  },
+  "budget_counterexample": {
+    "rejected_row_sum": 0.42000000000000004,
+    "budget": 0.41,
+    "alternative_row_sum": 0.3,
+    "alternative_predictions_verified_from_saved_arrays": true
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "cli_path": "/home/qian-qi/.local/bin/hepta-compute",
+  "completed_unix": 1797568520.3605344,
+  "ledger_path": "/home/qian-qi/.local/state/hepta-compute/router.sqlite3",
+  "ledger_status": "existing_read_only_open",
+  "no_plan_execute_collect_or_resubmission": true,
+  "observations": [
+    {
+      "after": {
+        "account": "qiqian",
+        "created_at": "2026-12-14T16:57:18.241723+00:00",
+        "digest": "c2b126b843e3950995e7c5c1b6aa71e840df440b0732f80be8ddc916baf7548f",
+        "effects": {
+          "submit": {
+            "at": "2026-12-14T16:58:31.467023+00:00",
+            "status": "unknown"
+          }
+        },
+        "observation_error": "HTTP_ERROR",
+        "provider": "kaggle",
+        "provider_request_id": "hc-9041d036e02e94cd6426a28a3e14b75a4ed41b5f",
+        "request_id": "pft-sdd-compact-elf-kaggle-cpu-20261214-27970-v1",
+        "state": "RECONCILIATION_REQUIRED",
+        "updated_at": "2026-12-18T04:35:19.109294+00:00"
+      },
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "inspect",
+        "--request-id",
+        "pft-sdd-compact-elf-kaggle-cpu-20261214-27970-v1"
+      ],
+      "before": {
+        "account": "qiqian",
+        "created_at": "2026-12-14T16:57:18.241723+00:00",
+        "digest": "c2b126b843e3950995e7c5c1b6aa71e840df440b0732f80be8ddc916baf7548f",
+        "effects": {
+          "submit": {
+            "at": "2026-12-14T16:58:31.467023+00:00",
+            "status": "unknown"
+          }
+        },
+        "observation_error": "HTTP_ERROR",
+        "provider": "kaggle",
+        "provider_request_id": "hc-9041d036e02e94cd6426a28a3e14b75a4ed41b5f",
+        "request_id": "pft-sdd-compact-elf-kaggle-cpu-20261214-27970-v1",
+        "state": "RECONCILIATION_REQUIRED",
+        "updated_at": "2026-12-14T16:58:51.470265+00:00"
+      },
+      "elapsed_seconds": 8.834547585109249,
+      "exit_code": 0,
+      "inspect_called": true,
+      "original_identity": {
+        "account": "qiqian",
+        "provider": "kaggle",
+        "provider_request_id": "hc-9041d036e02e94cd6426a28a3e14b75a4ed41b5f",
+        "request_id": "pft-sdd-compact-elf-kaggle-cpu-20261214-27970-v1"
+      },
+      "status": "original_identity_observed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "316fe1699eca691deafa0af794e60a3116725a88f86d4c3a3e51f60cf72b3eee"
+    },
+    {
+      "after": {
+        "account": "sunfo",
+        "adapter_job_id": "fc0188a1-6df6-4933-a984-5bc8f852ebbc",
+        "created_at": "2026-12-14T14:00:16.156558+00:00",
+        "digest": "c349f88199c02a4bc98f53ea81a80b7a78ca3235833d690371d70432d2b02fe4",
+        "effects": {
+          "allocate": {
+            "at": "2026-12-14T14:01:53.847794+00:00",
+            "status": "confirmed"
+          },
+          "bind": {
+            "at": "2026-12-14T14:02:08.974408+00:00",
+            "status": "confirmed"
+          },
+          "run": {
+            "at": "2026-12-14T14:02:39.877703+00:00",
+            "status": "confirmed"
+          },
+          "submit_local": {
+            "at": "2026-12-14T14:02:38.838346+00:00",
+            "status": "confirmed"
+          }
+        },
+        "outcome": {
+          "accelerator_execution_verification": "requires_task_specific_artifact",
+          "accelerator_requested": "cpu",
+          "compute_succeeded": true,
+          "provider_terminal_state": "succeeded"
+        },
+        "provider": "colab",
+        "provider_request_id": "hc-dfac7d87ebb29c13c17dda33dba9b5c7ba8a4dab",
+        "request_id": "pft-global-tail-cpu-20261214-27970-v1",
+        "state": "REMOTE_TERMINAL",
+        "updated_at": "2026-12-18T04:35:20.345269+00:00"
+      },
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "inspect",
+        "--request-id",
+        "pft-global-tail-cpu-20261214-27970-v1"
+      ],
+      "before": {
+        "account": "sunfo",
+        "adapter_job_id": "fc0188a1-6df6-4933-a984-5bc8f852ebbc",
+        "created_at": "2026-12-14T14:00:16.156558+00:00",
+        "digest": "c349f88199c02a4bc98f53ea81a80b7a78ca3235833d690371d70432d2b02fe4",
+        "effects": {
+          "allocate": {
+            "at": "2026-12-14T14:01:53.847794+00:00",
+            "status": "confirmed"
+          },
+          "bind": {
+            "at": "2026-12-14T14:02:08.974408+00:00",
+            "status": "confirmed"
+          },
+          "run": {
+            "at": "2026-12-14T14:02:39.877703+00:00",
+            "status": "confirmed"
+          },
+          "submit_local": {
+            "at": "2026-12-14T14:02:38.838346+00:00",
+            "status": "confirmed"
+          }
+        },
+        "outcome": {
+          "accelerator_execution_verification": "requires_task_specific_artifact",
+          "accelerator_requested": "cpu",
+          "compute_succeeded": true,
+          "provider_terminal_state": "succeeded"
+        },
+        "provider": "colab",
+        "provider_request_id": "hc-dfac7d87ebb29c13c17dda33dba9b5c7ba8a4dab",
+        "request_id": "pft-global-tail-cpu-20261214-27970-v1",
+        "state": "REMOTE_TERMINAL",
+        "updated_at": "2026-12-14T14:51:40.773489+00:00"
+      },
+      "elapsed_seconds": 1.2346675829030573,
+      "exit_code": 0,
+      "inspect_called": true,
+      "original_identity": {
+        "adapter_job_id": "fc0188a1-6df6-4933-a984-5bc8f852ebbc",
+        "provider": "colab",
+        "request_id": "pft-global-tail-cpu-20261214-27970-v1"
+      },
+      "status": "original_identity_observed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b965f4da50f47f20d7d9d8406277e328766dac040480c0ef8215d167ca42b911"
+    }
+  ],
+  "schema": "pft66c-original-cloud-identity-observation.v1",
+  "started_unix": 1797568510.2863364
+}

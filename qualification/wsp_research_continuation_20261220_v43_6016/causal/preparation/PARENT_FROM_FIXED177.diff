@@ -1,0 +1,121 @@
+--- original_fixed177/run_once.py
++++ saved_causal/run_once.py
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+-"""Independent bounded parent for one fixed177 diagnostic; stdlib only."""
++"""Independent bounded parent for one saved-value diagnosis; stdlib only."""
+ import hashlib,json,math,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-q147-native-adam-value-fixed177-20261220-v1"
++KEY="wsp601614-fixed177-saved-negative-witness-20261220-v1"
+ THREAD_KEYS=("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS")
+ RU_FIELDS=("ru_utime","ru_stime","ru_maxrss","ru_ixrss","ru_idrss","ru_isrss","ru_minflt","ru_majflt","ru_nswap","ru_inblock","ru_oublock","ru_msgsnd","ru_msgrcv","ru_nsignals","ru_nvcsw","ru_nivcsw")
+ def need(ok,msg):
+@@ -54,19 +54,19 @@
+     e=json.loads(raw)
+     need(e["scientific_key"]==KEY and e["scientific_child_launches_max"]==1 and e["automatic_retry"] is False,"fixed sole execution contract")
+     need(e["minimum_free_bytes"]==536870912,"512 MiB execution free-space gate")
+-    need(e["child_limits"]=={"cpu_seconds":[299,300],"wall_seconds":360,"address_space_bytes":2147483648,"file_bytes":16777216,"nofile":64,"nice":15,"affinity_count":1},"new independent scientific budget")
++    need(e["child_limits"]=={"cpu_seconds":[20,21],"wall_seconds":45,"address_space_bytes":536870912,"file_bytes":4194304,"nofile":64,"nice":15,"affinity_count":1},"new independent scientific budget")
+     root=Path(e["execution_root"]);need(root.is_absolute() and not root.exists(),"create-only execution root")
+     root.mkdir(mode=0o700);control=root/"control";control.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+-    receipt={"schema":"wsp.fixed177.local-parent-receipt.v1","scientific_key":KEY,
++    receipt={"schema":"wsp.fixed177.saved-causal-parent-receipt.v1","scientific_key":KEY,
+         "execution_root":str(root),"envelope":{"path":str(ep),"bytes":len(raw),"sha256":sha(raw)},
+-        "physical_venue":"ai395 configured operator host; independent fixed177 diagnostic",
++        "physical_venue":"ai395 configured operator host; independent saved-value diagnosis",
+         "provider_attestation":False,"scientific_child_launches_max":1,"child_launch_attempts":0,
+         "child_pid":None,"child_wait4":None,"child_exit_code":None,"timeout":False,
+         "scientific_completed":False,"collection_complete":False,"automatic_retry":False,
+         "parent_initial_rusage":parent_initial,"parent_rusage_start":None,
+         "existing_cloud_jobs_modified":False,"errors":[]}
+     claim=Path(e["durable_claim"]);child=None;waited=False;start_wall=None;start_usage=None;retained=[]
+-    def alarm_handler(signum,frame):raise TimeoutError("independent parent 420-second wall envelope")
++    def alarm_handler(signum,frame):raise TimeoutError("independent parent 90-second wall envelope")
+     def record_wait(pid,status,ru):
+         nonlocal waited
+         need(child is not None and pid==child.pid,"original child only")
+@@ -88,7 +88,7 @@
+         for pin in e["source_pins"].values():checked(pin)
+         checked(e["entry_pin"]);protocol=json.loads(checked(e["protocol_pin"]))
+         need(protocol["scientific_key"]==KEY and protocol["scientific_output_root"]==str(work/"scientific"),"exact output/key binding")
+-        need(protocol["limits"]["Actor_calls"]==230952 and protocol["limits"]["DP_calls"]==1062 and protocol["limits"]["DP_updates"]==461904,"no workload extension")
++        need(protocol["limits"]["Actor_calls"]==0 and protocol["limits"]["DP_calls"]==0 and protocol["limits"]["saved_Bellman_residual_rows"]==307936,"saved-value workload only")
+         need(time.process_time()<15,"metadata preflight CPU threshold")
+         fs=os.statvfs(root);need(fs.f_bavail*fs.f_frsize>=e["minimum_free_bytes"],"sufficient actual execution volume space")
+         allowed=sorted(os.sched_getaffinity(0));need(allowed,"available single CPU")
+@@ -102,13 +102,13 @@
+         env.update({k:"1" for k in THREAD_KEYS})
+         env.update(PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1",PYTHONHASHSEED="0",TMPDIR=str(work))
+         def child_limits():
+-            resource.setrlimit(resource.RLIMIT_CPU,(299,300))
+-            resource.setrlimit(resource.RLIMIT_AS,(2147483648,2147483648))
+-            resource.setrlimit(resource.RLIMIT_FSIZE,(16777216,16777216))
++            resource.setrlimit(resource.RLIMIT_CPU,(20,21))
++            resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))
++            resource.setrlimit(resource.RLIMIT_FSIZE,(4194304,4194304))
+             resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+             resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+             os.sched_setaffinity(0,set(affinity));os.setpriority(os.PRIO_PROCESS,0,15)
+-            signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.alarm(360)
++            signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.alarm(45)
+         argv=[e["python"],"-I","-B","-u",e["entry_pin"]["path"]]
+         receipt["exact_child_argv"]=argv
+         write_new(control/"START_INTENT.json",canonical({"scientific_key":KEY,"argv":argv,"cwd":str(work),"limits":e["child_limits"],"actual_child_not_yet_confirmed":True}))
+@@ -123,23 +123,23 @@
+         write_new(control/"CHILD_STARTED.json",canonical({"pid":child.pid,"process_created":True,"scientific_entry_or_model_started_not_inferred":True}))
+         # Parent limits apply only after the child inherited and set its larger, separate limits.
+         consumed=math.floor(time.process_time())
+-        resource.setrlimit(resource.RLIMIT_CPU,(consumed+29,consumed+30))
++        resource.setrlimit(resource.RLIMIT_CPU,(consumed+9,consumed+10))
+         resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))
+-        resource.setrlimit(resource.RLIMIT_FSIZE,(134217728,134217728))
++        resource.setrlimit(resource.RLIMIT_FSIZE,(67108864,67108864))
+         resource.setrlimit(resource.RLIMIT_NOFILE,(64,64));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+         os.sched_setaffinity(0,set(affinity));os.setpriority(os.PRIO_PROCESS,0,15)
+-        signal.signal(signal.SIGALRM,alarm_handler);signal.alarm(420)
+-        receipt["parent_limits_after_start"]={"cpu_absolute":list(resource.getrlimit(resource.RLIMIT_CPU)),"AS":536870912,"FSIZE":134217728,"NOFILE":64,"wall_alarm_seconds":420,"same_affinity":affinity}
++        signal.signal(signal.SIGALRM,alarm_handler);signal.alarm(90)
++        receipt["parent_limits_after_start"]={"cpu_absolute":list(resource.getrlimit(resource.RLIMIT_CPU)),"AS":536870912,"FSIZE":67108864,"NOFILE":64,"wall_alarm_seconds":90,"same_affinity":affinity}
+         while not waited:
+             pid,status,ru=os.wait4(child.pid,os.WNOHANG)
+             if pid:record_wait(pid,status,ru);break
+-            if time.monotonic()-start_wall>=360:
+-                receipt["timeout"]=True;kill_and_reap("parent observed 360-second child deadline");break
++            if time.monotonic()-start_wall>=45:
++                receipt["timeout"]=True;kill_and_reap("parent observed 45-second child deadline");break
+             time.sleep(.05)
+         receipt["child_observed_wall_seconds"]=time.monotonic()-start_wall
+         result_path=work/"scientific"/"RESULT.json"
+         if result_path.exists():
+-            rp=full_pin(result_path,16*1024*1024);r=json.loads(result_path.read_bytes())
++            rp=full_pin(result_path,4*1024*1024);r=json.loads(result_path.read_bytes())
+             receipt["scientific_result"]=rp;receipt["scientific_result_status"]=r.get("status")
+             receipt["scientific_completed"]=receipt["child_exit_code"]==0 and r.get("scientific_completed") is True
+         for pin in e["input_pins"]:checked(pin)
+@@ -157,13 +157,13 @@
+             need(len(paths)<=4096,"bounded full artifact namespace")
+             total=0
+             for p in paths:
+-                row=full_pin(p,16*1024*1024);row["relative_path"]=str(p.relative_to(work));total+=row["bytes"];retained.append(row)
+-            need(total<=268435456,"complete child output bounded by 256 MiB")
++                row=full_pin(p,4*1024*1024);row["relative_path"]=str(p.relative_to(work));total+=row["bytes"];retained.append(row)
++            need(total<=67108864,"complete child output bounded by 64 MiB")
+             outzip=control/"OUTPUTS.zip"
+             with zipfile.ZipFile(outzip,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=False) as z:
+                 for row in retained:z.write(row["path"],row["relative_path"])
+                 z.writestr("PARENT_ARCHIVE_MEMBERS.json",canonical({"files":retained,"full_raw_bytes":total,"no_recursive_zip":True}))
+-            zpin=full_pin(outzip,134217728);need(total+zpin["bytes"]<=402653184,"raw plus archive <=384 MiB")
++            zpin=full_pin(outzip,67108864);need(total+zpin["bytes"]<=134217728,"raw plus archive <=128 MiB")
+             with zipfile.ZipFile(outzip,"r") as z:
+                 need(z.namelist()==[r["relative_path"] for r in retained]+["PARENT_ARCHIVE_MEMBERS.json"],"full archive namespace")
+                 for row in retained:
+@@ -186,7 +186,7 @@
+         receipt["success"]=bool(receipt["scientific_completed"] and receipt["collection_complete"] and not receipt["errors"])
+         for n in ("CHILD_STDOUT.log","CHILD_STDERR.log"):
+             if (control/n).exists():
+-                try:receipt[n]=full_pin(control/n,16777216)
++                try:receipt[n]=full_pin(control/n,4194304)
+                 except BaseException as error:receipt["errors"].append({"stage":"stdio_hash","type":type(error).__name__,"message":str(error)})
+         receipt["success"]=bool(receipt["scientific_completed"] and receipt["collection_complete"] and not receipt["errors"])
+         pin=write_new(control/"PROCESS_RECEIPT.json",canonical(receipt))

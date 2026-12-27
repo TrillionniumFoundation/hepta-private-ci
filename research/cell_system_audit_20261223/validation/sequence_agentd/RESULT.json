@@ -1,0 +1,93 @@
+{
+  "status": "IMPLEMENTED_VERIFIED_AND_FORMATTED",
+  "parent": "8e2af71d0399ab66a8505cb26529a4353899bae7",
+  "tested_manifest_sha256": "6b68981b8e5075a0c17289f113892634e49933e129421b035e0f9a4899a190ab",
+  "tested_source_files": 28,
+  "toolchain": "Rust 1.96.0",
+  "cargo_build_jobs": 1,
+  "test_threads": 2,
+  "successful_phases": [
+    {
+      "version": "V3",
+      "phase": "Reader integration",
+      "job_id": "1a2a28dfd04-d253-12639",
+      "passed": 4,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    {
+      "version": "V4",
+      "phase": "Agentd selected regressions",
+      "job_id": "1a2a29214f8-d253-126b3",
+      "passed": 17,
+      "skipped_by_filter_or_default": 327,
+      "exit_code": 0
+    },
+    {
+      "version": "V4",
+      "phase": "Both affected crates",
+      "job_id": "1a2a296053b-d253-12737",
+      "passed": 529,
+      "passed_by_package": {
+        "codex-hepta-agentd": 338,
+        "codex-hepta-infer-worker-host": 191
+      },
+      "skipped": 6,
+      "exit_code": 0,
+      "source_changes_after": []
+    }
+  ],
+  "retained_compile_failures": [
+    {
+      "version": "V2",
+      "job_id": "1a2a2835308-d253-124e6",
+      "phase": "Reader",
+      "exit_code": 101,
+      "test_execution_count": 0,
+      "cause": "Fixture clock closure inferred i32; V3 explicitly suffixes 11_u64."
+    },
+    {
+      "version": "V3",
+      "job_id": "1a2a28f1104-d253-1265e",
+      "phase": "Agentd selected regressions",
+      "exit_code": 101,
+      "test_execution_count": 0,
+      "cause": "Existing selected-evaluation test imported old private CompletedCellRunV1; V4 uses new public AgentdPreparedCellRunV1."
+    }
+  ],
+  "v1_rust_executions": 0,
+  "cli_fixture": {
+    "path": "/home/alex/work/cell-fcf2-canary-target-20261223/debug/codex",
+    "bytes": 1456851760,
+    "sha256": "e5fef817e6a4e65aeaa8134a706d78d5fc980c549ba98241b6ebd8d1812a96aa",
+    "scope": "Existing P1 CLI fixture, built with old Matrix 0.19.1 lock. Current Agentd/worker-host tests use the new frozen Matrix 0.20.1 lock; this is not a newly rebuilt CLI."
+  },
+  "new_behavior_tests": 5,
+  "unique_count_note": "The four Reader tests and the seventeen Agentd regressions are also included in the full affected-crate run; counts from different phases must not be added as unique tests.",
+  "scope": "Actual Rust Q24 Reader / durable Cell / checked canonical preparation with explicit fixture owners, clock and scorer. This does not establish default provider configuration, V3 Generator/Observer product qualification, a new HIA model, cross-process crash recovery, or physical termination of all external hardware.",
+  "verification_order": "Scoped tests -> scoped just fix -> just fmt -> static review. No Rust tests after fix/fmt.",
+  "finalization": {
+    "fix_exit_code": 0,
+    "fmt_exit_code": 0,
+    "diff_check_exit_code": 0,
+    "rust_tests_after_fix_or_fmt": false,
+    "heavy_rust_resource_released": true,
+    "frozen_files": 28,
+    "actual_git_changed_paths": 27,
+    "unchanged_paths": [
+      "MODULE.bazel.lock"
+    ],
+    "new_paths": 12,
+    "final_manifest_sha256": "a372f5fa6c0cf1b13a006a6dcca07741353e32fcd0d2cfcca80461759bfb6314",
+    "final_source_archive": {
+      "bytes": 378130,
+      "sha256": "856004cea8734322c833d843c10a4c50905721ddef212ba616ce149340f0b56d"
+    },
+    "final_static_review": {
+      "status": "STATIC_GO_WITH_LIMITS",
+      "bytes": 3067,
+      "sha256": "b1444ec415ecdcfb8aff427060c953d785a457c5594993491aae27a3f61c808e"
+    },
+    "publisher": "parent agent /root"
+  }
+}

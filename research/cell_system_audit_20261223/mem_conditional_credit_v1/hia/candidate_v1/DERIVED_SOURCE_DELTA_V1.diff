@@ -1,0 +1,194 @@
+--- original-trace/source/build.py
++++ candidate-v1/source/build_direct.py
+@@ -2,6 +2,7 @@
+ import argparse
+ import hashlib
+ import json
++import os
+ from pathlib import Path
+ import platform
+ import resource
+@@ -11,11 +12,11 @@
+ import traceback
+ sys.dont_write_bytecode = True
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
++from direct_native import save, save_json
++from direct_custody import source_guard
+-from native import save, save_json
+-from qualify import source_guard
+ 
+ B3_SHA = "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a"
++MODULE = "mem_direct_bias_quarter_q24_v1"
+-MODULE = "version_trace_q24_v1"
+ CAPACITY = 1 << 20
+ 
+ 
+@@ -48,6 +49,11 @@
+             result.update(exit_code=completed.returncode, timed_out=False)
+         except subprocess.TimeoutExpired:
+             result.update(exit_code=None, timed_out=True)
++        finally:
++            stdout.flush()
++            stderr.flush()
++            os.fsync(stdout.fileno())
++            os.fsync(stderr.fileno())
+     result["wall_ns"] = time.perf_counter_ns() - started
+     for stream in ("stdout", "stderr"):
+         path = output / (label + "." + stream)
+@@ -62,8 +68,8 @@
+     sys.path.insert(0, str(args.compiler_root.resolve()))
+     from hepta.hia_agent_assembly import assemble_program
+     from emitter import render_module
++    from generate_direct_quarter import entry
++    items = [entry()]
+-    from generate_trace import functions
+-    items = functions()
+     raw = render_module(items, MODULE).encode()
+     program = assemble_program(raw).as_dict()
+     first = program["functions"][0]
+@@ -71,12 +77,12 @@
+             or [x["type"] for x in first["params"]] != ["readbuf", "mutbuf", "mutbuf"]):
+         raise ValueError("rendered module/ABI differs")
+     prepared = b"hia-asm.v1 hepta.hia.program.v9 selfhost_elf\n" + raw.split(b"\n", 1)[1]
++    save(output / "direct_quarter.hepta", raw)
+-    save(output / "trace.hepta", raw)
+     save(output / "prepared.hepta", prepared)
+     save_json(output / "program.json", program)
+     return {
+         "stage": "render", "generated_core_modules": 1, "compiler_f0_calls": 0,
++        "raw_sha256": sha(output / "direct_quarter.hepta"), "prepared_sha256": sha(output / "prepared.hepta"),
+-        "raw_sha256": sha(output / "trace.hepta"), "prepared_sha256": sha(output / "prepared.hepta"),
+         "program_sha256": sha(output / "program.json"),
+         "function_counters": [{"ssa": f.next, "instructions": f.instruction_count, "blocks": f.block_count}
+                               for f in items],
+@@ -94,7 +100,7 @@
+             or rendered["source_manifest_sha256"] != args.source_manifest_sha256):
+         raise ValueError("render was not the frozen source snapshot")
+     fields = rendered["result"]
++    for name, field in (("direct_quarter.hepta", "raw_sha256"), ("prepared.hepta", "prepared_sha256"),
+-    for name, field in (("trace.hepta", "raw_sha256"), ("prepared.hepta", "prepared_sha256"),
+                         ("program.json", "program_sha256")):
+         if sha(args.render_directory / name) != fields[field]:
+             raise ValueError("render artifact differs: " + name)
+@@ -115,6 +121,10 @@
+     command = [sys.executable, "-I", "-S", "-B",
+                str(Path(__file__).parent / "b3_transport.py"),
+                str((output / "compiler.request.json").resolve())]
++    save_json(output / "COMPILER_DISPATCH_INTENT.json", {
++        "argv": command, "source_sha256": request["source_sha256"], "image_sha256": B3_SHA,
++        "monotonic_ns_before_spawn": time.monotonic_ns(), "call_interval_if_no_return": [0, 1],
++    })
+     once(command, output, output, "COMPILER", 20)
+     returned = json.loads((output / "COMPILER.stdout").read_bytes())
+     full = returned.get("result_u64")
+@@ -132,18 +142,18 @@
+     from tools.qualify_hia_selfhost import inspect_selfhost_object
+     obj = data[:size]
+     inspection = inspect_selfhost_object(obj)
++    save(output / "direct_quarter.o", obj)
+-    save(output / "trace.o", obj)
+     save_json(output / "OBJECT_INSPECTION.json", inspection)
++    library = output / "libmem_direct_quarter.so"
+-    library = output / "libversion_trace.so"
+     once([str(args.linker), "-m", "elf_x86_64", "-shared", "-z", "defs",
+           "-z", "noexecstack", "-z", "relro", "-z", "now", "--build-id=none",
++          str((output / "direct_quarter.o").resolve()), "-o", str(library.resolve())],
+-          str((output / "trace.o").resolve()), "-o", str(library.resolve())],
+          output, output, "LINK", 30)
+     if sha(args.linker) != args.linker_sha256:
+         raise ValueError("linker changed")
+     if sha(output / "prepared.hepta") != request["source_sha256"]:
+         raise ValueError("compiler source changed after invocation")
++    for name, field in (("direct_quarter.hepta", "raw_sha256"), ("prepared.hepta", "prepared_sha256"),
+-    for name, field in (("trace.hepta", "raw_sha256"), ("prepared.hepta", "prepared_sha256"),
+                         ("program.json", "program_sha256")):
+         if sha(args.render_directory / name) != fields[field]:
+             raise ValueError("render artifact changed after build: " + name)
+@@ -157,6 +167,28 @@
+             "object": inspection, "compiler_receipt": returned, "linker_sha256": args.linker_sha256}
+ 
+ 
++def confirmed_compiler_return(output):
++    """A missing marker after a durable dispatch intent never means zero calls."""
++    try:
++        request = json.loads((output / "compiler.request.json").read_bytes())
++        returned = json.loads((output / "COMPILER.stdout").read_bytes())
++        data = (output / "compiler.output.bin").read_bytes()
++        full, size = returned.get("result_u64"), returned.get("core_u32")
++        return (
++            returned.get("status") == "returned" and type(full) is int and 0 <= full < (1 << 64)
++            and full >> 32 == 0 and type(returned.get("abi_status")) is int
++            and returned["abi_status"] == 0 and type(size) is int
++            and size == (full & 0xffffffff) and 0 < size <= CAPACITY and len(data) == CAPACITY
++            and returned.get("source_unchanged") is True and returned.get("image_sha256") == B3_SHA
++            and returned.get("source_sha256") == request["source_sha256"]
++            and sha(output / "prepared.hepta") == request["source_sha256"]
++            and returned.get("output_sha256") == hashlib.sha256(data).hexdigest()
++            and returned.get("forbidden_compiler_modules_loaded") == []
++        )
++    except (OSError, ValueError, TypeError, KeyError):
++        return False
++
++
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--stage", choices=("render", "build"), required=True)
+@@ -197,16 +229,10 @@
+     except Exception as exc:
+         result.update(error=repr(exc), traceback=traceback.format_exc())
+     usage1 = resource.getrusage(resource.RUSAGE_CHILDREN)
++    attempted = (args.output / "COMPILER_DISPATCH_INTENT.json").exists()
++    compiler_interval = [0, 1] if attempted else [0, 0]
++    if attempted and confirmed_compiler_return(args.output):
++        compiler_interval = [1, 1]
+-    marker = (args.output / "COMPILER_BEFORE_CALL").exists()
+-    compiler_interval = [0, 1] if marker else [0, 0]
+-    stdout = args.output / "COMPILER.stdout"
+-    if stdout.exists():
+-        try:
+-            returned = json.loads(stdout.read_bytes())
+-            if type(returned) is dict and returned.get("status") == "returned" and type(returned.get("result_u64")) is int:
+-                compiler_interval = [1, 1]
+-        except (ValueError, TypeError):
+-            pass
+     result.update(
+         compiler_f0_call_interval=compiler_interval, application_f0_calls=0,
+         wall_ns_through_report=time.perf_counter_ns() - started,
+
+--- draft-a/source/qualify_direct.py
++++ candidate-v1/source/qualify_direct.py
+@@ -5,6 +5,10 @@
+ import time
+ import traceback
+ 
++import sys
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++
+ from direct_cases import native_cases, host_cases
+ from direct_native import DirectNativeV1, save_json
+ from direct_reference import evaluate
+
+--- draft-a/source/check_direct_retained.py
++++ candidate-v1/source/check_direct_retained.py
+@@ -5,6 +5,10 @@
+ import os
+ from pathlib import Path
+ import stat
++import sys
++sys.dont_write_bytecode = True
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++
+ from direct_cases import native_cases, host_cases
+ from direct_reference import evaluate
+ from direct_wire import encode
+@@ -47,6 +51,9 @@
+ 
+ 
+ def check(root, expected_library_sha256):
++    require(stat.S_ISDIR(root.lstat().st_mode), "regular original root directory")
++    require({x.name for x in root.iterdir()} == {"native", "host", "QUALIFICATION_RESULT.json"},
++            "exact original qualification root")
+     before_inventory = inventory(root)
+     result = js(root / "QUALIFICATION_RESULT.json")
+     require(result["status"] == "PASS" and result["library"]["sha256"] == expected_library_sha256,

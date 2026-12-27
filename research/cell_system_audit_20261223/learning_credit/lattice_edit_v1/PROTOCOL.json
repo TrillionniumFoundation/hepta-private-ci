@@ -1,0 +1,1144 @@
+{
+  "schema": "hepta.cell-credit.lattice-edit.protocol.v1",
+  "source_freeze_before_execution": true,
+  "scientific_scope": {
+    "parameters": 2,
+    "state_coordinates": 2,
+    "max_steps": 8,
+    "fixed_exogenous_lower_triangular": true,
+    "Q": 16777216,
+    "loss": "Exact integer J=(x1_T-target)^2; no tolerance",
+    "new_native_builds": 0,
+    "training_updates": 0,
+    "T_D_E_reads": 0,
+    "production_commits": 0,
+    "source_execution_during_preparation": 0,
+    "claims": "Fixed predeclared cases only; no general optimization, local/global optimum, generalization, net compute gain, or RSI claim"
+  },
+  "source_files": [
+    "lattice_edit.py",
+    "cases.py",
+    "qualify.py",
+    "PROTOCOL.json"
+  ],
+  "helper_sha256": "ddcd1fdb2608b8109951de16262d8b1b2f7851dc2dea36ab2ed3ae9e91859be3",
+  "reference_head": "9d6f3f3f631f454e71c7a1c8e2cec8fc7f111f37",
+  "reference_files": [
+    {
+      "path": "finite_edit_v1/finite_edit.py",
+      "sha256": "0b2ea3483baa4f02f6e5deb80813c93b4b8ee8b8c41af2bee747c9facdb779dc",
+      "git_blob": "13d26b24e8fbf00f7f1ed2d8244f7ff31d9ff2f0",
+      "bytes": 5047
+    },
+    {
+      "path": "finite_edit_v1/reference.py",
+      "sha256": "cd676f7c8234536e5f0c6a1a791c5d6ff9e1113b9973d9bd04f8fcac1341958e",
+      "git_blob": "4476c2b8ca891e94222875b0bc0a91c0352ce0f5",
+      "bytes": 4455
+    },
+    {
+      "path": "finite_edit_v1/PROTOCOL.json",
+      "sha256": "7dbeb760928b0e31d40861e916dbf6220160efbdc2442c51c0cad0fa80e08671",
+      "git_blob": "9c1e4d225f70d1d4902f9ab2e1c1fa3432c0999e",
+      "bytes": 7573
+    },
+    {
+      "path": "finite_edit_v1/THEORY_ZH.md",
+      "sha256": "7dbed08da5c3d860f9b752dc5b70ada12dfb5a9cf3d33b0402c99a8036b38ce1",
+      "git_blob": "1a37785c45dfbbb59dfb39534251313616df25b6",
+      "bytes": 6557
+    },
+    {
+      "path": "finite_edit_v1/native_client.py",
+      "sha256": "1ace2fbce53d8fd5828a3898b77d5c46343ff0cc6da09ae0732bae1f78c9f705",
+      "git_blob": "37d65c6417a99f3985bc980d5bf31edfbf9d52ae",
+      "bytes": 4863
+    },
+    {
+      "path": "finite_edit_v1/qualify.py",
+      "sha256": "00987c881dc9ab05b23c4bcc64b8007fd8097a6917d5840481dbe4b3ad099152",
+      "git_blob": "e8480ce360a99323716d49875ec525f2ac37b69c",
+      "bytes": 9733
+    },
+    {
+      "path": "finite_edit_v1/KERNEL_REFERENCE.json",
+      "sha256": "3dfafea8d032c3134e2585eedf7e18ed2ee1f98b59cff3a4b24cbc758f571302",
+      "git_blob": "ef3e04bc55d7ca959183562c956de36234b12864",
+      "bytes": 1593
+    },
+    {
+      "path": "memoized_edit_v1/memoized_edit.py",
+      "sha256": "5affb95e606ac3f29bf5e005b7b57b000b7b11ea8edbc8b472a2dcb4c1c33e99",
+      "git_blob": "fe34ac79603ec0124921f18306cb7e683c869d66",
+      "bytes": 7119
+    },
+    {
+      "path": "memoized_edit_v1/REFERENCE_PINS.json",
+      "sha256": "125b30c4f3b53da3cdfa83d660e727a324cecd03ca6cae43eb9d70d769464d3d",
+      "git_blob": "cc8dcb170997544cfadd338c02f985e9390e7208",
+      "bytes": 1170
+    },
+    {
+      "path": "memoized_edit_v1/THEORY_ZH.md",
+      "sha256": "6c3c28dc71dee47b2fc6acbda180844ee124842158598720d22f731e50e5b48b",
+      "git_blob": "0eecadf0186ed879bba8806c178ff4b1f18e13f6",
+      "bytes": 5067
+    }
+  ],
+  "native_reference": {
+    "schema": "hepta.cell-credit.finite-edit.kernel-reference.v1",
+    "published_commit": "a6987f7aef91eda2a70a3589b7cf6980e98c836c",
+    "source_files": {
+      "CONTRACT_ZH.md": "f5cde3335ab4193a8dec06a046f20c18e2437e65d7fcf218ddf9aef290b3ca4a",
+      "EMITTER_ORIGIN.json": "d90357dc16014025278e180f9ea010e12532fd080a07428f8ee2428a2c252297",
+      "PROTOCOL.json": "6926879b689676a0d7cc5e4e7ab1a03ff106757ff7a83d84705de6b13af13e30",
+      "build.py": "8d3d099838a6a58bf0ace00845890fdfee3c7d32351f62de022291593d104330",
+      "cell_eligibility_q24.hepta": "17df4e468258dfa72a3a189f5c8349ed27af8dc25804ff565dc14bd832f68f6b",
+      "emitter.py": "a7db48980e851cfce1c913dfd73c500b3536cfb056e36e7673429bb88749d478",
+      "generate_source.py": "68844ed9bbc34b10cc513a5eef06573e7e54b5f358b4ce442752a2c78bb9f0ba",
+      "reference.py": "377b1b83cba82196a431d5223122a425e74923048e035dda6e07d9af5230bcad",
+      "verify_cases.py": "98c876fa5e01768dd220d1925dc0eddc7a5a188b16a7781a9cbe93a8e2fb6173",
+      "verify_native.py": "10b5674598d7d5281a251c2d84d9028369ea25ed628517d9c438a15a1fc70ea0"
+    },
+    "build_result_sha256": "8bfa0670a76c02076975f3251252e4a4c10ad5201cb0ba0d1b45e7fd7181823a",
+    "library": "libcell_eligibility_q24.so",
+    "library_sha256": "78fd826f6950773e375338c9b9a6fb685f0704695e93dbddb9ef26075954650f",
+    "compiler_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+    "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+    "policy": "Stop if any frozen kernel source or artifact differs. No rebuilding or substituting native bytes within this experiment version."
+  },
+  "compiler_identity_mode": "Always verify compiler identity bound by original BUILD_RESULT. Optional --compiler checks the actual executable SHA separately; absent is explicitly receipt-only, never reported as a physical compiler check.",
+  "proposal_policies": [
+    "full",
+    "diagonal"
+  ],
+  "execution_order": "Within each episode, run the complete full policy before the complete diagonal policy. Each policy re-requests the baseline; one fresh shared MemoizedReplay per episode.",
+  "stencil_offsets": [
+    [
+      1,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      -2
+    ]
+  ],
+  "stencil_budget": 8,
+  "candidate_acceptance": "Preserve a successful old choice; after the original three evaluations, zero baseline loss skips the stencil. Otherwise evaluate every legal predeclared slot, skip out-of-domain slots without clipping or lookup, and select the first strict integer decrease. An exception returns no completed choice.",
+  "cache": {
+    "capacity": 64,
+    "max_lookups": 128,
+    "per_episode": true,
+    "scope": "Pure immutable actual trajectories; no effect or authorization cache. Core caches remain available only for predeclared zero-new-native control checks."
+  },
+  "planned": {
+    "episodes": 20,
+    "policies": 40,
+    "total_episode_steps": 39,
+    "diagnostics": 2,
+    "original_episodes": 10,
+    "original_trace_candidate_checks": 60,
+    "original_finite_edit_certificate_checks": 61,
+    "expected_rejections": 49,
+    "phase_count": 32,
+    "native_budget": 975,
+    "native_cap_limit": 1024,
+    "core_logical_requests_per_episode_upper": 24,
+    "core_unique_replay_keys_per_episode_upper": 15,
+    "core_unmemoized_native_upper": 936,
+    "core_shared_cache_native_upper": 585,
+    "diagnostic_native_upper": 4,
+    "control_reserved_native": 35,
+    "upper_bound_scope": "Predeclared caps, not measured counts. Cache hits, old-success and J=0 skip branches lower actual native counts. Diagnostics and controls are accounted separately."
+  },
+  "phase_allocations": [
+    {
+      "name": "core/crossed_impulse",
+      "native_cap": 48
+    },
+    {
+      "name": "core/overshoot_recovery",
+      "native_cap": 96
+    },
+    {
+      "name": "core/output_plateau",
+      "native_cap": 24
+    },
+    {
+      "name": "core/full_trace_blind_spot",
+      "native_cap": 48
+    },
+    {
+      "name": "witness/full_trace_blind_spot",
+      "native_cap": 2
+    },
+    {
+      "name": "core/already_exact",
+      "native_cap": 48
+    },
+    {
+      "name": "core/unreachable_output",
+      "native_cap": 72
+    },
+    {
+      "name": "core/clipped_improvement",
+      "native_cap": 24
+    },
+    {
+      "name": "core/clipped_stall",
+      "native_cap": 24
+    },
+    {
+      "name": "core/signed_case",
+      "native_cap": 72
+    },
+    {
+      "name": "core/varying_context",
+      "native_cap": 96
+    },
+    {
+      "name": "core/theta0_plus_one_blind",
+      "native_cap": 72
+    },
+    {
+      "name": "core/theta0_minus_one",
+      "native_cap": 48
+    },
+    {
+      "name": "core/theta0_plus_two_plateau",
+      "native_cap": 48
+    },
+    {
+      "name": "core/theta0_minus_two_plateau",
+      "native_cap": 48
+    },
+    {
+      "name": "core/theta1_minus_one",
+      "native_cap": 24
+    },
+    {
+      "name": "core/theta1_minus_two",
+      "native_cap": 24
+    },
+    {
+      "name": "core/upper_corner",
+      "native_cap": 24
+    },
+    {
+      "name": "core/lower_corner",
+      "native_cap": 24
+    },
+    {
+      "name": "core/near_opposite_corners",
+      "native_cap": 24
+    },
+    {
+      "name": "core/radius_three_counterexample",
+      "native_cap": 48
+    },
+    {
+      "name": "witness/radius_three_counterexample",
+      "native_cap": 2
+    },
+    {
+      "name": "control/entry_domains",
+      "native_cap": 0
+    },
+    {
+      "name": "control/cache_constructor_domains",
+      "native_cap": 0
+    },
+    {
+      "name": "control/stencil_budgets",
+      "native_cap": 0
+    },
+    {
+      "name": "control/cache_semantics",
+      "native_cap": 14
+    },
+    {
+      "name": "control/cache_bounds",
+      "native_cap": 4
+    },
+    {
+      "name": "control/binding_rejections",
+      "native_cap": 0
+    },
+    {
+      "name": "control/native_limit_before_descent",
+      "native_cap": 8
+    },
+    {
+      "name": "control/native_limit_after_descent",
+      "native_cap": 9
+    },
+    {
+      "name": "control/identity_guard",
+      "native_cap": 0
+    },
+    {
+      "name": "control/incomplete_prefixes",
+      "native_cap": 0
+    }
+  ],
+  "original_episode_source": "finite_edit_v1/PROTOCOL.json; records preserved exactly as parsed JSON, and the original protocol file is copied unchanged into output",
+  "episodes": [
+    {
+      "name": "crossed_impulse",
+      "parameter_version": "crossed_impulse:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 16777216,
+      "A_lower_q24": [
+        [
+          8388608,
+          4194304,
+          8388608
+        ],
+        [
+          8388608,
+          4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "overshoot_recovery",
+      "parameter_version": "overshoot_recovery:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 4194304,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          16777216
+        ],
+        [
+          0,
+          16777216
+        ],
+        [
+          0,
+          16777216
+        ],
+        [
+          0,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "output_plateau",
+      "parameter_version": "output_plateau:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          8388608
+        ]
+      ]
+    },
+    {
+      "name": "full_trace_blind_spot",
+      "parameter_version": "full_trace_blind_spot:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": -1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          8388608
+        ],
+        [
+          0,
+          -4194304
+        ]
+      ],
+      "diagnostic_witness_theta_q24": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "already_exact",
+      "parameter_version": "already_exact:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 0,
+      "A_lower_q24": [
+        [
+          8388608,
+          4194304,
+          8388608
+        ],
+        [
+          8388608,
+          4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          16777216
+        ],
+        [
+          16777216,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "unreachable_output",
+      "parameter_version": "unreachable_output:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 16777216,
+      "A_lower_q24": [
+        [
+          8388608,
+          0,
+          8388608
+        ],
+        [
+          8388608,
+          0,
+          8388608
+        ],
+        [
+          8388608,
+          0,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          16777216,
+          0
+        ],
+        [
+          16777216,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "clipped_improvement",
+      "parameter_version": "clipped_improvement:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 67108864,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "clipped_stall",
+      "parameter_version": "clipped_stall:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        16777216
+      ],
+      "target_q24": 67108864,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "signed_case",
+      "parameter_version": "signed_case:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        4194304,
+        -4194304
+      ],
+      "target_q24": -8388608,
+      "A_lower_q24": [
+        [
+          -8388608,
+          -4194304,
+          8388608
+        ],
+        [
+          -8388608,
+          -4194304,
+          8388608
+        ],
+        [
+          -8388608,
+          -4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          -16777216,
+          16777216
+        ],
+        [
+          16777216,
+          -16777216
+        ],
+        [
+          -16777216,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "varying_context",
+      "parameter_version": "varying_context:theta-v1",
+      "initial_state_q24": [
+        1,
+        -1
+      ],
+      "theta_q24": [
+        5592405,
+        -3355444
+      ],
+      "target_q24": 2396745,
+      "A_lower_q24": [
+        [
+          8388608,
+          4194304,
+          8388608
+        ],
+        [
+          -8388608,
+          0,
+          8388608
+        ],
+        [
+          0,
+          -4194304,
+          -8388608
+        ],
+        [
+          8388608,
+          1,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777215,
+          -16777215
+        ],
+        [
+          1,
+          8388609
+        ],
+        [
+          -8388607,
+          -1
+        ],
+        [
+          5592405,
+          3355443
+        ]
+      ]
+    },
+    {
+      "name": "theta0_plus_one_blind",
+      "parameter_version": "theta0_plus_one_blind:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": -1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4194304,
+          0
+        ],
+        [
+          0,
+          4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          8388608,
+          0
+        ],
+        [
+          -4194304,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "theta0_minus_one",
+      "parameter_version": "theta0_minus_one:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": -1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4194304,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "theta0_plus_two_plateau",
+      "parameter_version": "theta0_plus_two_plateau:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        2,
+        0
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4194304,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "theta0_minus_two_plateau",
+      "parameter_version": "theta0_minus_two_plateau:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        -2,
+        0
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -4194304,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "theta1_minus_one",
+      "parameter_version": "theta1_minus_one:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": -1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          8388608
+        ]
+      ]
+    },
+    {
+      "name": "theta1_minus_two",
+      "parameter_version": "theta1_minus_two:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          -8388608
+        ]
+      ]
+    },
+    {
+      "name": "upper_corner",
+      "parameter_version": "upper_corner:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        16777216,
+        16777216
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "lower_corner",
+      "parameter_version": "lower_corner:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        -16777216,
+        -16777216
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "near_opposite_corners",
+      "parameter_version": "near_opposite_corners:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        16777215,
+        -16777215
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "radius_three_counterexample",
+      "parameter_version": "radius_three_counterexample:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        1,
+        0
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4194304,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "episode": "full_trace_blind_spot",
+      "theta_q24": [
+        0,
+        1
+      ],
+      "native_cap": 2,
+      "eligible_for_original_trace": false,
+      "eligible_for_new_stencil": true,
+      "kind": "original_predeclared_witness"
+    },
+    {
+      "episode": "radius_three_counterexample",
+      "theta_q24": [
+        4,
+        0
+      ],
+      "native_cap": 2,
+      "eligible_for_original_trace": false,
+      "eligible_for_new_stencil": false,
+      "kind": "predeclared_outside_stencil_counterexample"
+    }
+  ],
+  "first_improvement_indices": {
+    "full_trace_blind_spot": 2,
+    "output_plateau": 6,
+    "theta0_plus_one_blind": 0,
+    "theta0_minus_one": 1,
+    "theta0_plus_two_plateau": 4,
+    "theta0_minus_two_plateau": 5,
+    "theta1_minus_one": 3,
+    "theta1_minus_two": 7
+  },
+  "boundary_legal_counts": {
+    "upper_corner": 4,
+    "lower_corner": 4,
+    "near_opposite_corners": 6
+  },
+  "rejection_names": {
+    "entry_domains": [
+      "policy",
+      "budget_bool",
+      "budget_negative",
+      "budget_large",
+      "budget_string",
+      "theta_above",
+      "theta_below",
+      "theta_bool",
+      "theta_shape",
+      "length_zero",
+      "length_nine",
+      "matrix_domain",
+      "input_domain",
+      "initial_domain",
+      "target_domain",
+      "mutable_initial",
+      "theta_float",
+      "mutable_matrix",
+      "version_type",
+      "name_type",
+      "target_bool",
+      "input_bool"
+    ],
+    "cache_constructor_domains": [
+      "capacity_zero",
+      "capacity_large",
+      "capacity_bool",
+      "lookups_zero",
+      "lookups_large",
+      "lookups_bool"
+    ],
+    "stencil_budgets": [
+      "eight_legal_budget_seven",
+      "four_legal_budget_three"
+    ],
+    "cache_bounds": [
+      "capacity",
+      "lookup_even_if_hit"
+    ],
+    "binding_rejections": [
+      "proposal_context",
+      "proposal_version",
+      "proposal_theta",
+      "baseline_context",
+      "baseline_theta",
+      "returned_context",
+      "returned_version",
+      "returned_theta"
+    ],
+    "native_limit_before_descent": [
+      "partial_improving_candidate"
+    ],
+    "native_limit_after_descent": [
+      "later_candidate_after_observed_descent"
+    ],
+    "identity_guard": [
+      "reference",
+      "library_bytes",
+      "build_receipt",
+      "source_bytes"
+    ],
+    "incomplete_prefixes": [
+      "before_slot_zero",
+      "before_slot_one",
+      "before_slot_seven"
+    ]
+  },
+  "control_contract": {
+    "reference_semantics": "A new independent cache over the existing two-step theta0_minus_one case: baseline plus six version/target/initial/A/u/theta mutations are seven misses (14 native steps). Equal-value and mutation-isolation reads are hits.",
+    "real_native_limit_checks": "Two additional instances of the same pinned Kernel have call budgets 7 and 8. A shared meter and prepaid phases bound aggregate actual calls across all instances; these limits are not reset or retried. The first fails in the improving candidate; the second has a completed descent before a later partial candidate fails.",
+    "fixture_scope": "Returned-envelope substitutions and forced prefix exceptions are explicitly labeled host test fixtures, not successful HIA observations. Files used for byte-identity faults are task-owned copies; original files and library are never modified.",
+    "budget_semantics": "Every phase is prepaid at startup, no recycling of unused allocations. A meter checks both the current phase and total before each raw native step; failed raw budget checks add no actual call. Cached replay still consumes lookup/stencil budget.",
+    "failure_output": "Fresh output directory; gzip raw native/cache/record streams flushed at each record, progress and traceback retained. No automatic retry, budget growth, candidate reorder, or result-dependent case expansion."
+  },
+  "outputs": [
+    "START.json",
+    "PROTOCOL_AT_START.json",
+    "REFERENCE_PROTOCOL_AT_START.json",
+    "SOURCE_MANIFEST_AT_START.json",
+    "SOURCE_AT_START.json",
+    "REFERENCE_MANIFEST_AT_START.json",
+    "KERNEL_MANIFEST_AT_START.json",
+    "SOURCE_MANIFEST_AT_END.json",
+    "REFERENCE_MANIFEST_AT_END.json",
+    "KERNEL_MANIFEST_AT_END.json",
+    "NATIVE_TRACE.jsonl.gz",
+    "CACHE_REQUESTS.jsonl.gz",
+    "RECORDS.jsonl.gz",
+    "PROGRESS.json",
+    "RESULT.json",
+    "kernel_snapshot/",
+    "identity_fault_copies/",
+    "reference_snapshot/"
+  ],
+  "timing_scope": "End-to-end wall/process CPU includes reference verification and audit writes. Per-request cache time excludes its final audit-log write, as in the unchanged reference. Native ctypes intervals, identity checks, request times and total time overlap and must not be summed.",
+  "pass_scope": "Actual fixed source/native parity and declared rejection behavior only; physical compiler verification is a separately reported optional check."
+}
+

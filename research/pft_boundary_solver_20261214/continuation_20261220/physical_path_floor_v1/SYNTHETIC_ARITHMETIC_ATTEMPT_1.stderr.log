@@ -1,0 +1,15 @@
+test_empty_protection_and_dual_equality_term (__main__.PhysicalFloorSyntheticChecks.test_empty_protection_and_dual_equality_term) ... ok
+test_full_rank_rejection_and_bound_input_failure (__main__.PhysicalFloorSyntheticChecks.test_full_rank_rejection_and_bound_input_failure) ... ok
+test_original_owner_arithmetic_and_limits_unchanged (__main__.PhysicalFloorSyntheticChecks.test_original_owner_arithmetic_and_limits_unchanged) ... ok
+test_returned_input_coordinates_not_internal_svd_coordinates (__main__.PhysicalFloorSyntheticChecks.test_returned_input_coordinates_not_internal_svd_coordinates) ... ok
+test_small_gram_isometry_and_global_projection (__main__.PhysicalFloorSyntheticChecks.test_small_gram_isometry_and_global_projection) ... /dev/shm/pft-aa90530a-physical-floor-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/physical_path_floor_v1/test_physical_target_gram.py:135: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  self.assertEqual(float(global_residual@global_residual.T), .5)
+/dev/shm/pft-aa90530a-physical-floor-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/physical_path_floor_v1/test_physical_target_gram.py:138: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  self.assertEqual(sum(float(x@x.T) for x in local), 0.)
+ok
+test_two_local_owners_floor_and_original_coordinates (__main__.PhysicalFloorSyntheticChecks.test_two_local_owners_floor_and_original_coordinates) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.127s
+
+OK

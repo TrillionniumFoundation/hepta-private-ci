@@ -1,0 +1,166 @@
+{
+  "request_id": "hcsn-causal-renewal-t4-20261218-v2",
+  "provider": "colab",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "state": "COLLECTED",
+  "created_at": "2026-12-19T01:35:57.053623+00:00",
+  "updated_at": "2026-12-19T01:41:29.365510+00:00",
+  "intent": {
+    "accelerator": "T4",
+    "artifacts": [
+      "hcsn_gpu_arrays.npz",
+      "hcsn_gpu_results.json"
+    ],
+    "requested_provider": "colab",
+    "source_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+    "timeout": 600
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-19T01:36:11.466345+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-19T01:36:24.176208+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-19T01:41:20.697235+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-19T01:36:34.940750+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-19T01:36:33.946675+00:00",
+      "status": "confirmed"
+    }
+  },
+  "artifact_manifest": {
+    "hcsn_gpu_arrays.npz": {
+      "sha256": "254138262b569bd250b9b7677ea68e14404b2ab9f2b0703b3f65210106e95eba",
+      "size": 60561
+    },
+    "hcsn_gpu_results.json": {
+      "sha256": "d17fb27bb31db5ecc7e1ae37ce77f9719dc7bd623722fd952c5a59111a9e684d",
+      "size": 20763
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "89cb84a9704167f1d67bae2f70201415d1e717322c801de5f9706f99c8a8d1c8",
+      "size": 2561
+    }
+  },
+  "outputs": {
+    "files": [
+      {
+        "name": "hcsn_gpu_arrays.npz",
+        "bytes": 60561,
+        "sha256": "254138262b569bd250b9b7677ea68e14404b2ab9f2b0703b3f65210106e95eba"
+      },
+      {
+        "name": "hcsn_gpu_results.json",
+        "bytes": 20763,
+        "sha256": "d17fb27bb31db5ecc7e1ae37ce77f9719dc7bd623722fd952c5a59111a9e684d"
+      }
+    ],
+    "missing_expected_artifacts": [],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "complete": true
+      },
+      "stdout": {
+        "bytes": 2561,
+        "sha256": "89cb84a9704167f1d67bae2f70201415d1e717322c801de5f9706f99c8a8d1c8",
+        "complete": true
+      }
+    }
+  },
+  "receipts": {
+    "allocate": {
+      "phase": "runtime_ready",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": false,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 0,
+      "updated_at": "2026-12-19T01:36:24.095311+00:00"
+    },
+    "bind": {
+      "phase": "bound",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "updated_at": "2026-12-19T01:36:33.865923+00:00"
+    },
+    "observation": {
+      "state": "succeeded",
+      "cloud_execution_stopped": true,
+      "code_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+      "payload_sha256": "4b1c80331d5d1cfb94725cceb5a70bf4ef5eda5a8a527d488575ef8d8b336845",
+      "submit_attempts": 1,
+      "error_code": null,
+      "updated_at": 1797644250.4478586
+    },
+    "release": {
+      "phase": "released",
+      "actual_spec": {
+        "accelerator": "T4",
+        "shape": "STANDARD",
+        "variant": "GPU"
+      },
+      "owned_runtime": true,
+      "owned_kernel": true,
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "updated_at": "2026-12-19T01:41:29.287847+00:00"
+    },
+    "run": {
+      "state": "succeeded",
+      "cloud_execution_stopped": true,
+      "code_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+      "payload_sha256": "4b1c80331d5d1cfb94725cceb5a70bf4ef5eda5a8a527d488575ef8d8b336845",
+      "submit_attempts": 1,
+      "error_code": null,
+      "updated_at": 1797644250.4478586
+    },
+    "submit_local": {
+      "state": "queued",
+      "cloud_execution_stopped": false,
+      "code_sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+      "payload_sha256": "4b1c80331d5d1cfb94725cceb5a70bf4ef5eda5a8a527d488575ef8d8b336845",
+      "submit_attempts": 0,
+      "error_code": null,
+      "updated_at": 1797644194.8949776
+    }
+  },
+  "_fixture_projection": {
+    "source": "Original successfully collected router response retained from the v2 experiment",
+    "account_data_and_remote_paths_omitted": true,
+    "scientific_execution_repeated": false,
+    "purpose": "Offline reusable control-helper qualification only; not a new dispatch spec"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "wsp.scan.planning-observations.v1",
+  "note": "Planner and eligibility observations only. No training outcomes are inferred from them.",
+  "before": {
+    "4": {
+      "state": "REQUEST_NOT_FOUND",
+      "source_sha256": "05fd682c6e36ca3c18516ae88fe940e2b41384854300633cc36080fb007bbe29",
+      "local_source_present": true,
+      "observed_time": 1797300378
+    },
+    "5": {
+      "state": "REQUEST_NOT_FOUND",
+      "source_sha256": "d3975eead7e64f0b08d6a2b673321e9ec84c44af1f3ee8ee55eb93f581cc3f33",
+      "local_source_present": false,
+      "observed_time": 1797300378
+    },
+    "6": {
+      "state": "REQUEST_NOT_FOUND",
+      "source_sha256": "d174d20fbf22b3d938c403669cdf3ba6c0ba5bdbd61d88f00199850fc5edba5b",
+      "local_source_present": false,
+      "observed_time": 1797300378
+    },
+    "7": {
+      "state": "REQUEST_NOT_FOUND",
+      "source_sha256": "f9b56c509145e395a6368f57ffbabc0d1f7530172673197892cfb6f065384423",
+      "local_source_present": false,
+      "observed_time": 1797300378
+    },
+    "readiness": {
+      "ready": 2,
+      "blockers": [
+        [
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ],
+        [],
+        []
+      ]
+    }
+  },
+  "observed_transitions": {
+    "4": [
+      "plan 2 None NO_READY_ACCOUNT",
+      "A later check verified the absence of a registered request.",
+      "original_lookup 4 2 None REQUEST_NOT_FOUND",
+      "free_resource_candidates 3 [[], [], []]",
+      "free_tier True zero_paid_and_rate False idle False",
+      "free_tier True zero_paid_and_rate True idle True",
+      "plan 0 PLANNED None"
+    ],
+    "5": [
+      "A host job was acknowledged but its request identity could not be reconciled.",
+      "No resubmission."
+    ],
+    "6": [
+      "original_lookup 6 2 None REQUEST_NOT_FOUND",
+      "free_resource_candidates 2 [['ACCOUNT_OR_REQUEST_BUSY'], [], []]",
+      "free_tier True zero_paid_and_rate True idle True",
+      "plan 2 None NO_READY_ACCOUNT",
+      "not_planned"
+    ],
+    "7": [
+      "original_lookup 7 2 None REQUEST_NOT_FOUND",
+      "free_resource_candidates 0 [['ACCOUNT_OR_REQUEST_BUSY'], ['ACCOUNT_OR_REQUEST_BUSY'], ['ACCOUNT_OR_REQUEST_BUSY']]",
+      "unavailable"
+    ]
+  }
+}

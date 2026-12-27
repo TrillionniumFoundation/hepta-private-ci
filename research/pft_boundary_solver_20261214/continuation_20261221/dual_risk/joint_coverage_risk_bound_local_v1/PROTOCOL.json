@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.pft.joint-coverage-risk-bound.protocol.v1",
+  "source_and_input_sha256": {
+    "run_joint_coverage_risk_bound.py": "31d7ba2268939ecf8f4bd430270713dd1fd794c1ba0a76ce444a3b721c09e45b",
+    "joint_coverage_risk_bound.py": "43e814681011549a979346ec940b21265c83545bc7da557b033474608c58431a",
+    "test_joint_coverage_risk_bound.py": "5f548bed0dc104cc5a3d65d71d1ae4ac7c843de248d6c4c6d10ea29b38c2d05b",
+    "inputs/INPUTS.npz": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+    "fresh64/actual_v1/PARENT_STATISTICS.npz": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+    "fresh64/actual_v1/PUBLIC_ARTIFACTS.json": "3af3baede63192f27785f34910ab2fb9fed121c86c05f5c0106680f435658f1e",
+    "zero_risk_minimum_energy_local_v3/RESULTS.json": "8d8dc1846d57e2a37eed72dc90e98ae63301d16617a718bff65dc253613f9728",
+    "zero_risk_minimum_energy_local_v3/CANDIDATE.npz": "a0ee3c6b430c6f4e9c42b0d662273b911dd1d828160107d676c1774c7b13bcc8",
+    "zero_risk_design_energy_local_v1/RESULTS.json": "e0b5ddcf7474aaaead9a120b9ffc2c2dfda506a9be0850919be6fc50b79b824c",
+    "zero_risk_design_energy_local_v1/CANDIDATE.npz": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02"
+  },
+  "original_rho": 0.95,
+  "old_risk_definition": "sum((R96@U)^2)/(2*96)",
+  "exposed64_risk_definition": "sum((S64@U)^2)/(2*64)",
+  "joint_objective": "old_risk+exposed64_risk",
+  "old_budget": 2.5e-05,
+  "exposed64_budget": 2.5e-05,
+  "necessary_joint_budget": 5e-05,
+  "exact_protection": "P16@U=0",
+  "relaxed_protection_tolerance": 1e-05,
+  "probability_source": "previously frozen INPUTS.npz teacher H/z/frozen mass",
+  "exposed64_feature_source": "published actual_v1 PARENT_STATISTICS.npz: fresh64_hidden",
+  "exposed64_status": "already exposed by prior model evaluation; retrospective geometry only",
+  "fixed_probability_cuts": [
+    "original95",
+    "design951"
+  ],
+  "multiplier_choices": [
+    "retained_original_energy_mu",
+    "analytic_tangent_optimum_mu"
+  ],
+  "actual_convex_candidate_fit": "not performed if a validated tangent lower separates the necessary joint budget",
+  "strict_interval_infeasibility_claim": false,
+  "actual_mean_nll_impossibility_claim": false,
+  "new_model_calls": 0,
+  "new_network_backprop_calls": 0,
+  "new_unseen_panel_access": false,
+  "candidate_archive_mutation": false,
+  "acceptance_gates_changed": false
+}

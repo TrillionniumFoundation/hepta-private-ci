@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "expected_algorithm_calls": 0,
+      "expected_class_module": "wsp_loader_b",
+      "expected_literal_value": 7,
+      "mode": "success",
+      "name": "cold_pinned_dependency_bundle_and_module_metadata"
+    },
+    {
+      "expected_error": "complete source byte SHA",
+      "mode": "bad_pin",
+      "module": {
+        "name": "wsp_loader_bad_pin",
+        "source": "VALUE = 1\n"
+      },
+      "name": "bad_whole_source_pin_refused_before_compile"
+    },
+    {
+      "expected_error": "closed distinct module name",
+      "mode": "duplicate",
+      "module": {
+        "name": "wsp_loader_duplicate",
+        "source": "VALUE = 1\n"
+      },
+      "name": "duplicate_module_name_refused_before_compile"
+    },
+    {
+      "expected_error": "preexisting module collision",
+      "mode": "collision",
+      "module": {
+        "name": "wsp_loader_collision",
+        "source": "VALUE = 1\n"
+      },
+      "name": "preexisting_module_identity_preserved"
+    },
+    {
+      "expected_error_type": "SyntaxError",
+      "mode": "syntax",
+      "modules": [
+        {
+          "name": "wsp_loader_syntax_first",
+          "source": "VALUE = 1\n"
+        },
+        {
+          "name": "wsp_loader_syntax_bad",
+          "source": "def broken(:\n"
+        }
+      ],
+      "name": "syntax_failure_before_any_install"
+    },
+    {
+      "expected_error": "literal loader failure",
+      "expected_error_type": "RuntimeError",
+      "mode": "execution_failure",
+      "modules": [
+        {
+          "name": "wsp_loader_exec_first",
+          "source": "VALUE = 1\n"
+        },
+        {
+          "name": "wsp_loader_exec_bad",
+          "source": "raise RuntimeError(\"literal loader failure\")\n"
+        }
+      ],
+      "name": "execution_failure_removes_only_new_bundle_names"
+    }
+  ],
+  "schema": "verified-source-loader-literal6-v1",
+  "success_modules": [
+    {
+      "name": "wsp_loader_a",
+      "source": "VALUE = 7\nTARGET_CALLS = 0\ndef forbidden_algorithm():\n    global TARGET_CALLS\n    TARGET_CALLS += 1\n    raise AssertionError(\"algorithm must not be called\")\n"
+    },
+    {
+      "name": "wsp_loader_b",
+      "source": "from dataclasses import dataclass\nfrom wsp_loader_a import VALUE\n@dataclass\nclass Marker:\n    field: int = VALUE\n"
+    },
+    {
+      "name": "wsp_loader_c",
+      "source": "from wsp_loader_b import Marker\nMARKER_CLASS = Marker\n"
+    }
+  ],
+  "virtual_origin_root": "/nonexistent-frozen-loader-fixtures"
+}

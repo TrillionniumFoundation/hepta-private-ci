@@ -1,0 +1,182 @@
+{
+ "partitions": [
+  {
+   "groups": [
+    "YX",
+    "ZWA"
+   ],
+   "feasible": true,
+   "shared_b2": null,
+   "shared_b1": null,
+   "minimum_exceptions": 6
+  },
+  {
+   "groups": [
+    "YXA",
+    "ZW"
+   ],
+   "feasible": true,
+   "shared_b2": null,
+   "shared_b1": null,
+   "minimum_exceptions": 6
+  },
+  {
+   "groups": [
+    "YXW",
+    "ZA"
+   ],
+   "feasible": true,
+   "shared_b2": null,
+   "shared_b1": null,
+   "minimum_exceptions": 5
+  },
+  {
+   "groups": [
+    "YXWA",
+    "Z"
+   ],
+   "feasible": true,
+   "shared_b2": null,
+   "shared_b1": null,
+   "minimum_exceptions": 5
+  }
+ ],
+ "minimum_total_exceptions": 5,
+ "verification": [
+  {
+   "offsets": [
+    0.00398247137963958,
+    0.01505157843965143
+   ],
+   "rule_by_clock": {
+    "Y": [
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "W": [
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "X": [
+     1,
+     -1,
+     1,
+     -1,
+     1,
+     -1,
+     -1
+    ]
+   },
+   "verification": {
+    "NY": {
+     "trades": 2,
+     "worst_cash": 0.8601899944203518,
+     "worst_hour_utility": 0.8306432185233679
+    },
+    "NW": {
+     "trades": 2,
+     "worst_cash": 6.160566808799683,
+     "worst_hour_utility": 4.339365077015746
+    },
+    "NX": {
+     "trades": 2,
+     "worst_cash": 0.20760255883407286,
+     "worst_hour_utility": 0.09949462727739844
+    },
+    "FY": {
+     "trades": 9,
+     "worst_cash": 5.804945978740543,
+     "worst_hour_utility": 4.746904491390826
+    },
+    "CY": {
+     "trades": 12,
+     "worst_cash": 15.255196496322782,
+     "worst_hour_utility": 4.705494533843447
+    },
+    "FW": {
+     "trades": 6,
+     "worst_cash": 0.7890626087079414,
+     "worst_hour_utility": 0.5967410821352446
+    },
+    "CW": {
+     "trades": 5,
+     "worst_cash": 13.271791745945944,
+     "worst_hour_utility": 6.62213993989824
+    },
+    "FX": {
+     "trades": 7,
+     "worst_cash": 2.6360984315831892,
+     "worst_hour_utility": 2.050505009748515
+    },
+    "CX": {
+     "trades": 7,
+     "worst_cash": 2.8168919406863844,
+     "worst_hour_utility": 1.0828908681401224
+    }
+   }
+  },
+  {
+   "offsets": [
+    0.009932352037705604,
+    0.04679154102129022
+   ],
+   "rule_by_clock": {
+    "Z": [
+     -1,
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1
+    ],
+    "A": [
+     -1,
+     -1,
+     1,
+     -1,
+     1,
+     1,
+     1
+    ]
+   },
+   "verification": {
+    "NZ": {
+     "trades": 2,
+     "worst_cash": 0.7629329061301136,
+     "worst_hour_utility": 0.5922595601489434
+    },
+    "NA": {
+     "trades": 5,
+     "worst_cash": 1.496561872370349,
+     "worst_hour_utility": 1.270570182907119
+    },
+    "FZ": {
+     "trades": 5,
+     "worst_cash": 6.6666963556724,
+     "worst_hour_utility": 5.359639264218554
+    },
+    "CZ": {
+     "trades": 3,
+     "worst_cash": 0.5288852416223249,
+     "worst_hour_utility": 0.27460348939916945
+    },
+    "FA": {
+     "trades": 2,
+     "worst_cash": 1.0376857647507207,
+     "worst_hour_utility": 0.8894644986793585
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "pft.direct-nll.actual-figure-data.v1",
+  "provenance": {
+    "public_artifacts": {
+      "bytes": 934,
+      "sha256": "60c5009aa25808d7c8de3ef6c35dbadd635d5a81e967b8afb693613715e972d5"
+    },
+    "public_results": {
+      "bytes": 302590,
+      "sha256": "5c692905724c292558aaeb545bbe431cfb2ca4db6147d20610b08e2e02a9030d"
+    },
+    "sealed_manifest_sha256": "c8cb49225baf23b0f8a58734756fd87d168a0301a8d6f467590639cde46bb414",
+    "actual_execution_source_commit": "9dac322a74d92628b16e52efe1cf4bf5f246edde",
+    "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "data_type": "actual F32 model observations; not cached predictions"
+  },
+  "arm_order": [
+    "direct_nll",
+    "design951"
+  ],
+  "arms": {
+    "direct_nll": {
+      "adaptation_mean_delta_nll": 0.008998950624305675,
+      "next64_mean_delta_nll": 1.7516293490547312,
+      "actual_protection_max_logit_drift": 1.049041748046875e-05,
+      "protection_threshold_ratio": 1.049041748046875,
+      "actual_path_probability": 0.9510009266775155,
+      "exact_greedy_sequence_including_eos": true,
+      "effective_risk96": 1.0386200984522012e-12,
+      "actual_risk96": 6.963797787477739e-11,
+      "actual_risk_exposed64": 224.89739151061826,
+      "actual_risk_next64": 298.8198376276098,
+      "actual_exposed96_mean_delta_nll": 4.080769358796417e-07,
+      "protection_max_abs_nll_change": 5.919344902682866e-06,
+      "protection_top1_changes": 0,
+      "adaptation_max_abs_nll_change": 2.1381747969898246,
+      "next64_max_abs_nll_change": 17.522154723320174,
+      "adaptation_mean_forward_kl": 0.6347684546320889,
+      "next64_mean_forward_kl": 2.083457605968026,
+      "adaptation_top1_changes": 25,
+      "next64_top1_changes": 35,
+      "ideal_energy": 18.164347923023826,
+      "effective_energy": 18.164347893451037,
+      "scientific_success": false,
+      "gates": {
+        "path_probability": true,
+        "greedy_eos": true,
+        "protection": false,
+        "exposed96": true,
+        "exposed64": true,
+        "next64": false,
+        "effective_risk96": true,
+        "actual_risk96": true,
+        "features": true,
+        "frozen_logits": true
+      },
+      "wall_seconds": 1.7751072139944881,
+      "cpu_seconds": 2.9634331210000004,
+      "model_counts": {
+        "backbone_calls_started": 81,
+        "backbone_calls": 81,
+        "head_calls_started": 81,
+        "head_calls": 81,
+        "prompts_started": 306,
+        "prompts": 306,
+        "input_tokens_started": 40224,
+        "input_tokens": 40224
+      },
+      "source_json_selector": "arms[id=direct_nll]"
+    },
+    "design951": {
+      "adaptation_mean_delta_nll": 1.4061762255755008,
+      "next64_mean_delta_nll": 1.362064218189882,
+      "actual_protection_max_logit_drift": 8.58306884765625e-06,
+      "protection_threshold_ratio": 0.8583068847656249,
+      "actual_path_probability": 0.9509999797486688,
+      "exact_greedy_sequence_including_eos": true,
+      "effective_risk96": 7.51921923520222e-13,
+      "actual_risk96": 5.974545514714445e-11,
+      "actual_risk_exposed64": 174.75654155645196,
+      "actual_risk_next64": 199.6668652353519,
+      "actual_exposed96_mean_delta_nll": -9.545599142040903e-08,
+      "protection_max_abs_nll_change": 8.700215681223256e-07,
+      "protection_top1_changes": 0,
+      "adaptation_max_abs_nll_change": 10.449994181139774,
+      "next64_max_abs_nll_change": 13.05705753065339,
+      "adaptation_mean_forward_kl": 1.3444158486937683,
+      "next64_mean_forward_kl": 1.4064780804123846,
+      "adaptation_top1_changes": 33,
+      "next64_top1_changes": 32,
+      "ideal_energy": 12.19624941373063,
+      "effective_energy": 12.19624943037437,
+      "scientific_success": false,
+      "gates": {
+        "path_probability": true,
+        "greedy_eos": true,
+        "protection": true,
+        "exposed96": true,
+        "exposed64": false,
+        "next64": false,
+        "effective_risk96": true,
+        "actual_risk96": true,
+        "features": true,
+        "frozen_logits": true
+      },
+      "wall_seconds": 1.8019777100998908,
+      "cpu_seconds": 3.035579599,
+      "model_counts": {
+        "backbone_calls_started": 81,
+        "backbone_calls": 81,
+        "head_calls_started": 81,
+        "head_calls": 81,
+        "prompts_started": 306,
+        "prompts": 306,
+        "input_tokens_started": 40224,
+        "input_tokens": 40224
+      },
+      "source_json_selector": "arms[id=design951]"
+    }
+  },
+  "scientific_gates": {
+    "rho": 0.95,
+    "protection_max_logit_drift": 1e-05,
+    "protection_max_abs_nll_change": 2e-05,
+    "protection_top1_changes_max": 0,
+    "exposed96_mean_nll_increase_max": 0.01,
+    "fresh64_mean_nll_increase_max": 0.01,
+    "next64_mean_nll_increase_max": 0.01,
+    "effective_risk96_max": 2.5e-05,
+    "actual_risk96_max": 2.5e-05
+  },
+  "scope": {
+    "adaptation": "64 rows already exposed and used for direct_nll fitting",
+    "independent_evaluation": "next64 fixed before evaluation; not used for candidate fitting or selection before this run; now exposed",
+    "statistical_significance_claim": false,
+    "population_capability_claim": false
+  },
+  "execution": {
+    "complete": true,
+    "scientific_success": false,
+    "final_parent_restored": true,
+    "candidate_fits": 0,
+    "reverse_ad_calls": 0,
+    "model_file_writes": 0,
+    "automatic_retries": 0,
+    "candidate_selection_from_next64": false,
+    "next64_tokenizations_started": 1,
+    "next64_tokenizations_completed": 1,
+    "next64_parent_calls": 4,
+    "model_counts": {
+      "backbone_calls_started": 211,
+      "backbone_calls": 211,
+      "head_calls_started": 211,
+      "head_calls": 211,
+      "prompts_started": 886,
+      "prompts": 886,
+      "input_tokens_started": 116048,
+      "input_tokens": 116048
+    },
+    "wall_seconds": 8.641100926091895,
+    "cpu_seconds": 11.401052004,
+    "max_rss_kib": 725556
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.hcsn.renewal-cusp.unit-development.v1",
+  "finished_utc": "2026-12-18T09:06:40.414100+00:00",
+  "exit_code": 1,
+  "wall_seconds": 3.626846875999945,
+  "source_hashes": {
+    "cusp.py": "c8f09bc9c8a5000c431dd71bc78087948cc862fcc84710eb94b4f90aa577f1c6",
+    "test_cusp.py": "c06d4a785985b71b628a41cfa1581d9fb9f359c057efaa42a1a7e299f8d54d89",
+    "THEORY_ZH.md": "806058a2290d3f92c4518919a1a92479623b5c70d0f0981596ace8b33b78f96e"
+  },
+  "stdout": "",
+  "stderr": "test_flat_path_reduces_to_parent_intensity_and_count (__main__.CuspTests.test_flat_path_reduces_to_parent_intensity_and_count) ... ok\ntest_independent_local_flux_has_predicted_signed_sqrt_coefficient (__main__.CuspTests.test_independent_local_flux_has_predicted_signed_sqrt_coefficient) ... ok\ntest_negative_count_weights_rejected_even_without_reinjection (__main__.CuspTests.test_negative_count_weights_rejected_even_without_reinjection) ... ok\ntest_no_reset_count_improves_against_independent_macro_cdf (__main__.CuspTests.test_no_reset_count_improves_against_independent_macro_cdf) ... FAIL\ntest_sqrt_error_matches_exact_integral_and_bound (__main__.CuspTests.test_sqrt_error_matches_exact_integral_and_bound) ... ok\ntest_sufficient_weight_condition_is_not_treated_as_necessary (__main__.CuspTests.test_sufficient_weight_condition_is_not_treated_as_necessary) ... ok\ntest_translation_and_fixed_grid_domain (__main__.CuspTests.test_translation_and_fixed_grid_domain) ... ok\n\n======================================================================\nFAIL: test_no_reset_count_improves_against_independent_macro_cdf (__main__.CuspTests.test_no_reset_count_improves_against_independent_macro_cdf)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/db834df99332/hepta-private-ci/research/hcsn_moving_boundary_20261218/renewal_cusp/test_cusp.py\", line 73, in test_no_reset_count_improves_against_independent_macro_cdf\n    self.assertLess(corrected_error, 0.5*baseline_error)\nAssertionError: 0.00032971180196827987 not less than 0.00019114856101148936\n\n----------------------------------------------------------------------\nRan 7 tests in 2.147s\n\nFAILED (failures=1)\n",
+  "scope": "Development unit attempt; all attempts retained. No formal panel run before source/protocol publication."
+}

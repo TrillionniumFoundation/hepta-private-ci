@@ -1,0 +1,65 @@
+{
+  "status": "PASS_CONDITIONAL_MATHEMATICAL_REVIEW",
+  "reviewed_document": "/tmp/hepta-root-evidence-2a7/NDU_Reachable_Edit_Conditions_20261217_ZH.md",
+  "reviewed_document_sha256": "2704927491f009a120cdba755f10ea3c1c88cf993d50d2ff823db1a9e01714ef",
+  "reviewer_role": "Independent literature/methods agent; no implementation or experimental execution for this review",
+  "findings": [
+    {
+      "section": 1,
+      "claim": "Candidate-occupancy performance-difference identity",
+      "verdict": "PASS",
+      "reason": "Under finite horizon, common sufficient state, the same law, and a common policy-independent absorbing terminal boundary, expanding expected candidate rewards plus the telescoping parent-value terms leaves the stated exact root difference. Occupancy must be the candidate's own. Terminal SUBMIT is an action before absorption, not an assumed common value at the pre-decision deadline."
+    },
+    {
+      "section": 2,
+      "claim": "Monotone recursive NDU sufficient condition on a restricted domain",
+      "verdict": "PASS_CONDITIONAL",
+      "reason": "Backward induction is valid because the revised domain closes every actual operator dependence under the candidate policy and support-locality prevents dependence on unchecked successors. For risk/ambiguity operators, nominal positive-probability support alone is insufficient; the revised text explicitly excludes that shortcut. A non-additive trajectory objective still requires an independently justified recursion or sufficient state augmentation."
+    },
+    {
+      "section": 3,
+      "claim": "Linear reward/transition approximation bound",
+      "verdict": "PASS_CONDITIONAL",
+      "reason": "For probability measures P and P-hat on the same successor domain, total signed mass zero gives |(P-P-hat)V| <= span(V)*TV(P,P-hat), with TV=half L1. The reward error must bound the conditional expected immediate reward including applicable fees. Missing transition mass must be represented explicitly or covered by an error model."
+    },
+    {
+      "section": 3,
+      "claim": "Estimated parent values on both sides of an advantage",
+      "verdict": "PASS_AFTER_CORRECTION",
+      "reason": "The revised bound includes L_t*epsilon_next for the successor input and epsilon_current for the comparison target. A single epsilon_V addition suffices only for the separate Q estimate compared against a known exact current parent value; the general linear two-sided case needs two such contributions."
+    },
+    {
+      "section": 3,
+      "claim": "One-sided deficit accumulation",
+      "verdict": "PASS_CONDITIONAL",
+      "reason": "On a value-function domain closed under pointwise max, h=max(V_parent,V_candidate) obeys ||h-V_candidate||_infinity <= eta_next and h>=V_parent. Monotonicity plus the uniform Lipschitz bound implies T(V_candidate)>=T(V_parent)-L_t*eta_next. Adding the local positive-part negative-advantage bound gives eta_t<=e_t+L_t*eta_next. Unrolling gives the stated product-weighted sum and, if needed, the additional product*terminal-deficit term."
+    },
+    {
+      "section": 4,
+      "claim": "Represented-real parameter/hidden-state perturbation and actual arithmetic",
+      "verdict": "PASS_AFTER_CORRECTION",
+      "reason": "The bilinear expansion and L1/L-infinity margin bound are algebraically valid. The revised kappa_j covers the difference of old/new execution errors, not only the new runtime error. Hidden activation errors counted in delta_h need not be counted twice. Sigmoid's derivative bound is 1/4; the subsequent Call/Put scaling still must be propagated. A strict margin larger than the complete bound is sufficient, not necessary, for stable first-legal argmax with fixed masks and tie rules."
+    },
+    {
+      "section": 5,
+      "claim": "Realisability, rollback, candidate budget and cost boundaries",
+      "verdict": "PASS_AS_REQUIREMENTS",
+      "reason": "The frozen-body 196-head family need not contain the original complete parent. A full parent rollback is therefore distinct from feasibility or quality-gate success. Candidate budgets, preserved counterexamples, exposed-data status, complete numerical identity and total discovery/verification cost are required implementation evidence; they are not established merely by these mathematical conditions."
+    }
+  ],
+  "unresolved_by_this_review": [
+    "Whether the actual live NDU satisfies the stated recursion, monotonicity, locality and Lipschitz assumptions",
+    "Uniform transition/Belief/parent-value/numerical error bounds for an unknown deployment environment",
+    "Representability of a desired policy by the fixed 196-head family",
+    "Native F32 arithmetic equivalence or a verified execution-rounding bound",
+    "Fresh statistical admission, model deployment or global compute savings"
+  ],
+  "historical_experimental_claims": "This review audits mathematical conditions; it does not rerun the previously saved F32 or root-value experiments cited by the document.",
+  "new_actor_calls": 0,
+  "new_solver_calls": 0,
+  "new_policy_value_DP": 0,
+  "new_training_steps": 0,
+  "new_worlds": 0,
+  "new_entropy_calls": 0,
+  "new_alpha": "0"
+}

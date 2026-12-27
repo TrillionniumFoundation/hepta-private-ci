@@ -1,0 +1,37 @@
+{
+  "actual_witness_executions_by_reviewer": 0,
+  "changes_required_and_resolved": [
+    "Removed parent-side preexec_fn to avoid multithreaded notebook fork/exec deadlock before wait timeout can run.",
+    "Added upper-margin definite-violation count as an acceptance gate before reporting F32 original-SM infeasibility."
+  ],
+  "checks": [
+    "Four actual source/witness hashes and byte lengths match REVIEW_PROTOCOL; embedded Base64 decodes byte-identically to the independently read verifier and witness; complete source below 262144 bytes.",
+    "Whole witness SHA, original protocol SHA, eight input hashes, exact NPZ members, NPY fixed schema/finite binary64 words, contiguous F32 safetensors shape/offset/length and complete model hashes bind the frozen problem.",
+    "R, BP4 and candidate body bytes match; deployed B49 bytes match BP4; candidate Q words match one actual F32 cast of the saved binary64 Q witness.",
+    "192-bit positive Taylor terms 0..40 lower-bound exp(y); term41/(1-y/42) upper-bounds the positive tail with y<=1/16. Directed integer rounding, positive squaring, increasing (e-1)/(e+1), negative endpoint swap and outward 96-bit rounding preserve inclusion for tanh(z/2).",
+    "Primal uses terminal lower bounds on all 981 comparisons and checks fixed-B trust and complete-head radius before labelling one-half squared Q distance an upper bound.",
+    "Dual uses terminal upper bounds to form an outer relaxation, nonnegative rational multipliers obtained by explicit zero clipping, and subtracts the exact squared transpose-product divided by two. Omission of radius constraints only weakens the lower bound; it does not invalidate it.",
+    "F32 mathematical SM infeasibility now requires at least one exact upper margin strictly below SM. FEASIBLE_CERTIFIED, INFEASIBLE_CERTIFIED and UNDECIDED_ENCLOSURE are distinguished; lower-bound nonpass alone is not called infeasibility.",
+    "No preexec_fn remains. Isolated -I -S Python bootstrap sets affinity and CPU/AS/FSIZE limits before runpy executes the verifier; parent starts a new session and enforces remaining 180-second wait with process-group termination on timeout.",
+    "Result checks actual affinity, CPU120, AS536870912, FSIZE131072, isolated and no_site flags. AS is address-space enforcement; maxrss is an observation, not a separately installed RSS limit.",
+    "Exclusive fixed-identity output directory and exclusive files reject repeated execution in the same kernel/filesystem. This does not prove global cross-provider exactly-once admission; root must preserve the frozen plan/execution identity."
+  ],
+  "independence": "Separate standard-library implementation and input decoding, no original proof imports, NumPy/SciPy, solver or Actor invocation. Uses the same positive-Taylor/range-reduction theory; not a method-independent mathematical proof or a new quality experiment.",
+  "publication_boundary": "This review and standalone source are publicatable; embedded COLAB_SOURCE.private.py and WITNESS.private.zip contain private checkpoint words and must stay out of Git.",
+  "reviewed_utc": "2026-12-18T07:56:32.505068+00:00",
+  "reviewer": "hia_runtime_audit",
+  "schema": "hepta.Q147.independent_static_review.v1",
+  "scope_limits": [
+    "Static review only; no claim that the actual Colab allocation, execution or final witness checks have passed.",
+    "Conditional fixed-B distance minimization on pinned stored H and group choices; safe-label semantics, hidden migration, actual Actor arithmetic, all-161 graph quality, holdout quality and NDU optimality are outside this verifier.",
+    "No solver calls, model forward/backward calls, new candidates, parameter updates or deployment; previous candidate rejection and BP4 selection remain unchanged.",
+    "Ordinary process creation and fixed local preparation are not a real-time operating-system guarantee; removal of preexec_fn resolves the concrete Python-child deadlock path identified in review."
+  ],
+  "source_bytes": 251476,
+  "source_cap_bytes": 262144,
+  "source_sha256": "9ad3e38c002e0a66c59477e5702a2139e4b9dbfea89f05069faf2584b1964a0b",
+  "status": "STATIC_REVIEW_PASSED_FOR_ONE_FROZEN_PROVIDER_EXECUTION",
+  "supervisor_template_sha256": "8a867d46f4f49c1b41dc0f8d2112b63c1bcd155d5d49701632ec557ae0ab7815",
+  "verifier_sha256": "bfcb2de3f16017d94d7ea98fe627bd01d2baba4838d2eeed8539aff43c39bd43",
+  "witness_sha256": "34bafd6198ad898bed6be934d2f8af81623fe35703078a64c8df3b39a148b08b"
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.wsp.pocket4_live_audit.v1",
+  "host": "pocket4",
+  "read_only": true,
+  "observed_at_utc": "2026-12-15T04:42:13.161Z",
+  "snapshot_atomic": false,
+  "observations": {
+    "task_process_snapshot_at_utc": "2026-12-15T04:33:11.234Z",
+    "trainer_guard_observed": true,
+    "evaluator_guard_observed": true,
+    "source_readiness_observed": true,
+    "resident_feed_observed": true,
+    "active_resident_train_worker_observed": false,
+    "process_scope": "Task-matching command names in a non-atomic process snapshot; no signal or service changes",
+    "source_readiness": {
+      "document_sha256": "89180e87af292af9e34fb81f7e75c92340f958c9363742b7a948ab07ed877146",
+      "at_ms": 1797309212856,
+      "state": "HOLD_NEW_FUSION_WINDOW",
+      "usable": 0,
+      "unusable": 24,
+      "reasons": [
+        "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+        "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+        "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+      ],
+      "latest_source_quote_ms": 1793768352990,
+      "latest_source_quote_utc": "2026-11-04T04:59:12.990Z",
+      "source_revalidation_pending": true
+    }
+  },
+  "artifacts": {
+    "source": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "stable_native_binary_read": true,
+      "local_sha_reverified": true
+    },
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "stable_native_binary_read": true,
+      "local_sha_reverified": true,
+      "manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904",
+      "candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6"
+    },
+    "base": {
+      "bytes": 643835514,
+      "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "full_native_file_info_sha_verified": true,
+      "header_bytes": 17504,
+      "header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+      "tensor_count": 170,
+      "full_weights_downloaded": false
+    },
+    "source_candidate_manifest": {
+      "bytes": 219353,
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+      "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+      "created_at_ms": 1793830627075,
+      "created_at_utc": "2026-11-04T22:17:07.075Z",
+      "status": "REQUIRES_INDEPENDENT_FUTURE_EVALUATION"
+    }
+  },
+  "latest_training_lineage": {
+    "completed_jobs_are_cumulative_updates": false,
+    "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+    "optimizer_reset_between_epochs": false,
+    "optimizer_reset_each_job": true,
+    "optimizer_state_restored": false,
+    "parent_candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "parent_manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904"
+  },
+  "family": {
+    "count": 114,
+    "manifest_weight_errors": [],
+    "identity_counts": {
+      "adapter": {
+        "present": 114,
+        "missing": 0,
+        "unique": 114,
+        "duplicate_groups": []
+      },
+      "dataset_file_sha256": {
+        "present": 114,
+        "missing": 0,
+        "unique": 114,
+        "duplicate_groups": []
+      },
+      "data_fingerprint": {
+        "present": 114,
+        "missing": 0,
+        "unique": 114,
+        "duplicate_groups": []
+      },
+      "dataset_id": {
+        "present": 114,
+        "missing": 0,
+        "unique": 114,
+        "duplicate_groups": []
+      }
+    },
+    "normalized_parent_count": 1,
+    "parent_binding_explanation": "58 manifests bind the same parent manifest SHA; 56 older manifests bind its candidate ID. These are two identifiers of the same verified parent, not two parent models.",
+    "lineage_modes": {
+      "None": 56,
+      "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT": 57,
+      "INDEPENDENT_CANDIDATES_FROM_CONFIGURED_PARENT": 1
+    },
+    "lineage_flag_counts": {
+      "optimizer_reset_each_job": {
+        "None": 56,
+        "True": 58
+      },
+      "optimizer_reset_between_epochs": {
+        "None": 57,
+        "False": 57
+      },
+      "completed_jobs_are_cumulative_updates": {
+        "None": 57,
+        "False": 57
+      }
+    },
+    "same_dataset_parent_objective_profile_repeated_groups": [],
+    "first_candidate_created_at_ms": 1791362191073,
+    "last_candidate_created_at_ms": 1793830627075
+  },
+  "conclusions": [
+    "No duplicate adapter SHA or dataset_file_sha256/data_fingerprint/dataset_id was found among the 114 artifacts.",
+    "This does not exclude overlapping observations across distinct datasets.",
+    "The latest job has a bounded continuous four-epoch optimizer episode, but jobs reset from the configured parent; 114 candidates are not 114 accumulated updates."
+  ],
+  "data_recovery": {
+    "october_stage0_npz_found": false,
+    "october_stage0_original_hour_files_located": 1,
+    "october_stage0_original_hour_files_required": 88,
+    "price20_caches_found": false,
+    "search_scope": "Task-relevant loose file metadata under the configured host login home, work and temporary trees; archive names also inventoried. No October selection/final payload opened.",
+    "alternative_task_caches_found": true,
+    "alternative_cache_identity_verified": false
+  },
+  "source_mapping": {
+    "scorer.1": {
+      "full_shape": [
+        768,
+        768
+      ],
+      "rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "columns": {
+        "start": 0,
+        "stop_exclusive": 768
+      },
+      "rank": 2,
+      "effective_delta": "B @ A scattered onto selected output rows",
+      "scale": 1
+    },
+    "scorer.3": {
+      "full_shape": [
+        1,
+        768
+      ],
+      "rows": [
+        0
+      ],
+      "columns": {
+        "start": 0,
+        "stop_exclusive": 768
+      },
+      "rank": 1,
+      "effective_delta": "B @ A",
+      "scale": 1
+    },
+    "act_head.2": {
+      "full_shape": [
+        2,
+        256
+      ],
+      "rows": [
+        0,
+        1
+      ],
+      "columns": {
+        "start": 0,
+        "stop_exclusive": 64
+      },
+      "rank": 1,
+      "effective_delta": "B @ A scattered onto selected input columns",
+      "scale": 1
+    }
+  },
+  "source_mapping_code_sha256": {
+    "model": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "resident_model": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+  },
+  "production_parameter_writes": 0,
+  "training_or_trading_process_changes": 0,
+  "selection_or_final_payloads_read": 0
+}

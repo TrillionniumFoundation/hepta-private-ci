@@ -1,0 +1,123 @@
+{
+  "schema": "pft.hia-next-performance.readonly-evidence.v1",
+  "scope": "Read-only analysis of fixed compiler checkout, frozen source and retained timing receipts; no new native build, model call, panel read or benchmark.",
+  "compiler_commit": "5d680b82367d77337b17fabf0f61dec6d2edb057",
+  "inspected_source_files": [
+    {
+      "path": "hepta/hia_program_native.py",
+      "bytes": 53423,
+      "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"
+    },
+    {
+      "path": "hepta/hia_native_byte_abi.py",
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+    },
+    {
+      "path": "hepta/hia_agent_binary64_native.py",
+      "bytes": 1656,
+      "sha256": "a753fcd6ecc58cf9517715a41c350d3ef0d1361b56aaf7d74007f914d58adcb1"
+    },
+    {
+      "path": "hepta/hia_default_native_pin.py",
+      "bytes": 97,
+      "sha256": "5cc6c54f6f380372159bc19c605c86313ac308a3bb0929dd77484c4f1e6c2448"
+    },
+    {
+      "path": "hepta/hia_program_runtime.py",
+      "bytes": 30899,
+      "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0"
+    }
+  ],
+  "native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+  "native_type_admission": {
+    "integers": [
+      "i8",
+      "i16",
+      "i32",
+      "i64",
+      "u8",
+      "u16",
+      "u32",
+      "u64",
+      "isize",
+      "usize"
+    ],
+    "other_types": [
+      "bool",
+      "unit",
+      "chain",
+      "buffer",
+      "readbuf",
+      "mutbuf"
+    ],
+    "typed_f32_admitted": false,
+    "typed_f64_admitted": false,
+    "typed_vector_admitted": false,
+    "render_checks_explicit_type_and_opcode_allowlists": true,
+    "binary64_module_role": "JSON decimal lexeme to IEEE binary64 bits and Python boxing; not tensor arithmetic or AD."
+  },
+  "latest_public_main_inspected": false,
+  "compiler_whole_worktree_individually_bound": false,
+  "scalar_source_manifest_sha256": "80e435e7df427e2bb7b6c55831568fcdcd988deb4645125f0dc4907b2ffeff13",
+  "batch_source_manifest_sha256": "0ff2a616b88a79f12600d771253c6c23c43c19df66c92a1068a34a0526268db1",
+  "batch_result_sha256": "9dd077e2bc4c09cf81de8db7dd51afbd3e6e678d3afe773bc66413464276eaba",
+  "original_science_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+  "original_actual_result_sha256": "befaee1f04a55dd4c882183ff8bc1dbab9068d0eb3b5ec9fc0c8c80f07540beb",
+  "original_runtime_source_sha256": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+  "original_observations_source_sha256": "83e8226871c24ffcaf51a02e1e6aa7662d74c58768bcc8bda070e9a6122a2f11",
+  "cost_scope": {
+    "scientific_wall_seconds": 4.173826224869117,
+    "field_including_validation_wall_seconds": 0.012368239229544997,
+    "field_fraction": 0.00296328561928398,
+    "model_load_phase_including_snapshot_and_identity_seconds": 2.001612920081243,
+    "model_load_phase_fraction": 0.4795630704879213,
+    "head_backbone_counters_separate": true,
+    "head_backbone_wall_timers_separate": false,
+    "field_arithmetic_stages_separately_timed": false,
+    "field_fraction_after_subtracting_load_phase_only": 0.005693841945578548,
+    "load_subtracted_value_is_not_observed_warm_inference_latency": true
+  },
+  "retained_batch_all_outside_timings": [
+    {
+      "rows": 1,
+      "adapter_total_seconds_including_warmup": 0.002835857681930065,
+      "native_call_envelope_seconds": 0.0018359047826379538,
+      "native_call_envelope_fraction": 0.6473896043289625,
+      "calls_including_warmup": 31,
+      "records_bytes_copied_each_call": 8712,
+      "copy_bytes_from_source_operation": 270072
+    },
+    {
+      "rows": 8,
+      "adapter_total_seconds_including_warmup": 0.01564803346991539,
+      "native_call_envelope_seconds": 0.014517202973365784,
+      "native_call_envelope_fraction": 0.9277333794867119,
+      "calls_including_warmup": 248,
+      "records_bytes_copied_each_call": 8712,
+      "copy_bytes_from_source_operation": 2160576
+    },
+    {
+      "rows": 64,
+      "adapter_total_seconds_including_warmup": 0.11847717827185988,
+      "native_call_envelope_seconds": 0.11641724477522075,
+      "native_call_envelope_fraction": 0.9826132464776265,
+      "calls_including_warmup": 1984,
+      "records_bytes_copied_each_call": 8712,
+      "copy_bytes_from_source_operation": 17284608
+    }
+  ],
+  "native_call_envelope_contains": [
+    "Python evaluate guard",
+    "ctypes query buffer allocation and copy",
+    "ctypes record buffer allocation and copy",
+    "ctypes FFI",
+    "native execution"
+  ],
+  "existing_callable_loaded_once_per_object": true,
+  "per_call_relink_or_recompile": false,
+  "new_model_calls": 0,
+  "new_native_builds": 0,
+  "new_benchmark_runs": 0,
+  "new_candidate_or_npz_reads": 0
+}

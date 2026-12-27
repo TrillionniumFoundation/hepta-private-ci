@@ -1,0 +1,390 @@
+--- tested/codex-rs/hepta-agentd/tests/mem_direct_parameters.rs
++++ after/codex-rs/hepta-agentd/tests/mem_direct_parameters.rs
+@@ -52,16 +52,19 @@
+ fn decode(bytes: &[u8]) -> LoadedSequenceHeadV1 {
+     let mut file = tempfile::tempfile().expect("candidate decoder input");
+     file.write_all(bytes).expect("complete returned bytes");
+-    LoadedSequenceHeadV1::load(file, Digest32::of_bytes(bytes))
+-        .expect("original numerical decoder")
++    LoadedSequenceHeadV1::load(file, Digest32::of_bytes(bytes)).expect("original numerical decoder")
+ }
+ 
+ #[test]
+ fn owned_source_keeps_original_append_and_replay_receipts() {
+     let fixture = Fixture::new(Fixture::head(/*bias*/ 8));
+     let original = fixture.receipt.clone();
+-    let replay = fixture.parameters.lock().expect("original owner")
+-        .replay_receipt(&original).expect("actual owner replay");
++    let replay = fixture
++        .parameters
++        .lock()
++        .expect("original owner")
++        .replay_receipt(&original)
++        .expect("actual owner replay");
+     let mut encoded = Vec::new();
+     let mut identities = Vec::new();
+     for receipt in [original.clone(), replay] {
+@@ -71,24 +74,42 @@
+         let bound = MemDirectParameterV1::bind(loaded).expect("actual owned adapter");
+         let material = bound.parameters();
+         assert_eq!(material.head_bytes(), fixture.head_bytes.as_slice());
+-        assert_eq!(material.head_content_digest(), fixture.bundle.head.artifact.content_digest);
++        assert_eq!(
++            material.head_content_digest(),
++            fixture.bundle.head.artifact.content_digest
++        );
+         assert_eq!(material.bundle_digest(), fixture.bundle.bundle_digest);
+         assert_eq!(material.parameter_scope(), &fixture.scope);
+         let wire: Value = serde_json::from_slice(material.source_material()).expect("source wire");
+-        assert_eq!(wire["selection_receipt"], json!({
+-            "disposition": receipt.disposition as u8,
+-            "operation_id": receipt.operation_id.as_str(),
+-            "sequence": receipt.sequence,
+-            "bundle_id": receipt.bundle_id.as_str(),
+-            "bundle_digest": receipt.bundle_digest.to_string(),
+-            "predecessor_head_digest": receipt.predecessor_head_digest.to_string(),
+-            "head_digest": receipt.head_digest.to_string(),
+-            "authority": "DENY_ALL",
+-        }));
+-        assert_eq!(wire["definition_digest"], fixture.definition.semantic_digest()
+-            .expect("complete definition").to_string());
+-        assert_eq!(wire["compatibility_digest"], fixture.compatibility.digest()
+-            .expect("complete compatibility").to_string());
++        assert_eq!(
++            wire["selection_receipt"],
++            json!({
++                "disposition": receipt.disposition as u8,
++                "operation_id": receipt.operation_id.as_str(),
++                "sequence": receipt.sequence,
++                "bundle_id": receipt.bundle_id.as_str(),
++                "bundle_digest": receipt.bundle_digest.to_string(),
++                "predecessor_head_digest": receipt.predecessor_head_digest.to_string(),
++                "head_digest": receipt.head_digest.to_string(),
++                "authority": "DENY_ALL",
++            })
++        );
++        assert_eq!(
++            wire["definition_digest"],
++            fixture
++                .definition
++                .semantic_digest()
++                .expect("complete definition")
++                .to_string()
++        );
++        assert_eq!(
++            wire["compatibility_digest"],
++            fixture
++                .compatibility
++                .digest()
++                .expect("complete compatibility")
++                .to_string()
++        );
+         encoded.push(wire);
+         identities.push(material.identity());
+     }
+@@ -123,14 +144,22 @@
+             AgentdCellParameterErrorV1::Closure(CellParameterClosureErrorV1::Owner(_))
+         ))
+     ));
+-    assert_eq!(bound.require_current(), Err(CellExecutionError::ModelBindingMismatch));
++    assert_eq!(
++        bound.require_current(),
++        Err(CellExecutionError::ModelBindingMismatch)
++    );
+     assert!(matches!(
+         bound.currentness_error(),
+-        Some(AgentdCellParameterErrorV1::Closure(CellParameterClosureErrorV1::Owner(_)))
++        Some(AgentdCellParameterErrorV1::Closure(
++            CellParameterClosureErrorV1::Owner(_)
++        ))
+     ));
+     let first_error = format!("{:?}", bound.currentness_error());
+     assert_eq!(bound.parameters(), &original);
+-    assert_eq!(bound.require_current(), Err(CellExecutionError::ModelBindingMismatch));
++    assert_eq!(
++        bound.require_current(),
++        Err(CellExecutionError::ModelBindingMismatch)
++    );
+     assert_eq!(format!("{:?}", bound.currentness_error()), first_error);
+     assert_eq!(bound.parameters(), &original);
+ }
+@@ -162,28 +191,47 @@
+     let a = MemDirectParameterV1::bind(first.loaded()).expect("first real parent");
+     let b = MemDirectParameterV1::bind(second.loaded()).expect("second real parent");
+     assert_ne!(a.parameters().identity(), b.parameters().identity());
+-    assert_ne!(a.parameters().source_material(), b.parameters().source_material());
+-    assert_ne!(a.parameters().head_content_digest(), b.parameters().head_content_digest());
++    assert_ne!(
++        a.parameters().source_material(),
++        b.parameters().source_material()
++    );
++    assert_ne!(
++        a.parameters().head_content_digest(),
++        b.parameters().head_content_digest()
++    );
+ 
+     // This deliberately inconsistent structural value is NOT an owner source.
+     // The original head-byte check rejects a content pin from the other parent.
+     let p = a.parameters();
+     assert_eq!(
+         CellMemCreditParameterV1::new(
+-            p.parameter_scope().clone(), p.definition_digest(), p.compatibility_digest(),
+-            p.bundle_digest(), b.parameters().head_content_digest(),
+-            p.source_material().to_vec(), p.head_bytes().to_vec(), p.bias_q24(),
++            p.parameter_scope().clone(),
++            p.definition_digest(),
++            p.compatibility_digest(),
++            p.bundle_digest(),
++            b.parameters().head_content_digest(),
++            p.source_material().to_vec(),
++            p.head_bytes().to_vec(),
++            p.bias_q24(),
+         ),
+         Err(CellExecutionError::ModelBindingMismatch)
+     );
+     // Even a self-consistent head content pin cannot substitute a claimed bias.
+     let misbound = CellMemCreditParameterV1::new(
+-        p.parameter_scope().clone(), p.definition_digest(), p.compatibility_digest(),
+-        p.bundle_digest(), p.head_content_digest(), p.source_material().to_vec(),
+-        p.head_bytes().to_vec(), /*bias_q24*/ 12,
+-    ).expect("structural constructor does not decode opaque head bytes");
+-    assert!(matches!(
+-        MemDirectCandidateEncoderV1.encode_checked(&misbound, /*cumulative_credit_q24*/ 0, /*eta_q24*/ 0),
++        p.parameter_scope().clone(),
++        p.definition_digest(),
++        p.compatibility_digest(),
++        p.bundle_digest(),
++        p.head_content_digest(),
++        p.source_material().to_vec(),
++        p.head_bytes().to_vec(),
++        /*bias_q24*/ 12,
++    )
++    .expect("structural constructor does not decode opaque head bytes");
++    assert!(matches!(
++        MemDirectCandidateEncoderV1.encode_checked(
++            &misbound, /*cumulative_credit_q24*/ 0, /*eta_q24*/ 0
++        ),
+         Err(MemDirectParameterErrorV1::Binding)
+     ));
+ }
+@@ -193,39 +241,63 @@
+     let fixture = Fixture::new(Fixture::head(/*bias*/ 0));
+     let bound = MemDirectParameterV1::bind(fixture.loaded()).expect("real parent");
+     let original = bound.parameters().clone();
+-    let before_parameters = fixture.parameters.lock().expect("original owner").records().to_vec();
+-    let before_registry = fixture.published.artifacts.lock().expect("artifact owner")
+-        .registry().snapshot();
++    let before_parameters = fixture
++        .parameters
++        .lock()
++        .expect("original owner")
++        .records()
++        .to_vec();
++    let before_registry = fixture
++        .published
++        .artifacts
++        .lock()
++        .expect("artifact owner")
++        .registry()
++        .snapshot();
+     // Numerical fixtures only: no committed native credit is claimed here.
+     // The first case separates two-stage RNE (0) from collapsed grid RNE (-4).
+     for (credits, eta, expected_bias) in [
+         ([5_i128, -2, 0], 3 * Q / 4, 0),
+         ([-5_i128, 2, 0], 3 * Q / 4, 0),
+         ([5_i128, 1, 0], Q, -8),
+-        ([i128::from(Q / 8), -i128::from(Q / 16), i128::from(Q / 32)], Q, -3 * Q / 32),
++        (
++            [i128::from(Q / 8), -i128::from(Q / 16), i128::from(Q / 32)],
++            Q,
++            -3 * Q / 32,
++        ),
+     ] {
+-        let cumulative = credits.into_iter().try_fold(0_i128, i128::checked_add)
++        let cumulative = credits
++            .into_iter()
++            .try_fold(0_i128, i128::checked_add)
+             .expect("bounded fixture cumulative credit");
+-        let bytes = MemDirectCandidateEncoderV1.encode_checked(
+-            bound.parameters(), cumulative, u32::try_from(eta).expect("fixture step"),
+-        ).expect("bounded candidate");
+-        let mut expected: Value = serde_json::from_slice(&fixture.head_bytes).expect("original JSON");
++        let bytes = MemDirectCandidateEncoderV1
++            .encode_checked(
++                bound.parameters(),
++                cumulative,
++                u32::try_from(eta).expect("fixture step"),
++            )
++            .expect("bounded candidate");
++        let mut expected: Value =
++            serde_json::from_slice(&fixture.head_bytes).expect("original JSON");
+         expected["bias_q24"] = json!(expected_bias);
+-        assert_eq!(serde_json::from_slice::<Value>(&bytes).expect("actual candidate JSON"), expected);
++        assert_eq!(
++            serde_json::from_slice::<Value>(&bytes).expect("actual candidate JSON"),
++            expected
++        );
+         let expected_bytes = serde_json::to_vec(&expected).expect("expected complete fields");
+         assert_eq!(decode(&bytes).head(), decode(&expected_bytes).head());
+         assert_eq!(bound.parameters(), &original);
+     }
+     assert!(matches!(
+         MemDirectCandidateEncoderV1.encode_checked(
+-            bound.parameters(), /*cumulative_credit_q24*/ 1, (Q + 1) as u32,
++            bound.parameters(),
++            /*cumulative_credit_q24*/ 1,
++            (Q + 1) as u32,
+         ),
+         Err(MemDirectParameterErrorV1::InvalidNumericDomain)
+     ));
+     assert!(matches!(
+-        MemDirectCandidateEncoderV1.encode_checked(
+-            bound.parameters(), i128::MAX, Q as u32,
+-        ),
++        MemDirectCandidateEncoderV1.encode_checked(bound.parameters(), i128::MAX, Q as u32,),
+         Err(MemDirectParameterErrorV1::ArithmeticOverflow)
+     ));
+     assert_eq!(
+@@ -233,7 +305,13 @@
+         before_parameters.as_slice()
+     );
+     assert_eq!(
+-        fixture.published.artifacts.lock().expect("artifact owner").registry().snapshot(),
++        fixture
++            .published
++            .artifacts
++            .lock()
++            .expect("artifact owner")
++            .registry()
++            .snapshot(),
+         before_registry
+     );
+     assert_eq!(bound.parameters(), &original);
+--- tested/codex-rs/hepta-agentd/tests/mem_direct_parameters/fixture.rs
++++ after/codex-rs/hepta-agentd/tests/mem_direct_parameters/fixture.rs
+@@ -46,8 +46,14 @@
+ 
+ fn external_payloads() -> [Vec<u8>; 2] {
+     [
+-        [Q, 0, Q, 0].into_iter().flat_map(i64::to_be_bytes).collect(),
+-        [Q, 0, 0, Q].into_iter().flat_map(i64::to_be_bytes).collect(),
++        [Q, 0, Q, 0]
++            .into_iter()
++            .flat_map(i64::to_be_bytes)
++            .collect(),
++        [Q, 0, 0, Q]
++            .into_iter()
++            .flat_map(i64::to_be_bytes)
++            .collect(),
+     ]
+ }
+ 
+@@ -77,8 +83,10 @@
+         let head_bytes = serde_json::to_vec_pretty(&document).expect("fixture parent JSON");
+         let published = artifacts::Published::new([&base, &adapter, &head_bytes]);
+         let loaded = LoadedSequenceHeadV1::load(
+-            published.file(/*index*/ 2), Digest32::of_bytes(&head_bytes),
+-        ).expect("original generic decoder before direct-profile checks");
++            published.file(/*index*/ 2),
++            Digest32::of_bytes(&head_bytes),
++        )
++        .expect("original generic decoder before direct-profile checks");
+         let semantic_head = loaded.head().digest();
+         let native = SparseConfig {
+             model_digest: semantic_head,
+@@ -151,20 +159,31 @@
+                 ("action", 0, CellCandidateKindV1::Action),
+                 ("slow", 1, CellCandidateKindV1::SlowPath),
+                 ("abstain", 4, CellCandidateKindV1::Abstain),
+-            ].into_iter().map(|(name, activation_index, kind)| CellCandidateV1 {
+-                candidate_id: id(name), activation_index, kind,
+-            }).collect(),
++            ]
++            .into_iter()
++            .map(|(name, activation_index, kind)| CellCandidateV1 {
++                candidate_id: id(name),
++                activation_index,
++                kind,
++            })
++            .collect(),
+             max_input_bytes: 8_192,
+             max_queue_age_micros: 100_000,
+             max_resident_bytes: 16 * 1024 * 1024 * 1024,
+         };
+         let scope = CellScopeV1 {
+-            agent_id: id("fixture-agent"), cell_id: id(CELL), run_id: id("fixture-run"),
++            agent_id: id("fixture-agent"),
++            cell_id: id(CELL),
++            run_id: id("fixture-run"),
+             principal_digest: digest("fixture-principal"),
+         };
+         let (parameters, receipt) = published.parameters(&scope, &definition);
+-        let bundle = parameters.lock().expect("original owner").current()
+-            .expect("actual current bundle").clone();
++        let bundle = parameters
++            .lock()
++            .expect("original owner")
++            .current()
++            .expect("actual current bundle")
++            .clone();
+         definition.runtime.model_manifest_digest = bundle.head.artifact.manifest_digest;
+         let output_schema = digest("fixture-scalar-output");
+         let layout = AgentdSequenceParameterLayoutV1 {
+@@ -173,9 +192,12 @@
+             output_width: 5,
+             drive_index: 0,
+             source_encodings: [
+-                Digest32::of_bytes(&base), digest("fixture-tokenizer"),
+-                digest("fixture-normalizer"), digest("fixture-q24"),
+-                digest("fixture-sequence-preprocess"), Digest32::of_bytes(&adapter),
++                Digest32::of_bytes(&base),
++                digest("fixture-tokenizer"),
++                digest("fixture-normalizer"),
++                digest("fixture-q24"),
++                digest("fixture-sequence-preprocess"),
++                Digest32::of_bytes(&adapter),
+             ],
+         };
+         let compatibility = CellCompatibilityBundleV1 {
+@@ -186,9 +208,9 @@
+                 organ_adapter: None,
+                 cell_adapter: Some(bundle.adapter.artifact.content_digest),
+                 heads: definition.runtime.head_digest,
+-                composition: layout.composition_digest(
+-                    &bundle, output_schema, definition.state_schema_digest,
+-                ).expect("original composition recipe"),
++                composition: layout
++                    .composition_digest(&bundle, output_schema, definition.state_schema_digest)
++                    .expect("original composition recipe"),
+                 encoder: Digest32::of_bytes(&base),
+                 tokenizer: digest("fixture-tokenizer"),
+                 normalizer: digest("fixture-normalizer"),
+@@ -202,15 +224,24 @@
+             rollback_predecessor: None,
+         };
+         definition.bundle_digest = compatibility.digest().expect("full compatibility binding");
+-        definition.semantic_digest().expect("valid complete definition");
++        definition
++            .semantic_digest()
++            .expect("valid complete definition");
+         Self {
+-            published, parameters, receipt, bundle, definition,
+-            compatibility, scope, head_bytes,
++            published,
++            parameters,
++            receipt,
++            bundle,
++            definition,
++            compatibility,
++            scope,
++            head_bytes,
+         }
+     }
+ 
+     pub(super) fn loaded(&self) -> AgentdCellParameterReaderV1 {
+-        self.load_receipt(self.receipt.clone()).expect("original three-file parameter closure")
++        self.load_receipt(self.receipt.clone())
++            .expect("original three-file parameter closure")
+     }
+ 
+     pub(super) fn load_receipt(

@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.hcsn.renewal-cusp.execution.v1",
+  "started_utc": "2026-12-18T09:21:51.378270+00:00",
+  "finished_utc": "2026-12-18T09:22:30.509330+00:00",
+  "command": [
+    "/workspace/scratch/db834df99332/.venv-hcsn/bin/python",
+    "-B",
+    "research/hcsn_moving_boundary_20261218/renewal_cusp/qualify.py",
+    "--source-commit",
+    "b71f578c255c8958aac663ba527c6d284b080dea",
+    "--output",
+    "research/hcsn_moving_boundary_20261218/renewal_cusp/results/run_v1"
+  ],
+  "exit_code": 1,
+  "process_wall_seconds": 39.131192427000315,
+  "stdout": "{\"stage\": \"sqrt_error\", \"passed\": true}\n{\"stage\": \"local_asymptotics\", \"passed\": true}\n{\"stage\": \"domain\", \"passed\": true}\n{\"case\": \"flat\", \"grid\": \"64_256\", \"passed\": true}\n{\"case\": \"flat\", \"grid\": \"128_256\", \"passed\": true}\n{\"case\": \"flat\", \"grid\": \"256_256\", \"passed\": true}\n{\"case\": \"flat\", \"grid\": \"256_384\", \"passed\": true}\n{\"stage\": \"path_flat\", \"passed\": false}\n{\"case\": \"hump\", \"grid\": \"64_256\", \"passed\": true}\n{\"case\": \"hump\", \"grid\": \"128_256\", \"passed\": true}\n{\"case\": \"hump\", \"grid\": \"256_256\", \"passed\": true}\n{\"case\": \"hump\", \"grid\": \"256_384\", \"passed\": true}\n{\"stage\": \"path_hump\", \"passed\": false}\n{\"case\": \"alternating\", \"grid\": \"64_256\", \"passed\": true}\n{\"case\": \"alternating\", \"grid\": \"128_256\", \"passed\": true}\n{\"case\": \"alternating\", \"grid\": \"256_256\", \"passed\": true}\n{\"case\": \"alternating\", \"grid\": \"256_384\", \"passed\": true}\n{\"stage\": \"path_alternating\", \"passed\": false}\n{\"passed\": false, \"source_unchanged\": true, \"seconds\": 37.088456372999644}\n",
+  "stderr": "",
+  "scope": "Exactly one frozen correctness run. Includes startup/imports; shared host, no performance comparison. Original development failure retained."
+}

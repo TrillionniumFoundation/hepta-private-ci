@@ -1,0 +1,22 @@
+hia-asm.v1 hepta.hia.program.v6 flight_topology_gate
+exports(route_next)
+fn route_next(d:u32,c:u32,phase:u8) -> (u8) effects() entry(entry)
+block entry(d:u32,c:u32,phase:u8)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  two:u8 = const() {"value":2}
+  bit:u32 = const() {"value":1}
+  okd:bool = compare.le(d,bit)
+  okc:bool = compare.le(c,bit)
+  okp:bool = compare.le(phase,one)
+  okinput:bool = bool.and(okd,okc)
+  ok:bool = bool.and(okinput,okp)
+  direct:bool = compare.eq(d,bit)
+  link:bool = compare.eq(c,bit)
+  initial:bool = compare.eq(phase,zero)
+  start:bool = bool.and(direct,initial)
+  fallback:u8 = select(link,two,zero)
+  step:u8 = select(start,one,fallback)
+  out:u8 = select(ok,step,zero)
+  ret(out)
+end

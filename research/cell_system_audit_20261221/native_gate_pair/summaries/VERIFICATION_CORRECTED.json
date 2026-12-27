@@ -1,0 +1,191 @@
+{
+  "actual_native_calls_by_verifier": 0,
+  "cold_replay_native_calls": 0,
+  "cold_replays": 12,
+  "fixed_observation_sequences": 6,
+  "generated_scientific_data": false,
+  "head_bias_scale_multiplications": 30720,
+  "head_dot_multiplications": 122880,
+  "independent_scientific_seed_units": 1,
+  "log_time_is_nested_not_additive": true,
+  "native_head_rows_checked": 15360,
+  "new_fits": 0,
+  "original_episode_indices": [
+    0
+  ],
+  "original_seed_indices": [
+    0
+  ],
+  "policy_trajectories": 12,
+  "resource_measurements": [
+    {
+      "cpu_ns": 7817884045,
+      "log_ns": 34003237528,
+      "maxrss_kib": 31032,
+      "phase": "warm",
+      "pid": 13,
+      "wall_ns": 51941202544
+    },
+    {
+      "cpu_ns": 78540800319,
+      "log_ns": 284687350754,
+      "maxrss_kib": 34408,
+      "phase": "cold",
+      "pid": 22,
+      "wall_ns": 428643875888
+    }
+  ],
+  "saved_original_action_checks": 6144,
+  "scientific_manifest_sha256": "472b4f4bf3ef9919918840d3d5ea703144eca15e5940a62f46b96f5f939ef414",
+  "scope": "one original seed/episode, six families, two policies; functional qualification only; trusted host observations, not production gate admission, new generalization evidence or RSI",
+  "separate_deployment_head_calls_per_policy": 3072,
+  "slot_provenance_checks": 12288,
+  "source_freeze_sha256": "ee35199b63e8ac6efa62d07682ccf28817cbc1f9fd46596bc162d9e01bb97cb0",
+  "status": "PASS_INDEPENDENT_NATIVE_GATE_PAIR_QUALIFICATION",
+  "totals": {
+    "head_calls": 3072,
+    "head_native_ns": 156498687,
+    "mem_calls": 15233,
+    "mem_native_ns": 764042332,
+    "owner_macros": 6144,
+    "owner_roundtrip_ns": 313065088694,
+    "owner_work_units": 36610,
+    "sql_inspection_ns": 21642333079
+  },
+  "trajectories": [
+    {
+      "events": 512,
+      "family": "hold_suffix_iid",
+      "first_write": 1,
+      "native_calls": 1027,
+      "native_ns": 39865485,
+      "policy": "learned_q24",
+      "reset": 0,
+      "work_units": 2566,
+      "write": 1
+    },
+    {
+      "events": 512,
+      "family": "hold_suffix_iid",
+      "first_write": 1,
+      "native_calls": 1027,
+      "native_ns": 53865266,
+      "policy": "learned_margin_hold_q24",
+      "reset": 0,
+      "work_units": 2566,
+      "write": 1
+    },
+    {
+      "events": 512,
+      "family": "hold_suffix_shared",
+      "first_write": 1,
+      "native_calls": 1027,
+      "native_ns": 101616443,
+      "policy": "learned_q24",
+      "reset": 0,
+      "work_units": 2566,
+      "write": 1
+    },
+    {
+      "events": 512,
+      "family": "hold_suffix_shared",
+      "first_write": 1,
+      "native_calls": 1027,
+      "native_ns": 254214559,
+      "policy": "learned_margin_hold_q24",
+      "reset": 0,
+      "work_units": 2566,
+      "write": 1
+    },
+    {
+      "events": 512,
+      "family": "mixed_iid",
+      "first_write": 25,
+      "native_calls": 1377,
+      "native_ns": 58076735,
+      "policy": "learned_q24",
+      "reset": 31,
+      "work_units": 3266,
+      "write": 133
+    },
+    {
+      "events": 512,
+      "family": "mixed_iid",
+      "first_write": 25,
+      "native_calls": 1377,
+      "native_ns": 49054112,
+      "policy": "learned_margin_hold_q24",
+      "reset": 31,
+      "work_units": 3266,
+      "write": 133
+    },
+    {
+      "events": 512,
+      "family": "mixed_shared",
+      "first_write": 25,
+      "native_calls": 1377,
+      "native_ns": 31157086,
+      "policy": "learned_q24",
+      "reset": 31,
+      "work_units": 3266,
+      "write": 133
+    },
+    {
+      "events": 512,
+      "family": "mixed_shared",
+      "first_write": 25,
+      "native_calls": 1377,
+      "native_ns": 42629473,
+      "policy": "learned_margin_hold_q24",
+      "reset": 31,
+      "work_units": 3266,
+      "write": 133
+    },
+    {
+      "events": 512,
+      "family": "noise_shift_iid",
+      "first_write": 30,
+      "native_calls": 1408,
+      "native_ns": 35681478,
+      "policy": "learned_q24",
+      "reset": 38,
+      "work_units": 3328,
+      "write": 139
+    },
+    {
+      "events": 512,
+      "family": "noise_shift_iid",
+      "first_write": 24,
+      "native_calls": 1376,
+      "native_ns": 32860580,
+      "policy": "learned_margin_hold_q24",
+      "reset": 32,
+      "work_units": 3264,
+      "write": 132
+    },
+    {
+      "events": 512,
+      "family": "noise_shift_shared",
+      "first_write": 38,
+      "native_calls": 1446,
+      "native_ns": 30580374,
+      "policy": "learned_q24",
+      "reset": 49,
+      "work_units": 3404,
+      "write": 143
+    },
+    {
+      "events": 512,
+      "family": "noise_shift_shared",
+      "first_write": 27,
+      "native_calls": 1387,
+      "native_ns": 34440741,
+      "policy": "learned_margin_hold_q24",
+      "reset": 35,
+      "work_units": 3286,
+      "write": 133
+    }
+  ],
+  "verifier_sha256": "4b070f52f9f841a1c81ab31ddb80fa891eb6481d76ec335e98d09b1f3358aaca",
+  "wall_ns": 4214368711
+}

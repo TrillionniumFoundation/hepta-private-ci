@@ -1,0 +1,87 @@
+{
+  "schema": "dense_existing_teacher_inventory_v1",
+  "source_before": {
+    "shared_parent": "4095e7464e7def4124941ec1febfac5b5a6d2fa3359082e801671ce1b6681a98",
+    "parent_statistics": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+    "field": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+  },
+  "source_after": {
+    "shared_parent": "4095e7464e7def4124941ec1febfac5b5a6d2fa3359082e801671ce1b6681a98",
+    "parent_statistics": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+    "field": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c"
+  },
+  "arrays": {
+    "teacher_logits": {
+      "shape": [
+        33,
+        50304
+      ],
+      "dtype": "float32",
+      "sha256": "2308ecd07a0aa6c1ae334c72def1a37999fa12f8a92869f6c8c4ec7adf93028a",
+      "bytes": 6640128
+    },
+    "teacher_hidden": {
+      "shape": [
+        33,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "1d35d480ac6bdf9f067f8d842aecb8465f95b7e904ec461701df570673339f36",
+      "bytes": 16896
+    },
+    "teacher_labels": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd",
+      "bytes": 264
+    },
+    "prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571",
+      "bytes": 1024
+    },
+    "writable": {
+      "shape": [
+        28
+      ],
+      "dtype": "int64",
+      "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67",
+      "bytes": 224
+    }
+  },
+  "matches": {
+    "hidden_same": true,
+    "labels_same": true,
+    "prompt_same": true,
+    "writable_same": true,
+    "selected_logits_same": true,
+    "label_logits_same": true,
+    "field_centers_same": true,
+    "field_labels_same": true,
+    "sources_unchanged": true
+  },
+  "all_identity_checks_passed": true,
+  "full_dense_float64_coefficient_bytes": 13280256,
+  "frozen_teacher_float32_bytes": 6640128,
+  "ordinary_f64_diagnostics": {
+    "f64_partition_max_abs_difference": 1.7763568394002505e-15,
+    "f64_frozen_logmass_max_abs_difference": 2.4868995751603507e-14,
+    "is_exact_transcendental_error_bound": false
+  },
+  "new_model_calls": 0,
+  "new_candidate_solves": 0,
+  "new_corpus_tokenizations": 0,
+  "iid_panel_arrays_read": 0,
+  "additional_array_reads": [
+    "current teacher aliases",
+    "FIELD centers and labels"
+  ],
+  "scope": "Existing saved F32 affine logits; no claim of all-runtime arithmetic equality.",
+  "elapsed_wall_seconds": 0.09808363881893456,
+  "elapsed_cpu_seconds": 0.06688403500000001
+}

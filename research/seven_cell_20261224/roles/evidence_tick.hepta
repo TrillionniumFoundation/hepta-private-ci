@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 evidence_tick
+exports(evidence_tick)
+fn evidence_tick(wealth:u64,encoded:u64,bound:u64,stake:u64) -> (u64) effects(trap) entry(entry)
+block entry(wealth:u64,encoded:u64,bound:u64,stake:u64)
+  cap:u64 = const() {"value":858993459200}
+  max:u64 = const() {"value":4096}
+  top:u64 = const() {"value":12}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(wealth,cap)
+  b:bool = compare.gt(bound,zero)
+  c:bool = compare.le(bound,max)
+  d:bool = compare.gt(stake,zero)
+  e:bool = compare.le(stake,top)
+  f:bool = bool.and(a,b)
+  g:bool = bool.and(c,d)
+  h:bool = bool.and(f,g)
+  legal:bool = bool.and(h,e)
+  branch legal check(wealth,encoded,bound,stake,cap) reject()
+block check(prior:u64,signal:u64,radius:u64,level:u64,limit:u64)
+  range:u64 = int.add.checked(radius,radius)
+  within:bool = compare.le(signal,range)
+  branch within solve(prior,signal,radius,level,limit) reject()
+block solve(w:u64,x:u64,r:u64,k:u64,ceiling:u64)
+  base:u64 = const() {"value":16}
+  low:u64 = int.sub.checked(base,k)
+  fixed:u64 = int.mul.checked(low,r)
+  varying:u64 = int.mul.checked(x,k)
+  factor:u64 = int.add.checked(fixed,varying)
+  product:u64 = int.mul.checked(w,factor)
+  denominator:u64 = int.mul.checked(base,r)
+  raw:u64 = int.div.checked(product,denominator)
+  above:bool = compare.gt(raw,ceiling)
+  result:u64 = select(above,ceiling,raw)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":858993459201}
+  ret(error)
+end

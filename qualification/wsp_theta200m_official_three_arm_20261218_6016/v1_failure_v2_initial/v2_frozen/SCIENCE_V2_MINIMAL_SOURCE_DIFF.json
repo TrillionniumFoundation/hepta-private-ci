@@ -1,0 +1,18 @@
+{
+  "oldWorkerSha": "e578ef3169268f8f52bfdcc35943807cf946618bf70b63a11e8e0717b2fe45f8",
+  "changes": [
+    {
+      "old": "    loader=DataLoader(IndexedDataset(dataset),batch_size=256,num_workers=2,shuffle=False,drop_last=False,persistent_workers=False,multiprocessing_context='spawn',generator=torch.Generator().manual_seed(0))",
+      "new": "    loader_kwargs={'batch_size':256,'num_workers':0,'shuffle':False,'drop_last':False,'persistent_workers':False,'generator':torch.Generator().manual_seed(0)}\n    if loader_kwargs['num_workers']>0:loader_kwargs['multiprocessing_context']='spawn'\n    loader=DataLoader(IndexedDataset(dataset),**loader_kwargs)"
+    },
+    {
+      "old": "out=task/'scientific_run_v1'",
+      "new": "out=task/'scientific_run_v2'"
+    },
+    {
+      "old": "'schema':'hepta.theta200m.three-arm-actual-result.v1'",
+      "new": "'schema':'hepta.theta200m.three-arm-actual-result.v2'"
+    }
+  ],
+  "scientific_functions_executed": 0
+}

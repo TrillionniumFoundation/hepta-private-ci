@@ -1,0 +1,104 @@
+{
+  "archive": {
+    "path": "/run/user/1000/pft-native-congruence-20261214-v1/attempt1/validation_bundle.zip",
+    "bytes": 46329,
+    "sha256": "193f248dad97815cfc0a1948363a8770635921de46a97ba7ef80d147e42a6415"
+  },
+  "manifest": {
+    "bytes": 7021,
+    "sha256": "334286feefa262af2dfe6f0652462f67185c69f8929930c571bb52434b60c893"
+  },
+  "all_member_bytes_hashes_verified": true,
+  "member_count": 23,
+  "source_commit": "a06881fde377c0fd875db6b84f28ab9e2830dd12",
+  "actual_test_summary": [
+    "     Summary [   6.795s] 338 tests run: 338 passed, 0 skipped"
+  ],
+  "run": {
+    "schema": "hepta.congruence.native-validation.v1",
+    "commit": "a06881fde377c0fd875db6b84f28ab9e2830dd12",
+    "format_base": "331ec2959cdca50a78e6abac70f7a48448565e0d",
+    "host": "rog",
+    "repo": "/run/user/1000/pft-native-congruence-20261214-v1/repo",
+    "started_unix_ns": 1797270583128388441,
+    "completed_unix_ns": 1797270605728383362,
+    "stages": [
+      {
+        "stage": "test",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-neuron"
+        ],
+        "cwd": "/run/user/1000/pft-native-congruence-20261214-v1/repo/codex-rs",
+        "returncode": 0,
+        "elapsed_seconds": 13.829074323060922,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 48855,
+          "sha256": "e296beb64da03e8a9783c7d6b5a09eaaa2d9c1afb26c7bc06079a06ae1fdb769"
+        },
+        "actual_summary_lines": [
+          "     Summary [   6.795s] 338 tests run: 338 passed, 0 skipped"
+        ]
+      },
+      {
+        "stage": "fix",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron"
+        ],
+        "cwd": "/run/user/1000/pft-native-congruence-20261214-v1/repo/codex-rs",
+        "returncode": 0,
+        "elapsed_seconds": 8.408997994032688,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 954,
+          "sha256": "9c84d07dd711eebce47c5ee7f5dc1b3fc6818055a67b1d9e162e7027a9c564fd"
+        }
+      },
+      {
+        "stage": "fmt",
+        "argv": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "331ec2959cdca50a78e6abac70f7a48448565e0d"
+        ],
+        "cwd": "/run/user/1000/pft-native-congruence-20261214-v1/repo/codex-rs",
+        "returncode": 0,
+        "elapsed_seconds": 0.15895768790505826,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "failure": null,
+    "all_required_stages_exit_zero": true,
+    "test_counts_inferred_or_prefilled": false,
+    "fix_fmt_patch": {
+      "bytes": 9790,
+      "sha256": "b3aad5f4b0d3aca2247558bd7b66359ec81c0dceb85f1504f42ae932737020d9"
+    },
+    "changed_paths": [
+      "codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "tests_repeated_after_fix_fmt": false,
+    "rust_locks_or_other_processes_modified": false
+  }
+}

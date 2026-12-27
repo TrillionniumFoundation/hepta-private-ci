@@ -1,0 +1,44 @@
+{
+  "schema": "relu597-root-observed-terminal-and-retention-v60",
+  "initial": {
+    "request": {
+      "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B -u /workspace/scratch/601614ff46a5/wsp_v57_recovery/residual_relu597_preparation_v1/run_once.py /workspace/scratch/601614ff46a5/wsp_v57_recovery/residual_relu597_preparation_v1/ENVELOPE_FROZEN.json a64f1e32c52c376c0e4ca5d12296dc3c402b1f77b2c3e1f7c2e26d84b21e08d8",
+      "login": false,
+      "max_output_tokens": 3000,
+      "shell": "/bin/bash",
+      "workdir": "/",
+      "yield_time_ms": 1000
+    },
+    "result": {
+      "chunk_id": "807782",
+      "wall_time_seconds": 1.001712544,
+      "session_id": 82665,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "terminal": {
+    "chunk_id": "13c57b",
+    "wall_time_seconds": 0.000021934,
+    "exit_code": 0,
+    "original_token_count": 98,
+    "output": "{\"child_returncode\": 0, \"execution_root\": \"/workspace/scratch/601614ff46a5/wsp_v57_recovery/residual_relu597_execution_v1\", \"output_archive\": {\"bytes\": 4508830, \"sha256\": \"bf2da886c92bea6e0ebf5bcc5148ff49de30dfc4801680f6510c25e863a86642\"}, \"overall_passed\": true, \"scientific_key\": \"wsp601614-saved597-residual-relu-capacity-20261221-v1\", \"timeout\": false, \"unknown_launch_outcome\": false}\n"
+  },
+  "retention_attempt": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: failed to upload `/workspace/scratch/601614ff46a5/wsp_v57_recovery/residual_relu597_execution_v1/OUTPUTS.zip` for `files[0]`: exec-server transport closed"
+        }
+      ],
+      "isError": true
+    }
+  },
+  "status": "ACTUAL_SUCCESS_RAW_ARCHIVE_RETENTION_PENDING_ENVIRONMENT_OFFLINE",
+  "new_scientific_execution_already_completed": true,
+  "repeat_scientific_execution_authorized_by_this_record": false,
+  "raw_archive_after_only_review_completed": false,
+  "actual_payload_alpha_and_CPU_not_read_before_disconnect": true
+}

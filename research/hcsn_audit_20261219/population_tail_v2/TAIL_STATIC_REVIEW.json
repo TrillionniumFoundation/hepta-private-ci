@@ -1,0 +1,117 @@
+{
+  "schema": "hcsn.population-tail.static-review.v2",
+  "reviewer": "weight_research",
+  "conclusion": "No blocking issue found in the six immutable source candidates.",
+  "files": [
+    {
+      "file": "population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "git_blob": "56f451b274fe24877971537101202d7e4b0340a9",
+      "ast_compile_only": true
+    },
+    {
+      "file": "population_flow_v1_frozen.py",
+      "bytes": 9640,
+      "sha256": "4f31026e7e10cb112b900cc2115d46ad8307aec4cce5dfcb790fb566f0591841",
+      "git_blob": "044bbf29337c62d9ca82991ac795de29b74fec99",
+      "ast_compile_only": true
+    },
+    {
+      "file": "qualification_io_frozen.py",
+      "bytes": 25708,
+      "sha256": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+      "git_blob": "7bdbed3c6cb205c489836bf53494bbff7a9f3b44",
+      "ast_compile_only": true
+    },
+    {
+      "file": "qualify_population_tail.py",
+      "bytes": 10050,
+      "sha256": "028a4c01ed58be433bd2e5072c937b76ec094aa78fc70551cfbd5aaeb2123b14",
+      "git_blob": "b0f1e656a2ccc470ca8787cd6cad5b47444fc28c",
+      "ast_compile_only": true
+    },
+    {
+      "file": "protocol.json",
+      "bytes": 2670,
+      "sha256": "4d6c77b65467ace9c26df1af75967c787d8ed2db1c9997146b8075ec09b57443",
+      "git_blob": "281a836137addea76db6e7e52ae6fd2a1eec699e"
+    },
+    {
+      "file": "run_once.py",
+      "bytes": 4953,
+      "sha256": "ba40cac5352f7b5283f43d88a559dd8cf0864a3d2851ba733088752ba52300d9",
+      "git_blob": "a07902a5430d5ab261fcf5ef46b722a59fd0466c",
+      "ast_compile_only": true
+    }
+  ],
+  "source_imports": 0,
+  "scientific_calls": 0,
+  "historical_panel_replays": 0,
+  "source_edits": 0,
+  "ref_updates": 0,
+  "ast_compile_python_files": 5,
+  "core_diff": {
+    "reviewed_git_blob": "56f451b274fe24877971537101202d7e4b0340a9",
+    "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+    "bytes": 10630,
+    "parent_git_blob": "044bbf29337c62d9ca82991ac795de29b74fec99",
+    "parent_sha256": "4f31026e7e10cb112b900cc2115d46ad8307aec4cce5dfcb790fb566f0591841",
+    "conclusion": "No blocking issue found in core diff; driver/protocol/controller remain pending.",
+    "unchanged_functions": [
+      "_finite",
+      "_vector",
+      "features",
+      "generator",
+      "step",
+      "forward",
+      "reverse"
+    ],
+    "changed_functions": [
+      "checked",
+      "coefficients"
+    ],
+    "verified": [
+      "Actual D=variance/2 is rejected if <=0, before rates are constructed.",
+      "C and P are checked as finite nonnegative vectors of declared node count.",
+      "log_slope=-abs(z)-2*log1p(exp(-abs(z))) is the analytic log sigmoid derivative.",
+      "log(width)-log(h)+log_slope is combined with log(feature) before exponentiation, allowing scaled weight slopes to survive even when unscaled input slopes round to zero.",
+      "width=0 and feature=0 paths avoid log(0), give exact zero derivatives; Call sign is restored after exponentiation.",
+      "Overflowed final derivatives remain an explicit DomainError via _finite; no silent clipping.",
+      "argument/log_logistic_derivative are additional coefficient diagnostics; original forward/reverse interfaces are preserved."
+    ],
+    "scope": "Derivative of the intended real-valued discrete rate map; not the derivative of binary64 quantization, and not a guarantee over all floating-point parameter ranges.",
+    "ast_compile_only": true,
+    "source_imports": 0,
+    "scientific_calls": 0,
+    "source_edits": 0,
+    "ref_updates": 0
+  },
+  "reference_review": {
+    "precision": 120,
+    "binary64_inputs": "mp.mpf(float(value)) for saved physical values and C/P; no decimal reinterpretation.",
+    "formula": "exp(z)/(1+exp(z))^2 with full MP scale multiplication before conversion.",
+    "workdps_scope": "Both oracle arithmetic and 120-digit serialization occur within workdps(120).",
+    "tail_semantics": "No subtracting a saturated sigmoid; MP has arbitrary exponent range. Final float references may legitimately round to zero.",
+    "subnormal_control": "Positive 745 also requires rescued nonzero input derivative; one-minimum-subnormal absolute tolerance is explicit."
+  },
+  "expected_counts": {
+    "new_checked": 8,
+    "parent_checked": 8,
+    "new_features": 7,
+    "new_coefficients": 7,
+    "parent_coefficients": 7,
+    "mp_reference": 7
+  },
+  "successful_path_check_count_static_recount": 114,
+  "successful_path_check_count_is_execution_result": false,
+  "persistence_review": "Each successful old/new call is saved immediately; MP input precedes computation; original failures, source identities, counts and controller logs are retained. No old driver scientific function is called.",
+  "cost_scope": "MP numerical evaluation plus decimal formatting is within scientific_calls; I/O is separately counted. Imports/startup preceding internal timing are within the outer controller wall cost.",
+  "controller_scope": "Create-only directories; full source/contract hashes; one invocation; 1 GiB/60 s CPU/120 s wall; no retries; actual BLAS thread count not asserted.",
+  "limitations": [
+    "Seven fixed coefficient points plus one D-underflow rejection; no new trajectory or training benchmark.",
+    "Derivatives are those of the intended real-valued finite model, not binary64 quantization.",
+    "No all-domain feature/rate/roundoff guarantee.",
+    "Source manifest and execution contract must bind these exact six identities at publication."
+  ]
+}

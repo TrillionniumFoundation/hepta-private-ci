@@ -1,0 +1,263 @@
+{
+  "scope": "read-only environment and input identity preflight; no model load or real forward",
+  "legacy_interpreter": {
+    "job_id": "1a291b61e11-774e-b1c8",
+    "status": {
+      "at_unix_ms": 1797740962302,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 127,
+      "job_id": "1a291b61e11-774e-b1c8",
+      "launch_error": "[Errno 2] No such file or directory: '/home/qian-qi/.venvs/rocm10/bin/python'",
+      "launch_nonce": "98911be9012182aa7b5bd183315efb41",
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "source": "import importlib, importlib.metadata, json, platform, time, traceback\nstarted=time.monotonic()\nreport={\"kind\":\"read_only_dependency_preflight\",\"python\":platform.python_version(),\"executed_model_forward\":False,\"loaded_model_weights\":False,\"modules\":{}}\nfor name in (\"numpy\",\"torch\",\"transformers\",\"safetensors\",\"tokenizers\"):\n    try:\n        module=importlib.import_module(name)\n        report[\"modules\"][name]={\"ok\":True,\"version\":str(getattr(module,\"__version__\",importlib.metadata.version(name)))}\n    except Exception as exc:\n        report[\"modules\"][name]={\"ok\":False,\"error\":repr(exc),\"traceback\":traceback.format_exc()}\ntry:\n    import torch\n    torch.set_num_threads(1)\n    from transformers import GPTNeoXConfig,GPTNeoXForCausalLM\n    from safetensors.torch import load_file\n    report[\"required_api_imports\"]=True\n    report[\"original_loader_transformers_pin_matches\"]=report[\"modules\"][\"transformers\"][\"version\"]==\"4.57.3\"\n    report[\"torch_build\"]={\"version\":torch.__version__,\"hip\":torch.version.hip,\"cuda\":torch.version.cuda}\nexcept Exception as exc:\n    report[\"required_api_imports\"]=False\n    report[\"required_api_error\"]=repr(exc)\n    report[\"required_api_traceback\"]=traceback.format_exc()\nreport[\"wall_seconds\"]=time.monotonic()-started\nprint(json.dumps(report,sort_keys=True,indent=2))\n"
+  },
+  "bounded_environment_listing": {
+    "job_id": "1a291bae34d-774e-b225",
+    "status": {
+      "at_unix_ms": 1797741274968,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a291bae34d-774e-b225",
+      "launch_nonce": "3541ef4c7e2bfc9b0308b361ab169d27",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 940,
+          "stored": 940
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "report": {
+      "directories": {
+        "/home/qian-qi/.venvs": {
+          "exists": true,
+          "immediate_children": [],
+          "is_dir": true
+        }
+      },
+      "disk": {
+        "/home/qian-qi": {
+          "free": 275274575872,
+          "total": 1005867986944,
+          "used": 725456633856
+        },
+        "/tmp": {
+          "free": 35157422080,
+          "total": 65869475840,
+          "used": 30712053760
+        }
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "python_paths": {
+        "/usr/bin/python3": {
+          "exists": true,
+          "is_symlink": true,
+          "resolved": "/usr/bin/python3.14"
+        },
+        "/usr/bin/python3.12": {
+          "exists": true,
+          "is_symlink": false,
+          "resolved": "/usr/bin/python3.12"
+        },
+        "/usr/bin/python3.13": {
+          "exists": false,
+          "is_symlink": false,
+          "resolved": null
+        },
+        "/usr/bin/python3.14": {
+          "exists": true,
+          "is_symlink": false,
+          "resolved": "/usr/bin/python3.14"
+        }
+      }
+    }
+  },
+  "system_python312": {
+    "job_id": "1a291bbb00d-774e-b231",
+    "status": {
+      "at_unix_ms": 1797741327813,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a291bbb00d-774e-b231",
+      "launch_nonce": "1c11ddddf2cbd0a4771f2643f32c89a1",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 6403,
+          "stored": 6403
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "report": {
+      "executed_model_forward": false,
+      "kind": "read_only_dependency_preflight",
+      "loaded_model_weights": false,
+      "modules": {
+        "numpy": {
+          "error": "ImportError('Error importing numpy: you should not try to import numpy from\\n        its source directory; please exit the numpy source tree, and relaunch\\n        your python interpreter from there.')",
+          "ok": false,
+          "traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/numpy/_core/__init__.py\", line 22, in <module>\n    from . import multiarray\n  File \"/usr/lib/python3/dist-packages/numpy/_core/multiarray.py\", line 11, in <module>\n    from . import _multiarray_umath, overrides\n  File \"/usr/lib/python3/dist-packages/numpy/_core/overrides.py\", line 5, in <module>\n    from numpy._core._multiarray_umath import (\nModuleNotFoundError: No module named 'numpy._core._multiarray_umath'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/numpy/__init__.py\", line 112, in <module>\n    from numpy.__config__ import show_config\n  File \"/usr/lib/python3/dist-packages/numpy/__config__.py\", line 4, in <module>\n    from numpy._core._multiarray_umath import (\n  File \"/usr/lib/python3/dist-packages/numpy/_core/__init__.py\", line 48, in <module>\n    raise ImportError(msg) from exc\nImportError: \n\nIMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!\n\nImporting the numpy C-extensions failed. This error can happen for\nmany reasons, often due to issues with your setup or how NumPy was\ninstalled.\n\nWe have compiled some common reasons and troubleshooting tips at:\n\n    https://numpy.org/devdocs/user/troubleshooting-importerror.html\n\nPlease note and check the following:\n\n  * The Python version is: Python3.12 from \"/usr/bin/python3.12\"\n  * The NumPy version is: \"2.3.5\"\n\nand make sure that they are the versions you expect.\nPlease carefully study the documentation linked above for further help.\n\nOriginal error was: No module named 'numpy._core._multiarray_umath'\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1331, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 935, in _load_unlocked\n  File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 488, in _call_with_frames_removed\n  File \"/usr/lib/python3/dist-packages/numpy/__init__.py\", line 117, in <module>\n    raise ImportError(msg) from e\nImportError: Error importing numpy: you should not try to import numpy from\n        its source directory; please exit the numpy source tree, and relaunch\n        your python interpreter from there.\n"
+        },
+        "safetensors": {
+          "error": "ModuleNotFoundError(\"No module named 'safetensors'\")",
+          "ok": false,
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'safetensors'\n"
+        },
+        "tokenizers": {
+          "error": "ModuleNotFoundError(\"No module named 'tokenizers'\")",
+          "ok": false,
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'tokenizers'\n"
+        },
+        "torch": {
+          "error": "ModuleNotFoundError(\"No module named 'torch'\")",
+          "ok": false,
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'torch'\n"
+        },
+        "transformers": {
+          "error": "ModuleNotFoundError(\"No module named 'transformers'\")",
+          "ok": false,
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"/usr/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'transformers'\n"
+        }
+      },
+      "python": "3.12.3",
+      "required_api_error": "ModuleNotFoundError(\"No module named 'torch'\")",
+      "required_api_imports": false,
+      "required_api_traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nModuleNotFoundError: No module named 'torch'\n",
+      "wall_seconds": 0.007709000026807189
+    }
+  },
+  "source_api_observation": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps/transformers/models/gpt_neox/modeling_gpt_neox.py",
+    "observed": "GPTNeoXForCausalLM.forward accepts output_hidden_states and logits_to_keep; applies the output head only to selected sequence positions.",
+    "runtime_import_or_model_forward_verified": false
+  },
+  "new_environment_by_root": "Separate forward_venv created/qualified by root after this read-only preflight; historical ROCm runtime qualification is not transferred.",
+  "input_identity_observations": {
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/INPUT_MANIFEST.json": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/INPUT_MANIFEST.json",
+      "sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+      "size": 4010,
+      "version": "66306:49297692:4010:1797571386329210016:1797571386329210016"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/adaptation_calibration.npz": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/adaptation_calibration.npz",
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497",
+      "size": 664562,
+      "version": "66306:49297687:664562:1797571386256717234:1797571386256717234"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/protection_calibration.npz": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs/protection_calibration.npz",
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25",
+      "size": 166898,
+      "version": "66306:49297690:166898:1797571386328252846:1797571386328252846"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json": {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "size": 698,
+      "version": "66306:47989704:698:1797251189909592884:1797251189909592884"
+    }
+  },
+  "old_worker_files_currently_missing": true,
+  "old_worker_recovery": "Exact Git SOURCE_FREEZE contents copied to original_worker",
+  "data_or_model_files_modified": false,
+  "model_forward_started": false
+}
+

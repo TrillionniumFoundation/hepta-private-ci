@@ -1,0 +1,80 @@
+{
+  "D8_allocation_calls": 0,
+  "D8_arms_completed": 0,
+  "D8_plan_calls": 0,
+  "D8_scientific_calls": 0,
+  "after_only_B_counts": {
+    "candidate_correct_all_four_primary": 1,
+    "candidate_correct_all_four_strict_firstline": 0,
+    "candidate_correct_any_format_primary": 106,
+    "chronology": "after B quality and cloud resource blockers; descriptive only",
+    "countries": 114,
+    "does_not_replace_D8_causal_ablation": true,
+    "result_sha256": "67759a81bb977bc60d565f0a0e55244f66e7bfc6525243a56bddcd2f848d4b3b",
+    "rows": 1026,
+    "target_calls": 0
+  },
+  "credential_unlock_or_rotation": false,
+  "finite_qualification": {
+    "calls": 1,
+    "passed": 12,
+    "result_sha256": "4534c3bb87369ac1c9d3e37cf586e73c9c3af6d91fd00390679ec7f43d489721",
+    "tests": 12
+  },
+  "local_fallback": {
+    "driver": "580.196.07",
+    "model_loaded": false,
+    "new_environment_installed": false,
+    "observed_free_memory_MiB": 6402,
+    "observed_gpu": "NVIDIA GeForce RTX 4060",
+    "observed_total_memory_MiB": 8188,
+    "status": "Separate source/device/environment plan in preparation; observation is not a GPU reservation or workload qualification"
+  },
+  "new_GPT_or_DAG_calls": 0,
+  "normal_resource_assessments": [
+    {
+      "accelerator": "T4",
+      "blocker": "AUTH_KEYRING_LOCKED",
+      "calls": 1,
+      "control_exit_code": 0,
+      "elapsed_seconds": 0.93,
+      "provider": "colab",
+      "ready": false,
+      "stdout_bytes": 463,
+      "stdout_sha256": "50bd6911a2bb56baa71903e25566b62fe12f25a02e9caa7b9fdc12d694a160b3"
+    },
+    {
+      "accelerator": "T4",
+      "blockers": [
+        "HTTP_ERROR",
+        "HTTP_ERROR",
+        "HTTP_ERROR"
+      ],
+      "calls": 1,
+      "configured_candidates": 3,
+      "control_exit_code": 0,
+      "elapsed_seconds": 1.873,
+      "exact_http_subcause_exposed": false,
+      "provider": "kaggle",
+      "ready_count": 0,
+      "stdout_bytes": 923,
+      "stdout_sha256": "801198ab8b735a4cdf8f2e22ca86577fd92cccbd3862149f649732088d84120c"
+    }
+  ],
+  "original_B_failed_gate_unchanged": true,
+  "private_evidence_scope": "Full original control/source/runtime/read receipts retained privately; this is an explicit field projection.",
+  "schema": "wsp-D8-public-actual-readiness-v1",
+  "science_source": {
+    "bytes": 212642,
+    "sha256": "ede0436018c08ce803aabc75fa7992a786cf7c5763026050473dd6e953f7d1b6"
+  },
+  "source_stage": {
+    "complete_version_bound_readback": true,
+    "preserved_failures": [
+      "Original destination ancestor permission assertion before mkdir",
+      "Original upload chunk omitted currently required expected_version; explicit INVALID_ARGUMENT",
+      "One of four read-only range calls connection-closed; only that same range/version read again"
+    ],
+    "source_bytes_matched": 212642
+  }
+}

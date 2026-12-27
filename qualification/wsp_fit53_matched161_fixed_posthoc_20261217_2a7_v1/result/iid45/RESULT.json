@@ -1,0 +1,296 @@
+{
+  "counts": {
+    "entropy": 0,
+    "new_Actor": 0,
+    "new_DP": 0,
+    "new_optimizer": 0,
+    "new_solver": 0,
+    "new_world": 0,
+    "saved_argmax": 824,
+    "shared_prefix_graph_walks": 2
+  },
+  "laws": {
+    "independent": {
+      "A3_ge_floor": true,
+      "BP4_ge_floor": true,
+      "BP4_minus_A3": {
+        "exact": [
+          "-0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+          "0x7ffffffffffedb0000000000a6e480000000000000"
+        ],
+        "value": -0.46264992867598836
+      },
+      "first_shared_prefix_divergences": {
+        "common_terminal_states": [],
+        "frontier": [
+          {
+            "A3_saved_q_hex": [
+              "0x0.0p+0",
+              "0x1.34b8a17388e15p-2",
+              "0x1.3453bd801b930p-2",
+              "0x1.304ffadf063cep-1",
+              "-0x1.0149245b953b8p-3",
+              "0x1.0149245b953b8p-3"
+            ],
+            "BP4_saved_q_hex": [
+              "0x0.0p+0",
+              "0x1.2f37a6b09309fp-2",
+              "0x1.2feb7df12b1bep-2",
+              "0x1.304ffadf063cep-1",
+              "-0x1.0076759e31290p-3",
+              "0x1.0076759e31290p-3"
+            ],
+            "left_action": 2,
+            "one_positive_prefix": [
+              0,
+              2,
+              9,
+              23
+            ],
+            "right_action": 1,
+            "saved_values": {
+              "A3": {
+                "exact": [
+                  "0x495e856d8098b844a0557d8750d7",
+                  "0x7fffffffffff6380000000000000"
+                ],
+                "value": 0.5731970581702588
+              },
+              "BP4": {
+                "exact": [
+                  "0x7133444760d62ca3fd7688d0e11",
+                  "0x3fffffffffffbbc0000000000000"
+                ],
+                "value": 0.1105471294942705
+              },
+              "P": {
+                "exact": [
+                  "0x7133444760d62ca3fd7688d0e11",
+                  "0x3fffffffffffbbc0000000000000"
+                ],
+                "value": 0.1105471294942705
+              },
+              "R": {
+                "exact": [
+                  "0x7133444760d62ca3fd7688d0e11",
+                  "0x3fffffffffffbbc0000000000000"
+                ],
+                "value": 0.1105471294942705
+              }
+            },
+            "state": 23,
+            "tick": 3
+          }
+        ],
+        "scope": "All positive-support first divergences; do not traverse after a divergence; one saved-graph path per frontier state",
+        "shared_prefix_states": 4
+      },
+      "parent_robust_root_floor": {
+        "exact": [
+          "0x5133444760d64ec3fd7688d0e11",
+          "0x3fffffffffffbbc0000000000000"
+        ],
+        "value": 0.0792971294942705
+      },
+      "root_values": {
+        "A3": {
+          "exact": [
+            "0x455e856d8098bd28a0557d8750d7",
+            "0x7fffffffffff6380000000000000"
+          ],
+          "value": 0.5419470581702588
+        },
+        "BP4": {
+          "exact": [
+            "0x5133444760d64ec3fd7688d0e11",
+            "0x3fffffffffffbbc0000000000000"
+          ],
+          "value": 0.0792971294942705
+        },
+        "P": {
+          "exact": [
+            "0x5133444760d64ec3fd7688d0e11",
+            "0x3fffffffffffbbc0000000000000"
+          ],
+          "value": 0.0792971294942705
+        },
+        "R": {
+          "exact": [
+            "0x5133444760d64ec3fd7688d0e11",
+            "0x3fffffffffffbbc0000000000000"
+          ],
+          "value": 0.0792971294942705
+        }
+      }
+    },
+    "learned": {
+      "A3_ge_floor": true,
+      "BP4_ge_floor": true,
+      "BP4_minus_A3": {
+        "exact": [
+          "-0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+          "0x800000000005ff000000000fe1b880000000000000"
+        ],
+        "value": -0.4753715675506399
+      },
+      "first_shared_prefix_divergences": {
+        "common_terminal_states": [],
+        "frontier": [
+          {
+            "A3_saved_q_hex": [
+              "0x0.0p+0",
+              "0x1.34b8a17388e15p-2",
+              "0x1.3453bd801b930p-2",
+              "0x1.304ffadf063cep-1",
+              "-0x1.0149245b953b8p-3",
+              "0x1.0149245b953b8p-3"
+            ],
+            "BP4_saved_q_hex": [
+              "0x0.0p+0",
+              "0x1.2f37a6b09309fp-2",
+              "0x1.2feb7df12b1bep-2",
+              "0x1.304ffadf063cep-1",
+              "-0x1.0076759e31290p-3",
+              "0x1.0076759e31290p-3"
+            ],
+            "left_action": 2,
+            "one_positive_prefix": [
+              0,
+              2,
+              9,
+              23
+            ],
+            "right_action": 1,
+            "saved_values": {
+              "A3": {
+                "exact": [
+                  "0x493acf0a10458a45e11294413553",
+                  "0x8000000000040580000000000000"
+                ],
+                "value": 0.5721072005403814
+              },
+              "BP4": {
+                "exact": [
+                  "0x630eaa7031f9cfd440934022377",
+                  "0x400000000000fcc0000000000000"
+                ],
+                "value": 0.09673563298974155
+              },
+              "P": {
+                "exact": [
+                  "0x630eaa7031f9cfd440934022377",
+                  "0x400000000000fcc0000000000000"
+                ],
+                "value": 0.09673563298974155
+              },
+              "R": {
+                "exact": [
+                  "0x630eaa7031f9cfd440934022377",
+                  "0x400000000000fcc0000000000000"
+                ],
+                "value": 0.09673563298974155
+              }
+            },
+            "state": 23,
+            "tick": 3
+          }
+        ],
+        "scope": "All positive-support first divergences; do not traverse after a divergence; one saved-graph path per frontier state",
+        "shared_prefix_states": 4
+      },
+      "parent_robust_root_floor": {
+        "exact": [
+          "0x430eaa7031f9517440934022377",
+          "0x400000000000fcc0000000000000"
+        ],
+        "value": 0.06548563298974155
+      },
+      "root_values": {
+        "A3": {
+          "exact": [
+            "0x453acf0a10456a19e11294413553",
+            "0x8000000000040580000000000000"
+          ],
+          "value": 0.5408572005403814
+        },
+        "BP4": {
+          "exact": [
+            "0x430eaa7031f9517440934022377",
+            "0x400000000000fcc0000000000000"
+          ],
+          "value": 0.06548563298974155
+        },
+        "P": {
+          "exact": [
+            "0x430eaa7031f9517440934022377",
+            "0x400000000000fcc0000000000000"
+          ],
+          "value": 0.06548563298974155
+        },
+        "R": {
+          "exact": [
+            "0x430eaa7031f9517440934022377",
+            "0x400000000000fcc0000000000000"
+          ],
+          "value": 0.06548563298974155
+        }
+      }
+    }
+  },
+  "limits": [
+    "Indices 0..5 preserve frozen action ordering; no undocumented action-name mapping.",
+    "Positive-support graph traversal explains where already-fixed policies first differ; it is not a causal intervention.",
+    "No strategy is generated and no Bellman value recurrence or network evaluation is run.",
+    "Source/input pins and original main audit remain unchanged; this posthoc is a separate result."
+  ],
+  "main_audit_REVIEW_sha256": "8b4d3b34d9e3ccce955288b8048c588667283069776480e80cc9618e941b6a6c",
+  "root": 0,
+  "root_actions": {
+    "A3": 1,
+    "BP4": 1,
+    "P": 1,
+    "R": 1
+  },
+  "root_only_gate_not_all_state_or_A3_dominance": true,
+  "root_saved_q_hex": {
+    "A3": [
+      "0x0.0p+0",
+      "0x1.5a41fe8abb59ep-2",
+      "0x1.2438d2b594f05p-2",
+      "0x1.61d1b832a1364p-1",
+      "-0x1.db46611c8a7e0p-4",
+      "0x1.db46611c8a7e0p-4"
+    ],
+    "BP4": [
+      "0x0.0p+0",
+      "0x1.55c1c275325f6p-2",
+      "0x1.20fbdfc6fea8ap-2",
+      "0x1.61d1b832a1364p-1",
+      "-0x1.e1ca12a6b2ac0p-4",
+      "0x1.e1ca12a6b2ac0p-4"
+    ],
+    "P": [
+      "0x0.0p+0",
+      "0x1.859b47def4f08p-2",
+      "0x1.5638a14ec2552p-2",
+      "0x1.736910ec8d80ap-1",
+      "-0x1.a0f53ab80c5f0p-4",
+      "0x1.a0f53ab80c5f0p-4"
+    ],
+    "R": [
+      "0x0.0p+0",
+      "0x1.5870cadb70b0ap-2",
+      "0x1.2b663f17c9689p-2",
+      "0x1.61d1b832a1364p-1",
+      "-0x1.daddf2d090ef0p-4",
+      "0x1.daddf2d090ef0p-4"
+    ]
+  },
+  "root_tick": 0,
+  "scope": "Exposed DESIGN128; selected after observing the fixed endpoint comparison, not a new performance test",
+  "source_sha256": "d874d467873c4590d3c43316be22ced192819396c19498a2ce87baef37ffb71c",
+  "states": 206,
+  "status": "COMPLETE_SAVED_VALUE_POSTHOC",
+  "wall_seconds": 0.04056727699935436,
+  "world": "iid_45"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.wsp.pocket4.readonly-current-observation.v58",
+  "user_calendar_date": "2026-12-20",
+  "source_clock_is_retained_not_client_clock": true,
+  "control_source_time_NY": "2026-12-21T08:51:03.102000-05:00",
+  "evaluation_source_time_NY": "2026-12-21T08:51:28.244000-05:00",
+  "independent_file_snapshots_not_atomic": true,
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+  "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+  ],
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "candidate_registration_state": "NO_FORWARD_TRIAL",
+  "candidate_future_observations": 0,
+  "candidate_registration_not_performance_result": true,
+  "automatic_trading": false,
+  "broker_orders_sent": 0,
+  "resource_full_memory_psi": {
+    "avg10": 0.42,
+    "avg60": 0.56
+  },
+  "resource_memory_bytes": {
+    "MemAvailable": 13065105408,
+    "MemTotal": 32171085824,
+    "SwapFree": 7907831808,
+    "SwapTotal": 60129529856
+  },
+  "manual_hold": false,
+  "worker_launch_authority": false,
+  "evaluation_counts": {
+    "REJECTED": 71
+  },
+  "evaluation_observed": 1005,
+  "evaluation_censored": 3431,
+  "evaluation_source_scan_performed": false,
+  "current_adapter_byte_identical_to_prior": true,
+  "complete_source_files": [
+    {
+      "name": "control.json",
+      "bytes": 16183,
+      "sha256": "4cc9cfe9b3b5211c5923fd3c4020cc6e9a63b92f0ae4555967193a0932223a4f",
+      "version": "66306:33466799:16183:1797861063102564768:1797861063102564768"
+    },
+    {
+      "name": "evaluation.json",
+      "bytes": 2893,
+      "sha256": "6003500b772d698c1eb089de8704dacebbe40608fd64153ef29812c436449241",
+      "version": "66306:33467465:2893:1797861088245132591:1797861088245992309"
+    },
+    {
+      "name": "adapter.safetensors",
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "version": "66306:43950295:9988:1793830627072894027:1793830627072894027"
+    }
+  ],
+  "new_model_Actor_training_orders_service_or_gate_changes": 0,
+  "prior_SSH_failures_not_erased": true
+}

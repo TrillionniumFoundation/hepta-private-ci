@@ -1,0 +1,156 @@
+{
+  "automatic_retry": false,
+  "cancellation_control": {
+    "cancel_request_fields": [
+      "at_unix_ms",
+      "job_id",
+      "launch_nonce"
+    ],
+    "cancel_request_unix_ms": 1798076917107,
+    "initiator_or_reason": "not recorded in retained cancel request; no attribution inferred",
+    "requested_timeout_seconds": 6166,
+    "supervisor_observation": "cancel_requested is set by SIGTERM/SIGINT handler; timeout uses a separate timed_out flag",
+    "supervisor_source": {
+      "bytes": 40463,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/runner.py",
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "terminal_unix_ms": 1798076917192,
+    "timed_out": false
+  },
+  "cancellation_initiator": "not present in retained cancel request",
+  "error": "RuntimeError('recorded signal termination line missing')",
+  "exact_unit_cgroup_pids": null,
+  "exact_unit_journal": {
+    "argv": [
+      "/usr/bin/journalctl",
+      "--user",
+      "--unit",
+      "hepta-runtime-job-1a2a5b2bd90-d253-173ab",
+      "--since",
+      "@1798076284",
+      "--until",
+      "@1798076978",
+      "--lines",
+      "80",
+      "--no-pager",
+      "--output",
+      "short-iso"
+    ],
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 765,
+      "sha256": "7b9540bb3ba7683ea9c20747ac1d188cb36b1111cd29437f1af4711ca8c6396d"
+    }
+  },
+  "identities": [
+    {
+      "pid": 1506636,
+      "present": false
+    },
+    {
+      "pid": 1506637,
+      "present": false
+    }
+  ],
+  "job_id": "1a2a5b2bd90-d253-173ab",
+  "job_originals": {
+    "cancel-request.json": {
+      "bytes": 118,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/cancel-request.json",
+      "sha256": "aee76f755edebb5c8fe1b1749a5c9f33b480eab8bf6eada78088519ca5fbdb62"
+    },
+    "child.json": {
+      "bytes": 118,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/child.json",
+      "sha256": "c689de9c372a3869fb93e201255b8228e044599efebecef1640b2e695c716309"
+    },
+    "exit.json": {
+      "bytes": 496,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/exit.json",
+      "sha256": "6b7f0993101b5b72ace3b02bc077dd4732dfd67ad8a5f3f34f5b4f55e96af57b"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/exit.witness.json",
+      "sha256": "c1ca34bc54ff748d8d486d64297672b68277597dcebc8dc433d7ab78a1a2f6f3"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/launch.json",
+      "sha256": "3b60b782e960d8685df189999f30542d9d534f1d6470d44389a0f2fe5de27703"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/owner-intent.json",
+      "sha256": "3d80ff027c859412c169effb3d171375f65d4055ba6c7f6f9c5e20e77ce9dfea"
+    },
+    "request.json": {
+      "bytes": 1285,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/request.json",
+      "sha256": "3552117e0b75d765552f06cf8537617ed051a47e91e95f65f13dc4cbc0dd4d59"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/runner.py",
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/started.json",
+      "sha256": "3d80ff027c859412c169effb3d171375f65d4055ba6c7f6f9c5e20e77ce9dfea"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "new_cargo": 0,
+  "new_native": 0,
+  "no_observed_residual": true,
+  "observed_unix_ns": 1798077172085835355,
+  "process_group": {
+    "exists": false,
+    "pgid": 1506637
+  },
+  "status": "FAIL",
+  "unit": {
+    "ActiveState": "inactive",
+    "ControlGroup": "",
+    "ExecMainStatus": "0",
+    "KillMode": "control-group",
+    "LoadState": "not-found",
+    "MainPID": "0",
+    "Result": "success",
+    "RuntimeMaxUSec": "infinity",
+    "SubState": "dead"
+  },
+  "unit_command": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a5b2bd90-d253-173ab",
+      "--property=LoadState,ActiveState,SubState,MainPID,ControlGroup,Result,ExecMainStatus,KillMode,RuntimeMaxUSec"
+    ],
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 158,
+      "sha256": "730a42874a944db9700cea1f574d0292902e627e61d23e1af5133e29d75e48f6"
+    }
+  }
+}

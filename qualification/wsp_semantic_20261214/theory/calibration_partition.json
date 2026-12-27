@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.wsp.calibrator-median-invariance-synthetic.v1",
+  "source_sha256": "9ba8a69851905c9866a5537336a838a5abcbefc35a28a48c83c57844a00427d4",
+  "scope": "Synthetic profiles and exact rational invariance; no actual profile values or market rows loaded.",
+  "source_contract_sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+  "native_partition_source_sha256": "d929393adde4f10089be92ba64e5e1352065c2135aa4e14c4e05033763430d7f",
+  "counts": {
+    "profiles": 64,
+    "rows": 1536,
+    "partition_equalities": 1536,
+    "KL_contractions": 768,
+    "certified_perturbed_rows": 1485,
+    "normalization_constants_not_one": 64
+  },
+  "canonical_check_sha256": "7aef8ef672615fd8d4c2ee0536f3960947d13ec5d5d8c2e73e47b92cbc52e743",
+  "largest_float_KL_to_rho_bound_ratio": 0.5000076304206162,
+  "argmax_counterexample": {
+    "raw": [
+      "1/10",
+      "1/2",
+      "2/25",
+      "2/25",
+      "2/25",
+      "2/25",
+      "2/25"
+    ],
+    "calibrated": [
+      "347/700",
+      "5/42",
+      "809/10500",
+      "809/10500",
+      "809/10500",
+      "809/10500",
+      "809/10500"
+    ],
+    "raw_argmax": 1,
+    "calibrated_argmax": 0
+  },
+  "nonlinear_even_median_counterexample": {
+    "training": [
+      "0",
+      "2"
+    ],
+    "probe": "6/5",
+    "raw_threshold": "1",
+    "transformed_threshold": "2"
+  },
+  "positive_weight_float_collapse": {
+    "weight": "1/1152921504606846976",
+    "raw_direction": [
+      -0.5,
+      0.5
+    ],
+    "computed_direction": [
+      0.0,
+      0.0
+    ],
+    "scope": "Specified F64 toy arithmetic, not observed Hepta failure."
+  },
+  "limits": [
+    "Actual Torch F32 softmax, native F64 softmax and accumulation order must be compared separately.",
+    "The raw baseline in the exact theorem is the same normalized probability vector fed to the calibrator.",
+    "Positive affine invariance is for linear marker plus corresponding B median; not argmax, entropy, arbitrary nonlinear beliefs or an old unfitted threshold.",
+    "If lambda is zero, the direction becomes constant and the partition can change.",
+    "No classification or trading benefit follows from a preserved partition."
+  ]
+}

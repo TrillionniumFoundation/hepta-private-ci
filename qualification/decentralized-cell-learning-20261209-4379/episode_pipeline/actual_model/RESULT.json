@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.exposed-cell-head-policy-artifact-replay.v1",
+  "status": "completed",
+  "source_request_sha256": "dd8bf07ba4bb99589b93f9fcf9ad8b4739e505e207535a5414bab096a74f06e1",
+  "source_native_result_sha256": "b5e319ef19e05e2c9c06c24213efe8823965e50de30e16dea750cdee27e83e35",
+  "source_candidate_json_sha256": "c4f32fabc74dcaa123c16a1c00a788647c4955193839d22d9949113d2472bdad",
+  "binary_sha256": "a4cfd7e51ecb41d2b8c0f20bce90ab2cf4b36c6d9cc2a8c0d1a362bbcb1cf2f8",
+  "artifacts": {
+    "parent": {
+      "sha256": "8b282d15e81e7338e17d9facc8bd28253d4d22e229d2d06b41790015569e1dbd",
+      "bytes": 98521,
+      "head_digest": "1242aaf5a09b2320b6bf7892f57fb5b645b7d89003213eb1d334e039bbfddd6c"
+    },
+    "candidate": {
+      "sha256": "13fcd03ca3a29c96b68759563cbf579a8f3ae4a577663602cb3c998e5cf04517",
+      "bytes": 98521,
+      "head_digest": "0946d32269323c1ca0244f8ae58ddf2b9c1006d506e02d27c0a82cd4b5e664bd"
+    }
+  },
+  "matched_native_rows": {
+    "parent": 16,
+    "candidate": 16
+  },
+  "actual_head_forwards": 32,
+  "fresh_encoder_forwards": 0,
+  "new_task_episodes": 0,
+  "known_teacher_distribution": false,
+  "ope_claimed": false,
+  "generalization_claimed": false,
+  "authority_claimed": false,
+  "profile_difference": "HCHPOL01 abstains on ties; native router selects first maximum. All 16 frozen rows have unique maxima.",
+  "processes": [
+    {
+      "name": "parent-canonicalize",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/target/debug/examples/cell_head_policy_replay",
+        "canonicalize",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/parent.input.policy",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/parent.canonical.policy"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.03465017303824425
+    },
+    {
+      "name": "parent-replay",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/target/debug/examples/cell_head_policy_replay",
+        "replay",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/parent.canonical.policy",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/recorded-features.tsv",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/parent.replay.tsv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.2664214503020048
+    },
+    {
+      "name": "candidate-canonicalize",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/target/debug/examples/cell_head_policy_replay",
+        "canonicalize",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/candidate.input.policy",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/candidate.canonical.policy"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.029337008949369192
+    },
+    {
+      "name": "candidate-replay",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/target/debug/examples/cell_head_policy_replay",
+        "replay",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/candidate.canonical.policy",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/recorded-features.tsv",
+        "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/artifact-replay-v1/actual/candidate.replay.tsv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.25089281890541315
+    }
+  ]
+}

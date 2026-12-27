@@ -1,0 +1,25 @@
+{
+  "schema": "pft.case03-v2-mocked-transport-review.v1",
+  "passed": true,
+  "test_methods": 1,
+  "solver_dispositions_checked": [
+    "rejected_with_finite_candidate",
+    "accepted_with_same_finite_candidate"
+  ],
+  "checks": [
+    "strict full-vocabulary and protection pass never override rejected solver",
+    "original-space dual runs for both finite dispositions",
+    "rejected candidate saved but not returned as accepted U",
+    "source/input hash checks pass",
+    "one mocked floor call per disposition"
+  ],
+  "real_case_reads": 0,
+  "real_model_loads": 0,
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=.. python -m unittest -v test_candidate_retention",
+  "observed_test_seconds": 1.421,
+  "source_sha256": {
+    "case03_array_runner.py": "4b27eac0da97c3e3f4e27816b9595f8c9cab199f56f3b9452f5818079b286586",
+    "test_candidate_retention.py": "356cbce8c4d11bbe4f70191018d69db41339b8d3fd0bed91acb698a512b984f0"
+  },
+  "execution_tool_chunk": "2dc961"
+}

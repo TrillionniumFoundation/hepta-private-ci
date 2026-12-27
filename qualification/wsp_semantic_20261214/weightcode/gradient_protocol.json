@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.wsp.scan-gradient-protocol.v1",
+  "fixed_before_new_gradient_results": true,
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "base_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "datasets": ["one primitive plus 64 original replay commands", "512 grammar-generated new and 512 grammar-generated old commands plus the same 65 experience commands"],
+  "grammar_seed": 20261214,
+  "data_exclusion": "Every generated/experience training command must be absent from both V_select/old_select and the published test. Membership filtering uses commands, never test labels.",
+  "parameter_scopes": ["all 803975 parameters", "257 positions identified by the published program; gradient learns values from original checkpoint"],
+  "scope_asymmetry": "The masked gradient control receives the direct program's localization. The direct program also uses grammar-based activation probes. Their information and computation are reported separately.",
+  "learning_rates": [0.0001, 0.001, 0.01, 0.1],
+  "step_checkpoints": [10, 30, 100, 300],
+  "training": "full-batch token-mean Adam, accumulated in deterministic 128-row microbatches; no dropout, no weight decay",
+  "candidate_count": 64,
+  "selection": "For each data/scope arm, retain C old exact-match within 0.005 of original; include original, then maximize C new exact-match, C old exact-match, and lower steps/lr.",
+  "fixed_primary": {"learning_rate": 0.001, "steps": 300},
+  "F_readout": "Only four C-selected candidates, four fixed primary candidates, original and published direct edit; choices frozen before F readout.",
+  "scope": "Controlled reproduction on one published checkpoint, with published test outcomes already known. No claim of unseen market or cross-checkpoint generalization.",
+  "validation": ["source/model/program hashes", "CPU and CUDA forward parity", "microbatch vs full-batch gradient parity", "zero train/validation/test command overlap", "exact frozen-coordinate preservation", "original source hash unchanged"],
+  "cost": "Separate setup, program execution, gradient training and readout times; no claim that replay time includes LLM program-discovery cost."
+}

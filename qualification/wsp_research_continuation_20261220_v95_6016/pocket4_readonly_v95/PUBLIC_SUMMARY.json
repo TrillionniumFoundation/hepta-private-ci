@@ -1,0 +1,92 @@
+{
+  "schema": "wsp-pocket4-readonly-current-status-v95",
+  "scope": "Three complete separately versioned files and a separate adapter stat; not a cross-file atomic snapshot",
+  "producer_timestamps_are_raw_device_metadata_not_client_current_date_or_research_duration": true,
+  "sources": [
+    {
+      "name": "control/status.json",
+      "bytes": 16236,
+      "sha256": "5d272deafd365657d76c46202c4caa82dc36443134b143251135564720314ba1",
+      "version": "66306:33469303:16236:1797964616916963831:1797964616917515116"
+    },
+    {
+      "name": "evaluation/status.json",
+      "bytes": 2893,
+      "sha256": "618c286c0ad6d16e3e22868289ed56e2ae37c9208f531691e3015ab4cb5bf99d",
+      "version": "66306:33469304:2893:1797964636078706367:1797964636079043696"
+    },
+    {
+      "name": "input/status.json",
+      "bytes": 2837,
+      "sha256": "89e529f80c5f314b607a2727c521d5d7ff95710e5fbab5f4092bba6f0a1f08c1",
+      "version": "66306:33469308:2837:1797964636402623005:1797964636403052628"
+    }
+  ],
+  "training": {
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ]
+  },
+  "lineage": {
+    "completed_jobs_are_cumulative_updates": false,
+    "optimizer_reset_each_job": true,
+    "optimizer_reset_between_epochs": false,
+    "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT"
+  },
+  "resources": {
+    "memory_available_bytes": 13218459648,
+    "minimum_available_bytes": 8589934592,
+    "resource_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "full_memory_psi": {
+      "avg10": 0.0,
+      "avg60": 0.14
+    },
+    "workload_causal_attribution_established": false
+  },
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "counts": {
+      "REJECTED": 71
+    },
+    "observed": 1005,
+    "censored": 3431,
+    "automatic_trading": false,
+    "broker_orders_sent": 0
+  },
+  "input": {
+    "process_state": "RUNNING",
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "current_segment_counts": {
+      "FAILURE": 215,
+      "QUOTE": 0
+    },
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 215
+    },
+    "count_semantics": "CAPTURE_RECORDS_NOT_INDEPENDENT_MARKET_UPDATES",
+    "last_valid_quote": null,
+    "quote_fresh_now": false,
+    "valid_capture_ratio": 0.0
+  },
+  "adapter": {
+    "bytes": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "version": "66306:43950295:9988:1793830627072894027:1793830627072894027",
+    "unchanged_from_frozen_research_checkpoint": true
+  },
+  "production_parameter_writes": 0,
+  "new_training_or_prediction_workers": 0,
+  "active_quote_or_broker_requests": 0,
+  "new_model_forward_calls": 0
+}

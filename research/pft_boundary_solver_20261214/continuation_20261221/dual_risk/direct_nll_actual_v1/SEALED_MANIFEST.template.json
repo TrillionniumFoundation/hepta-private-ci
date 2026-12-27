@@ -1,0 +1,84 @@
+{
+  "schema": "pft.direct-nll.next64.sealed-candidates.v1",
+  "status": "NOT_SEALED_WAITING_CANDIDATE_AND_RECEIPT",
+  "source_commit": null,
+  "scientific_gates_frozen": true,
+  "next64_read_for_fitting_or_selection": false,
+  "exposed_fresh64_used_for_fitting": true,
+  "cached_primary_joint_gates_passed": false,
+  "primary_candidate": "direct_nll",
+  "candidates": [
+    {
+      "id": "direct_nll",
+      "update_key": "direct_nll_update",
+      "update_array_sha256": null
+    },
+    {
+      "id": "design951",
+      "update_key": "design951_update",
+      "update_array_sha256": "3dbbc1725301e2e6790f0438be46c34cb0622a8b9dfb18b91b4b419cffc1dea8"
+    }
+  ],
+  "source_files": {
+    "run_actual.py": "b8107e945114a1930948fb32d39306a326e0a6059941c5a445e0ac7cd8ed2f85",
+    "preparation.py": "8c999bcedc7b3d3b325e76430c99fd4f02c08f1c3a70da7534973cee8fdc9587",
+    "NEXT64_DATA_PROTOCOL.json": "5ba72d210797276c7690b1f4d42b69d067016ffddd976c0b875a2d374338032f",
+    "../fresh64/admission.py": "771c5521626778b8e7e70e6d9e671fe5271d233810fbd7279406e5d7c7185916",
+    "../fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "../fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "../fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76"
+  },
+  "parent_state_sha256": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+  "data_files": {
+    "old_inputs": {
+      "path": "../fresh64/data/OLD_INPUTS.npz",
+      "sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6"
+    },
+    "old_transfer": {
+      "path": "../fresh64/data/OLD_TRANSFER_INPUTS.npz",
+      "sha256": "ee771a1f32ab704fb602ecfa56ab6ee4acf466dafe1ea688405f6d8fd66b2834"
+    },
+    "exposed_cache": {
+      "path": "../fresh64/data/EXPOSED_CACHE.npz",
+      "sha256": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01"
+    },
+    "exposed_parent": {
+      "path": "../fresh64/actual_v1/PARENT_STATISTICS.npz",
+      "sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc"
+    },
+    "design951_reference": {
+      "path": "../fresh64/data/CANDIDATES.npz",
+      "sha256": "4e7200a1e4deb65baabfaf6dd53c91608c03a380034257483f2619fc246da5da"
+    },
+    "corpus_slice": {
+      "path": "TINY_SHAKESPEARE_BYTES_65536_131072.txt",
+      "sha256": "f36adecf703f5c606c4249264c2d8cfb4b775d9e9bcbb432f613c326d004f197"
+    },
+    "candidate_archive": {
+      "path": "data/CANDIDATES.npz",
+      "sha256": null
+    },
+    "primary_fit_result": {
+      "path": "data/PRIMARY_FIT_RESULT.json",
+      "sha256": null
+    }
+  },
+  "scientific_gates": {
+    "rho": 0.95,
+    "protection_max_logit_drift": 1e-05,
+    "protection_max_abs_nll_change": 2e-05,
+    "protection_top1_changes_max": 0,
+    "exposed96_mean_nll_increase_max": 0.01,
+    "fresh64_mean_nll_increase_max": 0.01,
+    "next64_mean_nll_increase_max": 0.01,
+    "effective_risk96_max": 2.5e-05,
+    "actual_risk96_max": 2.5e-05
+  },
+  "pending": [
+    "produce the fixed actual_admission cached all-gates and same-update identity record",
+    "assemble both updates without modifying their values",
+    "bind cached fitting result and exact numerical candidate archive",
+    "publish source commit and seal final source hashes before any next64 tokenization or model evaluation"
+  ],
+  "cached_fit_binding_contract": "primary_fit_result.actual_admission.all_cached_joint_gates_passed is True; actual_admission.update_array identity exactly matches the sealed direct_nll_update; parent statistics SHA matches; next64_tokenization_or_evaluation_used is False."
+}

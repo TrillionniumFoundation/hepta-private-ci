@@ -1,0 +1,99 @@
+{
+  "schema": "pft.physical-science-v3-transport-v6.independent-review.v1",
+  "source_level_blocker_found": false,
+  "gates": {
+    "actual_v4_files": 32,
+    "actual_v5_files": 14,
+    "author43_test_log_and_sources_bound": true,
+    "existing_cpu_binding_exact": true,
+    "independent_science_test_run": false,
+    "new_pure_gate_result": {
+      "all_local_process_groups_stopped": true,
+      "known_exit_codes": [
+        0,
+        1
+      ],
+      "known_successful_cloud_jobs": 0,
+      "ledger_events": 15,
+      "ledger_sha256": "1f49b55acaa9b718f02ce9e6d6cf60ef3a72b509ecac7c43f952674afa7a47ed",
+      "local_commands": 2,
+      "original_identity": {},
+      "original_keys": [],
+      "owner_evaluations": 0,
+      "prepared_problem_or_packets_reused": false,
+      "prepared_problem_sha256": "5abf8686fe2fbd1aa4871921c0c79c6ff598aec86ecc849df92bb7edf1d4ebf1",
+      "prior_cost": {
+        "cost_scope_complete_for_all_cloud_process_cpu": false,
+        "full_remote_process_cpu_seconds": null,
+        "initial_deployment_included": true,
+        "initial_deployment_receipt": {
+          "bytes": 41346,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v5/INITIAL_DEPLOYMENT.json",
+          "sha256": "ef9d09e7afb0608871d1b10e170a197f5f9c45a2e361b2f0b649a41f2c0bfb14",
+          "totals_not_automatically_combined": true
+        },
+        "known_successful_cloud_jobs": 0,
+        "local_command_stderr_bytes": 1418,
+        "local_command_stdout_bytes": 233,
+        "local_commands": 2,
+        "network_wire_bytes_measured": false,
+        "scope": "ledger begins in this supervisor; root PTY startup and prior staging remain separate; do not sum overlapping wall intervals",
+        "sum_known_cloud_process_wall_seconds": 0,
+        "sum_local_command_cpu_seconds": 1.498519,
+        "sum_local_command_wall_seconds": 1.7380234519951046,
+        "supervisor_cpu_seconds": 0.162880719,
+        "supervisor_session_wall_seconds": 1.9247838729061186
+      },
+      "prior_cost_is_separate_from_new_run": true,
+      "registered_binding_unchanged": true,
+      "run_id": "pft-phys-twoowners-53fa-v5",
+      "scope": "fixed v5 preparation success followed by known init registration failure; no round, owner, cloud key or job was dispatched; new version does not replay or resume it",
+      "stop_sha256": "f8fc650a68ea927269370bbcb9748e21b10a02fb7e2720a683aaa4681ac3bffc"
+    },
+    "owner_registration": {
+      "logical_origin_equals_actual_provision": true,
+      "no_origin_alias_or_runtime_creation": true,
+      "owner0": "rog",
+      "owner1": "colab:pft-ce-ray-53fa14228509-cloud-v2",
+      "provision_key": "pft-ce-ray-53fa14228509-cloud-v2",
+      "scientific_freeze_sha256": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
+      "scientific_protocol_sha256": "61002c9fc4015086fb0dfe04506e60064d7cb7107848fe61966f4a11a72751a1"
+    },
+    "remote_execution": false,
+    "science_freeze_sha256": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
+    "transport_freeze_sha256": "12ab48d936c1083e4c3c618a41b3a9e53d2ab85c355d8aec32b25ce7222ab702"
+  },
+  "science_source": {
+    "source_freeze_sha256": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
+    "unchanged_python_files": [
+      "build_colab_task.py",
+      "coordinator.py",
+      "owner_worker.py",
+      "prepare_problem.py",
+      "wire.py"
+    ],
+    "protocol_changed_keys": [
+      "colab_provision_key",
+      "freeze_scope",
+      "id",
+      "owner_binding_revision_evidence",
+      "owner_pairs",
+      "previous_scientific_freeze_sha256",
+      "previous_version_preserved_at",
+      "status"
+    ],
+    "author_test_source_and_log_match": true,
+    "independent_test_rerun": false,
+    "remote_execution": false
+  },
+  "source_diff_review": "Complete supervise/guard/protocol diff read: two added pure gates, historical explicit science pin, current science pins and prepare-prefix additions; no runtime/lifecycle changes observed.",
+  "AST_check_executed": false,
+  "independent_full_test_rerun": false,
+  "remote_execution": false,
+  "scientific_solver_execution": false,
+  "author_sources_modified": false,
+  "zip_review_included": false,
+  "scope": "Read-only source/evidence review and actual local pure admission calls on root original metadata.",
+  "interruption": "Subsequent AST follow-up and initial report write did not execute; /tmp source tree was lost after pure gate verification."
+}
+

@@ -1,0 +1,182 @@
+{
+  "observed_utc": "2026-12-18T00:11:08.118450+00:00",
+  "observed_timezone": "America/New_York",
+  "base": {
+    "bytes": 643835514,
+    "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "full_sha256_freshly_recomputed": true,
+    "stable_stat": true,
+    "tensor_count": 170,
+    "tensor_scalar_count": 321908998
+  },
+  "adapters": {
+    "latest_adapter": {
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "bytes": 9988,
+      "tensors": {
+        "model.act_head.2.A": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            64
+          ],
+          "data_offsets": [
+            0,
+            256
+          ]
+        },
+        "model.act_head.2.B": {
+          "dtype": "F32",
+          "shape": [
+            2,
+            1
+          ],
+          "data_offsets": [
+            256,
+            264
+          ]
+        },
+        "model.scorer.1.A": {
+          "dtype": "F32",
+          "shape": [
+            2,
+            768
+          ],
+          "data_offsets": [
+            264,
+            6408
+          ]
+        },
+        "model.scorer.1.B": {
+          "dtype": "F32",
+          "shape": [
+            4,
+            2
+          ],
+          "data_offsets": [
+            6408,
+            6440
+          ]
+        },
+        "model.scorer.3.A": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            768
+          ],
+          "data_offsets": [
+            6440,
+            9512
+          ]
+        },
+        "model.scorer.3.B": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            1
+          ],
+          "data_offsets": [
+            9512,
+            9516
+          ]
+        }
+      }
+    },
+    "parent_adapter": {
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "bytes": 9572,
+      "tensors": {
+        "model.scorer.1.A": {
+          "dtype": "F32",
+          "shape": [
+            2,
+            768
+          ],
+          "data_offsets": [
+            0,
+            6144
+          ]
+        },
+        "model.scorer.1.B": {
+          "dtype": "F32",
+          "shape": [
+            4,
+            2
+          ],
+          "data_offsets": [
+            6144,
+            6176
+          ]
+        },
+        "model.scorer.3.A": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            768
+          ],
+          "data_offsets": [
+            6176,
+            9248
+          ]
+        },
+        "model.scorer.3.B": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            1
+          ],
+          "data_offsets": [
+            9248,
+            9252
+          ]
+        }
+      }
+    }
+  },
+  "training_state": "WAITING_FOR_NEW_MATURE_LABELS",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "new_mature_rows": 0,
+  "current_blockers": [
+    "WAITING_FOR_NEW_MATURE_LABELS"
+  ],
+  "latest_quote_ms": 1793768352990,
+  "training_pool": {
+    "anchor_cap": 512,
+    "chronological_bucket_ms": 21600000,
+    "exclusion_counts": {
+      "ANCHOR_OLDER_THAN_RECENCY_PROFILE": 136821
+    },
+    "first_eligible_anchor_ms": null,
+    "first_selected_anchor_ms": null,
+    "last_eligible_anchor_ms": null,
+    "last_selected_anchor_ms": null,
+    "mature_primary_anchors_before_reservations": 0,
+    "maximum_anchor_age_ms": 86400000,
+    "policy": "RECENT_MATURE_300S_TIME_COVERAGE_24H_V6",
+    "primary_horizon_seconds": 300,
+    "reserved_row_ids_digest": "b215b4746506e94fb17d38f9529a229e5921acae4929190db0b79e3424ea05e0",
+    "selected_primary_anchors": 0,
+    "unreserved_mature_primary_anchors_before_cap": 0
+  },
+  "source_readiness": {
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "usable": 0,
+    "unusable": 24,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ]
+  },
+  "completed_jobs_are_cumulative_updates": false,
+  "optimizer_reset_each_job": true,
+  "automatic_trading": false,
+  "inspection_model_calls": 0,
+  "inspection_broker_requests": 0,
+  "inspection_live_writes": 0
+}

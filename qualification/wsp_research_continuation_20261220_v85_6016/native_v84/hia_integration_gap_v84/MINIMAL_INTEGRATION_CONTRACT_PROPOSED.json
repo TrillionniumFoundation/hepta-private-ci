@@ -1,0 +1,76 @@
+{
+  "current_main": "145dc5b89ad35018f47c6c0c045d3888d6876192",
+  "keep_old_contracts": true,
+  "modules": [
+    {
+      "api": "observe_existing_result(original_tool, original_arguments, runtime_config) -> Result<AuthenticatedHiaResult>",
+      "new": "src/mcp/runtime/hia_retained_result.rs",
+      "new_dispatch_allowed": false,
+      "owner_missing": "unresolved",
+      "private_non_deserializable_output": true,
+      "terminal_lease_reconciliation": "separate_explicit_existing_lifecycle",
+      "unknown_terminal": "unresolved"
+    },
+    {
+      "api": "bind_payload(AuthenticatedHiaResult, FrozenTensorSnapshot, FrozenWorkload) -> Result<VerifiedWeightProposal>",
+      "caller_verified_flag_accepted": false,
+      "new": "src/mcp/weight_hia_proposal.rs",
+      "required_bijection": [
+        "case_index",
+        "function",
+        "actual_arguments",
+        "checkpoint_sha256",
+        "tensor_map",
+        "dtype",
+        "shape",
+        "offset",
+        "old_word",
+        "actual_native_return_word"
+      ]
+    },
+    {
+      "existing_v1_unchanged": true,
+      "maximum_elements_total": 3072,
+      "new_version": "WeightEditPlan/cohort retained-HIA entry",
+      "revalidate_original_before_effect": true,
+      "same_artifact_single_publication": true,
+      "shape_mutation": false
+    },
+    {
+      "future_separate": "effective_parent_gate_and_ndu_quality_owner",
+      "independent_dispositions": [
+        "storage_factor",
+        "effective_parent",
+        "behavior_quality"
+      ],
+      "positive_claim_requires_actual_authenticated_owner": true,
+      "production_model_owner_not_implemented_by_this_proposal": true
+    }
+  ],
+  "new_runtime_calls": 0,
+  "purposeful_qualification_cases": [
+    "real retained owner plus exact actual payload binds candidate",
+    "missing owner remains no-dispatch unresolved",
+    "different tool or full arguments refused",
+    "different checkpoint/tensor/shape/old word refused",
+    "incomplete workload or unknown execution refused",
+    "caller-only hash or verified boolean cannot construct internal verified type",
+    "actual full candidate words preserve the same complete artifact and existing cap",
+    "restored complete inverse file matches parent bytes; no live model adoption claim"
+  ],
+  "schema": "hepta-wsp-hia-minimal-join-proposal-v1",
+  "scientific_acceptance": {
+    "actual_hia_outputs_and_error_bounds": true,
+    "actual_model_consumes_candidate_words": true,
+    "bounded_existing_bellman_contract_or_new_reviewed_contract": true,
+    "candidate_occupancy_improvement_lower_bound_strictly_positive": true,
+    "complete_candidate_reachable_histories": true,
+    "critic_threshold_and_transition_errors_not_suppressed": true,
+    "effective_parent_and_global_budget": true,
+    "frozen_actual_checkpoint_and_parameter_slots": true,
+    "same_budget_training_control_and_untuned_holdout": true,
+    "same_law_fee_reset_mask_action_order_and_tail_definition": true,
+    "status": "NOT_EXECUTED"
+  },
+  "status": "SOURCE_DESIGN_ONLY_NOT_IMPLEMENTED"
+}

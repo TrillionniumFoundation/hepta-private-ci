@@ -58,6 +58,10 @@ pub use input::AgentdObjectiveInputOwnerV1;
 pub use input::AgentdObservedObjectiveInputV1;
 pub use input::ObjectiveInputCapacityV1;
 
+#[path = "objective_published_run_start.rs"]
+mod published;
+pub use published::AgentdPublishedRunStartV1;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {
@@ -356,7 +360,19 @@ impl ObjectiveRuntimeHost {
 
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
-                match agentd.start_canonical_intelligence(&record).await? {
+                let published_run_start =
+                    AgentdPublishedRunStartV1::from_authenticated_publication(
+                        agentd.identity(),
+                        &authenticated.claims().subject_id,
+                        &run_id,
+                        current_generation,
+                        &record,
+                        &published.publication,
+                    )?;
+                match agentd
+                    .start_canonical_intelligence(&published_run_start)
+                    .await?
+                {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process

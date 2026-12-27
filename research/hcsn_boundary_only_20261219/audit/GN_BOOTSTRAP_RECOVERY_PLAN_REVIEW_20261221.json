@@ -1,0 +1,26 @@
+{
+  "schema": "hcsn.gn-bootstrap-recovered-plan-review.v1",
+  "source_commit": "7d94b08dd5ca472d9544fe755918fd44be0aa261",
+  "capsule_freeze_commit": "70e452b73f11cc1dfe7ffe4b190b7ed4cb1f6cd3",
+  "diagnosis_sha256": "3f5f809e9faad384415a86bc87233128b829250cfbadafbbd5e2b30ed1f1e722",
+  "root_review": "Original plans have no provider request record and no execute; both unchanged fixed accounts now independently report authorized and ready. Exact old exception remains unknown. No repair is justified.",
+  "authorization": "One fresh plan attempt for each of the following original request identities. If exact source/account/CPU600s/ownership checks pass, execute once and collect/release. Preserve original failed plans. No automatic further retry, account rotation, policy change or credential change.",
+  "cases": [
+    {
+      "seed": 8201,
+      "level": 2,
+      "slot": 1,
+      "request_id": "hcsn-gn7d94-fe984c-q8201-l2-v1",
+      "capsule_sha256": "400681566900171de3ef1c544e931c319671a54e9be6164bf751af3758f7b3ae"
+    },
+    {
+      "seed": 8202,
+      "level": 0,
+      "slot": 2,
+      "request_id": "hcsn-gn7d94-fe984c-q8202-l0-v1",
+      "capsule_sha256": "7b0c5b2a3814326c0d096174b3e055766b9a610d316596781e98777de707ac23"
+    }
+  ],
+  "subsequent_schedule": "After these cases are terminal and released, proceed through remaining originally authorized row-major cases on the fixed two slots; every case retains single-execution and no-auto-retry gates.",
+  "scientific_source_or_input_changes": false
+}

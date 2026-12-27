@@ -1,0 +1,27 @@
+{
+  "schema": "hcsn.inverse-target.serialization-check.v2",
+  "passed": true,
+  "scientific_execution_performed": false,
+  "checks": [
+    {
+      "decrease": 0.1,
+      "gate": true,
+      "native_bool": true,
+      "json_and_npz_matched": true
+    },
+    {
+      "decrease": 0.0,
+      "gate": false,
+      "native_bool": true,
+      "json_and_npz_matched": true
+    },
+    {
+      "decrease": -0.1,
+      "gate": false,
+      "native_bool": true,
+      "json_and_npz_matched": true
+    }
+  ],
+  "editor_sha256": "9b84a23a96f62b1e5de2f65f1e4b97fd6aa62aeaf7ccf263d8d2e26091a70494",
+  "scope": "actual AST gate expression and actual artifact serializer; no data generation, physical inverse, SVD or training"
+}

@@ -1,0 +1,670 @@
+diff --git a/codex-rs/hepta-neuron/examples/cell_head_edit.rs b/codex-rs/hepta-neuron/examples/cell_head_edit.rs
+index e8c16906d3..b799a89027 100644
+--- a/codex-rs/hepta-neuron/examples/cell_head_edit.rs
++++ b/codex-rs/hepta-neuron/examples/cell_head_edit.rs
+@@ -47,17 +47,25 @@ struct Head {
+ impl Head {
+     fn load(&self, encoder: Digest32, generation: Generation) -> Result<CellHeadV1> {
+         Ok(CellHeadV1::new(
+-            StableId::new(&self.cell_id)?, generation, encoder,
+-            self.expected_head_digest.parse()?, self.input_width, self.action_width,
+-            self.weights_q24.clone(), self.bias_q24.clone(), self.abstain_threshold_q24,
++            StableId::new(&self.cell_id)?,
++            generation,
++            encoder,
++            self.expected_head_digest.parse()?,
++            self.input_width,
++            self.action_width,
++            self.weights_q24.clone(),
++            self.bias_q24.clone(),
++            self.abstain_threshold_q24,
+         )?)
+     }
+ 
+     fn from_native(head: &CellHeadV1) -> Self {
+         Self {
+             cell_id: head.cell_id().to_string(),
+-            input_width: head.input_width(), action_width: head.action_width(),
+-            weights_q24: head.weights_q24().to_vec(), bias_q24: head.bias_q24().to_vec(),
++            input_width: head.input_width(),
++            action_width: head.action_width(),
++            weights_q24: head.weights_q24().to_vec(),
++            bias_q24: head.bias_q24().to_vec(),
+             abstain_threshold_q24: head.abstain_threshold_q24(),
+             expected_head_digest: head.head_digest().to_string(),
+         }
+@@ -73,7 +81,10 @@ enum Coordinate {
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+-struct Delta { numerator: String, denominator: String }
++struct Delta {
++    numerator: String,
++    denominator: String,
++}
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -130,7 +141,10 @@ struct Candidate {
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+-struct Observation { request_id: String, features_q24: Vec<i64> }
++struct Observation {
++    request_id: String,
++    features_q24: Vec<i64>,
++}
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -148,8 +162,10 @@ impl SharedEncoderDriver for RecordedFeatures {
+         request: &SharedEncoderRequestV1,
+     ) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
+         Ok(SharedEncoderOutputV1 {
+-            request_id: request.request_id.clone(), generation: request.generation,
+-            encoder_digest: request.encoder_digest, input_digest: request.input_digest,
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
+             feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
+             feature_vector_q24: request.input_features_q24.clone(),
+         })
+@@ -157,12 +173,12 @@ impl SharedEncoderDriver for RecordedFeatures {
+ }
+ 
+ fn batch(head: &CellHeadV1, id: &str, values: &[i64]) -> Result<SharedFeatureBatchV1> {
+-    let mut owner = SharedEncoderOwnerV1::new(
+-        head.encoder_digest(), head.generation(), RecordedFeatures,
+-    )?;
++    let mut owner =
++        SharedEncoderOwnerV1::new(head.encoder_digest(), head.generation(), RecordedFeatures)?;
+     Ok(owner.encode_for_cells(
+         &SharedEncoderRequestV1 {
+-            request_id: StableId::new(id)?, generation: head.generation(),
++            request_id: StableId::new(id)?,
++            generation: head.generation(),
+             encoder_digest: head.encoder_digest(),
+             input_digest: canonical_shared_encoder_input_digest_v1(values),
+             input_features_q24: values.to_vec(),
+@@ -173,15 +189,22 @@ fn batch(head: &CellHeadV1, id: &str, values: &[i64]) -> Result<SharedFeatureBat
+ 
+ fn read(path: &str) -> Result<Vec<u8>> {
+     let file = File::open(path)?;
+-    if !file.metadata()?.is_file() { return Err("input must be a regular file".into()); }
++    if !file.metadata()?.is_file() {
++        return Err("input must be a regular file".into());
++    }
+     let mut raw = Vec::new();
+     file.take(16 * 1024 * 1024 + 1).read_to_end(&mut raw)?;
+-    if raw.len() > 16 * 1024 * 1024 { return Err("input exceeds 16 MiB".into()); }
++    if raw.len() > 16 * 1024 * 1024 {
++        return Err("input exceeds 16 MiB".into());
++    }
+     Ok(raw)
+ }
+ 
+ fn write_new(path: &str, value: &impl Serialize) -> Result<()> {
+-    let mut file = File::options().write(true).create_new(true).open(Path::new(path))?;
++    let mut file = File::options()
++        .write(true)
++        .create_new(true)
++        .open(Path::new(path))?;
+     serde_json::to_writer(&mut file, value)?;
+     file.write_all(b"\n")?;
+     file.sync_all()?;
+@@ -190,10 +213,14 @@ fn write_new(path: &str, value: &impl Serialize) -> Result<()> {
+ 
+ fn decimal(value: &str) -> Result<i128> {
+     let digits = value.strip_prefix('-').unwrap_or(value);
+-    if value.len() > 40 || digits.is_empty()
++    if value.len() > 40
++        || digits.is_empty()
+         || !digits.bytes().all(|b| b.is_ascii_digit())
+-        || (digits.len() > 1 && digits.starts_with('0')) || value == "-0"
+-    { return Err("noncanonical signed i128 decimal".into()); }
++        || (digits.len() > 1 && digits.starts_with('0'))
++        || value == "-0"
++    {
++        return Err("noncanonical signed i128 decimal".into());
++    }
+     Ok(value.parse()?)
+ }
+ 
+@@ -212,40 +239,93 @@ fn materialize(input: &str, destination: &str) -> Result<()> {
+     if request.schema != "hepta.native.masked-cell-head-edit.v1" {
+         return Err("wrong materialization schema".into());
+     }
+-    let parent = request.parent.load(request.encoder_digest.parse()?, Generation::new(request.generation)?)?;
++    let parent = request.parent.load(
++        request.encoder_digest.parse()?,
++        Generation::new(request.generation)?,
++    )?;
+     let plan = CellHeadEditPlanV1 {
+         parent_head_digest: request.plan.parent_head_digest.parse()?,
+-        coordinates: request.plan.mask.into_iter().map(|x| match x {
+-            Coordinate::Feature { index } => CellHeadEditCoordinateV1::Feature(index),
+-            Coordinate::Bias => CellHeadEditCoordinateV1::Bias,
+-        }).collect(),
+-        action_updates: request.plan.action_updates.into_iter().map(|row| {
+-            row.into_iter().map(|x| Ok(ExactCellHeadDeltaV1 {
+-                numerator: decimal(&x.numerator)?, denominator: decimal(&x.denominator)?,
+-            })).collect::<Result<Vec<_>>>()
+-        }).collect::<Result<Vec<_>>>()?,
++        coordinates: request
++            .plan
++            .mask
++            .into_iter()
++            .map(|x| match x {
++                Coordinate::Feature { index } => CellHeadEditCoordinateV1::Feature(index),
++                Coordinate::Bias => CellHeadEditCoordinateV1::Bias,
++            })
++            .collect(),
++        action_updates: request
++            .plan
++            .action_updates
++            .into_iter()
++            .map(|row| {
++                row.into_iter()
++                    .map(|x| {
++                        Ok(ExactCellHeadDeltaV1 {
++                            numerator: decimal(&x.numerator)?,
++                            denominator: decimal(&x.denominator)?,
++                        })
++                    })
++                    .collect::<Result<Vec<_>>>()
++            })
++            .collect::<Result<Vec<_>>>()?,
+     };
+-    let guard_batches = request.guards.iter()
+-        .map(|x| batch(&parent, &x.request_id, &x.features_q24)).collect::<Result<Vec<_>>>()?;
+-    let target_batches = request.targets.iter()
+-        .map(|x| batch(&parent, &x.request_id, &x.features_q24)).collect::<Result<Vec<_>>>()?;
+-    let guards = request.guards.iter().zip(&guard_batches).map(|(x, batch)| CellHeadEditGuardV1 {
+-        batch, maximum_logit_change_q24: x.maximum_logit_change_q24,
+-    }).collect::<Vec<_>>();
+-    let targets = request.targets.iter().zip(&target_batches).map(|(x, batch)| CellHeadEditTargetV1 {
+-        batch, action_index: x.action_index, minimum_margin_q24: x.minimum_margin_q24,
+-    }).collect::<Vec<_>>();
++    let guard_batches = request
++        .guards
++        .iter()
++        .map(|x| batch(&parent, &x.request_id, &x.features_q24))
++        .collect::<Result<Vec<_>>>()?;
++    let target_batches = request
++        .targets
++        .iter()
++        .map(|x| batch(&parent, &x.request_id, &x.features_q24))
++        .collect::<Result<Vec<_>>>()?;
++    let guards = request
++        .guards
++        .iter()
++        .zip(&guard_batches)
++        .map(|(x, batch)| CellHeadEditGuardV1 {
++            batch,
++            maximum_logit_change_q24: x.maximum_logit_change_q24,
++        })
++        .collect::<Vec<_>>();
++    let targets = request
++        .targets
++        .iter()
++        .zip(&target_batches)
++        .map(|(x, batch)| CellHeadEditTargetV1 {
++            batch,
++            action_index: x.action_index,
++            minimum_margin_q24: x.minimum_margin_q24,
++        })
++        .collect::<Vec<_>>();
+     let result = materialize_cell_head_edit_v1(&parent, &plan, &guards, &targets)?;
+-    write_new(destination, &Candidate {
+-        schema: "hepta.native.masked-cell-head-candidate.v1".to_owned(),
+-        source_request_digest: Digest32::of_bytes(&raw).to_string(),
+-        parent_head_digest: parent.head_digest().to_string(),
+-        encoder_digest: parent.encoder_digest().to_string(), generation: parent.generation().get(),
+-        changed_parameters: result.changed_parameters, head: Head::from_native(&result.head),
+-        guard_outputs: result.guard_outputs.iter().zip(&guard_batches).map(|(x, b)| output(x, b)).collect(),
+-        target_outputs: result.target_outputs.iter().zip(&target_batches).map(|(x, b)| output(x, b)).collect(),
+-        authority_claimed: false, fresh_encoder_forwards: 0,
+-    })
++    write_new(
++        destination,
++        &Candidate {
++            schema: "hepta.native.masked-cell-head-candidate.v1".to_owned(),
++            source_request_digest: Digest32::of_bytes(&raw).to_string(),
++            parent_head_digest: parent.head_digest().to_string(),
++            encoder_digest: parent.encoder_digest().to_string(),
++            generation: parent.generation().get(),
++            changed_parameters: result.changed_parameters,
++            head: Head::from_native(&result.head),
++            guard_outputs: result
++                .guard_outputs
++                .iter()
++                .zip(&guard_batches)
++                .map(|(x, b)| output(x, b))
++                .collect(),
++            target_outputs: result
++                .target_outputs
++                .iter()
++                .zip(&target_batches)
++                .map(|(x, b)| output(x, b))
++                .collect(),
++            authority_claimed: false,
++            fresh_encoder_forwards: 0,
++        },
++    )
+ }
+ 
+ fn replay(candidate: &str, observations: &str, destination: &str) -> Result<()> {
+@@ -254,23 +334,32 @@ fn replay(candidate: &str, observations: &str, destination: &str) -> Result<()>
+     if candidate.schema != "hepta.native.masked-cell-head-candidate.v1" {
+         return Err("wrong candidate schema".into());
+     }
+-    let head = candidate.head.load(candidate.encoder_digest.parse()?, Generation::new(candidate.generation)?)?;
++    let head = candidate.head.load(
++        candidate.encoder_digest.parse()?,
++        Generation::new(candidate.generation)?,
++    )?;
+     let observation_raw = read(observations)?;
+     let request: Replay = serde_json::from_slice(&observation_raw)?;
+     if request.schema != "hepta.native.masked-cell-head-replay.v1"
+         || request.expected_head_digest != head.head_digest().to_string()
+-        || request.observations.is_empty() || request.observations.len() > 96
+-    { return Err("replay binding or observation count".into()); }
++        || request.observations.is_empty()
++        || request.observations.len() > 96
++    {
++        return Err("replay binding or observation count".into());
++    }
+     let mut outputs = Vec::new();
+     for observation in request.observations {
+         let batch = batch(&head, &observation.request_id, &observation.features_q24)?;
+         outputs.push(output(&head.evaluate(&batch)?, &batch));
+     }
+-    write_new(destination, &json!({"schema": "hepta.native.masked-cell-head-replay-result.v1",
++    write_new(
++        destination,
++        &json!({"schema": "hepta.native.masked-cell-head-replay-result.v1",
+         "candidate_bytes_digest": Digest32::of_bytes(&raw).to_string(),
+         "observation_bytes_digest": Digest32::of_bytes(&observation_raw).to_string(),
+         "head_digest": head.head_digest().to_string(), "outputs": outputs,
+-        "authority_claimed": false, "fresh_encoder_forwards": 0}))
++        "authority_claimed": false, "fresh_encoder_forwards": 0}),
++    )
+ }
+ 
+ fn main() -> Result<()> {
+diff --git a/codex-rs/hepta-neuron/src/cell_head_edit.rs b/codex-rs/hepta-neuron/src/cell_head_edit.rs
+index 579b0e94f4..26f28d04cc 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_edit.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_edit.rs
+@@ -184,11 +184,15 @@ pub fn materialize_cell_head_edit_v1(
+     for (index, target) in targets.iter().enumerate() {
+         let output = head.evaluate(target.batch)?;
+         if unique_action(&output) != Some(target.action_index)
+-            || output.action_logits_q24.iter().enumerate().any(|(other, score)| {
+-                other != target.action_index
+-                    && output.action_logits_q24[target.action_index] - score
+-                        < target.minimum_margin_q24
+-            })
++            || output
++                .action_logits_q24
++                .iter()
++                .enumerate()
++                .any(|(other, score)| {
++                    other != target.action_index
++                        && output.action_logits_q24[target.action_index] - score
++                            < target.minimum_margin_q24
++                })
+         {
+             return Err(CellHeadEditErrorV1::TargetViolation(index));
+         }
+@@ -222,7 +226,10 @@ fn validate_plan(
+         return Err(CellHeadEditErrorV1::InvalidMask);
+     }
+     if plan.action_updates.len() != parent.action_width()
+-        || plan.action_updates.iter().any(|row| row.len() != plan.coordinates.len())
++        || plan
++            .action_updates
++            .iter()
++            .any(|row| row.len() != plan.coordinates.len())
+     {
+         return Err(CellHeadEditErrorV1::UpdateShapeMismatch);
+     }
+@@ -232,9 +239,10 @@ fn validate_plan(
+     {
+         return Err(CellHeadEditErrorV1::ObservationCount);
+     }
+-    if guards.iter().any(|guard| {
+-        !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&guard.maximum_logit_change_q24)
+-    }) {
++    if guards
++        .iter()
++        .any(|guard| !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&guard.maximum_logit_change_q24))
++    {
+         return Err(CellHeadEditErrorV1::InvalidGuardTolerance);
+     }
+     if targets.iter().any(|target| {
+@@ -250,15 +258,17 @@ fn quantize_delta(delta: ExactCellHeadDeltaV1) -> Result<i64, CellHeadEditErrorV
+     if delta.denominator <= 0 {
+         return Err(CellHeadEditErrorV1::InvalidRational);
+     }
+-    let scaled = delta.numerator.checked_mul(SCALE)
++    let scaled = delta
++        .numerator
++        .checked_mul(SCALE)
+         .ok_or(CellHeadEditErrorV1::ArithmeticRange)?;
+     let quotient = scaled / delta.denominator;
+     let remainder = (scaled % delta.denominator).abs();
+     let complement = delta.denominator - remainder;
+-    let round_away = remainder > complement
+-        || (remainder == complement && quotient % 2 != 0);
++    let round_away = remainder > complement || (remainder == complement && quotient % 2 != 0);
+     let rounded = if round_away {
+-        quotient.checked_add(scaled.signum())
++        quotient
++            .checked_add(scaled.signum())
+             .ok_or(CellHeadEditErrorV1::ArithmeticRange)?
+     } else {
+         quotient
+@@ -271,8 +281,12 @@ fn unique_action(output: &CellHeadOutputV1) -> Option<usize> {
+         return None;
+     }
+     let best = output.action_logits_q24.iter().max()?;
+-    let mut winners = output.action_logits_q24.iter().enumerate()
+-        .filter(|(_, score)| *score == best).map(|(index, _)| index);
++    let mut winners = output
++        .action_logits_q24
++        .iter()
++        .enumerate()
++        .filter(|(_, score)| *score == best)
++        .map(|(index, _)| index);
+     let first = winners.next()?;
+     winners.next().is_none().then_some(first)
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs b/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs
+index 93bc8b8235..ec57f299d0 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs
+@@ -45,11 +45,18 @@ fn parent(width: usize, bias: Vec<i64>) -> CellHeadV1 {
+     let generation = must(Generation::new(7));
+     let encoder = Digest32::of_bytes(b"cell-head-edit-test-encoder");
+     let weights = vec![0; 4 * width];
+-    let digest = canonical_cell_head_digest_v1(
+-        &cell, generation, encoder, width, 2, &weights, &bias, Q / 2,
+-    );
++    let digest =
++        canonical_cell_head_digest_v1(&cell, generation, encoder, width, 2, &weights, &bias, Q / 2);
+     must(CellHeadV1::new(
+-        cell, generation, encoder, digest, width, 2, weights, bias, Q / 2,
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        2,
++        weights,
++        bias,
++        Q / 2,
+     ))
+ }
+ 
+@@ -62,17 +69,26 @@ fn batch(head: &CellHeadV1, values: Vec<i64>) -> SharedFeatureBatchV1 {
+         input_features_q24: values,
+     };
+     let mut owner = must(SharedEncoderOwnerV1::new(
+-        head.encoder_digest(), head.generation(), RecordedFeatures,
++        head.encoder_digest(),
++        head.generation(),
++        RecordedFeatures,
+     ));
+     must(owner.encode_for_cells(&request, std::slice::from_ref(head.cell_id())))
+ }
+ 
+ fn delta(numerator: i128, denominator: i128) -> ExactCellHeadDeltaV1 {
+-    ExactCellHeadDeltaV1 { numerator, denominator }
++    ExactCellHeadDeltaV1 {
++        numerator,
++        denominator,
++    }
+ }
+ 
+ fn target(batch: &SharedFeatureBatchV1) -> CellHeadEditTargetV1<'_> {
+-    CellHeadEditTargetV1 { batch, action_index: 0, minimum_margin_q24: 1 }
++    CellHeadEditTargetV1 {
++        batch,
++        action_index: 0,
++        minimum_margin_q24: 1,
++    }
+ }
+ 
+ #[test]
+@@ -88,14 +104,28 @@ fn full_width_native_head_preserves_unedited_rows_and_reloads_exactly() {
+         action_updates: vec![vec![delta(0, 1)], vec![delta(2, 1)]],
+     };
+     let result = must(materialize_cell_head_edit_v1(
+-        &old, &plan,
+-        &[CellHeadEditGuardV1 { batch: &guard, maximum_logit_change_q24: 0 }],
+-        &[CellHeadEditTargetV1 { batch: &edit, action_index: 1, minimum_margin_q24: Q }],
++        &old,
++        &plan,
++        &[CellHeadEditGuardV1 {
++            batch: &guard,
++            maximum_logit_change_q24: 0,
++        }],
++        &[CellHeadEditTargetV1 {
++            batch: &edit,
++            action_index: 1,
++            minimum_margin_q24: Q,
++        }],
+     ));
+     let reloaded = must(CellHeadV1::new(
+-        result.head.cell_id().clone(), result.head.generation(), result.head.encoder_digest(),
+-        result.head.head_digest(), 3072, 2, result.head.weights_q24().to_vec(),
+-        result.head.bias_q24().to_vec(), result.head.abstain_threshold_q24(),
++        result.head.cell_id().clone(),
++        result.head.generation(),
++        result.head.encoder_digest(),
++        result.head.head_digest(),
++        3072,
++        2,
++        result.head.weights_q24().to_vec(),
++        result.head.bias_q24().to_vec(),
++        result.head.abstain_threshold_q24(),
+     ));
+     let mut expected_weights = old.weights_q24().to_vec();
+     expected_weights[6143] = 2 * Q;
+@@ -105,17 +135,25 @@ fn full_width_native_head_preserves_unedited_rows_and_reloads_exactly() {
+     assert_eq!(result.head, reloaded);
+     assert_eq!(result.target_outputs, vec![must(reloaded.evaluate(&edit))]);
+     assert_eq!(result.guard_outputs[0].action_logits_q24.as_ref(), &[Q, 0]);
+-    assert_eq!(result.target_outputs[0].action_logits_q24.as_ref(), &[Q, 2 * Q]);
++    assert_eq!(
++        result.target_outputs[0].action_logits_q24.as_ref(),
++        &[Q, 2 * Q]
++    );
+ }
+ 
+ #[test]
+ fn quantization_uses_nearest_even_for_signed_half_ties() {
+-    let observed = [-7, -5, -3, -1, 1, 3, 5, 7].map(|n| {
+-        must(quantize_delta(delta(n, 2 * i128::from(Q))))
+-    });
++    let observed =
++        [-7, -5, -3, -1, 1, 3, 5, 7].map(|n| must(quantize_delta(delta(n, 2 * i128::from(Q)))));
+     assert_eq!(observed, [-4, -2, -2, 0, 0, 2, 2, 4]);
+-    assert_eq!(quantize_delta(delta(1, 0)), Err(CellHeadEditErrorV1::InvalidRational));
+-    assert_eq!(quantize_delta(delta(i128::MAX, 1)), Err(CellHeadEditErrorV1::ArithmeticRange));
++    assert_eq!(
++        quantize_delta(delta(1, 0)),
++        Err(CellHeadEditErrorV1::InvalidRational)
++    );
++    assert_eq!(
++        quantize_delta(delta(i128::MAX, 1)),
++        Err(CellHeadEditErrorV1::ArithmeticRange)
++    );
+ }
+ 
+ #[test]
+@@ -126,20 +164,40 @@ fn exact_real_guard_can_fail_after_quantization_and_must_be_rejected() {
+     // increments round to (1, 0), which changes the native logit by 1.
+     let plan = CellHeadEditPlanV1 {
+         parent_head_digest: old.head_digest(),
+-        coordinates: vec![CellHeadEditCoordinateV1::Feature(0), CellHeadEditCoordinateV1::Feature(1)],
+-        action_updates: vec![vec![delta(0, 1); 2], vec![delta(1, i128::from(Q)), delta(-1, 2 * i128::from(Q))]],
++        coordinates: vec![
++            CellHeadEditCoordinateV1::Feature(0),
++            CellHeadEditCoordinateV1::Feature(1),
++        ],
++        action_updates: vec![
++            vec![delta(0, 1); 2],
++            vec![delta(1, i128::from(Q)), delta(-1, 2 * i128::from(Q))],
++        ],
+     };
+-    assert_eq!(materialize_cell_head_edit_v1(
+-        &old, &plan,
+-        &[CellHeadEditGuardV1 { batch: &observed, maximum_logit_change_q24: 0 }],
+-        &[target(&observed)],
+-    ), Err(CellHeadEditErrorV1::GuardViolation(0)));
++    assert_eq!(
++        materialize_cell_head_edit_v1(
++            &old,
++            &plan,
++            &[CellHeadEditGuardV1 {
++                batch: &observed,
++                maximum_logit_change_q24: 0
++            }],
++            &[target(&observed)],
++        ),
++        Err(CellHeadEditErrorV1::GuardViolation(0))
++    );
+     let accepted = must(materialize_cell_head_edit_v1(
+-        &old, &plan,
+-        &[CellHeadEditGuardV1 { batch: &observed, maximum_logit_change_q24: 1 }],
++        &old,
++        &plan,
++        &[CellHeadEditGuardV1 {
++            batch: &observed,
++            maximum_logit_change_q24: 1,
++        }],
+         &[target(&observed)],
+     ));
+-    assert_eq!(accepted.guard_outputs[0].action_logits_q24.as_ref(), &[Q, 1]);
++    assert_eq!(
++        accepted.guard_outputs[0].action_logits_q24.as_ref(),
++        &[Q, 1]
++    );
+ }
+ 
+ #[test]
+@@ -151,11 +209,18 @@ fn score_tolerance_cannot_override_a_changed_guard_action() {
+         coordinates: vec![CellHeadEditCoordinateV1::Bias],
+         action_updates: vec![vec![delta(1, i128::from(Q))], vec![delta(0, 1)]],
+     };
+-    assert_eq!(materialize_cell_head_edit_v1(
+-        &old, &plan,
+-        &[CellHeadEditGuardV1 { batch: &observed, maximum_logit_change_q24: 1 }],
+-        &[target(&observed)],
+-    ), Err(CellHeadEditErrorV1::GuardViolation(0)));
++    assert_eq!(
++        materialize_cell_head_edit_v1(
++            &old,
++            &plan,
++            &[CellHeadEditGuardV1 {
++                batch: &observed,
++                maximum_logit_change_q24: 1
++            }],
++            &[target(&observed)],
++        ),
++        Err(CellHeadEditErrorV1::GuardViolation(0))
++    );
+ }
+ 
+ #[test]
+@@ -167,19 +232,27 @@ fn parent_mask_and_shape_are_checked_before_candidate_construction() {
+         coordinates: vec![CellHeadEditCoordinateV1::Bias],
+         action_updates: vec![vec![delta(1, i128::from(Q))], vec![delta(0, 1)]],
+     };
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::ParentIdentityMismatch));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::ParentIdentityMismatch)
++    );
+     plan.parent_head_digest = old.head_digest();
+     plan.coordinates = vec![CellHeadEditCoordinateV1::Feature(0); 2];
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::InvalidMask));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::InvalidMask)
++    );
+     plan.coordinates = vec![CellHeadEditCoordinateV1::Feature(2)];
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::InvalidMask));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::InvalidMask)
++    );
+     plan.coordinates = vec![CellHeadEditCoordinateV1::Bias];
+     plan.action_updates.pop();
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::UpdateShapeMismatch));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::UpdateShapeMismatch)
++    );
+ }
+ 
+ #[test]
+@@ -191,14 +264,22 @@ fn subquantum_change_parameter_overflow_and_output_overflow_fail_closed() {
+         coordinates: vec![CellHeadEditCoordinateV1::Feature(0)],
+         action_updates: vec![vec![delta(1, 4 * i128::from(Q))], vec![delta(0, 1)]],
+     };
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::NoQuantizedChange));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::NoQuantizedChange)
++    );
+     plan.action_updates[0][0] = delta(9, 1);
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::ParameterRange));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::ParameterRange)
++    );
+     plan.action_updates[0][0] = delta(8, 1);
+-    assert_eq!(materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
+-        Err(CellHeadEditErrorV1::Head(CellHeadError::OutputRangeViolation)));
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::Head(
++            CellHeadError::OutputRangeViolation
++        ))
++    );
+ }
+ 
+ #[test]
+@@ -214,9 +295,18 @@ fn a_target_requires_actual_native_nonabstention_and_the_declared_margin() {
+             coordinates: vec![CellHeadEditCoordinateV1::Bias],
+             action_updates: vec![vec![delta(1, i128::from(Q))], vec![delta(0, 1)]],
+         };
+-        assert_eq!(materialize_cell_head_edit_v1(
+-            &old, &plan, &[],
+-            &[CellHeadEditTargetV1 { batch: &observed, action_index: 0, minimum_margin_q24: 2 }],
+-        ), Err(expected));
++        assert_eq!(
++            materialize_cell_head_edit_v1(
++                &old,
++                &plan,
++                &[],
++                &[CellHeadEditTargetV1 {
++                    batch: &observed,
++                    action_index: 0,
++                    minimum_margin_q24: 2
++                }],
++            ),
++            Err(expected)
++        );
+     }
+ }

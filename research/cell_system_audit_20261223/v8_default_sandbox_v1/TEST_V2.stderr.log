@@ -1,0 +1,20 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+   Compiling v8 v150.4.0
+   Compiling paste v1.0.15
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling bitflags v2.13.2
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-v8-poc v0.0.0 (/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223/codex-rs/v8-poc)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.53s
+────────────
+ Nextest run ID 361d6a6a-5c02-44d4-8753-7b042bd72530 with nextest profile: local
+    Starting 6 tests across 1 binary
+        PASS [   0.008s] (1/6) codex-v8-poc tests::evaluates_integer_addition
+        PASS [   0.007s] (2/6) codex-v8-poc tests::evaluates_string_concatenation
+        PASS [   0.004s] (3/6) codex-v8-poc tests::exposes_embedded_v8_version
+        PASS [   0.004s] (4/6) codex-v8-poc tests::exposes_expected_bazel_target
+        PASS [   0.008s] (5/6) codex-v8-poc tests::parses_crdtp_dispatchable_messages
+        PASS [   0.004s] (6/6) codex-v8-poc tests::sandbox_feature_matches_linked_v8
+────────────
+     Summary [   0.036s] 6 tests run: 6 passed, 0 skipped

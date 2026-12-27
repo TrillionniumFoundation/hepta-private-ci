@@ -1,0 +1,3370 @@
+{
+  "kappa": 1.0,
+  "protected": true,
+  "analytic_update": [
+    [
+      2.9444389791664394
+    ],
+    [
+      -0.9156616464798892
+    ],
+    [
+      0.0
+    ]
+  ],
+  "analytic_energy": 9.423624277233214,
+  "analytic_KL": 0.44478231261599277,
+  "analytic_objective": 9.868406589849208,
+  "analytic_path_nll_multiplier": 133.30800288073863,
+  "analytic_equality_multiplier": -2.380015793089809,
+  "solver_report": {
+    "schema": "pft.functional-kl-floor.v1",
+    "accepted": true,
+    "general_infeasibility_proven": false,
+    "ordinary_F64_diagnostics_only": true,
+    "counts": {
+      "inner_solves": 27,
+      "lbfgs_objective_requests": 208,
+      "lbfgs_objective_gradient_evaluations": 208,
+      "lbfgs_callback_iterations": 153,
+      "lbfgs_reported_iterations": 153,
+      "lbfgs_reported_nfev": 208,
+      "lbfgs_reported_njev": 208,
+      "inner_budget_exhaustions": 0,
+      "lbfgs_numerical_failures": 0,
+      "grouped_evaluations": 255,
+      "refinement_grouped_evaluations": 45,
+      "diagnostic_grouped_evaluations": 2,
+      "original_diagnostic_requests": 29,
+      "full_vocabulary_evaluations": 29,
+      "dual_lower_evaluations": 29,
+      "bracket_evaluations": 9,
+      "bisection_evaluations": 18,
+      "refinement_calls": 27,
+      "refinement_evaluations": 45,
+      "refinement_hvp_evaluations": 54,
+      "refinement_jacobi_builds": 18,
+      "refinement_cg_iterations": 36,
+      "refinement_steps_attempted": 18,
+      "refinement_steps_accepted": 18,
+      "refinement_backtracking_evaluations": 18,
+      "network_forward_calls": 0,
+      "network_backprop_calls": 0
+    },
+    "inner_trace": [
+      {
+        "index": 1,
+        "stage": "bracket",
+        "multiplier": 1.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 4,
+        "optimizer_nfev": 6,
+        "optimizer_njev": 6,
+        "objective_requests": 6,
+        "objective_gradient_evaluations": 6,
+        "callback_iterations": 4,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 0.6439575259253352,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 4.069478968588023e-11,
+          "initial_objective": 0.6439575259253352,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 4.069478968588023e-11,
+          "final_gradient_target": 1e-10,
+          "final_objective": 0.6439575259253352
+        },
+        "original": {
+          "objective": 0.044374994965549634,
+          "energy": 0.04222412569131006,
+          "calibration_kl": 0.002150869274239575,
+          "minimum_unclipped_row_kl": 0.002150869274239575,
+          "path_loss": 0.5995825309597855,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.5490407957912163,
+          "conditional_target_probabilities_F64": [
+            0.5490407957912163
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 1.0,
+          "equality_multiplier": [
+            [
+              -0.15989194419623984
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.5482892365722349,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 4.0694887592894016e-11,
+          "original_stationarity_Frobenius_norm": 6.436189315871088e-11,
+          "original_tangent_stationarity_norm": 4.0694887592893634e-11,
+          "dual_lower_diagnostic": 0.5926642315377846,
+          "reduced_energy": 0.04222412569131008,
+          "energy_identity_error": 2.0816681711721685e-17,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 0.0,
+            "complete_gradient": 1.0123251453492487e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 1.0,
+          "negative_gap_roundoff_allowance": 8.526512829121202e-14,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 4.069478968588023e-11,
+        "full_grouped_kl_difference": 0.0
+      },
+      {
+        "index": 2,
+        "stage": "bracket",
+        "multiplier": 2.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 11,
+        "optimizer_njev": 11,
+        "objective_requests": 11,
+        "objective_gradient_evaluations": 11,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 1.2070021573445562,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 2.240868501056506e-10,
+              "gradient_target": 1e-10,
+              "objective_before": 1.2070021573445562,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.4969530724296291e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 3.655656377514301e-26,
+                "actual_relative_residual": 1.6313569385221676e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 1.2070021573445564,
+                  "gradient_norm": 2.2887833992611187e-16,
+                  "squared_gradient_norm_ratio": 1.0432217805600279e-12,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 2.240868501056506e-10,
+          "initial_objective": 1.2070021573445562,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.2887833992611187e-16,
+          "final_gradient_target": 1e-10,
+          "final_objective": 1.2070021573445564
+        },
+        "original": {
+          "objective": 0.14762490815789672,
+          "energy": 0.14047449186838326,
+          "calibration_kl": 0.0071504162895134615,
+          "minimum_unclipped_row_kl": 0.0071504162895134615,
+          "path_loss": 0.5296886245933298,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.5887882753271113,
+          "conditional_target_probabilities_F64": [
+            0.5887882753271113
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 2.0,
+          "equality_multiplier": [
+            [
+              -0.29162528021973916
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.9567906604115584,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 2.986616871941339e-16,
+          "original_stationarity_Frobenius_norm": 4.871083751574258e-16,
+          "original_tangent_stationarity_norm": 2.9753608824499887e-16,
+          "dual_lower_diagnostic": 1.104415568569455,
+          "reduced_energy": 0.1404744918683833,
+          "energy_identity_error": 2.7755575615628914e-17,
+          "target_range_error": 0.0,
+          "calibration_range_error": 5.551115123125783e-17,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.3877787807814457e-16,
+            "complete_gradient": 8.179068727132582e-17
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 1.0,
+          "negative_gap_roundoff_allowance": 8.526512829121202e-14,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.2887833992611187e-16,
+        "full_grouped_kl_difference": 1.3877787807814457e-16
+      },
+      {
+        "index": 3,
+        "stage": "bracket",
+        "multiplier": 4.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 2.1620271859071956,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 7.182720992210706e-09,
+              "gradient_target": 1e-10,
+              "objective_before": 2.1620271859071956,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 8.475093505213205e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 1.1698100408045763e-24,
+                "actual_relative_residual": 1.6286446906028725e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 2.162027185907196,
+                  "gradient_norm": 2.482534153247273e-16,
+                  "squared_gradient_norm_ratio": 1.194572382933817e-15,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 7.182720992210706e-09,
+          "initial_objective": 2.1620271859071956,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.482534153247273e-16,
+          "final_gradient_target": 1e-10,
+          "final_objective": 2.162027185907196
+        },
+        "original": {
+          "objective": 0.4311473430716985,
+          "energy": 0.41030447741929027,
+          "calibration_kl": 0.020842865652408227,
+          "minimum_unclipped_row_kl": 0.020842865652408227,
+          "path_loss": 0.4327199607088743,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.6487421396584342,
+          "conditional_target_probabilities_F64": [
+            0.6487421396584342
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 4.0,
+          "equality_multiplier": [
+            [
+              -0.4983397410545023
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 1.5257066652852949,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 5.950836838078909e-16,
+          "original_stationarity_Frobenius_norm": 9.566618574882216e-16,
+          "original_tangent_stationarity_norm": 5.950721764899977e-16,
+          "dual_lower_diagnostic": 1.9568540083569934,
+          "reduced_energy": 0.41030447741929044,
+          "energy_identity_error": 1.6653345369377348e-16,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 0.0,
+            "complete_gradient": 3.4731163172223666e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 1.0,
+          "negative_gap_roundoff_allowance": 1.3008957455030795e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.482534153247273e-16,
+        "full_grouped_kl_difference": 0.0
+      },
+      {
+        "index": 4,
+        "stage": "bracket",
+        "multiplier": 8.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 7,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 7,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 3.6485182706348027,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 1.0715420195013147e-08,
+              "gradient_target": 1.4243492352932021e-10,
+              "objective_before": 3.6485182706348027,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 8.67353948131622e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 4.1359030627651384e-25,
+                "actual_relative_residual": 3.8597675009421915e-17,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999999,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 3.6485182706348027,
+                  "gradient_norm": 1.1102230246251565e-16,
+                  "squared_gradient_norm_ratio": 1.0734999963712308e-16,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.0715420195013147e-08,
+          "initial_objective": 3.6485182706348027,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.1102230246251565e-16,
+          "final_gradient_target": 1.4243492303846077e-10,
+          "final_objective": 3.6485182706348027
+        },
+        "original": {
+          "objective": 1.0656776155315257,
+          "energy": 1.014385365048612,
+          "calibration_kl": 0.05129225048291372,
+          "minimum_unclipped_row_kl": 0.05129225048291372,
+          "path_loss": 0.3228550818879096,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.7240787788946417,
+          "conditional_target_probabilities_F64": [
+            0.7240787788946417
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 8.0,
+          "equality_multiplier": [
+            [
+              -0.7833483416848122
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 2.1724943000028722,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.6021483794827828e-16,
+          "original_stationarity_Frobenius_norm": 1.942890293094024e-16,
+          "original_tangent_stationarity_norm": 1.554312234475219e-16,
+          "dual_lower_diagnostic": 3.238171915534398,
+          "reduced_energy": 1.014385365048612,
+          "energy_identity_error": 0.0,
+          "target_range_error": 0.0,
+          "calibration_range_error": 1.1102230246251565e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.7755575615628914e-17,
+            "complete_gradient": 8.032371596709319e-17
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 1.0656776155315257,
+          "negative_gap_roundoff_allowance": 1.8523800520167175e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.1102230246251565e-16,
+        "full_grouped_kl_difference": 2.7755575615628914e-17
+      },
+      {
+        "index": 5,
+        "stage": "bracket",
+        "multiplier": 16.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 7,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 7,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 5.768598009037213,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 3.018053783792208e-11,
+          "initial_objective": 5.768598009037213,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 3.018053783792208e-11,
+          "final_gradient_target": 2.0564123905192867e-10,
+          "final_objective": 5.768598009037213
+        },
+        "original": {
+          "objective": 2.220417065764564,
+          "energy": 2.114415959940623,
+          "calibration_kl": 0.1060011058239406,
+          "minimum_unclipped_row_kl": 0.1060011058239406,
+          "path_loss": 0.22176130895454058,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.801106558477554,
+          "conditional_target_probabilities_F64": [
+            0.8011065584775539
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 16.0,
+          "equality_multiplier": [
+            [
+              -1.1304183651784412
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 2.72748823307184,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 3.018039368292482e-11,
+          "original_stationarity_Frobenius_norm": 4.070601878881589e-11,
+          "original_tangent_stationarity_norm": 3.0180393682873766e-11,
+          "dual_lower_diagnostic": 4.947905298836404,
+          "reduced_energy": 2.114415959940623,
+          "energy_identity_error": 0.0,
+          "target_range_error": 0.0,
+          "calibration_range_error": 1.1102230246251565e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.3877787807814457e-16,
+            "complete_gradient": 4.668943998993979e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 2.220417065764564,
+          "negative_gap_roundoff_allowance": 2.3255963410564165e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 3.018053783792208e-11,
+        "full_grouped_kl_difference": 1.3877787807814457e-16
+      },
+      {
+        "index": 6,
+        "stage": "bracket",
+        "multiplier": 32.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 7,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 7,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 8.582021037993224,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.7312529543019333e-11,
+          "initial_objective": 8.582021037993224,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.7312529543019333e-11,
+          "final_gradient_target": 2.762313690249829e-10,
+          "final_objective": 8.582021037993224
+        },
+        "original": {
+          "objective": 4.003859340574052,
+          "energy": 3.815188461670814,
+          "calibration_kl": 0.18867087890323814,
+          "minimum_unclipped_row_kl": 0.18867087890323814,
+          "path_loss": 0.1430675530443491,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.8666955189970673,
+          "conditional_target_probabilities_F64": [
+            0.8666955189970673
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 32.0,
+          "equality_multiplier": [
+            [
+              -1.5173858291565043
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 2.9367762770175525,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.731279732442695e-11,
+          "original_stationarity_Frobenius_norm": 2.531274079490649e-11,
+          "original_tangent_stationarity_norm": 1.7312797324094306e-11,
+          "dual_lower_diagnostic": 6.940635617591605,
+          "reduced_energy": 3.815188461670815,
+          "energy_identity_error": 8.881784197001252e-16,
+          "target_range_error": 0.0,
+          "calibration_range_error": 2.220446049250313e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 5.551115123125783e-17,
+            "complete_gradient": 4.653350887966259e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 4.003859340574052,
+          "negative_gap_roundoff_allowance": 3.413895803340141e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.7312529543019333e-11,
+        "full_grouped_kl_difference": 5.551115123125783e-17
+      },
+      {
+        "index": 7,
+        "stage": "bracket",
+        "multiplier": 64.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 7,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 7,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 12.125796730094322,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.6424975728732458e-11,
+          "initial_objective": 12.125796730094322,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.6424975728732458e-11,
+          "final_gradient_target": 3.5135010572926195e-10,
+          "final_objective": 12.125796730094322
+        },
+        "original": {
+          "objective": 6.4717087610643524,
+          "energy": 6.172344839798175,
+          "calibration_kl": 0.2993639212661773,
+          "minimum_unclipped_row_kl": 0.2993639212661773,
+          "path_loss": 0.08834512451609326,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9154448797261813,
+          "conditional_target_probabilities_F64": [
+            0.9154448797261813
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 64.0,
+          "equality_multiplier": [
+            [
+              -1.9282947117415772
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 2.371317128226732,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.6425001003012273e-11,
+          "original_stationarity_Frobenius_norm": 2.2008699918804907e-11,
+          "original_tangent_stationarity_norm": 1.6425001003010606e-11,
+          "dual_lower_diagnostic": 8.843025889291084,
+          "reduced_energy": 6.172344839798177,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 2.220446049250313e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 9.531017157880041e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 6.4717087610643524,
+          "negative_gap_roundoff_allowance": 5.518110777755128e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.6424975728732458e-11,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 8,
+        "stage": "bracket",
+        "multiplier": 128.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 8,
+        "optimizer_nfev": 9,
+        "optimizer_njev": 9,
+        "objective_requests": 9,
+        "objective_gradient_evaluations": 9,
+        "callback_iterations": 8,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.42973507177451,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 2.320361701818557e-12,
+          "initial_objective": 16.42973507177451,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.320361701818557e-12,
+          "final_gradient_target": 4.2947882167889314e-10,
+          "final_objective": 16.42973507177451
+        },
+        "original": {
+          "objective": 9.658631684756664,
+          "energy": 9.22260291353452,
+          "calibration_kl": 0.4360287712221448,
+          "minimum_unclipped_row_kl": 0.4360287712221448,
+          "path_loss": 0.052899245211076903,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9484755711241892,
+          "conditional_target_probabilities_F64": [
+            0.9484755711241892
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 128.0,
+          "equality_multiplier": [
+            [
+              -2.3546440304152183
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.20556170541136964,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 2.3204598498336853e-12,
+          "original_stationarity_Frobenius_norm": 2.9262910862375365e-12,
+          "original_tangent_stationarity_norm": 2.320459845345166e-12,
+          "dual_lower_diagnostic": 9.864193390168033,
+          "reduced_energy": 9.222602913534523,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.1102230246251565e-16,
+            "complete_gradient": 1.3403887637662784e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.658631684756664,
+          "negative_gap_roundoff_allowance": 8.235444697183422e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.320361701818557e-12,
+        "full_grouped_kl_difference": 1.1102230246251565e-16
+      },
+      {
+        "index": 9,
+        "stage": "bracket",
+        "multiplier": 256.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 9,
+        "optimizer_nfev": 10,
+        "optimizer_njev": 10,
+        "objective_requests": 10,
+        "objective_gradient_evaluations": 10,
+        "callback_iterations": 9,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 21.521457993042922,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 2.4675244066117624e-08,
+              "gradient_target": 5.09887491193805e-10,
+              "objective_before": 21.521457993042922,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 6.956544212193027e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 3.8586002881162986e-23,
+                "actual_relative_residual": 1.563753646276864e-15,
+                "merit_slope_over_gradient_norm_squared": -1.0000000000000002,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 21.521457993042922,
+                  "gradient_norm": 3.76822190084106e-15,
+                  "squared_gradient_norm_ratio": 2.3321153347574616e-14,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 2.4675244066117624e-08,
+          "initial_objective": 21.521457993042922,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 3.76822190084106e-15,
+          "final_gradient_target": 5.098874908318842e-10,
+          "final_objective": 21.521457993042922
+        },
+        "original": {
+          "objective": 13.594777711347177,
+          "energy": 12.999262665341739,
+          "calibration_kl": 0.5955150460054381,
+          "minimum_unclipped_row_kl": 0.5955150460054381,
+          "path_loss": 0.03096359485037399,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9695108676217703,
+          "conditional_target_probabilities_F64": [
+            0.9695108676217703
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 256.0,
+          "equality_multiplier": [
+            [
+              -2.7923864549560733
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -5.204403081517206,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 2.0173396973056706e-15,
+          "original_stationarity_Frobenius_norm": 3.0652009135941955e-15,
+          "original_tangent_stationarity_norm": 2.0062808300161304e-15,
+          "dual_lower_diagnostic": 8.39037462982997,
+          "reduced_energy": 12.999262665341742,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 1.8565815244351385e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 13.594777711347177,
+          "negative_gap_roundoff_allowance": 1.1591604656485268e-12,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 3.76822190084106e-15,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 10,
+        "stage": "bisection",
+        "multiplier": 192.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 7,
+        "optimizer_nfev": 9,
+        "optimizer_njev": 9,
+        "objective_requests": 9,
+        "objective_gradient_evaluations": 9,
+        "callback_iterations": 7,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 19.310875719962894,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 3.3170827789354147e-09,
+              "gradient_target": 4.762669364267415e-10,
+              "objective_before": 19.310875719962894,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 2.6390823271304796e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 2.6157747720008353e-24,
+                "actual_relative_residual": 7.885768750215943e-16,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999998,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 19.310875719962894,
+                  "gradient_norm": 1.2560739669470201e-15,
+                  "squared_gradient_norm_ratio": 1.4338965176421866e-13,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 3.3170827789354147e-09,
+          "initial_objective": 19.310875719962894,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.2560739669470201e-15,
+          "final_gradient_target": 4.762669364210534e-10,
+          "final_objective": 19.310875719962894
+        },
+        "original": {
+          "objective": 11.868290689691964,
+          "energy": 11.341509736394785,
+          "calibration_kl": 0.5267809532971794,
+          "minimum_unclipped_row_kl": 0.5267809532971794,
+          "path_loss": 0.038763463699327746,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9619782250080965,
+          "conditional_target_probabilities_F64": [
+            0.9619782250080965
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 192.0,
+          "equality_multiplier": [
+            [
+              -2.609479991752976
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -2.4057274921387837,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 7.324106877635581e-16,
+          "original_stationarity_Frobenius_norm": 8.881784197001252e-16,
+          "original_tangent_stationarity_norm": 7.105427357601002e-16,
+          "dual_lower_diagnostic": 9.46256319755318,
+          "reduced_energy": 11.341509736394789,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 0.0,
+            "complete_gradient": 1.2673276707397546e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 11.868290689691964,
+          "negative_gap_roundoff_allowance": 1.0119513282539826e-12,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.2560739669470201e-15,
+        "full_grouped_kl_difference": 0.0
+      },
+      {
+        "index": 11,
+        "stage": "bisection",
+        "multiplier": 160.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 6,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 6,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 17.981641815513328,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 7.867052483038324e-08,
+              "gradient_target": 4.551382644138276e-10,
+              "objective_before": 17.981641815513328,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 0.00013147232681215147,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 5.692541347018166e-23,
+                "actual_relative_residual": 7.235926491264053e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0000000000000007,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 17.981641815513328,
+                  "gradient_norm": 1.6011864169946884e-15,
+                  "squared_gradient_norm_ratio": 4.142473126067129e-16,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 7.867052483038324e-08,
+          "initial_objective": 17.981641815513328,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.6011864169946884e-15,
+          "final_gradient_target": 4.5513826247568307e-10,
+          "final_objective": 17.981641815513328
+        },
+        "original": {
+          "objective": 10.842593357138838,
+          "energy": 10.357541898469181,
+          "calibration_kl": 0.48505145866965677,
+          "minimum_unclipped_row_kl": 0.48505145866965677,
+          "path_loss": 0.044619052864840525,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9563617357113545,
+          "conditional_target_probabilities_F64": [
+            0.9563617357113545
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 160.0,
+          "equality_multiplier": [
+            [
+              -2.4944442051216336
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -1.0678786436336085,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 3.553893094995144e-15,
+          "original_stationarity_Frobenius_norm": 5.705509468225499e-15,
+          "original_tangent_stationarity_norm": 3.553823728406968e-15,
+          "dual_lower_diagnostic": 9.77471471350523,
+          "reduced_energy": 10.357541898469186,
+          "energy_identity_error": 5.329070518200751e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.6653345369377348e-16,
+            "complete_gradient": 1.966516265465702e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 10.842593357138838,
+          "negative_gap_roundoff_allowance": 9.244951136058863e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.6011864169946884e-15,
+        "full_grouped_kl_difference": 1.6653345369377348e-16
+      },
+      {
+        "index": 12,
+        "stage": "bisection",
+        "multiplier": 144.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 6,
+        "optimizer_nfev": 11,
+        "optimizer_njev": 11,
+        "objective_requests": 11,
+        "objective_gradient_evaluations": 11,
+        "callback_iterations": 6,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 17.238653836413164,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 6.336162195952726e-10,
+              "gradient_target": 4.4299463153359274e-10,
+              "objective_before": 17.238653836413164,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.1959524460042486e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 8.77357530603432e-25,
+                "actual_relative_residual": 1.384682878168509e-15,
+                "merit_slope_over_gradient_norm_squared": -1.0000000000000016,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 17.23865383641317,
+                  "gradient_norm": 9.930136612989092e-16,
+                  "squared_gradient_norm_ratio": 2.4561669013281607e-12,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 6.336162195952726e-10,
+          "initial_objective": 17.238653836413164,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 9.930136612989092e-16,
+          "final_gradient_target": 4.4299463151759744e-10,
+          "final_objective": 17.23865383641317
+        },
+        "original": {
+          "objective": 10.273829152484522,
+          "energy": 9.812212177670592,
+          "calibration_kl": 0.4616169748139298,
+          "minimum_unclipped_row_kl": 0.4616169748139298,
+          "path_loss": 0.0483668380828378,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9527842054302162,
+          "conditional_target_probabilities_F64": [
+            0.9527842054302162
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 144.0,
+          "equality_multiplier": [
+            [
+              -2.4282955253175187
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -0.42140970787863985,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 2.374804852665277e-15,
+          "original_stationarity_Frobenius_norm": 3.85232991570949e-15,
+          "original_tangent_stationarity_norm": 2.369215818937978e-15,
+          "dual_lower_diagnostic": 9.852419444605882,
+          "reduced_energy": 9.812212177670595,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 1.3768043366800596e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 10.273829152484522,
+          "negative_gap_roundoff_allowance": 8.759993607285868e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 9.930136612989092e-16,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 13,
+        "stage": "bisection",
+        "multiplier": 136.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.843247440085925,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.2731020041451958e-10,
+          "initial_objective": 16.843247440085925,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.2731020041451958e-10,
+          "final_gradient_target": 4.364276209088987e-10,
+          "final_objective": 16.843247440085925
+        },
+        "original": {
+          "objective": 9.972571452698206,
+          "energy": 9.523453414610069,
+          "calibration_kl": 0.44911803808813766,
+          "minimum_unclipped_row_kl": 0.44911803808813766,
+          "path_loss": 0.05051967637785085,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9507352214628289,
+          "conditional_target_probabilities_F64": [
+            0.9507352214628289
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 136.0,
+          "equality_multiplier": [
+            [
+              -2.392513767282271
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -0.10521204931916339,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.27310863569489e-10,
+          "original_stationarity_Frobenius_norm": 1.983042754993226e-10,
+          "original_tangent_stationarity_norm": 1.2731086356948362e-10,
+          "dual_lower_diagnostic": 9.867359403379043,
+          "reduced_energy": 9.52345341461007,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 6.638573078331068e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.972571452698206,
+          "negative_gap_roundoff_allowance": 8.503125843075913e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.2731020041451958e-10,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 14,
+        "stage": "bisection",
+        "multiplier": 132.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.638870003462685,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 2.3670403700221404e-10,
+          "initial_objective": 16.638870003462685,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.3670403700221404e-10,
+          "final_gradient_target": 4.330037374665157e-10,
+          "final_objective": 16.638870003462685
+        },
+        "original": {
+          "objective": 9.817262705571418,
+          "energy": 9.37461183299856,
+          "calibration_kl": 0.4426508725728568,
+          "minimum_unclipped_row_kl": 0.4426508725728568,
+          "path_loss": 0.05167884316584292,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9496337992592826,
+          "conditional_target_probabilities_F64": [
+            0.9496337992592826
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 132.0,
+          "equality_multiplier": [
+            [
+              -2.373855199395896
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.050892438734588846,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 2.367050724062914e-10,
+          "original_stationarity_Frobenius_norm": 3.691137537426364e-10,
+          "original_tangent_stationarity_norm": 2.3670507240628723e-10,
+          "dual_lower_diagnostic": 9.868155144306007,
+          "reduced_energy": 9.374611832998562,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.6653345369377348e-16,
+            "complete_gradient": 1.0366622743543794e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.817262705571418,
+          "negative_gap_roundoff_allowance": 8.370701640590782e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.3670403700221404e-10,
+        "full_grouped_kl_difference": 1.6653345369377348e-16
+      },
+      {
+        "index": 15,
+        "stage": "bisection",
+        "multiplier": 134.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 6,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 6,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.74163825659248,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 9.707948837057544e-10,
+              "gradient_target": 4.347279400684996e-10,
+              "objective_before": 16.74163825659248,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.4943590662331531e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 1.0339757656912846e-25,
+                "actual_relative_residual": 1.0650815976124161e-16,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999999,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.74163825659248,
+                  "gradient_norm": 2.220446049250313e-15,
+                  "squared_gradient_norm_ratio": 5.2314911294267085e-12,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 9.707948837057544e-10,
+          "initial_objective": 16.74163825659248,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.220446049250313e-15,
+          "final_gradient_target": 4.347279400932692e-10,
+          "final_objective": 16.74163825659248
+        },
+        "original": {
+          "objective": 9.89532243571816,
+          "energy": 9.449419094886848,
+          "calibration_kl": 0.445903340831313,
+          "minimum_unclipped_row_kl": 0.445903340831313,
+          "path_loss": 0.051091909111002365,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.950191335278128,
+          "conditional_target_probabilities_F64": [
+            0.950191335278128
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 134.0,
+          "equality_multiplier": [
+            [
+              -2.3832515408671573
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -0.026985627057460576,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 7.588599744428075e-16,
+          "original_stationarity_Frobenius_norm": 1.0877919644084146e-15,
+          "original_tangent_stationarity_norm": 7.582822355128902e-16,
+          "dual_lower_diagnostic": 9.8683368086607,
+          "reduced_energy": 9.449419094886851,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.1102230246251565e-16,
+            "complete_gradient": 1.6211942685711316e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.89532243571816,
+          "negative_gap_roundoff_allowance": 8.437259369644176e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.220446049250313e-15,
+        "full_grouped_kl_difference": 1.1102230246251565e-16
+      },
+      {
+        "index": 16,
+        "stage": "bisection",
+        "multiplier": 133.0,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 6,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 6,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.690400860421963,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 1.1106703923147644e-09,
+              "gradient_target": 4.338689487288511e-10,
+              "objective_before": 16.690400860421963,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.599975426988683e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 2.9245251020114406e-25,
+                "actual_relative_residual": 2.633117009553478e-16,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999998,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.690400860421967,
+                  "gradient_norm": 1.88411095042053e-15,
+                  "squared_gradient_norm_ratio": 2.877680392898904e-12,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.1106703923147644e-09,
+          "initial_objective": 16.690400860421963,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.88411095042053e-15,
+          "final_gradient_target": 4.338689487572391e-10,
+          "final_objective": 16.690400860421967
+        },
+        "original": {
+          "objective": 9.856395121604347,
+          "energy": 9.412113234785584,
+          "calibration_kl": 0.4442818868187633,
+          "minimum_unclipped_row_kl": 0.4442818868187633,
+          "path_loss": 0.051383501795621164,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9499143068274705,
+          "conditional_target_probabilities_F64": [
+            0.9499143068274705
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.0,
+          "equality_multiplier": [
+            [
+              -2.378570379711888
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.011997585273387956,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 4.119810118670014e-16,
+          "original_stationarity_Frobenius_norm": 4.996003610813204e-16,
+          "original_tangent_stationarity_norm": 3.9968028886505636e-16,
+          "dual_lower_diagnostic": 9.868392706877735,
+          "reduced_energy": 9.412113234785586,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.6653345369377348e-16,
+            "complete_gradient": 1.81867919251441e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.856395121604347,
+          "negative_gap_roundoff_allowance": 8.40406794532471e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.88411095042053e-15,
+        "full_grouped_kl_difference": 1.6653345369377348e-16
+      },
+      {
+        "index": 17,
+        "stage": "bisection",
+        "multiplier": 133.5,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 6,
+        "optimizer_nfev": 8,
+        "optimizer_njev": 8,
+        "objective_requests": 8,
+        "objective_gradient_evaluations": 8,
+        "callback_iterations": 6,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.716056007400514,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 7.637659659478054e-10,
+              "gradient_target": 4.342992162289537e-10,
+              "objective_before": 16.716056007400514,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.326128559647942e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 8.894595854715884e-25,
+                "actual_relative_residual": 1.1645708569480468e-15,
+                "merit_slope_over_gradient_norm_squared": -1.000000000000001,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.71605600740051,
+                  "gradient_norm": 6.6018607235733855e-15,
+                  "squared_gradient_norm_ratio": 7.471574170733559e-11,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 7.637659659478054e-10,
+          "initial_objective": 16.716056007400514,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 6.6018607235733855e-15,
+          "final_gradient_target": 4.3429921624845776e-10,
+          "final_objective": 16.71605600740051
+        },
+        "original": {
+          "objective": 9.875884263124089,
+          "energy": 9.430790461701234,
+          "calibration_kl": 0.4450938014228556,
+          "minimum_unclipped_row_kl": 0.4450938014228556,
+          "path_loss": 0.05123724153016045,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9500532517069618,
+          "conditional_target_probabilities_F64": [
+            0.9500532517069618
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 133.5,
+          "equality_multiplier": [
+            [
+              -2.38091518162197
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -0.007483056461581695,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 7.852722901078739e-15,
+          "original_stationarity_Frobenius_norm": 1.2370893888999141e-14,
+          "original_tangent_stationarity_norm": 7.849987762245097e-15,
+          "dual_lower_diagnostic": 9.868401206662508,
+          "reduced_energy": 9.430790461701235,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 1.2612736615675315e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.875884263124089,
+          "negative_gap_roundoff_allowance": 8.420685386844373e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 6.6018607235733855e-15,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 18,
+        "stage": "bisection",
+        "multiplier": 133.25,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.703237575165733,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 4.5286273998163554e-10,
+              "gradient_target": 4.340842761510034e-10,
+              "objective_before": 16.703237575165733,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.0214009738690984e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 5.849050204022881e-25,
+                "actual_relative_residual": 1.2915724098343952e-15,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999987,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.70323757516573,
+                  "gradient_norm": 0.0,
+                  "squared_gradient_norm_ratio": 0.0,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 4.5286273998163554e-10,
+          "initial_objective": 16.703237575165733,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 0.0,
+          "final_gradient_target": 4.3408427616257276e-10,
+          "final_objective": 16.70323757516573
+        },
+        "original": {
+          "objective": 9.8661460825227,
+          "energy": 9.421457940579232,
+          "calibration_kl": 0.444688141943468,
+          "minimum_unclipped_row_kl": 0.444688141943468,
+          "path_loss": 0.05131025510426286,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9499838874557638,
+          "conditional_target_probabilities_F64": [
+            0.9499838874557638
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.25,
+          "equality_multiplier": [
+            [
+              -2.37974383985761
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.0022600155019117316,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.2136689449651572e-15,
+          "original_stationarity_Frobenius_norm": 1.9301603260928013e-15,
+          "original_tangent_stationarity_norm": 1.2106805472569903e-15,
+          "dual_lower_diagnostic": 9.868406098024613,
+          "reduced_energy": 9.421457940579236,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 5.551115123125783e-17,
+            "complete_gradient": 1.2106805472569901e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.8661460825227,
+          "negative_gap_roundoff_allowance": 8.41238211466137e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 0.0,
+        "full_grouped_kl_difference": 5.551115123125783e-17
+      },
+      {
+        "index": 19,
+        "stage": "bisection",
+        "multiplier": 133.375,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.70964907295656,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 2.4349440338526495e-10,
+          "initial_objective": 16.70964907295656,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.4349440338526495e-10,
+          "final_gradient_target": 4.3419179452593463e-10,
+          "final_objective": 16.70964907295656
+        },
+        "original": {
+          "objective": 9.871016767696343,
+          "energy": 9.426125721682567,
+          "calibration_kl": 0.44489104601377605,
+          "minimum_unclipped_row_kl": 0.44489104601377605,
+          "path_loss": 0.051273719252185296,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9500185965606115,
+          "conditional_target_probabilities_F64": [
+            0.9500185965606115
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 133.375,
+          "equality_multiplier": [
+            [
+              -2.3803297751513224
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -0.00261083367934453,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 2.434952151597012e-10,
+          "original_stationarity_Frobenius_norm": 3.795413230145852e-10,
+          "original_tangent_stationarity_norm": 2.4349521515962225e-10,
+          "dual_lower_diagnostic": 9.868405934016998,
+          "reduced_energy": 9.42612572168257,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 0.0,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 0.0,
+            "complete_gradient": 9.74885841918143e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.871016767696343,
+          "negative_gap_roundoff_allowance": 8.416535110623337e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.4349440338526495e-10,
+        "full_grouped_kl_difference": 0.0
+      },
+      {
+        "index": 20,
+        "stage": "bisection",
+        "multiplier": 133.3125,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.706443894933816,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 1,
+            "hvp_evaluations": 0,
+            "jacobi_builds": 0,
+            "cg_iterations": 0,
+            "steps_attempted": 0,
+            "steps_accepted": 0,
+            "backtracking_evaluations": 0
+          },
+          "steps": [],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.2681384691833647e-10,
+          "initial_objective": 16.706443894933816,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 1.2681384691833647e-10,
+          "final_gradient_target": 4.341380474368013e-10,
+          "final_objective": 16.706443894933816
+        },
+        "original": {
+          "objective": 9.868581824189764,
+          "energy": 9.423792211611909,
+          "calibration_kl": 0.4447896125778543,
+          "minimum_unclipped_row_kl": 0.4447896125778543,
+          "path_loss": 0.051291979902440145,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9500012487616756,
+          "conditional_target_probabilities_F64": [
+            0.9500012487616756
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 133.3125,
+          "equality_multiplier": [
+            [
+              -2.38003687364533
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -0.00017523729628463264,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.2681483954540268e-10,
+          "original_stationarity_Frobenius_norm": 1.9766939019575643e-10,
+          "original_tangent_stationarity_norm": 1.2681483954540183e-10,
+          "dual_lower_diagnostic": 9.86840658689348,
+          "reduced_energy": 9.42379221161191,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 1.1737820030091225e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.868581824189764,
+          "negative_gap_roundoff_allowance": 8.414458952918634e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 1.2681384691833647e-10,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 21,
+        "stage": "bisection",
+        "multiplier": 133.28125,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.704840877824793,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 3.491247999825583e-08,
+              "gradient_target": 4.341111639827098e-10,
+              "objective_before": 16.704840877824793,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 8.96788174106968e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 4.963083675318166e-23,
+                "actual_relative_residual": 1.4215786663010229e-15,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999987,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.704840877824793,
+                  "gradient_norm": 4.7207330545682824e-15,
+                  "squared_gradient_norm_ratio": 1.828342211060313e-14,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 3.491247999825583e-08,
+          "initial_objective": 16.704840877824793,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 4.7207330545682824e-15,
+          "final_gradient_target": 4.341111648258548e-10,
+          "final_objective": 16.704840877824793
+        },
+        "original": {
+          "objective": 9.867364053237768,
+          "energy": 9.42262517132302,
+          "calibration_kl": 0.4447388819147483,
+          "minimum_unclipped_row_kl": 0.4447388819147483,
+          "path_loss": 0.051301115682716225,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9499925697986495,
+          "conditional_target_probabilities_F64": [
+            0.9499925697986495
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.28125,
+          "equality_multiplier": [
+            [
+              -2.3798903732682866
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.0010424319962963895,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 3.2346445151795822e-15,
+          "original_stationarity_Frobenius_norm": 4.864753555590494e-15,
+          "original_tangent_stationarity_norm": 3.2345090241742164e-15,
+          "dual_lower_diagnostic": 9.868406485234065,
+          "reduced_energy": 9.422625171323023,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 3.3306690738754696e-16,
+            "complete_gradient": 1.6986125492911936e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.867364053237768,
+          "negative_gap_roundoff_allowance": 8.413420618954122e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 4.7207330545682824e-15,
+        "full_grouped_kl_difference": 3.3306690738754696e-16
+      },
+      {
+        "index": 22,
+        "stage": "bisection",
+        "multiplier": 133.296875,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.70564242206595,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 1.7574267805267504e-08,
+              "gradient_target": 4.3412460646453665e-10,
+              "objective_before": 16.70564242206595,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 6.362553083657583e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 1.6543612251060553e-23,
+                "actual_relative_residual": 9.413542819748066e-16,
+                "merit_slope_over_gradient_norm_squared": -0.999999999999999,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.705642422065953,
+                  "gradient_norm": 4.440892098500626e-16,
+                  "squared_gradient_norm_ratio": 6.385368449669782e-16,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.7574267805267504e-08,
+          "initial_objective": 16.70564242206595,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 4.440892098500626e-16,
+          "final_gradient_target": 4.341246068889122e-10,
+          "final_objective": 16.705642422065953
+        },
+        "original": {
+          "objective": 9.867972963734038,
+          "energy": 9.423208715322623,
+          "calibration_kl": 0.4447642484114145,
+          "minimum_unclipped_row_kl": 0.4447642484114145,
+          "path_loss": 0.051296547337151846,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9499969097029051,
+          "conditional_target_probabilities_F64": [
+            0.9499969097029051
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.296875,
+          "equality_multiplier": [
+            [
+              -2.3799636275659846
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.0004336080163815036,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 6.106226635438361e-16,
+          "original_stationarity_Frobenius_norm": 9.945640348601413e-16,
+          "original_tangent_stationarity_norm": 5.967269455082413e-16,
+          "dual_lower_diagnostic": 9.86840657175042,
+          "reduced_energy": 9.423208715322627,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 9.892186285877023e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.867972963734038,
+          "negative_gap_roundoff_allowance": 8.413939807269944e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 4.440892098500626e-16,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 23,
+        "stage": "bisection",
+        "multiplier": 133.3046875,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.70604316742066,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 8.816707063152268e-09,
+              "gradient_target": 4.34131327140556e-10,
+              "objective_before": 16.70604316742066,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 4.5065339047487625e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 1.1698100408045763e-24,
+                "actual_relative_residual": 1.326810602218568e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0000000000000002,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.70604316742066,
+                  "gradient_norm": 2.589462819655575e-15,
+                  "squared_gradient_norm_ratio": 8.625942052194059e-14,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 8.816707063152268e-09,
+          "initial_objective": 16.70604316742066,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.589462819655575e-15,
+          "final_gradient_target": 4.34131327353446e-10,
+          "final_objective": 16.70604316742066
+        },
+        "original": {
+          "objective": 9.868277400270943,
+          "energy": 9.42350046948324,
+          "calibration_kl": 0.44477693078770153,
+          "minimum_unclipped_row_kl": 0.44477693078770153,
+          "path_loss": 0.05129426350554788,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9499990793383486,
+          "conditional_target_probabilities_F64": [
+            0.9499990793383486
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.3046875,
+          "equality_multiplier": [
+            [
+              -2.380000251613751
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 0.00012918797178108503,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 4.159268471614857e-15,
+          "original_stationarity_Frobenius_norm": 6.630039596465037e-15,
+          "original_tangent_stationarity_norm": 4.158792639569982e-15,
+          "dual_lower_diagnostic": 9.868406588242724,
+          "reduced_energy": 9.423500469483242,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 3.3306690738754696e-16,
+            "complete_gradient": 1.5803297058994886e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.868277400270943,
+          "negative_gap_roundoff_allowance": 8.414199385473702e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.589462819655575e-15,
+        "full_grouped_kl_difference": 3.3306690738754696e-16
+      },
+      {
+        "index": 24,
+        "stage": "bisection",
+        "multiplier": 133.30859375,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.70624353340732,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 4.4157608250962324e-09,
+              "gradient_target": 4.3413468733736215e-10,
+              "objective_before": 16.70624353340732,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 3.189264417343266e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 1.3078873860004176e-24,
+                "actual_relative_residual": 2.96186192550842e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.70624353340732,
+                  "gradient_norm": 2.5121479338940403e-15,
+                  "squared_gradient_norm_ratio": 3.2365277577946316e-13,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 4.4157608250962324e-09,
+          "initial_objective": 16.70624353340732,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.5121479338940403e-15,
+          "final_gradient_target": 4.34134687443983e-10,
+          "final_objective": 16.70624353340732
+        },
+        "original": {
+          "objective": 9.868429613862093,
+          "energy": 9.423646342104234,
+          "calibration_kl": 0.44478327175785853,
+          "minimum_unclipped_row_kl": 0.44478327175785853,
+          "path_loss": 0.05129312167502498,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9500001640769135,
+          "conditional_target_probabilities_F64": [
+            0.9500001640769135
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 133.30859375,
+          "equality_multiplier": [
+            [
+              -2.380018562862462
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -2.302406391083931e-05,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.9581514337353686e-15,
+          "original_stationarity_Frobenius_norm": 2.862998051573224e-15,
+          "original_tangent_stationarity_norm": 1.9479273482635505e-15,
+          "dual_lower_diagnostic": 9.868406589798182,
+          "reduced_energy": 9.423646342104238,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 1.6653345369377348e-16,
+            "complete_gradient": 6.573758212292163e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.868429613862093,
+          "negative_gap_roundoff_allowance": 8.414329170587473e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.5121479338940403e-15,
+        "full_grouped_kl_difference": 1.6653345369377348e-16
+      },
+      {
+        "index": 25,
+        "stage": "bisection",
+        "multiplier": 133.306640625,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "optimizer_nit": 5,
+        "optimizer_nfev": 7,
+        "optimizer_njev": 7,
+        "objective_requests": 7,
+        "objective_gradient_evaluations": 7,
+        "callback_iterations": 5,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.706143350971523,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 2.2099601358742306e-09,
+              "gradient_target": 4.341330073571646e-10,
+              "objective_before": 16.706143350971523,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 2.2562167367707054e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 9.24816039669243e-25,
+                "actual_relative_residual": 4.184763447343353e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0000000000000002,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.706143350971523,
+                  "gradient_norm": 2.220446049250313e-15,
+                  "squared_gradient_norm_ratio": 1.009512199075996e-12,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 2.2099601358742306e-09,
+          "initial_objective": 16.706143350971523,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 2.220446049250313e-15,
+          "final_gradient_target": 4.3413300741052484e-10,
+          "final_objective": 16.706143350971523
+        },
+        "original": {
+          "objective": 9.868353507456284,
+          "energy": 9.423573406165339,
+          "calibration_kl": 0.44478010129094486,
+          "minimum_unclipped_row_kl": 0.44478010129094486,
+          "path_loss": 0.051293692583180256,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.949999621714227,
+          "conditional_target_probabilities_F64": [
+            0.949999621714227
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.306640625,
+          "equality_multiplier": [
+            [
+              -2.3800094073027003
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 5.3082121703904066e-05,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 8.167499635613815e-16,
+          "original_stationarity_Frobenius_norm": 1.137640067256873e-15,
+          "original_tangent_stationarity_norm": 8.167164262889605e-16,
+          "dual_lower_diagnostic": 9.868406589577988,
+          "reduced_energy": 9.42357340616534,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 5.551115123125783e-17,
+            "complete_gradient": 1.633962348449298e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.868353507456284,
+          "negative_gap_roundoff_allowance": 8.414264278362922e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 2.220446049250313e-15,
+        "full_grouped_kl_difference": 5.551115123125783e-17
+      },
+      {
+        "index": 26,
+        "stage": "bisection",
+        "multiplier": 133.3076171875,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 4,
+        "optimizer_nfev": 6,
+        "optimizer_njev": 6,
+        "objective_requests": 6,
+        "objective_gradient_evaluations": 6,
+        "callback_iterations": 4,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.706193442328807,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 1.1054373694706461e-09,
+              "gradient_target": 4.341338474035154e-10,
+              "objective_before": 16.706193442328807,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 1.595714705670332e-05,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 1.4063590883797157e-24,
+                "actual_relative_residual": 1.2722196003317403e-15,
+                "merit_slope_over_gradient_norm_squared": -0.9999999999999989,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.706193442328804,
+                  "gradient_norm": 6.280369834735101e-16,
+                  "squared_gradient_norm_ratio": 3.2277668292781386e-13,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.1054373694706461e-09,
+          "initial_objective": 16.706193442328807,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 6.280369834735101e-16,
+          "final_gradient_target": 4.341338474302063e-10,
+          "final_objective": 16.706193442328804
+        },
+        "original": {
+          "objective": 9.868391560756624,
+          "energy": 9.423609874227681,
+          "calibration_kl": 0.4447816865289429,
+          "minimum_unclipped_row_kl": 0.4447816865289429,
+          "path_loss": 0.05129340712732615,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9499998928972192,
+          "conditional_target_probabilities_F64": [
+            0.9499998928972192
+          ],
+          "strict_loss_passed": false,
+          "strict_probability_passed": false,
+          "original_primal_gates_passed": false,
+          "multiplier": 133.3076171875,
+          "equality_multiplier": [
+            [
+              -2.3800139850987305
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": 1.5029070843582419e-05,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.24628819025769e-15,
+          "original_stationarity_Frobenius_norm": 1.9891280697202825e-15,
+          "original_tangent_stationarity_norm": 1.2452107993499512e-15,
+          "dual_lower_diagnostic": 9.868406589827467,
+          "reduced_energy": 9.423609874227683,
+          "energy_identity_error": 1.7763568394002505e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.220446049250313e-16,
+            "complete_gradient": 1.80262370179625e-15
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.868391560756624,
+          "negative_gap_roundoff_allowance": 8.414296724558276e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 6.280369834735101e-16,
+        "full_grouped_kl_difference": 2.220446049250313e-16
+      },
+      {
+        "index": 27,
+        "stage": "bisection",
+        "multiplier": 133.30810546875,
+        "complete": true,
+        "optimizer_termination": "returned",
+        "optimizer_success": true,
+        "optimizer_status": 0,
+        "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "optimizer_nit": 3,
+        "optimizer_nfev": 5,
+        "optimizer_njev": 5,
+        "objective_requests": 5,
+        "objective_gradient_evaluations": 5,
+        "callback_iterations": 3,
+        "refinement_start_rule": "least finite evaluated complete inner objective",
+        "best_evaluated_lbfgs_objective": 16.706218487902913,
+        "refinement": {
+          "schema": "pft.generic-joint-newton-cg.v1",
+          "converged": true,
+          "counts": {
+            "evaluations": 2,
+            "hvp_evaluations": 3,
+            "jacobi_builds": 1,
+            "cg_iterations": 2,
+            "steps_attempted": 1,
+            "steps_accepted": 1,
+            "backtracking_evaluations": 1
+          },
+          "steps": [
+            {
+              "step": 1,
+              "accepted": true,
+              "gradient_norm_before": 1.2932729427073644e-07,
+              "gradient_target": 4.3413426841105416e-10,
+              "objective_before": 16.706218487902913,
+              "pcg": {
+                "iterations": 2,
+                "completed_iterations": 2,
+                "accepted": true,
+                "forcing_eta": 0.0001725969280304448,
+                "iterations_count_attempted_steps": true,
+                "recursive_residual_is_not_the_admission_gate": true,
+                "phase": "actual_residual_HVP",
+                "actual_unpreconditioned_residual": 2.9594113269415773e-23,
+                "actual_relative_residual": 2.288311484152977e-16,
+                "merit_slope_over_gradient_norm_squared": -1.0000000000000002,
+                "status": "accepted"
+              },
+              "line_search": [
+                {
+                  "step_length": 1.0,
+                  "objective": 16.70621848790291,
+                  "gradient_norm": 9.930136612989092e-16,
+                  "squared_gradient_norm_ratio": 5.89562787426692e-17,
+                  "armijo_right_ratio": 0.9998,
+                  "accepted": true
+                }
+              ]
+            }
+          ],
+          "ordinary_F64_diagnostics_only": true,
+          "maximum_hvp_evaluations": 36,
+          "maximum_evaluations": 289,
+          "forcing_rule": "min(0.25, sqrt(||g||/max(1,||coordinates||)))",
+          "merit": "squared Euclidean norm of the complete inner gradient",
+          "no_probability_buffer": true,
+          "initial_gradient_norm": 1.2932729427073644e-07,
+          "initial_objective": 16.706218487902913,
+          "status": "gradient_target_met",
+          "final_gradient_norm": 9.930136612989092e-16,
+          "final_gradient_target": 4.341342674378327e-10,
+          "final_objective": 16.70621848790291
+        },
+        "original": {
+          "objective": 9.868410587333711,
+          "energy": 9.423628108189176,
+          "calibration_kl": 0.44478247914453567,
+          "minimum_unclipped_row_kl": 0.44478247914453567,
+          "path_loss": 0.05129326440073149,
+          "alpha": 0.05129329438755058,
+          "path_probability_F64": 0.9500000284874786,
+          "conditional_target_probabilities_F64": [
+            0.9500000284874786
+          ],
+          "strict_loss_passed": true,
+          "strict_probability_passed": true,
+          "original_primal_gates_passed": true,
+          "multiplier": 133.30810546875,
+          "equality_multiplier": [
+            [
+              -2.380016273984634
+            ]
+          ],
+          "equality_dual_term": 0.0,
+          "complementarity": -3.997486041966432e-06,
+          "original_protection_max": 0.0,
+          "original_Q_inverse_stationarity_norm": 1.7857688006446804e-15,
+          "original_stationarity_Frobenius_norm": 2.886579864025407e-15,
+          "original_tangent_stationarity_norm": 1.7852165294699932e-15,
+          "dual_lower_diagnostic": 9.86840658984767,
+          "reduced_energy": 9.42362810818918,
+          "energy_identity_error": 3.552713678800501e-15,
+          "target_range_error": 0.0,
+          "calibration_range_error": 4.440892098500626e-16,
+          "full_grouped_differences": {
+            "path_loss": 0.0,
+            "calibration_kl": 2.7755575615628914e-16,
+            "complete_gradient": 7.947897719137354e-16
+          },
+          "consistency_gates": {
+            "metric_energy_identity": true,
+            "target_lift": true,
+            "calibration_lift": true,
+            "full_grouped_path_loss": true,
+            "full_grouped_calibration_kl": true,
+            "complete_chain_gradient": true
+          },
+          "objective_scale": 9.868410587333711,
+          "negative_gap_roundoff_allowance": 8.414312947593638e-13,
+          "negative_gap_allowance_is_not_an_interval_bound": true
+        },
+        "complete_reduced_gradient_norm": 9.930136612989092e-16,
+        "full_grouped_kl_difference": 2.7755575615628914e-16
+      }
+    ],
+    "probability_buffer": 0.0,
+    "no_clipping_of_KL_or_probability": true,
+    "numerical_dual_bracket_not_an_interval_certificate": true,
+    "low_level_BLAS_operations_not_instrumented": true,
+    "scientific_scope": "Fixed-feature numeric optimization only; no model or quality evaluation.",
+    "options": {
+      "rank_rtol": 1e-12,
+      "initial_lambda": 1.0,
+      "max_lambda": 1099511627776.0,
+      "max_bracket_steps": 41,
+      "max_bisections": 60,
+      "inner_maxiter": 2000,
+      "inner_maxfun": 4000,
+      "inner_maxls": 50,
+      "inner_gtol": 1e-10,
+      "inner_ftol": 1e-15,
+      "refinement_max_steps": 12,
+      "refinement_max_cg_iterations": 256,
+      "refinement_max_backtracks": 24,
+      "refinement_armijo": 0.0001,
+      "relative_gap_tolerance": 1e-06,
+      "stationarity_tolerance": 1e-07,
+      "protection_tolerance": 1e-08,
+      "consistency_tolerance": 1e-08,
+      "retain_candidate": true
+    },
+    "kappa": 1.0,
+    "rho": 0.95,
+    "alpha": 0.05129329438755058,
+    "reduction": {
+      "protection_rank": 1,
+      "joint_rank": 2,
+      "protected_width": 2,
+      "target_rows": 1,
+      "calibration_rows": 1,
+      "errors": {
+        "metric_orthonormality": 2.8424569979074244e-16,
+        "protection_lift": 0.0,
+        "whitened_protection_null": 0.0,
+        "joint_rowspace_residual": 1.942890293094024e-16
+      },
+      "jitter_added": false,
+      "rank_scope": "ordinary F64 numerical rank diagnostics",
+      "original_width": 3,
+      "variables": 2,
+      "writable_columns": 1,
+      "cholesky_calls": 2,
+      "svd_calls": 3,
+      "joint_H_R_reduction_used_for_every_kappa": true,
+      "dual_recovery_uses_original_protection": true
+    },
+    "maximum_inner_solves": 101,
+    "maximum_lbfgs_objective_gradient_evaluations": 404000,
+    "maximum_grouped_evaluations": 433191,
+    "maximum_refinement_evaluations": 29189,
+    "maximum_refinement_hvp_evaluations": 3636,
+    "maximum_full_vocabulary_evaluations": 103,
+    "initial_original": {
+      "objective": 0.0,
+      "energy": 0.0,
+      "calibration_kl": 0.0,
+      "minimum_unclipped_row_kl": 0.0,
+      "path_loss": 0.6931471805599453,
+      "alpha": 0.05129329438755058,
+      "path_probability_F64": 0.5,
+      "conditional_target_probabilities_F64": [
+        0.5
+      ],
+      "strict_loss_passed": false,
+      "strict_probability_passed": false,
+      "original_primal_gates_passed": false,
+      "multiplier": 0.0,
+      "equality_multiplier": [
+        [
+          0.0
+        ]
+      ],
+      "equality_dual_term": 0.0,
+      "complementarity": 0.0,
+      "original_protection_max": 0.0,
+      "original_Q_inverse_stationarity_norm": 0.0,
+      "original_stationarity_Frobenius_norm": 0.0,
+      "original_tangent_stationarity_norm": 0.0,
+      "dual_lower_diagnostic": 0.0,
+      "reduced_energy": 0.0,
+      "energy_identity_error": 0.0,
+      "target_range_error": 0.0,
+      "calibration_range_error": 0.0,
+      "full_grouped_differences": {
+        "path_loss": 0.0,
+        "calibration_kl": 0.0,
+        "complete_gradient": 0.0
+      },
+      "consistency_gates": {
+        "metric_energy_identity": true,
+        "target_lift": true,
+        "calibration_lift": true,
+        "full_grouped_path_loss": true,
+        "full_grouped_calibration_kl": true,
+        "complete_chain_gradient": true
+      },
+      "objective_scale": 1.0,
+      "negative_gap_roundoff_allowance": 8.526512829121202e-14,
+      "negative_gap_allowance_is_not_an_interval_bound": true
+    },
+    "terminal_multiplier_bracket": [
+      133.3076171875,
+      133.30810546875
+    ],
+    "search_status": "original_gap_stationarity_complementarity_reached",
+    "objective": 9.868410587333711,
+    "energy": 9.423628108189176,
+    "calibration_kl": 0.44478247914453567,
+    "minimum_unclipped_row_kl": 0.44478247914453567,
+    "path_loss": 0.05129326440073149,
+    "path_probability_F64": 0.9500000284874786,
+    "conditional_target_probabilities_F64": [
+      0.9500000284874786
+    ],
+    "strict_loss_passed": true,
+    "strict_probability_passed": true,
+    "original_primal_gates_passed": true,
+    "multiplier": 133.30810546875,
+    "equality_multiplier": [
+      [
+        -2.380016273984634
+      ]
+    ],
+    "equality_dual_term": 0.0,
+    "complementarity": -3.997486041966432e-06,
+    "original_protection_max": 0.0,
+    "original_Q_inverse_stationarity_norm": 1.7857688006446804e-15,
+    "original_stationarity_Frobenius_norm": 2.886579864025407e-15,
+    "original_tangent_stationarity_norm": 1.7852165294699932e-15,
+    "dual_lower_diagnostic": 9.86840658984767,
+    "reduced_energy": 9.42362810818918,
+    "energy_identity_error": 3.552713678800501e-15,
+    "target_range_error": 0.0,
+    "calibration_range_error": 4.440892098500626e-16,
+    "full_grouped_differences": {
+      "path_loss": 0.0,
+      "calibration_kl": 2.7755575615628914e-16,
+      "complete_gradient": 7.947897719137354e-16
+    },
+    "consistency_gates": {
+      "metric_energy_identity": true,
+      "target_lift": true,
+      "calibration_lift": true,
+      "full_grouped_path_loss": true,
+      "full_grouped_calibration_kl": true,
+      "complete_chain_gradient": true
+    },
+    "objective_scale": 9.868410587333711,
+    "negative_gap_roundoff_allowance": 8.414312947593638e-13,
+    "negative_gap_allowance_is_not_an_interval_bound": true,
+    "acceptance_gates": {
+      "original_primal": true,
+      "stationarity": true,
+      "complementarity": true,
+      "best_lower_gap": true
+    },
+    "selected_inner_index": 27,
+    "ordinary_F64_duality_gap": 3.997486041740217e-06,
+    "relative_duality_gap": 4.050790151426274e-07,
+    "stationarity_limit": 4.3413426743783255e-07,
+    "status": "accepted",
+    "wall_seconds": 0.10678168199956417,
+    "best_dual_lower_diagnostic": 9.86840658984767,
+    "best_lower_source": 28,
+    "counter_identities": {
+      "grouped_partition": true,
+      "refinement_evaluation_partition": true
+    },
+    "terminal_candidate_audit": {
+      "available": true,
+      "update": [
+        [
+          2.9444395789029922
+        ],
+        [
+          -0.9156618123060732
+        ],
+        [
+          0.0
+        ]
+      ],
+      "reduced_coordinates": [
+        [
+          3.0802425022711737
+        ],
+        [
+          3.0593074941202913
+        ]
+      ],
+      "accepted": true,
+      "not_model_installed": true,
+      "scope": "Terminal or selected finite candidate; retention never overrides rejection."
+    }
+  },
+  "passed": true,
+  "coordinate_error": 5.997365528642717e-07,
+  "objective_error": 3.997484503415194e-06,
+  "path_nll_multiplier_error": 0.00010258801137297269,
+  "equality_multiplier_error": 4.808948248502531e-07,
+  "lower_diagnostic_minus_analytic_optimum": -1.538325022920617e-12,
+  "returned_update": [
+    [
+      2.9444395789029922
+    ],
+    [
+      -0.9156618123060732
+    ],
+    [
+      0.0
+    ]
+  ],
+  "name": "protected_metric_analytic_toy",
+  "wall_seconds": 0.1069759840002007
+}

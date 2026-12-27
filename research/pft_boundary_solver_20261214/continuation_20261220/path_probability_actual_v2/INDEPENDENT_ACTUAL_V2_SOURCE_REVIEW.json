@@ -1,0 +1,105 @@
+{
+  "schema": "pft.actual-v2-independent-source-review.v1",
+  "reviewer": "root/inverse_theory",
+  "review_type": "independent read-only exact-byte and protocol-field review; no scientific execution",
+  "parent_source_commit": "452474aeb09341a96916a1de04a84442d0df8497",
+  "reviewed_protocol_sha256": "73a27e0631553fbe77376fc40eefea20106734f0e73f967b82c15d2debb7cd1f",
+  "reviewed_source_freeze_sha256": "fd9d0f7d8fd155a037b977da19c55fe4eaa2df51eab50c70700c11ec64a7cd49",
+  "passed": true,
+  "checks": [
+    {
+      "name": "runner_exact_single_route_replacement",
+      "pass": true
+    },
+    {
+      "name": "registration_exact_dependency_replacement",
+      "pass": true
+    },
+    {
+      "name": "original_mock_assertions_preserved",
+      "pass": true
+    },
+    {
+      "name": "scientific_protocol_fields_preserved",
+      "pass": true
+    },
+    {
+      "name": "all_original_solver_options_preserved",
+      "pass": true,
+      "original_keys": [
+        "rank_rtol",
+        "initial_lambda",
+        "max_lambda",
+        "max_bracket_steps",
+        "max_bisections",
+        "inner_maxiter",
+        "inner_maxfun",
+        "inner_maxls",
+        "inner_gtol",
+        "inner_ftol",
+        "relative_gap_tolerance",
+        "stationarity_tolerance"
+      ],
+      "added": {
+        "refinement_max_steps": 8,
+        "refinement_max_cg_iterations": 128,
+        "refinement_max_backtracks": 24,
+        "refinement_armijo": 0.0001,
+        "retain_candidate": false
+      }
+    },
+    {
+      "name": "18_input_hashes_and_6_model_hashes_identical",
+      "pass": true,
+      "input_count": 18,
+      "model_count": 6
+    },
+    {
+      "name": "source_maps_include_exact_reviewed_sources",
+      "pass": true
+    },
+    {
+      "name": "pinned_protocol_and_freeze_digests",
+      "pass": true,
+      "protocol": "73a27e0631553fbe77376fc40eefea20106734f0e73f967b82c15d2debb7cd1f",
+      "freeze": "fd9d0f7d8fd155a037b977da19c55fe4eaa2df51eab50c70700c11ec64a7cd49"
+    },
+    {
+      "name": "approved_solver_and_helper_hashes",
+      "pass": true
+    },
+    {
+      "name": "runner_helpers.py_exact_hash",
+      "pass": true
+    },
+    {
+      "name": "execute_registered.py_exact_hash",
+      "pass": true
+    },
+    {
+      "name": "../path_probability_floor/v2/PROTOCOL_V2.json_exact_hash",
+      "pass": true
+    }
+  ],
+  "interpretation": [
+    "Runner source is byte-identical to V1 except replacing its single floor-module load with the hash-bound newton_cg_refinement load followed by the V2 floor load.",
+    "Registration source changes only the required floor/protocol dependency routes and adds the required helper. Missing or wrong helper identity remains rejected before imports.",
+    "Original mock assertions are byte-identical except routing the two V2 module names to synthetic modules. Helper and process wrapper retain their exact V1 hashes.",
+    "All original 12 explicitly listed solver options and all scientific protocol fields are unchanged. The five added options disclose fixed refinement caps 8/128/24, Armijo 1e-4 and retain_candidate=false.",
+    "All 18 input identities and six checkpoint/config identities are unchanged. The new source map contains 19 source files.",
+    "V2 floor and helper hashes equal the implementation already independently reviewed. The final algorithm PROTOCOL_V2 differs from that reviewed protocol only in status and addition of review/test-count metadata.",
+    "The protocol explicitly preserves V1 outcomes, discloses prior exposure and case03 development, retains rho=.95 and every model/protection/restoration gate, and rejects observation-based probability buffering.",
+    "Source-level integration checks are useful guards but have not been executed by this review; they do not establish a successful V2 scientific case."
+  ],
+  "warnings_or_remaining_gates": [
+    "Root publication and published-source preflight are still required before real execution.",
+    "The 15 inherited actual-runner mock tests and new integration tests must be run in the selected environment before actual workers. This report records no execution of those tests.",
+    "F32 writeback and actual-backbone probability/protection outcomes remain scientific acceptance gates, not consequences of the solver or this review.",
+    "Ordinary floating-point residuals and dual reports are numerical evidence, not interval-certified mathematics."
+  ],
+  "scientific_arrays_read": 0,
+  "model_loads": 0,
+  "actual_v2_workers_run": 0,
+  "synthetic_python_tests_run_by_this_review": 0,
+  "git_refs_updated": 0
+}

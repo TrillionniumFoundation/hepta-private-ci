@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.hcsn.joint-gaussian-validation.v1",
+  "scope": "Exact constant-covariance relative-diffusion reduction, not nonlinear endogenous stochastic feedback.",
+  "random_seed": 2026121809,
+  "samples_per_stochastic_case": 262144,
+  "family_alpha": 0.001,
+  "spatial_nodes": [
+    128,
+    256,
+    384
+  ],
+  "cutoff": 4.0,
+  "discount": 0.7,
+  "last_refinement_absolute_tolerance": 2e-08,
+  "primary_mc": "Direct two-noise correlated A/B knot simulation followed by conditional Brownian-bridge Bernoulli events.",
+  "interval": "Exact binomial Clopper-Pearson with Bonferroni family error control across all stochastic cases.",
+  "incorrect_model": "Replace correlation by zero, preserving both marginal diffusions; this is a counterfactual independent-boundary model.",
+  "cases": [
+    {
+      "name": "flat_rho_negative",
+      "times": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state_initial": 0.2,
+      "boundary_base": 0.0,
+      "drift_state": 0.02,
+      "drift_boundary": 0.02,
+      "sigma_state": 0.3,
+      "sigma_boundary": 0.2,
+      "correlation": -0.5
+    },
+    {
+      "name": "flat_rho_zero",
+      "times": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state_initial": 0.2,
+      "boundary_base": 0.0,
+      "drift_state": 0.02,
+      "drift_boundary": 0.02,
+      "sigma_state": 0.3,
+      "sigma_boundary": 0.2,
+      "correlation": 0.0
+    },
+    {
+      "name": "flat_rho_90",
+      "times": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "trend": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state_initial": 0.2,
+      "boundary_base": 0.0,
+      "drift_state": 0.02,
+      "drift_boundary": 0.02,
+      "sigma_state": 0.3,
+      "sigma_boundary": 0.2,
+      "correlation": 0.9
+    },
+    {
+      "name": "polygon_rho_90",
+      "times": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "trend": [
+        0,
+        0.04,
+        -0.025,
+        0.06,
+        0.02
+      ],
+      "state_initial": 0.2,
+      "boundary_base": 0.0,
+      "drift_state": 0.03,
+      "drift_boundary": 0.02,
+      "sigma_state": 0.3,
+      "sigma_boundary": 0.2,
+      "correlation": 0.9
+    },
+    {
+      "name": "polygon_rho_negative",
+      "times": [
+        0,
+        0.2,
+        0.55,
+        0.9,
+        1.4
+      ],
+      "trend": [
+        0,
+        0.02,
+        0.055,
+        -0.01,
+        0.04
+      ],
+      "state_initial": 0.18,
+      "boundary_base": 0.0,
+      "drift_state": 0.03,
+      "drift_boundary": -0.02,
+      "sigma_state": 0.26,
+      "sigma_boundary": 0.18,
+      "correlation": -0.4
+    }
+  ],
+  "prohibitions": [
+    "No tuning cases or seeds after observing results.",
+    "No state or boundary path supplied to a learned model.",
+    "No full-training or HIA speed claim."
+  ],
+  "frozen_before_run": true
+}

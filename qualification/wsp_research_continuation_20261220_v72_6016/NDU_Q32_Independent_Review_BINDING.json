@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.wsp.independent-mathematical-review.v1",
+  "reviewer": "hia_recovery_v72",
+  "reviewed_report": {
+    "path": "NDU_Q32_Order_Reset_And_Source_Binding_ZH.md",
+    "bytes": 7620,
+    "sha256": "17c38f56ade10bcafabd98b16adfb4d6eb45532b91950f16f8277e492c439df6"
+  },
+  "review": {
+    "path": "NDU_Q32_Independent_Review_ZH.md",
+    "bytes": 10310,
+    "sha256": "48d615a673b061955d60fa6ea1cc99f780623e4859ab311626dc10e014c9c345"
+  },
+  "declared_source_commit": "6d52a895bec13a449d6c7e9248b688779bf1ffdc",
+  "source_files": [
+    {
+      "path": "primary_sources/ndu_6d52/fixed.rs",
+      "bytes": 935,
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2"
+    },
+    {
+      "path": "primary_sources/ndu_6d52/recursive.rs",
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    },
+    {
+      "path": "primary_sources/ndu_6d52/sngr_affine_shadow.rs",
+      "bytes": 9217,
+      "sha256": "6c8d224e5d18efd2ee53a903c068708285c5775dc716143f2ca973cedf31e57b"
+    },
+    {
+      "path": "primary_sources/ndu_6d52/sngr_graph_shadow.rs",
+      "bytes": 12588,
+      "sha256": "d7e922f0d3315c349ffc68f21b1453866e87a045595bcee772b33b9d2a7caa68"
+    }
+  ],
+  "method": "Independent algebra and complete local source reading; identity checks only; no Rust compilation or execution, model or data calculations, solver runs, simulation, training, or cloud jobs.",
+  "verdict": "Accepted within the declared scope. Exact sequence and complete invariant contraction-domain wording were both corrected and independently rechecked.",
+  "remote_queries": 0,
+  "scientific_executions": 0,
+  "sources_modified": false,
+  "initial_reviewed_report": {
+    "path": "NDU_Q32_Order_Reset_And_Source_Binding_ZH.md",
+    "bytes": 7549,
+    "sha256": "8774420067bfff132f661fcd0ce75984435478663abc6ce6a1dfe3e5ee92a0d0"
+  },
+  "initial_review_identity": {
+    "path": "NDU_Q32_Independent_Review_ZH.md",
+    "bytes": 9422,
+    "sha256": "a3918dbb492f5ae59a495e8ff17f216f46fc9868d79a323508978a276e4a5824"
+  },
+  "resolved_clarifications": [
+    "sequence must be exactly 1 through n, not merely strictly increasing",
+    "generic fixed-point existence requires T:I->I on a nonempty complete interval with 0<=beta<1; the specific clipped T already satisfies the self-map condition"
+  ],
+  "amendment_review_scope": "Only the two requested textual amendments and source identities; original review and analytic counterexample retained."
+}

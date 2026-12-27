@@ -1,0 +1,116 @@
+{
+  "schema": "hepta-decision-supervision-independent-static-review-v2",
+  "reviewed_at_utc": "2026-12-10T06:48:33.194261+00:00",
+  "reviewer": "publish_research",
+  "result": "PASS_STATIC_SCOPED_REVIEW",
+  "kind": "Manual semantic/type-boundary source review and exact source identities; no compilation or tests",
+  "source_freeze_v2_sha256": "8bb4e55cce077fa864bef647032804bf1c06c32fda216c1ee1fa2d3dda4eb591",
+  "patch_v2_sha256": "04559fa92f2ce99d58c75fb9331dbf02aca3999c47171ca140975b52bda97981",
+  "files": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "bytes": 49115,
+      "sha256": "2344273734dd77effc7f8b00c45c38a73c3eb7c3364b6545784757c27d0daa4b",
+      "matches_freeze_v2": true,
+      "prior_sha256": "a727305a0f411e8d294d76888ec85d5a029c6a1b1aad3720102d594a3a73b30f",
+      "prior_matches_freeze": true,
+      "prior_matches_published_episode_source": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "bytes": 8794,
+      "sha256": "42cdad6226857d30a12736f9b28f91b000d46c469f54a70a1e22a9652b90ae5c",
+      "matches_freeze_v2": true,
+      "prior_sha256": "332323b38ee03486408f482617622f98ff83456b844b015f49b0638b178bee3c",
+      "prior_matches_freeze": true,
+      "prior_matches_published_episode_source": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+      "bytes": 11549,
+      "sha256": "5226d4844fa8f3e3c90cacb7b86377d512bd1271d32b983f8182e80dba0ae922",
+      "matches_freeze_v2": true,
+      "prior_sha256": "91a9179ec481adbaa733a6e140b3a362b9f28db7d63b798aed5d3871c83327cc",
+      "prior_matches_freeze": true,
+      "prior_matches_published_episode_source": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/decision_supervision.rs",
+      "bytes": 6992,
+      "sha256": "ba1ebf86799de245d953f0950009721af7f8d80e4a0a091b477dec8443b71e92",
+      "matches_freeze_v2": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/decision_supervision_tests.rs",
+      "bytes": 6183,
+      "sha256": "76c68e8f474aa0b783f9e9bf8bc672fc360de7e701fc7999dd7a87e72728bea3",
+      "matches_freeze_v2": true
+    }
+  ],
+  "v1_to_v2_diffs": {
+    "decision_supervision.rs": "--- preserved_v1/decision_supervision.rs\n+++ frozen_v2/decision_supervision.rs\n@@ -1,7 +1,9 @@\n //! Read-only, current-owner Decision facts before an Outcome exists.\n //!\n //! This is not a DatasetSnapshotReceiptV3, source-use permission, training\n-//! capability or utility label. Memory Replay and a real learner still require\n+//! capability or utility label. Historical facts inherit the existing writer\n+//! admission and recovery trust assumptions; this view does not reauthenticate\n+//! persisted historical signatures. Memory Replay and a real learner still require\n //! their own admission. The reward-oriented dataset contract is unchanged.\n \n use codex_hepta_types::Digest32;\n",
+    "decision_supervision_tests.rs": "--- preserved_v1/decision_supervision_tests.rs\n+++ frozen_v2/decision_supervision_tests.rs\n@@ -34,7 +34,7 @@\n         freeze_current(&writer),\n         Err(ProductionLedgerError::OutcomeWatermarkRequired)\n     ));\n-    let projection = writer.read_current_learning_decisions_v1(64)?;\n+    let projection = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     projection.revalidate(&writer)?;\n     let records = writer.records()?;\n     assert_eq!(records.len(), 2);\n@@ -42,7 +42,7 @@\n         projection\n             .decisions()\n             .iter()\n-            .map(|row| row.decision_event_digest())\n+            .map(OwnerLearningDecisionV1::decision_event_digest)\n             .collect::<Vec<_>>(),\n         records.iter().map(|record| record.event_digest).collect::<Vec<_>>()\n     );\n@@ -62,7 +62,7 @@\n     let mut writer = fixture.writer();\n     append_only_decision(&mut writer, \"left\", \"action\")?;\n     append_only_decision(&mut writer, \"right\", \"abstain\")?;\n-    let projection = writer.read_current_learning_decisions_v1(64)?;\n+    let projection = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     let rows = projection.decisions();\n     assert_eq!(rows[0].input(), rows[1].input());\n     assert_ne!(rows[0].teacher_decision(), rows[1].teacher_decision());\n@@ -75,20 +75,20 @@\n     let fixture = Fixture::new();\n     let mut writer = fixture.writer();\n     append_only_decision(&mut writer, \"a\", \"action\")?;\n-    let old = writer.read_current_learning_decisions_v1(64)?;\n+    let old = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     append_retrieval(&mut writer)?;\n     assert!(old.revalidate(&writer).is_err());\n-    let refreshed = writer.read_current_learning_decisions_v1(64)?;\n+    let refreshed = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     assert_eq!(old.decisions(), refreshed.decisions());\n     let same_objective = writer.verifier().objective_digest();\n     rotate_objective(&mut writer, same_objective)?;\n     assert!(refreshed.revalidate(&writer).is_err());\n-    let current = writer.read_current_learning_decisions_v1(64)?;\n+    let current = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     current.revalidate(&writer)?;\n     assert_eq!(current.decisions(), old.decisions());\n     rotate_objective(&mut writer, digest(\"different-objective\"))?;\n     assert!(current.revalidate(&writer).is_err());\n-    assert!(writer.read_current_learning_decisions_v1(64).is_err());\n+    assert!(writer.read_current_learning_decisions_v1(/*maximum_records*/ 64).is_err());\n     Ok(())\n }\n \n@@ -100,7 +100,7 @@\n     // existing reward-dataset unlearning API can exercise its own contract.\n     append_episode(&mut writer, \"observed\")?;\n     append_only_decision(&mut writer, \"unobserved\", \"action\")?;\n-    let old = writer.read_current_learning_decisions_v1(64)?;\n+    let old = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     let dataset = freeze_current(&writer)?;\n     let request = UnlearningLineageRequestV1 {\n         record_id: id(\"decision-withdrawal-record\"),\n@@ -125,7 +125,7 @@\n         /*now*/ 50,\n     )?;\n     assert!(old.revalidate(&writer).is_err());\n-    let current = writer.read_current_learning_decisions_v1(64)?;\n+    let current = writer.read_current_learning_decisions_v1(/*maximum_records*/ 64)?;\n     current.revalidate(&writer)?;\n     assert_eq!(current.decisions(), &old.decisions()[1..]);\n     Ok(())\n@@ -135,15 +135,15 @@\n fn decision_supervision_bounds_the_complete_ledger_instead_of_truncating() -> TestResult {\n     let fixture = Fixture::new();\n     let mut writer = fixture.writer();\n-    assert!(writer.read_current_learning_decisions_v1(2).is_err());\n+    assert!(writer.read_current_learning_decisions_v1(/*maximum_records*/ 2).is_err());\n     append_only_decision(&mut writer, \"a\", \"action\")?;\n     append_only_decision(&mut writer, \"b\", \"abstain\")?;\n-    let bounded = writer.read_current_learning_decisions_v1(2)?;\n+    let bounded = writer.read_current_learning_decisions_v1(/*maximum_records*/ 2)?;\n     assert_eq!(bounded.decisions().len(), 2);\n     append_retrieval(&mut writer)?;\n     assert!(bounded.revalidate(&writer).is_err());\n-    assert!(writer.read_current_learning_decisions_v1(2).is_err());\n-    let complete = writer.read_current_learning_decisions_v1(3)?;\n+    assert!(writer.read_current_learning_decisions_v1(/*maximum_records*/ 2).is_err());\n+    let complete = writer.read_current_learning_decisions_v1(/*maximum_records*/ 3)?;\n     assert_eq!(complete.decisions(), bounded.decisions());\n     Ok(())\n }\n"
+  },
+  "findings": [
+    {
+      "id": "PRIVATE_CONSTRUCTION",
+      "status": "PASS_STATIC",
+      "reason": "Private fields, no Deserialize and no public constructor; only LedgerWriter constructs the view. Clone preserves historical data, not new permission."
+    },
+    {
+      "id": "NO_REWARD_OR_TRAINING_AUTHORITY",
+      "status": "PASS_STATIC",
+      "reason": "No DatasetSnapshotReceiptV3 construction, reward label, dataset admission, Memory Replay or Training capability. Existing freeze logic unchanged; patch adds only module/exports and test module plus new implementation/tests."
+    },
+    {
+      "id": "BOUNDED_COMPLETE_CURRENT_CUT",
+      "status": "PASS_STATIC",
+      "reason": "1..=4096 maximum counts all historical records before active filtering; no silent truncation. Current-objective active V2 Decision rows retain source sequence; current-objective legacy Decision rejects. No matches rejects."
+    },
+    {
+      "id": "REVALIDATION",
+      "status": "PASS_STATIC",
+      "reason": "Rechecks logical binding, trust digest and generation, objective, whole-ledger bound, backend and witness frontier, and active event digest. Backend core is owner-held immutable projection; no alternate write surface added."
+    },
+    {
+      "id": "INPUT_TARGET_SEPARATION",
+      "status": "PASS_STATIC",
+      "reason": "input() contains run/objective/policy commitments, candidate IDs/completeness only. Chosen action, propensity, support, event/episode IDs and Outcome are absent. teacher_decision() retains exact historical target facts, not unobserved teacher probabilities."
+    },
+    {
+      "id": "UNLEARNING_SCOPE",
+      "status": "PASS_STATIC",
+      "reason": "active_records and active_record_by_digest share record_is_active; owner unlearning marks source revoked. Rebuild excludes source and old frontier fails. Previously copied bytes and model influence are not revoked by this view."
+    },
+    {
+      "id": "INHERITED_ADMISSION",
+      "status": "CLARIFICATION_ADOPTED_IN_V2",
+      "reason": "Module comments now explicitly inherit writer admission/recovery trust assumptions and disclaim persisted historical signature reauthentication. Existing from_durable/from_segmented ownership does not itself independently prove arbitrary prior history. Current signer/source-use authorization remains separate."
+    },
+    {
+      "id": "RUST_TYPES",
+      "status": "NO_OBVIOUS_STATIC_MISMATCH",
+      "reason": "Child module may access ancestor-private writer fields; active_record_by_digest is crate-private. LearningEpisodeInputV1 public fields/lifetimes match. Error variants and From<DurableLedgerError>/From<LedgerError> exist. Existing nested test helper imports are accessible. Compilation still required."
+    },
+    {
+      "id": "FIVE_TESTS",
+      "status": "REVIEWED_NOT_EXECUTED",
+      "reason": "Plans signed Decision with zero Outcome and unchanged OutcomeWatermarkRequired; input/target isolation; append/trust/objective invalidation; owner unlearning; complete historical bound. No test pass is claimed."
+    }
+  ],
+  "review_control": {
+    "first_receipt_attempt": "Aborted before writing because current source had advanced from V1 while original V1 freeze/patch was deliberately retained. Resolved using explicit V2 freeze/patch, not overwriting historical identity.",
+    "new_compile_runs": 0,
+    "new_test_runs": 0,
+    "new_model_calls": 0,
+    "new_solver_calls": 0
+  },
+  "not_established": [
+    "Compilation or test success",
+    "Independent historical signature proof",
+    "Source-use or Training permission",
+    "Timing or raw body of context commitments",
+    "Previously copied byte/model erasure",
+    "Production learner or Memory Replay integration"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "torch_smooth_independent_review_protocol_v2",
+  "base_protocol": "protocol_v1.json",
+  "base_protocol_sha256": "218c1696c545d5a9b14aa5839dcfc7227215a01c25cebb4a75a62e83c31497a7",
+  "reason": "The original process terminated with exit 137 before returning a result. The exact termination cause is unconfirmed.",
+  "unchanged": ["14 physical coordinates", "P/A_T/C_q/k observables", "two paths and absolute initial values", "positive and negative upstream weights", "shared drift and sigma", "both central-difference steps", "192/32 and 384/64 profiles", "all numerical acceptance tolerances", "near-contact points", "configuration rejection cases"],
+  "changes": [
+    "Compute each sample/output gradient on a fresh graph and release it immediately.",
+    "Accumulate weighted row VJPs into the original 14-coordinate layout, including both contributions to shared drift and sigma.",
+    "Check actual batched forward outputs under no_grad against row accumulation on each grid; the new large-grid backward check is row-wise.",
+    "Evaluate each near-contact sample and detached-k comparison separately.",
+    "Write checkpoints after completed stages and finite-difference coordinates, preserving partial evidence if interrupted.",
+    "Run sequentially with the primary qualification and record source commit and hashes."
+  ],
+  "batch_gradient_qualification": "The v2 audit checks the mathematically equivalent row-summed VJP. It does not claim to stress a retained multi-sample 384-grid backward graph; existing primary batch tests remain separate evidence.",
+  "maximum_concurrent_sample_graphs": 1,
+  "batch_forward_row_sum_absolute_tolerance": 0.000000000003,
+  "source_modifications": "The audited operator, base probe and base protocol remain unchanged.",
+  "timing_or_memory_advantage_claim": false,
+  "prior_failure_receipt": "failure_v1.json"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "pft.dense-population.postrun-verifier-manifest.0bf8.v1",
+  "script": {
+    "name": "verify_saved.py",
+    "sha256": "e70f7a2e34bd5976f0edaf95e9b2813f5352a7e4e35bfabe31831c7da77a375b",
+    "bytes": 27281,
+    "lines": 428
+  },
+  "original_registered_commit": "1add7c9f9c059ba27610d3ecba11fd5bc301039a",
+  "original_manifest_sha256": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641",
+  "original_results_sha256": "714891fb8349ce22df8d8cdf1bfdf92dd6cdeaf02f9e9393730ee8433d5956d6",
+  "original_model_job_id": "1a29b53192e-d253-6f3a",
+  "scope": "Independent implementation of complete saved-hidden and routing readback; no new model experiment, fit, sampler, corpus read or retokenization. Does not modify original frozen artifacts.",
+  "source_review": {
+    "reviewed_logic_sha256": "e30a2ad719bf1d73532481a229c5158304fed5b7b9161688c04e9cc29df67884",
+    "reviewer": "inverse_theory",
+    "final_change": "Current-member-cgroup configured-limit terminology and ancestor_limits_evaluated=false only; no mathematical or array logic changed.",
+    "ast_valid": true,
+    "pure_margin_fixture_cases": 4,
+    "original_data_not_executed_during_preparation": true
+  },
+  "expected_rows": 5391,
+  "expected_support_pairs": 177903,
+  "output_directory": "independent_0bf8",
+  "output_directory_create_only": true,
+  "resource_request": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "resource_observation_scope": "Current member cgroup cpu.max/memory.max and process nice, without ancestor traversal; supervisor receipt is separate.",
+  "independent_from_original_model_manifest": true,
+  "external_authoritative_original_exit0_still_required": true,
+  "new_confidence_claim_issued_by_verifier": false
+}

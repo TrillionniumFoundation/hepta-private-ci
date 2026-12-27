@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.objective-json-feature-source-qualification.v1",
+  "base_commit": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "requires_prior_objective_feature_source_tree": "e506bc53c5b44b7083be2cbd41b105b301c6cfda",
+  "final_source_tree": "f95acaf565993909922f5896ae519e2c6b138548",
+  "review_stages": [
+    {
+      "name": "01_canonical_json_feature_owner",
+      "before_tree": "e506bc53c5b44b7083be2cbd41b105b301c6cfda",
+      "after_tree": "b190e1cf6b8b3dc8e7193fd49c53b38615b30698",
+      "changed_lines": 292,
+      "patch_sha256": "26f2fddb2cde0535b6fab0bd9b250dd35d38d8dbdd4a976dc5b186ff93c48ca1",
+      "numstat": "5\t0\tcodex-rs/hepta-agentd/src/lib.rs\n279\t0\tcodex-rs/hepta-agentd/src/objective_input_json_features.rs\n8\t0\tcodex-rs/hepta-agentd/src/objective_input_replay.rs\n"
+    },
+    {
+      "name": "02_canonical_json_contract_controls",
+      "before_tree": "b190e1cf6b8b3dc8e7193fd49c53b38615b30698",
+      "after_tree": "f95acaf565993909922f5896ae519e2c6b138548",
+      "changed_lines": 303,
+      "patch_sha256": "bbcef7099b1a6f926b54d588d2f7ff77ba73d0c6af43354e1eb83f3aee8fe222",
+      "numstat": "3\t0\tcodex-rs/hepta-agentd/src/objective_input_features_tests.rs\n300\t0\tcodex-rs/hepta-agentd/src/objective_input_json_features_tests.rs\n"
+    }
+  ],
+  "complete_patch_sha256": "9111c7ba640cadab9ef49296469ab436fd8244df164ce6d35bb67b29ed38a90c",
+  "staged_and_complete_apply_to_same_tree": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_json_features.rs",
+      "pretest_sha256": "8660a56553e64f604c3fd24b08f74cd3ba9e5f3b659a95f3b2fea999ba93a59a",
+      "sha256": "dc196a5083ea1455aee24edd883696ee1f3e559340d4f70c3aafb4b12faf4f5d",
+      "bytes": 11736,
+      "lines": 279,
+      "postfix_sha256": "8660a56553e64f604c3fd24b08f74cd3ba9e5f3b659a95f3b2fea999ba93a59a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs",
+      "pretest_sha256": "50610250d66476d3ffebdae45ed0d7ce994243a849b3f019af9555169daf4839",
+      "sha256": "3c4523df869306c34fadb370a28bab3d1b3e29fa8cf239f38ccb34fbe0e2b326",
+      "bytes": 10100,
+      "lines": 300,
+      "postfix_sha256": "50610250d66476d3ffebdae45ed0d7ce994243a849b3f019af9555169daf4839"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_features_tests.rs",
+      "pretest_sha256": "23dccb92a36e0a6051cb8c899a16707c86017314b0ab013ef1464f8da7ed1594",
+      "sha256": "23dccb92a36e0a6051cb8c899a16707c86017314b0ab013ef1464f8da7ed1594",
+      "bytes": 14346,
+      "lines": 404,
+      "postfix_sha256": "23dccb92a36e0a6051cb8c899a16707c86017314b0ab013ef1464f8da7ed1594"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay.rs",
+      "pretest_sha256": "eca01d8c72c2331306f3e7d7b1e94d2d9adc0d4c37ea3556f3213da9bd83b55d",
+      "sha256": "eca01d8c72c2331306f3e7d7b1e94d2d9adc0d4c37ea3556f3213da9bd83b55d",
+      "bytes": 14397,
+      "lines": 385,
+      "postfix_sha256": "eca01d8c72c2331306f3e7d7b1e94d2d9adc0d4c37ea3556f3213da9bd83b55d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "pretest_sha256": "09bde3a887536bcc1fb704bcfd8536034ff4f1e1acfaa9af958208c1e11905ac",
+      "sha256": "09bde3a887536bcc1fb704bcfd8536034ff4f1e1acfaa9af958208c1e11905ac",
+      "bytes": 16975,
+      "lines": 325,
+      "postfix_sha256": "09bde3a887536bcc1fb704bcfd8536034ff4f1e1acfaa9af958208c1e11905ac"
+    }
+  ],
+  "formatter_context": [
+    {
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876",
+      "bytes": 23462,
+      "role": "exact baseline formatter ownership context, not a standalone build workspace"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+      "bytes": 4764,
+      "role": "exact baseline formatter ownership context, not a standalone build workspace"
+    }
+  ],
+  "pretest_equal_postfix": true,
+  "tests_after_fix_or_fmt": false,
+  "actual_new_tests_passed": 5,
+  "learned_encoder_used": false,
+  "new_user_episodes": 0,
+  "source_scope": "owner authenticated ObjectiveFunction JSON only, not complete dynamic Agent context"
+}

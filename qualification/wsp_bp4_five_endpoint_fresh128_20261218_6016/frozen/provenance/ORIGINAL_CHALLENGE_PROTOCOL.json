@@ -1,0 +1,348 @@
+{
+  "arms": [
+    "parent",
+    "robust_f32",
+    "direct_a3_f32",
+    "matched_bp4_f32"
+  ],
+  "arms_prepared_sha256": "411d1b48043ac04a58c9ac01b2d8a7f61ab8804f91b0b362162b82004ba46a23",
+  "checkpoint_pins": {
+    "direct_a3_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "161a333c09f8ddf0f72f0c5a601a3f4d61e0264175d0383a8d3cf103d25804c7",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/direct_a3_f32.safetensors",
+      "sha256": "932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "matched_bp4_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "4f12b9d122529035a9b25f568e0a18111eb4f66d32f158cef5b7525beff1fd74",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/matched_bp4_f32.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "parent": {
+      "bytes": 17592,
+      "canonical_sha256": "04a74489f2c19471905332fbf2a5d11b53a6968d17acc2417c7d0e8b035f6d82",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/parent.safetensors",
+      "sha256": "f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "robust_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "cee403f97cee1b79a661a1dd86e44d52b3e6ee6c77a297c718730e7603f27abc",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/robust_f32.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    }
+  },
+  "comparison_limits": [
+    "Equal design-world exposure does not imply identical selected constraints, optimization problem, optimization trajectory or compute.",
+    "A3/B3 identical bytes remain one arm.",
+    "This challenge never adjusts or selects endpoints, thresholds, metrics or budgets.",
+    "No new alpha, coverage, all-state safety, native F32 arithmetic or deployment claim."
+  ],
+  "cost_accounting": "All imports/identity/entropy/proposals/complete graphs/four original Actor passes/eight exact values per world/archives counted; zero training, solver or weight edits.",
+  "created_utc": "2026-12-18T05:45:47.458533+00:00",
+  "data_free_qualification_sha256": "40b0c597b4f2d8193f3fab63e5cf0aa41cf3ac34d8bf86445727bd37e4a17068",
+  "declaration_pins": {
+    "ALPHA_LEDGER_AUDIT.json": "1268d04dae82c4c6ca22641b15d079d1abe0ed1882a5715bcb9d9eb7bf9578e6",
+    "ARMS_PREPARED.json": "411d1b48043ac04a58c9ac01b2d8a7f61ab8804f91b0b362162b82004ba46a23",
+    "DESIGN_DRAFT_ZH.md": "e1f6deb1b0d71e7f893ede672b864fc66dc211c0540c76832ce5a80f89a9b07a",
+    "GUARD_QUALIFICATION.json": "b10b015d4cf2ef3991238d5375a0860b16184936c8a5f4f41896bcb1d9a7a7d2",
+    "INPUT_MANIFEST.json": "9316e98e81af9076d308bf9b7a38f9ceb43b116fda8aa3629b1e050169893533",
+    "INPUT_PREPARATION.private.json": "15235477bf37d7ed2c88bd5fb83e396c226ded4068a6c32707b6c514c19fe6c9",
+    "INPUT_READ_LEDGER.private.json": "c61f881559f89ffbd680016dc9b993c8b8475a58fd1205ce07faa8c9e296fe6f",
+    "NUMERIC_PROFILE_FROZEN.json": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a",
+    "PAYLOAD_SIZE_ESTIMATE.json": "004eb03c08a0c9afc3bbbbf0419852e694a8aaa10a6db668d207c645dddb2ae3",
+    "PROTOCOL_DRAFT.json": "80bcbd4bf65a973466afbda0d909200f4e18def4856bcb1ab11f15d6875c14e5",
+    "QUALIFICATION.json": "40b0c597b4f2d8193f3fab63e5cf0aa41cf3ac34d8bf86445727bd37e4a17068",
+    "README.md": "419cc875b283e4d81088aa4f60dddd956d90ab87718eacbd3ba2ab544c5b5632",
+    "RESOURCE_DECISION.json": "b7098772cc83dd920f3e4059c369cdfb5c35f6e86186359a9c154ccb8c2331eb"
+  },
+  "design_exposure": {
+    "direct_a3_f32": "Direct-edit A3 from frozen exposed161 scope; unique A3/B3 bytes; no further editing.",
+    "matched_bp4_f32": "Genuine autograd BP4 from the same exposed161 scope; fixed final endpoint; no further training.",
+    "parent": "Inherited original checkpoint; this stage performs no fit.",
+    "robust_f32": "Original shared parent plus robust margin repair on old33 only."
+  },
+  "design_scope": {
+    "identical_compute_budget": false,
+    "identical_constraint_sets": false,
+    "identical_optimization_paths": false,
+    "same_design_world_exposure_for_A3_and_BP4": true,
+    "sha256": "13cb6f9a455661c67adcd127704839fbceaf8fc98cb1dcce8b0e0775f0fd4c7b",
+    "states": 71433,
+    "worlds": 161
+  },
+  "evaluation": {
+    "actor": "Unchanged original full Actor, all4 F32 tensors loaded into FP64 arithmetic, legal first-index argmax.",
+    "graph": "Complete legal T6 DAG, original binary64 reward/fee/probability words, exact rational row normalization and Bellman values.",
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "metrics": "Per IID/OOD/all and each law: absolute means; BP4-A3 primary descriptive paired mean/variance/SE/sign counts/worst; A3/BP4 each minus P/R; each edited endpoint minus rootmax(P,R); full-state harms; equal-world mean Brier/logloss.",
+    "no_cached_Actor": "All four complete forward passes will run in the same actually observed and pre-entropy frozen execution profile.",
+    "physical_template": "Identical nonnetwork physics/tables/confusion for all arms."
+  },
+  "execution": "One desktop CPU fallback using the actual frozen numerical profile and guarded original Actor; at most300s/1.5GiB, four fixed endpoints, zero provider plan/execute. No credential bypass, no new training and no cross-backend retry.",
+  "failure_and_reentry": {
+    "claim": "Original fixed root plus create-only supervisor intent and science claim; no resume/retry.",
+    "cross_host": "No cloud/local duplication; root controller owns original request and reconciles unknown execution.",
+    "entropy": "Durable intent before the sole system random call, durable tape before proposals; missing tape after intent never permits redraw.",
+    "failure": "Any identity, graph, finite, support or budget error aborts, preserving all partial/exposed data; no skipped/replaced world.",
+    "partial": "Only all128 completed is a complete panel; incomplete outcomes never promoted to success.",
+    "resource_measurement": "100ms process-group sampling plus cooperative checks; cleanup latency reported, sampled RSS is not an instantaneous formal bound."
+  },
+  "fixed_output_relative": "run",
+  "fixed_root": "/tmp/wsp2a7-fit53-matched161-heldout128-v1",
+  "fresh_actor_calls_at_freeze": 0,
+  "fresh_entropy_generated_at_freeze": false,
+  "fresh_worlds_generated_at_freeze": 0,
+  "input_manifest_sha256": "9316e98e81af9076d308bf9b7a38f9ceb43b116fda8aa3629b1e050169893533",
+  "limits": {
+    "actor_calls": 400000,
+    "all_world_archives_bytes": 134217728,
+    "external_wall_seconds": 300,
+    "minimum_free_bytes": 536870912,
+    "minimum_remaining_free_bytes": 536870912,
+    "per_world_archive_bytes": 31457280,
+    "process_group_cpu_seconds": 300,
+    "rss_bytes": 1610612736,
+    "science_wall_seconds": 300,
+    "states_per_world": 25000,
+    "total_states": 100000,
+    "value_passes": 1024,
+    "value_state_updates": 800000
+  },
+  "lineage": {
+    "matched_bp_audit_publication_commit": "6f68b433bfa782de724da86d7a5d327bb7d51f90",
+    "matched_bp_audit_result_sha256": "8b4d3b34d9e3ccce955288b8048c588667283069776480e80cc9618e941b6a6c",
+    "matched_bp_audit_status": "PASS: independent saved-evidence v2, not causal re-forward",
+    "matched_bp_freeze_commit": "05cca2eb0c97b1ba7977b028580f51d25ce5eb7c",
+    "original_challenge_freeze_commit": "4b42eb7aad3ee55aba0026d1a724322c2fbd6adb",
+    "original_challenge_results_commit": "de0b2376e20d08e96078d6a3d778c94606a48a67",
+    "original_generator_sha256": "841aad7bf946dd5485760b1883df2ffb6d3a081e56dff9958584f4e23166c484",
+    "template_sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd"
+  },
+  "namespace": "wsp2a7_fit53_matched161_heldout128",
+  "numeric_profile_sha256": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a",
+  "pairwise_comparisons": [
+    [
+      "matched_bp4_f32",
+      "direct_a3_f32"
+    ],
+    [
+      "direct_a3_f32",
+      "parent"
+    ],
+    [
+      "direct_a3_f32",
+      "robust_f32"
+    ],
+    [
+      "matched_bp4_f32",
+      "parent"
+    ],
+    [
+      "matched_bp4_f32",
+      "robust_f32"
+    ]
+  ],
+  "request_id": "wsp2a7-fit53-matched161-heldout128-v1",
+  "resource": {
+    "authorization": "Root explicitly accepted current observation and authorized desktop fallback preparation; final protocol review precedes the sole entropy draw.",
+    "backend": "desktop_cpu_fallback",
+    "cloud_evaluation_job": {
+      "host": "rog",
+      "id": "1a287a8f73f-774e-45dc",
+      "source": "active hepta-compute evaluate --accelerator cpu --timeout 300 --json"
+    },
+    "colab_source_cap": 262144,
+    "current_cloud_availability_checked": true,
+    "execution_description": "One desktop CPU fallback using the actual frozen numerical profile and guarded original Actor; at most300s/1.5GiB, four fixed endpoints, zero provider plan/execute. No credential bypass, no new training and no cross-backend retry.",
+    "execution_root": "/tmp/wsp2a7-fit53-matched161-heldout128-v1",
+    "interpretation": "Current six configured entrances returned ready=false. Kaggle HTTP_ERROR and Colab AUTH_KEYRING_LOCKED are retained verbatim; not a claim of global service failure or exhausted quota.",
+    "measured_best_complete_input_and_draft_source_base85_bytes": 513690,
+    "measurement_excludes_final_profile_protocol_bootstrap": true,
+    "observed_at": "2026-12-18T05:38:52.921782+00:00",
+    "observed_candidates": [
+      {
+        "account": "qiqian",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-18T05:38:51.394482+00:00",
+        "observed_at": "2026-12-18T05:38:48.642521+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "sunfo",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-18T05:38:52.921389+00:00",
+        "observed_at": "2026-12-18T05:38:48.642849+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "tomas",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-18T05:38:51.379952+00:00",
+        "observed_at": "2026-12-18T05:38:48.643051+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "qiqian",
+        "authenticated": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ],
+        "completed_at": "2026-12-18T05:38:51.703539+00:00",
+        "observed_at": "2026-12-18T05:38:48.643326+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "sunfo",
+        "authenticated": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ],
+        "completed_at": "2026-12-18T05:38:51.699541+00:00",
+        "observed_at": "2026-12-18T05:38:48.643493+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      },
+      {
+        "account": "tomas",
+        "authenticated": false,
+        "blockers": [
+          "AUTH_KEYRING_LOCKED"
+        ],
+        "completed_at": "2026-12-18T05:38:51.700379+00:00",
+        "observed_at": "2026-12-18T05:38:48.643695+00:00",
+        "provider": "colab",
+        "ready": false,
+        "resource": {
+          "accelerator": "cpu"
+        }
+      }
+    ],
+    "provider_execute_calls": 0,
+    "provider_plan_calls": 0,
+    "request_id": "wsp2a7-fit53-matched161-heldout128-v1",
+    "schema": "heldout128-current-resource-decision-v1",
+    "scientific_launches_before_freeze": 0,
+    "single_owner_no_cross_backend_retry": true,
+    "status": "EXECUTION_BACKEND_SELECTED"
+  },
+  "root_floor_reported_arms": [
+    "direct_a3_f32",
+    "matched_bp4_f32"
+  ],
+  "sampling": {
+    "all_worlds_saved_before_Actor": true,
+    "complete_history_sha256": "bcc0afab09b142642dda3e06bf5fbb7432a920f42ec6162e5fb0c91e3b9baa3a",
+    "distribution": "Original generator family conditional on nonmembership in the complete known historical set.",
+    "domain_order": [
+      "iid",
+      "ood"
+    ],
+    "entropy_bytes": 131072,
+    "entropy_calls": 1,
+    "exhaustion": "Abort incomplete; no expanded tape, redraw or replacement after outcomes.",
+    "historical_rejection": "Only immutable full3824 set fixed before model outcomes; every proposal logged.",
+    "historical_signatures": 3824,
+    "history_union": "prior3696 plus latest exposed128; verify existing bytes and set equality before freeze",
+    "n_iid": 64,
+    "n_ood": 64,
+    "new_duplicates": "Retained and counted as paired slots, never added to rejection set.",
+    "proposal_slots_per_domain": 4096,
+    "randomness_assumption": "System random tape blocks are independent uniform128; hashing proves identity only.",
+    "representation": "complete canonical semantic strings; full SHA256 binary bijection checked",
+    "seed_bits": 128,
+    "seed_byte_order": "big",
+    "source": "Pinned original single-proposal AST, six unchanged categorical choices.",
+    "unknown_external_history_not_verified": true
+  },
+  "schema": "matched161-fixed-endpoint-prospective128-protocol-v1",
+  "source_pins": {
+    "source/freeze_protocol.py": "e8d99e9c3b9b5de9bb2d0220c8d21b8f1e80ab392edb72c67f7c7c7a816afc54",
+    "source/numeric_profile.py": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571",
+    "source/parent_death_guard.py": "733e155e043fc96a8e0045c676e431adc08f94e201bbfce241d8be5932675cf6",
+    "source/prepare_inputs.py": "309c4d186de69f44198f43daa0ebda710f4911481f59b4b340700cd242625a29",
+    "source/prepare_metadata.py": "31a9c29488e9bdc9a00388cdf51b3b4ab3cc9a48671031c8402f9e9e6ad4af29",
+    "source/proposal_adapter.py": "a762adf9573afd02c203062b56e1672e351270c1a5fc09c61809c1a4b81a07d6",
+    "source/qualify_parent_death.py": "6875baf468ce9dc8a48573916a48462a104533c7fc40a21806c0daa05c405a32",
+    "source/qualify_synthetic.py": "e038b3e83db36cf3ec5c9580a05d641a1e6dfedc124163851422c7dc2ef41754",
+    "source/run_fresh128.py": "71e4d0ac6ea4833f91588f827177c978b5af13720c3f9d0a43346d130123261a",
+    "source/stats_descriptive.py": "20e023c8ff0ff26d3c6192abc46f4368bd7b00f074855614a7dcf205974ccb86",
+    "source/supervise_once.py": "b88d71da55b17869abcb5f8130c786b59f9b5e1fe5803b51825ad04357089ee3",
+    "source/tensor_io.py": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3",
+    "support/CURRENT_COMPARISON_SCOPE_ZH.md": "a2b4477b9f6fd4097a5b7265d50778ed34c7b69d3c9a37c9fb99cfb1b774ef07",
+    "support/PRIOR_SUPPORT_AND_SAMPLING_NOTE_ZH.md": "252650284e4c2004d94da7723ab52e9963ab3806a8c77b3f3d0face45747698b",
+    "support/VERIFICATION.json": "bd2ad0a8a62b3c2b6b2ab320b1b436db9693b8573a08e8059ef940d9e5885a99",
+    "support/derive_support.py": "a99765fd3bd835634be0bb3bd6333980203619b038d08969f8d1683235defe57",
+    "transport/safe_unpack_private_input.py": "bd5b9d4c58c4cf26daf268c8720e45becc7b99a86555ac4e304c399039ec6092"
+  },
+  "statistical_status": {
+    "candidate_selection": false,
+    "confidence_intervals_or_coverage_claim": false,
+    "larger_family_remaining_not_verified": true,
+    "native_admission_or_deployment": false,
+    "new_alpha_allocated": "0",
+    "prior_family_allocated_and_executed": "1/32",
+    "prospective_exploratory": true,
+    "statistical_tests": false
+  },
+  "status": "FROZEN_BEFORE_ENTROPY",
+  "support_radius": {
+    "iid": "3553621580972037/1407374883553280",
+    "ood": "4292493394837509/1407374883553280"
+  },
+  "thread_keys": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS"
+  ]
+}

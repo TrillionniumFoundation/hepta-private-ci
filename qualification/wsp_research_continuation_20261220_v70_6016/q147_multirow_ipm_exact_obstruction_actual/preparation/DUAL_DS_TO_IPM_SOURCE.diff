@@ -1,0 +1,67 @@
+--- /workspace/scratch/601614ff46a5/neuron_q147_multiline_obstruction_proposal_v1/source/dual_proposer.py
++++ /home/agent/wsp601614-q147-multirow-ipm-preparation-20261221-v1/source/dual_proposer.py
+@@ -2,6 +2,7 @@
+ import struct
+ import warnings
+ import single_lp as retention
++import baseline_ds_identity
+ ROWS=18545
+ EQ=148
+ DIM=147
+@@ -9,15 +10,16 @@
+ SIGN=1<<63
+ ABS=SIGN-1
+ ONE=0x3ff0000000000000
+-METHOD="highs-ds"
++METHOD="highs-ipm"
+ OPTIONS={"presolve":True,"time_limit":20.0,"maxiter":1000,
+          "primal_feasibility_tolerance":1e-9,"dual_feasibility_tolerance":1e-9,
+-         "threads":1,"random_seed":0}
++         "threads":1,"random_seed":0,
++         "ipm_optimality_tolerance":1e-8,"run_crossover":"on"}
+ def need(v,message):
+     if not v:raise ValueError(message)
+ def add(c,k,n=1):c[k]=c.get(k,0)+n
+ 
+-def solve_once(np,linprog,saved,write_bytes,write_json,budget,phase,count):
++def solve_once(np,linprog,saved,expected_DS,write_bytes,write_json,budget,phase,count):
+     """Retain the sole returned object and all lambda words before support selection."""
+     need(count.get("dual_solver_calls_started",0)==0,"one newly frozen dual call")
+     phase("dual_input_assembly")
+@@ -65,7 +67,7 @@
+                        matrix[k],write_bytes,count))
+     objective_pin=retention.record_array(np,"DUAL_OBJECTIVE",objective,write_bytes,count)
+     rhs_pin=retention.record_array(np,"DUAL_EQ_RHS",equality_rhs,write_bytes,count)
+-    write_json("DUAL_ACTUAL_PROBLEM.json",{
++    actual_problem={
+       "rows_in_original_problem":ROWS,"nonnegative_dual_variables":ROWS,"equalities":EQ,
+       "coefficient_matrix_shape":[EQ,ROWS],
+       "original_matrix_sign":"stored -a; zero equalities unchanged",
+@@ -76,7 +78,9 @@
+       "equality_rows":pages,"objective_array":objective_pin,"rhs_array":rhs_pin,
+       "method":METHOD,"options":dict(OPTIONS),"maximum_calls":1,
+       "original_unit_infinity_gate_reused_from_completed_exact_opposed":True,
+-      "numeric_solver_return_is_not_an_exact_proof":True})
++      "numeric_solver_return_is_not_an_exact_proof":True}
++    write_json("DUAL_ACTUAL_PROBLEM.json",actual_problem)
++    baseline_ds_identity.compare_problem_before_call(actual_problem,expected_DS,write_json,count)
+     phase("sole_dual_solver");budget("before_unique_normalized_dual",0)
+     count["dual_solver_calls_started"]=1;caught=[]
+     try:
+@@ -100,6 +104,16 @@
+                                 "filename":w.filename,"lineno":w.lineno} for w in caught],
+       "all_returned_fields_retained_before_support_filter":True,
+       "status_used_as_exact_proof":False})
++    write_json("SOLVER_ITERATION_ACCOUNTING.json",{
++      "method":METHOD,"public_nit_field_present":"nit" in tree,
++      "public_nit":tree.get("nit"),"public_crossover_field_present":"crossover_nit" in tree,
++      "public_crossover_nit":tree.get("crossover_nit"),
++      "public_nit_installed_source_rule":"simplex_nit or ipm_nit",
++      "separate_internal_simplex_and_ipm_counts_available_in_public_result":False,
++      "crossover_documentation_unit":"primal/dual pushes",
++      "maxiter_excludes_crossover":True,"uniform_total_iteration_work_claimed":False,
++      "time_limit_covers_whole_solver_call_seconds":20.0,
++      "all_public_return_fields_retained_before_interpretation":True})
+     x=result.get("x")
+     complete=(isinstance(x,np.ndarray) and x.shape==(ROWS,) and x.dtype.kind=="f"
+               and x.dtype.itemsize==8)

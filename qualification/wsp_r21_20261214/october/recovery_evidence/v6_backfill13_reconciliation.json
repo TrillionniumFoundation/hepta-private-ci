@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.wsp.r21.stage0.v6-cache-write-reconciliation.v1",
+  "observed_utc": "2026-12-15T06:50:41.148Z",
+  "stage": 0,
+  "path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/2026/09/06/13h_ticks.bi5",
+  "expected_bytes": 30505,
+  "expected_sha256": "24228b2aa296494b2fb93e13489a28c31ff914533fbb0ef2b543e0e95febe6af",
+  "original_write_expected_version": "absent",
+  "original_write_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.binary_write`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "reconciliation_method": "one h_file_info call on the same remote path",
+  "reconciliation_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.file_info`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "remote_file_outcome": "unknown",
+  "further_write_attempted": false,
+  "second_backfill_file_attempted": false,
+  "helper_v6_started": false,
+  "helper_idempotency_key_reserved": "wsp-r21-stage0-recover-ef7f2d66edc9-v6-after-v5-503-cooldown",
+  "additional_helper_attempts_consumed": 0,
+  "source_requests_dispatched_by_this_attempt": 0,
+  "local_ready_count": 21,
+  "selection_or_final_accessed": false,
+  "next_action": "After an authoritative control-channel recovery signal, read this same remote path; require exact published size/SHA before continuing the second create-only backfill. Do not overwrite a differing existing file; do not launch a helper while this write remains unresolved."
+}

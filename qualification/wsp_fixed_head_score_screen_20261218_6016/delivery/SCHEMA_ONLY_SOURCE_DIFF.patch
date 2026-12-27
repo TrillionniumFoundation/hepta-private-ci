@@ -1,0 +1,11 @@
+--- v1/source/screen_saved.py
++++ v2/source/screen_saved.py
+@@ -96,7 +96,7 @@
+     need(old_r['input_freeze']['sha256']==sha(frozen_raw) and old_r['world_results']['sha256']==sha(wr_raw),'old qualification exact inputs/world reports')
+     need(old_r['counts']['old_gamma100_violations']==0 and old_r['counts']['new_gamma100_violations']==0,
+          'old BLAS error and sequential native contract already qualified')
+-    need(old_r['error_bound_exact']['gamma100_numerator']==100 and
++    need(old_r['error_bound_exact']['gamma100_numerator']=='100' and
+          old_r['error_bound_exact']['gamma100_denominator']=='9007199254740892','same exact gamma100')
+     need(old_p['kernels']==frozen['kernels'] and old_p['kernels']==old_r['kernel_pins'],'same qualified native implementation')
+     need(old_p['BP4_sha256']==frozen['BP4_sha256']==p['BP4_sha256'],'same complete BP4 bytes')

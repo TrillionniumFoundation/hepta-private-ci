@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.stats-only.independent-native-readback.v1",
+  "passed": true,
+  "checks": {
+    "archive_identity": true,
+    "exact_zip_member_set": true,
+    "all_zip_members_hash_bytes_extracted": true,
+    "commit_identity": true,
+    "all_executed_source_manifest_equals_git_commit": true,
+    "no_source_dirty_at_build": true,
+    "run_stage_summary": true,
+    "full_crate_summary_raw_log": true,
+    "seven_new_tests_observed": true,
+    "pre_execution_independent_readback_passed": true,
+    "checker_frozen_identity": true,
+    "three_fixture_input_and_output_identity": true,
+    "three_actual_exit_codes": true,
+    "two_exact_rejection_messages": true,
+    "request_binding": true,
+    "actual_packet_provenance": true,
+    "merged_all_numeric_and_identity_fields": true,
+    "actual_candidate_equal_full_previous_native": true,
+    "actual_candidate_digest_recomputed": true,
+    "source_head_identity": true,
+    "domain_distinct": true,
+    "no_install_action_or_consumer": true,
+    "independent_all_action_exact_residual_bound_error": true,
+    "max_residual_and_bound": true,
+    "delta_exact_and_fixed_budgets": true,
+    "reported_27_checks_passed": true,
+    "binary_report_identity_consistent": true,
+    "all_format_stage_hash_and_review_assist": true,
+    "fmt_not_presented_as_executed": true,
+    "format_patch_maps_pre_to_returned_post_bytes": true
+  },
+  "commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
+  "archive": {
+    "bytes": 80849,
+    "sha256": "bf5f48249a4d51d9ab9ce141c0c338b7cbb54dcda8e7f28e50946db357754063",
+    "members": 51
+  },
+  "source_manifest_entries_checked_against_git": 43,
+  "source_manifest_checks": {
+    "AGENTS.md": true,
+    "codex-rs/hepta-neuron/examples/head_sdd_compile.rs": true,
+    "codex-rs/hepta-neuron/src/head_ridge.rs": true,
+    "codex-rs/hepta-neuron/src/head_sdd_moments.rs": true,
+    "codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs": true,
+    "codex-rs/hepta-neuron/src/lib.rs": true,
+    "justfile": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/API.zh-CN.md": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/FIXTURE_MANIFEST.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/INPUT_MANIFEST.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/NATIVE_SOURCE_MANIFEST.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/PREPARE_SOURCE_MANIFEST.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/STATS_PROTOCOL.zh-CN.md": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_native_source_snapshot/codex-rs__hepta-neuron__examples__head_sdd_compile.rs.txt": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_native_source_snapshot/codex-rs__hepta-neuron__src__head_ridge.rs.txt": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_native_source_snapshot/codex-rs__hepta-neuron__src__head_sdd_moments.rs.txt": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_native_source_snapshot/codex-rs__hepta-neuron__src__head_sdd_moments_tests.rs.txt": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_native_source_snapshot/codex-rs__hepta-neuron__src__lib.rs.txt": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_source_snapshot/INPUT_MANIFEST.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_source_snapshot/STATS_PROTOCOL.zh-CN.md": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/first_source_snapshot/stats_conformance.py": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/fixture/bad_asymmetric_input.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/fixture/bad_sdd_input.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/fixture/expected.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/fixture/native_input.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/fixture/preparation.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/inputs/actual_oracle.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/inputs/colab_packet.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/inputs/common.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/inputs/old_native_baseline.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/inputs/rog_packet.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/prepare.first.stderr.txt": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/prepare.first.stdout.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/stats_conformance.py": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/CORE_STATIC_REVIEW.zh-CN.md": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/CORE_STATIC_REVIEW_SOURCE.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/DELIVERY_SNAPSHOT_THEORY.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/PROTOCOL.zh-CN.md": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/SHARD_READBACK.first.json": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/THEORY.zh-CN.md": true,
+    "research/pft_boundary_solver_20261214/stats_only_import/theory/shard_readback.py": true,
+    "scripts/just-shell.py": true,
+    "scripts/run-nextest.py": true
+  },
+  "source_manifest_sha256": "eea3793f70f7b13525693215ef03935eb692e2a47a76a83029b552588c769396",
+  "frozen_input_review_sha256": "62e02e22567fbecf1f220af28c9654de1679957006b5c453b1de90220d85c738",
+  "binary_report": {
+    "path": "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile",
+    "bytes": 16461792,
+    "sha256": "3a5d9d1f3d4b036ab7cfe0e0dc7874fbd589475a134ba7115f7e7799e6032399",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+    "probes": {
+      "binary-file": {
+        "returncode": 0,
+        "stdout_bytes": 309,
+        "stdout_sha256": "ba50522b2ef61bdbda818fe506b0780479d632a9b2885542b585005fcc04c96a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary-readelf": {
+        "returncode": 0,
+        "stdout_bytes": 7778,
+        "stdout_sha256": "9509f2a63159924697d81287b1862c3ed0b9e7f0e2fb2a0189c81f9db1437cc7",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary-ldd": {
+        "returncode": 0,
+        "stdout_bytes": 238,
+        "stdout_sha256": "8771cc9f53a39b6c2253d63818daaad580d068f178c6398f7d0dd7bccce17d57",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "binary_bytes_locally_rehashed": false,
+  "baseline_stdout": {
+    "bytes": 4379,
+    "sha256": "d813e8164351d9e4314765f17fc35e1e65d37dab7beeb6f4acb1630fb43fc95e"
+  },
+  "native_result_sha256": "134698de2c9c116007583d4d82446e15d892c209cc459e10f4792cc8bebc9faa",
+  "candidate_head_digest": "8b8ae201569d05f9e63211de0efa117b635a7fccf9810159e1293d15424e0668",
+  "statistics_digest": "3fc073d98e3e2553dd3dfbfb882679b097991407987eafb63ecc0cd1ae7308cc",
+  "action_errors": [
+    {
+      "action": "call",
+      "normal_residual_q72": "47516494505967616",
+      "integer_error_upper_q24": 32,
+      "exact_word_error_squared": "307843319111901814483849315367566986242146981598573621567051913101/355809840192801496918529405529924174562916698979187125925518288209",
+      "within_bound": true,
+      "exact_normal_equations_zero": true
+    },
+    {
+      "action": "put",
+      "normal_residual_q72": "46777622692102144",
+      "integer_error_upper_q24": 32,
+      "exact_word_error_squared": "280007816505957967806050559459237465434850412460285716752988532657/355809840192801496918529405529924174562916698979187125925518288209",
+      "within_bound": true,
+      "exact_normal_equations_zero": true
+    },
+    {
+      "action": "continue",
+      "normal_residual_q72": "52565451900715008",
+      "integer_error_upper_q24": 36,
+      "exact_word_error_squared": "282605509513765335310715201154801619694456845104873697368925056615/355809840192801496918529405529924174562916698979187125925518288209",
+      "within_bound": true,
+      "exact_normal_equations_zero": true
+    }
+  ],
+  "delta_squared_q48": "312585986475541",
+  "format_review": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_sdd_moments.rs",
+      "pre_sha256": "0824475ebe0e532c40fecbfdf76d8fbe9cafa0486e3d1674424b60793e2a92df",
+      "post_sha256": "5ba02fffc36522cfd9d5e249742fa8e02fde4298da065b0c03a38764a3fd5d49",
+      "source_stage_hashes_match": true,
+      "review_assist_tokens_and_imports_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs",
+      "pre_sha256": "e8401c7bd68426b7d3a58d85793eabfc396a991ef210678981c32c303ebad98c",
+      "post_sha256": "5bec4b0e703628b6b03dc6be6952bb78cabd179cd46dc262b4c55b42566bda89",
+      "source_stage_hashes_match": true,
+      "review_assist_tokens_and_imports_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "pre_sha256": "eddbfb679d6df13dd60571922d83d8b665cb2f9953d05656d2fdde293bbe53ea",
+      "post_sha256": "97945afb3e623dd1e11472bc39ec56b2d643e61618bf4737720b5126e920cccb",
+      "source_stage_hashes_match": true,
+      "review_assist_tokens_and_imports_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "pre_sha256": "84f3f57003bfbbde52b885b8b47b6651244a8f8dc21e2238b6106fd7b407a9c7",
+      "post_sha256": "84f3f57003bfbbde52b885b8b47b6651244a8f8dc21e2238b6106fd7b407a9c7",
+      "source_stage_hashes_match": true,
+      "review_assist_tokens_and_imports_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+      "pre_sha256": "7c0af1981c424fafee990400b2fcdb9192e68b2cc8315bbf8526a30d402121c8",
+      "post_sha256": "19bf05466b0e23bf237932d1d381ed14be0144a9ae39ac17e7cceb11d99cff50",
+      "source_stage_hashes_match": true,
+      "review_assist_tokens_and_imports_equal": true
+    }
+  ],
+  "format_review_limit": "Manual patch inspection plus a limited token/import comparison: whitespace/comments, optional trailing commas, import splitting/order, and the one inspected single-expression test closure block. Not a general Rust equivalence proof.",
+  "fix_fmt_patch": {
+    "bytes": 31400,
+    "sha256": "00c4b7451778c8c66c0adf99052f6bc942691b8c73bbad36d52ddc38a820a51c"
+  },
+  "stages": [
+    {
+      "name": "build",
+      "elapsed_seconds": 4.916946807992645,
+      "returncode": 0
+    },
+    {
+      "name": "test",
+      "elapsed_seconds": 12.119870678987354,
+      "returncode": 0
+    },
+    {
+      "name": "conformance",
+      "elapsed_seconds": 0.06413814192637801,
+      "returncode": 0
+    },
+    {
+      "name": "fix",
+      "elapsed_seconds": 8.609939767979085,
+      "returncode": 0
+    },
+    {
+      "name": "fmt",
+      "elapsed_seconds": 0.15022582199890167,
+      "returncode": 0
+    }
+  ],
+  "checker_elapsed_s": 0.023249564925208688,
+  "checker_timing_scope": "Three subprocess calls, file reads, exact output checks and binary hashing; excludes initial output mkdir and final results write/print. Not single native solve latency or network end-to-end training time.",
+  "native_rerun_by_reviewer": false,
+  "consumer_rerun_by_reviewer": false,
+  "row_generation": false,
+  "scope": "Readback of already returned native execution and exact equations only; no provenance-truth, privacy, deployed encoder, or full-LLM training claim."
+}

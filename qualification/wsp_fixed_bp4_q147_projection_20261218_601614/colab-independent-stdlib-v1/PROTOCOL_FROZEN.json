@@ -1,0 +1,94 @@
+{
+  "accelerator": "cpu",
+  "created_utc": "2026-12-18T07:58:29.053231+00:00",
+  "implementation_independence": "separate implementation of the same positive-Taylor enclosure theory",
+  "input_files": {
+    "BP4.safetensors": {
+      "bytes": 17592,
+      "original_archive_path": "inputs/output/candidate_04/CANDIDATE_FROZEN.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "R.safetensors": {
+      "bytes": 17592,
+      "original_archive_path": "inputs/inputs/models/robust_f32.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "candidate.safetensors": {
+      "bytes": 17592,
+      "original_archive_path": "v2/output/CANDIDATE_FROZEN.safetensors",
+      "sha256": "a9324c360dba72b18e30fd30175176ed5b7b85b1d3937fcec6e28005b44b8e9f"
+    },
+    "groups.json": {
+      "bytes": 42783,
+      "original_archive_path": "inputs/output/candidate_04/train_inputs/GROUPS.json",
+      "sha256": "e8d9e1abc607f63ffc40948f116cb657bdf5e73cc9e8118689e4aba096e5aa4e"
+    },
+    "original_protocol.json": {
+      "bytes": 4590,
+      "original_archive_path": "v2/PROTOCOL_FROZEN.json",
+      "sha256": "49fbc23bcd0a03541f76be83db102036f228899c9310b90cef8d0c4a844b4d8d"
+    },
+    "published_certificate.json": {
+      "bytes": 1064,
+      "original_archive_path": "v2/output/CONDITIONAL_OPTIMALITY_CERTIFICATE.json",
+      "sha256": "e99edb6e6fc2626d6150fea515d19ce74e0d9c85bbecee1f1e7b0a7e92d0cf55"
+    },
+    "representations.npz": {
+      "bytes": 101007,
+      "original_archive_path": "inputs/output/candidate_04/train_inputs/REPRESENTATIONS.npz",
+      "sha256": "8f61f2357032168f40daf133a9a354c1e52ee4598d72362789b542d2fe0ecd1a"
+    },
+    "solver_output.npz": {
+      "bytes": 3129,
+      "original_archive_path": "v2/output/SOLVER_OUTPUT.npz",
+      "sha256": "7a866359619ea382cd6d1d745631a4d1db3b5a575934418a05b98390461e78f2"
+    }
+  },
+  "limits": {
+    "address_space_bytes": 536870912,
+    "cpu_count": 1,
+    "cpu_seconds": 120,
+    "stdout_stderr_file_bytes_each": 131072,
+    "wall_seconds": 180
+  },
+  "local_qualification": "source AST and original artifact SHA/shape inspection only; actual numerical witness not executed locally",
+  "model_forward_calls": 0,
+  "new_candidates": 0,
+  "no_fallback_provider_or_new_request_on_failure": true,
+  "not_claimed": [
+    "original safe-label semantics",
+    "hidden migration",
+    "Actor arithmetic",
+    "full161 or root/NDU quality",
+    "generalization"
+  ],
+  "optimizer_calls": 0,
+  "policy_value_evaluations": 0,
+  "preferred_account": "qiqian",
+  "prior_candidate_adoption_unchanged": "REJECTED; retain BP4",
+  "provider": "Colab via hepta-compute standard plan/execute; ready status does not establish allocation",
+  "provider_required": "colab",
+  "publication_boundary": "WITNESS.private.zip and COLAB_SOURCE.private.py contain checkpoint words; Library/provider only, do not push to Git",
+  "request_id": "wsp601614-q147-stdlib-colab-9ad3e38c-v1",
+  "root_admission": "Parent root explicitly authorized the exact 251476-byte SHA9ad3e38c payload after peer review; one standard plan/execute, original identity reconciliation only on unknown",
+  "schema": "hepta.Q147.colab_stdlib_frozen_protocol.v1",
+  "source_bytes": 251476,
+  "source_cap_bytes": 262144,
+  "source_code_sha256s": {
+    "MATH_SCOPE.md": "96bb355b5dd8f327d9117f668cf86805a149071a2e1668a649bc4691b84011c8",
+    "build_source.py": "c8c09888298cfd97c78373a54f2c699e25fe44f79cca0e6e705fd4f823760809",
+    "colab_supervisor_template.py": "8a867d46f4f49c1b41dc0f8d2112b63c1bcd155d5d49701632ec557ae0ab7815",
+    "verify_witness.py": "bfcb2de3f16017d94d7ea98fe627bd01d2baba4838d2eeed8539aff43c39bd43"
+  },
+  "source_readiness_is_not_allocation": true,
+  "source_sha256": "9ad3e38c002e0a66c59477e5702a2139e4b9dbfea89f05069faf2584b1964a0b",
+  "static_review_sha256": "d9aa4e6d630740260576c6e19be6ff2b89014d6d90dad96e7e41e3b91e745d2f",
+  "status": "FROZEN_FOR_ONE_STANDARD_COLAB_EXECUTION",
+  "supervisor_template_sha256": "8a867d46f4f49c1b41dc0f8d2112b63c1bcd155d5d49701632ec557ae0ab7815",
+  "target_backward_calls": 0,
+  "verification_attempts": 1,
+  "verifier_bytes": 14023,
+  "verifier_sha256": "bfcb2de3f16017d94d7ea98fe627bd01d2baba4838d2eeed8539aff43c39bd43",
+  "witness_bytes": 171233,
+  "witness_sha256": "34bafd6198ad898bed6be934d2f8af81623fe35703078a64c8df3b39a148b08b"
+}

@@ -1,0 +1,1219 @@
+﻿2026-12-23T22:24:34.5698683Z Current runner version: '2.338.2'
+2026-12-23T22:24:34.5729872Z ##[group]Runner Image Provisioner
+2026-12-23T22:24:34.5731067Z Hosted Compute Agent
+2026-12-23T22:24:34.5731742Z Version: 20261207.648
+2026-12-23T22:24:34.5732472Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T22:24:34.5733390Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T22:24:34.5734215Z Worker ID: {575eccb6-a60e-4496-8d22-a7fcc7271899}
+2026-12-23T22:24:34.5735438Z Region: westcentralus
+2026-12-23T22:24:34.5736106Z Cloud: Azure
+2026-12-23T22:24:34.5736724Z ##[endgroup]
+2026-12-23T22:24:34.5739007Z ##[group]Operating System
+2026-12-23T22:24:34.5739703Z Ubuntu
+2026-12-23T22:24:34.5740395Z 24.04.5
+2026-12-23T22:24:34.5740969Z LTS
+2026-12-23T22:24:34.5741488Z ##[endgroup]
+2026-12-23T22:24:34.5742196Z ##[group]Runner Image
+2026-12-23T22:24:34.5742839Z Image: ubuntu-24.04-arm
+2026-12-23T22:24:34.5743553Z Version: 20261213.212.1
+2026-12-23T22:24:34.5745290Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261213.212/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-23T22:24:34.5747096Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261213.212
+2026-12-23T22:24:34.5748129Z ##[endgroup]
+2026-12-23T22:24:34.5749538Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T22:24:34.5752319Z Actions: read
+2026-12-23T22:24:34.5753141Z Contents: read
+2026-12-23T22:24:34.5753736Z Metadata: read
+2026-12-23T22:24:34.5754278Z ##[endgroup]
+2026-12-23T22:24:34.5758493Z Secret source: Actions
+2026-12-23T22:24:34.5759483Z Cache mode: write
+2026-12-23T22:24:34.5760702Z Prepare workflow directory
+2026-12-23T22:24:34.6160855Z Prepare all required actions
+2026-12-23T22:24:34.6236361Z Getting action download info
+2026-12-23T22:24:35.0414244Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-23T22:24:35.1863065Z Download action repository 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405' (SHA:a309ff8b426b58ec0e2a45f0f869d46889d02405)
+2026-12-23T22:24:35.3576353Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-23T22:24:35.5640004Z Download action repository 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f' (SHA:bbbca2ddaa5d8feaa63e36b76fdaad77386f024f)
+2026-12-23T22:24:35.9737026Z Complete job name: Build ptrcomp-sandbox aarch64-unknown-linux-gnu
+2026-12-23T22:24:36.0848299Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-23T22:24:36.0850355Z with:
+2026-12-23T22:24:36.0851230Z   persist-credentials: false
+2026-12-23T22:24:36.0852355Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-23T22:24:36.0859628Z   token: ***
+2026-12-23T22:24:36.0860407Z   ssh-strict: true
+2026-12-23T22:24:36.0861321Z   ssh-user: git
+2026-12-23T22:24:36.0862193Z   clean: true
+2026-12-23T22:24:36.0863187Z   sparse-checkout-cone-mode: true
+2026-12-23T22:24:36.0864138Z   fetch-depth: 1
+2026-12-23T22:24:36.0865227Z   fetch-tags: false
+2026-12-23T22:24:36.0866194Z   show-progress: true
+2026-12-23T22:24:36.0867018Z   lfs: false
+2026-12-23T22:24:36.0867864Z   submodules: false
+2026-12-23T22:24:36.0868804Z   set-safe-directory: true
+2026-12-23T22:24:36.0870178Z ##[endgroup]
+2026-12-23T22:24:36.1909929Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-23T22:24:36.1913108Z ##[group]Getting Git version info
+2026-12-23T22:24:36.1914841Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-23T22:24:36.1917223Z [command]/usr/bin/git version
+2026-12-23T22:24:36.1950608Z git version 2.56.1
+2026-12-23T22:24:36.1987468Z ##[endgroup]
+2026-12-23T22:24:36.1997377Z Temporarily overriding HOME='/home/runner/work/_temp/66d36e9f-44c7-4dca-8b8e-6f7bd2c8c9fc' before making global git config changes
+2026-12-23T22:24:36.1999564Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:24:36.2002448Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:36.2053667Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-23T22:24:36.2063164Z ##[group]Initializing the repository
+2026-12-23T22:24:36.2077300Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:36.2188408Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T22:24:36.2190508Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T22:24:36.2192130Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T22:24:36.2193365Z hint: call:
+2026-12-23T22:24:36.2194197Z hint:
+2026-12-23T22:24:36.2195456Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T22:24:36.2196499Z hint:
+2026-12-23T22:24:36.2197666Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T22:24:36.2199168Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T22:24:36.2200529Z hint:
+2026-12-23T22:24:36.2201360Z hint: 	git branch -m <name>
+2026-12-23T22:24:36.2202173Z hint:
+2026-12-23T22:24:36.2203341Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T22:24:36.2205731Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-23T22:24:36.2238042Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-23T22:24:36.2289176Z ##[endgroup]
+2026-12-23T22:24:36.2290700Z ##[group]Disabling automatic garbage collection
+2026-12-23T22:24:36.2297489Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T22:24:36.2384335Z ##[endgroup]
+2026-12-23T22:24:36.2387414Z ##[group]Setting up auth
+2026-12-23T22:24:36.2389175Z Removing SSH command configuration
+2026-12-23T22:24:36.2391847Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:24:36.2427561Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:24:36.2776224Z Removing HTTP extra header
+2026-12-23T22:24:36.2782906Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:24:36.2821213Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:24:36.3054057Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:24:36.3060037Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:24:36.3097073Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:24:36.3336361Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T22:24:36.3382169Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:36.3424339Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:36.3474596Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:36.3513408Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:36.3549445Z ##[endgroup]
+2026-12-23T22:24:36.3550854Z ##[group]Fetching the repository
+2026-12-23T22:24:36.3557778Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +661091b9d82773e24d79fb1dd6f411d8e48b4aa4:refs/remotes/pull/8792/merge
+2026-12-23T22:24:39.9674200Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-23T22:24:39.9676238Z  * [new ref]           661091b9d82773e24d79fb1dd6f411d8e48b4aa4 -> pull/8792/merge
+2026-12-23T22:24:39.9678569Z ##[endgroup]
+2026-12-23T22:24:39.9679478Z ##[group]Determining the checkout info
+2026-12-23T22:24:39.9680259Z ##[endgroup]
+2026-12-23T22:24:39.9685581Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T22:24:39.9751373Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T22:24:39.9789744Z ##[group]Checking out the ref
+2026-12-23T22:24:39.9794765Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/8792/merge
+2026-12-23T22:24:41.0372145Z Updating files:  98% (18156/18479)
+2026-12-23T22:24:41.0501864Z Updating files:  99% (18295/18479)
+2026-12-23T22:24:41.0502727Z Updating files: 100% (18479/18479)
+2026-12-23T22:24:41.0503216Z Updating files: 100% (18479/18479), done.
+2026-12-23T22:24:41.0685694Z Note: switching to 'refs/remotes/pull/8792/merge'.
+2026-12-23T22:24:41.0686226Z 
+2026-12-23T22:24:41.0686651Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T22:24:41.0687350Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T22:24:41.0688040Z state without impacting any branches by switching back to a branch.
+2026-12-23T22:24:41.0688463Z 
+2026-12-23T22:24:41.0688723Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T22:24:41.0689392Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T22:24:41.0689789Z 
+2026-12-23T22:24:41.0689949Z   git switch -c <new-branch-name>
+2026-12-23T22:24:41.0690286Z 
+2026-12-23T22:24:41.0690419Z Or undo this operation with:
+2026-12-23T22:24:41.0690740Z 
+2026-12-23T22:24:41.0690942Z   git switch -
+2026-12-23T22:24:41.0691113Z 
+2026-12-23T22:24:41.0691410Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T22:24:41.0692464Z 
+2026-12-23T22:24:41.0693499Z HEAD is now at 661091b9 Merge b86253c338c667d1af2eb07abaa58a70be4b9da7 into 8ff72549f6972c29fa4466e1b77be918ad353b83
+2026-12-23T22:24:41.0736291Z ##[endgroup]
+2026-12-23T22:24:41.0783950Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T22:24:41.0811399Z 661091b9d82773e24d79fb1dd6f411d8e48b4aa4
+2026-12-23T22:24:41.0821897Z ##[group]Removing auth
+2026-12-23T22:24:41.0822504Z Removing SSH command configuration
+2026-12-23T22:24:41.0826441Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:24:41.0860012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:24:41.1125502Z Removing HTTP extra header
+2026-12-23T22:24:41.1130850Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:24:41.1167998Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:24:41.1433213Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:24:41.1435951Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:24:41.1464189Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-23T22:24:41.1465310Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-23T22:24:41.1465980Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T22:24:41.1467158Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T22:24:41.1483115Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-23T22:24:41.1500813Z /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1512261Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1557303Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-23T22:24:41.1583785Z /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1593643Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1638846Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T22:24:41.1665512Z /github/runner_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1672812Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1728985Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T22:24:41.1757230Z /github/runner_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1766550Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config
+2026-12-23T22:24:41.1807019Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:24:41.2062640Z Removing credentials config '/home/runner/work/_temp/git-credentials-0a39d7d8-9606-4fb2-bed5-bf0481cd2bbf.config'
+2026-12-23T22:24:41.2075837Z ##[endgroup]
+2026-12-23T22:24:41.2366084Z Prepare all required actions
+2026-12-23T22:24:41.2367038Z Getting action download info
+2026-12-23T22:24:41.4354810Z Download action repository 'bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86' (SHA:c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86)
+2026-12-23T22:24:42.1077527Z ##[group]Run ./.github/actions/setup-bazel-ci
+2026-12-23T22:24:42.1077827Z with:
+2026-12-23T22:24:42.1078041Z   target: aarch64-unknown-linux-gnu
+2026-12-23T22:24:42.1078295Z ##[endgroup]
+2026-12-23T22:24:42.1145501Z ##[start-action display=Run ./.github/actions/setup-ci;id=__self.setup_ci]
+2026-12-23T22:24:42.1244043Z Prepare all required actions
+2026-12-23T22:24:42.1244723Z Getting action download info
+2026-12-23T22:24:42.3412534Z Download action repository 'facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a' (SHA:1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a)
+2026-12-23T22:24:42.5636300Z Download action repository 'taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457' (SHA:b1bff72f9b577aab3eca17ec2d85fb5926c2c457)
+2026-12-23T22:24:43.2545384Z ##[group]Run ./.github/actions/setup-ci
+2026-12-23T22:24:43.2545750Z ##[endgroup]
+2026-12-23T22:24:43.2555371Z ##[start-action display=Configure Dev Drive (Windows);id=__self.setup_ci.__run]
+2026-12-23T22:24:43.2578649Z ##[end-action id=__self.setup_ci.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:43.2580939Z ##[start-action display=Configure CI build root (Unix);id=__self.setup_ci.__run_2]
+2026-12-23T22:24:43.2627501Z ##[group]Run echo "CI_BUILD_ROOT=$HOME/.cache/codex-ci" >> "$GITHUB_ENV"
+2026-12-23T22:24:43.2628027Z [36;1mecho "CI_BUILD_ROOT=$HOME/.cache/codex-ci" >> "$GITHUB_ENV"[0m
+2026-12-23T22:24:43.2655918Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.2656675Z ##[endgroup]
+2026-12-23T22:24:43.2752359Z ##[end-action id=__self.setup_ci.__run_2;outcome=success;conclusion=success;duration_ms=17]
+2026-12-23T22:24:43.2755361Z ##[start-action display=Enable unprivileged user namespaces (Linux);id=__self.setup_ci.__run_3]
+2026-12-23T22:24:43.2787499Z ##[group]Run sudo sysctl -w kernel.unprivileged_userns_clone=1
+2026-12-23T22:24:43.2787933Z [36;1msudo sysctl -w kernel.unprivileged_userns_clone=1[0m
+2026-12-23T22:24:43.2788441Z [36;1mif sudo sysctl -a 2>/dev/null | grep -q '^kernel.apparmor_restrict_unprivileged_userns'; then[0m
+2026-12-23T22:24:43.2788966Z [36;1m  sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-23T22:24:43.2789310Z [36;1mfi[0m
+2026-12-23T22:24:43.2812220Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.2812546Z env:
+2026-12-23T22:24:43.2812783Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.2813078Z ##[endgroup]
+2026-12-23T22:24:43.2920284Z kernel.unprivileged_userns_clone = 1
+2026-12-23T22:24:43.3222562Z kernel.apparmor_restrict_unprivileged_userns = 0
+2026-12-23T22:24:43.3241211Z ##[end-action id=__self.setup_ci.__run_3;outcome=success;conclusion=success;duration_ms=48]
+2026-12-23T22:24:43.3243948Z ##[start-action display=Configure CI build paths;id=__self.setup_ci.configure_ci_build_paths]
+2026-12-23T22:24:43.3275777Z ##[group]Run set -euo pipefail
+2026-12-23T22:24:43.3276134Z [36;1mset -euo pipefail[0m
+2026-12-23T22:24:43.3276482Z [36;1m# setup-bazel passes output_base explicitly, so keep both it and the[0m
+2026-12-23T22:24:43.3276971Z [36;1m# user root under the shared build root. Keep these directory names tiny[0m
+2026-12-23T22:24:43.3277447Z [36;1m# on every platform so Windows Bazel paths do not overflow argv or[0m
+2026-12-23T22:24:43.3277823Z [36;1m# confuse test MANIFEST handling.[0m
+2026-12-23T22:24:43.3278129Z [36;1mbazel_output_base="$CI_BUILD_ROOT/o"[0m
+2026-12-23T22:24:43.3278493Z [36;1mbazel_output_user_root="$CI_BUILD_ROOT/b"[0m
+2026-12-23T22:24:43.3278880Z [36;1mbazel_repository_cache="$CI_BUILD_ROOT/bazel-repository-cache"[0m
+2026-12-23T22:24:43.3279843Z [36;1mbazel_repo_contents_cache="$CI_BUILD_ROOT/bazel-repo-contents-cache-$GITHUB_RUN_ID-$GITHUB_JOB"[0m
+2026-12-23T22:24:43.3280398Z [36;1mcargo_target_dir="$CI_BUILD_ROOT/cargo-target"[0m
+2026-12-23T22:24:43.3280705Z [36;1mtmp="$CI_BUILD_ROOT/tmp"[0m
+2026-12-23T22:24:43.3280936Z [36;1m[0m
+2026-12-23T22:24:43.3281110Z [36;1mbuild_dirs=([0m
+2026-12-23T22:24:43.3281334Z [36;1m  "$bazel_output_base"[0m
+2026-12-23T22:24:43.3281619Z [36;1m  "$bazel_output_user_root"[0m
+2026-12-23T22:24:43.3281916Z [36;1m  "$bazel_repository_cache"[0m
+2026-12-23T22:24:43.3282237Z [36;1m  "$bazel_repo_contents_cache"[0m
+2026-12-23T22:24:43.3282535Z [36;1m  "$cargo_target_dir"[0m
+2026-12-23T22:24:43.3282798Z [36;1m  "$tmp"[0m
+2026-12-23T22:24:43.3283004Z [36;1m)[0m
+2026-12-23T22:24:43.3283202Z [36;1mmkdir -p "${build_dirs[@]}"[0m
+2026-12-23T22:24:43.3283559Z [36;1mecho "bazel-output-base=$bazel_output_base" >> "$GITHUB_OUTPUT"[0m
+2026-12-23T22:24:43.3284000Z [36;1mecho "cargo-target-dir=$cargo_target_dir" >> "$GITHUB_OUTPUT"[0m
+2026-12-23T22:24:43.3284333Z [36;1m[0m
+2026-12-23T22:24:43.3284514Z [36;1m{[0m
+2026-12-23T22:24:43.3284730Z [36;1m  echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE"[0m
+2026-12-23T22:24:43.3285925Z [36;1m  echo "BAZEL_OUTPUT_BASE=$bazel_output_base"[0m
+2026-12-23T22:24:43.3286389Z [36;1m  echo "BAZEL_OUTPUT_USER_ROOT=$bazel_output_user_root"[0m
+2026-12-23T22:24:43.3286777Z [36;1m  echo "BAZEL_REPOSITORY_CACHE=$bazel_repository_cache"[0m
+2026-12-23T22:24:43.3287176Z [36;1m  echo "BAZEL_REPO_CONTENTS_CACHE=$bazel_repo_contents_cache"[0m
+2026-12-23T22:24:43.3287552Z [36;1m  echo "CARGO_TARGET_DIR=$cargo_target_dir"[0m
+2026-12-23T22:24:43.3287836Z [36;1m  echo "TEMP=$tmp"[0m
+2026-12-23T22:24:43.3288060Z [36;1m  echo "TMP=$tmp"[0m
+2026-12-23T22:24:43.3288285Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-23T22:24:43.3311480Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.3311807Z env:
+2026-12-23T22:24:43.3312014Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.3312274Z ##[endgroup]
+2026-12-23T22:24:43.3403338Z ##[end-action id=__self.setup_ci.configure_ci_build_paths;outcome=success;conclusion=success;duration_ms=15]
+2026-12-23T22:24:43.3409850Z ##[start-action display=Prefer the Git CLI for Cargo git dependencies;id=__self.setup_ci.__run_4]
+2026-12-23T22:24:43.3438803Z ##[group]Run echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+2026-12-23T22:24:43.3439334Z [36;1mecho "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"[0m
+2026-12-23T22:24:43.3462403Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.3462747Z env:
+2026-12-23T22:24:43.3462954Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.3463324Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:43.3463728Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:43.3464068Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:43.3464478Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:43.3465323Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:43.3465849Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:43.3466177Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.3466446Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.3466690Z ##[endgroup]
+2026-12-23T22:24:43.3520869Z ##[end-action id=__self.setup_ci.__run_4;outcome=success;conclusion=success;duration_ms=11]
+2026-12-23T22:24:43.3523875Z ##[start-action display=Install DotSlash;id=__self.setup_ci.__facebook_install-dotslash]
+2026-12-23T22:24:43.3590341Z ##[group]Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+2026-12-23T22:24:43.3590758Z env:
+2026-12-23T22:24:43.3590964Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.3591337Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:43.3591720Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:43.3592420Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:43.3592864Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:43.3593427Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:43.3593946Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:43.3594273Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.3594544Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.3594805Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:43.3595402Z ##[endgroup]
+2026-12-23T22:24:43.3639745Z ##[start-action display=Run echo platform=ubuntu-22.04.arm64 >> $GITHUB_OUTPUT;id=__self.setup_ci.__facebook_install-dotslash.configure]
+2026-12-23T22:24:43.3670543Z ##[group]Run echo platform=ubuntu-22.04.arm64 >> $GITHUB_OUTPUT
+2026-12-23T22:24:43.3670980Z [36;1mecho platform=ubuntu-22.04.arm64 >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:43.3674537Z [36;1mecho version=$(curl https://api.github.com/repos/facebook/dotslash/releases/latest --header "authorization: ***" --location --silent --show-error --fail --retry 5 | sed -n 's/^ *"tag_name": *"\(.*\)",$/\1/p') >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:43.3699664Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.3699997Z env:
+2026-12-23T22:24:43.3700209Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.3700573Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:43.3804384Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:43.3804771Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:43.3805454Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:43.3806552Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:43.3807069Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:43.3807400Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.3807663Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.3807914Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:43.3808149Z ##[endgroup]
+2026-12-23T22:24:43.8211517Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.configure;outcome=success;conclusion=success;duration_ms=457]
+2026-12-23T22:24:43.8217737Z ##[start-action display=Run mkdir -p "/home/runner/work/_temp/install-dotslash/bin";id=__self.setup_ci.__facebook_install-dotslash.__run]
+2026-12-23T22:24:43.8244656Z ##[group]Run mkdir -p "/home/runner/work/_temp/install-dotslash/bin"
+2026-12-23T22:24:43.8245640Z [36;1mmkdir -p "/home/runner/work/_temp/install-dotslash/bin"[0m
+2026-12-23T22:24:43.8268854Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.8269168Z env:
+2026-12-23T22:24:43.8269380Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.8269760Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:43.8270140Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:43.8270467Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:43.8270872Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:43.8271433Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:43.8271939Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:43.8272259Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.8272522Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.8272776Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:43.8273125Z ##[endgroup]
+2026-12-23T22:24:43.8339945Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.__run;outcome=success;conclusion=success;duration_ms=12]
+2026-12-23T22:24:43.8345825Z ##[start-action display=Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.arm64.v0.5.9.tar.gz \;id=__self.setup_ci.__facebook_install-dotslash.__run_2]
+2026-12-23T22:24:43.8372918Z ##[group]Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.arm64.v0.5.9.tar.gz \
+2026-12-23T22:24:43.8373760Z [36;1mcurl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.arm64.v0.5.9.tar.gz \[0m
+2026-12-23T22:24:43.8377300Z [36;1m--header "authorization: ***" \[0m
+2026-12-23T22:24:43.8377689Z [36;1m--output "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" \[0m
+2026-12-23T22:24:43.8378118Z [36;1m--location --silent --show-error --fail --retry 5[0m
+2026-12-23T22:24:43.8400670Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:43.8400991Z env:
+2026-12-23T22:24:43.8401197Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:43.8401559Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:43.8401966Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:43.8402297Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:43.8402703Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:43.8403262Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:43.8403768Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:43.8404096Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.8404360Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:43.8404614Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:43.8404848Z ##[endgroup]
+2026-12-23T22:24:44.3435225Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.__run_2;outcome=success;conclusion=success;duration_ms=508]
+2026-12-23T22:24:44.3441158Z ##[start-action display=Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/";id=__self.setup_ci.__facebook_install-dotslash.__run_3]
+2026-12-23T22:24:44.3527136Z ##[group]Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/"
+2026-12-23T22:24:44.3528037Z [36;1mtar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/"[0m
+2026-12-23T22:24:44.3550544Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:44.3550862Z env:
+2026-12-23T22:24:44.3551068Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.3551434Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.3551819Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.3552173Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.3552581Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.3553153Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.3553672Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.3553998Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.3554264Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.3554524Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.3554760Z ##[endgroup]
+2026-12-23T22:24:44.3625122Z dotslash
+2026-12-23T22:24:44.3717527Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.__run_3;outcome=success;conclusion=success;duration_ms=27]
+2026-12-23T22:24:44.3722143Z ##[start-action display=Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -O >"/home/runner/work/_temp/install-dotslash/bin/dotslash.exe" --force-local;id=__self.setup_ci.__facebook_install-dotslash.__run_4]
+2026-12-23T22:24:44.3728869Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:44.3733180Z ##[start-action display=Run echo "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH;id=__self.setup_ci.__facebook_install-dotslash.__run_5]
+2026-12-23T22:24:44.3758878Z ##[group]Run echo "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH
+2026-12-23T22:24:44.3759403Z [36;1mecho "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH[0m
+2026-12-23T22:24:44.3783493Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:44.3783810Z env:
+2026-12-23T22:24:44.3784021Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.3784386Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.3784766Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.3785331Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.3785743Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.3786321Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.3786839Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.3787159Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.3787424Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.3787679Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.3787913Z ##[endgroup]
+2026-12-23T22:24:44.3841232Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.__run_5;outcome=success;conclusion=success;duration_ms=10]
+2026-12-23T22:24:44.3843775Z ##[start-action display=Run dotslash --version;id=__self.setup_ci.__facebook_install-dotslash.__run_6]
+2026-12-23T22:24:44.3867902Z ##[group]Run dotslash --version
+2026-12-23T22:24:44.3868467Z [36;1mdotslash --version[0m
+2026-12-23T22:24:44.3894600Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:44.3895427Z env:
+2026-12-23T22:24:44.3895660Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.3896051Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.3896438Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.3896772Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.3897189Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.3897748Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.3898260Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.3898583Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.3898851Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.3899195Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.3899433Z ##[endgroup]
+2026-12-23T22:24:44.3957252Z DotSlash 0.5.9
+2026-12-23T22:24:44.3966472Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash.__run_6;outcome=success;conclusion=success;duration_ms=12]
+2026-12-23T22:24:44.3981386Z ##[end-action id=__self.setup_ci.__facebook_install-dotslash;outcome=success;conclusion=success;duration_ms=1045]
+2026-12-23T22:24:44.3983808Z ##[start-action display=Install just;id=__self.setup_ci.__taiki-e_install-action]
+2026-12-23T22:24:44.4063266Z ##[group]Run taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457
+2026-12-23T22:24:44.4063641Z with:
+2026-12-23T22:24:44.4063816Z   tool: just@1.51.0
+2026-12-23T22:24:44.4064007Z   checksum: true
+2026-12-23T22:24:44.4064200Z   fallback: cargo-binstall
+2026-12-23T22:24:44.4064406Z env:
+2026-12-23T22:24:44.4064603Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.4065226Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.4065651Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.4065989Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.4066400Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.4067296Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.4067823Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.4068148Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.4068418Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.4068674Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.4068911Z ##[endgroup]
+2026-12-23T22:24:44.4080142Z ##[start-action display=Run bail() {;id=__self.setup_ci.__taiki-e_install-action.__run]
+2026-12-23T22:24:44.4114281Z ##[group]Run bail() {
+2026-12-23T22:24:44.4114583Z [36;1mbail() {[0m
+2026-12-23T22:24:44.4114819Z [36;1m  printf '::error::install-action: %s\n' "$*"[0m
+2026-12-23T22:24:44.4115317Z [36;1m  exit 1[0m
+2026-12-23T22:24:44.4115501Z [36;1m}[0m
+2026-12-23T22:24:44.4115833Z [36;1m# If /bin/sh is dash, environment variable containing % is not imported, but is fine[0m
+2026-12-23T22:24:44.4116350Z [36;1m# because it also means that it will not be exposed to subprocess.[0m
+2026-12-23T22:24:44.4116748Z [36;1mif /usr/bin/env | grep -Eq '^BASH_FUNC_'; then[0m
+2026-12-23T22:24:44.4117256Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-23T22:24:44.4117719Z [36;1mfi[0m
+2026-12-23T22:24:44.4117927Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-23T22:24:44.4118245Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-23T22:24:44.4118656Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-23T22:24:44.4119064Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-23T22:24:44.4119363Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-23T22:24:44.4120074Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-23T22:24:44.4120368Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-23T22:24:44.4120662Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-23T22:24:44.4120922Z [36;1m    else[0m
+2026-12-23T22:24:44.4121120Z [36;1m      apk --no-cache add bash[0m
+2026-12-23T22:24:44.4121364Z [36;1m    fi[0m
+2026-12-23T22:24:44.4121562Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-23T22:24:44.4121794Z [36;1m  else[0m
+2026-12-23T22:24:44.4122000Z [36;1m    bail 'this action requires bash'[0m
+2026-12-23T22:24:44.4122258Z [36;1m  fi[0m
+2026-12-23T22:24:44.4122770Z [36;1mfi[0m
+2026-12-23T22:24:44.4123032Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-23T22:24:44.4124480Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-23T22:24:44.4124871Z env:
+2026-12-23T22:24:44.4125354Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.4125732Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.4126112Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.4126444Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.4126860Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.4127418Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.4127926Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.4128247Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.4128515Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.4128772Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.4129013Z   INPUT_TOOL: just@1.51.0
+2026-12-23T22:24:44.4129226Z   INPUT_CHECKSUM: true
+2026-12-23T22:24:44.4129437Z   INPUT_FALLBACK: cargo-binstall
+2026-12-23T22:24:44.4132209Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-23T22:24:44.4132435Z   ACTION_USER_AGENT:  ()
+2026-12-23T22:24:44.4132639Z   RUNNER_OS: Linux
+2026-12-23T22:24:44.4132828Z   RUNNER_ARCH: ARM64
+2026-12-23T22:24:44.4133017Z ##[endgroup]
+2026-12-23T22:24:44.4278073Z info: host platform: aarch64_linux
+2026-12-23T22:24:44.4466992Z info: installing just@1.51.0
+2026-12-23T22:24:44.4667063Z info: downloading https://github.com/casey/just/releases/download/1.51.0/just-1.51.0-aarch64-unknown-linux-musl.tar.gz
+2026-12-23T22:24:44.8635945Z info: verifying sha256 checksum for just-1.51.0-aarch64-unknown-linux-musl.tar.gz
+2026-12-23T22:24:44.9037444Z info: just installed at /home/runner/.cargo/bin/just
+2026-12-23T22:24:44.9041583Z + just --version
+2026-12-23T22:24:44.9049998Z just 1.51.0
+2026-12-23T22:24:44.9051410Z 
+2026-12-23T22:24:44.9075470Z ##[end-action id=__self.setup_ci.__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=499]
+2026-12-23T22:24:44.9081249Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__self.setup_ci.__taiki-e_install-action.__run_2]
+2026-12-23T22:24:44.9085305Z ##[end-action id=__self.setup_ci.__taiki-e_install-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:44.9090891Z ##[end-action id=__self.setup_ci.__taiki-e_install-action;outcome=success;conclusion=success;duration_ms=510]
+2026-12-23T22:24:44.9093032Z ##[start-action display=Make DotSlash available in PATH (Unix);id=__self.setup_ci.__run_5]
+2026-12-23T22:24:44.9119362Z ##[group]Run if [[ -w /usr/local/bin ]]; then
+2026-12-23T22:24:44.9119699Z [36;1mif [[ -w /usr/local/bin ]]; then[0m
+2026-12-23T22:24:44.9119980Z [36;1m  cp "$(which dotslash)" /usr/local/bin[0m
+2026-12-23T22:24:44.9120246Z [36;1melse[0m
+2026-12-23T22:24:44.9120467Z [36;1m  sudo cp "$(which dotslash)" /usr/local/bin[0m
+2026-12-23T22:24:44.9120736Z [36;1mfi[0m
+2026-12-23T22:24:44.9144116Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:44.9144437Z env:
+2026-12-23T22:24:44.9144643Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.9145534Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.9145920Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.9146265Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.9146677Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.9147242Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.9147752Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.9148076Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.9148342Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.9148598Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.9148834Z ##[endgroup]
+2026-12-23T22:24:44.9234412Z ##[end-action id=__self.setup_ci.__run_5;outcome=success;conclusion=success;duration_ms=14]
+2026-12-23T22:24:44.9237276Z ##[start-action display=Make DotSlash available in PATH (Windows);id=__self.setup_ci.__run_6]
+2026-12-23T22:24:44.9241121Z ##[end-action id=__self.setup_ci.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:44.9242989Z ##[start-action display=Enable Git long paths (Windows);id=__self.setup_ci.__run_7]
+2026-12-23T22:24:44.9246604Z ##[end-action id=__self.setup_ci.__run_7;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:44.9273918Z ##[end-action id=__self.setup_ci;outcome=success;conclusion=success;duration_ms=2812]
+2026-12-23T22:24:44.9276324Z ##[start-action display=Install verified Bazelisk (macOS Intel);id=__self.__run]
+2026-12-23T22:24:44.9280907Z ##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:44.9282697Z ##[start-action display=Set up Bazel;id=__self.__bazel-contrib_setup-bazel]
+2026-12-23T22:24:44.9342002Z ##[group]Run bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+2026-12-23T22:24:44.9342418Z with:
+2026-12-23T22:24:44.9342610Z   bazelisk-version: 1.28.1
+2026-12-23T22:24:44.9342856Z   output-base: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.9343130Z   bazelisk-cache: false
+2026-12-23T22:24:44.9343334Z   cache-save: true
+2026-12-23T22:24:44.9343548Z   cache-version: 1
+2026-12-23T22:24:44.9344091Z   disk-cache: false
+2026-12-23T22:24:44.9344314Z   module-root: .
+2026-12-23T22:24:44.9344509Z   repository-cache: false
+2026-12-23T22:24:44.9347398Z   token: ***
+2026-12-23T22:24:44.9347576Z env:
+2026-12-23T22:24:44.9347773Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:44.9348131Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:44.9348511Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:44.9348839Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:44.9349246Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:44.9349809Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:44.9350333Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:44.9350661Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.9350930Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:44.9351195Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:44.9351430Z ##[endgroup]
+2026-12-23T22:24:45.0647257Z ##[group]Configure Bazel
+2026-12-23T22:24:45.0647775Z Configuration:
+2026-12-23T22:24:45.0647964Z {
+2026-12-23T22:24:45.0648177Z   "baseCacheKey": "setup-bazel-1-linux-arm64",
+2026-12-23T22:24:45.0648458Z   "cacheSave": true,
+2026-12-23T22:24:45.0648660Z   "bazeliskCache": {
+2026-12-23T22:24:45.0648855Z     "enabled": false,
+2026-12-23T22:24:45.0649044Z     "files": [
+2026-12-23T22:24:45.0649224Z       "./.bazelversion"
+2026-12-23T22:24:45.0649422Z     ],
+2026-12-23T22:24:45.0649621Z     "name": "bazelisk",
+2026-12-23T22:24:45.0649823Z     "paths": [
+2026-12-23T22:24:45.0650784Z       "/home/runner/.cache/bazelisk"
+2026-12-23T22:24:45.0651019Z     ]
+2026-12-23T22:24:45.0651182Z   },
+2026-12-23T22:24:45.0651359Z   "bazeliskVersion": "1.28.1",
+2026-12-23T22:24:45.0651593Z   "bazelrc": [],
+2026-12-23T22:24:45.0651792Z   "diskCache": {
+2026-12-23T22:24:45.0651994Z     "enabled": false,
+2026-12-23T22:24:45.0652187Z     "files": [
+2026-12-23T22:24:45.0652368Z       "./MODULE.bazel",
+2026-12-23T22:24:45.0652574Z       "./WORKSPACE.bazel",
+2026-12-23T22:24:45.0652792Z       "./WORKSPACE.bzlmod",
+2026-12-23T22:24:45.0653014Z       "./WORKSPACE",
+2026-12-23T22:24:45.0653213Z       "./**/BUILD.bazel",
+2026-12-23T22:24:45.0653411Z       "./**/BUILD"
+2026-12-23T22:24:45.0653587Z     ],
+2026-12-23T22:24:45.0653753Z     "name": "disk",
+2026-12-23T22:24:45.0653938Z     "paths": [
+2026-12-23T22:24:45.0654139Z       "/home/runner/.cache/bazel-disk"
+2026-12-23T22:24:45.0654380Z     ]
+2026-12-23T22:24:45.0654542Z   },
+2026-12-23T22:24:45.0654713Z   "externalCache": {},
+2026-12-23T22:24:45.0655319Z   "paths": {
+2026-12-23T22:24:45.0655614Z     "bazelExternal": "/home/runner/.cache/codex-ci/o/external",
+2026-12-23T22:24:45.0655984Z     "bazelOutputBase": "/home/runner/.cache/codex-ci/o",
+2026-12-23T22:24:45.0656271Z     "bazelrc": [
+2026-12-23T22:24:45.0656477Z       "/home/runner/.bazelrc"
+2026-12-23T22:24:45.0656688Z     ]
+2026-12-23T22:24:45.0656847Z   },
+2026-12-23T22:24:45.0657005Z   "os": {
+2026-12-23T22:24:45.0657170Z     "arch": "arm64",
+2026-12-23T22:24:45.0657366Z     "platform": "linux"
+2026-12-23T22:24:45.0657560Z   },
+2026-12-23T22:24:45.0657736Z   "repositoryCache": {
+2026-12-23T22:24:45.0657941Z     "enabled": false,
+2026-12-23T22:24:45.0658135Z     "files": [
+2026-12-23T22:24:45.0658320Z       "./MODULE.bazel",
+2026-12-23T22:24:45.0658527Z       "./WORKSPACE.bazel",
+2026-12-23T22:24:45.0658747Z       "./WORKSPACE.bzlmod",
+2026-12-23T22:24:45.0658961Z       "./WORKSPACE"
+2026-12-23T22:24:45.0659145Z     ],
+2026-12-23T22:24:45.0659319Z     "name": "repository",
+2026-12-23T22:24:45.0659534Z     "paths": [
+2026-12-23T22:24:45.0659731Z       "/home/runner/.cache/bazel-repo"
+2026-12-23T22:24:45.0659970Z     ]
+2026-12-23T22:24:45.0660131Z   }
+2026-12-23T22:24:45.0660293Z }
+2026-12-23T22:24:45.0660807Z ##[endgroup]
+2026-12-23T22:24:45.0661146Z ##[group]Setup Bazelisk
+2026-12-23T22:24:45.9454479Z ##[endgroup]
+2026-12-23T22:24:45.9559052Z ##[end-action id=__self.__bazel-contrib_setup-bazel;outcome=success;conclusion=success;duration_ms=1027]
+2026-12-23T22:24:45.9561509Z ##[start-action display=Configure Bazel caches (macOS Intel);id=__self.__bazel-contrib_setup-bazel_2]
+2026-12-23T22:24:45.9566447Z ##[end-action id=__self.__bazel-contrib_setup-bazel_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:45.9568425Z ##[start-action display=Configure Bazel repository cache;id=__self.configure_bazel_repository_cache]
+2026-12-23T22:24:45.9593381Z ##[group]Run "repository-cache-path=$env:BAZEL_REPOSITORY_CACHE" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+2026-12-23T22:24:45.9594256Z [36;1m"repository-cache-path=$env:BAZEL_REPOSITORY_CACHE" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append[0m
+2026-12-23T22:24:45.9758741Z shell: /usr/bin/pwsh -command ". '{0}'"
+2026-12-23T22:24:45.9759039Z env:
+2026-12-23T22:24:45.9759280Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:45.9759733Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:45.9760129Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:45.9760466Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:45.9760882Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:45.9761451Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:45.9761969Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:45.9762301Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:45.9762568Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:45.9763196Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:45.9766314Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:45.9766554Z ##[endgroup]
+2026-12-23T22:24:51.1694434Z ##[end-action id=__self.configure_bazel_repository_cache;outcome=success;conclusion=success;duration_ms=5212]
+2026-12-23T22:24:51.1697109Z ##[start-action display=Expose MSVC SDK environment (Windows);id=__self.__run_2]
+2026-12-23T22:24:51.1700845Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:51.1702606Z ##[start-action display=Compute cache-stable Windows Bazel PATH;id=__self.__run_3]
+2026-12-23T22:24:51.1707357Z ##[end-action id=__self.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:51.1776880Z ##[group]Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+2026-12-23T22:24:51.1777287Z with:
+2026-12-23T22:24:51.1777471Z   python-version: 3.12
+2026-12-23T22:24:51.1777677Z   check-latest: false
+2026-12-23T22:24:51.1780260Z   token: ***
+2026-12-23T22:24:51.1780458Z   update-environment: true
+2026-12-23T22:24:51.1780684Z   allow-prereleases: false
+2026-12-23T22:24:51.1780901Z   freethreaded: false
+2026-12-23T22:24:51.1781096Z env:
+2026-12-23T22:24:51.1781289Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:51.1781648Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:51.1782038Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:51.1782368Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:51.1782779Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:51.1783380Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:51.1783894Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:51.1784220Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.1784490Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.1784754Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:51.1787607Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:51.1788180Z ##[endgroup]
+2026-12-23T22:24:51.2964364Z ##[group]Installed versions
+2026-12-23T22:24:51.3088046Z Successfully set up CPython (3.12.16)
+2026-12-23T22:24:51.3088804Z ##[endgroup]
+2026-12-23T22:24:51.3446280Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2026-12-23T22:24:51.3460214Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-23T22:24:51.3460585Z with:
+2026-12-23T22:24:51.3460763Z   toolchain: 1.96.0
+2026-12-23T22:24:51.3460952Z env:
+2026-12-23T22:24:51.3461151Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:51.3461514Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:51.3461900Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:51.3462234Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:51.3462666Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:51.3463225Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:51.3463735Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:51.3464117Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3464383Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3464639Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:51.3467694Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:51.3467999Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3468423Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:51.3468844Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3469214Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3469585Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3470438Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:51.3470754Z ##[endgroup]
+2026-12-23T22:24:51.3481946Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-23T22:24:51.3509829Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-23T22:24:51.3510163Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-23T22:24:51.3510647Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-23T22:24:51.3511161Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-23T22:24:51.3511437Z [36;1m  exit 1[0m
+2026-12-23T22:24:51.3511744Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-23T22:24:51.3512128Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-23T22:24:51.3512623Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:51.3513126Z [36;1m  else[0m
+2026-12-23T22:24:51.3513504Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:51.3513940Z [36;1m  fi[0m
+2026-12-23T22:24:51.3514219Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-23T22:24:51.3514722Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:51.3515479Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-23T22:24:51.3515983Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:51.3516463Z [36;1melse[0m
+2026-12-23T22:24:51.3516647Z [36;1m  delimiter=EOF[0m
+2026-12-23T22:24:51.3516939Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-23T22:24:51.3517432Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:51.3518229Z [36;1mfi[0m
+2026-12-23T22:24:51.3724735Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:51.3725315Z env:
+2026-12-23T22:24:51.3725922Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:51.3726319Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:51.3726704Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:51.3727034Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:51.3727452Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:51.3728018Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:51.3728532Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:51.3728861Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3729140Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3729400Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:51.3732152Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:51.3732449Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3732868Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:51.3733286Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3733657Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3734027Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3734404Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:51.3734717Z   toolchain: 1.96.0
+2026-12-23T22:24:51.3734911Z ##[endgroup]
+2026-12-23T22:24:51.3799582Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=31]
+2026-12-23T22:24:51.3801970Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-23T22:24:51.3826196Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-23T22:24:51.3826666Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-23T22:24:51.3849197Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:51.3849537Z env:
+2026-12-23T22:24:51.3849747Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:51.3850116Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:51.3850496Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:51.3850829Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:51.3851234Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:51.3851794Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:51.3852306Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:51.3852643Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3852910Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3853167Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:51.3856232Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:51.3856550Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3856961Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:51.3857376Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3857744Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3858118Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3858491Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:51.3858860Z ##[endgroup]
+2026-12-23T22:24:51.3915238Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=11]
+2026-12-23T22:24:51.3918050Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-23T22:24:51.3943961Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-23T22:24:51.3944322Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-23T22:24:51.3945541Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-23T22:24:51.3946260Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-23T22:24:51.3946523Z [36;1mfi[0m
+2026-12-23T22:24:51.3969517Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:51.3969843Z env:
+2026-12-23T22:24:51.3970054Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:51.3970416Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:51.3970882Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:51.3971210Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:51.3971647Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:51.3972212Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:51.3972740Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:51.3973066Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3973329Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.3973588Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:51.3976621Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:51.3976927Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3977336Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:51.3977747Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3978119Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3978914Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.3979298Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:51.3979625Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:51.3979851Z ##[endgroup]
+2026-12-23T22:24:51.4037312Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=11]
+2026-12-23T22:24:51.4039763Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-23T22:24:51.4043596Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:24:51.4047239Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-23T22:24:51.4070840Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-23T22:24:51.4071514Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-23T22:24:51.4071952Z [36;1mflags=()[0m
+2026-12-23T22:24:51.4072207Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-23T22:24:51.4072596Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-23T22:24:51.4073082Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-23T22:24:51.4073479Z [36;1mlog=$(mktemp)[0m
+2026-12-23T22:24:51.4073692Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-23T22:24:51.4073933Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-23T22:24:51.4074468Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-23T22:24:51.4075260Z [36;1m    break[0m
+2026-12-23T22:24:51.4075450Z [36;1m  else[0m
+2026-12-23T22:24:51.4075646Z [36;1m    status=$?[0m
+2026-12-23T22:24:51.4075847Z [36;1m  fi[0m
+2026-12-23T22:24:51.4076119Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-23T22:24:51.4076653Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-23T22:24:51.4077096Z [36;1m    exit "$status"[0m
+2026-12-23T22:24:51.4077310Z [36;1m  fi[0m
+2026-12-23T22:24:51.4077956Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-23T22:24:51.4078379Z [36;1m  sleep 30[0m
+2026-12-23T22:24:51.4078570Z [36;1mdone[0m
+2026-12-23T22:24:51.4101785Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:51.4102101Z env:
+2026-12-23T22:24:51.4102303Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:51.4102669Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:51.4103051Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:51.4103382Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:51.4103789Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:51.4104372Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:51.4104879Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:51.4105412Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.4105691Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:51.4105946Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:51.4108672Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:51.4108963Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.4109370Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:51.4109782Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.4110148Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.4110521Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:51.4111291Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:51.4111618Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:51.4111852Z   toolchain: 1.96.0
+2026-12-23T22:24:51.4112035Z   targets: 
+2026-12-23T22:24:51.4112209Z   components: 
+2026-12-23T22:24:51.4112400Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-23T22:24:51.4112631Z ##[endgroup]
+2026-12-23T22:24:51.4518299Z info: syncing channel updates for 1.96.0-aarch64-unknown-linux-gnu
+2026-12-23T22:24:51.7196990Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-23T22:24:51.7197963Z info: downloading 3 components
+2026-12-23T22:24:56.7909002Z 
+2026-12-23T22:24:56.7982857Z   1.96.0-aarch64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-23T22:24:56.7983237Z 
+2026-12-23T22:24:56.8092528Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=5404]
+2026-12-23T22:24:56.8096719Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-23T22:24:56.8119879Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-23T22:24:56.8120265Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-23T22:24:56.8142962Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.8143283Z env:
+2026-12-23T22:24:56.8143510Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.8143880Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.8144260Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.8144590Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.8145212Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.8145785Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.8146300Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.8146640Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8146904Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8147161Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.8150112Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.8150441Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8151220Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.8151652Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8152022Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8152400Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8152778Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.8153102Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.8153334Z   toolchain: 1.96.0
+2026-12-23T22:24:56.8153524Z ##[endgroup]
+2026-12-23T22:24:56.8244278Z info: using existing install for 1.96.0-aarch64-unknown-linux-gnu
+2026-12-23T22:24:56.8256934Z info: default toolchain set to 1.96.0-aarch64-unknown-linux-gnu
+2026-12-23T22:24:56.8257224Z 
+2026-12-23T22:24:56.8325927Z   1.96.0-aarch64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-23T22:24:56.8326264Z 
+2026-12-23T22:24:56.8341173Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=24]
+2026-12-23T22:24:56.8344144Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-23T22:24:56.8367179Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-23T22:24:56.8368006Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-23T22:24:56.8368654Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-23T22:24:56.8369136Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-23T22:24:56.8391992Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.8392499Z env:
+2026-12-23T22:24:56.8392747Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.8393134Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.8393512Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.8393837Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.8394244Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.8394801Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.8395453Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.8395778Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8396041Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8396310Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.8399036Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.8399332Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8399741Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.8400163Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8400538Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8400909Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8401285Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.8401611Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.8401842Z   toolchain: 1.96.0
+2026-12-23T22:24:56.8402030Z ##[endgroup]
+2026-12-23T22:24:56.8711028Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=36]
+2026-12-23T22:24:56.8713474Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-23T22:24:56.8739242Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-23T22:24:56.8739611Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-23T22:24:56.8739923Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-23T22:24:56.8740187Z [36;1mfi[0m
+2026-12-23T22:24:56.8763355Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.8763684Z env:
+2026-12-23T22:24:56.8763896Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.8764268Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.8764650Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.8765222Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.8765667Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.8766231Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.8766760Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.8767083Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8767345Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8767602Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.8770305Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.8770604Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8771015Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.8771424Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8771791Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8772162Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8772539Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.8772861Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.8773391Z ##[endgroup]
+2026-12-23T22:24:56.8828755Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=11]
+2026-12-23T22:24:56.8830858Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-23T22:24:56.8854001Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-23T22:24:56.8854381Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-23T22:24:56.8854701Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-23T22:24:56.8855184Z [36;1mfi[0m
+2026-12-23T22:24:56.8876783Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.8877104Z env:
+2026-12-23T22:24:56.8877308Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.8877674Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.8878053Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.8878380Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.8878808Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.8879369Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.8879881Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.8880217Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8880481Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8880737Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.8883464Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.8883758Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8884166Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.8884585Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8885195Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8885574Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.8885960Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.8886297Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.8886531Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:24:56.8886725Z ##[endgroup]
+2026-12-23T22:24:56.8939489Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=10]
+2026-12-23T22:24:56.8942370Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-23T22:24:56.8967908Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-23T22:24:56.8968415Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-23T22:24:56.8969078Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-23T22:24:56.8969785Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-23T22:24:56.8970361Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-23T22:24:56.8970879Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-23T22:24:56.8971384Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-23T22:24:56.8971947Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-23T22:24:56.8972449Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-23T22:24:56.8972785Z [36;1m  fi[0m
+2026-12-23T22:24:56.8972959Z [36;1mfi[0m
+2026-12-23T22:24:56.8994614Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.8995223Z env:
+2026-12-23T22:24:56.8995472Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.8995884Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.8996575Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.8996911Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.8997322Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.8997900Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.8998410Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.8998735Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8999000Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.8999261Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.9001935Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.9002232Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9002641Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.9003052Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9003430Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9003804Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9004182Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.9004510Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.9004752Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:24:56.9005215Z   CARGO_TERM_COLOR: always
+2026-12-23T22:24:56.9005469Z   toolchain: 1.96.0
+2026-12-23T22:24:56.9005661Z ##[endgroup]
+2026-12-23T22:24:56.9289285Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=34]
+2026-12-23T22:24:56.9292630Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-23T22:24:56.9318101Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-23T22:24:56.9318820Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-23T22:24:56.9319458Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-23T22:24:56.9319924Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-23T22:24:56.9320233Z [36;1mfi[0m
+2026-12-23T22:24:56.9343270Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.9343618Z env:
+2026-12-23T22:24:56.9343845Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.9344219Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.9344608Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.9345452Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.9345898Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.9346458Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.9346984Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.9347307Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.9347678Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.9347983Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.9350711Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.9351013Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9351432Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.9351858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9352227Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9352601Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9352977Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.9353301Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.9353531Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:24:56.9354081Z   CARGO_TERM_COLOR: always
+2026-12-23T22:24:56.9354295Z   toolchain: 1.96.0
+2026-12-23T22:24:56.9354486Z ##[endgroup]
+2026-12-23T22:24:56.9597509Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=30]
+2026-12-23T22:24:56.9601306Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-23T22:24:56.9626351Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-23T22:24:56.9626696Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-23T22:24:56.9650228Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.9650539Z env:
+2026-12-23T22:24:56.9650746Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.9651109Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.9651490Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.9651823Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.9652246Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.9652802Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.9653310Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.9653637Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.9653900Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.9654151Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.9657103Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.9657403Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9657808Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.9658218Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9658588Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9658956Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9659343Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.9659665Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.9659898Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:24:56.9660104Z   CARGO_TERM_COLOR: always
+2026-12-23T22:24:56.9660316Z   toolchain: 1.96.0
+2026-12-23T22:24:56.9660859Z ##[endgroup]
+2026-12-23T22:24:56.9804177Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-23T22:24:56.9804467Z binary: rustc
+2026-12-23T22:24:56.9804714Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-23T22:24:56.9805328Z commit-date: 2026-05-25
+2026-12-23T22:24:56.9805557Z host: aarch64-unknown-linux-gnu
+2026-12-23T22:24:56.9805785Z release: 1.96.0
+2026-12-23T22:24:56.9805981Z LLVM version: 22.1.2
+2026-12-23T22:24:56.9824854Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=22]
+2026-12-23T22:24:56.9876351Z ##[group]Run set -euo pipefail
+2026-12-23T22:24:56.9876719Z [36;1mset -euo pipefail[0m
+2026-12-23T22:24:56.9877019Z [36;1mrustup_home="${RUSTUP_HOME:-${HOME}/.rustup}"[0m
+2026-12-23T22:24:56.9877500Z [36;1mcargo_bin="$(find "${rustup_home}/toolchains" -path '*/1.96.0-*/bin/cargo' -type f -print -quit)"[0m
+2026-12-23T22:24:56.9877996Z [36;1mif [[ -z "${cargo_bin}" || ! -x "${cargo_bin}" ]]; then[0m
+2026-12-23T22:24:56.9878414Z [36;1m  echo "Rust 1.96.0 Cargo binary is not installed under ${rustup_home}." >&2[0m
+2026-12-23T22:24:56.9878777Z [36;1m  exit 1[0m
+2026-12-23T22:24:56.9878960Z [36;1mfi[0m
+2026-12-23T22:24:56.9879211Z [36;1mecho "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"[0m
+2026-12-23T22:24:56.9902432Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:56.9902747Z env:
+2026-12-23T22:24:56.9902950Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:56.9903369Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:56.9903750Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:56.9904334Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:56.9904743Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:56.9905535Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:56.9906044Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:56.9906365Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.9906628Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:56.9906885Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:56.9909595Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:56.9909890Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9910296Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:56.9910722Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9911093Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9911470Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:56.9911843Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:56.9912168Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:56.9912400Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:24:56.9912606Z   CARGO_TERM_COLOR: always
+2026-12-23T22:24:56.9912818Z ##[endgroup]
+2026-12-23T22:24:57.0136232Z ##[group]Run set -euo pipefail
+2026-12-23T22:24:57.0136592Z [36;1mset -euo pipefail[0m
+2026-12-23T22:24:57.0136807Z [36;1m[0m
+2026-12-23T22:24:57.0136994Z [36;1mtarget_suffix="${TARGET//-/_}"[0m
+2026-12-23T22:24:57.0137251Z [36;1mpair_kind="release_pair"[0m
+2026-12-23T22:24:57.0137505Z [36;1mif [[ "${SANDBOX}" == "true" ]]; then[0m
+2026-12-23T22:24:57.0137790Z [36;1m  pair_kind="sandbox_release_pair"[0m
+2026-12-23T22:24:57.0138040Z [36;1mfi[0m
+2026-12-23T22:24:57.0138325Z [36;1mpair_target="//third_party/v8:rusty_v8_${pair_kind}_${target_suffix}"[0m
+2026-12-23T22:24:57.0138692Z [36;1m[0m
+2026-12-23T22:24:57.0138867Z [36;1mbazel_args=([0m
+2026-12-23T22:24:57.0139062Z [36;1m  build[0m
+2026-12-23T22:24:57.0139289Z [36;1m  "--platforms=@llvm//platforms:${PLATFORM}"[0m
+2026-12-23T22:24:57.0139697Z [36;1m  --config=rusty-v8-upstream-libcxx[0m
+2026-12-23T22:24:57.0139984Z [36;1m  "--config=v8-target-${V8_CPU}"[0m
+2026-12-23T22:24:57.0140282Z [36;1m  "${pair_target}"[0m
+2026-12-23T22:24:57.0140559Z [36;1m  --build_metadata=COMMIT_SHA=$(git rev-parse HEAD)[0m
+2026-12-23T22:24:57.0140852Z [36;1m)[0m
+2026-12-23T22:24:57.0141046Z [36;1mif [[ "${SANDBOX}" != "true" ]]; then[0m
+2026-12-23T22:24:57.0141342Z [36;1m  bazel_args+=(--config=v8-release-compat)[0m
+2026-12-23T22:24:57.0141617Z [36;1mfi[0m
+2026-12-23T22:24:57.0141786Z [36;1m[0m
+2026-12-23T22:24:57.0141961Z [36;1mrun_v8_bazel() {[0m
+2026-12-23T22:24:57.0142223Z [36;1m  ./.github/scripts/run_bazel_with_buildbuddy.py \[0m
+2026-12-23T22:24:57.0142578Z [36;1m    --noexperimental_remote_repo_contents_cache \[0m
+2026-12-23T22:24:57.0142886Z [36;1m    "${bazel_args[@]}" \[0m
+2026-12-23T22:24:57.0143122Z [36;1m    "--config=ci-v8"[0m
+2026-12-23T22:24:57.0143332Z [36;1m}[0m
+2026-12-23T22:24:57.0143504Z [36;1m[0m
+2026-12-23T22:24:57.0143668Z [36;1mset +e[0m
+2026-12-23T22:24:57.0143852Z [36;1mrun_v8_bazel[0m
+2026-12-23T22:24:57.0144050Z [36;1mbazel_status=$?[0m
+2026-12-23T22:24:57.0144270Z [36;1mset -e[0m
+2026-12-23T22:24:57.0144479Z [36;1mif [[ ${bazel_status} -eq 0 ]]; then[0m
+2026-12-23T22:24:57.0144737Z [36;1m  exit 0[0m
+2026-12-23T22:24:57.0145160Z [36;1mfi[0m
+2026-12-23T22:24:57.0145558Z [36;1mif [[ ${bazel_status} -ne 37 || "${RUNNER_OS}" != "macOS" || "${TARGET}" != "aarch64-apple-darwin" ]]; then[0m
+2026-12-23T22:24:57.0145995Z [36;1m  exit "${bazel_status}"[0m
+2026-12-23T22:24:57.0146226Z [36;1mfi[0m
+2026-12-23T22:24:57.0146396Z [36;1m[0m
+2026-12-23T22:24:57.0146759Z [36;1mecho "Bazel exited 37 on macOS ARM; shutting down and retrying the identical V8 build once." >&2[0m
+2026-12-23T22:24:57.0147637Z [36;1m./.github/scripts/run_bazel_with_buildbuddy.py \[0m
+2026-12-23T22:24:57.0147991Z [36;1m  --noexperimental_remote_repo_contents_cache \[0m
+2026-12-23T22:24:57.0148287Z [36;1m  shutdown || true[0m
+2026-12-23T22:24:57.0148505Z [36;1mrun_v8_bazel[0m
+2026-12-23T22:24:57.0171377Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:24:57.0171704Z env:
+2026-12-23T22:24:57.0171908Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:24:57.0172275Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:24:57.0172655Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:24:57.0172987Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:24:57.0173395Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:24:57.0173955Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:24:57.0174479Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:24:57.0174802Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:57.0175283Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:24:57.0175544Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:24:57.0178269Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:24:57.0178980Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:57.0179417Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:24:57.0179828Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:57.0180198Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:57.0180569Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:24:57.0180968Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:24:57.0181293Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:24:57.0181528Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:24:57.0181741Z   CARGO_TERM_COLOR: always
+2026-12-23T22:24:57.0182093Z   CARGO_1_95: /home/runner/.rustup/toolchains/1.96.0-aarch64-unknown-linux-gnu/bin/cargo
+2026-12-23T22:24:57.0182541Z   BUILDBUDDY_API_KEY: ***
+2026-12-23T22:24:57.0182756Z   PLATFORM: linux_arm64
+2026-12-23T22:24:57.0182960Z   SANDBOX: true
+2026-12-23T22:24:57.0183157Z   TARGET: aarch64-unknown-linux-gnu
+2026-12-23T22:24:57.0183397Z   V8_CPU: arm64
+2026-12-23T22:24:57.0183576Z ##[endgroup]
+2026-12-23T22:24:57.7524374Z Using generic BuildBuddy configuration: buildbuddy-generic-rbe.
+2026-12-23T22:24:57.7551529Z 2026/12/23 22:24:57 Downloading https://releases.bazel.build/9.0.0/release/bazel-9.0.0-linux-arm64...
+2026-12-23T22:25:00.0922242Z Extracting Bazel installation...
+2026-12-23T22:25:02.0244592Z Starting local Bazel server (9.0.0) and connecting to it...
+2026-12-23T22:25:03.6967390Z WARNING: option '--remote_download_outputs' was expanded from both option '--remote_download_toplevel' (source /home/runner/work/hepta-private-ci/hepta-private-ci/.bazelrc) and option '--remote_download_minimal' (source expanded from --config=ci-v8)
+2026-12-23T22:25:03.6970963Z INFO: Invocation ID: 35d14421-dddc-4ed6-889b-bff74baaf7b5
+2026-12-23T22:25:03.6971901Z INFO: Streaming build results to: https://app.buildbuddy.io/invocation/35d14421-dddc-4ed6-889b-bff74baaf7b5
+2026-12-23T22:25:03.7768755Z Computing main repo mapping: 
+2026-12-23T22:25:04.7786602Z Computing main repo mapping: 
+2026-12-23T22:25:11.3103487Z INFO: Repo v8+ defined by rule http_archive in @@bazel_tools//tools/build_defs/repo:http.bzl
+2026-12-23T22:25:11.3189499Z ERROR: /home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl:200:45: An error occurred during the fetch of repository 'v8+':
+2026-12-23T22:25:11.3190488Z    Traceback (most recent call last):
+2026-12-23T22:25:11.3191745Z 	File "/home/runner/.cache/codex-ci/o/external/bazel_tools/tools/build_defs/repo/http.bzl", line 200, column 45, in _http_archive_impl
+2026-12-23T22:25:11.3192373Z 		download_info = ctx.download_and_extract(
+2026-12-23T22:25:11.3193983Z Error in download_and_extract: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact
+2026-12-23T22:25:11.3277438Z ERROR: Error computing the main repository mapping: error during computation of main repo mapping: com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact
+2026-12-23T22:25:11.7794762Z Computing main repo mapping: 
+2026-12-23T22:25:12.2730397Z INFO: Streaming build results to: https://app.buildbuddy.io/invocation/35d14421-dddc-4ed6-889b-bff74baaf7b5
+2026-12-23T22:25:12.2867650Z ##[error]Process completed with exit code 37.
+2026-12-23T22:25:12.2920660Z Prepare all required actions
+2026-12-23T22:25:12.2955682Z ##[group]Run ./.github/actions/check-clean-worktree
+2026-12-23T22:25:12.2955997Z env:
+2026-12-23T22:25:12.2956197Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:25:12.2956562Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:25:12.2956943Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:25:12.2957275Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:25:12.2957685Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:25:12.2958244Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:25:12.2958753Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:25:12.2959077Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:25:12.2959343Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:25:12.2959643Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:25:12.2962264Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:25:12.2962566Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.2962977Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:25:12.2963389Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.2963760Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.2964130Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.2964509Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:25:12.2964834Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:25:12.2965958Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:25:12.2966188Z   CARGO_TERM_COLOR: always
+2026-12-23T22:25:12.2966545Z   CARGO_1_95: /home/runner/.rustup/toolchains/1.96.0-aarch64-unknown-linux-gnu/bin/cargo
+2026-12-23T22:25:12.2966939Z ##[endgroup]
+2026-12-23T22:25:12.2970456Z ##[start-action display=Check for a clean worktree;id=__self_2.__run]
+2026-12-23T22:25:12.2992131Z ##[group]Run set -euo pipefail
+2026-12-23T22:25:12.2992427Z [36;1mset -euo pipefail[0m
+2026-12-23T22:25:12.2992642Z [36;1m[0m
+2026-12-23T22:25:12.2993066Z [36;1mstatus="$(git -C "${GITHUB_WORKSPACE}" status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"[0m
+2026-12-23T22:25:12.2993570Z [36;1mif [[ -z "${status}" ]]; then[0m
+2026-12-23T22:25:12.2993810Z [36;1m  exit 0[0m
+2026-12-23T22:25:12.2993995Z [36;1mfi[0m
+2026-12-23T22:25:12.2994166Z [36;1m[0m
+2026-12-23T22:25:12.2994505Z [36;1mecho "::error::CI job left tracked changes or untracked files in the repository worktree"[0m
+2026-12-23T22:25:12.2995183Z [36;1mprintf '%s\n' "${status}"[0m
+2026-12-23T22:25:12.2995422Z [36;1mexit 1[0m
+2026-12-23T22:25:12.3018860Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:25:12.3019182Z env:
+2026-12-23T22:25:12.3019388Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-23T22:25:12.3019764Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:25:12.3020148Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-23T22:25:12.3020794Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-23T22:25:12.3021211Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-23T22:25:12.3021775Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-51451863717-build
+2026-12-23T22:25:12.3022286Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-23T22:25:12.3022610Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:25:12.3022879Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-23T22:25:12.3023137Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-23T22:25:12.3025996Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-23T22:25:12.3026298Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.3027042Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib/pkgconfig
+2026-12-23T22:25:12.3027471Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.3027848Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.3028220Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/arm64
+2026-12-23T22:25:12.3028597Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/arm64/lib
+2026-12-23T22:25:12.3028925Z   CARGO_HOME: /home/runner/.cargo
+2026-12-23T22:25:12.3029156Z   CARGO_INCREMENTAL: 0
+2026-12-23T22:25:12.3029362Z   CARGO_TERM_COLOR: always
+2026-12-23T22:25:12.3029719Z   CARGO_1_95: /home/runner/.rustup/toolchains/1.96.0-aarch64-unknown-linux-gnu/bin/cargo
+2026-12-23T22:25:12.3030110Z ##[endgroup]
+2026-12-23T22:25:12.4574721Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=160]
+2026-12-23T22:25:12.4705719Z Post job cleanup.
+2026-12-23T22:25:12.4709656Z ##[start-action display=Set up Bazel;id=__6475968c-3af7-4eed-91d2-59108b6aaef1.__bazel-contrib_setup-bazel]
+2026-12-23T22:25:12.4757275Z Post job cleanup.
+2026-12-23T22:25:12.6056347Z ##[end-action id=__6475968c-3af7-4eed-91d2-59108b6aaef1.__bazel-contrib_setup-bazel;outcome=success;conclusion=success;duration_ms=134]
+2026-12-23T22:25:12.6127587Z Post job cleanup.
+2026-12-23T22:25:12.6898291Z [command]/usr/bin/git version
+2026-12-23T22:25:12.6943513Z git version 2.56.1
+2026-12-23T22:25:12.6985677Z Temporarily overriding HOME='/home/runner/work/_temp/266c38a1-3b4d-4fe8-bbb3-05e387811671' before making global git config changes
+2026-12-23T22:25:12.6986612Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:25:12.6988638Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-23T22:25:12.7023874Z Removing SSH command configuration
+2026-12-23T22:25:12.7031404Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:25:12.7085133Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:25:12.7423979Z Removing HTTP extra header
+2026-12-23T22:25:12.7432025Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:25:12.7473346Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:25:12.7777599Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:25:12.7784676Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:25:12.7823436Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:25:12.8233379Z Cleaning up orphan processes
+2026-12-23T22:25:12.8579032Z Terminate orphan process: pid (2608) (java.lang=ALL-UNNAMED)

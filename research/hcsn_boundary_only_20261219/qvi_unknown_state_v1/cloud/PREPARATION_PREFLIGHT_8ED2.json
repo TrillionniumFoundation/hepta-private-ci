@@ -1,0 +1,330 @@
+{
+  "schema": "hcsn.unknown-state.preparation-preflight.v2",
+  "source_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+  "protocol_schema": "hcsn.unknown-state.prefix-forecast.v2",
+  "generator": {
+    "path": "prepare_capsules.py",
+    "bytes": 33222,
+    "sha256": "20bfeb8a5c767d0cbb67dc5e10c3329f69edda790df282e46b56891c03fbc9f6"
+  },
+  "manifests": {
+    "development": {
+      "path": "capsules_8ed2a476e0b3_development_r2/manifest.json",
+      "sha256": "5a2385a2632a8885eb674c78f4ca8ebbf3f46f56e5f06cb0b0d19325fb2f257e",
+      "bytes": 11948,
+      "cases": 3
+    },
+    "qualification": {
+      "path": "capsules_8ed2a476e0b3_qualification_r2/manifest.json",
+      "sha256": "3573673a57e3244d93c8c8f87fbb1ec83e08579745a64039bbc6e6d398d65515",
+      "bytes": 15024,
+      "cases": 9
+    }
+  },
+  "case_count": 12,
+  "source_count": 12,
+  "arms": [
+    "nominal",
+    "latent",
+    "oracle"
+  ],
+  "initial_starts_per_fit": 2,
+  "capsule_bytes_min": 124060,
+  "capsule_bytes_max": 124080,
+  "source_limit_bytes": 262144,
+  "source_manifest": [
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "git_blob": "56f451b274fe24877971537101202d7e4b0340a9"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "bytes": 9004,
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead",
+      "git_blob": "4c9b3aaddfe08cba5c6462be33bace2efe06397c"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "bytes": 13557,
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6",
+      "git_blob": "fa6c135835c2effbac8ff06efbfdb8ff3bf9ef70"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "bytes": 10717,
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8",
+      "git_blob": "dcda08b28ab0c3e3841db506d8830bf6acdf9041"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/PROTOCOL.json",
+      "bytes": 1566,
+      "sha256": "8b655d3d533bc6f128c6776ab99a1c5a7ecafa25b3077dd9da8b34fdb229e35e",
+      "git_blob": "4aad5343f414ae4172606edc3ae504f5cec7ea0d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+      "bytes": 14850,
+      "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463",
+      "git_blob": "63ffa2493c04dcb1f06c6279c505bbeaec206565"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/run_training.py",
+      "bytes": 13608,
+      "sha256": "a2f17d3c49a2a66caca407f0f1e5efcec08aed87454e96de5343cf1d0ac1c2d4",
+      "git_blob": "9edf68670986793412e3c85386aa44dfb9cd71b0"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/test_qvi_dynamic.py",
+      "bytes": 11289,
+      "sha256": "5337b1b7d67ed917441e9f6a6cc1323718460775f749a07aef198647701270f5",
+      "git_blob": "045188f0d4de86d8b04cb4103dd0361b2180ac23"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/PROTOCOL.json",
+      "bytes": 3879,
+      "sha256": "bcce3383b935d27b85b0939a3dd8f6cd8783a85b8691d4ac9969eb5ce5918b67",
+      "git_blob": "00158cad87579f23e243e08e1324f37ab23b4901"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/latent_fit.py",
+      "bytes": 14153,
+      "sha256": "a3c061b5fe03918074d339fb48755acc70be706e0d67247343fb35800333df61",
+      "git_blob": "d4622cb505da248e0af1ce2253f1d44148e4e51d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/run_forecast.py",
+      "bytes": 13801,
+      "sha256": "887b153eaa3e3db530b9b7b11ee37e635528130e6bca128240f29a2fc144cbe8",
+      "git_blob": "dfeb4524f116a7cef036f0005e97ef2000f16ed1"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/test_latent_fit.py",
+      "bytes": 13393,
+      "sha256": "9abd2da5ba1a8bbb1d21c51d55f7a16667629006b279feecd182ba7608051455",
+      "git_blob": "e28270eba306e449632f9d07eb9939ac3e59ab10"
+    }
+  ],
+  "cases": [
+    {
+      "mode": "development",
+      "seed": 6203,
+      "level": 0,
+      "noise_std": 0,
+      "capsule": "unknown_state_development_seed6203_level0.py",
+      "bytes": 124064,
+      "sha256": "2f49789ea4f1c6666a4a39618c396141c42cb0e595fe8d4661577b94ce16b4ca",
+      "payload_sha256": "bf4fee6e070c4f79bbec8c267b824f009f41fa09526f43c702a20667dab2bee5",
+      "declared_artifacts": [
+        "unknown_state_development_seed6203_level0.zip",
+        "unknown_state_development_seed6203_level0_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_development_r2/unknown_state_development_seed6203_level0.py"
+    },
+    {
+      "mode": "development",
+      "seed": 6203,
+      "level": 1,
+      "noise_std": 0.00001,
+      "capsule": "unknown_state_development_seed6203_level1.py",
+      "bytes": 124072,
+      "sha256": "dce203b38ded5dc11fb727da03dd07810b714782e939b4ba8065e27a70860378",
+      "payload_sha256": "c06f51a1769645021f70c7339ac55d2da17a36585c3af9db388ea8477642ad5f",
+      "declared_artifacts": [
+        "unknown_state_development_seed6203_level1.zip",
+        "unknown_state_development_seed6203_level1_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_development_r2/unknown_state_development_seed6203_level1.py"
+    },
+    {
+      "mode": "development",
+      "seed": 6203,
+      "level": 2,
+      "noise_std": 0.0001,
+      "capsule": "unknown_state_development_seed6203_level2.py",
+      "bytes": 124080,
+      "sha256": "84bc4d238c9759205a8e523ff96809ae7f9696924a332ac89059c8bedf195fc4",
+      "payload_sha256": "070634d459cfa6a1a278b5d937ee56a0ff38f9e10eefa90b0b9c898c9fb16519",
+      "declared_artifacts": [
+        "unknown_state_development_seed6203_level2.zip",
+        "unknown_state_development_seed6203_level2_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_development_r2/unknown_state_development_seed6203_level2.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8201,
+      "level": 0,
+      "noise_std": 0,
+      "capsule": "unknown_state_qualification_seed8201_level0.py",
+      "bytes": 124060,
+      "sha256": "3f5aac79023cfc75db791f92e8b4e9833a33dc82d2e25c6a577bd70553b70cf4",
+      "payload_sha256": "f07c5630b6d920de8089cb048019198957cb9d92729e48ae89c1ac5443a3c8d9",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8201_level0.zip",
+        "unknown_state_qualification_seed8201_level0_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8201_level0.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8201,
+      "level": 1,
+      "noise_std": 0.00001,
+      "capsule": "unknown_state_qualification_seed8201_level1.py",
+      "bytes": 124072,
+      "sha256": "53dd8b4e65dbe17cd400251a011304dc2ca831eba2232c2edef34fa4c0371755",
+      "payload_sha256": "3d2346a33ced3f345660453e4c3c6a24151bd526fecbf76abf93e8e9bdfdc686",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8201_level1.zip",
+        "unknown_state_qualification_seed8201_level1_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8201_level1.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8201,
+      "level": 2,
+      "noise_std": 0.0001,
+      "capsule": "unknown_state_qualification_seed8201_level2.py",
+      "bytes": 124080,
+      "sha256": "1f473a2388d338f609b4c88fe77140f0ee685db0cd04b340061f834f7ec53db9",
+      "payload_sha256": "a6903cae5c79dc4d233e8bfe43564de91252eeda437cc1a2f0aac0e46f16b635",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8201_level2.zip",
+        "unknown_state_qualification_seed8201_level2_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8201_level2.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8202,
+      "level": 0,
+      "noise_std": 0,
+      "capsule": "unknown_state_qualification_seed8202_level0.py",
+      "bytes": 124060,
+      "sha256": "20a8314b859e7152ba7647ba1516435c93f3cd1e80a720d5de936d612212f8e3",
+      "payload_sha256": "78535d4b6b560b482ca6fd4c8bc21e5ef9884523a694f526176751ba511e207c",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8202_level0.zip",
+        "unknown_state_qualification_seed8202_level0_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8202_level0.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8202,
+      "level": 1,
+      "noise_std": 0.00001,
+      "capsule": "unknown_state_qualification_seed8202_level1.py",
+      "bytes": 124068,
+      "sha256": "5707fe20dec1f11402dd26f321657f5b0f7ab15eda3fb2eb4d5ea171f7d9a7be",
+      "payload_sha256": "03018233d48bef7ef2751427822fb11bbe9dab340907fd66f6e6a1b8954f6c09",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8202_level1.zip",
+        "unknown_state_qualification_seed8202_level1_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8202_level1.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8202,
+      "level": 2,
+      "noise_std": 0.0001,
+      "capsule": "unknown_state_qualification_seed8202_level2.py",
+      "bytes": 124076,
+      "sha256": "e00bd95730b06e761248a720657a14a4c1060b03d7d70e66ef0f17d0dd0388e2",
+      "payload_sha256": "729403f35d509128cce88312384cb1d92259159988d19252fb29319a1aa163ba",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8202_level2.zip",
+        "unknown_state_qualification_seed8202_level2_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8202_level2.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8203,
+      "level": 0,
+      "noise_std": 0,
+      "capsule": "unknown_state_qualification_seed8203_level0.py",
+      "bytes": 124064,
+      "sha256": "5a350df2a1c873b21d61c01e798b7332db0d0ddd141d1918c0633e3b1dee0ad3",
+      "payload_sha256": "e0147d7efb71b51e7c98a2bb99bf4fd305236bb5fe74c2d1b277c2fa036a670a",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8203_level0.zip",
+        "unknown_state_qualification_seed8203_level0_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8203_level0.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8203,
+      "level": 1,
+      "noise_std": 0.00001,
+      "capsule": "unknown_state_qualification_seed8203_level1.py",
+      "bytes": 124072,
+      "sha256": "20a6137aab70da2d7e0b19d31029678e866eb8a660be4c338cda29c93fd88a9f",
+      "payload_sha256": "401a3e6b1b16d49349d55c5dd683d3e150d5e867018d8b457e3f154cdc36c90a",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8203_level1.zip",
+        "unknown_state_qualification_seed8203_level1_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8203_level1.py"
+    },
+    {
+      "mode": "qualification",
+      "seed": 8203,
+      "level": 2,
+      "noise_std": 0.0001,
+      "capsule": "unknown_state_qualification_seed8203_level2.py",
+      "bytes": 124080,
+      "sha256": "029ea587f097d23612c139a7182ebba07142fc56da5e1345c3d62d415118e942",
+      "payload_sha256": "29511d00dec18e412d7177e3109d24ef91a3c2b158fb43f2e0a514e94a674173",
+      "declared_artifacts": [
+        "unknown_state_qualification_seed8203_level2.zip",
+        "unknown_state_qualification_seed8203_level2_receipt.json"
+      ],
+      "relative_capsule": "capsules_8ed2a476e0b3_qualification_r2/unknown_state_qualification_seed8203_level2.py"
+    }
+  ],
+  "checks": {
+    "all_capsule_and_payload_hashes_verified": true,
+    "actual_git_objects_bind_all_source_bytes": true,
+    "all_capsules_and_workers_compiled_only": true,
+    "single_unchanged_seven_argument_run_case_call": true,
+    "recomputed_hashes_cannot_hide_changed_git_source": true,
+    "superseded_v1_output_rejected_without_write": true,
+    "no_added_code_comments": true,
+    "no_single_letter_bindings": true,
+    "no_future_import": true,
+    "isolated_worker_flags_and_workspace_record_root": true
+  },
+  "scientific_modules_imported": 0,
+  "experimental_rng_calls": 0,
+  "capsules_executed": 0,
+  "provider_staging_performed": false,
+  "provider_plan_or_execution_performed": false,
+  "runtime_behavior_tested": false,
+  "archive_size_measured": false,
+  "source_publication_evidence": {
+    "source_commit": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+    "local_remote_tracking_ref": "refs/remotes/origin/research/hcsn-boundary-only-20261219-56b1",
+    "local_remote_tracking_tip": "8ed2a476e0b334a78713bdf7a38d16776d40b95e",
+    "local_ancestry_check_passed": true,
+    "network_fetch_performed": false,
+    "cloud_git_reachability_checked": false,
+    "scope": "Existing local remote-tracking evidence, not a fresh remote/provider reachability claim."
+  },
+  "generator_and_manifest_publication_required_before_staging": true,
+  "scientific_execution_authorized": false,
+  "collection_contract": {
+    "provider_timeout_seconds": 600,
+    "supervisor_budget_seconds": 540,
+    "collection_max_bytes_per_case": 10485760,
+    "provider_receipt_required_separately": true,
+    "unpersisted_partial_work_is_unknown": true,
+    "all_completed_and_failed_case_files_archived": true
+  },
+  "prior_discovery_audit_sha256": "06b8122e429a2e3a83663cb4c3dde942ad91733a9e5744d2c74c079411f8f920"
+}

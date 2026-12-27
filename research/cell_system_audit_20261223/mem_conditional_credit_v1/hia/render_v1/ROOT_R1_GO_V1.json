@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.mem.direct-quarter.root-render-go.v1",
+  "status": "GO_ONE_TEXT_RENDER_AND_HOST_ASSEMBLY",
+  "reviewed_at_utc": "2026-12-24 07:15 UTC",
+  "source_publication": "3683197001ebea93a83be891f0d79604adc9e586",
+  "source_manifest": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/SOURCE_MANIFEST_V1.json",
+    "bytes": 4609,
+    "sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e"
+  },
+  "execution_request": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/R1_EXECUTION_REQUEST_V1.json",
+    "sha256": "09fc0da201f7d7f3c184b88cdb6938cf687aa27fcf6bd7d6bda2ce286f528201",
+    "bytes": 4929
+  },
+  "metadata_observation": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/METADATA_RESULT.json",
+    "bytes": 3555,
+    "sha256": "ad0e9ef01885236ebcaae0fc4907d2db4e9ab7cda51c2f06f12f69c794c5fc31",
+    "job_id": "1a2a6e18e39-d253-19459",
+    "authoritative_exit": 0,
+    "source_count": 23,
+    "compiler_count": 254,
+    "actual_candidate_imports": 0
+  },
+  "metadata_authoritative_h_terminal": {
+    "at_unix_ms": 1798096130592,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a6e18e39-d253-19459",
+    "launch_nonce": "fb7b5105ea56983ccc2430a9ae2187d4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 205,
+        "stored": 205
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1/render-empty-cache-prefix-v1",
+      "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/source/build_direct.py",
+      "--stage",
+      "render",
+      "--source-manifest",
+      "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/SOURCE_MANIFEST_V1.json",
+      "--source-manifest-sha256",
+      "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e",
+      "--compiler-root",
+      "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+      "--bootstrap",
+      "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+      "--recovery-receipt",
+      "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+      "--output",
+      "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/render-once-v1"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/r1-preparation-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "cell-fcf2-mem-direct-quarter-render-v1",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "review": {
+    "full_candidate_files": 23,
+    "compiler_metadata_files": 254,
+    "observer_source_reviewed": true,
+    "metadata_stage_candidate_imports": 0,
+    "actual_render_before_go": 0,
+    "actual_compiler_native_before_go": 0,
+    "actual_application_before_go": 0,
+    "cache": "Use exact -I -S -B -X new private prefix request; metadata found both prefix and output absent. No other owner is permitted to use this private path.",
+    "identity": "Original METADATA_RESULT.json UTF-8 is authoritative. R1_EXECUTION_REQUEST exact_tools mtime_ns/ctime_ns are a rounded JavaScript projection and MUST NOT be used as identity. Execution binds path, bytes and SHA256, plus the original metadata file SHA. Original request bytes remain preserved.",
+    "scope": "One generator render and one host assembly/type verification; no B3 native call or application call.",
+    "limits": {
+      "timeout_seconds": 60,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100
+    },
+    "failure": "Preserve original terminal and outputs. No automatic retry."
+  }
+}

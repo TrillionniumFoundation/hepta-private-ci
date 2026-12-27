@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.b49-adam-original-run-public-summary.v1",
+  "scientific_key": "wsp601614-protected2271-adam-b49-20261220-v1",
+  "status": "FIXED_FINAL_ADAM_F32_CANDIDATE_REJECTED_BY_FROZEN_GEOMETRY_OR_ACTUAL_PROTECTION",
+  "scientific_completed": true,
+  "training_completed": true,
+  "training": {
+    "final_iterate": 1000,
+    "final_unrounded_training_loss": 1.1195416328786318,
+    "gradient_training": true,
+    "initial_loss_at_original_BP4_saved_Q_surrogate": 1.2026513241815247,
+    "trained_state_count": 2271,
+    "trajectory_exact_domain_qualification": false
+  },
+  "geometry": {
+    "R4_pass": true,
+    "candidate": {
+      "bytes": 17592,
+      "path": "B49_ADAM_FINAL.safetensors",
+      "sha256": "65b38a3cb4f61f5194fdb5668e798c540e0928c7f32d8553847328f2ca735057"
+    },
+    "direct_rational_RN32_once": true,
+    "eta_half_pass": false,
+    "full196_original_R_norm2": {
+      "denominator": "295147905179352825856",
+      "numerator": "3058636837072070838261"
+    },
+    "non_B_bytes_unchanged": true,
+    "stored_delta_Linf": {
+      "denominator": "33554432",
+      "numerator": "16777217"
+    },
+    "stored_geometry_pass": false,
+    "trajectory_exact_domain_qualified": false,
+    "unrounded_final_exact_delta_Linf": {
+      "denominator": "2",
+      "numerator": "1"
+    },
+    "unrounded_final_exact_domain_pass": true,
+    "unrounded_final_exact_norm2": {
+      "denominator": "649037107316853453566312041152512",
+      "numerator": "6726013515860577799992500914265237"
+    }
+  },
+  "counts": {
+    "OOS_calls": 0,
+    "actual_F32_lift_words_verified": 0,
+    "actual_scalar_sigmoids": 0,
+    "adam_updates_completed": 1000,
+    "analytic_gradient_evaluations": 1000,
+    "baseline_actual_heads_completed": 0,
+    "baseline_actual_heads_started": 0,
+    "baseline_argmax_comparisons": 0,
+    "baseline_target_comparisons": 0,
+    "body_tanh_represent_DP_calls": 0,
+    "candidate_actual_heads_completed": 0,
+    "candidate_actual_heads_started": 0,
+    "candidate_argmax_comparisons": 0,
+    "candidate_checkpoints_created": 1,
+    "candidate_target_comparisons": 0,
+    "exact_geometry_checks": 2,
+    "loss_evaluations": 1001,
+    "neural_autograd_calls": 0,
+    "new_labels": 0,
+    "projection_bisection_iterations": 0,
+    "projection_calls": 1000,
+    "projection_norm_evaluations": 1000,
+    "projection_preflight_norm_evaluations": 1,
+    "protected_comparisons": 0,
+    "solver_calls": 0,
+    "training_gradient_matrix_products": 1000,
+    "training_logit_matrix_products": 1001,
+    "training_sigmoid_elements": 2273271,
+    "training_softmax_exp_elements": 13639626
+  },
+  "cost_by_stage": {
+    "adam_arithmetic": {
+      "cpu_seconds": 0.024758568000000425,
+      "wall_seconds": 0.030049215994949918
+    },
+    "final_geometry": {
+      "cpu_seconds": 0.0066372370000000736,
+      "wall_seconds": 0.015355532999819843
+    },
+    "objective_and_gradient": {
+      "cpu_seconds": 0.9051959089999992,
+      "wall_seconds": 0.9358714840454923
+    },
+    "paired_actual_heads": {
+      "cpu_seconds": 0.0,
+      "wall_seconds": 0.0
+    },
+    "projection": {
+      "cpu_seconds": 0.07673198000000014,
+      "wall_seconds": 0.05181285298021976
+    },
+    "validation": {
+      "cpu_seconds": 1.234910816,
+      "wall_seconds": 1.2432761849995586
+    }
+  },
+  "worker_CPU_seconds": 2.964091319,
+  "worker_wall_seconds": 3.031430316999831,
+  "maxrss_KiB": 56576,
+  "child_user_CPU_seconds": 2.827082,
+  "child_system_CPU_seconds": 0.288186,
+  "child_wall_seconds": 3.2248426579990337,
+  "wrapper_CPU_seconds": 0.028711613999999996,
+  "wrapper_inclusive_wall_seconds": 3.2439818010007,
+  "inputs_unchanged": true,
+  "old_key_reexecution_forbidden": true,
+  "original_candidate_remains_rejected": true,
+  "quality_comparison_available": false,
+  "actual_head_calls": 0,
+  "NDU_or_OOS_or_deployment_eligible": false,
+  "new_storage_repair_is_separate_key_and_candidate": true,
+  "result_pin": {
+    "bytes": 11410,
+    "sha256": "372e3e6492014655b5c12a4d6b39441e21f75f9b0509104a9fe6bbe871429a69"
+  }
+}

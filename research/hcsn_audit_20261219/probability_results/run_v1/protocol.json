@@ -1,0 +1,20 @@
+{
+  "source": "reset_results/run_v2 saved affine arrays only",
+  "grids": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "seed": 20261219,
+  "weights": "positive nonuniform trapezoid weights on saved finite query interval",
+  "primary_target": "same quadrature of saved reference density",
+  "negative_control_target": "continuous reference active mass reconstructed from saved mass/error",
+  "fd_steps": [
+    0.0001,
+    5e-05
+  ],
+  "fd_abs_tolerance": 2e-08,
+  "inequality_absolute_slack": 2e-14,
+  "scope": "finite positive-weight measure; no claim about unobserved tail or continuous negative mass"
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_or_hyperparameter_changes": false,
+  "change": "Import the already pinned torch._dynamo before installing any candidate audit hooks. No model or calibration forward is added by this import.",
+  "evaluation_or_scoring_bodies_read": false,
+  "prior_candidate_generation": "Original no-op arm completed. Official direct failed before feature forward returned and before solve; no LoRA step ran.",
+  "prior_exit_code": 1,
+  "prior_failure_sha256": "14c3054b49679f524006c5b81f0874b74538f1348e74f2fec288a3c8de096ed7",
+  "prior_job_id": "1a282e11506-774e-d13",
+  "prior_raw_stderr_sha256": "4cbb17aa36eafe285466f12ea06ce3d182bdd18b2540c32a1ebb8cb048ceeb21",
+  "prior_source_lock_sha256": "b5c5df4cbd9c3769d2875509fa1d0729f761b3c5eb401c3949398276cd5daed7",
+  "prior_terminal_state": "failed",
+  "reason": "Official ZeroGradientAudit intercepts torch.enable_grad during lazy Torch Dynamo/FSDP module initialization at the first direct encoder call.",
+  "same_protocol_bytes": true,
+  "schema": "msp-bw01-runtime-import-amendment-v1",
+  "scope": "Host compatibility amendment; not a change to the released editor, solver, training reference, audit, checkpoint, or calibration.",
+  "unmodified_official_sources": true
+}

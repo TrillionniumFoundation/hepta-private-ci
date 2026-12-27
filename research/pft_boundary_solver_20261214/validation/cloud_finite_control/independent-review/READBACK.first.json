@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.finite-control.independent-cloud-readback.v1",
+  "passed": true,
+  "checks": {
+    "official_collected": true,
+    "official_compute_succeeded": true,
+    "official_resources_released": true,
+    "all_provider_artifact_bytes": true,
+    "package_zip_identity": true,
+    "exact_18_member_set": true,
+    "all_zip_members_equal_extracted_bytes": true,
+    "all_six_frozen_sources_exact": true,
+    "nested_six_source_archive_exact": true,
+    "inner_worker_exact": true,
+    "outer_worker_exact": true,
+    "official_source_bound": true,
+    "previous_independent_readback_identity": true,
+    "previous_independent_readback_binds_local_result": true,
+    "all_scientific_fields_exactly_equal": true,
+    "six_original_cases_passed": true,
+    "prederived_normalizers_exact": true,
+    "all_four_expected_totals": true,
+    "all_ten_original_rejections_preserved": true,
+    "original_non_machine_entropy_scope": true
+  },
+  "provider_artifacts": {
+    "finite_control_package.zip": true,
+    "finite_control_package_manifest.json": true,
+    "finite_control_summary.json": true,
+    "stderr": true,
+    "stdout": true
+  },
+  "zip_members": {
+    "finite_control/finite_control_cloud_task.py": true,
+    "finite_control/finite_control_execution.json": true,
+    "finite_control/finite_control_frozen_sources/PROTOCOL.zh-CN.md": true,
+    "finite_control/finite_control_frozen_sources/SOURCE_MANIFEST.json": true,
+    "finite_control/finite_control_frozen_sources/THEORY.zh-CN.md": true,
+    "finite_control/finite_control_frozen_sources/finite_control.py": true,
+    "finite_control/finite_control_frozen_sources/fixed_inputs.json": true,
+    "finite_control/finite_control_frozen_sources/qualify_finite_control.py": true,
+    "finite_control/finite_control_frozen_sources.zip": true,
+    "finite_control/finite_control_results.cloud.json": true,
+    "finite_control/finite_control_source_manifest.json": true,
+    "finite_control/finite_control_stderr.txt": true,
+    "finite_control/finite_control_stdout.txt": true,
+    "finite_control/outer_stderr.txt": true,
+    "finite_control/outer_stdout.txt": true,
+    "finite_control/toolchain_path_observation.json": true,
+    "finite_control/transport_execution.json": true,
+    "finite_control/transport_source.py": true
+  },
+  "frozen_sources": {
+    "finite_control.py": true,
+    "qualify_finite_control.py": true,
+    "fixed_inputs.json": true,
+    "THEORY.zh-CN.md": true,
+    "PROTOCOL.zh-CN.md": true,
+    "SOURCE_MANIFEST.json": true
+  },
+  "cloud_result": {
+    "bytes": 31119,
+    "sha256": "36757f68b9d137430fada0d651a7d89c60bcab945727ded7f80557ea00c7ad86"
+  },
+  "local_result": {
+    "bytes": 31115,
+    "sha256": "78ab3c3f364923c3478779dc60ad428056ba4151350d1dab7a2bc4dbf3eacc54"
+  },
+  "prior_independent_readback": {
+    "bytes": 12255,
+    "sha256": "da37a7914f5dd5e28c9208f5094c402b6520f56b90a652e21d90a7aeeefe9f3d"
+  },
+  "collected_receipt": {
+    "bytes": 9181,
+    "sha256": "f698d5a3aa765174f5ad864e6e05976738112d32a8b081507c5bfbd389e8a1e9"
+  },
+  "adapter_job_id": "295fdf3b-f11a-40a0-aa07-6afed645b505",
+  "counts": {
+    "enumerated_paths": 27810,
+    "message_packets_checked": 1677,
+    "instantaneous_edges_checked": 2236,
+    "zero_factor_packets": 175
+  },
+  "cloud_execution": {
+    "python": "3.13.18",
+    "mpmath": "1.3.0",
+    "wall_seconds": 2.2810735089999525,
+    "cpu_seconds": 2.2160023509999998
+  },
+  "local_execution": {
+    "python": "3.12.16",
+    "mpmath": "1.3.0",
+    "wall_seconds": 0.6353294489999826,
+    "cpu_seconds": 0.629516325
+  },
+  "comparison_exclusions": [
+    "execution",
+    "cases[*].elapsed_seconds"
+  ],
+  "scientific_reexecution": false,
+  "scientific_modules_imported": false,
+  "scope": "Cloud artifact identity and exact scientific-field readback, linked to prior independent endpoint/entropy review. No repeat path enumeration or solver."
+}

@@ -1,0 +1,22 @@
+--- frozen/qualify_import_guard_once.py
++++ proposed/qualify_import_guard_r2_once.py
+@@ -26,7 +26,7 @@
+    checks[n.args[1].value]=compile(ast.Expression(n.args[0]),'<exact-frozen-framework-predicate>','eval')
+ assert set(checks)=={'no framework preloaded','no target framework loaded'}
+ assert not any(n.split('.')[0] in BLOCKED for n in sys.modules)
+-OUT=HERE/'guard_finite_qualification_v1';OUT.mkdir(mode=0o700)
++OUT=HERE/'guard_finite_qualification_r2';OUT.mkdir(mode=0o700)
+ def save(name,value):
+  b=(json.dumps(value,sort_keys=True,indent=2)+'\n').encode();assert len(b)<=256*1024
+  with (OUT/name).open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())
+@@ -44,8 +44,9 @@
+  def with_lookup_path(self,body):
+   paths,meta=sys.path[:],sys.meta_path[:]
+   try:
++   importlib.invalidate_caches()
+    sys.path[:]=[str(self.directory)];sys.meta_path[:]=[self.guard]+meta
+-   importlib.invalidate_caches();body()
++   body()
+   finally:
+    sys.path[:]=paths;sys.meta_path[:]=meta;importlib.invalidate_caches()
+  def test_01_absent_framework_availability_is_false(self):

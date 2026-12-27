@@ -1,0 +1,112 @@
+{
+  "schema": "hcsn.qvi-dynamic.development-summary.v1",
+  "mode": "development",
+  "tests": {
+    "dynamic_passed": 6,
+    "identification_passed": 3,
+    "jvp_vjp_pairing_error": 5.551115123125783e-17,
+    "maximum_group_finite_difference_error": 2.2233485885703175e-11,
+    "mass_max_error": 1.3322676295501878e-15,
+    "verified_width": 16
+  },
+  "direct_identification": {
+    "parameters": 30,
+    "parameter_errors": {
+      "W": 3.2404634531246757e-14,
+      "Z": 1.9539925233402755e-14,
+      "H": 2.6645352591003757e-15,
+      "beta": 1.3322676295501878e-15,
+      "channels": 7.66053886991358e-15
+    },
+    "heldout_prediction_errors": {
+      "x": 2.7755575615628914e-16,
+      "b": 3.3306690738754696e-16,
+      "e": 4.163336342344337e-17
+    },
+    "seconds": {
+      "generation": 0.4607200269999794,
+      "identification": 0.21358119799992892,
+      "heldout_verification": 0.3848105110000688
+    },
+    "svd_solves": 6,
+    "boundary_inverse_calls": 216,
+    "optimizer_steps": 0
+  },
+  "training": {
+    "seed": 9410,
+    "passed": true,
+    "selected_attempt": 1,
+    "attempts": [
+      {
+        "parameters": [
+          1.199998824692671,
+          0.9999858745955499,
+          0.850008524656693,
+          0.3999868301899771,
+          0.700011765796421
+        ],
+        "train_loss": 3.3086460954282195e-15,
+        "heldout_loss": 2.759808894352082e-15,
+        "train_reduction": 12264869247079.979,
+        "heldout_reduction": 17510554906067.357,
+        "seconds": 29.02856166000015,
+        "counts": {
+          "forward_trajectories": 168,
+          "reverse_trajectories": 168,
+          "scalar_qvi_solves": 12096,
+          "scalar_root_iterations": 609944,
+          "finite_cell_steps": 12096,
+          "local_adjoint_steps": 12096
+        }
+      },
+      {
+        "parameters": [
+          1.1999999922448528,
+          0.9999999587656049,
+          0.8500000591089283,
+          0.39999996251592146,
+          0.700000035515158
+        ],
+        "train_loss": 3.5898249782761915e-20,
+        "heldout_loss": 3.303509973137209e-20,
+        "train_reduction": 1.1304203405697818e+18,
+        "heldout_reduction": 1.4628617914815055e+18,
+        "seconds": 25.086060750000115,
+        "counts": {
+          "forward_trajectories": 168,
+          "reverse_trajectories": 168,
+          "scalar_qvi_solves": 12096,
+          "scalar_root_iterations": 613171,
+          "finite_cell_steps": 12096,
+          "local_adjoint_steps": 12096
+        }
+      }
+    ],
+    "gradient_max_error": 3.1813864693683302e-12,
+    "full_science_seconds": 64.19275656899981
+  },
+  "training_domain_envelopes": [
+    {
+      "cell": 0,
+      "center_lower_all_training_parameters": 0.18363805244582826,
+      "center_upper_all_training_parameters": 1.8836380524458283,
+      "limit": 20.0,
+      "uniform_cfl_load": 0.18560000000000001
+    },
+    {
+      "cell": 1,
+      "center_lower_all_training_parameters": 0.4910278753128549,
+      "center_upper_all_training_parameters": 1.491027875312855,
+      "limit": 20.0,
+      "uniform_cfl_load": 0.18560000000000001
+    },
+    {
+      "cell": 2,
+      "center_lower_all_training_parameters": 0.7029840070222084,
+      "center_upper_all_training_parameters": 1.7029840070222084,
+      "limit": 20.0,
+      "uniform_cfl_load": 0.18560000000000001
+    }
+  ],
+  "scope": "Actual local stationary QVI boundary inside a designed finite flow; not a validated Brownian control discretization or global task-learning advantage."
+}

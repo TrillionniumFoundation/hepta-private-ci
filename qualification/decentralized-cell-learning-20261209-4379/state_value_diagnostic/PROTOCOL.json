@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.retrospective.paired-router.protocol.v1",
+  "freeze_utc": "2026-12-10T07:57:11.238750+00:00",
+  "source_sha256": "7c30a30743c196ac5d22341fd39b072ca87ded2a5f67ec5d175e652e64b2f85a",
+  "data_sha256": "f2747bda8f716d4ad374aa83b16dbbefb97dfc6efb93cfc391a3faa6399b77c1",
+  "source_archive": "../action_edit/study_artifacts.tar.xz, member frozen_inputs/dataset.json; locate by exact payload SHA",
+  "input_bytes": 681010,
+  "scope": "16 previously exposed historical rows, exact retrospective diagnostic only. No fresh holdout or teacher, backward selection or new native model call.",
+  "fit_n": 8,
+  "exposed_select_n": 8,
+  "target": "observed paired success(B) minus success(A); not imitation, no OPE or causal claim",
+  "frozen_rule": "3072 Q24 features, SUM ridge lambda=2, free intercept, exact Fraction centered 8x8 dual LDLT. Choose B iff predicted contrast >0; otherwise A.",
+  "controls": [
+    "best constant mean fit contrast",
+    "nearest fit Euclidean integer squared distance with earliest fit index resolving ties",
+    "always A/B actual success and fixed-pair oracle ceiling"
+  ],
+  "predeclared_reporting": [
+    "fit nonzero centered contrast count, exact optimal objective improvement and normal equation check",
+    "same assigned rules on original fit and exposed select, no model or rule chosen afterwards",
+    "unpenalized squared contrast loss and actual lookup success, zero new samples or deployment"
+  ],
+  "runs": 1
+}

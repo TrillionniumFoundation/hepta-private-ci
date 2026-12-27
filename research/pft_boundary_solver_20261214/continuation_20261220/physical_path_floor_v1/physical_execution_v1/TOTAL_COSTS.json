@@ -1,0 +1,134 @@
+{
+  "schema": "pft.physical-path-floor.total-costs.v1",
+  "owner_compute": [
+    {
+      "phase": 1,
+      "owners": [
+        {
+          "owner_id": "owner_0",
+          "host_alias": "ai395",
+          "hostname": "ai395",
+          "job_id": "1a296c65f1b-d253-22d3",
+          "wall_seconds": 0.0021118707954883575,
+          "cpu_seconds": 0.0019370319999999983,
+          "peak_rss_KiB": 21448,
+          "attempts": 1,
+          "exit_code": 0
+        },
+        {
+          "owner_id": "owner_1",
+          "host_alias": "pocket4",
+          "hostname": "alex-G1628-04",
+          "job_id": "1a296c67ca8-d253-22d7",
+          "wall_seconds": 0.002697667805477977,
+          "cpu_seconds": 0.0026667880000000033,
+          "peak_rss_KiB": 21972,
+          "attempts": 1,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "owners": [
+        {
+          "owner_id": "owner_0",
+          "host_alias": "ai395",
+          "hostname": "ai395",
+          "job_id": "1a296cb22da-d253-2338",
+          "wall_seconds": 0.005957192741334438,
+          "cpu_seconds": 0.0051366330000000016,
+          "peak_rss_KiB": 22160,
+          "attempts": 1,
+          "exit_code": 0
+        },
+        {
+          "owner_id": "owner_1",
+          "host_alias": "pocket4",
+          "hostname": "alex-G1628-04",
+          "job_id": "1a296cb1cd9-d253-2336",
+          "wall_seconds": 0.013476683991029859,
+          "cpu_seconds": 0.013160966999999996,
+          "peak_rss_KiB": 22088,
+          "attempts": 1,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "owners": [
+        {
+          "owner_id": "owner_0",
+          "host_alias": "ai395",
+          "hostname": "ai395",
+          "job_id": "1a296e32fdf-d253-2474",
+          "wall_seconds": 0.0076918089762330055,
+          "cpu_seconds": 0.007391704999999998,
+          "peak_rss_KiB": 21732,
+          "attempts": 1,
+          "exit_code": 0
+        },
+        {
+          "owner_id": "owner_1",
+          "host_alias": "pocket4",
+          "hostname": "alex-G1628-04",
+          "job_id": "1a296e2e939-d253-2471",
+          "wall_seconds": 0.009528988972306252,
+          "cpu_seconds": 0.0064216489999999946,
+          "peak_rss_KiB": 21916,
+          "attempts": 1,
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "owner_wall_sum_seconds": 0.04146421328186989,
+  "owner_cpu_sum_seconds": 0.03671477399999999,
+  "owner_sum_is_not_elapsed_critical_path": true,
+  "coordinator_controller_wall_seconds": {
+    "phase1": 0.5367543259635568,
+    "phase2_corrected": 20.689611239125952,
+    "phase3": 1.7860624820459634
+  },
+  "coordinator_controller_wall_sum_seconds": 23.012428047135472,
+  "phase2_internal_solver_wall_seconds": 1.1802394271362573,
+  "preparation_controller_wall_seconds": 0.8351739249192178,
+  "failed_operator_import": {
+    "failures": 1,
+    "job_id": "1a296cf78f1-d253-2375",
+    "exec_marker_to_terminal_same_host_clock_seconds": 0.39066529273986816,
+    "scientific_phase2_executions": 0
+  },
+  "observed_same_rog_clock_orchestration_window_seconds": 2021.4381740093231,
+  "orchestration_window_scope": "From first coordinator exec marker to final coordinator authoritative terminal; includes operator failure, publication/review pauses, transports and archive work. Excludes initial environment deployment/preparation and phase1 owner work. Not an algorithm benchmark.",
+  "selected_algorithm_json_file_bytes": {
+    "owner_initial_input_json": 68520,
+    "requests_json": 34106,
+    "results_json": 129729
+  },
+  "selected_algorithm_json_file_bytes_sum": 232355,
+  "owner_worker_source_bytes_transferred": 22788,
+  "original_raw_output_files_including_logs_and_residual_backups_bytes": 185652,
+  "logical_F64_elements_byte_accounting": {
+    "core_sufficient_statistics_and_broadcasts": 83632,
+    "owner_update_blocks_for_central_installation": 28672,
+    "initial_owner_H_P_arrays": 50176,
+    "total_including_initial_arrays_and_update_blocks": 162480,
+    "central_full_vocabulary_parent_logits": 13280256
+  },
+  "wire_protocol_bytes_measured": false,
+  "failed_read_roundtrip_count_recorded": 6,
+  "failed_read_latency_measured": false,
+  "coverage_limits": [
+    "Client tool round trips are in per-phase COSTS and transport ledgers and may overlap process execution.",
+    "Initial model/environment provisioning and fresh V3 feature/parent-logit generation are upstream work, not included in the inner owner/solver timings.",
+    "Actual wire framing, failed-read elapsed breakdown, and coordinator CPU/RSS were not fully instrumented.",
+    "No comparative baseline was run for this physical protocol. No end-to-end training speedup is established."
+  ],
+  "operator_coordinator_launches": 4,
+  "scientific_coordinator_executions": 3,
+  "successful_owner_scientific_executions": 6,
+  "owner_replays": 0,
+  "new_actual_model_forwards": 0
+}

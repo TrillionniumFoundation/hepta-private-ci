@@ -1,0 +1,267 @@
+{
+  "actual_model_calls": 0,
+  "analysis_source": {
+    "bytes": 4919,
+    "sha256": "351460ef32406fb554e8dfaba5e767c6183d486e069f92e89859ac3b173ab681"
+  },
+  "argmax_changes": 0,
+  "formal_timing_sums_ns": {
+    "copy_cpu_ns": 23125481,
+    "copy_wall_ns": 9132348,
+    "loop_wall_ns": 2143667672,
+    "model_cpu_ns": 4206796220,
+    "model_wall_ns": 2126249204,
+    "persistence_wall_ns": 306235549,
+    "validation_wall_ns": 136182680
+  },
+  "input_identities": {
+    "RESULTS.json": {
+      "bytes": 8049,
+      "sha256": "ece063a9d1051e1f8fcc7aaa9099736b06d2bdd546037268990f21798b5b4223"
+    },
+    "WORKER_RESULTS.json": {
+      "bytes": 41375,
+      "sha256": "5ba4e7375a9c91c77627f7a9ab37c279f2cd6b82b99ea97479aa3b211459851b"
+    }
+  },
+  "load_timing": {
+    "cpu_ns": 2021772238,
+    "wall_ns": 2501819649
+  },
+  "max_absolute_logit_difference": 1.049041748046875e-05,
+  "max_absolute_nll_change": 5.390149201645045e-06,
+  "maximum_rss_kib": 549128,
+  "model_counts": {
+    "backbone_completed": 225,
+    "backbone_started": 225,
+    "head_completed": 225,
+    "head_started": 225,
+    "prefixes_completed": 617,
+    "prefixes_started": 617,
+    "tokens_completed": 78976,
+    "tokens_started": 78976
+  },
+  "numerical_passed": true,
+  "original_run_bytes": 116780625,
+  "original_run_files": 41,
+  "parent_preserved": true,
+  "raw_npy_bytes": 116197632,
+  "raw_npy_files": 18,
+  "resources": {
+    "affinity_cpu_count": 32,
+    "cpu_period": 100000,
+    "cpu_quota": 200000,
+    "loadavg": [
+      0.58203125,
+      1.10888671875,
+      1.03515625
+    ],
+    "memory_max_bytes": 1073741824
+  },
+  "same_sha_array_groups": {
+    "hidden:cb9111b3d06919f10871d7c46f8f5fb9e7dcedd7d2eb6ccbc27f65689873d583": [
+      "round0_B1",
+      "round0_B8",
+      "round0_B32",
+      "round1_B8",
+      "round1_B32",
+      "round1_B1",
+      "round2_B32",
+      "round2_B1",
+      "round2_B8"
+    ],
+    "logits:1bf0fe123d910cb85d656d746b06e29e37580090a4a4f8acf424d62136599224": [
+      "round0_B1",
+      "round1_B1",
+      "round2_B1"
+    ],
+    "logits:aa6fddd27057d4df96f089b329e75e33ac643e08d6949946b7bef847901d0437": [
+      "round0_B8",
+      "round0_B32",
+      "round1_B8",
+      "round1_B32",
+      "round2_B32",
+      "round2_B8"
+    ]
+  },
+  "schema": "pft.shared-backbone-batch.saved-timing-analysis.v1",
+  "scope": "Fixed exposed CPU-prefix throughput; no queue, transfer, decentralized-training or old full-driver speed claim.",
+  "state_verification_and_restoration": {
+    "cpu_ns": 87679910,
+    "wall_ns": 80809559
+  },
+  "summary": {
+    "1": {
+      "copy_cpu_ns": {
+        "maximum": 8556536,
+        "median": 3915665,
+        "minimum": 1478715,
+        "rounds": [
+          3915665,
+          8556536,
+          1478715
+        ]
+      },
+      "copy_wall_ns": {
+        "maximum": 1932464,
+        "median": 1558709,
+        "minimum": 1479300,
+        "rounds": [
+          1932464,
+          1558709,
+          1479300
+        ]
+      },
+      "loop_throughput_ratio_to_B1": 1.0,
+      "loop_wall_ns": {
+        "maximum": 453521123,
+        "median": 395812229,
+        "minimum": 393819601,
+        "rounds": [
+          453521123,
+          395812229,
+          393819601
+        ]
+      },
+      "model_cpu_ns": {
+        "maximum": 873211893,
+        "median": 779382830,
+        "minimum": 772501294,
+        "rounds": [
+          873211893,
+          772501294,
+          779382830
+        ]
+      },
+      "model_throughput_ratio_to_B1": 1.0,
+      "model_wall_ns": {
+        "maximum": 449048127,
+        "median": 392442508,
+        "minimum": 390592161,
+        "rounds": [
+          449048127,
+          392442508,
+          390592161
+        ]
+      }
+    },
+    "32": {
+      "copy_cpu_ns": {
+        "maximum": 2616395,
+        "median": 634186,
+        "minimum": 618096,
+        "rounds": [
+          618096,
+          2616395,
+          634186
+        ]
+      },
+      "copy_wall_ns": {
+        "maximum": 633217,
+        "median": 627236,
+        "minimum": 616676,
+        "rounds": [
+          616676,
+          627236,
+          633217
+        ]
+      },
+      "loop_throughput_ratio_to_B1": 2.774618777721453,
+      "loop_wall_ns": {
+        "maximum": 142708017,
+        "median": 142654635,
+        "minimum": 142451521,
+        "rounds": [
+          142654635,
+          142451521,
+          142708017
+        ]
+      },
+      "model_cpu_ns": {
+        "maximum": 283717610,
+        "median": 283445781,
+        "minimum": 281775949,
+        "rounds": [
+          283445781,
+          281775949,
+          283717610
+        ]
+      },
+      "model_throughput_ratio_to_B1": 2.766436212150719,
+      "model_wall_ns": {
+        "maximum": 141891689,
+        "median": 141858506,
+        "minimum": 141647276,
+        "rounds": [
+          141858506,
+          141647276,
+          141891689
+        ]
+      }
+    },
+    "8": {
+      "copy_cpu_ns": {
+        "maximum": 2754634,
+        "median": 1790419,
+        "minimum": 760835,
+        "rounds": [
+          2754634,
+          760835,
+          1790419
+        ]
+      },
+      "copy_wall_ns": {
+        "maximum": 779990,
+        "median": 760203,
+        "minimum": 744553,
+        "rounds": [
+          744553,
+          760203,
+          779990
+        ]
+      },
+      "loop_throughput_ratio_to_B1": 2.516354457207199,
+      "loop_wall_ns": {
+        "maximum": 158454836,
+        "median": 157295896,
+        "minimum": 156949814,
+        "rounds": [
+          157295896,
+          156949814,
+          158454836
+        ]
+      },
+      "model_cpu_ns": {
+        "maximum": 313361105,
+        "median": 311417027,
+        "minimum": 307982731,
+        "rounds": [
+          307982731,
+          311417027,
+          313361105
+        ]
+      },
+      "model_throughput_ratio_to_B1": 2.515638896433884,
+      "model_wall_ns": {
+        "maximum": 157136125,
+        "median": 156001129,
+        "minimum": 155631683,
+        "rounds": [
+          156001129,
+          155631683,
+          157136125
+        ]
+      }
+    }
+  },
+  "supervisor_wall_seconds": 6.128853143192828,
+  "verification_timing": {
+    "cpu_ns": 78996023,
+    "wall_ns": 54969127
+  },
+  "warmup_wall_seconds": 0.1482977601699531,
+  "worker_timing": {
+    "cpu_ns": 7201369810,
+    "wall_ns": 5582114245
+  }
+}

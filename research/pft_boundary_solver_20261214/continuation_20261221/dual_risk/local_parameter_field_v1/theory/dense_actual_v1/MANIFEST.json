@@ -1,0 +1,35 @@
+{
+  "schema": "pft.fixed-dense-field.actual-source-manifest.v1",
+  "prepared_after_commit": "d3d0cf05378ac502b90d44c75bab07d20f5b7516",
+  "source_sha256": {
+    "local_parameter_field_v1/theory/dense_actual_v1/run.py": "a09d881673e318227441379f990375317d7398f3bf7035b5a80274d43d8e9c73",
+    "local_parameter_field_v1/theory/dense_actual_v1/dense_data.py": "dd3e69aced99d56c5fea1f1352fe1f3df3956d59ff889ad95269f7321baeb035",
+    "local_parameter_field_v1/theory/dense_actual_v1/dense_observations.py": "9712fea145dd2d672d8e014bde374b6d9ff99c2d8acdf3fcb435eab16de1f329",
+    "local_parameter_field_v1/theory/dense_actual_v1/prepare_checks.py": "efa30567f4612d6a54f91e18c6e8d874b52f877dd574ddcb73ffefa5ab7ea0a4",
+    "local_parameter_field_v1/theory/dense_actual_v1/PROTOCOL.json": "5efdc17c2b24b018df55571fdc714054e94422689e8dcf0bc4d2fc9741c1722e",
+    "local_parameter_field_v1/theory/dense_actual_v1/README_ZH.md": "7db1072ce80d759f3475d0da1ca908f8dd4191e9e5b3d99c7b0b884e31b63212",
+    "fresh64/RUNTIME_PROFILE.json": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+    "fresh64/evidence.py": "fd763c9b1579130461dd55d111d02ef28b9485eb58710b7877a611a16116950d",
+    "fresh64/runtime.py": "59c66de3fd66698f396acc6ed11e5550af6c36cb04fc3ad1cf7dfc1c99efa618",
+    "local_parameter_field_v1/actual_v1/observations.py": "83e8226871c24ffcaf51a02e1e6aa7662d74c58768bcc8bda070e9a6122a2f11",
+    "local_parameter_field_v1/theory/dense_field_amplitude_v1/dense_field.py": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "local_parameter_field_v1/theory/dense_field_amplitude_v1/SOURCE_MANIFEST.json": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe"
+  },
+  "input_sha256": {
+    "fresh64/data/OLD_INPUTS.npz": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+    "fresh64/data/OLD_TRANSFER_INPUTS.npz": "ee771a1f32ab704fb602ecfa56ab6ee4acf466dafe1ea688405f6d8fd66b2834",
+    "fresh64/actual_v1/PARENT_STATISTICS.npz": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+    "direct_nll_actual_v1/actual_v1/NEXT64_INPUTS.npz": "29497774028ab7e7ec2d42878fd4c4af6c79037d31ef53dedfd38985a63f5309",
+    "local_parameter_field_v1/cloud_fit_v1/run_v1/FIELD.npz": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "local_parameter_field_v1/rog_actual_v1/run_v1/actual_results/THIRD64_INPUTS.npz": "d734badad14ca1b2b03eb48cdd08bfa010f3213d46f4fdea376ad3c8b1d94263",
+    "local_parameter_field_v1/theory/dense_field_amplitude_v1/run_v1/RESULTS.json": "33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20"
+  },
+  "candidate_sha256": {
+    "RESULTS.json": "f905a194c48b4695737f08a0361b55caa02833f93e6350a3f9c11e101701afc2",
+    "CANDIDATES.npz": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429"
+  },
+  "future_sample_draws_during_preparation": 0,
+  "future_corpus_reads_during_preparation": 0,
+  "model_calls_during_preparation": 0,
+  "review_fix": "Retain already returned pending observations before metrics/storage; failure archival does not change model calls or gates."
+}

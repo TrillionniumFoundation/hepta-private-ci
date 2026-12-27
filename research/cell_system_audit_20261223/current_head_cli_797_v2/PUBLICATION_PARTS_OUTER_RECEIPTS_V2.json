@@ -1,0 +1,93 @@
+{
+  "schema": "current-head-cli-parts-outer-v2",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "python3 -B delivery/partition_publication_v2.py"
+      ],
+      "created_unix_ms": 1798049461280,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1",
+      "env_keys": [],
+      "executable": "/bin/sh",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a4197420-d253-14cfa",
+      "idempotency_key": "fcf2-current-cli-publication-parts-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a4197420-d253-14cfa",
+      "request_digest": "470b87025014464aa3471fe002eadf04ae466458ca93545ee78742390319d85f",
+      "request_fingerprint": 5119333845439891000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a4197420-d253-14cfa"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a4197420-d253-14cfa"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798049461966,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a4197420-d253-14cfa",
+    "launch_nonce": "014960dcd462ed17cb28c745f5f2691c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 664,
+        "stored": 664
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output": {
+    "audit_recorded": true,
+    "job_id": "1a2a4197420-d253-14cfa",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b22737461747573223a2022504153535f41525449464143545f4f4e4c59222c20227061727473223a2031372c20226469726563746f7279223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d63757272656e742d636c692d32303236313232332d76312f64656c69766572792f7075626c69636174696f6e2d70617274732d7632222c20226d616e6966657374223a207b226279746573223a20373436312c2022736861323536223a202264376137646130336431376639623861333666336664343265306238353134383931333764373930623862373138653962353337616332383264366236323661222c20226769745f626c6f625f73686131223a202266303630623562306130353639393332373937316464643066616233663235346431386361663930227d2c2022736f75726365223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d63757272656e742d636c692d32303236313232332d76312f64656c69766572792f43555252454e545f484541445f434c495f5055424c49434154494f4e5f574954484f55545f454c465f56322e7461722e677a222c20226279746573223a20383438363539382c2022736861323536223a202264643732356435646635373432363330663634336131323237666437323162336436346332313933356362366336623863376135396464326531313430666363222c20226769745f626c6f625f73686131223a202232366661393565336231663365626666376136623063326133663936663266333937663963633938227d2c20226e65775f6275696c6473223a20302c20226e65775f7465737473223a20302c20226e65775f6e61746976655f63616c6c73223a20307d0a",
+      "eof": true,
+      "next_offset": 664,
+      "offset": 0,
+      "size": 664,
+      "text": "{\"status\": \"PASS_ARTIFACT_ONLY\", \"parts\": 17, \"directory\": \"/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/publication-parts-v2\", \"manifest\": {\"bytes\": 7461, \"sha256\": \"d7a7da03d17f9b8a36f3fd42e0b851489137d790b8b718e9b537ac282d6b626a\", \"git_blob_sha1\": \"f060b5b0a05699327971ddd0fab3f254d18caf90\"}, \"source\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-current-cli-20261223-v1/delivery/CURRENT_HEAD_CLI_PUBLICATION_WITHOUT_ELF_V2.tar.gz\", \"bytes\": 8486598, \"sha256\": \"dd725d5df5742630f643a1227fd721b3d64c21935cb6c6b8c7a59dd2e1140fcc\", \"git_blob_sha1\": \"26fa95e3b1f3ebff7a6b0c2a3f96f2f397f9cc98\"}, \"new_builds\": 0, \"new_tests\": 0, \"new_native_calls\": 0}\n"
+    }
+  }
+}

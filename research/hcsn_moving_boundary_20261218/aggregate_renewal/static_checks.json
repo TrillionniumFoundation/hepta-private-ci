@@ -1,0 +1,205 @@
+{
+  "schema": "hepta.hcsn.aggregate-forward-static-checks.v1",
+  "observed_utc": "2026-12-18T10:29:31.592700+00:00",
+  "syntax": {
+    "__init__.py": {
+      "compiled_without_execution": true,
+      "ast_sha256": "a0a6ccdd70374665d00c65199ab8812e0e6f20273873008b7880c3f11c52abff"
+    },
+    "forward.py": {
+      "compiled_without_execution": true,
+      "ast_sha256": "7b92d59c795e663f70853e637fc5ce35a93b9874f69f6a6fc51739f2163cc915"
+    },
+    "qualify.py": {
+      "compiled_without_execution": true,
+      "ast_sha256": "dc971f41be618ce8b354e25f310157ba2a4b5c3390cffeba0d7b310cf56347e8"
+    }
+  },
+  "lint_attempts": [
+    {
+      "command": "scoped ruff check forward.py __init__.py qualify.py",
+      "exit_code": 1,
+      "diagnostics": [
+        "I001 in qualify.py local import block"
+      ]
+    },
+    {
+      "command": "scoped ruff check --fix --select I001 qualify.py",
+      "exit_code": 0,
+      "output": "Found 1 error (1 fixed, 0 remaining)."
+    },
+    {
+      "command": "scoped ruff format forward.py __init__.py qualify.py",
+      "exit_code": 0,
+      "output": "1 file reformatted, 2 files left unchanged"
+    },
+    {
+      "command": "scoped ruff check forward.py __init__.py qualify.py",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": "original venv just fmt in codex-rs",
+      "exit_code": 0,
+      "output": "No changed files need formatting. Use --all for a full repository check."
+    },
+    {
+      "command": "scoped ruff format qualify.py after evidence-only edit",
+      "exit_code": 0,
+      "output": "1 file reformatted"
+    },
+    {
+      "command": "scoped ruff check qualify.py after evidence-only edit",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": "original venv just fmt in codex-rs after evidence-only edit",
+      "exit_code": 0,
+      "output": "No changed files need formatting. Use --all for a full repository check."
+    }
+  ],
+  "source_sha256": {
+    "aggregate_renewal/__init__.py": "1b69b65948bd633f34e42ccbb952d6717ad64638e4b1ef25262b6b4f4f2feacb",
+    "aggregate_renewal/forward.py": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+    "aggregate_renewal/qualify.py": "393b658e9b55daf350b7b1771d568d55805f6b379ff25bd92c4bc269b505e1d9",
+    "aggregate_renewal/protocol_v1.json": "de29c8fb06331eaf3000a4b977ff892860af77a065d641b9d91b6653ee49dfe3",
+    "aggregate_renewal/README.md": "feb5df334366bd4847ae698c3de5af03f8b786fb292d32a39b943404f4032250",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "renewal_vjp/manual.py": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d"
+  },
+  "scientific_qualification_runs": 0,
+  "numerical_results": null,
+  "interpretation": "Syntax/style/source identity only. This receipt does not claim any parity, domain, budget or performance pass.",
+  "evidence_only_revision": {
+    "observed_utc": "2026-12-18T10:34:07.591860+00:00",
+    "old_qualify_sha256": "0bd097cf0ee2308a41dfa01307ccf9f4b792531643517a7bd6193f6c30bca2a6",
+    "new_qualify_sha256": "393b658e9b55daf350b7b1771d568d55805f6b379ff25bd92c4bc269b505e1d9",
+    "reason": "Catch post-run source and manifest read errors so the final failed summary survives. The operator and scientific protocol are unchanged.",
+    "synthetic_io_checks": [
+      {
+        "case": "source_disappears",
+        "expected_integrity_phase": "source_hashes_after",
+        "exit_code": 1,
+        "summary_written": true,
+        "partial_retained": true,
+        "scientific_function_calls": 0,
+        "fixture_summary": {
+          "source_commit": "0000000000000000000000000000000000000000",
+          "started_utc": "2026-12-18T10:34:07.586422+00:00",
+          "protocol": {
+            "cases": [],
+            "domain_checks": []
+          },
+          "source_hashes_before": {
+            "fixture_source.py": "248501fe8d0fe543ceec2f4f3c1bf83b85f6d09479338b47b7c6a7571d0eaa17"
+          },
+          "frozen_manifest_sha256": "ff49b416268d2d7983533c901e2b1fdc399d3f4cd8450f5a173406ba0c40ccf4",
+          "runtime": {
+            "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "bytecode_disabled": true,
+            "thread_environment": {
+              "OPENBLAS_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "MKL_NUM_THREADS": "1"
+            }
+          },
+          "stages": [
+            {
+              "name": "budget",
+              "result": {
+                "passed": true,
+                "synthetic_io_only": true
+              }
+            }
+          ],
+          "passed": false,
+          "source_hashes_after": null,
+          "source_unchanged": false,
+          "manifest_unchanged": true,
+          "frozen_manifest_sha256_after": "ff49b416268d2d7983533c901e2b1fdc399d3f4cd8450f5a173406ba0c40ccf4",
+          "post_run_integrity_errors": [
+            {
+              "phase": "source_hashes_after",
+              "exception_type": "FileNotFoundError",
+              "error": "[Errno 2] No such file or directory: '[temporary_fixture]/fixture_source.py'",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/db834df99332/hepta-private-ci/research/hcsn_moving_boundary_20261218/aggregate_renewal/qualify.py\", line 416, in main\n    after = source_hashes()\n            ^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/db834df99332/hepta-private-ci/research/hcsn_moving_boundary_20261218/aggregate_renewal/qualify.py\", line 346, in source_hashes\n    name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '[temporary_fixture]/fixture_source.py'\n"
+            }
+          ],
+          "finished_utc": "2026-12-18T10:34:07.587923+00:00",
+          "body_seconds": 0.0016543659985472914,
+          "interpretation": "Small frozen forward-identity/domain/budget panel. No cusp equivalence, continuum accuracy certificate or performance comparison. Existing scientific results were not rerun or replaced."
+        },
+        "captured_stdout": "{\"stage\": \"budget\", \"passed\": true}\n{\"passed\": false, \"stages\": 1, \"source_unchanged\": false}\n",
+        "passed": true
+      },
+      {
+        "case": "manifest_disappears",
+        "expected_integrity_phase": "frozen_manifest_after",
+        "exit_code": 1,
+        "summary_written": true,
+        "partial_retained": true,
+        "scientific_function_calls": 0,
+        "fixture_summary": {
+          "source_commit": "0000000000000000000000000000000000000000",
+          "started_utc": "2026-12-18T10:34:07.590207+00:00",
+          "protocol": {
+            "cases": [],
+            "domain_checks": []
+          },
+          "source_hashes_before": {
+            "fixture_source.py": "248501fe8d0fe543ceec2f4f3c1bf83b85f6d09479338b47b7c6a7571d0eaa17"
+          },
+          "frozen_manifest_sha256": "ff49b416268d2d7983533c901e2b1fdc399d3f4cd8450f5a173406ba0c40ccf4",
+          "runtime": {
+            "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "bytecode_disabled": true,
+            "thread_environment": {
+              "OPENBLAS_NUM_THREADS": "1",
+              "OMP_NUM_THREADS": "1",
+              "MKL_NUM_THREADS": "1"
+            }
+          },
+          "stages": [
+            {
+              "name": "budget",
+              "result": {
+                "passed": true,
+                "synthetic_io_only": true
+              }
+            }
+          ],
+          "passed": false,
+          "source_hashes_after": {
+            "fixture_source.py": "248501fe8d0fe543ceec2f4f3c1bf83b85f6d09479338b47b7c6a7571d0eaa17"
+          },
+          "source_unchanged": true,
+          "manifest_unchanged": false,
+          "frozen_manifest_sha256_after": null,
+          "post_run_integrity_errors": [
+            {
+              "phase": "frozen_manifest_after",
+              "exception_type": "FileNotFoundError",
+              "error": "[Errno 2] No such file or directory: '[temporary_fixture]/frozen_sources.json'",
+              "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/db834df99332/hepta-private-ci/research/hcsn_moving_boundary_20261218/aggregate_renewal/qualify.py\", line 427, in main\n    manifest_after = hashlib.sha256(frozen_path.read_bytes()).hexdigest()\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '[temporary_fixture]/frozen_sources.json'\n"
+            }
+          ],
+          "finished_utc": "2026-12-18T10:34:07.591282+00:00",
+          "body_seconds": 0.0012311169994063675,
+          "interpretation": "Small frozen forward-identity/domain/budget panel. No cusp equivalence, continuum accuracy certificate or performance comparison. Existing scientific results were not rerun or replaced."
+        },
+        "captured_stdout": "{\"stage\": \"budget\", \"passed\": true}\n{\"passed\": false, \"stages\": 1, \"source_unchanged\": true}\n",
+        "passed": true
+      }
+    ],
+    "all_io_checks_passed": true,
+    "scientific_qualification_runs": 0,
+    "old_ast_sha256": "8224ebe811292f4b9da301837c92518e445282f127b71c267af6905e52efcefe",
+    "new_ast_sha256": "dc971f41be618ce8b354e25f310157ba2a4b5c3390cffeba0d7b310cf56347e8"
+  }
+}

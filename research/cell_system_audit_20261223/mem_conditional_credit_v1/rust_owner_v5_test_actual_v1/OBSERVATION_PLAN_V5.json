@@ -1,0 +1,333 @@
+{
+  "schema": "hepta.mem-credit.owner-observation-plan.v1",
+  "status": "STATIC_CANDIDATES_NOT_DISPATCHED",
+  "inputs": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/TEST_INPUTS_V5.json",
+    "bytes": 41481,
+    "sha256": "c79f71e630054aa4ef0dad4118c1748a74b0ac85046fee4a7d55a525a985fa56"
+  },
+  "helpers": [
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/evidence.py",
+      "bytes": 14490,
+      "sha256": "ad5c60cf1670f8e5d2f099bc3414da8687df8aa9a0e7662619ec68179bea9a39"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/test_report.py",
+      "bytes": 9376,
+      "sha256": "6e8a2a9cdb23157da34b328f182c7d9aba5cb5cabf9fc3aaea23081df88feef1"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/front_observe.py",
+      "bytes": 4526,
+      "sha256": "bc1a24c8a1363329f949783ad02a8f776531a3ce91e1d9adf6ebd2b7ffc35cc8"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/cost.py",
+      "bytes": 2451,
+      "sha256": "624a892d55841ef505bc8d969a48002a3e03b5c32bba01a958ed8c314bcf6fdb"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/collect_terminal.py",
+      "bytes": 7775,
+      "sha256": "e567e53f1c67655ebc052fb92234282b74bb024c9081f29c382a61e7955a3c00"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/observe_final.py",
+      "bytes": 8565,
+      "sha256": "5104688309966ed424bb76038bc895f2407dc931e1616d55d7f1c0caa837d3b7"
+    }
+  ],
+  "parent": "39d15a87b7b075578e1f837be9cbe26edb4d3055",
+  "tree": "52a4c1e1ffc10b2ad22efabcde5d3fc1589cb5d6",
+  "observed_preparation": {
+    "job": "1a2a77d0c07-d253-1a9e7",
+    "request_digest": "31d814c53ba752457cf791ccd9fbb2bbedd2eca30f3cbdc2951e559218ed08ad",
+    "exit": 0,
+    "source_manifest": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-apply-v5-20261224-v2/SOURCE_MANIFEST_BEFORE_TEST.json",
+      "bytes": 25298,
+      "sha256": "80f53c4c3af65c4ac36fe047405b115a29424aee3a6554bb3e0573966f05e073"
+    },
+    "apply_result": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-apply-v5-20261224-v2/APPLY_RESULT_V5.json",
+      "bytes": 3139,
+      "sha256": "05c609125cbc5cd767f5ac5a48260cff53d70d98c2b1af9d1aee30d8da2fc837"
+    },
+    "prior_failed_test_collection": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-20261224-v1/terminal/COLLECTION_RESULT.json",
+      "bytes": 5523,
+      "sha256": "295f4b7ba36c78587d3b9289b8f5813708d155c8fd6326ab5dde8d54c68c8cc2"
+    }
+  },
+  "requests": {
+    "front": {
+      "host": "pocket4",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/front_observe.py",
+        "--plan",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/OBSERVATION_PLAN_V5.json",
+        "--plan-sha256",
+        "ROOT_ACTUAL_PLAN_SHA256"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/alex/work/cell-fcf2-canary-target-20261223",
+        "CARGO_TERM_COLOR": "never",
+        "PATH": "/home/alex/hepta-source-layout-tools-nextest-r1/bin:/home/alex/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/alex/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-front-20261224-v5",
+      "timeout_seconds": 240,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "test": {
+      "host": "pocket4",
+      "executable": "/home/alex/.cargo/bin/just",
+      "args": [
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--retries",
+        "0",
+        "--test-threads",
+        "1",
+        "--success-output",
+        "immediate",
+        "--failure-output",
+        "immediate"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/alex/work/cell-fcf2-canary-target-20261223",
+        "CARGO_TERM_COLOR": "never",
+        "PATH": "/home/alex/hepta-source-layout-tools-nextest-r1/bin:/home/alex/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/alex/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-on-a-full-neuron-20261224-v5",
+      "timeout_seconds": 7200,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "nice": 5
+    },
+    "terminal": {
+      "host": "pocket4",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/collect_terminal.py",
+        "--plan",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/OBSERVATION_PLAN_V5.json",
+        "--plan-sha256",
+        "ROOT_ACTUAL_PLAN_SHA256",
+        "--binding",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/ROOT_TEST_BINDING_V5.json",
+        "--binding-sha256",
+        "ROOT_ACTUAL_BINDING_SHA256"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "PATH": "/usr/bin:/bin"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-terminal-20261224-v5",
+      "timeout_seconds": 240,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "fix": {
+      "host": "pocket4",
+      "executable": "/home/alex/.cargo/bin/just",
+      "args": [
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/alex/work/cell-fcf2-canary-target-20261223",
+        "CARGO_TERM_COLOR": "never",
+        "PATH": "/home/alex/hepta-source-layout-tools-nextest-r1/bin:/home/alex/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/alex/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-on-a-fix-20261224-v5",
+      "timeout_seconds": 1800,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "nice": 5
+    },
+    "post_fix": {
+      "host": "pocket4",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/observe_final.py",
+        "--plan",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/OBSERVATION_PLAN_V5.json",
+        "--plan-sha256",
+        "ROOT_ACTUAL_PLAN_SHA256",
+        "--phase",
+        "post-fix",
+        "--binding",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/ROOT_FIX_BINDING_V5.json",
+        "--binding-sha256",
+        "ROOT_ACTUAL_BINDING_SHA256"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "PATH": "/usr/bin:/bin"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-post-fix-20261224-v5",
+      "timeout_seconds": 240,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    },
+    "fmt": {
+      "host": "pocket4",
+      "executable": "/home/alex/.cargo/bin/just",
+      "args": [
+        "fmt"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/alex/work/cell-fcf2-canary-target-20261223",
+        "CARGO_TERM_COLOR": "never",
+        "PATH": "/home/alex/hepta-source-layout-tools-nextest-r1/bin:/home/alex/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/alex/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-on-a-fmt-20261224-v5",
+      "timeout_seconds": 300,
+      "memory_max_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "nice": 10
+    },
+    "final": {
+      "host": "pocket4",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/observe_final.py",
+        "--plan",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/OBSERVATION_PLAN_V5.json",
+        "--plan-sha256",
+        "ROOT_ACTUAL_PLAN_SHA256",
+        "--phase",
+        "final",
+        "--binding",
+        "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/ROOT_FMT_BINDING_V5.json",
+        "--binding-sha256",
+        "ROOT_ACTUAL_BINDING_SHA256"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1",
+      "env": {
+        "PATH": "/usr/bin:/bin"
+      },
+      "idempotency_key": "cell-fcf2-mem-credit-owner-final-20261224-v5",
+      "timeout_seconds": 240,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    }
+  },
+  "substitution": "Root fills only actual plan/binding SHA values after their create-only files are retained. Templates are not execution authority.",
+  "dispatch": "Root only, one phase at a time. Stage B and owner never have concurrent Cargo.",
+  "sequence": [
+    "front source-only PASS",
+    "one original full Neuron command",
+    "same-original terminal collector",
+    "root reviews fullPASS17 and source",
+    "one scopedfix",
+    "post-fix observer",
+    "root reviews scope or exact restoration separately",
+    "one justfmt",
+    "final observer",
+    "root source review/publication; no after-format tests"
+  ],
+  "observer_side_effects": "Only bounded create-only evidence copies and read-only Git/systemctl. No build/test/fix/fmt/native dispatch by any observer.",
+  "test_gate": "One complete Neuron package, default features/profile, locked, jobs1/threads1/retries0. No separate17targeted run, no StageB/CLI/native vertical.",
+  "expected_new_tests": [
+    "cell_journal::mem_credit::tests::causal::credit_first_latest_origins_survive_reset_and_settle_exact_parents",
+    "cell_journal::mem_credit::tests::causal::credit_old_duplicate_preserves_new_pending_full_frontier_and_call_count",
+    "cell_journal::mem_credit::tests::causal::credit_abandon_and_release_preserve_bytes_and_require_all_dependencies_closed",
+    "cell_journal::mem_credit::tests::recovery::credit_missing_reply_stays_pending_and_failed_apply_never_publishes_prefix",
+    "cell_journal::mem_credit::tests::recovery::credit_invalid_actual_returns_are_retained_before_validation_without_binding",
+    "cell_journal::mem_credit::tests::recovery::credit_returned_mem_prefix_without_complete_envelope_never_redispatches",
+    "cell_journal::mem_credit::tests::recovery::credit_complete_envelope_and_committed_lost_ack_cold_finish_without_native",
+    "cell_journal::mem_credit::tests::recovery::credit_corrupt_material_rejects_before_tail_repair_or_witness_publication",
+    "cell_journal::mem_credit::tests::recovery::credit_unrecorded_old_owner_progress_is_rejected_instead_of_guessing_origin",
+    "cell_journal::mem_credit::tests::deadline::credit_expired_settlement_never_reenters_later_accepted_total",
+    "cell_journal::mem_credit::tests::deadline::credit_expired_read_is_retained_but_cannot_start_a_fresh_credit",
+    "cell_journal::mem_credit::tests::deadline::credit_cold_complete_return_keeps_original_settlement_expiry",
+    "cell_journal::mem_credit::tests::deadline::credit_cold_mem_result_completion_preserves_late_read_without_new_dispatch",
+    "cell_journal::mem_credit::tests::bounds::credit_origin_and_open_use_caps_refuse_before_any_extra_dispatch",
+    "cell_journal::mem_credit::tests::bounds::credit_log_material_and_native_reservations_refuse_before_dispatch",
+    "cell_journal::mem_credit::tests::bounds::credit_current_parameter_failure_prevents_first_attempt",
+    "cell_journal::mem_credit::tests::bounds::credit_clock_regression_cannot_refresh_a_new_operation_window"
+  ],
+  "full_count": "Derive original actual count. Do not assume A two-package feature-unified count applies unchanged to one-package full gate.",
+  "source_coverage": "18,485 original tracked +24 new, exact26 overlay +11 final A=37 combined; every full frontier read before/after. 37 declared guard pins plus pinned Python/Git/common config. Actual git-common-dir must equal the original COMMON; refs hashes remain observations, excluded from worktree/source equality.",
+  "junit_path": "/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1/codex-rs/target/nextest/local/junit.xml",
+  "junit_binding": "Before test report must be absent. Original log exactly one Nextest run UUID/local profile/start/summary. XML UUID/timestamp/mtime bind same h started/exit interval; unique testcase identities, no retries/flaky and exact17 once pass. Only Neuron suite names.",
+  "runtime_binding": "Exact original request/started/exit/exit-witness and root-exported authoritative status; same job/launch_nonce/digest, complete stored streams. Retain10 original runtime files and any existing known cancel records.",
+  "failure": "Keep actual unsuccessful attempt or observer failure separately. Never reuse stale XML, reset budget, restart tests, infer0 tests from cancellation, or silently restore source. Nonzero test can have complete failure collection; it never passes the full gate.",
+  "cost": "Systemd only if same inactive exact InvocationID; missing CPU/RSS/IO are null. Supervisor wall and unit durations overlap; never sum. Metadata observer cost separate, no model calls. Only canonicalize the systemd .service suffix; the original InvocationID and inactive-state requirements remain.",
+  "finalization": "Capture complete26 tested/final plus11 inheritedA and every actual outside path before fail. Store raw diff/Git blob; no after-format tests. No automatic restore/fix retry.",
+  "limits": {
+    "metadata_inner_seconds": 180,
+    "metadata_outer_seconds": 240,
+    "single_retained_bytes": 67108864,
+    "total_retained_bytes": 268435456
+  },
+  "authorizations": {
+    "test": false,
+    "fix": false,
+    "fmt": false,
+    "metadata_dispatch": false,
+    "root_sole_dispatcher": true
+  },
+  "metadata_revision": 5,
+  "previous_static_freeze": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-validation-v1-20261224/OWNER_ON_A_V1/TEST_OBSERVERS_V2/STATIC_FREEZE_V2.json",
+    "bytes": 4034,
+    "sha256": "34565e270fd7c0c7cdbe5b17e929960bb39f7a715c26779de2cfe9ea639774d2"
+  },
+  "metadata_amendments": [
+    "V5 actual stdlib fixture source pin only;37/40/frontiers unchanged",
+    "actual successful apply result/source manifest replace old preparation identity; original two failures remain",
+    "fresh observer root/output and fresh phase idempotency keys",
+    "evidence.py only ROOT/OUT_ROOT/INPUTS constants; other five helpers byte-identical"
+  ],
+  "source_revision_manifest": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-validation-v1-20261224/STATIC_TEST_FIX_V5/SOURCE_MANIFEST_V5.json",
+    "bytes": 26339,
+    "sha256": "9ab932525a6940399eb84fa3678a1c9f995c29aef5176b8a63dfb1259933afca"
+  },
+  "old_failed_attempts_preserved": true
+}

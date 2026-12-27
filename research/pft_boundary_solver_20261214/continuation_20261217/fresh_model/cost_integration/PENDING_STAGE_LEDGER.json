@@ -1,0 +1,50 @@
+{
+  "schema": "pft.pending-cost-stages.v1",
+  "stages": [
+    {
+      "id": "Newton_calibration",
+      "status": "awaiting_actual_terminal_receipt",
+      "seconds": null,
+      "needed": "NEWTON_SELECTION_FROZEN or failure + wrapper receipt; all 9 candidate costs; attempted/completed head rows and loader work",
+      "copied_history_not_to_recount": "original fit; Newton training; qualification; training audit"
+    },
+    {
+      "id": "original_four_arm_final",
+      "status": "awaiting_actual_terminal_receipt",
+      "seconds": null,
+      "needed": "FINAL_RESULTS + per-example SHA + wrapper; 4 arm counts and actual generation tokens",
+      "copied_history_not_to_recount": "original fit/search/shared/model/control"
+    },
+    {
+      "id": "Newton_two_arm_final",
+      "status": "awaiting_actual_terminal_receipt",
+      "seconds": null,
+      "needed": "NEWTON_FINAL_RESULTS or failure + per-example SHA + old result SHA + wrapper; completed and attempted work; parent/cross-arm gates",
+      "copied_history_not_to_recount": "all old, Newton training, calibration, audit and qualification costs"
+    },
+    {
+      "id": "wrapper_hashing_and_transfer",
+      "status": "not_completely_measured",
+      "seconds": null,
+      "needed": "pre/post hashing scopes and overall wrapper; measured deployment/archive/readback if available; no inference from RPC wait"
+    },
+    {
+      "id": "earlier_setup_preparation_research",
+      "status": "outside_restored_stage_baseline",
+      "seconds": null,
+      "needed": "actual separate records before a project end-to-end claim"
+    },
+    {
+      "id": "Newton_audit_startup_and_serialization",
+      "status": "outside_internal_audit_window",
+      "seconds": null,
+      "needed": "outer receipt if available, no rerun"
+    },
+    {
+      "id": "qualification_process_overhead",
+      "status": "outside_internal_suite_timer",
+      "seconds": null,
+      "needed": "outer receipt if available, no rerun"
+    }
+  ]
+}

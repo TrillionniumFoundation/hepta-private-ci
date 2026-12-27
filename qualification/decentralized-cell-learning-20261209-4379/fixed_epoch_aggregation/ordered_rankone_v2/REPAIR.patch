@@ -1,0 +1,155 @@
+--- a/qualification/hcsn_streaming/backend.py
++++ b/qualification/hcsn_streaming/backend.py
+@@ -21,7 +21,7 @@
+ 
+ 
+ SCHEMA = b"hepta.hcsn.streaming-ridge-state.v1.cpu-f64.erlang.population"
+-RULE = b"hepta.hcsn.learning-rule.closed-form-readout.v1"
++RULE = b"hepta.hcsn.learning-rule.closed-form-readout.v2.ordered-rank-one"
+ MASK = b"hepta.hcsn.parameter-mask.v2\0" + b"".join(
+     len(name).to_bytes(8, "big") + name for name in (b"readout.bias", b"readout.weight"))
+ MAGIC = b"hepta.hcsn.complete-research-state.v2\0"
+@@ -236,7 +236,12 @@
+             gram, cross = self.gram, self.cross
+             if targets is not None:
+                 design = torch.cat((features, torch.ones(batch, 1, dtype=torch.float64)), 1)
+-                gram, cross = gram + design.T @ design, cross + design.T @ targets
++                # Materialize each rank-one product before adding it in row order.
++                # Symmetric entries receive the same rounded products and sums;
++                # arbitrary partition regrouping still changes FP64 addition order.
++                for row, target in zip(design, targets, strict=True):
++                    gram = gram + torch.outer(row, row)
++                    cross = cross + torch.outer(row, target)
+                 if not torch.isfinite(gram).all() or not torch.isfinite(cross).all():
+                     raise FloatingPointError("nonfinite ridge statistics")
+             if not torch.isfinite(prediction).all():
+--- a/replay_original_backend.py
++++ b/replay_repaired_backend.py
+@@ -1,12 +1,13 @@
+-"""One frozen unit-fixture partition replay of the original HCSN backend.
+-
+-This harness supplies no authenticated source owner, adoption, or task-utility
+-claim. The original producer source is copied without changes and hash checked.
++"""Frozen unit-fixture replay of the separately pinned ordered rank-one repair.
++
++This research version preserves the original strict validator but changes the
++producer source and learning-rule identity. It claims no owner admission.
+ """
+ 
+ import argparse
+ from concurrent.futures import ThreadPoolExecutor
+ import hashlib
++import importlib.util
+ import json
+ import os
+ from pathlib import Path
+@@ -54,8 +55,16 @@
+     import torch
+     from qualification.hcsn_adaptive.batched_flow import BatchedFlow, FlowConfig
+     from qualification.hcsn_adaptive.budget import Budget, CostLedger
+-    from qualification.hcsn_streaming.backend import StreamingRidge, decode_state, tensor_record, tensor_restore, validate_statistics
++    from qualification.hcsn_streaming.backend import RULE, StreamingRidge, tensor_record, tensor_restore, validate_statistics
+     from qualification.hcsn_streaming.request import request_digest
++
++    # Decode the historical fixture with its unmodified rule/codec solely to
++    # obtain frozen parameters and configuration; never resume its statistics.
++    spec = importlib.util.spec_from_file_location("original_hcsn_backend", root / "original_backend.py")
++    original_backend = importlib.util.module_from_spec(spec)
++    sys.modules[spec.name] = original_backend
++    spec.loader.exec_module(original_backend)
++    decode_original_state = original_backend.decode_state
+ 
+     torch.set_num_threads(1)
+     torch.set_num_interop_threads(1)
+@@ -81,7 +90,7 @@
+     raw = bytes.fromhex(fixture["state_hex"])
+     if digest(raw) != fixture["state_digest"]:
+         raise ValueError("original fixture state digest")
+-    return fixture, env["decode_state"](raw, fixture["binding"])
++    return fixture, env["decode_original_state"](raw, fixture["binding"])
+ 
+ 
+ def run_case(root, name):
+@@ -116,7 +125,8 @@
+     binding.update(request_digest=env["request_digest"](request),
+                    base_checkpoint_digest=digest(canonical(frozen["parameters"])),
+                    code_digest=epoch["source_manifest_sha256"], dataset_digest=request["dataset_digest"],
+-                   runtime_digest=digest(canonical(env["runtime"])))
++                   runtime_digest=digest(canonical(env["runtime"])),
++                   learning_rule_digest=digest(env["RULE"]))
+     ledger = env["CostLedger"](out / "cost.jsonl", env["Budget"](wall_seconds=300), binding["request_digest"])
+     ridge = struct.unpack(">d", bytes.fromhex(config["ridge_bits_hex"]))[0]
+     model = env["StreamingRidge"](flow, head, batch=len(selected), ridge=ridge, binding=binding, ledger=ledger)
+@@ -146,7 +156,7 @@
+     candidate = {"weights_bits_hex": [ieee(row, record) for row in proposal.weight],
+                  "bias_bits_hex": ieee(proposal.bias, record)}
+     if original_active != {label: record(value) for label, value in model.readout.named_parameters()}:
+-        raise ValueError("original backend changed active readout")
++        raise ValueError("repaired backend changed active readout")
+     write(out / "final.bin", model.snapshot())
+     write(out / "CASE.json", {"name": name, "runtime": env["runtime"], "request": request,
+           "binding": binding, "epoch_digest": epoch["digest"], "feature_names": list(flow.feature_names),
+@@ -156,7 +166,7 @@
+           "maximum_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
+     verify_sources(root)
+     print(json.dumps({"case": name, "rows": len(rows), "actual_observe_calls": model.observations,
+-                      "actual_original_propose_calls": model.solves}))
++                      "actual_repaired_propose_calls": model.solves}))
+ 
+ 
+ def main_run(root):
+@@ -176,7 +186,10 @@
+               "ridge_bits_hex": config["ridge_bits_hex"], "penalty": "diag(I_features,0_bias)",
+               "mask": ["readout.bias", "readout.weight"], "reset": "fresh-config-initial-state-per-episode",
+               "source_rows": data["row_ids"], "dataset_sha256": digest((root / "DATA.json").read_bytes()),
+-              "merge_order": ["episode-0", "episode-1"], "source_authentication_claimed": False}
++              "merge_order": ["episode-0", "episode-1"], "source_authentication_claimed": False,
++              "implementation_profile": "ordered-rank-one-repair-v2",
++              "learning_rule_digest": digest(env["RULE"]),
++              "previous_original_experiment": "failed; separate source and epoch"}
+     common["digest"] = digest(canonical(common))
+     write(out / "EPOCH.json", common)
+ 
+@@ -193,7 +206,7 @@
+     with ThreadPoolExecutor(max_workers=2) as pool:
+         processes += list(pool.map(launch, ["episode-0", "episode-1"]))
+     if any(row["exit_code"] != 0 for row in processes):
+-        raise RuntimeError("original backend child failed; no automatic retry")
++        raise RuntimeError("repaired backend child failed; no automatic retry")
+     cases = {name: read(out / name / "CASE.json") for name in config["cases"]}
+     ridge = struct.unpack(">d", bytes.fromhex(config["ridge_bits_hex"]))[0]
+     gram, cross = torch.zeros(8, 8, dtype=torch.float64), torch.zeros(8, 1, dtype=torch.float64)
+@@ -249,7 +262,9 @@
+     weight = torch.linalg.solve(gram + penalty, cross)
+     merge_solve_seconds = time.perf_counter() - solve_start
+     merged = {"weights_bits_hex": [ieee(weight[:-1, 0], record)], "bias_bits_hex": ieee(weight[-1], record)}
+-    proposals = {"baseline_propose": cases["baseline"]["candidate"], "merged_normal_solve": merged}
++    proposals = {"baseline_propose": cases["baseline"]["candidate"], "merged_normal_solve": merged,
++                 "episode-0_local_propose": cases["episode-0"]["candidate"],
++                 "episode-1_local_propose": cases["episode-1"]["candidate"]}
+     order = {row["row_id"]: i for i, row in enumerate(cases["baseline"]["rows"])}
+     partition_rows = sorted(cases["episode-0"]["rows"] + cases["episode-1"]["rows"], key=lambda row: order[row["row_id"]])
+     for filename, rows in [("FLOAT64_CASES.json", cases["baseline"]["rows"]),
+@@ -280,14 +295,19 @@
+     base_theta = cases["baseline"]["candidate"]["weights_bits_hex"][0] + cases["baseline"]["candidate"]["bias_bits_hex"]
+     compare("candidate", torch.tensor([struct.unpack(">d", bytes.fromhex(x))[0] for x in base_theta], dtype=torch.float64), weight[:, 0])
+     verify_sources(root)
+-    result = {"schema": "hepta.hcsn-fixed-epoch-partition-result.v1", "unit_fixture_only": True,
++    result = {"schema": "hepta.hcsn-fixed-epoch-rankone-repair-result.v2", "unit_fixture_only": True,
+               "passed": all(row["within_preregistered_tolerance"] for row in comparisons.values()),
+               "runtime": env["runtime"], "processes": processes, "comparisons": comparisons,
+               "rejections": rejections, "new_task_episodes": 0, "new_unique_unit_rows": 0,
+-              "replayed_existing_unit_rows": 4, "actual_forward_examples": 8, "actual_original_observe_calls": 6,
+-              "actual_original_propose_calls": 3, "additional_merged_equation_solves": 1,
++              "replayed_existing_unit_rows": 4, "actual_forward_examples": 8, "actual_repaired_observe_calls": 6,
++              "actual_repaired_propose_calls": 3, "additional_merged_equation_solves": 1,
+               "new_backward_calls": 0, "source_authentication_claimed": False,
+               "cross_host_distributed_execution_claimed": False, "production_adoption_claimed": False,
++              "implementation_profile": "ordered-rank-one-repair-v2",
++              "old_source_result": "failed; never reclassified",
++              "cumulative_old_and_new_forward_examples": 14,
++              "cumulative_old_and_new_observe_calls": 11,
++              "cumulative_old_and_new_propose_calls": 5,
+               "elapsed_seconds": time.perf_counter() - started,
+               "maximum_parent_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+     write(out / "RESULT.json", result)

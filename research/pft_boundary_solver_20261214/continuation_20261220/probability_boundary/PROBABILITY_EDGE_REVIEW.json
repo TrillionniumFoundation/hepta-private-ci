@@ -1,0 +1,244 @@
+{
+  "schema": "pft.probability-independent-edge-review.v1",
+  "passed": true,
+  "client_date": "2026-12-20",
+  "numpy_version": "2.3.5",
+  "source": {
+    "filename": "probability_boundary.py",
+    "sha256": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a"
+  },
+  "reviewer": {
+    "filename": "check_probability_edge_cases.py",
+    "sha256": "e9aa2fde4980a8339e176a2c01972314b37f947a3c21894531f08a0ea0649e09"
+  },
+  "scope": {
+    "synthetic_only": true,
+    "model_runs": 0,
+    "cloud_jobs": 0,
+    "interval_arithmetic": false
+  },
+  "records": [
+    {
+      "case": "scalar_ridge_decimal",
+      "h": 1e+155,
+      "r": 1e+155,
+      "lambda": 1.0,
+      "actual": 1.0,
+      "oracle": 1.0,
+      "relative_error": 0.0,
+      "energy": 0.5
+    },
+    {
+      "case": "scalar_ridge_decimal",
+      "h": 1e-200,
+      "r": 1.0,
+      "lambda": 1e-200,
+      "actual": 1.0,
+      "oracle": 1.0,
+      "relative_error": 0.0,
+      "energy": 0.5
+    },
+    {
+      "case": "scalar_ridge_decimal",
+      "h": 1e-320,
+      "r": 1e-320,
+      "lambda": 0.0,
+      "actual": 1.0,
+      "oracle": 1.0,
+      "relative_error": 0.0,
+      "energy": 0.5
+    },
+    {
+      "case": "scalar_ridge_decimal",
+      "h": 3.0,
+      "r": 7.0,
+      "lambda": 0.125,
+      "actual": 2.3013698630136985,
+      "oracle": 2.3013698630136985,
+      "relative_error": 0.0,
+      "energy": 2.648151623193845
+    },
+    {
+      "case": "scalar_budget_decimal",
+      "h": 1e+100,
+      "r": 1.0,
+      "budget": 1e-201,
+      "metric": 1.0,
+      "actual": 4.47213595499882e-101,
+      "oracle": 4.4721359549995795e-101,
+      "relative_error": 1.6982468835001672e-13,
+      "energy": 9.999999999996604e-202,
+      "energy_scope": "returned_increment_cholesky_metric_float64",
+      "lambda": 1.2360679775001695e+200
+    },
+    {
+      "case": "scalar_budget_decimal",
+      "h": 1e-100,
+      "r": 1e-100,
+      "budget": 0.1,
+      "metric": 1.0,
+      "actual": 0.4472135954998819,
+      "oracle": 0.4472135954999579,
+      "relative_error": 1.7005358949743821e-13,
+      "energy": 0.09999999999996598,
+      "energy_scope": "returned_increment_cholesky_metric_float64",
+      "lambda": 1.23606797750017e-200
+    },
+    {
+      "case": "scalar_budget_decimal",
+      "h": 1.0,
+      "r": 1.0,
+      "budget": 0.1,
+      "metric": 1.0,
+      "actual": 0.4472135954998819,
+      "oracle": 0.4472135954999579,
+      "relative_error": 1.7005358949743821e-13,
+      "energy": 0.09999999999996598,
+      "energy_scope": "returned_increment_cholesky_metric_float64",
+      "lambda": 1.23606797750017
+    },
+    {
+      "case": "scalar_budget_decimal",
+      "h": 2.0,
+      "r": 3.0,
+      "budget": 0.2,
+      "metric": 9.0,
+      "actual": 0.21081851067782964,
+      "oracle": 0.21081851067789195,
+      "relative_error": 2.9556829263580104e-13,
+      "energy": 0.19999999999988177,
+      "energy_scope": "returned_increment_cholesky_metric_float64",
+      "lambda": 2.71783321572487
+    },
+    {
+      "case": "large_common_gauge_and_near_normalization",
+      "gauge": 0.0,
+      "logit_boundary": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "full_kl": [
+        0.0
+      ],
+      "bound": [
+        0.0
+      ]
+    },
+    {
+      "case": "large_common_gauge_and_near_normalization",
+      "gauge": 1e+16,
+      "logit_boundary": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "full_kl": [
+        0.0
+      ],
+      "bound": [
+        0.0
+      ]
+    },
+    {
+      "case": "large_common_gauge_and_near_normalization",
+      "gauge": -1e+16,
+      "logit_boundary": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "full_kl": [
+        0.0
+      ],
+      "bound": [
+        0.0
+      ]
+    },
+    {
+      "case": "empty_preservation",
+      "update_equal_target": true
+    },
+    {
+      "case": "full_preservation",
+      "zero_update": true
+    },
+    {
+      "case": "zero_hidden_rank",
+      "zero_update": true
+    },
+    {
+      "case": "tall_redundant_preservation",
+      "rows": 1000,
+      "dimension": 3,
+      "preservation_rank": 2
+    },
+    {
+      "case": "declared_rank_truncation_retains_original_residual",
+      "nonzero_original_keep_residual": [
+        [
+          0.0
+        ],
+        [
+          1e-10
+        ]
+      ]
+    },
+    {
+      "case": "zero_budget_without_unbounded_hard_solution",
+      "passed": true
+    },
+    {
+      "case": "budget_iteration_limit_disclosed",
+      "status": "spectral_bisection_iteration_limit",
+      "energy": 0.05555555555555555
+    },
+    {
+      "case": "empty_writable",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "writable must be a nonempty proper set without duplicates"
+    },
+    {
+      "case": "all_writable",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "writable must be a nonempty proper set without duplicates"
+    },
+    {
+      "case": "probability_one",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "target probabilities must lie strictly inside (0,1)"
+    },
+    {
+      "case": "unnormalized_target",
+      "rejected": true,
+      "error_type": "ValueError",
+      "message": "target log probabilities must be normalized"
+    },
+    {
+      "case": "nonfinite_diagnostic",
+      "rejected": true,
+      "error_type": "FloatingPointError",
+      "message": "nonfinite probability diagnostic"
+    },
+    {
+      "case": "unrepresentable_unconstrained_energy",
+      "rejected": true,
+      "error_type": "FloatingPointError",
+      "message": "energy is not representable"
+    },
+    {
+      "case": "unrepresentable_required_multiplier",
+      "rejected": true,
+      "error_type": "FloatingPointError",
+      "message": "could not bracket a representable multiplier"
+    }
+  ],
+  "record_count": 25,
+  "wall_seconds": 0.6529504859972803
+}

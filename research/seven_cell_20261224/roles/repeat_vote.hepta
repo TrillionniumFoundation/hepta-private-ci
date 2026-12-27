@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 repeat_vote
+exports(repeat_vote)
+fn repeat_vote(score:u64,used:u64,mass:u64,kind:u64) -> (u64) effects(trap) entry(entry)
+block entry(score:u64,used:u64,mass:u64,kind:u64)
+  cap:u64 = const() {"value":128}
+  one:u64 = const() {"value":1}
+  unit:u64 = const() {"value":1048576}
+  a:bool = compare.le(score,unit)
+  b:bool = compare.lt(used,cap)
+  c:bool = compare.le(kind,one)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok limit(score,used,mass,kind) reject()
+block limit(s:u64,n:u64,t:u64,k:u64)
+  step:u64 = const() {"value":1}
+  maxscore:u64 = const() {"value":1048577}
+  squared:u64 = int.mul.checked(maxscore,maxscore)
+  weighted:bool = compare.eq(k,step)
+  largest:u64 = select(weighted,squared,step)
+  bound:u64 = int.mul.checked(n,largest)
+  lower:bool = compare.le(n,t)
+  upper:bool = compare.le(t,bound)
+  legal:bool = bool.and(lower,upper)
+  branch legal accumulate(s,t,k) reject()
+block accumulate(first:u64,old:u64,policy:u64)
+  base:u64 = const() {"value":1}
+  next:u64 = int.add.checked(first,base)
+  weight:u64 = int.mul.checked(next,next)
+  main:bool = compare.eq(policy,base)
+  pay:u64 = select(main,weight,base)
+  total:u64 = int.add.checked(old,pay)
+  ret(total)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

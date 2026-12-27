@@ -1,0 +1,281 @@
+{
+  "binary": {
+    "bytes": 121447040,
+    "path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/qualified-build/hepta-runtime",
+    "sha256": "6020bba84e67c69ddcfe27d00c4cfa959ccee7dfb7dc3670817c6bd666081907"
+  },
+  "build_profile": "dev opt0 debug0 incremental0 default features; locked offline; two jobs",
+  "candidate_source_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "cargo_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stdout_sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5",
+      "wall_seconds": 0.10563457105308771
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "rustc_version",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 36,
+      "stdout_sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148",
+      "wall_seconds": 0.05565714975818992
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--quiet",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_init",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.010729225818067789
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "-c",
+        "credential.interactive=never",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "--filter=blob:none",
+        "https://github.com/TrillionniumFoundation/hepta-runtime.git",
+        "588f31d4501e3f6b0a4aaa7e32ff57cd0beee0f1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_fetch",
+      "stderr_bytes": 139,
+      "stderr_sha256": "75c5a3c98e632d399c68c53746082474b66bba01c3fa069744663a7d7adccb9c",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 10.550148231908679
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_sparse_init",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.005098823923617601
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "sparse-checkout",
+        "set",
+        "src",
+        "vendor",
+        "tests",
+        ".cargo",
+        "scripts",
+        "hia/authoring/worker_terminal_failure_v1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_sparse_set",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.0040232157334685326
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_checkout",
+      "stderr_bytes": 102,
+      "stderr_sha256": "2a4ef86f58011bebd408d75e0a1a3d640a906e4ed73e035c248c32623f026c9d",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 10.28585756290704
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_head",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "1b10225e52a7f74326a5b9fe6a933bc01e51b744bdc659f80c6ee99a74d6b98f",
+      "wall_seconds": 0.004169431049376726
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_tree",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "bbb02be3157170745f74c0ef814dce79f10f73d94ba7bfbddd2a710bfb6078b7",
+      "wall_seconds": 0.00377133721485734
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "git_clean",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.09390769992023706
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--lib",
+        "mcp::weight_artifact::cohort3072_v1::tests::",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+      "exit_code": 0,
+      "name": "finite_tests",
+      "stderr_bytes": 10255,
+      "stderr_sha256": "bd63a54a70e5cdc7cf31ca8b8965a50f22fcb52b76a41c22fa03931333b1f1d3",
+      "stdout_bytes": 1644,
+      "stdout_sha256": "f36d13234443e0d71758f0f7f388b21c039dd060187f68fe0f7fb355309e898f",
+      "wall_seconds": 362.39721275120974
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--bin",
+        "hepta-runtime"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+      "exit_code": 0,
+      "name": "native_binary",
+      "stderr_bytes": 619,
+      "stderr_sha256": "7cf214c190902d1560ff49e22fe5f9c63727292f5fbf295996968df80282f6ff",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 115.39248686702922
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "diff",
+        "--name-only",
+        "-z"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "final_tracked_changes",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 199,
+      "stdout_sha256": "935bc02b7291c6f2ef7577c51784a8a593075e88b04acc2ac41881af4ff509f7",
+      "wall_seconds": 0.21014354517683387
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build-source",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+      "exit_code": 0,
+      "name": "final_untracked",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 311,
+      "stdout_sha256": "b962efdd7d976674f5436f456f01a4a63362b14a53d3114e35303b92a0262069",
+      "wall_seconds": 0.012549977283924818
+    }
+  ],
+  "hia_calls": 0,
+  "installed": false,
+  "model_operations": 0,
+  "native_parameter_calls": 0,
+  "old_source_binary_config_writes": 0,
+  "protocol_sha256": "2eeb207ce59690658fdca2345ffd283d66b84978eed564f6a431a07e6fbb3be4",
+  "schema": "hepta-cohort3072-build-qualification-result-v1",
+  "status": "BUILD_AND_FINITE_TESTS_COMPLETED",
+  "tests_failed": 0,
+  "tests_passed": 16,
+  "wall_seconds": 500.39240939496085
+}

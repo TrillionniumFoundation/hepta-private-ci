@@ -1,0 +1,95 @@
+--- qualified-causal-v3/run_once.py
++++ exposure278-v2/run_once.py
+@@ -1,7 +1,7 @@
+-"""Bounded one-child supervisor for the saved278 exact residual scan."""
++"""Bounded one-child supervisor for the new fixed278 eight-field computation."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-saved278-local-advantage-20261220-v1"
++KEY="wsp601614-saved278-edit-exposure-gain-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+@@ -80,8 +80,9 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="saved278-local-envelope-v3",
++    need(env["scientific_key"]==KEY and env["schema"]=="saved278-exposure-local-envelope-v2",
+          "fixed scientific problem and supervisor schema")
++    need(env["attempt_id"]=="exposure278-eight-fields-v2","fixed new attempt identity")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard":10,
+         "parent_wall_seconds":60,"parent_AS_bytes":536870912,
+@@ -106,12 +107,17 @@
+          "new durable scientific claim")
+     need(env["scientific_output"]==str(root/"work"/"scientific"),
+          "exact scientific subdirectory")
++    space=os.statvfs(root.parent)
++    available=space.f_bavail*space.f_frsize
++    need(env["minimum_available_execution_bytes"]==48*MIB and available>=48*MIB,
++         "full execution-volume space before persistent claim")
+     before={};errors=[];retained=[];raw_total=0;proc=None;waited=None;returncode=None
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+-        "attempt_id":env["attempt_id"],"prior_zero_child_receipt":env["prior_attempt"]["process_receipt"],
+-        "source_only_until_this_claim":True}
++        "attempt_id":env["attempt_id"],"upstream_scope":"completed causal/dominance/ReLU, no upstream rerun",
++        "source_only_until_this_claim":True,
++        "initial_available_execution_bytes":available}
+     create(claim,encoded(claim_payload),MIB)
+     root.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+     scientific=work/"scientific";scientific.mkdir(mode=0o700)
+@@ -120,26 +126,6 @@
+     create(control/"ENVELOPE_FROZEN.json",env_raw,MIB)
+     create(control/"CLAIM_ORIGINAL.json",encoded(claim_payload),MIB)
+     try:
+-        prior=env["prior_attempt"]
+-        prior_receipt=json.loads(read_pin(prior["process_receipt"],MIB))
+-        need(prior_receipt["scientific_key"]==KEY
+-             and prior_receipt["child_launch_attempts"]==0
+-             and prior_receipt["child_pid"] is None
+-             and prior_receipt["child_returncode"] is None
+-             and prior_receipt["child_wait4"] is None
+-             and prior_receipt["unknown_launch_outcome"] is False
+-             and prior_receipt["scientific_completed"] is False
+-             and prior_receipt["raw_output_bytes"]==0
+-             and prior_receipt["errors"][0]["stage"]=="preflight_or_launch_or_wait"
+-             and prior_receipt["errors"][0]["message"]=="owned bounded regular source",
+-             "original V2 is an observed zero-child preflight failure")
+-        need(pin(read_pin(prior["output_archive"],MIB))==prior_receipt["output_archive"],
+-             "whole original failed archive bound")
+-        prior_claim=json.loads(read_pin(prior["claim"],MIB))
+-        need(prior_claim["scientific_key"]==KEY
+-             and prior_claim["envelope_sha256"]==prior["envelope_sha256"]
+-             and env["attempt_id"]=="causal278-platform-interpreter-v3",
+-             "explicit new attempt; original V2 claim retained")
+         read_interpreter(env["interpreter"]);read_pin(env["runner"])
+         need(str(Path(sys.executable).resolve())==env["interpreter"]["path"],
+              "actual interpreter origin")
+@@ -232,8 +218,8 @@
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and type(result) is dict and result.get("key")==KEY
+         and result.get("science_completed") is True and result.get("passed") is True)
+-    receipt={"schema":"saved278-local-process-v3","scientific_key":KEY,
+-        "attempt_id":env["attempt_id"],"prior_attempt_preserved":env["prior_attempt"],
++    receipt={"schema":"saved278-exposure-local-process-v2","scientific_key":KEY,
++        "attempt_id":env["attempt_id"],"completed_upstream_policies_retained":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,
+@@ -254,7 +240,7 @@
+             need(not p.is_symlink(),"archive regular sources only")
+             if p.is_file():
+                 b=p.read_bytes();manifest.append({"name":str(p.relative_to(root)),**pin(b)})
+-        need(len(manifest)<=128 and sum(x["bytes"] for x in manifest)<=20*MIB,
++        need(len(manifest)<=192 and sum(x["bytes"] for x in manifest)<=20*MIB,
+              "complete raw+frozen archive input bound")
+         create(root/"OUTPUT_MANIFEST.json",encoded({"files":manifest,
+             "self_excluded":True,"archive_excluded":True}),MIB)
+@@ -289,3 +275,4 @@
+         sort_keys=True),flush=True)
+     return 0 if receipt["overall_passed"] else 2
+ if __name__=="__main__":raise SystemExit(main())
++

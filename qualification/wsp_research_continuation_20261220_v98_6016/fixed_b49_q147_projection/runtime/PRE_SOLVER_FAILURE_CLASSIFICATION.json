@@ -1,0 +1,52 @@
+{
+  "already_reconstructed": {
+    "constraints": 4133,
+    "states": 1241
+  },
+  "bounds_or_threshold_changes": false,
+  "classification": "runtime inventory mismatch before solver; neither a numerical optimization failure nor a model-quality observation",
+  "current_proposal_flags": [
+    "-B",
+    "-E",
+    "-s",
+    "-X",
+    "pycache_prefix=<frozen absent task prefix>"
+  ],
+  "failed_result": {
+    "bytes": 2770,
+    "sha256": "025babf59a6231e1ecd4b4dafbcb46a4cc0d8dd4c1cab1e8c3bd325bbc7c44a0"
+  },
+  "failure": "observed module outside admitted source set: _sitebuiltins",
+  "first_cause": "old inventory came from site-disabled startup; current frozen proposal permits normal system site startup and therefore the missing standard startup module is observed",
+  "next": "one root-reviewed same-startup import-only discovery, full old-pin equality, source review of every extra path, separately frozen version 2 admission",
+  "old_runtime_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "original_failed_job": "1a29fb74246-d253-d1bc",
+  "predecessor_runtime_inventory_launch_evidence": {
+    "bytes": 757,
+    "command": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.local/hepta-research-wsp601614-joint-q8-v94/local_A_successor_v95/local_child_loader.py",
+      "/home/qian-qi/.local/hepta-research-wsp601614-joint-q8-v94/local_A_successor_v95/CARRIER_MANIFEST_FROZEN.json",
+      "396147c3798ce663c11707bd18cb41b0fc4a851e13ab4f9877ea467ac4038c28"
+    ],
+    "path": "/workspace/scratch/601614ff46a5/neuron_fkeep_v85_recovery_v89/joint_q8_candidate_v94/configured_host_successor_v95/afteronly_collection/local_verified_originals/parent_CHILD_START.json",
+    "sha256": "8a5a6f04b9488f3f0a7f941b05053f40b83d5ab6763a99683ed098ecf8612d30"
+  },
+  "retry_same_frozen_scientific_job": false,
+  "schema": "projection-v98-pre-solver-runtime-failure-classification-v1",
+  "scientific_counts": {
+    "Actor_calls": 0,
+    "PMF_calls": 0,
+    "checkpoint_candidates": 0,
+    "model_gradient_steps": 0,
+    "native_calls": 0,
+    "solver_calls": 0
+  }
+}

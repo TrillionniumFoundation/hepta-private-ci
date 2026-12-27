@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.version_trace_q24.launch_plan.v1",
+  "execute_authorized": false,
+  "plan_digest": "6910adb36851b2c061ec3e84cf1e4455daeb8d869db4aa0a946085090daf1e5a",
+  "request_id": "fcf2-version-trace-cloud-build-v1-20261223",
+  "wrapper_sha256": "c90346012518c77b6468bc8413a7dbb7a8477ffc6fd54ea681951201cac37f8a",
+  "private_manifest_sha256": "577f2eaffae2b0e9b43f9e7fa3dd6c43a8bde059058e2362537449c60b58b147",
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "build_max_compiler_f0": 1,
+  "application_f0": 0,
+  "retry": false,
+  "execute": "EXECUTE_LAUNCH_REQUEST_V1.json",
+  "collect": "COLLECT_LAUNCH_REQUEST_V1.json",
+  "observation": "Use the original durable execute job and normal HeptaRuntime inspect for exact request only. Never allocate/relaunch under a new task id on unknown.",
+  "collection": "Collect only original request. Preserve partial or missing outputs and actual release receipt. Successful collect is not a substitute for actual build/terminal/stack checks.",
+  "postbuild": "Before any application qualification: actual object/disassembly/library and maximum stack bound must be reviewed by root.",
+  "limits_note": "Operator CLI limits are separate from the unchanged remote CPU600 scientific-process profile; neither is a whole-tree usage measurement."
+}

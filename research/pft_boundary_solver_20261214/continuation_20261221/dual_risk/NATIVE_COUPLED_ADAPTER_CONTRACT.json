@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.pft.coupled-native-adapter-contract.v1",
+  "implementation_status": "Proposed contract, validated by logical-shard equality checks only; no native or physical dispatch",
+  "problem": {
+    "width": 128,
+    "writable_outputs": 28,
+    "teacher_rows": 33,
+    "risk_rows": 96,
+    "protection_rows": 16,
+    "rho": 0.95,
+    "risk_budget": 2.5e-05,
+    "final_protection_tolerance": 1e-05,
+    "canonical_dtypes": {
+      "numeric": "F64 little endian",
+      "indices": "int64 little endian",
+      "installed_rows": "F32 little endian"
+    },
+    "parent_f32_plus_update_rounding": "F64(parent_F32)+F64(update), round to F32, subtract exact parent_F32 for validation"
+  },
+  "binding": {
+    "frozen_source_files": {
+      "decentralized_coupling_check.py": "ef7cc8b60e65d881bfe5014825d10791493db700361988fef9ae5bd02e919a1b",
+      "inputs/INPUTS.npz": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+      "zero_risk_design_energy_local_v1/CANDIDATE.npz": "27bf18b5823073fd4baddcc44722054980b7cb83729ef65eb1f52acb995c2c02",
+      "positive_risk_tangent_bound_local_v1/RESULTS.json": "553efd2c2ad07c2508d25c9ab9bd7a4b73c454add2e865526f267e0d4a38ed4f",
+      "positive_risk_tangent_bound_local_v1/DUAL_WITNESSES.npz": "641d5ef61e50a8745050887a66bd18923c6b0233c45a6e5ec1ef4b35bd621dee"
+    },
+    "canonical_array_identity": {
+      "normalized_risk_factor_sha256": "209b9e02534d1200b516a952cadb39354bfa7f2b95a5ae6196e1a07f1d31f213",
+      "teacher_hidden_sha256": "1999fa84e3336e42c54f5b33199d1af1131c17ca1dfb4309da691c2d9865d563",
+      "teacher_writable_baseline_sha256": "1bbd01d5c860ae449949c466b33f892a9bbae583d212eb357f7424e7edd56e88",
+      "frozen_logmass_sha256": "24a22f9dcf35c0b72a8b2117a66fff5927a43409499bbbc7167ac5898e8dc576",
+      "target_columns_sha256": "f3e4179e9e26af59d5bd6365af6ee5eb8021117c553fa1940331849526ac606e",
+      "writable_global_ids_sha256": "308580479f3a41743c1fce2fb59d3d8afebe7a844c6aa195dd9e618a8598a166",
+      "primary_ideal_update_sha256": "c71d6374deacf4050228b6704cf9be9ed7c0d9960fc39eaa62cc43147dcefb30",
+      "common_direction_sha256": "4a5b8a174779446f83ee69a1833a06678691b52b38fcf5f2a3f373867441f790",
+      "parent_rows_F32_sha256": "02568422be13bc085ec7e6069afbcb24a266ebf1af46bcb2fdbe5a771399a2d3"
+    },
+    "required_additional_context_ids": [
+      "full parent checkpoint digest",
+      "backbone/features and tokenizer digest",
+      "ordered teacher prefix and target IDs",
+      "global writable token ID order",
+      "frozen vocabulary bucket definition",
+      "P/F normalization and row IDs",
+      "adapter ABI and compiler/source digest"
+    ]
+  },
+  "partition_rules": {
+    "all_roles": [
+      "canonical disjoint exact coverage",
+      "no duplicate accumulation",
+      "one U epoch, common mu/eta, one direction hash",
+      "old epoch responses rejected",
+      "failure leaves round incomplete or reassigns same task with deduplication"
+    ],
+    "row": [
+      "same global U at every participant",
+      "sum whole-path CE, never average shard means",
+      "F is normalized globally before slicing",
+      "stack P residual rows by row ID; max validation can be reduced"
+    ],
+    "output_column": [
+      "16+12 or 10+9+9 partitions represent one 28-output problem",
+      "one stable denominator across all writable chunks and frozen bucket",
+      "frozen mass included exactly once",
+      "one target owner per teacher row",
+      "one global probability-weighted directional-logit mean per HVP",
+      "sum column risks against one global risk budget; common eta"
+    ],
+    "feature_column": [
+      "sum partial teacher logits before softmax",
+      "sum partial risk row predictions before squaring",
+      "sum partial P residual rows before equality checks",
+      "sum directional logits before covariance action"
+    ]
+  },
+  "required_operations": [
+    {
+      "name": "REGISTER",
+      "inputs": [
+        "immutable problem/parent identities",
+        "partition plan",
+        "U epoch",
+        "common mu/eta epoch"
+      ],
+      "outputs": [
+        "accepted identity",
+        "canonical row/output coverage"
+      ]
+    },
+    {
+      "name": "LOCAL_LOGIT_MAX",
+      "inputs": [
+        "H or H feature slice",
+        "current U block",
+        "writable baseline block"
+      ],
+      "outputs": [
+        "per teacher row local maximum"
+      ]
+    },
+    {
+      "name": "LOCAL_EXP_MASS_AND_TARGET",
+      "inputs": [
+        "current block logits",
+        "global row maximum",
+        "target ownership",
+        "frozen-bucket ownership"
+      ],
+      "outputs": [
+        "per-row scaled mass",
+        "unique target-logit contribution",
+        "target-owner count"
+      ]
+    },
+    {
+      "name": "CE_GRADIENT_BLOCK",
+      "inputs": [
+        "global denominator or log partition",
+        "current local logits",
+        "H",
+        "target mask"
+      ],
+      "outputs": [
+        "original-coordinate gradient block"
+      ]
+    },
+    {
+      "name": "HVP_LOCAL_MEAN",
+      "inputs": [
+        "same U and denominator",
+        "common direction block",
+        "H"
+      ],
+      "outputs": [
+        "per-row sum of p_j times directional logit"
+      ]
+    },
+    {
+      "name": "CE_HVP_BLOCK",
+      "inputs": [
+        "global probability-weighted directional mean",
+        "local p and directional logits",
+        "H"
+      ],
+      "outputs": [
+        "original-coordinate HVP block"
+      ]
+    },
+    {
+      "name": "RISK_ROWS",
+      "inputs": [
+        "globally normalized frozen F rows",
+        "same U and optional direction"
+      ],
+      "outputs": [
+        "local risk energy = 0.5 * sum of squared original row residuals",
+        "optional risk gradient/HVP",
+        "optional packed F^T F moment"
+      ],
+      "gate_rule": "Final risk is the sum of local risk energies. F already contains the global normalization; do not divide again or multiply by one-half again. Preserve moment cancellation diagnostics; no silent clipping"
+    },
+    {
+      "name": "PROTECTION_ROWS",
+      "inputs": [
+        "frozen P rows",
+        "same U"
+      ],
+      "outputs": [
+        "residual rows with row IDs",
+        "max absolute residual"
+      ]
+    },
+    {
+      "name": "SEAL_ALL_OUTPUTS",
+      "inputs": [
+        "all 28 proposed row blocks",
+        "common original parent version",
+        "complete readback and global acceptance"
+      ],
+      "outputs": [
+        "one complete candidate identity or explicit incomplete/failed status"
+      ],
+      "mutation_rule": "No partial 16/12 proposal is served or accepted as the complete candidate"
+    }
+  ],
+  "native_output_limit_handling": {
+    "assumed_existing_per_call_output_limit": 16,
+    "required_change": "Expose coupled arithmetic blocks consuming global normalization and HVP consensus; separate endpoint solvers are not sufficient",
+    "existing_global_optimizer_can_be_retained": true,
+    "collective_aware_callbacks_and_round_coordination_required": true,
+    "existing_native_capability_claim": false
+  },
+  "receipts": [
+    "problem/parent/source hashes",
+    "U/multiplier/direction epochs",
+    "partition identity and row counts",
+    "operation and dtype",
+    "nonfinite/overflow failure",
+    "logical payload byte counters",
+    "actual backend and physical owner if executed",
+    "completion and failure states"
+  ],
+  "payload_bytes": {
+    "dtype": "little-endian F64 arrays, int64 targets; protocol/framing/TLS overhead excluded",
+    "update_or_direction_or_gradient_or_hvp": 28672,
+    "teacher_hidden": 33792,
+    "teacher_writable_logits": 7392,
+    "teacher_frozen_logmass": 264,
+    "teacher_target_indices": 264,
+    "teacher_static_total": 41712,
+    "normalized_risk_features": 98304,
+    "protection_features": 16384,
+    "original_parent_F32_rows": 14336,
+    "full_risk_gram": 131072,
+    "packed_symmetric_risk_gram": 66048,
+    "row_star_logical_totals": {
+      "2": {
+        "update_broadcast": 57344,
+        "loss_and_gradient_return": 57360,
+        "direction_broadcast": 57344,
+        "hvp_return": 57344,
+        "risk_norm_return": 16,
+        "one_time_packed_risk_gram_return": 132096
+      },
+      "3": {
+        "update_broadcast": 86016,
+        "loss_and_gradient_return": 86040,
+        "direction_broadcast": 86016,
+        "hvp_return": 86016,
+        "risk_norm_return": 24,
+        "one_time_packed_risk_gram_return": 198144
+      }
+    },
+    "output_columns": {
+      "global_max_vector": 264,
+      "global_mass_vector": 264,
+      "unique_target_value_vector": 264,
+      "per_peer_CE_collective_array_bytes": 792,
+      "additional_per_peer_HVP_consensus_vector": 264,
+      "update_blocks_16_12": [
+        16384,
+        12288
+      ]
+    },
+    "feature_columns": {
+      "teacher_partial_logits": 7392,
+      "risk_partial_row_predictions": 21504,
+      "protection_partial_rows": 3584,
+      "teacher_directional_logits": 7392,
+      "risk_directional_row_predictions": 21504
+    }
+  },
+  "excluded_claims": [
+    "physical decentralization",
+    "decentralized full-model training",
+    "native HIA execution of these operations",
+    "speedup",
+    "population quality guarantee"
+  ]
+}

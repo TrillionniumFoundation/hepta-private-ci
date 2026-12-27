@@ -1,0 +1,72 @@
+{
+  "schema": "hcsn.boundary_only.representation_summary.v2",
+  "active_interface": "boundary_only.py; readout_owners=[0,1]",
+  "scope": "Two-cell witnesses of the arbitrary-width theoretical construction; no task training or speed claim",
+  "sample_entry": "Only source b0; u constant across samples for each fixed ridge",
+  "v1": {
+    "checks": 864,
+    "passed": true,
+    "elapsed_seconds": 0.7439489339958527,
+    "archive": "representation_verification_v1_original.tar.gz"
+  },
+  "v2": {
+    "checks": 969,
+    "passed": true,
+    "failure_count": 0,
+    "value_gradient_cases": 105,
+    "finite_difference_cases": 18,
+    "elapsed_seconds": 0.566887182998471,
+    "archive": "representation_verification_v2.json.gz",
+    "raw_json_sha256": "37c1c66ef17f24eaa5c2b16f0d94135667100227861d482ef1b627f450430c52",
+    "raw_json_bytes": 199560
+  },
+  "maximum_absolute_errors": {
+    "two_step_value": 6.505213034913027e-19,
+    "weight_derivative": 2.981555974335137e-19,
+    "boundary_derivative": 2.6529071908004687e-18,
+    "bias_derivative": 2.981555974335137e-19,
+    "unit_mass": 2.220446049250313e-16,
+    "local_projection_decode": 1.5525775109992423e-16,
+    "finite_difference": 3.894921928385142e-12,
+    "restricted_gradient": 0.0
+  },
+  "causal_nonzero_witnesses": [
+    {
+      "name": "remote_x_two_step_nonzero",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "magnitude": 0.0019934040850302258
+    },
+    {
+      "name": "remote_b_three_step_nonzero",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "passed": true,
+      "magnitude": 0.00012027800634698189
+    }
+  ],
+  "difference_from_v1": "All forward, reverse and JVP calls now use strict architecture validation; each returned Z/H VJP is checked on forbidden entries",
+  "sources": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/boundary_only.py",
+      "bytes": 5117,
+      "sha256": "ed11e56a2a4d55e5dfd0d022dd820d149dd218b6e07002ba9c42de76af05cbf5"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/coupled_flow.py",
+      "bytes": 20306,
+      "sha256": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "bytes": 10630,
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/verify_boundary_representation.py",
+      "bytes": 10315,
+      "sha256": "22e563de62961e32087cb3f3b98e891569048599ade9e2b0e26b8aff23977fe0"
+    }
+  ]
+}

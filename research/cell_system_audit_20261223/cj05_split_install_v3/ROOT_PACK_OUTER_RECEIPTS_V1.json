@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.cj05.root-pack-outer.v1",
+  "status": {
+    "at_unix_ms": 1798051495492,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a4387b65-d253-14f8c",
+    "launch_nonce": "7b2acff7d825e98ef1d968e29b036c40",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 267,
+        "stored": 267
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output": {
+    "audit_recorded": true,
+    "job_id": "1a2a4387b65-d253-14f8c",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b22737461747573223a2022504153535f4f524947494e414c5f4152544946414354535f4f4e4c59222c202266696c6573223a2031322c20227061727473223a20332c20227261775f6d656d62657273223a203236332c2022736f7572636573223a2031392c2022736f757263655f6769745f626c6f62223a202264363861616632393334363938653836653431626162333664373334313730313966373564613934222c20226d616e6966657374223a20222f686f6d652f616c65782f776f726b2f63656c6c2d666366322d636a30352d726f6f742d7075626c69636174696f6e2d76312d32303236313232332f5055424c49434154494f4e5f46494c45535f56312e6a736f6e227d0a",
+      "eof": true,
+      "next_offset": 267,
+      "offset": 0,
+      "size": 267,
+      "text": "{\"status\": \"PASS_ORIGINAL_ARTIFACTS_ONLY\", \"files\": 12, \"parts\": 3, \"raw_members\": 263, \"sources\": 19, \"source_git_blob\": \"d68aaf2934698e86e41bab36d73417019f75da94\", \"manifest\": \"/home/alex/work/cell-fcf2-cj05-root-publication-v1-20261223/PUBLICATION_FILES_V1.json\"}\n"
+    }
+  },
+  "job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/alex/work/cell-fcf2-cj05-validation-v3-20261223/ROOT_PUBLICATION_PACK_V1.py"
+      ],
+      "created_unix_ms": 1798051494757,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "pocket4",
+      "id": "1a2a4387b65-d253-14f8c",
+      "idempotency_key": "fcf2-cj05-root-original-publication-pack-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a4387b65-d253-14f8c",
+      "request_digest": "2641b7d9c04e1ac372aeb0ea733d9c499fbbbc5d3602e7ff67f396699e1e4cca",
+      "request_fingerprint": 2756686592789584400,
+      "ssh_target": "hepta-pocket4",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a4387b65-d253-14f8c"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a4387b65-d253-14f8c"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "no_new_scientific_execution": true
+}

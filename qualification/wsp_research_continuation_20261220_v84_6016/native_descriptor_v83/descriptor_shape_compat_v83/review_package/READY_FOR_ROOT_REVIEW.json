@@ -1,0 +1,222 @@
+{
+  "assembly": {
+    "affected_existing_tests_selected": 12,
+    "base_commit": "588f31d4501e3f6b0a4aaa7e32ff57cd0beee0f1",
+    "base_tree": "4296da4b33b9e0b3c737d1c643cb73d63908d549",
+    "build_request": {
+      "args": [
+        "-B",
+        "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83/build_and_qualify_once.py",
+        "2eeb207ce59690658fdca2345ffd283d66b84978eed564f6a431a07e6fbb3be4"
+      ],
+      "cpu_quota_percent": 200,
+      "executable": "/usr/bin/python3",
+      "host": "desktop",
+      "idempotency_key": "wsp601614-cohort3072-descriptor-shape-build-v83-v1",
+      "memory_max_bytes": 8589934592,
+      "nice": 15,
+      "timeout_seconds": 3900
+    },
+    "candidate_overlays": 14,
+    "changed_overlay_files": 2,
+    "compile_time_external_inputs_unchanged": 84,
+    "later_native_lifecycle_requires_separate_review": true,
+    "model_calls": 0,
+    "native_calls": 0,
+    "new_build_dispatches": 0,
+    "new_exact_test_count": 16,
+    "new_overlay_files": 0,
+    "new_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+    "new_tests": 4,
+    "old_config_and_binary_writes": 0,
+    "prior_v80_and_v82_native_failures_preserved": true,
+    "production_function_changes": [
+      "weight_tensor::cohort3072_v1::prepare descriptor shape equality"
+    ],
+    "protocol_sha256": "2eeb207ce59690658fdca2345ffd283d66b84978eed564f6a431a07e6fbb3be4",
+    "runtime_server_launches": 0,
+    "schema": "hepta-descriptor-shape-review-assembly.v83",
+    "source_bundle_bytes": 124093,
+    "source_bundle_members": 17,
+    "source_bundle_sha256": "aeb07669e69f43dd52e8f81d06668c968ecdd42440f9178b21404a87f2a0c3e3",
+    "stage_stdin_exact_source": true,
+    "status": "SOURCE_ONLY_NOT_EXECUTED",
+    "unchanged_audit_tests_not_rerun": 6,
+    "unchanged_overlay_files": 12
+  },
+  "files": [
+    {
+      "bytes": 11452,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/prepare_review_package_v83.py",
+      "sha256": "ff0af9aa474fa485c17ef4a91fc54531810213197bc15db1b3326236029c9f8c"
+    },
+    {
+      "bytes": 8022,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/prepare_shape_sources_v83.py",
+      "sha256": "14edb9a06536c257704b409b43fcc05436144059b98028db806974fb22c0ae35"
+    },
+    {
+      "bytes": 1227,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/SOURCE_CANDIDATE.json",
+      "sha256": "7c3ead7e9750588464930f7757d19afad8ce13a88ad65def71fdc195f5092007"
+    },
+    {
+      "bytes": 11401,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/build_and_qualify_once_v83.py",
+      "sha256": "d28140e045ee31b1b024eb990a84359efa2ced80cf57a2531d5a35d7687da225"
+    },
+    {
+      "bytes": 4168,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/BUILD_DRIVER_FROM_V81.diff",
+      "sha256": "4a755b93c78e73322886608759d90bc2233cd6491c5cf2c88474c1f1959f01b2"
+    },
+    {
+      "bytes": 912,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/weight_tensor_cohort3072_v1.rs.diff",
+      "sha256": "c42814d91fe2e69f236f333a0f0d0f13bbc8c7dcae9183162eb04b5380ea93cc"
+    },
+    {
+      "bytes": 6006,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/weight_artifact_cohort3072_v1_tests.rs.diff",
+      "sha256": "a6a3863bb5183e0a8c47efe829d30aca52be95d5c5d355d5af88031730c088b7"
+    },
+    {
+      "bytes": 1764,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/ASSEMBLY_RESULT.json",
+      "sha256": "4d744567ad6a256cff36250d8acfe7b78b02751b1986049145372d50ac4beac0"
+    },
+    {
+      "bytes": 34207,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/BUILD_PROTOCOL_FROZEN.json",
+      "sha256": "2eeb207ce59690658fdca2345ffd283d66b84978eed564f6a431a07e6fbb3be4"
+    },
+    {
+      "bytes": 454,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/BUILD_REQUEST.json",
+      "sha256": "1d7e7c65f016aa3c28c25f58a712c59ccbf5d79b51e2cbee00bc8befa5921bda"
+    },
+    {
+      "bytes": 9704,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/PROTOCOL_FROM_V81.diff",
+      "sha256": "db453401c25812ec05c13cc663696570a8677035988fa63f5d2bb0771d2f060a"
+    },
+    {
+      "bytes": 124093,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/SOURCE_STAGE_BUNDLE.zip",
+      "sha256": "aeb07669e69f43dd52e8f81d06668c968ecdd42440f9178b21404a87f2a0c3e3"
+    },
+    {
+      "bytes": 1152,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/SOURCE_STAGE_FROM_V81.diff",
+      "sha256": "79b044ed8dcdf64d0f86445c93ff3a348e0a64ce0c7f8973701738231f4a84e5"
+    },
+    {
+      "bytes": 169099,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/SOURCE_STAGE_FROZEN.py",
+      "sha256": "312827b79aeb1ebebd3bab891abf2164fe50876fe031bf733cdd9f8308c36b22"
+    },
+    {
+      "bytes": 169459,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/review_package/SOURCE_STAGE_REQUEST.json",
+      "sha256": "034d21170c274ec42f232427a580081f4e3ba0ec3061ce802d9f06dda4a27713"
+    },
+    {
+      "bytes": 196348,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/server.rs",
+      "sha256": "8bc03ff479def7ce978240a0830156c7007ee4eee36111893363931723abe165"
+    },
+    {
+      "bytes": 20113,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_artifact.rs",
+      "sha256": "03bd16a466f15a2667f09cb0273691c12d3c910c4f97045e10c78fdc39dea193"
+    },
+    {
+      "bytes": 24762,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_artifact_cohort.rs",
+      "sha256": "eca3dba991e064c0c5e67f333d38c1e7244c894bff576b8243b97e4b51b0b3e9"
+    },
+    {
+      "bytes": 27590,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_artifact_cohort3072_v1.rs",
+      "sha256": "e68c30e9600449c437910a1a9239ece778431b4b3ddb2c5417c7b2ff189b88ee"
+    },
+    {
+      "bytes": 13320,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/candidate/weight_artifact_cohort3072_v1_tests.rs",
+      "sha256": "17574d88561fbfb378e1ca9bd3d733d7865372d269b1ea957ec907ec043dfde9"
+    },
+    {
+      "bytes": 6586,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_edit_plan_v1.rs",
+      "sha256": "d25047fc772c7e87ccbdcf0c38feb23cf823d6df14a3c7cf26c89afb76837248"
+    },
+    {
+      "bytes": 7543,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_norm.rs",
+      "sha256": "3dd6ceedd1cdcbec648e490be8bda3786fe42dc5800b415494f5770bc96acae2"
+    },
+    {
+      "bytes": 1655,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_norm_cohort3072_v1.rs",
+      "sha256": "5484ad146a0ef1bd3d2353b16a8c14c5e5b1211e08f4f0ba2e2a3820689adc28"
+    },
+    {
+      "bytes": 5774,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/candidate/weight_tensor.rs",
+      "sha256": "9d1f3adfb315f688063309b5472c194d75c309129d7d76756ffe7b6008781498"
+    },
+    {
+      "bytes": 3722,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/descriptor_shape_compat_v83/candidate/weight_tensor_cohort3072_v1.rs",
+      "sha256": "9b82e4ef4a9eeb2f0e4bc696e46dd3293e5cf74eb2ecb713da4735f8e68a6ad7"
+    },
+    {
+      "bytes": 69387,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/audit_name_compat_v81/candidate/request_audit.rs",
+      "sha256": "3ff004271438928fbfca918702a5bff83e351cbc2e3cf2fdd2634e54cadd8e17"
+    },
+    {
+      "bytes": 24065,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/audit_name_compat_v81/candidate/request_audit_batch.rs",
+      "sha256": "84e62e4e966f81ec4d186b322669cc829d613d36b8931fa3e771a1fd7beabec7"
+    },
+    {
+      "bytes": 3101,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/audit_name_compat_v81/candidate/request_audit_cohort3072_batch_name_tests.rs",
+      "sha256": "4230d01746deaaebe5ec4a039106e177cf34cef13e6613de67094eafde40ef1b"
+    },
+    {
+      "bytes": 3349,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/audit_name_compat_v81/candidate/request_audit_cohort3072_name_tests.rs",
+      "sha256": "1bc3c2059f02c251c61a9df7df189e1de6a2c523ed568f7c7ee970ecf440d64b"
+    },
+    {
+      "bytes": 24088,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/analytic_lifecycle_v82/actual_execute/retained/compiled_source/rea_model_parser.rs",
+      "sha256": "ce14b24d0aa00281f241077d2bd2bc9982f7cd2deac8c7e1af6080ea724cd6fc"
+    },
+    {
+      "bytes": 1882,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/analytic_lifecycle_v82/actual_execute/retained/RESULT.json",
+      "sha256": "8d14dc5eac97eb0a90f7a358f11910ad59bc266fcf03a9c849a9c1093fce3c54"
+    },
+    {
+      "bytes": 570,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/analytic_lifecycle_v82/actual_retention/EVIDENCE_VERIFIED.json",
+      "sha256": "29ec520f3fe741442ad366a5e26fbf8e0c72c1b6b983335baf798e3b04b937fa"
+    },
+    {
+      "bytes": 10151,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/audit_name_compat_v81/actual_build/retained/RESULT.json",
+      "sha256": "c1634343afc81d4595c0053698af87df4a46402f5ca5f3d74fe8c622ad3cf967"
+    },
+    {
+      "bytes": 871,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v72/native_cohort3072_v76/audit_name_compat_v81/actual_build/retained/finite_tests.stdout",
+      "sha256": "fcd8dfbc0ca7635aa4507a8ceae32f354efc8d2cb7bf6c3686f9dcb8905526c5"
+    }
+  ],
+  "schema": "hepta-descriptor-shape-build-review.v83",
+  "source_only": true,
+  "stage_or_build_not_dispatched": true
+}

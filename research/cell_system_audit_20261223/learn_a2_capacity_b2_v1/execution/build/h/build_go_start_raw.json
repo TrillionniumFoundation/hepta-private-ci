@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import json,pathlib,hashlib,sys,os\nif sys.flags.optimize: raise RuntimeError('unoptimized writer required')\nv=json.load(sys.stdin)\nfor p in v['pins']:\n b=pathlib.Path(p['path']).read_bytes()\n if len(b)!=p['bytes'] or hashlib.sha256(b).hexdigest()!=p['sha256']: raise RuntimeError('pin mismatch: '+p['path'])\nb=(json.dumps(v['go'],indent=2,sort_keys=True)+'\\n').encode()\np=pathlib.Path(v['path'])\nwith p.open('xb') as f:\n f.write(b);f.flush();os.fsync(f.fileno())\nprint(json.dumps({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'scientific_executions':0}),flush=True)\n"
+    ],
+    "created_unix_ms": 1798084023050,
+    "cwd": "/home/alex/work",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "pocket4",
+    "id": "1a2a628d30a-d253-17da5",
+    "idempotency_key": "cell-fcf2-a2-b2-root-build-go-20261223-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a628d30a-d253-17da5",
+    "request_digest": "4773ead1559e4aa6f18c892edd58a5774efb251217dfe6b18b1201e89198898c",
+    "request_fingerprint": 5148716983820110502,
+    "ssh_target": "hepta-pocket4",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a628d30a-d253-17da5"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a628d30a-d253-17da5"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

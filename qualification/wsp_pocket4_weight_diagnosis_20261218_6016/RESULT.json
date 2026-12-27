@@ -1,0 +1,167 @@
+{
+  "action": {
+    "base_input_channels": 256,
+    "base_temperature_buffers": [
+      1,
+      1,
+      1
+    ],
+    "bias_editable": false,
+    "common_mode_delta_exact_zero": true,
+    "contrast_bound_scope": "Real arithmetic with stored F32 factors; does not bound complete inference rounding.",
+    "contrast_row_l2": 0.0019467040539100755,
+    "editable_input_channels": 64,
+    "natural_population_correct_probability_calibrated": false,
+    "parent_missing_action_adapter_means": "Seeded random A, zero B: zero effective update, not both-zero initialization.",
+    "semantic_labels": [
+      "ACT",
+      "ESCALATE"
+    ],
+    "trade_permission": false,
+    "training_only_temperature": 2688.9150390625,
+    "unit_input_contrast_change_upper_bound": 0.0019467040539100755
+  },
+  "child": {
+    "alpha": 0.0397510467570488,
+    "gain_exact_from_serialized_statistics": "2505723859329627951603474900683073987942117809/46768052394588893382517914646921056628989841375232",
+    "prior_gain": 5.3577682435618004e-05,
+    "reconstructed_mean_brier": 0.7949825827383402
+  },
+  "child_gain_over_parent_same_calibration_budget": 2.0218030005363913e-07,
+  "effective_adapter_changes": {
+    "model.act_head.2": {
+      "child_adapter_frobenius": 0.0013765276374831565,
+      "delta_adapter_frobenius": 0.0013765276374831565,
+      "editable_coordinates": 128,
+      "parent_adapter_frobenius": 0.0,
+      "rank_cap": 1
+    },
+    "model.scorer.1": {
+      "child_adapter_frobenius": 0.006451160664110439,
+      "delta_adapter_frobenius": 0.006038992989792294,
+      "editable_coordinates": 3072,
+      "parent_adapter_frobenius": 0.0007304054243212536,
+      "rank_cap": 2
+    },
+    "model.scorer.3": {
+      "child_adapter_frobenius": 0.002225649953447326,
+      "delta_adapter_frobenius": 0.0019524193524842236,
+      "editable_coordinates": 768,
+      "parent_adapter_frobenius": 0.00029004993107274615,
+      "rank_cap": 1
+    }
+  },
+  "effective_norm_scope": "Approximate norms of real-arithmetic B*A from stored F32 factors; frozen base excluded. Not a bitwise complete-forward or full-model relative-trust check.",
+  "gradient_steps": 0,
+  "held_out": false,
+  "incremental_gain_exact_from_serialized_statistics": "302578523713993539729290876323688814871393183/1496577676626844588240573268701473812127674924007424",
+  "independent_rows": 0,
+  "live_weight_writes": 0,
+  "metadata_sha256": "17f4c21436c3c95de92e302345bdec72536cec0ef4999be490e74a9199e4b731",
+  "new_actor_calls": 0,
+  "parent": {
+    "alpha": 0.03952107136251513,
+    "gain_exact_from_serialized_statistics": "79880584974834100911581905945534678799276376705/1496577676626844588240573268701473812127674924007424",
+    "prior_gain": 5.337550213556437e-05,
+    "reconstructed_mean_brier": 0.7949827849186403
+  },
+  "schema": "hepta.pocket4.saved-calibration-weight-diagnosis.v1",
+  "scope": "Read-only pinned adapter analysis and saved training-statistic reconstruction; no new quality evaluation.",
+  "tensor_inventory": {
+    "child": {
+      "model.act_head.2.A": {
+        "l2": 0.09753384388265646,
+        "nonzero": 64,
+        "scalars": 64,
+        "shape": [
+          1,
+          64
+        ]
+      },
+      "model.act_head.2.B": {
+        "l2": 0.014113333205028455,
+        "nonzero": 2,
+        "scalars": 2,
+        "shape": [
+          2,
+          1
+        ]
+      },
+      "model.scorer.1.A": {
+        "l2": 0.466681512967831,
+        "nonzero": 1536,
+        "scalars": 1536,
+        "shape": [
+          2,
+          768
+        ]
+      },
+      "model.scorer.1.B": {
+        "l2": 0.016919389069491992,
+        "nonzero": 8,
+        "scalars": 8,
+        "shape": [
+          4,
+          2
+        ]
+      },
+      "model.scorer.3.A": {
+        "l2": 0.3129663226919341,
+        "nonzero": 768,
+        "scalars": 768,
+        "shape": [
+          1,
+          768
+        ]
+      },
+      "model.scorer.3.B": {
+        "l2": 0.007111467886716127,
+        "nonzero": 1,
+        "scalars": 1,
+        "shape": [
+          1,
+          1
+        ]
+      }
+    },
+    "parent": {
+      "model.scorer.1.A": {
+        "l2": 0.38295716428802035,
+        "nonzero": 1536,
+        "scalars": 1536,
+        "shape": [
+          2,
+          768
+        ]
+      },
+      "model.scorer.1.B": {
+        "l2": 0.002662887364301474,
+        "nonzero": 8,
+        "scalars": 8,
+        "shape": [
+          4,
+          2
+        ]
+      },
+      "model.scorer.3.A": {
+        "l2": 0.29387254726257284,
+        "nonzero": 768,
+        "scalars": 768,
+        "shape": [
+          1,
+          768
+        ]
+      },
+      "model.scorer.3.B": {
+        "l2": 0.000986992265097797,
+        "nonzero": 1,
+        "scalars": 1,
+        "shape": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "training_rows": 32
+}

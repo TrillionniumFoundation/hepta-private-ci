@@ -1,0 +1,53 @@
+--- /workspace/scratch/601614ff46a5/research_resume21/q147_shared_adam_preparation_v1/scientific_entry_template.py
++++ scientific_entry_template.py
+@@ -14,8 +14,8 @@
+ from io import BytesIO
+ 
+ sys.dont_write_bytecode=True
+-KEY="wsp601614-q147-same939b-adam-20261220-v1"
+-PROTOCOL_SHA256="UNBOUND_COMMON_RESULT_PENDING"
++KEY="wsp601614-q147-native-final-rn32-original46686-20261220-v1"
++PROTOCOL_SHA256="UNBOUND_NATIVE_ENDPOINT_PENDING"
+ START_WALL=time.monotonic()
+ 
+ def need(ok,message):
+@@ -53,12 +53,18 @@
+        "final protocol, not this source-only template")
+   names={item["name"] for item in protocol["data_inputs"]}
+   need(len(names)==8,"all eight immutable shared files")
++  evidence=protocol["endpoint_evidence_input"]
++  need(evidence["name"]=="ENDPOINT_EVIDENCE.zip","separate pinned final endpoint evidence")
++  names.add(evidence["name"])
+   names.update(("SOURCE_BUNDLE.zip","PROTOCOL_FROZEN.json"))
+-  need({p.name for p in root.iterdir()}==names,"exact ten normal private inputs")
+-  for item in protocol["data_inputs"]:
++  need({p.name for p in root.iterdir()}==names,"exact eleven normal private inputs")
++  for item in protocol["data_inputs"]+[evidence]:
+    p=root/item["name"]
+    need(p.name==item["name"] and p.is_file() and not p.is_symlink(),"regular input leaf")
+    need(pin(p.read_bytes())=={k:item[k] for k in ("bytes","sha256")},"complete input SHA")
++  need(len(names)==11 and sum((root/name).stat().st_size for name in names)==protocol["actual_private_input_bytes"]
++       and protocol["actual_private_input_bytes"]<=8<<20
++       and all((root/name).stat().st_size<=4<<20 for name in names),"normal actual input caps")
+   bundle=root/"SOURCE_BUNDLE.zip"
+   need(bundle.is_file() and not bundle.is_symlink()
+        and pin(bundle.read_bytes())==protocol["source_bundle"],"complete source bundle")
+@@ -76,14 +82,14 @@
+   for name in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS",
+                "NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS"):
+    os.environ[name]="1"
+-  active=("q147_shared_adam_worker","load_shared_problem","exact_shared_final",
+-          "train_same_rows_adam","exact_f32_round","shared_rows","shared_q147_codec",
++  active=("native_endpoint_worker","load_shared_problem","exact_shared_final",
++          "freeze_native_endpoint","endpoint_binding","exact_f32_round","shared_rows","shared_q147_codec",
+           "runtime_guard","numpy")
+   need(all(name not in sys.modules for name in active),"fresh scientific namespace")
+   sys.path.insert(0,str(source.resolve()))
+   stage="worker_import";result["worker_import_started"]=True
+-  worker=importlib.import_module("q147_shared_adam_worker")
+-  need(Path(worker.__file__).resolve()==(source/"q147_shared_adam_worker.py").resolve(),
++  worker=importlib.import_module("native_endpoint_worker")
++  need(Path(worker.__file__).resolve()==(source/"native_endpoint_worker.py").resolve(),
+        "only reviewed worker")
+   protocol["_original_sha256"]=PROTOCOL_SHA256
+   stage="scientific_worker"

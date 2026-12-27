@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.har.theory-root-review.v1",
+  "status": "PROOFS_REVIEWED_NO_NEW_EXECUTION",
+  "original_candidate": {
+    "path": "/home/alex/work/cell-fcf2-learn-theory-addendum-20261223-v1/THEORY_ADDENDUM_CANDIDATE_ZH.md",
+    "bytes": 13804,
+    "sha256": "c83877cd6aab2bf53bd7fdc607e1a15c33ba30fb7aa10952e92144faaceac8af"
+  },
+  "published_document": "THEORY_ADDENDUM_ZH.md",
+  "editorial_only_replacements": [
+    [
+      "严格最优性证书",
+      "严格最优性界"
+    ],
+    [
+      "严格证书",
+      "严格差距上界"
+    ],
+    [
+      "数学证书",
+      "数学上界"
+    ],
+    [
+      "下界证书",
+      "强凸下界"
+    ],
+    [
+      "形成该证书",
+      "计算该差距上界"
+    ],
+    [
+      "已认证近似解",
+      "已证明误差界的近似解"
+    ],
+    [
+      "原源码已经实现的证书",
+      "原源码已经实现的误差界计算"
+    ]
+  ],
+  "equations_or_assumptions_changed": false,
+  "scope": {
+    "fixed_QK": true,
+    "plastic_parameters": 25,
+    "feasible_set": "[-1,1]^24 x [1/4,3/4], Q24 lattice for Reader",
+    "regularization": "lambda=1/1024 around the actually adopted parent",
+    "continuous_unique_optimum": true,
+    "discrete_unique_optimum_claim": false,
+    "current_numeric_solver_exact_optimum_claim": false
+  },
+  "verified_bounds": [
+    "mu=1/1024; L<=1057/1024; condition number<=1057",
+    "Reader error kappa=7 Delta/4 on legal grid; objective error <=kappa",
+    "Ideal box optimum rounded to grid: excess <=25 L Delta^2/8 + 7 Delta/2",
+    "For legal grid candidate u, exact-gradient strong-convex model yields excess <=C_mu(u)+2 kappa",
+    "Finite-precision projected-gradient tolerance alone is not a rigorous objective-gap bound",
+    "Actual HIA quantized step uses discrete projection inequality, not continuous exact gradient descent"
+  ],
+  "interpretation": "Unique continuous readout optimum and fixed-task error bounds do not establish representation learning, future prediction, seven-cell necessity, formal-data benefit or RSI.",
+  "source_review_pin": "6364f54eb28c89f3aa67d6ee190912a4bccf9094999a9e6b01f034fdd7349991",
+  "original_static_review_pin": "dc09ca9e3278c7dfce30bf40b8c6676d1a2b90467a3cb64d7853e3b9941c6f1a",
+  "original_review_reference_note": "STATIC_REVIEW_V1.json refers to the preserved host candidate bytes. The published document has the explicit editorial replacements above, so the original candidate SHA is not claimed for the published document.",
+  "new_execution": {
+    "imports": 0,
+    "Reader": 0,
+    "native": 0,
+    "dataset_payload_reads": 0,
+    "training": 0
+  },
+  "root_completed_review": true
+}

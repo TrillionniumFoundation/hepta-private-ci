@@ -1,0 +1,178 @@
+{
+  "all_input_full_hashes_unchanged": true,
+  "baseline_decode_wall_seconds": 13.093238050118089,
+  "baseline_endpoint": {
+    "bytes": 85383224,
+    "path": "decoded_baseline.safetensors",
+    "sha256": "592743d424f263c1ea2c62df222e6ac2efd027dd9e4fffcdb9929e2504a44e3c",
+    "weight_error": {
+      "arithmetic": "CPU F64 reductions; descriptive, not exact-rational",
+      "maximum_abs_error": 0.14199216570705175,
+      "numel": 21342346,
+      "reference_squared_l2": 28600.842280130684,
+      "relative_squared_l2": 0.2241663872178164,
+      "squared_l2_error": 6411.34748532347
+    }
+  },
+  "cgroup_cpu_stat": "usage_usec 901785445\nuser_usec 898034459\nsystem_usec 3750985\nnice_usec 898037000\ncore_sched.force_idle_usec 0\nnr_periods 4695\nnr_throttled 472\nthrottled_usec 385933\nnr_bursts 0\nburst_usec 0\n",
+  "cgroup_gate": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-theta200m-three-arm-20261218-v2.service",
+    "raw_values": {
+      "cpu.max": "200000 100000",
+      "memory.max": "21474836480",
+      "memory.swap.max": "0",
+      "pids.max": "64"
+    },
+    "unit_show": "TimeoutStopUSec=5s\nRuntimeMaxUSec=40min\nKillMode=control-group\n"
+  },
+  "cgroup_memory_peak": "6316429312",
+  "counters": {
+    "latent_adam_step_returned": 500,
+    "latent_adam_step_started": 500,
+    "latent_backward_returned": 500,
+    "latent_backward_started": 500,
+    "latent_optimizers_created": 50,
+    "target_deepcopies_returned": 1,
+    "target_deepcopies_started": 1,
+    "target_model_constructors_returned": 1,
+    "target_model_constructors_started": 1,
+    "task_batches_returned": 120,
+    "task_batches_started": 120,
+    "task_examples_returned": 30000,
+    "task_forward_returned": 120,
+    "task_forward_started": 120,
+    "theta_decoder_forward_returned": 600,
+    "theta_decoder_forward_started": 600,
+    "theta_encoder_forward_returned": 50,
+    "theta_encoder_forward_started": 50,
+    "theta_loads_returned": 1,
+    "theta_loads_started": 1
+  },
+  "direct_vs_traditional_training_control_in_this_replay": false,
+  "encoding_wall_seconds": 13.384418961592019,
+  "endpoint_selection": "fixed final step 10 for every window; no outcome-based selection",
+  "evaluations": [
+    {
+      "batches": 40,
+      "correct": 8512,
+      "evaluation_wall_seconds": 10.37605327181518,
+      "examples": 10000,
+      "indices_sha256": "9e1c19b3fdc185411bd1a987deb6a9fda2531116aac060a84c4d878854d1c099",
+      "labels_sha256": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb",
+      "name": "original",
+      "per_example_file": {
+        "bytes": 640304,
+        "path": "original.per_example.safetensors",
+        "sha256": "d6522af1556fdc52cee47be4e6be2ad0cf27a378a78cdce4f3ab4999c331ed50"
+      },
+      "top1_percent": 85.12
+    },
+    {
+      "batches": 40,
+      "correct": 3964,
+      "evaluation_wall_seconds": 7.583423842675984,
+      "examples": 10000,
+      "indices_sha256": "9e1c19b3fdc185411bd1a987deb6a9fda2531116aac060a84c4d878854d1c099",
+      "labels_sha256": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb",
+      "name": "decoded_baseline",
+      "per_example_file": {
+        "bytes": 640304,
+        "path": "decoded_baseline.per_example.safetensors",
+        "sha256": "0255d03e3a0cf352de74111aa877b16df8fe235f0936193043e2d23eb6bf5dcb"
+      },
+      "top1_percent": 39.64
+    },
+    {
+      "batches": 40,
+      "correct": 5875,
+      "evaluation_wall_seconds": 6.943131058476865,
+      "examples": 10000,
+      "indices_sha256": "9e1c19b3fdc185411bd1a987deb6a9fda2531116aac060a84c4d878854d1c099",
+      "labels_sha256": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb",
+      "name": "latent_adam_step10",
+      "per_example_file": {
+        "bytes": 640304,
+        "path": "latent_adam_step10.per_example.safetensors",
+        "sha256": "2aa3d942251bf06d77df1bcc28bb14e4f22d335218e4321959d10ce85c64c7c9"
+      },
+      "top1_percent": 58.75
+    }
+  ],
+  "execution_passed": true,
+  "expected_counters": {
+    "latent_adam_step_returned": 500,
+    "latent_adam_step_started": 500,
+    "latent_backward_returned": 500,
+    "latent_backward_started": 500,
+    "latent_optimizers_created": 50,
+    "target_deepcopies_returned": 1,
+    "target_deepcopies_started": 1,
+    "target_model_constructors_returned": 1,
+    "target_model_constructors_started": 1,
+    "task_batches_returned": 120,
+    "task_batches_started": 120,
+    "task_examples_returned": 30000,
+    "task_forward_returned": 120,
+    "task_forward_started": 120,
+    "theta_decoder_forward_returned": 600,
+    "theta_decoder_forward_started": 600,
+    "theta_encoder_forward_returned": 50,
+    "theta_encoder_forward_started": 50,
+    "theta_loads_returned": 1,
+    "theta_loads_started": 1
+  },
+  "final_decode_wall_seconds": 13.368123643100262,
+  "gpu_peak_allocated_bytes": 2454178304,
+  "gpu_peak_reserved_bytes": 2589982720,
+  "gradient_scope": "latent Adam with frozen Theta weights; not gradient-free",
+  "host_mem_available_after": 28143067136,
+  "latent_refinement_wall_seconds": 384.7892831079662,
+  "main_process_cpu_seconds": 901.749371853,
+  "main_process_maxrss_kib": 3529420,
+  "network_contract": "HF offline flags; local-only model path and torchvision download=False; no OS network-isolation claim",
+  "numeric_profile": {
+    "allocator_cap_scope": "PyTorch allocator only; other driver allocations are not covered by this claim",
+    "amp": false,
+    "cuda_version": null,
+    "deterministic_algorithms": false,
+    "device_name": "AMD Radeon 8060S Graphics",
+    "driver_budget_is_not_host_free_ram": true,
+    "driver_reported_address_budget_bytes": 107374182400,
+    "flash_sdp_enabled": true,
+    "float32_matmul_precision": "highest",
+    "hip": "7.15.26333",
+    "host_mem_available_at_load": 33244487680,
+    "math_sdp_enabled": true,
+    "mem_efficient_sdp_enabled": true,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "pytorch_allocator_cap_bytes": 12884901888,
+    "tf32": false,
+    "torch": "2.13.0+rocm10.0.0",
+    "torch_threads": 1
+  },
+  "protocol_sha256": "6a5b5502ec47a4703da41d559fe33761d9a64a12111d44aafaa25a26365bb8a1",
+  "quality_improvement_assumed": false,
+  "refined_endpoint": {
+    "bytes": 85383224,
+    "path": "latent_adam_step10.safetensors",
+    "sha256": "f2971f14be0c7ca1e745874ec06a6a06a38b377a1da84a0db9ef7e19b2b8e421",
+    "weight_error": {
+      "arithmetic": "CPU F64 reductions; descriptive, not exact-rational",
+      "maximum_abs_error": 0.4036902189254761,
+      "numel": 21342346,
+      "reference_squared_l2": 28600.842280130684,
+      "relative_squared_l2": 0.2207272880512155,
+      "squared_l2_error": 6312.986352473788
+    }
+  },
+  "refined_minus_baseline_correct": 1911,
+  "refined_minus_original_correct": -2637,
+  "schema": "hepta.theta200m.three-arm-actual-result.v2",
+  "target_memory_after_sha256": "88d8c01435a3f486a391f02a1e34582feb20725f0f7343f4f9a0c98714c82c84",
+  "target_memory_before_sha256": "88d8c01435a3f486a391f02a1e34582feb20725f0f7343f4f9a0c98714c82c84",
+  "theta_gradients_none": true,
+  "theta_memory_after_sha256": "8a52277114e71d4af9b0ebe3ebd7e2d2d2fa4beefc340180e0415d327a258f48",
+  "theta_memory_before_sha256": "8a52277114e71d4af9b0ebe3ebd7e2d2d2fa4beefc340180e0415d327a258f48",
+  "wall_seconds": 469.4640788603574,
+  "windows": 50
+}

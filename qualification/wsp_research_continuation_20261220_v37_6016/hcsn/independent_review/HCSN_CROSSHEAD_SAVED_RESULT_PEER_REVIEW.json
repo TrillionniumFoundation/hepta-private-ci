@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.hcsn.saved-fifo-crosshead.independent-static-review.v1",
+  "reviewer": "hia_resume20",
+  "source": {
+    "bytes": 7058,
+    "sha256": "55f54a3594c0a898413530bf73f8ee10f542e0b479718cecae8425618156988b"
+  },
+  "protocol": {
+    "bytes": 1939,
+    "sha256": "9ba530bb8a3fb2b36e31bdef4503b1fda4291be53769ce86222f152fac740404"
+  },
+  "result": {
+    "bytes": 103738,
+    "sha256": "4955e6ccc27d616adba034b7ea0f1bde138a9af3d9b116ce7d9c86aa324259a9"
+  },
+  "input_pins": [
+    {
+      "name": "trained_raw.hcsnq",
+      "bytes": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    {
+      "name": "trained_anchored_folded.hcsnq",
+      "bytes": 1526,
+      "sha256": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26"
+    },
+    {
+      "name": "trained_raw.golden",
+      "bytes": 290144,
+      "sha256": "2fee3273cdf2e0593083d27dde92fbea6a282f443abc00a1d008265a235fef37"
+    },
+    {
+      "name": "trained_anchored_folded.golden",
+      "bytes": 290144,
+      "sha256": "856303c57c14513eec466815a1c755d26bcfe9c1660c1d1303235ba7074127a4"
+    },
+    {
+      "name": "previous_result",
+      "bytes": 53925,
+      "sha256": "85e61c3020f499064376b6280633238ea207bc1a708698243536a6615f9eddf7"
+    }
+  ],
+  "all_five_original_inputs_complete_byte_pins_verified": true,
+  "reviewed_content": [
+    "complete7058B source and1939B protocol",
+    "complete result-file SHA",
+    "all229 retained mismatch coordinates and word distances",
+    "all10 exact symmetric contributions and residuals",
+    "both20-value combined cross-head logits and reported argmax"
+  ],
+  "read_tools": [
+    "bb3a14",
+    "1debd8",
+    "104faa",
+    "e4895e",
+    "3f4339"
+  ],
+  "source_algebra_conclusion": "PASS: bias is the ninth constant feature; symmetric head and feature terms exactly sum to real linear score change.",
+  "existing_actual_scope": {
+    "cross_head_replays": 2,
+    "cross_head_argmax": 2,
+    "exact_decomposition_equalities": 10,
+    "FIFO_pairs": 8848,
+    "FIFO_mismatches": [
+      124,
+      105
+    ],
+    "FIFO_word_distance_maxima": [
+      3,
+      2
+    ],
+    "all_retained_mismatch_destination_slots": 0,
+    "new_diagonal_F64_head_replays": 0,
+    "new_body_steps": 0
+  },
+  "limitations": [
+    "Exact Fraction attribution concerns real products of retained F64 parameters/features, not exact equality of four sequential-F64 outputs.",
+    "Current Rust copy and golden tolerance2e-11 were read; stored sub-tolerance FIFO differences do not establish runtime bug or root cause.",
+    "No class-label accuracy, native full-forward parity, NDU gain, unseen quality or shadow8 equivalence follows.",
+    "This reviewer did not rerun FIFO/head/Fraction work."
+  ],
+  "reviewer_new_numeric_native_model_calls": 0,
+  "unused_new_cross_worker_dispatched": false
+}
+

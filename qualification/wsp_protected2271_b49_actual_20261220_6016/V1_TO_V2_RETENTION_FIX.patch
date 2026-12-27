@@ -1,0 +1,85 @@
+--- v1/worker
++++ v2/worker
+@@ -176,9 +176,10 @@
+        "L_open":lop,"U_open":hip,"L_witness":lw,"U_witness":uw,"interval_nonempty":bool(ok)}
+   duplicates.append(rec)
+   if not ok:alias_failures.append(rec)
+- save(out/"EXACT_H_ALIAS_GROUPS.json",{"all_unique_H_groups":len(groups),"duplicate_groups":duplicates,"failed_duplicate_groups":alias_failures})
++ alias_pin=save(out/"EXACT_H_ALIAS_GROUPS.json",{"all_unique_H_groups":len(groups),"duplicate_groups":duplicates,"failed_duplicate_groups":alias_failures})
+  summary={"all2271_pointwise_reference_p_intervals_nonempty":not failures,"pointwise_failure_positions":failures,
+- "all_identical_H_group_intersections_nonempty":not alias_failures,"alias_failure_groups":alias_failures,
++ "all_identical_H_group_intersections_nonempty":not alias_failures,"alias_failure_group_count":len(alias_failures),
++ "alias_failure_positions":sorted({s for g in alias_failures for s in g["states"]}),"alias_complete_record":alias_pin,
+  "ideal_protected_B49_excluded":bool(failures or alias_failures),"actual_FP_exclusion_admitted":False}
+  save(out/"POINTWISE_SUMMARY.json",summary)
+  return summary
+--- v1/method
++++ v2/method
+@@ -61,3 +61,7 @@
+ 这份方法、源码与准备包不授权执行。必须在完整pins、资源封套、入口和实际输出收集合同审阅通过后执行唯一新key。原两unknown云任务、旧失败b980配对结果保持原样。
+ 
+ 技术拒绝界：保存H的精确分子/分母至多128位且|H|<=1，原两头系数绝对值<=16；solver向量需有限且各元素绝对值<=2才创建候选。这些是有界处理条件，任何拒绝不等于原问题不可行。已用过的 loaded-libc cache 只为 threadpoolctl 的真实库存查询提供现存 libc；不替换线程数函数。Python audit 禁网络/额外进程/SDK，数值库实际线程数在LP前后检查为1，未声称这些快照等同内核线程历史硬隔离；硬CPU/内存是原进程限额。
++
++## 执行前 v2 保全修订
++
++v1完整源/入口/协议/封套已Library保全，科学执行0。v2仅修复失败记录：完整alias组与全部成员/界/见证继续保存在EXACT_H_ALIAS_GROUPS.json；最终RESULT只引用该文件pin、失败组总数及全部失败位置，避免重复嵌入全部组而超过131072B。local supervisor用scientific.get("status")保存缺少status的异常终态。原12数据、数学约束、计数、唯一key、最多一次LP/一个候选和全部预算不变；不重算任何科学结果。
+--- v1/protocol
++++ v2/protocol
+@@ -135,9 +135,9 @@
+   "maximum_total_scientific_output_bytes": 8388608,
+   "maximum_unique_endpoint_enclosures": 4542,
+   "method": {
+-    "bytes": 8454,
++    "bytes": 8993,
+     "name": "METHOD_FOR_REVIEW.md",
+-    "sha256": "3f35105a525f835df159c746b1c3aeec829de5f6faef4303f2baffbfa1e848d2"
++    "sha256": "da0ebbe73c88d72dcd15c557ac09d926b737bab5208c8466c18889d3b3deb2e2"
+   },
+   "normal_route": "ordinary Colab private-input v14; no inline cap bypass",
+   "numeric_helper": {
+@@ -147,6 +147,8 @@
+   },
+   "original_states": 2288,
+   "paired_protocol_sha256": "af2a6664f6fa44b76be78dc282544cb8074c35d09e59e18f73c1ee3444c22a87",
++  "preparation_revision": 2,
++  "previous_unexecuted_protocol_sha256": "d973353b4a2ad8de36aab6ca5f1d3a44b7d6254fd92745d8ffaf0e5b52fcede8",
+   "protected_checkpoint_byte_ranges_half_open": [
+     [
+       17384,
+@@ -220,9 +222,10 @@
+   "selected_comparisons": 7515,
+   "selected_states": 2271,
+   "unconstrained_states": 17,
++  "v1_scientific_executions": 0,
+   "worker": {
+-    "bytes": 29241,
++    "bytes": 29380,
+     "name": "protected_b49.py",
+-    "sha256": "0481b3e4df6969bb8166d861dc5d5473bba82df99e022ff3096d567b3e6dd566"
++    "sha256": "9ce70c222c2d57aa526a616b10bbcd1eaab2cc8801e1e3e854b8c8ac60234f33"
+   }
+ }
+--- v1/entry
++++ v2/entry
+@@ -3,8 +3,8 @@
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ KEY="wsp601614-belief49-protected2271-20261220-v1"
+-PROTOCOL_SHA="d973353b4a2ad8de36aab6ca5f1d3a44b7d6254fd92745d8ffaf0e5b52fcede8"
+-WORKER_SHA="0481b3e4df6969bb8166d861dc5d5473bba82df99e022ff3096d567b3e6dd566"
++PROTOCOL_SHA="e88247d0a9e2d1da6354ff045c7aa4adb80ceaeb901caa94f4f58cef9cd9d021"
++WORKER_SHA="9ce70c222c2d57aa526a616b10bbcd1eaab2cc8801e1e3e854b8c8ac60234f33"
+ def need(v,m):
+  if not v:raise ValueError(m)
+ def sha(b):return hashlib.sha256(b).hexdigest()
+--- v1/supervisor
++++ v2/supervisor
+@@ -154,7 +154,7 @@
+  "cloud_result_claimed":False,"dispatch_attempted":attempted,"child_started":started,"child_stopped":stopped,"child_exit_code":exit_code,
+  "scientific_completed":good,"ideal_protected2271_candidate_verified":bool(good and scientific.get("ideal_protected2271_R4_eta_feasibility_verified")),
+  "ideal_protected_B49_excluded":bool(good and scientific.get("ideal_protected_B49_excluded")),
+- "scientific_status":None if scientific is None else scientific["status"],"input_and_source_pins_unchanged":source_unchanged,
++ "scientific_status":None if scientific is None else scientific.get("status"),"input_and_source_pins_unchanged":source_unchanged,
+  "wall_seconds":time.monotonic()-start,"timed_out":timed_out,
+  "parent_RUSAGE_CHILDREN_CPU_delta_seconds":after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
+  "parent_RUSAGE_CHILDREN_scope":"Parent reaped-child delta; not a kernel aggregate CPU quota.",

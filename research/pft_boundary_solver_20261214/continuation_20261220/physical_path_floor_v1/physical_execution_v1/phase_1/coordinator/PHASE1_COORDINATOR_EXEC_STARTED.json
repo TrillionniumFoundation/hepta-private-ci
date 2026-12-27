@@ -1,0 +1,35 @@
+{
+  "schema": "pft.physical-path-floor.coordinator-exec-start.v1",
+  "phase": 1,
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "-u",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/physical_path_floor_v1/run_local_stage.py",
+    "phase1",
+    "--model",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/model/pythia-14m",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/prepared_v1",
+    "--source-commit",
+    "4e434a54af16801763835e65979decbad6fe69e0"
+  ],
+  "source_freeze_sha256": "2b8a4f34406dc8dd622189da1a4d12ab8ba9e66031739a8c63b7c90729b413bc",
+  "published_input_manifest_commit": "aad17b032561d5a5eeac15e7b164dbdf8ab6621c",
+  "resource_observation": {
+    "cpu_max": "100000 100000",
+    "memory_max": "1073741824",
+    "nice": 15
+  },
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "MALLOC_ARENA_MAX": "2"
+  },
+  "outer_timeout_seconds": 60,
+  "exec_unix_seconds": 1797826071.730826,
+  "pid_before_exec": 1370558,
+  "automatic_retries": 0
+}

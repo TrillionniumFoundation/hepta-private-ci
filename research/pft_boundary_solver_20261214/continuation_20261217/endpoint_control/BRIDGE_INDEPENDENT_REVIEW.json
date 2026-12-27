@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.endpoint-discrete-bridge.independent-review.v1",
+  "reviewed_proof_original_blob": "a516f627507a9565fc4d4f06d67eae416835d3d4",
+  "accepted_proof_blob": "d7d246b16514d5b0a6eb844ba5db250428e70fb3",
+  "review_kind": "Analytical derivation plus fixed source readback; no new code execution",
+  "accepted": true,
+  "mathematical_checks": [
+    "Rank-one derivatives A' and A'' have norms |b|v and 2b^2v in the moving orthogonal plane.",
+    "Shared affine K' and K'' bounds are |b(t)|v and |b(t)|v^2.",
+    "Duhamel first-order bound uses one e^(vT) factor and integrated midpoint distance Delta^2/4.",
+    "Second-order cancellation uses integral(s-m)=0; remainder M2 Delta^3/24 and varying propagator vL Delta^3/6.",
+    "Exact homogeneous grid transition follows the constant upper-triangular semigroup conjugated by the moving frame.",
+    "Affine h''=v^2 h yields the exact left-endpoint grid transfer; stable evaluation still needs a coefficient error bound.",
+    "Generator, stored-step, input and local execution errors propagate deterministically without assumed independence.",
+    "Finite precision can defeat further subdivision; endpoint range does not imply homogeneous trajectory range.",
+    "Affine state hyperbolic interpolation lies in convex hull of 0,x,y; quantized execution needs its own prefix margin."
+  ],
+  "source_readback": {
+    "cell_head": {
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "bytes": 11391,
+      "hex": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+    },
+    "shared_encoder": {
+      "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "hex": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+    },
+    "head_learning_contract": {
+      "git_blob": "953f7185668b9d669e24e1f1ea8102303a208619",
+      "bytes": 9574,
+      "hex": "f42eec4f6025f8a02803671a4f0429f6879d403dff18e0e7a54e8e7a2578d171"
+    }
+  },
+  "native_source_findings": {
+    "q_bits": 24,
+    "division": "integer checked_div truncates toward zero; one row-final division",
+    "successful_row_error_strictly_less_than": "2^-24",
+    "input_parameter_output_absolute_bound": 8,
+    "uncertainty_nonnegative": true,
+    "cell_input_width_max": 4096,
+    "action_width_max": 16,
+    "learning_feature_width_max": 64
+  },
+  "new_hia_lowering_executed": false,
+  "new_cell_graph_executed": false,
+  "new_training_result": false
+}

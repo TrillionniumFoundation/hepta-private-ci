@@ -1,0 +1,14 @@
+{
+  "request": {
+    "cmd": "python - <<'PY'\nfrom pathlib import Path\nimport json,subprocess,sys,time,hashlib,os\np=Path('wsp_D8_v92_official_holdout_source');src=p/'analyze_official_source.py';spec={'argv':[sys.executable,str(src)],'timeout_seconds':15,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'new_model_editor_DAG_calls':0}\nwith (p/'DATA_AUDIT_EXECUTION_INTENT.json').open('x') as f:json.dump(spec,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\nt=time.monotonic();r=subprocess.run(spec['argv'],capture_output=True,text=True,timeout=15)\nwith (p/'DATA_AUDIT_EXECUTION_RESPONSE.json').open('x') as f:json.dump({'request':spec,'exit_code':r.returncode,'stdout':r.stdout,'stderr':r.stderr,'parent_wall_seconds':time.monotonic()-t},f,ensure_ascii=False,indent=2);f.write('\\n')\nprint(r.stdout);print(r.stderr,file=sys.stderr);raise SystemExit(r.returncode)\nPY",
+    "max_output_tokens": 2600,
+    "yield_time_ms": 1000
+  },
+  "response": {
+    "chunk_id": "9f3479",
+    "wall_time_seconds": 1.001407007,
+    "session_id": 70323,
+    "original_token_count": 0,
+    "output": ""
+  }
+}

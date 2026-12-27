@@ -1,0 +1,131 @@
+hia-asm.v1 hepta.hia.program.v8 pft_int16_gate33_v1
+fn read_signed16(source:readbuf,index:usize) -> (i64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(index,one)
+  lo:u8 = buffer.load(source,index)
+  hi:u8 = buffer.load(source,next)
+  low:i64 = int.cast(lo) {"mode":"wrap"}
+  high:i64 = int.cast(hi) {"mode":"wrap"}
+  base:i64 = const() {"value":256}
+  signbit:i64 = const() {"value":32768}
+  modulus:i64 = const() {"value":65536}
+  highpart:i64 = int.mul.checked(high,base)
+  unsigned:i64 = int.add.checked(low,highpart)
+  negative:bool = compare.ge(unsigned,signbit)
+  signed:i64 = int.sub.checked(unsigned,modulus)
+  value:i64 = select(negative,signed,unsigned)
+  ret(value)
+end
+fn read_threshold(source:readbuf,index:usize) -> (i64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize)
+  one:usize = const() {"value":1}
+  p1:usize = int.add.checked(index,one)
+  p2:usize = int.add.checked(p1,one)
+  p3:usize = int.add.checked(p2,one)
+  p4:usize = int.add.checked(p3,one)
+  p5:usize = int.add.checked(p4,one)
+  p6:usize = int.add.checked(p5,one)
+  p7:usize = int.add.checked(p6,one)
+  b0:u8 = buffer.load(source,index)
+  b1:u8 = buffer.load(source,p1)
+  b2:u8 = buffer.load(source,p2)
+  b3:u8 = buffer.load(source,p3)
+  b4:u8 = buffer.load(source,p4)
+  b5:u8 = buffer.load(source,p5)
+  b6:u8 = buffer.load(source,p6)
+  b7:u8 = buffer.load(source,p7)
+  zero8:u8 = const() {"value":0}
+  bad5:bool = compare.ne(b5,zero8)
+  bad6:bool = compare.ne(b6,zero8)
+  bad7:bool = compare.ne(b7,zero8)
+  bad56:bool = bool.or(bad5,bad6)
+  bad_high:bool = bool.or(bad56,bad7)
+  a0:i64 = int.cast(b0) {"mode":"wrap"}
+  a1:i64 = int.cast(b1) {"mode":"wrap"}
+  a2:i64 = int.cast(b2) {"mode":"wrap"}
+  a3:i64 = int.cast(b3) {"mode":"wrap"}
+  a4:i64 = int.cast(b4) {"mode":"wrap"}
+  w1:i64 = const() {"value":256}
+  w2:i64 = const() {"value":65536}
+  w3:i64 = const() {"value":16777216}
+  w4:i64 = const() {"value":4294967296}
+  v1:i64 = int.mul.checked(a1,w1)
+  v2:i64 = int.mul.checked(a2,w2)
+  v3:i64 = int.mul.checked(a3,w3)
+  v4:i64 = int.mul.checked(a4,w4)
+  s1:i64 = int.add.checked(a0,v1)
+  s2:i64 = int.add.checked(s1,v2)
+  s3:i64 = int.add.checked(s2,v3)
+  total:i64 = int.add.checked(s3,v4)
+  cap:i64 = const() {"value":549739036801}
+  too_large:bool = compare.gt(total,cap)
+  invalid:bool = bool.or(bad_high,too_large)
+  negative_one:i64 = const() {"value":-1}
+  result:i64 = select(invalid,negative_one,total)
+  ret(result)
+end
+fn pft_gate33(query:readbuf,records:readbuf,count:i64) -> (u32) effects(read,trap) entry(entry)
+block entry(query:readbuf,records:readbuf,count:i64)
+  qlen:usize = buffer.len(query)
+  required:usize = const() {"value":256}
+  one:i64 = const() {"value":1}
+  maximum:i64 = const() {"value":33}
+  bad_query:bool = compare.ne(qlen,required)
+  bad_low:bool = compare.lt(count,one)
+  bad_high:bool = compare.gt(count,maximum)
+  bad_count:bool = bool.or(bad_low,bad_high)
+  invalid:bool = bool.or(bad_query,bad_count)
+  branch invalid invalid_input() prepare(query,records,count)
+block prepare(prepare_q:readbuf,prepare_cells:readbuf,prepare_count:i64)
+  prepare_n:usize = int.cast(prepare_count) {"mode":"wrap"}
+  prepare_stride:usize = const() {"value":264}
+  prepare_required:usize = int.mul.checked(prepare_n,prepare_stride)
+  prepare_actual:usize = buffer.len(prepare_cells)
+  prepare_invalid:bool = compare.ne(prepare_actual,prepare_required)
+  prepare_zero:usize = const() {"value":0}
+  branch prepare_invalid invalid_input() outer(prepare_q,prepare_cells,prepare_n,prepare_zero)
+block outer(outer_q:readbuf,outer_cells:readbuf,outer_n:usize,outer_cell:usize)
+  outer_more:bool = compare.lt(outer_cell,outer_n)
+  branch outer_more begin_cell(outer_q,outer_cells,outer_n,outer_cell) all_outside()
+block begin_cell(begin_cell_q:readbuf,begin_cell_cells:readbuf,begin_cell_n:usize,begin_cell_cell:usize)
+  begin_cell_stride:usize = const() {"value":264}
+  begin_cell_coordinates:usize = const() {"value":256}
+  begin_cell_base:usize = int.mul.checked(begin_cell_cell,begin_cell_stride)
+  begin_cell_threshold_at:usize = int.add.checked(begin_cell_base,begin_cell_coordinates)
+  begin_cell_threshold:i64 = call(begin_cell_cells,begin_cell_threshold_at) {"function":"read_threshold"}
+  begin_cell_zero:i64 = const() {"value":0}
+  begin_cell_invalid:bool = compare.lt(begin_cell_threshold,begin_cell_zero)
+  begin_cell_start:usize = const() {"value":0}
+  branch begin_cell_invalid invalid_input() inner(begin_cell_q,begin_cell_cells,begin_cell_n,begin_cell_cell,begin_cell_base,begin_cell_threshold,begin_cell_start,begin_cell_zero)
+block inner(inner_q:readbuf,inner_cells:readbuf,inner_n:usize,inner_cell:usize,inner_base:usize,inner_threshold:i64,inner_at:usize,inner_total:i64)
+  inner_length:usize = const() {"value":256}
+  inner_more:bool = compare.lt(inner_at,inner_length)
+  branch inner_more body(inner_q,inner_cells,inner_n,inner_cell,inner_base,inner_threshold,inner_at,inner_total) done_cell(inner_q,inner_cells,inner_n,inner_cell,inner_threshold,inner_total)
+block body(body_q:readbuf,body_cells:readbuf,body_n:usize,body_cell:usize,body_base:usize,body_threshold:i64,body_at:usize,body_total:i64)
+  body_center_at:usize = int.add.checked(body_base,body_at)
+  body_qvalue:i64 = call(body_q,body_at) {"function":"read_signed16"}
+  body_cvalue:i64 = call(body_cells,body_center_at) {"function":"read_signed16"}
+  body_difference:i64 = int.sub.checked(body_qvalue,body_cvalue)
+  body_square:i64 = int.mul.checked(body_difference,body_difference)
+  body_updated:i64 = int.add.checked(body_total,body_square)
+  body_two:usize = const() {"value":2}
+  body_next:usize = int.add.checked(body_at,body_two)
+  jump inner(body_q,body_cells,body_n,body_cell,body_base,body_threshold,body_next,body_updated)
+block done_cell(done_cell_q:readbuf,done_cell_cells:readbuf,done_cell_n:usize,done_cell_cell:usize,done_cell_threshold:i64,done_cell_total:i64)
+  done_cell_uncertain:bool = compare.lt(done_cell_total,done_cell_threshold)
+  branch done_cell_uncertain needs_f64() advance(done_cell_q,done_cell_cells,done_cell_n,done_cell_cell)
+block advance(advance_q:readbuf,advance_cells:readbuf,advance_n:usize,advance_cell:usize)
+  advance_one:usize = const() {"value":1}
+  advance_next:usize = int.add.checked(advance_cell,advance_one)
+  jump outer(advance_q,advance_cells,advance_n,advance_next)
+block all_outside()
+  all_outside_zero:u32 = const() {"value":0}
+  ret(all_outside_zero)
+block needs_f64()
+  needs_f64_one:u32 = const() {"value":1}
+  ret(needs_f64_one)
+block invalid_input()
+  invalid_input_two:u32 = const() {"value":2}
+  ret(invalid_input_two)
+end

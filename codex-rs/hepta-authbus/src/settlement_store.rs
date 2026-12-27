@@ -24,6 +24,11 @@ use crate::authority_store::u64_bytes;
 use crate::quota_store::load_quota;
 use crate::quota_store::load_reservation;
 
+enum DispatchTransition {
+    RecordOrRepeat,
+    ClaimForExecution,
+}
+
 impl AuthBusAuthorityStore {
     pub async fn mark_dispatch_attempted(
         &self,
@@ -31,6 +36,41 @@ impl AuthBusAuthorityStore {
         expected_revision: u64,
         dispatch_digest: Digest32,
         time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.transition_dispatch(
+            reservation_id,
+            expected_revision,
+            dispatch_digest,
+            time,
+            DispatchTransition::RecordOrRepeat,
+        )
+        .await
+    }
+
+    pub(crate) async fn claim_dispatch_attempt(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+    ) -> Result<QuotaReservation, AuthBusAuthorityError> {
+        self.transition_dispatch(
+            reservation_id,
+            expected_revision,
+            dispatch_digest,
+            time,
+            DispatchTransition::ClaimForExecution,
+        )
+        .await
+    }
+
+    async fn transition_dispatch(
+        &self,
+        reservation_id: &StableId,
+        expected_revision: u64,
+        dispatch_digest: Digest32,
+        time: TrustedTimeSample,
+        transition: DispatchTransition,
     ) -> Result<QuotaReservation, AuthBusAuthorityError> {
         if expected_revision == 0 || dispatch_digest.is_zero() {
             return Err(AuthBusAuthorityError::InvalidInput(
@@ -46,7 +86,8 @@ impl AuthBusAuthorityStore {
         }
         let quota = load_quota(&mut tx, &reservation.quota_key).await?;
         require_current_policy(&mut tx, &reservation, &quota, &time).await?;
-        if reservation.state == ReservationState::DispatchAttempted
+        if matches!(transition, DispatchTransition::RecordOrRepeat)
+            && reservation.state == ReservationState::DispatchAttempted
             && reservation.dispatch_digest == Some(dispatch_digest)
         {
             tx.commit().await.map_err(storage)?;

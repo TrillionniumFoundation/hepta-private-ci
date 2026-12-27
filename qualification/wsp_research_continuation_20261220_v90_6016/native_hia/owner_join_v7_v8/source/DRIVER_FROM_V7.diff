@@ -1,0 +1,241 @@
+--- executed_v7
++++ proposed_v8
+@@ -1,6 +1,6 @@
+ # Copyright 2026 TrillionniumFoundation
+ # SPDX-License-Identifier: Apache-2.0
+-"""One fresh normal HIA owner, one returned F32 word, one immutable inverse.
++"""Join the existing HIA owner and original read job, then one immutable inverse.
+ 
+ No module import below can dispatch this lifecycle. The reviewed executable
+ entry requires the exact separately frozen protocol SHA-256.
+@@ -142,6 +142,7 @@
+         self.client = None
+         self.first_hia = {}
+         self.bound_jobs = {}
++        self.read_jobs = {}
+ 
+     def save(self, name, value):
+         exclusive(self.output_root / name, encoded(value))
+@@ -150,9 +151,25 @@
+         need(time.monotonic() + seconds <= self.deadline, "COOPERATIVE_RPC_ADMISSION_DEADLINE")
+ 
+     def call(self, label, tool, args, seconds, counter=None):
+-        need(tool in {"hia_read", "rea_inspect_model", "weight_hia_cohort_patch",
+-                      "weight_hia_cohort_restore", "weight_hia_cohort_status"},
+-             "CONTINUATION_CANNOT_DISPATCH_EVALUATE_VERIFY_EMIT_OR_PROCESS")
++        if tool in {"process_wait", "process_read"}:
++            job_id = args.get("job_id")
++            need(job_id in self.read_jobs and args.get("host") == "x230",
++                 "ONLY_REGISTERED_ACCEPTED_READ_JOBS_CAN_BE_OBSERVED")
++            accepted_label = self.read_jobs[job_id]["label"]
++            if tool == "process_wait":
++                need(set(args) == {"host", "job_id", "timeout_seconds"}
++                     and args["timeout_seconds"] == 30 and counter == "original_job_wait"
++                     and label.startswith(accepted_label + "_WAIT_"), "EXACT_READ_WAIT_SCOPE")
++            else:
++                need(set(args) == {"host", "job_id", "stdout_offset", "stderr_offset", "limit"}
++                     and args["limit"] == 16384 and counter == "original_job_read"
++                     and label.startswith(accepted_label + "_WORKER_READ_")
++                     and all(type(args[n]) is int and args[n] >= 0 for n in ["stdout_offset", "stderr_offset"]),
++                     "EXACT_READ_LOG_SCOPE")
++        else:
++            need(tool in {"hia_read", "rea_inspect_model", "weight_hia_cohort_patch",
++                          "weight_hia_cohort_restore", "weight_hia_cohort_status"},
++                 "CONTINUATION_CANNOT_DISPATCH_EVALUATE_VERIFY_EMIT_OR_PROCESS_START")
+         need(label not in self.labels and re.fullmatch("[A-Za-z0-9_]+", label), "UNIQUE_CALL_LABEL")
+         self.labels.add(label)
+         self.check_time(seconds)
+@@ -215,18 +232,102 @@
+                 return {name: bytes(body) for name, body in accumulated.items()}
+         raise ValueError("ORIGINAL_LOG_EXCEEDS_FROZEN_PAGE_CAP")
+ 
++    def read_request_identity(self, args):
++        binding = self.protocol["read_report_binding"]
++        body = {"schema": "hia-agent-worker-request-v1", "tool": "hia_read",
++                "arguments": args, "profile_sha256": binding["profile_sha256"],
++                "catalog_sha256": binding["catalog_sha256"]}
++        return sha(canonical(body))
++
++    def read_response(self, response, args):
++        need(set(response) == {"contract_version", "request_id", "result", "status"}
++             and response["contract_version"] == "hepta.hia.agent-native.v1"
++             and response["status"] == "completed"
++             and type(response["request_id"]) is str
++             and re.fullmatch("r-[0-9a-f]{64}", response["request_id"]),
++             "CLOSED_SUCCESSFUL_ORIGINAL_READ_RESPONSE")
++        result = response["result"]
++        need(type(result) is dict and set(result) == {"artifact", "content", "encoding", "next_cursor"}
++             and result["artifact"] == args["artifact"]
++             and type(result["content"]) is str
++             and result["encoding"] in {"utf8", "base64"}
++             and (result["next_cursor"] is None
++                  or (type(result["next_cursor"]) is str and 0 < len(result["next_cursor"]) <= 256)),
++             "CLOSED_READ_PAGE_AND_ORIGINAL_ARTIFACT")
++        self.verify.exact_ref(result["artifact"])
++        return result
++
+     def hia(self, label, tool, args, counter):
+         need(tool == "hia_read" and counter == "hia_read_page", "CONTINUATION_READ_ONLY_DOMAIN")
+         need(label not in self.first_hia, "NO_SECOND_FIRST_DOMAIN_CALL")
+         self.first_hia[label] = {"tool": tool, "arguments": copy.deepcopy(args)}
+-        result = self.call(label, tool, args, 180, counter=counter)
+-        # Observed hia_read is synchronous. An accepted/unknown reply is a stop,
+-        # not permission to wait, reissue the read, or continue to parameter work.
+-        need(result["status"] == "completed", "SYNCHRONOUS_HIA_READ_REQUIRED_NO_WAIT_OR_REISSUE")
+-        return result["result"]
++        expected_request = self.read_request_identity(args)
++        pending = self.protocol["pending_read_operations"].get(label)
++        if pending is not None:
++            # The original read was already sent. Only its existing job is
++            # observed; no second hia_read request is issued for this page.
++            need(pending["intent"]["tool"] == tool
++                 and pending["intent"]["arguments"] == args
++                 and pending["intent"]["automatic_retry"] is False,
++                 "EXACT_PREVIOUSLY_ACCEPTED_READ_ARGUMENTS")
++            first = pending["accepted_reply"]
++            self.save(label + "_REUSED_ORIGINAL_ACCEPTANCE.json", pending)
++        else:
++            first = self.call(label, tool, args, 180, counter=counter)
++        if first["status"] == "completed":
++            need(pending is None, "PINNED_PENDING_READ_REQUIRES_ITS_ORIGINAL_JOB")
++            return self.read_response(first, args)
++        need(set(first) == {"contract_version", "request_id", "status", "operation"}
++             and first["contract_version"] == "hepta.hia.agent-native.v1"
++             and first["status"] == "accepted"
++             and first["request_id"] == "hia_" + expected_request,
++             "UNKNOWN_OR_REJECTED_READ_STOPS_WITHOUT_REISSUE")
++        operation = first["operation"]
++        need(type(operation) is dict
++             and set(operation) == {"host", "job_id", "request_sha256", "report_artifact"}
++             and operation["host"] == "x230"
++             and operation["request_sha256"] == expected_request
++             and operation["report_artifact"] is None
++             and type(operation["job_id"]) is str
++             and re.fullmatch("[A-Za-z0-9_-]{1,128}", operation["job_id"]),
++             "EXACT_ACCEPTED_READ_WORKER_BINDING")
++        job_id = operation["job_id"]
++        need(job_id not in self.read_jobs, "ONE_ORIGINAL_JOB_PER_READ_PAGE")
++        self.read_jobs[job_id] = {"operation": copy.deepcopy(operation),
++                                  "arguments": copy.deepcopy(args), "label": label}
++        status = self.wait_original(label, job_id)
++        logs = self.read_original_logs(label + "_WORKER", job_id, status, max_pages=4)
++        need(logs["stderr"] == b"", "ORIGINAL_READ_WORKER_NO_ERROR")
++        report = strict(logs["stdout"])
++        need(type(report) is dict and set(report) == {
++            "schema", "tool", "request_sha256", "profile_sha256", "catalog_sha256",
++            "worker_sha256", "backend_sha256", "complete", "response"},
++            "EXACT_LEGACY_READ_REPORT_FIELD_SET")
++        binding = self.protocol["read_report_binding"]
++        need(report["schema"] == "hia-agent-worker-report-v1"
++             and report["tool"] == "hia_read"
++             and report["complete"] is True
++             and report["request_sha256"] == expected_request
++             and all(report[name] == binding[name] for name in binding),
++             "FULL_ORIGINAL_READ_REPORT_MATCHES_REQUEST_PROFILE_AND_INSTALLATION")
++        observed = self.read_response(report["response"], args)
++        self.bound_jobs[label] = {"operation": operation, "status": status,
++                                  "worker_report_sha256": sha(logs["stdout"]),
++                                  "worker_report_bytes": len(logs["stdout"]),
++                                  "hia_read_reissued": False}
++        self.save(label + "_ORIGINAL_WORKER_READ_JOIN.json", self.bound_jobs[label])
++        return observed
++
+ 
+     def retain_issued_json(self, label, reference):
+         self.verify.exact_ref(reference)
++        retained = self.protocol["retained_issued_documents"].get(label)
++        if retained is not None:
++            need(reference == retained["reference"], "EXACT_PREVIOUSLY_ISSUED_DOCUMENT_REFERENCE")
++            body = stable(Path(retained["pin"]["path"]), 1048576, retained["pin"])
++            need(sha(body) == reference["sha256"], "COMPLETE_RETAINED_ISSUED_DOCUMENT")
++            exclusive(self.output_root / "evidence" / (label + ".json"), body)
++            return strict(body)
+         args = {"catalog_sha256": self.protocol["catalog_sha256"], "artifact": reference, "max_bytes": 65536}
+         body = bytearray()
+         previous_cursors = set()
+@@ -455,7 +556,7 @@
+     protocol_bytes = stable(output / "CONTINUATION_PROTOCOL.json", 1048576)
+     need(sha(protocol_bytes) == sys.argv[1], "EXACT_CONTINUATION_PROTOCOL")
+     protocol = strict(protocol_bytes)
+-    need(protocol["schema"] == "hepta.owned-hia-one-word.retained-continuation.v7"
++    need(protocol["schema"] == "hepta.owned-hia-one-word.retained-async-continuation.v8"
+          and str(output) == protocol["output_root"] and protocol["state"] == "FROZEN_NOT_EXECUTED",
+          "FROZEN_CONTINUATION_SCOPE")
+     authority = Path(protocol["authority_root"])
+@@ -477,7 +578,7 @@
+     previous = strict(before[str(authority / "RESULT.json")])
+     need(previous["status"] == "FAILED_OR_UNKNOWN"
+          and previous["error"] == {"type":"FileNotFoundError", "message":protocol["original_error_message"]}
+-         and previous["call_attempts"] == protocol["original_call_attempts"]
++         and previous["call_attempts"] == protocol["first_call_attempts"]
+          and previous["source_unchanged_check_completed"] is True
+          and previous["old_history_config_unchanged"] is True
+          and previous["runtime_close"]["exit_observed"] is True
+@@ -515,8 +616,40 @@
+             journal = authority / "controller-state/weight-cohort-journal-v1" / ("f32-hia-v1-" + request_id)
+             no_links(journal)
+             need(not journal.exists(), "EXISTING_PARAMETER_JOURNAL_REFUSED")
++    prior_root = Path(protocol["previous_continuation_root"])
++    prior = strict(before[str(prior_root / "RESULT.json")])
++    need(prior["status"] == "FAILED_OR_UNKNOWN"
++         and prior["error"] == {"type":"ValueError", "message":"SYNCHRONOUS_HIA_READ_REQUIRED_NO_WAIT_OR_REISSUE"}
++         and prior["continuation_call_attempts"] == {"hia_read_page":2}
++         and prior["cumulative_call_attempts"] == protocol["original_call_attempts"]
++         and prior["old_history_config_owner_unchanged"] is True
++         and prior["source_unchanged_check_completed"] is True
++         and prior["runtime_close"]["exit_observed"] is True
++         and prior["runtime_close"]["exit_code"] == 0
++         and prior["runtime_close"]["forced_signal_sent"] is False,
++         "EXACT_PREVIOUS_READ_ONLY_ASYNC_STOP")
++    need(prior["sum_active_driver_wall_seconds"] == protocol["original_active_wall_seconds"]
++         and prior["prior_active_wall_seconds"] == previous["wall_seconds"],
++         "RETAIN_ALL_PREVIOUS_ACTIVE_WALL")
++    prior_requests = {}
++    prior_trace = before[str(prior_root / "MCP_TRANSCRIPT.jsonl")]
++    need(prior_trace.endswith(b"\n"), "COMPLETE_PREVIOUS_TRACE_LINE")
++    for line in prior_trace.splitlines():
++        row = strict(line)
++        need(row["direction"] in {"request", "response"}, "PREVIOUS_TRACE_DIRECTION")
++        if row["direction"] == "request" and row["message"].get("method") == "tools/call":
++            name = row["message"]["params"]["name"]
++            prior_requests[name] = prior_requests.get(name, 0) + 1
++    need(prior_requests == {"hia_read":2}, "PREVIOUS_FULL_TRACE_HAS_ONLY_TWO_READS")
++    prior_stdout = before[str(prior_root / "MCP_STDOUT.jsonl")]
++    need(prior_stdout.endswith(b"\n"), "COMPLETE_PREVIOUS_STDOUT_LINE")
++    for line in prior_stdout.splitlines(): strict(line)
++    pending = protocol["pending_read_operations"]["MEASUREMENTS_PAGE_0"]
++    need(pending["intent"] == strict(before[str(prior_root / "MEASUREMENTS_PAGE_0_INTENT.json")])
++         and pending["accepted_reply"] == strict(before[str(prior_root / "MEASUREMENTS_PAGE_0_REPLY.json")]),
++         "ORIGINAL_ACCEPTED_READ_BINDING_UNCHANGED")
+     no_previous_parameter_journal()
+-    exclusive(output / "RUN_ONCE_CLAIM.json", encoded({"schema":"hepta.owned-hia-one-word.continuation-claim.v7",
++    exclusive(output / "RUN_ONCE_CLAIM.json", encoded({"schema":"hepta.owned-hia-one-word.continuation-claim.v8",
+         "protocol_sha256":sys.argv[1],"pid":os.getpid(),"automatic_retry":False,
+         "same_original_authority":True,"new_evaluation_calls":0,"maximum_first_patch_calls":1,"maximum_inverse_calls":1}))
+     evidence = output / "evidence"
+@@ -526,13 +659,13 @@
+     directory_fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+     try: os.fsync(directory_fd)
+     finally: os.close(directory_fd)
+-    helper = load_exact_module("native_stdio_retained_v7", before[str(authority / "native_stdio.py")], authority / "native_stdio.py")
+-    verify = load_exact_module("verify_one_word_retained_v7", before[str(authority / "verify_one_word.py")], authority / "verify_one_word.py")
++    helper = load_exact_module("native_stdio_retained_v8", before[str(authority / "native_stdio.py")], authority / "native_stdio.py")
++    verify = load_exact_module("verify_one_word_retained_v8", before[str(authority / "verify_one_word.py")], authority / "verify_one_word.py")
+     lifecycle = Lifecycle(authority, output, protocol, sys.argv[1], helper, verify)
+     # Called again by main after normal initialize and just before first patch;
+     # the normal controller inventory lock is held at that point.
+     lifecycle.parameter_journal_preflight = no_previous_parameter_journal
+-    result = {"schema":"hepta.owned-hia-one-word.continuation-result.v7","status":"FAILED_OR_UNKNOWN",
++    result = {"schema":"hepta.owned-hia-one-word.continuation-result.v8","status":"FAILED_OR_UNKNOWN",
+         "protocol_sha256":sys.argv[1],"original_failed_result_sha256":protocol["original_failed_result_sha256"],
+         "original_evaluation_job_id":protocol["original_evaluation_job_id"],
+         "new_hia_evaluations":0,"new_worker_namespace_calls":0,"old_owner_copied":False,
+@@ -578,6 +711,8 @@
+         result["prior_active_wall_seconds"] = protocol["original_active_wall_seconds"]
+         result["sum_active_driver_wall_seconds"] = result["wall_seconds"] + protocol["original_active_wall_seconds"]
+         result["elapsed_time_between_controllers_is_not_active_wall"] = True
++        result["read_only_jobs_known"] = lifecycle.read_jobs
++        result["read_only_jobs_joined"] = lifecycle.bound_jobs
+         result["phase_prefix"] = sorted(lifecycle.labels)
+         exclusive(output / "RESULT.json", encoded(result))
+         print(json.dumps({"status":result["status"],"result_sha256":sha(encoded(result)),

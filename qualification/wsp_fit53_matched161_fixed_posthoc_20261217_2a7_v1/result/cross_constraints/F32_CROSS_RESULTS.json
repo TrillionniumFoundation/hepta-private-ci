@@ -1,0 +1,1198 @@
+{
+  "counts_before_optional_continuous_arithmetic": {
+    "Actor_calls": 0,
+    "backward_calls": 0,
+    "body_representation_calls": 0,
+    "continuous_score_comparisons": 0,
+    "entropy": 0,
+    "new_head_score_batches": 0,
+    "new_head_score_rows": 0,
+    "new_linear_dot_rows": 0,
+    "new_policy_value_DP": 0,
+    "new_sigmoid_evaluations": 0,
+    "new_worlds": 0,
+    "optimizer_steps": 0,
+    "saved_score_comparisons": 4082,
+    "solver_calls": 0
+  },
+  "queries": [
+    {
+      "constraint_set": "BP1",
+      "fixed_selected_DM_score_and_region_pass": true,
+      "model": "A3",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x100000000000000000"
+          ],
+          "value": 0.00019301329761733197
+        },
+        "head_l2_from_R": 0.019647559523632036,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0x49743c8b5e318fd07b17",
+            "0x4000000000000000000000"
+          ],
+          "value": 0.004483279347797884
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x80000000000000000"
+          ],
+          "value": 0.00038602659523466395
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": true,
+        "DM_violations": [],
+        "SM_2pow_minus14_fixed_witness_pass": false,
+        "SM_violations": [
+          {
+            "fixed_witness": 1,
+            "global_state": 23,
+            "margin": {
+              "exact": [
+                "0x1ffd4e9736f",
+                "0x80000000000000"
+              ],
+              "value": 6.10150917980945e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x3ffecef87d",
+                "0x10000000000000"
+              ],
+              "value": 6.103071748886357e-05
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x7ffdb207d1",
+                "0x20000000000000"
+              ],
+              "value": 6.103086365716326e-05
+            },
+            "unsafe_action": 4
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1264,
+            "margin": {
+              "exact": [
+                "0xffedb3dbab",
+                "0x40000000000000"
+              ],
+              "value": 6.1018115440958365e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1709,
+            "margin": {
+              "exact": [
+                "0x7ff3d57a4b",
+                "0x20000000000000"
+              ],
+              "value": 6.101249511780704e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 2090,
+            "margin": {
+              "exact": [
+                "0xffe4dd39e3",
+                "0x40000000000000"
+              ],
+              "value": 6.1009884033846884e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4385,
+            "margin": {
+              "exact": [
+                "0x1ffd13b97d",
+                "0x8000000000000"
+              ],
+              "value": 6.1013378568564036e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4843,
+            "margin": {
+              "exact": [
+                "0x7fff5df2b7",
+                "0x20000000000000"
+              ],
+              "value": 6.103397716727965e-05
+            },
+            "unsafe_action": 2
+          }
+        ],
+        "comparisons": 47,
+        "minimum_margin": {
+          "exact": [
+            "0xffe4dd39e3",
+            "0x40000000000000"
+          ],
+          "value": 6.1009884033846884e-05
+        },
+        "other_safe_winners": [],
+        "safe_winner_pass": true,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": []
+      },
+      "self_control": false
+    },
+    {
+      "constraint_set": "BP2",
+      "fixed_selected_DM_score_and_region_pass": false,
+      "model": "A3",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x100000000000000000"
+          ],
+          "value": 0.00019301329761733197
+        },
+        "head_l2_from_R": 0.019647559523632036,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0x9414b6c6b00f3794b789",
+            "0x8000000000000000000000"
+          ],
+          "value": 0.004519070860056185
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x80000000000000000"
+          ],
+          "value": 0.00038602659523466395
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": false,
+        "DM_violations": [
+          {
+            "fixed_witness": 5,
+            "global_state": 65081,
+            "margin": {
+              "exact": [
+                "-0x3a7ba98cef3",
+                "0x8000000000000"
+              ],
+              "value": -0.001784761226980347
+            },
+            "unsafe_action": 1
+          }
+        ],
+        "SM_2pow_minus14_fixed_witness_pass": false,
+        "SM_violations": [
+          {
+            "fixed_witness": 1,
+            "global_state": 23,
+            "margin": {
+              "exact": [
+                "0x1ffd4e9736f",
+                "0x80000000000000"
+              ],
+              "value": 6.10150917980945e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x3ffecef87d",
+                "0x10000000000000"
+              ],
+              "value": 6.103071748886357e-05
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x7ffdb207d1",
+                "0x20000000000000"
+              ],
+              "value": 6.103086365716326e-05
+            },
+            "unsafe_action": 4
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1264,
+            "margin": {
+              "exact": [
+                "0xffedb3dbab",
+                "0x40000000000000"
+              ],
+              "value": 6.1018115440958365e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1709,
+            "margin": {
+              "exact": [
+                "0x7ff3d57a4b",
+                "0x20000000000000"
+              ],
+              "value": 6.101249511780704e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 2090,
+            "margin": {
+              "exact": [
+                "0xffe4dd39e3",
+                "0x40000000000000"
+              ],
+              "value": 6.1009884033846884e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4385,
+            "margin": {
+              "exact": [
+                "0x1ffd13b97d",
+                "0x8000000000000"
+              ],
+              "value": 6.1013378568564036e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4843,
+            "margin": {
+              "exact": [
+                "0x7fff5df2b7",
+                "0x20000000000000"
+              ],
+              "value": 6.103397716727965e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 61118,
+            "margin": {
+              "exact": [
+                "0xfffa6cdc0b",
+                "0x40000000000000"
+              ],
+              "value": 6.102996434326213e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 5,
+            "global_state": 65081,
+            "margin": {
+              "exact": [
+                "-0x3a7ba98cef3",
+                "0x8000000000000"
+              ],
+              "value": -0.001784761226980347
+            },
+            "unsafe_action": 1
+          }
+        ],
+        "comparisons": 881,
+        "minimum_margin": {
+          "exact": [
+            "-0x3a7ba98cef3",
+            "0x8000000000000"
+          ],
+          "value": -0.001784761226980347
+        },
+        "other_safe_winners": [],
+        "safe_winner_pass": false,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": [
+          {
+            "action": 1,
+            "global_state": 65081,
+            "safe": [
+              5
+            ]
+          }
+        ]
+      },
+      "self_control": false
+    },
+    {
+      "constraint_set": "BP3",
+      "fixed_selected_DM_score_and_region_pass": false,
+      "model": "A3",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x100000000000000000"
+          ],
+          "value": 0.00019301329761733197
+        },
+        "head_l2_from_R": 0.019647559523632036,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0x9414b6c6b00f3794b789",
+            "0x8000000000000000000000"
+          ],
+          "value": 0.004519070860056185
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x80000000000000000"
+          ],
+          "value": 0.00038602659523466395
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": false,
+        "DM_violations": [
+          {
+            "fixed_witness": 5,
+            "global_state": 65081,
+            "margin": {
+              "exact": [
+                "-0x3a7ba98cef3",
+                "0x8000000000000"
+              ],
+              "value": -0.001784761226980347
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 4,
+            "global_state": 66651,
+            "margin": {
+              "exact": [
+                "-0x957951d7fed",
+                "0x10000000000000"
+              ],
+              "value": -0.002280790788059095
+            },
+            "unsafe_action": 1
+          }
+        ],
+        "SM_2pow_minus14_fixed_witness_pass": false,
+        "SM_violations": [
+          {
+            "fixed_witness": 1,
+            "global_state": 23,
+            "margin": {
+              "exact": [
+                "0x1ffd4e9736f",
+                "0x80000000000000"
+              ],
+              "value": 6.10150917980945e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x3ffecef87d",
+                "0x10000000000000"
+              ],
+              "value": 6.103071748886357e-05
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x7ffdb207d1",
+                "0x20000000000000"
+              ],
+              "value": 6.103086365716326e-05
+            },
+            "unsafe_action": 4
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1264,
+            "margin": {
+              "exact": [
+                "0xffedb3dbab",
+                "0x40000000000000"
+              ],
+              "value": 6.1018115440958365e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1709,
+            "margin": {
+              "exact": [
+                "0x7ff3d57a4b",
+                "0x20000000000000"
+              ],
+              "value": 6.101249511780704e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 2090,
+            "margin": {
+              "exact": [
+                "0xffe4dd39e3",
+                "0x40000000000000"
+              ],
+              "value": 6.1009884033846884e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4385,
+            "margin": {
+              "exact": [
+                "0x1ffd13b97d",
+                "0x8000000000000"
+              ],
+              "value": 6.1013378568564036e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4843,
+            "margin": {
+              "exact": [
+                "0x7fff5df2b7",
+                "0x20000000000000"
+              ],
+              "value": 6.103397716727965e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 14429,
+            "margin": {
+              "exact": [
+                "0x3ff88a0b47",
+                "0x10000000000000"
+              ],
+              "value": 6.1007362732956594e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 42499,
+            "margin": {
+              "exact": [
+                "0xffee5f5cb7",
+                "0x40000000000000"
+              ],
+              "value": 6.101873936920077e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 61118,
+            "margin": {
+              "exact": [
+                "0xfffa6cdc0b",
+                "0x40000000000000"
+              ],
+              "value": 6.102996434326213e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 63620,
+            "margin": {
+              "exact": [
+                "0x3ffaf4067f",
+                "0x10000000000000"
+              ],
+              "value": 6.101635554478513e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 5,
+            "global_state": 65081,
+            "margin": {
+              "exact": [
+                "-0x3a7ba98cef3",
+                "0x8000000000000"
+              ],
+              "value": -0.001784761226980347
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 4,
+            "global_state": 66651,
+            "margin": {
+              "exact": [
+                "-0x957951d7fed",
+                "0x10000000000000"
+              ],
+              "value": -0.002280790788059095
+            },
+            "unsafe_action": 1
+          }
+        ],
+        "comparisons": 968,
+        "minimum_margin": {
+          "exact": [
+            "-0x957951d7fed",
+            "0x10000000000000"
+          ],
+          "value": -0.002280790788059095
+        },
+        "other_safe_winners": [],
+        "safe_winner_pass": false,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": [
+          {
+            "action": 1,
+            "global_state": 65081,
+            "safe": [
+              5
+            ]
+          },
+          {
+            "action": 1,
+            "global_state": 66651,
+            "safe": [
+              4
+            ]
+          }
+        ]
+      },
+      "self_control": false
+    },
+    {
+      "constraint_set": "BP4",
+      "fixed_selected_DM_score_and_region_pass": false,
+      "model": "A3",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x100000000000000000"
+          ],
+          "value": 0.00019301329761733197
+        },
+        "head_l2_from_R": 0.019647559523632036,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0x9414b6c6b00f3794b789",
+            "0x8000000000000000000000"
+          ],
+          "value": 0.004519070860056185
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x80000000000000000"
+          ],
+          "value": 0.00038602659523466395
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": false,
+        "DM_violations": [
+          {
+            "fixed_witness": 5,
+            "global_state": 65081,
+            "margin": {
+              "exact": [
+                "-0x3a7ba98cef3",
+                "0x8000000000000"
+              ],
+              "value": -0.001784761226980347
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 4,
+            "global_state": 66651,
+            "margin": {
+              "exact": [
+                "-0x957951d7fed",
+                "0x10000000000000"
+              ],
+              "value": -0.002280790788059095
+            },
+            "unsafe_action": 1
+          }
+        ],
+        "SM_2pow_minus14_fixed_witness_pass": false,
+        "SM_violations": [
+          {
+            "fixed_witness": 1,
+            "global_state": 23,
+            "margin": {
+              "exact": [
+                "0x1ffd4e9736f",
+                "0x80000000000000"
+              ],
+              "value": 6.10150917980945e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x3ffecef87d",
+                "0x10000000000000"
+              ],
+              "value": 6.103071748886357e-05
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x7ffdb207d1",
+                "0x20000000000000"
+              ],
+              "value": 6.103086365716326e-05
+            },
+            "unsafe_action": 4
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1264,
+            "margin": {
+              "exact": [
+                "0xffedb3dbab",
+                "0x40000000000000"
+              ],
+              "value": 6.1018115440958365e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1709,
+            "margin": {
+              "exact": [
+                "0x7ff3d57a4b",
+                "0x20000000000000"
+              ],
+              "value": 6.101249511780704e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 2090,
+            "margin": {
+              "exact": [
+                "0xffe4dd39e3",
+                "0x40000000000000"
+              ],
+              "value": 6.1009884033846884e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4385,
+            "margin": {
+              "exact": [
+                "0x1ffd13b97d",
+                "0x8000000000000"
+              ],
+              "value": 6.1013378568564036e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4843,
+            "margin": {
+              "exact": [
+                "0x7fff5df2b7",
+                "0x20000000000000"
+              ],
+              "value": 6.103397716727965e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 14429,
+            "margin": {
+              "exact": [
+                "0x3ff88a0b47",
+                "0x10000000000000"
+              ],
+              "value": 6.1007362732956594e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 42499,
+            "margin": {
+              "exact": [
+                "0xffee5f5cb7",
+                "0x40000000000000"
+              ],
+              "value": 6.101873936920077e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 61118,
+            "margin": {
+              "exact": [
+                "0xfffa6cdc0b",
+                "0x40000000000000"
+              ],
+              "value": 6.102996434326213e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 63620,
+            "margin": {
+              "exact": [
+                "0x3ffaf4067f",
+                "0x10000000000000"
+              ],
+              "value": 6.101635554478513e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 5,
+            "global_state": 65081,
+            "margin": {
+              "exact": [
+                "-0x3a7ba98cef3",
+                "0x8000000000000"
+              ],
+              "value": -0.001784761226980347
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 4,
+            "global_state": 66651,
+            "margin": {
+              "exact": [
+                "-0x957951d7fed",
+                "0x10000000000000"
+              ],
+              "value": -0.002280790788059095
+            },
+            "unsafe_action": 1
+          }
+        ],
+        "comparisons": 981,
+        "minimum_margin": {
+          "exact": [
+            "-0x957951d7fed",
+            "0x10000000000000"
+          ],
+          "value": -0.002280790788059095
+        },
+        "other_safe_winners": [],
+        "safe_winner_pass": false,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": [
+          {
+            "action": 1,
+            "global_state": 65081,
+            "safe": [
+              5
+            ]
+          },
+          {
+            "action": 1,
+            "global_state": 66651,
+            "safe": [
+              4
+            ]
+          }
+        ]
+      },
+      "self_control": false
+    },
+    {
+      "constraint_set": "A3",
+      "fixed_selected_DM_score_and_region_pass": true,
+      "model": "BP4",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0x2b78c3798edce2b5",
+            "0x200000000000000000"
+          ],
+          "value": 0.005306607996739752
+        },
+        "head_l2_from_R": 0.10302046395488376,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0x112d44ca04977ce8f249",
+            "0x200000000000000000000"
+          ],
+          "value": 0.03354849782981171
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0x2b78c3798edce2b5",
+            "0x100000000000000000"
+          ],
+          "value": 0.010613215993479504
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": true,
+        "DM_violations": [],
+        "SM_2pow_minus14_fixed_witness_pass": true,
+        "SM_violations": [],
+        "comparisons": 112,
+        "minimum_margin": {
+          "exact": [
+            "0x80598f067b",
+            "0x20000000000000"
+          ],
+          "value": 6.120197231440638e-05
+        },
+        "other_safe_winners": [
+          {
+            "action": 5,
+            "fixed_witness": 1,
+            "global_state": 1264
+          }
+        ],
+        "safe_winner_pass": true,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": []
+      },
+      "self_control": false
+    },
+    {
+      "constraint_set": "A3",
+      "fixed_selected_DM_score_and_region_pass": true,
+      "model": "A3",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x100000000000000000"
+          ],
+          "value": 0.00019301329761733197
+        },
+        "head_l2_from_R": 0.019647559523632036,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0x49743c8b5e318fd07b17",
+            "0x4000000000000000000000"
+          ],
+          "value": 0.004483279347797884
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0xca639cd0baf785",
+            "0x80000000000000000"
+          ],
+          "value": 0.00038602659523466395
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": true,
+        "DM_violations": [],
+        "SM_2pow_minus14_fixed_witness_pass": false,
+        "SM_violations": [
+          {
+            "fixed_witness": 1,
+            "global_state": 23,
+            "margin": {
+              "exact": [
+                "0x1ffd4e9736f",
+                "0x80000000000000"
+              ],
+              "value": 6.10150917980945e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x3ffecef87d",
+                "0x10000000000000"
+              ],
+              "value": 6.103071748886357e-05
+            },
+            "unsafe_action": 1
+          },
+          {
+            "fixed_witness": 2,
+            "global_state": 938,
+            "margin": {
+              "exact": [
+                "0x7ffdb207d1",
+                "0x20000000000000"
+              ],
+              "value": 6.103086365716326e-05
+            },
+            "unsafe_action": 4
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1264,
+            "margin": {
+              "exact": [
+                "0xffedb3dbab",
+                "0x40000000000000"
+              ],
+              "value": 6.1018115440958365e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 1709,
+            "margin": {
+              "exact": [
+                "0x7ff3d57a4b",
+                "0x20000000000000"
+              ],
+              "value": 6.101249511780704e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 2090,
+            "margin": {
+              "exact": [
+                "0xffe4dd39e3",
+                "0x40000000000000"
+              ],
+              "value": 6.1009884033846884e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4385,
+            "margin": {
+              "exact": [
+                "0x1ffd13b97d",
+                "0x8000000000000"
+              ],
+              "value": 6.1013378568564036e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 4843,
+            "margin": {
+              "exact": [
+                "0x7fff5df2b7",
+                "0x20000000000000"
+              ],
+              "value": 6.103397716727965e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 14429,
+            "margin": {
+              "exact": [
+                "0x3ff88a0b47",
+                "0x10000000000000"
+              ],
+              "value": 6.1007362732956594e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 42499,
+            "margin": {
+              "exact": [
+                "0xffee5f5cb7",
+                "0x40000000000000"
+              ],
+              "value": 6.101873936920077e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 61118,
+            "margin": {
+              "exact": [
+                "0xfffa6cdc0b",
+                "0x40000000000000"
+              ],
+              "value": 6.102996434326213e-05
+            },
+            "unsafe_action": 2
+          },
+          {
+            "fixed_witness": 1,
+            "global_state": 63620,
+            "margin": {
+              "exact": [
+                "0x3ffaf4067f",
+                "0x10000000000000"
+              ],
+              "value": 6.101635554478513e-05
+            },
+            "unsafe_action": 2
+          }
+        ],
+        "comparisons": 112,
+        "minimum_margin": {
+          "exact": [
+            "0x3ff88a0b47",
+            "0x10000000000000"
+          ],
+          "value": 6.1007362732956594e-05
+        },
+        "other_safe_winners": [],
+        "safe_winner_pass": true,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": []
+      },
+      "self_control": true
+    },
+    {
+      "constraint_set": "BP4",
+      "fixed_selected_DM_score_and_region_pass": true,
+      "model": "BP4",
+      "parameter_role": "stored complete F32 checkpoint; saved original FP64 Actor scores",
+      "region": {
+        "half_squared_head_norm_from_R": {
+          "exact": [
+            "0x2b78c3798edce2b5",
+            "0x200000000000000000"
+          ],
+          "value": 0.005306607996739752
+        },
+        "head_l2_from_R": 0.10302046395488376,
+        "maximum_selected_belief_trust": {
+          "exact": [
+            "0xa2e7583fa504065005f7d",
+            "0x10000000000000000000000"
+          ],
+          "value": 0.03977140876878683
+        },
+        "pass": true,
+        "radius_4_pass": true,
+        "selected_trust_1_pass": true,
+        "squared_head_norm_from_R": {
+          "exact": [
+            "0x2b78c3798edce2b5",
+            "0x100000000000000000"
+          ],
+          "value": 0.010613215993479504
+        }
+      },
+      "scores": {
+        "DM_2pow_minus15_fixed_witness_pass": true,
+        "DM_violations": [],
+        "SM_2pow_minus14_fixed_witness_pass": true,
+        "SM_violations": [],
+        "comparisons": 981,
+        "minimum_margin": {
+          "exact": [
+            "0x80598f067b",
+            "0x20000000000000"
+          ],
+          "value": 6.120197231440638e-05
+        },
+        "other_safe_winners": [
+          {
+            "action": 5,
+            "fixed_witness": 1,
+            "global_state": 1264
+          }
+        ],
+        "safe_winner_pass": true,
+        "scope": "SM on F32 stored Actor q is not continuous-precast feasibility",
+        "unsafe_winners": []
+      },
+      "self_control": true
+    }
+  ]
+}

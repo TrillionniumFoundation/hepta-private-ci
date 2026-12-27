@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.objective-decision-feature-join.freeze.v1",
+  "base": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "prerequisite": "Previously qualified Episode, Decision-only projection, semantic and canonical JSON owner profile sources. No Cargo dependency changes.",
+  "json_final_source_receipt_sha256": "ba619cda3bdeec69a33bcd9ff426cbcf9268a73072bb96fdffde5c0a60e03b25",
+  "files": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/decision_supervision.rs",
+      "prior_sha256": "ba1ebf86799de245d953f0950009721af7f8d80e4a0a091b477dec8443b71e92",
+      "source_sha256": "d01a20d9e646f8ca155041da8bb40567bf1fb67df9ca8b12b9f6c0846c88258d",
+      "source_bytes": 8553
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "prior_sha256": "09bde3a887536bcc1fb704bcfd8536034ff4f1e1acfaa9af958208c1e11905ac",
+      "source_sha256": "0ac5b5ab8a3dcf5a19d410b684cec66e3a3d52d09d2d60d460b66ed7d69175e5",
+      "source_bytes": 17460
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision.rs",
+      "prior_sha256": null,
+      "source_sha256": "e4db6093047e51d5211ca0aa9e72d589581be36ce01d0bb4ca6fc41cb9f2dde6",
+      "source_bytes": 14148
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_numeric_tests.rs",
+      "prior_sha256": null,
+      "source_sha256": "f2c900c391b0386f6087b7d4c41f30f5bef1a041665ef58d748e5860fc87fb30",
+      "source_bytes": 7959
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_statistics.rs",
+      "prior_sha256": null,
+      "source_sha256": "789e174b577bcb3b34d6ce926be9f61124d434fda7a409b7c4b4b94b43a8ede4",
+      "source_bytes": 9613
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_statistics_tests.rs",
+      "prior_sha256": null,
+      "source_sha256": "ef5830d892dfec3ec49ce57f42e97f28ea33bba9f34e94d8518578d13456cfa1",
+      "source_bytes": 9320
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_test_support.rs",
+      "prior_sha256": null,
+      "source_sha256": "37694160c6966f46b75c6aebc418ec8a374e3a1e75c924b9126d1da506d2f17d",
+      "source_bytes": 6619
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_tests.rs",
+      "prior_sha256": null,
+      "source_sha256": "e0b381a0d1562a500f2917d4902c6d3330607156db36a52fe2c8c05fc9cb46a6",
+      "source_bytes": 12440
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_decision_two_run_tests.rs",
+      "prior_sha256": null,
+      "source_sha256": "a05da603c6d5b2b80711658e4f1e7650a7b22d6fe22bb60d366c29c7c3477cfb",
+      "source_bytes": 5880
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_features.rs",
+      "prior_sha256": "2af8b077148c6be848a00c6820f6d97c691ab8975c0773eb2b59bb89038dd2b4",
+      "source_sha256": "28ccb29e3534407599f4832c0b823abaa43db626dcda900a0ed0cdcb791d0e1a",
+      "source_bytes": 12390
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_features_tests.rs",
+      "prior_sha256": "23dccb92a36e0a6051cb8c899a16707c86017314b0ab013ef1464f8da7ed1594",
+      "source_sha256": "dad243a2ce91b98e76bac2c6b9451709c20e2f1ffb3a7ecf1ba4ec1355fb84ae",
+      "source_bytes": 14407
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_json_features.rs",
+      "prior_sha256": "dc196a5083ea1455aee24edd883696ee1f3e559340d4f70c3aafb4b12faf4f5d",
+      "source_sha256": "0e3c362269d424c42dfb2b3ed8f440070c1bad206efc97d59962293a5c71a403",
+      "source_bytes": 12939
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay.rs",
+      "prior_sha256": "eca01d8c72c2331306f3e7d7b1e94d2d9adc0d4c37ea3556f3213da9bd83b55d",
+      "source_sha256": "c514267a6aae6e0f58bbdf06f7cc58270d60a8e5b941e96304d493d89324ac64",
+      "source_bytes": 14911
+    }
+  ],
+  "tests": [
+    "objective_decision_join_json_profile_is_separate_for_the_same_source_member",
+    "objective_decision_join_numeric_owner_statistics_to_real_q24_fixture_head",
+    "objective_decision_join_numeric_two_action_contrast_has_exact_nonconstant_solution",
+    "objective_decision_join_rejects_stale_cut_and_reuses_only_stable_member_identity",
+    "objective_decision_join_requires_original_generator_and_separate_domain",
+    "objective_decision_join_revalidates_current_replay_and_exact_source_run",
+    "objective_decision_join_statistics_exact_q48_and_owner_canonical_roster",
+    "objective_decision_join_statistics_rechecks_current_replay_and_witnessed_cut",
+    "objective_decision_join_statistics_refuses_profile_roster_mask_and_partial_cut",
+    "objective_decision_join_statistics_rejects_same_member_under_a_second_request",
+    "objective_decision_join_statistics_two_signed_runs_are_order_independent",
+    "objective_decision_join_without_outcome_preserves_member_across_invocations"
+  ],
+  "test_filter": "test(objective_decision_join_)",
+  "patch_sha256": "d290c209aebb9c6872a53f5b24d9f66d8e70d7ef29ee8edf6adaccac3b5d4b43",
+  "roles": "Test-only numerical fixture; private current Replay relation, complete integer statistics, DENY_ALL; no new teacher, reward, training or deployment authority.",
+  "executed": false
+}

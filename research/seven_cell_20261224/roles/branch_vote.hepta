@@ -1,0 +1,50 @@
+hia-asm.v1 hepta.hia.program.v8 branch_vote
+exports(branch_vote)
+fn branch_vote(count:u64,positive:u64,other:u64,weight:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,positive:u64,other:u64,weight:u64,mode:u64)
+  cap:u64 = const() {"value":4294967295}
+  unit:u64 = const() {"value":4194304}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(count,cap)
+  b:bool = compare.le(positive,count)
+  c:bool = compare.le(other,unit)
+  d:bool = compare.le(weight,unit)
+  e:bool = compare.le(mode,one)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  ok:bool = bool.and(abcd,e)
+  branch ok compute(count,positive,other,weight,mode,unit) reject()
+block compute(n:u64,s:u64,p:u64,w:u64,k:u64,z:u64)
+  single:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  half:u64 = const() {"value":2097152}
+  bits:u64 = const() {"value":23}
+  v:u64 = int.add.checked(n,single)
+  halfv:u64 = int.div.checked(v,two)
+  sq:u64 = int.mul.checked(s,z)
+  smoothed:u64 = int.add.checked(sq,half)
+  rounded:u64 = int.add.checked(smoothed,halfv)
+  kt:u64 = int.div.checked(rounded,v)
+  left:u64 = int.sub.checked(z,w)
+  effect:u64 = int.mul.checked(left,p)
+  selfvote:u64 = int.mul.checked(w,kt)
+  total:u64 = int.add.checked(selfvote,effect)
+  scaled:u64 = int.add.checked(total,half)
+  mixture:u64 = int.div.checked(scaled,z)
+  extra:u64 = int.mul.checked(four,p)
+  prior:u64 = int.add.checked(sq,extra)
+  exposure:u64 = int.add.checked(n,four)
+  rounding:u64 = int.div.checked(exposure,two)
+  top:u64 = int.add.checked(prior,rounding)
+  shrinkage:u64 = int.div.checked(top,exposure)
+  useparent:bool = compare.eq(k,single)
+  prob:u64 = select(useparent,shrinkage,mixture)
+  upper:u64 = int.shl.checked(kt,bits)
+  out:u64 = bit.or(upper,prob)
+  ret(out)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

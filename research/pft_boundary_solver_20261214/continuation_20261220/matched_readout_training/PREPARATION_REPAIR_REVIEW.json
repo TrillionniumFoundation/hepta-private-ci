@@ -1,0 +1,98 @@
+{
+  "schema": "pft.matched-readout-preparation-repair-review.v1",
+  "status": "source_repair_synthetic_validation_and_independent_diff_review_complete_pending_root_publication",
+  "scope": "Source review and synthetic checks only. No scientific arrays prepared; no 27-worker study executed.",
+  "original_preparer_sha256": "0cb5e1de33dc85d0c0bd92844b75909bff4fcec61508ee25712d0b93dadfb515",
+  "new_source_sha256": {
+    "matched_readout.py": "998eac9485fe8dc20c6652be54aef9952eab48b2397dbd6cb99f410cf6be7ef2",
+    "run_registered_arrays.py": "8f5952842a0c5d0aa72a113b0feab70e19a4b633618af2dd50d186bbd723e577",
+    "run_registered_study.py": "e7ac3fcb16756616f18e4f402dc2c7a2fce33dbc08200ad7372ce682ae1277e0",
+    "prepare_registered_inputs.py": "1df4c619729b591f497db0de3abe941a8c81511f4c466f64bbd1572b8d6feddd",
+    "check_synthetic.py": "bdf189993f5c4c2d1eefac31d737d1e3bc9796b8f9c3a94d2f2ecd3619df661c",
+    "check_independent_review.py": "97852fb809bfb2e0da9faea4387b9c80529adf689a56df2796752dbffc709ba0",
+    "check_preparation.py": "0c7a0ad428bce70f6730d63e50d462c1ab02d3af51f612ef302d37ce0b477872",
+    "PROTOCOL.json": "8b21ca2fa35b52f786afc310e4b42df0ddd1765dee3d87adf58a80284728fb7c",
+    "THEORY_ZH.md": "d763035d4a4d48c8d3a9e4637f62a1dc702e0609011a18141a8e966fd4a88637",
+    "README_ZH.md": "3dbac77a5acb071c9fe0876a734c893efa8fac8d3235502b751dd2520d3aec48",
+    "SOURCE_REFERENCES.json": "7caf2b149ce265b1b79a72076b3b7c57abd41ac28dd04cfc8f0bf8726bf9677d"
+  },
+  "unchanged_inherited_files": {
+    "matched_readout.py": true,
+    "run_registered_arrays.py": true,
+    "run_registered_study.py": true,
+    "check_synthetic.py": true,
+    "check_independent_review.py": true,
+    "PROTOCOL.json": true,
+    "THEORY_ZH.md": true,
+    "README_ZH.md": true,
+    "SOURCE_REFERENCES.json": true
+  },
+  "changes": [
+    "Add executable __main__ entry.",
+    "Define synthetic_check dispatch to new frozen check_preparation.py.",
+    "Pin historical UPSTREAM to its original absolute directory, preserving all receipt path comparisons.",
+    "Resolve historical Git repository from UPSTREAM for old commit verification, while new source validation remains against SOURCE and its new published Git commit."
+  ],
+  "synthetic_checks": {
+    "PREPARATION_SYNTHETIC_RESULTS.json": {
+      "all_passed": true,
+      "count": 28,
+      "sha256": "262e760190db3de2424d09135a3940077bc329fcc66226c3ba3cd64cc20aacc7"
+    },
+    "SYNTHETIC_CHECK_RESULTS.json": {
+      "all_passed": true,
+      "count": 38,
+      "sha256": "d07d2cc49171698040b41f19c648f820f0d99b4fc9090f80d95deb3d444ba289"
+    },
+    "INDEPENDENT_CHECK_RESULTS.json": {
+      "all_passed": true,
+      "count": 26,
+      "sha256": "e10040d0803794bcc29cac3e06253419ca4628fa4fc4d07cebb5319f63a51926"
+    }
+  },
+  "preparation_outer_observed_resources": {
+    "wall_seconds": 0.8869979919982143,
+    "child_cpu_seconds": 0.880349,
+    "peak_child_rss_kib": 36104,
+    "returncode": 0,
+    "stderr_bytes": 0
+  },
+  "other_checks_resource_scope": {
+    "two_independent_synthetic_processes": true,
+    "threads_each": 1,
+    "aggregate_wall_and_cpu_not_instrumented": true,
+    "performance_inference_allowed": false
+  },
+  "actual_saved_case_arrays_read": 0,
+  "checkpoint_reads": 0,
+  "actual_model_calls": 0,
+  "actual_registered_workers_launched": 0,
+  "old_upstream_git_object_check": {
+    "commit": "1613f69c3ae2d9f19f5a4d955e30f4aef9058893",
+    "path": "research/pft_boundary_solver_20261214/continuation_20261220/probability_resume_v2/SOURCE_FREEZE.json",
+    "git_cat_file_exit": 0
+  },
+  "source_freeze_sha256": "3d409636145fe5744d4654df668b7187b2406bb9e8dd0370e6e46e1dea17acb8",
+  "remaining_before_actual": [
+    "Root publishes all 11 source files, SOURCE_FREEZE.json, and evidence.",
+    "Root materializes the published commit/tree/blob identities in the isolated tmpfs repository.",
+    "Run preparation --check-only, then once prepare the fixed arrays into a new tmpfs output directory.",
+    "Root runs the fixed 27 workers sequentially with no retry/replacement, preserving every failure."
+  ],
+  "quality_scope": [
+    "Frozen conditional readout least squares only.",
+    "No whole-model training or representation learning cost claim.",
+    "No direct weight identification theorem from input/output alone.",
+    "No decentralized training speed claim.",
+    "All model installation/probability checks remain a separate validation obligation."
+  ],
+  "independent_source_review": {
+    "path": "PREPARER_INDEPENDENT_SOURCE_REVIEW.json",
+    "git_blob": "2508ac9de0ebea53e8c598cb2fbdf1bdf7ac0745",
+    "sha256": "c503e1c5b07639d50e0250e80753d5f1a81c32c5c67523e9befc57d0b835ae1d",
+    "performed_by": "inverse_theory",
+    "new_test_rerun_by_reviewer": false,
+    "read_real_candidate_arrays": false,
+    "source_blockers_found": 0
+  }
+}

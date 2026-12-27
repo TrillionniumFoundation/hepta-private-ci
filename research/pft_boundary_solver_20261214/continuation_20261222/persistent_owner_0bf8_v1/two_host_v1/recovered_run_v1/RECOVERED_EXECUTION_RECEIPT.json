@@ -1,0 +1,911 @@
+{
+  "schema": "pft.two-host.recovered-execution-receipt.v1",
+  "source_commits": {
+    "initial": "fe946ce5497024a9f0c27cbaf972428df82007ef",
+    "amendment": "142e859526751d50bcbbf2184eac8707c41701f7",
+    "recovery": "b71ffcd82520380f9735eeb72e1d7ac96edf2ea7",
+    "independent_verifier": "531c844b0b411990abe5dc933e8966589e17bb7c"
+  },
+  "model_id": "bc5f53fbe2cbd474d0854bf3a120e265e0144e87e6d1df55ede17fa05c6c81d9",
+  "independent_verification": {
+    "launch": {
+      "started_unix_ms": 1797992684392,
+      "finished_unix_ms": 1797992686691,
+      "elapsed_ms": 2299,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-B",
+            "-c",
+            "import sys,json,pathlib,hashlib,runpy\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/pft2-0bf8-20261222-v1/controller_recovered_v1\")\nraw=(root/'verify_recovered.py').read_bytes()\nassert hashlib.sha256(raw).hexdigest()=='710fedb418074c5879b380f3feb74c8992692650602cfec6be1091560b65a9cb'\nwith (root/'run_v1'/'AUXILIARY_RECEIPTS_FINAL.json').open('x') as f: json.dump(json.load(sys.stdin),f,sort_keys=True)\nsys.path.insert(0,str(root))\nrunpy.run_path(str(root/'verify_recovered.py'),run_name='__main__')\n"
+          ],
+          "created_unix_ms": 1797992685852,
+          "cwd": null,
+          "env_keys": [
+            "MKL_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a0b7211c-d253-e760",
+          "idempotency_key": "pft2-0bf8-20261222-v1-independent-replay-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0b7211c-d253-e760",
+          "request_digest": "743371402eac25b1adc913c9aa44b81afa1c33c8c7c36a6b6a5ea831918d0164",
+          "request_fingerprint": 8373160652686763000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a0b7211c-d253-e760"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a0b7211c-d253-e760"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "started_unix_ms": 1797992722488,
+      "finished_unix_ms": 1797992723677,
+      "elapsed_ms": 1189,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797992686439,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a0b7211c-d253-e760",
+        "launch_nonce": "e2ce185d76575088a8444baae468d26f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 419,
+            "stored": 419
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "read": {
+      "started_unix_ms": 1797992722489,
+      "finished_unix_ms": 1797992723762,
+      "elapsed_ms": 1273,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job_id": "1a2a0b7211c-d253-e760",
+        "stderr": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "bytes_hex": "7b22636f73745f6163636f756e74696e675f636f6d706c657465223a2066616c73652c20226572726f7273223a207b22616c6c5f7374617465735f76735f6e756d70795f63656e7472616c223a20342e3835373232353733323733353036652d31372c2022616c6c5f7374617465735f76735f73616d655f6b65726e656c5f63656e7472616c223a20342e313633333336333432333434333337652d31372c2022676c6f62616c5f757064617465223a20342e3835373232353733323733353036652d31372c20226c6f63616c5f6772616469656e74223a20322e3432383631323836363336373533652d31372c20226c6f63616c5f6c6f7373223a20392e393932303037323231363236343039652d31367d2c202266696e616c5f6772616469656e745f6e6f726d223a20312e30353932353434383538323135333934652d31312c202266756e6374696f6e616c5f616c6c5f67617465735f706173736564223a20747275652c20226d6178696d756d5f6f75747075745f70726f626162696c6974795f6572726f72223a20392e3731343435313436353437303132652d31377d0a",
+          "eof": true,
+          "next_offset": 419,
+          "offset": 0,
+          "size": 419,
+          "text": "{\"cost_accounting_complete\": false, \"errors\": {\"all_states_vs_numpy_central\": 4.85722573273506e-17, \"all_states_vs_same_kernel_central\": 4.163336342344337e-17, \"global_update\": 4.85722573273506e-17, \"local_gradient\": 2.42861286636753e-17, \"local_loss\": 9.992007221626409e-16}, \"final_gradient_norm\": 1.0592544858215394e-11, \"functional_all_gates_passed\": true, \"maximum_output_probability_error\": 9.71445146547012e-17}\n"
+        }
+      }
+    },
+    "summary": {
+      "cost_accounting_complete": false,
+      "errors": {
+        "all_states_vs_numpy_central": 4.85722573273506e-17,
+        "all_states_vs_same_kernel_central": 4.163336342344337e-17,
+        "global_update": 4.85722573273506e-17,
+        "local_gradient": 2.42861286636753e-17,
+        "local_loss": 9.992007221626409e-16
+      },
+      "final_gradient_norm": 1.0592544858215394e-11,
+      "functional_all_gates_passed": true,
+      "maximum_output_probability_error": 9.71445146547012e-17
+    }
+  },
+  "owner_terminal_observations": [
+    {
+      "started_unix_ms": 1797992187830,
+      "finished_unix_ms": 1797992189104,
+      "elapsed_ms": 1274,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-0794dcecc7a0561584037a5109f2960740df7c8dca3392bf7f5040a07f92535e/output.log",
+        "available_end": 51742,
+        "bytes_hex": "504654322033353720636564303734643337333638623133656238363834373230383362363036316264653431353863323032643063356166643166316162616531356337663263642065794a6a62323177624756305a5751694f6e527964575573496d4e76625842735a58526c5a463979623356755a484d694f6a49304c434a6a623231776458526c58324e686247787a496a6f794e4377696157357764585266596e6c305a584d694f6a517a4e5455354c434a726157356b496a6f696447567962576c75595777694c434a746232526c624639705a434936496d4a6a4e5759314d325a695a544a6a596d51304e7a526b4d4467314e474a6d4d3245784d6a426c4d6a59315a5441784e44526c4f44646c4e6d51785a4759314e57566b5a5445335a6d45774e574d32597a67785a446b694c434a766458527764585266596e6c305a584e66596d566d62334a6c5833526c636d3170626d4673496a6f314d5445354d537769623364755a5849694f6a4173496d3933626d567958324e77645639695a575a76636d56666447567962576c75595777694f6a41754d4467774d7a63334e5451794c434a766432356c636c39335957787358324a6c5a6d39795a5639305a584a7461573568624349364d5451784f4334304d7a51774f4459314d546b354f544973496e4e6c6358566c626d4e6c496a6f794e5377696332567a63326c7662694936496e426d644449744d474a6d4f4330794d4449324d5449794d6931324d534a390a",
+        "chunk_sha256": "c32214ac491af8af485bc3bd85387114d7e69641a8d32d0f9a96615d2ec36d51",
+        "host": "rog",
+        "next_offset": 51742,
+        "offset": 51191,
+        "output_complete": true,
+        "persistent_across_runtime_restart": true,
+        "session_id": "dpty-0794dcecc7a0561584037a5109f2960740df7c8dca3392bf7f5040a07f92535e",
+        "status": {
+          "boot": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "bytes_seen": 51742,
+          "bytes_stored": 51742,
+          "capture_error": null,
+          "closed": false,
+          "created_unix_ms": 1797990767164,
+          "exit_code": 0,
+          "output_complete": true,
+          "owner_pid": 617577,
+          "pid": 617589,
+          "state": "exited"
+        },
+        "storage": "target_archive",
+        "text": "PFT2 357 ced074d37368b13eb868472083b6061bde4158c202d0c5afd1f1abae15c7f2cd eyJjb21wbGV0ZWQiOnRydWUsImNvbXBsZXRlZF9yb3VuZHMiOjI0LCJjb21wdXRlX2NhbGxzIjoyNCwiaW5wdXRfYnl0ZXMiOjQzNTU5LCJraW5kIjoidGVybWluYWwiLCJtb2RlbF9pZCI6ImJjNWY1M2ZiZTJjYmQ0NzRkMDg1NGJmM2ExMjBlMjY1ZTAxNDRlODdlNmQxZGY1NWVkZTE3ZmEwNWM2YzgxZDkiLCJvdXRwdXRfYnl0ZXNfYmVmb3JlX3Rlcm1pbmFsIjo1MTE5MSwib3duZXIiOjAsIm93bmVyX2NwdV9iZWZvcmVfdGVybWluYWwiOjAuMDgwMzc3NTQyLCJvd25lcl93YWxsX2JlZm9yZV90ZXJtaW5hbCI6MTQxOC40MzQwODY1MTk5OTIsInNlcXVlbmNlIjoyNSwic2Vzc2lvbiI6InBmdDItMGJmOC0yMDI2MTIyMi12MSJ9\n",
+        "text_is_lossy": false,
+        "truncated_before_offset": false,
+        "utf8_pending": false
+      }
+    },
+    {
+      "started_unix_ms": 1797992187830,
+      "finished_unix_ms": 1797992189104,
+      "elapsed_ms": 1274,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "archive_path": "/home/qq/.local/state/hepta-runtime-mac-worker/terminals/dpty-8a3fc6b87e42db959411480898d7214bd8848b96d8595ed333ff4e8f7059c6c4/output.log",
+        "available_end": 51762,
+        "bytes_hex": "504654322033353720633037633830363031613061306535336334646566613734636638623534636139363166373139396263326165343038313062643530303438656635343764652065794a6a62323177624756305a5751694f6e527964575573496d4e76625842735a58526c5a463979623356755a484d694f6a49304c434a6a623231776458526c58324e686247787a496a6f794e4377696157357764585266596e6c305a584d694f6a517a4e5455354c434a726157356b496a6f696447567962576c75595777694c434a746232526c624639705a434936496d4a6a4e5759314d325a695a544a6a596d51304e7a526b4d4467314e474a6d4d3245784d6a426c4d6a59315a5441784e44526c4f44646c4e6d51785a4759314e57566b5a5445335a6d45774e574d32597a67785a446b694c434a766458527764585266596e6c305a584e66596d566d62334a6c5833526c636d3170626d4673496a6f314d5449784d537769623364755a5849694f6a4573496d3933626d567958324e77645639695a575a76636d56666447567962576c75595777694f6a41754d446b7a4d6a6b344f5445324c434a766432356c636c39335957787358324a6c5a6d39795a5639305a584a7461573568624349364d5451784e7934774d44557a4f4467334f444d794f544573496e4e6c6358566c626d4e6c496a6f794e5377696332567a63326c7662694936496e426d644449744d474a6d4f4330794d4449324d5449794d6931324d534a390a",
+        "chunk_sha256": "7e661a72f1f0d09b88f8be812b06fe8f7902337ee57a37371ba2edc8a2a905a8",
+        "host": "ai395",
+        "next_offset": 51762,
+        "offset": 51211,
+        "output_complete": true,
+        "persistent_across_runtime_restart": true,
+        "session_id": "dpty-8a3fc6b87e42db959411480898d7214bd8848b96d8595ed333ff4e8f7059c6c4",
+        "status": {
+          "boot": "b1620269-aaef-43e7-bf47-bc6eb1c1a447",
+          "bytes_seen": 51762,
+          "bytes_stored": 51762,
+          "capture_error": null,
+          "closed": false,
+          "created_unix_ms": 1797990770299,
+          "exit_code": 0,
+          "output_complete": true,
+          "owner_pid": 1528512,
+          "pid": 1528516,
+          "state": "exited"
+        },
+        "storage": "target_archive",
+        "text": "PFT2 357 c07c80601a0a0e53c4defa74cf8b54ca961f7199bc2ae40810bd50048ef547de eyJjb21wbGV0ZWQiOnRydWUsImNvbXBsZXRlZF9yb3VuZHMiOjI0LCJjb21wdXRlX2NhbGxzIjoyNCwiaW5wdXRfYnl0ZXMiOjQzNTU5LCJraW5kIjoidGVybWluYWwiLCJtb2RlbF9pZCI6ImJjNWY1M2ZiZTJjYmQ0NzRkMDg1NGJmM2ExMjBlMjY1ZTAxNDRlODdlNmQxZGY1NWVkZTE3ZmEwNWM2YzgxZDkiLCJvdXRwdXRfYnl0ZXNfYmVmb3JlX3Rlcm1pbmFsIjo1MTIxMSwib3duZXIiOjEsIm93bmVyX2NwdV9iZWZvcmVfdGVybWluYWwiOjAuMDkzMjk4OTE2LCJvd25lcl93YWxsX2JlZm9yZV90ZXJtaW5hbCI6MTQxNy4wMDUzODg3ODMyOTEsInNlcXVlbmNlIjoyNSwic2Vzc2lvbiI6InBmdDItMGJmOC0yMDI2MTIyMi12MSJ9\n",
+        "text_is_lossy": false,
+        "truncated_before_offset": false,
+        "utf8_pending": false
+      }
+    }
+  ],
+  "owner_close_attempts": [
+    {
+      "owner": 0,
+      "phase": "close",
+      "operation": "post_migration_owner_close",
+      "receipt": {
+        "started_unix_ms": 1797992329237,
+        "finished_unix_ms": 1797992330848,
+        "elapsed_ms": 1611,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "host": "rog",
+          "outcome": "unknown",
+          "persistent_across_runtime_restart": true,
+          "reconcile_warning": "Terminal owner is not accepting close. Inspect this session's exit status; this acknowledgement does not confirm termination.",
+          "result": "already_exited",
+          "session_id": "dpty-0794dcecc7a0561584037a5109f2960740df7c8dca3392bf7f5040a07f92535e",
+          "termination_confirmed": false
+        }
+      }
+    },
+    {
+      "owner": 1,
+      "phase": "close",
+      "operation": "post_migration_owner_close",
+      "receipt": {
+        "started_unix_ms": 1797992329238,
+        "finished_unix_ms": 1797992332041,
+        "elapsed_ms": 2803,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "host": "ai395",
+          "outcome": "unknown",
+          "persistent_across_runtime_restart": true,
+          "reconcile_warning": "Terminal owner is not accepting close. Inspect this session's exit status; this acknowledgement does not confirm termination.",
+          "result": "already_exited",
+          "session_id": "dpty-8a3fc6b87e42db959411480898d7214bd8848b96d8595ed333ff4e8f7059c6c4",
+          "termination_confirmed": false
+        }
+      }
+    }
+  ],
+  "central_terminal_and_close": [
+    {
+      "owner": "central",
+      "phase": "read",
+      "operation": "post_migration_central_terminal_read",
+      "receipt": {
+        "started_unix_ms": 1797992408652,
+        "finished_unix_ms": 1797992410955,
+        "elapsed_ms": 2303,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-7a04a07b635d71f916006a3196619651bb8ecc5f59d77aac0d117ef7ea604d38/output.log",
+          "available_end": 38941,
+          "bytes_hex": "",
+          "chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "host": "rog",
+          "next_offset": 38941,
+          "offset": 38941,
+          "output_complete": true,
+          "persistent_across_runtime_restart": true,
+          "session_id": "dpty-7a04a07b635d71f916006a3196619651bb8ecc5f59d77aac0d117ef7ea604d38",
+          "status": {
+            "boot": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "bytes_seen": 38941,
+            "bytes_stored": 38941,
+            "capture_error": null,
+            "closed": false,
+            "created_unix_ms": 1797990516802,
+            "exit_code": 0,
+            "output_complete": true,
+            "owner_pid": 590251,
+            "pid": 590253,
+            "state": "exited"
+          },
+          "storage": "target_archive",
+          "text": "",
+          "text_is_lossy": false,
+          "truncated_before_offset": false,
+          "utf8_pending": false
+        }
+      }
+    },
+    {
+      "owner": "central",
+      "phase": "close",
+      "operation": "post_migration_central_close",
+      "receipt": {
+        "started_unix_ms": 1797992477192,
+        "finished_unix_ms": 1797992479422,
+        "elapsed_ms": 2230,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "host": "rog",
+          "outcome": "unknown",
+          "persistent_across_runtime_restart": true,
+          "reconcile_warning": "Terminal owner is not accepting close. Inspect this session's exit status; this acknowledgement does not confirm termination.",
+          "result": "already_exited",
+          "session_id": "dpty-7a04a07b635d71f916006a3196619651bb8ecc5f59d77aac0d117ef7ea604d38",
+          "termination_confirmed": false
+        }
+      }
+    }
+  ],
+  "archive": {
+    "launch": {
+      "started_unix_ms": 1797992884441,
+      "finished_unix_ms": 1797992886704,
+      "elapsed_ms": 2263,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-B",
+            "-c",
+            "import pathlib,tarfile,hashlib,json\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/pft2-0bf8-20261222-v1/controller_recovered_v1\")\narchive=root/'two_host_run_v1.tar.gz'\nwith archive.open('xb') as raw:\n with tarfile.open(fileobj=raw,mode='w:gz') as t: t.add(root/'run_v1',arcname='run_v1',recursive=True)\nprint(json.dumps({'path':str(archive),'bytes':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'manifest_sha256':hashlib.sha256((root/'run_v1'/'MANIFEST_RECOVERED.json').read_bytes()).hexdigest()}))\n"
+          ],
+          "created_unix_ms": 1797992886077,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a0ba2f3d-d253-e7d9",
+          "idempotency_key": "pft2-0bf8-20261222-v1-final-archive",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0ba2f3d-d253-e7d9",
+          "request_digest": "e1f1418eaf02ee3532a0a277430318c99cd9a5d7fbcbd4fbb0cef013b287ed64",
+          "request_fingerprint": 16280866208998420000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a0ba2f3d-d253-e7d9"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a0ba2f3d-d253-e7d9"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "started_unix_ms": 1797992966515,
+      "finished_unix_ms": 1797992969414,
+      "elapsed_ms": 2899,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797992886586,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a0ba2f3d-d253-e7d9",
+        "launch_nonce": "31c1b7a6ac5d7728deb8fff89af73568",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 295,
+            "stored": 295
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "metadata": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft2-0bf8-20261222-v1/controller_recovered_v1/two_host_run_v1.tar.gz",
+      "bytes": 677358,
+      "sha256": "28810c80c474fc6599604dd2a89b1ea252f0188b44fb755c987a03fa4cfca95f",
+      "manifest_sha256": "439e6de913811fb942849896fb95bd89e72fcb34dbdb7ef4eb861cff68fb918d"
+    }
+  },
+  "auxiliary_statuses": [
+    {
+      "name": "recovery_stage",
+      "job_id": "1a2a0aa2e92-d253-e533",
+      "receipt": {
+        "started_unix_ms": 1797992626925,
+        "finished_unix_ms": 1797992629339,
+        "elapsed_ms": 2414,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797991837821,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0aa2e92-d253-e533",
+          "launch_nonce": "db2f26bbc58adbc358fb4a7c5e4a2dec",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 294,
+              "stored": 294
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "recovery_state",
+      "job_id": "1a2a0ab43a2-d253-e55e",
+      "receipt": {
+        "started_unix_ms": 1797992626925,
+        "finished_unix_ms": 1797992629374,
+        "elapsed_ms": 2449,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797991909008,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0ab43a2-d253-e55e",
+          "launch_nonce": "9ccdb96485c315e7b771dce265d9b1ff",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 4296,
+              "stored": 4296
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_19",
+      "job_id": "1a2a0aca729-d253-e5a6",
+      "receipt": {
+        "started_unix_ms": 1797992629374,
+        "finished_unix_ms": 1797992630892,
+        "elapsed_ms": 1518,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797991999695,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0aca729-d253-e5a6",
+          "launch_nonce": "f92ed151170f0a672919f646d7234a06",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 4423,
+              "stored": 4423
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_20",
+      "job_id": "1a2a0ad8510-d253-e5c8",
+      "receipt": {
+        "started_unix_ms": 1797992629374,
+        "finished_unix_ms": 1797992630896,
+        "elapsed_ms": 1522,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992056561,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0ad8510-d253-e5c8",
+          "launch_nonce": "9fb391091ac177b0aaed0a9b8e3baacf",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 4423,
+              "stored": 4423
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_21",
+      "job_id": "1a2a0adaa51-d253-e5d1",
+      "receipt": {
+        "started_unix_ms": 1797992630896,
+        "finished_unix_ms": 1797992632754,
+        "elapsed_ms": 1858,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992066003,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0adaa51-d253-e5d1",
+          "launch_nonce": "a810b268a786a23d9815ed443ab62bd1",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 4423,
+              "stored": 4423
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_22",
+      "job_id": "1a2a0adced6-d253-e5d8",
+      "receipt": {
+        "started_unix_ms": 1797992630897,
+        "finished_unix_ms": 1797992632784,
+        "elapsed_ms": 1887,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992075350,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0adced6-d253-e5d8",
+          "launch_nonce": "20132b88da4f14d263a3f06536a31f76",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 4423,
+              "stored": 4423
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_23",
+      "job_id": "1a2a0ae7054-d253-e5f8",
+      "receipt": {
+        "started_unix_ms": 1797992632784,
+        "finished_unix_ms": 1797992634513,
+        "elapsed_ms": 1729,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992116759,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0ae7054-d253-e5f8",
+          "launch_nonce": "58cd5865cbfa2d383a402125d4d5b914",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 1318,
+              "stored": 1318
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_terminal",
+      "job_id": "1a2a0af92ca-d253-e634",
+      "receipt": {
+        "started_unix_ms": 1797992632784,
+        "finished_unix_ms": 1797992634572,
+        "elapsed_ms": 1788,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992194395,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0af92ca-d253-e634",
+          "launch_nonce": "f595de29850e20e5e3e671ff83409617",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 93,
+              "stored": 93
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "verifier_stage",
+      "job_id": "1a2a0b403a4-d253-e6ea",
+      "receipt": {
+        "started_unix_ms": 1797992634572,
+        "finished_unix_ms": 1797992635617,
+        "elapsed_ms": 1045,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992482760,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0b403a4-d253-e6ea",
+          "launch_nonce": "69dab80c907712db58f9e91dafd9d16b",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 131,
+              "stored": 131
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    },
+    {
+      "name": "accept_closures",
+      "job_id": "1a2a0b56c7e-d253-e723",
+      "receipt": {
+        "started_unix_ms": 1797992634572,
+        "finished_unix_ms": 1797992636605,
+        "elapsed_ms": 2033,
+        "clock_domain": "functions.Date.now.UTC_wall",
+        "monotonic_elapsed_unavailable": true,
+        "result": {
+          "at_unix_ms": 1797992574404,
+          "audit_recorded": true,
+          "automatic_retry": false,
+          "cancelled": false,
+          "exit_code": 0,
+          "job_id": "1a2a0b56c7e-d253-e723",
+          "launch_nonce": "63632f0e99164fbe7e8cae8f851aeb8d",
+          "log_bytes": {
+            "stderr": {
+              "seen": 0,
+              "stored": 0
+            },
+            "stdout": {
+              "seen": 93,
+              "stored": 93
+            }
+          },
+          "log_errors": {
+            "stderr": null,
+            "stdout": null
+          },
+          "log_synced": {
+            "stderr": true,
+            "stdout": true
+          },
+          "log_truncated": {
+            "stderr": false,
+            "stdout": false
+          },
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "terminal_publication_protocol": 1,
+          "timed_out": false
+        }
+      }
+    }
+  ],
+  "cost_accounting_complete": false,
+  "warning": "Complete historical controller timing and H receipts were lost with the old executor. Native scientific process exit/0 and close acknowledgement unknown are distinct facts. No scientific gradient or reference was rerun."
+}

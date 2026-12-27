@@ -1,0 +1,148 @@
+{
+  "id": "pft-physical-ce-transport-20261219-v4",
+  "status": "new_transport_revision_after_proven_known_failed_v3_preparation_zero_owner_cloud_work_not_yet_executed",
+  "scientific_freeze_sha256": "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd",
+  "problem": "colab_bounded",
+  "dimensions": {
+    "training_rows": 64,
+    "protection_rows": 32,
+    "writable_classes": 16,
+    "features": 128,
+    "vocabulary": 50304
+  },
+  "training_path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/TRAINING_OBSERVATIONS.npz",
+  "training_sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219",
+  "local_python": "/usr/bin/python3.14",
+  "colab_cli": "/home/qian-qi/.local/bin/hepta-colab-account",
+  "account_alias": "qiqian",
+  "provision_key": "pft-ce-ray-53fa14228509-cloud-v1",
+  "runtime_repository": "TrillionniumFoundation/hepta-runtime",
+  "runtime_source_sha256": {
+    "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "hepta_colab.py": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+    "remote_runner.py": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "release_dispatcher.py": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "resource_profiles.py": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+  },
+  "bounds": {
+    "overall_wall_seconds": 1800,
+    "owner_wall_seconds": 120,
+    "owner_cpu_seconds": 120,
+    "owner_address_space_bytes": 1073741824,
+    "owner_threads": 1,
+    "local_command_output_bytes": 1048576,
+    "local_command_file_bytes": 33554432,
+    "cli_address_space_bytes": 2147483648,
+    "cli_metadata_wall_seconds": 60,
+    "cli_run_wall_seconds": 180,
+    "cleanup_reserve_seconds": 6,
+    "colab_source_bytes": 262144,
+    "owner_response_bytes": 16384
+  },
+  "entry": "Root first launches this supervisor from its confirmed owned PTY after verifying TRANSPORT_SOURCE_FREEZE.json and the supervisor bytes. No scheduler, new runtime, account authorization, environment install, or existing process_start is invoked.",
+  "source_rule": "The six v2 scientific files (the four owner/controller/wire/builder files are unchanged; preparation and protocol add only registered same-Q bounded numerical refinement) are SHA-verified before import and after each scientific subprocess. The actual executable shell wrapper, its fixed system interpreter, and dispatcher are each pinned separately and must be regular non-symlink paths. The supervisor compiles verified dispatcher bytes only for read-only make_plan; that plan verifies the operator-managed release closure, ledger route, and SDK interpreter. The selected release name/path and five reviewed modules including the two newly imported standard-library-only support modules are additionally byte-pinned before SDK/provider execution. The subprocess executes the original wrapper argv, never a substitute direct account_launcher command; planned effective argv is recorded separately. The wrapper rechecks its interpreter and dispatcher, then executes the unchanged dispatcher. Sources are rechecked after the command. No installed file or release map is changed. Existing NumPy/SDK/system shell dependencies remain trusted installed dependencies, not newly wheel-pinned artifacts.",
+  "execution_rule": "Create-only new output and STARTED. Before any command, verify and copy the fixed v3 STOPPED, exact nine-event hash-chained ledger and original preparation stderr. Require exactly one known failed local preparation, return code 1, stopped process group, zero keys, empty original identity, zero owner/cloud commands, exact old science/transport/argv identities and Q proposal residual error. Keep the v2 zero-command predecessor admission bound inside that v3 ledger. Preserve v1 science, v3 transport and all old outputs. Then a new v2 preparation, controller init, ROG owner0, ingest, generated owner1 source, original-wrapper inspect-key, one submit/run/fetch and ingest proceed sequentially. Every later alpha comes only from both fresh accepted owner responses. No unknown work is resumed or retried.",
+  "colab_rule": "Use only the existing provision key. Read-only inspect-key must prove ledger-present key absence and bind profile/endpoint/kernel/session. Submit must be a new queued zero-attempt job with independently recomputed payload and source hashes. Run requires a fresh successful receipt, exit 0, one attempt, execution started, stopped process group, matching identity, and matching reconstructed artifact manifest. Fetch requires matching job/artifact/path/size/hash and verified true. No retries, resume, polling, cancellation, replacement provision key, or alternate host are automatic. The installed newer adapter must explicitly report private_inputs=null in submit/run public_job outputs. No private-input flags are permitted; schema-1 six-field payload hashing remains unchanged. Resource-profile validation retains the existing legacy-600s-32m-v1 bound profile; it does not allocate or authorize a new runtime.",
+  "resource_rule": "Local owner/preparation/controller commands have bounded fresh subprocesses, one BLAS thread, 1 GiB address space, CPU and wall bounds. A transport-only resource prefix enforces the same 1 GiB/120 CPU seconds before the unchanged embedded Colab scientific source imports NumPy; the official adapter enforces 120 wall seconds. The CLI itself has 2 GiB and 60/180 wall seconds. Cleanup reserves 6 seconds within the global budget; measured deadlines are operating-system diagnostics, not hard real-time guarantees.",
+  "failure_rule": "Any failed command, timeout, incomplete or unknown provider state, malformed JSON, identity/byte mismatch, or non-converged terminal controller result persists STOPPED with original key/job identity and stops. A submit intent with no returned job ID remains keyed by that exact original key. Existing output is never resumed or overwritten.",
+  "cost_rule": "A fsynced hash-chained ledger retains every command intent, PID, argv, raw stdout/stderr hashes and byte counts, return code, per-child wait4 CPU/RSS and whole-command wall time including imports. It retains preparation, every request/packet/source, wrapper bytes, all CLI outputs, failed attempts, retained Q inputs/iterates and numerical-refinement cost, controller overhead, and local session totals. Cloud receipt start/finish covers remote process/import wall time; worker CPU excludes cloud startup. Initial external deployment is a separate optional root receipt and is marked missing until supplied. Application bytes are not TCP bytes and no speedup claim is made. Source admission includes the original wrapper/interpreter/dispatcher checks and read-only plan; command wall includes the original wrapper hashing and dispatch overhead. Prior zero-command stop, known failed preparation, diagnostic and deployment costs remain separate records and are never silently counted as scientific work.",
+  "scope": "The fixed reduced objective is distinct from the full 2048/256/846 problem. No model, calibration, old final, held-out evaluation, installation, privacy or full-field optimality claim is made. An observed OS node hash is not physical attestation.",
+  "previous_transport_freeze_sha256": "1e52423959fb605a44be305dddef285961a6907a1b941304f99fbb8776ea1ca5",
+  "previous_version_preserved_at": "version_history/v3",
+  "lifecycle_rule": "Linux waitid(WEXITED|WNOHANG|WNOWAIT) preserves the process-group leader PID through every observation and signal. /proc group scans exclude zombies and fail closed when namespace or membership observation is unavailable. The sole wait4 reaps the leader only after cleanup; no PGID observation or signal occurs afterwards. If leader reservation is lost, no further numeric-PGID action is allowed. SIGTERM/SIGINT/SIGHUP handlers only record pending flags; the execution loop stops, but cleanup and receipt fsync finish before pending stop is raised in ordinary control flow.",
+  "runtime_reference_commit": "818d86257d05f859e81ceff25f2f86e8f78e9d4c",
+  "runtime_source_origin": "Exact installed ROG source readback audited against the reference commit; selected private-inputs-process-v1 release, not a claim that installed bytes equal the reference commit.",
+  "runtime_bootstrap": {
+    "wrapper": {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a"
+    },
+    "interpreter": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "dispatcher": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py",
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+    }
+  },
+  "runtime_release": "private-inputs-process-v1",
+  "runtime_release_root": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-v1",
+  "predecessor_zero_command_stop": {
+    "run_id": "pft-phys-twoowners-53fa-v1",
+    "transport_freeze_sha256": "9fdcbde242a6b091a38d55f4bc39c76ba37789d9cb96cfbba77b80690f2402d1",
+    "stop_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v1/STOPPED.json",
+    "stop_sha256": "a6af56a58ae21e3076aa6f9b56b047b06300d08bdd21be00b11f38070b165c46",
+    "ledger_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v1/LEDGER.jsonl",
+    "ledger_sha256": "e819031a27646405485b47951836903e32f5aed279bdb0c36bd610a18c9bfc8b"
+  },
+  "revision_reason": "The first v3 attempt ran exactly one fresh preparation and failed the unchanged original Q residual gate with exit 1 and a stopped group, before any owner/cloud key or job. The registered read-only numerical diagnostic found same-materialized-Q longdouble-residual LU refinement restores that existing gate. v4 admits science v2 with that bounded repair and verifies the exact known predecessor failure. It does not weaken residual/hash/unknown-execution gates, change installed runtime files or reuse old outputs.",
+  "predecessor_failed_preparation_stop": {
+    "run_id": "pft-phys-twoowners-53fa-v3",
+    "transport_freeze_sha256": "1e52423959fb605a44be305dddef285961a6907a1b941304f99fbb8776ea1ca5",
+    "scientific_freeze_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+    "stop_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v3/STOPPED.json",
+    "stop_sha256": "1d666f22aff63b335fefbeb37e60b533a893e8471ca8db49e0112eb80f135fe1",
+    "ledger_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v3/LEDGER.jsonl",
+    "ledger_sha256": "931e0eafed9856b93934c460417f86422c856cd968ff9dae8833651c7a42cdbf",
+    "stderr_path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v3/commands/0000_preparation/stderr.bin",
+    "stderr_sha256": "ae25cc3b38b4d078a49873b78a88551822fa1608b4dd3aba2789c3495553d923",
+    "stderr_bytes": 1962,
+    "command_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v3/commands/0000_preparation",
+    "preparation_argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "-c",
+      "import hashlib,pathlib,sys;p=sys.argv[1];b=pathlib.Path(p).read_bytes();h=sys.argv[2];\nif hashlib.sha256(b).hexdigest()!=h: raise SystemExit('entry_source_changed')\nsys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_transport_bundle_v3/verified_entry.py",
+      "c13b1ae812e79a2056175389a3020f565dbc173ead711f733dd5034bddc9d9bb",
+      "--source-root",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_owner_bundle_v1",
+      "--source-freeze-sha256",
+      "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+      "--script",
+      "prepare_problem.py",
+      "--",
+      "--problem",
+      "colab_bounded",
+      "--training",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/TRAINING_OBSERVATIONS.npz",
+      "--source-freeze-sha256",
+      "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+      "--out",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v3/problem"
+    ],
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 120,
+      "file_bytes": 33554432,
+      "threads": 1,
+      "wall_seconds": 120
+    },
+    "training_record": {
+      "bytes": 9389444,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/TRAINING_OBSERVATIONS.npz",
+      "sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4"
+    },
+    "previous_zero_command_admission": {
+      "ledger_sha256": "e819031a27646405485b47951836903e32f5aed279bdb0c36bd610a18c9bfc8b",
+      "local_commands": 0,
+      "original_identity": {},
+      "original_keys": [],
+      "run_id": "pft-phys-twoowners-53fa-v1",
+      "scope": "this fixed predecessor stopped before any local command or cloud key/job",
+      "stop_sha256": "a6af56a58ae21e3076aa6f9b56b047b06300d08bdd21be00b11f38070b165c46"
+    }
+  },
+  "numerical_repair_provenance": {
+    "diagnostic_result_sha256": "4533532b11f1c408f337b165d15c8d7735d3128bdc136e322403af445e51917b",
+    "prior_science_sha256": "2b7cd7c9b65e76428bd7727f7b5430a9c4130cbbacb537658e4cb8cdcf81add4",
+    "alpha_solution_supplied": false,
+    "rho_beta_subset_unchanged": true
+  }
+}

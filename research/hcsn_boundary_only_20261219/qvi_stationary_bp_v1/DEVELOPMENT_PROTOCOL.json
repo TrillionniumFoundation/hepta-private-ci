@@ -1,0 +1,24 @@
+{
+  "schema": "hcsn.stationary-bp.development.v1",
+  "classification": "development, not fresh qualification",
+  "old_stationary_requests": 18,
+  "structural_cases": ["near_seam", "immediate_cycle"],
+  "negative_controls": ["wrong_boundary", "noncontractive", "wrong_jacobian", "unavailable_jacobian_budget", "unavailable_vjp_budget"],
+  "expected_cases": 25,
+  "expected_accepted": 20,
+  "error_budgets": {
+    "boundary_tolerance_default": 1e-10,
+    "constructed_boundary_tolerance": 1e-12,
+    "jacobian_tolerance": 1e-7,
+    "jvp_tolerance": 1e-7,
+    "vjp_tolerance": 1e-7,
+    "endpoint_boundary_absolute_tolerance": 1e-12,
+    "endpoint_derivative_absolute_tolerance": 1e-30,
+    "endpoint_derivative_relative_tolerance": 1e-12
+  },
+  "precisions": [64, 128, 256],
+  "max_iterations": 256,
+  "gates": ["all declared accept/reject decisions", "exact Fraction residual containment", "outward norms and final error formulas", "correct JVP infinity/VJP one norm", "exact Decimal endpoint propagation", "exact rational Jacobian oracle when all cells provably immediate-cycle", "source bytes unchanged"],
+  "provenance": "seal source, protocol and input identities before generation; preserve every request, returned attempt, rejection, checker failure and cost; never call development fresh qualification",
+  "non_claims": ["machine formal proof", "dynamic gradient guarantee", "arbitrary loss gradient roundoff", "physical-parameter gradient guarantee", "training speedup"]
+}

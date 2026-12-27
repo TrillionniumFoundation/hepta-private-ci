@@ -1,0 +1,13 @@
+--- v1/map_support.py
++++ v2/map_support.py
+@@ -31,7 +31,9 @@
+ need(len(index)==len(weight)==50 and len(set(index))==50 and all(x>0 for x in weight),'unchanged complete50 support')
+ need(certificate['fixed_labels_F32_original_radius_infeasible_proved'],'read existing proved certificate only')
+ offsets=[];acc=0
+-for i,w in enumerate(selector['worlds']):need(w['index']==i,'fresh global index');offsets.append(acc);acc+=w['states']
++for i,w in enumerate(selector['worlds']):
++    need(selector['world_order'][i]==w['world'] and w['split']==w['world'].split('_')[0] and w['index']==int(w['world'].split('_')[1]),'global list order and stratum-local index')
++    offsets.append(acc);acc+=w['states']
+ need(acc==56392,'fresh total state count')
+ cache={};records=[];contributions=collections.defaultdict(F)
+ for k,lam in zip(index,weight):

@@ -1,0 +1,230 @@
+{
+  "schema": "pft.matrix-stochastic-boundary.independent-root-review.v1",
+  "document": {
+    "path": "MATRIX_STOCHASTIC_BOUNDARY_ZH.md",
+    "bytes": 23705,
+    "sha256": "7691e2d8aba56ad3b2764377e79edd36328ed9529c229bf4833738739d6bdce1",
+    "git_blob_sha": "593066bf3b32bb8f794943ace3203457de7fec12"
+  },
+  "original_author_conditions_blob": "92b9c93c03cf3a0a6ee3cea0fa8ec4675f446bb4",
+  "assumptions_reviewed": [
+    {
+      "id": "A1",
+      "statement": "0<T<infinity; finite dimensions; z0 and y are deterministic finite vectors known initially."
+    },
+    {
+      "id": "A2",
+      "statement": "D(t), G(t), Q(t) are deterministic Lebesgue measurable; Q(t) is finite symmetric positive definite almost everywhere."
+    },
+    {
+      "id": "A3",
+      "statement": "Integral ||D Q^(-1/2)||_F^2 dt and integral ||G||_F^2 dt are finite."
+    },
+    {
+      "id": "A4",
+      "statement": "W(t)=integral_t^T D Q^(-1) D^T ds is positive definite for every t<T."
+    },
+    {
+      "id": "A5",
+      "statement": "The probability space, Brownian motion and its usual augmented natural filtration are fixed; controls are predictable and cannot anticipate future noise."
+    },
+    {
+      "id": "A6",
+      "statement": "Admissibility is finite E integral u^T Q u dt; no unweighted L2 claim without additional bounds on Q."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "claim": "Finite-energy hard reachability iff I1<infinity",
+      "author_verdict": "proved under A1-A6",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C02",
+      "claim": "u*=Q^(-1)D^T W^(-1)(y-Z), J*=0.5 e0^T W0^(-1)e0+0.5 I1",
+      "author_verdict": "proved when I1 is finite",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C03",
+      "claim": "Noncommuting error representation",
+      "author_verdict": "proved with left multiplication",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C04",
+      "claim": "Itô energy identity",
+      "author_verdict": "requested identity is correct only for the feedback; general identity requires a nonnegative square",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C05",
+      "claim": "Singular weighted terminal remainder vanishes",
+      "author_verdict": "proved under finite I1",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C06",
+      "claim": "Actual continuous terminal state exists",
+      "author_verdict": "proved",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C07",
+      "claim": "Independent energy cross-check",
+      "author_verdict": "proved without numerical execution",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C08",
+      "claim": "Remainder bound for an arbitrary hard-feasible finite-energy control",
+      "author_verdict": "proved",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C09",
+      "claim": "Soft P_beta, feedback and value",
+      "author_verdict": "proved for every beta>0",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C10",
+      "claim": "Soft adjoint dY_beta=P_beta G dW, Y_beta(T)=beta(Z_beta(T)-y)",
+      "author_verdict": "proved with the stated sign convention",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C11",
+      "claim": "V_beta increases to hard value, possibly infinity",
+      "author_verdict": "proved",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C12",
+      "claim": "Canonical hard Y has an L2 terminal iff I2<infinity",
+      "author_verdict": "proved",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C13",
+      "claim": "I2 is stronger than I1",
+      "author_verdict": "proved and strictness demonstrated",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C14",
+      "claim": "Soft endpoint MSE tends to zero even when I1 is infinite",
+      "author_verdict": "proved",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C15",
+      "claim": "J*-V_beta equals the weighted control-difference square plus beta endpoint-error square",
+      "author_verdict": "proved when I1 is finite",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C16",
+      "claim": "Strong convergence of soft controls and states",
+      "author_verdict": "proved under finite I1; I2 not required",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C17",
+      "claim": "No hidden bounded-energy approximation when I1 is infinite",
+      "author_verdict": "proved",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C18",
+      "claim": "Diagonal power-law integrability thresholds",
+      "author_verdict": "proved including equality and zero-noise cases",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C19",
+      "claim": "Linear state drift and partial terminal output transformation",
+      "author_verdict": "proved with original SDE well-posedness assumptions",
+      "independent_root_verdict": "Agrees under A1–A6 and the additional condition expressly stated for this claim."
+    },
+    {
+      "id": "C20",
+      "claim": "Endpoint data determine the historical weights or controls",
+      "author_verdict": "not established and generally false in the control prototype",
+      "independent_root_verdict": "Agree: endpoints do not identify generating control history."
+    },
+    {
+      "id": "C21",
+      "claim": "Extension to random coefficients, nonlinear full-model dynamics, Hepta physical decentralization or HIA execution",
+      "author_verdict": "explicitly not claimed",
+      "independent_root_verdict": "Agree: no such extension is proved."
+    }
+  ],
+  "reviewed_proof_steps": [
+    "Noncommuting W(t) ordering and exact deterministic 2x2 counterexample.",
+    "General-control Ito completion includes the nonnegative weighted control-deviation square.",
+    "Weighted terminal remainder bound by the tail of admissible control energy.",
+    "Explicit feedback construction, independent Tonelli energy identity, and actual terminal continuity.",
+    "Soft Riccati feedback, adjoint terminal condition, and monotone value limit establish hard necessity.",
+    "Different I1 primal-energy and I2 canonical-adjoint L2 terminal integrability conditions.",
+    "Same-noise quadratic identity proves strong control and state convergence.",
+    "When I1 is infinite, bounded soft-control energy would contradict weak compactness and the continuous endpoint map.",
+    "Diagonal power-law strict thresholds and logarithmic boundary cases.",
+    "C Phi(T,t) state transformation uses the full fixed Brownian filtration; partial output is not partial information."
+  ],
+  "editorial_review": {
+    "author_document_blob_sha": "e18609997a892e3e26b5e17659f83216d125159a",
+    "author_document_sha256": "9b7d2716384fbd6dc045d116d208ef76b260addf796ac82ee28c470637324058",
+    "author_condition_blob_sha": "92b9c93c03cf3a0a6ee3cea0fa8ec4675f446bb4",
+    "changed_sections": [
+      "15: R1 and R3 formal-publication metadata and URLs"
+    ],
+    "proof_sections_0_through_14_unchanged": true,
+    "proof_sections_sha256": "eff133308effb317a027be0b35d97b402c3cdce25c79e1a43e0eacae933eb5ee"
+  },
+  "reference_verification": [
+    {
+      "id": "R1",
+      "authors": "Peter Bank; Moritz Voß",
+      "title": "Linear Quadratic Stochastic Control Problems with Stochastic Terminal Constraint",
+      "journal": "SIAM Journal on Control and Optimization",
+      "volume": "56",
+      "issue": "2",
+      "pages": "672–699",
+      "year": 2018,
+      "doi": "10.1137/16M1104597",
+      "url": "https://epubs.siam.org/doi/10.1137/16M1104597",
+      "verified_scope": "Publisher metadata and abstract; background only, independent proof under stated assumptions."
+    },
+    {
+      "id": "R2",
+      "authors": "Xiuchun Bi; Jingrui Sun; Jie Xiong",
+      "title": "Optimal control for controllable stochastic linear systems",
+      "journal": "ESAIM: COCV",
+      "volume": "26",
+      "article": "98",
+      "year": 2020,
+      "doi": "10.1051/cocv/2020027",
+      "url": "https://www.numdam.org/item/COCV_2020__26_1_A98_0/",
+      "verified_scope": "Official journal metadata and abstract; background only."
+    },
+    {
+      "id": "R3",
+      "authors": "Yongxin Chen; Tryphon Georgiou; Michele Pavon",
+      "title": "Optimal control of the state statistics for a linear stochastic system",
+      "venue": "54th IEEE Conference on Decision and Control",
+      "pages": "6508–6515",
+      "year": 2015,
+      "doi": "10.1109/CDC.2015.7403245",
+      "url": "https://escholarship.org/uc/item/6v6816m5",
+      "verified_scope": "Author university publication archive and formal publication metadata; terminal distribution/statistics is distinguished from deterministic point terminal."
+    }
+  ],
+  "new_solver_calls": 0,
+  "new_model_calls": 0,
+  "new_stochastic_simulations": 0,
+  "new_physical_owner_jobs": 0,
+  "new_HIA_executions": 0,
+  "publication_claim": "A proved deterministic-coefficient linear control prototype and its scope limits. No priority/novelty claim and no full-transformer inverse-weight identification claim."
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.wsp.pocket4.readonly-current-status.v45",
+  "observed_files_independent_not_atomic": true,
+  "source_at_ms": {
+    "control": 1797827933187,
+    "evaluation": 1797827959430,
+    "input": 1797827956465
+  },
+  "source_at_new_york": {
+    "control": "2026-12-20T23:38:53.187000-05:00",
+    "evaluation": "2026-12-20T23:39:19.430000-05:00",
+    "input": "2026-12-20T23:39:16.465000-05:00"
+  },
+  "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+  ],
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "candidate_id_unchanged_vs_v42": true,
+  "resource": {
+    "current_resource_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "MemAvailable": 15411826688,
+    "minimum_available_bytes": 8589934592,
+    "full_memory_psi": {
+      "avg10": 26.7,
+      "avg60": 15.26
+    },
+    "worker_launch_authority": false,
+    "manual_hold_present": false,
+    "workload_attribution_causality": "NOT_ESTABLISHED",
+    "resource_scan_partial": true
+  },
+  "training_data_refresh_performed": false,
+  "training_source_latest_quote_not_refreshed_by_this_resource_held_status": true,
+  "candidate_registration": {
+    "state": "NO_FORWARD_TRIAL",
+    "future_observations": 0,
+    "checked_at_ms": 1793879520349,
+    "registration_is_performance_result": false
+  },
+  "input": {
+    "at_ms": 1797827956465,
+    "process_state": "RUNNING",
+    "current_segment_started_at_ms": 1797826713551,
+    "current_segment_counts": {
+      "FAILURE": 248,
+      "QUOTE": 0
+    },
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 248
+    },
+    "last_valid_quote": null,
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "quote_fresh_now": false,
+    "calendar_open": true,
+    "count_is_segment_specific": true
+  },
+  "evaluation": {
+    "at_ms": 1797827959430,
+    "active_prediction_workers": 0,
+    "promotion_performed": false,
+    "counts": {
+      "REJECTED": 71
+    }
+  },
+  "adapter_re_read_in_this_refresh": false,
+  "adapter_last_complete_read": "V41 full 9988-byte identity; unchanged candidate id is not a fresh hash",
+  "source_files": [
+    {
+      "role": "control/status.json",
+      "bytes": 24785,
+      "sha256": "d79dfd06e8f2e737e5d1b96d4194e94f71c5850e9df72abfd0921810c2d1e2ac"
+    },
+    {
+      "role": "evaluation/status.json",
+      "bytes": 2893,
+      "sha256": "de6e28f1d5d421bff95d83247066730b8543ac7c9da0d151ea5dff3fb88c2c23"
+    },
+    {
+      "role": "input/status.json",
+      "bytes": 2837,
+      "sha256": "fb93d640f28f804f78b570bfb67512cea8ad6edc10e31d1b5f1c02120dbdaa68"
+    }
+  ],
+  "actions": {
+    "read_only": true,
+    "forward": 0,
+    "weights_written": 0,
+    "training": 0,
+    "broker_orders": 0,
+    "broker_queries": 0,
+    "service_restarts": 0,
+    "ledgers_or_resource_policy_mutations": 0
+  },
+  "small_multi_read_error": "INVALID_ARGUMENT at max_file_bytes16384; actual control24785B exceeded that request cap; generic error alone does not prove this was sole cause",
+  "complete_binary_reads": 3
+}

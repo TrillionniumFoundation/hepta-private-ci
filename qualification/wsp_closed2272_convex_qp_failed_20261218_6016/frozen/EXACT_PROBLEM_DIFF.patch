@@ -1,0 +1,236 @@
+--- research_tmp/closed2241_joint_q147_20261218_v1/source/joint_inner.py
++++ /tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/exact_problem.py
+@@ -27,17 +27,27 @@
+         return abs(fr(v)-x),bits&1,bits
+     return min(candidates,key=key)
+ 
+-class JointInner:
++def upper_float(x):
++    value=float(x)
++    if fr(value)<x:value=float(np.nextafter(value,np.inf))
++    need(math.isfinite(value) and fr(value)>=x,'inner RHS rounded upward');return value
++
++def lower_float(x):
++    value=float(x)
++    if fr(value)>x:value=float(np.nextafter(value,-np.inf))
++    need(math.isfinite(value) and fr(value)<=x,'outer RHS rounded downward');return value
++
++class Frozen2272:
+     def __init__(self,data,R_head,preflight):
+         H=data['hidden49'];q=data['BP4_q'];B=data['reference_head']
+         masks=data['masks'];labels=data['desired_actions']
+-        need(H.shape==(2241,49) and q.shape==(2241,6) and B.shape==R_head.shape==(4,49),'full dimensions')
++        need(H.shape==(2272,49) and q.shape==(2272,6) and B.shape==R_head.shape==(4,49),'full dimensions')
+         need(H.dtype==q.dtype==B.dtype==R_head.dtype==np.float64,'exact binary64 storage')
+-        need(masks.shape==(2241,6) and masks.dtype==bool and labels.shape==(2241,) and labels.dtype==np.uint8,'labels')
++        need(masks.shape==(2272,6) and masks.dtype==bool and labels.shape==(2272,) and labels.dtype==np.uint8,'labels')
+         need(all(np.isfinite(x).all() for x in (H,q,B,R_head)),'finite inputs')
+         need(np.all(np.abs(H)<=1) and np.all(H[:,-1].view(np.uint64)==0x3ff0000000000000),'hidden/bias domain')
+         need(np.array_equal(B,B.astype(np.float32).astype(np.float64)) and np.array_equal(R_head,R_head.astype(np.float32).astype(np.float64)),'F32 reference')
+-        need(np.array_equal(data['domain'],np.r_[np.zeros(1387,np.uint8),np.ones(854,np.uint8)]),'old/new partition')
++        need(np.array_equal(data['domain'],np.r_[np.zeros(1387,np.uint8),np.ones(885,np.uint8)]),'old/new partition')
+         self.data=data;self.B=B;self.R=R_head
+         self.p=[fr(v) for v in B[:3].ravel()];self.r=[fr(v) for v in R_head[:3].ravel()]
+         self.base=B[:3].ravel().copy();self.reference=R_head[:3].ravel().copy()
+@@ -50,14 +60,14 @@
+         need(self.t>0 and ((1+U32)*self.t+U32*self.rnorm_hi+sqrt147_hi*ETA)**2<=self.rho2,'inward stored-radius protection')
+         old=np.where(masks,q,-np.inf).argmax(1).astype(np.uint8)
+         self.changed=np.flatnonzero(old!=labels).astype(int).tolist()
+-        need(len(self.changed)==20 and self.changed[0]==703 and sum(i<1387 for i in self.changed)==1,'fixed20 labels')
++        need(len(self.changed)==21 and self.changed[0]==703 and sum(i<1387 for i in self.changed)==1,'fixed21 labels')
+         need(np.array_equal(np.asarray(self.changed,np.int32),preflight['changed_state_rows']),'preflight changed identity')
+         min_power=0
+         for word in H.view(np.uint64).reshape(-1).tolist():
+             if word&0x7fffffffffffffff:
+                 e=(word>>52)&2047;min_power=min(min_power,-1074 if e==0 else e-1075)
+         need(min_power==-69,'frozen normal grid')
+-        self.A=np.zeros((5632,147),np.float64);self.meta=[];self.rhs=[];self.fixed=[];identities=[]
++        self.A=np.zeros((5714,147),np.float64);self.meta=[];self.rhs=[];self.fixed=[];identities=[]
+         for i,h in enumerate(self.H):
+             ah=[abs(v) for v in h];h1=sum(ah,F(0));h2=dot(h,h)
+             old_abs={a:dot(ah,[abs(v) for v in self.p[(a-1)*49:a*49]]) for a in EDITABLE}
+@@ -70,7 +80,7 @@
+                     passed=gap>0 if strict else gap>=0
+                     need(passed,'fixed terminal first-argmax')
+                     self.fixed.append([i,w,u,int(strict),int(passed)]);continue
+-                k=len(self.meta);need(k<5632,'bounded comparisons')
++                k=len(self.meta);need(k<5714,'bounded comparisons')
+                 for sign,a in ((1,w),(-1,u)):
+                     if a in EDITABLE:self.A[k,(a-1)*49:a*49]=sign*H[i]
+                 _,support=sqrt_bounds(self.t2*m*h2)
+@@ -84,10 +94,26 @@
+                     'combined_editable_actions':m,'old_weighted_L1':Sold,'new_ball_weighted_L1_upper':Sstar,
+                     'continuous_cast_and_both_dot_error_bound':error,'rhs_for_A_times_Q_minus_BP4':rhs})
+                 self.rhs.append(rhs);identities.append([i,w,u,int(strict),int(changed)])
+-        need(len(self.meta)==5632 and len(self.fixed)==1794,'all legal comparisons')
++        need(len(self.meta)==5714 and len(self.fixed)==1814,'all legal comparisons')
+         need(np.array_equal(np.asarray(identities,np.int32),preflight['comparison_rows']) and np.array_equal(np.asarray(self.fixed,np.int32),preflight['fixed_rows']),'exact preflight rows')
+-        need(sum(x['strict'] for x in self.meta)==2234 and sum(x['changed'] for x in self.meta)==67,'strict/target counts')
+-        self.rhs_float=np.asarray([float(v) for v in self.rhs],np.float64)
++        need(sum(x['strict'] for x in self.meta)==2262 and sum(x['changed'] for x in self.meta)==75,'strict/target counts')
++        self.absolute_rhs=[rhs+self.linear_change(k,self.p) for k,rhs in enumerate(self.rhs)]
++        self.rhs_float=np.asarray([upper_float(v) for v in self.absolute_rhs],np.float64)
++        self.outer_rows=[];self.outer_rhs=[]
++        for k,m in enumerate(self.meta):
++            h=self.H[m['position']];ah=[abs(v) for v in h];count=m['combined_editable_actions']
++            _,support=sqrt_bounds(self.rho2*count*dot(h,h))
++            ref_abs=F(0)
++            for a in (m['winner'],m['competitor']):
++                if a in EDITABLE:ref_abs+=dot(ah,[abs(v) for v in self.r[(a-1)*49:a*49]])
++            error=GAMMA*(m['old_weighted_L1']+ref_abs+support)
++            center=self.linear_change(k,[a-b for a,b in zip(self.p,self.r)])
++            rhs=center-m['saved_gap']-error
++            self.outer_rhs.append(rhs)
++            self.outer_rows.append({'row':k,'position':m['position'],'winner':m['winner'],'competitor':m['competitor'],
++                'strict_relaxed_to_weak':m['strict'],'editable_action_count':count,'saved_gap':m['saved_gap'],
++                'old_weighted_L1':m['old_weighted_L1'],'R_weighted_L1':ref_abs,'ball_support_upper':support,
++                'old_plus_stored_new_error_upper':error,'rhs_for_A_times_Q_minus_R':rhs})
+         need(np.isfinite(self.A).all() and np.isfinite(self.rhs_float).all(),'finite solver approximation')
+ 
+     def linear_change(self,k,delta):
+@@ -107,14 +133,15 @@
+             'objective_BP4_half_squared_distance':dot(delta,delta)/2}
+ 
+     def freeze_description(self):
+-        return {'schema':'hepta.closed2241-joint-Q147-inner.v1','variables':147,'editable_comparisons':5632,
+-            'fixed_comparisons':1794,'changed_rows':self.changed,'full196_radius_squared':F(16),
++        return {'schema':'hepta.closed2272-joint-Q147-inner.v1','variables':147,'protected_states':2272,'editable_comparisons':5714,
++            'fixed_comparisons':1814,'changed_rows':self.changed,'full196_radius_squared':F(16),
+             'fixed_B_distance_squared':self.fixed_B_distance2,'remaining_Q_radius_squared':self.rho2,
+             'rho_lower':self.rho_lo,'rho_upper':self.rho_hi,'R_Q_norm_upper':self.rnorm_hi,
+             'inward_radius':self.t,'inward_radius_squared':self.t2,'minimum_H_raw_dyadic_power':-69,
+             'sphere_square_root_outward_grid_power':-80,'target_margin':TARGET,'strict_margin':STRICT,
+             'numerical_reserve':NUMERICAL,'gamma100':GAMMA,'U32':U32,'ETA':ETA,
+-            'rows':self.meta,'fixed_terminal_rows':self.fixed,
++            'rows':self.meta,'fixed_terminal_rows':self.fixed,'absolute_inner_rhs':self.absolute_rhs,
++            'necessary_outer_rows':self.outer_rows,'linear_solver_omits_ball_but_exact_ball_gates_remain':True,
+             'inner_problem_is_sufficient_not_complete_original_strict_or_F32_domain':True}
+ 
+     def stored_proof(self,q64):
+@@ -140,7 +167,7 @@
+         continuous_report=self.continuous_check(continuous)
+         stored_inner=self.continuous_check(stored)
+         margins=all(x['pass'] for x in details);radius=distance_R<=16
+-        return words.astype(np.float64),{'schema':'hepta.closed2241-actual-F32-word-proof.v1',
++        return words.astype(np.float64),{'schema':'hepta.closed2272-actual-F32-word-proof.v1',
+             'stored_executable_geometry_gate':bool(margins and radius),'all_stored_margin_lower_bounds_pass':margins,
+             'failed_margin_rows':[x['row'] for x in details if not x['pass']],
+             'stored_full196_squared_distance_to_R':distance_R,'stored_historical_radius_pass':radius,
+@@ -149,78 +176,48 @@
+             'actual_cast_bound_pass':True,'maximum_actual_cast_error':max(abs(s-x) for s,x in zip(stored,continuous)),
+             'continuous_inner':continuous_report,'stored_point_in_continuous_inner':stored_inner,
+             'details':details,'continuous_or_discrete_global_optimality_proved':False,
+-            'scope':'Requires frozen H, fixed terminal bits, qualified FP64 arithmetic and independent2241 original-Actor audit. Continuous and stored gates are separate by preregistration.'}
+-
+-    def dual_lower_bound(self,multipliers,continuous_report,stored_report):
+-        """Any nonnegative multipliers give a bound; no extra solve or point."""
+-        raw=np.asarray(multipliers,np.float64)
+-        schema_ok=raw.shape==(5633,)
+-        nonfinite=int(np.sum(~np.isfinite(raw))) if schema_ok else None
+-        if schema_ok:
+-            converted=[fr(v) if np.isfinite(v) and v>0 else F(0) for v in raw]
+-            lam=converted[:5632];eta=converted[-1]
+-        else:
+-            lam=[F(0)]*5632;eta=F(0)
+-        v=[x+2*eta*r for x,r in zip(self.p,self.r)]
+-        linear_term=F(0);positive=[]
+-        for k,value in enumerate(lam):
+-            if not value:continue
+-            positive.append(k)
+-            linear_term+=value*(self.rhs[k]+self.linear_change(k,self.p))
+-            m=self.meta[k];h=self.H[m['position']]
++            'scope':'Requires frozen H, fixed terminal bits, qualified FP64 arithmetic and independent2272 original-Actor audit. Continuous and stored gates are separate by preregistration.'}
++
++    def clipped_row_dual_proof(self,multipliers,continuous_report,stored_report):
++        """One deterministic conversion, no multiplier or active-set optimization."""
++        raw=np.asarray(multipliers,np.float64);schema_ok=raw.shape==(5714,)
++        lam=[fr(v) if np.isfinite(v) and v>0 else F(0) for v in raw] if schema_ok else [F(0)]*5714
++        positive=[k for k,v in enumerate(lam) if v>0]
++        normal=[F(0)]*147;weighted_relative_rhs=F(0)
++        for k in positive:
++            value=lam[k];m=self.meta[k];h=self.H[m['position']]
++            weighted_relative_rhs+=value*self.rhs[k]
+             for sign,a in ((1,m['winner']),(-1,m['competitor'])):
+                 if a in EDITABLE:
+-                    for j,hj in enumerate(h):v[(a-1)*49+j]+=sign*value*hj
+-        lower=dot(self.p,self.p)/2+linear_term+eta*(dot(self.r,self.r)-self.t2)-dot(v,v)/(2*(1+2*eta))
++                    for j,hj in enumerate(h):normal[(a-1)*49+j]+=sign*value*hj
++        lower=weighted_relative_rhs-dot(normal,normal)/2
+         uppers={}
+         for name,report in (('continuous_endpoint',continuous_report),('stored_endpoint',stored_report)):
+             if report['feasible']:
+-                upper=report['objective_BP4_half_squared_distance']
+-                need(upper>=lower,'exact weak duality')
++                upper=report['objective_BP4_half_squared_distance'];need(upper>=lower,'exact weak duality')
+                 uppers[name]={'upper':upper,'gap':upper-lower}
+-        # Reuse exactly this same clipped multiplier vector for a fixed
+-        # weighted-halfspace separation test. No multiplier optimization.
+-        maximum=max(lam,default=F(0))
+-        weights=[x/maximum for x in lam] if maximum>0 else lam
+-        normal=[F(0)]*147;inner_rhs=F(0);outer_rhs=F(0)
+-        for k,weight in enumerate(weights):
+-            if not weight:continue
+-            m=self.meta[k];h=self.H[m['position']];ah=[abs(x) for x in h]
+-            h2=dot(h,h);count=m['combined_editable_actions']
+-            _,full_support=sqrt_bounds(self.rho2*count*h2)
+-            old_L1=F(0);reference_L1=F(0)
+-            for sign,a in ((1,m['winner']),(-1,m['competitor'])):
+-                if a in EDITABLE:
+-                    start=(a-1)*49
+-                    old_L1+=dot(ah,[abs(x) for x in self.p[start:start+49]])
+-                    reference_L1+=dot(ah,[abs(x) for x in self.r[start:start+49]])
+-                    for j,hj in enumerate(h):normal[start+j]+=weight*sign*hj
+-            # Necessary outer inequality for already-stored F32 words:
+-            # old_gap + A(q32-p) + old/new arithmetic error >= 0.
+-            # It relaxes strict tie and has no prescribed margin/cast reserve.
+-            outer_error=GAMMA*(old_L1+reference_L1+full_support)
+-            Ap=self.linear_change(k,self.p)
+-            inner_rhs+=weight*(Ap+self.rhs[k])
+-            outer_rhs+=weight*(Ap-m['saved_gap']-outer_error)
+-        norm2=dot(normal,normal);reference_dot=dot(normal,self.r)
+-        _,inner_support=sqrt_bounds(self.t2*norm2)
+-        _,outer_support=sqrt_bounds(self.rho2*norm2)
+-        inner_separation=inner_rhs-reference_dot-inner_support
+-        outer_separation=outer_rhs-reference_dot-outer_support
+-        need(not (inner_separation>0 and (continuous_report['feasible'] or stored_report['feasible'])),'no exact inner feasibility/separation contradiction')
+-        separation={'normalized_by_positive_maximum':maximum,'weights':[weights[k] for k in positive],
+-            'positive_indices':positive,'summed_normal':normal,'inner_weighted_rhs':inner_rhs,
+-            'outer_necessary_weighted_rhs':outer_rhs,'reference_dot':reference_dot,
+-            'inner_ball_support_upper':inner_support,'original_ball_support_upper':outer_support,
+-            'inner_separation_margin':inner_separation,'outer_necessary_separation_margin':outer_separation,
+-            'frozen_continuous_inner_infeasible_proved':inner_separation>0,
+-            'fixed_labels_stored_F32_with_original_R_radius_infeasible_proved':outer_separation>0,
+-            'scope':'If positive, weighted required score inequalities exceed the support of the entire declared ball. Outer test relaxes strict ties and margins and bounds actual stored-F32 arithmetic. It concerns these fixed labels/H/B/radius, not other safe policies or global root-value impossibility.'}
+-        return {'schema':'hepta.closed2241-convex-inner-dual-bound.v1','exact_lower_bound':lower,
+-            'same_inner_feasible_upper_bounds_only':uppers,'multipliers_schema_ok':schema_ok,
+-            'nonfinite_multiplier_entries_replaced_by_zero':nonfinite,'negative_entries_clipped_to_zero':True,
+-            'malformed_vector_uses_zero_multiplier_bound':not schema_ok,
+-            'positive_linear_indices':positive,'positive_linear_multipliers':[lam[k] for k in positive],
+-            'ball_multiplier':eta,'additional_solvers':0,'additional_candidate_points':0,
+-            'same_multiplier_ball_separation':separation,
+-            'bound_scope':'The complete fixed continuous inner problem including its inward ball. No upper from a point outside that same inner domain. No F32 discrete optimum claim.'}
++        maximum=max(lam,default=F(0));weights=[v/maximum for v in lam] if maximum else lam
++        outer_normal=[v/maximum for v in normal] if maximum else normal
++        weighted_rhs=sum((weights[k]*self.outer_rhs[k] for k in positive),F(0))
++        norm2=dot(outer_normal,outer_normal);_,support=sqrt_bounds(self.rho2*norm2)
++        separation=weighted_rhs-support
++        need(not (separation>0 and (continuous_report['feasible'] or stored_report['feasible'])),
++             'no exact sufficient feasibility versus necessary separation contradiction')
++        return {'schema':'hepta.closed2272-clipped-QP-row-dual-proof.v1',
++            'raw_row_dual_schema_ok':schema_ok,'raw_lower_row_dual_sign_convention_not_trusted_as_proof':True,
++            'nonfinite_replaced_by_zero':int(np.sum(~np.isfinite(raw))) if schema_ok else None,
++            'negative_entries_clipped_to_zero':True,'positive_indices':positive,
++            'positive_linear_multipliers':[lam[k] for k in positive],
++            'exact_linear_relaxation_lower_bound':lower,'same_inner_feasible_upper_bounds_only':uppers,
++            'lower_bound_also_valid_for_inward_ball_intersection':True,
++            'no_global_optimum_inferred_from_solver_status':True,
++            'necessary_outer_reuse':{'normalization_positive_maximum':maximum,
++                'positive_indices':positive,'positive_weights':[weights[k] for k in positive],
++                'summed_normal':outer_normal,'summed_normal_norm_squared':norm2,
++                'weighted_required_centered_rhs':weighted_rhs,'remaining_Q_radius_squared':self.rho2,
++                'ball_support_upper':support,'exact_separation_margin':separation,
++                'fixed_labels_F32_within_original_radius_infeasible_proved':separation>0,
++                'strict_and_all_positive_margins_relaxed':True,'cast_error_not_in_necessary_outer':True},
++            'additional_multiplier_searches':0,'additional_solver_calls':0,
++            'scope':'Frozen2272 labels, exact H/B/terminal and original full196 R4 ball only. Upper bounds require the same inward-ball inner domain. No alternative-policy, representation-wide, or unbounded-F32 impossibility claim.'}
++

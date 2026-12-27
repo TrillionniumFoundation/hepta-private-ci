@@ -1,0 +1,11 @@
+# all147 完成后的 Q56 独立对照：实际四关系通过
+
+根节点唯一运行新本地后置比较，原工具 chunk3bba03 返回 exit0。comparison_execution_completed、ending_guards_passed、comparison_agreement 与 overall_execution_passed 均为 true，errors 和 denials 均为空。没有重跑 all147 或旧 Q56，新增 inverse/head/native/Actor/DP/训练/候选次数均为0。
+
+该对照先核实际 all147 的原父 wait4 终态、36件完整原始文件和四ZIP全部23成员，再读取旧独立Q56结果。旧结果中的49输入和当前Q56子族身份完整一致。inner403 与 outer406 的上下界四个整数关系全部相等，均为[1134692051,1134696389]；另有两个空/非空布尔关系通过。完整147旧策略逆像解仍不存在，不能把这一个子族的对账扩大到其余146族独立重算资格。
+
+过程实际125次完整读取、88,126,208字节。CPU增量0.18281757599999998秒，进程CPU快照0.254610352秒，wall0.18750512200494995秒；增量从stdlib导入后开始，终态JSON/manifest写入在快照之后。这不是wait4成本，原两个科学过程的成本仅引用原件，未重新计算。
+
+原RESULT为1,223字节，SHA256 be965fb219a0ca4b5ed240c4ade5b25efef7b9c64d044f6caac9b1b2ae1d0b00；原COMPARISON为4,821字节，SHA256 4e33c6353cbdade1cdae5e48f449ce486a72e6ddc683170f46442ed13a660f6f。全部6件实际文件、完整准备、准入及原工具终态另存完整包。公开对照摘要移除了私有本地路径，明确是原件派生摘要，原原件不改。
+
+本次只补齐独立保存结果的一致性检查。原all147的95个非空族在已绑定319图/literal顺序语义下仍是同一策略平台；没有新模型质量收益或原BLAS全域结论。旧Colab PUT效果UNKNOWN、RECONCILIATION_REQUIRED照原状态保留，本地对照没有provider attestation，也没有触碰旧云任务。

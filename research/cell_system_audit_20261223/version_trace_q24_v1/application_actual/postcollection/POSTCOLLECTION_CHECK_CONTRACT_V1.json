@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.version_trace_q24.postcollection_check_contract.v1",
+  "status": "STATIC_ONLY_NO_COLLECTED_APPLICATION_RESULT_YET",
+  "checker": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/check_collected_qualification_v1.py",
+    "bytes": 20277,
+    "sha256": "64265389e2a3b1c177864f793259e2e5f3f224c53b996920baf4c0a717d7e438"
+  },
+  "source_of_shared_inspect": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/candidate-v1/source/check_retained.py",
+    "sha256": "80ea09643d4bf8d8680ad7324ac4414744817dae12ef4e4b71e9a89bc8559ece",
+    "scope": "The original inspect function is reused verbatim as retained-byte consistency, not an independent numerical oracle."
+  },
+  "normal_plan_digest": "1bd267a4d5daa3100271d40de5008447fedfc2cd4d48e4718206838cba822b07",
+  "prerequisites": [
+    "original execute authority terminal",
+    "single authorized normal collect has retained raw stdout",
+    "actual collect raw SHA is supplied unchanged",
+    "13 original artifacts and two complete cloud log streams are available",
+    "actual release receipt confirms released"
+  ],
+  "checks": [
+    "all 13 output identities, all 8 continuous pieces and full archive",
+    "safe full archive extraction and every original member hash",
+    "original wrapper, 17 scientific sources, source packet, actual library/object/build/frame pins",
+    "original true 120-second child result and complete 220+6 record consistency",
+    "whole-three-buffer before/after bytes and guards, literal status and actual predecessor chain",
+    "original inside-cloud artifact check did not alter scientific records",
+    "private input and process-resource attestations",
+    "authoritative normal release"
+  ],
+  "new_compiler_f0": 0,
+  "new_application_f0": 0,
+  "new_numerical_oracle_calls": 0,
+  "scope_limit": "Artifact parsing only. It reuses original consistency logic and cannot independently establish numerical correctness beyond the original recorded comparisons.",
+  "command_template": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/check_collected_qualification_v1.py",
+      "--collect-result-sha256",
+      "ACTUAL_UNMODIFIED_COLLECT_STDOUT_SHA256"
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "PYTHONOPTIMIZE": "0",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "fcf2-version-trace-application-artifact-check-v1-20261223",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "failure_policy": "The output directory is create-only. A checker failure and any copied partial evidence remain; no overwrite, native re-execution or scientific retry."
+}

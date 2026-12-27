@@ -1,0 +1,64 @@
+{
+  "schema": "fixed_renewal_manual_vjp_v1",
+  "scope": "One deterministic path; CPU float64; fixed uniform times and aligned positive refractory delay. VJP of finite quadrature only.",
+  "times": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+  "refractory": 0.2,
+  "nodes": 128,
+  "cutoff": 4.0,
+  "mass_tolerance": 1e-8,
+  "array_budget_bytes": 67108864,
+  "initial_margin": 0.18,
+  "reset_margin": 0.12,
+  "drift": 0.02,
+  "sigma": 0.3,
+  "cases": [
+    {"name": "hump", "boundary": [0.12, 0.135, 0.15, 0.145, 0.135, 0.12, 0.10, 0.11, 0.12]},
+    {"name": "alternating", "boundary": [-0.07, -0.08, -0.055, -0.09, -0.05, -0.085, -0.06, -0.075, -0.06]}
+  ],
+  "upstream": [0.3, 0.2, -0.4, 0.1, 0.35, -0.2, 0.1, 0.25, -0.15],
+  "objectives": ["signed intensity projection", "trapezoidal mean count"],
+  "central_difference_steps": [1e-6, 5e-7],
+  "finite_difference_absolute_tolerance": 5e-7,
+  "finite_difference_relative_tolerance": 2e-6,
+  "torch_manual_absolute_tolerance": 2e-12,
+  "torch_manual_relative_tolerance": 2e-12,
+  "invariances": {
+    "boundary_constant_shift": 0.7,
+    "drift_and_boundary_velocity_shift": 0.04,
+    "value_absolute_tolerance": 2e-12,
+    "gradient_identity_absolute_tolerance": 2e-10
+  },
+  "refined_directional_case": {
+    "case": "hump",
+    "intervals": 16,
+    "nodes": 192,
+    "upstream_formula": "cos(0.7 * arange(number_of_times))",
+    "direction_formula": "sin(arange(number_of_physical_coordinates) + 0.4) / sqrt(number_of_physical_coordinates)",
+    "same_difference_steps_and_tolerances": true
+  },
+  "contract_checks": [
+    "refractory=1.0 exceeds horizon; reset-margin VJP is exactly zero",
+    "baseline mean-count reset-margin VJP magnitude exceeds 1e-6",
+    "array budget 64 bytes rejects before quadrature workspace creation",
+    "trainable times and trainable refractory are rejected",
+    "Torch in-place mutation between forward and backward is rejected"
+  ],
+  "one_step_torch_loop": {
+    "target_reset_margin": 0.15,
+    "learning_rate": 0.001,
+    "loss": "0.5 * (predicted_mean_count - fixed_family_target_mean_count)^2",
+    "updates": 1,
+    "acceptance": "positive updated margin and strictly lower finite loss",
+    "claim": "Local one-scalar training smoke check; no speed, unknown-family or large-model claim"
+  },
+  "execution": {
+    "numpy_blas_threads": 1,
+    "torch_threads": 1,
+    "retain_all_failure_and_fd_stencils": true,
+    "source_protocol_published_before_execution": true,
+    "stage_checkpoints": true,
+    "performance_claim": false,
+    "bytecode_cache_disabled": true
+  },
+  "not_supported": ["time-node gradients", "refractory gradients", "second derivatives", "GPU", "rejection-boundary derivatives", "continuum-gradient error bounds", "random feedback", "financial contracts"]
+}

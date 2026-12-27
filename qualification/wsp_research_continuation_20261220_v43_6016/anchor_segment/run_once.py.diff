@@ -1,0 +1,148 @@
+--- completed_cumulative8/run_once.py
++++ new_anchor_segment/run_once.py
+@@ -1,4 +1,4 @@
+-"""One finite local diagnostic around the reviewed unique native endpoint entry.
++"""One finite local analytic-segment and unique stored-posterior diagnostic.
+ 
+ Parent: stdlib byte verification, one Popen, process limits, original streams,
+ artifact pins. No scientific/numerical import, retry, cloud SDK, or cloud write.
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+-ENVELOPE_SHA256="b18a3d03ae39c3a854fd8b4be4aac9e45804a0165d2266e9508b1a9726e657d4"
++ENVELOPE_SHA256="53009cf8dad1f74a934f50cf07fa13dc7db12aa250038b3ed08c8f5fbea1d988"
+ START=time.monotonic()
+ CPU_START=time.process_time()
+ CHILD=None
+@@ -27,10 +27,10 @@
+         stream.write(raw);stream.flush();os.fsync(stream.fileno())
+     return {"name":Path(path).name,"bytes":len(raw),"sha256":sha(raw)}
+ 
+-def checked(path,item,private=False):
++def checked(path,item,private=False,maximum=4<<20):
+     path=Path(path);before=path.lstat()
+     need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and not path.is_symlink(),"regular independent input")
+-    need(before.st_size==item["bytes"]<=4<<20,"input byte bound")
++    need(before.st_size==item["bytes"]<=maximum,"input byte bound")
+     if private: need(before.st_uid==os.geteuid() and before.st_mode&0o077==0,"private original owner")
+     raw=path.read_bytes();after=path.lstat()
+     for field in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns"):
+@@ -42,7 +42,7 @@
+     root=Path(e["input_root"])
+     need(root.is_dir() and root.resolve()==root and not root.is_symlink(),"original input directory")
+     names={x["name"] for x in e["inputs"]}
+-    need(len(names)==11 and {p.name for p in root.iterdir()}==names,"exact eleven files")
++    need(len(names)==12 and {p.name for p in root.iterdir()}==names,"exact twelve files")
+     need(sum(x["bytes"] for x in e["inputs"])==e["actual_private_input_bytes"]<=8<<20,"frozen bounded total bytes")
+     for item in e["inputs"]:
+         need(Path(item["name"]).name==item["name"],"input leaf")
+@@ -77,7 +77,7 @@
+     raw=(HERE/"LOCAL_ENVELOPE_FROZEN.json").read_bytes()
+     need(sha(raw)==ENVELOPE_SHA256,"frozen envelope")
+     e=json.loads(raw)
+-    need(e["scientific_key"]=="wsp601614-q147-cumulative8-rn32-original46686-20261220-v1"
++    need(e["scientific_key"]=="wsp601614-q147-anchor-segment-rn32-original46686-20261220-v1"
+          and e["maximum_scientific_child_launches"]==1 and e["automatic_retry"] is False,"one owning key")
+     root=Path(e["execution_root"])
+     need(root.is_absolute() and ".." not in root.parts and not root.exists(),"create-only execution root")
+@@ -87,7 +87,7 @@
+         "envelope_sha256":ENVELOPE_SHA256,"monotonic_ns":time.monotonic_ns(),"automatic_retry":False})
+     write(control/"LOCAL_ENVELOPE_FROZEN.json",raw)
+     write(control/"run_once.py",Path(__file__).read_bytes())
+-    result={"schema":"hepta.q147.native-endpoint-local-process-receipt.v1","scientific_key":e["scientific_key"],
++    result={"schema":"hepta.q147.anchor-segment-local-process-receipt.v1","scientific_key":e["scientific_key"],
+         "subprocess_launch_attempts":0,"scientific_child_launches":0,"child_exit_code":None,
+         "child_timed_out":False,"launch_error":None,"input_bytes_unchanged_after":False,
+         "official_Colab_attestation_claimed":False,"cloud_identity_replayed":False,
+@@ -95,34 +95,29 @@
+     code=2;child_wall=None;before=resource.getrusage(resource.RUSAGE_CHILDREN)
+     try:
+         need(sys.executable==e["python"],"selected normal interpreter")
+-        need(all(name not in sys.modules for name in ("numpy","native_endpoint_worker","endpoint_binding",
+-            "freeze_native_endpoint","load_shared_problem","exact_shared_final")),"parent import isolation")
++        interpreter=Path(sys.executable).resolve()
++        need(str(interpreter)==e["python_identity"]["path"],"same normal interpreter identity")
++        checked(interpreter,e["python_identity"],maximum=32<<20)
++        need(all(name not in sys.modules for name in ("numpy","anchor_segment_worker","segment_binding","segment_plan","rational_f32",
++            "freeze_segment_candidate","load_shared_problem","exact_shared_final")),"parent import isolation")
+         input_check(e);entry=Path(e["entry"]["path"]);checked(entry,e["entry"])
+-        upstream={name:json.loads(checked(item["path"],item))
+-                  for name,item in e["upstream_terminal_originals"].items()}
+-        process=upstream["NATIVE_PROCESS_RECEIPT.json"]
+-        terminal=upstream["NATIVE_EXEC_TOOL_OBSERVATION.json"]["terminal"]
+-        retained=upstream["NATIVE_SAVED_BYTES_READBACK.json"]
+-        comparison=upstream["REPRODUCTION_BYTE_COMPARISON.json"]
+-        post=upstream["NATIVE_POSTCHECK.json"]
+-        native=upstream["NATIVE_RESULT.json"]
+-        need(process["scientific_key"]==e["native_execution_key"]
+-             and process["historical_numerical_template_key"]==native["scientific_key"]==e["native_scientific_key"]
+-             and process["attempt_number"]==2 and process["new_execution_is_reproduction"] is True
+-             and process["old_raw_artifact_recovery_claimed"] is False
+-             and process["child_exit_code"]==0 and process["child_timed_out"] is False
+-             and process["child_terminal_confirmed"] is True
+-             and terminal["exit_code"]==0 and native["execution_completed"] is True
+-             and native["native_counts"]["target_calls_returned"]==189
+-             and retained["all17_full_SHA_verified"] is True
+-             and retained["numeric_or_native_calls"]==0
+-             and comparison["all189_full_output_SHA_verified"] is True
+-             and comparison["all379_retained_logical_record_SHA_verified"] is True
+-             and comparison["new_execution_key"]==e["native_execution_key"]
+-             and post["rounded_F32_candidate_created"] is False
+-             and post["projection"]["all_rows_exactly_feasible"] is False
+-             and len(post["projection"]["negative_row_indices"])==46,
+-             "actual reproduced cumulative8 point; historical cost and negative posterior remain")
++        prior={name:json.loads(checked(item["path"],item))
++               for name,item in e["prior_terminal_originals"].items()}
++        process=prior["V_PROCESS_RECEIPT.json"]
++        vresult=prior["V_RESULT.json"]
++        qresult=prior["RATIONAL_QUALIFICATION_RESULT.json"]
++        qterminal=prior["RATIONAL_QUALIFICATION_TERMINAL.json"]
++        need(process["scientific_key"]==vresult["scientific_key"]==e["rejected_v_scientific_key"]
++             and process["child_exit_code"]==0 and process["parent_exit_code"]==0
++             and process["scientific_child_launches"]==1 and process["child_timed_out"] is False
++             and process["launch_error"] is None and process["input_bytes_unchanged_after"] is True
++             and vresult["scientific_completed"] is True and vresult["exit_code"]==0
++             and vresult["status"]=="NATIVE_FINAL_RN32_ORIGINAL_CONTRACT_REJECTED"
++             and qresult["key"]==qterminal["key"]==e["arithmetic_qualification_key"]
++             and qresult["passed"] is True and qresult["exit_code"]==0
++             and qresult["scientific_executions"]==0 and qterminal["case_completed"]==25
++             and qterminal["passed"] is True and qterminal["exit_code"]==0,
++             "completed prior rejected endpoint and actual25 functional qualification")
+         protocol=json.loads((Path(e["input_root"])/"PROTOCOL_FROZEN.json").read_bytes())
+         need(protocol["scientific_key"]==e["scientific_key"]
+              and protocol["all_venues_combined_scientific_executions"]==1
+@@ -131,10 +126,12 @@
+              and protocol["all_original_constraint_checks_including_radius"]==46686
+              and protocol["resource"]==e["scientific_resource"]
+              and protocol["actual_private_input_bytes"]==e["actual_private_input_bytes"]
+-             and protocol["collect_max_bytes"]==12582912
++             and protocol["collect_max_bytes"]==33554432
++             and protocol["maximum_continuous_proposals"]==1
++             and protocol["failed_candidate_allows_alternative_t"] is False
+              and all(protocol[name]==0 for name in ("solver_calls","training_steps","native_target_calls",
+                 "native_projection_postcheck_calls","body_H_recomputations","Actor_calls","DP_calls",
+-                "witness_selection_calls","new_labels")),"reviewed single-endpoint scientific contract")
++                "witness_selection_calls","new_labels")),"reviewed unique-segment scientific contract")
+         write(control/"LOCAL_INPUT_ATTESTATION_BEFORE.json",{"schema":"hepta.local-input-byte-attestation.v1",
+             "official_provider_attestation":False,"files":e["inputs"],"entry":e["entry"],
+             "protocol":e["scientific_protocol"],"complete_original_bytes_verified":True})
+@@ -179,7 +176,7 @@
+                 need(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not path.is_symlink()
+                      and info.st_size<=4<<20,"regular bounded retained artifact")
+                 data=path.read_bytes();need(len(data)==info.st_size,"complete retained file")
+-                total+=len(data);need(total<=protocol["collect_max_bytes"]==12582912,"reviewed 12MiB collection cap")
++                total+=len(data);need(total<=protocol["collect_max_bytes"]==33554432,"reviewed 32MiB collection cap")
+                 artifacts.append({"path":name,"present":True,"bytes":len(data),"sha256":sha(data)})
+             else: artifacts.append({"path":name,"present":False})
+         write(control/"LOCAL_ARTIFACT_MANIFEST.json",{"schema":"hepta.local-retained-artifacts.v1",
+@@ -209,7 +206,8 @@
+             envelope_sha256=ENVELOPE_SHA256,
+             supervisory_costs_separate_from_scientific_counts=True,
+             child_CPU_accounting_method="Popen.wait plus RUSAGE_CHILDREN delta; not explicit wait4",
+-            upstream_negative_native_inner_RESULT_modified=False)
++            upstream_negative_native_inner_RESULT_modified=False,
++            prior_rejected_endpoint_RESULT_modified=False,qualified25_functional_cases_repeated=False)
+         for name in ("stdout.log","stderr.log"):
+             path=control/name
+             if path.exists():

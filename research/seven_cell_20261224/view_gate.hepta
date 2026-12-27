@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 view_gate
+exports(view_gate)
+fn view_gate(value:u64,cost:u64,logging:u64,coin:u64,seen:u64) -> (u64) effects(trap) entry(entry)
+block entry(value:u64,cost:u64,logging:u64,coin:u64,seen:u64)
+  limit:u64 = const() {"value":8388608}
+  price:u64 = const() {"value":98}
+  no:u64 = const() {"value":0}
+  yes:u64 = const() {"value":1}
+  a:bool = compare.le(value,limit)
+  b:bool = compare.le(cost,price)
+  c:bool = compare.le(logging,yes)
+  d:bool = compare.le(coin,yes)
+  e:bool = compare.eq(seen,no)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  fit:bool = bool.and(abcd,e)
+  branch fit policy(value,cost,logging,coin) reject()
+block policy(signal:u64,quote:u64,mode:u64,toss:u64)
+  base:u64 = const() {"value":4194304}
+  scale:u64 = const() {"value":16384}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  charge:u64 = int.mul.checked(quote,scale)
+  threshold:u64 = int.add.checked(base,charge)
+  high:bool = compare.gt(signal,threshold)
+  ordinary:u64 = select(high,one,zero)
+  below:bool = compare.eq(ordinary,zero)
+  recording:bool = compare.eq(mode,one)
+  random:bool = bool.and(below,recording)
+  take:u64 = select(random,toss,ordinary)
+  sampled:bool = compare.eq(take,one)
+  bill:u64 = select(sampled,quote,zero)
+  greater:u64 = int.mul.checked(bill,eight)
+  ordinarybit:u64 = int.mul.checked(ordinary,two)
+  logbit:u64 = select(random,four,zero)
+  flags:u64 = int.add.checked(ordinarybit,logbit)
+  low:u64 = int.add.checked(flags,take)
+  packed:u64 = int.add.checked(greater,low)
+  ret(packed)
+block reject()
+  error:u64 = const() {"value":1024}
+  ret(error)
+end

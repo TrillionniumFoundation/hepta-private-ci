@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.weightcode_scan_ablation.v1",
+  "created_utc": "2026-12-18T06:23:16.465697+00:00",
+  "scope": "External published SCAN checkpoint, not pocket4 HeptaTrader; replay and mechanism ablations only; no editor discovery or retraining comparison claimed",
+  "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "arms": [
+    "base",
+    "published_full",
+    "embedding_only",
+    "head_weight_and_bias_only",
+    "embedding_and_head_weight_without_bias",
+    "negative_full_direction",
+    "same_support_norm_matched_random_seed0",
+    "same_support_norm_matched_random_seed1",
+    "same_support_norm_matched_random_seed2"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "selection": "All listed arms reported; no post-hoc parameter tuning",
+  "evaluation": "Same published held-out new (2568) and old (1000) commands, exact match; original test reconstruction hash checked; paired changed outcomes reported",
+  "cost": "CPU wall time, forward-call count, evaluated sequence count measured per arm; replay overhead counted separately",
+  "random_control": "Random Gaussian values on the exact nonzero support of each published tensor delta, scaled per tensor to matching Frobenius norm; seed-specific deterministic np.random.default_rng",
+  "rollback": "All candidates in memory/out directories; upstream base bytes remain unchanged"
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "hcsn.exact-latent-socp.environment-materials.v2",
+  "tool_sha256": "d57b44f899519446b9668682c97c498d30d765c99b3d72564f07a65850ee6c0a",
+  "package_imports": false,
+  "package_installation": false,
+  "solver_calls": 0,
+  "python": "3.14.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "soabi": "cpython-314-x86_64-linux-gnu",
+  "py_gil_disabled": 0,
+  "wheels": [
+    {
+      "name": "cffi",
+      "version": "2.0.0",
+      "filename": "cffi-2.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/47/d9/d83e293854571c877a92da46fdec39158f8d7e68da75bf73581225d28e90/cffi-2.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "afb8db5439b81cf9c9d0c80404b60c3cc9c3add93e114dcae767f1477cb53775",
+      "bytes": 219244,
+      "download_seconds": 3.4086365741677582,
+      "metadata": {
+        "file": "cffi_2_0_0_METADATA.txt",
+        "bytes": 2559,
+        "sha256": "b98ce7e3417af089bc12d5c73412d9b3b1683ccf8ec73c986c35ac8c9be1ba39",
+        "text": "Metadata-Version: 2.4\nName: cffi\nVersion: 2.0.0\nSummary: Foreign Function Interface for Python calling C code.\nAuthor: Armin Rigo, Maciej Fijalkowski\nMaintainer: Matt Davis, Matt Clay, Matti Picus\nLicense-Expression: MIT\nProject-URL: Documentation, https://cffi.readthedocs.io/\nProject-URL: Changelog, https://cffi.readthedocs.io/en/latest/whatsnew.html\nProject-URL: Downloads, https://github.com/python-cffi/cffi/releases\nProject-URL: Contact, https://groups.google.com/forum/#!forum/python-cffi\nProject-URL: Source Code, https://github.com/python-cffi/cffi\nProject-URL: Issue Tracker, https://github.com/python-cffi/cffi/issues\nClassifier: Programming Language :: Python\nClassifier: Programming Language :: Python :: 3\nClassifier: Programming Language :: Python :: 3.9\nClassifier: Programming Language :: Python :: 3.10\nClassifier: Programming Language :: Python :: 3.11\nClassifier: Programming Language :: Python :: 3.12\nClassifier: Programming Language :: Python :: 3.13\nClassifier: Programming Language :: Python :: 3.14\nClassifier: Programming Language :: Python :: Free Threading :: 2 - Beta\nClassifier: Programming Language :: Python :: Implementation :: CPython\nRequires-Python: >=3.9\nDescription-Content-Type: text/markdown\nLicense-File: LICENSE\nLicense-File: AUTHORS\nRequires-Dist: pycparser; implementation_name != \"PyPy\"\nDynamic: license-file\n\n[![GitHub Actions Status](https://github.com/python-cffi/cffi/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/python-cffi/cffi/actions/workflows/ci.yaml?query=branch%3Amain++)\n[![PyPI version](https://img.shields.io/pypi/v/cffi.svg)](https://pypi.org/project/cffi)\n[![Read the Docs](https://img.shields.io/badge/docs-latest-blue.svg)][Documentation]\n\n\nCFFI\n====\n\nForeign Function Interface for Python calling C code.\n\nPlease see the [Documentation] or uncompiled in the `doc/` subdirectory.\n\nDownload\n--------\n\n[Download page](https://github.com/python-cffi/cffi/releases)\n\nSource Code\n-----------\n\nSource code is publicly available on\n[GitHub](https://github.com/python-cffi/cffi).\n\nContact\n-------\n\n[Mailing list](https://groups.google.com/forum/#!forum/python-cffi)\n\nTesting/development tips\n------------------------\n\nAfter `git clone` or `wget && tar`, we will get a directory called `cffi` or `cffi-x.x.x`. we call it `repo-directory`. To run tests under CPython, run the following in the `repo-directory`:\n\n    pip install pytest\n    pip install -e .  # editable install of CFFI for local development\n    pytest src/c/ testing/\n\n[Documentation]: http://cffi.readthedocs.org/\n"
+      },
+      "wheel": {
+        "file": "cffi_2_0_0_WHEEL.txt",
+        "bytes": 151,
+        "sha256": "f3d33fcf8594e0d76cad413f7f270ea996fd2011f8bb58c13963d83b33ae52c5",
+        "text": "Wheel-Version: 1.0\nGenerator: setuptools (80.9.0)\nRoot-Is-Purelib: false\nTag: cp314-cp314-manylinux_2_17_x86_64\nTag: cp314-cp314-manylinux2014_x86_64\n\n"
+      },
+      "requires_dist": [
+        "pycparser; implementation_name != \"PyPy\""
+      ],
+      "requires_python": ">=3.9",
+      "wheel_members": [
+        {
+          "path": "_cffi_backend.cpython-314-x86_64-linux-gnu.so",
+          "bytes": 344664
+        },
+        {
+          "path": "cffi/__init__.py",
+          "bytes": 511
+        },
+        {
+          "path": "cffi/_cffi_errors.h",
+          "bytes": 3908
+        },
+        {
+          "path": "cffi/_cffi_include.h",
+          "bytes": 15055
+        },
+        {
+          "path": "cffi/_embedding.h",
+          "bytes": 18786
+        },
+        {
+          "path": "cffi/_imp_emulation.py",
+          "bytes": 2960
+        },
+        {
+          "path": "cffi/_shimmed_dist_utils.py",
+          "bytes": 2230
+        },
+        {
+          "path": "cffi/api.py",
+          "bytes": 42169
+        },
+        {
+          "path": "cffi/backend_ctypes.py",
+          "bytes": 42454
+        },
+        {
+          "path": "cffi/cffi_opcode.py",
+          "bytes": 5731
+        },
+        {
+          "path": "cffi/commontypes.py",
+          "bytes": 2805
+        },
+        {
+          "path": "cffi/cparser.py",
+          "bytes": 44790
+        },
+        {
+          "path": "cffi/error.py",
+          "bytes": 877
+        },
+        {
+          "path": "cffi/ffiplatform.py",
+          "bytes": 3584
+        },
+        {
+          "path": "cffi/lock.py",
+          "bytes": 747
+        },
+        {
+          "path": "cffi/model.py",
+          "bytes": 21797
+        },
+        {
+          "path": "cffi/parse_c_type.h",
+          "bytes": 5976
+        },
+        {
+          "path": "cffi/pkgconfig.py",
+          "bytes": 4374
+        },
+        {
+          "path": "cffi/recompiler.py",
+          "bytes": 65509
+        },
+        {
+          "path": "cffi/setuptools_ext.py",
+          "bytes": 9411
+        },
+        {
+          "path": "cffi/vengine_cpy.py",
+          "bytes": 43881
+        },
+        {
+          "path": "cffi/vengine_gen.py",
+          "bytes": 26939
+        },
+        {
+          "path": "cffi/verifier.py",
+          "bytes": 11182
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/METADATA",
+          "bytes": 2559
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/WHEEL",
+          "bytes": 151
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/entry_points.txt",
+          "bytes": 75
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/top_level.txt",
+          "bytes": 19
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/RECORD",
+          "bytes": 2355
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/licenses/AUTHORS",
+          "bytes": 208
+        },
+        {
+          "path": "cffi-2.0.0.dist-info/licenses/LICENSE",
+          "bytes": 1123
+        }
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "2.23",
+      "filename": "pycparser-2.23-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a0/e3/59cd50310fc9b59512193629e1984c1f95e5c8ae6e5d8c69532ccc65a7fe/pycparser-2.23-py3-none-any.whl",
+      "sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934",
+      "bytes": 118140,
+      "download_seconds": 3.129174978006631,
+      "metadata": {
+        "file": "pycparser_2_23_METADATA.txt",
+        "bytes": 993,
+        "sha256": "a2c9a11ccc5ade7e6c3f0bf959e529cb23e79bbe9ea215d8199c8a1a659b3c57",
+        "text": "Metadata-Version: 2.1\nName: pycparser\nVersion: 2.23\nSummary: C parser in Python\nHome-page: https://github.com/eliben/pycparser\nAuthor: Eli Bendersky\nAuthor-email: eliben@gmail.com\nMaintainer: Eli Bendersky\nLicense: BSD-3-Clause\nPlatform: Cross Platform\nClassifier: Development Status :: 5 - Production/Stable\nClassifier: License :: OSI Approved :: BSD License\nClassifier: Programming Language :: Python :: 3\nClassifier: Programming Language :: Python :: 3.8\nClassifier: Programming Language :: Python :: 3.9\nClassifier: Programming Language :: Python :: 3.10\nClassifier: Programming Language :: Python :: 3.11\nClassifier: Programming Language :: Python :: 3.12\nClassifier: Programming Language :: Python :: 3.13\nRequires-Python: >=3.8\nLicense-File: LICENSE\n\n\n        pycparser is a complete parser of the C language, written in\n        pure Python using the PLY parsing library.\n        It parses C code into an AST and can serve as a front-end for\n        C compilers or analysis tools.\n    \n"
+      },
+      "wheel": {
+        "file": "pycparser_2_23_WHEEL.txt",
+        "bytes": 92,
+        "sha256": "a2241587fe4f9d033413780f762cf4f5608d9b08870cc6867abfde96a0777283",
+        "text": "Wheel-Version: 1.0\nGenerator: bdist_wheel (0.42.0)\nRoot-Is-Purelib: true\nTag: py3-none-any\n\n"
+      },
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "wheel_members": [
+        {
+          "path": "pycparser/__init__.py",
+          "bytes": 2918
+        },
+        {
+          "path": "pycparser/_ast_gen.py",
+          "bytes": 10555
+        },
+        {
+          "path": "pycparser/_build_tables.py",
+          "bytes": 1087
+        },
+        {
+          "path": "pycparser/_c_ast.cfg",
+          "bytes": 4255
+        },
+        {
+          "path": "pycparser/ast_transforms.py",
+          "bytes": 5691
+        },
+        {
+          "path": "pycparser/c_ast.py",
+          "bytes": 31445
+        },
+        {
+          "path": "pycparser/c_generator.py",
+          "bytes": 17790
+        },
+        {
+          "path": "pycparser/c_lexer.py",
+          "bytes": 17728
+        },
+        {
+          "path": "pycparser/c_parser.py",
+          "bytes": 75462
+        },
+        {
+          "path": "pycparser/lextab.py",
+          "bytes": 8776
+        },
+        {
+          "path": "pycparser/plyparser.py",
+          "bytes": 4875
+        },
+        {
+          "path": "pycparser/yacctab.py",
+          "bytes": 213007
+        },
+        {
+          "path": "pycparser/ply/__init__.py",
+          "bytes": 102
+        },
+        {
+          "path": "pycparser/ply/cpp.py",
+          "bytes": 33282
+        },
+        {
+          "path": "pycparser/ply/ctokens.py",
+          "bytes": 3177
+        },
+        {
+          "path": "pycparser/ply/lex.py",
+          "bytes": 42926
+        },
+        {
+          "path": "pycparser/ply/yacc.py",
+          "bytes": 137323
+        },
+        {
+          "path": "pycparser/ply/ygen.py",
+          "bytes": 2251
+        },
+        {
+          "path": "pycparser-2.23.dist-info/LICENSE",
+          "bytes": 1543
+        },
+        {
+          "path": "pycparser-2.23.dist-info/METADATA",
+          "bytes": 993
+        },
+        {
+          "path": "pycparser-2.23.dist-info/WHEEL",
+          "bytes": 92
+        },
+        {
+          "path": "pycparser-2.23.dist-info/top_level.txt",
+          "bytes": 10
+        },
+        {
+          "path": "pycparser-2.23.dist-info/RECORD",
+          "bytes": 1816
+        }
+      ]
+    }
+  ],
+  "status": "metadata_collected",
+  "wall_seconds": 6.556497795972973
+}

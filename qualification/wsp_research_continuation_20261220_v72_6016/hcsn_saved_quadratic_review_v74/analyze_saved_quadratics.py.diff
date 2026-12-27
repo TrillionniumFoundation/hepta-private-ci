@@ -1,0 +1,64 @@
+--- INITIAL_analyze_saved_quadratics.py
++++ REVISED_analyze_saved_quadratics.py
+@@ -1,6 +1,6 @@
+ """Exact analysis of already saved small quadratic forms; no model imports or writes."""
+ from fractions import Fraction as F
+-import hashlib, json, math, os, resource, signal, time, zipfile
++import hashlib, io, json, math, os, resource, signal, time, zipfile
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+@@ -15,6 +15,7 @@
+ resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ def alarm(*_):raise TimeoutError('60 second wall budget')
+ signal.signal(signal.SIGALRM,alarm)
++signal.signal(signal.SIGXCPU,alarm)
+ signal.alarm(60)
+ 
+ def sha(b):return hashlib.sha256(b).hexdigest()
+@@ -72,7 +73,7 @@
+         'scope':'Exact stored-binary64 quadratic; not an error-bounded exact-row or free-rollout theorem'}
+ try:
+     raw=ARCHIVE.read_bytes();assert len(raw)==1769490 and sha(raw)==EXPECTED
+-    archive=zipfile.ZipFile(ARCHIVE)
++    archive=zipfile.ZipFile(io.BytesIO(raw))
+     member_names=archive.namelist()
+     input_rows=result['input_members']
+     for candidate in range(4):
+@@ -105,18 +106,36 @@
+             best=min(valid,key=lambda x:x['value'])
+             anchor=[frac(x) for x in reg['cells'][cell]['raw_anchor_effective_coefficients']]
+             fitted=[frac(x) for x in reg['cells'][cell]['chosen']['effective_coefficients']]
++            assert len(anchor)==len(fitted)==8
+             assert all(fitted[i]>=lower and anchor[i]>=lower for i in (6,7))
+             floor=best['value'];rv=objective(g,h,ys,n,fitted);av=objective(g,h,ys,n,anchor)
+             assert floor<=rv and floor<=av
+             result['systems'].append({'candidate':candidate,'scale':q['scale'],'cell':cell+4,'rows':n,
+                 'ldl_positive_diagonal':[pack(x) for x in d],
+                 'unconstrained_floor':pack(objective(g,h,ys,n,u)),
++                'unconstrained_coefficients':[pack(x) for x in u],
+                 'constrained_floor':pack(floor),'anchor_value':pack(av),'ridge_value':pack(rv),
+                 'constrained_best_mask':best['mask'],'constrained_coefficients':[pack(x) for x in best['c']],
+                 'constrained_gradient_half_unnormalized':[pack(x) for x in best['gradient']],
+                 'active_sets':[{'mask':x['mask'],'kkt_valid':x['valid'],'value':pack(x['value'])} for x in candidates],
+                 'negative_saved_quadratic_floor':floor<0,
+                 'coefficients_applied_to_model':False})
++    result['scale_aggregates']=[]
++    def unpack(p):return F(int(p['numerator']),int(p['denominator']))
++    for candidate in range(4):
++        cells=[r for r in result['systems'] if r['candidate']==candidate]
++        assert len(cells)==4
++        av=sum((unpack(r['anchor_value']) for r in cells),F(0))/4
++        rv=sum((unpack(r['ridge_value']) for r in cells),F(0))/4
++        fv=sum((unpack(r['constrained_floor']) for r in cells),F(0))/4
++        uv=sum((unpack(r['unconstrained_floor']) for r in cells),F(0))/4
++        result['scale_aggregates'].append({'candidate':candidate,'scale':cells[0]['scale'],
++            'anchor_mse':pack(av),'ridge_mse':pack(rv),'gain_constrained_floor_mse':pack(fv),
++            'unconstrained_floor_mse':pack(uv),'anchor_to_ridge_reduction':pack(av-rv),
++            'ridge_to_gain_constrained_floor_reduction':pack(rv-fv),
++            'positive_gain_constraint_excess':pack(fv-uv),
++            'remaining_fraction_of_anchor':pack(fv/av) if av>0 else None,
++            'additional_fraction_of_anchor_reducible_without_ridge':pack((rv-fv)/av) if av>0 else None})
+     result['input_members']=input_rows
+     result['status']='COMPLETE_SAVED_QUADRATIC_DIAGNOSTIC'
+ except Exception as exc:

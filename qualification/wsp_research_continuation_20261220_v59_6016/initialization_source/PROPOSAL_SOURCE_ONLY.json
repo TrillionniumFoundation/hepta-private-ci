@@ -1,0 +1,100 @@
+{
+  "schema": "credit-statistical-initialization-ablation-source-only-v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTABLE",
+  "new_scientific_calls": 0,
+  "case": "credit_g",
+  "exposure": "existing public development data; prior metrics already observed",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "architecture": [
+    43,
+    1,
+    1
+  ],
+  "parameters": 46,
+  "arms": [
+    {
+      "name": "W_init",
+      "initialization": "bound per-fold written model mapped to bound standardized coordinates",
+      "fits": 5
+    },
+    {
+      "name": "R_init_0",
+      "initialization": "original PCG64 SeedSequence([20261221,1,fold,0])",
+      "fits": 5
+    }
+  ],
+  "optimizer": {
+    "original_source_sha256": "9549ffef6a10df7679ef9456f28978998470136c9cbb5f3321c14dc99ce498b7",
+    "algorithm": "unchanged full-batch Adam BCE",
+    "updates_per_fit": 1000,
+    "learning_rate": 0.001,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-8,
+    "epsilon_position": "outside sqrt",
+    "moments_initial": "zero",
+    "selection": "unique final iterate only"
+  },
+  "planned_counts": {
+    "run_build": 0,
+    "preprocessing_fits": 0,
+    "standardizer_fits": 0,
+    "loaded_written_models": 5,
+    "loaded_train_only_standardizers": 5,
+    "explicit_preprocess": 10,
+    "standardizer_applications": 10,
+    "written_coordinate_maps": 5,
+    "random_initializations": 5,
+    "mapping_official_train_forward": 5,
+    "mapping_internal_train_forward": 5,
+    "fits": 10,
+    "adam_updates": 10000,
+    "backward": 10000,
+    "gradient_train_forward": 10000,
+    "final_train_forward": 10,
+    "internal_training_forward_total": 10015,
+    "bce": 10010,
+    "coordinate_updates": 460000,
+    "gradient_training_rows": 5336000,
+    "bce_elements": 5341336,
+    "final_internal_heldout_forward": 10,
+    "final_official_heldout_forward": 10,
+    "official_forward_total": 15,
+    "network_preprocess_total_including_forward": 25,
+    "auc": 12,
+    "final_models": 10,
+    "initial_layer_sets": 10
+  },
+  "resource_proposal": {
+    "child_cpu_seconds": [
+      45,
+      46
+    ],
+    "child_wall_seconds": 60,
+    "child_as_bytes": 1073741824,
+    "single_cpu": true,
+    "logical_complete_cpu_per_arm_seconds": 20,
+    "claim_equal_actual_cpu": false,
+    "physical_shared_cost_counted_once": true
+  },
+  "no_new_preprocessing_arms": true,
+  "no_fresh6": true,
+  "no_search_or_best_seed_selection": true,
+  "not_new_independent_data": true,
+  "author_agent_program_design_cost": "unmeasured, not zero",
+  "inherited_fold_fit_cost": "retained; no new build is amortized reuse",
+  "retry": false,
+  "pending": [
+    "complete driver and source/input binder",
+    "finite independent warm-coordinate functional qualification",
+    "fixed runtime/parent/entry/claim/output envelope",
+    "root review before unique scientific request"
+  ]
+}
+

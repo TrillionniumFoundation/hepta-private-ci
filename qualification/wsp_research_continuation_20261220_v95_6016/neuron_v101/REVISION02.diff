@@ -1,0 +1,39 @@
+--- revision01/probe_image_fds.py
++++ revision02/probe_image_fds.py
+@@ -139,8 +139,8 @@
+             row['named_fd_before'] = meta(named_before)
+             for s in (actual_before, named_before):
+                 need(stat.S_ISREG(s.st_mode) and 0 < s.st_size <= MAX_FILE, 'bounded ordinary opened image')
+-            need(counts['content_bytes_read']+actual_before.st_size+named_before.st_size <= MAX_READ,
+-                 'two full streams fit predeclared total before content read')
++            need(counts['content_bytes_read']+actual_before.st_size+named_before.st_size+2 <= MAX_READ,
++                 'two full streams plus two one-byte EOF probes fit fixed total')
+             actual_sha, named_sha = hashlib.sha256(), hashlib.sha256()
+             actual_left, named_left = actual_before.st_size, named_before.st_size
+             equal = actual_left == named_left
+@@ -150,7 +150,13 @@
+                 b = read_piece(named_fd, nn) if nn else b''
+                 actual_sha.update(a); named_sha.update(b); equal = equal and a == b
+                 actual_left -= an; named_left -= nn
+-            need(not os.read(actual_fd, 1) and not os.read(named_fd, 1), 'no image content growth')
++            actual_eof = os.read(actual_fd, 1)
++            counts['content_bytes_read'] += len(actual_eof)
++            named_eof = os.read(named_fd, 1)
++            counts['content_bytes_read'] += len(named_eof)
++            row['EOF_probe_returned_bytes'] = {'actual_image':len(actual_eof), 'named_file':len(named_eof)}
++            need(counts['content_bytes_read'] <= MAX_READ, 'all actual EOF bytes charged to unchanged cap')
++            need(not actual_eof and not named_eof, 'both EOF probes observed; no image content growth')
+             row['image_fd_after'] = meta(os.fstat(actual_fd))
+             row['named_fd_after'] = meta(os.fstat(named_fd))
+             row['named_stat_after'] = meta(os.stat(resolved, follow_symlinks=False))
+--- revision01/PROTOCOL_ZH.md
++++ revision02/PROTOCOL_ZH.md
+@@ -14,7 +14,7 @@
+ 
+ 每个正常调用保留目标原 maps 行、当前 maps 整体摘要、`readlink`、原命名路径的 lstat、解析后的命名路径、两份持有 fd 的 fstat、完整读取的尺寸和 SHA，以及逐块实际字节相等比较。对 map_files 目标还独立列出两个 fd 的 device/inode 与原 maps 元组是否相等。
+ 
+-实际映像句柄按普通只读 `open` 访问。命名文件先按标准路径解析，再以 `O_NOFOLLOW` 只读打开解析结果。两个 fd 一直持有至完整读取结束，不能以两次命名路径哈希代替实际映像 fd。每份文件均须为正尺寸普通文件且不超过 256 MiB；两个流的所有实际内容字节累计不超过 768 MiB。完整读取比较后要求 fd 元数据不变、命名路径和 readlink 不变；map_files 还要求所选原行仍存在于后快照。尺寸、内容或稳定性差异如实保留，不据此忽略旧门。
++实际映像句柄按普通只读 `open` 访问。命名文件先按标准路径解析，再以 `O_NOFOLLOW` 只读打开解析结果。两个 fd 一直持有至完整读取结束，不能以两次命名路径哈希代替实际映像 fd。每份文件均须为正尺寸普通文件且不超过 256 MiB；两个流的所有实际内容字节累计不超过 768 MiB。每次成对读取之前还预留两个 1 字节 EOF probe；两个 probe 分别执行、将实际返回字节逐项加入同一累计读数，随后才判断两者均为空，不能短路或漏计增长字节。完整读取比较后要求 fd 元数据不变、命名路径和 readlink 不变；map_files 还要求所选原行仍存在于后快照。尺寸、内容或稳定性差异如实保留，不据此忽略旧门。
+ 
+ 遇到任意普通操作的 `EPERM` 或 `EACCES`，立即结束后续目标尝试，保留异常类型、数值 errno 和所处目标。不得提升 capability、改 proc 挂载、提权、调整安全设置或另行规避读取权限。正常权限拒绝是可完成的诊断结果，不能解释为来源已通过。其他普通文件错误逐目标保留；元数据或内容变化记为该目标来源不通过。有界读取或资源门错误使本诊断失败并留下实际前缀。
+ 

@@ -1,0 +1,80 @@
+{
+  "cloud_unknown_forbids_local_fallback": true,
+  "local_amendment": {
+    "bytes": 6708,
+    "name": "LOCAL_VENUE_AMENDMENT.json",
+    "sha256": "3b1a71847ba34e05f1a7800cd8fc473e2f129922b4513dc1a94744654429fb02"
+  },
+  "local_argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "/workspace/scratch/601614ff46a5/research_resume21/paired2288_preparation_v2/local_supervisor.py",
+    "/workspace/scratch/601614ff46a5/research_resume21/paired2288_preparation_v2/LOCAL_VENUE_AMENDMENT.json",
+    "3b1a71847ba34e05f1a7800cd8fc473e2f129922b4513dc1a94744654429fb02"
+  ],
+  "local_cwd": "/workspace/scratch/601614ff46a5/research_resume21/paired2288_preparation_v2",
+  "normal_collect_max_bytes": 8388608,
+  "normal_inspect_execute_collect_same_scientific_key": true,
+  "normal_plan": {
+    "args": [
+      "plan",
+      "--request-id",
+      "wsp601614-belief49-paired2288-20261220-v1",
+      "--source",
+      "/home/qian-qi/wsp601614-belief49-paired2288-preparation-20261220-v1/colab_private_entry.py",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "60",
+      "--private-input-manifest",
+      "/home/qian-qi/wsp601614-belief49-paired2288-preparation-20261220-v1/NORMAL_PRIVATE_INPUT_MANIFEST.json",
+      "--colab-private-inputs-v1",
+      "--artifact",
+      "wsp601614-belief49-paired2288-20261220-v1/OUTPUTS.zip",
+      "--artifact",
+      "wsp601614-belief49-paired2288-20261220-v1/ENTRY_RESULT.json"
+    ],
+    "executable": "/home/qian-qi/.local/bin/hepta-compute"
+  },
+  "normal_private_core": {
+    "entry": {
+      "bytes": 770,
+      "path": "/workspace/scratch/601614ff46a5/research_resume21/paired2288_preparation_v1/colab_private_entry.py",
+      "sha256": "e48e4b10eed0c0d4f0a2a1bda5da629c2be7b2a3436a6251457b93dd2b89c82f"
+    },
+    "inputs": "/workspace/scratch/601614ff46a5/research_resume21/paired2288_preparation_v1/inputs16",
+    "inputs_count": 16,
+    "inputs_total_bytes": 2857509,
+    "method": {
+      "bytes": 7573,
+      "name": "METHOD_FOR_REVIEW.md",
+      "sha256": "7d61a6835772226bf95ce9b9fc8f151e20de2625cd0a7cc95716ad49a0bd96b0"
+    },
+    "private_manifest": "/workspace/scratch/601614ff46a5/research_resume21/paired2288_preparation_v1/NORMAL_PRIVATE_INPUT_MANIFEST.json",
+    "protocol": {
+      "bytes": 5368,
+      "sha256": "29dd0e9ca37e2fbfc54a481827690f994ae251bbc12c3674fbe67ec2e601080a"
+    },
+    "worker": {
+      "bytes": 27042,
+      "name": "paired2288.py",
+      "sha256": "cb734bcd02197d2ad8e27bf56b99c93a2c9064d2f49d513f7d581b85eaf02a16"
+    }
+  },
+  "only_one_venue_may_be_executed": true,
+  "preparation_revision": 2,
+  "private_entry_normal_process_resources_unchanged": true,
+  "root_must_choose_one_venue_before_admission": false,
+  "root_selected_local_final_review_pending": true,
+  "schema": "hepta.paired2288-ready-for-root-review.v1",
+  "scientific_core_inputs_local_protocol_unchanged": true,
+  "scientific_executions": 0,
+  "scientific_key": "wsp601614-belief49-paired2288-20261220-v1",
+  "selected_venue": "local_executor_finite_amendment_v1",
+  "v1_embedded_bootstrap_static_failure_retained": true
+}

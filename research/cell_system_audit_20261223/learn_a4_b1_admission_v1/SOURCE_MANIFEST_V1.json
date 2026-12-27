@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.learn.har.a4-b1-admission-static-source.v1",
+  "status": "STATIC_CANDIDATE_NO_EXECUTION",
+  "root": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-qualification-20261223-v1",
+  "sources": [
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-qualification-20261223-v1/qualification_admission_cases.py",
+      "bytes": 9700,
+      "sha256": "90bc6a7dd65373839a7b5075971ca3a3caa94d5eb92f264952c5061b26b00723"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-qualification-20261223-v1/qualification_admission.py",
+      "bytes": 18704,
+      "sha256": "993055786674ad87c1a81dede353ce34ae8ad4bcd98aaf32ba3351b6237f74b9"
+    }
+  ],
+  "production_root": "/home/alex/work/cell-fcf2-learn-a4-accounting-b1-20261223",
+  "production_manifest": {
+    "bytes": 12319,
+    "sha256": "f9d7b1ee3f7adb6a2e0323ec96bde0205f0e314c0b7b38603f0f3e950d1219d5"
+  },
+  "entry": "run_admission_qualification(output_root, *, source_root, origin, after)",
+  "output_contract": "output_root is create-only; its parent already exists; source_root is the B1 root containing source/ and protocol/",
+  "groups": [
+    {
+      "name": "original_runtime_origin",
+      "production_function": "prospective_accounting.initial_shared",
+      "expected_calls": 10,
+      "positive": "actual_origin_interval",
+      "expected_ValueError": [
+        "clock_domain",
+        "time_namespace",
+        "boot_identity",
+        "controller_start_ticks",
+        "controller_parent",
+        "cgroup_identity",
+        "cpu_regression",
+        "legacy_mode",
+        "historical_unknown_to_zero"
+      ]
+    },
+    {
+      "name": "history_and_asset_admission",
+      "production_function": "prospective_accounting.assets",
+      "expected_calls": 3,
+      "positive": "artificial_copy",
+      "expected_FileExistsError": [
+        "create_only_repeat"
+      ],
+      "expected_ValueError": [
+        "wrong_origin_digest"
+      ]
+    }
+  ],
+  "expected_groups": 2,
+  "expected_calls": 13,
+  "expected_accepted_calls": 2,
+  "expected_rejections": 11,
+  "raw_retention": [
+    "ORIGINAL_RUNTIME_SAMPLES.json",
+    "SOURCE_BEFORE.json",
+    "per-case INPUT.json",
+    "per-case fsynced CALL_BEGIN.json",
+    "unmodified return or actual exception type/message/full traceback",
+    "POSTCONDITIONS.json",
+    "all artificial originals, invalid claimed manifest and independently pinned corrupted bytes",
+    "SOURCE_AFTER.json",
+    "RETAINED_INPUTS_AND_OBSERVATIONS.json",
+    "RESULT.json on success or failure evidence without retry"
+  ],
+  "real_runtime_samples": "outer runner captures and verifies; helpers use actual originals and mutate deep copies only",
+  "fixture_boundary": "inert artificial metadata, not an A2 PASS/curator PASS/science GO; no science_gate invocation",
+  "filesystem_boundary": "create-only process-failure retention, not an atomic power-loss snapshot; production assets() may create an empty directory on rejection",
+  "static_activity": {
+    "source_writes": 2,
+    "source_readbacks": 2,
+    "imports": 0,
+    "AST_runs": 0,
+    "qualification_runs": 0,
+    "formal_payload_reads": 0,
+    "curator_calls": 0,
+    "Reader_calls": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "old_20_or_gross_2_reruns": 0
+  },
+  "review_status": "IMPLEMENTER_SELF_REVIEW_ONLY; awaits root/cell independent source review and outer-wrapper freeze; no execution authority"
+}

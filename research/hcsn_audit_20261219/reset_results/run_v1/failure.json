@@ -1,0 +1,14 @@
+{
+  "status": "incomplete",
+  "stage": "cusp record serialization",
+  "exception": "TypeError: Object of type bool is not JSON serializable",
+  "cause": "numpy.bool_ passed flag not converted to Python bool",
+  "retained_completed_records": [
+    "affine_0.json",
+    "affine_1.json",
+    "nonlinear_0.35.json",
+    "nonlinear_0.7.json"
+  ],
+  "source_identity_unchanged": true,
+  "next_action": "convert final cusp flag to Python bool and rerun complete frozen protocol in run_v2"
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "pft.physical-path-floor.phase-costs.v1",
+  "phase": 1,
+  "owners": [
+    {
+      "owner": "owner_0",
+      "host": "ai395",
+      "launch_tool_wall_seconds": 13.344,
+      "source_input_request_readback_tool_wall_seconds": 3.387,
+      "status_tool_wall_seconds": 13.238,
+      "raw_output_download_tool_wall_seconds": 13.979,
+      "raw_output_file_bytes": 11733,
+      "worker_wall_seconds": 0.0021118707954883575,
+      "worker_cpu_seconds": 0.0019370319999999983,
+      "worker_peak_rss_KiB": 21448,
+      "exec_to_terminal_status_timestamp_seconds": 0.14969468116760254,
+      "wire_framing_bytes_measured": false
+    },
+    {
+      "owner": "owner_1",
+      "host": "pocket4",
+      "launch_tool_wall_seconds": 20.044,
+      "source_input_request_readback_tool_wall_seconds": 2.74,
+      "status_tool_wall_seconds": 13.052,
+      "raw_output_download_tool_wall_seconds": 13.739,
+      "raw_output_file_bytes": 11749,
+      "worker_wall_seconds": 0.002697667805477977,
+      "worker_cpu_seconds": 0.0026667880000000033,
+      "worker_peak_rss_KiB": 21972,
+      "exec_to_terminal_status_timestamp_seconds": 0.08633923530578613,
+      "wire_framing_bytes_measured": false
+    }
+  ],
+  "source_staging": [
+    {
+      "owner": "owner_0",
+      "host": "ai395",
+      "launch_tool_wall_seconds": 11.377,
+      "source_files": {
+        "schema": "pft.physical-path-floor.owner-source-staging.v1",
+        "complete": true,
+        "host_alias": "ai395",
+        "owner_id": "owner_0",
+        "root": "/home/qq/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_0",
+        "source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+        "published_input_manifest_commit": "aad17b032561d5a5eeac15e7b164dbdf8ab6621c",
+        "manifest_sha256": "7e8ab14685844515f63c0f1037822397043933ef0e71a8c0df1e59fc398fb15a",
+        "scientific_owner_jobs": 0,
+        "model_calls": 0,
+        "array_arithmetic_calls": 0,
+        "files": [
+          {
+            "name": "owner_worker.py",
+            "bytes": 11394,
+            "sha256": "1c78348d5c803e37243445537a9359f6c24c4e0f929e6f436cf273c4345fffaa"
+          },
+          {
+            "name": "INPUT.json",
+            "bytes": 34259,
+            "sha256": "d7eb0d32c6510c38f164802e896af9e6a56816c0678427c1dd4fca2c8126ff94"
+          },
+          {
+            "name": "phase_1_request.json",
+            "bytes": 361,
+            "sha256": "404f81762d72ab4269cadcc11bc39ce0f6debebf3f9771c0d9384d7fb255a431"
+          }
+        ],
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "hostname": "ai395",
+        "executable": "/usr/bin/python3",
+        "resources_observed": {
+          "cpu_max": "100000 100000",
+          "memory_max": "268435456",
+          "nice": 15
+        },
+        "disk_available_bytes": 240570957824,
+        "source_input_request_unmodified": true,
+        "wall_seconds": 0.0050838403403759
+      }
+    },
+    {
+      "owner": "owner_1",
+      "host": "pocket4",
+      "launch_tool_wall_seconds": 19.766,
+      "source_files": {
+        "schema": "pft.physical-path-floor.owner-source-staging.v1",
+        "complete": true,
+        "host_alias": "pocket4",
+        "owner_id": "owner_1",
+        "root": "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1",
+        "source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+        "published_input_manifest_commit": "aad17b032561d5a5eeac15e7b164dbdf8ab6621c",
+        "manifest_sha256": "7e8ab14685844515f63c0f1037822397043933ef0e71a8c0df1e59fc398fb15a",
+        "scientific_owner_jobs": 0,
+        "model_calls": 0,
+        "array_arithmetic_calls": 0,
+        "files": [
+          {
+            "name": "owner_worker.py",
+            "bytes": 11394,
+            "sha256": "1c78348d5c803e37243445537a9359f6c24c4e0f929e6f436cf273c4345fffaa"
+          },
+          {
+            "name": "INPUT.json",
+            "bytes": 34261,
+            "sha256": "aa98c5a15c59b4609df115907417603d27326ed623fbb778bc4fef4f26cd0574"
+          },
+          {
+            "name": "phase_1_request.json",
+            "bytes": 361,
+            "sha256": "d5f71baf1c2cadc397ef8c3c8e34809e4a42284ba6ee8b049b73821efcc92d1b"
+          }
+        ],
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "hostname": "alex-G1628-04",
+        "executable": "/usr/bin/python3",
+        "resources_observed": {
+          "cpu_max": "100000 100000",
+          "memory_max": "268435456",
+          "nice": 15
+        },
+        "disk_available_bytes": 834257313792,
+        "source_input_request_unmodified": true,
+        "wall_seconds": 0.004863000940531492
+      }
+    }
+  ],
+  "coordinator_launch_tool_wall_seconds": 17.9,
+  "coordinator_controller_wall_seconds": 0.5367543259635568,
+  "owner_delivery_tool_wall_seconds": 9.126,
+  "transport_framing_bytes_instrumented": false,
+  "root_orchestration_and_review_not_excluded_from_end_to_end": true,
+  "training_speedup_claim": null
+}

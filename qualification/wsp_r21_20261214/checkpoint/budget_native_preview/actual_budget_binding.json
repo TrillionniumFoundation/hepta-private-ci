@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.wsp21.actual-budget-evidence-binding.v1",
+  "passed": true,
+  "candidate_id": "direct_m1",
+  "candidate_choice_fixed_before_results": true,
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "candidate_sha256": "b108884bf1d49f80108be2beb8125babba8a38221735f2cf22a723e7d2bf625b",
+  "public_result_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+  "experiment_lock_sha256": "9a6f4cbbf374577e73db9dd58465d17bd93ba9b7f2d6deac5c705b2ad5cf29e1",
+  "attempt_sha256": "2adaea02c46492281f385fb034dcbd7644d61fe7ea4766f389d5993bcdd775c6",
+  "native_result_sha256": "bc4165e4ab47cd2df8f1d569c55510cbf493cca7bccd902554f0506f7f4883b0",
+  "preview_script_sha256": "34edc37811feb98ff1cedb8b39352449182d9b48dd26647738b615d02254491c",
+  "binding_script_sha256": "4281b33f4784991bbec8fdffed4dd9f6de932f5b373a47ab0325dde2eac1fa8d",
+  "actual_profile_implementation": {
+    "base": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "model_source": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "resident_source": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+  },
+  "profile_execution_sources": {
+    "LOCK.json": {
+      "bytes": 4298,
+      "sha256": "9a6f4cbbf374577e73db9dd58465d17bd93ba9b7f2d6deac5c705b2ad5cf29e1"
+    },
+    "execute.py": {
+      "bytes": 2432,
+      "sha256": "765fae6b9bc57e582b1471665f2c8f60e14c458cf00640d34e4f34301dfae1b3"
+    },
+    "profile_capture.py": {
+      "bytes": 6937,
+      "sha256": "4ea1add3f0ba34f003340af61a4039acf67940b9f586826aeebe576c24c80898"
+    },
+    "solve.py": {
+      "bytes": 13706,
+      "sha256": "1baeab200ae3ff1b9da4e18e2b5cc389108ac126c171c854ef16d24f342da7f7"
+    },
+    "test_math.py": {
+      "bytes": 2302,
+      "sha256": "07171c8b93446561c276fda39f34a021973127eb553f156c5486b1994ac5dec2"
+    }
+  },
+  "actual_pinned_norm_report": {
+    "basis": "EFFECTIVE_PRETRAINED_WEIGHT_NOT_LORA_FACTOR_NORM",
+    "global_relative_l2": 0.00033338185109073825,
+    "layers": {
+      "act_head.2": {
+        "base_squared": 0.685321368550472,
+        "delta_squared": 1.8948266302474426e-06,
+        "relative_l2": 0.001662790762447248
+      },
+      "scorer.1": {
+        "base_squared": 383.3194572721932,
+        "delta_squared": 3.646943082607498e-05,
+        "relative_l2": 0.00030844949277052493
+      },
+      "scorer.3": {
+        "base_squared": 0.1734202543456792,
+        "delta_squared": 4.334636301690919e-06,
+        "relative_l2": 0.004999498270481808
+      }
+    },
+    "within_profile": true
+  },
+  "exact_squared_norms_scale_2p298": {
+    "act_head.2": {
+      "denominator_scaled_2p298": "349006070772024218254546742880774116008335213685889547355442485683384880189187752057634816",
+      "numerator_scaled_2p298": "964957503682670879763914537884049636935872660494627099604782118701399731094803185664"
+    },
+    "scorer.1": {
+      "denominator_scaled_2p298": "195208881223116829900910399878148393201539814768734917636399139422260972324604507722673553408",
+      "numerator_scaled_2p298": "18572385657289162439228291243406785473193839182143649974057414279900992240380140322816"
+    },
+    "scorer.3": {
+      "denominator_scaled_2p298": "88315824281806398250183595798417469642273678514706051331309338692299402363166669269893120",
+      "numerator_scaled_2p298": "2207452522717466759685849608898289167068506980683808311982242982981091938360688115712"
+    }
+  },
+  "rechecked_report_integer_layer_pass": {
+    "act_head.2": true,
+    "scorer.1": true,
+    "scorer.3": true
+  },
+  "rechecked_report_integer_global_pass": true,
+  "header_prefix_unchanged_bytes": 472,
+  "changed_f32_words": 768,
+  "protected_f32_words": 1611,
+  "protected_words_changed": 0,
+  "native_applications": 1,
+  "native_restorations": 1,
+  "source_file_unchanged": true,
+  "model_forward_rerun_by_binding": false,
+  "full_norm_recomputed_from_weights_by_binding": false,
+  "quality_evaluated_by_preview_or_binding": false,
+  "end_to_end_ndu_verified": false,
+  "production_admission": false,
+  "scope": "The separate actual budget pipeline provides model-forward and full-profile evidence. This binding checks identities and reported exact integers; the native run supplies only one private byte application/readback/recovery. These are separate executions joined by the exact candidate SHA."
+}

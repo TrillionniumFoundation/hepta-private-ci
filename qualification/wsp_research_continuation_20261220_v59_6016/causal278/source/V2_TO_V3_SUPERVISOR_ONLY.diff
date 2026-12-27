@@ -1,0 +1,93 @@
+--- V2/run_once.py
++++ V3/run_once.py
+@@ -30,6 +30,25 @@
+          for k in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns")),
+          "stable source read")
+     need(pin(raw)=={k:item[k] for k in ("bytes","sha256")},"complete source pin")
++    return raw
++def read_interpreter(item):
++    p=Path(item["path"])
++    need(p.is_absolute() and p.resolve()==p and not p.is_symlink(),
++         "canonical pinned platform interpreter")
++    need((item["uid"],item["gid"],item["mode"])==(65534,65534,0o755),
++         "frozen observed platform interpreter metadata")
++    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
++    with os.fdopen(fd,"rb") as f:
++        a=os.fstat(f.fileno())
++        need(stat.S_ISREG(a.st_mode) and a.st_size<=16*MIB
++             and a.st_uid==item["uid"] and a.st_gid==item["gid"]
++             and stat.S_IMODE(a.st_mode)==item["mode"] and not(a.st_mode&0o022),
++             "exact platform interpreter owner/mode; not group/world writable")
++        raw=f.read(a.st_size+1);b=os.fstat(f.fileno())
++    need(len(raw)==a.st_size and all(getattr(a,k)==getattr(b,k)
++         for k in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns",
++                   "st_uid","st_gid","st_mode")),"stable platform interpreter")
++    need(pin(raw)=={k:item[k] for k in ("bytes","sha256")},"whole original interpreter pin")
+     return raw
+ def usage(r):
+     return {k:getattr(r,k) for k in ("ru_utime","ru_stime","ru_maxrss","ru_minflt",
+@@ -61,7 +80,7 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="saved278-local-envelope-v2",
++    need(env["scientific_key"]==KEY and env["schema"]=="saved278-local-envelope-v3",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard":10,
+@@ -91,6 +110,7 @@
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
++        "attempt_id":env["attempt_id"],"prior_zero_child_receipt":env["prior_attempt"]["process_receipt"],
+         "source_only_until_this_claim":True}
+     create(claim,encoded(claim_payload),MIB)
+     root.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+@@ -100,7 +120,27 @@
+     create(control/"ENVELOPE_FROZEN.json",env_raw,MIB)
+     create(control/"CLAIM_ORIGINAL.json",encoded(claim_payload),MIB)
+     try:
+-        read_pin(env["interpreter"]);read_pin(env["runner"])
++        prior=env["prior_attempt"]
++        prior_receipt=json.loads(read_pin(prior["process_receipt"],MIB))
++        need(prior_receipt["scientific_key"]==KEY
++             and prior_receipt["child_launch_attempts"]==0
++             and prior_receipt["child_pid"] is None
++             and prior_receipt["child_returncode"] is None
++             and prior_receipt["child_wait4"] is None
++             and prior_receipt["unknown_launch_outcome"] is False
++             and prior_receipt["scientific_completed"] is False
++             and prior_receipt["raw_output_bytes"]==0
++             and prior_receipt["errors"][0]["stage"]=="preflight_or_launch_or_wait"
++             and prior_receipt["errors"][0]["message"]=="owned bounded regular source",
++             "original V2 is an observed zero-child preflight failure")
++        need(pin(read_pin(prior["output_archive"],MIB))==prior_receipt["output_archive"],
++             "whole original failed archive bound")
++        prior_claim=json.loads(read_pin(prior["claim"],MIB))
++        need(prior_claim["scientific_key"]==KEY
++             and prior_claim["envelope_sha256"]==prior["envelope_sha256"]
++             and env["attempt_id"]=="causal278-platform-interpreter-v3",
++             "explicit new attempt; original V2 claim retained")
++        read_interpreter(env["interpreter"]);read_pin(env["runner"])
+         need(str(Path(sys.executable).resolve())==env["interpreter"]["path"],
+              "actual interpreter origin")
+         need(str(Path(__file__).resolve())==env["runner"]["path"],"actual runner origin")
+@@ -175,7 +215,7 @@
+         after={}
+         for item in env["files"]:
+             after[item["name"]]=pin(read_pin(item))
+-        read_pin(env["interpreter"]);read_pin(env["runner"])
++        read_interpreter(env["interpreter"]);read_pin(env["runner"])
+         need(envelope_path.read_bytes()==env_raw,"unchanged full envelope")
+         ending=after==before and len(before)==env["file_count"]
+         create(control/"AFTER_SOURCE_READBACK.json",encoded(after),MIB)
+@@ -192,7 +232,8 @@
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and type(result) is dict and result.get("key")==KEY
+         and result.get("science_completed") is True and result.get("passed") is True)
+-    receipt={"schema":"saved278-local-process-v2","scientific_key":KEY,
++    receipt={"schema":"saved278-local-process-v3","scientific_key":KEY,
++        "attempt_id":env["attempt_id"],"prior_attempt_preserved":env["prior_attempt"],
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,

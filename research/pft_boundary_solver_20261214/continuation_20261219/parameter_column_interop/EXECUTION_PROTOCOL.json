@@ -1,0 +1,113 @@
+{
+  "schema": "pft.parameter-column.execution-protocol.v1",
+  "run_id": "pft-parameter-column-53fa-v1",
+  "source_root": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_bundle_v1",
+  "output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/parameter_column_interop_run_v1",
+  "design_protocol_sha256": "0ac8ceabec56c5d2d4787498f4f24a3b7e23389a100be19cf3ea07efdbc19b4b",
+  "qualified_runner_sha256": "1e9052d9824727fd308b2675984ff78e1795ebafbd8ca7ddf8c21dbe823880ba",
+  "registered_binding": {
+    "endpoint": "m-s-use4a3-ov078nuwj54m",
+    "kernel_id": "da83fc05-9a3d-418c-b182-a4399cf84161",
+    "profile_hash": "abb49ca726f4deb381cda76235df72256c003c22dca678218b6102eeb5d62846",
+    "session_id": "dc252fff-9ad5-4017-a5b0-67fe6129f0f2"
+  },
+  "predecessor_outer_pid": 3907443,
+  "physical_origins": [
+    "rog",
+    "colab:pft-ce-ray-53fa14228509-cloud-v3"
+  ],
+  "cloud_job_keys": {
+    "gram": "pft-pblock18-53fa-v1-gram-colab",
+    "update": "pft-pblock18-53fa-v1-update-colab"
+  },
+  "maximum_absence_age_seconds": 60,
+  "resource_contract_sha256": "64ff814dbb4f18dcb34d4e695f48bb12812110f62f8b9f683d1bd4451a1ae6ae",
+  "predecessor_files": {
+    "registration": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_continuous_chain_run_v1/REGISTRATION.json",
+      "bytes": 2528,
+      "sha256": "213349f5a3b0e290ea64696231b370ba16def9b0bf85026d51087fd21724d9cf"
+    },
+    "bind": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_continuous_chain_run_v1/BIND_RESULT.json",
+      "bytes": 2135,
+      "sha256": "f0c0d62c4a3defda6f15fd25f84979fa421407df79d06519874cb56d61d16ca0"
+    },
+    "chain": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_continuous_chain_run_v1/COMPLETED.json",
+      "bytes": 4513,
+      "sha256": "c7d2ffd59fea41f163e0db7073d700a76cc040e31fecfb412f847f5e53d4bfa7"
+    },
+    "science": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v7/COMPLETED.json",
+      "bytes": 2010,
+      "sha256": "bfdc46ac301d211e1cc11e967818b65f74efee9be665c4c7d4f5b3a7caee6170"
+    },
+    "collection": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_v7_evidence_collection_v1/COMPLETE.json",
+      "bytes": 2375,
+      "sha256": "a4920fe5c670bb0f0e0c66d36bd12e824dc073abba7d5b4e87d9e4c06a6396eb"
+    },
+    "protected_result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_run_v1/TWO_TOKEN_PROTECTED_BOUNDARY_RESULT.json",
+      "bytes": 34633,
+      "sha256": "19982508a8154f933959bd72b3d0849d33525ac17ca0479586c6ebfe7a5ab212"
+    },
+    "protected_core": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_protected_boundary_run_v1/protected_boundary/PROTECTED_BOUNDARY_CORE_RESULT.json",
+      "bytes": 49325,
+      "sha256": "c393b7cf34ac43dbc66239dfd9dc6e982d47e5ff68ab95f8a7c71a83ade20f63"
+    }
+  },
+  "bounds": {
+    "overall_wall_seconds": 900,
+    "owner_wall_seconds": 120,
+    "owner_cpu_seconds": 120,
+    "owner_address_space_bytes": 1073741824,
+    "owner_threads": 1,
+    "local_command_output_bytes": 1048576,
+    "local_command_file_bytes": 1048576,
+    "cli_address_space_bytes": 2147483648,
+    "cli_metadata_wall_seconds": 60,
+    "cli_run_wall_seconds": 180,
+    "cleanup_reserve_seconds": 6,
+    "colab_source_bytes": 262144,
+    "owner_response_bytes": 16384,
+    "new_local_output_bytes": 33554432
+  },
+  "no_management_operations": true,
+  "no_automatic_replay": true,
+  "new_model_forward_calls": 0,
+  "unknown_policy": "Persist original phase/key/job/binding and every available receipt; stop without any replay, new resource, rebind, reconciliation, or local substitution.",
+  "no_still_live_original_pid_assumption": true,
+  "read_only_binding_admission": "Fresh absent-key inspection for gram before any four-field extraction; each phase inspected exactly once and at most 60 seconds before submission. If expired, stop without reinspection.",
+  "wire_scope": "Packets repeat exactly in phase2; no persistent owner cache is assumed. All 256 words and both 18x2 residuals are sealed before historical installed words are read.",
+  "runtime_bootstrap": {
+    "wrapper": {
+      "path": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "sha256": "783869c4188386b38a798d1eadf37dfb55fd56a921cb154934ae91592849d95a"
+    },
+    "interpreter": {
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "dispatcher": {
+      "path": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-dispatch-v1/release_dispatcher.py",
+      "sha256": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba"
+    }
+  },
+  "runtime_source_sha256": {
+    "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "hepta_colab.py": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+    "remote_runner.py": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "release_dispatcher.py": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "resource_profiles.py": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+  },
+  "runtime_release": "private-inputs-process-v1",
+  "runtime_release_root": "/home/qian-qi/.hepta-colab-releases/private-inputs-process-v1",
+  "account_alias": "qiqian",
+  "provision_key": "pft-ce-ray-53fa14228509-cloud-v3",
+  "local_python": "/usr/bin/python3.14",
+  "colab_cli": "/home/qian-qi/.local/bin/hepta-colab-account"
+}

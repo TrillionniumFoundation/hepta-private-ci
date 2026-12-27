@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.q147-fixed-point-validation.public-restatement.v1",
+  "this_file_is_new_restatement_not_original_RESULT_bytes": true,
+  "basis": "Completed original RESULT was read and byte-hashed before host went offline; full original evidence ZIP was saved and verified in Library before outage.",
+  "original_RESULT": {
+    "bytes": 6836,
+    "sha256": "3fe8efaef46f0dd7481bbb1350fe3cca1d2f52ea67bf3fdc441f7d788dc48bb7"
+  },
+  "status": "EXISTING_Q147_POINT_REFERENCE_VALUE_IMPROVEMENT_VERIFIED",
+  "accepted": true,
+  "exit_code": 0,
+  "candidate": {
+    "bytes": 162027,
+    "sha256": "326b49f09f9703e3d15744550abaa09258159da21b1cbb47934777b201d49588"
+  },
+  "independent_validation_not_optimizer_restart": true,
+  "prior_LP_accepted_remains_false": true,
+  "prior_LP_RESULT_sha256": "d8d656ca0c48353a8671261b3faf1002f5994b538aecaf4892d432b6d731d199",
+  "exact": {
+    "primal_pass": true,
+    "comparison_count": 19959,
+    "trust_count": 16404,
+    "parent_head_radius": 4,
+    "constraint_count": 36364,
+    "negative_constraint_count": 0,
+    "reference_objective_not_exceeded_exact": false
+  },
+  "cost": {
+    "Actor_calls": 13452,
+    "Dykstra_calls": 0,
+    "HiGHS_LP_calls": 0,
+    "SLSQP_calls": 0,
+    "all_action_edges_validated": 29164,
+    "baseline_residual_rows": 26904,
+    "cloud_GPU_seconds": 0,
+    "exact_checks_completed": 1,
+    "execution_source_and_truth_byte_reads": 12,
+    "fresh_value_passes": 66,
+    "fresh_value_updates": 26904,
+    "independent_exact_checks": 1,
+    "law_graphs_validated": 66,
+    "network_backward_calls": 0,
+    "new_parameter_candidates": 0,
+    "new_seeds": 0,
+    "new_worlds": 0,
+    "original_Actor_AST_loads": 1,
+    "original_context_loads": 1,
+    "original_definition_file_reads_by_loader": 7,
+    "training_steps": 0,
+    "truth_NPZ_container_loads": 1
+  },
+  "validation": {
+    "all_gates_pass": true,
+    "changed_actions_vs_R3_and_reference": 7,
+    "selected_root_delta_exact": "900719925474099/72057594037927936",
+    "comparisons": {
+      "reference_and_R3": {
+        "improved_state_law_pairs": 20,
+        "unchanged_state_law_pairs": 26884,
+        "decreased_state_law_pairs": 0,
+        "improved_roots": 2,
+        "unchanged_roots": 64,
+        "decreased_roots": 0
+      },
+      "parent": {
+        "improved_state_law_pairs": 620,
+        "unchanged_state_law_pairs": 26284,
+        "decreased_state_law_pairs": 0,
+        "improved_roots": 18,
+        "unchanged_roots": 48,
+        "decreased_roots": 0
+      },
+      "v1": {
+        "improved_state_law_pairs": 208,
+        "unchanged_state_law_pairs": 26664,
+        "decreased_state_law_pairs": 32,
+        "improved_roots": 6,
+        "unchanged_roots": 60,
+        "decreased_roots": 0
+      }
+    },
+    "fixed_output_changed_words": {
+      "bank": 0,
+      "belief": 0,
+      "logit": 0,
+      "mass": 0,
+      "terminal_q": 0
+    },
+    "all_actual_actions_reference_safe": true,
+    "target_group_actual_action": true,
+    "protected_groups_actual_actions": true,
+    "selected_original_positive_path_retained": true,
+    "all_state_values_nondecreasing_vs_reference_both_laws": true,
+    "all_fixed_upstream_and_Belief_output_words_identical_R3": true
+  },
+  "norms": {
+    "R3_head_norm_from_parent": 0.10584605417884294,
+    "candidate_head_norm_from_parent": 0.10647981248944052,
+    "R3_whole_network_norm_from_parent": 0.5041651365898732,
+    "candidate_whole_network_norm_from_parent": 0.5042985705266685,
+    "candidate_head_step_from_R3": 0.00192247005358249,
+    "fixed_R3_Belief_norm_from_parent": 0.016196968688777718
+  },
+  "runtime": {
+    "wall_seconds": 183.26830488499763,
+    "cpu_seconds": 111.904401607,
+    "max_rss_KiB_linux": 195756,
+    "preflight_wall_seconds": 12.259368926999741,
+    "exact_wall_seconds": 104.60512334600207,
+    "Actor_DAG_wall_seconds": 61.500321104998875,
+    "post_binding_wall_seconds": 4.803264033002051,
+    "total_wall_limit_seconds": 420,
+    "CPU_hard_limit_seconds": 360,
+    "exact_stage_limit_seconds": 240,
+    "Actor_DAG_limit_seconds": 120
+  },
+  "prior_scientific_wall_seconds": 573.582726640001,
+  "cumulative_recorded_scientific_wall_seconds": 756.8510315249987,
+  "all_original137inputs_and7supplemental_inputs_verified_before_and_after": true,
+  "input_source_runtime_unchanged": true,
+  "protocol_sha256": "a12309befbcac887b75343d8f3ece4b36940772073fff7efe5e451a1d6af8379",
+  "source_freeze_sha256": "bfa0c1d4abd9050038c6889914795dc6bc61231be70319679f1ed2a7622bd0c6",
+  "fresh_OOS_tested": false,
+  "live_applied": false,
+  "global_NDU_optimality_claimed": false,
+  "private_result_archive": {
+    "bytes": 7270540,
+    "sha256": "2a8f821d18ba3a3955e61590e2195c5286a78257c7cda273dc0e9d27b1c2b820",
+    "Library_save_and_local_xattrs_and_bytes_verified_before_outage": true
+  },
+  "private_evidence_manifest": {
+    "bytes": 20546,
+    "sha256": "336af6d67db193748be2fff841604a134f3886efc3cd90db5f13c693fb06e596",
+    "members": 148,
+    "all_members_SHA_and_CRC_checked": true
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "pft.frozen-j.full-json-independent-addendum.v1",
+  "status": "passed_saved_json_consistency_checks",
+  "independent_model_execution": false,
+  "new_forward_or_derivative_or_linear_solve": false,
+  "identities": {
+    "FROZEN_J_CORRECTION_RESULT.json": {
+      "bytes": 74340,
+      "sha256": "fcb775933a6baaa2a8aa6201c189c5a874f2d4828b541b0d448ccc8169984eb5"
+    },
+    "FROZEN_J_CORRECTION_OUTER_RESULT.json": {
+      "bytes": 12315,
+      "sha256": "a29b8fad67a2689aa69709d043d562b6aa16ee21598d9b1f374a06e7df7774d7"
+    },
+    "FULL_PARAMETER_INVERSE_RESULT.json": {
+      "bytes": 1338443,
+      "sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d"
+    },
+    "full_core": {
+      "bytes": 145040,
+      "sha256": "84a092c6a7609193b70073b963fed49dedddeacee5a6c98c74b74504948d922e"
+    },
+    "archive_manifest": {
+      "bytes": 21470,
+      "sha256": "e0a2a750503b03b7bf56a10116d450df74df813cd8d72c5f2577cf247fabba35"
+    },
+    "archive_zip": {
+      "bytes": 818709,
+      "sha256": "33db063f491f84b7566a1c0c24daae3c3b37ad05029edabe273a73ed33354872"
+    }
+  },
+  "archive_members_verified": 95,
+  "archive_member_bytes_verified": 3576917,
+  "standalone_arm_objects_exactly_equal": 3,
+  "standalone_point_objects_exactly_equal": 36,
+  "installation_detail_files_verified": 36,
+  "per_parameter_records_checked": 2736,
+  "parameter_tensors_per_point": 76,
+  "canonical_parameter_elements": 14067712,
+  "registered_buffer_tensors_from_saved_inventory": 1,
+  "jacobian_metadata_records_matched_to_original": 76,
+  "full_parameter_or_J_arrays_rehashed_locally": false,
+  "observation_npz_bytes_rehashed_locally": false,
+  "excluded_npz_metadata_matched": 38,
+  "recorded_runtime_word_readback_flags_all_true": true,
+  "recorded_restore_count": 37,
+  "recorded_restore_metadata_consistent": true,
+  "recorded_distinct_parent_and_installed_states": 37,
+  "ordinary_forward_counts": {
+    "calls_completed": 38,
+    "calls_started": 38,
+    "input_token_visits_started": 9728,
+    "prompts_started": 76
+  },
+  "loader_probes_included_in_ordinary_counts": false,
+  "summation_comparison": {
+    "ideal_norm_squared": {
+      "checks": 36,
+      "maximum_absolute_error": 0.0,
+      "maximum_bound_fraction": 0.0
+    },
+    "effective_norm_squared": {
+      "checks": 36,
+      "maximum_absolute_error": 0.0,
+      "maximum_bound_fraction": 0.0
+    },
+    "installation_error_norm_squared": {
+      "checks": 36,
+      "maximum_absolute_error": 0.0,
+      "maximum_bound_fraction": 0.0
+    },
+    "ideal_linear_change:0": {
+      "checks": 36,
+      "maximum_absolute_error": 2.0816681711721685e-17,
+      "maximum_bound_fraction": 0.06089649512878922
+    },
+    "ideal_linear_change:1": {
+      "checks": 36,
+      "maximum_absolute_error": 3.469446951953614e-17,
+      "maximum_bound_fraction": 0.0826035194751718
+    },
+    "effective_linear_change:0": {
+      "checks": 36,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "maximum_bound_fraction": 0.042254866461820056
+    },
+    "effective_linear_change:1": {
+      "checks": 36,
+      "maximum_absolute_error": 2.7755575615628914e-17,
+      "maximum_bound_fraction": 0.0681193011341317
+    },
+    "installation_linear_error:0": {
+      "checks": 36,
+      "maximum_absolute_error": 1.6940658945086007e-21,
+      "maximum_bound_fraction": 0.06187059558965056
+    },
+    "installation_linear_error:1": {
+      "checks": 36,
+      "maximum_absolute_error": 5.082197683525802e-21,
+      "maximum_bound_fraction": 0.05596240908173697
+    }
+  },
+  "summation_bound_scope": "JSON binary64 values only: gamma_75 times sum(abs(values)) plus ulp(fsum); not a bound for original tensor/J dot products.",
+  "sqrt_comparison_maximum_absolute_error": {
+    "ideal_norm": 0.0,
+    "effective_norm": 0.0,
+    "installation_error_norm": 0.0
+  },
+  "maximum_effective_minus_ideal_minus_error_linear_roundoff": 4.11954473897129e-17,
+  "linear_identity_roundoff_is_not_tensor_array_verification": true,
+  "arms": [
+    {
+      "arm": "epsilon_1e-3__inverse",
+      "epsilon": 0.001,
+      "points": 12,
+      "status": "point_limit",
+      "first_residual_l2": 8.751724872521876e-05,
+      "last_residual_l2": 7.791583737241861e-05
+    },
+    {
+      "arm": "epsilon_1e-2__inverse",
+      "epsilon": 0.01,
+      "points": 12,
+      "status": "point_limit",
+      "first_residual_l2": 0.000418080626722693,
+      "last_residual_l2": 0.00023241938577191472
+    },
+    {
+      "arm": "epsilon_5e-2__inverse",
+      "epsilon": 0.05,
+      "points": 12,
+      "status": "point_limit",
+      "first_residual_l2": 0.0005965828688480414,
+      "last_residual_l2": 9.616672309203367e-05
+    }
+  ],
+  "protocol_completed": true,
+  "all_targets_solved": false,
+  "observed_RN32_contraction_proved": false,
+  "outer_returncode": 2,
+  "known_reason": "All three fixed arms reached the pre-registered 12-point limit without residual <= 1e-6.",
+  "limitations": [
+    "This supplement verifies saved JSON bytes, identities, coverage and arithmetic; it does not repeat installations or forward evaluations.",
+    "The 38 observation NPZ files remain on ROG and were not read or rehashed locally.",
+    "No raw parameter words, original J arrays, buffers or promoted model arrays were loaded.",
+    "Per-tensor readback and full-state restoration SHA values are consistent recorded evidence, not independently regenerated model states.",
+    "The previous compact actual-result review and original experiment results were not modified."
+  ],
+  "verifier": {
+    "bytes": 18722,
+    "sha256": "99278ee391d3a2a7adf25271d72681bd61fee9b91bc75e7afe51d758619df902"
+  }
+}

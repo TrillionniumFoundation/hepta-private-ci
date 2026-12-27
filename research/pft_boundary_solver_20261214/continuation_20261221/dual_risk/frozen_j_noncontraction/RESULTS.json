@@ -1,0 +1,563 @@
+{
+  "schema": "pft.frozen-j.exact-noncontraction-review.v1",
+  "verified": true,
+  "source_result_sha256": "fcb775933a6baaa2a8aa6201c189c5a874f2d4828b541b0d448ccc8169984eb5",
+  "source_result_bytes": 74340,
+  "source_commit": "ed2970a1f59e9e55323c51a4b20930cdede86fd9",
+  "arms": {
+    "epsilon_1e-3__inverse": {
+      "epsilon": 0.001,
+      "comparisons": [
+        {
+          "input_indices": [
+            0,
+            1
+          ],
+          "output_indices": [
+            1,
+            2
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "250181909126240105716705",
+            "denominator": "38837106890401365787428"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            1,
+            2
+          ],
+          "output_indices": [
+            2,
+            3
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "13417606037425736357809",
+            "denominator": "50036381825248021143341"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            2,
+            3
+          ],
+          "output_indices": [
+            3,
+            4
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "4863763612123699017789",
+            "denominator": "13417606037425736357809"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            3,
+            4
+          ],
+          "output_indices": [
+            4,
+            5
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "66106241801833334734433",
+            "denominator": "24318818060618495088945"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            4,
+            5
+          ],
+          "output_indices": [
+            5,
+            6
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "677263091386596625568450",
+            "denominator": "66106241801833334734433"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            5,
+            6
+          ],
+          "output_indices": [
+            6,
+            7
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "324744793046704058850977",
+            "denominator": "677263091386596625568450"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            6,
+            7
+          ],
+          "output_indices": [
+            7,
+            8
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "69173727114353580864850",
+            "denominator": "324744793046704058850977"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            7,
+            8
+          ],
+          "output_indices": [
+            8,
+            9
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "18418584115517207692781",
+            "denominator": "13834745422870716172970"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            8,
+            9
+          ],
+          "output_indices": [
+            9,
+            10
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "6950660418580593032765",
+            "denominator": "18418584115517207692781"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            9,
+            10
+          ],
+          "output_indices": [
+            10,
+            11
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "26570922243110507828933",
+            "denominator": "6950660418580593032765"
+          },
+          "expansion_gt_one": true
+        }
+      ],
+      "maximum_pair": [
+        4,
+        5
+      ],
+      "maximum_squared_lipschitz_ratio": {
+        "numerator": "677263091386596625568450",
+        "denominator": "66106241801833334734433"
+      },
+      "strict_lipschitz_lower_bound": 3,
+      "strict_lower_bound_verified_by_integer_comparison": true,
+      "actual_observation_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "archived_binary64_recurrence_checks": 11,
+      "fixed_original_residual_threshold": 1e-06
+    },
+    "epsilon_1e-2__inverse": {
+      "epsilon": 0.01,
+      "comparisons": [
+        {
+          "input_indices": [
+            0,
+            1
+          ],
+          "output_indices": [
+            1,
+            2
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "52156428162514787832053",
+            "denominator": "886297745440277064522625"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            1,
+            2
+          ],
+          "output_indices": [
+            2,
+            3
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "1112319284102363471708477",
+            "denominator": "52156428162514787832053"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            2,
+            3
+          ],
+          "output_indices": [
+            3,
+            4
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "1254962341834080243726965",
+            "denominator": "1112319284102363471708477"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            3,
+            4
+          ],
+          "output_indices": [
+            4,
+            5
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "9796104863438855758821",
+            "denominator": "250992468366816048745393"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            4,
+            5
+          ],
+          "output_indices": [
+            5,
+            6
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "982704815255491303565213",
+            "denominator": "48980524317194278794105"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            5,
+            6
+          ],
+          "output_indices": [
+            6,
+            7
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "721451628914684868336330",
+            "denominator": "982704815255491303565213"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            6,
+            7
+          ],
+          "output_indices": [
+            7,
+            8
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "4723025471658315677957",
+            "denominator": "360725814457342434168165"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            7,
+            8
+          ],
+          "output_indices": [
+            8,
+            9
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "854189845463435180785312",
+            "denominator": "4723025471658315677957"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            8,
+            9
+          ],
+          "output_indices": [
+            9,
+            10
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "126039364970396211411017",
+            "denominator": "1708379690926870361570624"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            9,
+            10
+          ],
+          "output_indices": [
+            10,
+            11
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "121499633314849018779268",
+            "denominator": "126039364970396211411017"
+          },
+          "expansion_gt_one": false
+        }
+      ],
+      "maximum_pair": [
+        7,
+        8
+      ],
+      "maximum_squared_lipschitz_ratio": {
+        "numerator": "854189845463435180785312",
+        "denominator": "4723025471658315677957"
+      },
+      "strict_lipschitz_lower_bound": 13,
+      "strict_lower_bound_verified_by_integer_comparison": true,
+      "actual_observation_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "archived_binary64_recurrence_checks": 11,
+      "fixed_original_residual_threshold": 1e-06
+    },
+    "epsilon_5e-2__inverse": {
+      "epsilon": 0.05,
+      "comparisons": [
+        {
+          "input_indices": [
+            0,
+            1
+          ],
+          "output_indices": [
+            1,
+            2
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "1463557267679961092950100",
+            "denominator": "1804683776556249763501237"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            1,
+            2
+          ],
+          "output_indices": [
+            2,
+            3
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "100191173045360340090817",
+            "denominator": "292711453535992218590020"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            2,
+            3
+          ],
+          "output_indices": [
+            3,
+            4
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "108215238565547993300138",
+            "denominator": "500955865226801700454085"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            3,
+            4
+          ],
+          "output_indices": [
+            4,
+            5
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "222828097914522299355241",
+            "denominator": "108215238565547993300138"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            4,
+            5
+          ],
+          "output_indices": [
+            5,
+            6
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "334836140217089137449280",
+            "denominator": "222828097914522299355241"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            5,
+            6
+          ],
+          "output_indices": [
+            6,
+            7
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "78400267054613920962949",
+            "denominator": "334836140217089137449280"
+          },
+          "expansion_gt_one": false
+        },
+        {
+          "input_indices": [
+            6,
+            7
+          ],
+          "output_indices": [
+            7,
+            8
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "339417639239765520975010",
+            "denominator": "78400267054613920962949"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            7,
+            8
+          ],
+          "output_indices": [
+            8,
+            9
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "381543049968235486897933",
+            "denominator": "339417639239765520975010"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            8,
+            9
+          ],
+          "output_indices": [
+            9,
+            10
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "1453082870056975976666113",
+            "denominator": "381543049968235486897933"
+          },
+          "expansion_gt_one": true
+        },
+        {
+          "input_indices": [
+            9,
+            10
+          ],
+          "output_indices": [
+            10,
+            11
+          ],
+          "squared_lipschitz_ratio": {
+            "numerator": "718375934957991681476306",
+            "denominator": "1453082870056975976666113"
+          },
+          "expansion_gt_one": false
+        }
+      ],
+      "maximum_pair": [
+        6,
+        7
+      ],
+      "maximum_squared_lipschitz_ratio": {
+        "numerator": "339417639239765520975010",
+        "denominator": "78400267054613920962949"
+      },
+      "strict_lipschitz_lower_bound": 2,
+      "strict_lower_bound_verified_by_integer_comparison": true,
+      "actual_observation_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "archived_binary64_recurrence_checks": 11,
+      "fixed_original_residual_threshold": 1e-06
+    }
+  },
+  "scope": "Any deterministic section-coordinate transition reproducing these archived consecutive states cannot be Euclidean nonexpansive on a set containing the exhibited pair.",
+  "squared_distance_arithmetic": "Exact rational arithmetic on the binary64 values represented in the archived JSON; no square root used for acceptance.",
+  "model_calls": 0,
+  "candidate_fits": 0,
+  "new_candidates": 0,
+  "original_quality_gates_changed": false,
+  "excludes_other_norms_or_smaller_neighborhoods": false,
+  "proves_target_unreachable": false,
+  "proves_full_network_inverse_impossible": false,
+  "elapsed_nanoseconds": 3151527,
+  "verifier_sha256": "59a0d34680274f583e9d45f28b5685f18a78979a2b3255eb24bfd13b09722c96"
+}

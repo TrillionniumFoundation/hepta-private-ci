@@ -1,0 +1,48 @@
+--- source_pre_freeze_revision01
++++ source_revision02
+@@ -341,7 +341,8 @@
+     c.jump("add_head", e)
+ 
+     e = c.at("add_tail")
+-    c.branch(c.lt(e["j"], c.const(DIGITS, "usize")), "add_tail_body", e, "product_done", e)
++    more = c.land(c.lt(e["j"], c.const(DIGITS, "usize")), c.ne(e["carry"], c.const(0)))
++    c.branch(more, "add_tail_body", e, "product_done", e)
+     e = c.at("add_tail_body")
+     destination = c.offset(e["acc_base"], e["j"])
+     total = c.add(c.load(e["work"], destination), e["carry"])
+@@ -468,7 +469,7 @@
+ 
+ 
+ def main():
+-    root = Path(__file__).resolve().parent / "generated"
++    root = Path(__file__).resolve().parent / "generated_revision02"
+     root.mkdir(mode=0o700, exist_ok=False)
+     core = build_core()
+     # Bounded source-construction checks, not verifier/VM/native tests.
+@@ -476,9 +477,14 @@
+     total_ops = sum(len(b["ops"]) for b in fn["blocks"])
+     output_values = sum(len(op["out"]) for b in fn["blocks"] for op in b["ops"])
+     parameters = sum(len(b["params"]) for b in fn["blocks"])
++    words = lambda value: 2 if value["type"] in {"readbuf", "mutbuf"} else 1
++    definitions = [v for b in fn["blocks"] for v in b["params"] + [o for i in b["ops"] for o in i["out"]]]
++    value_words = sum(words(v) for v in definitions)
++    edge_words = max(sum(words(p) for p in b["params"]) for b in fn["blocks"])
++    reference_frame = (8 + 8 * (value_words + edge_words + 1 + 1 + 4) + 15) & -16
+     if len(core["functions"]) != 1 or len(fn["blocks"]) > 64 or total_ops > 2000:
+         raise ValueError("unexpected generated source scope")
+-    if output_values + parameters >= 8192 or THRESHOLD.bit_length() > 4224:
++    if reference_frame > 65536 or THRESHOLD.bit_length() > 4224:
+         raise ValueError("static frame or original threshold width exceeded")
+     files = [create(root / "q147_exact_preflight_v12.core.json", canonical(core)),
+              create(root / "q147_exact_preflight_v12.hepta", assembly(core))]
+@@ -487,7 +493,9 @@
+               "native_calls": 0, "model_calls": 0, "input_data_reads": 0,
+               "functions": 1, "blocks": len(fn["blocks"]), "static_ops": total_ops,
+               "all_SSA_values": output_values + parameters,
+-              "raw_u64_slot_upper_bytes": 8 * (output_values + parameters),
++              "reference_no_machine_plan_frame_bytes": reference_frame,
++              "reference_lowering_frame_not_actual_native_emission": True,
++              "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+               "threshold_bits": THRESHOLD.bit_length(), "files": files}
+     create(root / "SOURCE_CONSTRUCTION.json", canonical(record) + b"\n")
+     print(json.dumps(record, sort_keys=True))

@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn.true-qvi-meanfield.refinement.v1",
+  "scope": "Finite collocation and gradient consistency of the fixed-mu/sigma/absolute-H positive-gap Brownian renewal model; no proved continuum error rate or task-learning advantage.",
+  "intervals": [16, 32, 64],
+  "quadrature_order": 12,
+  "quadrature_comparison": {"intervals": 32, "order": 20},
+  "directional_difference": {"intervals": 16, "step": 0.00002, "direction_amplitude": 0.1, "phase": 0.73},
+  "gates": {
+    "finest_fixed_flux_error": 0.0001,
+    "finest_mass_residual": 0.0001,
+    "finest_dynamic_flux_difference": 0.0005,
+    "dynamic_flux_difference_ratio": 0.65,
+    "finest_flux_jacobian_difference": 0.0002,
+    "flux_jacobian_difference_ratio": 0.7,
+    "quadrature_state_difference": 0.0000002,
+    "quadrature_gradient_difference": 0.000002,
+    "finite_difference_error": 0.000002,
+    "probability_domain_tolerance": 0.00000001
+  },
+  "cases": [
+    {
+      "name": "mixed_drift_pair",
+      "horizon": 0.9,
+      "physics": [
+        {"drift": -0.16, "diffusion": 0.58, "discount": 0.75, "refractory": 0.19, "reset_level": 0.5, "reward_slope": 0.95, "event_cost": 0.045},
+        {"drift": 0.11, "diffusion": 0.62, "discount": 0.85, "refractory": 0.31, "reset_level": 0.65, "reward_slope": 1.15, "event_cost": 0.065}
+      ],
+      "initial_boundaries": [-0.04, 0.08],
+      "initial_positions": [0.57, 0.79],
+      "speed_limits": [0.09, 0.11],
+      "bias": [-0.15, 0.12],
+      "call_weights": [0.35, 0.45],
+      "risk_weights": [0.4, 0.25],
+      "W": [[0.08, 0.14], [-0.12, 0.06]],
+      "input_amplitudes": [0.07, 0.09],
+      "input_frequencies": [2.3, 2.7],
+      "input_phases": [0.1, -0.25]
+    },
+    {
+      "name": "positive_drift_single",
+      "horizon": 1.0,
+      "physics": [
+        {"drift": 0.23, "diffusion": 0.7, "discount": 0.9, "refractory": 0.23, "reset_level": 0.58, "reward_slope": 1.0, "event_cost": 0.055}
+      ],
+      "initial_boundaries": [0.02],
+      "initial_positions": [0.68],
+      "speed_limits": [0.12],
+      "bias": [0.18],
+      "call_weights": [0.5],
+      "risk_weights": [0.35],
+      "W": [[0.16]],
+      "input_amplitudes": [0.1],
+      "input_frequencies": [3.1],
+      "input_phases": [0.5]
+    }
+  ],
+  "timing": "All fixed/dynamic grids, quadrature comparisons, both finite-difference solves, source setup, persistence and failures retained."
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "tail-stage-a-archive-native-receipts-v1",
+  "science_completed_before_archive": true,
+  "stage_b_cpu_window_release_confirmed_by_parent": true,
+  "archive_start": {
+    "operation": "stage_a_original_complete_archive_after_stage_b_cpu_window_released",
+    "scientific_evaluations": 0,
+    "started_unix_ms": 1797997296032,
+    "finished_unix_ms": 1797997297963,
+    "elapsed_ms": 1931,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-B",
+          "-c",
+          "import gzip,hashlib,json,os,pathlib,sys,tarfile,time\npayload=json.load(sys.stdin)\nroot=pathlib.Path(payload['root']); post=root/'postrun'; post.mkdir(exist_ok=True)\nstarted=time.monotonic(); cpu_started=time.process_time()\ndef identity(path):\n h=hashlib.sha256(); size=0\n with path.open('rb') as stream:\n  for block in iter(lambda:stream.read(1048576),b''): h.update(block); size+=len(block)\n return {'bytes':size,'sha256':h.hexdigest()}\ndef put_exact(path,data):\n if path.exists():\n  if path.read_bytes()!=data: raise ValueError('existing file differs: '+str(path))\n else:\n  with path.open('xb') as stream: stream.write(data)\nfor name,text in payload['documents'].items():\n data=text.encode('utf-8')\n obj=hashlib.sha1(('blob '+str(len(data))+'\\0').encode()+data).hexdigest()\n if obj!=payload['document_blobs'][name]: raise ValueError('document git identity mismatch: '+name)\n put_exact(post/name,data)\nput_exact(post/'ARCHIVE_DRIVER.py',payload['driver_source'].encode('utf-8'))\nfor name,spec in payload['source_files'].items():\n actual=identity(root/'source'/name)\n if actual['bytes']!=spec['bytes'] or actual['sha256']!=spec['sha256']: raise ValueError('source changed: '+name)\nmanifest=root/'run_v1'/'FINAL_MANIFEST.json'\nif identity(manifest)['sha256']!=payload['original_manifest_sha256']: raise ValueError('original manifest changed')\nmf=json.loads(manifest.read_text())\nfor name,spec in mf['files'].items():\n if identity(root/'run_v1'/name)!=spec: raise ValueError('original run artifact changed: '+name)\ninventory={}\nfor folder in ['source','run_v1','postrun']:\n for path in sorted((root/folder).rglob('*')):\n  if path.is_symlink(): raise ValueError('symlink in archive inputs')\n  if path.is_file():\n   rel=path.relative_to(root).as_posix()\n   if rel in ['postrun/ARCHIVE_INVENTORY.json','postrun/ARCHIVE_RECEIPT.json']: continue\n   inventory[rel]=identity(path)\nput_exact(post/'ARCHIVE_INVENTORY.json',(json.dumps({'schema':'tail-stage-a-archive-inventory-v1','files':inventory},sort_keys=True,indent=2)+'\\n').encode())\ninventory['postrun/ARCHIVE_INVENTORY.json']=identity(post/'ARCHIVE_INVENTORY.json')\narchive=root/'task_tail_fit_stage_a_v1.tar.gz'\nwith archive.open('xb') as raw:\n with gzip.GzipFile(filename='',mode='wb',compresslevel=1,fileobj=raw,mtime=0) as compressed:\n  with tarfile.open(mode='w|',fileobj=compressed,format=tarfile.PAX_FORMAT) as tf:\n   for rel in sorted(inventory):\n    path=root/rel\n    info=tf.gettarinfo(str(path),arcname=rel)\n    info.uid=info.gid=0; info.uname=info.gname=''; info.mtime=0; info.pax_headers={}\n    with path.open('rb') as source: tf.addfile(info,source)\nseen={}\nwith tarfile.open(archive,'r:gz') as tf:\n for member in tf:\n  if not member.isfile() or member.name in seen or member.name not in inventory: raise ValueError('unexpected archive member')\n  stream=tf.extractfile(member); h=hashlib.sha256(); size=0\n  for block in iter(lambda:stream.read(1048576),b''): h.update(block);size+=len(block)\n  seen[member.name]={'bytes':size,'sha256':h.hexdigest()}\nif seen!=inventory: raise ValueError('archive verification mismatch')\nreceipt={'schema':'tail-stage-a-complete-archive-v1','path':str(archive),**identity(archive),\n 'members':len(inventory),'uncompressed_member_bytes':sum(x['bytes'] for x in inventory.values()),\n 'all_archive_members_sha256_verified':True,'original_run_artifacts_verified':len(mf['files']),\n 'frozen_source_commit':payload['source_commit'],'stage_a_result_commit':payload['result_commit'],\n 'source_files_verified':len(payload['source_files']),'scientific_evaluations':0,\n 'wall_seconds':time.monotonic()-started,'cpu_seconds':time.process_time()-cpu_started,\n 'clock':'CLOCK_MONOTONIC and process_time on this ROG bookkeeping process',\n 'archive_receipt_is_external_to_avoid_self_reference':True,\n 'resource_request':{'cpu_quota_percent':100,'memory_max_bytes':134217728,'nice':19},\n 'postrun_documents':{name:identity(post/name) for name in payload['documents']}}\nput_exact(post/'ARCHIVE_RECEIPT.json',(json.dumps(receipt,sort_keys=True,indent=2)+'\\n').encode())\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+        ],
+        "created_unix_ms": 1797997297223,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2a0fd7e47-d253-f199",
+        "idempotency_key": "pft-tail-0bf8-20261222-stage-a-complete-archive-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0fd7e47-d253-f199",
+        "request_digest": "bc487932ff1e03726a9ca2aa1e3a2d75fdc526bbb905b4605f5c6872ba59106e",
+        "request_fingerprint": 13567227137389101000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2a0fd7e47-d253-f199"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a0fd7e47-d253-f199"
+      },
+      "local_record_pending": false,
+      "reused": false
+    }
+  },
+  "archive_status": {
+    "operation": "stage_a_archive_status",
+    "started_unix_ms": 1797997306038,
+    "finished_unix_ms": 1797997307195,
+    "elapsed_ms": 1157,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "at_unix_ms": 1797997298215,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0fd7e47-d253-f199",
+      "launch_nonce": "9c93e127472928781c9dcc41d9ace175",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1499,
+          "stored": 1499
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "archive_read": {
+    "operation": "stage_a_archive_read",
+    "started_unix_ms": 1797997306038,
+    "finished_unix_ms": 1797997307266,
+    "elapsed_ms": 1228,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "audit_recorded": true,
+      "job_id": "1a2a0fd7e47-d253-f199",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b22616c6c5f617263686976655f6d656d626572735f7368613235365f7665726966696564223a20747275652c2022617263686976655f726563656970745f69735f65787465726e616c5f746f5f61766f69645f73656c665f7265666572656e6365223a20747275652c20226279746573223a2032373438373636392c2022636c6f636b223a2022434c4f434b5f4d4f4e4f544f4e494320616e642070726f636573735f74696d65206f6e207468697320524f4720626f6f6b6b656570696e672070726f63657373222c20226370755f7365636f6e6473223a20302e353332303133393737393939393939392c202266726f7a656e5f736f757263655f636f6d6d6974223a202261373764636330383964343236626666326235643162653233353833356438306365636334343662222c20226d656d62657273223a2034332c20226f726967696e616c5f72756e5f6172746966616374735f7665726966696564223a2032362c202270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d7461696c2d306266382d32303236313232322d73746167652d612d76312f7461736b5f7461696c5f6669745f73746167655f615f76312e7461722e677a222c2022706f737472756e5f646f63756d656e7473223a207b2242494e4152595f5452414e534645522e6a736f6e223a207b226279746573223a2038353738342c2022736861323536223a202263366137333139626334356162306539653766343038343465353133333863633435343839616434363465366637643866626363623836633161343137333964227d2c2022455845435554494f4e5f524543454950542e6a736f6e223a207b226279746573223a2037393632342c2022736861323536223a202265663464613039326630306364383861393563326435333966303264653839313535646439356661613832626166613733623135643062623765653664333362227d2c202248414e444f46462e6a736f6e223a207b226279746573223a20383134372c2022736861323536223a202265633739366233336537653866363865356165323631623130323539383934323338343136663862366136653065373131643133353532306463613161363739227d2c20224f524947494e414c5f41525449464143545f41554449542e6a736f6e223a207b226279746573223a203730352c2022736861323536223a202238323936313831646235356334666462373536633066376339373735316532313234346334313666343033313663613864623761303932303639613432633733227d2c2022524553554c54535f5a482e6d64223a207b226279746573223a20363232362c2022736861323536223a202232346636316162373364646337393466333332623865396336396166356537353164343033366439336663323332616131666461336638326461303165356165227d7d2c20227265736f757263655f72657175657374223a207b226370755f71756f74615f70657263656e74223a203130302c20226d656d6f72795f6d61785f6279746573223a203133343231373732382c20226e696365223a2031397d2c2022736368656d61223a20227461696c2d73746167652d612d636f6d706c6574652d617263686976652d7631222c2022736369656e74696669635f6576616c756174696f6e73223a20302c2022736861323536223a202231643733623563656234333730323438313438616336316130626561333732643838343333313062303939393539616533643839373436613866646162333630222c2022736f757263655f66696c65735f7665726966696564223a20392c202273746167655f615f726573756c745f636f6d6d6974223a202237313735323039626664363532613632336365333562333339623932353863643530376639376532222c2022756e636f6d707265737365645f6d656d6265725f6279746573223a2033323730343130352c202277616c6c5f7365636f6e6473223a20302e353736383134303734303639323631367d0a",
+        "eof": true,
+        "next_offset": 1499,
+        "offset": 0,
+        "size": 1499,
+        "text": "{\"all_archive_members_sha256_verified\": true, \"archive_receipt_is_external_to_avoid_self_reference\": true, \"bytes\": 27487669, \"clock\": \"CLOCK_MONOTONIC and process_time on this ROG bookkeeping process\", \"cpu_seconds\": 0.5320139779999999, \"frozen_source_commit\": \"a77dcc089d426bff2b5d1be235835d80cecc446b\", \"members\": 43, \"original_run_artifacts_verified\": 26, \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-tail-0bf8-20261222-stage-a-v1/task_tail_fit_stage_a_v1.tar.gz\", \"postrun_documents\": {\"BINARY_TRANSFER.json\": {\"bytes\": 85784, \"sha256\": \"c6a7319bc45ab0e9e7f40844e51338cc45489ad464e6f7d8fbccb86c1a41739d\"}, \"EXECUTION_RECEIPT.json\": {\"bytes\": 79624, \"sha256\": \"ef4da092f00cd88a95c2d539f02de89155dd95faa82bafa73b15d0bb7ee6d33b\"}, \"HANDOFF.json\": {\"bytes\": 8147, \"sha256\": \"ec796b33e7e8f68e5ae261b10259894238416f8b6a6e0e711d135520dca1a679\"}, \"ORIGINAL_ARTIFACT_AUDIT.json\": {\"bytes\": 705, \"sha256\": \"8296181db55c4fdb756c0f7c97751e21244c416f40316ca8db7a092069a42c73\"}, \"RESULTS_ZH.md\": {\"bytes\": 6226, \"sha256\": \"24f61ab73ddc794f332b8e9c69af5e751d4036d93fc232aa1fda3f82da01e5ae\"}}, \"resource_request\": {\"cpu_quota_percent\": 100, \"memory_max_bytes\": 134217728, \"nice\": 19}, \"schema\": \"tail-stage-a-complete-archive-v1\", \"scientific_evaluations\": 0, \"sha256\": \"1d73b5ceb4370248148ac61a0bea372d8843310b099959ae3d89746a8fdab360\", \"source_files_verified\": 9, \"stage_a_result_commit\": \"7175209bfd652a623ce35b339b9258cd507f97e2\", \"uncompressed_member_bytes\": 32704105, \"wall_seconds\": 0.5768140740692616}\n"
+      }
+    }
+  },
+  "artifact_read": {
+    "operation": "read_exact_complete_archive_receipt_inventory_and_driver",
+    "started_unix_ms": 1797997319125,
+    "finished_unix_ms": 1797997320165,
+    "elapsed_ms": 1040,
+    "clock_domain": "functions.Date.now.UTC_wall",
+    "monotonic_elapsed_unavailable": true,
+    "result": {
+      "atomic_snapshot": false,
+      "encoding": "utf-8",
+      "files": [
+        {
+          "eof": true,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-tail-0bf8-20261222-stage-a-v1/postrun/ARCHIVE_RECEIPT.json",
+          "sha256": "1689c7b59a03675d9994706080bcd77cc57cfec1d9e47d20661ffa8780fd04e3",
+          "size": 1667,
+          "version": "66306:45649158:1667:1797997298206027059:1797997298206027059"
+        },
+        {
+          "eof": true,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-tail-0bf8-20261222-stage-a-v1/postrun/ARCHIVE_INVENTORY.json",
+          "sha256": "8294985945d79f09e736aafb2ff08c9fcc85e29138106dc41674e843f426b69c",
+          "size": 6216,
+          "version": "66306:45649156:6216:1797997297714366943:1797997297714366943"
+        },
+        {
+          "eof": true,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-tail-0bf8-20261222-stage-a-v1/postrun/ARCHIVE_DRIVER.py",
+          "sha256": "5522fcaabc76817743ca44189bc224bb21f6409f3ad970f509735ff9f1b6155d",
+          "size": 4098,
+          "version": "66306:45649155:4098:1797997297629212443:1797997297629212443"
+        }
+      ],
+      "snapshot_scope": "independent_file",
+      "truncated": false
+    }
+  }
+}

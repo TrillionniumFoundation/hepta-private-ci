@@ -1,0 +1,35 @@
+{
+  "request": {
+    "host": "x230",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-c",
+      "import sys,hashlib,json\nfrom pathlib import Path\nroot=Path('/home/qian/hepta-circuit-stability-4379076-20261210/z3-private')\nraw=(root/'z3_solver.whl').read_bytes()\nassert len(raw)==29268352 and hashlib.sha256(raw).hexdigest()=='7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e'\nsys.path.insert(0,str(root/'package'))\nimport z3\nassert z3.get_version_string()=='4.15.4'\nf=z3.z3core.Z3_get_version.__defaults__[0].f\nlibs=[x for x in f._objects.values() if hasattr(x,'_name')]\nassert len(libs)==1\nlib=Path(libs[0]._name).resolve(strict=True)\nassert lib==(root/'package/z3/lib/libz3.so').resolve(strict=True)\nprint(json.dumps({'schema':'hia-private-z3-readiness-correction-4379076-v1','ready':True,'version':z3.get_version_string(),'library':str(lib),'library_sha256':hashlib.sha256(lib.read_bytes()).hexdigest(),'wheel_sha256':hashlib.sha256(raw).hexdigest(),'previous_failure':'private lookup of z3.z3core._lib; actual generated binding deletes that attribute','shared_changes':0,'solver_queries':0,'model_calls':0}))\n"
+    ],
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "timeout_seconds": 30,
+    "idempotency_key": "hepta-circuit-row-private-z3-ready-4379076-001"
+  },
+  "initial": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import sys,hashlib,json\\nfrom pathlib import Path\\nroot=Path('/home/qian/hepta-circuit-stability-4379076-20261210/z3-private')\\nraw=(root/'z3_solver.whl').read_bytes()\\nassert len(raw)==29268352 and hashlib.sha256(raw).hexdigest()=='7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e'\\nsys.path.insert(0,str(root/'package'))\\nimport z3\\nassert z3.get_version_string()=='4.15.4'\\nf=z3.z3core.Z3_get_version.__defaults__[0].f\\nlibs=[x for x in f._objects.values() if hasattr(x,'_name')]\\nassert len(libs)==1\\nlib=Path(libs[0]._name).resolve(strict=True)\\nassert lib==(root/'package/z3/lib/libz3.so').resolve(strict=True)\\nprint(json.dumps({'schema':'hia-private-z3-readiness-correction-4379076-v1','ready':True,'version':z3.get_version_string(),'library':str(lib),'library_sha256':hashlib.sha256(lib.read_bytes()).hexdigest(),'wheel_sha256':hashlib.sha256(raw).hexdigest(),'previous_failure':'private lookup of z3.z3core._lib; actual generated binding deletes that attribute','shared_changes':0,'solver_queries':0,'model_calls':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1796867799465,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"x230\",\n    \"id\": \"1a25daab9a9-e37d-24c2f\",\n    \"idempotency_key\": \"hepta-circuit-row-private-z3-ready-4379076-001\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25daab9a9-e37d-24c2f\",\n    \"request_digest\": \"f0b596bdf15bf3a2182bec118c544f6e4ce8384a79bbd35c929233847af165e0\",\n    \"request_fingerprint\": 17344935282429653922,\n    \"ssh_target\": \"x230-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25daab9a9-e37d-24c2f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25daab9a9-e37d-24c2f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "observation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_read`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "observation_scope": "Read timed out; original probe job status remains unknown. No relaunch."
+}

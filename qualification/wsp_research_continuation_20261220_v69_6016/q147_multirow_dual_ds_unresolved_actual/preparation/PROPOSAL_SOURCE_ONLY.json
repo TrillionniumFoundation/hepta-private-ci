@@ -1,0 +1,62 @@
+{
+  "exact_refinement": {
+    "algorithm": "fixed-pivot Bareiss followed by exact back substitution",
+    "exact_zero_weight": "remove from same solution only",
+    "fixed_support_only": true,
+    "maximum_Bareiss_updates": 1080548,
+    "maximum_update_products": 2161096,
+    "negative_exact_weight": "unresolved",
+    "require_full_column_rank": true
+  },
+  "independent_postcheck": {
+    "all_adjoint_coordinates": 147,
+    "closed_projection_vs_positive_tau_separated": true,
+    "layers": [
+      "O",
+      "E",
+      "D"
+    ],
+    "maximum_adjoint_products": 21756,
+    "maximum_layer_RHS_products": 444,
+    "strict_mass_reported": true
+  },
+  "method": {
+    "bytes": 10988,
+    "path": "/workspace/scratch/601614ff46a5/neuron_q147_multiline_obstruction_proposal_v1/METHOD_SOURCE_ONLY_ZH.md",
+    "sha256": "579af9003e3d41e42303c967f3c572fbc79a9210978b0e189ebef3d5f62925b0"
+  },
+  "minimality": "inclusion-minimal positive zero-normal support if exact full-column-rank gate passes; not global minimum size or minimum worlds",
+  "model_training_DP_candidates": 0,
+  "new_Fraction_or_matrix_scan_calls_executed": 0,
+  "new_executable_request_created": false,
+  "new_solver_calls_executed": 0,
+  "next_source_tasks": [
+    "bind original state/world identity map",
+    "one numerical proposer",
+    "one small support exact elimination",
+    "independent raw verifier",
+    "freeze resource and output contract"
+  ],
+  "proposed_unique_solver": {
+    "bounds": "lambda>=0",
+    "equalities": [
+      "A_transpose lambda=0",
+      "sum lambda=1"
+    ],
+    "equalities_count": 148,
+    "lambda_variables": 18545,
+    "maximum_calls": 1,
+    "maxiter": 1000,
+    "method": "highs-ds",
+    "objective": "maximize c_D dot lambda",
+    "primal_dual_tolerance": 1e-09,
+    "time_limit_seconds": 20
+  },
+  "schema": "Q147-multirow-exact-Farkas-paper-proposal-v1",
+  "selection": {
+    "multiple_epsilon_topk_or_second_support": false,
+    "rule": "strictly positive finite returned F64 lambda, full raw first",
+    "support_max": 148
+  },
+  "status": "SOURCE_ONLY_PAPER_NOT_EXECUTABLE"
+}

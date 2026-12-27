@@ -1,0 +1,37 @@
+{
+  "QUALIFICATION.stderr": {
+    "bytes": 340,
+    "sha256": "a5c5fddeb0c3c805ba0f2057ed6271cfd6b078d5df9966e04bd9bbf1190ea059"
+  },
+  "QUALIFICATION.stdout": {
+    "bytes": 1505,
+    "sha256": "33858869b57031ec7a8a88650ea8e0e6ba5faaf872a5fbb0b568f5779576c956"
+  },
+  "argv": [
+    "/usr/bin/systemd-run",
+    "--user",
+    "--wait",
+    "--pipe",
+    "--collect",
+    "--unit=hepta-theta200m-qualify-f16-20261218-v2",
+    "--property=Type=exec",
+    "--property=RuntimeMaxSec=120",
+    "--property=TimeoutStopSec=5",
+    "--property=KillMode=control-group",
+    "--property=MemoryMax=4294967296",
+    "--property=MemorySwapMax=0",
+    "--property=CPUQuota=100%",
+    "--property=TasksMax=64",
+    "--property=Nice=15",
+    "/home/qq/.venvs/rocm10/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/tmp/wsp601614-theta-qualification-f16-control-20261218-v2/source/qualify_once.py",
+    "66e2e678018952d41ab314728e48b8fbccd371bb4cf1fcb8115cffcf5b5dd896"
+  ],
+  "new_model_forwards": 0,
+  "passed": true,
+  "returncode": 0,
+  "wall_seconds": 7.77359585929662
+}

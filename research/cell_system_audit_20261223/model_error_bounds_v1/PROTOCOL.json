@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.model-error-bounds.protocol.v1",
+  "status": "frozen before first qualification; requires independent review and explicit execution",
+  "scope": "Exact conditional sensitivity helper only; no planning solver, estimator, learning, owner or native calls.",
+  "grid": {
+    "lambda": [
+      "0",
+      "1/100",
+      "1"
+    ],
+    "cost_error_over_cap": [
+      "0",
+      "1/1000",
+      "1/100",
+      "1/10",
+      "1/2",
+      "1"
+    ],
+    "transition_error": [
+      "0",
+      "1/1000",
+      "1/100",
+      "1/10",
+      "1/2",
+      "1"
+    ],
+    "discount": [
+      "0",
+      "1/2",
+      "9/10",
+      "99/100",
+      "1"
+    ],
+    "horizon": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "iteration_order": [
+    "lambda",
+    "cost_error_over_cap",
+    "transition_error",
+    "discount",
+    "horizon"
+  ],
+  "grid_size": 4320,
+  "definitions": {
+    "C": "4/5 + lambda",
+    "e_c": "C * cost_error_over_cap",
+    "m": "2 * lambda / 5",
+    "horizon": "H future steps plus current = H+1 stages",
+    "nominal_regret": "C/100 for every grid composition",
+    "B_H": "C*S_H(gamma) - (C-e_c)*S_H(gamma*(1-e_p))",
+    "finite_action_regret": "delta + 2*B_H",
+    "infinite_action_regret": "delta + 2*B_H + gamma^(H+1)*(C-m)/(1-gamma)",
+    "recurring_regret": "infinite_action_regret/(1-gamma) under the additional uniform recurring conditions"
+  },
+  "assumptions": {
+    "uniform": "All relevant legal complete policy-visible histories and actions, not empirical average errors.",
+    "kernel": "Includes every next policy-visible input, including reward/cost when visible.",
+    "witness": "Only good/bad state is policy-visible. Cost is an evaluation statistic, not a policy observation. Costs visible to policy would change the TV kernel.",
+    "common_policy_class": true,
+    "shared_randomness_for_randomized_policies": true,
+    "zero_probability_history_kernels": "Completed with common absorbing bad state and cost C.",
+    "two_error_example": "Abstract cost/TV assumptions, not asserted to be realizable by the specific MEM transition."
+  },
+  "resources": {
+    "fraction_input_bits": 4096,
+    "checked_result_bits": 4096,
+    "horizon_max": 64,
+    "cap_min": "0",
+    "cap_max": "9/5",
+    "bit_scope": "Inputs and selected results only; no hard bound on Fraction temporaries, CPU instructions, RAM or wall time."
+  },
+  "expected_completed_counts": {
+    "grid_cases": 4320,
+    "literal_stage_updates": 72900,
+    "infinite_cases": 3456,
+    "action_compositions": 3456,
+    "infinite_discount_rejections": 864,
+    "recurring_discount_rejections": 864,
+    "two_error_counterexamples": 12,
+    "zero_cap_cases": 2,
+    "input_or_resource_rejections": 26,
+    "record_rows": 4360
+  },
+  "counter_scope": "infinite_cases and action_compositions count grid successes only; zero-cap cases are separate. Counts are completed checks, not hardware calls.",
+  "two_error_counterexamples": {
+    "lambda": [
+      "0",
+      "1/100",
+      "1"
+    ],
+    "error_over_cap": [
+      "1/1000",
+      "1/100",
+      "1/10",
+      "1/2"
+    ],
+    "horizon": 0,
+    "discount": "0",
+    "transition_error": "0",
+    "nominal_costs": [
+      "e_c",
+      "e_c",
+      "C"
+    ],
+    "true_costs": [
+      "2*e_c",
+      "0",
+      "C"
+    ],
+    "tie_order": [
+      0,
+      1,
+      2
+    ],
+    "expected_regret": "2*e_c"
+  },
+  "zero_cap_cases": {
+    "cap": "0",
+    "cost_error": "0",
+    "transition_error": "1",
+    "discount": [
+      "0",
+      "1/2"
+    ],
+    "horizon": 64,
+    "nominal_regret": "0",
+    "stage_floor": "0"
+  },
+  "rejection_names": [
+    "cap_float",
+    "cap_boolean",
+    "cap_negative",
+    "cap_above_limit",
+    "cap_input_bits",
+    "cost_error_float",
+    "cost_error_negative",
+    "cost_error_above_cap",
+    "tv_float",
+    "tv_negative",
+    "tv_above_one",
+    "discount_float",
+    "discount_boolean",
+    "discount_negative",
+    "discount_above_one",
+    "horizon_boolean",
+    "horizon_float",
+    "horizon_negative",
+    "horizon_above_limit",
+    "nominal_float",
+    "nominal_negative",
+    "nominal_above_finite_cap",
+    "floor_float",
+    "floor_negative",
+    "floor_above_cap",
+    "computed_q_bits"
+  ],
+  "oracles": [
+    "Literal good/bad probability recurrence, 72,900 stage updates.",
+    "Independent two-state Bellman equations for infinite value and exact remaining error.",
+    "Literal three-action 2B counterexamples; no solver or future truth."
+  ],
+  "outputs": [
+    "START.json",
+    "PROTOCOL_AT_START.json",
+    "SOURCE_MANIFEST_AT_START.json",
+    "SOURCE_AT_START.json",
+    "SOURCE_AT_END.json",
+    "CASE_RECORDS.jsonl.gz",
+    "RESULT.json"
+  ],
+  "failure_policy": "Existing output directory refused without writes. Once created, ordinary exceptions retain FAIL result and completed records; no automatic retry, adjustment or assertion disabling.",
+  "validation_command": "python3 qualify.py --output NEW_DIRECTORY",
+  "source_files": [
+    "bounds.py",
+    "reference.py",
+    "cases.py",
+    "qualify.py",
+    "PROTOCOL.json",
+    "THEORY_ZH.md",
+    "REFERENCE_PINS.json"
+  ],
+  "qualification_executions": 0,
+  "new_D_E_reads": 0,
+  "new_training": 0,
+  "native_calls": 0,
+  "owner_calls": 0,
+  "speedup_claim": false,
+  "actual_uniform_TV_estimated": false
+}
+

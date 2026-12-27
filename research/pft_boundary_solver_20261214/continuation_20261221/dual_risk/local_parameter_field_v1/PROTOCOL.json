@@ -1,0 +1,62 @@
+{
+  "schema": "pft.local-field.protocol.v1",
+  "parent_research_commit": "d2348365f9ba8a26f1dee98b100537e7d87c2d1b",
+  "parent_statistics_sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+  "model": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "family": "33 disjoint hidden-state compact-support rank-one cells above frozen backbone and full-batch output head",
+  "geometry": "For each teacher center h_i: r_i^2=min(min_other_teacher ||h_i-h_j||^2/9,min_P16 ||h_i-p||^2/4); exact squared F32 values, rounded downward to F64. No exposed or third panel in radius selection.",
+  "gate": "phi_i(h)=max(0,1-distance2/r_i2)^2, strict distance2<r_i2; ties inactive",
+  "correction": "target_i logit += phi_i(h)*a_i*dot(h,h_i)/q_i, q_i=F64 sum(h_i*h_i). Base F32 logits obtained once for whole batch; zero-gate rows retain original words.",
+  "objective": "min sum_i a_i^2/(2*q_i), a_i>=0, sum_i softplus(s_i-a_i)<=alpha; s_i=full-vocabulary log-rival-mass minus old target logit.",
+  "solver": "Scalar local monotone roots coordinated by one shared multiplier; bracket then fixed 80 outer and 80 inner bisections; no backbone automatic differentiation.",
+  "design_path_probability": 0.951,
+  "loss_reserve": 1e-8,
+  "deployment_gates": {
+    "teacher_path_probability_min": 0.95,
+    "protection_max_full_vocab_logit_drift": 0.00001,
+    "mean_nll_increase_max": 0.01,
+    "free_greedy_equal_target": true,
+    "zero_gate_bitwise_equal": true,
+    "parent_state_unchanged": true
+  },
+  "fit_data_members": [
+    "teacher_hidden",
+    "protection_hidden",
+    "teacher_selected_logits",
+    "teacher_frozen_logmass",
+    "teacher_labels",
+    "writable",
+    "prompt",
+    "targets"
+  ],
+  "evaluation_panels": [
+    "protection16",
+    "calibration64",
+    "transfer32",
+    "exposed_first64",
+    "exposed_second64",
+    "third64"
+  ],
+  "third_panel": {
+    "repository": "karpathy/char-rnn",
+    "path": "data/tinyshakespeare/input.txt",
+    "blob_sha1": "7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+    "total_bytes": 1115394,
+    "byte_start": 131072,
+    "byte_end": 196608,
+    "decode": "utf-8 strict",
+    "count": 64,
+    "token_start_stride": 160,
+    "context_tokens": 128,
+    "label_offset": 128,
+    "exclude_all_prior_exact_contexts": true,
+    "overlap_policy": "fail without replacement"
+  },
+  "generation": "Exactly 33 maximum autoregressive steps; use each edited argmax as next input; stop only EOS or maximum, never target mismatch. Assess target afterward.",
+  "rounding": "At fit only, round ideal center target logits upward to nearest representable F32 and store exact difference to original F32 target as F64 amplitude.",
+  "max_fit_seconds": 120,
+  "automatic_retries": 0,
+  "interpretation": "Local editing/memory family related to GRACE and SERAC. Coefficient objective differs from old shared-head Frobenius objective. Exact-path retention is not paraphrase generalization, population safety, full-LLM weight identification, or decentralized speedup.",
+  "created_client_date": "2026-12-21"
+}

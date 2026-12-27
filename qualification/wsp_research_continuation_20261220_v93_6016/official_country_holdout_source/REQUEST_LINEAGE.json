@@ -1,0 +1,13 @@
+{
+  "schema":"official-source-request-lineage-v1",
+  "initial_single_get":"INITIAL_PUBLIC_GET_REQUEST.json",
+  "executed_standard_batches":["BATCH_01_REQUESTS.json","BATCH_02_REQUESTS.json","BATCH_03_REQUESTS.json","BATCH_04_REQUESTS.json","BATCH_05_REQUESTS.json"],
+  "executed_city_batches":["CITY_DETAILS_BATCH_01_REQUESTS_V2.json","CITY_DETAILS_BATCH_02_REQUESTS.json","CITY_DETAILS_BATCH_03_REQUESTS.json","CITY_DETAILS_BATCH_04_REQUESTS.json","CITY_DETAILS_BATCH_05_REQUESTS.json","CITY_DETAILS_BATCH_06_REQUESTS.json","CITY_DETAILS_BATCH_07_REQUESTS.json","CITY_DETAILS_BATCH_08_REQUESTS.json","CITY_DETAILS_BATCH_09_REQUESTS.json"],
+  "executed_primary_batches":["PRIMARY_CONFLICT_BATCH_01_REQUESTS.json","PRIMARY_CONFLICT_BATCH_02_REQUESTS.json"],
+  "prepared_but_not_dispatched":[{"request":"CITY_DETAILS_BATCH_01_REQUESTS.json","reason":"Already-complete CITY20_DETAILS.json reused; V2 drops that one unnecessary GET before dispatch. The remaining three items are unchanged."}],
+  "each_executed_item_attempts":1,
+  "local_full_body_gets":{"attempted":56,"complete":53,"explicit_failures":3},
+  "browser_retrieval":"BROWSER_PRIMARY_VIEWS.json is a separate normal browser-search text retrieval, not a successful local HTML download or another model experiment.",
+  "new_target_editor_DAG_calls":0,
+  "no_original_source_or_model_input_overwritten":true
+}

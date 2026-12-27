@@ -1,0 +1,11 @@
+{
+  "schema": "icl-v3-offline-auditor-manifest-shape-correction-v1",
+  "previous_source_sha256": "670e599bfb0fea408fd2742b0e36754b3bfd5fe22956ad8521b7646c2195b9bd",
+  "new_source_sha256": "f9382272680bfa7a71c06da74fe12bf2f1b0e517a0ec3d42f7962b00e662013e",
+  "reason": "Frozen top-level CONFIG worker_sources are byte-count/sha256 records; V1 incorrectly compared a digest to the whole record. All four archived sources actually match frozen byte counts and digests. V2 checks both fields.",
+  "scientific_source_or_output_changes": 0,
+  "metric_changes": 0,
+  "numeric_diagnostic_bound_changes": 0,
+  "new_model_calls": 0,
+  "v1_failure_retained": true
+}

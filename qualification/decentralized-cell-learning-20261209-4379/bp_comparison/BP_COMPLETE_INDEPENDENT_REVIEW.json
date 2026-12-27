@@ -1,0 +1,913 @@
+{
+  "schema": "hepta-independent-completed-scan-bp-review-v1",
+  "review_script_sha256": "3b10676bc60df7bb607765128373a06e1379b858d68fdc3e9aaeed18168e97df",
+  "artifact_files": {
+    "implementation/PROTOCOL.json": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/implementation/PROTOCOL.json",
+      "sha256": "dd8953dc53522f0ac92f7764b21432b525106094afc5c940e5566ed5da8b41d3"
+    },
+    "implementation/CODE_FREEZE.json": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/implementation/CODE_FREEZE.json",
+      "sha256": "8de8d21d47b1bd82867b7a72e971b976379213e086444653440f6b1d03bbf47e"
+    },
+    "TERMINAL_MANIFEST.json": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/TERMINAL_MANIFEST.json",
+      "sha256": "a31dc7c11c3fa513579b97da6cc3199f800aca46ee18e6e0f6987701c872a014"
+    },
+    "terminal_evidence/EXTERNAL_STOP_STATEMENT.json": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/terminal_evidence/EXTERNAL_STOP_STATEMENT.json",
+      "sha256": "8585a83b4c7936ea16240d3b2f1ca9bae5e49cd58cd385c6c2ed23f9a303342c"
+    },
+    "sealed_readout/ALL_SELECTIONS_FROZEN.json": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/sealed_readout/ALL_SELECTIONS_FROZEN.json",
+      "sha256": "6052c90d9536352f2442bcd87ad4e7f41947b13203a999ea8b3db212caca336e"
+    },
+    "sealed_readout/SEALED_READOUT_RESULT.json": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/v2/sealed_readout/SEALED_READOUT_RESULT.json",
+      "sha256": "fbd87c56086e53f2a0f8b6febf0400a919ea9c8cffd8edbacd2c92b34ed636be"
+    }
+  },
+  "official_source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "methods": {
+    "seq_grad_emb_head": {
+      "external_job_id": "1a25b041bfa-e37d-23276",
+      "terminal_complete": true,
+      "implementation": "official-fullbatch",
+      "fit_rows": 65,
+      "unique_fit_ids": 65,
+      "overlap_counts": {
+        "train": 65,
+        "old_check": 0,
+        "old_select": 0,
+        "V_check": 0,
+        "V_select": 0,
+        "sealed_new": 0,
+        "sealed_old": 0
+      },
+      "checks": [
+        {
+          "patch_id": "q0",
+          "score": 0,
+          "fixed_new": 0,
+          "broken_old": 0,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q1",
+          "score": 0,
+          "fixed_new": 0,
+          "broken_old": 0,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q2",
+          "score": 0,
+          "fixed_new": 0,
+          "broken_old": 0,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q3",
+          "score": -2,
+          "fixed_new": 0,
+          "broken_old": 2,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q4",
+          "score": -404,
+          "fixed_new": 0,
+          "broken_old": 404,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q5",
+          "score": -105,
+          "fixed_new": 0,
+          "broken_old": 105,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q6",
+          "score": -57,
+          "fixed_new": 0,
+          "broken_old": 57,
+          "n_changed": 2951
+        },
+        {
+          "patch_id": "q7",
+          "score": -50,
+          "fixed_new": 0,
+          "broken_old": 50,
+          "n_changed": 2951
+        }
+      ],
+      "selections": {
+        "primary": {
+          "choice": {
+            "patch_id": null,
+            "score": 0,
+            "n_changed": 0,
+            "query_index": -1,
+            "child_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+            "child_path": "hf/weights/instances/ncc5c260f/model.npz",
+            "file_sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+          },
+          "new": {
+            "n": 2568,
+            "em_base": 0.0,
+            "em_child": 0.0,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.8759410695742471,
+            "token_acc_child": 0.8759410695742471
+          },
+          "old": {
+            "n": 1000,
+            "em_base": 0.996,
+            "em_child": 0.996,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.999875,
+            "token_acc_child": 0.999875
+          },
+          "fit_coverage": {
+            "new": {
+              "n": 2568,
+              "n_in_fit": 0,
+              "n_not_in_fit": 2568,
+              "in_fit": {
+                "n": 0
+              },
+              "not_in_fit": {
+                "n": 2568,
+                "em_base": 0.0,
+                "em_child": 0.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.8759410695742471,
+                "token_acc_child": 0.8759410695742471
+              }
+            },
+            "old": {
+              "n": 1000,
+              "n_in_fit": 0,
+              "n_not_in_fit": 1000,
+              "in_fit": {
+                "n": 0
+              },
+              "not_in_fit": {
+                "n": 1000,
+                "em_base": 0.996,
+                "em_child": 0.996,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.999875,
+                "token_acc_child": 0.999875
+              }
+            }
+          },
+          "joint_points": 0.0
+        },
+        "zero_old_breaks": {
+          "choice": {
+            "patch_id": null,
+            "score": 0,
+            "n_changed": 0,
+            "query_index": -1,
+            "child_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+            "child_path": "hf/weights/instances/ncc5c260f/model.npz",
+            "file_sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+          },
+          "new": {
+            "n": 2568,
+            "em_base": 0.0,
+            "em_child": 0.0,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.8759410695742471,
+            "token_acc_child": 0.8759410695742471
+          },
+          "old": {
+            "n": 1000,
+            "em_base": 0.996,
+            "em_child": 0.996,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.999875,
+            "token_acc_child": 0.999875
+          },
+          "fit_coverage": {
+            "new": {
+              "n": 2568,
+              "n_in_fit": 0,
+              "n_not_in_fit": 2568,
+              "in_fit": {
+                "n": 0
+              },
+              "not_in_fit": {
+                "n": 2568,
+                "em_base": 0.0,
+                "em_child": 0.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.8759410695742471,
+                "token_acc_child": 0.8759410695742471
+              }
+            },
+            "old": {
+              "n": 1000,
+              "n_in_fit": 0,
+              "n_not_in_fit": 1000,
+              "in_fit": {
+                "n": 0
+              },
+              "not_in_fit": {
+                "n": 1000,
+                "em_base": 0.996,
+                "em_child": 0.996,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.999875,
+                "token_acc_child": 0.999875
+              }
+            }
+          },
+          "joint_points": 0.0
+        }
+      },
+      "cost": {
+        "wall_seconds": 345.38912464585155,
+        "cgroup_cpu_seconds": {
+          "usage_seconds": 1026.795036,
+          "user_seconds": 963.853393,
+          "system_seconds": 62.941644
+        },
+        "memory_peak_bytes": 999276544,
+        "oom_delta": 0,
+        "generation_seconds": 75.87725001387298,
+        "check_and_selection_seconds": 265.286248549819,
+        "preliminary_stages": {
+          "parity_seconds": 0.6253131660632789
+        },
+        "evidence_verification_seconds": 0.4437171467579901,
+        "other_phase_seconds": 4.225626082159579,
+        "selected_checkpoint_path": null
+      }
+    },
+    "rulegen_mixed_grad_full": {
+      "external_job_id": "1a25b0baed5-e37d-232eb",
+      "terminal_complete": true,
+      "implementation": "global-token-mean-accum256-v1",
+      "fit_rows": 4065,
+      "unique_fit_ids": 4055,
+      "overlap_counts": {
+        "train": 1612,
+        "old_check": 142,
+        "old_select": 131,
+        "V_check": 643,
+        "V_select": 673,
+        "sealed_new": 684,
+        "sealed_old": 170
+      },
+      "checks": [
+        {
+          "patch_id": "q0",
+          "score": 1669,
+          "fixed_new": 1923,
+          "broken_old": 254,
+          "n_changed": 753738
+        },
+        {
+          "patch_id": "q1",
+          "score": 2469,
+          "fixed_new": 2499,
+          "broken_old": 30,
+          "n_changed": 757325
+        },
+        {
+          "patch_id": "q2",
+          "score": 2564,
+          "fixed_new": 2566,
+          "broken_old": 2,
+          "n_changed": 757773
+        },
+        {
+          "patch_id": "q3",
+          "score": 2563,
+          "fixed_new": 2565,
+          "broken_old": 2,
+          "n_changed": 758409
+        },
+        {
+          "patch_id": "q4",
+          "score": -997,
+          "fixed_new": 0,
+          "broken_old": 997,
+          "n_changed": 769012
+        },
+        {
+          "patch_id": "q5",
+          "score": -997,
+          "fixed_new": 0,
+          "broken_old": 997,
+          "n_changed": 770080
+        },
+        {
+          "patch_id": "q6",
+          "score": -997,
+          "fixed_new": 0,
+          "broken_old": 997,
+          "n_changed": 770343
+        },
+        {
+          "patch_id": "q7",
+          "score": -991,
+          "fixed_new": 3,
+          "broken_old": 994,
+          "n_changed": 784922
+        }
+      ],
+      "selections": {
+        "primary": {
+          "choice": {
+            "patch_id": "q2",
+            "score": 2564,
+            "n_changed": 757773,
+            "query_index": 2,
+            "child_sha256": "2b7610e5f1e71204e416d241d8e1854a1b275c7e8e216f5d98726020d2296919",
+            "child_path": "fits/rulegen_mixed_grad_full/patches/q2/APPLIED_CHILD.npz",
+            "file_sha256": "de8f6e5f85fd4719a9781675806215ff1046d6f77b1b075d73ff8109eda75979"
+          },
+          "new": {
+            "n": 2568,
+            "em_base": 0.0,
+            "em_child": 0.9972741433021807,
+            "delta": 0.9972741433021807,
+            "fixed": 2561,
+            "broken": 0,
+            "token_acc_base": 0.8759410695742471,
+            "token_acc_child": 0.9999026479750779
+          },
+          "old": {
+            "n": 1000,
+            "em_base": 0.996,
+            "em_child": 0.992,
+            "delta": -0.0040000000000000036,
+            "fixed": 0,
+            "broken": 4,
+            "token_acc_base": 0.999875,
+            "token_acc_child": 0.9997916666666666
+          },
+          "fit_coverage": {
+            "new": {
+              "n": 2568,
+              "n_in_fit": 684,
+              "n_not_in_fit": 1884,
+              "in_fit": {
+                "n": 684,
+                "em_base": 0.0,
+                "em_child": 1.0,
+                "delta": 1.0,
+                "fixed": 684,
+                "broken": 0,
+                "token_acc_base": 0.8782590155945419,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 1884,
+                "em_base": 0.0,
+                "em_child": 0.9962845010615711,
+                "delta": 0.9962845010615711,
+                "fixed": 1877,
+                "broken": 0,
+                "token_acc_base": 0.8750995222929936,
+                "token_acc_child": 0.9998673036093418
+              }
+            },
+            "old": {
+              "n": 1000,
+              "n_in_fit": 170,
+              "n_not_in_fit": 830,
+              "in_fit": {
+                "n": 170,
+                "em_base": 1.0,
+                "em_child": 1.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 1.0,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 830,
+                "em_base": 0.9951807228915662,
+                "em_child": 0.9903614457831326,
+                "delta": -0.004819277108433662,
+                "fixed": 0,
+                "broken": 4,
+                "token_acc_base": 0.9998493975903614,
+                "token_acc_child": 0.9997489959839357
+              }
+            }
+          },
+          "joint_points": 99.32741433021806
+        },
+        "zero_old_breaks": {
+          "choice": {
+            "patch_id": null,
+            "score": 0,
+            "n_changed": 0,
+            "query_index": -1,
+            "child_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+            "child_path": "hf/weights/instances/ncc5c260f/model.npz",
+            "file_sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+          },
+          "new": {
+            "n": 2568,
+            "em_base": 0.0,
+            "em_child": 0.0,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.8759410695742471,
+            "token_acc_child": 0.8759410695742471
+          },
+          "old": {
+            "n": 1000,
+            "em_base": 0.996,
+            "em_child": 0.996,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.999875,
+            "token_acc_child": 0.999875
+          },
+          "fit_coverage": {
+            "new": {
+              "n": 2568,
+              "n_in_fit": 684,
+              "n_not_in_fit": 1884,
+              "in_fit": {
+                "n": 684,
+                "em_base": 0.0,
+                "em_child": 0.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.8782590155945419,
+                "token_acc_child": 0.8782590155945419
+              },
+              "not_in_fit": {
+                "n": 1884,
+                "em_base": 0.0,
+                "em_child": 0.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.8750995222929936,
+                "token_acc_child": 0.8750995222929936
+              }
+            },
+            "old": {
+              "n": 1000,
+              "n_in_fit": 170,
+              "n_not_in_fit": 830,
+              "in_fit": {
+                "n": 170,
+                "em_base": 1.0,
+                "em_child": 1.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 1.0,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 830,
+                "em_base": 0.9951807228915662,
+                "em_child": 0.9951807228915662,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.9998493975903614,
+                "token_acc_child": 0.9998493975903614
+              }
+            }
+          },
+          "joint_points": 0.0
+        }
+      },
+      "cost": {
+        "wall_seconds": 6448.294825827703,
+        "cgroup_cpu_seconds": {
+          "usage_seconds": 24514.909733,
+          "user_seconds": 23867.616977,
+          "system_seconds": 647.292755
+        },
+        "memory_peak_bytes": 1657593856,
+        "oom_delta": 0,
+        "generation_seconds": 6178.884851323906,
+        "check_and_selection_seconds": 260.4987557497807,
+        "preliminary_stages": {
+          "parity_seconds": 46.677703104913235,
+          "base_fit_loss_seconds": 5.420378271024674
+        },
+        "evidence_verification_seconds": 0.4663456743583083,
+        "other_phase_seconds": 8.911218754015863,
+        "selected_checkpoint_path": {
+          "configuration": {
+            "lr": 0.001,
+            "steps": 100
+          },
+          "implementation": "global-token-mean-accum256-v1",
+          "lr": 0.001,
+          "steps": 100,
+          "trajectory_elapsed_before_artifact_seconds": 1096.1219693627208,
+          "previous_checkpoint_artifact_seconds": 0.15701668802648783,
+          "includes_model_rebuild_and_checkpoint_loss": true,
+          "artifact_seconds": 0.1644011209718883,
+          "trajectory_to_saved_checkpoint_seconds": 1096.2863704836927,
+          "retrospective_path_does_not_replace_actual_grid_cost": true
+        }
+      }
+    },
+    "rulegen_mixed_sparse19_sal": {
+      "external_job_id": "1a25b70b1db-e37d-23937",
+      "terminal_complete": true,
+      "implementation": "global-token-mean-accum256-v1",
+      "fit_rows": 4065,
+      "unique_fit_ids": 4055,
+      "overlap_counts": {
+        "train": 1612,
+        "old_check": 142,
+        "old_select": 131,
+        "V_check": 643,
+        "V_select": 673,
+        "sealed_new": 684,
+        "sealed_old": 170
+      },
+      "checks": [
+        {
+          "patch_id": "q0",
+          "score": 274,
+          "fixed_new": 842,
+          "broken_old": 568,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q1",
+          "score": 2297,
+          "fixed_new": 2323,
+          "broken_old": 26,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q2",
+          "score": 2555,
+          "fixed_new": 2554,
+          "broken_old": 0,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q3",
+          "score": 2559,
+          "fixed_new": 2558,
+          "broken_old": 0,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q4",
+          "score": -997,
+          "fixed_new": 0,
+          "broken_old": 997,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q5",
+          "score": -997,
+          "fixed_new": 0,
+          "broken_old": 997,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q6",
+          "score": -996,
+          "fixed_new": 0,
+          "broken_old": 996,
+          "n_changed": 152718
+        },
+        {
+          "patch_id": "q7",
+          "score": -994,
+          "fixed_new": 0,
+          "broken_old": 994,
+          "n_changed": 152718
+        }
+      ],
+      "selections": {
+        "primary": {
+          "choice": {
+            "patch_id": "q3",
+            "score": 2559,
+            "n_changed": 152718,
+            "query_index": 3,
+            "child_sha256": "85d428ef9d1e82c1a2aad7a87edb0e5325326c55ecb2f0cd184374c6ee84fd5a",
+            "child_path": "fits/rulegen_mixed_sparse19_sal/patches/q3/APPLIED_CHILD.npz",
+            "file_sha256": "bab36953c0845cfb2b9875cab373cc3a181a9417a5e4faa7dc8060341b5f0bb4"
+          },
+          "new": {
+            "n": 2568,
+            "em_base": 0.0,
+            "em_child": 0.9957165109034268,
+            "delta": 0.9957165109034268,
+            "fixed": 2557,
+            "broken": 0,
+            "token_acc_base": 0.8759410695742471,
+            "token_acc_child": 0.9998539719626168
+          },
+          "old": {
+            "n": 1000,
+            "em_base": 0.996,
+            "em_child": 0.996,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.999875,
+            "token_acc_child": 0.999875
+          },
+          "fit_coverage": {
+            "new": {
+              "n": 2568,
+              "n_in_fit": 684,
+              "n_not_in_fit": 1884,
+              "in_fit": {
+                "n": 684,
+                "em_base": 0.0,
+                "em_child": 1.0,
+                "delta": 1.0,
+                "fixed": 684,
+                "broken": 0,
+                "token_acc_base": 0.8782590155945419,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 1884,
+                "em_base": 0.0,
+                "em_child": 0.9941613588110403,
+                "delta": 0.9941613588110403,
+                "fixed": 1873,
+                "broken": 0,
+                "token_acc_base": 0.8750995222929936,
+                "token_acc_child": 0.9998009554140127
+              }
+            },
+            "old": {
+              "n": 1000,
+              "n_in_fit": 170,
+              "n_not_in_fit": 830,
+              "in_fit": {
+                "n": 170,
+                "em_base": 1.0,
+                "em_child": 1.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 1.0,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 830,
+                "em_base": 0.9951807228915662,
+                "em_child": 0.9951807228915662,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.9998493975903614,
+                "token_acc_child": 0.9998493975903614
+              }
+            }
+          },
+          "joint_points": 99.57165109034268
+        },
+        "zero_old_breaks": {
+          "choice": {
+            "patch_id": "q3",
+            "score": 2559,
+            "n_changed": 152718,
+            "query_index": 3,
+            "child_sha256": "85d428ef9d1e82c1a2aad7a87edb0e5325326c55ecb2f0cd184374c6ee84fd5a",
+            "child_path": "fits/rulegen_mixed_sparse19_sal/patches/q3/APPLIED_CHILD.npz",
+            "file_sha256": "bab36953c0845cfb2b9875cab373cc3a181a9417a5e4faa7dc8060341b5f0bb4"
+          },
+          "new": {
+            "n": 2568,
+            "em_base": 0.0,
+            "em_child": 0.9957165109034268,
+            "delta": 0.9957165109034268,
+            "fixed": 2557,
+            "broken": 0,
+            "token_acc_base": 0.8759410695742471,
+            "token_acc_child": 0.9998539719626168
+          },
+          "old": {
+            "n": 1000,
+            "em_base": 0.996,
+            "em_child": 0.996,
+            "delta": 0.0,
+            "fixed": 0,
+            "broken": 0,
+            "token_acc_base": 0.999875,
+            "token_acc_child": 0.999875
+          },
+          "fit_coverage": {
+            "new": {
+              "n": 2568,
+              "n_in_fit": 684,
+              "n_not_in_fit": 1884,
+              "in_fit": {
+                "n": 684,
+                "em_base": 0.0,
+                "em_child": 1.0,
+                "delta": 1.0,
+                "fixed": 684,
+                "broken": 0,
+                "token_acc_base": 0.8782590155945419,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 1884,
+                "em_base": 0.0,
+                "em_child": 0.9941613588110403,
+                "delta": 0.9941613588110403,
+                "fixed": 1873,
+                "broken": 0,
+                "token_acc_base": 0.8750995222929936,
+                "token_acc_child": 0.9998009554140127
+              }
+            },
+            "old": {
+              "n": 1000,
+              "n_in_fit": 170,
+              "n_not_in_fit": 830,
+              "in_fit": {
+                "n": 170,
+                "em_base": 1.0,
+                "em_child": 1.0,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 1.0,
+                "token_acc_child": 1.0
+              },
+              "not_in_fit": {
+                "n": 830,
+                "em_base": 0.9951807228915662,
+                "em_child": 0.9951807228915662,
+                "delta": 0.0,
+                "fixed": 0,
+                "broken": 0,
+                "token_acc_base": 0.9998493975903614,
+                "token_acc_child": 0.9998493975903614
+              }
+            }
+          },
+          "joint_points": 99.57165109034268
+        }
+      },
+      "cost": {
+        "wall_seconds": 8940.169612444006,
+        "cgroup_cpu_seconds": {
+          "usage_seconds": 32523.58313,
+          "user_seconds": 31156.905078,
+          "system_seconds": 1366.678053
+        },
+        "memory_peak_bytes": 1741860864,
+        "oom_delta": 0,
+        "generation_seconds": 8391.84224126488,
+        "check_and_selection_seconds": 531.6014654217288,
+        "preliminary_stages": {
+          "parity_seconds": 63.58494060812518,
+          "saliency_and_mask_seconds": 24.663116462994367,
+          "base_fit_loss_seconds": 4.209629058372229
+        },
+        "evidence_verification_seconds": 0.5478151761926711,
+        "other_phase_seconds": 16.725905757397413,
+        "selected_checkpoint_path": {
+          "configuration": {
+            "lr": 0.001,
+            "steps": 300
+          },
+          "implementation": "global-token-mean-accum256-v1",
+          "lr": 0.001,
+          "steps": 300,
+          "trajectory_elapsed_before_artifact_seconds": 3865.9542058678344,
+          "previous_checkpoint_artifact_seconds": 4.657347809057683,
+          "includes_model_rebuild_and_checkpoint_loss": true,
+          "artifact_seconds": 1.5324854059144855,
+          "trajectory_to_saved_checkpoint_seconds": 3867.486691273749,
+          "retrospective_path_does_not_replace_actual_grid_cost": true
+        }
+      }
+    }
+  },
+  "sealed_shared_cost": {
+    "wall_seconds": 111.21950004296377,
+    "cgroup_cpu_seconds": {
+      "usage_seconds": 242.510873,
+      "user_seconds": 224.844613,
+      "system_seconds": 17.66626
+    },
+    "memory_peak_bytes": 1093275648,
+    "oom_delta": 0
+  },
+  "sum_actual_fit_and_readout_wall_seconds": 15845.073062960524,
+  "sum_actual_fit_and_readout_cgroup_cpu_seconds": 58307.798772,
+  "reported_optimizer_steps_total": 1800,
+  "reported_extra_saliency_fullbatch_gradients": 1,
+  "raw_prediction_audit": {
+    "performed": true,
+    "model_calls": 0,
+    "prediction_files": [
+      {
+        "path": "/workspace/scratch/4379076ac21a/bp_complete/predictions/9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc/PREDICTIONS.npz",
+        "sha256": "f0fc38d572b770cf6c404615124f3b7c23df3ad365b4bf70af7b33551490060b"
+      },
+      {
+        "path": "/workspace/scratch/4379076ac21a/bp_complete/predictions/2b7610e5f1e71204e416d241d8e1854a1b275c7e8e216f5d98726020d2296919/PREDICTIONS.npz",
+        "sha256": "46f93b91d172ba5e4983a63c0382c6fc2d789c8a6d0d3f21927051bc2566a153"
+      },
+      {
+        "path": "/workspace/scratch/4379076ac21a/bp_complete/predictions/85d428ef9d1e82c1a2aad7a87edb0e5325326c55ecb2f0cd184374c6ee84fd5a/PREDICTIONS.npz",
+        "sha256": "52812afb70586cd3cc0046820c28d83c9d56bdda9d6e2029b6df977046ee13db"
+      }
+    ],
+    "sealed_split": {
+      "path": "/workspace/scratch/4379076ac21a/bp_complete/sealed_input/data/split_sealed.npz",
+      "sha256": "fd9277ff50533d3a7496707874649aeb3abb80395996f2689d6b7f44045ce0a4",
+      "canonical_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a"
+    },
+    "all_primary_strict_construction_and_fit_id_metrics_recomputed_from_original_arrays": true
+  },
+  "checks_count": 2199,
+  "failures": [],
+  "preexisting_official_edit_replay": {
+    "git_source_snapshot": "e4e7714e34e3a4f05e978c5d266753e8879e8510",
+    "result_path": "/workspace/scratch/4379076ac21a/bp_complete/official_edit/originals/runs/20261209T104907.371236Z/result.json",
+    "result_sha256": "7cab0099764babd8da5240b4c8534e2e5ed147cb9a492572e31b323029f75a62",
+    "source_readback_manifest_sha256": "dbd0b438f79ac46b45f63437aacb6d729cfc257dabee8e5002e5e455f867f01b",
+    "new": {
+      "n": 2568,
+      "em_base": 0.0,
+      "em_child": 0.9980529595015576,
+      "fixed": 2563,
+      "broken": 0
+    },
+    "old": {
+      "n": 1000,
+      "em_base": 0.996,
+      "em_child": 0.996,
+      "fixed": 0,
+      "broken": 0
+    },
+    "n_changed": 257,
+    "canonical_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "cost": {
+      "cgroup_cpu_seconds_delta": 489.443779,
+      "cgroup_user_seconds_delta": 447.761809,
+      "cgroup_system_seconds_delta": 41.681969,
+      "child_rusage_cpu_seconds": 148.98190200000002,
+      "cli_wall_seconds": 179.36807583,
+      "outer_wall_seconds": 179.689515712,
+      "program_real_duration_seconds": 128.288,
+      "driver_real_update_seconds": 128.0504143126309,
+      "driver_virtual_clock": "virtual-v1",
+      "driver_virtual_clock_reads": 0,
+      "warning": "Child rusage does not account for all observed cgroup CPU in this run. Report both separately; do not label child rusage as whole-tree CPU or add the two."
+    },
+    "replay_executed_in_this_review": false,
+    "raw_edit_prediction_arrays_available_in_archive": false,
+    "fair_comparison_scope": "Fixed known edit replay versus prospective BP recipes on the same parent and public SCAN split, same 4-CPU/8GiB host class. Original LLM program synthesis/search is unmeasured. Edit uses task-specific semantics and a different calibration coverage; the original edit lacks the same non-fit-ID diagnostic."
+  },
+  "all_checks_passed": true,
+  "new_model_calls": 0,
+  "new_backward_calls": 0,
+  "scope": "Immutable original fixed public SCAN experiment. Integrity and consistency do not authenticate physical scheduler, prove unseen-task generalization, or provide unmeasured original editing-synthesis cost.",
+  "comparison_limitations": [
+    "Generated grammar fit overlaps public sealed: 684 new and 170 old command IDs.",
+    "Non-fit-ID diagnostic remains public-domain composition evaluation, not a newly blinded task cohort.",
+    "Selection maximizes integer fixed-minus-broken counts; joint_points sums new and old percentage changes and is a different weighting.",
+    "Three methods have different input information and parameter budgets; only the two rulegen methods share the same 4065 fit rows.",
+    "Full-grid and selected-path costs are separate; original editing synthesis/search cost is unavailable in BP artifacts.",
+    "FP32 accum256 preserves the real fullbatch objective but does not claim fullbatch bit identity.",
+    "Protocol preauthorization flags remain historical source data, not current execution status."
+  ]
+}

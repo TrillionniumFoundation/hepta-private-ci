@@ -1,0 +1,13 @@
+{
+  "idempotency_key": "pft66c-newton-v2-deploy-36cd0fee-20261218-v1",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport sys,json,base64,hashlib,datetime\\np=Path('/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218')\\ndata=json.load(sys.stdin)\\nitems=data['files']\\nassert len({x['name'] for x in items})==len(items)\\nfor item in items:\\n assert Path(item['name']).name==item['name']\\n b=base64.b64decode(item['base64'],validate=True)\\n assert len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256']\\np.mkdir(mode=0o700,exist_ok=False)\\nactual={}\\nfor item in items:\\n b=base64.b64decode(item['base64'],validate=True)\\n with (p/item['name']).open('xb') as f:f.write(b)\\n read=(p/item['name']).read_bytes()\\n assert read==b\\n actual[item['name']]={'bytes':len(read),'sha256':hashlib.sha256(read).hexdigest()}\\nr={'schema':'pft.newton-v2.rog-deployment.v1','directory':str(p),'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':actual,'all_expected_bytes_matched':True,'modified_original_v5_source':False,'natural_training_started':False}\\nwith (p/'DEPLOYMENT.json').open('x') as f:json.dump(r,f,sort_keys=True,indent=2);f.write('\\\\n')\\nprint(json.dumps(r,sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1797576258265,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.venvs/rocm10/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a287e4f2d9-774e-483d\",\n    \"idempotency_key\": \"pft66c-newton-v2-deploy-36cd0fee-20261218-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a287e4f2d9-774e-483d\",\n    \"request_digest\": \"12a051e79248053f6724fff58927648aeb9c1f5569c392d1f0b7876234118204\",\n    \"request_fingerprint\": 1342162743989896511,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a287e4f2d9-774e-483d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a287e4f2d9-774e-483d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

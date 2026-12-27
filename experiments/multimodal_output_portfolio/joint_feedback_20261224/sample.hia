@@ -1,0 +1,22 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_sorted
+fn sample(left:u32,right:u32,best:u32,next:u32,third:u32,rank:u32) -> (u32) effects() entry(entry)
+block entry(left:u32,right:u32,best:u32,next:u32,third:u32,rank:u32)
+  n4:u32 = const() {"value":4}
+  a_wins:bool = compare.le(right,left)
+  n13:u32 = const() {"value":13}
+  n14:u32 = const() {"value":14}
+  n15:u32 = const() {"value":15}
+  common:bool = compare.le(rank,n4)
+  first:bool = compare.lt(rank,n13)
+  at13:bool = compare.eq(rank,n13)
+  at14:bool = compare.eq(rank,n14)
+  invalid:bool = compare.gt(rank,n15)
+  s13:u32 = select(a_wins,best,next)
+  s15:u32 = select(a_wins,third,next)
+  top:u32 = select(at14,next,s15)
+  middle:u32 = select(at13,s13,top)
+  extra:u32 = select(first,best,middle)
+  action:u32 = select(common,rank,extra)
+  valid_or_sentinel:u32 = select(invalid,n13,action)
+  ret(valid_or_sentinel)
+end

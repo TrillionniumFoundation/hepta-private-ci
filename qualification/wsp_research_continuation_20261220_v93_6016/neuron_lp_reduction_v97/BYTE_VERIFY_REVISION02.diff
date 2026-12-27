@@ -1,0 +1,26 @@
+--- revision01/verify_collected_originals_once.py
++++ revision02/verify_collected_originals_once.py
+@@ -12,6 +12,7 @@
+ ARCHIVE={'bytes':4438019,'sha256':'0a44b20e4f651886ec2aa1b3d9da47be89d0370c0d326c9a8137a15acbe03e80'}
+ REMOTE='/home/qian-qi/.local/hepta-research-wsp601614-row-reduction-v97/afteronly-collection-v1/V97_ORIGINALS.zip'
+ VERSION='66306:36462650:4438019:1797952917066840926:1797952917066840926'
++INPUTS={'SAVED_GZIP_ARRAY_PAGES.packet':{'bytes':3582716,'sha256':'53850cdc848d90e1b3aef866b486d329083da89de38283a5cd224d8dd1fce33f'},'JOINT_ACTUAL_PROBLEM.original.json':{'bytes':293441,'sha256':'b9591169552f85493866f35b3c687de52c9234612ec31efdb99140eaf922d694'},'ORIGINAL_INPUT_CONTEXT.json':{'bytes':91032,'sha256':'430ac92c190ecbd7764507818f0d7ae40bd38549665cd2c5ac753eaf511da045'}}
+ HEADER=struct.Struct('<8sIIQ32s8s')
+ T0=time.monotonic();C0=time.process_time();os.umask(0o077)
+ def need(ok,message):
+@@ -34,6 +35,7 @@
+     need(0<=size<=262144,'original gzip slice size');d=zlib.decompressobj(31);out=d.decompress(raw,size+1)
+     need(d.eof and not d.unused_data and not d.unconsumed_tail and len(out)==size,'bounded complete gzip');return out
+ def main():
++    for name,expected in INPUTS.items():need(pin(read(B/'inputs'/name,4194304))==expected,'fixed input before byte verification')
+     O.mkdir(mode=0o700,exist_ok=False)
+     write('INTENT.json',encoded({'schema':'v97-independent-after-only-byte-intent','archive':ARCHIVE,'version':VERSION,'source':pin(read(Path(__file__),20000)),'new_numeric_analysis':False,'new_solver_model_calls':0}))
+     chunks=[];receipts=[]
+@@ -140,6 +142,7 @@
+     for name in ('REDUCTION_SUMMARY.json','INDEPENDENT_ROW_REPLAY.json','ORIGINAL_NUMERIC_CONTRACT.json','INPUT_ARRAYS_BOUND.json','BOOT_INTENT.json'):write(name,frames[name])
+     write('ORIGINAL_FILE_INDEX.json',idx_raw)
+     write('EVIDENCE_INDEX.json',encoded(index))
++    for name,expected in INPUTS.items():need(pin(read(B/'inputs'/name,4194304))==expected,'same fixed input after byte verification')
+     budget()
+     report={'schema':'v97-independent-after-only-byte-closure-v1','completed':True,'source':pin(read(Path(__file__),20000)),'archive':ARCHIVE,'version':VERSION,'transport_blocks':receipts,'archive_originals':idx['files'],'original_count':37,'original_bytes':12408225,'artifact_count':32,'artifact_bytes':12398138,'frame_count':len(index['records']),'frame_stream_bytes':cursor,'frame_stream_sha256':index['stream_actual_prefix_sha256'],'original_comparison_proof_records':len(proofs),'retained_rows_compared_by_bytes':mapped,'retained_columns':311,'all_310_epigraph_rows_preserved':True,'old_comparison_rows':18251,'kept_comparison_rows':10208,'proof_record_tallies':tallies,'retained_gzip_slices':gzip_count,'retained_raw_array_bytes':gzip_raw_bytes,'original_gzip_slices':len(used),'original_raw_array_bytes':raw_count,'original_problem_and_objective_preserved':True,'numeric_analyses_replayed':0,'new_solver_model_feature_entropy_calls':0,'independent_mathematical_replay':result['independent_replay'],'cpu_seconds_before_result':time.process_time()-C0,'wall_seconds_before_result':time.monotonic()-T0}
+     rp=write('LOCAL_BYTE_CLOSURE_RESULT.json',encoded(report));budget()

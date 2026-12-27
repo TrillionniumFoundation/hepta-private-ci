@@ -1,0 +1,68 @@
+--- v1/train_b49_adam.py
++++ v2/train_b49_adam.py
+@@ -13,7 +13,9 @@
+  "candidate_checkpoints_created":0,"exact_geometry_checks":0,
+  "baseline_actual_heads_started":0,"baseline_actual_heads_completed":0,
+  "candidate_actual_heads_started":0,"candidate_actual_heads_completed":0,
+- "actual_scalar_sigmoids":0,"protected_comparisons":0,"body_tanh_represent_DP_calls":0,
++ "actual_scalar_sigmoids":0,"protected_comparisons":0,"actual_F32_lift_words_verified":0,
++ "baseline_argmax_comparisons":0,"candidate_argmax_comparisons":0,
++ "baseline_target_comparisons":0,"candidate_target_comparisons":0,"body_tanh_represent_DP_calls":0,
+  "neural_autograd_calls":0,"solver_calls":0,"new_labels":0,"OOS_calls":0}
+ COST={k:{"cpu_seconds":0.,"wall_seconds":0.} for k in
+       ("validation","objective_and_gradient","adam_arithmetic","projection","final_geometry","paired_actual_heads")}
+@@ -182,10 +184,12 @@
+  need(all(math.isfinite(x) for x in q) and math.isfinite(probability),"finite original head")
+  winner=legal[0]
+  for action in legal[1:]:
++  COUNTS[arm+"_argmax_comparisons"]+=1
+   if q[action]>q[winner]:winner=action
+  comparisons=[]
+  for action in legal:
+   if action!=target:
++   COUNTS[arm+"_target_comparisons"]+=1
+    strict=action<target;passed=q[target]>q[action] if strict else q[target]>=q[action]
+    comparisons.append((action,strict,bool(passed)))
+  need((winner==target)==all(x[2] for x in comparisons),"argmax and complete target comparisons agree")
+@@ -198,6 +202,12 @@
+   unused,words=tensors(original)
+   w2=np.frombuffer(words["network.w2"],dtype="<f4").astype(np.float64).reshape(4,48).copy()
+   b2=np.frombuffer(words["network.b2"],dtype="<f4").astype(np.float64).copy()
++  for name,array in (("network.w2",w2),("network.b2",b2)):
++   stored_words=words[name];lifted=array.tobytes(order="C")
++   need(len(lifted)==2*len(stored_words),"actual F32 lift layout")
++   for i in range(len(stored_words)//4):
++    need(lifted[8*i:8*(i+1)]==RUNTIME["exact_f32_lift_bytes"](stored_words[4*i:4*(i+1)]),"actual F32-to-F64 integer-word lift")
++    COUNTS["actual_F32_lift_words_verified"]+=1
+   heads.append((w2,b2))
+  need(heads[0][0][:3].tobytes()==heads[1][0][:3].tobytes() and heads[0][1][:3].tobytes()==heads[1][1][:3].tobytes(),"actual Q147 same words")
+  save(out/"ACTUAL_HEAD_LAYOUTS.json",{"baseline_W2":layout(heads[0][0]),"candidate_W2":layout(heads[1][0]),
+@@ -236,7 +246,11 @@
+   for name,raw in buf.items():pins.append(blob(out/(arm.upper()+"_ACTUAL_"+name),bytes(raw)))
+  jsonl(out/"PAIRED_HEAD_ROWS.jsonl",rows);jsonl(out/"PROTECTED_COMPARISONS.jsonl",protected)
+  need(COUNTS["baseline_actual_heads_completed"]==N and COUNTS["candidate_actual_heads_completed"]==N
+- and COUNTS["actual_scalar_sigmoids"]==2*N and COUNTS["protected_comparisons"]==7515,"complete paired-head budget")
++ and COUNTS["actual_scalar_sigmoids"]==2*N and COUNTS["protected_comparisons"]==7515
++ and COUNTS["actual_F32_lift_words_verified"]==392,"complete paired-head budget")
++ expected_comparisons=sum(sum(d["MASKS"][6*i:6*(i+1)])-1 for i in range(N))
++ need(all(COUNTS[arm+suffix]==expected_comparisons for arm in ("baseline","candidate")
++  for suffix in ("_argmax_comparisons","_target_comparisons")),"all actual comparison operations counted")
+  result={"outputs":pins,"baseline_correct":sum(buffers["baseline"]["MATCHES.uint8"]),
+  "candidate_correct":sum(buffers["candidate"]["MATCHES.uint8"]),"same2271_protection_failures":failures,
+  "new_two_arm_Q03_byte_difference_positions":q03_differences,"baseline_vs_old_Q_byte_difference_positions":baseline_old_Q_differences,
+@@ -314,6 +328,7 @@
+  need(p["updates"]==1000 and p["loss_evaluations"]==1001 and p["selected_states"]==2271
+  and p["selected_comparisons"]==7515 and p["legal_training_elements"]==9786
+  and p["maximum_actual_row_heads"]==4576 and p["maximum_F32_candidates"]==1
++ and p["maximum_actual_F32_lift_words"]==392
+  and p["maximum_body_tanh_represent_DP_calls"]==0 and p["maximum_solver_calls"]==0
+  and p["all_venues_combined_scientific_executions"]==1 and p["automatic_retry"] is False,"fixed call caps")
+  need(p["optimizer"]=={"name":"Adam","lr":0.001,"beta1":0.9,"beta2":0.999,"epsilon":1e-8,
+@@ -349,6 +364,7 @@
+  result.update(schema="hepta.protected2271-adam-fixed-final-result.v1",exit_code=code,counts=dict(COUNTS),cost_by_stage=COST,
+   CPU_seconds=time.process_time()-CPU0,wall_seconds=time.monotonic()-WALL0,maxrss_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+   Python_denial_attempts=denials,gradient_training=True,training_trajectory_exact_domain_qualified=False,
++  cost_by_stage_scope="completed blocks only; partial failed block is covered by total CPU/wall",
+   ideal_global_optimality_qualified=False,NDU_value_or_OOS_qualified=False,deployment_eligible=False,
+   old_unknown_jobs_touched=False,automatic_retry=False)
+  result["retained_outputs"]=[{"path":x.name,"bytes":x.stat().st_size,"sha256":sha(x.read_bytes())} for x in sorted(out.iterdir()) if x.is_file()]

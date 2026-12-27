@@ -1,0 +1,27 @@
+# B2 root外部门：独立静态复核
+
+结论：GO_STATIC_WITH_LIMITS。完整读VERIFY_EXTERNAL_METADATA_V1.py的156行，14835B/SHA d94c6c8351cfce13c9a4d5d0beea1b91db225d3e376bdcc48f8f741b8c58c63a。未运行该脚本、旧资格、模型或任何正式数据。
+
+## 实际读取边界
+
+原外门receipt的file_info为144615B/SHA a05d99c4ab5570ac12e3d5ee2e1354ee3d1140d8d44d11362a35d1bc5b514087。独立读取其顶层schema、五门、计数、源binary、实际钟域/时间、五受测模块、限制、历史null和verifier pin；未把本轮说成另一次遍历89原件的重复核验。
+
+另完整读取原H_LAUNCH_ORIGINAL、H_TERMINAL_ORIGINAL、ROOT_H_REQUEST_ARGUMENTS、BUILD_H_TERMINAL_ORIGINAL、CAPACITY_OBSERVED_INTERVAL_B2与child TERMINAL_DEADLINE_GATE。原资格job 1a2a6328db9-d253-17ed4，request digest 0865cc033aa6949d5270cae3c787bd231c3e867dbf4e57cf39ab111fe34c8a44；实际terminal succeeded/exit0、cancelled=false、timed_out=false、automatic_retry=false，日志和终态持久状态明确。
+
+O记录s=2306022018218286，end=2306026444046491，elapsed=4425828205ns；d=2306202018218286。child RESULT后采样2306026150383050，钟域CLOCK_MONOTONIC|35b00187-d384-4dc5-adbf-e74fa843b88c|time:[4026531834]。这些是原元数据，非新运行。bootstrap及O自身最后写入不自计量、历史总成本null均保留。
+
+## 源码检查
+
+脚本不是只读五个PASS字段：它读取稳定、单硬链接、无符号链接路径的原bytes，按ADMISSION_REQUEST pins逐项验证，并拒绝重复JSON键/非有限值。原h launch/request/terminal由固定job、request digest、nonce、argv和资源连接；它没有把客户端exit0当provider终态。
+
+W原nested child等于原command，W中的R/T与独立原R/T相等，RUN_BEGIN等于I，来源before/after与build一致。新source/binary/GO/BUILD pins固定；时间链同一180s且最后O严格早于deadline。计数精确6CLI/2成功/4拒绝/17Reader/0native/UNKNOWN0，并核六case原BEGIN/PROCESS/CHECK、输入、固定返回原因及成功结果。17条CALL和22条Python输入/返回由真实pin读取核SHA；这些读取不是重新运行数值oracle。
+
+九padding只stat，原inode/device/大小/blocks/时间不变；完整输出树logical3624668828B、249项在4GiB/131072界内。实际cgroup2GiB和1CPU，FSIZE继承[-1,-1]且未改。原20/gross2/30/133与本次分母分开。
+
+## 新portable core应消费的真实结构
+
+receipt schema为hepta.research.b2-capacity-external-admission.v1，status=ACCEPTED_FOR_FIXED_CAPACITY_DEPENDENCY，formal_study_authorized=false。main_originals是13个原绝对路径到{original_pin,raw_utf8}的映射；原文本UTF-8编码后的bytes/SHA须与pin一致。消费端只解析嵌入原文，不重新打开Pocket路径，实际本地q及parent副本另外按FilePin读取并与原pin相连。
+
+实际wrapper pin为42848B/SHA209a37ed854ced8104afdd9b0ad2a549c7fe825d98efe05c9d7f105ea6f9b5ce；新binary616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac；资格core仍a023…，不能替换为后来portable core的manifest。五受测模块bytes/SHA在receipt明确列出，应逐一保持而不是只比较模块数。
+
+这是root可信元数据与原tool回执来源链，不是密码学真实性证明。接入时不能让任意调用者自填五门PASS代替这些原pins/raw/身份等式。正式study仍需单独GO；Pocket资格及同字节迁移不构成ROG动态资格。新portable core和有限metadata名册尚待单独全文审阅。

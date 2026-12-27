@@ -1,0 +1,69 @@
+{
+  "schema": "hcsn.har.wrapper-static-review.v2",
+  "review_date": "2026-12-18",
+  "timezone": "America/New_York",
+  "ready_for_source_publication_then_one_execution": true,
+  "wrapper_path": "native/har_payloads/qualification_v2/hcsn_har_qualification_v2.py",
+  "wrapper_sha256": "02997ac87c0f14274eaff23fd38d9c758cb2c5a9905e4e7826a24f8908096b20",
+  "wrapper_bytes": 21898,
+  "canonical_payload_sha256": "3e459a194bc09e2c55e0830b72fdf493595d3a0174ada2e53d6e032e252bb519",
+  "bootstrap_sha256": "67cff03a65e979011668970a3814387cb0c17169a8717bb659dddcaf019dd348",
+  "builder_sha256": "3d625b424008b82a1b622d7155cfffc915e4ca79413f9ce0ec4c995b4cefc70f",
+  "packaged_files": [
+    {
+      "path": "QUALIFICATION_SOURCE_MANIFEST.json",
+      "bytes": 824,
+      "sha256": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae",
+      "matches_frozen_local": true
+    },
+    {
+      "path": "analytic.py",
+      "bytes": 1818,
+      "sha256": "599ccefc6e0478afc7a3f9c1da066f3edda334c00222fd3247cb925d8aa650e4",
+      "matches_frozen_local": true
+    },
+    {
+      "path": "model.py",
+      "bytes": 5156,
+      "sha256": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0",
+      "matches_frozen_local": true
+    },
+    {
+      "path": "qualification.py",
+      "bytes": 8944,
+      "sha256": "dc254ea00cef28a89ed74fbc93210c1e68c87365f84cbdcdf952ecb2a5dd1cbb",
+      "matches_frozen_local": true
+    },
+    {
+      "path": "qualification_protocol_v1.json",
+      "bytes": 2587,
+      "sha256": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce",
+      "matches_frozen_local": true
+    }
+  ],
+  "all_four_manifest_entries_match": true,
+  "unchanged_scientific_inputs_from_unexecuted_v1": true,
+  "exact_bootstrap_plus_single_main_call": true,
+  "outer_file_metadata_optional_and_observational": true,
+  "real_scientific_module_files_restored_with_before_after_hash_checks": true,
+  "qualification_has_no_dataset_files_or_downloads": true,
+  "budget_enforcement_scope": "480-second preparation guard only; qualification entry has no internal 480-second preemption and is bounded by the provider's 600-second cap",
+  "archive_name": "har_qualification_v1.tar.gz",
+  "artifacts": [
+    "har_wrapper_receipt.json",
+    "har_qualification_v1.tar.gz"
+  ],
+  "archive_budget_bytes": 9437184,
+  "collection_budget_bytes": 10485760,
+  "archiving_scope": "Available task outputs and preparation receipts are archived, with individual hashes; official source archives and dataset NPZ are excluded. Atomic replacement is per artifact, not a cross-file transaction. A hard provider kill can still interrupt final archive creation.",
+  "seed_mode_static_contract": "Exact prior frozen qualification is required; official dataset/package identity checked; restore/import/download/preparation time passed to runner through preparation_receipt and charged to the same 480-second seed budget. No seed payload is reviewed or executed here.",
+  "supersedes_unexecuted_wrapper_sha256": "67b2a10088a5dc33673c9f1968ed014d8071049d78a53af50ab5c8f59b165b62",
+  "scientific_execution": false,
+  "source_imports": false,
+  "verification_methods": [
+    "source reading",
+    "AST and literal extraction",
+    "base85/zlib/JSON decoding",
+    "canonical and file SHA256 comparisons"
+  ]
+}

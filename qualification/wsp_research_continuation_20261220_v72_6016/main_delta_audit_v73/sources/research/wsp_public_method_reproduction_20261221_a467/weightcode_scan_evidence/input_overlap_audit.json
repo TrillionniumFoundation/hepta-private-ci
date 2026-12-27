@@ -1,0 +1,69 @@
+{
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "test_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+  "audit": "exact input tuple set intersections; original program not executed",
+  "forward_calls": 0,
+  "new_test_inputs": 2568,
+  "old_test_inputs": 1000,
+  "program_batches": {
+    "experience_x_old": {
+      "input_rows": 64,
+      "unique_inputs": 64,
+      "test_new_overlap": 0,
+      "test_old_overlap": 0
+    },
+    "sampled_jump_probes": {
+      "input_rows": 964,
+      "unique_inputs": 964,
+      "test_new_overlap": 299,
+      "test_old_overlap": 0
+    },
+    "replacement_reference_probes": {
+      "input_rows": 964,
+      "unique_inputs": 899,
+      "test_new_overlap": 0,
+      "test_old_overlap": 62
+    },
+    "all_jump_free_margin_probes": {
+      "input_rows": 13203,
+      "unique_inputs": 13203,
+      "test_new_overlap": 0,
+      "test_old_overlap": 1000
+    }
+  },
+  "program_union": {
+    "unique_inputs": 14167,
+    "test_new_overlap": 299,
+    "test_old_overlap": 1000
+  },
+  "experience_primitive": {
+    "input_rows": 1,
+    "test_new_overlap": 0,
+    "test_old_overlap": 0
+  },
+  "interpretation": "Published program enumerates grammar inputs, including some evaluation inputs, but it is not given evaluation labels. These are label-held-out results with transductive input exposure, not a claim of unseen evaluation inputs.",
+  "examples": {
+    "new_overlap": [
+      "jump and jump left twice",
+      "jump and jump opposite right thrice",
+      "jump and jump thrice",
+      "jump and look",
+      "jump and look around left",
+      "jump and look left twice",
+      "jump and look opposite right thrice",
+      "jump and run around right twice"
+    ],
+    "old_overlap": [
+      "look after look around left thrice",
+      "look after look opposite left twice",
+      "look after run",
+      "look after turn around left twice",
+      "look after turn around right thrice",
+      "look after turn opposite left thrice",
+      "look after walk left",
+      "look and look"
+    ]
+  },
+  "wall_seconds": 2.003413508180529
+}

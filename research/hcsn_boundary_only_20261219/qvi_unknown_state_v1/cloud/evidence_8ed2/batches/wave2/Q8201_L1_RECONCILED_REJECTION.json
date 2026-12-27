@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "request_id": "hb-265bafb17153b457ade9ee326d6bb8fd31024065",
+  "state": "REJECTED",
+  "source_sha256": "53dd8b4e65dbe17cd400251a011304dc2ca831eba2232c2edef34fa4c0371755",
+  "outcome": {
+    "compute_succeeded": false,
+    "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+    "provider_terminal_state": "not_dispatched",
+    "resource_released": false
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-21T16:19:25.745181+00:00",
+      "status": "rejected"
+    }
+  },
+  "receipts": {
+    "allocate": {
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "kernel_submit_attempts": 0,
+      "owned_kernel": false,
+      "owned_runtime": false,
+      "phase": "runtime_ready",
+      "runtime_submit_attempts": 0,
+      "updated_at": "2026-12-21T16:19:35.663535+00:00"
+    },
+    "ownership_observation": {
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "kernel_submit_attempts": 0,
+      "owned_kernel": false,
+      "owned_runtime": false,
+      "phase": "runtime_ready",
+      "runtime_submit_attempts": 0,
+      "updated_at": "2026-12-21T16:19:35.663535+00:00"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-21T16:06:13.588709+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-21T16:19:19.465024+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-21T16:19:25.745205+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-21T16:19:35.726909+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-21T16:19:35.730650+00:00",
+      "event": "colab_runtime_ownership_refused"
+    }
+  ],
+  "updated_at": "2026-12-21T16:19:35.730645+00:00",
+  "native_job_id": "1a299667729-d253-4659"
+}

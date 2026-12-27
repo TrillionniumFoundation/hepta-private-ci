@@ -1,0 +1,44 @@
+{
+  "schema": "pft.nonlinear-boundary-synthetic-registration.v1",
+  "date": "2026-12-20",
+  "status": "frozen_before_execution",
+  "source_sha256": "062e41763136a5fe5dfeca3ceb4fd73393478b4de200edb8c4846eabaf1b9e93",
+  "theory_sha256": "2658ab1e771f9a365d46d2db3c65c67305d9909d2a999e2bc2b6ef0bf8493db7",
+  "source_files": [
+    {
+      "path": "NONLINEAR_BOUNDARY_CONTINUATION_ZH.md",
+      "blob": "64963cacb102466b24c72a95183db73cedb7594e"
+    },
+    {
+      "path": "check_nonlinear_continuation.py",
+      "blob": "8e9720b2e99ccf6f9c170d1c192ad4167acdeeca"
+    }
+  ],
+  "problem": "C(z)=(z0+0.25 sin(z2)-0.1, z1+0.125(sin(z2)+sin(z3))); z_initial=0",
+  "analytical_constants": {
+    "minimum_singular_value": 1,
+    "reason": "First two Jacobian columns are I_2, so AA^T>=I_2.",
+    "jacobian_L": 0.3,
+    "reason_L": "Frobenius norm of Jacobian difference is at most sqrt(5)/8 times the point distance, hence <=0.3 times that distance.",
+    "radius": 1,
+    "Q_diagonal": [
+      1,
+      4,
+      9,
+      16
+    ]
+  },
+  "variants": [
+    "exact",
+    "inexact_linear with residual factor 0.05",
+    "perturbed_jacobian with E=0.01[I_2 0]"
+  ],
+  "maximum_steps_per_variant": 20,
+  "stop_residual": 1e-12,
+  "floating_check_absolute_slack": 1e-13,
+  "counterexample": "C(z)=z1^2+z2-1: minimum Newton step energy0.5 versus true endpoint minimum0.375.",
+  "physical_owners": 0,
+  "llm_calls": 0,
+  "scope": "One fixed synthetic problem with three algorithm variants, and one independent algebraic counterexample. No real model, no training or generalization benchmark, no interval arithmetic claim.",
+  "source_publication_precedes_execution": true
+}

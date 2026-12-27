@@ -1,0 +1,109 @@
+--- v1/CLOUD_BUILD_V1.py
++++ v2/CLOUD_BUILD_V2.py
+@@ -123,6 +123,25 @@
+                         for name, body in sorted(members.items())]}
+ 
+ 
++def confirmed_compiler_return(build):
++    """Only a complete identity-bound original record establishes one return."""
++    try:
++        value = json.loads((build / "COMPILER.stdout").read_bytes())
++        data = (build / "compiler.output.bin").read_bytes()
++        full = value.get("result_u64") if type(value) is dict else None
++        return (type(value) is dict and value.get("status") == "returned"
++                and type(full) is int and 0 <= full < (1 << 64)
++                and type(value.get("abi_status")) is int and value["abi_status"] == full >> 32
++                and type(value.get("core_u32")) is int and value["core_u32"] == (full & 0xffffffff)
++                and value.get("image_sha256") == "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a"
++                and value.get("source_sha256") == "516ef92cf8d86e3854f2db217efec0c9f6b140d25b7f545bd282fcce17c0fc9f"
++                and value.get("source_unchanged") is True
++                and value.get("output_capacity") == 1048576 and value.get("workspace_bytes") == 1048576
++                and len(data) == 1048576 and value.get("output_sha256") == hashlib.sha256(data).hexdigest())
++    except (ValueError, OSError):
++        return False
++
++
+ def main():
+     started, own_cpu = time.perf_counter_ns(), time.process_time_ns()
+     deadline = started + WALL_SECONDS * 1000000000
+@@ -131,7 +150,8 @@
+     work = Path.cwd().resolve()
+     evidence = work / "version_trace_build_evidence"
+     evidence.mkdir(mode=0o700)
+-    report = {"schema": "hepta.version_trace_q24.cloud_build.v1", "status": "FAIL",
++    build_attempted = False
++    report = {"schema": "hepta.version_trace_q24.cloud_build.v1", "wrapper_revision": 2, "status": "FAIL",
+               "source_manifest_sha256": SOURCE_SHA, "render_receipt_sha256": RENDER_SHA,
+               "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+               "wrapper_wall_seconds": WALL_SECONDS, "automatic_retry": False,
+@@ -202,6 +222,7 @@
+                 "--render-directory", str(rendered), "--render-receipt-sha256", RENDER_SHA,
+                 "--linker", tools["ld"]["path"], "--linker-sha256", tools["ld"]["sha256"],
+                 "--output", str(build)]
++        build_attempted = True
+         command(argv, evidence, "BUILD", 120, deadline)
+         result = json.loads((build / "BUILD_RESULT.json").read_bytes())
+         require(result["status"] == "PASS" and result["source_manifest_sha256"] == SOURCE_SHA
+@@ -236,13 +257,14 @@
+     finally:
+         child1 = resource.getrusage(resource.RUSAGE_CHILDREN)
+         build = evidence / "build"
+-        interval = [0, 1] if (build / "COMPILER_BEFORE_CALL").exists() else [0, 0]
+-        try:
+-            returned = json.loads((build / "COMPILER.stdout").read_bytes())
+-            if type(returned) is dict and returned.get("status") == "returned" and type(returned.get("result_u64")) is int:
+-                interval = [1, 1]
+-        except (ValueError, OSError):
+-            pass
++        # A killed builder may leave a not-yet-marked B3 descendant. Absence is not zero.
++        interval = [0, 1] if build_attempted or (build / "COMPILER_BEFORE_CALL").exists() else [0, 0]
++        confirmed = confirmed_compiler_return(build)
++        if confirmed:
++            interval = [1, 1]
++        report["build_command_attempted"] = build_attempted
++        report["compiler_return_record_verified"] = confirmed
++        report["abnormal_build_descendant_quiescence_claimed"] = False
+         report.update(compiler_f0_call_interval=interval,
+                       wall_ns_before_archive=time.perf_counter_ns() - started,
+                       coordinator_cpu_ns_before_archive=time.process_time_ns() - own_cpu,
+@@ -265,11 +287,12 @@
+             report["status"] = "FAIL"
+             report["deadline_error"] = "original wrapper deadline exceeded"
+         document(work / "VERSION_TRACE_BUILD_RESULT.json", report)
+-        timely = time.perf_counter_ns() < deadline
++        observed = time.perf_counter_ns()
++        timely = observed < deadline
+         terminal = {"status": "PASS" if report["status"] == "PASS" and timely else "FAIL",
+-                    "original_deadline_ns": deadline, "observed_monotonic_ns": time.perf_counter_ns(),
++                    "original_deadline_ns": deadline, "observed_monotonic_ns": observed,
+                     "result_sha256": sha(work / "VERSION_TRACE_BUILD_RESULT.json"),
+-                    "scope": "post-report sample; retain authoritative cloud terminal as well"}
++                    "scope": "one post-report sample; terminal write/print/exit tail requires the authoritative cloud terminal"}
+         document(work / "VERSION_TRACE_BUILD_TERMINAL.json", terminal)
+         print(json.dumps({"status": terminal["status"], "compiler_f0_call_interval": interval,
+                           "application_f0": 0, "result_sha256": terminal["result_sha256"]}), flush=True)
+--- v1/CLOUD_BUILD_CONTRACT_V1_ZH.md
++++ v2/CLOUD_BUILD_CONTRACT_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# 版本迹 Colab 构建包装 V1：执行前合同
++# 版本迹 Colab 构建包装 V2：执行前合同
+ 
+ 本片仅包装已实际生成的 Core，禁止再次 render，禁止 application f0 或220案例资格。候选17源manifest为f0b9e2f6803e8173b0fe06746ba975b8f8f455e128473f6c8932a673bf20bb03；实际render原job1a2a639ca1f-d253-17fb2已exit0，receipt425fe3e879016649ca6acddbded3a40ab9d2e5544ee3c550b6d0001f15305a9a。原Core/实际program和历史compiler包全部按字节绑定，不借旧A1库或渲染成功声称新机器码已通过。
+ 
+@@ -12,7 +12,7 @@
+ 
+ 输入解包只接受固定成员数、普通相对文件、无重名/链接/父路径逃逸、各包固定展开界。先验证GO及全部输入，再以固定build.py --stage build调用一次原B3。Python/ld等使用本次实际观察的绝对路径和SHA；候选代码执行前后自己核17源/254compiler源，B3核完整u64 ABI。包装另记录工具和输入末端身份。
+ 
+-builder命令最多120s，内部B3 wall20s/CPU10s、ld version10s、ld30s；两只读readelf/objdump各15s。整个包装原单调截止300s，保留30s用于输出收尾，不重置起点；profile outer600s保持。所有子过程继承原平台进程组，不创建逃离平台终止控制的新session。正常命令均实际wait。超时/取消不证明compiler未派发，未知只报原marker对应[0,1]；本包装不承诺SIGKILL后仍能生成完整最终归档，也不把缺失终态当成功。原provider终态、现存partial文件及release回执必须另行保留；不自动重跑。
++builder命令最多120s，内部B3 wall20s/CPU10s、ld version10s、ld30s；两只读readelf/objdump各15s。整个包装原单调截止300s，保留30s用于输出收尾，不重置起点；profile outer600s保持。所有子过程继承原平台进程组，不创建逃离平台终止控制的新session。正常命令均实际wait。超时/取消不证明compiler未派发，BUILD一经尝试但没有完整核验返回时，即使当刻marker尚不存在，也保守记[0,1]；完整输入/映像/输出绑定和u64记录核验后才记[1,1]。只有BUILD未尝试且无marker才记[0,0]；本包装不承诺SIGKILL后仍能生成完整最终归档，也不把缺失终态当成功。原provider终态、现存partial文件及release回执必须另行保留；不自动重跑。
+ 
+ 真实B3返回后检查object和lib，readelf核无DT_NEEDED，objdump只读输出原object完整反汇编。FRAME_REVIEW_INPUT绑定object/library/program/工具和disassembly SHA，状态明确为PENDING。实际frame与最大调用栈须root读本轮机器码后另给结论；此包装不自动给应用执行权限。后续若进入220案例，需要另一个完整精确library/object/frame绑定的资格wrapper，不能仅绕过这个静态待审门直接调用run_qualification.py。
+ 
+@@ -21,3 +21,7 @@
+ 最终输出是VERSION_TRACE_BUILD_RAW.part000至007、VERSION_TRACE_BUILD_ARCHIVE.json、VERSION_TRACE_BUILD_RESULT.json、VERSION_TRACE_BUILD_TERMINAL.json。先留archive前结果，再最终pack/result/期限门；后者及真实cloud终态共同决定是否完成。wrapper自身/子进程CPU、wall、分别RSS峰值明确区分，不声称精确同时树峰值或cgroup预算。只计compiler f0；应用、模型、数据、训练、Cargo均0。静态源码/AST通过不等于此构建已经执行。
+ 
+ 所有新文件位于独立任务目录。root是唯一Git发布者；不改原candidate-v1、draft-a、render-v1、A1/B1/CJ04或默认安装。
++
++## V2 执行前修订
++
++保留V1包装/合同/manifest原件；V1未执行。V2只修BUILD后代未知计费及终态采样一致性。被终止builder不证明潜在B3孙进程已停止，缺marker不再当0；不宣称异常BUILD后代quiescence，不因完整返回已确认就将原超时改为成功。终端仅采一次observed，同时用于status与记录。该样本不覆盖随后terminal文件写出、print和退出尾部，不能称整个包装最后字节必在300s内；须保留外层真实cloud终态。原17源、三输入包、220+6名册、阶段和限额全部未动。

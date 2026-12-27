@@ -1,0 +1,500 @@
+[
+  {
+    "candidate_input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "catalog_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "change": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "format": {
+                  "enum": [
+                    "hia-asm.v1",
+                    "core-json",
+                    "core-workspace-json.v1"
+                  ],
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "import"
+                },
+                "source": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "uri"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kind",
+                "format",
+                "source"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "base_program": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "uri"
+                  ],
+                  "type": "object"
+                },
+                "kind": {
+                  "const": "patch"
+                },
+                "patch": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "uri"
+                  ],
+                  "type": "object"
+                },
+                "patch_schema": {
+                  "enum": [
+                    "hepta.hia.patch.v1",
+                    "hepta.hia.patch.v2"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "base_program",
+                "patch_schema",
+                "patch"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "context": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "request_key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalog_sha256",
+        "context",
+        "request_key",
+        "change"
+      ],
+      "type": "object"
+    },
+    "context_budget": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_policy": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "uri": {
+              "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "sha256",
+            "uri"
+          ],
+          "type": "object"
+        },
+        "max_candidates": {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_memory_bytes": {
+          "description": "Unsigned decimal; server additionally enforces u64 range.",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "type": "string"
+        },
+        "max_model_tokens": {
+          "maximum": 100000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_native_wall_ms": {
+          "maximum": 3600000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_total_wall_ms": {
+          "maximum": 86400000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_candidates",
+        "max_model_tokens",
+        "max_total_wall_ms",
+        "max_native_wall_ms",
+        "max_memory_bytes",
+        "cost_policy"
+      ],
+      "type": "object"
+    },
+    "evaluate_input_required": [
+      "catalog_sha256",
+      "context",
+      "request_key",
+      "baseline_artifact",
+      "candidate_artifact",
+      "build_receipt",
+      "verification_receipts"
+    ],
+    "registered_tool_names": [
+      "hia_describe",
+      "hia_artifact",
+      "hia_read",
+      "hia_context",
+      "hia_inspect",
+      "hia_candidate",
+      "hia_verify",
+      "hia_emit",
+      "hia_evaluate",
+      "hia_adopt",
+      "hia_rollback",
+      "hia_slot_status"
+    ],
+    "scope": "No GPT/completion tool in this fixed catalog; not a universal absence claim.",
+    "source": {
+      "bytes": 451039,
+      "path": "native_route/primary/hia_tool_catalog.json",
+      "sha256": "6b6800f9033d8f1e54438b241be86f747f9cb2597258a14fbc478f0eec5b5e18"
+    }
+  },
+  {
+    "candidate_input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "catalog_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "change": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "format": {
+                  "enum": [
+                    "hia-asm.v1",
+                    "core-json",
+                    "typed-workspace-json.v3",
+                    "typed-workspace-json.v6"
+                  ],
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "import"
+                },
+                "source": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "uri"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kind",
+                "format",
+                "source"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "base_program": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "uri"
+                  ],
+                  "type": "object"
+                },
+                "kind": {
+                  "const": "patch"
+                },
+                "patch": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "pattern": "^[0-9a-f]{64}$",
+                      "type": "string"
+                    },
+                    "uri": {
+                      "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "uri"
+                  ],
+                  "type": "object"
+                },
+                "patch_schema": {
+                  "enum": [
+                    "hepta.hia.patch.v1",
+                    "hepta.hia.patch.v2"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "base_program",
+                "patch_schema",
+                "patch"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "context": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "request_key": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalog_sha256",
+        "context",
+        "request_key",
+        "change"
+      ],
+      "type": "object"
+    },
+    "context_budget": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_policy": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,191}$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "uri": {
+              "pattern": "^hia://artifacts/[A-Za-z0-9][A-Za-z0-9._~-]{0,191}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "sha256",
+            "uri"
+          ],
+          "type": "object"
+        },
+        "max_candidates": {
+          "maximum": 4096,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_memory_bytes": {
+          "description": "Unsigned decimal; server additionally enforces u64 range.",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "type": "string"
+        },
+        "max_model_tokens": {
+          "maximum": 100000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "max_native_wall_ms": {
+          "maximum": 3600000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "max_total_wall_ms": {
+          "maximum": 86400000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_candidates",
+        "max_model_tokens",
+        "max_total_wall_ms",
+        "max_native_wall_ms",
+        "max_memory_bytes",
+        "cost_policy"
+      ],
+      "type": "object"
+    },
+    "evaluate_input_required": [
+      "catalog_sha256",
+      "context",
+      "request_key",
+      "baseline_artifact",
+      "candidate_artifact",
+      "build_receipt",
+      "verification_receipts"
+    ],
+    "registered_tool_names": [
+      "hia_describe",
+      "hia_artifact",
+      "hia_read",
+      "hia_context",
+      "hia_inspect",
+      "hia_candidate",
+      "hia_verify",
+      "hia_emit",
+      "hia_evaluate",
+      "hia_adopt",
+      "hia_rollback"
+    ],
+    "scope": "No GPT/completion tool in this fixed catalog; not a universal absence claim.",
+    "source": {
+      "bytes": 237692,
+      "path": "native_route/primary/hia_tool_catalog_c703_native_v1.json",
+      "sha256": "5fa3f5dd168df0eb4c3017df5326d916da0983ccc70c9ad2f4d862bb9913ca68"
+    }
+  }
+]

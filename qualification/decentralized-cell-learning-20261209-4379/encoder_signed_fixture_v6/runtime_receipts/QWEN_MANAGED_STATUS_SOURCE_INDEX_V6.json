@@ -1,0 +1,38 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path\\nimport ast, hashlib, json\\nbase=Path('/home/qian-qi/.hepta-kaggle-adoption-releases/v12-colab-live-capacity-6660')\\nrecords=[]\\nfor name in ['kaggle_jobs.py','hepta_compute_base.py']:\\n path=base/name\\n if not path.is_file():\\n  records.append({'name':name,'found':False})\\n  continue\\n raw=path.read_bytes()\\n tree=ast.parse(raw)\\n lines=raw.decode().splitlines()\\n records.append({'name':name,'sha256':hashlib.sha256(raw).hexdigest(),'fns':[(n.name,n.lineno,n.end_lineno) for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and any(k in n.name for k in ('observe','reconcile','inspect','status'))],'uses':[(i,line.strip()[:160]) for i,line in enumerate(lines,1) if 'observed_remote' in line or 'MAY_HAVE_BEEN_SENT' in line][:30]})\\nprint(json.dumps(records))\"\n    ],\n    \"created_unix_ms\": 1796892726144,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25f271380-10ced-2579\",\n    \"idempotency_key\": \"episode-qwen-managed-cpu-v6-original-reconciliation-api-contract-4379\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f271380-10ced-2579\",\n    \"request_digest\": \"b68ea6840df52122cfc7aa9dcf45fef112b4e77018b0337f634bfe06d8b6fed5\",\n    \"request_fingerprint\": 13154634647695860002,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25f271380-10ced-2579\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25f271380-10ced-2579\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796892728739,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a25f271380-10ced-2579\",\n  \"launch_nonce\": \"49f3b53e3db93826c35e8b0a269cde21\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 877,\n      \"stored\": 877\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25f271380-10ced-2579\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"5b7b226e616d65223a20226b6167676c655f6a6f62732e7079222c2022736861323536223a202262333631316565656636363234393532616330656336623635356530386463623265663962373537663132323239646331366530363064636434613134393331222c2022666e73223a205b5b227374617475735f6e616d65222c2037342c2038325d2c205b225f737461747573222c203633392c203635305d2c205b22737461747573222c203635322c203635345d5d2c202275736573223a205b5b3431322c20226f75742e7570646174652872656d6f74655f7375626d697373696f6e5f73746174653d5c224d41595f484156455f4245454e5f53454e545c222c2072656d6f74655f6566666563745f756e6b6e6f776e3d547275652c225d2c205b3537392c20227265636f72645b5c2272656d6f74655f7375626d697373696f6e5f73746174655c225d203d205c224d41595f484156455f4245454e5f53454e545c22225d2c205b3634322c202272657475726e2073656c662e72656365697074287265636f72642c206f627365727665645f72656d6f74653d46616c736529225d2c205b3635302c202272657475726e2073656c662e72656365697074287265636f72642c206f627365727665645f72656d6f74653d5472756529225d2c205b3731372c2022696620726573756c742e676574285c2272656d6f74655f73746174655c222920696e205445524d494e414c206f72206e6f7420726573756c742e676574285c226f627365727665645f72656d6f74655c2229206f722074696d652e6d6f6e6f746f6e69632829203e3d20646561646c696e653a225d5d7d2c207b226e616d65223a202268657074615f636f6d707574655f626173652e7079222c2022736861323536223a202263373138663264303637643633346536616139333064393365636631333666653363393363363031393435343837616165396561616631333465353539623262222c2022666e73223a205b5b227265636f6e63696c655f7265736572766174696f6e222c20313130362c20313131325d2c205b226f6273657276655f6c6f636b6564222c20313332332c20313432395d2c205b22696e73706563745f7375626d69745f6b6579222c20313433312c20313436305d2c205b22696e7370656374222c20313632362c20313633365d5d2c202275736573223a205b5d7d5d0a\",\n    \"eof\": true,\n    \"next_offset\": 877,\n    \"offset\": 0,\n    \"size\": 877,\n    \"text\": \"[{\\\"name\\\": \\\"kaggle_jobs.py\\\", \\\"sha256\\\": \\\"b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931\\\", \\\"fns\\\": [[\\\"status_name\\\", 74, 82], [\\\"_status\\\", 639, 650], [\\\"status\\\", 652, 654]], \\\"uses\\\": [[412, \\\"out.update(remote_submission_state=\\\\\\\"MAY_HAVE_BEEN_SENT\\\\\\\", remote_effect_unknown=True,\\\"], [579, \\\"record[\\\\\\\"remote_submission_state\\\\\\\"] = \\\\\\\"MAY_HAVE_BEEN_SENT\\\\\\\"\\\"], [642, \\\"return self.receipt(record, observed_remote=False)\\\"], [650, \\\"return self.receipt(record, observed_remote=True)\\\"], [717, \\\"if result.get(\\\\\\\"remote_state\\\\\\\") in TERMINAL or not result.get(\\\\\\\"observed_remote\\\\\\\") or time.monotonic() >= deadline:\\\"]]}, {\\\"name\\\": \\\"hepta_compute_base.py\\\", \\\"sha256\\\": \\\"c718f2d067d634e6aa930d93ecf136fe3c93c601945487aae9eaaf134e559b2b\\\", \\\"fns\\\": [[\\\"reconcile_reservation\\\", 1106, 1112], [\\\"observe_locked\\\", 1323, 1429], [\\\"inspect_submit_key\\\", 1431, 1460], [\\\"inspect\\\", 1626, 1636]], \\\"uses\\\": []}]\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

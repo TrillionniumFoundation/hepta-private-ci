@@ -1,0 +1,425 @@
+{
+  "package": "same-architecture Adam diagnostic",
+  "run_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python same_arch_train.py",
+  "dependencies": [
+    "Python 3.10+",
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn"
+  ],
+  "expected_cpu_seconds": "approximately 15-60; no GPU required",
+  "files": [
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 2570,
+      "sha256": "ed8744ca9ec536cef45cebdc4ad1716ad2c1643a764e299f253c055612b73012"
+    },
+    {
+      "path": "PROTOCOL_II.json",
+      "bytes": 1907,
+      "sha256": "8cc69b8cbaa10caa84bedaac98d9bf50d39dee24f7b1b34b3b97943629861e6e"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 14585,
+      "sha256": "6ad2ef604c9f83b8465e597d51fd90a4d5d05e6ab529aa24f5fe20fc4fa3cda7"
+    },
+    {
+      "path": "reproduce.py",
+      "bytes": 8690,
+      "sha256": "1ad820045002823219942a6949dd7e44bd3c979d15fcd0225bb8723c1942782f"
+    },
+    {
+      "path": "run/fresh-fx_control-s0/weights.npz",
+      "bytes": 2566,
+      "sha256": "25ea1a013e4470abc6accb2324e76e30b6856a640f2b5affdc334fb4457fb9ea"
+    },
+    {
+      "path": "run/fresh-fx_control-s1/weights.npz",
+      "bytes": 2226,
+      "sha256": "e413a0661198de407230486095d6134e8a6b08dc088d09e3c6c4d97899a81f52"
+    },
+    {
+      "path": "run/fresh-fx_control-s2/weights.npz",
+      "bytes": 2082,
+      "sha256": "fcdba1d5afa8a72d42be60f1f01cff0b861b811c89c04deb59f5a19dd7e85cd1"
+    },
+    {
+      "path": "run/fresh-fx_control-s3/weights.npz",
+      "bytes": 4214,
+      "sha256": "769d9b6cacc9cdd06f07519c1aa2022950cbeac5c950e364c76900e5b8b48db4"
+    },
+    {
+      "path": "run/fresh-fx_control-s4/weights.npz",
+      "bytes": 2090,
+      "sha256": "875c98e08963a4ee5af48a6488eda095ac3693da00d2a2ea974ae3de9873fdf4"
+    },
+    {
+      "path": "run/fresh-fx_control_blind-s0/weights.npz",
+      "bytes": 3410,
+      "sha256": "bd57a590c089cfb9e5183612a44bcfefc738d927b6f0cbeeeffd0db2636eef52"
+    },
+    {
+      "path": "run/fresh-fx_control_blind-s1/weights.npz",
+      "bytes": 2342,
+      "sha256": "49d80df1aa0071509557da1a696b3e2f21c4736248ea6c41ec349906c8ede3b7"
+    },
+    {
+      "path": "run/fresh-fx_control_blind-s2/weights.npz",
+      "bytes": 4242,
+      "sha256": "f0681fc454f2d2504b7063c97a9a9776bd3476fac284f89fc228c4db62ec2564"
+    },
+    {
+      "path": "run/fresh-fx_control_blind-s3/weights.npz",
+      "bytes": 2226,
+      "sha256": "3a10ee5d0579d135db6b46bbda568e2d07b6d3b13df4a6e0b103143139be471d"
+    },
+    {
+      "path": "run/fresh-fx_control_blind-s4/weights.npz",
+      "bytes": 3518,
+      "sha256": "46ab5313c18b6cb04954b0ae06eae03e8ba784eb56339255e41f75ca7f2c5b95"
+    },
+    {
+      "path": "run/fresh-river_tomorrow-s0/weights.npz",
+      "bytes": 11574,
+      "sha256": "66cf56e03e51aece3c58726aef6c0ad500295b12b68cca0ac41832b740f000cb"
+    },
+    {
+      "path": "run/fresh-river_tomorrow-s1/weights.npz",
+      "bytes": 8030,
+      "sha256": "ec9a47dafc6201354e676c043f410c5de70e79a0f73eba9d8d2480c8643d8b67"
+    },
+    {
+      "path": "run/fresh-river_tomorrow-s2/weights.npz",
+      "bytes": 4510,
+      "sha256": "55f1822778b2f132825a985481953fb596690d4016462ef31fc5651e1a67c543"
+    },
+    {
+      "path": "run/fresh-river_tomorrow-s3/weights.npz",
+      "bytes": 7014,
+      "sha256": "464a883d00633c8fecdef229f94aaca52dfd73f2f7e1b40cfd76055766bcb588"
+    },
+    {
+      "path": "run/fresh-river_tomorrow-s4/weights.npz",
+      "bytes": 9374,
+      "sha256": "f1b04a19a0bdce6e056d5757f3b30ace95aec3eb4c8c84f2de64850dec070798"
+    },
+    {
+      "path": "run/fresh-river_tomorrow_blind-s0/weights.npz",
+      "bytes": 5054,
+      "sha256": "4f6a5bb4d7d0293f3190f76aee283495abaac3331aebd358322a1be24445cc04"
+    },
+    {
+      "path": "run/fresh-river_tomorrow_blind-s1/weights.npz",
+      "bytes": 3210,
+      "sha256": "b5292347db2baa9a1479a7381a54c3c1e42e49c9b0bb800d398ee9807fa3f9f5"
+    },
+    {
+      "path": "run/fresh-river_tomorrow_blind-s2/weights.npz",
+      "bytes": 5606,
+      "sha256": "3cbc66e820046d30844a4f84d5d9f09637dab3e158edb4793c2d0885199bcdf4"
+    },
+    {
+      "path": "run/fresh-river_tomorrow_blind-s3/weights.npz",
+      "bytes": 3790,
+      "sha256": "2e166342b01b84cfcc5ce909c5ce94e6a54635bcd9caed1fdb18e4754f4c9695"
+    },
+    {
+      "path": "run/fresh-river_tomorrow_blind-s4/weights.npz",
+      "bytes": 4182,
+      "sha256": "03ad1cbf9c6a680e9611072ddb9c29875b56b2e783b8e88cbf24ac2c1419dbe3"
+    },
+    {
+      "path": "same_arch_train.py",
+      "bytes": 6755,
+      "sha256": "c7f7ded5a16149e29556acfe31f8a97c660ca3396921526f186aee774b3eec8b"
+    },
+    {
+      "path": "upstream/LICENSE",
+      "bytes": 1082,
+      "sha256": "0786a50e6a4f8ab631bdb254c9a79d2cdaf4db9322b2c00292be89680b3d68a0"
+    },
+    {
+      "path": "upstream/bench/datasets.py",
+      "bytes": 9034,
+      "sha256": "6fd330cc17d89fa6b3abc4c520c6b9836fb59cf74c18a54560beb33777db4879"
+    },
+    {
+      "path": "upstream/bench/fresh.py",
+      "bytes": 7935,
+      "sha256": "1aff91c4c8848324582399be9f062509a2df176f8912cbf9399e9519d01b7db2"
+    },
+    {
+      "path": "upstream/bench/fresh_data/README.md",
+      "bytes": 1402,
+      "sha256": "ba5e5652839be1068e25ba8ba063c14672acaa644ca9c5f031b039939bf73549"
+    },
+    {
+      "path": "upstream/bench/fresh_data/fx_control.csv",
+      "bytes": 225499,
+      "sha256": "5f2059d0956ce025319388be4c25068ed0e43d90735099242bf039dd47505a0c"
+    },
+    {
+      "path": "upstream/bench/fresh_data/river_tomorrow.csv",
+      "bytes": 197600,
+      "sha256": "3d1087e98a62e2b931f2f1c01acca26452a31555faf5021b30b31fd36a437190"
+    },
+    {
+      "path": "upstream/bench/fresh_more.py",
+      "bytes": 20505,
+      "sha256": "94c1b95ca2946ee259630cc9d0edaabfd1b77a07d4d57528dd1e66d927b623ce"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s0/build.py",
+      "bytes": 1095,
+      "sha256": "04477fdaef6c36d3bfbe356d1f6859321b181c27bc5f138233e5fe3ff4932625"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s0/result.json",
+      "bytes": 313,
+      "sha256": "93fe33b99c452cc21f1aded5e06455ee7b363a8a5b7eb6beb6d63f3a83690742"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s1/build.py",
+      "bytes": 1108,
+      "sha256": "9195d85633cbc79960057e47609b2c30a614189a8ef671c06ab88661326f22f9"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s1/result.json",
+      "bytes": 487,
+      "sha256": "50e1069dc64fe99de7cdca32fdf5d7c1658a9edadea323e16018e670ef760836"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s2/build.py",
+      "bytes": 1029,
+      "sha256": "6f6ed21b0543545da78ef7910ae15d76807ef76d4e994c3fa71a8b6e29cb0696"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s2/result.json",
+      "bytes": 312,
+      "sha256": "4fdc0cdce847cc8e63e769a6bf1e94954d54705de625ee448e99d6e9b75257b4"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s3/build.py",
+      "bytes": 1327,
+      "sha256": "a2c0709b707721a7486da8943fd4d28468dd79e0ea87180cc1d73480da80cca6"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s3/result.json",
+      "bytes": 316,
+      "sha256": "a73d7c7dfea83c4b1910099479a4d10642b560b98a4761de588aefe9ada8ab93"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s4/build.py",
+      "bytes": 768,
+      "sha256": "05e29524e9121342bcdc80995da4c7e1fa7669995fcabed919a01be4407f427c"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control-s4/result.json",
+      "bytes": 476,
+      "sha256": "2e6f8893566041a07c9f1fa62d644055dba3f830b421bfdfe1acd50f0c1ce86b"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s0/build.py",
+      "bytes": 1641,
+      "sha256": "55ae214cbd58b79e777b6e1ea468ed070b426be41d0c6897e651af71487e4bb2"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s0/result.json",
+      "bytes": 481,
+      "sha256": "9ee080e4842d5064917c223225f074060ff39d167e9cb9547b0a069f4ac8ee6d"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s1/build.py",
+      "bytes": 878,
+      "sha256": "266660fec0dd027786da25d5703a047f81a25c3b5c5d400aa9fd98f891280fd3"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s1/result.json",
+      "bytes": 475,
+      "sha256": "b01a46f115d514be7f6c56a2871900c1ed2c8806921b0a8acdc60b8c0fe68e5b"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s2/build.py",
+      "bytes": 1790,
+      "sha256": "5664b2fc131bac3dd6fc154571bd958857985f80dfc746c2096df33bd317d934"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s2/result.json",
+      "bytes": 474,
+      "sha256": "7df97431b9d28806f58b037303eaf25e7c17b5b843aede53c9d99be99f6c1d97"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s3/build.py",
+      "bytes": 903,
+      "sha256": "6cbfcf4e5a8085f484e94b564f03cdd850198cd128524192dfaf6ef22e8b1d55"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s3/result.json",
+      "bytes": 487,
+      "sha256": "15b9c73c1f83c84eb2f8d9b7644197f504fc8368b75aa0962f245bf00337e28e"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s4/build.py",
+      "bytes": 2015,
+      "sha256": "ea605c1e29c2d62a66582539ff077e63627040c8515ba0cee52b56deab2803a3"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-fx_control_blind-s4/result.json",
+      "bytes": 798,
+      "sha256": "bac0ccf0dfdc7edb6700f06d30e4425dafabd38923f108fb0ad708800a2ef2df"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s0/build.py",
+      "bytes": 2475,
+      "sha256": "cbe58cb2005658a55f1de85d1876f580e36e7b0ae4baf146bce7d92a134e235b"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s0/result.json",
+      "bytes": 486,
+      "sha256": "e942046ab14c261ee792799d7048e9fd9609490d3d950a882cb873a4324751c7"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s1/build.py",
+      "bytes": 1877,
+      "sha256": "95f33d9d937698678238b9fc15d7d616ea68aabfa345a3e5159a536124dcde2b"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s1/result.json",
+      "bytes": 326,
+      "sha256": "cdc362ca549831ed53d4d31b5813a0d2b58c8cde0bcde7e1965bd67ebbc4391d"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s2/build.py",
+      "bytes": 2052,
+      "sha256": "1f2f1d8e6a13255bee9b97a6953843694896a779bc51de2598aec9527940ef33"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s2/result.json",
+      "bytes": 469,
+      "sha256": "3a5f1e33cdb41ae23ffed52604d25719d4cc41288b5d17314754d43ea6765c1f"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s3/build.py",
+      "bytes": 2772,
+      "sha256": "5bee2ad16984f9e3c869ad95a57e6b7713ba58c71b1e434ddd9855eec6499d9f"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s3/result.json",
+      "bytes": 305,
+      "sha256": "ea8c08f825069b36ede0ffb3f2d5d988a73c648c48f506b4652397f4bad258fd"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s4/build.py",
+      "bytes": 2396,
+      "sha256": "0e2fbec672ff834ade016cee657249e074741f432190026f75e26fecb93ad0f5"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow-s4/result.json",
+      "bytes": 304,
+      "sha256": "8abe781f8e0c4b2c216a468706b643c1f3d7b22f93fb53f94aff1862ab0a8a07"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s0/build.py",
+      "bytes": 1423,
+      "sha256": "627fe6450568c0efe94d496c5d04c62a4167afae58ae3c86e368ce6b3fec163b"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s0/result.json",
+      "bytes": 316,
+      "sha256": "c0a5fbe8cb9aac0bf6ef4ca11886c6880f8fc785ed2c3969091e9941ea4feda0"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s1/build.py",
+      "bytes": 1546,
+      "sha256": "4c92d2ad5fd540a1378feab454fd9543f6c891aa97f6db3a048735895aae3176"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s1/result.json",
+      "bytes": 308,
+      "sha256": "3f42f6b82cb7721bcdb5b51c7f02a574863b7b856cee2f140a8fec0b20d1b83c"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s2/build.py",
+      "bytes": 2106,
+      "sha256": "6e686c62fc8b35a70a10ddf0c28a13794a9b5eb9591748433665ae975e6835cb"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s2/result.json",
+      "bytes": 485,
+      "sha256": "b59dc88a732263de520b051f506c05570d8fc95b5442a9931b3d3df3137eacca"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s3/build.py",
+      "bytes": 1288,
+      "sha256": "4dbdb62a60f8afdb40e70fd3699beac28b15adc741da006be864f4432bd8b982"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s3/result.json",
+      "bytes": 311,
+      "sha256": "e3fbec78908fdd52c9fd66021f4bc62eda69c7223d28d2009fd50d147915cb84"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s4/build.py",
+      "bytes": 1217,
+      "sha256": "c0a7322fb19dfbb78dc97f17957e3798f13ff3a9e48437d4d17253c2a71c69bc"
+    },
+    {
+      "path": "upstream/bench/results/circuits/fresh-river_tomorrow_blind-s4/result.json",
+      "bytes": 474,
+      "sha256": "e6225f0a3c7d75129b3861814065688253ac44fea45653d3ec102a73431e2e6d"
+    },
+    {
+      "path": "upstream/bench/results/results.jsonl",
+      "bytes": 469232,
+      "sha256": "6080f77289c5b6cade30bc0a618f3cd85a6170d6c102f3617b8151e8c510d593"
+    },
+    {
+      "path": "upstream/bench/run.py",
+      "bytes": 14999,
+      "sha256": "5ff5b4c9b810712eb8bc00d8b45d52d672c0e9eedf2b48f977bebf83f64b2b2b"
+    },
+    {
+      "path": "upstream/pyproject.toml",
+      "bytes": 762,
+      "sha256": "160168b76399cbef99bbea2510ac0c77693b7997baa31e4b621119140dc81d18"
+    },
+    {
+      "path": "upstream/wspml/__init__.py",
+      "bytes": 259,
+      "sha256": "5a5fd55ee8ae6dd1d9536b3689e6873087c8f0821f43dae1f8c3298ab42e93ee"
+    },
+    {
+      "path": "upstream/wspml/estimators.py",
+      "bytes": 9980,
+      "sha256": "f188dc7a4884c9c6859e7e113508c53a88504228b1e6002b3932b9b8de5a5f0c"
+    },
+    {
+      "path": "upstream/wspml/finetune.py",
+      "bytes": 3097,
+      "sha256": "ec05ca5ed4143d54e3ec0c488b8a885fc9b139716b69341e408b7333ad12a1f1"
+    },
+    {
+      "path": "upstream/wspml/metrics.py",
+      "bytes": 1358,
+      "sha256": "a2edb881b33f7fef94a8d9c99696d6b6c5fd67ca3807bae04a13a51ec0145ac0"
+    },
+    {
+      "path": "upstream/wspml/net.py",
+      "bytes": 4369,
+      "sha256": "4d44e3f27aadea288d1701d65789b10f8330b0ea2c09d1858147091513fa9f99"
+    },
+    {
+      "path": "upstream/wspml/prep.py",
+      "bytes": 2634,
+      "sha256": "d792f722d90e9d2e46bd44cf6fb2f220812154468216287c5c5860cb8aba807c"
+    },
+    {
+      "path": "upstream/wspml/templates/lib.py",
+      "bytes": 4737,
+      "sha256": "88bf1ba116ae92300b9884d10759b538737e7bb76dc93f4296b3a55fe3ab44da"
+    }
+  ],
+  "no_remote_execution_yet": true
+}

@@ -45,11 +45,19 @@ fn observe_for_test(
     output: &mut NativeRunOutput,
     notification: ServerNotification,
 ) -> std::result::Result<bool, String> {
-    let binding = binding();
-    observe_event(output, &observed(notification), &binding)
+    observe_with_messages(output, &mut AgentMessageOutput::default(), notification)
 }
 
-fn output() -> NativeRunOutput {
+fn observe_with_messages(
+    output: &mut NativeRunOutput,
+    messages: &mut AgentMessageOutput,
+    notification: ServerNotification,
+) -> std::result::Result<bool, String> {
+    let binding = binding();
+    observe_event(output, messages, &observed(notification), &binding)
+}
+
+pub(super) fn output() -> NativeRunOutput {
     NativeRunOutput {
         thread_id: "thread-a".to_string(),
         turn_id: "turn-a".to_string(),
@@ -197,6 +205,7 @@ fn only_the_bound_turn_can_complete_the_native_request() {
 #[test]
 fn output_is_observed_bounded_and_never_predeclares_success() {
     let mut output = output();
+    let mut messages = AgentMessageOutput::default();
     let delta = |thread: &str, text: String| {
         ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
             thread_id: thread.to_string(),
@@ -205,15 +214,54 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
             delta: text,
         })
     };
-    observe_for_test(&mut output, delta("unrelated", "discard".to_string())).unwrap();
-    observe_for_test(&mut output, delta("thread-a", "model output".to_string())).unwrap();
+    observe_with_messages(
+        &mut output,
+        &mut messages,
+        delta("unrelated", "discard".to_string()),
+    )
+    .unwrap();
+    observe_with_messages(
+        &mut output,
+        &mut messages,
+        delta("thread-a", "model output".to_string()),
+    )
+    .unwrap();
     assert_eq!(output.output, "model output");
     assert_eq!(output.status, NativeRunStatus::Indeterminate);
     assert!(
-        observe_for_test(&mut output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err()
+        observe_with_messages(
+            &mut output,
+            &mut messages,
+            delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))
+        )
+        .is_err()
     );
     assert_eq!(output.output, "model output");
     assert!(!output.terminal_observed);
+}
+
+#[test]
+fn completed_message_without_streamed_deltas_is_retained() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let mut output = output();
+    let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
+        item: ThreadItem::AgentMessage {
+            id: "item-1".to_string(),
+            text: "Completed response".to_string(),
+            phase: None,
+            memory_citation: None,
+            delivery: None,
+        },
+        thread_id: "thread-a".to_string(),
+        turn_id: "turn-a".to_string(),
+        completed_at_ms: 2,
+    });
+
+    assert!(!observe_for_test(&mut output, message).unwrap());
+    assert!(!output.terminal_observed);
+    assert_eq!(output.output, "Completed response");
 }
 
 #[test]

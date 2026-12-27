@@ -1,0 +1,34 @@
+{
+  "schema": "hcsn.coupled-adjoint.static-review.v1",
+  "sources": [
+    {
+      "name": "implicit_adjoint.py",
+      "bytes": 19578,
+      "sha256": "25c1dce16ee814e5af5ca70aa74116e9afd36c4652facade958eaca30bbe3777",
+      "git_blob": "0ea0857c2e2ff00e78c96fa4267826d798bf2bd5",
+      "ast_parse_passed": true
+    },
+    {
+      "name": "coupled_renewal.py",
+      "bytes": 7440,
+      "sha256": "e20a26c6f282684ee0746fb2381de0b45b156c03ae752b4ea10389dfc3f330a3",
+      "git_blob": "50293bb0f14a134bb961617a7bedf84ccbce6df7",
+      "ast_parse_passed": true
+    }
+  ],
+  "imports_passed": true,
+  "cases": 4,
+  "grids": [
+    16,
+    32
+  ],
+  "expected_base_case_grids": 8,
+  "zero_offset_parent_parity_case_grids": 4,
+  "parent_blob_bound": true,
+  "scientific_execution": false,
+  "solve_calls": 0,
+  "qualification_calls": 0,
+  "training_calls": 0,
+  "elapsed_seconds": 0.135584550909698,
+  "scope": "AST parse/compile and imports only. No numerical panel, solve, quadrature, training or qualification invoked."
+}

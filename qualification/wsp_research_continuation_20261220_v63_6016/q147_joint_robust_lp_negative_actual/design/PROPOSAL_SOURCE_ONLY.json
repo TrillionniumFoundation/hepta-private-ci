@@ -1,0 +1,91 @@
+{
+  "HiGHS_status_or_tolerance_proves_that_premise": false,
+  "LP_rows": 18251,
+  "RN_guarantee_requires_exact_continuous_feasibility": true,
+  "actual_posteriors": {
+    "new_comparisons": 5086,
+    "old_complete_checks": 46686,
+    "original_geometry_and_B49_and_nonQ": true,
+    "pre_RN_extra_dot_scan": false
+  },
+  "all_non_Q_identity_before_solver_and_after_storage": true,
+  "candidate_RN32_coordinates_max": 147,
+  "candidate_checkpoints_max": 1,
+  "clip_repair_neighbor_or_second_solver": false,
+  "counters": {
+    "LP_matrix_bytes": 21609184,
+    "LP_matrix_cells": 2701148,
+    "RHS_F64_seed_conversions": 18251,
+    "RHS_adjacent_enclosure_checks": 18251,
+    "RHS_exact_F64_lifts": 54753,
+    "RHS_nextafter_calls_max": 36502,
+    "coordinate_cushions": 147,
+    "guarded_rhs_exact_additions": 18251,
+    "matrix_pages": 72,
+    "new_post_exact_products": 219912,
+    "new_reserve_products": 219912,
+    "old_dense_words_scanned": 1935255,
+    "old_reserve_products_max": 1290170
+  },
+  "dispatch_request": null,
+  "domain": "same original P196 plus/minus halfside, inward finite F32 endpoints",
+  "fixed_B49": "original F64 bytes, never F32 quantized",
+  "new_Actor_body_forward_Bdot_native_DP_training": 0,
+  "new_constant_rows": 1336,
+  "new_execution_infeasibility_would_not_prove_all_F32_domain_infeasibility": true,
+  "new_rows": 5086,
+  "new_scientific_execution_started": false,
+  "new_strict_rows": 2506,
+  "new_weak_rows": 2580,
+  "numeric_rhs": "ceil_F64(original_rhs+E_i), exact predecessor enclosure gate",
+  "old_V1_V2_not_replayed": true,
+  "old_margins_changed": false,
+  "old_origin_counts": [
+    8865,
+    4300
+  ],
+  "old_original_active_rows": 13165,
+  "old_rhs_source": "compiled.original_active_rhs; never compiled.rhs",
+  "parent_envelope": null,
+  "pending_before_executable_request": [
+    "minimal ending maps canonical-path fix with exact allow identity",
+    "full runtime and source closure",
+    "bounded evidence serialization and existing parent/entry integration",
+    "root source review and independent new explicit admission"
+  ],
+  "proposed_original_caps": {
+    "AS_bytes": 1073741824,
+    "child_CPU_hard": 46,
+    "child_CPU_soft": 45,
+    "child_wall_seconds": 60,
+    "scientific_raw_output_bytes": 67108864,
+    "single_output_bytes": 1048576
+  },
+  "proposed_scientific_key": "wsp601614-six-root-Q147-joint-robust-lp-20261221-v1",
+  "reserve": "r_j=0 if M_j=0 else 2**max(floor(log2(M_j))-24,-150); E_i=sum(abs(a_ij)*r_j)",
+  "row_order": "old original order, then original new comparison order",
+  "schema": "hepta.q147.joint-robust-lp.source-only.v1",
+  "sole_finite_endpoint_then_single_RN32": true,
+  "solver": {
+    "calls_max": 1,
+    "dual_feasibility_tolerance": 1e-09,
+    "maxiter": 1000,
+    "method": "highs-ds",
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-09,
+    "random_seed": 0,
+    "threads": 1,
+    "time_limit_seconds": 20.0,
+    "warnings_retained": true
+  },
+  "source_and_input_bindings": {
+    "bytes": 4970,
+    "path": "/workspace/scratch/601614ff46a5/neuron_q147_joint_robust_lp_source_v1/SOURCE_AND_INPUT_BINDINGS.json",
+    "sha256": "1a9710e64d91b1f9f794d9a010688d9043433973e57826a36bb523dd89b990f5"
+  },
+  "status": "SOURCE_ONLY_NOT_EXECUTABLE",
+  "tau_only_new_strict": true,
+  "variable_order": "147 continuation Q then tau",
+  "variables": 148,
+  "worker_entry": null
+}

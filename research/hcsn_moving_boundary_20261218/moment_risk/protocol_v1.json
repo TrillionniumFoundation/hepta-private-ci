@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.hcsn.moment-risk.protocol.v1",
+  "status": "fixed_panel_before_implementation_no_scientific_runs",
+  "scope": "CPU FP64 q>=0 stopping-moment risk, analytic flat-moment extraction, original hit-flux F, complete physical gradients. No performance or full-network claim.",
+  "discounts": [0.0, 1e-12, 1e-6, 0.7],
+  "profiles": [
+    {"name": "coarse", "nodes": 192, "time_nodes": 32},
+    {"name": "space_only", "nodes": 384, "time_nodes": 32},
+    {"name": "time_only", "nodes": 192, "time_nodes": 64},
+    {"name": "fine", "nodes": 384, "time_nodes": 64}
+  ],
+  "refinement_scope": "Two levels per dimension. The 2x2 forward grid separates spatial mass defects from local-moment time quadrature. Gradient refinement uses coarse/fine only; fine batched backward is excluded.",
+  "defaults": {"cutoff": 4.0, "mass_tolerance": 1e-8, "minimum_C_over_TA": 1e-8, "maximum_local_decay_r": 2.0, "maximum_absolute_tilt": 32.0, "maximum_actual_correction_fraction": 0.9, "sigma": 0.3, "absolute_initial": 0.28},
+  "cases": [
+    {"name": "flat", "times": [0.0, 1.0], "boundary": [0.1, 0.1], "drift": 0.0},
+    {"name": "affine", "times": [0.0, 1.0], "boundary": [0.1, 0.18], "drift": 0.03},
+    {"name": "hump", "times": [0.0, 0.25, 0.5, 0.75, 1.0], "boundary": [0.1, 0.13, 0.15, 0.11, 0.1], "drift": 0.02},
+    {"name": "valley", "times": [0.0, 0.25, 0.5, 0.75, 1.0], "boundary": [0.1, 0.07, 0.05, 0.08, 0.1], "drift": 0.02},
+    {"name": "alternating", "times": [0.0, 0.25, 0.5, 0.75, 1.0], "boundary": [0.1, 0.14, 0.09, 0.13, 0.1], "drift": 0.02}
+  ],
+  "api": {
+    "numpy": "MomentRiskChannel copies/binds path, drift and sigma; evaluate(margin) reuses normalization.",
+    "torch": "TorchMomentRiskChannel binds copied fixed times/q/profile; boundary, absolute initial, drift and sigma retain full A/C chains, CPU FP64 only.",
+    "fixed": ["q", "time knots", "quadrature", "cutoff", "acceptance thresholds"],
+    "stopped": "P=F=1,L=S=0 and zero value gradients at initial<=b0; skipped normalization is an explicit evaluated=false sentinel.",
+    "prohibited_shortcuts": ["F replaced by 1-S", "F-G divided by q", "detach A/C", "probability clipping", "old q>0 qualification reused as new evidence"]
+  },
+  "hybrid_contract": {
+    "flat": "Mflat=x*h*A_affine(-x/h,sigma,h)",
+    "correction": "D=(2*x/(sigma*sqrt(2*pi)))*Q_u[exp(-x^2/(2*sigma^2*u^2))*(expm1(-b*u^2)+exp(-b*u^2)*(phi(q*u^2)-1))]",
+    "moment": "exp(-a*x/sigma^2)*(Mflat+D)",
+    "entry": "C_entry=(2/(sigma*sqrt(2*pi)))*Q_u[exp(-b*u^2)*phi(q*u^2)]",
+    "phi_minus_one": "10 Taylor terms for 0<=z<=1/8, expm1 otherwise; exact zero branch before division",
+    "actual_guard": "Positive finite Mflat and local moment; finite D<=0 within mass tolerance, alpha=abs(D)/Mflat<=0.9, finite kappa=(1+alpha)/(1-alpha). r<=2 alone is insufficient.",
+    "upper_bound": "M<=psi_q(h)*H + mass_tolerance*max(1,psi_q(h))",
+    "scope": "Bounds apply to every evaluated source, including spatial nodes of small mass. Underflow to nonpositive Mflat is rejected, not clipped.",
+    "diagnostics": ["r", "absolute tilt", "alpha_h", "kappa_h", "Qflat/Mflat", "moment upper-bound residual"]
+  },
+  "affine_reference": {
+    "drifts": [-0.2, 0.0, 0.15], "margins": [0.005, 0.18, 0.7], "duration": 1.0, "sigma": 0.3,
+    "discounts": [0.0, 1e-12, 1e-6, 0.7], "case_count": 36,
+    "decimal_precisions": [100, 140],
+    "route": "Independent analytic high-precision F,G,B,A: q>0 uses (F-G)/q,(B-A)/q; q0 uses affine moment/erf formulas and flat limits. No FP64 hybrid calls in reference.",
+    "precision_atol": 1e-70, "precision_rtol": 1e-70,
+    "fine_atol": 2e-10, "fine_rtol": 2e-8,
+    "outputs": ["local M", "A", "C", "P"],
+    "phi_points": [0.0, 1e-16, 1e-12, 1e-6, 0.124999999999, 0.125, 0.125000000001, 0.7, 2.0, 32.0],
+    "phi_atol": 5e-16, "phi_minus_one_rtol": 2e-13
+  },
+  "forward": {
+    "numpy_torch_atol": 2e-11, "numpy_torch_rtol": 2e-10,
+    "original_flux_atol": 2e-12, "original_flux_rtol": 2e-12,
+    "original_flux_reference": "first_passage(discount=0), same path/profile, only checks F_flux/S semantics, not P/C/q0 correctness",
+    "refinement_atol": 5e-8, "refinement_rtol": 2e-7,
+    "outputs": ["P", "F_flux", "S_terminal", "L", "A", "C"],
+    "margin_sweep": [0.0, 1e-6, 0.0001, 0.001, 0.01, 0.05, 0.18, 0.4, 0.8, 1.2],
+    "range_monotonicity_tolerance": 1e-9,
+    "q_independence": "F_flux/A agree across q to 2e-12 absolute/relative",
+    "small_q_continuity": "q=1e-12,1e-6: compare fine P_q and P_0 against epsilon/(1-epsilon)+2e-11, epsilon=q*T/2. No assumed monotone direction in q.",
+    "scope": "Finite fixed sweep, not global finite-quadrature guarantee."
+  },
+  "physical_fd": {
+    "profile": "coarse", "cases": "all 5 paths times 4 q",
+    "inputs": ["all boundary heights", "absolute initial", "drift", "sigma"],
+    "outputs": ["P", "F_flux", "L", "A", "C"],
+    "steps": [1e-6, 5e-7], "coordinate_comparisons": 272, "component_comparisons": 1360,
+    "count": "(2*5+3*8)*4q*2 spacings=272; each perturbation gives all 5 outputs",
+    "reference": "Independent NumPy; b0 perturbations recompute margin=absolute_initial-b0",
+    "atol": 5e-7, "rtol": 2e-6,
+    "gradient_refinement_atol": 2e-6, "gradient_refinement_rtol": 5e-6,
+    "memory": "One scalar graph at a time, released after its component gradients",
+    "detach_control": "Test-only F+detach(A/C)*L at flat q0 must miss at least one path/drift/diffusion FD by >100 times its FD tolerance; never used as production output."
+  },
+  "contact": {
+    "margins": [0.02, 0.01, 0.005, 0.0025, 0.00125, 0.000625, 0.0003125, 0.00015625],
+    "cases": "all 5 paths times 4q; scalar graphs",
+    "evidence": ["right P/P_prime", "m=1-F-S", "entry signed mass jumps", "F_entry_prime", "S_entry_prime", "A", "C_positive", "L_hybrid_entry_prime", "C matching defect", "r0", "chi=A/(sigma^2*C)", "chi_h=chi+a0*r0/sigma^2"],
+    "raw_quotients": ["(1-P)/x^2", "-P_prime/(2*x)"],
+    "raw_predictions": ["chi_h-r0/x", "chi_h-r0/(2*x)"],
+    "corrected_diagnostics": ["(1-P+r0*x)/x^2", "-(P_prime-r0)/(2*x)"],
+    "acceptance": "Fine last three positive margins have finite derivatives and corrected quotients within 2% of chi_h; compare raw quotients to their separate r0 predictions. Preserve earlier margins and linear contamination abs(r0)/(chi*x). No uniform improvement factor or numerical exact-C1 claim.",
+    "fine_last_three_relative_tolerance": 0.02,
+    "r0_absolute_tolerance": "2e-8*max(1,A)",
+    "C_entry_match_rtol": 1e-10,
+    "flat_q0_exact_P_atol": 2e-12, "flat_q0_exact_Pprime_atol": 2e-10,
+    "warning": "Stopped zero gradient is not a right-limit test. Local analytic x^2 restoration does not remove whole-path spatial mass defects."
+  },
+  "batch_interfaces": {
+    "profile": "coarse", "discounts": [0.0, 0.7],
+    "batch": "two nonzero-b0 paths, shared drift/sigma, upstream [0.7,-1.1]; compare values and rowwise-summed gradients",
+    "stopped_mix": "below boundary, exact contact and active row; check values and zero stopped physical value gradients",
+    "translation": 0.7, "velocity_compensation": 0.04,
+    "repeat": "two fresh evaluate/backward calls on same module; no retained q construction graph",
+    "atol": 2e-11, "rtol": 2e-10
+  },
+  "rejections": ["negative/nonfinite q", "trainable q/times", "non-FP64/non-CPU physical tensors", "nonfinite inputs or nonpositive sigma", "invalid path/time/nodes", "local r>2", "abs(a*x/sigma^2)>32", "Mflat/moment nonpositive or nonfinite", "actual alpha>0.9", "C/(T*A) below declared threshold"],
+  "cancellation_fault_test": {
+    "label": "quadrature fault injection, not a legitimate physical point",
+    "point": {"x": 0.18, "a": 0.0, "sigma": 0.3, "h": 1.0, "q": 2.0},
+    "fault": "four times local time weights for hybrid correction only, without changing frozen source or normal evaluations",
+    "expected": "actual correction-fraction/nonpositive-bracket ArithmeticError despite continuous r=2"
+  },
+  "evidence": {"scientific_runs_before_publication": 0, "publish_source_protocol_manifest_before_formal": true, "fresh_atomic_directory": true, "retain_every_stage_and_failure": true, "catch_final_hash_read_errors": true, "no_retry_to_pass": true, "threads": 1, "bytecode_disabled": true, "performance_claim": false, "old_q_positive_qualification_not_reused": true}
+}

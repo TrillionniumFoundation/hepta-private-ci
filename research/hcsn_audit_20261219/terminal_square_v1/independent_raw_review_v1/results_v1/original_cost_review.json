@@ -1,0 +1,115 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "controller": {
+    "schema": "hcsn.terminal-square.controller.v1",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "/dev/shm/hcsn-b963-terminal-square-v1/qualify_terminal_square.py",
+      "/dev/shm/hcsn-b963-terminal-square-v1/results_original_v1"
+    ],
+    "python": "3.12.16",
+    "exit_code": 0,
+    "timed_out": false,
+    "launch_exception": null,
+    "requested_thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "thread_scope": "Environment requests; no native BLAS thread getter or CPU affinity verification.",
+    "wall_seconds": 0.5183024379985,
+    "child_user_seconds": 0.447469,
+    "child_system_seconds": 0.073248,
+    "child_maxrss_bytes_linux": 27840512,
+    "limits": {
+      "address_space_bytes": 1073741824,
+      "cpu_seconds": 60,
+      "wall_timeout_seconds": 120
+    },
+    "source_before": {
+      "README_ZH.md": "4188a205832fbcc2dc82d8134cf214e67c099733e484a23132cea4642dbf17df",
+      "STATIC_PREPARATION.json": "2f15cae3840422dfc93574b5f8576971ee59affa01d1259bcf38633f82f6649e",
+      "TERMINAL_SQUARE_STATIC_REVIEW.json": "4a4d645b240bbdb80a42d723b92293ae9d074efddd192b78f900abbc353baa74",
+      "TERMINAL_SQUARE_STATIC_REVIEW_ZH.md": "26a9587c15d453245fa8cb60d6d3f2dde9af86c5632537ad88896a9e24ade56c",
+      "log_chart.py": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a",
+      "multilayer_edit.py": "ecf03629d59eb62efe256c3e5ec9f84434a3e3e2e53d17b6aabafae49ed97d97",
+      "original_multilayer_protocol.json": "3961c19924c7ba646c8c452703754e4b62a8d004834a8159ac05bbe30f965d80",
+      "protocol.json": "e3f503e751453884b03d77331961383438851278fded504776116f2154875b4b",
+      "qualify_terminal_square.py": "57da3510df763d6bf96e8d8d527afa768e8d25c0a1e17157a9c6df86041c1aa9",
+      "run_once.py": "4137a0762d3113fd1ee71787c2dc1d7ef8f2bce18c10317bea06b1f1e7e0c963",
+      "terminal_square.py": "4a5ec4ca35ff132db951c6f79143b4a42ea41ce56ea841a3409ba959cde51841"
+    },
+    "source_after": {
+      "README_ZH.md": "4188a205832fbcc2dc82d8134cf214e67c099733e484a23132cea4642dbf17df",
+      "STATIC_PREPARATION.json": "2f15cae3840422dfc93574b5f8576971ee59affa01d1259bcf38633f82f6649e",
+      "TERMINAL_SQUARE_STATIC_REVIEW.json": "4a4d645b240bbdb80a42d723b92293ae9d074efddd192b78f900abbc353baa74",
+      "TERMINAL_SQUARE_STATIC_REVIEW_ZH.md": "26a9587c15d453245fa8cb60d6d3f2dde9af86c5632537ad88896a9e24ade56c",
+      "log_chart.py": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a",
+      "multilayer_edit.py": "ecf03629d59eb62efe256c3e5ec9f84434a3e3e2e53d17b6aabafae49ed97d97",
+      "original_multilayer_protocol.json": "3961c19924c7ba646c8c452703754e4b62a8d004834a8159ac05bbe30f965d80",
+      "protocol.json": "e3f503e751453884b03d77331961383438851278fded504776116f2154875b4b",
+      "qualify_terminal_square.py": "57da3510df763d6bf96e8d8d527afa768e8d25c0a1e17157a9c6df86041c1aa9",
+      "run_once.py": "4137a0762d3113fd1ee71787c2dc1d7ef8f2bce18c10317bea06b1f1e7e0c963",
+      "terminal_square.py": "4a5ec4ca35ff132db951c6f79143b4a42ea41ce56ea841a3409ba959cde51841"
+    },
+    "source_identities_unchanged": true,
+    "source_freeze_sha256": "70d9176dac6302ada42164f32bb0f201877560a56f02e93b4cead60c864907d2",
+    "stdout_bytes": 505,
+    "stderr_bytes": 0,
+    "scientific_summary_exists": true
+  },
+  "stdout": {
+    "passed": 886,
+    "failed": 0,
+    "exceptions": 0,
+    "wall_seconds_including_summary": 0.3608388529974036,
+    "phase_seconds_including_summary": {
+      "guard": 0.0011009260015271138,
+      "solver": 0.004448037005204242,
+      "forward": 0.0760733800016169,
+      "checks": 0.0019398040130909067,
+      "io": 0.22414254199611605,
+      "target_and_reference": 0.00044652699943981133
+    },
+    "counts": {
+      "guard_calls": 7,
+      "baseline_forward_calls": 21,
+      "path_forward_calls": 63,
+      "solver_successes": 7,
+      "solver_attempts": 12,
+      "expected_solver_rejections": 5
+    }
+  },
+  "phase_seconds_before_summary": {
+    "guard": 0.0011009260015271138,
+    "solver": 0.004448037005204242,
+    "forward": 0.0760733800016169,
+    "checks": 0.0019398040130909067,
+    "io": 0.22402986599627184,
+    "target_and_reference": 0.00044652699943981133
+  },
+  "phase_seconds_after_summary": {
+    "guard": 0.0011009260015271138,
+    "solver": 0.004448037005204242,
+    "forward": 0.0760733800016169,
+    "checks": 0.0019398040130909067,
+    "io": 0.22414254199611605,
+    "target_and_reference": 0.00044652699943981133
+  },
+  "wall_seconds_before_summary": 0.3601026099968294,
+  "wall_seconds_including_summary": 0.3608388529974036,
+  "unclassified_seconds_including_summary": 0.05268763698040857,
+  "cost_scope": "Nested measurements. Do not add controller and driver wall. Environment thread requests are not native thread/affinity verification. Phase io excludes JSON serialization performed before timed writes."
+}

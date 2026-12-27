@@ -1,0 +1,23 @@
+--- v1/scientific_entry_template.py
++++ v2/scientific_entry.py
+@@ -15,7 +15,7 @@
+ 
+ sys.dont_write_bytecode=True
+ KEY="wsp601614-q147-same939b-adam-20261220-v1"
+-PROTOCOL_SHA256="UNBOUND_COMMON_RESULT_PENDING"
++PROTOCOL_SHA256="eac09cf20c3fd89cbbca8cb32f076e7781ac13d427e691932a8f39c2e2a8b5c2"
+ START_WALL=time.monotonic()
+ 
+ def need(ok,message):
+
+--- v2/run_once_template.py
++++ v2/run_once.py
+@@ -7,7 +7,7 @@
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+-ENVELOPE_SHA256="UNBOUND_SHARED_ADAM_ENVELOPE"
++ENVELOPE_SHA256="3ddea076e3cc3b2fa6f1c99d522f6dd7e168163d6eabd1e26df056b414a80582"
+ START=time.monotonic()
+ CPU_START=time.process_time()
+ SELF_USAGE_START=resource.getrusage(resource.RUSAGE_SELF)

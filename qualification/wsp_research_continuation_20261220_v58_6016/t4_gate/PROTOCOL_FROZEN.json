@@ -1,0 +1,106 @@
+{
+  "SOURCE_ONLY_until_root_admission": true,
+  "entry": {
+    "bytes": 10573,
+    "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/scientific_entry.py",
+    "sha256": "3b0bfa278006ec899af649679bba5bba459c6c3e00ff32a76d07d11e598488d1"
+  },
+  "execution_root": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_phase_one_execution_v4",
+  "key": "wsp601614-gate4-c593-phase-one-separation-20261221-v1",
+  "limits": {
+    "child_AS": 536870912,
+    "child_CPU": [
+      30,
+      31
+    ],
+    "child_FSIZE": 4194304,
+    "child_NOFILE": 64,
+    "child_affinity": [
+      0
+    ],
+    "child_core": 0,
+    "child_nice": 15,
+    "child_wall": 45,
+    "cooperative_CPU": 25,
+    "cooperative_entry_wall": 35,
+    "entry_alarm": 44,
+    "exact_four_ops": 2000000,
+    "normalized_fraction_bits": 8192,
+    "page_rows": 32,
+    "row_actual_bytes": 12288,
+    "scientific_output_total": 16777216,
+    "scientific_single_file": 4194304
+  },
+  "no_science_or_recovery_retry": true,
+  "numeric_status_is_not_exact_proof": true,
+  "problem_spec": {
+    "bytes": 6651,
+    "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/PROBLEM_SPEC_FROZEN.json",
+    "sha256": "b24ae3b940a67bc540a7cb884b1556727d3be6d2b8b18cdd78bdfb330846fd05"
+  },
+  "runtime_binding_scope": "3005 installed files pinned before/after; metadata-only preparation, actual runtime not yet qualified",
+  "runtime_metadata": {
+    "bytes": 813843,
+    "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/provenance/RUNTIME_FILES_FROZEN.json",
+    "sha256": "bc2305e7a4e27203353988e8a0b0f29a53aee827fe460b10c9967df2c6dc3fd2"
+  },
+  "schema": "hepta.gate4.execution-protocol.v4",
+  "scientific_scope": {
+    "LP_calls_max": 1,
+    "candidate_checkpoint_Actor_DP_training_calls": 0,
+    "fixed_saved_rows": 597,
+    "local_advantage_computations": 0,
+    "protected_rows": 593,
+    "support_reconstructions_max": 1,
+    "support_searches": 0,
+    "targets": [
+      330,
+      333,
+      336,
+      339
+    ],
+    "variables": 87
+  },
+  "solver_options": {
+    "disp": false,
+    "dual_feasibility_tolerance": 1e-09,
+    "maxiter": 2000,
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-09,
+    "simplex_dual_edge_weight_strategy": "dantzig",
+    "threads": 1,
+    "time_limit": 10.0
+  },
+  "sources": {
+    "bind_saved_gate_inputs": {
+      "bytes": 5221,
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/source/bind_saved_gate_inputs.py",
+      "sha256": "a907ad460b23c0d39e7e81154ba2eb46d9225b5acb8fcf40c5c832628ebca04e"
+    },
+    "bounded_evidence": {
+      "bytes": 10074,
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/source/bounded_evidence.py",
+      "sha256": "5fee3e2e5c81043d90db98cc7a9ab52565e00e3a12dd714d8b3d51bd5254fe6a"
+    },
+    "exact_gate_posterior": {
+      "bytes": 10324,
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/source/exact_gate_posterior.py",
+      "sha256": "437d13e7bac8618eb38e245ed751f838e8e5969e7b7742b62763be73ce81453b"
+    },
+    "fixed_gate_problem": {
+      "bytes": 3729,
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/source/fixed_gate_problem.py",
+      "sha256": "da8a4e1d4df443d07b0fc3868666f8ff4e8f72cc368ee0cc64ff2c65bf9ec028"
+    },
+    "gate_runtime": {
+      "bytes": 10665,
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/source/gate_runtime.py",
+      "sha256": "c01af0ffbf2e708bdaf90f206a9f234b435a712293c6fb625d5cb37099bcb2ab"
+    },
+    "phase_one_proposal": {
+      "bytes": 3703,
+      "path": "/workspace/scratch/601614ff46a5/wsp_v57_recovery/gate4_runtime_preparation_v4/source/phase_one_proposal.py",
+      "sha256": "f49827a8741f422498c70c0a98e04280e978c9a55fd8a3d82217725300b54160"
+    }
+  }
+}

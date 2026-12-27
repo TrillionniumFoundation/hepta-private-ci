@@ -1,0 +1,123 @@
+{
+  "BP4_policy_sha256": "2fdea4188c14e79ffc9ed142061c34dc3d75a4005c1b008c03ec64982c9801f0",
+  "BP4_sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+  "arms": {
+    "autograd2048": {
+      "audit_root": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/autograd2048",
+      "candidate_sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe",
+      "checkpoint": {
+        "bytes": 17592,
+        "path": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/autograd2048/output/CANDIDATE_FROZEN.safetensors",
+        "sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe"
+      },
+      "original_planning_gate": true,
+      "output_manifest": {
+        "bytes": 44800,
+        "path": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/autograd2048/OUTPUT_MANIFEST.json",
+        "sha256": "69a4d80efbbacc2723734f33f0872087e4c6b84976ad55ee4bb9087ab801dfee"
+      }
+    },
+    "direct": {
+      "audit_root": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/direct",
+      "candidate_sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95",
+      "checkpoint": {
+        "bytes": 17592,
+        "path": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/direct/output/CANDIDATE_FROZEN.safetensors",
+        "sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95"
+      },
+      "original_planning_gate": false,
+      "output_manifest": {
+        "bytes": 44800,
+        "path": "/tmp/wsp601614-original-actor-audit-pair-20261218-v1/direct/OUTPUT_MANIFEST.json",
+        "sha256": "79d148f6458e8ddf1c6debdaf31fdaf7abd0574a61d9ed68ab709a431a2e098b"
+      }
+    }
+  },
+  "counts_fixed": {
+    "frozen_candidates": 2,
+    "model_weight_writes": 0,
+    "new_Actor": 0,
+    "new_backward": 0,
+    "new_entropy": 0,
+    "new_head_forward": 0,
+    "new_integer_dot_oracle": 0,
+    "new_native_calls": 0,
+    "new_optimizer": 0,
+    "new_value_DP": 0,
+    "new_worlds": 0,
+    "states": 71433,
+    "worlds": 161
+  },
+  "execution_root": "/tmp/wsp601614-fixed-head-score-screen-20261218-v2",
+  "formula": {
+    "E": "sum_abs_exact_stored_F32_differences + gamma100*(old_Q49_L1+new_Q49_L1)",
+    "H_contract": "same full H49 bytes, abs(H)<=1, final column positive1, raw dyadic power>=-873",
+    "fixed_terminals": "copied exact original words; E=0",
+    "gamma_denominator": "9007199254740892",
+    "gamma_numerator": 100,
+    "ties": "strict if competitor index is earlier, weak if later",
+    "unchanged_Q_row": "retain both arithmetic error terms"
+  },
+  "formula_review_pin": {
+    "bytes": 2335,
+    "path": "provenance/FORMULA_REVIEWED_ZH.md",
+    "sha256": "1dd9236018f7289c90c1e5733af4e34f27fc66af92bed997bcaa6b231ddfb5a9"
+  },
+  "host": "desktop",
+  "limits": {
+    "AS_bytes": 536870912,
+    "automatic_retry": false,
+    "cpu_count": 1,
+    "hard_CPU_seconds": 30,
+    "one_actual_screen": true,
+    "wall_seconds": 60
+  },
+  "native_inputs": {
+    "bytes": 310977,
+    "path": "/tmp/wsp601614-hia-f64-head-saved71433-20261218-v2/output/INPUTS_FROZEN.json",
+    "sha256": "171de4856f55caf8c6bce5d51f604fa350fcf0292e0619e5c2c1ba978ba6e793"
+  },
+  "native_private_root": "/tmp/wsp601614-hia-f64-head-saved71433-20261218-v2/output/private",
+  "native_protocol": {
+    "bytes": 6820,
+    "path": "/tmp/wsp601614-hia-f64-head-saved71433-20261218-v2/PROTOCOL_FROZEN.json",
+    "sha256": "1415b93e2518a20f69b5dac651eaec0a0fd52c60c3b4a58c3388069738a4c29c"
+  },
+  "native_result": {
+    "bytes": 3902,
+    "path": "/tmp/wsp601614-hia-f64-head-saved71433-20261218-v2/output/RESULT.json",
+    "sha256": "7012382ede07d1c3d89c4bd6ded61c6f28d5067988928e613d3bcfbd7a2c1fc5"
+  },
+  "native_world_results": {
+    "bytes": 161435,
+    "path": "/tmp/wsp601614-hia-f64-head-saved71433-20261218-v2/output/WORLD_RESULTS.json",
+    "sha256": "86ff63bbff3161ef35c8d0c48c3e37f24a409aaa3696e53782a6702e3c9ee2d9"
+  },
+  "original_data_root": "/tmp/wsp2a7-matched161-recovery-v2",
+  "original_master": {
+    "bytes": 452520,
+    "path": "/tmp/wsp2a7-matched161-complete-snapshot-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+    "sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585"
+  },
+  "python_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+  "schema": "hepta.fixed-head-saved-score-screen.v1",
+  "scope": "Exact saved-word sufficient stability masks for future native head contract. Actual original BLAS candidate actions are read only as diagnostics; they are not new native execution. No new model quality or parameter choice.",
+  "source_files": [
+    {
+      "bytes": 2565,
+      "path": "io_support.py",
+      "sha256": "5d0fa5342ee20e04feefdc7343128314e0524554b299a6e5aa91dee9b0881d98"
+    },
+    {
+      "bytes": 7026,
+      "path": "phase2_codec.py",
+      "sha256": "ce02f029ef567c1747652d9cb7a046803339f310d59e8ef35b1a1436f7670d20"
+    },
+    {
+      "bytes": 18681,
+      "path": "screen_saved.py",
+      "sha256": "dab142654274c1bac5a0c293b29f355a44b9bc2fd2f0ae9f31eae434f226ef07"
+    }
+  ],
+  "status": "FROZEN_BEFORE_SAVED_DATA_SCREEN"
+}

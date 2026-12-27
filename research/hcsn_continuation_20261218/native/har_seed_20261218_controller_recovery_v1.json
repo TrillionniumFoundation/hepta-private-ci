@@ -1,0 +1,109 @@
+{
+  "schema": "hcsn.har.controller-recovery.v1",
+  "request_id": "hcsn-har-seed-20261218-t4-v1",
+  "source_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+  "source_commit": "3e03a4b59997ac229d42e29b9a7ba908d9377c21",
+  "records": [
+    {
+      "operation": "execute",
+      "original_controller": {
+        "id": "1a28c38449f-774e-7100",
+        "idempotency_key": "hcsn-r18-har-seed-20261218-execute-v1",
+        "request_digest": "8b63e9632f8841cf3728ba90393ff00affa1070a1712a9f52f6972f731ecaa0d",
+        "created_unix_ms": 1797648827551,
+        "launch_state": "launch_unknown",
+        "launch_error": "Remote launch outcome unavailable"
+      },
+      "retirement": {
+        "state": "retired_unobserved",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "current_process_quiescence_verified": false,
+        "original_request_must_not_be_replayed": true,
+        "retirement_publication_confirmed": true,
+        "fence_sha256": "3437384dda2371454e8e2ecf668f6a09d97afe19deb633156e44cdf2fcd0ab09",
+        "created_unix_ms": 1797648854765,
+        "retirement_observed_unix_ms": 1797648854767
+      }
+    },
+    {
+      "operation": "execute_continuation",
+      "original_controller": {
+        "id": "1a28c392fde-774e-7108",
+        "idempotency_key": "hcsn-r18-har-seed-20261218-execute-after-fence-v1",
+        "request_digest": "8b63e9632f8841cf3728ba90393ff00affa1070a1712a9f52f6972f731ecaa0d",
+        "created_unix_ms": 1797648887774,
+        "launch_state": "launch_unknown",
+        "launch_error": "Remote launch outcome unavailable"
+      },
+      "retirement": {
+        "state": "retired_unobserved",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "current_process_quiescence_verified": false,
+        "original_request_must_not_be_replayed": true,
+        "retirement_publication_confirmed": true,
+        "fence_sha256": "3b839e40235b7b7ec57cf4430039fb8f73996ac344b233f0b2b6c076d702f0a9",
+        "created_unix_ms": 1797648937488,
+        "retirement_observed_unix_ms": 1797648937490
+      }
+    },
+    {
+      "operation": "execute_continuation2",
+      "original_controller": {
+        "id": "1a28c3abf1c-774e-711c",
+        "idempotency_key": "hcsn-r18-har-seed-20261218-execute-after-fence2-v1",
+        "request_digest": "8b63e9632f8841cf3728ba90393ff00affa1070a1712a9f52f6972f731ecaa0d",
+        "created_unix_ms": 1797648989980,
+        "launch_state": "launch_unknown",
+        "launch_error": "Remote launch outcome unavailable"
+      },
+      "retirement": null,
+      "original_status_observation": {
+        "job_id": "1a28c3abf1c-774e-711c",
+        "state": "running",
+        "backend": "systemd",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "terminal_observation": {
+        "job_id": "1a28c3abf1c-774e-711c",
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "provider_state": "failed"
+      }
+    }
+  ],
+  "inspections": [
+    {
+      "operation": "inspect_after_fence",
+      "controller": "1a28c38c3d4-774e-7104",
+      "request_id": "hcsn-har-seed-20261218-t4-v1",
+      "state": "PLANNED",
+      "effects": {},
+      "receipts": {},
+      "source_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824"
+    },
+    {
+      "operation": "inspect_after_fence2",
+      "controller": "1a28c3a098c-774e-7116",
+      "request_id": "hcsn-har-seed-20261218-t4-v1",
+      "state": "PLANNED",
+      "effects": {},
+      "receipts": {},
+      "source_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824"
+    }
+  ],
+  "current_state": "Original cloud request collected after one observed provider submission; failed during dataset preparation before scientific entry",
+  "historical_unknown_is_not_scientific_failure": true,
+  "scientific_submission_count": 1,
+  "private_identifiers_omitted": true,
+  "scientific_entry_started": false,
+  "owned_runtime_release": {
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "updated_at": "2026-12-19T02:59:12.194361+00:00"
+  },
+  "next_seeds_dispatched": false
+}

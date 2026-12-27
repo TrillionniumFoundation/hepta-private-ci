@@ -1,0 +1,82 @@
+{
+  "actual_process_launches": 0,
+  "all_scientific_checks": false,
+  "automatic_retries": 0,
+  "completed": false,
+  "cost": {
+    "actual_model_calls": 0,
+    "actual_model_wall_seconds": 0.0,
+    "billed_compute_units": null,
+    "collect_cli_wall_seconds": 19.365919776959345,
+    "evaluate_cli_wall_seconds": 19.213093815837055,
+    "execute_cli_wall_seconds": 80.408827760024,
+    "identity_checked_downloaded_bytes": 2039131,
+    "identity_checked_downloaded_files": 17,
+    "partial_pip_download_bytes": "Not available as an exact receipt; progress display is rounded.",
+    "plan_cli_wall_seconds": 16.088574747089297,
+    "provider_wall_limit_seconds": 600,
+    "wrapper_wall_seconds": 10.445468611999985
+  },
+  "failure": "install_cpu_torch failed; retained setup logs contain details",
+  "failure_stage": "install_cpu_torch",
+  "fit_calls": 0,
+  "missing_expected_artifacts": [],
+  "observed_setup_error": "ERROR: Could not install packages due to an OSError: [Errno 27] File too large\n\n",
+  "platform_outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "private_raw_artifacts": [
+    {
+      "bytes": 0,
+      "name": "ACTUAL_STDERR.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "ACTUAL_STDOUT.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4318,
+      "name": "BUNDLE.zip",
+      "sha256": "89c4b81c8c59d6d578a0b5323deaf0191f2296912e76623cd0f53e002a141c0a"
+    },
+    {
+      "bytes": 80,
+      "name": "SETUP_STDERR.txt",
+      "sha256": "04c8ad8d521e99e93492fa15eda0db3dff3717de2461d6c3138a8186a6faed4e"
+    },
+    {
+      "bytes": 1784,
+      "name": "SETUP_STDOUT.txt",
+      "sha256": "12fdec43a2401f9605adbc2b65b72ff3da029aad8740e951d2b286c5807d9d0e"
+    },
+    {
+      "bytes": 13945,
+      "name": "TASK_RECEIPT.json",
+      "sha256": "797b0efda8ab2a54c88d4e6053f04dccb9a23c917b54fe7792f44c57afe90d48"
+    }
+  ],
+  "public_redaction": "Owned Colab absolute job paths are replaced by [OWNED_COLAB_JOB] only in textual artifacts; all originals and bundle retained privately.",
+  "release": {
+    "kernel_submit_attempts": 1,
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "runtime_submit_attempts": 1,
+    "updated_at": "2026-12-21T15:37:56.238098+00:00"
+  },
+  "request_id": "pft-local-field-actual-env-repair-95e8-v1",
+  "router_state": "COLLECTED",
+  "schema": "pft.local-field.colab-environment-repair-platform-review.v1",
+  "science_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+  "science_manifest_sha256": "a1568e825cadb79e7324d4094e5864a430d26d24a6a25b55266cab365ca70dba",
+  "third_blob_decoded": false,
+  "third_blob_download_attempts": 0,
+  "wrapper_commit": "84e84897ff07e34a054eca4422214dbc0302b0b6",
+  "wrapper_sha256": "4614907777f79eb2fd96736d5f942bd03c9d6443780aba360d0818650486a3ac"
+}

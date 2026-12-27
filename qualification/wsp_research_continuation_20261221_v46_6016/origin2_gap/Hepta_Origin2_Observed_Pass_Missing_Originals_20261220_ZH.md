@@ -1,0 +1,7 @@
+# Origin-only2：已观察通过，但完整原件缺失
+
+本记录是会话观察的二级整理，不是原始执行回执。根节点报告唯一chunk `5b5e38` exit0：两例通过，实际全局计数和ending source/interpreter/resource门通过，0拒绝，恰一次已绑定origin只读（mode rb、flags0）。我在收到这条结果后尚未读取、封包或保存actual；执行环境更换，根也确认原store丢失。
+
+完整RESULT、CASE_EVENTS、原工具与准入的已知字节数/SHA在同包JSON中保留；这些摘要无法恢复原字节。STARTED、TERMINAL及两流没有可核完整原件。不能伪造STARTED或重建一份看似相同的RESULT，也不能据此宣称完整实际资格证据仍可复用。
+
+安全保留的是准备包：Library libfile_fde3_f-a6f7583738f88191b287e0188780db65_8da960a3c0b48191a74898256d846263，37172 B，SHA256 46710356a5a0b3848f12e1516da81d2efbb2c1c98cce201e12f23de4b4499126。旧18、loader6、origin2全部不重跑；前两次整体失败也不改写。本记录只保存已观察状态与证据缺口，不补造丢失的原始过程。

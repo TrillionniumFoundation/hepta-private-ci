@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.pft.fixed-endpoint-covariance-full-static-review.v1",
+  "date": "2026-12-22",
+  "status": "STATIC_REVIEW_PASS_READY_FOR_ROOT_SOURCE_FREEZE",
+  "reviewer": "theory_continuation",
+  "source_blobs": {
+    "metric_core": "74eb7f57b8481a8001422425928526423f2dfd5b",
+    "independent_checks": "f9fae98eef0dc0e2a2c4aead93939982bcb1210b",
+    "build_candidate": "5650d5e386c88d3097697f14a4716ed1294cddbe",
+    "evaluate_fresh": "111f1c967a2beae1e352af3849c103fd63bbf505",
+    "execution_support": "f8d048646cc3e356cb6fabfd9ae5e687bd5e31e1",
+    "run_stage": "3722c29ed2bc78d5f7d5a58239c0a8f85001d939",
+    "launch_stage": "d384209d6e68cde700ea28a7009365f9f6199356",
+    "protocol": "76c0dee3d9363930b64d4e07f0b3ec106be8043f",
+    "reused_prior_boundary_runner": "a4f6410088ef89a5ff040c804e17e3618a45aeca"
+  },
+  "protocol_sha256_as_supplied": "36f1de792596b460fd192979871869542d79438b73dbd0b7e5a98ac336e69bca",
+  "blocking_findings": [],
+  "confirmed": [
+    "Original fixed D/right_E/H/P and cached64 training hidden rows are input-SHA pinned; no endpoint retuning.",
+    "Positive finite trace/epsilon and full-rank admission precede the Cholesky construction.",
+    "Cholesky/SVD orientation and original-coordinate independent KKT are algebraically correct.",
+    "F64 risk identities13-15 are evaluated only for the ideal fixed-D construction.",
+    "Stored F32 risk separately uses archived/new F32 coefficient differences from the frozen parent in F64 arithmetic on cached X.",
+    "Native output-head copy is read back for value equality and backbone persistent-state identity is checked.",
+    "Known eight-token target rollout is an actual autoregressive native F32 run; finite protection uses cached head scores plus one article full-forward probe.",
+    "The construction stage contains no validation dataset access.",
+    "Evaluation verifies protocol/source binding, nine saved construction files, published-commit declaration and actual AQ array SHA before any validation-file open/hash/download.",
+    "Prior development16 and stage-B16 selections use the same fixed seeds/eligibility/exclusion algorithm as reviewed earlier; fresh8 uses fixed seed2026122214 and SHA/prefix disjointness with no redraw.",
+    "Fresh evaluation shares one backbone observation among parent/AE/AQ heads and preserves the original AQ as sole primary candidate.",
+    "Mean/worst-quarter task metrics and parent-to-candidate KL are separately checked via F64 full-vocabulary score reconstruction and SciPy logsumexp.",
+    "Primary success requires construction/native conditions plus fresh mean<=0, worst-two mean<=0, and mean KL<=0.01; failed outcomes do not choose a fallback or change thresholds.",
+    "Named kernel counters now include four full-vocabulary constraint GEMM and80 rows, two eigvalsh,100 independent block GEMM, native and independent metric normalizers.",
+    "Source states named operations are not an exhaustive internal BLAS count; complete child/phase costs include the remaining work.",
+    "Partial counters become unknown on exceptions; materialized artifacts, tracebacks and supervisor receipts are retained without automatic rerun."
+  ],
+  "expected_successful_model_counts": {
+    "construct_given_original_64_token_prefix": {
+      "backbone_calls": 9,
+      "full_model_calls": 9,
+      "head_calls": 12,
+      "head_rows": 788,
+      "head_module_calls": 10,
+      "head_module_rows": 708,
+      "functional_head_calls": 2,
+      "functional_head_rows": 80,
+      "input_tokens": 668,
+      "head_parameter_writes": 1
+    },
+    "fresh_evaluate": {
+      "backbone_calls": 2,
+      "full_model_calls": 0,
+      "head_calls": 4,
+      "head_rows": 48,
+      "head_module_calls": 3,
+      "head_module_rows": 32,
+      "functional_head_calls": 1,
+      "functional_head_rows": 16,
+      "input_tokens": 1024,
+      "head_parameter_writes": 1
+    },
+    "scope": "Derived from frozen control flow, not observed measurements; actual runtime counts remain to be checked."
+  },
+  "nonblocking_note": {
+    "topic": "bitwise terminology",
+    "detail": "np.array_equal treats +0 and -0 as equal. If strict byte-level reconstruction/write identity is claimed, use the existing array SHA helper. This has no effect on real-valued logit-risk algebra."
+  },
+  "performed": {
+    "static_source_read": true,
+    "scientific_execution": false,
+    "new_validation_read": false,
+    "model_inference": false,
+    "fit": false,
+    "git_ref_update": false
+  },
+  "scope_limits": [
+    "F64 diagnostics are not interval proofs.",
+    "Reduced cached training logit risk does not guarantee unseen CE/NDU.",
+    "Nine-file binding includes a root-publisher commit readback declaration; the evaluator does not independently fetch GitHub.",
+    "Source freeze readiness is not execution authorization; root GO remains separate."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "profile": {
+    "action_cost_escalate": 0.5,
+    "action_cost_wrong": 3,
+    "action_head_trainable": true,
+    "action_target": "FROZEN_PARENT_ANSWER_CORRECTNESS_ACT_VS_ESCALATE",
+    "action_target_is_trade_permission": false,
+    "action_targets": {
+      "act_head.2": {
+        "cols": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "rank": 1,
+        "rows": [
+          0,
+          1
+        ]
+      }
+    },
+    "dtype": "float32",
+    "global_relative_limit": 0.0025,
+    "max_len": 1024,
+    "maximum_effective_coordinates": 3968,
+    "native_max_effective_deltas": 4096,
+    "organ_adapter": "FROZEN_IDENTITY",
+    "per_layer_relative_limit": 0.005,
+    "precision_policy": "EXPLICIT_FP32_RUNTIME_PROFILE",
+    "schema": "heptatrader.laya-resident-profile.v1",
+    "targets": {
+      "scorer.1": {
+        "rank": 2,
+        "rows": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "scorer.3": {
+        "rank": 1,
+        "rows": [
+          0
+        ]
+      }
+    }
+  },
+  "action_training_profile": {
+    "action_distribution_scope": {
+      "execution_success_probability": false,
+      "future_original_observation_validation_required": true,
+      "gradient_population": "DISJOINT_LABEL_BALANCED_CLOSED_PARENT_CORRECTNESS_PAIRS",
+      "natural_population_correct_probability_calibrated": false,
+      "temperature_population": "FROZEN_SELECTED_CLOSED_PARENT_ROWS"
+    },
+    "action_gradient_target": "ACT_ADAPTER_ONLY_SEPARATE_OPTIMIZER",
+    "action_head_trade_permission": false,
+    "action_optimizer_admitted": true,
+    "action_refusal_reason": null,
+    "action_temperature_training_only": 2688.9150390625,
+    "batch_balance_strategy": "DISJOINT_ONE_ACT_ONE_ESCALATE_UNWEIGHTED_CE",
+    "broker_orders_sent": 0,
+    "closed_action_source_id": "42b35ca1ba056dd6d72d8c2fcdeb4dac8ff20304c9a2c181fe3fd6691fc9bf18",
+    "labels": {
+      "ACT_correct": 20,
+      "ESCALATE_wrong": 20
+    },
+    "model_promotion": false,
+    "price_learning_not_disallowed": true,
+    "price_population_filtered_by_action_labels": false,
+    "profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+    "raw_pretrained_action_logit_interface_unchanged": true,
+    "schema": "heptatrader.laya-resident-action-v2-research.v1",
+    "train_cutoff_ms": 1792623155574,
+    "training_p90_abs_action_logit_margin": 2688.9150390625,
+    "training_row_ids_digest": "b2622dc57a8a6c692d00ed9c54f42e7571fd0e0962d4a7578722512cb5f4fdd0",
+    "training_rows": 40
+  },
+  "action_phase_profile": {
+    "encoder_parameters_updated": false,
+    "epochs": 4,
+    "gradient_norm_cap": 1,
+    "loss_weight": 0.1,
+    "max_optimizer_steps": 80,
+    "max_pairs": 20,
+    "max_unique_rows": 40,
+    "optimizer": "SEPARATE_ACT_ONLY_AdamW",
+    "price_parameters_updated": false,
+    "repeated_presentations_are_new_independent_rows": false
+  },
+  "action_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+  "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.hcsn.renewal-cusp.qualification-summary.v1",
+  "generated_utc": "2026-12-18T09:23:57.974537+00:00",
+  "source_commit": "b71f578c255c8958aac663ba527c6d284b080dea",
+  "overall_passed": false,
+  "process_exit_code": 1,
+  "source_unchanged_and_matches_frozen": true,
+  "development_status": "6/7 retained unchanged; one N64 improvement hypothesis failure. No development replay.",
+  "paths": [
+    {
+      "case": "flat",
+      "passed": false,
+      "failed_checks": [
+        "corrected_finest_time_count_change"
+      ],
+      "corrected_mean_256_384": 1.2533577069382709,
+      "baseline_mean_256_384": 1.2533577069382709,
+      "corrected_time_change_128_to_256": 0.0002791308374130441,
+      "baseline_time_change_128_to_256": 0.0002791308374130441,
+      "time_change_ratio_corrected_over_baseline": 1.0,
+      "spatial_count_change": 5.362599253544431e-12,
+      "spatial_intensity_change": 5.024092253336221e-12,
+      "no_reset_corrected_error": -2.6053719459628866e-07,
+      "no_reset_baseline_error": -2.6053719470731096e-07,
+      "no_reset_error_ratio": 0.9999999995738715
+    },
+    {
+      "case": "hump",
+      "passed": false,
+      "failed_checks": [
+        "corrected_finest_time_count_change"
+      ],
+      "corrected_mean_256_384": 1.3632622026388403,
+      "baseline_mean_256_384": 1.3635744383248039,
+      "corrected_time_change_128_to_256": 0.00031159413649928247,
+      "baseline_time_change_128_to_256": -0.0002484176829782303,
+      "time_change_ratio_corrected_over_baseline": 1.2543154447124787,
+      "spatial_count_change": 5.071942865697565e-12,
+      "spatial_intensity_change": 4.129585562395732e-12,
+      "no_reset_corrected_error": -7.536533394025824e-07,
+      "no_reset_baseline_error": 8.959524378993056e-05,
+      "no_reset_error_ratio": 0.008411756110286784
+    },
+    {
+      "case": "alternating",
+      "passed": false,
+      "failed_checks": [
+        "corrected_finest_time_count_change"
+      ],
+      "corrected_mean_256_384": 1.2552699240721676,
+      "baseline_mean_256_384": 1.2553353305315587,
+      "corrected_time_change_128_to_256": 0.00038820204669032243,
+      "baseline_time_change_128_to_256": 0.00026971772346184864,
+      "time_change_ratio_corrected_over_baseline": 1.4392900907946204,
+      "spatial_count_change": 5.487166276907374e-12,
+      "spatial_intensity_change": 6.486700065977402e-12,
+      "no_reset_corrected_error": -9.591861756086395e-06,
+      "no_reset_baseline_error": -3.316300375866277e-05,
+      "no_reset_error_ratio": 0.28923380481120714
+    }
+  ],
+  "path_passes": 0,
+  "path_count": 3,
+  "grids_producing_valid_outputs": 12,
+  "grid_count": 12,
+  "no_reset_reference_passes": 3,
+  "local_asymptotic_passes": 3,
+  "maximum_last_local_scaled_error": 0.002823224686032688,
+  "maximum_adaptive_error_estimate": 9.126514105765936e-13,
+  "sqrt_error_checks_passed": 6,
+  "maximum_sqrt_identity_error": 1.9542202057964975e-14,
+  "domain_checks_passed": 3,
+  "flat_affine_count_absolute_error": 4.048505306109007e-06,
+  "body_seconds_after_imports": 37.088456372999644,
+  "process_wall_seconds": 39.131192427000315,
+  "raw_summary": "results/run_v1/summary.json",
+  "execution_receipt": "results/execution_run_v1.json",
+  "interpretation": "The frozen panel did not qualify at the declared time-refinement threshold. Some independent references pass and cusp correction improves nonflat no-reset CDF checks; these do not erase the repeated-event time-refinement failures. No further experiments or tolerance changes."
+}

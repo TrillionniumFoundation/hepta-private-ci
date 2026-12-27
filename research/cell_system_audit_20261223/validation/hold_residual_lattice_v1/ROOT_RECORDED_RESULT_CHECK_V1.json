@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Read-only original record consistency; no planner/oracle/native/scientific execution",
+  "results": {
+    "hold": {
+      "records": 58,
+      "complete_returns": 16,
+      "B256_original_preserved": 4,
+      "counts": {
+        "claimed_optional_attempts": 16,
+        "generic_calls": 18,
+        "generic_completed": 16,
+        "generic_rejected": 2,
+        "hold_attempts": 8,
+        "merge_attempts": 6,
+        "natural_complete_merges": 3,
+        "reused_claim_rejections": 1,
+        "roster_rows": 20
+      },
+      "all_recorded_work_decompositions_within_budget": true,
+      "wall_ns": 67792740,
+      "native": 0
+    },
+    "lattice": {
+      "entry_return_pairs": 324,
+      "all_recorded_full_returns_64B": true,
+      "original_main_calls_identical_except_timer": 309,
+      "new_hard_limit_control_calls": 15,
+      "failed_round_calls": 309,
+      "cumulative_confirmed_calls": 633,
+      "phases": 32,
+      "expected_rejections": 49,
+      "wall_ns": 220575284
+    }
+  }
+}

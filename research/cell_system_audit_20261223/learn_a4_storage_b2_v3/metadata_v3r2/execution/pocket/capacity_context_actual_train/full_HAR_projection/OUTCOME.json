@@ -1,0 +1,7 @@
+{
+  "ended_ns": 2311436886188325,
+  "kind": "EXCEPTION",
+  "message": "actual scientific shared profile",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3r2-20261223/metadata_runtime.py\", line 134, in call\n    value = operation()\n  File \"/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3r2-20261223/identity_cases.py\", line 126, in <lambda>\n    lambda: raw_projection.original_invocation(original_input, config[\"a2_qualification\"],\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        None, capacity_config=config), ARTIFICIAL_ERROR)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/source-copy/source/raw_projection.py\", line 26, in original_invocation\n    require(profile[\"source_kind\"] == \"har_science\"\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            and read(root / \"SHARED_PROFILE.bytes\", 65536) == profile_raw, \"actual scientific shared profile\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/alex/work/cell-fcf2-learn-a4-b2-identity-metadata-v3-20261223/source-copy/source/bindings.py\", line 24, in require\n    raise ValueError(message)\nValueError: actual scientific shared profile\n",
+  "type": "ValueError"
+}

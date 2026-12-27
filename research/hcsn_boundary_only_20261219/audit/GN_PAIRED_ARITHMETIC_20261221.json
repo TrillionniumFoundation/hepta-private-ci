@@ -1,0 +1,784 @@
+{
+  "schema": "hcsn.saved-gn.arithmetic-evidence.v1",
+  "evidence_status": "valid",
+  "cases": [
+    {
+      "case_dir": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/development_ac23_level0",
+      "evidence_status": "valid",
+      "arms": {
+        "latent_bp": {
+          "fits": [
+            {
+              "qa_contract": "scalar_objective",
+              "primitive_work_complete": true
+            },
+            {
+              "qa_contract": "scalar_objective",
+              "primitive_work_complete": true
+            },
+            {
+              "qa_contract": "scalar_objective",
+              "primitive_work_complete": true
+            }
+          ],
+          "scientific_decision_complete": true,
+          "raw_prefix_loss_checked": true,
+          "scientific_gate_pass": true,
+          "prediction_coverage": "complete",
+          "metrics": {
+            "train": {
+              "forecast_rmse": 2.072287490301377e-06,
+              "clean_prefix_rmse": 8.114941264644917e-06,
+              "mass_error": 8.881784197001252e-16,
+              "initial_state_mean_l1_error": 0.36277113891354834,
+              "normalized_prefix_loss": 8.231533966079606e-08
+            },
+            "new": {
+              "forecast_rmse": 4.919175560629837e-06,
+              "clean_prefix_rmse": 3.72899217992905e-06,
+              "mass_error": 1.3322676295501878e-15,
+              "initial_state_mean_l1_error": 0.5050267774745125,
+              "normalized_prefix_loss": 1.7381728347465007e-08
+            }
+          },
+          "primitive_work_complete": true,
+          "counter_scope": "Shared trace counters cover fits and forecasts; GN-only call/cache counters cover GN fits only. Forecasts use the legacy wrapper.",
+          "selected_attempts": [
+            0,
+            1,
+            0
+          ],
+          "optimizer_successes": [
+            [
+              false,
+              false
+            ],
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "counts": {
+            "finite_cell_steps": 284016,
+            "forward_trajectories": 2222,
+            "gradient_evaluations": 1221,
+            "local_adjoint_steps": 277824,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6,
+            "reverse_trajectories": 2177,
+            "scalar_qvi_solves": 284016,
+            "scalar_root_iterations": 14817632
+          },
+          "reported_exclusive_seconds": 143.53420066699618,
+          "reported_inclusive_seconds": 144.23816487699514
+        },
+        "latent_gn": {
+          "fits": [
+            {
+              "residual_direction_maximum_error": 8.071886041516318e-12,
+              "scalar_loss_direction_maximum_error": 2.6921433832205466e-12,
+              "full_matrix_reconstruction": false,
+              "qa_contract": "normalized_residual",
+              "primitive_work_complete": true
+            },
+            {
+              "residual_direction_maximum_error": 1.1766363924858858e-11,
+              "scalar_loss_direction_maximum_error": 7.644197774769879e-13,
+              "full_matrix_reconstruction": false,
+              "qa_contract": "normalized_residual",
+              "primitive_work_complete": true
+            },
+            {
+              "residual_direction_maximum_error": 9.72593322068685e-12,
+              "scalar_loss_direction_maximum_error": 1.0371252467944458e-12,
+              "full_matrix_reconstruction": false,
+              "qa_contract": "normalized_residual",
+              "primitive_work_complete": true
+            }
+          ],
+          "scientific_decision_complete": true,
+          "raw_prefix_loss_checked": true,
+          "scientific_gate_pass": true,
+          "prediction_coverage": "complete",
+          "metrics": {
+            "train": {
+              "forecast_rmse": 6.761997995872769e-10,
+              "clean_prefix_rmse": 1.8296774272593887e-09,
+              "mass_error": 1.5543122344752192e-15,
+              "initial_state_mean_l1_error": 0.19037138698865078,
+              "normalized_prefix_loss": 4.18464935977817e-15
+            },
+            "new": {
+              "forecast_rmse": 5.903353437345228e-09,
+              "clean_prefix_rmse": 9.072054434187877e-09,
+              "mass_error": 1.1102230246251565e-15,
+              "initial_state_mean_l1_error": 0.43451019712582045,
+              "normalized_prefix_loss": 1.0287771457108488e-13
+            }
+          },
+          "primitive_work_complete": true,
+          "counter_scope": "Shared trace counters cover fits and forecasts; GN-only call/cache counters cover GN fits only. Forecasts use the legacy wrapper.",
+          "selected_attempts": [
+            1,
+            0,
+            0
+          ],
+          "optimizer_successes": [
+            [
+              true,
+              true
+            ],
+            [
+              false,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "counts": {
+            "batched_cell_steps": 183408,
+            "block_jacobian_calls": 1441,
+            "block_jacobian_trajectories": 1441,
+            "cache_hits": 641,
+            "evaluation_requests": 1456,
+            "finite_cell_steps": 184608,
+            "forward_calls": 1441,
+            "forward_trajectories": 1446,
+            "gradient_evaluations": 0,
+            "incomplete_work_calls": 0,
+            "local_adjoint_steps": 0,
+            "local_tangent_steps": 4344240,
+            "loss_evaluations": 0,
+            "optimizer_calls": 6,
+            "paired_evaluations": 815,
+            "reverse_trajectories": 0,
+            "scalar_qvi_solves": 184608,
+            "scalar_root_iterations": 9617750
+          },
+          "reported_exclusive_seconds": 97.56299964399659,
+          "reported_inclusive_seconds": 98.26696385399555
+        }
+      },
+      "issues": [],
+      "scope": [
+        "No optimizer, model, forward replay, derivative replay or experimental RNG is imported or executed.",
+        "Selected normalized prefix losses, decoded initial states and future diagnostics are recomputed from saved arrays.",
+        "Other endpoint losses and QA Jacobian products are retained measurements checked for internal consistency.",
+        "Full QA residuals/Jacobians were not saved; full J.T@r and matrix digests cannot be independently reconstructed.",
+        "Snapshot bytes are joined to local ac23 Git objects; publication, timestamps, execution order and absence of unrecorded access are not attested.",
+        "ac23 reopened the input after hashing; saved observations and outputs establish consistency, not chronology or elimination of that TOCTOU concern.",
+        "Unknown failed-call work, unallocated process time and excluded persistence costs are not replaced by zeros.",
+        "This is already observed development, with different QA/optimizers/budgets; no qualification or pure-mode speed attribution follows."
+      ],
+      "seed": 6203,
+      "level": 0,
+      "noise_std": 0,
+      "source_identity": {
+        "status": "verified_against_local_git",
+        "commit": "ac23f69e62cc1876ae1a5665ff242c9bf6bca516",
+        "tree": "ef47693d6d0ca6852d49fbceb354826cedc6168b",
+        "saved_observations_sha256": "bf7c27fa316beb4ca98049c638a13c3b9e32d96a5415d7ce2bb3ff430e75a0ad",
+        "helper_sha256": "33722478b06b85750cf0773e474193ca6ba6408623f97db28dc522db6400b496"
+      },
+      "paired_start_gradient_comparisons": 2,
+      "costs": {
+        "reported_common_seconds": 0.7039642099989578,
+        "reported_stage_seconds_once": 241.80116452099173,
+        "process_wall_seconds_before_final_save": 241.8044282560004,
+        "unallocated_process_seconds": 0.0032637350086588413,
+        "template_seconds": null,
+        "template_qvi_solves_not_in_stage_counts": 3,
+        "template_root_iterations": null,
+        "arm_report_write_seconds": null,
+        "final_save_seconds": null,
+        "full_standalone_cost_known": false,
+        "unallocated_scope": "Includes template construction, arm-report persistence and other gaps; no component runtime is inferred.",
+        "process_scope": "Includes template and arm reports, excludes final result save; recorded clocks are not independently timed."
+      },
+      "counted_stage_work": {
+        "batched_cell_steps": 183408,
+        "block_jacobian_calls": 1441,
+        "block_jacobian_trajectories": 1441,
+        "cache_hits": 641,
+        "evaluation_requests": 1456,
+        "finite_cell_steps": 468624,
+        "forward_calls": 1441,
+        "forward_trajectories": 3668,
+        "gradient_evaluations": 1221,
+        "incomplete_work_calls": 0,
+        "local_adjoint_steps": 277824,
+        "local_tangent_steps": 4344240,
+        "loss_evaluations": 24,
+        "optimizer_calls": 12,
+        "paired_evaluations": 815,
+        "reverse_trajectories": 2177,
+        "scalar_qvi_solves": 468624,
+        "scalar_root_iterations": 24435382
+      },
+      "counted_stage_work_scope": "Sum of recorded stages only; template solves excluded. GN-only counters do not count BP or legacy forecast calls.",
+      "consumed_files": [
+        {
+          "path": "latent_bp_before_forecast.json",
+          "bytes": 2204381,
+          "sha256": "3a6d06c1832fb7924cad1f7087cd3553824c622ca7d3cbb6a22551ee22849144"
+        },
+        {
+          "path": "latent_bp_calibration0_before_forecast.json",
+          "bytes": 737787,
+          "sha256": "9e4c97560a1c99e23e30fab8eaa89b35735b3ef9edf454b31c8c60f0052fc588"
+        },
+        {
+          "path": "latent_bp_calibration1_before_forecast.json",
+          "bytes": 387996,
+          "sha256": "de9aeba9523f6712b8de689e6bb2ec0a32e9865596caf723e205c5a2587da77c"
+        },
+        {
+          "path": "latent_bp_new_forecast.npz",
+          "bytes": 3829,
+          "sha256": "e0cade8e7a1a01df80533f4be50902ff9e80e322a2eb864f0bafe391d11883d0"
+        },
+        {
+          "path": "latent_bp_report.json",
+          "bytes": 2736,
+          "sha256": "77411fc5506542c31375a7a52fd3be626ea9af80090501ddaa063786c58ba303"
+        },
+        {
+          "path": "latent_bp_train_forecast.npz",
+          "bytes": 5265,
+          "sha256": "4dcce976e64218176e61911068be97d2f18284d033cb3f226485f795566b63c5"
+        },
+        {
+          "path": "latent_gn_before_forecast.json",
+          "bytes": 3570998,
+          "sha256": "915cf657643ca76bc56a271f45430ec59ed3586b58904b2db49e71b4f39a757a"
+        },
+        {
+          "path": "latent_gn_calibration0_before_forecast.json",
+          "bytes": 2028990,
+          "sha256": "ab63c33da57d40bd9be98084c2b52210523e51617ca5e394e1d1ac10be040c69"
+        },
+        {
+          "path": "latent_gn_calibration1_before_forecast.json",
+          "bytes": 462474,
+          "sha256": "ce87674accd210dd68afbfcfead6c5b82e766ca44fbf18b0ed3057860b82f314"
+        },
+        {
+          "path": "latent_gn_new_forecast.npz",
+          "bytes": 3819,
+          "sha256": "14e6a808251783f5b38d10747062172df47c0eb1991c2f0383715ab7abdd6210"
+        },
+        {
+          "path": "latent_gn_report.json",
+          "bytes": 3442,
+          "sha256": "393d99ee5f032d2815c04f45d201a84fbf25d33cdc163cca732b6232dc174f92"
+        },
+        {
+          "path": "latent_gn_train_forecast.npz",
+          "bytes": 5190,
+          "sha256": "85745dd2b1f6ffeabb163c00f8ae74da6e8b8fd6a3e0375682a698482d9406b3"
+        },
+        {
+          "path": "observations.npz",
+          "bytes": 81753,
+          "sha256": "bf7c27fa316beb4ca98049c638a13c3b9e32d96a5415d7ce2bb3ff430e75a0ad"
+        },
+        {
+          "path": "receipt.json",
+          "bytes": 7809,
+          "sha256": "6d187ce9d6383da71449fd31117d03b5fad331a6dde6869aa8d3c0cc17128ae6"
+        },
+        {
+          "path": "result.json",
+          "bytes": 7294,
+          "sha256": "244e409f8381f62b31015039b0fdc18410785fde5ca5024f6d3459b7eb8e09f5"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+          "bytes": 10630,
+          "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+          "bytes": 9004,
+          "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+          "bytes": 13557,
+          "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+          "bytes": 10717,
+          "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/PROTOCOL.json",
+          "bytes": 1566,
+          "sha256": "8b655d3d533bc6f128c6776ab99a1c5a7ecafa25b3077dd9da8b34fdb229e35e"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+          "bytes": 14850,
+          "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/run_training.py",
+          "bytes": 13608,
+          "sha256": "a2f17d3c49a2a66caca407f0f1e5efcec08aed87454e96de5343cf1d0ac1c2d4"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/test_qvi_dynamic.py",
+          "bytes": 11289,
+          "sha256": "5337b1b7d67ed917441e9f6a6cc1323718460775f749a07aef198647701270f5"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/DEVELOPMENT_PROTOCOL.json",
+          "bytes": 2863,
+          "sha256": "dacaa33848e4ccd31a66e42f206f504a882db87229a3683b7692e9fa0ec68289"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/fit_gn.py",
+          "bytes": 15699,
+          "sha256": "c14d8b106c353bdf2f34c1403953a88f9dc52a12b22e560cfa3f06b78638c688"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/run_saved_development.py",
+          "bytes": 11481,
+          "sha256": "91a8520044713d5ed76ecfd2cddcc24c19e294bbe51a398185f2b2bd3ce59a5b"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/test_fit_gn.py",
+          "bytes": 15556,
+          "sha256": "0956f40fef0af07941a2b5b2841307fa7119f1507da0a4f92d775f51edf2ec61"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/PROTOCOL.json",
+          "bytes": 3879,
+          "sha256": "bcce3383b935d27b85b0939a3dd8f6cd8783a85b8691d4ac9969eb5ce5918b67"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/block_jacobian.py",
+          "bytes": 9417,
+          "sha256": "9f339d0168dff96f9aef79d2e62a1ec4912aef40eca91434d9d37b9082a19f6c"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/latent_fit.py",
+          "bytes": 14153,
+          "sha256": "a3c061b5fe03918074d339fb48755acc70be706e0d67247343fb35800333df61"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/run_forecast.py",
+          "bytes": 13801,
+          "sha256": "887b153eaa3e3db530b9b7b11ee37e635528130e6bca128240f29a2fc144cbe8"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/test_latent_fit.py",
+          "bytes": 13393,
+          "sha256": "9abd2da5ba1a8bbb1d21c51d55f7a16667629006b279feecd182ba7608051455"
+        }
+      ]
+    },
+    {
+      "case_dir": "research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/development_ac23_level1",
+      "evidence_status": "valid",
+      "arms": {
+        "latent_bp": {
+          "fits": [
+            {
+              "qa_contract": "scalar_objective",
+              "primitive_work_complete": true
+            },
+            {
+              "qa_contract": "scalar_objective",
+              "primitive_work_complete": true
+            },
+            {
+              "qa_contract": "scalar_objective",
+              "primitive_work_complete": true
+            }
+          ],
+          "scientific_decision_complete": true,
+          "raw_prefix_loss_checked": true,
+          "scientific_gate_pass": true,
+          "prediction_coverage": "complete",
+          "metrics": {
+            "train": {
+              "forecast_rmse": 1.166464527070732e-06,
+              "clean_prefix_rmse": 8.989348113293987e-06,
+              "mass_error": 1.1102230246251565e-15,
+              "initial_state_mean_l1_error": 0.37844140858050707,
+              "normalized_prefix_loss": 1.979374992978564e-07
+            },
+            "new": {
+              "forecast_rmse": 2.769341630410841e-06,
+              "clean_prefix_rmse": 5.318418166462348e-06,
+              "mass_error": 8.881784197001252e-16,
+              "initial_state_mean_l1_error": 0.49795391043232584,
+              "normalized_prefix_loss": 9.269416847482503e-08
+            }
+          },
+          "primitive_work_complete": true,
+          "counter_scope": "Shared trace counters cover fits and forecasts; GN-only call/cache counters cover GN fits only. Forecasts use the legacy wrapper.",
+          "selected_attempts": [
+            1,
+            1,
+            0
+          ],
+          "optimizer_successes": [
+            [
+              false,
+              false
+            ],
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "counts": {
+            "finite_cell_steps": 309792,
+            "forward_trajectories": 2468,
+            "gradient_evaluations": 1437,
+            "local_adjoint_steps": 303600,
+            "loss_evaluations": 24,
+            "optimizer_calls": 6,
+            "reverse_trajectories": 2423,
+            "scalar_qvi_solves": 309792,
+            "scalar_root_iterations": 16170551
+          },
+          "reported_exclusive_seconds": 162.62316350900073,
+          "reported_inclusive_seconds": 163.6592652380059
+        },
+        "latent_gn": {
+          "fits": [
+            {
+              "residual_direction_maximum_error": 7.985149867717478e-12,
+              "scalar_loss_direction_maximum_error": 1.7880770648848188e-12,
+              "full_matrix_reconstruction": false,
+              "qa_contract": "normalized_residual",
+              "primitive_work_complete": true
+            },
+            {
+              "residual_direction_maximum_error": 9.785208450810434e-12,
+              "scalar_loss_direction_maximum_error": 1.2352931177961324e-12,
+              "full_matrix_reconstruction": false,
+              "qa_contract": "normalized_residual",
+              "primitive_work_complete": true
+            },
+            {
+              "residual_direction_maximum_error": 1.1235779667773116e-11,
+              "scalar_loss_direction_maximum_error": 8.296202266833141e-13,
+              "full_matrix_reconstruction": false,
+              "qa_contract": "normalized_residual",
+              "primitive_work_complete": true
+            }
+          ],
+          "scientific_decision_complete": true,
+          "raw_prefix_loss_checked": true,
+          "scientific_gate_pass": true,
+          "prediction_coverage": "complete",
+          "metrics": {
+            "train": {
+              "forecast_rmse": 1.9040665788497977e-06,
+              "clean_prefix_rmse": 4.1427811770652285e-06,
+              "mass_error": 1.1102230246251565e-15,
+              "initial_state_mean_l1_error": 1.0818579482679909,
+              "normalized_prefix_loss": 1.0471037000307903e-07
+            },
+            "new": {
+              "forecast_rmse": 1.5058644190166851e-06,
+              "clean_prefix_rmse": 4.668872919494015e-06,
+              "mass_error": 8.881784197001252e-16,
+              "initial_state_mean_l1_error": 1.574861556193759,
+              "normalized_prefix_loss": 8.795094497991413e-08
+            }
+          },
+          "primitive_work_complete": true,
+          "counter_scope": "Shared trace counters cover fits and forecasts; GN-only call/cache counters cover GN fits only. Forecasts use the legacy wrapper.",
+          "selected_attempts": [
+            1,
+            1,
+            1
+          ],
+          "optimizer_successes": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ],
+          "counts": {
+            "batched_cell_steps": 181200,
+            "block_jacobian_calls": 1379,
+            "block_jacobian_trajectories": 1379,
+            "cache_hits": 561,
+            "evaluation_requests": 1262,
+            "finite_cell_steps": 182400,
+            "forward_calls": 1379,
+            "forward_trajectories": 1384,
+            "gradient_evaluations": 0,
+            "incomplete_work_calls": 0,
+            "local_adjoint_steps": 0,
+            "local_tangent_steps": 4356240,
+            "loss_evaluations": 0,
+            "optimizer_calls": 6,
+            "paired_evaluations": 701,
+            "reverse_trajectories": 0,
+            "scalar_qvi_solves": 182400,
+            "scalar_root_iterations": 9547951
+          },
+          "reported_exclusive_seconds": 125.75555202999385,
+          "reported_inclusive_seconds": 126.79165375899902
+        }
+      },
+      "issues": [],
+      "scope": [
+        "No optimizer, model, forward replay, derivative replay or experimental RNG is imported or executed.",
+        "Selected normalized prefix losses, decoded initial states and future diagnostics are recomputed from saved arrays.",
+        "Other endpoint losses and QA Jacobian products are retained measurements checked for internal consistency.",
+        "Full QA residuals/Jacobians were not saved; full J.T@r and matrix digests cannot be independently reconstructed.",
+        "Snapshot bytes are joined to local ac23 Git objects; publication, timestamps, execution order and absence of unrecorded access are not attested.",
+        "ac23 reopened the input after hashing; saved observations and outputs establish consistency, not chronology or elimination of that TOCTOU concern.",
+        "Unknown failed-call work, unallocated process time and excluded persistence costs are not replaced by zeros.",
+        "This is already observed development, with different QA/optimizers/budgets; no qualification or pure-mode speed attribution follows."
+      ],
+      "seed": 6203,
+      "level": 1,
+      "noise_std": 1e-05,
+      "source_identity": {
+        "status": "verified_against_local_git",
+        "commit": "ac23f69e62cc1876ae1a5665ff242c9bf6bca516",
+        "tree": "ef47693d6d0ca6852d49fbceb354826cedc6168b",
+        "saved_observations_sha256": "bf7c27fa316beb4ca98049c638a13c3b9e32d96a5415d7ce2bb3ff430e75a0ad",
+        "helper_sha256": "33722478b06b85750cf0773e474193ca6ba6408623f97db28dc522db6400b496"
+      },
+      "paired_start_gradient_comparisons": 2,
+      "costs": {
+        "reported_common_seconds": 1.0361017290051677,
+        "reported_stage_seconds_once": 289.41481726799975,
+        "process_wall_seconds_before_final_save": 289.42020280900033,
+        "unallocated_process_seconds": 0.005385541000578087,
+        "template_seconds": null,
+        "template_qvi_solves_not_in_stage_counts": 3,
+        "template_root_iterations": null,
+        "arm_report_write_seconds": null,
+        "final_save_seconds": null,
+        "full_standalone_cost_known": false,
+        "unallocated_scope": "Includes template construction, arm-report persistence and other gaps; no component runtime is inferred.",
+        "process_scope": "Includes template and arm reports, excludes final result save; recorded clocks are not independently timed."
+      },
+      "counted_stage_work": {
+        "batched_cell_steps": 181200,
+        "block_jacobian_calls": 1379,
+        "block_jacobian_trajectories": 1379,
+        "cache_hits": 561,
+        "evaluation_requests": 1262,
+        "finite_cell_steps": 492192,
+        "forward_calls": 1379,
+        "forward_trajectories": 3852,
+        "gradient_evaluations": 1437,
+        "incomplete_work_calls": 0,
+        "local_adjoint_steps": 303600,
+        "local_tangent_steps": 4356240,
+        "loss_evaluations": 24,
+        "optimizer_calls": 12,
+        "paired_evaluations": 701,
+        "reverse_trajectories": 2423,
+        "scalar_qvi_solves": 492192,
+        "scalar_root_iterations": 25718502
+      },
+      "counted_stage_work_scope": "Sum of recorded stages only; template solves excluded. GN-only counters do not count BP or legacy forecast calls.",
+      "consumed_files": [
+        {
+          "path": "latent_bp_before_forecast.json",
+          "bytes": 2272784,
+          "sha256": "4cf44e98a7b7c758b3813143b813fa692f57a20985c7f03b2407fffe5ccb8f82"
+        },
+        {
+          "path": "latent_bp_calibration0_before_forecast.json",
+          "bytes": 726699,
+          "sha256": "731b81d0595a8ce99a0a926d1cf5deab4fb6c493c451ad98efb7fd004fdee282"
+        },
+        {
+          "path": "latent_bp_calibration1_before_forecast.json",
+          "bytes": 701861,
+          "sha256": "1880a97ebbeb73e6ffb833df63828e228d1fc712fa9d382ced2427a818eb7b0b"
+        },
+        {
+          "path": "latent_bp_new_forecast.npz",
+          "bytes": 3827,
+          "sha256": "0734f98f0f6ed95e78d9762f4b09604ec53a6d193e9db18d436edc667608fc41"
+        },
+        {
+          "path": "latent_bp_report.json",
+          "bytes": 2754,
+          "sha256": "a28fabbd8bb34064363535d17957cee0794a601d868768f0c091cb4fe5dbc1bb"
+        },
+        {
+          "path": "latent_bp_train_forecast.npz",
+          "bytes": 5220,
+          "sha256": "2aa686bbe8e2073125907e0896a3561c420dd846239dcc29d8195944e79c9638"
+        },
+        {
+          "path": "latent_gn_before_forecast.json",
+          "bytes": 3886812,
+          "sha256": "dc34f4ab9e05d2085ed17fe429ff10bd124b023097b1ed46e71edb7a3f51fd81"
+        },
+        {
+          "path": "latent_gn_calibration0_before_forecast.json",
+          "bytes": 1071473,
+          "sha256": "bf209ede8da42a6b5906bfa1bc4eb811ae06247574b92bc9f700e1a6d6f215a6"
+        },
+        {
+          "path": "latent_gn_calibration1_before_forecast.json",
+          "bytes": 755473,
+          "sha256": "8daa29cfd384d74e3b56c8f17a5632ebb7af858f46009434d63aa8207fc1b2f6"
+        },
+        {
+          "path": "latent_gn_new_forecast.npz",
+          "bytes": 3826,
+          "sha256": "f05db6dba3a5a362128968b074c18ab8976b70677f8f6bced6448080cc0384ad"
+        },
+        {
+          "path": "latent_gn_report.json",
+          "bytes": 3469,
+          "sha256": "2acb62b99158c4249a9f4c2ee4964e2734ef4a6dce3844399d1ffe54302dbfdb"
+        },
+        {
+          "path": "latent_gn_train_forecast.npz",
+          "bytes": 5226,
+          "sha256": "44729a76da2dab53502bd110035790615dda5abd2768e6c08804a67ae88fb414"
+        },
+        {
+          "path": "observations.npz",
+          "bytes": 81753,
+          "sha256": "bf7c27fa316beb4ca98049c638a13c3b9e32d96a5415d7ce2bb3ff430e75a0ad"
+        },
+        {
+          "path": "receipt.json",
+          "bytes": 7809,
+          "sha256": "ff269a350aa0b8e906185ea57a54eca92b62aa15b99712d9189147fa2a71b021"
+        },
+        {
+          "path": "result.json",
+          "bytes": 7344,
+          "sha256": "3eccaa69282de3c3e5507d92ea99c327d17e77530802d703fdef299d3c97fed7"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+          "bytes": 10630,
+          "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+          "bytes": 9004,
+          "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+          "bytes": 13557,
+          "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+          "bytes": 10717,
+          "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/PROTOCOL.json",
+          "bytes": 1566,
+          "sha256": "8b655d3d533bc6f128c6776ab99a1c5a7ecafa25b3077dd9da8b34fdb229e35e"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+          "bytes": 14850,
+          "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/run_training.py",
+          "bytes": 13608,
+          "sha256": "a2f17d3c49a2a66caca407f0f1e5efcec08aed87454e96de5343cf1d0ac1c2d4"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/test_qvi_dynamic.py",
+          "bytes": 11289,
+          "sha256": "5337b1b7d67ed917441e9f6a6cc1323718460775f749a07aef198647701270f5"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/DEVELOPMENT_PROTOCOL.json",
+          "bytes": 2863,
+          "sha256": "dacaa33848e4ccd31a66e42f206f504a882db87229a3683b7692e9fa0ec68289"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/fit_gn.py",
+          "bytes": 15699,
+          "sha256": "c14d8b106c353bdf2f34c1403953a88f9dc52a12b22e560cfa3f06b78638c688"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/run_saved_development.py",
+          "bytes": 11481,
+          "sha256": "91a8520044713d5ed76ecfd2cddcc24c19e294bbe51a398185f2b2bd3ce59a5b"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_gn_v1/test_fit_gn.py",
+          "bytes": 15556,
+          "sha256": "0956f40fef0af07941a2b5b2841307fa7119f1507da0a4f92d775f51edf2ec61"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/PROTOCOL.json",
+          "bytes": 3879,
+          "sha256": "bcce3383b935d27b85b0939a3dd8f6cd8783a85b8691d4ac9969eb5ce5918b67"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/block_jacobian.py",
+          "bytes": 9417,
+          "sha256": "9f339d0168dff96f9aef79d2e62a1ec4912aef40eca91434d9d37b9082a19f6c"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/latent_fit.py",
+          "bytes": 14153,
+          "sha256": "a3c061b5fe03918074d339fb48755acc70be706e0d67247343fb35800333df61"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/run_forecast.py",
+          "bytes": 13801,
+          "sha256": "887b153eaa3e3db530b9b7b11ee37e635528130e6bca128240f29a2fc144cbe8"
+        },
+        {
+          "path": "source_snapshot/research/hcsn_boundary_only_20261219/qvi_unknown_state_v1/test_latent_fit.py",
+          "bytes": 13393,
+          "sha256": "9abd2da5ba1a8bbb1d21c51d55f7a16667629006b279feecd182ba7608051455"
+        }
+      ]
+    }
+  ],
+  "scope": [
+    "No optimizer, model, forward replay, derivative replay or experimental RNG is imported or executed.",
+    "Selected normalized prefix losses, decoded initial states and future diagnostics are recomputed from saved arrays.",
+    "Other endpoint losses and QA Jacobian products are retained measurements checked for internal consistency.",
+    "Full QA residuals/Jacobians were not saved; full J.T@r and matrix digests cannot be independently reconstructed.",
+    "Snapshot bytes are joined to local ac23 Git objects; publication, timestamps, execution order and absence of unrecorded access are not attested.",
+    "ac23 reopened the input after hashing; saved observations and outputs establish consistency, not chronology or elimination of that TOCTOU concern.",
+    "Unknown failed-call work, unallocated process time and excluded persistence costs are not replaced by zeros.",
+    "This is already observed development, with different QA/optimizers/budgets; no qualification or pure-mode speed attribution follows."
+  ],
+  "collector_sha256": "55226d0d3589466880a8bde762dd953690ec57b9662cbc84bde3c280d8020746",
+  "collection_runtime_seconds": null
+}

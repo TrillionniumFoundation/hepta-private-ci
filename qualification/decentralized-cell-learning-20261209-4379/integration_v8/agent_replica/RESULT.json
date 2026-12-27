@@ -1,0 +1,179 @@
+{
+ "controls": {
+  "disjoint_directories": true,
+  "independent_workers": 2,
+  "matched_views": 18,
+  "nonempty_views": 14,
+  "overlapping_transactions": 2
+ },
+ "island": {
+  "current_rows": 3,
+  "old_probe_calls_different": 2,
+  "probe_count": 4,
+  "retained_add_records_after_catchup": 4,
+  "stale_rows": 6,
+  "stale_state_equal_after_restart": true,
+  "withdrawn_rows_on_offline_worker": 3
+ },
+ "local": {
+  "journal_count_after_final": [
+   6,
+   0
+  ],
+  "restarts": [
+   3,
+   3
+  ],
+  "traffic": [
+   {
+    "checkpoint_bytes": 1170,
+    "checkpoint_calls": 1,
+    "commands": 27,
+    "prepare_bytes": 6387,
+    "prepare_calls": 12
+   },
+   {
+    "checkpoint_bytes": 489,
+    "checkpoint_calls": 1,
+    "commands": 27,
+    "prepare_bytes": 8848,
+    "prepare_calls": 11
+   }
+  ]
+ },
+ "release_decisions": {
+  "behind": 5,
+  "empty": 4,
+  "gap": 2,
+  "offline": 3,
+  "quarantined": 2,
+  "ready": 19,
+  "unpublished": 1
+ },
+ "replay": {
+  "acknowledged_again": {
+   "duplicate": 3
+  },
+  "conflict_persisted": true,
+  "gap_fill": {
+   "applied": 2,
+   "new": 1,
+   "plus": 2
+  },
+  "history_ignored": 12,
+  "identical_head_older_membership_blocked": true,
+  "late_before_tombstone": {
+   "applied": 2,
+   "minus": 4,
+   "new": 1,
+   "plus": 1
+  },
+  "restart_after_commit_and_before_commit": [
+   6,
+   3
+  ]
+ },
+ "source": {
+  "adds": 9,
+  "eligible_after": 0,
+  "published": 12,
+  "sdk_hooks": {
+   "agent_end": 15,
+   "agent_start": 30,
+   "approved": 15,
+   "checks_ok": 11,
+   "checks_wrong": 2,
+   "declined": 2,
+   "llm_end": 30,
+   "llm_start": 30,
+   "physical": 30,
+   "tool_end": 15,
+   "tool_start": 15
+  },
+  "wire_payload_bytes": 3722,
+  "withdrawals": 3
+ },
+ "steps": [
+  {
+   "active": 3,
+   "digest": "9f2321232bc46a704f3e9c7514e7a432bed5b0ceffac964b3e242e53506ff45a",
+   "head_present": true,
+   "name": "first_group",
+   "revision": 3,
+   "score_hits": 2,
+   "tombstones": 0
+  },
+  {
+   "active": 6,
+   "digest": "be0cf95897652bf1a50dde99e270991bbc4f7214d546b2927789ec738a0c1ace",
+   "head_present": true,
+   "name": "ack_replay_and_gap",
+   "revision": 6,
+   "score_hits": 4,
+   "tombstones": 0
+  },
+  {
+   "active": 6,
+   "digest": "be0cf95897652bf1a50dde99e270991bbc4f7214d546b2927789ec738a0c1ace",
+   "head_present": true,
+   "name": "conflict_repaired",
+   "revision": 6,
+   "score_hits": 4,
+   "tombstones": 0
+  },
+  {
+   "active": 3,
+   "digest": "9f2321232bc46a704f3e9c7514e7a432bed5b0ceffac964b3e242e53506ff45a",
+   "head_present": true,
+   "name": "withdrawn_after_partition",
+   "revision": 8,
+   "score_hits": 2,
+   "tombstones": 1
+  },
+  {
+   "active": 4,
+   "digest": "b48d4e7f2112858c938c81118a27d2407d84b1a9f7f14a60c5298a0bb040683e",
+   "head_present": true,
+   "name": "fresh_opt_in",
+   "revision": 9,
+   "score_hits": 3,
+   "tombstones": 1
+  },
+  {
+   "active": 3,
+   "digest": "9f2321232bc46a704f3e9c7514e7a432bed5b0ceffac964b3e242e53506ff45a",
+   "head_present": true,
+   "name": "withdraw_new_grant",
+   "revision": 10,
+   "score_hits": 2,
+   "tombstones": 2
+  },
+  {
+   "active": 4,
+   "digest": "9f2321232bc46a704f3e9c7514e7a432bed5b0ceffac964b3e242e53506ff45a",
+   "head_present": true,
+   "name": "same_head_different_membership",
+   "revision": 11,
+   "score_hits": 2,
+   "tombstones": 2
+  },
+  {
+   "active": 0,
+   "digest": null,
+   "head_present": false,
+   "name": "withdraw_all",
+   "revision": 12,
+   "score_hits": 0,
+   "tombstones": 3
+  },
+  {
+   "active": 0,
+   "digest": null,
+   "head_present": false,
+   "name": "restart_empty",
+   "revision": 12,
+   "score_hits": 0,
+   "tombstones": 3
+  }
+ ]
+}

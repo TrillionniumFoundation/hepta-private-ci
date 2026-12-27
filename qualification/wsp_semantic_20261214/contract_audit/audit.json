@@ -1,0 +1,392 @@
+{
+  "schema": "hepta.wsp.original-price-contract-audit.v1",
+  "complete": true,
+  "source_pins": {
+    "public_tick_contract.py": {
+      "sha256": "55917dd1a1f158b9ef927d70b0c9f1f9d8d7065eddba0cf01f2307df7ad7a24d",
+      "bytes": 11039
+    },
+    "resident_train.py": {
+      "sha256": "cfea96538a918048fa76e6e117f08e932968aca9cf0ef93f4139031bd2bb745d",
+      "bytes": 32959
+    },
+    "resident_store.py": {
+      "sha256": "24a0d6acab5de43ae63143447fb1c4bfb52f5cfda5d2c357170cfbbbe005cae4",
+      "bytes": 3943
+    },
+    "resident_data.py": {
+      "sha256": "b39fd1470c56f53f6753f5fcd22f3de2f6ce678aa4b052319e5cae9fa1fba5c1",
+      "bytes": 15563
+    },
+    "common.py": {
+      "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+      "bytes": 49542
+    },
+    "resident_training_v7.py": {
+      "sha256": "29581e4d93edc066e34c7b26ae8c2ab81718def19d3d567a903651c97a6b1b73",
+      "bytes": 8133
+    },
+    "resident_row_accounting.py": {
+      "sha256": "4cc0bd78fcc8990e1ba61be7eb1b206fe0e7dcc2283ffa84a444c3199005cea5",
+      "bytes": 3389
+    },
+    "extract.py": {
+      "sha256": "ad0bf5b6849bf27cbaa842078a614417daf4299d48da87009c0c534cdf9fcba8",
+      "bytes": 4578
+    },
+    "resident_training_v8.py": {
+      "sha256": "ea634519076d8293cf51faac6fbaf3346bbae477d60be042229c533d29c8b21d",
+      "bytes": 8456
+    },
+    "resident_price_calibration_v3.py": {
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+      "bytes": 10137
+    },
+    "resident_predict.py": {
+      "sha256": "5aeaf0649edc3e9064b94e250c52962a6b19cc36518365230ac58135e5bf88c7",
+      "bytes": 22255
+    },
+    "dataset.py": {
+      "sha256": "bdc75bbfbe2b6d6ff674d36b86ddc5502f263cb5cca7ba3f01fb9cb878fea22b",
+      "bytes": 8109
+    },
+    "data.py": {
+      "sha256": "4872d45df535f787fbc92dfb6af0df5e5bb7570dd2bc636a6ed9dae7da172f9e",
+      "bytes": 18082
+    },
+    "integrity.py": {
+      "sha256": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694",
+      "bytes": 7283
+    },
+    "train.py": {
+      "sha256": "67fa9638278ec899afc7df6547539ffbae1f42df6619d6763362e2c7d5c4a7df",
+      "bytes": 9945
+    },
+    "resident_price_calibration.py": {
+      "sha256": "e4a83db996d36c5079691c6dc273de8097f58264f8b1b6c7f1361f49fa421bf1",
+      "bytes": 16582
+    },
+    "resident_price_baselines.py": {
+      "sha256": "e6b3938326db59804fe794034c6e632c823c91788c16c51710538c8bb687d06e",
+      "bytes": 22193
+    },
+    "rl_agent_config.json": {
+      "sha256": "9a669a70961064c3c6cc76d2afb8bc5fb10dcd8349bb66e5f7b9b1afb74440d5",
+      "bytes": 473
+    },
+    "install_resident.py": {
+      "sha256": "72c036acf87c28534c7419dd10f10d0a639e86e2f7db8b9407321754b65ad95d",
+      "bytes": 8890
+    },
+    "driver.py": {
+      "sha256": "73253662813962cb9244ab5133c25a56fc7c6793dd4c9b73b48d50bbadd57eb3",
+      "bytes": 5942
+    }
+  },
+  "artifact": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "candidate_metadata_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "created_utc": "2026-11-04T22:17:07.075000Z",
+    "trained_until_utc": "2026-11-04T22:15:00.959000Z",
+    "original_candidate_job_id": "c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286",
+    "directory_identifier_is_candidate_id": false,
+    "parent_manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904",
+    "parent_candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "price_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "price_output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3",
+    "original_status": "REQUIRES_INDEPENDENT_FUTURE_EVALUATION"
+  },
+  "training": {
+    "lineage": {
+      "completed_jobs_are_cumulative_updates": false,
+      "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+      "optimizer_reset_between_epochs": false,
+      "optimizer_reset_each_job": true,
+      "optimizer_state_restored": false,
+      "parent_candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "parent_directory": "/home/alex/.local/state/heptatrader/neuron-learning/laya-candidates/resume-real-v3",
+      "parent_manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904"
+    },
+    "objective_schema": "heptatrader.laya-resident-objective.v8",
+    "primary": "OBSERVED_FUTURE_MID_INTERVAL_CROSS_ENTROPY",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "epochs": 4,
+    "price_unique_rows": 32,
+    "price_optimizer_steps": 64,
+    "price_presentations": 128,
+    "rolled_back_price_steps": 0,
+    "teacher_rows_in_steps": 0,
+    "original_dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+    "all_32_selected_label_and_row_id_reconstruction_matches": true,
+    "training_anchor_utc_range": [
+      "2026-11-03T22:15:59.683000Z",
+      "2026-11-04T04:54:12.663000Z"
+    ],
+    "class_counts": [
+      0,
+      5,
+      8,
+      9,
+      5,
+      4,
+      1
+    ],
+    "loss_and_brier": {
+      "action_target_counts": {
+        "0": 20,
+        "1": 20,
+        "None": 0
+      },
+      "candidate_brier": 0.9829791057854891,
+      "candidate_ce": 2.3504293709993362,
+      "parent_brier": 0.9836789630353451,
+      "parent_ce": 2.352705989032984,
+      "price_parent_target_counts": {
+        "0": 1,
+        "1": 31,
+        "None": 0
+      },
+      "rows": 32,
+      "training_only": true,
+      "unique_action_labels": 40
+    },
+    "learning_curve": {
+      "checkpoint_selection": "FIXED_BUDGET_FINAL",
+      "checkpoints": [
+        {
+          "action_optimizer_steps_applied": 0,
+          "brier": 0.9836789630353451,
+          "ce": 2.352705989032984,
+          "elapsed_seconds": 43.141129284049384,
+          "epoch": 0,
+          "gradient_presentations_applied": 0,
+          "gradient_presentations_attempted": 0,
+          "optimizer_steps_applied": 0,
+          "optimizer_steps_attempted": 0,
+          "parent_minus_candidate_brier": 0,
+          "parent_minus_candidate_ce": 0,
+          "rows": 32,
+          "unique_gradient_rows_applied": 0
+        },
+        {
+          "action_optimizer_steps_applied": 0,
+          "brier": 0.9836040288209915,
+          "ce": 2.352466881275177,
+          "elapsed_seconds": 63.722114579053596,
+          "epoch": 1,
+          "gradient_presentations_applied": 32,
+          "gradient_presentations_attempted": 32,
+          "optimizer_steps_applied": 16,
+          "optimizer_steps_attempted": 16,
+          "parent_minus_candidate_brier": 7.49342143535614e-05,
+          "parent_minus_candidate_ce": 0.00023910775780677795,
+          "rows": 32,
+          "unique_gradient_rows_applied": 32
+        },
+        {
+          "action_optimizer_steps_applied": 0,
+          "brier": 0.9834733009338379,
+          "ce": 2.352043490856886,
+          "elapsed_seconds": 63.99719055497553,
+          "epoch": 2,
+          "gradient_presentations_applied": 64,
+          "gradient_presentations_attempted": 64,
+          "optimizer_steps_applied": 32,
+          "optimizer_steps_attempted": 32,
+          "parent_minus_candidate_brier": 0.0002056621015071869,
+          "parent_minus_candidate_ce": 0.0006624981760978699,
+          "rows": 32,
+          "unique_gradient_rows_applied": 32
+        },
+        {
+          "action_optimizer_steps_applied": 0,
+          "brier": 0.9829791057854891,
+          "ce": 2.3504293709993362,
+          "elapsed_seconds": 64.431153988,
+          "epoch": 4,
+          "gradient_presentations_applied": 128,
+          "gradient_presentations_attempted": 128,
+          "optimizer_steps_applied": 64,
+          "optimizer_steps_attempted": 64,
+          "parent_minus_candidate_brier": 0.0006998572498559952,
+          "parent_minus_candidate_ce": 0.0022766180336475372,
+          "rows": 32,
+          "unique_gradient_rows_applied": 32
+        }
+      ],
+      "episode_id": "0532bec46b7c3bf0a16d440870fb3fc69ab7a6776c2a38f16353c99011a7a780",
+      "epoch0_scope": "FROZEN_PARENT_OWN_INPUT_BASELINE",
+      "future_value_proven": false,
+      "input_change_separately_measured": true,
+      "optimizer_reset_between_epochs": false,
+      "same_training_rows_baselines": {
+        "frozen_profile_id": "48d4634e1cea7a88faa569315dcec31c543efe9c2611e44667ffa8f959528558",
+        "held_out": false,
+        "models": {
+          "train_prior": {
+            "brier": 0.7950361604207759,
+            "nll": 1.6838880218104881
+          },
+          "uniform": {
+            "brier": 0.8571428571428573,
+            "nll": 1.9459101490553135
+          }
+        },
+        "prior_fit_reuses_scored_labels": true,
+        "rows": 32,
+        "same_row_ids_as_recorded_steps": true
+      },
+      "schema": "heptatrader.laya-training-learning-curve.v1",
+      "training_only": true,
+      "training_row_ids_digest": "398b2d713ea821356bdf58948a8cb40eac9e3a698241c1e604b5e4c4d749c844"
+    },
+    "row_accounting": {
+      "applied_count": 32,
+      "applied_presentations": 128,
+      "applied_steps": 64,
+      "attempted_steps": 64,
+      "epochs": 4,
+      "gradient_attempted_count": 32,
+      "gradient_attempted_presentations": 128,
+      "measurement_count": 32,
+      "repeated_presentations_are_new_independent_rows": false,
+      "reserved_count": 32,
+      "rolled_back_count": 0,
+      "rolled_back_presentations": 0,
+      "rolled_back_steps": 0,
+      "schema": "heptatrader.laya-gradient-row-accounting.v2",
+      "unique_applied_and_rolled_back_sets_may_overlap": true
+    },
+    "price_norm_last_step": {
+      "basis": "EFFECTIVE_PRETRAINED_WEIGHT_NOT_LORA_FACTOR_NORM",
+      "global_relative_l2": 0.0003238066542251849,
+      "layers": {
+        "act_head.2": {
+          "base_squared": 0.685321368550472,
+          "delta_squared": 0,
+          "relative_l2": 0
+        },
+        "scorer.1": {
+          "base_squared": 383.3194572721932,
+          "delta_squared": 3.6469430826074976e-05,
+          "relative_l2": 0.00030844949277052493
+        },
+        "scorer.3": {
+          "base_squared": 0.1734202543456792,
+          "delta_squared": 3.811941200678466e-06,
+          "relative_l2": 0.0046883841286958555
+        }
+      },
+      "within_profile": true
+    },
+    "closed_action_phase_steps": 80,
+    "closed_action_unique_rows": 40,
+    "source_prefix_contents_reverified": false
+  },
+  "contract": {
+    "target_scaled_expression": "10000 * (outcome_mid / anchor_mid - 1) / 100",
+    "training_bin_input_expression": "target_scaled * 100",
+    "quantity": "underlying MID return; not execution profit",
+    "bin_edges_bps": [
+      -10,
+      -3,
+      -1,
+      1,
+      3,
+      10
+    ],
+    "boundary_rule": "bisect_right; floating operational expression preserved",
+    "candidate_prompt_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rendering": "crit insertion order, default option_order range(7), marker slots same order",
+    "score_direction": "higher logit has higher softmax probability; argmax",
+    "loss": "F.cross_entropy(raw_logits, target_class) + .1 * optional observed teacher cross entropy",
+    "inference": "raw PyTorch F32 softmax then frozen v3 dispatch/apply in Python float",
+    "offline_label": "public_tick_contract.label_outcome primary_operational_class; exact rational label retained separately",
+    "observed_B_original_raw_class0_predictions": 119,
+    "B_valid_labels": 200,
+    "B_true_class0_count": 0,
+    "label_or_score_reversal_found": false,
+    "not_a_claim_that_every_possible_input_contract_is_correct": true
+  },
+  "current_state": {
+    "observation_utc": "2026-12-14T14:28:00.475000Z",
+    "status_file_sha256": "0ad47c6e8f2ba75533ddfa0f6e5862fbf28f3b34e86bbba36789850432472b76",
+    "scheduler_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "waiting_stage": "NEW_TRAINING_FORWARD_WINDOW_PREFLIGHT",
+    "current_blockers": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "training_data_refresh_performed": false,
+    "pending_evaluations": 0,
+    "services": {
+      "heptatrader-laya-trainer.service": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "3298",
+        "UnitFileState": "enabled",
+        "NRestarts": "0"
+      },
+      "heptatrader-laya-evaluator.service": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "3209",
+        "UnitFileState": "enabled",
+        "NRestarts": "0"
+      },
+      "heptatrader-laya-feed.service": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "2111034",
+        "UnitFileState": "enabled",
+        "NRestarts": "0"
+      },
+      "heptatrader-neuron-learning.service": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "MainPID": "0",
+        "UnitFileState": "disabled",
+        "NRestarts": "0"
+      }
+    },
+    "MemAvailable_bytes": 7245987840,
+    "minimum_available_bytes": 8589934592,
+    "completed_jobs_are_cumulative_updates": false,
+    "source_services_or_jobs_modified": false
+  },
+  "replay_receipt": {
+    "job_id": "1a274f8a91c-10ced-1999f",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "limits": [
+    "Original full price output includes post-scorer calibration; raw head accuracy is not complete-artifact accuracy.",
+    "935-row replay starts at cached post-LN Z; independent raw-input encoder recomputation covers 32 prior rows.",
+    "F and C are reused historical data, with a shared calendar day.",
+    "Original source prefix declarations are committed; their full historical underlying bytes are not reverified by this audit.",
+    "Applying the old calibrator to the edited winner is a counterfactual with invalid old adapter identity binding.",
+    "No optimization, production deployment, trading order or source-file write occurred."
+  ]
+}

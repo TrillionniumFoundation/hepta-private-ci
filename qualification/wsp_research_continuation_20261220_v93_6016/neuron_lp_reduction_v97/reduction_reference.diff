@@ -1,0 +1,37 @@
+--- v96_reference
++++ v97_progress_only
+@@ -67,7 +67,7 @@
+     return h.digest()
+ 
+ 
+-def reduce_comparisons(array_a, array_b, objective, check_budget):
++def reduce_comparisons(array_a, array_b, objective, check_budget, emit_prefix):
+     """Return original kept rows and exact reduction records, never new floats.
+ 
+     array_a: original saved C-order little-endian f64 [18561,311] bytes.
+@@ -86,7 +86,7 @@
+         raise ValueError("saved b shape")
+     if type(objective) is not bytes or len(objective) != N_COLUMNS * 8:
+         raise ValueError("saved objective shape")
+-    if not callable(check_budget):
++    if not callable(check_budget) or not callable(emit_prefix):
+         raise ValueError("explicit budget callback required")
+ 
+     counts = {"original_rows": 0, "canonicalizations": 0,
+@@ -131,6 +131,8 @@
+ 
+     for row_id in range(N_COMPARISONS):
+         check_budget()
++        if row_id % 128 == 0:
++            emit_prefix({"completed_input_rows":row_id,"groups_so_far":len(groups),"counts":dict(counts)})
+         counts["original_rows"] += 1
+         start = row_id * ROW_BYTES
+         a_tau = rational(dyadic(array_a[start + 8 * N_PHYSICAL:
+@@ -175,6 +177,7 @@
+                         "alpha": alpha, "effective_rhs": effective_rhs})
+ 
+     check_budget()
++    emit_prefix({"completed_input_rows":N_COMPARISONS,"groups_so_far":len(groups),"counts":dict(counts)})
+     kept = {group["representative"] for group in groups}
+     # A false constant remains an original impossible row; never discard it.
+     kept.update(record["row_id"] for record in records

@@ -1,0 +1,38 @@
+{
+  "schema": "wsp.r22.ACT40.capture-preparation.v1",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "observed_utc": "2026-12-17T10:44:47Z",
+  "idempotency_key": "wsp-r22-source94-act40-capture-ef7f2d66edc9-v1",
+  "serialized_request_sha256": "aa897552a9dabfe1863584c39ae7c24328d126ab82279ef091081c0cd98daee7",
+  "serialized_request_hash_convention": "SHA256 of exact UTF-8 JSON.stringify request object; not an h-authoritative digest before dispatch",
+  "capture_source_sha256": "540c57c4c972210fbf958b32e8bd968e4b535577f65d7d49b29a37ab9f8fb9fc",
+  "capture_protocol_sha256": "55e6d5ea1171c9c031168b3de2cff0781f02ec868af412c5946287759f27e5b5",
+  "experiment_sha256": "74f1ac4363f01e6634b331c0e08448bf7580bb35dd61b533c791ac0fa7bfa3b7",
+  "solver_source_sha256": "4307de840541b6dc81b91aebd5f13390315e129852c13107eb45ea1d8492d241",
+  "scalar_math_sha256": "99e533d6f83ca7c0ad91fb56666433839149a997d78d80c86f0138412e54a895",
+  "resource": {
+    "memory_max_bytes": 4294967296,
+    "live_memavailable_gate_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "timeout_seconds": 300,
+    "cooperative_seconds": 240
+  },
+  "new_model_forwards": 0,
+  "new_ACT40_activations_read": false,
+  "maximum_attempted_model_forwards": 40,
+  "parent_review_before_dispatch": true,
+  "job_id": null,
+  "authoritative_request_digest": null,
+  "private_inputs_or_paths_published": false,
+  "do_not_retry_under_new_key_after_unknown": true,
+  "actual_fit_status": "NOT_RUN_AWAITING_ACCEPTED_CAPTURE",
+  "fit_request_not_yet_constructed": "Accepted capture receipt SHA and snapshot SHA do not yet exist; frozen algorithm/selection/metric rules already supplied",
+  "pre_execution_revision": {
+    "reason": "Root review required actual safetensors readback before budget and head replay",
+    "algorithm_locks_unchanged": true,
+    "capture_request_unchanged": true,
+    "previous_solver_sha256": "bcb9e7838c34f5b1d7a9bce95c26b0dba3ff556221ca94130e6a44a98c86b1b7",
+    "previous_preparation_tree": "b5318914deec8af47851687d31ddec3445f1212c"
+  }
+}

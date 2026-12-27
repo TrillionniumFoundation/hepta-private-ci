@@ -1,0 +1,41 @@
+{
+  "schema": "pft.actual-v3-primary-mock-execution.v1",
+  "attempt": 1,
+  "tests_run": 18,
+  "all_passed": true,
+  "selected_before_execution": [
+    "test_arm_success_counts_and_observation_is_not_selection",
+    "test_candidate_exception_restores_mutated_nonpersistent_state",
+    "test_design_protection_drift_rejected_before_installation",
+    "test_design_target_drift_rejected_before_installation",
+    "test_failed_stage_keeps_forward_counts_and_prevents_replay",
+    "test_fresh_design_exception_restores_all_named_state",
+    "test_fresh_design_full_path_ignores_different_cached_features",
+    "test_fresh_teacher_feature_mismatch_is_failure_not_refit",
+    "test_full_head_words_include_nonwritable_and_signed_zero",
+    "test_greedy_appends_actual_argmax_and_stops_first_mismatch",
+    "test_independent_floor_contradiction_never_installs_model",
+    "test_installation_is_registered_two_rounding_steps",
+    "test_nonfinite_rejection_diagnostics_are_preserved",
+    "test_nonwritable_head_corruption_is_detected_and_restored",
+    "test_snapshot_restores_nonpersistent_buffers_and_all_parameters",
+    "test_solver_rejection_restores_loaded_parent_and_keeps_numerical_report",
+    "test_strict_probability_has_no_tolerance",
+    "test_wrapper_terminates_its_owned_timed_out_child"
+  ],
+  "not_executed": [
+    "test_F16_checkpoint_storage_promotes_exactly_to_registered_parent_F32"
+  ],
+  "not_executed_reason": "Primary lacks Torch; entire 19-test suite remains required in selected ROG environment.",
+  "wall_seconds": 0.5684566509999058,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "source_sha256": {
+    "test_actual_runner.py": "896e8275a6f8061425be9e7b3853f202ec9ccb4d8147f707bba8d7eb62d44fd0",
+    "run_model_experiment.py": "e4446249db5bcce42a7ba1ad819693b817bfc5230538ecfcd6eaaf04a33a982f",
+    "PROTOCOL.json": "d2957f52d44db543b3ac31ef3a5ed23c14c4b33bb50093bade0f720c8834956e"
+  },
+  "actual_model_runs": 0,
+  "registered_scientific_npz_members_opened": 0,
+  "stdout": "{\"case_id\": \"case_01\", \"complete\": false, \"scientific_success\": false, \"strict_path_probability\": null, \"output\": \"/tmp/tmplaxha9_w/result\"}\n{\"case_id\": \"case_01\", \"complete\": true, \"scientific_success\": true, \"strict_path_probability\": 0.9992599521820378, \"output\": \"/tmp/tmp2ybppg5p/result\"}\n{\"case_id\": \"case_01\", \"complete\": false, \"scientific_success\": false, \"strict_path_probability\": null, \"output\": \"/tmp/tmpzpl0u1lj/result\"}\n{\"case_id\": \"case_01\", \"complete\": true, \"scientific_success\": false, \"strict_path_probability\": null, \"output\": \"/tmp/tmpvgckuc_g/result\"}\n",
+  "stderr": "test_arm_success_counts_and_observation_is_not_selection (fresh_v3_mocks.RunnerChecks.test_arm_success_counts_and_observation_is_not_selection) ... ok\ntest_candidate_exception_restores_mutated_nonpersistent_state (fresh_v3_mocks.RunnerChecks.test_candidate_exception_restores_mutated_nonpersistent_state) ... ok\ntest_design_protection_drift_rejected_before_installation (fresh_v3_mocks.RunnerChecks.test_design_protection_drift_rejected_before_installation) ... ok\ntest_design_target_drift_rejected_before_installation (fresh_v3_mocks.RunnerChecks.test_design_target_drift_rejected_before_installation) ... ok\ntest_failed_stage_keeps_forward_counts_and_prevents_replay (fresh_v3_mocks.RunnerChecks.test_failed_stage_keeps_forward_counts_and_prevents_replay) ... ok\ntest_fresh_design_exception_restores_all_named_state (fresh_v3_mocks.RunnerChecks.test_fresh_design_exception_restores_all_named_state) ... ok\ntest_fresh_design_full_path_ignores_different_cached_features (fresh_v3_mocks.RunnerChecks.test_fresh_design_full_path_ignores_different_cached_features) ... ok\ntest_fresh_teacher_feature_mismatch_is_failure_not_refit (fresh_v3_mocks.RunnerChecks.test_fresh_teacher_feature_mismatch_is_failure_not_refit) ... ok\ntest_full_head_words_include_nonwritable_and_signed_zero (fresh_v3_mocks.RunnerChecks.test_full_head_words_include_nonwritable_and_signed_zero) ... ok\ntest_greedy_appends_actual_argmax_and_stops_first_mismatch (fresh_v3_mocks.RunnerChecks.test_greedy_appends_actual_argmax_and_stops_first_mismatch) ... ok\ntest_independent_floor_contradiction_never_installs_model (fresh_v3_mocks.RunnerChecks.test_independent_floor_contradiction_never_installs_model) ... ok\ntest_installation_is_registered_two_rounding_steps (fresh_v3_mocks.RunnerChecks.test_installation_is_registered_two_rounding_steps) ... ok\ntest_nonfinite_rejection_diagnostics_are_preserved (fresh_v3_mocks.RunnerChecks.test_nonfinite_rejection_diagnostics_are_preserved) ... ok\ntest_nonwritable_head_corruption_is_detected_and_restored (fresh_v3_mocks.RunnerChecks.test_nonwritable_head_corruption_is_detected_and_restored) ... ok\ntest_snapshot_restores_nonpersistent_buffers_and_all_parameters (fresh_v3_mocks.RunnerChecks.test_snapshot_restores_nonpersistent_buffers_and_all_parameters) ... ok\ntest_solver_rejection_restores_loaded_parent_and_keeps_numerical_report (fresh_v3_mocks.RunnerChecks.test_solver_rejection_restores_loaded_parent_and_keeps_numerical_report) ... ok\ntest_strict_probability_has_no_tolerance (fresh_v3_mocks.RunnerChecks.test_strict_probability_has_no_tolerance) ... ok\ntest_wrapper_terminates_its_owned_timed_out_child (fresh_v3_mocks.RunnerChecks.test_wrapper_terminates_its_owned_timed_out_child) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.568s\n\nOK\n"
+}

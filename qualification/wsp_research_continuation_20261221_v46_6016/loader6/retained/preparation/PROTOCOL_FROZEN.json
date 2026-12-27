@@ -1,0 +1,85 @@
+{
+  "automatic_retry": false,
+  "case_names": [
+    "cold_pinned_dependency_bundle_and_module_metadata",
+    "bad_whole_source_pin_refused_before_compile",
+    "duplicate_module_name_refused_before_compile",
+    "preexisting_module_identity_preserved",
+    "syntax_failure_before_any_install",
+    "execution_failure_removes_only_new_bundle_names"
+  ],
+  "cost_source": "self process snapshots, not wait4",
+  "execution_root": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_execution_v1",
+  "expected_bootstrap_counts": {
+    "compile_intents": 1,
+    "compile_returns": 1,
+    "module_exec_intents": 1,
+    "module_exec_returns": 1
+  },
+  "expected_loader_counts": {
+    "compile_intents": 7,
+    "compile_returns": 6,
+    "failed_module_cleanup_steps": 2,
+    "failed_modules_removed": 2,
+    "load_failures": 5,
+    "load_intents": 6,
+    "load_returns": 1,
+    "module_exec_intents": 5,
+    "module_exec_returns": 4,
+    "modules_installed": 5,
+    "source_spec_intents": 11,
+    "source_specs_verified": 8
+  },
+  "files": [
+    {
+      "bytes": 15473,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/run_loader_qualification_once.py",
+      "role": "runner",
+      "sha256": "f2a4716d5309ebb885b66476ac4e9612c7b9db1b21f554319c551e25f260a036"
+    },
+    {
+      "bytes": 4159,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/verified_source_loader.py",
+      "role": "loader",
+      "sha256": "036132dae8572aaca3a7f870860f4b2378e86230fa0426de238f2e5affba8bc9"
+    },
+    {
+      "bytes": 2484,
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/LITERAL_LOADER_CASES.json",
+      "role": "fixtures",
+      "sha256": "a34054c199264514f35dc00f950dc83e541dd93f44ca671c80626109fe21ebf6"
+    }
+  ],
+  "integration_review_copy_is_not_executable_qualification_input": true,
+  "key": "wsp601614-verified-source-loader-functional6-20261220-v1",
+  "maximum_cases": 6,
+  "old_math_target_calls": 0,
+  "old_target_module_imports_allowed": false,
+  "preserved_prior_failure": {
+    "exit_code": 2,
+    "full_execution_passed": false,
+    "key": "wsp601614-coordinate56-policy-dp-functional18-20261220-v1",
+    "math_cases_completed": 18,
+    "repeat_allowed": false,
+    "result_sha256": "61a17c42a765ca525a1e76e86bf52776a9a8f79f3bbde39a5a6178e70dbb6e3e"
+  },
+  "python_executable": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "resources": {
+    "CPU_hard_seconds": 6,
+    "CPU_soft_seconds": 5,
+    "address_space_bytes": 268435456,
+    "affinity": [
+      0
+    ],
+    "file_size_bytes": 1048576,
+    "nice": 15,
+    "open_files": 64,
+    "wall_seconds": 15
+  },
+  "schema": "verified-source-loader-functional6-v1",
+  "scientific_calls": 0
+}

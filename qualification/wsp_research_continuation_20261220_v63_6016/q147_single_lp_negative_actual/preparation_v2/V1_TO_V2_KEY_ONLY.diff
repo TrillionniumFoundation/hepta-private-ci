@@ -1,0 +1,22 @@
+--- V1/run_lp.py
++++ V2/run_lp.py
+@@ -15,7 +15,7 @@
+ from collections import defaultdict
+ from fractions import Fraction as F
+ 
+-KEY="wsp601614-six-root-Q147-single-lp-20261221-v1"
++KEY="wsp601614-six-root-Q147-single-lp-20261221-v2"
+ MIB=1048576
+ ORDER=("shared_rows","shared_q147_codec","load_shared_problem","rational_f32",
+        "exact_f32_round","directed_outer_box","compile_action_rows","single_lp",
+--- V1/run_once.py
++++ V2/run_once.py
+@@ -1,7 +1,7 @@
+ """Bounded one-child supervisor for one fixed Q147 LP and stored exact posterior."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-six-root-Q147-single-lp-20261221-v1"
++KEY="wsp601614-six-root-Q147-single-lp-20261221-v2"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)

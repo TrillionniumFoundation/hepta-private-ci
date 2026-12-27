@@ -1,0 +1,315 @@
+{
+  "accel_devices": [
+    "/dev/accel/accel0"
+  ],
+  "bios": "GZ302EA.314",
+  "board": "GZ302EA",
+  "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "gpus": [
+    {
+      "busy_percent": 0,
+      "card": "card1",
+      "device": "0x1586",
+      "gtt_total": 107374182400,
+      "gtt_used": 244903936,
+      "mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz *",
+      "sclk": "0: 600Mhz \n1: 652Mhz *\n2: 2900Mhz",
+      "vendor": "0x1002",
+      "vram_total": 536870912,
+      "vram_used": 481730560
+    }
+  ],
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "hwmon": [
+    {
+      "name": "acpi_fan",
+      "path": "/sys/class/hwmon/hwmon1",
+      "values": {
+        "fan1_input": "8823"
+      }
+    },
+    {
+      "name": "mt7925_phy0",
+      "path": "/sys/class/hwmon/hwmon11",
+      "values": {
+        "temp1_input": "31000"
+      }
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon12",
+      "values": {
+        "freq1_input": "648000000",
+        "power1_average": "22624000",
+        "power1_input": "22624000",
+        "temp1_input": "38000"
+      }
+    },
+    {
+      "name": "acpitz",
+      "path": "/sys/class/hwmon/hwmon2",
+      "values": {
+        "temp1_input": "34000",
+        "temp2_input": "80000",
+        "temp3_input": "20000"
+      }
+    },
+    {
+      "name": "BAT0",
+      "path": "/sys/class/hwmon/hwmon3",
+      "values": {
+        "power1_input": "0"
+      }
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon5",
+      "values": {
+        "temp1_input": "30850",
+        "temp2_input": "30850"
+      }
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon8",
+      "values": {
+        "temp1_input": "80500"
+      }
+    },
+    {
+      "name": "asus",
+      "path": "/sys/class/hwmon/hwmon9",
+      "values": {
+        "fan1_input": "8500",
+        "fan2_input": "8800"
+      }
+    }
+  ],
+  "kernel": "7.0.0-44-generic",
+  "machine": "x86_64",
+  "memory": {
+    "MemAvailable": "37853356 kB",
+    "MemTotal": "128651320 kB",
+    "SwapFree": "180 kB",
+    "SwapTotal": "33554424 kB"
+  },
+  "platform": "linux",
+  "platform_profile": "performance",
+  "power_limit_semantics": "Driver-reported requests/cached values; not measured sustained power.",
+  "power_limits": {
+    "legacy_ppt_apu_sppt": "120",
+    "legacy_ppt_fppt": "120",
+    "legacy_ppt_pl1_spl": "120",
+    "legacy_ppt_pl2_sppt": "120",
+    "legacy_ppt_platform_sppt": "5",
+    "ppt_pl1_spl": {
+      "current_value": "120",
+      "default_value": "60",
+      "max_value": "120",
+      "min_value": "28"
+    },
+    "ppt_pl2_sppt": {
+      "current_value": "120",
+      "default_value": "75",
+      "max_value": "120",
+      "min_value": "32"
+    },
+    "ppt_pl3_fppt": {
+      "current_value": "120",
+      "default_value": "86",
+      "max_value": "120",
+      "min_value": "45"
+    }
+  },
+  "power_supplies": [
+    {
+      "path": "/sys/class/power_supply/AC0",
+      "values": {
+        "POWER_SUPPLY_NAME": "AC0",
+        "POWER_SUPPLY_ONLINE": "1",
+        "POWER_SUPPLY_TYPE": "Mains"
+      }
+    },
+    {
+      "path": "/sys/class/power_supply/BAT0",
+      "values": {
+        "POWER_SUPPLY_CAPACITY": "100",
+        "POWER_SUPPLY_NAME": "BAT0",
+        "POWER_SUPPLY_POWER_NOW": "0",
+        "POWER_SUPPLY_STATUS": "Full",
+        "POWER_SUPPLY_TYPE": "Battery"
+      }
+    },
+    {
+      "path": "/sys/class/power_supply/hid-0018:04F3:43C7.0001-battery",
+      "values": {
+        "POWER_SUPPLY_CAPACITY": "0",
+        "POWER_SUPPLY_NAME": "hid-0018:04F3:43C7.0001-battery",
+        "POWER_SUPPLY_ONLINE": "1",
+        "POWER_SUPPLY_STATUS": "Unknown",
+        "POWER_SUPPLY_TYPE": "Battery"
+      }
+    },
+    {
+      "path": "/sys/class/power_supply/ucsi-source-psy-USBC000:001",
+      "values": {
+        "POWER_SUPPLY_NAME": "ucsi-source-psy-USBC000:001",
+        "POWER_SUPPLY_ONLINE": "0",
+        "POWER_SUPPLY_STATUS": "Discharging",
+        "POWER_SUPPLY_TYPE": "USB"
+      }
+    },
+    {
+      "path": "/sys/class/power_supply/ucsi-source-psy-USBC000:002",
+      "values": {
+        "POWER_SUPPLY_NAME": "ucsi-source-psy-USBC000:002",
+        "POWER_SUPPLY_ONLINE": "0",
+        "POWER_SUPPLY_STATUS": "Not charging",
+        "POWER_SUPPLY_TYPE": "USB"
+      }
+    }
+  ],
+  "product": "ROG Flow Z13 GZ302EA_GZ302EA",
+  "sampled_at_unix_ms": 1797824913367,
+  "schema": "hepta-hardware-v1",
+  "sensors": [
+    {
+      "available": true,
+      "sensor": "acpi_fan",
+      "source": "/sys/class/hwmon/hwmon1/fan1_input",
+      "unit": "RPM",
+      "value": 8823
+    },
+    {
+      "available": true,
+      "sensor": "mt7925_phy0",
+      "source": "/sys/class/hwmon/hwmon11/temp1_input",
+      "unit": "C",
+      "value": 31
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon12/temp1_input",
+      "unit": "C",
+      "value": 38
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon12/power1_average",
+      "unit": "W",
+      "value": 22.624
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon12/power1_input",
+      "unit": "W",
+      "value": 22.624
+    },
+    {
+      "available": true,
+      "sensor": "amdgpu",
+      "source": "/sys/class/hwmon/hwmon12/freq1_input",
+      "unit": "Hz",
+      "value": 648000000
+    },
+    {
+      "available": true,
+      "sensor": "acpitz",
+      "source": "/sys/class/hwmon/hwmon2/temp1_input",
+      "unit": "C",
+      "value": 34
+    },
+    {
+      "available": true,
+      "sensor": "acpitz",
+      "source": "/sys/class/hwmon/hwmon2/temp2_input",
+      "unit": "C",
+      "value": 80
+    },
+    {
+      "available": true,
+      "sensor": "acpitz",
+      "source": "/sys/class/hwmon/hwmon2/temp3_input",
+      "unit": "C",
+      "value": 20
+    },
+    {
+      "available": true,
+      "sensor": "BAT0",
+      "source": "/sys/class/hwmon/hwmon3/power1_input",
+      "unit": "W",
+      "value": 0
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon5/temp1_input",
+      "unit": "C",
+      "value": 30.85
+    },
+    {
+      "available": true,
+      "sensor": "nvme",
+      "source": "/sys/class/hwmon/hwmon5/temp2_input",
+      "unit": "C",
+      "value": 30.85
+    },
+    {
+      "available": true,
+      "sensor": "k10temp",
+      "source": "/sys/class/hwmon/hwmon8/temp1_input",
+      "unit": "C",
+      "value": 80.5
+    },
+    {
+      "available": true,
+      "sensor": "asus",
+      "source": "/sys/class/hwmon/hwmon9/fan1_input",
+      "unit": "RPM",
+      "value": 8500
+    },
+    {
+      "available": true,
+      "sensor": "asus",
+      "source": "/sys/class/hwmon/hwmon9/fan2_input",
+      "unit": "RPM",
+      "value": 8800
+    }
+  ],
+  "thunderbolt": [
+    {
+      "generation": "4",
+      "name": "0-0",
+      "unique_id": "9b453804-f07c-64f2-ffff-ffffffffffff"
+    },
+    {
+      "name": "0-0:2.1"
+    },
+    {
+      "device_name": "Mac17,2",
+      "name": "0-2",
+      "rx_speed": "20.0 Gb/s",
+      "tx_speed": "20.0 Gb/s",
+      "unique_id": "06e7115e-0ee3-4631-91e6-c414ed21ba2b"
+    },
+    {
+      "name": "0-2.0"
+    },
+    {
+      "generation": "4",
+      "name": "1-0",
+      "unique_id": "9b453804-f17c-64f2-ffff-ffffffffffff"
+    },
+    {
+      "name": "domain0",
+      "security": "user"
+    },
+    {
+      "name": "domain1",
+      "security": "user"
+    }
+  ]
+}

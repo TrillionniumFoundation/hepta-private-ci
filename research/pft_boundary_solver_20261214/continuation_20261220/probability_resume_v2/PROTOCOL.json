@@ -1,0 +1,133 @@
+{
+  "schema": "pft.probability-model-resume-protocol.v2",
+  "id": "pft-probability-real-model-resume-20261220-v2",
+  "client_date": "2026-12-20",
+  "source_parent": "29079dd3e8c9240c4361d117caf1a0b230098e5f",
+  "model": "EleutherAI/pythia-14m",
+  "model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "local_checkpoint": "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+  "runtime": {
+    "python_environment": "/workspace/scratch/4864fb75520e/.venv-pft",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "os": "Linux",
+    "torch_threads": 4,
+    "blas_threads": 4,
+    "attention": "eager",
+    "use_cache": false,
+    "gradient_calls": 0
+  },
+  "input_selection": "INPUT_SELECTION.json",
+  "input_archive": "../output_margin/INPUTS.npz",
+  "input_archive_sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+  "case_ids": [
+    "case_01",
+    "case_02",
+    "case_03"
+  ],
+  "case_roles": [
+    "alice_offset1024_length9",
+    "alice_offset1024_length17",
+    "alice_offset1024_length33"
+  ],
+  "total_target_lengths_including_eos": [
+    9,
+    17,
+    33
+  ],
+  "eos_token": 0,
+  "desired_path_probability": 0.95,
+  "desired_per_token_probability": "a_t = exp(log(0.95) / T), including the final EOS",
+  "target_distribution": "At each true target prefix assign a_t to its target token and preserve all non-target relative odds from that prefix's actual parent full-vocabulary F32 forward.",
+  "writable": "Sorted unique target token IDs, including EOS; only untied output-head rows are writable.",
+  "metric": "identity",
+  "methods": [
+    "exact_logodds_minimum_energy",
+    "quarter_energy_logodds_least_squares"
+  ],
+  "method_order": "alternate by the fixed selected case index; compute the zero-regularization reference before either installation",
+  "relative_rank_cutoff": 1e-12,
+  "algebraic_gate": {
+    "relative_target_frobenius_residual": 1e-08,
+    "max_abs_preservation_residual": 1e-08
+  },
+  "algebraic_failure": "If the zero-regularization solution fails the declared gate, record both arms as rejected and install neither. A least-squares residual is not renamed an exact boundary.",
+  "budget_fraction": 0.25,
+  "budget": {
+    "reference": "0.25 times the zero-regularization proposal energy",
+    "solver_objective": "squared prescribed log-odds residual under identity energy and hard linear preservation",
+    "not_a_kl_optimum_claim": true,
+    "relative_tolerance": 1e-12,
+    "max_steps": 120,
+    "proposal_acceptance": "returned proposal energy <= B and converged search, or explicit zero/unconstrained case",
+    "installation": "Report strict installed F32 increment energy <= B separately; do not retune, scale, or substitute a candidate after seeing rounding or evaluation."
+  },
+  "protection": {
+    "rows": 16,
+    "contexts": "shared historical exposed protection panel in the inherited archive",
+    "constraint": "P U = 0",
+    "max_logit_drift": 1e-05,
+    "top1_changes": 0,
+    "max_abs_nll_change": 2e-05
+  },
+  "retention": {
+    "rows": 64,
+    "contexts": "same inherited Alice panel at starts 16000 through 26080, stride 160",
+    "used_for_fit": false,
+    "used_for_selection": false,
+    "acceptance_threshold": null,
+    "not_claimed_unseen_in_pretraining": true
+  },
+  "teacher_path": "Run a fresh actual backbone and head at every true target prefix, including EOS, regardless of the greedy trajectory; sum full-vocabulary log-softmax target log probabilities.",
+  "greedy": "From the original prompt append only actual argmax tokens, stopping on first mismatch or EOS; no teacher token is appended to this trajectory.",
+  "probability_gate": {
+    "max_abs_token_log_probability_error": 1e-05,
+    "abs_path_log_probability_error": 0.0001,
+    "max_target_to_actual_full_vocabulary_kl": 1e-08,
+    "kl_roundoff_tolerance": 1e-10
+  },
+  "probability_gate_scope": "Agreement with the prescribed probability boundary within registered arithmetic tolerances; also report the strict actual path probability >= 0.95 flag.",
+  "installation": "RN32(RN64(parent F32 row + proposal F64 row)); exact installed-word readback; proposal and installed identity energies reported separately.",
+  "restore": "Restore the complete parent output head in every arm's finally and outer finally; compare all parameter and named-buffer bytes with the initial parent digest.",
+  "inherited_helpers": "Import only digest and exclusive write_json from the unchanged output_margin/run_model_experiment.py. Its model observation/panel/compare helpers are nested inside main and cannot be imported; this runner uses explicit equivalents and extends them to all true-prefix probability evaluation.",
+  "source_freeze_required_before_model_loading": true,
+  "execution_policy": "One process for exactly one unfinished case; execute case_01, case_02, case_03 sequentially; preserve all failures and the original interrupted attempt. Never replay case_00 in this recovery.",
+  "resource_limit": {
+    "whole_process_seconds": 1200,
+    "cpu_threads": 4,
+    "new_output_bytes": 33554432
+  },
+  "cost": [
+    "model loading",
+    "shared actual parent protection and retention panels",
+    "all actual parent target prefixes",
+    "one preservation/target decomposition per case",
+    "zero-regularization and fixed-budget solves",
+    "F32 installation/readback",
+    "all actual installed target prefixes independently of greedy",
+    "actual greedy decoding",
+    "actual protection and retention panels",
+    "serialization and complete-state restoration"
+  ],
+  "scope": "Actual fixed-head construction of selected exposed/public-text probability boundaries and finite-panel preservation. Not original-weight identification, generic full-model FBSDE inversion, generalization, full-model training, BP speedup, physical decentralization, or HIA-native execution.",
+  "recovery": {
+    "original_attempt": "../probability_boundary/model_results_v1",
+    "original_exit_code": -9,
+    "original_timed_out": false,
+    "original_wall_seconds": 379.7474029320001,
+    "cause": "SIGKILL observed; underlying cause not established",
+    "completed_case_not_replayed": "case_00",
+    "one_case_per_fresh_process": true,
+    "all_remaining_cases_preserved": true,
+    "no_scientific_gate_changed": true,
+    "metrics": "same frozen complete-vocabulary formulas evaluated one row at a time",
+    "environment_override": {
+      "MALLOC_ARENA_MAX": "2"
+    },
+    "resource_budget": "1200seconds per remaining case; this is a separately registered recovery, not an extension of the completed original process",
+    "cost": "include failed original attempt and all new process/load/evaluation costs; no speed claim",
+    "method_order": "retain original case numeric parity"
+  }
+}

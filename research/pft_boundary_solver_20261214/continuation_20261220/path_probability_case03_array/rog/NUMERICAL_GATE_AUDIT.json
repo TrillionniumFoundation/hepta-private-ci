@@ -1,0 +1,49 @@
+{
+  "schema": "pft.case03-frozen-gate-audit.v1",
+  "review_basis": "Re-evaluate gate formulas from the retained frozen-solver scalar report; rejected U was not returned, so this is not independent array verification.",
+  "solver_report_sha256": "b2ba198330259004ddf174a370ef12101198b6383675fe8563e37dc841b9ee33",
+  "strict_loss": {
+    "value": 0.05129329384741094,
+    "limit": 0.05129329438755058,
+    "passed": true
+  },
+  "protection": {
+    "value": 3.820948461066438e-15,
+    "limit": 1e-8,
+    "passed": true
+  },
+  "energy_identity": {
+    "value": 1.1102230246251565e-16,
+    "limit": 1e-8,
+    "passed": true
+  },
+  "range_identity": {
+    "value": 5.54954392299065e-14,
+    "conservative_minimum_allowed_threshold": 1e-8,
+    "passed_by_stronger_bound": true
+  },
+  "stationarity": {
+    "value": 1.2088453684407733e-7,
+    "limit": 1.1327298151036519e-7,
+    "relative_excess": 0.06719656560832754,
+    "passed": false
+  },
+  "duality_gap": {
+    "value": 1.4932148850732574e-9,
+    "lower": -2.2879476091475226e-12,
+    "upper": 0.000001,
+    "passed": true
+  },
+  "conclusion": "The frozen candidate was rejected by the registered stationarity gate. No parameter or tolerance was changed and no scientific retry was made.",
+  "diagnostic_energy_comparison": {
+    "rejected_internal_energy": 0.6415384170123769,
+    "same_q_energy": 1.9520133506409805,
+    "ratio": 0.3286547281050694,
+    "accepted_energy_improvement_claim": false
+  },
+  "new_original_space_dual_evaluation": false,
+  "reason_dual_not_evaluated": "Frozen solver API returns None for a rejected candidate; no accepted U available to the runner.",
+  "new_model_installation": false,
+  "new_model_forwards": 0,
+  "scientific_retry_count": 0
+}

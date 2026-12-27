@@ -1,0 +1,72 @@
+{
+  "schema": "hcsn.causal-population.controller.v1",
+  "source_commit": "cfaf8b8fc8680ceac22505f05c4392454d68f428",
+  "execution_freeze_sha256": "d742eb703045cac875b57ee1fbbe4931a32bdd3b51d1e523869069beba579187",
+  "producer_manifest_sha256": "d32419694f7c58fb2308364ad87a9d7ce5030b3b3343b6cd04b5e9af774fd87d",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/dev/shm/hcsn-b963-causal-population-completion-v1/qualify_causal_population.py",
+    "--output",
+    "/dev/shm/hcsn-b963-causal-population-completion-v1/results_original_v1",
+    "--manifest-sha256",
+    "d32419694f7c58fb2308364ad87a9d7ce5030b3b3343b6cd04b5e9af774fd87d",
+    "--source-commit",
+    "cfaf8b8fc8680ceac22505f05c4392454d68f428"
+  ],
+  "python": "3.12.16",
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_exception": null,
+  "requested_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "thread_scope": "Environment requests; native BLAS thread getter and CPU affinity not verified.",
+  "wall_seconds": 2.221995646999858,
+  "child_user_seconds": 2.069328,
+  "child_system_seconds": 0.14102499999999998,
+  "child_maxrss_bytes_linux": 33656832,
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "wall_timeout_seconds": 120
+  },
+  "source_before": {
+    "coupled_flow.py": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+    "population_flow.py": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+    "qualification_io_frozen.py": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+    "qualify_causal_population.py": "7e76cc5f90205ed5786dbaac0cb3daf2a9d602782a477937febc099ce8e76546",
+    "protocol.json": "323b4fbead17e5de5fed7f71dd205d2485b25966391b3d704fcdebdd7f4a9490",
+    "run_once.py": "5bdc8dd5bbd71eac178ebb36fc79d1c093babd88ee148fdb1dd7d45795e37175",
+    "prefix_recovery.py": "ba9381b055e8da19101819426aaf39fc8c4f2a7ed3e0b852a27f7ac79c1e6624",
+    "ORIGINAL_PREFIX_MEMBERS.json": "0ea43e9012e197c5f974ea4d1ece62e8a5e130be53efb5f0c17151482961e735",
+    "restore_prefix.py": "3d57a87c778218a858a9bbee0e60ebf5740f30eb386cd22e9bde3a8a2b31feba",
+    "README_ZH.md": "3bc5aa8f2d8b9f09dc1584e13cff99fbbe4980522ca01788d4cbadb957dd1a69",
+    "COMPLETION_STATIC_REVIEW_ZH.md": "08399a520f21ca055162f9912cd55634658f85a9673fb63e69c979574fb8ef8a",
+    "STATIC_PREPARATION.json": "953c3a56adfd0d73ed868cadda245d7d3b7ed051751481209b72b00129ddaeef"
+  },
+  "source_after": {
+    "coupled_flow.py": "52ea11cd364968689baf14d2727af9c2ad2810941073349ac8b5fc0f7f7d3c64",
+    "population_flow.py": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+    "qualification_io_frozen.py": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+    "qualify_causal_population.py": "7e76cc5f90205ed5786dbaac0cb3daf2a9d602782a477937febc099ce8e76546",
+    "protocol.json": "323b4fbead17e5de5fed7f71dd205d2485b25966391b3d704fcdebdd7f4a9490",
+    "run_once.py": "5bdc8dd5bbd71eac178ebb36fc79d1c093babd88ee148fdb1dd7d45795e37175",
+    "prefix_recovery.py": "ba9381b055e8da19101819426aaf39fc8c4f2a7ed3e0b852a27f7ac79c1e6624",
+    "ORIGINAL_PREFIX_MEMBERS.json": "0ea43e9012e197c5f974ea4d1ece62e8a5e130be53efb5f0c17151482961e735",
+    "restore_prefix.py": "3d57a87c778218a858a9bbee0e60ebf5740f30eb386cd22e9bde3a8a2b31feba",
+    "README_ZH.md": "3bc5aa8f2d8b9f09dc1584e13cff99fbbe4980522ca01788d4cbadb957dd1a69",
+    "COMPLETION_STATIC_REVIEW_ZH.md": "08399a520f21ca055162f9912cd55634658f85a9673fb63e69c979574fb8ef8a",
+    "STATIC_PREPARATION.json": "953c3a56adfd0d73ed868cadda245d7d3b7ed051751481209b72b00129ddaeef"
+  },
+  "source_identities_unchanged": true,
+  "controller_unchanged": true,
+  "stdout_bytes": 319,
+  "stderr_bytes": 0,
+  "scientific_summary_exists": true
+}

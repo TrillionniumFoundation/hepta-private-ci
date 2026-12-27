@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.wsp.r18-reproduction-execution-receipts.v1",
+  "original_attempt": {
+    "job_id": "1a278175e56-10ced-1c7bd",
+    "request_digest": "0bc481b53f12ef594373a0099a027cb53a3f1db0800fd95c59924582acc22141",
+    "launch_state": "launch_unknown",
+    "historical_execution_outcome": "unknown",
+    "artifact_observation": "No workload directory or output was found by the followup read-only checks; this observation does not rewrite historical uncertainty."
+  },
+  "retirement": {
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "job_id": "1a278175e56-10ced-1c7bd",
+    "request_digest": "0bc481b53f12ef594373a0099a027cb53a3f1db0800fd95c59924582acc22141",
+    "fence_sha256": "526daebcac1eec55c873926d2fb1fc40dc6ce587d46a3dd87be425bf23d643c3",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "original_request_must_not_be_replayed": true,
+    "retirement_publication_confirmed": true,
+    "current_process_quiescence_verified": false,
+    "business_effects_reverted": false,
+    "retirement_observed_unix_ms": 1797311528632
+  },
+  "successful_attempt": {
+    "job_id": "1a2781dd823-10ced-1c80a",
+    "request_digest": "13aef917d746435f92880acc28f6d5c1297300913b2072f77ccdda0427e7780d",
+    "launch_state": "launched",
+    "status": {
+      "at_unix_ms": 1797311561324,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2781dd823-10ced-1c80a",
+      "launch_nonce": "94fd689ff3301555f63a37632bf4cd95",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 276,
+          "stored": 276
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"phase\": \"main\", \"seconds\": 3.1210608028341085, \"candidate_shas_match\": true}\n{\"phase\": \"derived\", \"seconds\": 3.2309044590219855, \"complete\": true}\n{\"phase\": \"complete\", \"seconds\": 8.531450168928131, \"main_sha_match\": true, \"ce_sha_match\": true, \"peak_rss_bytes\": 187322368}\n"
+  },
+  "private_files_not_published": true
+}

@@ -1,0 +1,21 @@
+--- original/compare_after_complete.py
++++ source/compare_after_complete.py
+@@ -76,7 +76,7 @@
+             comparisons[name + "_upper_equal"] = new_interval[1] == old_interval[1]
+             count += 2
+     need(count <= 4, "at most four post-completion numeric boundary relations")
+-    return {"schema": "hepta.shared147.after-only-q56-independent-comparison.v1",
++    return {"schema": "hepta.shared147.after-only-q56-independent-local-comparison.v2",
+         "new_computation_completed_before_reference_read": True,
+         "full147_independent_old_inverse_exists_or_is_claimed": False,
+         "original147_geometric_domains_are_not_a_policy_inverse_gold": True,
+@@ -84,6 +84,8 @@
+         "integer_boundary_relations": count, "integer_boundary_relation_limit": 4,
+         "reference": bound, "new_native_or_head_or_inverse_or_DP_calls": 0,
+         "comparison_disagreement_changes_prior_results_or_selects_another_point": False,
+-        "normal_provider_terminal_and_artifact_origin_must_be_verified_by_the_calling_collector": True,
++        "actual_local_parent_terminal_and_artifact_origin_must_be_verified_by_the_calling_caller": True,
++        "normal_provider_attestation_claimed": False,
++        "original_cloud_unknown_reclassified": False,
+         "this_function_does_not_manufacture_a_provider_attestation": True,
+         "algorithm_completion_and_comparison_agreement_are_separate_fields": True}

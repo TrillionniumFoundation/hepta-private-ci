@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.approximate-doob.fixed-inputs.v1",
+  "decimal_precision": 80,
+  "diagnostic_absolute_tolerance": "1e-60",
+  "strict_machine_bound_claimed": false,
+  "cases": [
+    {
+      "name": "constant_wrong_backward",
+      "reference_rates": ["1", "1"],
+      "initial_state": 0,
+      "duration_log2_multiple": "2",
+      "terminal_g": ["1/2", "1"],
+      "approximate_h": ["1", "2"],
+      "beta": "1"
+    },
+    {
+      "name": "pure_scalar_gauge",
+      "reference_rates": ["1", "1"],
+      "initial_state": 0,
+      "duration": "1",
+      "terminal_g": ["1", "1"],
+      "scalar_polynomial": "(1+t)^16",
+      "power": 16
+    },
+    {
+      "name": "hidden_between_snapshots",
+      "reference_rates": ["1", "0"],
+      "initial_state": 0,
+      "duration": "1",
+      "terminal_g": ["1", "1"],
+      "bump_factor": "210",
+      "snapshots": ["0", "1/2", "1"],
+      "absorption_times": ["1/4", "3/4"]
+    },
+    {
+      "name": "deterministic_refresh",
+      "reference_rates": ["1", "0"],
+      "initial_state": 0,
+      "duration": "1",
+      "refresh_time": "1/2",
+      "terminal_g": ["1", "1"],
+      "h_before": ["1", "2"],
+      "h_after": ["2", "1"]
+    },
+    {
+      "name": "fixed_initial_distribution",
+      "reference_rates": ["0", "0"],
+      "duration": "1",
+      "initial_distribution": ["1/2", "1/2"],
+      "terminal_g": ["1/2", "1"]
+    }
+  ],
+  "probability_lemma": {
+    "mu": ["4/5", "1/5"],
+    "nu": ["1/5", "4/5"],
+    "expected_tv": "3/5",
+    "log_density_oscillation": "log(16)"
+  }
+}

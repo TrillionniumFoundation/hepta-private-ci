@@ -1,0 +1,62 @@
+{
+  "schema": "hcsn-gpu-payload-independent-static-review-v1",
+  "scope": "AST/JSON/source/hash inspection; no Torch import, CPU run, CUDA run or timing rerun.",
+  "source_sha256": {
+    "torch_transport.py": "fde9becb7781b5d31c922f014c3f4a83128012e753a58dcc447a300e66b1a867",
+    "gpu_qualify.py": "5e203c42312d827f4bb80b8444443d8f8ad4793ba7778a67a300c90a72e09e8e",
+    "prepare_gpu.py": "6b160b41076c43ec3eeb06312febfbd12e9c3afaf18523745bc5d386fa8686e5",
+    "gpu_protocol_v1.json": "dd018be7aa7b9826f46736ece44f50344983755515887d45eb5e5b23ce268669"
+  },
+  "payload_sha256": "6e5759b71c06773de178d5204fdc41ec5a91f12b7bf6cde5a176af6a0840426f",
+  "job_source_sha256": "36230bd39fb78696ad6f85c37c593b0d013d3569ddb10540e2308598f3fa5f5e",
+  "job_source_bytes": 53189,
+  "checks": {
+    "payload_content_digest": true,
+    "script_content_digest": true,
+    "script_size_matches": true,
+    "embedded_payload_matches": true,
+    "embedded_modules_match": true,
+    "expected_module_order": true,
+    "config_matches": true,
+    "gpu_protocol_matches": true,
+    "cpu_summary_digest": true,
+    "all_source_hashes_match": true,
+    "batch_sources_consistent": true
+  },
+  "source_mismatches": [],
+  "batches": [
+    {
+      "steps": 8,
+      "oracle_copy_matches": true,
+      "input_shape": [
+        3,
+        8,
+        2
+      ],
+      "input_rules_match": true,
+      "base_intensity_matches": true,
+      "base_input_gradient_matches": true,
+      "shared_parameter_gradient_shape": [
+        24
+      ],
+      "scope": "Per-sample shared-parameter gradients are not retained separately; their sum construction was source-reviewed, not independently recomputed."
+    },
+    {
+      "steps": 16,
+      "oracle_copy_matches": true,
+      "input_shape": [
+        3,
+        16,
+        2
+      ],
+      "input_rules_match": true,
+      "base_intensity_matches": true,
+      "base_input_gradient_matches": true,
+      "shared_parameter_gradient_shape": [
+        24
+      ],
+      "scope": "Per-sample shared-parameter gradients are not retained separately; their sum construction was source-reviewed, not independently recomputed."
+    }
+  ],
+  "passed": true
+}

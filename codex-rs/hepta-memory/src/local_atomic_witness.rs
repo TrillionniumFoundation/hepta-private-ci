@@ -29,6 +29,7 @@ use crate::LocalCompactExecutorError;
 use crate::LocalLeaseOutbox;
 use crate::LocalLeaseOutboxError;
 use crate::checkpoint_digest;
+use crate::compact_capacity::CompactAppendBudget;
 
 /// Schema version for the explicit local atomic witness writer receipt.
 pub const LOCAL_ATOMIC_WITNESS_SCHEMA_VERSION: u32 = 1;
@@ -275,6 +276,7 @@ async fn write_local_rehydration_witness_inner(
     }
 
     let mut journal = executor.load_journal(&mut transaction).await?;
+    let budget = CompactAppendBudget::capture(&journal)?;
     let checkpoint_sha256 = checkpoint_digest(checkpoint)
         .map_err(LocalCompactExecutorError::from)
         .map_err(LocalAtomicWitnessError::from)?;
@@ -283,6 +285,7 @@ async fn write_local_rehydration_witness_inner(
         .record_rehydration(&operation_id, &checkpoint_sha256, expected_revision)
         .map_err(LocalCompactExecutorError::from)
         .map_err(LocalAtomicWitnessError::from)?;
+    budget.validate_after(&journal)?;
     for entry in &journal.entries()[before..] {
         executor.insert_event(&mut transaction, entry).await?;
     }

@@ -1,0 +1,63 @@
+{
+  "protocol_sha256": "ac69607869f70fc6d2e3c37da64acb597c35c7bc45d2230a92b134e92cc1834e",
+  "author_parent_sha256": "0f5997258a0732270f4f6bd993c8033abd1517cd2c662b9e48249a42e84884cb",
+  "author_worker_sha256": "763858246e8253ff209ee8b0a0d31fa47e0f058d3db9ef0f3781e6d0187ea162",
+  "author_summary_sha256": "8c72437b68425b1d8c9b92a6843961532f81d3d0adf3baa2f63f95f6140b9b5a",
+  "checks": {
+    "frozen_pin_entries": 676,
+    "recorded_parent_file_entries": 396,
+    "worker_output_files": 390,
+    "author_original_event_lines": 359,
+    "strict_terminal_and_counts": true,
+    "all_group_rows_and_extrema_verified": true,
+    "complete_tick_partition_equals_H_partition": true
+  },
+  "reported_author_cost": {
+    "parent_CPU_seconds": 0.6375734900000001,
+    "child_CPU_seconds": 26.987254999999998,
+    "total_CPU_seconds": 27.62482849,
+    "parent_wall_seconds": 29.64028473399958,
+    "worker_CPU_included_not_added": 26.763196702
+  },
+  "findings": {
+    "groups": 48139,
+    "states": 76984,
+    "cross_tick_H_groups": 0,
+    "single_law_max_error_lower_bound_exact": "3/36028797018963968",
+    "single_law_conflicting_groups_Q1_Q2_Q3": [
+      3037,
+      1303,
+      1552
+    ],
+    "single_law_terminal_conflicts": 0,
+    "joint_two_law_bounds": {
+      "1": "434191155148171/9007199254740992",
+      "2": "215956332023813/4503599627370496",
+      "3": "430938227082713/9007199254740992",
+      "4": "552715306964649/9007199254740992",
+      "5": "552715306964649/9007199254740992"
+    }
+  },
+  "scope": [
+    "All targets and H are previously saved exposed BP4 artifacts; no fresh Q, model/head, Actor, DP, training, solver, native or candidate.",
+    "For fixed input, triangle inequality requires max absolute fitting error at least half the saved target span. This is a necessary condition for an arbitrary deterministic readout, not feasibility of a shared linear head.",
+    "Observed H groups already have one tick each, so adding tick has no partition effect on this support. No clock-separation benefit demonstrated.",
+    "Per-law tiny differences are verified but their origin has not been traced; no numerical-error attribution or material representation defect inferred.",
+    "Joint-law conflict is a simultaneous fit requirement without law conditioning; worst endpoints can be the same state under different laws. It is not a same-law aliasing defect or model-quality gain.",
+    "No exact-score or NumPy policy/value feasibility or NDU deployment claim; retained B49 rejections unchanged."
+  ],
+  "review_cost": {
+    "CPU_seconds": 17.760317735,
+    "wall_seconds": 17.88600878500438,
+    "peak_RSS_KiB": 531148,
+    "author_imports": 0,
+    "fresh_Q_Actor_DP_head_solver_training_native_candidate_calls": 0,
+    "unmeasured_interactive_reads_not_zero": true
+  },
+  "schema": "wsp.bp4.shared-representation.public-result.v1",
+  "independent_review": {
+    "path": "/workspace/scratch/4f65de059a71/pocket4_audit/bp4_representation_protocol_review/postexecution_v1/INDEPENDENT_EXECUTION_REVIEW.json",
+    "bytes": 3660,
+    "sha256": "c9e5bdf9d8e85622432116e112793498a8cf767347bea5396073ead928564bc7"
+  }
+}

@@ -1,0 +1,61 @@
+hia-asm.v1 hepta.hia.program.v8 fund_step
+exports(fund_step)
+fn fund_step(hit:u64,miss:u64,alpha:u64,mass:u64,horizon:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(hit:u64,miss:u64,alpha:u64,mass:u64,horizon:u64,mode:u64)
+  largest:u64 = const() {"value":120259084288}
+  total:u64 = const() {"value":272}
+  tasks:u64 = const() {"value":4096}
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  a:bool = compare.le(hit,largest)
+  b:bool = compare.le(miss,largest)
+  c:bool = compare.le(alpha,mass)
+  d:bool = compare.gt(mass,zero)
+  e:bool = compare.le(mass,total)
+  f:bool = compare.le(horizon,tasks)
+  g:bool = compare.le(mode,two)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  efg:bool = bool.and(ef,g)
+  valid:bool = bool.and(abcd,efg)
+  branch valid evaluate(hit,miss,alpha,mass,horizon,mode) reject()
+block evaluate(good:u64,bad:u64,prob:u64,den:u64,size:u64,flag:u64)
+  nil:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  next:u64 = const() {"value":2}
+  fee:u64 = const() {"value":4194304}
+  reward:u64 = const() {"value":67108864}
+  base:u64 = const() {"value":37748736}
+  other:u64 = int.sub.checked(den,prob)
+  high:u64 = int.mul.checked(good,prob)
+  low:u64 = int.mul.checked(bad,other)
+  both:u64 = int.add.checked(high,low)
+  expected:u64 = int.div.checked(both,den)
+  gross:u64 = int.mul.checked(reward,size)
+  portion:u64 = int.mul.checked(gross,prob)
+  accept:u64 = int.div.checked(portion,den)
+  price:u64 = int.mul.checked(base,size)
+  found:bool = compare.eq(flag,one)
+  open:bool = compare.eq(flag,nil)
+  income:u64 = select(found,accept,expected)
+  cost:u64 = select(found,price,fee)
+  action:u64 = select(found,one,next)
+  active:bool = bool.or(found,open)
+  worth:bool = compare.gt(income,cost)
+  take:bool = bool.and(active,worth)
+  branch take choose(income,cost,action) stop()
+block choose(earned:u64,spent:u64,decision:u64)
+  shift:u64 = const() {"value":2}
+  profit:u64 = int.sub.checked(earned,spent)
+  coded:u64 = int.shl.checked(profit,shift)
+  packed:u64 = bit.or(coded,decision)
+  ret(packed)
+block stop()
+  hold:u64 = const() {"value":0}
+  ret(hold)
+block reject()
+  error:u64 = const() {"value":481036337155}
+  ret(error)
+end

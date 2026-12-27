@@ -1,0 +1,157 @@
+{
+  "schema": "hcsn.factorized.independent-recompute.v1",
+  "passed": true,
+  "records": 133,
+  "numerical_records": 120,
+  "domain_guards": 7,
+  "oracle_expected_arrays_bound_to_frozen_payload": 88,
+  "maximum_absolute_gradient_error": 1.0880185641326534e-14,
+  "maximum_absolute_value_error": 3.9968028886505635e-15,
+  "timings": [
+    {
+      "name": "timing_8_1",
+      "paired_repeats": 7,
+      "dense_median_seconds": 0.05488813600004505,
+      "factorized_median_seconds": 0.06444587399994361,
+      "median_paired_dense_over_factorized": 0.9662947827785175,
+      "maximum_gradient_error": 8.881784197001252e-16,
+      "memory_medians": {
+        "dense": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 82248192.0,
+          "incremental_peak_bytes": 15134720.0,
+          "reserved_bytes": 83886080.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 70217216.0,
+          "incremental_peak_bytes": 3103744.0,
+          "reserved_bytes": 83886080.0
+        }
+      }
+    },
+    {
+      "name": "timing_8_8",
+      "paired_repeats": 7,
+      "dense_median_seconds": 0.05558921600004396,
+      "factorized_median_seconds": 0.0565439829999832,
+      "median_paired_dense_over_factorized": 0.9801104072299947,
+      "maximum_gradient_error": 4.440892098500626e-16,
+      "memory_medians": {
+        "dense": {
+          "baseline_allocated_bytes": 67113984.0,
+          "peak_allocated_bytes": 154933760.0,
+          "incremental_peak_bytes": 87819776.0,
+          "reserved_bytes": 167772160.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67113984.0,
+          "peak_allocated_bytes": 71477248.0,
+          "incremental_peak_bytes": 4363264.0,
+          "reserved_bytes": 167772160.0
+        }
+      }
+    },
+    {
+      "name": "timing_8_32",
+      "paired_repeats": 7,
+      "dense_median_seconds": 0.06069989999991776,
+      "factorized_median_seconds": 0.058012920000010126,
+      "median_paired_dense_over_factorized": 1.0205239790385066,
+      "maximum_gradient_error": 4.440892098500626e-16,
+      "memory_medians": {
+        "dense": {
+          "baseline_allocated_bytes": 67117056.0,
+          "peak_allocated_bytes": 404154880.0,
+          "incremental_peak_bytes": 337037824.0,
+          "reserved_bytes": 503316480.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67117056.0,
+          "peak_allocated_bytes": 77863424.0,
+          "incremental_peak_bytes": 10746368.0,
+          "reserved_bytes": 503316480.0
+        }
+      }
+    },
+    {
+      "name": "timing_16_1",
+      "paired_repeats": 7,
+      "dense_median_seconds": 0.10673056799998903,
+      "factorized_median_seconds": 0.10833214500007671,
+      "median_paired_dense_over_factorized": 0.9957113387806505,
+      "maximum_gradient_error": 1.7763568394002505e-15,
+      "memory_medians": {
+        "dense": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 98291712.0,
+          "incremental_peak_bytes": 31178240.0,
+          "reserved_bytes": 517996544.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 70384640.0,
+          "incremental_peak_bytes": 3271168.0,
+          "reserved_bytes": 517996544.0
+        }
+      }
+    },
+    {
+      "name": "timing_16_8",
+      "paired_repeats": 7,
+      "dense_median_seconds": 0.12677887600000304,
+      "factorized_median_seconds": 0.10592648399995142,
+      "median_paired_dense_over_factorized": 1.055831515423968,
+      "maximum_gradient_error": 1.3322676295501878e-15,
+      "memory_medians": {
+        "dense": {
+          "baseline_allocated_bytes": 67115008.0,
+          "peak_allocated_bytes": 245508096.0,
+          "incremental_peak_bytes": 178393088.0,
+          "reserved_bytes": 517996544.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67115008.0,
+          "peak_allocated_bytes": 73713152.0,
+          "incremental_peak_bytes": 6598144.0,
+          "reserved_bytes": 517996544.0
+        }
+      }
+    },
+    {
+      "name": "timing_16_32",
+      "paired_repeats": 7,
+      "dense_median_seconds": 0.10768467900004453,
+      "factorized_median_seconds": 0.10524230299995452,
+      "median_paired_dense_over_factorized": 1.0239109460370794,
+      "maximum_gradient_error": 1.1102230246251565e-15,
+      "memory_medians": {
+        "dense": {
+          "baseline_allocated_bytes": 67121152.0,
+          "peak_allocated_bytes": 750249984.0,
+          "incremental_peak_bytes": 683128832.0,
+          "reserved_bytes": 937426944.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67121152.0,
+          "peak_allocated_bytes": 86319616.0,
+          "incremental_peak_bytes": 19198464.0,
+          "reserved_bytes": 937426944.0
+        }
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "device": "Tesla T4",
+    "device_bytes": 15637086208,
+    "cpu_threads": 1
+  },
+  "scientific_elapsed_seconds": 39.39847819799991,
+  "new_scientific_execution": false,
+  "qualification": "Saved raw arrays, independent retained oracle identities, complete expected record set, paired times and allocated-memory accounting; no training-quality claim",
+  "verifier_sha256": "a4be60f577b2b494356524da9dccb1d43bcc74cbd519c257ebc29e0c10925510"
+}

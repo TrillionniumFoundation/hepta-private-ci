@@ -1,0 +1,36 @@
+{
+  "schema": "pft.covariance-quality-guard.root-final-review.v1",
+  "final_document": {
+    "bytes": 11338,
+    "sha256": "19c8dd5aa77821fd22b2af04d04f60a46997043a6a109111902e625d675bf00f",
+    "git_identity": "03563906b21cda43557399e69955cf75d0e18b99"
+  },
+  "independent_review": {
+    "blob": "1f99c1f0859db59d64e33c96b2ddab9c5e7756d0",
+    "sha256": "556d64a0000a684235c7e49f6df3fef60dc37d9fde31280ab5447ba036285032",
+    "checks": 15,
+    "result": "PASS_FOR_STATED_BOUNDS_WITH_DOWNSTREAM_TWO_METRIC_SCOPE_NOTE",
+    "bound_source_sha256": "d339144a71b90db8cea34e357eafc3a661751b1fa3167a206cc1bc816e256d0e"
+  },
+  "exact_single_paragraph_revision": {
+    "old_paragraph": "在同一事件(11)上成立。各 owner 可构造 Q_j=JĈ_jj+η_nI_j，得到明确的块正定风险上界。以 Q_split 加入(12)的硬质量预算时，已有 DISTRIBUTED_JOINT_REDUCTION_ZH.md 的块 Q 联合 H/R 归约和提升仍适用：移去联合行空间之外的分量保持目标/校准 logits 并降低此二次型。当前四 κ solver 尚未实现额外硬质量预算接口；须另行实现预算检查或带预算的优化器。若只把 Q_split 当作软能量惩罚而不检查预算，则不获得硬预算结论。",
+    "new_paragraph": "在同一事件(11)上成立。各 owner 可构造 Q_j=JĈ_jj+η_nI_j，得到明确的块正定风险上界。以 Q_split 加入(12)的硬质量预算时，按这个度量进行联合 H/R 投影和提升，会保持目标/校准 logits 并降低风险二次型。若能量目标也采用 Q_split，则移去联合行空间之外的分量同时降低能量，已有 DISTRIBUTED_JOINT_REDUCTION_ZH.md 的最小能量等价归约仍适用。\n\n若保留另一个原能量度量 Q_0，上述投影只保证风险不增，未必降低原能量；不能直接据此声称原优化问题等价。应另行处理两个二次型及其乘子依赖的归约。独立审阅给出了精确符号反例。当前四 κ solver 尚未实现额外硬质量预算接口；须另行实现预算检查或带预算的优化器。若只把 Q_split 当作软能量惩罚而不检查预算，则不获得硬预算结论。",
+    "original_draft_sha256": "d339144a71b90db8cea34e357eafc3a661751b1fa3167a206cc1bc816e256d0e",
+    "original_draft_blob": "f2e1e5e223e3305b2d2aff13c922deea0fca574d",
+    "independent_review_blob": "1f99c1f0859db59d64e33c96b2ddab9c5e7756d0",
+    "independent_review_sha256": "556d64a0000a684235c7e49f6df3fef60dc37d9fde31280ab5447ba036285032",
+    "all_displayed_formulas_unchanged": true,
+    "sole_change": "Clarify same-metric minimum-energy reduction versus different-metric feasibility and risk control.",
+    "numerical_executions": 0
+  },
+  "root_confirmed": [
+    "All displayed inequalities and assumptions are unchanged from the independently reviewed draft.",
+    "The single prose revision explicitly distinguishes a risk-feasibility projection from optimality for a distinct original energy.",
+    "Population norm and sampling assumptions remain required; the exposed fixed text panels are not asserted IID.",
+    "No hard-risk solver, population-quality repair, model run, historical-weight identification or HIA execution is claimed."
+  ],
+  "source_and_theory_only": true,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "new_numerical_executions": 0
+}

@@ -24,7 +24,11 @@ pub use confidence::ClusterConfidenceError;
 pub use confidence::ClusterConfidencePlan;
 pub use confidence::ClusterOpeEstimate;
 pub use confidence::OpeInterval;
+pub use confidence::PairedClusterIpsErrorV1;
+pub use confidence::PairedClusterIpsEstimateV1;
+pub use confidence::PairedClusterIpsPlanV1;
 pub use confidence::estimate_cluster_intervals;
+pub use confidence::estimate_paired_cluster_ips_v1;
 
 const SCALE: i128 = 1_i128 << 32;
 const MAX_ROWS: usize = 1_000_000;

@@ -1,0 +1,22 @@
+{
+  "schema": "torch_smooth_independent_probe_failure_v1",
+  "source_commit": "d28475fd1af090a59725bec08a8621f71bfd33eb",
+  "core_source_sha256": "8e8aa57541fd77c16945578160f3bba0a1bc034c78f0d03a9730ca020a3a4c31",
+  "probe_source_sha256": "ce669e70afbe57f2cbe2cfe09ee2f58e127d43c7ade8ebcdc1370ebbf2361608",
+  "protocol_sha256": "218c1696c545d5a9b14aa5839dcfc7227215a01c25cebb4a75a62e83c31497a7",
+  "command": "env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -u audit/torch_smooth_review/independent_probe.py --output audit/torch_smooth_review/result_v1.json > audit/torch_smooth_review/run_v1.log 2>&1",
+  "execution_session": 62616,
+  "shell_exit_code": 137,
+  "shell_report": "Killed",
+  "status": "process terminated before producing a result",
+  "numerical_verdict": "unavailable; neither passed nor an observed numerical assertion failure",
+  "result_file_created": false,
+  "log_file": "run_v1.log",
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "last_completed_numerical_stage": "unknown because frozen v1 only wrote at completion",
+  "cause": "unconfirmed process/resource termination; no OOM attribution is established",
+  "resource_evidence": "memory.events, memory.max, memory.peak and memory.current were unavailable at /sys/fs/cgroup",
+  "concurrency_context": "Other agents were permitted correctness work; this was not an isolated-host benchmark",
+  "rerun_policy": "Preserve v1 unchanged. Publish v2 before execution, keep all numerical points, profiles and tolerances, accumulate VJPs one sample and one output at a time, free graphs immediately, and checkpoint completed stages. Coordinate the two qualification runs sequentially."
+}

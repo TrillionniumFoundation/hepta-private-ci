@@ -1,0 +1,164 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Inspect GGUF or safetensors using a bounded native parser and a read-only descriptor inside configured controller roots. Returns paginated tensor/metadata directories, explicit layout coverage, a header commitment and an observation token. Optional full SHA-256 streams the file with a 64 KiB buffer. Later pages require both identities. Does not load or execute a model, and header identity does not verify all payload bytes.",
+    "inputSchema": {
+      "$defs": {
+        "Collection": {
+          "enum": [
+            "tensors",
+            "metadata",
+            "summary"
+          ],
+          "type": "string"
+        },
+        "HashMode": {
+          "enum": [
+            "header",
+            "full"
+          ],
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "collection": {
+          "$ref": "#/$defs/Collection",
+          "default": "tensors",
+          "description": "Tensor directory (default), metadata rows, or summary without rows."
+        },
+        "expected_header_sha256": {
+          "description": "Header SHA-256 from the same previous observation. Does not bind payload bytes.",
+          "type": "string"
+        },
+        "expected_version": {
+          "description": "Descriptor observation token from a previous page; not a content digest.",
+          "type": "string"
+        },
+        "hash": {
+          "$ref": "#/$defs/HashMode",
+          "default": "header",
+          "description": "Header-only is default. Full streams every file byte with a 64 KiB buffer."
+        },
+        "limit": {
+          "default": 64,
+          "description": "Rows per page, 1..=256 (default 64). Smaller pages bound response size.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "description": "Zero-based row offset. Nonzero offsets require both expected identity fields.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Absolute regular-file path inside configured controller workspace roots.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "type": "object"
+    },
+    "name": "rea_inspect_model",
+    "title": "Inspect Native Model Artifact"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Create a separate native safetensors artifact by applying 1 to 1024 exact F32/F16/BF16 element-byte replacements to one tensor. Requires the complete source SHA-256 and exact prior bytes. Streams at most 2 GiB with bounded buffers; source remains unchanged. Publishes the verified candidate and reverse-patch manifest together in private runtime storage. Exact no-ops preserve every source byte. Identical requests verify and reuse their artifact. No Python, inference, training or production activation.",
+    "inputSchema": {
+      "$defs": {
+        "ExactElementEdit": {
+          "additionalProperties": false,
+          "properties": {
+            "expected_hex": {
+              "description": "Exact existing little-endian element bytes, lowercase hexadecimal.",
+              "type": "string"
+            },
+            "index": {
+              "description": "Flattened element index in the declared tensor's contiguous storage.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "replacement_hex": {
+              "description": "Exact replacement little-endian element bytes; no rounding is performed.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "expected_hex",
+            "replacement_hex"
+          ],
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "edits": {
+          "description": "1..=1024 distinct elements of one F32, F16 or BF16 tensor.",
+          "items": {
+            "$ref": "#/$defs/ExactElementEdit"
+          },
+          "type": "array"
+        },
+        "expected_sha256": {
+          "description": "Complete source-file SHA-256, not the model header digest.",
+          "type": "string"
+        },
+        "path": {
+          "description": "Existing safetensors input within configured controller workspace roots.",
+          "type": "string"
+        },
+        "tensor_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "expected_sha256",
+        "tensor_name",
+        "edits"
+      ],
+      "type": "object"
+    },
+    "name": "weight_artifact_patch",
+    "title": "Create Native Weight Patch Artifact"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Read a verified private native weight artifact by exact ID and apply its recorded reverse patch into a new artifact. The restored full SHA-256 must match the original parent commitment. Revalidates stored model and manifest identities and never overwrites the source or candidate. Requires no resident model worker.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "description": "Exact native artifact ID. Restore creates a new artifact; it overwrites nothing.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id"
+      ],
+      "type": "object"
+    },
+    "name": "weight_artifact_restore",
+    "title": "Restore Native Weight Artifact"
+  }
+]

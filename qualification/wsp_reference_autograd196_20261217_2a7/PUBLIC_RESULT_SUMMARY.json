@@ -1,0 +1,228 @@
+{
+  "all_inputs_unchanged": true,
+  "arm_checks": {
+    "autograd": {
+      "Belief_words_changed_from_reference": 49,
+      "Q_words_changed_from_reference": 147,
+      "actual_actions_safe": true,
+      "all_state_values_ge_stored_reference": true,
+      "head_norm": 0.19594184350796998,
+      "head_norm_squared_exact": "52258124096225270604264253405147938249/1361129467683753853853498429727072845824",
+      "original_fixed_witness_comparisons": 31888,
+      "original_fixed_witness_max_violation_exact": "0",
+      "original_fixed_witness_nonlinear_conditions_pass": true,
+      "original_fixed_witness_violations": 0,
+      "reference_distance_not_exceeded": false,
+      "region_pass": true,
+      "same_frozen_parameters": true,
+      "total_w1_plus_head_norm": 0.5304453824898061,
+      "trust_max_exact": "44699901479755011739732938170248333/664613997892457936451903530140172288"
+    },
+    "reference": {
+      "Belief_words_changed_from_reference": 0,
+      "Q_words_changed_from_reference": 0,
+      "actual_actions_safe": true,
+      "all_state_values_ge_stored_reference": true,
+      "head_norm": 0.10591779845933509,
+      "head_norm_squared_exact": "15269939865044388353068776917644383913/1361129467683753853853498429727072845824",
+      "original_fixed_witness_comparisons": 31888,
+      "original_fixed_witness_max_violation_exact": "0",
+      "original_fixed_witness_nonlinear_conditions_pass": true,
+      "original_fixed_witness_violations": 0,
+      "reference_distance_not_exceeded": true,
+      "region_pass": true,
+      "same_frozen_parameters": true,
+      "total_w1_plus_head_norm": 0.5041802036949955,
+      "trust_max_exact": "0"
+    },
+    "v2": {
+      "Belief_words_changed_from_reference": 49,
+      "Q_words_changed_from_reference": 147,
+      "actual_actions_safe": true,
+      "all_state_values_ge_stored_reference": true,
+      "head_norm": 0.08639630412285487,
+      "head_norm_squared_exact": "10159907767644959549122804928628803737/1361129467683753853853498429727072845824",
+      "original_fixed_witness_comparisons": 31888,
+      "original_fixed_witness_max_violation_exact": "0",
+      "original_fixed_witness_nonlinear_conditions_pass": true,
+      "original_fixed_witness_violations": 0,
+      "reference_distance_not_exceeded": true,
+      "region_pass": true,
+      "same_frozen_parameters": true,
+      "total_w1_plus_head_norm": 0.5004432226871932,
+      "trust_max_exact": "166150160739447977138275997142267/20769187434139310514121985316880384"
+    }
+  },
+  "changed_actions_vs_reference": {
+    "autograd": 219,
+    "reference": 0,
+    "v2": 24
+  },
+  "cost": {
+    "all_action_edges_validated": 29164,
+    "fresh_value_passes": 198,
+    "fresh_value_updates": 80712,
+    "law_graphs_validated": 66,
+    "new_entropy": 0,
+    "new_solver_calls": 0,
+    "new_worlds": 0,
+    "original_actor_calls": 40356,
+    "unseen_test_reads": 0
+  },
+  "freeze_commit": "3ba4879ecb6b810ebee04a8aa0ab92e43df46249",
+  "gate_reason": "Only head norm exceeds improved reference; all actual score, safe-set and value checks pass",
+  "gated_checkpoint_sha256": "b7a831c5cf7f0e76c0e4cbe87735ca7af134d35451d1aa9ebf9245cf94656870",
+  "interpretation": "Raw BP improves two roots with a larger edit and five internal states lower than v2; both preserve all reference values. Gate rejection is not a model-quality failure.",
+  "new_unseen_test_evaluations": 0,
+  "one_scientific_attempt": true,
+  "pairwise_BP_minus_v2": {
+    "independent": {
+      "equal_roots": 31,
+      "equal_states": 13141,
+      "maximum_root_delta_exact": "2852722144982048276587104543449213/10384593717069622254682923287445504",
+      "mean_root_delta": 0.008703246972784136,
+      "mean_root_delta_exact": "2982529566445418525947603469371199/342691592663297534404536468485701632",
+      "minimum_root_delta_exact": "0",
+      "negative_roots": 0,
+      "negative_states": 5,
+      "positive_roots": 2,
+      "positive_states": 306
+    },
+    "learned": {
+      "equal_roots": 31,
+      "equal_states": 13141,
+      "maximum_root_delta_exact": "2574275840498866740299984813217441/10384593717069889156011239772520448",
+      "mean_root_delta": 0.007890719585347388,
+      "mean_root_delta_exact": "901361087320746775309029231734041/114230530887768780716123637497724928",
+      "minimum_root_delta_exact": "0",
+      "negative_roots": 0,
+      "negative_states": 5,
+      "positive_roots": 2,
+      "positive_states": 306
+    }
+  },
+  "parent_root_comparison": {
+    "autograd": {
+      "independent": {
+        "mean_root_delta": 0.055673673422572845,
+        "mean_root_delta_exact": "111268218913608965480430018834461297737927554079702517929204780877516109813423700859821268250656747742837157803239391091548237092437006565456763534948503377883118720396176789070396529515525013708673147266665477437533238015659181376959/1998578719048478572524051024310691367246939349945894119291856530940797542128782880463093944354481834750828027052797517128174622701248774859393602747636458691366668247701616945225807679840808448526729468082010347368102838316732822585344",
+        "negative_roots": 0,
+        "positive_roots": 10
+      },
+      "learned": {
+        "mean_root_delta": 0.05383201672913362,
+        "mean_root_delta_exact": "182887332580077930853817447294747530298997404467653715364457451549423289167780071669473251539516891180225682187824410352986037983695716111640802343029146334108411653515697932078137951682691689583021293039164534892361867022725531/3397371001356154129606756634221720111878362420989472698851739410784568345762657910493976757115884116616867744681396441539668329465154379038665024264146556769730649443965879897332079924226731038655493633001455292927282253167329280",
+        "negative_roots": 0,
+        "positive_roots": 10
+      }
+    },
+    "reference": {
+      "independent": {
+        "mean_root_delta": 0.04697042644978871,
+        "mean_root_delta_exact": "1302764767274475158661049630805706997493614591951753418027520434284097114145399363068623342363888220751494810431195081226975711023144096233896209124104101395720899779620608523373822077003404552661755139072104289630593/27735851380168498659301261106925389588403097427539571223647599761166878637857038765156286930451665855575581205509339609797540620317593797142181270507177496416029360717218857578644951630264441886095827508584874866900992",
+        "negative_roots": 0,
+        "positive_roots": 9
+      },
+      "learned": {
+        "mean_root_delta": 0.04594129714378623,
+        "mean_root_delta_exact": "2166039995712717232916989027889858606672123574566132233474574027976670195514351392794532591458482513294577825506652718204555152236472214529904104008795483015389451329723632364121863491443766455518727670852782769/47147993861241766061674904870140740041736223988727352298691654440440484535972135931963451415383871966547088226090405299821236916565269775158251148052000397249935451750595717003348826648318406533492200441821265920",
+        "negative_roots": 0,
+        "positive_roots": 9
+      }
+    },
+    "v2": {
+      "independent": {
+        "mean_root_delta": 0.04697042644978871,
+        "mean_root_delta_exact": "1302764767274475158661049630805706997493614591951753418027520434284097114145399363068623342363888220751494810431195081226975711023144096233896209124104101395720899779620608523373822077003404552661755139072104289630593/27735851380168498659301261106925389588403097427539571223647599761166878637857038765156286930451665855575581205509339609797540620317593797142181270507177496416029360717218857578644951630264441886095827508584874866900992",
+        "negative_roots": 0,
+        "positive_roots": 9
+      },
+      "learned": {
+        "mean_root_delta": 0.04594129714378623,
+        "mean_root_delta_exact": "2166039995712717232916989027889858606672123574566132233474574027976670195514351392794532591458482513294577825506652718204555152236472214529904104008795483015389451329723632364121863491443766455518727670852782769/47147993861241766061674904870140740041736223988727352298691654440440484535972135931963451415383871966547088226090405299821236916565269775158251148052000397249935451750595717003348826648318406533492200441821265920",
+        "negative_roots": 0,
+        "positive_roots": 9
+      }
+    }
+  },
+  "protocol_sha256": "50ad7b9acbf11fd75991d9d96f9c763075980817419ce3e0745a36a1ccc3c465",
+  "raw_candidate": {
+    "actor_calls_before_freeze": 0,
+    "bytes": 162023,
+    "endpoint": 2048,
+    "evaluation_inputs_read": 0,
+    "new_randomness": 0,
+    "new_worlds": 0,
+    "sha256": "5a4cdf9a5117e12dc6699fdd59f4d6e609d3aab3be7abadf30aca49ec4d0da50",
+    "utc_epoch_ns": 1797555289442255717
+  },
+  "schema": "hepta.reference-autograd196.public-result.v1",
+  "science_wall_seconds": 25.346068246995856,
+  "shared_gate_pass": false,
+  "status": "completed",
+  "training": {
+    "endpoint": 2048,
+    "multiplier_updates": 8,
+    "ray_clipped_steps": 0,
+    "status": "completed",
+    "training_and_log_head_forward_calls": 2089,
+    "training_backward_calls": 2048,
+    "wall_seconds": 8.766914530999202
+  },
+  "value_summary": {
+    "autograd": {
+      "independent": {
+        "mean_root_delta_exact": "2982529566445418525947603469371199/342691592663297534404536468485701632",
+        "minimum_root_delta_exact": "0",
+        "negative_roots": 0,
+        "negative_states": 0,
+        "positive_roots": 2,
+        "positive_states": 340
+      },
+      "learned": {
+        "mean_root_delta_exact": "901361087320746775309029231734041/114230530887768780716123637497724928",
+        "minimum_root_delta_exact": "0",
+        "negative_roots": 0,
+        "negative_states": 0,
+        "positive_roots": 2,
+        "positive_states": 340
+      }
+    },
+    "reference": {
+      "independent": {
+        "mean_root_delta_exact": "0",
+        "minimum_root_delta_exact": "0",
+        "negative_roots": 0,
+        "negative_states": 0,
+        "positive_roots": 0,
+        "positive_states": 0
+      },
+      "learned": {
+        "mean_root_delta_exact": "0",
+        "minimum_root_delta_exact": "0",
+        "negative_roots": 0,
+        "negative_states": 0,
+        "positive_roots": 0,
+        "positive_states": 0
+      }
+    },
+    "v2": {
+      "independent": {
+        "mean_root_delta_exact": "0",
+        "minimum_root_delta_exact": "0",
+        "negative_roots": 0,
+        "negative_states": 0,
+        "positive_roots": 0,
+        "positive_states": 46
+      },
+      "learned": {
+        "mean_root_delta_exact": "0",
+        "minimum_root_delta_exact": "0",
+        "negative_roots": 0,
+        "negative_states": 0,
+        "positive_roots": 0,
+        "positive_states": 46
+      }
+    }
+  }
+}

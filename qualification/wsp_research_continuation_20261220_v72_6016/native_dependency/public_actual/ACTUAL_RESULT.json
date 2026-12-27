@@ -1,0 +1,118 @@
+{
+  "schema": "hepta-wsp-dependency-closure-actual-v72",
+  "source_sha256": "a4aaa7e06f4d256e3ebafeb1fb13b9408817f533ec46c3570bd465346aff578b",
+  "workload_sha256": "fb0baa522f35bd014759d41ad9f3dad0484335fbf53e089ab7efb8843411f25c",
+  "measurement_sha256": "c632ca88745f7647a8754b5dc1c6cd0088329df3c6b96793e96bf621ac9b4041",
+  "full_cost_ledger_sha256": "ffd3f300d95156921e83346b648c1f2ef5473e77f0f86c7e7a30672793ceea91",
+  "native_sha256": "38de9f8c92896b9050f9ed5a72063ece61f20a8f5a3a1c64e49619ab0fab592d",
+  "case_count": 412,
+  "mismatches": 0,
+  "returned_all": true,
+  "same_native_image_for_both_roles": true,
+  "outcome": "unchanged",
+  "core_admission_and_same_implementation_encoding_check": true,
+  "independent_machine_semantics_proof": false,
+  "full_model_or_ndu_evaluation": false,
+  "adopted": false,
+  "totals": {
+    "baseline": {
+      "native_calls": 412,
+      "reference_calls": 412,
+      "native_ns": "864966",
+      "native_child_wall_ns": "127987315",
+      "reference_child_wall_ns": "3008421649"
+    },
+    "candidate": {
+      "native_calls": 412,
+      "reference_calls": 412,
+      "native_ns": "924193",
+      "native_child_wall_ns": "144056117",
+      "reference_child_wall_ns": "2988507979"
+    }
+  },
+  "vm_steps": {
+    "baseline": {
+      "min_vm_steps": 153,
+      "max_vm_steps": 1182,
+      "total_vm_steps": 155940
+    },
+    "candidate": {
+      "min_vm_steps": 153,
+      "max_vm_steps": 1182,
+      "total_vm_steps": 155940
+    }
+  },
+  "evaluation_cost": {
+    "adoption_wall_ns": null,
+    "context_tool_wall_ns_before_evaluation": "676896768",
+    "entries_truncated": false,
+    "evaluation_wall_ns_through_report": "6919537487",
+    "external_cost_source": "caller-supplied report, independently unmeasured",
+    "external_costs": {
+      "discovery_wall_ns": null,
+      "model_tokens": null,
+      "model_wall_ns": null
+    },
+    "external_costs_complete": false,
+    "failed_attempts_retained": true,
+    "full_search_cost_complete": false,
+    "future_execution_count": "0",
+    "native_child_wall_ns": "272043432",
+    "net_optimization_benefit_proved": false,
+    "schema": "hepta.hia.agent.cost-ledger.v1",
+    "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+    "unattributed_discovery_artifact_read_wall_ns": "223942621260"
+  },
+  "context_cost_entries": [
+    {
+      "context_id": "ctx-25a9b9f6061e4ea68d6a703a1b5578d7",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-355807512151d0cb9cdcbfbb3b889384aa35392f85af512593740df534d6ed06",
+      "sequence": 3057,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "67280551"
+    },
+    {
+      "context_id": "ctx-25a9b9f6061e4ea68d6a703a1b5578d7",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-39646adfd4b18ee81cba0a481e19d76e488cc2c5dca53cde19e9a0b0dbc8ddf7",
+      "sequence": 3058,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "76625147"
+    },
+    {
+      "context_id": "ctx-25a9b9f6061e4ea68d6a703a1b5578d7",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-9596a980018e4316681b7c16cea613e586160ea4f429581f580778c4ba1b5b36",
+      "sequence": 3059,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "260118434"
+    },
+    {
+      "context_id": "ctx-25a9b9f6061e4ea68d6a703a1b5578d7",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-43b57a15d0e20daa852dafde1b57dba75ab91858ef2a826282a5b6135f6129c7",
+      "sequence": 3060,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "272872636"
+    }
+  ],
+  "raw_cost_ledger_entry_count": 2464,
+  "cost_scope_note": "Unscoped global prefix entries are not uniquely attributed to this task. External model/discovery cost is unknown, not zero."
+}

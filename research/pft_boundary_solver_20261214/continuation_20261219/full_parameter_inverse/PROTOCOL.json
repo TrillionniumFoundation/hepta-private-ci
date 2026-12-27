@@ -1,0 +1,112 @@
+{
+  "id": "pft-full-parameter-inverse-20261219-v1",
+  "status": "preregistered_before_real_full_parameter_probe",
+  "original_profile": "pft.pythia14m.natural-readout.v1",
+  "original_protocol_blob": "83c79896d3411dfa47125d8ae3e2651ee86d9c48",
+  "forward_protocol_sha256": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a",
+  "forward_source_manifest_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+  "config_sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+  "calibration_splits": {
+    "adaptation_calibration": {
+      "rows": 512,
+      "sha256": "7f97e09c155f0c45370581bb16e01e316a4cd54b9f8dcc58f57013b728d58497"
+    },
+    "protection_calibration": {
+      "rows": 128,
+      "sha256": "5a63f2e4032bd771eb004d140c98b277a4d9ea9342bb0e0ddea9502e2964fa25"
+    }
+  },
+  "original_worker_sha256": {
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450",
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+  },
+  "device": "cpu",
+  "required_torch": "2.13.0+cpu",
+  "required_transformers": "4.57.3",
+  "threads": 4,
+  "batch": 16,
+  "context": 128,
+  "features": 128,
+  "vocabulary": 50304,
+  "observation_split": "adaptation_calibration",
+  "observation_rows": [
+    0,
+    1
+  ],
+  "protection_split": "protection_calibration",
+  "protection_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "arms": [
+    {
+      "name": "epsilon_1e-3",
+      "epsilon": 0.001,
+      "r": [
+        0.001,
+        0.001
+      ]
+    },
+    {
+      "name": "epsilon_1e-2",
+      "epsilon": 0.01,
+      "r": [
+        0.01,
+        0.01
+      ]
+    },
+    {
+      "name": "epsilon_5e-2",
+      "epsilon": 0.05,
+      "r": [
+        0.05,
+        0.05
+      ]
+    }
+  ],
+  "methods": [
+    "inverse",
+    "gradient_ray"
+  ],
+  "rank_relative_tolerance": 1e-10,
+  "condition_limit": 100000000.0,
+  "observation": "F_i(theta) is the true label log-probability on fixed adaptation rows 0 and 1: complete canonical F32 model last logits are cast to F64, followed by Torch log_softmax and true-label selection. Context length is 128; vocabulary is complete. Evaluation mode and buffers are restored to the same parent for every point.",
+  "jacobian": "Enable gradients for every canonical named parameter, including embeddings, all backbone layers, layer norms and the head. One two-row graph, two torch.autograd.grad traversals, no parameter.grad accumulation. Each returned F32 derivative is promoted to F64; unused parameters are explicitly zero and counted. Accumulate all parameter-block 2x2 Gram contributions in F64. Store every F64 Jacobian block with exact readback. Q=I over the complete unique parameter coordinate list; shared tensor aliases are listed, while distinct parameter objects sharing storage are rejected.",
+  "inverse": "delta_inverse=J.T@solve(J@J.T,r). No ridge, pseudoinverse, relinearization, new row selection or target adaptation. Numerical rank must be two at the fixed relative threshold and Gram condition must not exceed 1e8; otherwise inverse arms are recorded as not admitted.",
+  "gradient_baseline": "Using the same frozen J, delta_gradient=s*J.T@r, s=(r.T@K@r)/((K@r).T@(K@r)), K=J@J.T. This minimizes the squared linearized residual along J.T@r. Zero/nonfinite denominator, negative/nonfinite numerator or nonfinite scale is explicitly rejected. A finite scale baseline may still be measured when inverse rank/conditioning fails; this is a preregistered distinct branch, not a replacement inverse result.",
+  "target_admission": "Each F(parent)+r component must be finite and strictly negative. This is necessary for a finite log probability, not a proof of joint nonlinear reachability. Invalid targets are recorded without replacing rows, epsilons or labels.",
+  "installation": "Each of the six fixed epsilon/method candidates starts from the same F32 parent for every named parameter. Compute parent_F32 promoted to F64 plus delta_F64, then store once in F32 and verify all stored words. Evaluate the effective full-parameter increment; do not accumulate updates across arms. All named parameters and buffers, including nonpersistent buffers, gradient flags/empty slots and module evaluation modes are restored and verified in finally and again at experiment end.",
+  "diagnostics": "Report K eigenvalues/rank/condition and per-parameter contributions, solve prediction, actual two outputs, ideal and effective linear predictions, F32 installation norm/max error and J(error), measured actual-minus-effective-linear residual, storage-word/numeric/tensor change counts and norms, plus full-vocabulary logit/NLL/KL/top1 changes on the fixed sixteen protection rows. No hard protection constraint is imposed in this local full-parameter experiment.",
+  "cost": "The two true reverse-mode gradient traversals and shared full Jacobian construction belong to both-method experiment cost. Record per-forward stage calls started/completed, prompts/token visits and CPU/wall time; separately record autograd calls/parameter blocks, coefficient costs, installation/forward/restoration/artifact-inclusive arm time, total CPU/wall and process peak RSS. Standard J.T@r alone could use a single VJP without building full J; these shared-J arms are not a standard multistep BP training speed benchmark.",
+  "resource_plan": {
+    "maximum_probe_canonical_calls": 14,
+    "maximum_probe_prompts": 126,
+    "maximum_probe_input_token_visits": 16128,
+    "full_reverse_mode_traversals": 2,
+    "additional_original_loader_backbone_calls": 2,
+    "additional_original_loader_input_token_visits": 32,
+    "jacobian_storage_bytes_per_parameter": 16,
+    "suggested_memory_max_bytes": 8589934592,
+    "suggested_free_disk_bytes": 536870912,
+    "suggested_timeout_seconds": 900
+  },
+  "source_admission": "Use launch_registered.py in a fresh bytecode-free bundle. The stdlib-only launcher verifies the manifest and all eleven source/protocol dependencies before starting the ML child interpreter, writes an admission receipt and fixes CPU thread/offline variables. The child verifies the same receipt/source set, compiles exact checked helper bytes, and rechecks inputs/sources before completion.",
+  "failure_semantics": "A complete procedure may contain not-admitted arms. Runtime/autograd/nonfinite/storage failures preserve prior artifacts and write FAILED; no successful final result is written without full parameter-and-buffer restoration. File presence after interruption is not completed readback. No automatic retry, sample replacement, method selection or epsilon retuning.",
+  "scope": "Two smooth graph observations, finite local perturbations of all model parameters and already exposed calibration only. Floating-point autograd/evaluation is not a certified derivative of real arithmetic or of rounding. This does not determine historical weights, prove a global model optimum, verify a uniform ball Hessian/Jacobian-error bound, establish generalization or claim decentralized speedup. No old FINAL data or old FINAL outcome is read."
+}

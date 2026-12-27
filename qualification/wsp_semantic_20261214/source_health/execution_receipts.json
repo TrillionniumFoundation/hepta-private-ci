@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.wsp.source-health-execution-receipts.v1",
+  "completed_jobs": [
+    {
+      "label": "discovery",
+      "id": "1a27516d629-10ced-19b23",
+      "idempotency_key": "wsp-r18-c4e-fresh_inventory_v2",
+      "request_digest": "509689702aa3a04a6131bbdc605c1f40c3e6fd679070ca1d52cd975037ed8fa7",
+      "created_unix_ms": 1797260760617,
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    {
+      "label": "runtime",
+      "id": "1a2751b7b65-10ced-19b6d",
+      "idempotency_key": "wsp-r18-c4e-fresh_runtime_v1",
+      "request_digest": "db98896e7d8d0cd522fbe8a8119867b3c48b930d22d27f5370866cde9c01d0eb",
+      "created_unix_ms": 1797261065061,
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    {
+      "label": "release_identity",
+      "id": "1a2752811a4-10ced-19c85",
+      "idempotency_key": "wsp-r18-c4e-fresh_release_v1",
+      "request_digest": "bbe18d02e5c7c805fa37a8447c6b77f2416d88cd2321388feeb72370a25b5dcb",
+      "created_unix_ms": 1797261889956,
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    {
+      "label": "cache_clock",
+      "id": "1a2752a6883-10ced-19cb3",
+      "idempotency_key": "wsp-r18-c4e-fresh_cache_clock_v1",
+      "request_digest": "ec93afa7224c26b5ffbbcd1501a94ba263a09c479e6f5defda746d95498cd3d7",
+      "created_unix_ms": 1797262043267,
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    {
+      "label": "archive_clock",
+      "id": "1a2751e0667-10ced-19ba5",
+      "idempotency_key": "wsp-r18-c4e-fresh_clock_v1",
+      "request_digest": "8142f2195e2a47286d42830b252bb9531da041a9d2d6580f117c091eeaa12f41",
+      "created_unix_ms": 1797261231720,
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false
+    },
+    {
+      "label": "dependency",
+      "id": "1a2751f72af-10ced-19bc3",
+      "idempotency_key": "wsp-r18-c4e-fresh_dependency_v1",
+      "request_digest": "285f87419e80cb9d3f9c092657f7f3faea710c0dc8066c11fa258cc08f2b160e",
+      "created_unix_ms": 1797261324975,
+      "exit_code": 0,
+      "state": "succeeded",
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "timed_out": false,
+      "cancelled": false
+    }
+  ],
+  "original_discovery_identity_retirement": {
+    "job_id": "1a27515a610-10ced-19b15",
+    "request_digest": "509689702aa3a04a6131bbdc605c1f40c3e6fd679070ca1d52cd975037ed8fa7",
+    "fence_sha256": "7b6f65e4b00a0969463ab9ae075724feb741b4ada00cb8b153e50a4456037b40",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "current_process_quiescence_verified": false,
+    "original_request_must_not_be_replayed": true
+  },
+  "original_unknown_history_not_claimed_absent": true,
+  "production_mutations_performed": false,
+  "scope": "Read-only subprocesses and isolated research files; remote supervisor job artifacts are bookkeeping."
+}

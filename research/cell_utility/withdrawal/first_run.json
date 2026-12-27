@@ -1,0 +1,86 @@
+{
+  "airline": {
+    "action_changed": true,
+    "after": "baffd5f8889ff155fb6291e441d13fd4409c8ff6f82fb70e52ff6f041723ff3c",
+    "before": "c4b8f72ed6632a59bb6499a4e267baea7ffdd0ae4951a5b4180150f2604c358e",
+    "concurrent_single_winners": 2,
+    "epochs": [
+      "2f0c09259ed0f909c245901ead84526363d5d32ab7d348caf7e501aa0800795f",
+      "c1fd020352890ab1879d0cd1bbe72ede67a146d9efd9616400618729e447222b"
+    ],
+    "inherited": true,
+    "lost_ack_replay_denied": true,
+    "partition": {
+      "attempts_per_policy": 26,
+      "leases": [
+        {
+          "expiry_ms_from_update_start": 95.060778,
+          "first_denial_ms_from_update_ack": 229.251771,
+          "last_stale_check_ms_from_update_ack": 82.130957,
+          "stale": 5,
+          "ttl_ms": 100,
+          "unavailable": 21,
+          "unavailable_fraction": 0.8076923076923077
+        },
+        {
+          "expiry_ms_from_update_start": 297.775641,
+          "first_denial_ms_from_update_ack": 304.190867,
+          "last_stale_check_ms_from_update_ack": 283.599537,
+          "stale": 15,
+          "ttl_ms": 300,
+          "unavailable": 11,
+          "unavailable_fraction": 0.4230769230769231
+        }
+      ],
+      "strict_stale": 0,
+      "strict_unavailable": 26,
+      "target_spacing_ms": 20,
+      "update_duration_ms": 1.326761
+    },
+    "plan": "1ef6d177774c6ec43cef023e62a7fe18a806e1f92491c02438cec180b5b91aac",
+    "restarted_host_stale_session_denied": true,
+    "strict_admissions": 4
+  },
+  "retail": {
+    "action_changed": true,
+    "after": "6c8f8f44e0b86cf9dcae0b961532b22bb5b028118aec90ffcbc53add9ab82fc1",
+    "before": "2fdf76299599614cd70d548be76ae540b60185317bfd587ea90b4fb0b2998ce5",
+    "concurrent_single_winners": 2,
+    "epochs": [
+      "0110990e62250242c4f26c0c6aec74658161e242a1ad1c8926598efccbb7ca49",
+      "778a25e521632251d4e22200f5147f19e513690b3a14305a18b0a01445540d8e"
+    ],
+    "inherited": true,
+    "lost_ack_replay_denied": true,
+    "partition": {
+      "attempts_per_policy": 26,
+      "leases": [
+        {
+          "expiry_ms_from_update_start": 87.761635,
+          "first_denial_ms_from_update_ack": 99.355235,
+          "last_stale_check_ms_from_update_ack": 4.10537,
+          "stale": 1,
+          "ttl_ms": 100,
+          "unavailable": 25,
+          "unavailable_fraction": 0.9615384615384616
+        },
+        {
+          "expiry_ms_from_update_start": 292.254767,
+          "first_denial_ms_from_update_ack": 301.31369,
+          "last_stale_check_ms_from_update_ack": 281.738595,
+          "stale": 15,
+          "ttl_ms": 300,
+          "unavailable": 11,
+          "unavailable_fraction": 0.4230769230769231
+        }
+      ],
+      "strict_stale": 0,
+      "strict_unavailable": 26,
+      "target_spacing_ms": 20,
+      "update_duration_ms": 0.818068
+    },
+    "plan": "c595c9157bd642cb45f0dde6136581bef39a7cdc41160bbc45589d5c37634ee9",
+    "restarted_host_stale_session_denied": true,
+    "strict_admissions": 4
+  }
+}

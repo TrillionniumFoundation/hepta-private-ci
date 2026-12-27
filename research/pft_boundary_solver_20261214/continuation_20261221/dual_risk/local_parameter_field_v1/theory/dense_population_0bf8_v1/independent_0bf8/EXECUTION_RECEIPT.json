@@ -1,0 +1,111 @@
+{
+  "schema": "pft.dense-population.independent-hidden-execution.0bf8.v1",
+  "original_registered_commit": "1add7c9f9c059ba27610d3ecba11fd5bc301039a",
+  "original_manifest_sha256": "dbf3e928ec913b2a701e2bf8da477c231c0fc32cae3a35d1bd46dda5a450e641",
+  "original_results_sha256": "714891fb8349ce22df8d8cdf1bfdf92dd6cdeaf02f9e9393730ee8433d5956d6",
+  "verifier_source_sha256": "e70f7a2e34bd5976f0edaf95e9b2813f5352a7e4e35bfabe31831c7da77a375b",
+  "job_id": "1a29b5d5b57-d253-7037",
+  "idempotency_key": "pft-0bf8-dense-population-independent-readback-v1",
+  "request_digest": "62be2c37ea2f2feffd521a79c9ebba679a10e7a16cf4e178b5c3638e4bb0a5bb",
+  "host_alias": "rog",
+  "requested_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 180
+  },
+  "launch_observation": {
+    "initial_response": "launch_unknown",
+    "reconciliation": "Authoritative process_status for the same job subsequently returned succeeded, exit code 0, complete and durable output.",
+    "start_calls": 1,
+    "fence_calls": 0,
+    "relaunch_calls": 0,
+    "model_calls": 0,
+    "sample_draws": 0
+  },
+  "authoritative_terminal": {
+    "at_unix_ms": 1797902929287,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29b5d5b57-d253-7037",
+    "launch_nonce": "0955df6c15ccfd8d64a65325f2205821",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 122,
+        "stored": 122
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "readback": {
+    "completed": true,
+    "results": {
+      "name": "RESULTS.json",
+      "bytes": 4791,
+      "sha256": "51a455c6d4e600a630f8a2255c27172faa7a79b5a2857d1eeb5155c23a283acc"
+    },
+    "deployed_source": {
+      "name": "verify_saved.py",
+      "bytes": 27281,
+      "sha256": "e70f7a2e34bd5976f0edaf95e9b2813f5352a7e4e35bfabe31831c7da77a375b"
+    },
+    "observed_resources": {
+      "observer": "current_process_proc_and_cgroup_v2",
+      "complete": true,
+      "ancestor_limits_evaluated": false,
+      "nice": 15,
+      "cpu_quota_us": 200000,
+      "cpu_period_us": 100000,
+      "memory_max_bytes": 2147483648
+    },
+    "interruption": "A later read-only recovery attempt encountered a direct SSH deadline and a bounded host-health timeout; subsequent host_health recovered and the same job, output and source were read successfully.",
+    "reruns_caused_by_recovery": 0
+  },
+  "scope": "Complete saved-hidden support readback only; source and original run files are immutable. Original model execution has its own separate authoritative receipt. No universal arithmetic backend claim.",
+  "logs": {
+    "stdout": {
+      "bytes": 122,
+      "eof": true,
+      "next_offset": 122,
+      "complete": true,
+      "retained": "STDOUT.txt"
+    },
+    "stderr": {
+      "bytes": 0,
+      "eof": true,
+      "next_offset": 0,
+      "complete": true,
+      "empty": true
+    }
+  },
+  "independent_checks": {
+    "complete": true,
+    "all_passed": true,
+    "total": 43387,
+    "failed": 0
+  },
+  "authoritative_original_model_receipt": "../execution_0bf8/EXECUTION_RECEIPT.json"
+}

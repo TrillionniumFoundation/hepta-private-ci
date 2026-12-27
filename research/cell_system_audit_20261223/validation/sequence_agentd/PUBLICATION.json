@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.sequence-agentd.publication.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "fix/cell-canary-and-biomimetic-contract-fcf2",
+  "published": true,
+  "original": {
+    "sha": "8e2af71d0399ab66a8505cb26529a4353899bae7",
+    "tree": "f1b3b09f2c639ae4b06bf8d835a8468e87ed93bf"
+  },
+  "parent": {
+    "sha": "17d4b6a3626680597c9a4161ef5f53a132971a5f",
+    "tree": "012da4d9b9a478364a2ef6adc76a53a1f8b59abf"
+  },
+  "commits": [
+    {
+      "key": "completion",
+      "sha": "cc7f9c127c6ec72652fa9cd25ca4a4b8ff44857c",
+      "tree": "5ad1ea96883bb41f115edac84627b908abc63a9b",
+      "paths": [
+        "codex-rs/hepta-agentd/BUILD.bazel",
+        "codex-rs/hepta-agentd/src/intelligence_cell.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_completion.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_execution.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_execution_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+        "codex-rs/hepta-agentd/src/intelligence_selected_evaluation_tests.rs",
+        "codex-rs/hepta-agentd/src/lib.rs"
+      ]
+    },
+    {
+      "key": "cell_fixtures",
+      "sha": "f4910a5414fe73341b3af634900e98b794fad071",
+      "tree": "2634da710571556fd2011737d1224cf9628ef28e",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_cell_scoring_test_fixture.rs",
+        "codex-rs/hepta-agentd/src/intelligence_evaluation_test_fixture.rs"
+      ]
+    },
+    {
+      "key": "product_fixtures",
+      "sha": "450e7c343a002f531d41be2ebbbf841f1d110e49",
+      "tree": "e3f3d6c2957b380182ff7a87f07daed7693d3ff1",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_objective_test_fixture.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_test_fixture.rs",
+        "codex-rs/hepta-agentd/src/intelligence_signed_test_fixture.rs"
+      ]
+    },
+    {
+      "key": "product_tests",
+      "sha": "f7ee320ae35544d992d4ad65b8b68f30c18cb6f7",
+      "tree": "9783c17dbc341f15caaf67485583b5556715f808",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs"
+      ]
+    },
+    {
+      "key": "scoring_tests",
+      "sha": "ed37baa3ebd12bbb2f490b01a5c18ecdcdf3937b",
+      "tree": "9bfbccbbe9dbdc322405363515cd2d210053f6ac",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_evaluation_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_test_support.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_tests.rs"
+      ]
+    },
+    {
+      "key": "sequence_stage",
+      "sha": "7cf17323a8a97d16cb45d7eb10cb21c1433d3f17",
+      "tree": "228b17e83b935cf0545a029e678c7f667fe2cfc8",
+      "paths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+        "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs",
+        "codex-rs/hepta-infer-worker-host/src/lib.rs"
+      ]
+    },
+    {
+      "key": "sequence_fixtures",
+      "sha": "29645e59100325212795cde4d975df1706952836",
+      "tree": "dc2fa4a66257a4c30ce8bda9c47db1eea5f6b14b",
+      "paths": [
+        "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/issuer.rs",
+        "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs"
+      ]
+    },
+    {
+      "key": "sequence_tests",
+      "sha": "17d4b6a3626680597c9a4161ef5f53a132971a5f",
+      "tree": "012da4d9b9a478364a2ef6adc76a53a1f8b59abf",
+      "paths": [
+        "codex-rs/hepta-infer-worker-host/tests/sequence_agentd.rs"
+      ]
+    }
+  ],
+  "expected_files": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "git_blob": "10f668edfda4f5a7e9b442f8866c81f6f7e8b40b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "git_blob": "636775e379b328ec65974633f26332fc62fd3d77"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell.rs",
+      "git_blob": "18ce7adebcf2d786144ca6ae98e14acd36f9fc94"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_completion.rs",
+      "git_blob": "2a8ac4e9e4ddfe333a17b10320fdc20db989b5f7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_execution.rs",
+      "git_blob": "2657390244dcf76edb2a9859be1d7da187cc2b20"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_execution_tests.rs",
+      "git_blob": "662ce67ddbf996a8a38431cf7292f49fd005a50f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_scoring_test_fixture.rs",
+      "git_blob": "8187570d299b985da722bc68f3a9e24458782c85"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_test_support.rs",
+      "git_blob": "275b70ccb0929bd0e78abbd144a02b6d7a3e089a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_cell_tests.rs",
+      "git_blob": "42cd4ce5bbdeb40ae43e8079733425e17980c75b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_evaluation_test_fixture.rs",
+      "git_blob": "640284b25abdc031707c7e2a951f0251b9c13eb9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_evaluation_tests.rs",
+      "git_blob": "fb3fb7d1e9f5d465b277a1e7abd65ae565af3595"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_objective_test_fixture.rs",
+      "git_blob": "cd86dad85c20554782d7515f9ab640ed878dc9dc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "git_blob": "69615c355bd0390de3176397152ae0f847869005"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "git_blob": "71e5601cd988830f7dc2b357142896cac47062ec"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs",
+      "git_blob": "d26a4db2d0df69d42a2c7dbd270fb1ef36ddd2e3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_test_fixture.rs",
+      "git_blob": "996cace25490d90f9e5c6db466eaf558fde67241"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "git_blob": "b908781141ed2ecfa6eb4faac095da41fa0ce3f0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_selected_evaluation_tests.rs",
+      "git_blob": "a4248b9a9e38dbca789931acd5425fcbbcbab3bb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_signed_test_fixture.rs",
+      "git_blob": "de34e3681b828bddfdb36b830bd3ed14c3238718"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "8cffe84f3e072c7ac7bea58af343c139cd16b3e6"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "git_blob": "2d0649dda1b71ce3700a2bbdbca55e243fb376b4"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "git_blob": "c1c9bb98b2374c074e8c01f1ca0b87520c9b2c8e"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs",
+      "git_blob": "779245e1ae422e329f6de50384eec207bd522a51"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "git_blob": "ef683c0f1d4ebfa29536e5d9af85f84ce938f5df"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd.rs",
+      "git_blob": "d2cd6ec74a0af1d27685d96fda1fe238a27f4c0a"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/issuer.rs",
+      "git_blob": "62d769c90c9eb5e7419208031b056e700be152bb"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs",
+      "git_blob": "245ed0930fda0a8e5880f5aee04bd9788a4eea4b"
+    }
+  ]
+}

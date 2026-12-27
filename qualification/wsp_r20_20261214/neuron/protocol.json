@@ -1,0 +1,16 @@
+{
+  "study":"Two-right reflection-equivariant directional head with settled-credit feedback",
+  "archive":"R13/control/sample.npz. Historical exploration on previously exposed panels.",
+  "fit":"T and A strictly before first Y date. Fit all normalizers and heads only here. Nominal 250 ms and 0.10 bp. Require one earlier hour to mature at least 311 seconds after the last slot before any later phase. Missing settlement gives value -4 at the current slot.",
+  "design":"Y first three observed dates select by squared error in signed advantage for a fresh right, all input rows. No applied calibration inherited after PRICE weight changes. New weights belong to the research controller only.",
+  "gate":"Y middle three dates choose the two exercise offsets from fixed grid, among policies with zero execution gaps, strictly positive cash and lower NDU in all 12 scenarios. Maximize minimum lower NDU, then minimum cash, then minimize squared offset displacement from zero. Otherwise WAIT.",
+  "replay":"Y last three dates and same dates in A,W,X,Z. Report W,X,Z over all dates separately as clock sensitivity only. Additional walk-forward reselects offsets on prior 3 days through Y dates 4 to 9.",
+  "encoding":["linear","cross","drop_price","drop_first","drop_reset","drop_belief"],
+  "penalty":[0.03125,0.25,2,16],
+  "offsets":[-4,-2,-1.5,-1,-0.75,-0.5,-0.375,-0.25,-0.125,-0.0625,0,0.0625,0.125,0.25,0.375,0.5,0.75,1,1.5,2],
+  "score":"signed two-side control advantage fitted by ridge on separate reflection-even and reflection-odd coordinates. Dynamic credit updates in slot j only after a strictly earlier settled exercise i. No latent hindsight observations. Missing past settlement forces waiting.",
+  "controls":["direction flip","force put","remove feedback","one right","tied offsets","ungated","fixed offsets under direct vs signed-gradient fit","randomized labels","drop feature groups","R19 fixed affine control","WAIT"],
+  "analysis":"No profit claim or release unless at minimum all scenarios positive without gaps in every held panel, robust to deleting up to two days. Source PRICE remains frozen. No live read or order.",
+  "lag_ms":[1,250,1000],
+  "fee_bp":[0,0.1,0.25,0.5]
+}

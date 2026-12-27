@@ -1,0 +1,195 @@
+{
+  "decentralized_speedup_measured": false,
+  "errors": 0,
+  "experiments": [
+    {
+      "antipodal_nonuniqueness": false,
+      "endpoint_max_error": 3.552713678800501e-13,
+      "flow_closed_form": [
+        [
+          1.1102230246251565e-16,
+          -0.9999999999999999,
+          0.0
+        ],
+        [
+          2.0,
+          2.2661800709135966,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "flow_max_error": 3.659295089164516e-13,
+      "flow_rk4": [
+        [
+          2.367142939996292e-13,
+          -0.9999999999999071,
+          0.0
+        ],
+        [
+          1.9999999999996447,
+          2.2661800709132307,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "horizon": 1.7,
+      "minimum_energy": 0.8670159159383943,
+      "model": "homogeneous_matrix",
+      "shared_flow_determinant": 1.9999999999999951,
+      "x": [
+        1,
+        0,
+        0
+      ],
+      "y": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "antipodal_nonuniqueness": true,
+      "endpoint_max_error": 9.768075237559515e-12,
+      "flow_closed_form": [
+        [
+          -1.0,
+          -3.141592653589793
+        ],
+        [
+          1.2246467991473532e-16,
+          -0.9999999999999996
+        ]
+      ],
+      "flow_max_error": 1.4364065492600275e-11,
+      "flow_rk4": [
+        [
+          -0.9999999999902319,
+          -3.141592653575429
+        ],
+        [
+          6.224347426364574e-12,
+          -0.9999999999902286
+        ]
+      ],
+      "horizon": 1.0,
+      "minimum_energy": 4.934802200544679,
+      "model": "homogeneous_matrix",
+      "shared_flow_determinant": 1.0000000000000149,
+      "x": [
+        1,
+        0
+      ],
+      "y": [
+        -1,
+        0
+      ]
+    },
+    {
+      "constant_translation_energy": 2.0,
+      "distance": 1.762747174039086,
+      "endpoint_max_error": 8.748557434046234e-14,
+      "inputs": [
+        -1.0,
+        0.0,
+        1.0,
+        2.0
+      ],
+      "minimum_energy": 1.553638799791392,
+      "model": "shared_scalar_affine",
+      "outputs_rk4": [
+        0.9999999999999202,
+        1.999999999999919,
+        2.9999999999999125,
+        3.999999999999916
+      ],
+      "requested_outputs": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "shared_midpoint_flow": [
+        0.7071067811865474,
+        0.7071067811865476
+      ],
+      "single_pair_energy": 1.0420416925973748,
+      "single_pair_same_control_outputs": [
+        -0.23606797749979003,
+        1.9999999999999998,
+        4.23606797749979,
+        6.47213595499958
+      ],
+      "single_pair_satisfies_shared_endpoints": false
+    },
+    {
+      "endpoint_max_error": 2.588151915006165e-12,
+      "flow_rk4": [
+        [
+          -0.9999999999999964,
+          -1.6999179841548084e-12
+        ],
+        [
+          1.6976108019317593e-12,
+          -1.9999999999974118
+        ]
+      ],
+      "input_matrix": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "model": "shared_homogeneous_orientation_example",
+      "real_constant_generator_exists": false,
+      "target_matrix": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "time_varying_energy": 10.109830908048458,
+      "time_varying_energy_claimed_globally_optimal": false
+    }
+  ],
+  "failures": 0,
+  "llm_forward_executed": false,
+  "model_weight_recovery_claimed": false,
+  "numpy": "2.3.5",
+  "passed": true,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.pft.endpoint-control-numerical-reference.v1",
+  "scope": "Declared deterministic L2 control models; binary64 reference. Closed-form global optimality is proved separately, not inferred from tests.",
+  "source_sha256_after": {
+    "endpoint_controls.py": "afd77d245ff2bce72afc1059dfa381de3640fd53da27ed9bba92020d641c5374",
+    "qualify_endpoint_controls.py": "86d4f9fb34b7f7a97cfbef739e55702d07be7af5a863f38416fed6c1ce5da84e",
+    "test_endpoint_controls.py": "8f718cea8f38b7b93b1a621eb9f05b73009fbd1ee763cd672c4a90e627444d64",
+    "test_shared_affine.py": "ec30903769d231e4fa2b754f7cf97b3eb7d0f8e5f690637350be15622323f028"
+  },
+  "source_sha256_before": {
+    "endpoint_controls.py": "afd77d245ff2bce72afc1059dfa381de3640fd53da27ed9bba92020d641c5374",
+    "qualify_endpoint_controls.py": "86d4f9fb34b7f7a97cfbef739e55702d07be7af5a863f38416fed6c1ce5da84e",
+    "test_endpoint_controls.py": "8f718cea8f38b7b93b1a621eb9f05b73009fbd1ee763cd672c4a90e627444d64",
+    "test_shared_affine.py": "ec30903769d231e4fa2b754f7cf97b3eb7d0f8e5f690637350be15622323f028"
+  },
+  "test_log_sha256": "4234818e12f4fcaefb00b82f7c1b762eeda49ecb6bddf7349d3796e844504387",
+  "test_seconds": 0.3640070539986482,
+  "tests_run": 17,
+  "training_optimizer_used": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "hcsn.population-flow.execution-freeze.v1",
+  "controller_file": "run_once.py",
+  "controller_sha256": "078dc64caa4d78efb947baebaae2a6179a961665eba94dd74df7f3245eeaa9db",
+  "producer_manifest_file": "SOURCE_FREEZE.json",
+  "producer_manifest_sha256": "1856ac234dca12fcc0dc3a5a012cb9e88b914dae377194cc98229d20d8597332",
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "wall_timeout_seconds": 120
+  },
+  "scientific_executions_before_publication": 0,
+  "execution_policy": "One original invocation after immutable source publication, no retries; preserve all failures."
+}

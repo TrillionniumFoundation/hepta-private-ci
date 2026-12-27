@@ -1,0 +1,47 @@
+hia-asm.v1 hepta.hia.program.v8 trace_add
+exports(trace_add)
+fn trace_add(state:u64,base:u64,child:u64,correct:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,base:u64,child:u64,correct:u64,mode:u64)
+  cap:u64 = const() {"value":576460752303423488}
+  unit:u64 = const() {"value":4194304}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  a:bool = compare.le(base,unit)
+  b:bool = compare.le(child,unit)
+  c:bool = compare.le(correct,one)
+  d:bool = compare.le(mode,two)
+  e:bool = compare.le(state,cap)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  inputs:bool = bool.and(ab,cd)
+  valid:bool = bool.and(inputs,e)
+  branch valid compute(state,base,child,correct,mode,unit,cap) reject()
+block compute(old:u64,q:u64,p:u64,y:u64,k:u64,z:u64,limit:u64)
+  zero:u64 = const() {"value":0}
+  pos:u64 = const() {"value":1}
+  growing:bool = compare.ge(p,q)
+  top:u64 = select(growing,p,q)
+  low:u64 = select(growing,q,p)
+  dx:u64 = int.sub.checked(top,low)
+  success:bool = compare.eq(y,pos)
+  rem:u64 = int.sub.checked(z,q)
+  dy:u64 = select(success,rem,q)
+  reverse:u64 = int.sub.checked(pos,y)
+  uses:u64 = select(growing,y,reverse)
+  positive:bool = compare.eq(k,pos)
+  opposite:u64 = int.sub.checked(pos,uses)
+  active:u64 = select(positive,uses,opposite)
+  on:bool = compare.eq(active,pos)
+  ordinate:u64 = select(on,dy,zero)
+  gram:bool = compare.eq(k,zero)
+  multiplier:u64 = select(gram,dx,ordinate)
+  increment:u64 = int.mul.checked(dx,multiplier)
+  updated:u64 = int.add.checked(old,increment)
+  good:bool = compare.le(updated,limit)
+  branch good done(updated) reject()
+block done(result:u64)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

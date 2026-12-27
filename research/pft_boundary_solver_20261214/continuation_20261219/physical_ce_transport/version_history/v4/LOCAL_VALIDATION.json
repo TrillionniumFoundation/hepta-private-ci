@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_transport.py",
+    "test_v4_predecessor.py"
+  ],
+  "log_sha256": "bf34770035534b3cbcff438256166ff93176cad029389af7e9516ec50da4e92c",
+  "prior_local_failure": "The guard still pinned the v1 science manifest; the fixed v4 guard pins only science v2 without weakening source admission.",
+  "prior_local_failure_preserved_at": "validation_history/v4_candidate_1",
+  "real_cache_loaded": false,
+  "real_provider_CLI_executed": false,
+  "remote_execution": false,
+  "returncode": 0,
+  "schema": "pft.physical.local-validation.v2-v4",
+  "scope": "Synthetic transport tests and immutable recorded v3 preparation receipts only; no true TRAIN/model/cloud execution",
+  "source_freeze_sha256": "ed18c73007be54b45d1eaa15dffadf09ac49c19cfef0d0dc499d154272144e62",
+  "source_unchanged_during_tests": true,
+  "test_count": 28,
+  "wall_seconds": 4.432999960001325
+}

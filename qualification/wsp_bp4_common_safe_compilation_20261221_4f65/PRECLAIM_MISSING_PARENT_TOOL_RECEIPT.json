@@ -1,0 +1,14 @@
+{
+  "observed_tool_result": {
+    "chunk_id": "9c2ee3",
+    "wall_time_seconds": 0.457280295,
+    "exit_code": 1,
+    "original_token_count": 139,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/run_once.py\", line 91, in <module>\n    if __name__==\"__main__\":raise SystemExit(main())\n                                             ^^^^^^\n  File \"/workspace/scratch/4f65de059a71/owner_inputs/bp4_joint_policy_preparation/source/run_once.py\", line 44, in main\n    space=os.statvfs(root.parent)\n          ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/hepta-wsp4f65-bp4-common-safe-20261221'\n"
+  },
+  "source_order": "run_once.py checks and hashes inputs, then statvfs(root.parent), before root.mkdir/CLAIM/fork. Missing parent raised FileNotFoundError.",
+  "scientific_child_started": false,
+  "scientific_claim_consumed": false,
+  "parent_CPU_seconds": "not measured",
+  "repair": "Create the already frozen parent directory; do not change source, protocol, output key or science."
+}

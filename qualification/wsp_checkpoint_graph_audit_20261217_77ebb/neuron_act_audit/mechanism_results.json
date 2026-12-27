@@ -1,0 +1,213 @@
+{
+  "schema": "hepta.neuron.audit-mechanism-reproduction.v1",
+  "actual_checkpoint_used": false,
+  "original_source_pin": "07c9e395975298ac25d63885cd376c6a5548d489",
+  "first_hit": {
+    "source_profile": "two-state symmetric CTMC, s=ln(2), t=2ln(2), event=ever hit 1",
+    "checkpoint_evaluation": false,
+    "arithmetic": "exact rational",
+    "atoms": [
+      [
+        "1/4",
+        "9/64"
+      ],
+      [
+        "0",
+        "15/64"
+      ],
+      [
+        "0",
+        "9/64"
+      ],
+      [
+        "0",
+        "15/64"
+      ]
+    ],
+    "endpoint_signed_reward": "7/16",
+    "optimal_collapsed_signed_reward": "1/2",
+    "joint_event_memory_signed_reward": "23/32",
+    "information_value_before_read_cost": "7/32",
+    "same_endpoint_0_event_posteriors": [
+      "9/25",
+      "1"
+    ],
+    "cost_ablations": [
+      {
+        "read_cost": "1/8",
+        "policies_evaluated": 20,
+        "optimal_value": "19/32",
+        "optimal_action": "READ",
+        "optimal_terminal_mapping": [
+          -1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "read_cost": "1/4",
+        "policies_evaluated": 20,
+        "optimal_value": "1/2",
+        "optimal_action": "SKIP",
+        "optimal_terminal_mapping": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "head_feasibility": {
+    "unconstrained_minimum_norm": {
+      "schema": "hepta.frozen-affine-feasibility-diagnostic.v1",
+      "arithmetic": "numpy float64 SVD; numerical diagnosis, not exact proof",
+      "source_model_evaluated": false,
+      "parameters_mutated": false,
+      "edit_rows": 1,
+      "retention_rows": 0,
+      "feature_width_including_bias": 2,
+      "outputs": 1,
+      "retention_rank": 0,
+      "retention_nullity": 2,
+      "reachable_edit_rank": 1,
+      "retention_rank_threshold": 0.0,
+      "edit_rank_threshold": 9.930136612989092e-16,
+      "relative_svd_tolerance": 4.440892098500626e-16,
+      "maximum_edit_residual": 4.440892098500626e-16,
+      "maximum_retention_residual": 0.0,
+      "maximum_allowed_residual": 4e-10,
+      "l2_candidate_norm": 1.3416407864998736,
+      "numerically_feasible": true,
+      "retention_singular_values": [],
+      "reachable_singular_values": [
+        2.23606797749979
+      ],
+      "candidate_delta_output_major": [
+        [
+          1.1999999999999997,
+          0.6
+        ]
+      ],
+      "unreachable_output_delta": [
+        [
+          4.440892098500626e-16
+        ]
+      ]
+    },
+    "retention_nullspace_edit": {
+      "schema": "hepta.frozen-affine-feasibility-diagnostic.v1",
+      "arithmetic": "numpy float64 SVD; numerical diagnosis, not exact proof",
+      "source_model_evaluated": false,
+      "parameters_mutated": false,
+      "edit_rows": 1,
+      "retention_rows": 1,
+      "feature_width_including_bias": 2,
+      "outputs": 1,
+      "retention_rank": 1,
+      "retention_nullity": 1,
+      "reachable_edit_rank": 1,
+      "retention_rank_threshold": 4.440892098500626e-16,
+      "edit_rank_threshold": 4.440892098500626e-16,
+      "relative_svd_tolerance": 4.440892098500626e-16,
+      "maximum_edit_residual": 0.0,
+      "maximum_retention_residual": 0.0,
+      "maximum_allowed_residual": 3e-10,
+      "l2_candidate_norm": 2.0,
+      "numerically_feasible": true,
+      "retention_singular_values": [
+        1.0
+      ],
+      "reachable_singular_values": [
+        1.0
+      ],
+      "candidate_delta_output_major": [
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      "unreachable_output_delta": [
+        [
+          -0.0
+        ]
+      ]
+    },
+    "full_rank_retention_obstruction": {
+      "schema": "hepta.frozen-affine-feasibility-diagnostic.v1",
+      "arithmetic": "numpy float64 SVD; numerical diagnosis, not exact proof",
+      "source_model_evaluated": false,
+      "parameters_mutated": false,
+      "edit_rows": 1,
+      "retention_rows": 2,
+      "feature_width_including_bias": 2,
+      "outputs": 1,
+      "retention_rank": 2,
+      "retention_nullity": 0,
+      "reachable_edit_rank": 0,
+      "retention_rank_threshold": 4.440892098500626e-16,
+      "edit_rank_threshold": 0.0,
+      "relative_svd_tolerance": 4.440892098500626e-16,
+      "maximum_edit_residual": 2.0,
+      "maximum_retention_residual": 0.0,
+      "maximum_allowed_residual": 3e-10,
+      "l2_candidate_norm": 0.0,
+      "numerically_feasible": false,
+      "retention_singular_values": [
+        1.0,
+        1.0
+      ],
+      "reachable_singular_values": [],
+      "candidate_delta_output_major": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "unreachable_output_delta": [
+        [
+          2.0
+        ]
+      ]
+    },
+    "conflicting_identical_features": {
+      "schema": "hepta.frozen-affine-feasibility-diagnostic.v1",
+      "arithmetic": "numpy float64 SVD; numerical diagnosis, not exact proof",
+      "source_model_evaluated": false,
+      "parameters_mutated": false,
+      "edit_rows": 2,
+      "retention_rows": 0,
+      "feature_width_including_bias": 2,
+      "outputs": 1,
+      "retention_rank": 0,
+      "retention_nullity": 2,
+      "reachable_edit_rank": 1,
+      "retention_rank_threshold": 0.0,
+      "edit_rank_threshold": 8.881784197001252e-16,
+      "relative_svd_tolerance": 4.440892098500626e-16,
+      "maximum_edit_residual": 1.0000000000000002,
+      "maximum_retention_residual": 0.0,
+      "maximum_allowed_residual": 2e-10,
+      "l2_candidate_norm": 1.1102230246251565e-16,
+      "numerically_feasible": false,
+      "retention_singular_values": [],
+      "reachable_singular_values": [
+        2.0,
+        3.354704451405225e-17
+      ],
+      "candidate_delta_output_major": [
+        [
+          -7.850462293418876e-17,
+          -7.850462293418875e-17
+        ]
+      ],
+      "unreachable_output_delta": [
+        [
+          1.0000000000000002
+        ],
+        [
+          -0.9999999999999999
+        ]
+      ]
+    }
+  }
+}

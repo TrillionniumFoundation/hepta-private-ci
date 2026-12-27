@@ -1,0 +1,75 @@
+--- admission_fixture_revision02/admit_preflight_code_v13.py
++++ admission_path_revision03/admit_preflight_code_v13.py
+@@ -111,6 +111,54 @@
+             "real_endpoint_gate_evaluations": 0, "rows": records}
+ 
+ 
++
++def fixed_path_session_class(Session, service, root, documents, out):
++    """Use two pre-staged ordinary files inside the unchanged input root.
++
++    Only these exact workload/Core bytes use path import. All small Session
++    inputs keep the original inline API; no root or schema limit is extended.
++    """
++    root, out = Path(root), Path(out)
++    need(root.is_absolute() and root == root.resolve(strict=True),
++         "fixed canonical campaign root")
++    input_root = (root / "inputs").resolve(strict=True)
++    need(tuple(service.artifact_roots) == (input_root,),
++         "unchanged single authorized input root")
++    need(set(documents) == {"WORKLOAD.json", "CORE.json"}
++         and all(type(value) is bytes for value in documents.values()),
++         "two exact frozen path documents")
++    frozen = tuple((name, bytes(documents[name])) for name in ("WORKLOAD.json", "CORE.json"))
++    need([len(raw) for _, raw in frozen] == [141225, 70153],
++         "fixed workload/Core extents")
++    paths = tuple((input_root / "preflight_admission" / name, raw) for name, raw in frozen)
++
++    class FixedPathSession(Session):
++        def artifact(self, content):
++            raw = content.encode("utf-8") if type(content) is str else wire(content)
++            for path, expected in paths:
++                if raw == expected:
++                    source = {"kind": "path", "path": str(path),
++                              "expected_sha256": sha256(raw).hexdigest(),
++                              "max_bytes": len(raw)}
++                    result = self.client.result("hia_artifact", self.arguments(
++                        context=False, artifact_profile=self.profiles["artifact"],
++                        source=source))
++                    need(result["artifact"]["sha256"] == source["expected_sha256"]
++                         and result["byte_length"] == str(len(raw))
++                         and result["content_admitted_as_program"] is False
++                         and result["execution_authority_granted"] is False,
++                         "issued path artifact must retain exact bytes and no execution authority")
++                    save(out / (path.name + ".CAPTURE.json"), {
++                        "schema": "hepta.wsp.fixed-preflight-path-capture.v1",
++                        "source": source, "result": result})
++                    return result["artifact"]
++            need(len(raw) <= 65536,
++                 "unregistered oversized content cannot use a path fallback")
++            return super().artifact(content)
++
++    return FixedPathSession
++
++
+ def admit_preflight_code(service, call, journal, root, out, protocol):
+     from tools.hia_agent_native_qualification import Session, ToolClient
+     root, out = Path(root), Path(out)
+@@ -133,12 +181,14 @@
+         "warmup_iterations": 0, "repetitions": 1}
+     save(out / "WORKLOAD.json", wire(workload))
+     save(out / "EXPECTED_ZERO_CERTIFICATE.u64le", certificate)
+-    session = Session(ToolClient(call, journal=journal), prefix=protocol["campaign"] + "-preflight")
+-    need(session.catalog_sha256 == contract.INSTALLATION["catalog_sha256"], "actual ordinary catalog")
+-    session.freeze(workload, budget=protocol["preflight_admission_budget"])
+     core = (root / "candidate/q147_exact_preflight_v12.core.json").read_bytes()
+     need(sha256(core).hexdigest() == contract.CORE_SHA256 and wire(json.loads(core)) == core,
+          "original canonical qualified Core, exact bytes")
++    PathSession = fixed_path_session_class(Session, service, root,
++        {"WORKLOAD.json": wire(workload), "CORE.json": core}, out)
++    session = PathSession(ToolClient(call, journal=journal), prefix=protocol["campaign"] + "-preflight")
++    need(session.catalog_sha256 == contract.INSTALLATION["catalog_sha256"], "actual ordinary catalog")
++    session.freeze(workload, budget=protocol["preflight_admission_budget"])
+     program = session.import_program(core.decode(), format="core-json")
+     verified = session.verify(program)
+     need(all(row["status"] == "proved" for row in verified["checks"]), "normal Core admission")

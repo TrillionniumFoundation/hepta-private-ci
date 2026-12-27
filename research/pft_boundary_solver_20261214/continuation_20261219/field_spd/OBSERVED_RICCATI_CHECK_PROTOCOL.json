@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.observed-riccati-precomputation-protocol.v1",
+  "frozen_before_computation_utc": "2026-12-20T00:30:44.709186+00:00",
+  "source_repository": "TrillionniumFoundation/hepta-papers",
+  "source_commit": "9c214f2933d48e2bddb15534040437ea9d6b1990",
+  "expected_sha256": {
+    "runner": "c747b81c67ccec98455a6b4190be5a8da7883bd4b2cb2d0fb164397bdc113f65",
+    "adapter": "f768204d52f8d552100dce23a00014313d0c901ce63b8c8c1bd8646c0ffaa058",
+    "tests": "dcd750ab56ea8c1a9bee5817b042c57e0e2cdcec3adb70756f3fdbd7939b9311",
+    "immutable_field_solver": "8560bc632667061bf0fcd309a0179568d7c5809496a7f33def31f46a1c8a7bcc",
+    "momentum_core": "26dac8ded0d6eeacd187dca4844b374a703d83319667ca83250625da393ff2f2",
+    "arrays": "88cea33b215e46b736486b2270e7f4b3adb21241e72ef22f7ccea55e892fffa8",
+    "original_protocol": "f0160ec4ba4ead00b68bebe41ee2f044db1aadb872125ec5782151c425bdd451"
+  },
+  "comparison": {
+    "atol": 1e-10,
+    "rtol": 1e-09
+  },
+  "datasets": [
+    "gpt",
+    "pythia"
+  ],
+  "owner_counts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "target_scenarios": [
+    {
+      "name": "constant_archived_target",
+      "terminal_delta": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "fixed_linear_target_ramp",
+      "terminal_delta": [
+        0.025,
+        -0.015
+      ]
+    }
+  ],
+  "target_formula": "target[k] = archived_target + (k/horizon) * terminal_delta; fixed before this computation",
+  "construction": {
+    "F4": "momentum_core.augment(F2[k], J[k], J[k+1], momentum)",
+    "D4": "vertical_stack(step * J[k+1], zeros(2,116))",
+    "Q4": "block([[Q2[k],Q2[k]],[Q2[k],Q2[k]]])",
+    "observation": "[I_2, zeros(2,2)]",
+    "drift": "zero",
+    "horizon": 5,
+    "state_dimension": 4,
+    "action_dimension": 116,
+    "step": 0.01,
+    "effort_weight": 0.03,
+    "momentum": 0.9
+  },
+  "dense_archive_oracle": "Unmodified pinned momentum_core.riccati with full 116-dimensional actions; compare all P, ell, constant, K and v entries",
+  "synthetic_oracle": "Global equality-constrained KKT solve retaining every state and control; solve every remaining horizon independently",
+  "synthetic_cases": [
+    {
+      "seed": 9001,
+      "n": 1,
+      "r": 1,
+      "m": 3,
+      "p": 1
+    },
+    {
+      "seed": 9007,
+      "n": 3,
+      "r": 4,
+      "m": 7,
+      "p": 2
+    },
+    {
+      "seed": 9011,
+      "n": 2,
+      "r": 3,
+      "m": 4,
+      "p": 5
+    },
+    {
+      "seed": 9013,
+      "n": 4,
+      "r": 2,
+      "m": 5,
+      "p": 1,
+      "rank_one_action": true
+    },
+    {
+      "seed": 9019,
+      "n": 3,
+      "r": 3,
+      "m": 4,
+      "p": 2,
+      "complete_noise_tree": true
+    }
+  ],
+  "array_roundtrip": "All 20 archived float64 arrays must match their original shapes and C-order byte hashes",
+  "resource_bound": {
+    "provider": "local CPU",
+    "maximum_wall_seconds": 120,
+    "blas_threads": 1,
+    "model_downloads": 0,
+    "model_forward_calls": 0,
+    "cloud_allocations": 0
+  },
+  "scope": {
+    "constructed_linear_models_from_existing_archived_arrays": true,
+    "replay_of_original_field4_training": false,
+    "new_model_training": false,
+    "new_quality_test": false,
+    "native_hia": false,
+    "physical_multi_peer_run": false,
+    "private_raw_input_arrays_published": false,
+    "precomputation_freeze_after_original_archive_availability": true,
+    "population_inference": false
+  }
+}

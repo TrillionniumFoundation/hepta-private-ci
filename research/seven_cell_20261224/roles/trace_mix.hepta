@@ -1,0 +1,48 @@
+hia-asm.v1 hepta.hia.program.v8 trace_mix
+exports(trace_mix)
+fn trace_mix(gram:u64,up:u64,down:u64,base:u64,child:u64) -> (u64) effects(trap) entry(entry)
+block entry(gram:u64,up:u64,down:u64,base:u64,child:u64)
+  unit:u64 = const() {"value":4194304}
+  first:u64 = const() {"value":17592186044416}
+  cap:u64 = const() {"value":576460752303423488}
+  a:bool = compare.ge(gram,first)
+  b:bool = compare.le(gram,cap)
+  c:bool = compare.le(up,cap)
+  d:bool = compare.le(down,cap)
+  e:bool = compare.le(base,unit)
+  f:bool = compare.le(child,unit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abcd,ef)
+  branch valid compute(gram,up,down,base,child,unit) reject()
+block compute(a0:u64,bp:u64,bn:u64,q:u64,p:u64,z:u64)
+  bits:u64 = const() {"value":18}
+  alpha:u64 = const() {"value":23}
+  half:u64 = const() {"value":2097152}
+  two:u64 = const() {"value":2}
+  higher:bool = compare.ge(bp,bn)
+  top:u64 = select(higher,bp,bn)
+  excess:u64 = int.sub.checked(top,bn)
+  above:bool = compare.gt(excess,a0)
+  bounded:u64 = select(above,a0,excess)
+  numerator:u64 = int.shr.checked(bounded,bits)
+  denominator:u64 = int.shr.checked(a0,bits)
+  product:u64 = int.mul.checked(numerator,z)
+  bump:u64 = int.div.checked(denominator,two)
+  num:u64 = int.add.checked(product,bump)
+  weight:u64 = int.div.checked(num,denominator)
+  left:u64 = int.sub.checked(z,weight)
+  raw:u64 = int.mul.checked(left,q)
+  adjusted:u64 = int.mul.checked(weight,p)
+  combined:u64 = int.add.checked(raw,adjusted)
+  scaled:u64 = int.add.checked(combined,half)
+  prob:u64 = int.div.checked(scaled,z)
+  word:u64 = int.shl.checked(weight,alpha)
+  packed:u64 = bit.or(word,prob)
+  ret(packed)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

@@ -1,0 +1,376 @@
+{
+  "limitations": [
+    "Two laws on one world are paired evaluations, not two independent worlds.",
+    "This checks saved exact aggregate arithmetic and counters; it does not independently rerun saved per-world graphs or Actor provenance.",
+    "A3 and BP4 share 161 exposed design worlds but have different optimization paths, realized constraints, and compute budgets.",
+    "The new 128 worlds are now exposed. No new candidate is selected or adjusted using them.",
+    "Exploratory alpha zero: no significance, confidence-coverage, admission, or deployment claim."
+  ],
+  "new_actor_calls_in_this_recovery": 0,
+  "new_exact_aggregate_identity_checks": 102,
+  "new_worlds_or_optimizer_steps_in_this_recovery": 0,
+  "original_actor_calls": 225256,
+  "original_complete_states": 56314,
+  "original_wall_seconds_including_import": 228.7287625442259,
+  "rows": [
+    {
+      "comparison": "a3_minus_parent",
+      "equal": 40,
+      "law": "independent",
+      "maximum": 0.36758535772677786,
+      "mean": 0.02101525878334144,
+      "minimum": -0.08797206247616024,
+      "negative": 4,
+      "positive": 20,
+      "split": "iid"
+    },
+    {
+      "comparison": "a3_minus_parent",
+      "equal": 40,
+      "law": "learned",
+      "maximum": 0.3984841200414122,
+      "mean": 0.021061651126365544,
+      "minimum": -0.08842314277054986,
+      "negative": 4,
+      "positive": 20,
+      "split": "iid"
+    },
+    {
+      "comparison": "a3_minus_robust",
+      "equal": 47,
+      "law": "independent",
+      "maximum": 0.13964591451247707,
+      "mean": -0.007867274076873992,
+      "minimum": -0.2446462617035994,
+      "negative": 12,
+      "positive": 5,
+      "split": "iid"
+    },
+    {
+      "comparison": "a3_minus_robust",
+      "equal": 47,
+      "law": "learned",
+      "maximum": 0.13042149275774084,
+      "mean": -0.007082094424282011,
+      "minimum": -0.21297267272915354,
+      "negative": 12,
+      "positive": 5,
+      "split": "iid"
+    },
+    {
+      "comparison": "bp4_minus_a3",
+      "equal": 53,
+      "law": "independent",
+      "maximum": 0.13689067563939325,
+      "mean": 0.002122072138051056,
+      "minimum": -0.13904983987525918,
+      "negative": 2,
+      "positive": 9,
+      "split": "iid"
+    },
+    {
+      "comparison": "bp4_minus_a3",
+      "equal": 53,
+      "law": "learned",
+      "maximum": 0.15387955760974747,
+      "mean": 0.0023988051472262984,
+      "minimum": -0.13913996326912934,
+      "negative": 2,
+      "positive": 9,
+      "split": "iid"
+    },
+    {
+      "comparison": "bp4_minus_parent",
+      "equal": 37,
+      "law": "independent",
+      "maximum": 0.36758535772677786,
+      "mean": 0.023137330921392495,
+      "minimum": -0.006334786754649759,
+      "negative": 3,
+      "positive": 24,
+      "split": "iid"
+    },
+    {
+      "comparison": "bp4_minus_parent",
+      "equal": 37,
+      "law": "learned",
+      "maximum": 0.3984841200414122,
+      "mean": 0.02346045627359184,
+      "minimum": -0.015106827651841737,
+      "negative": 3,
+      "positive": 24,
+      "split": "iid"
+    },
+    {
+      "comparison": "bp4_minus_robust",
+      "equal": 49,
+      "law": "independent",
+      "maximum": 0.06418633609993235,
+      "mean": -0.005745201938822936,
+      "minimum": -0.2446462617035994,
+      "negative": 7,
+      "positive": 8,
+      "split": "iid"
+    },
+    {
+      "comparison": "bp4_minus_robust",
+      "equal": 49,
+      "law": "learned",
+      "maximum": 0.06490969215536223,
+      "mean": -0.004683289277055713,
+      "minimum": -0.21297267272915354,
+      "negative": 8,
+      "positive": 7,
+      "split": "iid"
+    },
+    {
+      "comparison": "a3_minus_parent",
+      "equal": 59,
+      "law": "independent",
+      "maximum": 0.5268276339756475,
+      "mean": 0.01406382758304038,
+      "minimum": 0.0,
+      "negative": 0,
+      "positive": 5,
+      "split": "ood"
+    },
+    {
+      "comparison": "a3_minus_parent",
+      "equal": 59,
+      "law": "learned",
+      "maximum": 0.4126792169272342,
+      "mean": 0.011875482715916253,
+      "minimum": 0.0,
+      "negative": 0,
+      "positive": 5,
+      "split": "ood"
+    },
+    {
+      "comparison": "a3_minus_robust",
+      "equal": 63,
+      "law": "independent",
+      "maximum": 0.0,
+      "mean": -0.0018599461382877995,
+      "minimum": -0.11903655285041917,
+      "negative": 1,
+      "positive": 0,
+      "split": "ood"
+    },
+    {
+      "comparison": "a3_minus_robust",
+      "equal": 63,
+      "law": "learned",
+      "maximum": 0.0,
+      "mean": -0.0019025284597022603,
+      "minimum": -0.12176182142094466,
+      "negative": 1,
+      "positive": 0,
+      "split": "ood"
+    },
+    {
+      "comparison": "bp4_minus_a3",
+      "equal": 62,
+      "law": "independent",
+      "maximum": 0.09,
+      "mean": 0.001256646926713716,
+      "minimum": -0.009574596690322183,
+      "negative": 1,
+      "positive": 1,
+      "split": "ood"
+    },
+    {
+      "comparison": "bp4_minus_a3",
+      "equal": 62,
+      "law": "learned",
+      "maximum": 0.09,
+      "mean": 0.0012929955896983534,
+      "minimum": -0.007248282259305383,
+      "negative": 1,
+      "positive": 1,
+      "split": "ood"
+    },
+    {
+      "comparison": "bp4_minus_parent",
+      "equal": 58,
+      "law": "independent",
+      "maximum": 0.5268276339756475,
+      "mean": 0.015320474509754097,
+      "minimum": -0.009574596690322183,
+      "negative": 1,
+      "positive": 5,
+      "split": "ood"
+    },
+    {
+      "comparison": "bp4_minus_parent",
+      "equal": 58,
+      "law": "learned",
+      "maximum": 0.4126792169272342,
+      "mean": 0.013168478305614606,
+      "minimum": -0.007248282259305383,
+      "negative": 1,
+      "positive": 5,
+      "split": "ood"
+    },
+    {
+      "comparison": "bp4_minus_robust",
+      "equal": 61,
+      "law": "independent",
+      "maximum": 0.09,
+      "mean": -0.0006032992115740837,
+      "minimum": -0.11903655285041917,
+      "negative": 2,
+      "positive": 1,
+      "split": "ood"
+    },
+    {
+      "comparison": "bp4_minus_robust",
+      "equal": 61,
+      "law": "learned",
+      "maximum": 0.09,
+      "mean": -0.0006095328700039069,
+      "minimum": -0.12176182142094466,
+      "negative": 2,
+      "positive": 1,
+      "split": "ood"
+    },
+    {
+      "comparison": "a3_minus_parent",
+      "equal": 99,
+      "law": "independent",
+      "maximum": 0.5268276339756475,
+      "mean": 0.01753954318319091,
+      "minimum": -0.08797206247616024,
+      "negative": 4,
+      "positive": 25,
+      "split": "all"
+    },
+    {
+      "comparison": "a3_minus_parent",
+      "equal": 99,
+      "law": "learned",
+      "maximum": 0.4126792169272342,
+      "mean": 0.0164685669211409,
+      "minimum": -0.08842314277054986,
+      "negative": 4,
+      "positive": 25,
+      "split": "all"
+    },
+    {
+      "comparison": "a3_minus_robust",
+      "equal": 110,
+      "law": "independent",
+      "maximum": 0.13964591451247707,
+      "mean": -0.0048636101075808956,
+      "minimum": -0.2446462617035994,
+      "negative": 13,
+      "positive": 5,
+      "split": "all"
+    },
+    {
+      "comparison": "a3_minus_robust",
+      "equal": 110,
+      "law": "learned",
+      "maximum": 0.13042149275774084,
+      "mean": -0.004492311441992136,
+      "minimum": -0.21297267272915354,
+      "negative": 13,
+      "positive": 5,
+      "split": "all"
+    },
+    {
+      "comparison": "bp4_minus_a3",
+      "equal": 115,
+      "law": "independent",
+      "maximum": 0.13689067563939325,
+      "mean": 0.0016893595323823859,
+      "minimum": -0.13904983987525918,
+      "negative": 3,
+      "positive": 10,
+      "split": "all"
+    },
+    {
+      "comparison": "bp4_minus_a3",
+      "equal": 115,
+      "law": "learned",
+      "maximum": 0.15387955760974747,
+      "mean": 0.001845900368462326,
+      "minimum": -0.13913996326912934,
+      "negative": 3,
+      "positive": 10,
+      "split": "all"
+    },
+    {
+      "comparison": "bp4_minus_parent",
+      "equal": 95,
+      "law": "independent",
+      "maximum": 0.5268276339756475,
+      "mean": 0.019228902715573298,
+      "minimum": -0.009574596690322183,
+      "negative": 4,
+      "positive": 29,
+      "split": "all"
+    },
+    {
+      "comparison": "bp4_minus_parent",
+      "equal": 95,
+      "law": "learned",
+      "maximum": 0.4126792169272342,
+      "mean": 0.018314467289603224,
+      "minimum": -0.015106827651841737,
+      "negative": 4,
+      "positive": 29,
+      "split": "all"
+    },
+    {
+      "comparison": "bp4_minus_robust",
+      "equal": 110,
+      "law": "independent",
+      "maximum": 0.09,
+      "mean": -0.00317425057519851,
+      "minimum": -0.2446462617035994,
+      "negative": 9,
+      "positive": 9,
+      "split": "all"
+    },
+    {
+      "comparison": "bp4_minus_robust",
+      "equal": 110,
+      "law": "learned",
+      "maximum": 0.09,
+      "mean": -0.00264641107352981,
+      "minimum": -0.21297267272915354,
+      "negative": 10,
+      "positive": 8,
+      "split": "all"
+    }
+  ],
+  "schema": "hepta.saved-fresh128-reconciliation.v1",
+  "scope": "Read-only recovery and aggregate consistency audit of an already-completed fixed-endpoint experiment.",
+  "source_bytes": 262538,
+  "source_protocol_sha256": "4b375b2b4bcbb046b8b3e9407de9822dbc69f6c8b5e481115b72f1ffe3cf5cc6",
+  "source_sha256": "16af33ceaec7a54e52f9ade393596ea0a233b56219ef3f6e51e5e9b471d39bae",
+  "statistical_status": {
+    "candidate_selection": false,
+    "confidence_intervals_or_coverage_claim": false,
+    "larger_family_remaining_not_verified": true,
+    "native_admission_or_deployment": false,
+    "new_alpha_allocated": "0",
+    "prior_family_allocated_and_executed": "1/32",
+    "prospective_exploratory": true,
+    "statistical_tests": false
+  },
+  "world_floor_violations": {
+    "all": {
+      "direct_a3_f32": 16,
+      "matched_bp4_f32": 12
+    },
+    "iid": {
+      "direct_a3_f32": 15,
+      "matched_bp4_f32": 10
+    },
+    "ood": {
+      "direct_a3_f32": 1,
+      "matched_bp4_f32": 2
+    }
+  }
+}

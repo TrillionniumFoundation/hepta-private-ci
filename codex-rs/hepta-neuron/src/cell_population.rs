@@ -160,6 +160,19 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W> {
         self.journal.snapshot(scope)
     }
 
+    /// Observe this owner's current committed checkpoint and exact receipt after
+    /// checking the independent witness. An old operation cannot select new state.
+    pub fn witnessed_checkpoint(
+        &self,
+        scope: &CellScopeV1,
+        operation_id: &StableId,
+        semantic_request_digest: Digest32,
+    ) -> Result<crate::CellWitnessedCheckpointV1, CellExecutionError> {
+        self.partition_index(scope)?;
+        self.journal
+            .witnessed_checkpoint(scope, operation_id, semantic_request_digest)
+    }
+
     /// Source invalidation retains the original definition table. This is the
     /// existing explicit writer-fenced reset, never a parameter adoption path.
     pub fn reset_at_frontier(

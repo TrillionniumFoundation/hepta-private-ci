@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.resource-recheck.v1",
+  "recorded_utc": "2026-12-18T08:53:06.991521+00:00",
+  "recorded_america_new_york": "2026-12-18T03:53:06.991521-05:00",
+  "existing_diagnostic_job_id": "1a28854f965-774e-4c0a",
+  "existing_command_semantics": "Locate the existing hepta-compute executable with which; obtain an absolute path before any provider evaluate command.",
+  "status_observation": {
+    "status_requests": 1,
+    "tool_status": "error",
+    "reported_error_code": "INVALID_ARGUMENT",
+    "reported_message": "direct SSH original deadline expired; no automatic retry",
+    "job_execution_state": "unknown",
+    "completed_stdout_obtained": false,
+    "absolute_executable_path_obtained": false,
+    "interpretation": "The tool reported an SSH deadline expiry. Its error-code label does not establish invalid caller arguments, job failure, provider unavailability or successful completion."
+  },
+  "current_provider_evaluation": {
+    "status": "not_started_in_this_recheck",
+    "command_semantics": "If executable discovery completes, evaluate CPU readiness with timeout 60 and JSON output; bounded process timeout 90.",
+    "provider_counts": null,
+    "ready_profile_counts": null,
+    "authenticated_profile_counts": null,
+    "readiness_status": "unknown",
+    "interpretation": "No new provider output was obtained. Unknown readiness is not ready=false."
+  },
+  "historical_observation_preserved": {
+    "source": "compute_readiness.json",
+    "status": "earlier_labeled_summary_not_new_raw_receipt",
+    "observed_utc": "2026-12-18T06:44:46.467771+00:00",
+    "observed_america_new_york": "2026-12-18T01:44:46.467771-05:00",
+    "job_id": "1a287e54c9f-774e-4842",
+    "provider_counts": [
+      {
+        "provider": "kaggle",
+        "profiles": 3,
+        "ready": 0,
+        "authenticated": 0,
+        "status": "HTTP_ERROR"
+      },
+      {
+        "provider": "colab",
+        "profiles": 3,
+        "ready": 0,
+        "authenticated": 0,
+        "status": "AUTH_KEYRING_LOCKED"
+      }
+    ],
+    "interpretation": "These six configured-profile counts describe only the earlier observation and are not a refreshed readiness conclusion."
+  },
+  "actions": {
+    "status": "stopped_after_one_blocked_read_only_status_request",
+    "duplicate_process_starts": 0,
+    "provider_evaluate_starts": 0,
+    "training_or_allocation_starts": 0,
+    "credential_or_unlock_changes": 0
+  }
+}

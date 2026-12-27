@@ -1,0 +1,156 @@
+{
+  "archive_scope": "Exact text/JSON/source/log readbacks; NPZ bytes remain on ROG and were independently read/hash-verified/recomputed there.",
+  "calibration_tensors_loaded": false,
+  "candidate_rows": [
+    {
+      "beta": 16,
+      "id": "N_rho1e-01_beta16",
+      "independent_JB": 4.497798397961363,
+      "independent_relative_B_gradient": 1.3139689934436367e-08,
+      "rho": 0.1,
+      "steps": 3,
+      "training_actual_mixed_calls": 19,
+      "training_candidate_seconds": 1.2355445912107825,
+      "with_audit_and_future_install_check": 21
+    },
+    {
+      "beta": 256,
+      "id": "N_rho1e-01_beta256",
+      "independent_JB": 4.501668985400472,
+      "independent_relative_B_gradient": 4.506711555975825e-13,
+      "rho": 0.1,
+      "steps": 3,
+      "training_actual_mixed_calls": 19,
+      "training_candidate_seconds": 0.3262534651439637,
+      "with_audit_and_future_install_check": 21
+    },
+    {
+      "beta": 16,
+      "id": "N_rho1e-06_beta16",
+      "independent_JB": 4.49705940818918,
+      "independent_relative_B_gradient": 2.934447639604078e-08,
+      "rho": 1e-06,
+      "steps": 3,
+      "training_actual_mixed_calls": 19,
+      "training_candidate_seconds": 0.27914996491745114,
+      "with_audit_and_future_install_check": 21
+    },
+    {
+      "beta": 256,
+      "id": "N_rho1e-06_beta256",
+      "independent_JB": 4.501661817887094,
+      "independent_relative_B_gradient": 4.88478428531049e-13,
+      "rho": 1e-06,
+      "steps": 3,
+      "training_actual_mixed_calls": 19,
+      "training_candidate_seconds": 0.5129215989727527,
+      "with_audit_and_future_install_check": 21
+    },
+    {
+      "beta": 1,
+      "id": "N_rho1e-01_beta1",
+      "independent_JB": 4.469387407940608,
+      "independent_relative_B_gradient": 8.452790773937766e-09,
+      "rho": 0.1,
+      "steps": 4,
+      "training_actual_mixed_calls": 26,
+      "training_candidate_seconds": 0.2956958438735455,
+      "with_audit_and_future_install_check": 28
+    },
+    {
+      "beta": 1,
+      "id": "N_rho1e-06_beta1",
+      "independent_JB": 4.42812701834592,
+      "independent_relative_B_gradient": 6.995240493296625e-10,
+      "rho": 1e-06,
+      "steps": 5,
+      "training_actual_mixed_calls": 34,
+      "training_candidate_seconds": 0.31314905802719295,
+      "with_audit_and_future_install_check": 36
+    },
+    {
+      "beta": 1,
+      "id": "N_rho1e-03_beta1",
+      "independent_JB": 4.431044598449639,
+      "independent_relative_B_gradient": 5.672219920954676e-10,
+      "rho": 0.001,
+      "steps": 5,
+      "training_actual_mixed_calls": 34,
+      "training_candidate_seconds": 0.3119600140489638,
+      "with_audit_and_future_install_check": 36
+    },
+    {
+      "beta": 16,
+      "id": "N_rho1e-03_beta16",
+      "independent_JB": 4.4970909315872705,
+      "independent_relative_B_gradient": 2.885972823874915e-08,
+      "rho": 0.001,
+      "steps": 3,
+      "training_actual_mixed_calls": 19,
+      "training_candidate_seconds": 0.26174928108230233,
+      "with_audit_and_future_install_check": 21
+    },
+    {
+      "beta": 256,
+      "id": "N_rho1e-03_beta256",
+      "independent_JB": 4.501661972680533,
+      "independent_relative_B_gradient": 4.874389851672704e-13,
+      "rho": 0.001,
+      "steps": 3,
+      "training_actual_mixed_calls": 19,
+      "training_candidate_seconds": 0.21768677001819015,
+      "with_audit_and_future_install_check": 21
+    }
+  ],
+  "candidate_seconds_sum": 3.754110587295145,
+  "conclusion_scope": "Same frozen training objective/grid converged; no FP32 installed convergence, calibration eligibility, held-out quality or full training speed advantage established.",
+  "extra_candidate_audit_evaluations": 9,
+  "extra_shared_zero_audit_evaluations": 1,
+  "final_test_loaded": false,
+  "independent_candidate_checks": 9,
+  "maximum_candidate_calls_including_audit_and_reserved_install": 36,
+  "maximum_independent_CE_relative_gradient": 2.934447639604078e-08,
+  "model_loaded": false,
+  "original_B_converged_candidates": 0,
+  "original_choice_preserved": {
+    "B": "parent",
+    "D": "D_rho1e-06_beta16"
+  },
+  "passed": true,
+  "preserved_original_costs": {
+    "common_feature_seconds": 14.735726951854303,
+    "common_statistics_seconds": 0.4687094329856336,
+    "method_search_seconds": {
+      "B": 701.2246339134872,
+      "D": 27.204157505882904
+    },
+    "method_total_with_shared_features_seconds": {
+      "B": 720.8288614333142,
+      "D": 46.80838502570987
+    },
+    "search_cost_scope": "Search plus shared features excludes environment/preparation, model load, final evaluation, and numerical-control timings; these are reported separately.",
+    "shared_observation_serialization_seconds": 4.3997911349870265,
+    "total_fit_worker_seconds": 754.405366076855
+  },
+  "qualification_tests": 16,
+  "runner_seconds": 6.844155594939366,
+  "schema": "pft.newton-v2.local-byte-readback-review.v1",
+  "scope": "Byte/hash, report/seal/audit consistency and arithmetic accounting; not an additional numerical experiment.",
+  "separate_audit_cost": {
+    "audit_process_cpu_system_seconds": 0.399842,
+    "audit_process_cpu_user_seconds": 2.077182,
+    "audit_process_maximum_rss_kib": 148916,
+    "audit_wall_scope": "From before NumPy import through all reads/recomputations/final pin checks; output serialization and process startup are additional.",
+    "audit_wall_seconds_separate_from_training": 0.708315356168896
+  },
+  "source_and_original_inputs_unchanged": true,
+  "successful_natural_training_candidates": 9,
+  "training_subprocess_cost": {
+    "cost_scope": "Child process wall includes startup/import/training/grid reports/final seal; wrapper prerequisite checks and remote deployment are separate.",
+    "cpu_system_seconds": 2.6882159999999997,
+    "cpu_user_seconds": 14.3185,
+    "maximum_child_rss_kib": 1024216,
+    "wall_seconds": 7.655841812957078
+  },
+  "training_total_mixed_calls": 208
+}

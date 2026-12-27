@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.wsp.full-price-lora-physical.protocol.v1",
+  "candidate_sha256": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7",
+  "candidate_choice": "Previously frozen C winner lr0.01_reg0_s1000; no additional model or F selection.",
+  "selection_sha256": "f39494807bd4216cb5986de926b3f8d6821c65c0872d77d6dbadb88edce115f2",
+  "fresh_z_sha256": "bfbdbcbf64734e30e2af66bf4443e139b8c8576db5fb98b88631a513d80774e9",
+  "native_binary_sha256": "fe3d71645e9b57f53abdc4fa421d3c1bb3d3ae2c4f2fcfb148e8c58e3b3dc672",
+  "scope": "32 prior raw-chain inputs; actual pinned RowLoRALinear PyTorch implementation, full first Linear/LoRA/GELU/full output Linear/LoRA from fresh post-LN Z; complete native scorer. Encoder and ACT outputs are not recomputed.",
+  "checks": [
+    "all non-price adapter bytes and ACT tensors unchanged",
+    "original PyTorch pre-GELU/H/logits reproduce fresh32 cache",
+    "candidate non-adapted 764 hidden channels stay exact",
+    "all four price factors loaded including new B3 scale",
+    "raw/centered/probability errors and argmax margins vs native",
+    "four fixed factor-restore interventions as wiring diagnostics only",
+    "original adapter file and isolated byte rollback preserved"
+  ],
+  "native_policy": "Preserve existing finite/range guards; report numerical metrics and margin conditions without a newly tuned acceptance threshold.",
+  "factor_interventions": "Restore A1, B1, A3, or B3 individually to original while keeping other candidate factors. Report changes relative to candidate; do not use labels or choose an intervention.",
+  "resources": {
+    "threads": 2,
+    "memory_cap_GiB": 2,
+    "nice": 10,
+    "start_available_GiB": 3
+  },
+  "privacy": "Private weights, inputs, activations and per-row outputs stay on source host; publish source, protocol and aggregates."
+}

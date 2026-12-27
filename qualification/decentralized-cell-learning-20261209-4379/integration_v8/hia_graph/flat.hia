@@ -1,0 +1,43 @@
+hia-asm.v1 hepta.hia.program.v6 teacher_cell_dispatch
+exports(cell_slot)
+fn cell_slot(d:u8,t:u8) -> (u8) effects() entry(entry)
+block entry(d:u8,t:u8)
+  c0:u8 = const() {"value":0}
+  c1:u8 = const() {"value":1}
+  c2:u8 = const() {"value":2}
+  c3:u8 = const() {"value":3}
+  c4:u8 = const() {"value":4}
+  c5:u8 = const() {"value":5}
+  c6:u8 = const() {"value":6}
+  c7:u8 = const() {"value":7}
+  c8:u8 = const() {"value":8}
+  c9:u8 = const() {"value":9}
+  d0:bool = compare.eq(d,c0)
+  d1:bool = compare.eq(d,c1)
+  t0:bool = compare.eq(t,c0)
+  t1:bool = compare.eq(t,c1)
+  t2:bool = compare.eq(t,c2)
+  t3:bool = compare.eq(t,c3)
+  t4:bool = compare.eq(t,c4)
+  ok00:bool = bool.and(d0,t0)
+  out00:u8 = select(ok00,c1,c0)
+  ok01:bool = bool.and(d0,t1)
+  out01:u8 = select(ok01,c2,out00)
+  ok02:bool = bool.and(d0,t2)
+  out02:u8 = select(ok02,c3,out01)
+  ok03:bool = bool.and(d0,t3)
+  out03:u8 = select(ok03,c4,out02)
+  ok04:bool = bool.and(d0,t4)
+  out04:u8 = select(ok04,c5,out03)
+  ok10:bool = bool.and(d1,t0)
+  out10:u8 = select(ok10,c6,out04)
+  ok11:bool = bool.and(d1,t1)
+  out11:u8 = select(ok11,c7,out10)
+  ok12:bool = bool.and(d1,t2)
+  out12:u8 = select(ok12,c7,out11)
+  ok13:bool = bool.and(d1,t3)
+  out13:u8 = select(ok13,c8,out12)
+  ok14:bool = bool.and(d1,t4)
+  out14:u8 = select(ok14,c9,out13)
+  ret(out14)
+end

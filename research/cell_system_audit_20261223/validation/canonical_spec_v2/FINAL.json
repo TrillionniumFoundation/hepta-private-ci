@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "head": "e55140041978c97454b0ba0d66f7b6b833e97850",
+  "candidate_sha256": "6da08f194f13005c4095199ce0ed0e7bd5ba288069a1ac1e976fef7198f44fe1",
+  "development": {
+    "attempt": 45,
+    "command": [
+      "python3",
+      "scripts/hepta-docs.py",
+      "verify",
+      "--profile",
+      "development"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.5716633256524801
+  },
+  "algorithm_initial_exit_code": 0,
+  "format": {
+    "command": [
+      "just",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.3651921977289021
+  },
+  "diff_exit_code": 0,
+  "tracked_before": {
+    "apps/hepta-browser/scripts/linux-sandbox-probe.js": "025f410f56808970ff6b6c526ec73e0559ab841c15a5c5d557e2267271042010",
+    "apps/hepta-browser/scripts/real-worker-smoke.js": "5a93e051f356ab9ff449433bb30f69036879888119cf53199fb194f4e8155354",
+    "apps/hepta-browser/scripts/spdx-sbom.py": "e38ca34c785324ed0f92235f2a3e2d00cbc44cf04e4e009bba2202fccbfd6b27",
+    "codex-rs/hepta-neuron/src/cell_journal.rs": "bcd5f3503e2c458d88451ddd4868f7165aa797a6073983a704ead00170363522",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs": "4f6c24982a3ea907eda7a76815d08093c954300f0e4af5bf4079e6d1a572152f",
+    "codex-rs/hepta-neuron/src/cell_journal_tests.rs": "6075796d1a1bc232c06b7d52023a47a3ec68df752d843b46c03cb2fa61088dd8",
+    "docs/learning/NEURAL_BIOMIMICRY_SPEC.md": "6da08f194f13005c4095199ce0ed0e7bd5ba288069a1ac1e976fef7198f44fe1"
+  },
+  "tracked_after": {
+    "apps/hepta-browser/scripts/linux-sandbox-probe.js": "025f410f56808970ff6b6c526ec73e0559ab841c15a5c5d557e2267271042010",
+    "apps/hepta-browser/scripts/real-worker-smoke.js": "5a93e051f356ab9ff449433bb30f69036879888119cf53199fb194f4e8155354",
+    "apps/hepta-browser/scripts/spdx-sbom.py": "e38ca34c785324ed0f92235f2a3e2d00cbc44cf04e4e009bba2202fccbfd6b27",
+    "codex-rs/hepta-neuron/src/cell_journal.rs": "bcd5f3503e2c458d88451ddd4868f7165aa797a6073983a704ead00170363522",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs": "4f6c24982a3ea907eda7a76815d08093c954300f0e4af5bf4079e6d1a572152f",
+    "codex-rs/hepta-neuron/src/cell_journal_tests.rs": "6075796d1a1bc232c06b7d52023a47a3ec68df752d843b46c03cb2fa61088dd8",
+    "docs/learning/NEURAL_BIOMIMICRY_SPEC.md": "6da08f194f13005c4095199ce0ed0e7bd5ba288069a1ac1e976fef7198f44fe1"
+  },
+  "tracked_unchanged": true,
+  "formatter_sha256": {
+    "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "scripts/format.py": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+  },
+  "tests_after_format": false
+}

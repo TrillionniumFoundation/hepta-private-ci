@@ -1,0 +1,1464 @@
+{
+  "schema": "hcsn.coupled-adjoint.independent-raw-audit.v1",
+  "root_or_linear_solves_performed": 0,
+  "training_performed": false,
+  "scope": "All original identities and saved states, independent equation/loss arithmetic, original FD comparisons and linear residuals; no root rerun.",
+  "cases": [
+    {
+      "case": "positive_flux_feedback",
+      "intervals": 16,
+      "gradient": [
+        0.44430177511153246,
+        1.9801400941523145e-05,
+        0.0006584338851249173
+      ],
+      "condition": 3.1726888279058114,
+      "max_fd_absolute_error": 5.30294647083096e-09,
+      "max_fd_scaled_error": 0.01664048372981822,
+      "linear_residual_max": 1.1107651257113993e-16,
+      "directional_fd_error": 5.779462924904166e-08,
+      "parent_difference": 1.6786572132332367e-13,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 4.881600679240705e-11,
+          "scaled_error": 5.372640991818993e-06
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 5.30294647083096e-09,
+          "scaled_error": 0.0005836369965238492
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 1.7026598670033695e-09,
+          "scaled_error": 0.008496475123964918
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 1.0340398886976414e-09,
+          "scaled_error": 0.005159981956331373
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 1.631960496861068e-09,
+          "scaled_error": 0.007655723694729009
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 3.5472299130152873e-09,
+          "scaled_error": 0.01664048372981822
+        }
+      ]
+    },
+    {
+      "case": "positive_flux_feedback",
+      "intervals": 32,
+      "gradient": [
+        0.4356491148007781,
+        1.7170662214893388e-06,
+        3.429977608573581e-05
+      ],
+      "condition": 3.168279370056556,
+      "max_fd_absolute_error": 3.5152039057351203e-09,
+      "max_fd_scaled_error": 0.016108262449560578,
+      "linear_residual_max": 1.111307226797642e-16,
+      "directional_fd_error": 1.1697474444627431e-07,
+      "parent_difference": 3.149702720861569e-13,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 3.5152039057351203e-09,
+          "scaled_error": 0.0003943914381280156
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 2.3634270096550836e-09,
+          "scaled_error": 0.00026516680176865424
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 1.6051149897783641e-09,
+          "scaled_error": 0.008024197141105265
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 1.2148514927695335e-09,
+          "scaled_error": 0.006073214652674071
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 2.940137331100751e-09,
+          "scaled_error": 0.014650435988108704
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 3.232702685815119e-09,
+          "scaled_error": 0.016108262449560578
+        }
+      ]
+    },
+    {
+      "case": "negative_flux_feedback",
+      "intervals": 16,
+      "gradient": [
+        0.05830673149275564,
+        5.193064662682969e-07,
+        -2.397109489551282e-05
+      ],
+      "condition": 2.692977149215278,
+      "max_fd_absolute_error": 5.104729763893978e-10,
+      "max_fd_scaled_error": 0.001801502753648648,
+      "linear_residual_max": 1.0962958926841379e-16,
+      "directional_fd_error": 2.17446820272027e-08,
+      "parent_difference": 5.551115123125783e-14,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 1.6214050241325495e-10,
+          "scaled_error": 0.00011868559574575089
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 5.104729763893978e-10,
+          "scaled_error": 0.0003736622769335235
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 2.3279333505125712e-10,
+          "scaled_error": 0.0011639062328530007
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 1.6411139625223634e-10,
+          "scaled_error": 0.0008205143714193074
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 3.6116423059897435e-10,
+          "scaled_error": 0.001801502753648648
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 2.4338099657644167e-12,
+          "scaled_error": 1.2139949041771385e-05
+        }
+      ]
+    },
+    {
+      "case": "negative_flux_feedback",
+      "intervals": 32,
+      "gradient": [
+        0.05789331160922531,
+        6.790555737369677e-08,
+        -2.147011331481321e-06
+      ],
+      "condition": 2.7562323548067993,
+      "max_fd_absolute_error": 6.093887360429051e-10,
+      "max_fd_scaled_error": 0.003046922989914135,
+      "linear_residual_max": 1.0827625351828763e-16,
+      "directional_fd_error": 3.8564064441803936e-08,
+      "parent_difference": 7.827072323607354e-14,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 9.920978621957843e-11,
+          "scaled_error": 7.306300419590804e-05
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 1.588842737931806e-10,
+          "scaled_error": 0.00011701025478597473
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 1.986062169315972e-10,
+          "scaled_error": 0.0009930243414708467
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 6.093887360429051e-10,
+          "scaled_error": 0.003046922989914135
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 2.335504191131293e-10,
+          "scaled_error": 0.0011675014316853117
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 1.4334479836233534e-10,
+          "scaled_error": 0.0007165701433899108
+        }
+      ]
+    },
+    {
+      "case": "positive_feedback_offset",
+      "intervals": 16,
+      "gradient": [
+        0.44043310711260136,
+        0.0026235610906583363,
+        0.001732857070433105
+      ],
+      "condition": 3.1939225362076535,
+      "max_fd_absolute_error": 2.8379101596909956e-09,
+      "max_fd_scaled_error": 0.012093858054584813,
+      "linear_residual_max": 1.1167282376600696e-16,
+      "directional_fd_error": 5.091923419020539e-08,
+      "parent_difference": null,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 1.581832775876535e-09,
+          "scaled_error": 0.0001755901987330053
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 1.2043569475039817e-09,
+          "scaled_error": 0.00013368876848598418
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 1.906747512051693e-09,
+          "scaled_error": 0.007552336057781352
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 1.5098427807481996e-09,
+          "scaled_error": 0.0059802569572286165
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 2.8379101596909956e-09,
+          "scaled_error": 0.012093858054584813
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 1.3418846340085971e-09,
+          "scaled_error": 0.00571849050045175
+        }
+      ]
+    },
+    {
+      "case": "positive_feedback_offset",
+      "intervals": 32,
+      "gradient": [
+        0.4317858941661083,
+        0.002580173799860912,
+        0.0010878733963348597
+      ],
+      "condition": 3.188536183380284,
+      "max_fd_absolute_error": 2.7971758132395302e-09,
+      "max_fd_scaled_error": 0.01261367132025582,
+      "linear_residual_max": 1.1210650463500116e-16,
+      "directional_fd_error": 9.153524903326993e-08,
+      "parent_difference": null,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 1.1945284761338826e-09,
+          "scaled_error": 0.00013519314354622065
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 1.0390972526863607e-09,
+          "scaled_error": 0.00011760190472442602
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 6.302968637468542e-10,
+          "scaled_error": 0.002505119856745631
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 1.2908795633988224e-09,
+          "scaled_error": 0.005130611007190912
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 7.860689987381625e-10,
+          "scaled_error": 0.0035447239098076316
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 2.7971758132395302e-09,
+          "scaled_error": 0.01261367132025582
+        }
+      ]
+    },
+    {
+      "case": "negative_feedback_offset",
+      "intervals": 16,
+      "gradient": [
+        0.06602751144410304,
+        0.00011012396148653808,
+        0.00014165481962190727
+      ],
+      "condition": 2.703890228576487,
+      "max_fd_absolute_error": 4.758603875797563e-10,
+      "max_fd_scaled_error": 0.002353385524215612,
+      "linear_residual_max": 1.0702194974213615e-16,
+      "directional_fd_error": 1.796474524695668e-08,
+      "parent_difference": null,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 1.300878571530717e-10,
+          "scaled_error": 8.555314693465596e-05
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 2.1841112252118933e-11,
+          "scaled_error": 1.4363953151470016e-05
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 1.777834181683046e-10,
+          "scaled_error": 0.0008792346109976098
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 4.758603875797563e-10,
+          "scaled_error": 0.002353385524215612
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 1.6356126595804509e-10,
+          "scaled_error": 0.000806383518602849
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 2.6209355939352773e-10,
+          "scaled_error": 0.0012921636757269308
+        }
+      ]
+    },
+    {
+      "case": "negative_feedback_offset",
+      "intervals": 32,
+      "gradient": [
+        0.06556976271375813,
+        0.00010816464361739693,
+        0.00015713933396101316
+      ],
+      "condition": 2.767364708459834,
+      "max_fd_absolute_error": 7.796407900105854e-10,
+      "max_fd_scaled_error": 0.0038564903595178102,
+      "linear_residual_max": 1.0566122715796136e-16,
+      "directional_fd_error": 5.457724572277556e-08,
+      "parent_difference": null,
+      "comparisons": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "absolute_error": 1.1922750287052253e-10,
+          "scaled_error": 7.888572002146576e-05
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "absolute_error": 4.151189114676157e-11,
+          "scaled_error": 2.7465939852159923e-05
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "absolute_error": 1.6821211726314195e-10,
+          "scaled_error": 0.0008320606321413463
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "absolute_error": 7.796407900105854e-10,
+          "scaled_error": 0.0038564903595178102
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "absolute_error": 4.681526426014628e-10,
+          "scaled_error": 0.0023045496729387476
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "absolute_error": 1.1471444532674437e-10,
+          "scaled_error": 0.0005646985905922824
+        }
+      ]
+    }
+  ],
+  "science_seconds": 5.778706212062389,
+  "wrapper_seconds": 5.9693866721354425,
+  "sum_recorded_solve_seconds": 4.887375148944557,
+  "summary_sha256": "fdbef2462fc3d05e353884e2cc2e00e0c343ede1bbbaae018f1f3cc05fa1bf64",
+  "execution_sha256": "a4d6ad459b65942bc204290330aae51e80c29eca0226e4e6898652d8c38b3497",
+  "passed": false,
+  "check_count": 10386,
+  "failed_checks": [
+    {
+      "name": "positive_flux_feedback_n16:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 9.331424521974441e-08,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "positive_flux_feedback_n32:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 2.169375790117556e-07,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "negative_flux_feedback_n16:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 5.77871084317394e-08,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "negative_flux_feedback_n32:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 5.2458037913538647e-08,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "positive_feedback_offset_n16:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 1.546540673302843e-07,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "positive_feedback_offset_n32:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 1.6803225477701744e-07,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "negative_feedback_offset_n16:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 3.4139358007223564e-08,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    },
+    {
+      "name": "negative_feedback_offset_n32:finite_state_direction",
+      "passed": false,
+      "details": {
+        "maximum_absolute_error": 9.961476088449217e-08,
+        "atol": 1e-09,
+        "rtol": 1e-08
+      }
+    }
+  ],
+  "audit_elapsed_seconds": 1.378533841110766,
+  "verifier_sha256": "c8cd44a720ff269b23362142e9b8ffe57aac1b5c81b09f72bf165a051dd495cf",
+  "scientific_qualification_passed": true,
+  "scientific_qualification_cases": [
+    {
+      "parameters": {
+        "name": "positive_flux_feedback",
+        "x0": 0.45,
+        "xr": 0.32,
+        "sigma": 0.65,
+        "delay": 0.37,
+        "horizon": 1.6,
+        "drift": 0.12,
+        "target_speed": 0.17,
+        "speed_limit": 0.35,
+        "b0": 0.1,
+        "boundary_weight": 0.2,
+        "flux_weight": 0.16,
+        "boundary_scale": 0.8,
+        "input_offset": 0.0
+      },
+      "intervals": 16,
+      "loss": 0.42142149597757733,
+      "parent_parity_applies": true,
+      "parent_state_difference": 1.6786572132332367e-13,
+      "parent_times_match": true,
+      "state_jacobian_condition": 3.1726888279058114,
+      "state_jacobian_directional_fd_error": 1.0143530093653652e-07,
+      "state_jacobian_directional_fd_limit": 1.6847204199856382e-06,
+      "parameter_jacobian_fd_errors": [
+        2.2697066448529313e-11,
+        3.150306654336522e-11,
+        2.680825093165362e-11
+      ],
+      "forward_linear_normalized_residual": 1.1107651257113993e-16,
+      "adjoint_linear_normalized_residual": 4.163336342344337e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 1.0842021724855044e-19,
+      "gradient": [
+        0.44430177511153246,
+        1.9801400941523145e-05,
+        0.0006584338851249173
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.4214259389899054,
+          "loss_minus": 0.4214170529544041,
+          "finite_difference": 0.44430177506271645,
+          "analytic_gradient": 0.44430177511153246,
+          "absolute_error": 4.881600679240705e-11,
+          "allowed_error": 9.086035502230649e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.42142371748505997,
+          "loss_minus": 0.4214192744673619,
+          "finite_difference": 0.444301769808586,
+          "analytic_gradient": 0.44430177511153246,
+          "absolute_error": 5.30294647083096e-09,
+          "allowed_error": 9.086035502230649e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.4214214961755699,
+          "loss_minus": 0.4214214957795078,
+          "finite_difference": 1.980310360139015e-05,
+          "analytic_gradient": 1.9801400941523145e-05,
+          "absolute_error": 1.7026598670033695e-09,
+          "allowed_error": 2.0039602801883045e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.42142149607651386,
+          "loss_minus": 0.4214214958785102,
+          "finite_difference": 1.9800366901634447e-05,
+          "analytic_gradient": 1.9801400941523145e-05,
+          "absolute_error": 1.0340398886976414e-09,
+          "allowed_error": 2.0039602801883045e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.4214215025618903,
+          "loss_minus": 0.42142148939324525,
+          "finite_difference": 0.0006584322531644204,
+          "analytic_gradient": 0.0006584338851249173,
+          "absolute_error": 1.631960496861068e-09,
+          "allowed_error": 2.1316867770249833e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.42142149926973443,
+          "loss_minus": 0.4214214926853601,
+          "finite_difference": 0.0006584374323548303,
+          "analytic_gradient": 0.0006584338851249173,
+          "absolute_error": 3.5472299130152873e-09,
+          "allowed_error": 2.1316867770249833e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "positive_flux_feedback",
+        "x0": 0.45,
+        "xr": 0.32,
+        "sigma": 0.65,
+        "delay": 0.37,
+        "horizon": 1.6,
+        "drift": 0.12,
+        "target_speed": 0.17,
+        "speed_limit": 0.35,
+        "b0": 0.1,
+        "boundary_weight": 0.2,
+        "flux_weight": 0.16,
+        "boundary_scale": 0.8,
+        "input_offset": 0.0
+      },
+      "intervals": 32,
+      "loss": 0.4135782557014101,
+      "parent_parity_applies": true,
+      "parent_state_difference": 3.149702720861569e-13,
+      "parent_times_match": true,
+      "state_jacobian_condition": 3.168279370056556,
+      "state_jacobian_directional_fd_error": 1.577435013288414e-07,
+      "state_jacobian_directional_fd_limit": 1.3581026788755514e-06,
+      "parameter_jacobian_fd_errors": [
+        3.586297925295412e-11,
+        2.7492316760188592e-11,
+        3.077939506458509e-11
+      ],
+      "forward_linear_normalized_residual": 1.111307226797642e-16,
+      "adjoint_linear_normalized_residual": 5.551115123125783e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 1.1102230246251565e-16,
+      "gradient": [
+        0.4356491148007781,
+        1.7170662214893388e-06,
+        3.429977608573581e-05
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.4135826121871753,
+          "loss_minus": 0.4135738992049496,
+          "finite_difference": 0.4356491112855742,
+          "analytic_gradient": 0.4356491148007781,
+          "absolute_error": 3.5152039057351203e-09,
+          "allowed_error": 8.912982296015564e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.4135804339456739,
+          "loss_minus": 0.41357607745450226,
+          "finite_difference": 0.4356491171642051,
+          "analytic_gradient": 0.4356491148007781,
+          "absolute_error": 2.3634270096550836e-09,
+          "allowed_error": 8.912982296015564e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.41357825571862344,
+          "loss_minus": 0.4135782556843142,
+          "finite_difference": 1.7154611064995604e-06,
+          "analytic_gradient": 1.7170662214893388e-06,
+          "absolute_error": 1.6051149897783641e-09,
+          "allowed_error": 2.000343413244298e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.413578255710034,
+          "loss_minus": 0.4135782556928512,
+          "finite_difference": 1.7182755218669852e-06,
+          "analytic_gradient": 1.7170662214893388e-06,
+          "absolute_error": 1.2093003776464077e-09,
+          "allowed_error": 2.000343413244298e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.4135782560445026,
+          "loss_minus": 0.4135782553584483,
+          "finite_difference": 3.430271622306691e-05,
+          "analytic_gradient": 3.429977608573581e-05,
+          "absolute_error": 2.940137331100751e-09,
+          "allowed_error": 2.006859955217147e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.41357825587292174,
+          "loss_minus": 0.4135782555299563,
+          "finite_difference": 3.429654338304999e-05,
+          "analytic_gradient": 3.429977608573581e-05,
+          "absolute_error": 3.232702685815119e-09,
+          "allowed_error": 2.006859955217147e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "negative_flux_feedback",
+        "x0": 0.35,
+        "xr": 0.5,
+        "sigma": 0.5,
+        "delay": 0.29,
+        "horizon": 1.2,
+        "drift": 0.04,
+        "target_speed": -0.08,
+        "speed_limit": 0.3,
+        "b0": -0.05,
+        "boundary_weight": 0.15,
+        "flux_weight": -0.2,
+        "boundary_scale": 0.7,
+        "input_offset": 0.0
+      },
+      "intervals": 16,
+      "loss": 0.12996848803359345,
+      "parent_parity_applies": true,
+      "parent_state_difference": 5.551115123125783e-14,
+      "parent_times_match": true,
+      "state_jacobian_condition": 2.692977149215278,
+      "state_jacobian_directional_fd_error": 6.13642846397644e-08,
+      "state_jacobian_directional_fd_limit": 1.7149425576175065e-06,
+      "parameter_jacobian_fd_errors": [
+        2.301864254761199e-11,
+        1.1287971365149646e-11,
+        1.4406566692100158e-11
+      ],
+      "forward_linear_normalized_residual": 1.0962958926841379e-16,
+      "adjoint_linear_normalized_residual": 1.3877787807814457e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 6.938893903907228e-18,
+      "gradient": [
+        0.05830673149275564,
+        5.193064662682969e-07,
+        -2.397109489551282e-05
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.1299690711135487,
+          "loss_minus": 0.12996790497892208,
+          "finite_difference": 0.05830673133061514,
+          "analytic_gradient": 0.05830673149275564,
+          "absolute_error": 1.6214050241325495e-10,
+          "allowed_error": 1.3661346298551129e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.12996877957041011,
+          "loss_minus": 0.1299681965031003,
+          "finite_difference": 0.058306730982282666,
+          "analytic_gradient": 0.05830673149275564,
+          "absolute_error": 5.104729763893978e-10,
+          "allowed_error": 1.3661346298551129e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.129968488038782,
+          "loss_minus": 0.12996848802840053,
+          "finite_difference": 5.190736729332457e-07,
+          "analytic_gradient": 5.193064662682969e-07,
+          "absolute_error": 2.3279333505125712e-10,
+          "allowed_error": 2.0001038612932536e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.12996848803619024,
+          "loss_minus": 0.12996848803099553,
+          "finite_difference": 5.194705776645492e-07,
+          "analytic_gradient": 5.193064662682969e-07,
+          "absolute_error": 1.6411139625223634e-10,
+          "allowed_error": 2.0001038612932536e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.1299684877938885,
+          "loss_minus": 0.12996848827330318,
+          "finite_difference": -2.397073373128222e-05,
+          "analytic_gradient": -2.397109489551282e-05,
+          "absolute_error": 3.6116423059897435e-10,
+          "allowed_error": 2.0047942189791024e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.12996848791373794,
+          "loss_minus": 0.1299684881534489,
+          "finite_difference": -2.3971097329322785e-05,
+          "analytic_gradient": -2.397109489551282e-05,
+          "absolute_error": 2.4338099657644167e-12,
+          "allowed_error": 2.0047942189791024e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "negative_flux_feedback",
+        "x0": 0.35,
+        "xr": 0.5,
+        "sigma": 0.5,
+        "delay": 0.29,
+        "horizon": 1.2,
+        "drift": 0.04,
+        "target_speed": -0.08,
+        "speed_limit": 0.3,
+        "b0": -0.05,
+        "boundary_weight": 0.15,
+        "flux_weight": -0.2,
+        "boundary_scale": 0.7,
+        "input_offset": 0.0
+      },
+      "intervals": 32,
+      "loss": 0.13007471736005033,
+      "parent_parity_applies": true,
+      "parent_state_difference": 7.827072323607354e-14,
+      "parent_times_match": true,
+      "state_jacobian_condition": 2.7562323548067993,
+      "state_jacobian_directional_fd_error": 3.5788506880241044e-08,
+      "state_jacobian_directional_fd_limit": 1.378666319322022e-06,
+      "parameter_jacobian_fd_errors": [
+        2.4323598690756398e-11,
+        1.278286098589419e-11,
+        1.6084611097324846e-11
+      ],
+      "forward_linear_normalized_residual": 1.0827625351828763e-16,
+      "adjoint_linear_normalized_residual": 1.0408340855860843e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 1.2705494208814505e-21,
+      "gradient": [
+        0.05789331160922531,
+        6.790555737369677e-08,
+        -2.147011331481321e-06
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.13007529630574047,
+          "loss_minus": 0.13007413843951027,
+          "finite_difference": 0.057893311510015526,
+          "analytic_gradient": 0.05789331160922531,
+          "absolute_error": 9.920978621957843e-11,
+          "allowed_error": 1.3578662321845063e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.13007500682975776,
+          "loss_minus": 0.13007442789664325,
+          "finite_difference": 0.05789331145034104,
+          "analytic_gradient": 0.05789331160922531,
+          "absolute_error": 1.588842737931806e-10,
+          "allowed_error": 1.3578662321845063e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.13007471736073467,
+          "loss_minus": 0.13007471735938053,
+          "finite_difference": 6.770695115676517e-08,
+          "analytic_gradient": 6.790555737369677e-08,
+          "absolute_error": 1.986062169315972e-10,
+          "allowed_error": 2.0000135811114747e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.1300747173603911,
+          "loss_minus": 0.13007471735971815,
+          "finite_difference": 6.729616863765386e-08,
+          "analytic_gradient": 6.790555737369677e-08,
+          "absolute_error": 6.093887360429051e-10,
+          "allowed_error": 2.0000135811114747e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.1300747173385811,
+          "loss_minus": 0.13007471738152598,
+          "finite_difference": -2.147244881900434e-06,
+          "analytic_gradient": -2.147011331481321e-06,
+          "absolute_error": 2.335504191131293e-10,
+          "allowed_error": 2.0004294022662963e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.1300747173493164,
+          "loss_minus": 0.13007471737078793,
+          "finite_difference": -2.1471546762796834e-06,
+          "analytic_gradient": -2.147011331481321e-06,
+          "absolute_error": 1.4334479836233534e-10,
+          "allowed_error": 2.0004294022662963e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "positive_feedback_offset",
+        "x0": 0.45,
+        "xr": 0.32,
+        "sigma": 0.65,
+        "delay": 0.37,
+        "horizon": 1.6,
+        "drift": 0.12,
+        "target_speed": 0.17,
+        "speed_limit": 0.35,
+        "b0": 0.1,
+        "boundary_weight": 0.2,
+        "flux_weight": 0.16,
+        "boundary_scale": 0.8,
+        "input_offset": 0.03
+      },
+      "intervals": 16,
+      "loss": 0.43469559576868666,
+      "parent_parity_applies": false,
+      "parent_state_difference": null,
+      "parent_times_match": true,
+      "state_jacobian_condition": 3.1939225362076535,
+      "state_jacobian_directional_fd_error": 1.1963326416314368e-07,
+      "state_jacobian_directional_fd_limit": 1.68498620728107e-06,
+      "parameter_jacobian_fd_errors": [
+        2.784716901516049e-11,
+        2.3443526633859513e-11,
+        2.7299656025353558e-11
+      ],
+      "forward_linear_normalized_residual": 1.1167282376600696e-16,
+      "adjoint_linear_normalized_residual": 2.0816681711721685e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 5.551115123125783e-17,
+      "gradient": [
+        0.44043310711260136,
+        0.0026235610906583363,
+        0.001732857070433105
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.4347000000922654,
+          "loss_minus": 0.4346911914301548,
+          "finite_difference": 0.4404331055307686,
+          "analytic_gradient": 0.44043310711260136,
+          "absolute_error": 1.581832775876535e-09,
+          "allowed_error": 9.008662142252028e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.43469779793235397,
+          "loss_minus": 0.4346933936012949,
+          "finite_difference": 0.4404331059082444,
+          "analytic_gradient": 0.44043310711260136,
+          "absolute_error": 1.2043569475039817e-09,
+          "allowed_error": 9.008662142252028e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.4346956220043339,
+          "loss_minus": 0.434695569533074,
+          "finite_difference": 0.0026235629974058483,
+          "analytic_gradient": 0.0026235610906583363,
+          "absolute_error": 1.906747512051693e-09,
+          "allowed_error": 2.5247122181316674e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.43469560888647096,
+          "loss_minus": 0.43469558265084496,
+          "finite_difference": 0.002623562600501117,
+          "analytic_gradient": 0.0026235610906583363,
+          "absolute_error": 1.5098427807481996e-09,
+          "allowed_error": 2.5247122181316674e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.4346956130973165,
+          "loss_minus": 0.43469557844011836,
+          "finite_difference": 0.0017328599083432648,
+          "analytic_gradient": 0.001732857070433105,
+          "absolute_error": 2.8379101596909956e-09,
+          "allowed_error": 2.346571414086621e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.43469560443298627,
+          "loss_minus": 0.43469558710440215,
+          "finite_difference": 0.001732858412317739,
+          "analytic_gradient": 0.001732857070433105,
+          "absolute_error": 1.3418846340085971e-09,
+          "allowed_error": 2.346571414086621e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "positive_feedback_offset",
+        "x0": 0.45,
+        "xr": 0.32,
+        "sigma": 0.65,
+        "delay": 0.37,
+        "horizon": 1.6,
+        "drift": 0.12,
+        "target_speed": 0.17,
+        "speed_limit": 0.35,
+        "b0": 0.1,
+        "boundary_weight": 0.2,
+        "flux_weight": 0.16,
+        "boundary_scale": 0.8,
+        "input_offset": 0.03
+      },
+      "intervals": 32,
+      "loss": 0.4265928021653367,
+      "parent_parity_applies": false,
+      "parent_state_difference": null,
+      "parent_times_match": true,
+      "state_jacobian_condition": 3.188536183380284,
+      "state_jacobian_directional_fd_error": 1.7463461143840675e-07,
+      "state_jacobian_directional_fd_limit": 1.3583658050592088e-06,
+      "parameter_jacobian_fd_errors": [
+        3.468109133208941e-11,
+        5.305984384501583e-11,
+        4.805793870493735e-11
+      ],
+      "forward_linear_normalized_residual": 1.1210650463500116e-16,
+      "adjoint_linear_normalized_residual": 4.85722573273506e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 5.551115123125783e-17,
+      "gradient": [
+        0.4317858941661083,
+        0.002580173799860912,
+        0.0010878733963348597
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.42659712001683014,
+          "loss_minus": 0.42658848429892293,
+          "finite_difference": 0.4317858953606368,
+          "analytic_gradient": 0.4317858941661083,
+          "absolute_error": 1.1945284761338826e-09,
+          "allowed_error": 8.835717883322167e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.4265949610929781,
+          "loss_minus": 0.42659064323402607,
+          "finite_difference": 0.43178589520520555,
+          "analytic_gradient": 0.4317858941661083,
+          "absolute_error": 1.0390972526863607e-09,
+          "allowed_error": 8.835717883322167e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.42659282796711506,
+          "loss_minus": 0.42659277636365167,
+          "finite_difference": 0.0025801731695640484,
+          "analytic_gradient": 0.002580173799860912,
+          "absolute_error": 6.302968637468542e-10,
+          "allowed_error": 2.5160347599721825e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.42659281506620034,
+          "loss_minus": 0.42659278926447525,
+          "finite_difference": 0.0025801725089813488,
+          "analytic_gradient": 0.002580173799860912,
+          "absolute_error": 1.2908795633988224e-09,
+          "allowed_error": 2.5160347599721825e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.42659281304408564,
+          "loss_minus": 0.426592791286602,
+          "finite_difference": 0.0010878741824038585,
+          "analytic_gradient": 0.0010878733963348597,
+          "absolute_error": 7.860689987381625e-10,
+          "allowed_error": 2.2175746792669718e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.42659280760470614,
+          "loss_minus": 0.42659279672600015,
+          "finite_difference": 0.0010878705991590465,
+          "analytic_gradient": 0.0010878733963348597,
+          "absolute_error": 2.7971758132395302e-09,
+          "allowed_error": 2.2175746792669718e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "negative_feedback_offset",
+        "x0": 0.35,
+        "xr": 0.5,
+        "sigma": 0.5,
+        "delay": 0.29,
+        "horizon": 1.2,
+        "drift": 0.04,
+        "target_speed": -0.08,
+        "speed_limit": 0.3,
+        "b0": -0.05,
+        "boundary_weight": 0.15,
+        "flux_weight": -0.2,
+        "boundary_scale": 0.7,
+        "input_offset": 0.03
+      },
+      "intervals": 16,
+      "loss": 0.13183283186399358,
+      "parent_parity_applies": false,
+      "parent_state_difference": null,
+      "parent_times_match": true,
+      "state_jacobian_condition": 2.703890228576487,
+      "state_jacobian_directional_fd_error": 3.515934557385414e-08,
+      "state_jacobian_directional_fd_limit": 1.7150917276078368e-06,
+      "parameter_jacobian_fd_errors": [
+        8.176403998305659e-12,
+        1.7351573736862358e-11,
+        1.2533649682358594e-11
+      ],
+      "forward_linear_normalized_residual": 1.0702194974213615e-16,
+      "adjoint_linear_normalized_residual": 1.3877787807814457e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 4.0657581468206416e-20,
+      "gradient": [
+        0.06602751144410304,
+        0.00011012396148653808,
+        0.00014165481962190727
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.13183349215218973,
+          "loss_minus": 0.13183217160196345,
+          "finite_difference": 0.06602751131401519,
+          "analytic_gradient": 0.06602751144410304,
+          "absolute_error": 1.300878571530717e-10,
+          "allowed_error": 1.520550228882061e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.13183316200481823,
+          "loss_minus": 0.131832501729704,
+          "finite_difference": 0.06602751142226193,
+          "analytic_gradient": 0.06602751144410304,
+          "absolute_error": 2.1841112252118933e-11,
+          "allowed_error": 1.520550228882061e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.13183283296522796,
+          "loss_minus": 0.1318328307627523,
+          "finite_difference": 0.00011012378370311991,
+          "analytic_gradient": 0.00011012396148653808,
+          "absolute_error": 1.777834181683046e-10,
+          "allowed_error": 2.0220247922973076e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.13183283241461488,
+          "loss_minus": 0.1318328313133705,
+          "finite_difference": 0.00011012443734692566,
+          "analytic_gradient": 0.00011012396148653808,
+          "absolute_error": 4.758603875797563e-10,
+          "allowed_error": 2.0220247922973076e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.1318328332805396,
+          "loss_minus": 0.13183283044744648,
+          "finite_difference": 0.00014165465606064132,
+          "analytic_gradient": 0.00014165481962190727,
+          "absolute_error": 1.6356126595804509e-10,
+          "allowed_error": 2.0283309639243812e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.1318328325722699,
+          "loss_minus": 0.13183283115572433,
+          "finite_difference": 0.00014165455752834788,
+          "analytic_gradient": 0.00014165481962190727,
+          "absolute_error": 2.6209355939352773e-10,
+          "allowed_error": 2.0283309639243812e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "parameters": {
+        "name": "negative_feedback_offset",
+        "x0": 0.35,
+        "xr": 0.5,
+        "sigma": 0.5,
+        "delay": 0.29,
+        "horizon": 1.2,
+        "drift": 0.04,
+        "target_speed": -0.08,
+        "speed_limit": 0.3,
+        "b0": -0.05,
+        "boundary_weight": 0.15,
+        "flux_weight": -0.2,
+        "boundary_scale": 0.7,
+        "input_offset": 0.03
+      },
+      "intervals": 32,
+      "loss": 0.13192600238558938,
+      "parent_parity_applies": false,
+      "parent_state_difference": null,
+      "parent_times_match": true,
+      "state_jacobian_condition": 2.767364708459834,
+      "state_jacobian_directional_fd_error": 6.967735249885365e-08,
+      "state_jacobian_directional_fd_limit": 1.378792154876619e-06,
+      "parameter_jacobian_fd_errors": [
+        1.1207423877834799e-11,
+        1.3129870888445305e-11,
+        1.2377218173986737e-11
+      ],
+      "forward_linear_normalized_residual": 1.0566122715796136e-16,
+      "adjoint_linear_normalized_residual": 1.1275702593849246e-17,
+      "nontrivial_input_gradient": true,
+      "nontrivial_nonzero_offset_gains": true,
+      "forward_reverse_dot_error": 4.163336342344337e-17,
+      "gradient": [
+        0.06556976271375813,
+        0.00010816464361739693,
+        0.00015713933396101316
+      ],
+      "finite_difference_checks": [
+        {
+          "parameter": "input_offset",
+          "step": 1e-05,
+          "loss_plus": 0.13192665809622856,
+          "loss_minus": 0.13192534670097666,
+          "finite_difference": 0.06556976259453062,
+          "analytic_gradient": 0.06556976271375813,
+          "absolute_error": 1.1922750287052253e-10,
+          "allowed_error": 1.5113952542751627e-06,
+          "passed": true
+        },
+        {
+          "parameter": "input_offset",
+          "step": 5e-06,
+          "loss_plus": 0.13192633023766034,
+          "loss_minus": 0.13192567454003362,
+          "finite_difference": 0.06556976267224623,
+          "analytic_gradient": 0.06556976271375813,
+          "absolute_error": 4.151189114676157e-11,
+          "allowed_error": 1.5113952542751627e-06,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 1e-05,
+          "loss_plus": 0.13192600346724553,
+          "loss_minus": 0.1319260013039493,
+          "finite_difference": 0.0001081648118295142,
+          "analytic_gradient": 0.00010816464361739693,
+          "absolute_error": 1.6821211726314195e-10,
+          "allowed_error": 2.0216329287234794e-07,
+          "passed": true
+        },
+        {
+          "parameter": "boundary_weight",
+          "step": 5e-06,
+          "loss_plus": 0.1319260029264162,
+          "loss_minus": 0.13192600184477757,
+          "finite_difference": 0.00010816386397660692,
+          "analytic_gradient": 0.00010816464361739693,
+          "absolute_error": 7.796407900105854e-10,
+          "allowed_error": 2.0216329287234794e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 1e-05,
+          "loss_plus": 0.13192600395698298,
+          "loss_minus": 0.13192600081420566,
+          "finite_difference": 0.00015713886580837055,
+          "analytic_gradient": 0.00015713933396101316,
+          "absolute_error": 4.681526426014628e-10,
+          "allowed_error": 2.0314278667922026e-07,
+          "passed": true
+        },
+        {
+          "parameter": "flux_weight",
+          "step": 5e-06,
+          "loss_plus": 0.13192600317129216,
+          "loss_minus": 0.13192600159989767,
+          "finite_difference": 0.00015713944867545848,
+          "analytic_gradient": 0.00015713933396101316,
+          "absolute_error": 1.1471444532674437e-10,
+          "allowed_error": 2.0314278667922026e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "original_scientific_failures": [],
+  "source_execution": {
+    "schema": "hcsn.coupled-adjoint.official-once-execution.v1",
+    "freeze_commit": "64c5b338f3de3d8ce61e1a96d09d7e68575ae8bd",
+    "status": "completed",
+    "environment": {
+      "python": "3.14.4",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3"
+    },
+    "source_identities": [
+      {
+        "name": "implicit_adjoint.py",
+        "bytes": 19578,
+        "sha256": "25c1dce16ee814e5af5ca70aa74116e9afd36c4652facade958eaca30bbe3777",
+        "git_blob": "0ea0857c2e2ff00e78c96fa4267826d798bf2bd5"
+      },
+      {
+        "name": "coupled_renewal.py",
+        "bytes": 7440,
+        "sha256": "e20a26c6f282684ee0746fb2381de0b45b156c03ae752b4ea10389dfc3f330a3",
+        "git_blob": "50293bb0f14a134bb961617a7bedf84ccbce6df7"
+      }
+    ],
+    "limits": {
+      "wall_seconds": 600,
+      "memory_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "numeric_threads": 1
+    },
+    "planned": {
+      "base_case_grids": 8,
+      "parent_parity": 4,
+      "loss_fd_comparisons": 48,
+      "base_and_perturbed_and_parent_solves": 108
+    },
+    "automatic_retries": 0,
+    "training": false,
+    "repeated_scientific_execution": false,
+    "exit_code": 0,
+    "wrapper_elapsed_seconds": 5.9693866721354425,
+    "source_identity_after": true,
+    "scientific_passed": true,
+    "scientific_status": "complete",
+    "scientific_elapsed_before_summary_seconds": 5.778706212062389,
+    "summary_sha256": "fdbef2462fc3d05e353884e2cc2e00e0c343ede1bbbaae018f1f3cc05fa1bf64"
+  },
+  "postqualification_diagnostics": [
+    {
+      "version": 1,
+      "status": "failed",
+      "type": "IndexError",
+      "reason": "Diagnostic shared parent boundary_at does not accept the one-knot t=0 state. Scientific results unchanged.",
+      "elapsed_seconds": null
+    },
+    {
+      "version": 2,
+      "status": "retired_unobserved",
+      "historical_execution_outcome": "unknown",
+      "future_original_launch_fenced": true,
+      "original_request_must_not_be_replayed": true,
+      "fence_sha256": "6f560d375863510d14f232f36d7a11a243bcf757f2ac76b7ca65836ad0ce58a5",
+      "elapsed_seconds": null
+    }
+  ],
+  "interpretation": "Original frozen qualification passed. Independent arithmetic passed all original scientific gates, but eight stricter cross-arithmetic FD-array comparisons failed; those failures remain in the raw audit. The roundoff-amplification explanation is a mathematical possibility pending a successful diagnostic, not a fabricated observed result."
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.b49-independent-synthetic-numeric-review.v1",
+  "source_sha256": "923d0484b2de14205d50b8d443edd3f609c42c0a18239e2df8433e931afea669",
+  "model_inputs_read": false,
+  "checkpoint_reads": 0,
+  "actual_model_heads": 0,
+  "actual_checkpoint_updates": 0,
+  "actual_training_data_gradients": 0,
+  "synthetic_shape": [
+    5,
+    49
+  ],
+  "synthetic_loss": 1.5375604225256294,
+  "gradient_max_absolute_finite_difference_error": 2.2507674890537288e-10,
+  "clipped_region_zero_gradient": true,
+  "known_projection_cases": [
+    {
+      "name": "interior_circle",
+      "max_absolute_error": 1.1102230246251565e-16,
+      "coordinates": [
+        0.7071067811865475,
+        0.7071067811865475
+      ]
+    },
+    {
+      "name": "center_outside_box",
+      "max_absolute_error": 0.0,
+      "coordinates": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "degenerate_tangent",
+      "max_absolute_error": 0.0,
+      "coordinates": [
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "synthetic_function_counters": {
+    "loss_evaluations": 100,
+    "training_logit_matrix_products": 100,
+    "training_sigmoid_elements": 500,
+    "training_softmax_exp_elements": 3000,
+    "analytic_gradient_evaluations": 2,
+    "training_gradient_matrix_products": 2,
+    "projection_preflight_norm_evaluations": 3,
+    "projection_calls": 3,
+    "projection_norm_evaluations": 130,
+    "projection_bisection_iterations": 128
+  },
+  "passed": true,
+  "cpu_seconds": 0.07300482400000008,
+  "wall_seconds": 0.03312886399908166
+}

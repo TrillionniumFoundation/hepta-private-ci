@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.root-static-review.v1",
+  "reviewed_at_utc": "2026-12-14T17:02:25.789304+00:00",
+  "reviewer": "root",
+  "scientific_execution_performed": false,
+  "decision": "freeze_and_run_first_fixed_qualification",
+  "files": {
+    "factor_graph.py": {
+      "bytes": 16382,
+      "sha256": "7e9d41eb0454ecec085dbbb1b905d242958ffde27ce4c1816a9bc2203dd9d387"
+    },
+    "qualify_factor_graph.py": {
+      "bytes": 20439,
+      "sha256": "38c539b9d88b22accfdd6be25ec0afa8abe10d2438e0c87abe169ada8a455784"
+    },
+    "fixed_inputs.json": {
+      "bytes": 2623,
+      "sha256": "4026276eee8356259f0db1cd518aec9e3fef845d936efda0454a5873a096e8b0"
+    },
+    "PROPOSED_PROTOCOL.zh-CN.md": {
+      "bytes": 7227,
+      "sha256": "c3ac4dfc7f20de1a82024be14c342e80adce7061c6e92fe230258ecfd5a24320"
+    },
+    "THEORY.zh-CN.md": {
+      "bytes": 21516,
+      "sha256": "b5fa0aaccfe41b2cac1a3045f1f01e543a896e27175f2d3bc48f950d0ac570fa"
+    },
+    "ALGORITHM.zh-CN.md": {
+      "bytes": 9497,
+      "sha256": "954bca9f117cad8dbeec8f2f809b68f07940e857320b8f97cfb3979d443d6a9c"
+    }
+  },
+  "review": {
+    "multiplicity": "Compiler consumes occurrence indices; four numerically equal cycle factors retain all occurrences.",
+    "reverse_pass": "All unary free-entry derivatives via explicit zero-safe reverse sum-product; no normalized-simplex derivative claim.",
+    "disconnected_roots": "Prefix/suffix root products preserve derivatives at zero without division.",
+    "controlled_rates": "Own-unary recombination and all replacement potentials compared with independent direct sums.",
+    "endpoint_paths": "Every finite endpoint conditional probability compared; 64 two-step paths check endpoint-conditioned bridge mixture identity.",
+    "information_cost": "Conditional bridge cost includes endpoint entropy relative to marginal path-law KL.",
+    "communication": "Transcript counts and actual JSON bytes are logical local messages; no physical peer-network execution claim.",
+    "scope": "Three frozen models only, fixed elimination orders; numeric message rehash counterexample intentionally accepted by identity gate."
+  },
+  "notes": [
+    "Generated message names are display labels; table indices define internal identities. Original factor IDs and unary IDs are validated.",
+    "Strictly positive terminal products justify cavity lower bounds; zero entries in stochastic unaries are supported, whole zero-mass unaries are rejected.",
+    "No model count, additional cloud execution, global LLM speedup or data authenticity implied."
+  ]
+}

@@ -1,0 +1,46 @@
+hia-asm.v1 hepta.hia.program.v8 decay_term
+exports(decay_term)
+fn decay_term(x:u64,y:u64,k:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,y:u64,k:u64)
+  max:u64 = const() {"value":4503599627370496}
+  eight:u64 = const() {"value":8}
+  a:bool = compare.le(x,max)
+  b:bool = compare.le(y,max)
+  c:bool = compare.le(k,eight)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid product(x,y,k,max) reject()
+block product(left:u64,right:u64,order:u64,scale:u64)
+  mask:u64 = const() {"value":67108863}
+  shift:u64 = const() {"value":26}
+  half:u64 = const() {"value":33554432}
+  zero:u64 = const() {"value":0}
+  lh:u64 = int.shr.checked(left,shift)
+  ll:u64 = bit.and(left,mask)
+  rh:u64 = int.shr.checked(right,shift)
+  rl:u64 = bit.and(right,mask)
+  hh:u64 = int.mul.checked(lh,rh)
+  hl:u64 = int.mul.checked(lh,rl)
+  lowhigh:u64 = int.mul.checked(ll,rh)
+  lowlow:u64 = int.mul.checked(ll,rl)
+  carry:u64 = int.shr.checked(lowlow,shift)
+  cross:u64 = int.add.checked(hl,lowhigh)
+  partial:u64 = int.add.checked(cross,carry)
+  bumped:u64 = int.add.checked(partial,half)
+  correction:u64 = int.shr.checked(bumped,shift)
+  value:u64 = int.add.checked(hh,correction)
+  direct:bool = compare.eq(order,zero)
+  branch direct done(value) next(value,order,scale)
+block next(v:u64,n:u64,unit:u64)
+  two:u64 = const() {"value":2}
+  bias:u64 = int.div.checked(n,two)
+  top:u64 = int.add.checked(v,bias)
+  rounded:u64 = int.div.checked(top,n)
+  out:u64 = int.sub.checked(unit,rounded)
+  ret(out)
+block done(result:u64)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

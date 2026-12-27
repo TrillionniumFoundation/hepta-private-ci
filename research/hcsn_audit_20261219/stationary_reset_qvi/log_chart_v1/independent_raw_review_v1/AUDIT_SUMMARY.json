@@ -1,0 +1,204 @@
+{
+  "schema": "hcsn.logchart.independent-saved-artifact-audit.v1",
+  "passed": true,
+  "checks_total": 6485,
+  "checks_failed": 0,
+  "failed_checks": [],
+  "producer_gates_reconstructed": 1755,
+  "producer_gates_passed": 1755,
+  "producer_original_gate_total": 1755,
+  "publication": "718dd5adab56f10987ab867e3127d85a40e630a0",
+  "manifest_sha256": "980f8aa4762120b00a2cecdc76c7bd1a9e7721787180b7034ca6d0d75336dc62",
+  "auditor_manifest_sha256": "07a394796926c6b320c7c899caeee82b7c1f5576b809a02c94837501f2d85961",
+  "original_files_unchanged": true,
+  "original_files_hashed": 159,
+  "original_file_counts": {
+    "results": 150,
+    "result_npz": 75,
+    "result_json": 75,
+    "frozen_source_files": 5
+  },
+  "successful_call_outputs_reviewed": 25,
+  "successful_output_points_reviewed": 937,
+  "counts_reconstructed": {
+    "forward_calls": 17,
+    "inverse_calls": 15,
+    "mp_lambert_calls": 7,
+    "mp_direct_forward_references": 52,
+    "forward_fd_comparisons": 196,
+    "inverse_fd_comparisons": 196,
+    "pairs": 1176,
+    "switch_points": 3,
+    "saved_successful_inverse_point_iterations": 28416
+  },
+  "maximum_errors": {
+    "returned_coordinate_sum_error": {
+      "value": 1.1368683772161603e-13,
+      "location": "inverse_grid"
+    },
+    "returned_channel_replay_error": {
+      "value": 5.3660187404602766e-11,
+      "location": "inverse_grid"
+    },
+    "saved_log_root_residual": {
+      "value": 7.105427357601002e-15,
+      "location": "inverse_grid"
+    },
+    "grid_inverse_coordinate_error": {
+      "value": 1.1368683772161603e-13,
+      "location": "inverse_grid"
+    },
+    "grid_inverse_jacobian_error": {
+      "value": 8.881784197001252e-16,
+      "location": "inverse_grid"
+    },
+    "grid_forward_value_error": {
+      "value": 4.547473508864641e-13,
+      "location": "forward_grid"
+    },
+    "grid_forward_jacobian_error": {
+      "value": 5.684341886080801e-13,
+      "location": "forward_grid"
+    },
+    "forward_fd_absolute_error": {
+      "value": 1.7113486592279514e-06,
+      "location": "forward_column_0_step_0"
+    },
+    "forward_fd_gate_fraction": {
+      "value": 0.002539458780387234,
+      "location": "forward_column_1_step_0"
+    },
+    "inverse_fd_absolute_error": {
+      "value": 3.285094862803817e-09,
+      "location": "inverse_column_1_step_1"
+    },
+    "inverse_fd_gate_fraction": {
+      "value": 0.005081428575908801,
+      "location": "inverse_column_1_step_1"
+    },
+    "pair_max_l1": {
+      "value": 2.0000000000000004,
+      "location": "[14, 21]"
+    },
+    "pair_max_l2": {
+      "value": 1.7809198729577975,
+      "location": "[11, 33]"
+    },
+    "pair_max_linf": {
+      "value": 2.0013731565189494,
+      "location": "[11, 19]"
+    },
+    "primitive_log_f_error": {
+      "value": 1.7763568394002505e-15,
+      "location": "switch_2_forward"
+    },
+    "primitive_log_g_error": {
+      "value": 8.881784197001252e-16,
+      "location": "inverse_grid"
+    },
+    "primitive_risk_logit_error": {
+      "value": 1.1368683772161603e-13,
+      "location": "forward_grid"
+    },
+    "primitive_alpha_error": {
+      "value": 2.886579864025407e-15,
+      "location": "switch_2_forward"
+    },
+    "primitive_beta_error": {
+      "value": 3.885780586188048e-15,
+      "location": "switch_2_forward"
+    },
+    "primitive_omega_error": {
+      "value": 1.3322676295501878e-15,
+      "location": "switch_2_forward"
+    },
+    "inverse_all_output_jacobian_error": {
+      "value": 1.5543122344752192e-15,
+      "location": "inverse_column_1_step_0_plus"
+    },
+    "independent_root_residual_gate_fraction": {
+      "value": 0.020301068584760534,
+      "location": "inverse_column_1_step_0_plus"
+    },
+    "returned_replay_vs_elementary_error": {
+      "value": 1.1368683772161603e-13,
+      "location": "inverse_grid"
+    },
+    "final_bisection_width_ulps": {
+      "value": 1.0,
+      "location": "inverse_grid"
+    },
+    "forward_all_output_jacobian_error": {
+      "value": 2.2737367544323206e-13,
+      "location": "forward_column_0_step_0_plus"
+    },
+    "forward_all_output_value_error": {
+      "value": 1.1368683772161603e-13,
+      "location": "forward_grid"
+    }
+  },
+  "high_precision_maximum_errors": {
+    "independent_lambert_equation_residual": {
+      "value": "5.10125445123548920199886809507825436796967395321138944414499e-601",
+      "location": "eta=0"
+    },
+    "independent_logit_replay_residual": {
+      "value": "3.14852912693656895160220576659617522742891767686676735988852e-167",
+      "location": "eta=1000"
+    },
+    "independent_log_g_equation_residual": {
+      "value": "3.14852912693656895160220576659617522742891767686676735988852e-167",
+      "location": "eta=1000"
+    },
+    "all_inverse_true_log_root_residual": {
+      "value": "5.4979230187083711747124716125134360255254120680009493393622e-14",
+      "location": "inverse_column_1_step_0_minus:6"
+    }
+  },
+  "cost": {
+    "producer_internal_before_summary_seconds": 0.5137809799998649,
+    "producer_internal_after_summary_seconds": 0.5306049159989925,
+    "producer_controller_wall_seconds": 0.7702900930016767,
+    "producer_phase_before_summary_seconds": {
+      "artifact_io": 0.07344303101490368,
+      "mp_reference_compute_and_format": 0.2547476469735557,
+      "library_forward": 0.005049790011980804,
+      "library_inverse": 0.16000386499945307
+    },
+    "producer_phase_after_summary_seconds": {
+      "artifact_io": 0.0902384640139644,
+      "mp_reference_compute_and_format": 0.2547476469735557,
+      "library_forward": 0.005049790011980804,
+      "library_inverse": 0.16000386499945307
+    },
+    "producer_unclassified_before_summary_seconds": 0.02053664699997171,
+    "cost_interpretation": "Nested wall envelopes must not be added. Inverse includes its internal forward replay. Saved successful iteration count excludes failed-call internal iterations.",
+    "raw_controller_receipt_sha256": "911ce7deae2e0e5b5007431dde0d468aa05ad4dfd9b44545cda50ccfd34bf832",
+    "raw_stdout_sha256": "8ec919ff7926d10e0ac0a84829e110ad8ce451d1a07698bf7c5adb289c4ff078",
+    "training_runs": 0,
+    "old_qualification_replays": 0
+  },
+  "audit_operations": {
+    "tested_library_calls": 0,
+    "producer_driver_calls": 0,
+    "lambert_w_calls": 0,
+    "root_solves": 0,
+    "linear_solves": 0,
+    "training_runs": 0,
+    "ref_mutations": 0,
+    "saved_root_equation_checks": 7,
+    "saved_forward_reference_checks": 52,
+    "cached_output_primitive_evaluations": 293,
+    "mpmath_working_dps": 800,
+    "numpy": "2.3.5",
+    "mpmath": "1.3.0"
+  },
+  "limitations": [
+    "This audits saved evidence and elementary equations; it does not replay the producer.",
+    "High-precision arithmetic is not interval certification and does not imply 600 correct digits.",
+    "Saved domain exceptions are verified as recorded, not executed again.",
+    "Successful iteration counts exclude iterations inside failed calls.",
+    "No task learning, statistical generalization or comparative training-speed claim."
+  ],
+  "audit_wall_before_summary_seconds": 3.83539848700093
+}

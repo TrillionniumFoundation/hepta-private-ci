@@ -1,0 +1,35 @@
+{
+  "schema": "pft.target-gram-independent-final-review.v1",
+  "status": "passed_focused_pre_execution_review",
+  "scope": "Input/source/checkpoint binding, fail-closed finalization, NPZ word comparison and offline cost meaning; root and author already reviewed core proof and 9 unchanged synthetic tests.",
+  "fixed_binding_omissions": [
+    "required comparator/core/protocol freeze entries",
+    "protocol-pinned solver digest consistency",
+    "model.safetensors presence and protocol SHA equality"
+  ],
+  "finalizer_tests_passed": 1,
+  "independent_registration_cases_passed": 9,
+  "original_core_tests": 9,
+  "original_core_tests_repeated": false,
+  "source_hashes": {
+    "target_gram_margin.py": "75e8bf7a8b8d1a2b87d8aa223afcf8cd7fea82c00e969309056a87a43754495a",
+    "compare_actual_matrices.py": "1229f2fa9a20b8d2d948acffbceaa8c1766b5cc0b6e485a0e98cd9e3080f9e9f",
+    "PROTOCOL.json": "de8d43f26264e9890588e964b3151314093a057d83a98882ac76f50c482bc58d",
+    "test_comparison_finalization.py": "0a82ef312d443177dac4107ac82fa54a3ab78b7ac8c6a40bac898cdcd9112ab0",
+    "check_registration_independent.py": "43c95a882d61606920e63a8a5b7fc336d3e0244ddf35544f128988c378a70113",
+    "README.md": "9825cc3cc97993fddc2a1e20104ffcee2455791ffe9479981662fa9cfeda7908"
+  },
+  "actual_checkpoint_head_reads": 0,
+  "actual_saved_candidate_npz_reads": 0,
+  "actual_model_forwards": 0,
+  "physical_owner_jobs": 0,
+  "source_freeze_published_before_execution_required": true,
+  "ready_for_root_freeze": true,
+  "remaining_scope": [
+    "ordinary F64 rank and solver diagnostics, not an interval proof",
+    "offline comparison cannot inherit actual model success for different F32 words",
+    "two sequential local owners are not physical decentralization",
+    "logical numeric payload is not observed network traffic",
+    "wall times are not an isolated speedup benchmark"
+  ]
+}

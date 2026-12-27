@@ -1,0 +1,78 @@
+--- /workspace/scratch/601614ff46a5/neuron_q147_joint_robust_lp_preparation_v1/run_once.py
++++ /workspace/scratch/601614ff46a5/neuron_q147_multiline_obstruction_proposal_v1/run_once.py
+@@ -1,13 +1,13 @@
+-"""Bounded one-child supervisor for one fixed Q147 LP and stored exact posterior."""
++"""One-child supervisor for normalized D-dual and bounded exact original-byte proof."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-six-root-Q147-joint-robust-lp-20261221-v1"
++KEY="wsp601614-q147-multirow-farkas-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+ def pin(b):return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+ def encoded(x):return (json.dumps(x,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+-def create(path,raw,cap=80*MIB):
++def create(path,raw,cap=128*MIB):
+     need(type(raw) is bytes and len(raw)<=cap,"bounded new file")
+     fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+     try:
+@@ -112,17 +112,17 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="six-root-Q147-joint-robust-lp-local-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="q147-multirow-farkas-local-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+-    need(env["limits"]=={'parent_cpu_soft': 8, 'parent_cpu_hard_after_spawn': 10, 'parent_cpu_hard_until_spawn': 49, 'parent_wall_seconds': 90, 'parent_AS_soft_until_spawn': 536870912, 'parent_AS_hard_until_spawn': 1073741824, 'parent_AS_after_spawn': 536870912, 'child_cpu_soft': 45, 'child_cpu_hard': 46, 'child_wall_seconds': 60, 'child_AS_bytes': 1073741824, 'child_FSIZE_bytes': 1048576, 'child_NOFILE': 64, 'worker_alarm_seconds': 58, 'cooperative_cpu_seconds': 42, 'raw_work_bytes': 69206016, 'archive_bytes': 83886080, 'minimum_free_bytes': 201326592, 'affinity': [0], 'nice': 15},"literal independent resource envelope")
++    need(env["limits"]=={'parent_cpu_soft': 8, 'parent_cpu_hard_after_spawn': 10, 'parent_cpu_hard_until_spawn': 49, 'parent_wall_seconds': 90, 'parent_AS_soft_until_spawn': 536870912, 'parent_AS_hard_until_spawn': 1073741824, 'parent_AS_after_spawn': 536870912, 'child_cpu_soft': 45, 'child_cpu_hard': 46, 'child_wall_seconds': 60, 'child_AS_bytes': 1073741824, 'child_FSIZE_bytes': 1048576, 'child_NOFILE': 64, 'worker_alarm_seconds': 58, 'cooperative_cpu_seconds': 42, 'raw_work_bytes': 69206016, 'archive_bytes': 134217728, 'minimum_free_bytes': 335544320, 'affinity': [0], 'nice': 15},"literal independent resource envelope")
+     need(0 in os.sched_getaffinity(0),"required available CPU0")
+     start_wall,start_cpu=time.monotonic_ns(),time.process_time_ns()
+     start_usage=usage(resource.getrusage(resource.RUSAGE_SELF))
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+     resource.setrlimit(resource.RLIMIT_CPU,(8,49))
+     resource.setrlimit(resource.RLIMIT_AS,(512*MIB,1024*MIB))
+-    resource.setrlimit(resource.RLIMIT_FSIZE,(80*MIB,80*MIB))
++    resource.setrlimit(resource.RLIMIT_FSIZE,(128*MIB,128*MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(96,96))
+     signal.signal(signal.SIGALRM,interrupt);signal.signal(signal.SIGXCPU,interrupt)
+     signal.alarm(90)
+@@ -140,7 +140,7 @@
+     launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None;manifest_qualified=False
+     claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+-        "new_independent_Q147_LP_and_stored_posterior":True,"automatic_retry":False,
++        "new_normalized_D_dual_and_exact_support_proof":True,"automatic_retry":False,
+         "source_only_until_this_claim":True}
+     create(claim,encoded(claim_payload),MIB)
+     directory_fd=os.open(claim.parent,os.O_RDONLY|os.O_DIRECTORY)
+@@ -250,8 +250,8 @@
+                        "message":str(exc)[:4000]})
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and manifest_qualified and ending and not errors)
+-    receipt={"schema":"six-root-Q147-joint-robust-lp-local-process-v1","scientific_key":KEY,
+-        "new_independent_Q147_LP_and_stored_posterior":True,"archive_profile_is_not_cloud_attestation":True,
++    receipt={"schema":"q147-multirow-farkas-local-process-v1","scientific_key":KEY,
++        "new_normalized_D_dual_and_exact_support_proof":True,"archive_profile_is_not_cloud_attestation":True,
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+         "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,
+@@ -273,7 +273,7 @@
+             need(not p.is_symlink(),"archive regular sources only")
+             if p.is_file():
+                 b=p.read_bytes();manifest.append({"name":str(p.relative_to(root)),**pin(b)})
+-        need(len(manifest)<=2200 and sum(x["bytes"] for x in manifest)<=78*MIB,
++        need(len(manifest)<=2200 and sum(x["bytes"] for x in manifest)<=126*MIB,
+              "complete raw+frozen archive input bound")
+         create(root/"OUTPUT_MANIFEST.json",encoded({"files":manifest,
+             "self_excluded":True,"archive_excluded":True}),MIB)
+@@ -284,7 +284,7 @@
+                     "unchanged archive input")
+                 z.writestr(item["name"],raw)
+             z.writestr("OUTPUT_MANIFEST.json",(root/"OUTPUT_MANIFEST.json").read_bytes())
+-        raw=target.read_bytes();need(len(raw)<=80*MIB,"archive size cap")
++        raw=target.read_bytes();need(len(raw)<=128*MIB,"archive size cap")
+         archive=pin(raw)
+         with zipfile.ZipFile(target,"r") as z:
+             expected={x["name"]:x for x in manifest}

@@ -1,0 +1,249 @@
+{
+  "schema": "cached-task-tail-stage-a-v1",
+  "client_date": "2026-12-22 America/New_York",
+  "trial_id": "pft-tail-0bf8-20261222-stage-a-v1",
+  "status": "prepared_only_until_source_freeze_and_GO",
+  "tasks": 32,
+  "tail_tasks": 8,
+  "mu": 0.1,
+  "gamma": 1,
+  "eta": 0.01,
+  "inputs": {
+    "FIT_INPUTS.npz": {
+      "bytes": 17810025,
+      "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+    },
+    "COEFFICIENTS.npz": {
+      "bytes": 7357562,
+      "sha256": "fccc1d0e147c6c1e86436705d3bcf10b175c004fa49fa3b2561e8949e743b39a"
+    }
+  },
+  "input_arrays": {
+    "train_z": {
+      "shape": [
+        64,
+        50304
+      ],
+      "dtype": "<f4"
+    },
+    "train_phi": {
+      "shape": [
+        64,
+        9
+      ],
+      "dtype": "<f8"
+    },
+    "train_y": {
+      "shape": [
+        64
+      ],
+      "dtype": "<i8"
+    },
+    "train_task": {
+      "shape": [
+        64
+      ],
+      "dtype": "<i8"
+    },
+    "protection_z": {
+      "shape": [
+        32,
+        50304
+      ],
+      "dtype": "<f4"
+    },
+    "protection_phi": {
+      "shape": [
+        32,
+        9
+      ],
+      "dtype": "<f8"
+    },
+    "protection_y": {
+      "shape": [
+        32
+      ],
+      "dtype": "<i8"
+    },
+    "protection_task": {
+      "shape": [
+        32
+      ],
+      "dtype": "<i8"
+    }
+  },
+  "legacy_objective_provenance": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "path": "research/pft_boundary_solver_20261214/continuation_20261222/shared_field_generalization_0bf8_v1/objective.py",
+    "source_commit": "ae7387d5e6c811cf54493c712963b6f3dcb35213",
+    "git_blob": "4ffb7f88b374d1ecd04c7f5db9597501aa08b0b8",
+    "sha256": "511d83527a6f0a20293b9ce5a1bce9b07eca890f08c2251f62b39041442f47e0"
+  },
+  "objective": {
+    "task_delta": "Per-task mean training CE(B) minus frozen parent mean CE; 32 tasks, original row counts.",
+    "smoothed": "mu/2*||B||^2 + gamma*fixed_parent_KL + max_q(q dot d - eta/2*||q-q0||^2).",
+    "simplex": "q0=1/32; sum q=1; 0<=q<=1/8.",
+    "projection": "clip(q0+d/eta-tau,0,1/8), fixed 160-step monotone bisection with representable-interval stop.",
+    "gradient": "mu*B plus protection gradient plus training gradients weighted q_i/(task i token count), without another 1/n.",
+    "kl": "Full-vocabulary fixed parent probability/log-probability; retain the target entropy constant.",
+    "arithmetic": "Cached F32 logits cast to F64, then phi@B.T; ideal F64 objective, no deployment F32-store roundtrip.",
+    "original": "mu/2*||B||^2+gamma*KL+mean largest8(d).",
+    "zeta": "mean largest8(d)-q dot d; preserve computed raw F64 value.",
+    "formal_gap": "zeta+computed_L2_gradient^2/(2*mu), floating-point diagnostic, not interval bound.",
+    "inner_gap": "s=d-eta*(q-q0), E_q=mean largest8(s)-q dot s; floating-point diagnostic.",
+    "smoothing_bias_bound_exact_arithmetic": 0.00046875,
+    "domain": "Runner rejects any change to 32/8/.1/1/.01; hardcoded top8/reference32 are intentional."
+  },
+  "families": [
+    {
+      "name": "full",
+      "shape": [
+        50304,
+        9
+      ],
+      "phi_columns": "0..8"
+    },
+    {
+      "name": "bias",
+      "shape": [
+        50304,
+        1
+      ],
+      "phi_columns": "0 only"
+    }
+  ],
+  "family_order": [
+    "full",
+    "bias"
+  ],
+  "initialization": "Independent all-zero matrix for each family; no warm start.",
+  "optimizer": {
+    "maxiter": 250,
+    "maxfun": 350,
+    "maxcor": 10,
+    "ftol": 1e-14,
+    "gtol": 1e-8,
+    "maxls": 20
+  },
+  "optimizer_contract": {
+    "method": "scipy.optimize.minimize(method='L-BFGS-B',jac=True), once per family.",
+    "hard_call_cap_per_family": 350,
+    "wrapper_cap_reason": "Installed SciPy checks maxfun after a minimization iteration; wrapper refuses a 351st target evaluation.",
+    "failure_candidate": "Use finite returned optimizer x; on exception retain last fully evaluated x (possibly unaccepted line-search point), or registered zero if no call completed. No best-point selection or restart.",
+    "checkpoints": "Atomic zero/accepted-iteration/last-completed NPY; both raw candidates saved before independent checks. Failure/fallback never erases raw candidates.",
+    "counters": "Separate objective callback invocations, admitted/finished fit calls, budget refusals, accepted checkpoints and all additional checks.",
+    "optimizer_status": "Native success/status retained separately; qualification is determined by frozen numeric criteria."
+  },
+  "family_soft_timeout_seconds": 220,
+  "outer_child_timeout_seconds": 560,
+  "managed_job_timeout_seconds": 600,
+  "environment": {
+    "host": "rog",
+    "python": "/usr/bin/python3",
+    "python_version_observed": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "blas_threads": 2,
+    "resource_gate": "Actual OpenBLAS getters=2 and effective whole-job cgroup budget=2; record load/affinity/boot. Shared host, no exclusivity.",
+    "cloud_priority": "Parent's fresh eligibility: Colab ownership/account busy, Kaggle HTTP_ERROR. Authorized ROG cache fallback; no runtime takeover or dependency install."
+  },
+  "checks": {
+    "direction_seeds": [
+      2026122221,
+      2026122222
+    ],
+    "finite_difference_step": 0.0001,
+    "fd_abs_tolerance": 5e-8,
+    "fd_relative_tolerance": 0.0002,
+    "q_mass_box_kkt_Eq_tolerance": 1e-12,
+    "center_and_legacy_abs_tolerance": 1e-10,
+    "directions": "PCG64 Rademacher arrays/sqrt(number of coordinates), same fixed seeds with each family shape.",
+    "points_per_family": [
+      "raw_candidate",
+      "zero"
+    ],
+    "independent_reference": "All-row scipy.special.logsumexp, task masks, finite scan of 2n capped-simplex breakpoints; distinct from block16 NumPy/bisection core.",
+    "legacy": "Verbatim frozen mean objective evaluated at same B; check mean value identity from tail components and retain full legacy gradient norm. Bias shallow-copy changes columns=1 and shares immutable parent KL arrays.",
+    "scope": "Two directional checks per point are local checks; do not claim independent reconstruction of every gradient coordinate or interval guarantees."
+  },
+  "selection": {
+    "solver_qualification": [
+      "implementation checks valid",
+      "actual fit candidate",
+      "original F<=0",
+      "protection KL<=.02",
+      "formal original gap<=.001",
+      "computed L2 gradient<=1e-6"
+    ],
+    "actual_selection": "Qualified candidate selected only if original F<0; tie at zero retains parent.",
+    "parent": "Zero matrix of matching shape; raw matrix remains saved; primary_success=false.",
+    "comparison": "Stage B interprets full-versus-bias features only if both families are solver-qualified; always preserve raw and selected results.",
+    "no_adaptation": "No tuning, refit, changed eta, extra candidates or validation-driven selection."
+  },
+  "accounting": {
+    "shared_preparation": "Core parent CE/KL prepared once for both families. Independent parent reference and legacy parent KL each also prepared once, separately accounted.",
+    "per_call": "Purpose, completed full-vocabulary softmax rows, value/gradient kind, wall/CPU, scalar diagnostics; opaque legacy failures explicitly mark unknown partial-row counts.",
+    "fit_max_calls": 700,
+    "extra_full_vocab_calls": 28,
+    "extra_forward_rows": 2688,
+    "shared_preparation_rows": 224,
+    "max_total_forward_rows": 70112,
+    "formula": "When calls complete: total rows = 96*(full completed fit calls + bias completed fit calls) +2912.",
+    "extra_breakdown": "Each family:2 core candidate/zero gradients +2 independent scalar centers +8 FD sides +2 frozen legacy calls =14; each96 rows.",
+    "full_cost": "Each fit includes optimizer and checkpoints; shared prep, independent checks, raw snapshots, final writes/hashes measured separately. Outer child launch-to-reap covers interpreter startup and final reports.",
+    "external": "H staging/dispatch and outer final bookkeeping have separate native receipts; no cross-clock monotonic subtraction."
+  },
+  "outputs": {
+    "COEFFICIENTS.npz": {
+      "raw_candidate": [
+        50304,
+        9
+      ],
+      "selected": [
+        50304,
+        9
+      ],
+      "bias_raw": [
+        50304,
+        1
+      ],
+      "bias_selected": [
+        50304,
+        1
+      ],
+      "dtype": "<f8"
+    },
+    "FIT_RESULT.json": "Both optimizer outcomes, raw/zero diagnostics, independent checks, all counters/costs/environment.",
+    "SELECTION.json": "Family raw/selected identities, gates, solver qualification and primary_success.",
+    "SOURCE_MANIFEST.json": "Frozen source commit/protocol/code and original file identities.",
+    "COMPLETION.json": "Explicit complete/failed status, result identities and stage-B commit barrier.",
+    "DIAGNOSTICS.npz": "Full candidate/zero gradients,q,d, fixed directions, task ids/counts and parent CE for both families.",
+    "RAW_CANDIDATES.npz": "Both raw matrices written before independent checks.",
+    "other": "CALLS.jsonl; INITIAL/LAST_ACCEPTED/LAST_COMPLETED NPY; FIT_STATUS; source snapshot; stdout/stderr; LAUNCH_RECEIPT/FINAL_MANIFEST."
+  },
+  "stage_boundary": {
+    "stage_a_allowed_files": "Only the two SHA-pinned original cache files. Original coefficients are not a warm start.",
+    "new_inference_calls": 0,
+    "new_validation_reads": 0,
+    "new_test_reads": 0,
+    "stage_b": "Root freezes a separate protocol after stage A actual results are committed, verifies all input/output SHA, and only then reads fresh validation.",
+    "future_cohort_registration_only": "16 validation articles seed2026122213, excluding original16 dev seed2026122202. Content or64-token-prefix duplicates fail without redraw. A reads none of these."
+  },
+  "limitations": [
+    "Fixed frozen head parameter field, not universal identification of all nonlinear model weights.",
+    "A shared bias can improve all observed training labels when labels cover little of the vocabulary; mandatory bias control and fresh Stage B prevent claiming transfer from training loss alone.",
+    "Smoothed improvement can coexist with positive original nonsmooth F; selection uses original F and explicit L2 residual.",
+    "All gap/KKT/residual values are F64 diagnostics, not interval bounds. Parent fallback is not proof of approximate solution.",
+    "No changing optimizer, eta, finite-difference steps, thresholds or held-out data after outcomes."
+  ],
+  "source_sha256": {
+    "independent_checks.py": "ab51aa53d48fa79a9dbe88ff27c5642cad2c6c506a28cb92746e3639192ece70",
+    "launch.py": "ff98a08134a74290ca72e77850f98a6666b7a03f53177e71346872e36fc62409",
+    "legacy_objective.py": "511d83527a6f0a20293b9ce5a1bce9b07eca890f08c2251f62b39041442f47e0",
+    "run_fit.py": "b4f3bcc5641f41ddc958a5860cd5ea88d8f2cc8819e370ad05c1cb312177e5cc",
+    "runtime_support.py": "10b99713a2b303cd6d16904d55d8629ee9e9ebb061403d497e24b7250cce94e3",
+    "tail_field.py": "79890a4ea17ca7d7ceaab13f773e036e39e826272b7e3be0cae3bb7b720f9d74"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "source_commit": "ba3b1a950f57b5492c7f62411a1577c8acb18e7b",
+  "source_freeze_sha256": "fd9d0f7d8fd155a037b977da19c55fe4eaa2df51eab50c70700c11ec64a7cd49",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "checks": [
+    {
+      "name": "preflight",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-u",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v2-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual_v2/execute_registered.py",
+        "--model",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/model/pythia-14m",
+        "--case-id",
+        "case_01",
+        "--source-commit",
+        "ba3b1a950f57b5492c7f62411a1577c8acb18e7b",
+        "--check-only"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.13276469195261598,
+      "stdout_sha256": "9a50c206b521a0fc58c0350b80e8d9f76c380ec54cc312c5ecb66a2fcb5f8cb5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preflight": {
+        "registered_bytes_verified": true,
+        "case_id": "case_01",
+        "source_commit": "ba3b1a950f57b5492c7f62411a1577c8acb18e7b",
+        "source_freeze_sha256": "fd9d0f7d8fd155a037b977da19c55fe4eaa2df51eab50c70700c11ec64a7cd49",
+        "actual_npz_reads": 0,
+        "actual_model_runs": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "inherited_mocks",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-u",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v2-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual_v2/test_actual_runner.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.5804719890002161,
+      "stdout_sha256": "d897370629748c301082961817649aa4cd9d453c52c53e2b7d1478bd3e83448b",
+      "stderr_sha256": "3658df1fd4431cfab46479cb6f58f882789f45b213da9016a890affac3a4ab2e",
+      "expected_tests": 15,
+      "tests_run": 15,
+      "passed": true
+    },
+    {
+      "name": "v2_integration",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-u",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v2-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual_v2/test_v2_integration.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.3756057450082153,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8e81f42da638ab12c39027ed2e2c206ed348d8f8a3ff13eaec53dfc95f84401f",
+      "expected_tests": 12,
+      "tests_run": 12,
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "actual_model_runs": 0,
+  "registered_npz_members_opened": 0,
+  "started_utc": "2026-12-21T02:57:37.351842+00:00",
+  "reason": "Deployment environment changed to ROG; verify all 27 synthetic tests once here.",
+  "sources_unchanged": true,
+  "finished_utc": "2026-12-21T02:57:39.441801+00:00"
+}

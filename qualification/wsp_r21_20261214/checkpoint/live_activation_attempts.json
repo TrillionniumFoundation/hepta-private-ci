@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.wsp.activation-audit-attempts.v1",
+  "final_result": "live_activation_result.json",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "failed_before_artifact_creation",
+      "reason": "row_index is persistent=False in the actual RowLoRALinear class; it is absent from saved state_dict.",
+      "failure": "KeyError: 1.row_index",
+      "remedy": "Validate the constructed row buffers, not nonexistent serialized buffers."
+    },
+    {
+      "attempt": 2,
+      "outcome": "rejected_as_replay_implementation_error",
+      "reason": "Legacy scorer_features are pre-LayerNorm. Running first Linear directly omits the actual scorer[0].",
+      "parent_hidden_max_abs_vs_old_cache": 4271.55419921875,
+      "source_probability_max_abs_vs_old_cache": 0.8077959418296814,
+      "parent_probability_max_abs_vs_old_cache": 0.8076555728912354,
+      "invalid_snapshot_sha256": "df48db7996fd1a120066718714454ba7cb911b6eda43598adf44482dd1b84d37",
+      "source_files_unchanged": true,
+      "remedy": "Pin upstream laya.common.py, include its original scorer LayerNorm, verify layernorm tensors against live base, require exact old-cache parity before exporting a snapshot.",
+      "interpretation": "This is an audit-script boundary failure, not evidence of a live model defect. Invalid snapshot is not copied into the approved local input."
+    },
+    {
+      "attempt": 3,
+      "outcome": "passed",
+      "result": "live_activation_result.json",
+      "exact_old_cache_parity": true,
+      "in_memory_source_rollback_exact": true,
+      "source_files_unchanged": true,
+      "snapshot_sha256": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331"
+    }
+  ]
+}

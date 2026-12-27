@@ -1,0 +1,721 @@
+{
+  "schema": "hepta-cloud-attempt-audit-v1",
+  "recorded_at_utc": "2026-12-17 14:33:53 UTC",
+  "purpose": "Prioritize installed HeptaRuntime Colab CPU for the frozen fit53 fresh64 experiment; preserve failure evidence and do not redraw scientific entropy.",
+  "logical_request_id": "wsp77-fit53-fresh64-cpu-20261217-v1",
+  "provider_request_id": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+  "provider": "colab",
+  "account_alias": "qiqian",
+  "plan": {
+    "returncode": 0,
+    "ok": true,
+    "error": null,
+    "request_id": "wsp77-fit53-fresh64-cpu-20261217-v1",
+    "state": "PLANNED",
+    "provider": "colab",
+    "account": "qiqian",
+    "digest": "8768d08e81aa1d9251d01698458496a03e91ed24430186171c2ef1236dd55183",
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "delivery.tar.gz",
+        "hepta-input-attestation.json",
+        "transport-receipt.json"
+      ],
+      "colab_job_release": "wsp-private-inputs-folded-20261215-5177-v2",
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "private_input_files": [
+        {
+          "bytes": 583366,
+          "name": "fit53-inputs-v3.tar.gz",
+          "sha256": "e9a92e857f7f2f0d9913cf1ea56e806af4e14932787bc8174c415a34a82568a6"
+        }
+      ],
+      "private_input_manifest_sha256": "8388e6885f3e2bca415e642729f1a81e1609628dd294dcbaaf7bee31883a2b03",
+      "private_input_total_bytes": 583366,
+      "requested_account": "qiqian",
+      "requested_provider": "colab",
+      "source_sha256": "65895dd73c96b7a4203b47bdbe789b173e9b6b6551823effc36700e49477f0ed",
+      "timeout": 600
+    },
+    "provider_request_id": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+    "provision_key": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+    "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+    "source_path": null,
+    "stdout_sha256": "11000b90bec3e7eb9a1fac2b56ae024b53389e912c5bdb4f055276dd426107d4",
+    "stderr_bytes": 0,
+    "cloud_allocation_requested": false
+  },
+  "actual_allocated_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "discovery": [
+    {
+      "account_alias": "qiqian",
+      "allocation_guaranteed": false,
+      "authorization_verified": false,
+      "cloud_allocation_requested": false,
+      "cloud_mutation_performed": false,
+      "completed_local_utc": "2026-12-17T13:37:57.459267+00:00",
+      "error_code": "HTTP_ERROR",
+      "error_details": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "rpc_action": "refresh"
+      },
+      "observed_at": "2026-12-17T13:37:54.705117+00:00",
+      "observed_local_utc": "2026-12-17T13:37:54.655335+00:00",
+      "ok": true,
+      "operation": "readiness",
+      "provider": "kaggle",
+      "quota_checked": false,
+      "readiness_scope": "authentication_and_targetless_creation_protocol",
+      "ready": false,
+      "returncode": 4,
+      "submission_must_recheck": true
+    },
+    {
+      "account_alias": "sunfo",
+      "allocation_guaranteed": false,
+      "authorization_verified": false,
+      "cloud_allocation_requested": false,
+      "cloud_mutation_performed": false,
+      "completed_local_utc": "2026-12-17T13:37:56.467141+00:00",
+      "error_code": "HTTP_ERROR",
+      "error_details": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "rpc_action": "refresh"
+      },
+      "observed_at": "2026-12-17T13:37:54.705276+00:00",
+      "observed_local_utc": "2026-12-17T13:37:54.655463+00:00",
+      "ok": true,
+      "operation": "readiness",
+      "provider": "kaggle",
+      "quota_checked": false,
+      "readiness_scope": "authentication_and_targetless_creation_protocol",
+      "ready": false,
+      "returncode": 4,
+      "submission_must_recheck": true
+    },
+    {
+      "account_alias": "tomas",
+      "allocation_guaranteed": false,
+      "authorization_verified": false,
+      "cloud_allocation_requested": false,
+      "cloud_mutation_performed": false,
+      "completed_local_utc": "2026-12-17T13:37:58.538825+00:00",
+      "error_code": "HTTP_ERROR",
+      "error_details": {
+        "api_error_code": 401,
+        "api_error_status": "UNAUTHENTICATED",
+        "http_status": 401,
+        "rpc_action": "refresh"
+      },
+      "observed_at": "2026-12-17T13:37:54.705117+00:00",
+      "observed_local_utc": "2026-12-17T13:37:54.655617+00:00",
+      "ok": true,
+      "operation": "readiness",
+      "provider": "kaggle",
+      "quota_checked": false,
+      "readiness_scope": "authentication_and_targetless_creation_protocol",
+      "ready": false,
+      "returncode": 4,
+      "submission_must_recheck": true
+    },
+    {
+      "account_alias": "qiqian",
+      "active_runtime_count": 0,
+      "active_runtime_specs": [],
+      "assignments_status": "available",
+      "authenticated": true,
+      "cloud_allocation_requested": false,
+      "completed_local_utc": "2026-12-17T13:38:05.230221+00:00",
+      "consumption": {
+        "assignments_count": 0,
+        "consumption_rate_hourly": 0,
+        "paid_compute_units_balance": 0,
+        "status": "available"
+      },
+      "eligibility_status": "available",
+      "eligible_specs": [
+        {
+          "accelerator": "NONE",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "NONE",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "G4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "H100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "L4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "V5E1",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        },
+        {
+          "accelerator": "V6E1",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        }
+      ],
+      "observed_at": "2026-12-17T13:38:02.669734+00:00",
+      "observed_local_utc": "2026-12-17T13:37:54.655811+00:00",
+      "operation": "inventory",
+      "provider": "colab",
+      "returncode": 0,
+      "status": "observed"
+    },
+    {
+      "account_alias": "sunfo",
+      "active_runtime_count": 0,
+      "active_runtime_specs": [],
+      "assignments_status": "available",
+      "authenticated": true,
+      "cloud_allocation_requested": false,
+      "completed_local_utc": "2026-12-17T13:38:08.219527+00:00",
+      "consumption": {
+        "assignments_count": 0,
+        "consumption_rate_hourly": 0,
+        "paid_compute_units_balance": 0,
+        "status": "available"
+      },
+      "eligibility_status": "available",
+      "eligible_specs": [
+        {
+          "accelerator": "NONE",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "NONE",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "G4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "H100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "L4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "V5E1",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        },
+        {
+          "accelerator": "V6E1",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        }
+      ],
+      "observed_at": "2026-12-17T13:38:05.135615+00:00",
+      "observed_local_utc": "2026-12-17T13:37:54.656699+00:00",
+      "operation": "inventory",
+      "provider": "colab",
+      "returncode": 0,
+      "status": "observed"
+    },
+    {
+      "account_alias": "tomas",
+      "active_runtime_count": 0,
+      "active_runtime_specs": [],
+      "assignments_status": "available",
+      "authenticated": true,
+      "cloud_allocation_requested": false,
+      "completed_local_utc": "2026-12-17T13:38:17.823970+00:00",
+      "consumption": {
+        "assignments_count": 0,
+        "consumption_rate_hourly": 0,
+        "paid_compute_units_balance": 0,
+        "status": "available"
+      },
+      "eligibility_status": "available",
+      "eligible_specs": [
+        {
+          "accelerator": "NONE",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "NONE",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "G4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "H100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "L4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "V5E1",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        },
+        {
+          "accelerator": "V6E1",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        }
+      ],
+      "observed_at": "2026-12-17T13:38:12.375379+00:00",
+      "observed_local_utc": "2026-12-17T13:37:54.656928+00:00",
+      "operation": "inventory",
+      "provider": "colab",
+      "returncode": 0,
+      "status": "observed"
+    }
+  ],
+  "original_execute": {
+    "returncode": 0,
+    "ok": true,
+    "error": null,
+    "keys": [
+      "account",
+      "account_identity_sha256",
+      "created_at",
+      "digest",
+      "effects",
+      "evaluation",
+      "events",
+      "execution_configuration",
+      "execution_source",
+      "intent",
+      "last_error",
+      "lease_until",
+      "private_input_manifest",
+      "provider",
+      "provider_request_id",
+      "provision_key",
+      "receipts",
+      "request_id",
+      "router_version",
+      "schema",
+      "source",
+      "state",
+      "updated_at"
+    ],
+    "state": "RECONCILIATION_REQUIRED",
+    "request_id": "wsp77-fit53-fresh64-cpu-20261217-v1",
+    "provider_request_id": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+    "provision_key": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+    "provider": "colab",
+    "account": "qiqian",
+    "digest": "8768d08e81aa1d9251d01698458496a03e91ed24430186171c2ef1236dd55183",
+    "error_code": null,
+    "last_error": "PROFILE_BINDING_NOT_CONFIRMED",
+    "stdout_sha256": "be00e12dfe2e8467524e3d81c6ee2f52b0d9bc58015d57ee2389f17b6570f001",
+    "stderr_bytes": 0
+  },
+  "same_key_profile_publication": {
+    "returncode": 0,
+    "original_key": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+    "recovery_basis": "observed_original_kernel_ready_and_single_prior_kernel_attempt",
+    "key": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+    "phase": "bound",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1,
+    "actual_spec": {
+      "accelerator": "NONE",
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    "profile_hash": "e6284dd6c879c8c099b2a04874241bae67a00f5c1e96ce0aba29f6d1b86d1f53"
+  },
+  "final_presence_observations": [
+    {
+      "kind": "native_before",
+      "at": "2026-12-17T14:25:28.759806+00:00",
+      "request_id": "wsp77-fit53-fresh64-cpu-20261217-v1",
+      "state": "RECONCILIATION_REQUIRED",
+      "effects": [
+        "allocate",
+        "bind"
+      ],
+      "adapter_job_id": null,
+      "observation_error": "FIXED_RUNTIME_NOT_FOUND",
+      "submit_absent": true
+    },
+    {
+      "kind": "final-inventory",
+      "at": "2026-12-17T14:25:47.087495+00:00",
+      "rc": 0,
+      "data": {
+        "account": {
+          "authenticated_at": "2026-12-17T14:25:30.846145+00:00",
+          "expires_in_seconds": 745,
+          "scopes": [
+            "email",
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/colaboratory",
+            "https://www.googleapis.com/auth/drive.file",
+            "https://www.googleapis.com/auth/userinfo.email",
+            "https://www.googleapis.com/auth/userinfo.profile",
+            "openid",
+            "profile"
+          ],
+          "sdk_version": "0.1.dev1+gd2d977949",
+          "status": "authorized"
+        },
+        "assignments": {
+          "runtimes": [],
+          "status": "available"
+        },
+        "consumption": {
+          "assignments_count": 0,
+          "paid_compute_units_balance": 0,
+          "status": "available"
+        },
+        "eligibility": {
+          "runtime_specs": [
+            {
+              "accelerator": "NONE",
+              "eligible": false,
+              "shape": "HIGH_RAM",
+              "variant": "DEFAULT"
+            },
+            {
+              "accelerator": "NONE",
+              "eligible": true,
+              "shape": "STANDARD",
+              "variant": "DEFAULT"
+            },
+            {
+              "accelerator": "A100",
+              "eligible": false,
+              "shape": "HIGH_RAM",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "T4",
+              "eligible": false,
+              "shape": "HIGH_RAM",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "A100",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "G4",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "H100",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "L4",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "T4",
+              "eligible": true,
+              "shape": "STANDARD",
+              "variant": "GPU"
+            },
+            {
+              "accelerator": "V5E1",
+              "eligible": true,
+              "shape": "STANDARD",
+              "variant": "TPU"
+            },
+            {
+              "accelerator": "V6E1",
+              "eligible": false,
+              "shape": "STANDARD",
+              "variant": "TPU"
+            }
+          ],
+          "status": "available"
+        },
+        "observed_at": "2026-12-17T14:25:43.896000+00:00",
+        "status": "observed",
+        "subscription": {
+          "status": "available",
+          "tier": "SUBSCRIPTION_TIER_FREE"
+        }
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "kind": "final-reconcile",
+      "at": "2026-12-17T14:25:47.888941+00:00",
+      "rc": 2,
+      "data": {
+        "status": "blocked",
+        "error_code": "PROVISION_KEY_REQUIRES_BIND_OR_RUN"
+      },
+      "stderr_bytes": 0
+    },
+    {
+      "kind": "final-inspect-key",
+      "at": "2026-12-17T14:25:49.064009+00:00",
+      "rc": 0,
+      "data": {
+        "absence_verified": true,
+        "found": false,
+        "idempotency_key": "hc-8556ddd7cee359a6096264385e70b3f4ff2bc2c9",
+        "job": null,
+        "kernel_id": "43c5e15f-49ab-4f82-8bd3-d7c0a185f01c",
+        "ledger_present": true,
+        "profile_hash": "e6284dd6c879c8c099b2a04874241bae67a00f5c1e96ce0aba29f6d1b86d1f53",
+        "session_id": "eb8d8c21-45c9-47ec-8406-21cc2914ed0b"
+      },
+      "stderr_bytes": 0
+    }
+  ],
+  "final_collect": {
+    "at": "2026-12-17T14:31:06.720624+00:00",
+    "returncode": 2,
+    "ok": false,
+    "error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "error_detail_keys": [],
+    "request_id": "wsp77-fit53-fresh64-cpu-20261217-v1",
+    "state": "RECONCILIATION_REQUIRED",
+    "observation_error": "FIXED_RUNTIME_NOT_FOUND",
+    "last_error": "PROFILE_BINDING_NOT_CONFIRMED",
+    "effects": {
+      "allocate": {
+        "at": "2026-12-17T14:02:46.146111+00:00",
+        "status": "confirmed"
+      },
+      "bind": {
+        "at": "2026-12-17T14:03:02.540067+00:00",
+        "status": "unknown"
+      },
+      "close_unstarted": {
+        "at": "2026-12-17T14:30:59.136619+00:00",
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "status": "unknown"
+      }
+    },
+    "outcome": null,
+    "adapter_job_id": null,
+    "events_tail": [
+      {
+        "at": "2026-12-17T14:08:46.249364+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-17T14:14:11.821503+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-17T14:30:59.125472+00:00",
+        "event": "observed_original_binding"
+      },
+      {
+        "at": "2026-12-17T14:30:59.136637+00:00",
+        "event": "effect_intent_persisted",
+        "stage": "close_unstarted"
+      },
+      {
+        "at": "2026-12-17T14:31:06.697533+00:00",
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "event": "effect_response_unconfirmed",
+        "stage": "close_unstarted"
+      }
+    ],
+    "stderr_bytes": 0,
+    "never_science_submit": true
+  },
+  "observed_outcome": {
+    "scientific_submit_occurred": false,
+    "scientific_submit_evidence": "Original router has no submit_local, input_stage or run effect, no adapter_job_id; original profile inspect-key returned found=false, absence_verified=true, ledger_present=true.",
+    "cloud_fresh_entropy_generated": false,
+    "cloud_fresh_worlds_generated": 0,
+    "provider_assignments_count_at_2026_12_17_142543_utc": 0,
+    "provider_status": "authorized",
+    "paid_compute_units_balance_observed": 0,
+    "scientific_computation_succeeded": false,
+    "terminal_lifecycle_confirmed": false,
+    "native_state": "RECONCILIATION_REQUIRED",
+    "normal_cleanup_error": "FIXED_RUNTIME_NOT_FOUND",
+    "controller_patch_or_ledger_edit_performed": false,
+    "second_allocation_or_second_plan_performed": false,
+    "further_scientific_submit_prohibited_for_this_request": true,
+    "conclusion": "Cloud science never started. Provider inventory shows no runtime; the generic close-unstarted path cannot confirm terminal closure after the assignment disappears. Preserve the unresolved record. Root selected the unchanged v3 bundle for a separately labeled local CPU fallback."
+  },
+  "identities": {
+    "final_input_bundle": {
+      "name": "fit53-inputs-v3.tar.gz",
+      "bytes": 583366,
+      "sha256": "e9a92e857f7f2f0d9913cf1ea56e806af4e14932787bc8174c415a34a82568a6"
+    },
+    "transport_source": {
+      "name": "cloud_transport.py",
+      "bytes": 6453,
+      "sha256": "65895dd73c96b7a4203b47bdbe789b173e9b6b6551823effc36700e49477f0ed"
+    },
+    "main_sha256": "216eb7c6b3db086ac328823103dc96f594900d2919d7ddebf17168e80cb29964",
+    "scientific_wrapper_sha256": "e549da9c76bbb1570c5c85b8995c6874c8e98107e0e61890c2a42331c810016c",
+    "private_input_manifest_sha256": "8388e6885f3e2bca415e642729f1a81e1609628dd294dcbaaf7bee31883a2b03",
+    "profile_sha256": "e6284dd6c879c8c099b2a04874241bae67a00f5c1e96ce0aba29f6d1b86d1f53",
+    "compatible_router_launcher_sha256": "48ee59b54a68d2ef9c66712ec48370e7c18bef0456bbfa57157f7cf08780150d",
+    "control_manage_colab_sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6",
+    "selected_job_release": "wsp-private-inputs-folded-20261215-5177-v2"
+  },
+  "budget": {
+    "hardware": "CPU STANDARD; no GPU",
+    "native_timeout_seconds": 600,
+    "scientific_wrapper_wall_seconds": 540,
+    "scientific_phase_budget_seconds": 510,
+    "archive_reserve_seconds": 30,
+    "max_artifact_bytes": 33554432
+  },
+  "provenance": {
+    "safe_projection_only": true,
+    "remote_private_receipt_directory": "/home/qian-qi/.local/state/hepta-research/wsp77-fit53-20261217/receipts",
+    "original_execute_operation": "1a2844fef2e-774e-2304",
+    "same_key_profile_bind_operation": "1a284587fa9-774e-235d",
+    "fresh_presence_operation": "1a28464a78d-774e-23d1",
+    "final_collect_operation": "1a28469aca4-774e-23f4",
+    "evidence_limit": "Hashes bind recorded bytes, not the truth of external provider outcomes. Provider observations are native CLI receipts and strictly projected tool output, not an independent signed cloud attestation.",
+    "invalid_auxiliary_probe": "The standalone final-reconcile probe incorrectly combined outer --provision-key with manage reconcile and was rejected PROVISION_KEY_REQUIRES_BIND_OR_RUN. It performed no action and is not evidence of assignment absence. Correct original-router inspect/collect and fresh inventory provide that evidence."
+  }
+}
+

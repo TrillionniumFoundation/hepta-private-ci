@@ -1,0 +1,69 @@
+hia-asm.v1 hepta.hia.program.v8 posterior_count_v1
+exports(allocate)
+fn allocate(blocks:i64,post:i64,p4:i64,n4:i64,p6:i64,n6:i64) -> (i64) effects(trap) entry(entry)
+block entry(blocks:i64,post:i64,p4:i64,n4:i64,p6:i64,n6:i64)
+  zero:i64 = const() {"value":0}
+  bad:i64 = const() {"value":-1}
+  eight:i64 = const() {"value":8}
+  scale:i64 = const() {"value":268435456}
+  lo:i64 = const() {"value":-1073741824}
+  hi:i64 = const() {"value":1073741824}
+  margin:i64 = const() {"value":2684354560}
+  a0:i64 = const() {"value":2222}
+  a1:i64 = const() {"value":2231}
+  a2:i64 = const() {"value":2213}
+  a3:i64 = const() {"value":3131}
+  a4:i64 = const() {"value":1313}
+  funded:bool = compare.eq(blocks,eight)
+  above_post:bool = compare.ge(post,zero)
+  below_post:bool = compare.le(post,scale)
+  ok_post:bool = bool.and(above_post,below_post)
+  valid_post:bool = bool.and(funded,ok_post)
+  safe_post:i64 = select(ok_post,post,zero)
+  above_p4:bool = compare.ge(p4,lo)
+  below_p4:bool = compare.le(p4,hi)
+  ok_p4:bool = bool.and(above_p4,below_p4)
+  valid_p4:bool = bool.and(valid_post,ok_p4)
+  safe_p4:i64 = select(ok_p4,p4,zero)
+  above_n4:bool = compare.ge(n4,lo)
+  below_n4:bool = compare.le(n4,hi)
+  ok_n4:bool = bool.and(above_n4,below_n4)
+  valid_n4:bool = bool.and(valid_p4,ok_n4)
+  safe_n4:i64 = select(ok_n4,n4,zero)
+  above_p6:bool = compare.ge(p6,lo)
+  below_p6:bool = compare.le(p6,hi)
+  ok_p6:bool = bool.and(above_p6,below_p6)
+  valid_p6:bool = bool.and(valid_n4,ok_p6)
+  safe_p6:i64 = select(ok_p6,p6,zero)
+  above_n6:bool = compare.ge(n6,lo)
+  below_n6:bool = compare.le(n6,hi)
+  ok_n6:bool = bool.and(above_n6,below_n6)
+  valid_n6:bool = bool.and(valid_p6,ok_n6)
+  safe_n6:i64 = select(ok_n6,n6,zero)
+  neg:i64 = int.sub.checked(scale,safe_post)
+  term_a1:i64 = int.mul.checked(safe_post,safe_p4)
+  term_b1:i64 = int.mul.checked(neg,safe_n4)
+  q1:i64 = int.add.checked(term_a1,term_b1)
+  take1:bool = compare.gt(q1,margin)
+  value1:i64 = select(take1,q1,margin)
+  result1:i64 = select(take1,a1,a0)
+  term_a2:i64 = int.mul.checked(safe_post,safe_n4)
+  term_b2:i64 = int.mul.checked(neg,safe_p4)
+  q2:i64 = int.add.checked(term_a2,term_b2)
+  take2:bool = compare.gt(q2,value1)
+  value2:i64 = select(take2,q2,value1)
+  result2:i64 = select(take2,a2,result1)
+  term_a3:i64 = int.mul.checked(safe_post,safe_p6)
+  term_b3:i64 = int.mul.checked(neg,safe_n6)
+  q3:i64 = int.add.checked(term_a3,term_b3)
+  take3:bool = compare.gt(q3,value2)
+  value3:i64 = select(take3,q3,value2)
+  result3:i64 = select(take3,a3,result2)
+  term_a4:i64 = int.mul.checked(safe_post,safe_n6)
+  term_b4:i64 = int.mul.checked(neg,safe_p6)
+  q4:i64 = int.add.checked(term_a4,term_b4)
+  take4:bool = compare.gt(q4,value3)
+  result4:i64 = select(take4,a4,result3)
+  answer:i64 = select(valid_n6,result4,bad)
+  ret(answer)
+end

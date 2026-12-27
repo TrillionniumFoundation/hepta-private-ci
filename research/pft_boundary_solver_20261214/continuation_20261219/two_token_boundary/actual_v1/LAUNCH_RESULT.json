@@ -1,0 +1,31 @@
+{
+  "automatic_retry": false,
+  "child_returncode": 0,
+  "command": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/forward_venv/bin/python",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_boundary_bundle_v1/two_token_boundary/run_boundary.py",
+    "--model",
+    "/home/qian-qi/models/116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1__model.safetensors",
+    "--config",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+    "--inputs",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-preparation-v1/inputs",
+    "--reference-run",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/full_parameter_inverse_run_v1",
+    "--source-manifest-sha256",
+    "d8829335aba84d38e07fa6170b611f3b2dc25657c659ded40693a7fd3b237bcc",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/two_token_boundary_run_v1",
+    "--admission-receipt-sha256",
+    "c880fc550dade83557b694bc4f7e9669ab4c5bcb0dc34c4f58aca125897dbb25"
+  ],
+  "launcher_cpu_seconds": 0.002897361000000001,
+  "scope": "source preflight plus complete ML subprocess, including serialization",
+  "source_admission_sha256": "c880fc550dade83557b694bc4f7e9669ab4c5bcb0dc34c4f58aca125897dbb25",
+  "source_manifest_sha256": "d8829335aba84d38e07fa6170b611f3b2dc25657c659ded40693a7fd3b237bcc",
+  "wall_seconds": 9.038628139998764
+}

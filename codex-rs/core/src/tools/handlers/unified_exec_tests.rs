@@ -189,9 +189,14 @@ async fn exec_command_rejects_login_when_selected_environment_disallows_it() {
     };
     environment.config_mut().allow_login_shell = false;
 
+    let session: Arc<crate::session::session::Session> = session.into();
+    let manager = &session.services.unified_exec_manager;
+    let available_process_id = manager.allocate_process_id().await;
+    manager.release_process_id(available_process_id).await;
+
     let turn = Arc::new(turn);
     let invocation = ToolInvocation {
-        session: session.into(),
+        session: Arc::clone(&session),
         step_context: StepContext::for_test(Arc::clone(&turn)),
         turn,
         cancellation_token: tokio_util::sync::CancellationToken::new(),
@@ -212,6 +217,13 @@ async fn exec_command_rejects_login_when_selected_environment_disallows_it() {
     assert_eq!(
         message,
         "login shell is disabled by config; omit `login` or set it to false."
+    );
+
+    let next_process_id = manager.allocate_process_id().await;
+    manager.release_process_id(next_process_id).await;
+    assert_eq!(
+        next_process_id, available_process_id,
+        "rejected shell resolution must not reserve a process id"
     );
 }
 

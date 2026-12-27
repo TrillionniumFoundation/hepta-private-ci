@@ -1,0 +1,259 @@
+{
+  "schema": "hepta.finite-cell-terminal-adapter.independent-qualification.v1",
+  "attempt": 1,
+  "tests_run": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 1.483560984000178,
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "stdlib_only": true,
+  "source_before": {
+    "finite_cell_bridge.py": {
+      "bytes": 8728,
+      "sha256": "60ca057733951f8eddb1585a275b4a312a90b212cdeba7bee1f95b862d3f79a5",
+      "git_blob_sha": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7"
+    },
+    "independent_finite_cell_tests.py": {
+      "bytes": 22293,
+      "sha256": "f2251644706de62b4fb666ae4d6bbfbf8d4cbe7dc850f863f39b87ecbd9e4245",
+      "git_blob_sha": "ae81a759ac445e6f7a576df7a756a63e46e447d0"
+    }
+  },
+  "source_after": {
+    "finite_cell_bridge.py": {
+      "bytes": 8728,
+      "sha256": "60ca057733951f8eddb1585a275b4a312a90b212cdeba7bee1f95b862d3f79a5",
+      "git_blob_sha": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7"
+    },
+    "independent_finite_cell_tests.py": {
+      "bytes": 22293,
+      "sha256": "f2251644706de62b4fb666ae4d6bbfbf8d4cbe7dc850f863f39b87ecbd9e4245",
+      "git_blob_sha": "ae81a759ac445e6f7a576df7a756a63e46e447d0"
+    }
+  },
+  "sources_unchanged": true,
+  "source_proposal_blob": "28e3f09ab2e72c9e230cef61dfe7b5578372ad65",
+  "source_actual_git_blob": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7",
+  "core_modified_by_independent_reviewer": false,
+  "probability_and_symbolic_log_identities_exact": true,
+  "decimal_log_diagnostics_are_interval_bounds": false,
+  "physical_decentralized_execution": false,
+  "native_hia_execution": false,
+  "llm_fit_or_task_gain_observed": false,
+  "metrics": {
+    "invalid_input_cases": 15,
+    "four_state_four_step": {
+      "states": 4,
+      "horizon": 4,
+      "all_paths": 256,
+      "reference_positive_paths": 256,
+      "controlled_positive_paths": 192,
+      "reference_terminal": [
+        "102544133953/432864432000",
+        "15736919927/54108054000",
+        "28863805871/108216108000",
+        "88969715147/432864432000"
+      ],
+      "target": [
+        "0",
+        "1/5",
+        "3/5",
+        "1/5"
+      ],
+      "kl_decimal_display": "0.406074959344659063384340588099943400839388111931437548491049201760300668852372994291136713",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true
+    },
+    "hard_goal_0": {
+      "states": 3,
+      "horizon": 3,
+      "all_paths": 27,
+      "reference_positive_paths": 24,
+      "controlled_positive_paths": 8,
+      "reference_terminal": [
+        "1577/4320",
+        "1511/4320",
+        "77/270"
+      ],
+      "target": [
+        "1",
+        "0",
+        "0"
+      ],
+      "kl_decimal_display": "1.00773109427511761238815599610542360357888138157567715899422724050575828525877034872771210",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true
+    },
+    "hard_goal_1": {
+      "states": 3,
+      "horizon": 3,
+      "all_paths": 27,
+      "reference_positive_paths": 24,
+      "controlled_positive_paths": 8,
+      "reference_terminal": [
+        "1577/4320",
+        "1511/4320",
+        "77/270"
+      ],
+      "target": [
+        "0",
+        "1",
+        "0"
+      ],
+      "kl_decimal_display": "1.05048371896541642662660632824997916574272660776353257296436146706497774634137680180515165",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true
+    },
+    "hard_goal_2": {
+      "states": 3,
+      "horizon": 3,
+      "all_paths": 27,
+      "reference_positive_paths": 24,
+      "controlled_positive_paths": 8,
+      "reference_terminal": [
+        "1577/4320",
+        "1511/4320",
+        "77/270"
+      ],
+      "target": [
+        "0",
+        "0",
+        "1"
+      ],
+      "kl_decimal_display": "1.25461653714469090903643084404363229208478157857774296755945304281190200266787339999413126",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true
+    },
+    "mixed_initial_counterexample": {
+      "reference_terminal": [
+        "11/20",
+        "9/20"
+      ],
+      "terminal_likelihood": [
+        "10/11",
+        "10/9"
+      ],
+      "initial_backward_message": [
+        "92/99",
+        "106/99"
+      ],
+      "fixed_initial_wrong_terminal": [
+        "5121/9752",
+        "4631/9752"
+      ],
+      "global_tilt_changed_initial": [
+        "46/99",
+        "53/99"
+      ],
+      "API_rejects_mixed_initial_input": true
+    },
+    "positive_common_gauge": {
+      "scale": "13/7",
+      "all_messages_exactly_scaled": true,
+      "all_defined_transition_rows_identical": true
+    },
+    "perturbation_base": {
+      "states": 3,
+      "horizon": 3,
+      "all_paths": 27,
+      "reference_positive_paths": 24,
+      "controlled_positive_paths": 24,
+      "reference_terminal": [
+        "1577/4320",
+        "1511/4320",
+        "77/270"
+      ],
+      "target": [
+        "1/2",
+        "1/3",
+        "1/6"
+      ],
+      "kl_decimal_display": "0.0517252782761277145999078820432630080104011213204283697973424432621791639320553811238783795",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true
+    },
+    "same_terminal_perturbation": {
+      "epsilon": "36/1577",
+      "total_variation": "36/1577",
+      "kl_gap_exact_log_prime_coefficients": {
+        "2": "288/1577",
+        "3": "144/1577",
+        "5": "-216/1577"
+      },
+      "kl_gap_decimal_display": "0.00646034780196979312575405778055930433573417026013291458682300711444126823455782635648724750",
+      "strict_positive_theoretical_lower_bound": "2592/2486929",
+      "path_kl_gap_equals_relative_to_optimum_exact": true,
+      "decimal_is_interval_bound": false
+    },
+    "row_owner_shards": {
+      "row_owners": 7,
+      "horizon": 3,
+      "owner_order": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "backward_row_tasks": 21,
+      "backward_dot_product_terms": 147,
+      "forward_edge_contributions": 147,
+      "backward_and_forward_reassembly_exact": true,
+      "single_process_algebra_only": true,
+      "physical_decentralization_or_speedup_measured": false
+    },
+    "three_state_three_step": {
+      "states": 3,
+      "horizon": 3,
+      "all_paths": 27,
+      "reference_positive_paths": 24,
+      "controlled_positive_paths": 24,
+      "reference_terminal": [
+        "1577/4320",
+        "1511/4320",
+        "77/270"
+      ],
+      "target": [
+        "1/2",
+        "1/3",
+        "1/6"
+      ],
+      "kl_decimal_display": "0.0517252782761277145999078820432630080104011213204283697973424432621791639320553811238783795",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true
+    },
+    "zero_messages": {
+      "states": 4,
+      "horizon": 2,
+      "all_paths": 16,
+      "reference_positive_paths": 2,
+      "controlled_positive_paths": 1,
+      "reference_terminal": [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      "target": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "kl_decimal_display": "0.693147180559945309417232121458176568075500134360255254120680009493393621969694715605863327",
+      "path_density_and_marginals_exact": true,
+      "path_kl_equals_terminal_kl_exact_log_prime_coefficients": true,
+      "zero_message_rows_retained": 3,
+      "positive_message_unvisited_rows": 3,
+      "changed_unvisited_row_same_path_law": true
+    }
+  },
+  "unittest_output": "test_exact_input_and_dimension_rejections (__main__.IndependentTerminalBridgeTests.test_exact_input_and_dimension_rejections) ... ok\ntest_four_state_four_step_all_paths_with_zero_target (__main__.IndependentTerminalBridgeTests.test_four_state_four_step_all_paths_with_zero_target) ... ok\ntest_hard_goals_are_finite_reference_conditioning (__main__.IndependentTerminalBridgeTests.test_hard_goals_are_finite_reference_conditioning) ... ok\ntest_horizon_zero (__main__.IndependentTerminalBridgeTests.test_horizon_zero) ... ok\ntest_input_snapshot_and_precision_scope (__main__.IndependentTerminalBridgeTests.test_input_snapshot_and_precision_scope) ... ok\ntest_mixed_initial_counterexample_exact (__main__.IndependentTerminalBridgeTests.test_mixed_initial_counterexample_exact) ... ok\ntest_positive_common_gauge_by_future_path_enumeration (__main__.IndependentTerminalBridgeTests.test_positive_common_gauge_by_future_path_enumeration) ... ok\ntest_same_terminal_perturbation_has_strict_entropy_gap (__main__.IndependentTerminalBridgeTests.test_same_terminal_perturbation_has_strict_entropy_gap) ... ok\ntest_seven_row_owner_message_shards_reversed_order (__main__.IndependentTerminalBridgeTests.test_seven_row_owner_message_shards_reversed_order) ... ok\ntest_three_state_three_step_all_paths (__main__.IndependentTerminalBridgeTests.test_three_state_three_step_all_paths) ... ok\ntest_zero_messages_off_support_rows_and_unreachable_terminal (__main__.IndependentTerminalBridgeTests.test_zero_messages_off_support_rows_and_unreachable_terminal) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 1.483s\n\nOK\n",
+  "failure_details": [],
+  "error_details": []
+}

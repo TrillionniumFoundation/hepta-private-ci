@@ -92,7 +92,7 @@ impl LocalFileSystem {
     pub(crate) fn sandboxed(&self) -> io::Result<&SandboxedFileSystem> {
         self.sandboxed.as_ref().ok_or_else(|| {
             io::Error::new(
-                io::ErrorKind::InvalidInput,
+                io::ErrorKind::Unsupported,
                 "sandboxed filesystem operations require configured runtime paths",
             )
         })

@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.hcsn.aggregate-forward-result.v1",
+  "source_commit": "c1d20fefa03021106b3e5ecd90c9c148e00dd22e",
+  "raw_summary": "results/forward_v1/summary.json",
+  "raw_summary_sha256": "3d4d9e45936cfe35d00dd80196028b662dd443fa11113caebe571cc795c73fa0",
+  "passed": true,
+  "stage_count": 15,
+  "stages_passed": 15,
+  "source_unchanged": true,
+  "manifest_unchanged": true,
+  "post_run_integrity_errors": [],
+  "all_stage_files_match_summary": true,
+  "maximum_intensity_error": 4.440892098500626e-16,
+  "maximum_density_error": 1.7763568394002505e-15,
+  "maximum_count_error": 1.1102230246251565e-16,
+  "cases": [
+    {
+      "name": "one_interval_no_reset",
+      "mean_count": 0.07315503325355434,
+      "old_mean_count": 0.07315503325355434,
+      "maximum_intensity_error": 0.0,
+      "maximum_density_error": 0.0,
+      "count_absolute_error": 0.0,
+      "first_reset_index": 4,
+      "first_reset_increment": null,
+      "terminal_grid_mass": 0.9323710322073838,
+      "old_active_mass": 0.9323710322073873,
+      "diagnostics": {
+        "saved_density_bytes": 2048,
+        "retained_array_bytes": 4144,
+        "estimated_array_bytes": 2132224,
+        "maximum_local_partition_error": 1.1102230246251565e-16,
+        "minimum_local_quadrature_defect": 3.4416913763379853e-15,
+        "maximum_local_quadrature_defect": 3.4416913763379853e-15,
+        "maximum_local_free_endpoint_tail_bound": 0.0,
+        "terminal_grid_mass": 0.9323710322073838,
+        "terminal_mass_interpretation": "Discrete aggregate grid mass, not the old active_mass or a global conservation certificate.",
+        "rejection_scope": "Local aggregate checks differ from the old per-cohort guards.",
+        "budget_scope": "Named array estimate for one full-window tape and matrix/vector workspaces; not process RSS or library caches."
+      },
+      "checks": {
+        "intensity_parity": true,
+        "count_parity": true,
+        "all_density_rows": true,
+        "pre_reset_support": true,
+        "reset_support": true,
+        "read_only_arrays": true,
+        "saved_density_bytes": true,
+        "retained_budget": true,
+        "boundary_shift": true,
+        "drift_and_boundary_velocity_shift": true
+      },
+      "passed": true
+    },
+    {
+      "name": "flat_no_reset",
+      "mean_count": 0.484424845202188,
+      "old_mean_count": 0.484424845202188,
+      "maximum_intensity_error": 5.551115123125783e-17,
+      "maximum_density_error": 1.3322676295501878e-15,
+      "count_absolute_error": 0.0,
+      "first_reset_index": 12,
+      "first_reset_increment": null,
+      "terminal_grid_mass": 0.5177056217312663,
+      "old_active_mass": 0.5177056217312694,
+      "diagnostics": {
+        "saved_density_bytes": 9216,
+        "retained_array_bytes": 11480,
+        "estimated_array_bytes": 2140288,
+        "maximum_local_partition_error": 2.220446049250313e-16,
+        "minimum_local_quadrature_defect": 3.1086244689504383e-15,
+        "maximum_local_quadrature_defect": 4.107825191113079e-15,
+        "maximum_local_free_endpoint_tail_bound": 6.388263615080031e-46,
+        "terminal_grid_mass": 0.5177056217312663,
+        "terminal_mass_interpretation": "Discrete aggregate grid mass, not the old active_mass or a global conservation certificate.",
+        "rejection_scope": "Local aggregate checks differ from the old per-cohort guards.",
+        "budget_scope": "Named array estimate for one full-window tape and matrix/vector workspaces; not process RSS or library caches."
+      },
+      "checks": {
+        "intensity_parity": true,
+        "count_parity": true,
+        "all_density_rows": true,
+        "pre_reset_support": true,
+        "reset_support": true,
+        "read_only_arrays": true,
+        "saved_density_bytes": true,
+        "retained_budget": true,
+        "boundary_shift": true,
+        "drift_and_boundary_velocity_shift": true
+      },
+      "passed": true
+    },
+    {
+      "name": "hump_with_reset",
+      "mean_count": 0.6984458045604436,
+      "old_mean_count": 0.6984458045604435,
+      "maximum_intensity_error": 2.220446049250313e-16,
+      "maximum_density_error": 8.881784197001252e-16,
+      "count_absolute_error": 1.1102230246251565e-16,
+      "first_reset_index": 4,
+      "first_reset_increment": 0.30813658856341875,
+      "terminal_grid_mass": 0.7977458595519291,
+      "old_active_mass": 0.8251889310549412,
+      "diagnostics": {
+        "saved_density_bytes": 9216,
+        "retained_array_bytes": 11480,
+        "estimated_array_bytes": 2140288,
+        "maximum_local_partition_error": 2.220446049250313e-16,
+        "minimum_local_quadrature_defect": 2.220446049250313e-15,
+        "maximum_local_quadrature_defect": 4.6629367034256575e-15,
+        "maximum_local_free_endpoint_tail_bound": 6.388262357638297e-46,
+        "terminal_grid_mass": 0.7977458595519291,
+        "terminal_mass_interpretation": "Discrete aggregate grid mass, not the old active_mass or a global conservation certificate.",
+        "rejection_scope": "Local aggregate checks differ from the old per-cohort guards.",
+        "budget_scope": "Named array estimate for one full-window tape and matrix/vector workspaces; not process RSS or library caches."
+      },
+      "checks": {
+        "intensity_parity": true,
+        "count_parity": true,
+        "all_density_rows": true,
+        "pre_reset_support": true,
+        "reset_support": true,
+        "read_only_arrays": true,
+        "saved_density_bytes": true,
+        "retained_budget": true,
+        "boundary_shift": true,
+        "drift_and_boundary_velocity_shift": true
+      },
+      "passed": true
+    },
+    {
+      "name": "alternating_delay_one",
+      "mean_count": 0.8408133473150128,
+      "old_mean_count": 0.8408133473150127,
+      "maximum_intensity_error": 4.440892098500626e-16,
+      "maximum_density_error": 1.7763568394002505e-15,
+      "count_absolute_error": 1.1102230246251565e-16,
+      "first_reset_index": 3,
+      "first_reset_increment": 0.08842888116199665,
+      "terminal_grid_mass": 0.9402206933681138,
+      "old_active_mass": 0.9614002450427959,
+      "diagnostics": {
+        "saved_density_bytes": 17408,
+        "retained_array_bytes": 19864,
+        "estimated_array_bytes": 2149504,
+        "maximum_local_partition_error": 2.220446049250313e-16,
+        "minimum_local_quadrature_defect": 2.4424906541753444e-15,
+        "maximum_local_quadrature_defect": 6.328271240363392e-15,
+        "maximum_local_free_endpoint_tail_bound": 8.323995606235866e-46,
+        "terminal_grid_mass": 0.9402206933681138,
+        "terminal_mass_interpretation": "Discrete aggregate grid mass, not the old active_mass or a global conservation certificate.",
+        "rejection_scope": "Local aggregate checks differ from the old per-cohort guards.",
+        "budget_scope": "Named array estimate for one full-window tape and matrix/vector workspaces; not process RSS or library caches."
+      },
+      "checks": {
+        "intensity_parity": true,
+        "count_parity": true,
+        "all_density_rows": true,
+        "pre_reset_support": true,
+        "reset_support": true,
+        "read_only_arrays": true,
+        "saved_density_bytes": true,
+        "retained_budget": true,
+        "boundary_shift": true,
+        "drift_and_boundary_velocity_shift": true
+      },
+      "passed": true
+    }
+  ],
+  "budget": {
+    "checks": {
+      "old_budget_enforced": true,
+      "new_budget_estimate": true,
+      "exact_budget_accepts": true,
+      "below_budget_rejects_before_grid": true,
+      "fixed_times_copied": true,
+      "fixed_times_read_only": true
+    },
+    "old_rejection": {
+      "passed": true,
+      "exception_type": "MemoryError",
+      "message": "estimated array workspace 12423344 exceeds budget 3145728"
+    },
+    "new_estimated_bytes": 2278528,
+    "below_estimate_rejection": {
+      "passed": true,
+      "exception_type": "MemoryError",
+      "message": "aggregate array estimate 2278528 exceeds budget 2278527",
+      "quadrature_calls": 0
+    },
+    "interpretation": "Named-array analytical accounting and allocation guards only, not measured RSS, end-to-end speed or proof that all physical inputs are numerically resolved.",
+    "passed": true
+  },
+  "runtime": {
+    "body_seconds": 0.6884477470011916,
+    "process_seconds": 1.5172520039996016,
+    "unified_session_id": 94006,
+    "exit_code": 0,
+    "performance_claim": false
+  },
+  "scope": "Finite uncorrected-map parity and independent local guard/budget checks; no cusp, RSS, global conservation or performance qualification."
+}

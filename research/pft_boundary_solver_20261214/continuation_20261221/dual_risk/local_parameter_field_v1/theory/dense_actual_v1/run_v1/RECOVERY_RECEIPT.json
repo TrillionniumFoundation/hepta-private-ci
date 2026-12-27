@@ -1,0 +1,78 @@
+{
+  "schema": "pft_dense_actual_recovery_receipt_v1",
+  "recovery_kind": "immutable_read_of_preexisting_execution",
+  "recovery_date_user_timezone": "2026-12-21",
+  "original_job_id": "1a29a123444-d253-55b9",
+  "original_terminal_utc": "2026-12-21T19:27:07.020Z",
+  "result": {
+    "path": "RESULTS.json",
+    "bytes": 135785,
+    "sha256": "008b1ff2a22e5e0258771057c9e234bbe4f6bd2fffbf59766a95a47180732835",
+    "read_version": "66306:45627018:135785:1797881226147819739:1797881226147819739",
+    "transfer": "h_binary_read",
+    "chunks": [
+      {
+        "offset": 0,
+        "bytes": 65536,
+        "sha256": "717d9bef62a757068983e33de4d61513d5c50aa20e1196967ea92d4abf6f0b68"
+      },
+      {
+        "offset": 65536,
+        "bytes": 65536,
+        "sha256": "b6b7aa55565d6123f88d6c63b3c9e9b4bf67c78cc094c98aa1aee20418e75051"
+      },
+      {
+        "offset": 131072,
+        "bytes": 4713,
+        "sha256": "0a3e27141ee422f0380a7b0e8e065c2ba4870998b6b067c51770168bd730ad4c"
+      }
+    ],
+    "full_local_sha256_verified": true,
+    "json_parsed": true
+  },
+  "other_files": [
+    {
+      "path": "theory/dense_actual_v1/DELIVERABLE_MANIFEST.json",
+      "size": 2400,
+      "sha256": "0b0b007793950498ed33071fbf2ef66258b581cc341f072aa06e40eac5f30043",
+      "version": "66306:45515816:2400:1797880077980638874:1797880077980638874"
+    },
+    {
+      "path": "theory/dense_actual_v1/run_v1/COMPLETION.json",
+      "size": 193,
+      "sha256": "5d2df416b4dc761d6ecc3d2ce11cbf257ab39757572e84cc0a24abae927a5348",
+      "version": "66306:45627019:193:1797881226150281439:1797881226150281439"
+    },
+    {
+      "path": "theory/dense_actual_v1/run_v1/PUBLIC_ARTIFACTS.json",
+      "size": 2495,
+      "sha256": "f13e051de1b2c5c335f91d02bfc0dc7586b7297551d6221c5668b4bcec9cb70f",
+      "version": "66306:45627020:2495:1797881226228560149:1797881226228560149"
+    },
+    {
+      "path": "theory/dense_actual_v1/run_v1/FUTURE64_SAMPLES.json",
+      "size": 1664,
+      "sha256": "e4d00c228d89bf0de458704146a980787f020831fe957dfd21a8092110bdc3bb",
+      "version": "66306:45626413:1664:1797881215573304126:1797881215573304126"
+    },
+    {
+      "path": "theory/dense_actual_v1/run_v1/RUNNING.json",
+      "size": 176,
+      "sha256": "f2b5706244a0e0fd3af1deef9a77ecbe7028bd8363565490e433251583e16162",
+      "version": "66306:45626393:176:1797881214815599967:1797881214815599967"
+    }
+  ],
+  "no_model_invocations": true,
+  "no_optimizer_invocations": true,
+  "no_new_samples": true,
+  "no_large_binary_transfers": true,
+  "old_snapshots_preserved": {
+    "RUNNING.json": "Preexecution start marker, superseded by COMPLETION.json and authoritative successful process terminal state.",
+    "../DELIVERABLE_MANIFEST.json": "Preexecution readiness snapshot with actual_model_runs=0 and future_draws=0; not the experiment's final state."
+  },
+  "scope": "This record authenticates byte recovery and binds the original run. It does not independently re-evaluate retained arrays or establish generalization, global weight identifiability, population risk, training speed or decentralization claims.",
+  "source_runtime_status": "Original process authoritative succeeded/exit_code=0; logs complete and durable. Independent re-evaluation is a separate artifact.",
+  "artifact_retention": "Original full-logit binary arrays remain on the execution host, enumerated by PUBLIC_ARTIFACTS.json; they were not fetched during recovery.",
+  "recovery_record_time_utc": "2026-12-22 00:55:40 UTC",
+  "recovery_time_note": "Timestamp of recovery receipt assembly; byte reads occurred earlier in the same audit."
+}

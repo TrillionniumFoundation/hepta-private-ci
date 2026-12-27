@@ -1,0 +1,153 @@
+{
+  "cost_interpretation": "Worker CPU is nested in child CPU; do not add both. Wrapper CPU excludes child CPU. Wall sums are component elapsed times, not full conversational research duration. Cloud routing, retrieval, reasoning and archival overhead remain separately recorded or unmeasured; historical costs are partial, across platforms and different target counts.",
+  "environment_preflight_CPU_seconds": 0.451039,
+  "historical_selected_direct_components": {
+    "DIRECT_PAIRED2288_RESULT.json": {
+      "CPU_seconds": 1.638183319,
+      "wall_seconds": 2.404445341999235
+    },
+    "SAME50_DIRECT_ACTUAL_HEAD_RESULT.json": {
+      "CPU_seconds": 0.667644304,
+      "wall_seconds": 2.587531490999936
+    },
+    "SAME50_DIRECT_LP_RESULT_SUMMARY.json": {
+      "CPU_seconds": 1.0376421070000001,
+      "wall_seconds": 1.1936769890000392
+    },
+    "scope": "Historical executed LP plus SAME50 candidate-only head check plus paired2288; distinct platforms and partial research pipeline. Excludes preceding theory, feature recovery, HIA owner, other branches, human/agent reasoning and cloud transport. Not total cost nor same-machine speed claim.",
+    "selected_three_worker_CPU_sum": 3.34346973
+  },
+  "independent_synthetic_storage_review": {
+    "actual_theta_decodes": 0,
+    "candidate_checkpoints_created": 0,
+    "exact_dyadic_host_RN32_comparisons": 2625,
+    "exact_feasible_lattice_comparisons": 18245,
+    "fully_enumerated_local_interval_queries": 2630,
+    "helper_sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b",
+    "independent_decode_roundtrip_checks": 526,
+    "model_calls": 0,
+    "nonfinite_rejection_checks": 4,
+    "schema": "hepta.independent-f32-box-synthetic-review.v1",
+    "source_sha256": "2bb97dfeb8c35d99095b68426772aa05eaff6c587dd799aa6639a790e1571dc6",
+    "status": "PASS",
+    "wall_seconds": 1.2435925130012038
+  },
+  "own_synthetic_storage_review": {
+    "actual_theta64_read": false,
+    "checkpoint_candidates_created": 0,
+    "cpu_seconds": 0.074767604,
+    "exact_local_neighborhood_comparisons": 681,
+    "extreme_finite_roundtrip_and_interval_cases": 4,
+    "gradients": 0,
+    "helper_sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b",
+    "known_half_eta_counterexample_passed": true,
+    "model_head_calls": 0,
+    "model_inputs_read": false,
+    "oracle_sha256": "ca39b9bc013a0e3b219627843b01eb56527c04e7905f45ba4c7e2897f69554cd",
+    "passed": true,
+    "schema": "hepta.f32-box-synthetic-review.v1",
+    "subnormal_signed_zero_midpoint_checks": 4,
+    "systematic_projection_cases": 180,
+    "wall_seconds": 0.0751169020004454
+  },
+  "schema": "hepta.b49-two-key-cost-ledger.v1",
+  "scientific_components": [
+    {
+      "actual_heads": 0,
+      "candidates": 1,
+      "child_system_CPU_seconds": 0.288186,
+      "child_user_CPU_seconds": 2.827082,
+      "child_wall_seconds": 3.2248426579990337,
+      "phase": "original_1000_step_adam",
+      "scientific_key": "wsp601614-protected2271-adam-b49-20261220-v1",
+      "training_updates": 1000,
+      "worker_CPU_seconds": 2.964091319,
+      "worker_wall_seconds": 3.031430316999831,
+      "wrapper_CPU_seconds": 0.028711613999999996,
+      "wrapper_inclusive_wall_seconds": 3.2439818010007
+    },
+    {
+      "actual_heads": 4576,
+      "candidates": 1,
+      "child_system_CPU_seconds": 0.7305470000000001,
+      "child_user_CPU_seconds": 2.496985,
+      "child_wall_seconds": 3.346069446000911,
+      "phase": "deterministic_storage_repair_and_pair",
+      "scientific_key": "wsp601614-b49-adam-f32box-repair-20261221-v1",
+      "training_updates": 0,
+      "worker_CPU_seconds": 3.0766617480000003,
+      "worker_wall_seconds": 3.175958381001692,
+      "wrapper_CPU_seconds": 0.023198806999999995,
+      "wrapper_inclusive_wall_seconds": 3.360839549000957
+    }
+  ],
+  "scientific_totals": {
+    "actual_heads": 4576,
+    "candidates": 2,
+    "child_system_CPU_seconds": 1.018733,
+    "child_user_CPU_seconds": 5.324066999999999,
+    "child_wall_seconds": 6.5709121039999445,
+    "training_updates": 1000,
+    "worker_CPU_seconds": 6.040753067000001,
+    "worker_wall_seconds": 6.207388698001523,
+    "wrapper_CPU_seconds": 0.05191042099999999,
+    "wrapper_inclusive_wall_seconds": 6.604821350001657
+  },
+  "synthetic_gradient_review": {
+    "actual_checkpoint_updates": 0,
+    "actual_model_heads": 0,
+    "actual_training_data_gradients": 0,
+    "checkpoint_reads": 0,
+    "clipped_region_zero_gradient": true,
+    "cpu_seconds": 0.07300482400000008,
+    "gradient_max_absolute_finite_difference_error": 2.2507674890537288e-10,
+    "known_projection_cases": [
+      {
+        "coordinates": [
+          0.7071067811865475,
+          0.7071067811865475
+        ],
+        "max_absolute_error": 1.1102230246251565e-16,
+        "name": "interior_circle"
+      },
+      {
+        "coordinates": [
+          1.0,
+          1.0
+        ],
+        "max_absolute_error": 0.0,
+        "name": "center_outside_box"
+      },
+      {
+        "coordinates": [
+          1.0,
+          0.0
+        ],
+        "max_absolute_error": 0.0,
+        "name": "degenerate_tangent"
+      }
+    ],
+    "model_inputs_read": false,
+    "passed": true,
+    "schema": "hepta.b49-independent-synthetic-numeric-review.v1",
+    "source_sha256": "923d0484b2de14205d50b8d443edd3f609c42c0a18239e2df8433e931afea669",
+    "synthetic_function_counters": {
+      "analytic_gradient_evaluations": 2,
+      "loss_evaluations": 100,
+      "projection_bisection_iterations": 128,
+      "projection_calls": 3,
+      "projection_norm_evaluations": 130,
+      "projection_preflight_norm_evaluations": 3,
+      "training_gradient_matrix_products": 2,
+      "training_logit_matrix_products": 100,
+      "training_sigmoid_elements": 500,
+      "training_softmax_exp_elements": 3000
+    },
+    "synthetic_loss": 1.5375604225256294,
+    "synthetic_shape": [
+      5,
+      49
+    ],
+    "wall_seconds": 0.03312886399908166
+  }
+}

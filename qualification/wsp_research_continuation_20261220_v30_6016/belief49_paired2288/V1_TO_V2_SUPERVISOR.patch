@@ -1,0 +1,11 @@
+--- v1/local_supervisor.py
++++ v2/local_supervisor.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ KEY="wsp601614-belief49-paired2288-20261220-v1"
+-BOOTSTRAP='''import json,os,resource,runpy,sys
++BOOTSTRAP=r'''import json,os,resource,runpy,sys
+ sys.dont_write_bytecode=True
+ limits={resource.RLIMIT_CPU:(45,46),resource.RLIMIT_AS:(1073741824,1073741824),
+  resource.RLIMIT_FSIZE:(4194304,4194304),resource.RLIMIT_NOFILE:(64,64),resource.RLIMIT_CORE:(0,0)}

@@ -1,0 +1,92 @@
+{
+  "status": "READ_ONLY_FULL_THREE_STATUS_FILES",
+  "atomic_snapshot": false,
+  "source_times_new_york": {
+    "control": "2026-12-21T00:42:22.836000-05:00",
+    "evaluation": "2026-12-21T00:42:30.110000-05:00",
+    "input": "2026-12-21T00:42:25.324000-05:00"
+  },
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "current_checkpoint_bytes_reread": false,
+  "control_state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+  ],
+  "manual_hold_present": false,
+  "worker_launch_authority": false,
+  "worker_lease_acquired": false,
+  "training_data_refresh_performed": false,
+  "resource_admission": {
+    "admit_new_worker": false,
+    "full_memory_psi": {
+      "avg10": 0.0,
+      "avg60": 0.13
+    },
+    "memory_bytes": {
+      "MemAvailable": 11822080000,
+      "MemTotal": 32171085824,
+      "SwapFree": 9433460736,
+      "SwapTotal": 60129529856
+    },
+    "minimum_available_bytes": 8589934592,
+    "reasons": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "resource_profile": "ROLE_MEMORY_PSI_V2",
+    "existing_workers_interrupted": false
+  },
+  "resource_attribution": {
+    "partial": true,
+    "causality": "NOT_ESTABLISHED",
+    "diagnostic_only": true,
+    "counter_semantics": "CUMULATIVE_NOT_RATES"
+  },
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "promotion_performed": false,
+    "counts": {
+      "REJECTED": 71
+    },
+    "observed": 1005,
+    "censored": 3431,
+    "source_scan_performed": false,
+    "latest_quote_ms": null,
+    "latest_quote_scope": "OUTCOME_SOURCE_SNAPSHOT_NOT_GLOBAL_SOURCE_HEALTH"
+  },
+  "original_registration": {
+    "checked_at_ms": 1793879520349,
+    "state": "NO_FORWARD_TRIAL",
+    "training_state": "COMPLETED",
+    "future_observations": 0,
+    "trial_allocated": false,
+    "registration_is_performance_result": false
+  },
+  "input": {
+    "active_segment_id": "segment-1797830315033743046-ba1488a5",
+    "segment_start_new_york": "2026-12-21T00:18:35.111000-05:00",
+    "capture_records": 275,
+    "counts": {
+      "FAILURE": 275,
+      "QUOTE": 0
+    },
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 273,
+      "TimeoutExpired": 2
+    },
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "last_valid_quote": null,
+    "last_valid_quote_unknown": true,
+    "quote_fresh_now": false,
+    "current_segment_is_not_prior_segment_cumulative_count": true
+  },
+  "writes_or_starts_by_this_refresh": 0,
+  "broker_queries_by_this_refresh": 0,
+  "production_changes_by_this_refresh": 0
+}

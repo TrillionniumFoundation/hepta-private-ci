@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn.continuation.main-mathematical-review.v1",
+  "observed_parent": "d20a502a01a18cb7c8b9f10096d9db206c5aa7a9",
+  "review": {
+    "implicit_sequence": "Read source, theorem and independent-reference tests; checked the temporal state carry and accumulation of shared parameter adjoints.",
+    "batched_event_jacobian": "Checked the anchored-softmax initial Jacobian, complete delayed-boundary propagation, channel columns, finite mass transport and refractory queue derivative.",
+    "information_projection": "Checked per-trajectory nuisance projection, finite SVD truncation, positive-noise scaling and limits of numerical rank interpretation."
+  },
+  "main_test_executions": [
+    {
+      "command": "python3 -B -m unittest discover -s research/hcsn_boundary_only_20261219/qvi_implicit_coupling_v1 -p test_sequence.py -v",
+      "tests": 5,
+      "exit_code": 0,
+      "maximum_forward_reference_error": 9.550138457825597e-13,
+      "maximum_jvp_fd_error": 5.138901804091489e-11,
+      "maximum_vjp_fd_error": 9.003880974134404e-11,
+      "maximum_duality_error": 2.220446049250313e-16,
+      "maximum_mass_error": 4.440892098500626e-16,
+      "capture": "Observed through exec/write_stdin; agent raw log separately retained. No duplicate raw log is reconstructed here."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s research/hcsn_boundary_only_20261219/qvi_unknown_state_v1 -p test_block_jacobian.py -v",
+      "tests": 7,
+      "exit_code": 0,
+      "capture": "Observed complete exec result; covers all 25/20/5-column modes against scalar JVP and reverse derivatives, independent layouts, no-solve reuse and rejection."
+    },
+    {
+      "command": "python3 -B -m unittest discover -s research/hcsn_boundary_only_20261219/audit -p test_latent_information.py -v",
+      "tests": 3,
+      "exit_code": 0,
+      "capture": "INFORMATION_TESTS.txt"
+    }
+  ],
+  "limits": [
+    "The new implicit network is distinct from the delayed model used by the frozen unknown-state experiment.",
+    "Derivative correctness does not establish optimization speed, long-horizon stability, global identifiability or full multimodal-model capability.",
+    "No Rust workspace CI or HIA-native floating-point runtime benchmark was executed."
+  ]
+}

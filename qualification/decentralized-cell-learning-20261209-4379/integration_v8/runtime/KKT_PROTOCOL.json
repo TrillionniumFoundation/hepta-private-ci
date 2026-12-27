@@ -1,0 +1,18 @@
+{
+  "trigger": "Observed six-prefix Python Schur inverse was slower than small dense recomputation in MATCHED, with correct same actions. No task labels or features changed.",
+  "identity": "The same 24x1024 real frozen inputs, 4 outputs. As in MATCH_PROTOCOL. Train-set means W, b, loss and exact per-row equality constraints. Final lambda from all; prefix lambda from first four only.",
+  "competitors": [
+    "solve centered (MATCHED)",
+    "chol centered (MATCHED)",
+    "bordered KKT from scratch",
+    "append only the new Gram blocks and re-solve the bordered sample space",
+    "implicit centered dual with Gram double-centering"
+  ],
+  "scopes": [
+    "single delivery from 24 rows",
+    "6 group boundaries 4,8,...24",
+    "21 fine-grained outputs 4,5,...24 without changing lambda"
+  ],
+  "endpoints": "Return all explicit W,b pairs. Entry prep is part of timing; lambda scalar common. Same decisions, stationarity 1e-8, max parameter delta recorded. Exclude verification and encoding. Compare against fastest among recompute controls too.",
+  "timing": "31 paired randomized rounds, seed=4380, 3 warmups, CPU float64 single thread. Post-hoc algorithm development, no independent timing population. All methods retained regardless of speed."
+}

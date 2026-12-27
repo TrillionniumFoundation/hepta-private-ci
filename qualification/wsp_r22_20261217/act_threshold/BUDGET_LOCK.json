@@ -1,0 +1,20 @@
+{
+  "schema": "wsp.r22.ACT-threshold-necessary-budget-lock.v1",
+  "status": "FROZEN_BEFORE_ARITHMETIC",
+  "purpose": "Quantify necessary real ACT effective norm to reach the actual5/6 research recommendation threshold, using existing exact confidence intervals only",
+  "inputs": {
+    "exact_box_sha256": "0f13d879cfccc4df9b83dcd3ba76766d1e34ad50e95e59ba8a850afb1dc97bb5",
+    "actual_metadata_sha256": "679728178fa97b04494532056d6c2acee4b27f4444b23c22022df1647bad61ee",
+    "candidate_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+  },
+  "arithmetic": {
+    "exact": "Fraction only for all comparisons",
+    "exp_argument": "8/5",
+    "Taylor_degree": 16,
+    "tail_majorant": "t17 / (1 - (8/5)/18)",
+    "necessary_rho_squared": "max(T*8/5-U0,0)^2/(2*Hmax_squared)",
+    "comparison": "Full-parent per-ACT q/40000 and full-three-layer Q/160000; no source fixed cost"
+  },
+  "scope": "Four already used states, fixed actual parent pooled/ACT first layer, arbitrary realPRICEΔ7, current2x64 ACT mask; extra exact budget admission; no physical FP32 family claim or labels/quality claim",
+  "no_new_model_or_encoder_or_data": true
+}

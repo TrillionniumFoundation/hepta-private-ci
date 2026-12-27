@@ -1,0 +1,154 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+   Compiling unicode-ident v1.0.22
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling syn v2.0.117
+   Compiling synstructure v0.13.2
+   Compiling zerofrom-derive v0.1.6
+   Compiling zerofrom v0.1.6
+   Compiling yoke-derive v0.8.2
+   Compiling stable_deref_trait v1.2.1
+   Compiling yoke v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling zerovec v0.11.6
+   Compiling displaydoc v0.2.5
+   Compiling serde_core v1.0.229
+   Compiling writeable v0.6.2
+   Compiling syn v3.0.3
+   Compiling libm v0.2.16
+   Compiling serde_derive v1.0.229
+   Compiling potential_utf v0.1.4
+   Compiling tinystr v0.8.3
+   Compiling litemap v0.8.1
+   Compiling icu_locale_core v2.2.0
+   Compiling cfg-if v1.0.4
+   Compiling glob v0.3.3
+   Compiling libc v0.2.192
+   Compiling clang-sys v1.8.1
+   Compiling core_maths v0.1.1
+   Compiling zerotrie v0.2.4
+   Compiling icu_locale_data v2.2.0
+   Compiling prettyplease v0.2.37
+   Compiling serde v1.0.229
+   Compiling calendrical_calculations v0.2.4
+   Compiling rustix v0.38.44
+   Compiling bitflags v2.13.2
+   Compiling regex-syntax v0.8.12
+   Compiling either v1.15.0
+   Compiling memchr v2.8.1
+   Compiling utf8_iter v1.0.4
+   Compiling autocfg v1.5.1
+   Compiling crc32fast v1.5.0
+   Compiling minimal-lexical v0.2.1
+   Compiling icu_calendar_data v2.2.0
+   Compiling nom v7.1.3
+   Compiling num-traits v0.2.19
+   Compiling icu_collections v2.2.0
+   Compiling regex-automata v0.4.19
+   Compiling icu_provider v2.2.0
+   Compiling libloading v0.8.9
+   Compiling resb v0.1.2
+   Compiling bindgen v0.72.1
+   Compiling linux-raw-sys v0.4.15
+   Compiling zoneinfo64 v0.3.0
+   Compiling icu_locale v2.2.0
+   Compiling regex v1.13.2
+   Compiling cexpr v0.6.0
+   Compiling itertools v0.13.0
+   Compiling strck v1.0.0
+   Compiling smallvec v1.16.7
+   Compiling home v0.5.12
+   Compiling rustc-hash v2.1.1
+   Compiling log v0.4.29
+   Compiling shlex v1.3.0
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling which v6.0.3
+   Compiling diplomat_core v0.15.0
+   Compiling icu_calendar v2.2.1
+   Compiling gzip-header v1.0.0
+   Compiling timezone_provider v0.2.3
+   Compiling fslock v0.2.1
+   Compiling paste v1.0.15
+   Compiling ixdtf v0.6.4
+   Compiling temporal_rs v0.2.3
+   Compiling v8 v150.4.0
+   Compiling diplomat v0.15.0
+   Compiling diplomat-runtime v0.15.1
+   Compiling temporal_capi v0.2.3
+error: failed to run custom build command for `v8 v150.4.0`
+
+Caused by:
+  process didn't exit successfully: `/home/alex/work/cell-fcf2-v8-default-sandbox-target-v1-20261223/debug/build/v8-5b33d557b4d7950a/build-script-build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-changed=.gn
+  cargo:rerun-if-changed=BUILD.gn
+  cargo:rerun-if-changed=src/binding.cc
+  cargo:rerun-if-env-changed=CCACHE
+  cargo:rerun-if-env-changed=CLANG_BASE_PATH
+  cargo:rerun-if-env-changed=CXXSTDLIB
+  cargo:rerun-if-env-changed=DENO_TRYBUILD
+  cargo:rerun-if-env-changed=DOCS_RS
+  cargo:rerun-if-env-changed=GN
+  cargo:rerun-if-env-changed=GN_ARGS
+  cargo:rerun-if-env-changed=HOST
+  cargo:rerun-if-env-changed=NINJA
+  cargo:rerun-if-env-changed=OUT_DIR
+  cargo:rerun-if-env-changed=RUSTY_V8_ARCHIVE
+  cargo:rerun-if-env-changed=RUSTY_V8_MIRROR
+  cargo:rerun-if-env-changed=RUSTY_V8_SRC_BINDING_PATH
+  cargo:rerun-if-env-changed=SCCACHE
+  cargo:rerun-if-env-changed=V8_FORCE_DEBUG
+  cargo:rerun-if-env-changed=V8_FROM_SOURCE
+  cargo:rerun-if-env-changed=PYTHON
+  cargo:rerun-if-env-changed=DISABLE_CLANG
+  cargo:rerun-if-env-changed=EXTRA_GN_ARGS
+  cargo:rerun-if-env-changed=PRINT_GN_ARGS
+  cargo:rerun-if-env-changed=CARGO_ENCODED_RUSTFLAGS
+  cargo:rustc-link-lib=static=rusty_v8
+  lockfile: "/home/alex/work/cell-fcf2-v8-default-sandbox-target-v1-20261223/debug/build/v8.fslock"
+  cargo:rustc-env=RUSTY_V8_SRC_BINDING_PATH=/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/v8-150.4.0/gen/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs
+  static lib URL: https://github.com/denoland/rusty_v8/releases/download/v150.4.0/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz
+  cargo:rustc-link-search=/home/alex/work/cell-fcf2-v8-default-sandbox-target-v1-20261223/debug/gn_out/obj
+  Looking for download in '"/home/alex/.cargo/.rusty_v8/https___github_com_denoland_rusty_v8_releases_download_v150_4_0_librusty_v8_ptrcomp_sandbox_release_x86_64_unknown_linux_gnu_a_gz"'
+  Downloading https://github.com/denoland/rusty_v8/releases/download/v150.4.0/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz
+  Trying with Python...
+  Downloading https://github.com/denoland/rusty_v8/releases/download/v150.4.0/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz...
+  HTTP Error 404: Not Found
+  Python downloader failed, trying with curl.
+
+  --- stderr
+  Traceback (most recent call last):
+    File "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/v8-150.4.0/./tools/download_file.py", line 63, in <module>
+      sys.exit(main())
+               ~~~~^^
+    File "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/v8-150.4.0/./tools/download_file.py", line 58, in main
+      DownloadUrl(args.url, f)
+      ~~~~~~~~~~~^^^^^^^^^^^^^
+    File "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/v8-150.4.0/./tools/download_file.py", line 44, in DownloadUrl
+      raise e
+    File "/home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/v8-150.4.0/./tools/download_file.py", line 28, in DownloadUrl
+      response = urlopen(url)
+    File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+      return opener.open(url, data, timeout)
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+    File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+      response = meth(req, response)
+    File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+      response = self.parent.error(
+          'http', request, response, code, msg, hdrs)
+    File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+      return self._call_chain(*args)
+             ~~~~~~~~~~~~~~~~^^^^^^^
+    File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+      result = func(*args)
+    File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+      raise HTTPError(req.full_url, code, msg, hdrs, fp)
+  urllib.error.HTTPError: HTTP Error 404: Not Found
+
+  thread 'main' (2284189) panicked at /home/alex/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/v8-150.4.0/build.rs:852:5:
+  Failed to download V8 prebuilt archive from https://github.com/denoland/rusty_v8/releases/download/v150.4.0/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz
+  This is usually because no prebuilt archive is published for your target, in which case you should compile V8 from source by setting V8_FROM_SOURCE=1. It can also indicate a network connectivity problem.
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: command `/home/alex/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=never' test '--manifest-path=/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-v8-poc' --lib --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

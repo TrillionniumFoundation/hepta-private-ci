@@ -1,0 +1,29 @@
+{
+  "schema": "pft.confirmation.cost-wrapper.local-selfcheck.v1",
+  "wrapper_sha256": "efaf7b8574aeeb0d841cf3048410fcec6a9e70cffda34c955278ded6ef6e6f38",
+  "passed": true,
+  "checks": [
+    {
+      "name": "draft_blocked",
+      "passed": true,
+      "returncode": 1,
+      "state": "blocked_before_child_or_receipt"
+    },
+    {
+      "name": "child_failure_retained",
+      "passed": true,
+      "returncode": 7,
+      "state": "nonzero_failure_receipt_preserved"
+    },
+    {
+      "name": "child_success_receipted",
+      "passed": true,
+      "returncode": 0,
+      "state": "successful_receipt"
+    }
+  ],
+  "real_model_loaded": false,
+  "real_calibration_or_test_loaded": false,
+  "remote_job_launched": false,
+  "scope": "Only local synthetic subprocess/receipt behavior. No scientific-stage claim."
+}

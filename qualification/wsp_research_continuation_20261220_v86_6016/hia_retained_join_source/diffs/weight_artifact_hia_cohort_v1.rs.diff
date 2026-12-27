@@ -1,0 +1,340 @@
+--- retained/weight_artifact_cohort3072_v1.rs
++++ candidate/weight_artifact_hia_cohort_v1.rs
+@@ -1,11 +1,13 @@
+ // Copyright 2026 TrillionniumFoundation
+ // SPDX-License-Identifier: Apache-2.0
+-//! Separately versioned F32 storage cohort, at most 3072 elements in total.
++//! Separately versioned retained-HIA F32 cohort, at most 3072 total words.
+ //! Shares existing owner fence, permits, store lock, 8 GiB / 128 artifact and
+-//! journal quotas. No effective BA, behavioral or model-incumbent authority.
++//! journal quotas. Adds original-owner/actual-word provenance only; no BA,
++//! behavioral, optimality or model-incumbent authority.
+ use super::*;
+ use std::collections::BTreeSet;
+ use super::edit_plan_v1::{TensorMapEntry, WeightEditPlan};
++use super::hia_measurements_v1::{self as hia_words, OriginRequest, WordTarget};
+ const MAX_MEMBERS: usize = 32;
+ const MAX_EDITS: usize = 3072;
+ // Explicit new cap; all old manifest readers and limits remain unchanged.
+@@ -25,6 +27,7 @@
+ #[derive(Clone, Debug, Deserialize, Serialize, schemars::JsonSchema)]
+ #[serde(deny_unknown_fields)]
+ pub struct PatchParams {
++    pub hia_origin: OriginRequest,
+     pub request_id: String,
+     pub path: String,
+     pub expected_sha256: String,
+@@ -50,7 +53,8 @@
+     patches: Vec<TensorPatch>,
+     stored_parameter_global_budget: Value,
+     member_stored_budgets: Vec<Value>,
+-    plan_admission: Value,
++    proposal_plan_admission: Value,
++    hia_origin_admission: Value,
+     parent_artifact_id: Option<String>,
+     restored_source_sha256: Option<String>,
+     changed_bytes: u64,
+@@ -60,7 +64,7 @@
+ struct Intent { schema: String, request_digest: String, artifact_id: String, manifest_sha256: String }
+ 
+ pub(super) fn valid_id(id: &str) -> bool {
+-	id.strip_prefix("wc3072v1_")
++	id.strip_prefix("whiav1_")
+ 		.is_some_and(super::super::weight_config::valid_sha256)
+ }
+ 
+@@ -74,7 +78,7 @@
+ 		.as_object_mut()
+ 		.ok_or_else(|| anyhow!("cohort manifest must be an object"))?
+ 		.remove("artifact_id");
+-	Ok(format!("wc3072v1_{}", digest(&serde_json::to_vec(&value)?)))
++	Ok(format!("whiav1_{}", digest(&serde_json::to_vec(&value)?)))
+ }
+ 
+ fn validate(params: &mut PatchParams) -> Result<Value> {
+@@ -118,11 +122,48 @@
+         map.push(TensorMapEntry { tensor_name: member.tensor_name.clone(),
+             dtype: "F32", shape: member.expected_shape.clone() });
+     }
++    hia_words::validate_request(&params.hia_origin)?;
+     let admission = params.plan.validate(&map)?;
+     if serde_json::to_vec(params)?.len() as u64 > MAX_REQUEST_BYTES {
+         bail!("cohort3072 request exceeds explicit 512 KiB bound");
+     }
+     Ok(admission)
++}
++
++
++fn targets(params: &PatchParams) -> Vec<WordTarget> {
++    params.members.iter().flat_map(|member| member.edits.iter().map(|edit| WordTarget {
++        tensor_name: member.tensor_name.clone(), shape: member.expected_shape.clone(),
++        index: edit.index, expected_hex: edit.expected_hex.clone(), replacement_hex: edit.replacement_hex.clone()
++    })).collect()
++}
++
++// Neither forward nor inverse provenance is accepted as an RPC field. Forward
++// records come from the sealed authenticated result; inverse records come from
++// a complete private immutable forward manifest. Status rechecks retention,
++// without claiming that it re-observed HIA or evaluated inverse/model quality.
++fn validate_origin(params: &PatchParams, record: &Value, parent: Option<&str>, restored_sha: Option<&str>) -> Result<()> {
++    match parent {
++        None => {
++            if restored_sha.is_some() { bail!("forward HIA cohort cannot claim inverse identity"); }
++            hia_words::validate_retained(record, &params.hia_origin, &params.expected_sha256, &targets(params))
++        }
++        Some(parent) => {
++            let original = restored_sha.context("inverse lost original source commitment")?;
++            if !valid_id(parent) || record["schema"] != "hepta.weight.hia-native-inverse.v1"
++                || record["kind"] != "native_inverse_of_authenticated_hia_forward"
++                || record["forward_artifact_id"] != parent
++                || record["forward_source_sha256"] != original
++                || record["forward_target_sha256"] != params.expected_sha256
++                || record["forward_manifest_sha256"].as_str().is_none_or(|s| !super::super::weight_config::valid_sha256(s))
++                || record["new_hia_execution"] != false || record["inverse_words_hia_evaluated"] != false
++                || record["behavior_quality_qualified"] != false || record["production_eligible"] != false
++            { bail!("native inverse does not bind one authenticated forward artifact"); }
++            let mut forward = targets(params);
++            for target in &mut forward { std::mem::swap(&mut target.expected_hex, &mut target.replacement_hex); }
++            hia_words::validate_retained(&record["forward_origin"], &params.hia_origin, original, &forward)
++        }
++    }
+ }
+ 
+ fn represented_value(dtype: &str, value: &str) -> Result<f32> {
+@@ -197,7 +238,7 @@
+ async fn journal_directory(state: &Path, request_id: &str) -> Result<PathBuf> {
+ 	let root = state.join("weight-cohort-journal-v1");
+ 	private_directory(&root).await?;
+-	let destination = root.join(format!("f32-3072-v1-{request_id}"));
++	let destination = root.join(format!("f32-hia-v1-{request_id}"));
+ 	if tokio::fs::symlink_metadata(&destination).await.is_err() {
+ 		let mut entries = tokio::fs::read_dir(&root).await?;
+ 		let mut count = 0usize;
+@@ -228,16 +269,31 @@
+ 	.await?;
+ 	let mut manifest: CohortManifest =
+ 		serde_json::from_value(super::super::rea_evidence::parse_unique_json(&bytes)?)?;
+-	if manifest.schema != "hepta.weight.native-cohort3072.v1"
++	if manifest.schema != "hepta.weight.native-hia-cohort.v1"
+ 		|| manifest.artifact_id != id
+ 		|| manifest_id(&manifest)? != id
+ 		|| manifest.source_size_bytes > MAX_MODEL_BYTES
+ 	{
+ 		bail!("cohort manifest identity is inconsistent");
+ 	}
+-	if validate(&mut manifest.request)? != manifest.plan_admission {
++	if validate(&mut manifest.request)? != manifest.proposal_plan_admission {
+ 		bail!("retained plan admission differs from native gate");
+ 	}
++    validate_origin(&manifest.request, &manifest.hia_origin_admission,
++        manifest.parent_artifact_id.as_deref(), manifest.restored_source_sha256.as_deref())?;
++    if let Some(parent_id) = &manifest.parent_artifact_id {
++        let parent_bytes = super::super::rea_files::read_private_bounded(
++            &root.join(parent_id).join("manifest.json"), &[root.to_owned()], MAX_MANIFEST_BYTES).await?;
++        let parent: CohortManifest = serde_json::from_value(
++            super::super::rea_evidence::parse_unique_json(&parent_bytes)?)?;
++        if digest(&parent_bytes) != manifest.hia_origin_admission["forward_manifest_sha256"]
++            || parent.artifact_id != *parent_id || manifest_id(&parent)? != *parent_id
++            || parent.parent_artifact_id.is_some()
++            || parent.target_sha256 != manifest.request.expected_sha256
++            || Some(parent.request.expected_sha256.as_str()) != manifest.restored_source_sha256.as_deref()
++            || parent.hia_origin_admission != manifest.hia_origin_admission["forward_origin"]
++        { bail!("retained HIA inverse differs from the original forward manifest"); }
++    }
+ 	let model = root.join(id).join("model.safetensors");
+ 	let (mut file, before) =
+ 		super::super::rea_files::open_confined(&model, &[root.to_owned()]).await?;
+@@ -305,19 +361,22 @@
+ fn intent_for(manifest: &CohortManifest, roots: &[PathBuf], state: &Path) -> Result<Intent> {
+ 	let implementation = digest(
+ 		&[
+-			include_bytes!("weight_artifact_cohort3072_v1.rs").as_slice(),
++			include_bytes!("weight_artifact_hia_cohort_v1.rs").as_slice(),
+ 			include_bytes!("weight_artifact_cohort.rs").as_slice(),
+ 			include_bytes!("weight_edit_plan_v1.rs").as_slice(),
+ 			include_bytes!("weight_tensor_cohort3072_v1.rs").as_slice(),
+ 			include_bytes!("weight_norm_cohort3072_v1.rs").as_slice(),
+ 			include_bytes!("weight_artifact.rs").as_slice(),
++			include_bytes!("hia_weight_origin_v1.rs").as_slice(),
++			include_bytes!("hia_provider.rs").as_slice(),
++			include_bytes!("weight_hia_measurements_v1.rs").as_slice(),
+ 			include_bytes!("weight_tensor.rs").as_slice(),
+ 			include_bytes!("weight_norm.rs").as_slice(),
+ 		]
+ 		.concat(),
+ 	);
+ 	Ok(Intent {
+-		schema: "hepta.weight.cohort3072-intent.v1".into(),
++		schema: "hepta.weight.hia-cohort-intent.v1".into(),
+ 		request_digest: digest(&serde_json::to_vec(
+ 			&json!({"request":manifest.request,"roots":roots,"state":state,"implementation":implementation,"parent":manifest.parent_artifact_id,"restored_sha":manifest.restored_source_sha256}),
+ 		)?),
+@@ -332,11 +391,13 @@
+ 	state: &Path,
+ 	parent: Option<String>,
+ 	restored_sha: Option<String>,
++    hia_origin_admission: Value,
+ ) -> Result<Value> {
+ 	if !cfg!(target_os = "linux") {
+ 		bail!("native cohort publication requires Linux");
+ 	}
+-	let plan_admission = validate(&mut params)?;
++	let proposal_plan_admission = validate(&mut params)?;
++    validate_origin(&params, &hia_origin_admission, parent.as_deref(), restored_sha.as_deref())?;
+ 	let (mut source, before) =
+ 		super::super::rea_files::open_confined(Path::new(&params.path), roots).await?;
+ 	if before.len() > MAX_MODEL_BYTES {
+@@ -388,7 +449,7 @@
+ 		bail!("cohort base compare failed or inverse failed original checkpoint identity");
+ 	}
+ 	let mut manifest = CohortManifest {
+-		schema: "hepta.weight.native-cohort3072.v1".into(),
++		schema: "hepta.weight.native-hia-cohort.v1".into(),
+ 		artifact_id: String::new(),
+ 		request: params,
+ 		source_size_bytes: before.len(),
+@@ -396,7 +457,8 @@
+ 		patches,
+ 		stored_parameter_global_budget: serde_json::to_value(global)?,
+ 		member_stored_budgets: member_budgets,
+-		plan_admission,
++		proposal_plan_admission,
++        hia_origin_admission,
+ 		parent_artifact_id: parent,
+ 		restored_source_sha256: restored_sha,
+ 		changed_bytes: changed,
+@@ -459,12 +521,12 @@
+ 		bail!("cohort post-publication readback disagrees");
+ 	}
+ 	let outcome = serde_json::to_vec(
+-		&json!({"schema":"hepta.weight.cohort3072-outcome.v1","intent":intent,"target_sha256":saved.target_sha256,"all_members_verified":true}),
++		&json!({"schema":"hepta.weight.hia-cohort-outcome.v1","intent":intent,"target_sha256":saved.target_sha256,"all_members_verified":true}),
+ 	)?;
+ 	write_record(&journal, "outcome.json", &outcome).await?;
+ 	unchanged(&before, &source.metadata().await?)?;
+ 	Ok(
+-		json!({"schema":"hepta.weight.native-cohort3072-receipt.v1","artifact_id":saved.artifact_id,
++		json!({"schema":"hepta.weight.native-hia-cohort-receipt.v1","artifact_id":saved.artifact_id,
+ 		"artifact_path":destination.join("model.safetensors"),"manifest_path":destination.join("manifest.json"),
+ 		"journal_path":journal,"source_sha256":saved.request.expected_sha256,"sha256":saved.target_sha256,
+ 		"changed_bytes":saved.changed_bytes,"members":saved.patches.len(),"stored_parameter_global_budget":saved.stored_parameter_global_budget,
+@@ -472,7 +534,9 @@
+ 		"units_hex":saved.stored_parameter_global_budget["squared_update_units_hex"],"unit_exponent":-298},
+ 		"effective_parent_delta_squared":{"status":"not_evaluated"},
+ 		"behavior_quality":{"status":"not_evaluated","qualified":false},
+-		"plan_admission":saved.plan_admission,
++		"proposal_plan_admission":saved.proposal_plan_admission,
++        "hia_origin_admission":saved.hia_origin_admission,
++        "hia_origin_status":"authenticated_at_admission_retained_record",
+ 		"training_policy":saved.request.plan.training_policy,"effective_weight_budget_verified":false,
+ 		"optimizer_state_migrated":false,"all_members_verified":true,"reused":reused,
+ 		"recovered_publication":reused && !completed,"source_modified":false,
+@@ -509,13 +573,17 @@
+ 	.context("cohort owner task failed; reconcile the same request")?
+ }
+ 
+-pub async fn patch(params: PatchParams) -> Result<String> {
++pub async fn patch(mut params: PatchParams) -> Result<String> {
+ 	let config = super::super::runtime::runtime_config()?;
+ 	let roots = config.controller_workspace_roots.clone();
+ 	let state = config.state_dir.clone();
++    validate(&mut params)?;
++    let targets = targets(&params);
+ 	let guards = super::cohort::owner_guards().await?;
+-	let operation =
+-		async move { apply_with_roots(params, &roots, &state, None, None).await };
++	let operation = async move {
++        let verified = hia_words::admit(&params.hia_origin, &params.expected_sha256, &targets, &roots).await?;
++        apply_with_roots(params, &roots, &state, None, None, verified.into_record()).await
++    };
+ 	let result = tokio::time::timeout(Duration::from_secs(300), retained_transaction(guards, operation))
+ 		.await.context("cohort response deadline exceeded; the admitted owner task may still finish; reconcile only the same request identity")??;
+ 	Ok(serde_json::to_string(&result)?)
+@@ -530,6 +598,17 @@
+ 	if saved.parent_artifact_id.is_some() {
+ 		bail!("a restored cohort cannot be restored again");
+ 	}
++    let inverse_origin = json!({
++        "schema":"hepta.weight.hia-native-inverse.v1",
++        "kind":"native_inverse_of_authenticated_hia_forward",
++        "forward_artifact_id":saved.artifact_id,
++        "forward_manifest_sha256":digest(&serde_json::to_vec(&saved)?),
++        "forward_source_sha256":saved.request.expected_sha256,
++        "forward_target_sha256":saved.target_sha256,
++        "forward_origin":saved.hia_origin_admission,
++        "new_hia_execution":false,"inverse_words_hia_evaluated":false,
++        "behavior_quality_qualified":false,"production_eligible":false
++    });
+ 	let mut request = saved.request;
+ 	request.request_id = params.request_id;
+ 	request.path = root
+@@ -550,6 +629,7 @@
+ 		state,
+ 		Some(params.artifact_id),
+ 		Some(original_sha),
++        inverse_origin,
+ 	)
+ 	.await
+ }
+@@ -578,7 +658,7 @@
+         bail!("invalid cohort3072 observation request identity");
+     }
+     let unknown = |observation: &str| json!({
+-        "schema":"hepta.weight.cohort3072-status.v1",
++        "schema":"hepta.weight.hia-cohort-status.v1",
+         "request_id":params.request_id,
+         "observation":observation,
+         "completed":false,
+@@ -595,7 +675,7 @@
+     if !observed_private_directory(&journal_root).await? {
+         return Ok(unknown("journal_root_absent_this_read"));
+     }
+-    let journal = journal_root.join(format!("f32-3072-v1-{}", params.request_id));
++    let journal = journal_root.join(format!("f32-hia-v1-{}", params.request_id));
+     if !observed_private_directory(&journal).await? {
+         return Ok(unknown("request_journal_absent_this_read"));
+     }
+@@ -610,7 +690,7 @@
+     let raw = super::super::rea_files::read_private_bounded(
+         &intent_path, &[journal.clone()], MAX_MANIFEST_BYTES).await?;
+     let intent: Intent = serde_json::from_value(super::super::rea_evidence::parse_unique_json(&raw)?)?;
+-    if intent.schema != "hepta.weight.cohort3072-intent.v1"
++    if intent.schema != "hepta.weight.hia-cohort-intent.v1"
+         || !valid_id(&intent.artifact_id)
+         || !super::super::weight_config::valid_sha256(&intent.request_digest)
+         || !super::super::weight_config::valid_sha256(&intent.manifest_sha256)
+@@ -640,13 +720,13 @@
+     }
+     if completed {
+         let expected = serde_json::to_vec(&json!({
+-            "schema":"hepta.weight.cohort3072-outcome.v1", "intent":intent,
++            "schema":"hepta.weight.hia-cohort-outcome.v1", "intent":intent,
+             "target_sha256":saved.target_sha256, "all_members_verified":true
+         }))?;
+         read_exact_record(&outcome_path, &journal, &expected).await?;
+     }
+     Ok(json!({
+-        "schema":"hepta.weight.cohort3072-status.v1",
++        "schema":"hepta.weight.hia-cohort-status.v1",
+         "request_id":params.request_id,
+         "observation":if completed {"completed_and_full_artifact_verified"} else {"published_without_retained_outcome"},
+         "completed":completed,
+@@ -657,7 +737,9 @@
+ 		"units_hex":saved.stored_parameter_global_budget["squared_update_units_hex"],"unit_exponent":-298},
+ 		"effective_parent_delta_squared":{"status":"not_evaluated"},
+ 		"behavior_quality":{"status":"not_evaluated","qualified":false},
+-        "plan_admission":saved.plan_admission,
++        "proposal_plan_admission":saved.proposal_plan_admission,
++        "hia_origin_admission":saved.hia_origin_admission,
++        "hia_origin_status":"authenticated_at_admission_retained_record",
+         "all_artifact_bytes_verified":true,
+         "new_dispatch_authorized":false,
+         "recovery_performed":false,
+@@ -675,6 +757,6 @@
+ }
+ 
+ #[cfg(test)]
+-#[path = "weight_artifact_cohort3072_v1_tests.rs"]
++#[path = "weight_artifact_hia_cohort_v1_tests.rs"]
+ mod tests;
+ 

@@ -1,0 +1,160 @@
+{
+  "schema": "pft.feature-uncertainty.synthetic.v1",
+  "source_sha256": "91d7fd64a7130cb1cfec425d9dadde4dfbd35594c14dc9aeb24b97634683cd41",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "binary_exact_solution": {
+    "rho": 0.95,
+    "epsilon": 0.1,
+    "epsilon_protection": 0.01,
+    "nominal_update": [
+      2.9444389791664394,
+      0.0
+    ],
+    "robust_update": [
+      3.271598865740488,
+      0.0
+    ],
+    "nominal_probability": 0.9499999999999998,
+    "worst_nominal_probability": 0.9340106873436208,
+    "worst_robust_probability": 0.9499999999999998,
+    "robust_energy": 5.351679569157224,
+    "minimum_required_protection_drift": 0.03271598865740488,
+    "tau_0_04_feasible": true,
+    "tau_0_02_infeasible": true,
+    "epsilon_1_zero_feature_probability": 0.5,
+    "passed": true,
+    "equality_tolerance_is_for_synthetic_formula_only": 1e-14
+  },
+  "full_vocabulary_upper": [
+    {
+      "name": "ua",
+      "sampled_max_nll": 2.2931851808870465,
+      "support_upper": 2.300500906526983,
+      "compressed_upper": 2.3358659183069164,
+      "directions": 257,
+      "passed": true
+    },
+    {
+      "name": "ub",
+      "sampled_max_nll": 1.7826672399360484,
+      "support_upper": 1.7892213751860635,
+      "compressed_upper": 1.8628031064956005,
+      "directions": 257,
+      "passed": true
+    },
+    {
+      "name": "midpoint",
+      "sampled_max_nll": 2.0267840367698073,
+      "support_upper": 2.0346939157217445,
+      "compressed_upper": 2.088160029666637,
+      "directions": 257,
+      "passed": true
+    }
+  ],
+  "fixed_jensen_checks": [
+    {
+      "alpha": 0.0,
+      "jensen_gaps": {
+        "support": 0.0,
+        "compressed": 0.0
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.1,
+      "jensen_gaps": {
+        "support": -0.0037894483855727135,
+        "compressed": -0.003901524645733234
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.2,
+      "jensen_gaps": {
+        "support": -0.0066663162800242315,
+        "compressed": -0.006998641112329729
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.30000000000000004,
+      "jensen_gaps": {
+        "support": -0.008675541742206194,
+        "compressed": -0.009258860704524086
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.4,
+      "jensen_gaps": {
+        "support": -0.009836636035448043,
+        "compressed": -0.01065718979143293
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.5,
+      "jensen_gaps": {
+        "support": -0.010167225134778413,
+        "compressed": -0.011174482734621627
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.6000000000000001,
+      "jensen_gaps": {
+        "support": -0.009686086524077542,
+        "compressed": -0.010794652993166398
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.7000000000000001,
+      "jensen_gaps": {
+        "support": -0.008412064216756221,
+        "compressed": -0.009502411800335953
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.8,
+      "jensen_gaps": {
+        "support": -0.006362814993313037,
+        "compressed": -0.007282348473015343
+      },
+      "passed": true
+    },
+    {
+      "alpha": 0.9,
+      "jensen_gaps": {
+        "support": -0.003554168075188713,
+        "compressed": -0.0041193536026513655
+      },
+      "passed": true
+    },
+    {
+      "alpha": 1.0,
+      "jensen_gaps": {
+        "support": 0.0,
+        "compressed": 0.0
+      },
+      "passed": true
+    }
+  ],
+  "exact_protection_support": {
+    "formula": 0.193799686519606,
+    "attaining_value": 0.193799686519606,
+    "ellipsoid_radius_squared": 0.0063999999999999994,
+    "passed": true
+  },
+  "model_calls": 0,
+  "physical_owner_jobs": 0,
+  "hia_executions": 0,
+  "observed_real_model_error_radius_estimated": false,
+  "all_passed": true,
+  "scientific_scope": "Synthetic formula/bound checks only; analytical proof gives universal claims, not finite direction sampling.",
+  "wall_seconds": 0.017324633000043832
+}

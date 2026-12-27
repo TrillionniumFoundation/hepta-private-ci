@@ -1,0 +1,83 @@
+{
+  "schema": "pft.actual-v3-deployment-checks.v1",
+  "source_commit": "e398b3b60d008d7ec281a48577fdc805ed896707",
+  "source_freeze_sha256": "9ce711d8cd7f2f2a43486d9767d23c9cb8709c5112846bd753e276cfcc3b2ccb",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "checks": [
+    {
+      "name": "preflight",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-u",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v3-fresh-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual_v3_fresh_features/execute_registered.py",
+        "--model",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/model/pythia-14m",
+        "--case-id",
+        "case_01",
+        "--source-commit",
+        "e398b3b60d008d7ec281a48577fdc805ed896707",
+        "--check-only"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.096989830955863,
+      "stdout_sha256": "6b4e6002160e56163b3b3f8fd4280d46918c5e0122333846aa1909d52c19faf2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "preflight": {
+        "registered_bytes_verified": true,
+        "case_id": "case_01",
+        "source_commit": "e398b3b60d008d7ec281a48577fdc805ed896707",
+        "source_freeze_sha256": "9ce711d8cd7f2f2a43486d9767d23c9cb8709c5112846bd753e276cfcc3b2ccb",
+        "actual_npz_reads": 0,
+        "actual_model_runs": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "inherited_mocks",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-u",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v3-fresh-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual_v3_fresh_features/test_actual_runner.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.4807032628450543,
+      "stdout_sha256": "f60cc839198a0cecb688c83a36468191c3a8ae2112f57d04dba3bca0dba5dcdd",
+      "stderr_sha256": "3f5742fe9848cf45b60a287734a6c2dc11c6b1ddd0714ea42502132b599889b5",
+      "expected_tests": 19,
+      "tests_run": 19,
+      "passed": true
+    },
+    {
+      "name": "fresh_integration",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "-u",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-actual-v3-fresh-execution-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual_v3_fresh_features/test_fresh_design_integration.py"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.14817171008326113,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4ffcd184916f8c2366c4b331b12a8f3f5301f71b1aaff78d09654324b3d69b34",
+      "expected_tests": 11,
+      "tests_run": 11,
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "actual_model_runs": 0,
+  "registered_npz_members_opened": 0,
+  "started_utc": "2026-12-21T03:22:50.157802+00:00",
+  "reason": "Fresh V3 source and lifecycle require all 19 mock and 11 integration checks once in the selected ROG environment.",
+  "sources_unchanged": true,
+  "finished_utc": "2026-12-21T03:22:51.884817+00:00"
+}

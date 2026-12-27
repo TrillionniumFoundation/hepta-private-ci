@@ -1,0 +1,9 @@
+{
+  "schema": "hepta.wsp.r22.t6-common-bias.pre-execution-clarification.v1",
+  "base_protocol_sha256": "7f2a2d68df11b48fdaf0221541ef19cb219c59a836f335c7c6699fdb229f3874",
+  "when": "Before any new fine-grained input decoding or new scientific execution",
+  "grid_rounding": "Grid offsets use one F64 addition. Endpoints are clamped to the nearest representable inward bounds satisfying exact |b-base|<=4. Zero offset preserves the original F64 word, including signed zero. Threshold neighbors are filtered by the same exact domain. This deterministic implementation clarification uses no experiment outcomes.",
+  "shadow": "An owned copy permits only its final8 bytes to change. Finally restores only an exact base/candidate/known prefix of this eight-byte write intent; an unrelated image or different length is preserved and rejected. Ordinary exception recovery is exercised separately. No unconditional fsync/power-loss/hard-kill recovery guarantee is asserted here; the native transaction fault suite is a separate implementation.",
+  "unchanged_scientific_family_and_objectives": true,
+  "production_writes": 0
+}

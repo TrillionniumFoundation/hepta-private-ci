@@ -1,0 +1,391 @@
+diff --git a/scripts/hepta_cells/native_persistent_runtime.py b/scripts/hepta_cells/native_persistent_runtime.py
+index 828cd1e..6090a57 100644
+--- a/scripts/hepta_cells/native_persistent_runtime.py
++++ b/scripts/hepta_cells/native_persistent_runtime.py
+@@ -16,34 +16,116 @@ ABI = "hepta.hia.persistent-register-q24.v1"
+ LIMIT, MAX = 8 << 24, (1 << 63) - 1
+ HEADER = struct.Struct("<8Q")
+ OPCODES = {"write": 1, "hold": 2, "read": 3, "reset": 4}
+-REJECTIONS = {0xFFFFFFFF: "invalid_frame", 0xFFFFFFFE: "stale_kernel_state",
+-              0xFFFFFFFD: "occupied_write", 0xFFFFFFFC: "counter_exhausted"}
++REJECTIONS = {
++    0xFFFFFFFF: "invalid_frame",
++    0xFFFFFFFE: "stale_kernel_state",
++    0xFFFFFFFD: "occupied_write",
++    0xFFFFFFFC: "counter_exhausted",
++}
+ 
+ 
+ def decode_checkpoint(raw):
+     if type(raw) is not bytes or len(raw) < 64:
+         raise CellError("persistent checkpoint header is missing")
+-    schema, width, generation, epoch, revision, sequence, present, reserved = HEADER.unpack_from(raw)
+-    if (schema != 1 or not 1 <= width <= 64 or len(raw) != 64 + 4 * width
+-            or not 1 <= generation <= MAX or not 1 <= epoch <= MAX
+-            or not 0 <= revision <= MAX or not revision <= sequence <= MAX
+-            or epoch > revision + 1 or present not in (0, 1) or reserved != 0
+-            or (revision == 0 and (epoch, sequence, present) != (1, 0, 0))):
++    schema, width, generation, epoch, revision, sequence, present, reserved = (
++        HEADER.unpack_from(raw)
++    )
++    if (
++        schema != 1
++        or not 1 <= width <= 64
++        or len(raw) != 64 + 4 * width
++        or not 1 <= generation <= MAX
++        or not 1 <= epoch <= MAX
++        or not 0 <= revision <= MAX
++        or not revision <= sequence <= MAX
++        or epoch > revision + 1
++        or present not in (0, 1)
++        or reserved != 0
++        or (revision == 0 and (epoch, sequence, present) != (1, 0, 0))
++    ):
+         raise CellError("persistent checkpoint fields are invalid")
+     values = list(struct.unpack_from("<" + "i" * width, raw, 64))
+     if any(abs(value) > LIMIT or (not present and value != 0) for value in values):
+         raise CellError("persistent checkpoint values are invalid")
+-    return dict(width=width, generation=generation, memory_epoch=epoch,
+-                revision=revision, request_sequence=sequence, present=present, values_q24=values)
++    return dict(
++        width=width,
++        generation=generation,
++        memory_epoch=epoch,
++        revision=revision,
++        request_sequence=sequence,
++        present=present,
++        values_q24=values,
++    )
+ 
+ 
+ def initial_checkpoint(width, generation):
+-    if (type(width) is not int or not 1 <= width <= 64
+-            or type(generation) is not int or not 1 <= generation <= MAX):
++    if (
++        type(width) is not int
++        or not 1 <= width <= 64
++        or type(generation) is not int
++        or not 1 <= generation <= MAX
++    ):
+         raise CellError("persistent register shape or generation is invalid")
+     return HEADER.pack(1, width, generation, 1, 0, 0, 0, 0) + bytes(4 * width)
+ 
+ 
++def validate_completed_frame(source, workspace, output):
++    """Check all returned bytes against the admitted register operation.
++
++    This validates the actual native proposal; it never replaces that proposal
++    with a host-produced state or readout and never commits owner state.
++    """
++    old = decode_checkpoint(source)
++    width = old["width"]
++    if (
++        type(workspace) is not bytes
++        or len(workspace) != len(source)
++        or type(output) is not bytes
++        or len(output) != 80 + 8 * width
++    ):
++        raise CellError("persistent completed frame has the wrong shape")
++    schema, operation, generation, epoch, revision, sequence, target, reserved = (
++        HEADER.unpack_from(workspace)
++    )
++    values = list(struct.unpack_from("<" + "i" * width, workspace, 64))
++    if (
++        schema != 1
++        or operation not in OPCODES.values()
++        or reserved != 0
++        or (generation, epoch, revision)
++        != (old["generation"], old["memory_epoch"], old["revision"])
++        or revision == MAX
++        or not old["request_sequence"] < sequence <= MAX
++        or target != epoch + (operation == OPCODES["reset"])
++        or target > MAX
++        or any(
++            abs(value) > LIMIT or (operation != OPCODES["write"] and value != 0)
++            for value in values
++        )
++        or (operation == OPCODES["write"] and old["present"])
++    ):
++        raise CellError("persistent accepted a command outside its admitted profile")
++    retained, present = old["values_q24"], old["present"]
++    if operation == OPCODES["write"]:
++        retained, present = values, 1
++    elif operation == OPCODES["reset"]:
++        retained, present = [0] * width, 0
++    checkpoint = HEADER.pack(
++        1, width, generation, target, revision + 1, sequence, present, 0
++    )
++    checkpoint += struct.pack("<" + "i" * width, *retained)
++    read_valid, read_epoch, read_values = 0, 0, [0] * width
++    if operation == OPCODES["read"]:
++        read_valid, read_epoch, read_values = old["present"], epoch, old["values_q24"]
++    expected = struct.pack("<QQ", read_valid, read_epoch) + checkpoint
++    expected += struct.pack("<" + "i" * width, *read_values)
++    if output != expected:
++        raise CellError(
++            "persistent actual completed frame differs from its admitted operation"
++        )
++    return output[16 : 80 + 4 * width]
++
++
+ class NativePersistentRuntime:
+     __slots__ = ("_library_sha256", "_library", "_function", "calls", "native_ns")
+ 
+@@ -72,28 +154,39 @@ class NativePersistentRuntime:
+             raise CellError("persistent command frame length differs")
+         output = b"\x6d" * (80 + 8 * width)
+         originals, guard = (source, output, workspace), b"\xa7" * 16
+-        buffers = [ctypes.create_string_buffer(guard + raw + guard) for raw in originals]
+-        args = [value for buf, raw in zip(buffers, originals, strict=True)
+-                for value in (ctypes.addressof(buf) + 16, len(raw))]
++        buffers = [
++            ctypes.create_string_buffer(guard + raw + guard) for raw in originals
++        ]
++        args = [
++            value
++            for buf, raw in zip(buffers, originals, strict=True)
++            for value in (ctypes.addressof(buf) + 16, len(raw))
++        ]
+         self.calls += 1
+         started = time.perf_counter_ns()
+         status = self._function(*args)
+         self.native_ns += time.perf_counter_ns() - started
+-        after = [bytes(buf)[16:16 + len(raw)] for buf, raw in zip(buffers, originals, strict=True)]
+-        if (any(bytes(buf)[:16] != guard or bytes(buf)[16 + len(raw):32 + len(raw)] != guard
+-                for buf, raw in zip(buffers, originals, strict=True))
+-                or after[0] != source or after[2] != workspace):
+-            raise CellError("persistent native call changed an input or buffer boundary")
++        after = [
++            bytes(buf)[16 : 16 + len(raw)]
++            for buf, raw in zip(buffers, originals, strict=True)
++        ]
++        if (
++            any(
++                bytes(buf)[:16] != guard
++                or bytes(buf)[16 + len(raw) : 32 + len(raw)] != guard
++                for buf, raw in zip(buffers, originals, strict=True)
++            )
++            or after[0] != source
++            or after[2] != workspace
++        ):
++            raise CellError(
++                "persistent native call changed an input or buffer boundary"
++            )
+         if status in REJECTIONS:
+             if after[1] != output:
+                 raise CellError("persistent native rejection wrote output")
+         elif status == len(output):
+-            new_state = decode_checkpoint(after[1][16:80 + 4 * width])
+-            _, _, generation, _, revision, sequence, target, _ = HEADER.unpack_from(workspace)
+-            if ((new_state["width"], new_state["generation"], new_state["memory_epoch"],
+-                 new_state["revision"], new_state["request_sequence"])
+-                    != (width, generation, target, revision + 1, sequence)):
+-                raise CellError("persistent native result changed the admitted frame binding")
++            validate_completed_frame(source, workspace, after[1])
+         else:
+             raise CellError("persistent native status is unknown")
+         return status, after[1]
+diff --git a/scripts/hepta_cells/test_native_persistent_semantics.py b/scripts/hepta_cells/test_native_persistent_semantics.py
+new file mode 100644
+index 0000000..b8b9031
+--- /dev/null
++++ b/scripts/hepta_cells/test_native_persistent_semantics.py
+@@ -0,0 +1,198 @@
++"""Fault-injected native returns must not become committed memory proposals."""
++
++import ctypes
++import struct
++import unittest
++
++from .component_types import CellError
++from .native_persistent_runtime import (
++    HEADER,
++    LIMIT,
++    MAX,
++    NativePersistentRuntime,
++    initial_checkpoint,
++)
++
++
++def frame(values, epoch=1, revision=1, sequence=1, present=1):
++    return HEADER.pack(
++        1, len(values), 7, epoch, revision, sequence, present, 0
++    ) + struct.pack("<" + "i" * len(values), *values)
++
++
++def command(source, operation, values=None, sequence=None, target=None):
++    _, width, generation, epoch, revision, old_sequence, _, _ = HEADER.unpack_from(
++        source
++    )
++    return HEADER.pack(
++        1,
++        operation,
++        generation,
++        epoch,
++        revision,
++        old_sequence + 1 if sequence is None else sequence,
++        epoch + (operation == 4) if target is None else target,
++        0,
++    ) + struct.pack("<" + "i" * width, *([0] * width if values is None else values))
++
++
++def completed(state, read_valid=0, read_epoch=0, read_values=None):
++    width = HEADER.unpack_from(state)[1]
++    return (
++        struct.pack("<QQ", read_valid, read_epoch)
++        + state
++        + struct.pack(
++            "<" + "i" * width, *([0] * width if read_values is None else read_values)
++        )
++    )
++
++
++def injected_runtime(output):
++    # Deliberately injected return bytes test the transport validator. This is
++    # neither a substitute native qualification nor a production component.
++    def native_return(_source, _source_len, destination, length, _work, _work_len):
++        if length != len(output):
++            raise AssertionError("test returned an incorrectly sized fixture")
++        ctypes.memmove(destination, output, length)
++        return length
++
++    runtime = object.__new__(NativePersistentRuntime)
++    runtime._function = native_return
++    runtime.calls = runtime.native_ns = 0
++    return runtime
++
++
++class PersistentCompletedSemanticsTests(unittest.TestCase):
++    def test_corrupted_success_cannot_publish_memory_or_readout(self):
++        empty, occupied = initial_checkpoint(1, 7), frame([17])
++        read_state = frame([17], revision=2, sequence=2)
++        cases = [
++            ("write_value", empty, command(empty, 1, [17]), completed(frame([18]))),
++            (
++                "write_present",
++                empty,
++                command(empty, 1, [0]),
++                completed(frame([0], present=0)),
++            ),
++            (
++                "hold_value",
++                occupied,
++                command(occupied, 2),
++                completed(frame([18], revision=2, sequence=2)),
++            ),
++            (
++                "hold_cleared",
++                occupied,
++                command(occupied, 2),
++                completed(frame([0], revision=2, sequence=2, present=0)),
++            ),
++            (
++                "read_valid",
++                occupied,
++                command(occupied, 3),
++                completed(read_state, 0, 1, [17]),
++            ),
++            (
++                "read_invalid_boolean",
++                occupied,
++                command(occupied, 3),
++                completed(read_state, 2, 1, [17]),
++            ),
++            (
++                "read_epoch",
++                occupied,
++                command(occupied, 3),
++                completed(read_state, 1, 2, [17]),
++            ),
++            (
++                "read_value",
++                occupied,
++                command(occupied, 3),
++                completed(read_state, 1, 1, [18]),
++            ),
++            (
++                "hold_read_prefix",
++                occupied,
++                command(occupied, 2),
++                completed(read_state, 1, 1, [17]),
++            ),
++            (
++                "write_read_suffix",
++                empty,
++                command(empty, 1, [17]),
++                completed(frame([17]), read_values=[17]),
++            ),
++            (
++                "reset_retained",
++                occupied,
++                command(occupied, 4),
++                completed(frame([17], epoch=2, revision=2, sequence=2)),
++            ),
++            (
++                "reset_present",
++                occupied,
++                command(occupied, 4),
++                completed(frame([0], epoch=2, revision=2, sequence=2)),
++            ),
++        ]
++        for name, source, workspace, output in cases:
++            with self.subTest(name=name):
++                runtime = injected_runtime(output)
++                with self.assertRaises(CellError):
++                    runtime.transition(source, workspace)
++                self.assertEqual(runtime.calls, 1)
++
++    def test_success_for_rejected_command_is_refused(self):
++        source = frame([17])
++        cases = [
++            (command(source, 1, [20]), frame([20], revision=2, sequence=2)),
++            (command(source, 2, [1]), frame([17], revision=2, sequence=2)),
++            (command(source, 2, sequence=1), frame([17], revision=2, sequence=1)),
++            (
++                command(source, 2, target=2),
++                frame([17], epoch=2, revision=2, sequence=2),
++            ),
++            (command(source, 5), frame([17], revision=2, sequence=2)),
++        ]
++        for workspace, state in cases:
++            with self.subTest(command=workspace.hex()):
++                with self.assertRaises(CellError):
++                    injected_runtime(completed(state)).transition(source, workspace)
++
++    def test_exact_operations_and_sequence_jumps_remain_accepted(self):
++        for width in (1, 5, 64):
++            values = ([LIMIT, -LIMIT, 1, -1, 0] * 13)[:width]
++            empty = initial_checkpoint(width, 7)
++            states = [
++                empty,
++                frame(values, sequence=9),
++                frame(values, revision=2, sequence=11),
++                frame(values, revision=3, sequence=MAX - 1),
++                frame([0] * width, epoch=2, revision=4, sequence=MAX, present=0),
++            ]
++            for index, op in enumerate((1, 2, 3, 4)):
++                output = completed(
++                    states[index + 1],
++                    1 if op == 3 else 0,
++                    1 if op == 3 else 0,
++                    values if op == 3 else None,
++                )
++                workspace = command(
++                    states[index],
++                    op,
++                    values if op == 1 else None,
++                    sequence=HEADER.unpack_from(states[index + 1])[5],
++                )
++                self.assertEqual(
++                    injected_runtime(output).transition(states[index], workspace),
++                    (len(output), output),
++                )
++            empty_read = completed(frame([0] * width, present=0), read_epoch=1)
++            self.assertEqual(
++                injected_runtime(empty_read).transition(empty, command(empty, 3)),
++                (len(empty_read), empty_read),
++            )
++
++
++if __name__ == "__main__":
++    unittest.main()

@@ -1,0 +1,2368 @@
+{
+  "new_numerical_execution": 0,
+  "rows": [
+    {
+      "attempts": [
+        {
+          "exception": "bounded planner logical work; no plan returned",
+          "exception_type": "BudgetExceeded",
+          "implementation": "generic",
+          "outcome": "BudgetExceeded",
+          "plan_wall_ns": 877559
+        },
+        {
+          "exception": "fixed HOLD logical work; no evaluation returned",
+          "exception_type": "BudgetExceeded",
+          "implementation": "hold",
+          "outcome": "BudgetExceeded",
+          "plan_wall_ns": 137770
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 0,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 128,
+        "memory": {
+          "first": 0,
+          "latest": 0,
+          "valid": true
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": 0,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": 0,
+        "root_mass": "1"
+      },
+      "sequence": 3204
+    },
+    {
+      "attempts": [
+        {
+          "implementation": "generic",
+          "outcome": "returned",
+          "plan_wall_ns": 2383549,
+          "result": {
+            "action": null,
+            "candidate": 0,
+            "candidate_gap_upper": "3280201532091/41943040000",
+            "counters": [
+              [
+                "adapter_comparisons",
+                10
+              ],
+              [
+                "adapter_scalar_checks",
+                22
+              ],
+              [
+                "adapter_work_units",
+                35
+              ],
+              [
+                "finite_work_units",
+                177
+              ],
+              [
+                "geometric_terms",
+                3
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                40
+              ],
+              [
+                "post_used_units",
+                20
+              ],
+              [
+                "total_work_units",
+                212
+              ]
+            ],
+            "finite": {
+              "action": 0,
+              "candidate": 0,
+              "candidate_gap_upper": "0",
+              "counters": [
+                [
+                  "allocated_nodes",
+                  13
+                ],
+                [
+                  "expansions",
+                  13
+                ],
+                [
+                  "heap_operations",
+                  26
+                ],
+                [
+                  "interval_child_terms",
+                  75
+                ],
+                [
+                  "latent_edge_visits",
+                  4
+                ],
+                [
+                  "logical_node_row_references",
+                  13
+                ],
+                [
+                  "loss_tag_terms",
+                  39
+                ],
+                [
+                  "node_allocations",
+                  13
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  39
+                ],
+                [
+                  "root_scaling_terms",
+                  7
+                ],
+                [
+                  "work_units",
+                  177
+                ]
+              ],
+              "expanded_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "lower": [
+                "1245749043/104857600000",
+                "1665179043/104857600000",
+                "23259552593/104857600000"
+              ],
+              "normalized_regret_upper": "0",
+              "positive_mass": true,
+              "status": "exact_action",
+              "stop_reason": "tree_exhausted",
+              "upper": [
+                "1245749043/104857600000",
+                "1665179043/104857600000",
+                "23259552593/104857600000"
+              ]
+            },
+            "lower": [
+              "209715/524288",
+              "4236243/10485760",
+              "1279136071/2097152000"
+            ],
+            "normalized_regret_upper": "3280201532091/41943040000",
+            "positive_mass": true,
+            "repeated_regret_upper": "3280201532091/419430400",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 0,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "0",
+                      "0",
+                      "1",
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 0,
+                "latest": 0,
+                "valid": true
+              },
+              0,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "tail_lower": "40697250957/104857600000",
+            "tail_upper": "16482402162369/209715200000",
+            "upper": [
+              "3296978732091/41943040000",
+              "3297146504091/41943040000",
+              "3305784253511/41943040000"
+            ]
+          }
+        },
+        {
+          "exception": "bounded planner logical work; no plan returned",
+          "exception_type": "BudgetExceeded",
+          "implementation": "hold",
+          "outcome": "BudgetExceeded",
+          "plan_wall_ns": 556960
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 0,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 256,
+        "memory": {
+          "first": 0,
+          "latest": 0,
+          "valid": true
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": 0,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": 0,
+        "root_mass": "1"
+      },
+      "sequence": 3205
+    },
+    {
+      "attempts": [
+        {
+          "implementation": "generic",
+          "outcome": "returned",
+          "plan_wall_ns": 2504039,
+          "result": {
+            "action": null,
+            "candidate": 0,
+            "candidate_gap_upper": "3280201532091/41943040000",
+            "counters": [
+              [
+                "adapter_comparisons",
+                10
+              ],
+              [
+                "adapter_scalar_checks",
+                22
+              ],
+              [
+                "adapter_work_units",
+                35
+              ],
+              [
+                "finite_work_units",
+                177
+              ],
+              [
+                "geometric_terms",
+                3
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                40
+              ],
+              [
+                "post_used_units",
+                20
+              ],
+              [
+                "total_work_units",
+                212
+              ]
+            ],
+            "finite": {
+              "action": 0,
+              "candidate": 0,
+              "candidate_gap_upper": "0",
+              "counters": [
+                [
+                  "allocated_nodes",
+                  13
+                ],
+                [
+                  "expansions",
+                  13
+                ],
+                [
+                  "heap_operations",
+                  26
+                ],
+                [
+                  "interval_child_terms",
+                  75
+                ],
+                [
+                  "latent_edge_visits",
+                  4
+                ],
+                [
+                  "logical_node_row_references",
+                  13
+                ],
+                [
+                  "loss_tag_terms",
+                  39
+                ],
+                [
+                  "node_allocations",
+                  13
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  39
+                ],
+                [
+                  "root_scaling_terms",
+                  7
+                ],
+                [
+                  "work_units",
+                  177
+                ]
+              ],
+              "expanded_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "lower": [
+                "1245749043/104857600000",
+                "1665179043/104857600000",
+                "23259552593/104857600000"
+              ],
+              "normalized_regret_upper": "0",
+              "positive_mass": true,
+              "status": "exact_action",
+              "stop_reason": "tree_exhausted",
+              "upper": [
+                "1245749043/104857600000",
+                "1665179043/104857600000",
+                "23259552593/104857600000"
+              ]
+            },
+            "lower": [
+              "209715/524288",
+              "4236243/10485760",
+              "1279136071/2097152000"
+            ],
+            "normalized_regret_upper": "3280201532091/41943040000",
+            "positive_mass": true,
+            "repeated_regret_upper": "3280201532091/419430400",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 0,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "0",
+                      "0",
+                      "1",
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 0,
+                "latest": 0,
+                "valid": true
+              },
+              0,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "tail_lower": "40697250957/104857600000",
+            "tail_upper": "16482402162369/209715200000",
+            "upper": [
+              "3296978732091/41943040000",
+              "3297146504091/41943040000",
+              "3305784253511/41943040000"
+            ]
+          }
+        },
+        {
+          "implementation": "hold",
+          "outcome": "returned",
+          "plan_wall_ns": 2761369,
+          "result": {
+            "action": 0,
+            "candidate": 0,
+            "candidate_gap_upper": "0",
+            "counters": [
+              [
+                "comparisons",
+                12
+              ],
+              [
+                "generic_budget",
+                333
+              ],
+              [
+                "generic_work_units",
+                212
+              ],
+              [
+                "hold_work_units",
+                115
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                64
+              ],
+              [
+                "post_work_units",
+                18
+              ],
+              [
+                "scalar_checks",
+                6
+              ],
+              [
+                "total_work_units",
+                345
+              ]
+            ],
+            "generic": {
+              "action": null,
+              "candidate": 0,
+              "candidate_gap_upper": "3280201532091/41943040000",
+              "counters": [
+                [
+                  "adapter_comparisons",
+                  10
+                ],
+                [
+                  "adapter_scalar_checks",
+                  22
+                ],
+                [
+                  "adapter_work_units",
+                  35
+                ],
+                [
+                  "finite_work_units",
+                  177
+                ],
+                [
+                  "geometric_terms",
+                  3
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  44
+                ],
+                [
+                  "post_reserved_units",
+                  40
+                ],
+                [
+                  "post_used_units",
+                  20
+                ],
+                [
+                  "total_work_units",
+                  212
+                ]
+              ],
+              "finite": {
+                "action": 0,
+                "candidate": 0,
+                "candidate_gap_upper": "0",
+                "counters": [
+                  [
+                    "allocated_nodes",
+                    13
+                  ],
+                  [
+                    "expansions",
+                    13
+                  ],
+                  [
+                    "heap_operations",
+                    26
+                  ],
+                  [
+                    "interval_child_terms",
+                    75
+                  ],
+                  [
+                    "latent_edge_visits",
+                    4
+                  ],
+                  [
+                    "logical_node_row_references",
+                    13
+                  ],
+                  [
+                    "loss_tag_terms",
+                    39
+                  ],
+                  [
+                    "node_allocations",
+                    13
+                  ],
+                  [
+                    "peak_checked_scalar_bits",
+                    39
+                  ],
+                  [
+                    "root_scaling_terms",
+                    7
+                  ],
+                  [
+                    "work_units",
+                    177
+                  ]
+                ],
+                "expanded_order": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "lower": [
+                  "1245749043/104857600000",
+                  "1665179043/104857600000",
+                  "23259552593/104857600000"
+                ],
+                "normalized_regret_upper": "0",
+                "positive_mass": true,
+                "status": "exact_action",
+                "stop_reason": "tree_exhausted",
+                "upper": [
+                  "1245749043/104857600000",
+                  "1665179043/104857600000",
+                  "23259552593/104857600000"
+                ]
+              },
+              "lower": [
+                "209715/524288",
+                "4236243/10485760",
+                "1279136071/2097152000"
+              ],
+              "normalized_regret_upper": "3280201532091/41943040000",
+              "positive_mass": true,
+              "repeated_regret_upper": "3280201532091/419430400",
+              "semantic_context": [
+                {
+                  "edges": [
+                    {
+                      "event": 0,
+                      "observation": 0,
+                      "payload": 0,
+                      "probability": "1",
+                      "source": 0,
+                      "target": 0
+                    }
+                  ],
+                  "payload_scale": 1
+                },
+                {
+                  "payload_scale": 1,
+                  "rows": [
+                    {
+                      "tag": 0,
+                      "values": [
+                        "1",
+                        "1",
+                        "0",
+                        "0",
+                        "1",
+                        "0",
+                        "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "first": 0,
+                  "latest": 0,
+                  "valid": true
+                },
+                0,
+                2,
+                "99/100",
+                "41943/4194304",
+                "1"
+              ],
+              "status": "unresolved",
+              "tail_lower": "40697250957/104857600000",
+              "tail_upper": "16482402162369/209715200000",
+              "upper": [
+                "3296978732091/41943040000",
+                "3297146504091/41943040000",
+                "3305784253511/41943040000"
+              ]
+            },
+            "hold": {
+              "costs": [
+                "209715/524288",
+                "4236243/10485760",
+                "213951443/10485760"
+              ],
+              "counters": [
+                [
+                  "coefficient_matrix_cells",
+                  6
+                ],
+                [
+                  "coefficient_updates",
+                  2
+                ],
+                [
+                  "declared_tags",
+                  1
+                ],
+                [
+                  "edge_visits",
+                  1
+                ],
+                [
+                  "elimination_terms",
+                  9
+                ],
+                [
+                  "linear_combination_terms",
+                  5
+                ],
+                [
+                  "linear_systems",
+                  3
+                ],
+                [
+                  "output_moment_scalars",
+                  7
+                ],
+                [
+                  "peak_augmented_cells",
+                  4
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  28
+                ],
+                [
+                  "pivot_comparisons",
+                  3
+                ],
+                [
+                  "right_hand_sides",
+                  6
+                ],
+                [
+                  "root_action_terms",
+                  6
+                ],
+                [
+                  "scalar_checks",
+                  89
+                ],
+                [
+                  "work_units",
+                  115
+                ]
+              ],
+              "occupancy": [
+                {
+                  "tag": 0,
+                  "values": [
+                    "100",
+                    "100",
+                    "0",
+                    "0",
+                    "100",
+                    "0",
+                    "0"
+                  ]
+                }
+              ],
+              "positive_mass": true,
+              "semantic_context": [
+                {
+                  "edges": [
+                    {
+                      "event": 0,
+                      "observation": 0,
+                      "payload": 0,
+                      "probability": "1",
+                      "source": 0,
+                      "target": 0
+                    }
+                  ],
+                  "payload_scale": 1
+                },
+                {
+                  "payload_scale": 1,
+                  "rows": [
+                    {
+                      "tag": 0,
+                      "values": [
+                        "1",
+                        "1",
+                        "0",
+                        "0",
+                        "1",
+                        "0",
+                        "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "first": 0,
+                  "latest": 0,
+                  "valid": true
+                },
+                0,
+                "99/100",
+                "41943/4194304",
+                "1"
+              ]
+            },
+            "lower": [
+              "209715/524288",
+              "4236243/10485760",
+              "1279136071/2097152000"
+            ],
+            "normalized_regret_upper": "0",
+            "positive_mass": true,
+            "repeated_regret_upper": "0",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 0,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "0",
+                      "0",
+                      "1",
+                      "0",
+                      "0"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 0,
+                "latest": 0,
+                "valid": true
+              },
+              0,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "exact_action",
+            "upper": [
+              "209715/524288",
+              "4236243/10485760",
+              "213951443/10485760"
+            ]
+          }
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 0,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "0",
+                "0",
+                "1",
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 512,
+        "memory": {
+          "first": 0,
+          "latest": 0,
+          "valid": true
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": 0,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": 0,
+        "root_mass": "1"
+      },
+      "sequence": 3206
+    },
+    {
+      "attempts": [
+        {
+          "implementation": "generic",
+          "outcome": "returned",
+          "plan_wall_ns": 2491409,
+          "result": {
+            "action": null,
+            "candidate": 1,
+            "candidate_gap_upper": "3280201532091/41943040000",
+            "counters": [
+              [
+                "adapter_comparisons",
+                10
+              ],
+              [
+                "adapter_scalar_checks",
+                22
+              ],
+              [
+                "adapter_work_units",
+                35
+              ],
+              [
+                "finite_work_units",
+                177
+              ],
+              [
+                "geometric_terms",
+                3
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                40
+              ],
+              [
+                "post_used_units",
+                20
+              ],
+              [
+                "total_work_units",
+                212
+              ]
+            ],
+            "finite": {
+              "action": 1,
+              "candidate": 1,
+              "candidate_gap_upper": "0",
+              "counters": [
+                [
+                  "allocated_nodes",
+                  13
+                ],
+                [
+                  "expansions",
+                  13
+                ],
+                [
+                  "heap_operations",
+                  26
+                ],
+                [
+                  "interval_child_terms",
+                  75
+                ],
+                [
+                  "latent_edge_visits",
+                  4
+                ],
+                [
+                  "logical_node_row_references",
+                  13
+                ],
+                [
+                  "loss_tag_terms",
+                  39
+                ],
+                [
+                  "node_allocations",
+                  13
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  39
+                ],
+                [
+                  "root_scaling_terms",
+                  7
+                ],
+                [
+                  "work_units",
+                  177
+                ]
+              ],
+              "expanded_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "lower": [
+                "168179047847/104857600000",
+                "126240202147/104857600000",
+                "126240202147/104857600000"
+              ],
+              "normalized_regret_upper": "0",
+              "positive_mass": true,
+              "status": "exact_action",
+              "stop_reason": "tree_exhausted",
+              "upper": [
+                "168179047847/104857600000",
+                "126240202147/104857600000",
+                "126240202147/104857600000"
+              ]
+            },
+            "lower": [
+              "52219074701/26214400000",
+              "10433590819/6553600000",
+              "10433590819/6553600000"
+            ],
+            "normalized_regret_upper": "3280201532091/41943040000",
+            "positive_mass": true,
+            "repeated_regret_upper": "3280201532091/419430400",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 1,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "-1",
+                      "1",
+                      "1",
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 1,
+                "latest": -1,
+                "valid": true
+              },
+              1,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "tail_lower": "40697250957/104857600000",
+            "tail_upper": "16482402162369/209715200000",
+            "upper": [
+              "16818760258063/209715200000",
+              "16734882566663/209715200000",
+              "16734882566663/209715200000"
+            ]
+          }
+        },
+        {
+          "exception": "bounded planner logical work; no plan returned",
+          "exception_type": "BudgetExceeded",
+          "implementation": "hold",
+          "outcome": "BudgetExceeded",
+          "plan_wall_ns": 533429
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 1,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "-1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 256,
+        "memory": {
+          "first": 1,
+          "latest": -1,
+          "valid": true
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": 1,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": 1,
+        "root_mass": "1"
+      },
+      "sequence": 3210
+    },
+    {
+      "attempts": [
+        {
+          "implementation": "generic",
+          "outcome": "returned",
+          "plan_wall_ns": 2446470,
+          "result": {
+            "action": null,
+            "candidate": 1,
+            "candidate_gap_upper": "3280201532091/41943040000",
+            "counters": [
+              [
+                "adapter_comparisons",
+                10
+              ],
+              [
+                "adapter_scalar_checks",
+                22
+              ],
+              [
+                "adapter_work_units",
+                35
+              ],
+              [
+                "finite_work_units",
+                177
+              ],
+              [
+                "geometric_terms",
+                3
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                40
+              ],
+              [
+                "post_used_units",
+                20
+              ],
+              [
+                "total_work_units",
+                212
+              ]
+            ],
+            "finite": {
+              "action": 1,
+              "candidate": 1,
+              "candidate_gap_upper": "0",
+              "counters": [
+                [
+                  "allocated_nodes",
+                  13
+                ],
+                [
+                  "expansions",
+                  13
+                ],
+                [
+                  "heap_operations",
+                  26
+                ],
+                [
+                  "interval_child_terms",
+                  75
+                ],
+                [
+                  "latent_edge_visits",
+                  4
+                ],
+                [
+                  "logical_node_row_references",
+                  13
+                ],
+                [
+                  "loss_tag_terms",
+                  39
+                ],
+                [
+                  "node_allocations",
+                  13
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  39
+                ],
+                [
+                  "root_scaling_terms",
+                  7
+                ],
+                [
+                  "work_units",
+                  177
+                ]
+              ],
+              "expanded_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "lower": [
+                "168179047847/104857600000",
+                "126240202147/104857600000",
+                "126240202147/104857600000"
+              ],
+              "normalized_regret_upper": "0",
+              "positive_mass": true,
+              "status": "exact_action",
+              "stop_reason": "tree_exhausted",
+              "upper": [
+                "168179047847/104857600000",
+                "126240202147/104857600000",
+                "126240202147/104857600000"
+              ]
+            },
+            "lower": [
+              "52219074701/26214400000",
+              "10433590819/6553600000",
+              "10433590819/6553600000"
+            ],
+            "normalized_regret_upper": "3280201532091/41943040000",
+            "positive_mass": true,
+            "repeated_regret_upper": "3280201532091/419430400",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 1,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "-1",
+                      "1",
+                      "1",
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 1,
+                "latest": -1,
+                "valid": true
+              },
+              1,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "tail_lower": "40697250957/104857600000",
+            "tail_upper": "16482402162369/209715200000",
+            "upper": [
+              "16818760258063/209715200000",
+              "16734882566663/209715200000",
+              "16734882566663/209715200000"
+            ]
+          }
+        },
+        {
+          "implementation": "hold",
+          "outcome": "returned",
+          "plan_wall_ns": 2688699,
+          "result": {
+            "action": null,
+            "candidate": 1,
+            "candidate_gap_upper": "970299/25000",
+            "counters": [
+              [
+                "comparisons",
+                13
+              ],
+              [
+                "generic_budget",
+                333
+              ],
+              [
+                "generic_work_units",
+                212
+              ],
+              [
+                "hold_work_units",
+                115
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                64
+              ],
+              [
+                "post_work_units",
+                21
+              ],
+              [
+                "scalar_checks",
+                8
+              ],
+              [
+                "total_work_units",
+                348
+              ]
+            ],
+            "generic": {
+              "action": null,
+              "candidate": 1,
+              "candidate_gap_upper": "3280201532091/41943040000",
+              "counters": [
+                [
+                  "adapter_comparisons",
+                  10
+                ],
+                [
+                  "adapter_scalar_checks",
+                  22
+                ],
+                [
+                  "adapter_work_units",
+                  35
+                ],
+                [
+                  "finite_work_units",
+                  177
+                ],
+                [
+                  "geometric_terms",
+                  3
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  44
+                ],
+                [
+                  "post_reserved_units",
+                  40
+                ],
+                [
+                  "post_used_units",
+                  20
+                ],
+                [
+                  "total_work_units",
+                  212
+                ]
+              ],
+              "finite": {
+                "action": 1,
+                "candidate": 1,
+                "candidate_gap_upper": "0",
+                "counters": [
+                  [
+                    "allocated_nodes",
+                    13
+                  ],
+                  [
+                    "expansions",
+                    13
+                  ],
+                  [
+                    "heap_operations",
+                    26
+                  ],
+                  [
+                    "interval_child_terms",
+                    75
+                  ],
+                  [
+                    "latent_edge_visits",
+                    4
+                  ],
+                  [
+                    "logical_node_row_references",
+                    13
+                  ],
+                  [
+                    "loss_tag_terms",
+                    39
+                  ],
+                  [
+                    "node_allocations",
+                    13
+                  ],
+                  [
+                    "peak_checked_scalar_bits",
+                    39
+                  ],
+                  [
+                    "root_scaling_terms",
+                    7
+                  ],
+                  [
+                    "work_units",
+                    177
+                  ]
+                ],
+                "expanded_order": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12
+                ],
+                "lower": [
+                  "168179047847/104857600000",
+                  "126240202147/104857600000",
+                  "126240202147/104857600000"
+                ],
+                "normalized_regret_upper": "0",
+                "positive_mass": true,
+                "status": "exact_action",
+                "stop_reason": "tree_exhausted",
+                "upper": [
+                  "168179047847/104857600000",
+                  "126240202147/104857600000",
+                  "126240202147/104857600000"
+                ]
+              },
+              "lower": [
+                "52219074701/26214400000",
+                "10433590819/6553600000",
+                "10433590819/6553600000"
+              ],
+              "normalized_regret_upper": "3280201532091/41943040000",
+              "positive_mass": true,
+              "repeated_regret_upper": "3280201532091/419430400",
+              "semantic_context": [
+                {
+                  "edges": [
+                    {
+                      "event": 0,
+                      "observation": 0,
+                      "payload": 1,
+                      "probability": "1",
+                      "source": 0,
+                      "target": 0
+                    }
+                  ],
+                  "payload_scale": 1
+                },
+                {
+                  "payload_scale": 1,
+                  "rows": [
+                    {
+                      "tag": 0,
+                      "values": [
+                        "1",
+                        "1",
+                        "-1",
+                        "1",
+                        "1",
+                        "1",
+                        "1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "first": 1,
+                  "latest": -1,
+                  "valid": true
+                },
+                1,
+                2,
+                "99/100",
+                "41943/4194304",
+                "1"
+              ],
+              "status": "unresolved",
+              "tail_lower": "40697250957/104857600000",
+              "tail_upper": "16482402162369/209715200000",
+              "upper": [
+                "16818760258063/209715200000",
+                "16734882566663/209715200000",
+                "16734882566663/209715200000"
+              ]
+            },
+            "hold": {
+              "costs": [
+                "42152755/524288",
+                "423666643/10485760",
+                "423666643/10485760"
+              ],
+              "counters": [
+                [
+                  "coefficient_matrix_cells",
+                  6
+                ],
+                [
+                  "coefficient_updates",
+                  2
+                ],
+                [
+                  "declared_tags",
+                  1
+                ],
+                [
+                  "edge_visits",
+                  1
+                ],
+                [
+                  "elimination_terms",
+                  9
+                ],
+                [
+                  "linear_combination_terms",
+                  5
+                ],
+                [
+                  "linear_systems",
+                  3
+                ],
+                [
+                  "output_moment_scalars",
+                  7
+                ],
+                [
+                  "peak_augmented_cells",
+                  4
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  29
+                ],
+                [
+                  "pivot_comparisons",
+                  3
+                ],
+                [
+                  "right_hand_sides",
+                  6
+                ],
+                [
+                  "root_action_terms",
+                  6
+                ],
+                [
+                  "scalar_checks",
+                  89
+                ],
+                [
+                  "work_units",
+                  115
+                ]
+              ],
+              "occupancy": [
+                {
+                  "tag": 0,
+                  "values": [
+                    "100",
+                    "100",
+                    "-100",
+                    "100",
+                    "100",
+                    "100",
+                    "100"
+                  ]
+                }
+              ],
+              "positive_mass": true,
+              "semantic_context": [
+                {
+                  "edges": [
+                    {
+                      "event": 0,
+                      "observation": 0,
+                      "payload": 1,
+                      "probability": "1",
+                      "source": 0,
+                      "target": 0
+                    }
+                  ],
+                  "payload_scale": 1
+                },
+                {
+                  "payload_scale": 1,
+                  "rows": [
+                    {
+                      "tag": 0,
+                      "values": [
+                        "1",
+                        "1",
+                        "-1",
+                        "1",
+                        "1",
+                        "1",
+                        "1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "first": 1,
+                  "latest": -1,
+                  "valid": true
+                },
+                1,
+                "99/100",
+                "41943/4194304",
+                "1"
+              ]
+            },
+            "lower": [
+              "52219074701/26214400000",
+              "10433590819/6553600000",
+              "10433590819/6553600000"
+            ],
+            "normalized_regret_upper": "970299/25000",
+            "positive_mass": true,
+            "repeated_regret_upper": "970299/250",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 1,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "-1",
+                      "1",
+                      "1",
+                      "1",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 1,
+                "latest": -1,
+                "valid": true
+              },
+              1,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "upper": [
+              "16818760258063/209715200000",
+              "423666643/10485760",
+              "423666643/10485760"
+            ]
+          }
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 1,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "-1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 512,
+        "memory": {
+          "first": 1,
+          "latest": -1,
+          "valid": true
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": 1,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": 1,
+        "root_mass": "1"
+      },
+      "sequence": 3211
+    },
+    {
+      "attempts": [
+        {
+          "implementation": "generic",
+          "outcome": "returned",
+          "plan_wall_ns": 2391530,
+          "result": {
+            "action": null,
+            "candidate": 0,
+            "candidate_gap_upper": "3280201532091/41943040000",
+            "counters": [
+              [
+                "adapter_comparisons",
+                10
+              ],
+              [
+                "adapter_scalar_checks",
+                22
+              ],
+              [
+                "adapter_work_units",
+                35
+              ],
+              [
+                "finite_work_units",
+                177
+              ],
+              [
+                "geometric_terms",
+                3
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                40
+              ],
+              [
+                "post_used_units",
+                20
+              ],
+              [
+                "total_work_units",
+                212
+              ]
+            ],
+            "finite": {
+              "action": 0,
+              "candidate": 0,
+              "candidate_gap_upper": "0",
+              "counters": [
+                [
+                  "allocated_nodes",
+                  13
+                ],
+                [
+                  "expansions",
+                  13
+                ],
+                [
+                  "heap_operations",
+                  26
+                ],
+                [
+                  "interval_child_terms",
+                  75
+                ],
+                [
+                  "latent_edge_visits",
+                  4
+                ],
+                [
+                  "logical_node_row_references",
+                  13
+                ],
+                [
+                  "loss_tag_terms",
+                  39
+                ],
+                [
+                  "node_allocations",
+                  13
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  39
+                ],
+                [
+                  "root_scaling_terms",
+                  7
+                ],
+                [
+                  "work_units",
+                  177
+                ]
+              ],
+              "expanded_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "lower": [
+                "125820772147/104857600000",
+                "126449917147/104857600000",
+                "126240202147/104857600000"
+              ],
+              "normalized_regret_upper": "0",
+              "positive_mass": true,
+              "status": "exact_action",
+              "stop_reason": "tree_exhausted",
+              "upper": [
+                "125820772147/104857600000",
+                "126449917147/104857600000",
+                "126240202147/104857600000"
+              ]
+            },
+            "lower": [
+              "2601844111/1638400000",
+              "20893396013/13107200000",
+              "10433590819/6553600000"
+            ],
+            "normalized_regret_upper": "3280201532091/41943040000",
+            "positive_mass": true,
+            "repeated_regret_upper": "3280201532091/419430400",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": -1,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "1",
+                      "1",
+                      "1",
+                      "-1",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 0,
+                "latest": 0,
+                "valid": false
+              },
+              -1,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "tail_lower": "40697250957/104857600000",
+            "tail_upper": "16482402162369/209715200000",
+            "upper": [
+              "16734043706663/209715200000",
+              "16735301996663/209715200000",
+              "16734882566663/209715200000"
+            ]
+          }
+        },
+        {
+          "exception": "bounded planner logical work; no plan returned",
+          "exception_type": "BudgetExceeded",
+          "implementation": "hold",
+          "outcome": "BudgetExceeded",
+          "plan_wall_ns": 567279
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 2,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "-1",
+                "1"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 256,
+        "memory": {
+          "first": 0,
+          "latest": 0,
+          "valid": false
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": -1,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": -1,
+        "root_mass": "1"
+      },
+      "sequence": 3215
+    },
+    {
+      "attempts": [
+        {
+          "implementation": "generic",
+          "outcome": "returned",
+          "plan_wall_ns": 2468919,
+          "result": {
+            "action": null,
+            "candidate": 0,
+            "candidate_gap_upper": "3280201532091/41943040000",
+            "counters": [
+              [
+                "adapter_comparisons",
+                10
+              ],
+              [
+                "adapter_scalar_checks",
+                22
+              ],
+              [
+                "adapter_work_units",
+                35
+              ],
+              [
+                "finite_work_units",
+                177
+              ],
+              [
+                "geometric_terms",
+                3
+              ],
+              [
+                "peak_checked_scalar_bits",
+                44
+              ],
+              [
+                "post_reserved_units",
+                40
+              ],
+              [
+                "post_used_units",
+                20
+              ],
+              [
+                "total_work_units",
+                212
+              ]
+            ],
+            "finite": {
+              "action": 0,
+              "candidate": 0,
+              "candidate_gap_upper": "0",
+              "counters": [
+                [
+                  "allocated_nodes",
+                  13
+                ],
+                [
+                  "expansions",
+                  13
+                ],
+                [
+                  "heap_operations",
+                  26
+                ],
+                [
+                  "interval_child_terms",
+                  75
+                ],
+                [
+                  "latent_edge_visits",
+                  4
+                ],
+                [
+                  "logical_node_row_references",
+                  13
+                ],
+                [
+                  "loss_tag_terms",
+                  39
+                ],
+                [
+                  "node_allocations",
+                  13
+                ],
+                [
+                  "peak_checked_scalar_bits",
+                  39
+                ],
+                [
+                  "root_scaling_terms",
+                  7
+                ],
+                [
+                  "work_units",
+                  177
+                ]
+              ],
+              "expanded_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "lower": [
+                "12706652119/20971520000",
+                "95096446371/104857600000",
+                "126240202147/104857600000"
+              ],
+              "normalized_regret_upper": "0",
+              "positive_mass": true,
+              "status": "exact_action",
+              "stop_reason": "tree_exhausted",
+              "upper": [
+                "12706652119/20971520000",
+                "95096446371/104857600000",
+                "126240202147/104857600000"
+              ]
+            },
+            "lower": [
+              "1628601743/1638400000",
+              "8487106083/6553600000",
+              "10433590819/6553600000"
+            ],
+            "normalized_regret_upper": "3280201532091/41943040000",
+            "positive_mass": true,
+            "repeated_regret_upper": "3280201532091/419430400",
+            "semantic_context": [
+              {
+                "edges": [
+                  {
+                    "event": 0,
+                    "observation": 0,
+                    "payload": 1,
+                    "probability": "1",
+                    "source": 0,
+                    "target": 0
+                  }
+                ],
+                "payload_scale": 1
+              },
+              {
+                "payload_scale": 1,
+                "rows": [
+                  {
+                    "tag": 0,
+                    "values": [
+                      "1",
+                      "1",
+                      "0",
+                      "1",
+                      "1",
+                      "0",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              {
+                "first": 0,
+                "latest": 0,
+                "valid": true
+              },
+              1,
+              2,
+              "99/100",
+              "41943/4194304",
+              "1"
+            ],
+            "status": "unresolved",
+            "tail_lower": "40697250957/104857600000",
+            "tail_upper": "16482402162369/209715200000",
+            "upper": [
+              "16609468683559/209715200000",
+              "16672595055111/209715200000",
+              "16734882566663/209715200000"
+            ]
+          }
+        },
+        {
+          "exception": "bounded planner logical work; no plan returned",
+          "exception_type": "BudgetExceeded",
+          "implementation": "hold",
+          "outcome": "BudgetExceeded",
+          "plan_wall_ns": 573730
+        }
+      ],
+      "comparison_scope": "observed returns/rejections; no dominance/speedup assertion",
+      "fixture": 3,
+      "kind": "equal_budget_pair",
+      "params": {
+        "belief": {
+          "payload_scale": 1,
+          "rows": [
+            {
+              "tag": 0,
+              "values": [
+                "1",
+                "1",
+                "0",
+                "1",
+                "1",
+                "0",
+                "1"
+              ]
+            }
+          ]
+        },
+        "cost": "41943/4194304",
+        "discount": "99/100",
+        "epsilon": "0",
+        "future_steps": 2,
+        "max_expansions": 13,
+        "max_nodes": 100000,
+        "max_work": 256,
+        "memory": {
+          "first": 0,
+          "latest": 0,
+          "valid": true
+        },
+        "model": {
+          "edges": [
+            {
+              "event": 0,
+              "observation": 0,
+              "payload": 1,
+              "probability": "1",
+              "source": 0,
+              "target": 0
+            }
+          ],
+          "payload_scale": 1
+        },
+        "payload": 1,
+        "root_mass": "1"
+      },
+      "sequence": 3220
+    }
+  ],
+  "schema": "hepta.hold-residual.existing-baselines.v1",
+  "source": {
+    "artifact": "CASE_RECORDS.jsonl.gz",
+    "bytes": 359941,
+    "request_id": "cell-fcf2-hold-policy-tail-20261223-v1",
+    "sha256": "b20a4febecc72a4a6a1094d6e880d78caa21469610d52a24f57b10d10703bcdb"
+  }
+}

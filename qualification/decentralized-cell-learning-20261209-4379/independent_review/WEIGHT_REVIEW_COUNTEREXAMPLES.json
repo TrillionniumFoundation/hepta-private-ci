@@ -1,0 +1,64 @@
+{
+  "schema": "independent-weight-verifier-review-v1",
+  "source_sha256": "af354f34e7c036acaf08a19cc3305d124e78b7976e91b35653f94897aab26f29",
+  "results": [
+    {
+      "case": "ragged_edit_key",
+      "guard_keys": [],
+      "edit_keys": [
+        [
+          1
+        ],
+        [
+          1,
+          999
+        ]
+      ],
+      "residuals": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "verifier_accepted": true,
+      "solver": "ValueError: Ragged or mismatched matrix"
+    },
+    {
+      "case": "empty_guard_erases_witness_coordinates",
+      "guard_keys": [
+        []
+      ],
+      "edit_keys": [
+        [
+          1
+        ]
+      ],
+      "residuals": [
+        [
+          1
+        ]
+      ],
+      "verifier_accepted": true,
+      "solver": "ValueError: Ragged or mismatched matrix"
+    },
+    {
+      "case": "zero_output_width",
+      "guard_keys": [],
+      "edit_keys": [
+        [
+          1
+        ]
+      ],
+      "residuals": [
+        []
+      ],
+      "verifier_accepted": true,
+      "solver": "ValueError: At least one output required"
+    }
+  ],
+  "valid_frozen_153_cases_invalidated": false,
+  "theorem_contradicted": false,
+  "scope": "malformed-input rejection for standalone verifier, not solver algebra"
+}

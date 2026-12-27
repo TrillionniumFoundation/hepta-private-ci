@@ -1,0 +1,43 @@
+--- /dev/null
++++ v4/server_hia_owned_route_v86_tests.rs
+@@ -0,0 +1,40 @@
++// Copyright 2026 TrillionniumFoundation
++// SPDX-License-Identifier: Apache-2.0
++//! Actual generated router metadata, without constructing a runtime or job.
++use super::*;
++
++#[test]
++fn owned_real_router_metadata_uses_normal_domain_schema() {
++    let router = OctofsServer::tool_router();
++    let owned = router.get("hia_evaluate_owned").expect("registered owned method");
++    let normal = router.get("hia_evaluate").expect("normal HIA method");
++    assert_eq!(owned.input_schema.as_ref(), normal.input_schema.as_ref());
++    assert_eq!(owned.output_schema.as_deref(), normal.output_schema.as_deref());
++    assert_eq!(owned.annotations.as_ref().and_then(|a| a.read_only_hint), Some(false));
++    assert!(is_registered_hia_runtime_tool("hia_evaluate_owned"));
++    assert!(hia_runtime_tool_visible("hia_evaluate_owned", true));
++    let visible: Vec<_> = router.list_all().into_iter()
++        .filter(|tool| hia_runtime_tool_visible(tool.name.as_ref(), true))
++        .collect();
++    assert_eq!(visible.iter().filter(|tool| tool.name == "hia_evaluate_owned").count(), 1);
++    assert_eq!(visible.iter().find(|tool| tool.name == "hia_evaluate_owned").unwrap()
++        .input_schema.as_ref(), hia_contract::input_schema("hia_evaluate").as_ref());
++}
++
++#[test]
++fn owned_disabled_worker_and_unknown_hia_names_remain_invisible() {
++    let router = OctofsServer::tool_router();
++    assert!(router.get("hia_evaluate_owned").is_some());
++    let disabled: Vec<_> = router.list_all().into_iter()
++        .filter(|tool| hia_runtime_tool_visible(tool.name.as_ref(), false))
++        .collect();
++    assert!(disabled.iter().all(|tool| !tool.name.starts_with("hia_")));
++    assert!(disabled.iter().any(|tool| tool.name == "process_start"));
++    for name in ["hia_evaluate_owned_v2", "hia_evaluate_owned_other",
++                 "hia_owned", "hia_unknown", "hia__evaluate_owned"] {
++        assert!(!is_registered_hia_runtime_tool(name), "{name}");
++        assert!(!hia_runtime_tool_visible(name, true), "{name}");
++        assert!(!hia_runtime_tool_visible(name, false), "{name}");
++        assert!(router.get(name).is_none(), "{name}");
++    }
++}

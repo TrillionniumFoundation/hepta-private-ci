@@ -1,0 +1,33 @@
+--- v3/metadata_runtime.py
++++ v3r2/metadata_runtime.py
+@@ -1,5 +1,6 @@
+ """Finite metadata-only execution wrapper. Imports occur only after exact root GO."""
+ import hashlib
++import importlib.util
+ import json
+ import os
+ import pathlib
+@@ -156,6 +157,9 @@
+     allowed |= {str(pathlib.Path(inputs["source_root"]) / x["path"]) for x in sources}
+     allowed |= {inputs["source_archive"]["path"]}
+     reads = set()
++    # A pinned .py must be loaded from its checked source bytes, never an unpinned cache.
++    source_cache_paths = {importlib.util.cache_from_source(p, optimization="")
++                          for p in allowed if p.endswith(".py")}
+     output_prefix = str(output) + "/"
+     stdlib_prefix = str(pathlib.Path(os.__file__).parent) + "/"
+     def audit(event, args):
+@@ -166,6 +170,13 @@
+             path = os.fsdecode(args[0])
+             if not pathlib.Path(path).is_absolute():
+                 path = str(pathlib.Path.cwd() / path)
++            if path in source_cache_paths:
++                mode, flags = args[1], args[2]
++                writing_cache = isinstance(mode, str) and any(x in mode for x in ("w", "a", "x", "+"))
++                writing_cache = writing_cache or isinstance(flags, int) and bool(flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT))
++                if writing_cache:
++                    raise PermissionError("pinned-source cache writes are forbidden")
++                raise FileNotFoundError(2, "force checked source load; no bytecode cache is consumed", path)
+             in_output = path.startswith(output_prefix)
+             require(path in allowed or in_output or path.startswith(stdlib_prefix),
+                     "metadata read outside exact originals/source/stdlib/output allowlist: " + path)

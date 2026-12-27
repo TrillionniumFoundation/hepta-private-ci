@@ -1,0 +1,17 @@
+{
+  "schema": "pft.cell-ce-reference.review-fix.v1",
+  "reviewed_initial_source_sha256": "e8f829e9ebf2f49f7e5b10ab04a383a4d5563455614c30f5b8a2bc544bb4efa5",
+  "fixed_source": {
+    "bytes": 9383,
+    "sha256": "c6e83ce9babcbc6771d2b9bfe09427a3cd776fd3d7d0268c7a29c758dd5113bb"
+  },
+  "root_review_finding": "Finite very large hidden may overflow Gram/Q creation and expose nonfinite Q.",
+  "fix": "All raw Gram accumulation and Q construction within over/invalid/divide raise; explicit finite check before assigning GH/GP/Q.",
+  "focused_validation": "test_finite_huge_hidden_rejects_overflow_before_usable_Q",
+  "validation_report": {
+    "bytes": 4103,
+    "sha256": "bdf4bcb1a604cf4ea6d9589a456fb0d519dc5184854d07c4d1d75bdcd4fae609"
+  },
+  "frozen_scientific_sources_modified": false,
+  "additional_unrelated_validation_requested_or_run": false
+}

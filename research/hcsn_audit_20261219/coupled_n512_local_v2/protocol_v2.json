@@ -1,0 +1,198 @@
+{
+  "schema": "hcsn.coupled.local-missing-grid-completion.v2",
+  "staged_source_ref": "c39e61013e33c9b4ede12435366e42bb2353e34b",
+  "historical_manifest_sha256": "6709bfaf1a34a2fef4bfe783214fb7d4b776fe3400584ec707aa7779d4c7a416",
+  "new_grids": [
+    512
+  ],
+  "prior_completed_grids": [
+    128,
+    256
+  ],
+  "prior_grids_reexecuted": 0,
+  "numerical_protocol": {
+    "parameters": {
+      "name": "negative_flux_feedback",
+      "x0": 0.35,
+      "xr": 0.5,
+      "sigma": 0.5,
+      "delay": 0.29,
+      "horizon": 1.2,
+      "drift": 0.04,
+      "target_speed": -0.08,
+      "speed_limit": 0.3,
+      "b0": -0.05,
+      "boundary_weight": 0.15,
+      "flux_weight": -0.2,
+      "boundary_scale": 0.7
+    },
+    "gauss_order": 24,
+    "independent_rule_order": 48,
+    "interior_cell_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "density_queries": "linspace(0,2.4,33) union [-.03,-.001] union xr+[-.01,-.001,0,.001,.01], in the exact terminal boundary frame",
+    "stability_domain": {
+      "maximum_absolute_rate": 4,
+      "maximum_absolute_rate_integral": 6,
+      "rate_lower": -0.01,
+      "weight_search": [
+        0.5,
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "target_block_contraction": 0.75
+    },
+    "acceptance": {
+      "last_error_order_minimum": 1.7,
+      "error_order_channels": [
+        "flux_sup_sample",
+        "boundary_sup_sample",
+        "density_sup_queries"
+      ],
+      "node_equation_residual_absolute": 2e-11,
+      "gauss_rule_difference_absolute": 2e-09,
+      "negative_flux_tolerance": 1e-12
+    }
+  },
+  "prior_output_directory": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git",
+  "prior_publication_commit": "d64462258a4241bf48872c5a7503cbe71c1b01a8",
+  "prior_manifest_sha256": "08e3c5a5cc4a0040fe2a141b67a2741f06b7ca3f4a0851319b61c15799213053",
+  "fixed_prior_files": [
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/execution_start.json",
+      "bytes": 718,
+      "sha256": "cde38797dbacf72873b52711e51170dfb005a2563ed2f73d89e82fc03b432674"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_128.json",
+      "bytes": 28795,
+      "sha256": "9279722ece26a61beb67e89c2401a951fb842a9135c04dde0d006a8ef473963e"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_128.npz",
+      "bytes": 41420,
+      "sha256": "ef394f4c8ef423a2d1f7bd8fc1738426f7c78fd65e57265253c8e290f91671a9"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_256.json",
+      "bytes": 56126,
+      "sha256": "c2583e9efa99fb0600a4594115f9d8c0dfc3c6de64170c7e5bcb1d80269906de"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/negative_flux_feedback_256.npz",
+      "bytes": 75713,
+      "sha256": "c305833e69946f80e93ebf15f1714b02b85e2afd6d08cbeaf61762285fea2fcf"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_remote_results/run_v2_git/reproduction_check.json",
+      "bytes": 2117,
+      "sha256": "3a5e9b06379a46ab7fadcd5c0e480067dda1d38b3523c75ce7406facfb2301e0"
+    }
+  ],
+  "output_directory": "research/hcsn_audit_20261219/coupled_local_results/n512_completion_v2",
+  "prior_run_status": "timed_out",
+  "prior_runtime": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "machine": "x86_64",
+    "thread_environment": "Original request did not set the six thread limits; later fresh same-runtime observer saw 32 native BLAS threads, not a retrospective observation of the terminated process."
+  },
+  "required_runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "x86_64",
+    "python_executable_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "openblas_library_identities": [
+      {
+        "name": "libscipy_openblas64_-fdde5778.so",
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      {
+        "name": "libscipy_openblas-6cdc3b4a.so",
+        "sha256": "8fb864c29cac4b25f6e2c139491ea96f2724dde42d51394f84e9c4a622e34790"
+      }
+    ]
+  },
+  "execution_env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "execution_limits": {
+    "wall_seconds": 600,
+    "force_kill_grace_seconds": 5,
+    "cpu_affinity": [
+      0
+    ],
+    "address_space_limit_bytes": 1073741824,
+    "memory_scope": "Per-process virtual address-space soft and hard limit; RSS separately recorded; not a cgroup aggregate memory limit.",
+    "minimum_free_bytes": 16777216
+  },
+  "launcher_prefix": [
+    "/usr/bin/timeout",
+    "--kill-after=5s",
+    "600s",
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/prlimit",
+    "--as=1073741824:1073741824",
+    "env"
+  ],
+  "native_getter_admission": "After full numerical imports, both observed native BLAS getters and process thread count must equal 1; otherwise zero new grids.",
+  "remote_unknown_history": {
+    "official_retirement_state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "retirement_publication_confirmed": true,
+    "historical_execution_outcome": "unknown",
+    "business_effects_reverted": false,
+    "current_process_quiescence_verified": false,
+    "original_request_must_not_be_replayed": true,
+    "public_receipt_git_blob_sha": "908b3d8f77480caae56f91129ba7901b16063a65",
+    "fence_sha256": "b81ad3234043556bfe189375abb6e99af1d1bf031d3f0556ee0ba353b1c3c0df"
+  },
+  "independent_review": {
+    "grids": [
+      128,
+      256,
+      512
+    ],
+    "total_nodes": 896,
+    "prior_node_review_already_completed": 384,
+    "new_nonlinear_solves": 0,
+    "node_equation_residual_absolute": 2e-11,
+    "scope": "Read saved arrays, recompute every node equation and preserve all solver flags. Floating-point review, not interval arithmetic or continuous residual supremum."
+  },
+  "limits": [
+    "The earlier remote run remains timed_out and has no synthesized summary.",
+    "N128/N256 are prior original rows and arrays with fixed hashes; they are not recomputed.",
+    "The final table combines explicitly identified runs under different thread environments.",
+    "Original local V1 gate=false is preserved.",
+    "This is the same manufactured negative-feedback qualification, not a task benchmark or general-feedback closure.",
+    "The old timeout cost remains in the cost ledger; no training-time advantage is claimed.",
+    "Any new failure or negative density is retained; no extra grids are added after results.",
+    "This is independent local ENVIRONMENT_V2, not restoration or replay of the retired unknown remote request.",
+    "Historical remote unknown execution and cost remain unknown; the confirmed fence proves only future non-launch under that request.",
+    "The historical scientific protocol environment is retained for provenance; the required runtime for this execution is specified separately.",
+    "No prior grids are re-solved; mixed-runtime empirical orders are reported with explicit identities."
+  ]
+}

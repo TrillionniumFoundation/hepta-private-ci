@@ -1,0 +1,175 @@
+{
+  "schema": "wsp.fixed177.three-frozen-endpoints.actual-value.v1",
+  "scientific_key": "wsp601614-q147-native-adam-value-fixed177-20261220-v1",
+  "status": "COMPLETE_DIAGNOSTIC_PREVIOUS_REJECTIONS_RETAINED",
+  "scientific_completed": true,
+  "all_cases_already_exposed": true,
+  "Fresh6_read": false,
+  "all_original_46686_outcomes_unchanged": true,
+  "arms": [
+    "reference_r3",
+    "native_final",
+    "adam_final"
+  ],
+  "models": {
+    "adam_final": {
+      "bytes": 162029,
+      "name": "models/adam_final.json.gz",
+      "sha256": "ca9681a1c899e9b4f2a724225123426d46c158c49615d99d42820d29fc39fa00"
+    },
+    "native_final": {
+      "bytes": 162019,
+      "name": "models/native_final.json.gz",
+      "sha256": "fcfcab250494f24bdbf63d086aa6b8246ac35e13f4978cfb432eb033feb29348"
+    },
+    "reference_r3": {
+      "bytes": 162023,
+      "name": "models/reference_r3.json.gz",
+      "sha256": "90bfccc4a25c7facf56fa960f6cd613ee994602a7ed7cc97b3e9ec8ea80b1aff"
+    }
+  },
+  "support_cases": 177,
+  "support_states": 76984,
+  "cost": {
+    "Actor_completed": 230952,
+    "Actor_returned": 230952,
+    "Actor_started": 230952,
+    "DP_completed": 1062,
+    "DP_started": 1062,
+    "actual_Actor_instances": 3,
+    "actual_argmax_calls": 531,
+    "actual_argmax_rows": 230952,
+    "actual_model_F64_word_bindings": 12972,
+    "all_action_edges_validated": 166956,
+    "baseline_residual_rows": 82368,
+    "candidate_selection": 0,
+    "complete_model_nonQ_bindings": 3,
+    "exact_state_value_difference_rows": 461904,
+    "fresh_value_passes": 1062,
+    "fresh_value_updates": 461904,
+    "historical_argmax_rows": 41184,
+    "historical_exact_value_difference_rows": 698472,
+    "law_graphs_validated": 354,
+    "native_calls": 0,
+    "new_RN": 0,
+    "new_labels": 0,
+    "new_law_graphs": 0,
+    "new_worlds": 0,
+    "original_Actor_AST_loads": 1,
+    "original_exact_value_core_loads": 1,
+    "original_signature_AST_loads": 1,
+    "restored_new_membership_states": 7140,
+    "restored_new_witness_records": 4448,
+    "restored_old_group_records": 8202,
+    "restored_old_membership_states": 13452,
+    "retained_path_edge_identity_checks": 11,
+    "same_platform_fixed_word_comparisons": 7236496,
+    "solver_calls": 0,
+    "training_steps": 0
+  },
+  "arm_cpu_seconds": {
+    "adam_final": 3.899509816000003,
+    "native_final": 3.795390979999986,
+    "reference_r3": 3.780728123000011
+  },
+  "arm_stage_cpu_seconds": {
+    "adam_final": {
+      "Actor_and_argmax": 3.497883739000005,
+      "DP_and_value_storage": 0.4007468659999979,
+      "initialization": 0.0008792110000000464
+    },
+    "native_final": {
+      "Actor_and_argmax": 3.442593349999991,
+      "DP_and_value_storage": 0.352797629999995,
+      "initialization": 0
+    },
+    "reference_r3": {
+      "Actor_and_argmax": 3.4217632590000013,
+      "DP_and_value_storage": 0.3578701140000098,
+      "initialization": 0.0010947499999999777
+    }
+  },
+  "common_process_cpu_seconds": 5.041700034,
+  "equal_actual_CPU_claimed": false,
+  "optimizer_objectives_identical_claimed": false,
+  "evaluation_law_claimed_candidate_own": false,
+  "new_generalization_or_deployment_admission": false,
+  "source_groups_distinct_law_provenance": true,
+  "runtime_denials_observed": [],
+  "root_full_original_byte_checks": [
+    {
+      "role": "work/scientific/RESULT.json",
+      "bytes": 506562,
+      "sha256": "c82f15dcb4d065002d2a0dc8584abbe0915e745b9354c567737336c92511151d"
+    },
+    {
+      "role": "control/PROCESS_RECEIPT.json",
+      "bytes": 975046,
+      "sha256": "57e1f03b376e34364b89e171adc78847b61bbb0398ee97eddc05da3ae5a41c81"
+    },
+    {
+      "role": "work/scientific/STRATIFIED_VALUE_SUMMARY.json",
+      "bytes": 49627,
+      "sha256": "595f3defb30e831d38bd23638849da6d199bc990398241e2d9d3f91ee03451df"
+    },
+    {
+      "role": "work/scientific/ORIGINAL49_PREDICATES_DIAGNOSTIC.json",
+      "bytes": 1665,
+      "sha256": "97e189bc0b36118281cc12ad2c13dfcac91d60f9b6c741322d895146aa4e5615"
+    },
+    {
+      "role": "work/ENTRY_RESULT.json",
+      "bytes": 468,
+      "sha256": "170e37ee29ed33cd35c15a31ac5264e33c53adee85da94abb2a9c91d0ef2849d"
+    }
+  ],
+  "process": {
+    "child_exit_code": 0,
+    "child_launch_attempts": 1,
+    "child_wait4": {
+      "pid": 3501086,
+      "raw_status": 0,
+      "rusage": {
+        "ru_idrss": 0,
+        "ru_inblock": 149992,
+        "ru_isrss": 0,
+        "ru_ixrss": 0,
+        "ru_majflt": 76,
+        "ru_maxrss": 110964,
+        "ru_minflt": 33253,
+        "ru_msgrcv": 0,
+        "ru_msgsnd": 0,
+        "ru_nivcsw": 496,
+        "ru_nsignals": 0,
+        "ru_nswap": 0,
+        "ru_nvcsw": 31344,
+        "ru_oublock": 293296,
+        "ru_stime": 1.037866,
+        "ru_utime": 15.527578
+      }
+    },
+    "child_observed_wall_seconds": 53.18683482706547,
+    "parent_cpu_total_seconds": 1.137624,
+    "parent_cpu_increment_from_START_seconds": 1.042394,
+    "parent_wall_total_seconds": 54.65951984375715,
+    "raw_output_bytes": 100946952,
+    "collection_complete": true,
+    "success": true,
+    "scientific_completed": true,
+    "errors": [],
+    "all_pinned_bytes_unchanged_after": true,
+    "automatic_retry": false,
+    "existing_cloud_jobs_modified": false,
+    "retained_output_count": 2895,
+    "archive": {
+      "bytes": 36971638,
+      "sha256": "5063de4501b0551f7c62bfebcfcc1b8fa9b578c61f9bdaffd26b5cd4dd62ac34"
+    }
+  },
+  "outer_terminal": {
+    "job_id": "1a296546e3a-d253-1a52",
+    "exit_code": 0,
+    "output_complete": true,
+    "terminal_publication_confirmed": true
+  }
+}

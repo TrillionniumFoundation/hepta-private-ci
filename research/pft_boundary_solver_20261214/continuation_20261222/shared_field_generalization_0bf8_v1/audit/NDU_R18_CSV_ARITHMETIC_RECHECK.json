@@ -1,0 +1,70 @@
+{
+  "source_url": "https://github.com/TrillionniumFoundation/NDU/blob/aaab0b459d1794652443773a3b45ade21951cd8e/papers/NDU_RL_NeurIPS/source/artifact/ndu_neurips2026_learned_solver_residual_fbsde_rows.csv",
+  "rows": 2000,
+  "columns": [
+    "method",
+    "seed",
+    "path_id",
+    "lambda",
+    "total_cost",
+    "terminal_residual",
+    "backward_residual_mse",
+    "stationarity_mse",
+    "z_projection_mse",
+    "mean_abs_theta",
+    "mean_theta_sq",
+    "terminal_error",
+    "max_gain"
+  ],
+  "groups": {
+    "learned_residual_fbsde_seed_20260507": {
+      "rows": 400,
+      "unique_paths": 400,
+      "means": {
+        "total_cost": 0.10570200764547735,
+        "terminal_residual": 7.33520406495026e-7,
+        "backward_residual_mse": 0.000048649301936141015,
+        "mean_abs_theta": 0.4767544268754888
+      }
+    },
+    "learned_residual_fbsde_seed_20260508": {
+      "rows": 400,
+      "unique_paths": 400,
+      "means": {
+        "total_cost": 0.10635401269308778,
+        "terminal_residual": 7.748942451852256e-7,
+        "backward_residual_mse": 0.00004801596776087689,
+        "mean_abs_theta": 0.48651306734222666
+      }
+    },
+    "learned_residual_fbsde_seed_20260509": {
+      "rows": 400,
+      "unique_paths": 400,
+      "means": {
+        "total_cost": 0.10397022967943301,
+        "terminal_residual": 0.0000015245217151310007,
+        "backward_residual_mse": 0.00002787736520081973,
+        "mean_abs_theta": 0.4708885711552102
+      }
+    },
+    "no_control": {
+      "rows": 400,
+      "unique_paths": 400,
+      "means": {
+        "total_cost": 0.4658064324956742,
+        "terminal_residual": 0.9849689970118175,
+        "mean_abs_theta": 0
+      }
+    },
+    "fixed_gain_0.80": {
+      "rows": 400,
+      "unique_paths": 400,
+      "means": {
+        "total_cost": 0.18901305157279885,
+        "terminal_residual": 0.19934087268098694,
+        "mean_abs_theta": 0.21192389711543533
+      }
+    }
+  },
+  "computation": "simple arithmetic regrouping of source CSV, no solver/model rerun; distinct training seeds share heldout path IDs"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.cell-credit.memoized-edit.qualification.v1",
+  "status": "PASS",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "training_updates": 0,
+  "T_D_E_reads": 0,
+  "production_commits": 0,
+  "new_hia_builds": 0,
+  "scope": "Pure numeric replay reuse only; no additional task-loss gain, production authority or causal timing speedup claim",
+  "core_cache": {
+    "requests": 71,
+    "lookups": 71,
+    "counts": {
+      "miss": 32,
+      "hit": 39
+    },
+    "entries": 32,
+    "native_calls_by_request_group": {
+      "baseline": 23,
+      "candidate": 63,
+      "witness": 2
+    },
+    "request_wall_ns_by_group": {
+      "baseline": 1703723,
+      "candidate": 7594836,
+      "witness": 147395
+    },
+    "request_cpu_ns_by_group": {
+      "baseline": 1696364,
+      "candidate": 7596024,
+      "witness": 147426
+    },
+    "ctypes_call_wall_ns_by_request_group": {
+      "baseline": 43208,
+      "candidate": 69106,
+      "witness": 2884
+    },
+    "retained_trajectory_steps": 88,
+    "retained_output_scalars": 704,
+    "u64_equivalent_output_payload_bytes": 5632,
+    "memory_scope": "Logical trajectory payload only; Python integers, tuples, full keys, metadata, logs and native workspace are excluded. Not measured process RAM."
+  },
+  "core_native_calls": 88,
+  "reference_native_calls": 163,
+  "saved_core_native_calls": 75,
+  "candidate_evaluations": 60,
+  "matched_evaluations": 71,
+  "matched_policy_selections": 20,
+  "finite_edit_bound_checks": 61,
+  "candidate_reason_counts": {
+    "STRICT_DECREASE": 25,
+    "ZERO_PROPOSAL": 21,
+    "LOSS_INCREASE": 2,
+    "LOSS_EQUAL": 2,
+    "PARAMETER_ROUNDING_NOOP": 4,
+    "BOUND_CLIP_NOOP": 6
+  },
+  "policy_selections": {
+    "full": {
+      "accepted": 5,
+      "total": 10
+    },
+    "diagonal": {
+      "accepted": 4,
+      "total": 10
+    }
+  },
+  "proposal_cost": {
+    "wall_ns": 546450,
+    "process_cpu_ns": 551020,
+    "native_calls": 0
+  },
+  "selection_cost": {
+    "wall_ns": 197327,
+    "process_cpu_ns": 201957,
+    "native_calls": 0
+  },
+  "boundary_native_calls": 14,
+  "final_main_cache": {
+    "requests": 82,
+    "lookups": 80,
+    "counts": {
+      "miss": 38,
+      "hit": 42,
+      "rejected": 2
+    },
+    "entries": 38,
+    "native_calls_by_request_group": {
+      "baseline": 23,
+      "candidate": 63,
+      "witness": 2,
+      "boundary": 12
+    },
+    "request_wall_ns_by_group": {
+      "baseline": 1703723,
+      "candidate": 7594836,
+      "witness": 147395,
+      "boundary": 1163334
+    },
+    "request_cpu_ns_by_group": {
+      "baseline": 1696364,
+      "candidate": 7596024,
+      "witness": 147426,
+      "boundary": 1163526
+    },
+    "ctypes_call_wall_ns_by_request_group": {
+      "baseline": 43208,
+      "candidate": 69106,
+      "witness": 2884,
+      "boundary": 12074
+    },
+    "retained_trajectory_steps": 100,
+    "retained_output_scalars": 800,
+    "u64_equivalent_output_payload_bytes": 6400,
+    "memory_scope": "Logical trajectory payload only; Python integers, tuples, full keys, metadata, logs and native workspace are excluded. Not measured process RAM."
+  },
+  "capacity_one_cache": {
+    "requests": 2,
+    "lookups": 2,
+    "counts": {
+      "miss": 1,
+      "rejected": 1
+    },
+    "entries": 1,
+    "native_calls_by_request_group": {
+      "boundary": 2
+    },
+    "request_wall_ns_by_group": {
+      "boundary": 155430
+    },
+    "request_cpu_ns_by_group": {
+      "boundary": 155501
+    },
+    "ctypes_call_wall_ns_by_request_group": {
+      "boundary": 2956
+    },
+    "retained_trajectory_steps": 2,
+    "retained_output_scalars": 16,
+    "u64_equivalent_output_payload_bytes": 128,
+    "memory_scope": "Logical trajectory payload only; Python integers, tuples, full keys, metadata, logs and native workspace are excluded. Not measured process RAM."
+  },
+  "total_actual_native_replays": 39,
+  "total_cache_hits": 42,
+  "total_served_evaluations": 81,
+  "zero_native_rejections": 3,
+  "kernel_library_sha256": "78fd826f6950773e375338c9b9a6fb685f0704695e93dbddb9ef26075954650f",
+  "original_compiler_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+  "native_calls": 102,
+  "native_calls_by_low_level_phase": {
+    "baseline": 23,
+    "candidate": 63,
+    "witness": 16
+  },
+  "ctypes_call_wall_ns_by_low_level_phase": {
+    "baseline": 43208,
+    "candidate": 69106,
+    "witness": 17914
+  },
+  "kernel_identity_checks": 85,
+  "kernel_identity_wall_ns": 7519238,
+  "wall_ns": 36016349,
+  "process_cpu_ns": 34319731
+}

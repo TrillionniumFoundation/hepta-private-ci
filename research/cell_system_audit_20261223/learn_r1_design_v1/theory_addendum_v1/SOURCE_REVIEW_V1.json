@@ -1,0 +1,205 @@
+{
+  "schema": "hepta.learn.har.convex-theory-addendum.sources.v1",
+  "status": "STATIC_ONLY_NO_DATA_OR_MODEL_EXECUTION",
+  "publication_prefix": "research/cell_system_audit_20261223/learn_r1_design_v1/theory_addendum_v1/",
+  "original_freeze_v2_sha256": "54cfc72d3147ff3532396f8dbdaba47f00dc0e34684e3490c967fcf7032d20bd",
+  "baseline_source_manifest_sha256": "6460d1c234e426ce6465f543cb26b04f8cda36cb5462a882ee8ae2adfb1b413f",
+  "formula_sources": [
+    {
+      "id": "S1",
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/THEORY_ZH.md",
+      "support": "原输入域、固定W、affine φ、目标、Reader/gradient误差；式(1)–(5)、(8)–(10)、(15)",
+      "bytes": 9862,
+      "sha256": "aab20861b218599d48f9cbb734d594a7bc10f06a426b883d7bb55f7ffac5081f"
+    },
+    {
+      "id": "S2",
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/ARM_CONTRACTS_V1.md",
+      "support": "本代固定parent、七臂目标、BVLS/AD/两侧更新、数值门及完整Brier阈值",
+      "bytes": 7464,
+      "sha256": "077faac03db8108f7076c4f75a0111612bd556bb6f3b87cfb219ab5a0bf559d6"
+    },
+    {
+      "id": "S3",
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/box_lsq.py",
+      "support": "真实281×25构造、raw解数值接纳、最后唯一Q24投影；式(6)、(13)适用边界",
+      "bytes": 7018,
+      "sha256": "5a59b0f29dd233d9e9ff2b9c40601841427937fcd7cdc7a04946621828f9ed66"
+    },
+    {
+      "id": "S4",
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/baseline_common.py",
+      "support": "Fraction到binary64、独立梯度/目标、实际float精确有理化后量化；式(6)–(7)",
+      "bytes": 3976,
+      "sha256": "2a9830f9020b0bac9f9fcacc25eaa239a607a860742ff2feb9b343994e708914"
+    },
+    {
+      "id": "S5",
+      "path": "/home/alex/work/cell-fcf2-learn-harness-core-20261223-v1/exact_learning.py",
+      "support": "原W定义exact rational φ、真实score半平方+ridge；式(2)、(4)、(10)",
+      "bytes": 5915,
+      "sha256": "f0d43b5f8f5b0da7859a6cfdb1bb1b704f3c549b1661b34e5807f3f5c7376011"
+    },
+    {
+      "id": "S6",
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/reverse_mode.py",
+      "support": "实际autograd目标同缩放，fixed features与实际Reader分离",
+      "bytes": 3608,
+      "sha256": "84cb386fd6163193937dcce29e66a3484482d3191d71c3c2f0e0775d37797405"
+    },
+    {
+      "id": "S7",
+      "path": "/home/alex/work/cell-fcf2-parameter-reader-owner-v2-20261223/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "support": "真实score_head、dot、round_div、mixed toward-zero、固定距离；式(2)、(8)–(10)",
+      "bytes": 16517,
+      "sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b"
+    },
+    {
+      "id": "S8a",
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_lsq/lsq_linear.py",
+      "support": "实际已锁SciPy目标1/2||Ax-b||²与dense exact含义；式(6)",
+      "bytes": 15052,
+      "sha256": "aec4c38ad2c22b8ef9833a7b5f4bd0d3b2a31e767cf7d295d76902de444da0c2"
+    },
+    {
+      "id": "S8b",
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_lsq/bvls.py",
+      "support": "真实BVLS cost/gradient及初始化另计，不把500当所有内层调用界",
+      "bytes": 5195,
+      "sha256": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9"
+    },
+    {
+      "id": "S9",
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/ARCHITECTURE_NARROW_REVIEW_V1.md",
+      "support": "已有独立网格域澄清及7Δ/4、991/2048有限编辑式检查",
+      "bytes": 2097,
+      "sha256": "fe81ca14e893e9ce0b30e112115ea90d706927d9f6aee3e6d348e3393854c140"
+    }
+  ],
+  "new_derivations": {
+    "5": "strong convexity, existence and uniqueness; exact Hessian lower bound",
+    "7": "uniform retained-binary64 versus exact-rational feature objective perturbation",
+    "13": "conditional solve/conversion/arbitrary candidate quantization gap",
+    "14": "strong-convex lower-model certificate; auxiliary z not a new candidate",
+    "9-10": "two endpoint Reader and full Brier transfer",
+    "11-12": "aligned-box exact optimum quantization gap and Reader grid comparison",
+    "classification_margin": "same-parameter classification agreement outside kappa margin"
+  },
+  "peer_scope": "architecture independently checked equations11-12 and14 on paper; requested explicit lattice domain, incorporated",
+  "files_read": [
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/THEORY_ZH.md",
+      "bytes": 9862,
+      "sha256": "aab20861b218599d48f9cbb734d594a7bc10f06a426b883d7bb55f7ffac5081f",
+      "version": "66306:31771223:9862:1798047131043210832:1798047131044035363"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/ARM_CONTRACTS_V1.md",
+      "bytes": 7464,
+      "sha256": "077faac03db8108f7076c4f75a0111612bd556bb6f3b87cfb219ab5a0bf559d6",
+      "version": "66306:31771253:7464:1798047569741248749:1798047569742248774"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/PROTOCOL.json",
+      "bytes": 9605,
+      "sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b",
+      "version": "66306:31771233:9605:1798047355605540920:1798047355605793234"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/DESIGN_FREEZE_V2.json",
+      "bytes": 2452,
+      "sha256": "54cfc72d3147ff3532396f8dbdaba47f00dc0e34684e3490c967fcf7032d20bd",
+      "version": "66306:31771254:2452:1798047586358611095:1798047586358671058"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/ARCHITECTURE_NARROW_REVIEW_V1.md",
+      "bytes": 2097,
+      "sha256": "fe81ca14e893e9ce0b30e112115ea90d706927d9f6aee3e6d348e3393854c140",
+      "version": "66306:31771333:2097:1798048340285335188:1798048340286233987"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/box_lsq.py",
+      "bytes": 7018,
+      "sha256": "5a59b0f29dd233d9e9ff2b9c40601841427937fcd7cdc7a04946621828f9ed66",
+      "version": "66306:28073987:7018:1798062662946046542:1798062662946046542"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/baseline_common.py",
+      "bytes": 3976,
+      "sha256": "2a9830f9020b0bac9f9fcacc25eaa239a607a860742ff2feb9b343994e708914",
+      "version": "66306:28073985:3976:1798062662943836186:1798062662943836186"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/reverse_mode.py",
+      "bytes": 3608,
+      "sha256": "84cb386fd6163193937dcce29e66a3484482d3191d71c3c2f0e0775d37797405",
+      "version": "66306:28073986:3608:1798062662944989123:1798062662944989123"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/CONTRACT_ZH.md",
+      "bytes": 5509,
+      "sha256": "f478aa3ea3f002d6246250a03a11c21bcd4b9738e54d060dc96dcb650da5794c",
+      "version": "66306:28074005:5509:1798062662950586416:1798062662950586416"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/QUALIFICATION_SOURCE_MANIFEST_V2.json",
+      "bytes": 4875,
+      "sha256": "6460d1c234e426ce6465f543cb26b04f8cda36cb5462a882ee8ae2adfb1b413f",
+      "version": "66306:27276232:4875:1798062705594214497:1798062705594214497"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/REFERENCE_PINS.json",
+      "bytes": 2750,
+      "sha256": "ca549843893bb98bf014ff5a1e1de8d7651e7cf6b3029b9f08111535c8a1a12a",
+      "version": "66306:28074007:2750:1798062662951642482:1798062662951642482"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-harness-core-20261223-v1/exact_learning.py",
+      "bytes": 5915,
+      "sha256": "f0d43b5f8f5b0da7859a6cfdb1bb1b704f3c549b1661b34e5807f3f5c7376011",
+      "version": "66306:55886241:5915:1798058414347008064:1798058414347008064"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-learn-harness-core-20261223-v1/CORE_CONTRACT_V1_ZH.md",
+      "bytes": 5558,
+      "sha256": "0854d55bda3ecaf3f3565d4acbc559ee178ec62d6e7ee82a961c522bf7b1f2f8",
+      "version": "66306:55886243:5558:1798058414347075121:1798058414347075121"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-parameter-reader-owner-v2-20261223/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "bytes": 16517,
+      "sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b",
+      "version": "66306:55363273:16517:1798050550489138539:1798050550489138539"
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_lsq/lsq_linear.py",
+      "bytes": 15052,
+      "sha256": "aec4c38ad2c22b8ef9833a7b5f4bd0d3b2a31e767cf7d295d76902de444da0c2",
+      "version": "66306:17700153:15052:1774005467000000000:1791091034916128846"
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/scipy/optimize/_lsq/bvls.py",
+      "bytes": 5195,
+      "sha256": "eeee41f0b7d46efdd9459f030192ae0d348d45f0c40664ec9f6e5566d30cb0a9",
+      "version": "66306:17700143:5195:1774005467000000000:1791091034916128846"
+    }
+  ],
+  "new_executions": {
+    "package_imports": 0,
+    "qualifications": 0,
+    "formal_dataset_reads": 0,
+    "reader_calls": 0,
+    "native_calls": 0,
+    "training_runs": 0
+  },
+  "unchanged_original_protocol": true,
+  "original_mathematical_scaling_errors_found": false,
+  "known_precision": "Reader uniform error applies only to K intersect Delta Z^25; original architecture review already stated this",
+  "not_claimed": [
+    "SciPy returns exact box optimum",
+    "projected-gradient tolerance is objective-gap certificate",
+    "discrete F_Q is strongly convex or uniquely minimized",
+    "training optimum establishes V/E utility",
+    "fixed features prove temporal representation learning or general RSI"
+  ]
+}

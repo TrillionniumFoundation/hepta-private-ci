@@ -1,0 +1,376 @@
+{
+  "Adam_signed_storage_effect_decimal": "-1.449109541548740323333924829081693616991E-8",
+  "all_endpoints_stored_before_development": true,
+  "analytic_gradient_updates": 200,
+  "cost": {
+    "Adam200_CPU_including_journal": 0.218119481,
+    "Adam200_wall_including_journal": 2.8595560459998524,
+    "exact_system_and_solution_CPU": 0.016645662000000172,
+    "integer_total_CPU": 0.08375625100000006,
+    "process_CPU_snapshot_after_archive": 1.894645516,
+    "source_CPU_increment_after_archive": 1.844536389,
+    "source_wall_after_archive": 7.261070138999912
+  },
+  "development": {
+    "A": {
+      "accuracy": 0.7757826887661142,
+      "balanced_accuracy": 0.6505813015398167,
+      "confusion": [
+        [
+          1464,
+          134
+        ],
+        [
+          353,
+          221
+        ]
+      ],
+      "correct": 1685,
+      "rows": 2172
+    },
+    "ADAM": {
+      "accuracy": 0.7776243093922652,
+      "balanced_accuracy": 0.673602237989124,
+      "confusion": [
+        [
+          1429,
+          169
+        ],
+        [
+          314,
+          260
+        ]
+      ],
+      "correct": 1689,
+      "rows": 2172
+    },
+    "DIRECT": {
+      "accuracy": 0.7688766114180479,
+      "balanced_accuracy": 0.6224439957612521,
+      "confusion": [
+        [
+          1491,
+          107
+        ],
+        [
+          395,
+          179
+        ]
+      ],
+      "correct": 1670,
+      "rows": 2172
+    }
+  },
+  "development_fresh": false,
+  "exact_solve_count": 1,
+  "fixed_regularizer": "1/1024",
+  "full_forward_calls": 6,
+  "full_forward_rows": 6612,
+  "gaps": {
+    "A": {
+      "gap_display_decimal": "0.7030470696600900563167334285082205297008",
+      "passed_saved_integer_identity": true,
+      "source": {
+        "bytes": 2232,
+        "path": "private_original_archive/originals/scientific/GAP_TO_A.json",
+        "sha256": "ffe88abb0e97f24a2b877fcaf63f35c7151d5934e355c0d684032e05eacdb460"
+      }
+    },
+    "ADAM_IDEAL": {
+      "gap_display_decimal": "0.1926963037670734338750269822855531615547",
+      "passed_saved_integer_identity": true,
+      "source": {
+        "bytes": 2300,
+        "path": "private_original_archive/originals/scientific/GAP_TO_ADAM_IDEAL.json",
+        "sha256": "9f76ec9656d26b82abf9efebf8dc56147ec00757118e1ab99489a69bf3b172b6"
+      }
+    },
+    "ADAM_STORED": {
+      "gap_display_decimal": "0.1926962892759780183876237489463048707378",
+      "passed_saved_integer_identity": true,
+      "source": {
+        "bytes": 2243,
+        "path": "private_original_archive/originals/scientific/GAP_TO_ADAM_STORED.json",
+        "sha256": "677bc93427f0f5696297e86dc1d3ab250acd6905113d745baf8761a21dafdc1e"
+      }
+    },
+    "DIRECT_STORED": {
+      "gap_display_decimal": "3.609281424072494911856560848959221349113E-16",
+      "passed_saved_integer_identity": true,
+      "source": {
+        "bytes": 2212,
+        "path": "private_original_archive/originals/scientific/GAP_TO_DIRECT_STORED.json",
+        "sha256": "6600ed9c58faba92ef962cd5ac2138608d9d83520f8f38aa8d1bad973342baf9"
+      }
+    }
+  },
+  "historical_failures_preserved": {
+    "ABC": "FAILED_EXIT2_UNCHANGED",
+    "D_negative_reserve_rows": [
+      5
+    ]
+  },
+  "literal_changed_words_each": 16,
+  "manifest_files_checked": 106,
+  "manifest_original_bytes": 2544293,
+  "manifest_pin": {
+    "bytes": 14711,
+    "path": "private_original_archive/originals/RETAINED_OUTPUTS.json",
+    "sha256": "60460ad3f2f5323b6f445919853edee928408c1ab3985bae107eabc33b817841"
+  },
+  "objectives": {
+    "A": {
+      "F_display_decimal": "0.8297843396790993897110117754782305160713",
+      "saved_real_correct": 30,
+      "source": {
+        "bytes": 7532,
+        "path": "private_original_archive/originals/scientific/A_EXACT_OBJECTIVE.json",
+        "sha256": "d5c455b64ae41713bdd0ce3276276f46e961129817bfec7505f9632f8e751cf3"
+      }
+    },
+    "ADAM_IDEAL": {
+      "F_display_decimal": "0.3194335737860827672693053292555631479252",
+      "saved_real_correct": 28,
+      "source": {
+        "bytes": 8587,
+        "path": "private_original_archive/originals/scientific/ADAM_IDEAL_EXACT_OBJECTIVE.json",
+        "sha256": "9fdae2db571ef032f8c0f99ff3cbba5473a762a9c575e06a972d7f45d2e48ec3"
+      }
+    },
+    "ADAM_STORED": {
+      "F_display_decimal": "0.3194335592949873517819020959163148571083",
+      "saved_real_correct": 28,
+      "source": {
+        "bytes": 8515,
+        "path": "private_original_archive/originals/scientific/ADAM_STORED_EXACT_OBJECTIVE.json",
+        "sha256": "9fc34ced7909415c55331028bf088c84f212bdaa698653dbc288b820e1c26129"
+      }
+    },
+    "DIRECT_IDEAL": {
+      "F_display_decimal": "0.1267372700190093333942783469700099863705",
+      "saved_real_correct": 30,
+      "source": {
+        "bytes": 20661,
+        "path": "private_original_archive/originals/scientific/DIRECT_IDEAL_EXACT_OBJECTIVE.json",
+        "sha256": "0c253e1271ed8d4080d735eda3ff60de628d4ffcd20e5e332c373a827b4b1a83"
+      }
+    },
+    "DIRECT_STORED": {
+      "F_display_decimal": "0.1267372700190096943224207542195011720266",
+      "saved_real_correct": 30,
+      "source": {
+        "bytes": 8513,
+        "path": "private_original_archive/originals/scientific/DIRECT_STORED_EXACT_OBJECTIVE.json",
+        "sha256": "727565597c4c6bd6424055f5fa159e20eae5ef8804f1131f50f17d9f6a26d9c1"
+      }
+    }
+  },
+  "pair_relation_counts": {
+    "A_to_ADAM": {
+      "gain_count": 39,
+      "prediction_change_count": 74,
+      "regression_count": 35
+    },
+    "A_to_DIRECT": {
+      "gain_count": 65,
+      "prediction_change_count": 145,
+      "regression_count": 80
+    },
+    "DIRECT_to_ADAM": {
+      "gain_count": 96,
+      "prediction_change_count": 173,
+      "regression_count": 77
+    }
+  },
+  "production_adoption": false,
+  "public_copy_provenance": {
+    "no_numeric_values_recomputed": true,
+    "only_transformation": "replace absolute actual-directory paths with archive-relative provenance labels",
+    "original": {
+      "bytes": 8933,
+      "path": "actual/SAVED_RESULT_REVIEW_AND_SCALAR_DISPLAY.json",
+      "sha256": "ced1f722c8a1df7e0712566391ef57d6cccf6a74ce35ac5511965e882e9d088a"
+    }
+  },
+  "quality_not_used_as_evaluation_filter": true,
+  "same_active_coordinates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "scientific_result_pin": {
+    "bytes": 18712,
+    "path": "private_original_archive/originals/scientific/RESULT.json",
+    "sha256": "e8971b0e73692349459e122f2a29c882443d319778aa3e5bc9552e9438a8b094"
+  },
+  "scope": "Saved result/byte cross-check and decimal display of saved exact scalars only; no re-solving, loss/gradient/forward recomputation or new hypothesis testing",
+  "status": "SAME_OBJECTIVE_RIDGE_ADAM200_COMPARISON_COMPLETE",
+  "stored_neural_backprop_calls": 0,
+  "train": {
+    "A": {
+      "error_indices": [
+        21,
+        24
+      ],
+      "metrics": {
+        "accuracy": 0.9375,
+        "balanced_accuracy": 0.9166666666666667,
+        "confusion": [
+          [
+            23,
+            1
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "correct": 30,
+        "rows": 32
+      }
+    },
+    "ADAM": {
+      "all32_correct": false,
+      "all_error_indices": [
+        17,
+        21,
+        23,
+        24
+      ],
+      "corrected_original_errors": [],
+      "metrics": {
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.875,
+        "confusion": [
+          [
+            21,
+            3
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "correct": 28,
+        "rows": 32
+      },
+      "prediction_change_indices": [
+        17,
+        23
+      ],
+      "predictions": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "quality_does_not_filter_development": true,
+      "regressions_from_A": [
+        17,
+        23
+      ]
+    },
+    "DIRECT": {
+      "all32_correct": false,
+      "all_error_indices": [
+        9,
+        24
+      ],
+      "corrected_original_errors": [
+        21
+      ],
+      "metrics": {
+        "accuracy": 0.9375,
+        "balanced_accuracy": 0.875,
+        "confusion": [
+          [
+            24,
+            0
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "correct": 30,
+        "rows": 32
+      },
+      "prediction_change_indices": [
+        9,
+        21
+      ],
+      "predictions": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "quality_does_not_filter_development": true,
+      "regressions_from_A": [
+        9
+      ]
+    }
+  },
+  "unchanged_words_each": 352
+}

@@ -210,6 +210,11 @@ impl SequenceCellHeadV3 {
         &self.binding.cell_id
     }
 
+    /// The original immutable scalar coordinate for typed host compositions.
+    pub(crate) fn bias_q24(&self) -> i64 {
+        self.parameters.bias_q24
+    }
+
     #[must_use]
     pub fn parameter_count(&self) -> usize {
         self.width * 4 + 1

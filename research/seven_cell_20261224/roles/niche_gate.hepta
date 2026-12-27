@@ -1,0 +1,51 @@
+hia-asm.v1 hepta.hia.program.v8 niche_gate
+exports(niche_gate)
+fn niche_gate(prior:u64,stop:u64,split:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(prior:u64,stop:u64,split:u64,mode:u64)
+  unit:u64 = const() {"value":1048576}
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  a:bool = compare.gt(prior,zero)
+  b:bool = compare.lt(prior,unit)
+  c:bool = compare.gt(stop,zero)
+  d:bool = compare.lt(stop,unit)
+  e:bool = compare.gt(split,zero)
+  f:bool = compare.lt(split,unit)
+  g:bool = compare.le(mode,two)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  efg:bool = bool.and(ef,g)
+  valid:bool = bool.and(abcd,efg)
+  branch valid compute(prior,stop,split,mode,unit) reject()
+block compute(r:u64,p:u64,q:u64,kind:u64,scale:u64)
+  one:u64 = const() {"value":1}
+  nil:u64 = const() {"value":0}
+  negative:bool = compare.eq(kind,one)
+  vote:bool = compare.eq(kind,nil)
+  left:u64 = int.sub.checked(scale,r)
+  invp:u64 = int.sub.checked(scale,p)
+  invq:u64 = int.sub.checked(scale,q)
+  qp:u64 = select(negative,invq,q)
+  pp:u64 = select(negative,invp,p)
+  x:u64 = int.mul.checked(left,pp)
+  y:u64 = int.mul.checked(r,qp)
+  sum:u64 = int.add.checked(x,y)
+  post:u64 = int.mul.checked(y,scale)
+  top:u64 = select(vote,sum,post)
+  den:u64 = select(vote,scale,sum)
+  divisor:u64 = const() {"value":2}
+  mid:u64 = int.div.checked(den,divisor)
+  num:u64 = int.add.checked(top,mid)
+  value:u64 = int.div.checked(num,den)
+  cap:u64 = int.sub.checked(scale,one)
+  small:bool = compare.eq(value,nil)
+  large:bool = compare.ge(value,scale)
+  raised:u64 = select(small,one,value)
+  result:u64 = select(large,cap,raised)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

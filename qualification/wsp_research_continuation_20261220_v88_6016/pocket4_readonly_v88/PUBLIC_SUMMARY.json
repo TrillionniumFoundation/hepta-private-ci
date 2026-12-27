@@ -1,0 +1,100 @@
+{
+  "schema": "wsp-pocket4-actual-readonly-v88",
+  "user_calendar_date": "2026-12-20",
+  "source_clock_preserved": true,
+  "atomic_snapshot": false,
+  "control_at_ms": 1797931981731,
+  "evaluation_at_ms": 1797931982856,
+  "admission_at_ms": 1797931981513,
+  "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "current_blockers": [
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+  ],
+  "waiting_stage": "NEW_TRAINING_RESOURCE_PREFLIGHT",
+  "admit_new_worker": false,
+  "available_memory_bytes": 12821000192,
+  "minimum_available_bytes": 8589934592,
+  "full_memory_psi": {
+    "avg10": 0.22,
+    "avg60": 0.25
+  },
+  "workload_attribution_causality": "NOT_ESTABLISHED",
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "trial_state": "NO_FORWARD_TRIAL",
+  "future_observations": 0,
+  "adapter": {
+    "bytes": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "same_as_v86": true
+  },
+  "training_data_refresh_performed": false,
+  "training_lineage": {
+    "completed_jobs_are_cumulative_updates": false,
+    "optimizer_reset_each_job": true,
+    "optimizer_reset_between_epochs": false,
+    "episode_profile": {
+      "batch_order": "FROZEN_CAUSAL_PARENT_BALANCED_ORDER_REPEATED",
+      "batch_rows": 2,
+      "checkpoint_epochs": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "checkpoint_selection": "FIXED_BUDGET_FINAL",
+      "epochs": 4,
+      "max_optimizer_steps": 64,
+      "max_unique_rows": 32,
+      "measurement_scope": "TRAINING_ONLY_NOT_FORWARD_EFFICACY",
+      "optimizer_state": "CONTINUOUS_WITHIN_EPISODE",
+      "schema": "heptatrader.laya-training-episode-profile.v1"
+    },
+    "auxiliary_action_phase": {
+      "encoder_parameters_updated": false,
+      "epochs": 4,
+      "gradient_norm_cap": 1.0,
+      "loss_weight": 0.1,
+      "max_optimizer_steps": 80,
+      "max_pairs": 20,
+      "max_unique_rows": 40,
+      "optimizer": "SEPARATE_ACT_ONLY_AdamW",
+      "price_parameters_updated": false,
+      "repeated_presentations_are_new_independent_rows": false
+    }
+  },
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "observed": 1005,
+    "censored": 3431,
+    "counts": {
+      "REJECTED": 71
+    },
+    "promotion_performed": false
+  },
+  "automatic_trading": false,
+  "canonical_agentd_owner_connected": false,
+  "raw_source_pins": {
+    "control": {
+      "bytes": 24883,
+      "sha256": "f3f57bacc54e74dbf0daaf6c6b3c5c158cba450623f0d28725ba9f58bc2dec14"
+    },
+    "evaluation": {
+      "bytes": 2893,
+      "sha256": "79ec3f66756e4378717a5ec7ab9a20670dcd5b9e76aab3c093cfd9b0ce8dae8d"
+    }
+  },
+  "model_load_forward_training_calls": 0,
+  "parameter_or_service_writes": 0,
+  "broker_queries": 0,
+  "read_operations": {
+    "binary_read": 2,
+    "file_info": 1
+  }
+}

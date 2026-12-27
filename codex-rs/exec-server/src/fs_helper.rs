@@ -386,12 +386,20 @@ pub(crate) async fn run_direct_request(
     }
 }
 
+// This wire code distinguishes unavailable execution from a permission denial.
+pub(crate) const FILE_SYSTEM_UNSUPPORTED_CODE: i64 = -32005;
+
 pub(crate) fn map_fs_error(err: io::Error) -> JSONRPCErrorError {
     match err.kind() {
         io::ErrorKind::NotFound => not_found(err.to_string()),
         io::ErrorKind::InvalidInput | io::ErrorKind::PermissionDenied => {
             invalid_request(err.to_string())
         }
+        io::ErrorKind::Unsupported => JSONRPCErrorError {
+            code: FILE_SYSTEM_UNSUPPORTED_CODE,
+            message: err.to_string(),
+            data: None,
+        },
         _ => internal_error(err.to_string()),
     }
 }

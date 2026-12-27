@@ -1,0 +1,111 @@
+2026-12-24T00:56:15.0897997Z [3,371 / 3,694] 27 / 166 tests; Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests; 139s local, remote-cache ... (17 actions, 10 running)
+2026-12-24T00:56:16.7340742Z [3,372 / 3,694] 27 / 166 tests; Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests; 140s local, remote-cache ... (18 actions, 10 running)
+2026-12-24T00:56:17.8940577Z [3,373 / 3,694] 27 / 166 tests; Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests; 142s local, remote-cache ... (17 actions, 9 running)
+2026-12-24T00:56:18.9467320Z [3,373 / 3,694] 27 / 166 tests; Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests; 143s local, remote-cache ... (17 actions, 10 running)
+2026-12-24T00:56:21.6148720Z [3,373 / 3,694] 27 / 166 tests; Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests; 145s local, remote-cache ... (17 actions, 10 running)
+2026-12-24T00:56:27.4364709Z [3,373 / 3,694] 27 / 166 tests; Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests; 151s local, remote-cache ... (17 actions, 10 running)
+2026-12-24T00:56:27.4774246Z FAIL: //codex-rs/hepta-neuron:hepta-neuron-unit-tests (Exit 1) (see D:/o/execroot/_main/bazel-out/windows_x86_64_msvc-fastbuild/testlogs/codex-rs/hepta-neuron/hepta-neuron-unit-tests/test.log)
+2026-12-24T00:56:27.4837251Z INFO: From Testing //codex-rs/hepta-neuron:hepta-neuron-unit-tests:
+2026-12-24T00:56:27.4861994Z ==================== Test output for //codex-rs/hepta-neuron:hepta-neuron-unit-tests:
+2026-12-24T00:56:27.4865794Z 
+2026-12-24T00:56:27.4874565Z running 71 tests
+2026-12-24T00:56:27.4880946Z test cell::tests::actual_over_budget_inference_is_recorded_and_abstains ... ok
+2026-12-24T00:56:27.4950532Z test cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission ... ok
+2026-12-24T00:56:27.5032450Z test cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch ... ok
+2026-12-24T00:56:27.5170677Z test cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple ... ok
+2026-12-24T00:56:27.5181754Z test cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win ... ok
+2026-12-24T00:56:27.5201718Z test cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced ... ok
+2026-12-24T00:56:27.5350701Z test cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state ... ok
+2026-12-24T00:56:27.5365862Z test cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell ... ok
+2026-12-24T00:56:27.5502159Z test cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch ... ok
+2026-12-24T00:56:27.5533277Z test cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation ... ok
+2026-12-24T00:56:27.5573263Z test cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary ... ok
+2026-12-24T00:56:27.5575681Z test cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request ... ok
+2026-12-24T00:56:27.5605339Z test cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision ... ok
+2026-12-24T00:56:27.5675831Z test cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests ... ok
+2026-12-24T00:56:27.5681095Z test cell::tests::incomplete_microbatch_cannot_publish_any_state ... ok
+2026-12-24T00:56:27.5726806Z test cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence ... ok
+2026-12-24T00:56:27.5832583Z test cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state ... ok
+2026-12-24T00:56:27.5846820Z test cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference ... ok
+2026-12-24T00:56:27.5866316Z test cell::tests::state_and_exact_operation_identity_are_partitioned_by_run ... ok
+2026-12-24T00:56:27.5888741Z test cell_evidence::tests::evidence_fences_cell_and_head_binding ... ok
+2026-12-24T00:56:27.5897891Z test cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact ... ok
+2026-12-24T00:56:27.5909253Z test cell_head::tests::binding_generation_cell_and_width_fences_fail_closed ... ok
+2026-12-24T00:56:27.5914551Z test cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity ... ok
+2026-12-24T00:56:27.5920273Z test cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit ... ok
+2026-12-24T00:56:27.5925525Z test cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention ... ok
+2026-12-24T00:56:27.5934636Z test cell_head::tests::head_definition_is_digest_and_shape_bound ... ok
+2026-12-24T00:56:27.5943743Z test cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute ... ok
+2026-12-24T00:56:27.5949867Z test cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only ... ok
+2026-12-24T00:56:27.5956515Z test cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision ... ok
+2026-12-24T00:56:27.6011919Z test cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request ... ok
+2026-12-24T00:56:27.6021591Z test cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting ... ok
+2026-12-24T00:56:27.6042802Z test cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery ... ok
+2026-12-24T00:56:27.6054590Z test cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact ... ok
+2026-12-24T00:56:27.6155884Z test cell_inference::tests::receipt_capacity_is_checked_before_spending_compute ... ok
+2026-12-24T00:56:27.6180362Z test cell_journal::split::tests::boundaries::initial_reset_or_concentrated_parent_cannot_be_silently_seeded ... ok
+2026-12-24T00:56:27.6181739Z test cell_journal::split::tests::boundaries::invalid_fixed_catalog_and_mapping_fail_before_a_journal_header_is_written ... ok
+2026-12-24T00:56:27.6209224Z test cell_journal::split::tests::boundaries::global_head_and_complete_prepared_material_reject_substitution_without_writes ... ok
+2026-12-24T00:56:27.6223691Z test cell_journal::split::tests::boundaries::original_epoch_cannot_wrap_and_legacy_profiles_cannot_open_cj05 ... ok
+2026-12-24T00:56:27.6250035Z test cell_journal::split::tests::boundaries::retired_parent_cannot_ack_a_previously_committed_proposal_again ... ok
+2026-12-24T00:56:27.6270292Z test cell_journal::split::tests::boundaries::parent_pending_unknown_survives_reopen_and_original_readback_before_split ... ok
+2026-12-24T00:56:27.6276777Z test cell_journal::split::tests::recovery::canonical_complete_record_with_wrong_full_context_cannot_be_recovered_or_repaired ... ok
+2026-12-24T00:56:27.6282772Z test cell_journal::split::tests::real_ten_to_five_plus_five_executes_both_children_and_replays_complete_history ... ok
+2026-12-24T00:56:27.6289627Z test cell_journal::split::tests::recovery::changed_independent_witness_never_rebinds_a_prepared_install ... ok
+2026-12-24T00:56:27.6318046Z test cell_journal::split::tests::recovery::complete_install_with_lost_witness_ack_requires_original_recovery ... ok
+2026-12-24T00:56:27.6334395Z test cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit ... ok
+2026-12-24T00:56:27.6369341Z test cell_journal::split::tests::recovery::install_keeps_all_spectator_pending_reservations_in_live_and_cold_paths ... ok
+2026-12-24T00:56:27.6373525Z test cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair ... ok
+2026-12-24T00:56:27.6521879Z test cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending ... ok
+2026-12-24T00:56:27.6652066Z test cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time ... ok
+2026-12-24T00:56:27.6892579Z test cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery ... ok
+2026-12-24T00:56:27.6940542Z test cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner ... ok
+2026-12-24T00:56:27.6972363Z test cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset ... ok
+2026-12-24T00:56:27.7080694Z test cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values ... ok
+2026-12-24T00:56:27.7212423Z test cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack ... ok
+2026-12-24T00:56:27.7272217Z test cell_journal::tests::history::changed_independent_witness_rejects_history_without_advancing_or_repairing_it ... ok
+2026-12-24T00:56:27.7302132Z test cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt ... ok
+2026-12-24T00:56:27.7360982Z test cell_journal::tests::history::corrupt_or_incomplete_suffix_is_never_repaired_and_fences_later_append ... ok
+2026-12-24T00:56:27.7366411Z test cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen ... ok
+2026-12-24T00:56:27.7376738Z test cell_journal::tests::history::unavailable_final_witness_fences_without_a_recovery_cas ... ok
+2026-12-24T00:56:27.7401551Z test cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity ... ok
+2026-12-24T00:56:27.7532436Z test cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation ... ok
+2026-12-24T00:56:27.7592470Z test cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact ... ok
+2026-12-24T00:56:27.7630843Z test cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost ... ok
+2026-12-24T00:56:27.7724438Z test cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack ... ok
+2026-12-24T00:56:27.7852390Z test cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs ... ok
+2026-12-24T00:56:27.7922180Z test cell_journal::tests::memory::a_later_native_transport_failure_cannot_publish_partial_first_latest_state ... ok
+2026-12-24T00:56:27.7960515Z test cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back ... ok
+2026-12-24T00:56:27.8052128Z test cell_journal::tests::memory::altered_successor_cannot_commit_and_original_native_proposal_can_still_commit ... ok
+2026-12-24T00:56:27.8172227Z test cell_journal::tests::memory::composite::bounds::maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap ... FAILED
+2026-12-24T00:56:27.8242198Z test cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner ... ok
+2026-12-24T00:56:27.8280575Z test cell_journal::split::tests::recovery::every_install_frame_byte_prefix_preserves_the_original_witness_boundary ... ok
+2026-12-24T00:56:27.8371617Z 
+2026-12-24T00:56:27.8510668Z failures:
+2026-12-24T00:56:27.8561704Z 
+2026-12-24T00:56:27.8602586Z ---- cell_journal::tests::memory::composite::bounds::maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap stdout ----
+2026-12-24T00:56:27.8606578Z 
+2026-12-24T00:56:27.8693345Z thread 'cell_journal::tests::memory::composite::bounds::maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap' (8108) panicked at hepta-neuron/src\cell_test_support.rs:12:23:
+2026-12-24T00:56:27.8831929Z fixture failed: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+2026-12-24T00:56:27.8882174Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T00:56:27.8921609Z 
+2026-12-24T00:56:27.9011856Z 
+2026-12-24T00:56:27.9150907Z failures:
+2026-12-24T00:56:27.9202573Z     cell_journal::tests::memory::composite::bounds::maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap
+2026-12-24T00:56:27.9241672Z 
+2026-12-24T00:56:27.9332667Z test result: FAILED. 70 passed; 1 failed; 0 ignored; 0 measured; 292 filtered out; finished in 6.20s
+2026-12-24T00:56:27.9470425Z 
+2026-12-24T00:56:27.9521925Z 
+2026-12-24T00:56:27.9562140Z running 65 tests
+2026-12-24T00:56:27.9653004Z test cell_journal::tests::memory::composite::composite_borrowed_recheck_rejects_full_material_substitution_even_with_original_keys ... ok
+2026-12-24T00:56:27.9798256Z test cell_journal::tests::memory::composite::composite_external_witness_change_rejects_capture_and_recheck_without_repair ... ok
+2026-12-24T00:56:27.9838328Z test cell_journal::tests::memory::composite::bounds::public_material_with_out_of_domain_vectors_or_policy_is_refused_without_owner_changes ... ok
+2026-12-24T00:56:27.9908398Z test cell_journal::tests::memory::composite::composite_capture_full_equality_and_cold_reopen_preserve_both_production_orders ... ok
+2026-12-24T00:56:27.9978003Z test cell_journal::tests::memory::composite::composite_query_binds_every_source_key_and_common_scope_relation_without_writes ... ok
+2026-12-24T00:56:28.0126767Z test cell_journal::tests::memory::composite::composite_read_refuses_cj03_and_keeps_legacy_bytes_unchanged ... ok
+2026-12-24T00:56:28.0167578Z test cell_journal::tests::memory::composite::composite_native_reset_is_completed_but_owner_reset_without_new_commit_is_not ... ok
+2026-12-24T00:56:28.0237577Z test cell_journal::tests::memory::composite::composite_same_values_new_revision_and_other_partition_commit_invalidate_original_plan ... ok
+2026-12-24T00:56:28.0315597Z test cell_journal::tests::memory::exports::both_mem_read_boundaries_reject_changed_witness_without_repair ... ok
+2026-12-24T00:56:28.0448944Z test cell_journal::tests::memory::exports::checked_mem_input_rejects_wrong_owner_wrong_pending_and_damage_without_writes ... ok
+2026-12-24T00:56:28.0518933Z test cell_journal::tests::memory::exports::checked_mem_input_is_pure_for_pending_committed_and_old_duplicate_with_new_pending ... ok
+2026-12-24T00:56:28.0558252Z test cell_journal::tests::memory::exports::current_mem_export_is_read_only_and_survives_other_partition_work_and_reopen ... ok

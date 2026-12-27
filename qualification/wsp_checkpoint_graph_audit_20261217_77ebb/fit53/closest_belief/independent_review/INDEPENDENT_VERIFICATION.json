@@ -1,0 +1,116 @@
+{
+  "all_declared_margin_constraints_exactly_feasible": true,
+  "checker_sha256": "0c48cab65bdd2899396023774d302ec816c7f26ca1a6379159d907c3e64e7837",
+  "dual_lower_bound_exact": "486004353465901108597266557000874687654620881208632045376647572290983555223/3705346855594118253554271520278013051304639509300498049262642688253220148477952",
+  "gap_decomposition": {
+    "complementarity_exact": "72776677858465308578850864317321576593894017/24519928653854221733733552434404946937899825954937634816",
+    "half_squared_stationarity_residual_exact": "7254898743430428956761311953781812174932021097/3705346855594118253554271520278013051304639509300498049262642688253220148477952",
+    "identity_exact": true
+  },
+  "gap_exact": "10997700616109376088354851399559640582164833483873359035302639439721/3705346855594118253554271520278013051304639509300498049262642688253220148477952",
+  "gap_float_for_display": 2.9680623824745813e-12,
+  "head_delta_squared_norm_exact": "357059615563712453599761547900001881/1361129467683753853853498429727072845824",
+  "inputs": {
+    "CLOSEST_BELIEF_PROTOCOL_FROZEN.json": {
+      "bytes": 2170,
+      "sha256": "71315961a0d09dbb4e700d198e01eaa793d10bb182ca88950303965cd268cf6a"
+    },
+    "closest_belief_v1/QP_OUTPUT.npz": {
+      "bytes": 2002,
+      "sha256": "b50bdf2f1c7588f30e60468a408dc7ddb6a7274e9ecdc58de9c3e55ae5f7a987"
+    },
+    "closest_belief_v1/RESULT.json": {
+      "bytes": 1874,
+      "sha256": "52f348ccfc7d5b936c95ad8d564ce0ebbac552219b956ea9b0858f1c206705a4"
+    },
+    "diagnostics_v1/DESIGN_REPRESENTATIONS.npz": {
+      "bytes": 4775005,
+      "sha256": "070c323ee8fe7afcd1d3bbfb664ffb5fb46a5d4aa1fdc81875d87ab876b99235"
+    },
+    "diagnostics_v1/STATE_METADATA.json": {
+      "bytes": 2472056,
+      "sha256": "0917885c74ff40fdb5b456d2212f06b3f35141f94b43d965b87595a6ebf26bb7"
+    },
+    "private/source/private/fit_53_A.json.gz": {
+      "bytes": 162370,
+      "sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd"
+    },
+    "results/design33/REPRESENTATION_GROUPS.json": {
+      "bytes": 1907151,
+      "sha256": "d3a0dce7c6a4e06856c7574bf94e65fc3c48e5988c527212329e73f768c847f5"
+    },
+    "singleton_safe_signs_v1/GROUPS_PRIVATE.json": {
+      "bytes": 279808,
+      "sha256": "ab2a84c6216fec822022a13a79b68b85e8c53658065bcc2f17d1f8898b601a2f"
+    },
+    "singleton_safe_signs_v1/SIGN_WITNESS_ONLY.npy": {
+      "bytes": 520,
+      "sha256": "7e6e3d053d9a6e8e658267992cc47b0483818ed91be2c8a098e73047933c586d"
+    },
+    "singleton_safe_signs_v1/SINGLETON_SAFE_SIGNED_H.npy": {
+      "bytes": 2073808,
+      "sha256": "227fb26fd10d3afc35dd8a841137aea398f089196ab8cf43733e2ac710f0598c"
+    },
+    "src/joint196_exact_compiler.py": {
+      "bytes": 10718,
+      "sha256": "6019a8b85bcf95cf676e3c2eb7815c486a2a3a691e79d35c0478f08a47329da4"
+    },
+    "src/solve_closest_belief.py": {
+      "bytes": 5967,
+      "sha256": "787762eb097101d08907fd3d8a398105fa23892f07777543c2948a1cd18a385b"
+    }
+  },
+  "matrix_shape": [
+    5290,
+    49
+  ],
+  "minimum_declared_score_margin_exact": "1/1048576",
+  "minimum_signed_logit_exact": "79232998216695748642191881259/20769187434139310514121985316880384",
+  "negative_raw_multipliers": 0,
+  "nonzero_dual_multipliers": 4,
+  "original_target_min_slack_exact": "4835702431411048647930923/20769187434139310514121985316880384",
+  "parent_center_exact_bytes_match": true,
+  "primal_exact": "357059615563712453599761547900001881/2722258935367507707706996859454145691648",
+  "qualifications": [
+    "The bound and near-optimality concern the fixed positive-margin QP Ab>=4*score_margin.",
+    "Strict sign Ab>0 is necessary for singleton terminal selection against legal lower-ID STOP; the declared positive margin is a stronger sufficient design condition.",
+    "Cached binary64 H and coefficients are exact real rationals here; no end-to-end floating-point forward or argmax certification.",
+    "Singleton all-state necessary signs do not establish continuation-Q feasibility, complete policy safety, calibration or NDU quality.",
+    "The common-safe sets are reused from pinned design metadata, not recomputed from worlds.",
+    "The norm concerns the 49 edited Belief coordinates within the fixed 196-head family, with the declared upstream charge-column deletion held fixed."
+  ],
+  "remaining_joint196_Q_budget_squared_exact": "21777714423324497949202375114085265531303/1361129467683753853853498429727072845824",
+  "row_scope": {
+    "STOP_and_required_terminal_legal_for_each_member": true,
+    "cached_phase_counts": {
+      "old": 368,
+      "train": 5984,
+      "validation": 7100
+    },
+    "groups": 5290,
+    "member_states_checked": 9180,
+    "metadata_common_safe_intersection_singleton": true,
+    "required_action_counts": {
+      "4": 3262,
+      "5": 2028
+    },
+    "safe_sets_recomputed_from_worlds": false,
+    "same_group_hidden_and_legal_masks_identical": true,
+    "signed_H_exact_byte_mapping": true
+  },
+  "schema": "closest-belief-independent-exact-verification.v1",
+  "scope": {
+    "Actor_calls": 0,
+    "model_weights_written": false,
+    "new_quality_measurement": false,
+    "new_seed_draws": 0,
+    "new_worlds_read": false,
+    "optimizer_calls": 0,
+    "original32test_read": false
+  },
+  "status": "PASS",
+  "tanh_score_lower_bound_from_polynomial_exact": "824633720831/432345564227567616",
+  "target_exact": "1/262144",
+  "tightened_target_min_slack_exact": "-847047468050893781/20769187434139310514121985316880384",
+  "unique_fixed_margin_QP_minimizer_distance_upper_exact": "2437/1000000000"
+}

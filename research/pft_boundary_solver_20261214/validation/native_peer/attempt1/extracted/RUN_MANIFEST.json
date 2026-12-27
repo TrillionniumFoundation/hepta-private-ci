@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.peer-native-validation.v1",
+  "commit": "936a122c9ee85e34fbc6c1125b38578f52d4b198",
+  "host": "rog",
+  "repo": "/run/user/1000/pft-native-conformance-20261214-v1/repo",
+  "started_unix_ns": 1797262209510094731,
+  "completed_unix_ns": 1797262214304989906,
+  "stages": [
+    {
+      "stage": "build",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_ridge_compile"
+      ],
+      "cwd": "/run/user/1000/pft-native-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 4.686537544010207,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 910,
+      "stderr_sha256": "889322da0a6cdd85ad3086dc73ef407d792b068a0ce4c3f9114d31e5214064a5"
+    },
+    {
+      "stage": "test",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/run/user/1000/pft-native-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 1,
+      "timed_out": false,
+      "elapsed_seconds": 0.060732585028745234,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 622,
+      "stderr_sha256": "bd2b8d277c152a7c9b63117d0e16414692c5d68386f71489dc6b88fdad4d83ab",
+      "summary_lines": []
+    }
+  ],
+  "failure": "test",
+  "all_stages_exit_zero": false,
+  "conformance_passed": null,
+  "conformance_binary_sha256": null,
+  "fix_fmt_patch_bytes": 0,
+  "fix_fmt_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changed_paths": [],
+  "tests_repeated_after_fix_fmt": false,
+  "thresholds_or_fixture_changed": false
+}

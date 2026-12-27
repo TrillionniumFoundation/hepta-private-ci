@@ -1,0 +1,163 @@
+{
+  "id": "pft-fixed-feature-whole-path-probability-floor-20261220-v2-development",
+  "status": "independent_implementation_review_passed_pending_root_publication",
+  "scope": "Fixed hidden features and a linear untied output-head writable subset. Standard convex method; no full-model weights or network backpropagation.",
+  "rho": 0.95,
+  "alpha_definition": "-log(rho), natural logarithm",
+  "objective": "min 0.5*trace(U.T Q U), Q symmetric positive definite",
+  "constraints": [
+    "P U = 0",
+    "sum over all T target positions of complete-vocabulary CE <= -log(0.95)"
+  ],
+  "writable_rule": "Unique proper subset S of the vocabulary containing every target; repeated target IDs are allowed.",
+  "reduction": "Q=C C.T with lower Cholesky C; whiten with C^-T; N spans ker(P C^-T); R spans row(H C^-T N); F=C^-T N R; U=F V.",
+  "frozen_vocabulary": "One exact real-arithmetic logsumexp mass of all immutable logits per target row, plus each writable logit; final checks rebuild the complete vocabulary independently.",
+  "registered_numerical_rank": {
+    "rank_rtol": 1e-12,
+    "zero_tolerance": "64*eps*max(matrix_shape)*largest_singular_value",
+    "rank_cutoff": "max(rank_rtol*largest_singular_value,4*zero_tolerance)",
+    "ambiguous_positive_band": "Reject singular values in (zero_tolerance,rank_cutoff]",
+    "jitter": false
+  },
+  "inner_solver": {
+    "name": "SciPy minimize L-BFGS-B",
+    "analytic_jacobian": true,
+    "objective": "0.5*||V||^2+lambda*L(V)",
+    "maxiter": 2000,
+    "hard_max_objective_gradient_evaluations": 4000,
+    "maxls": 50,
+    "gtol": 1e-10,
+    "ftol": 1e-15
+  },
+  "outer_solver": {
+    "initial_lambda": 1.0,
+    "maximum_lambda": 1099511627776.0,
+    "maximum_bracket_steps": 41,
+    "maximum_bisections": 60,
+    "maximum_inner_solves": 101,
+    "maximum_lbfgs_objective_gradient_evaluations": 404000,
+    "maximum_post_inner_lower_diagnostic_evaluations": 101
+  },
+  "counters": [
+    "every requested and actually performed L-BFGS objective/analytic-gradient call",
+    "every grouped loss/gradient evaluation including post-inner diagnostics",
+    "callback iterations even when an inner evaluation budget interrupts SciPy",
+    "SciPy-reported nfev/njev/nit when a result is available",
+    "bracket and bisection inner calls",
+    "initial/final original-coordinate full-vocabulary evaluations",
+    "lower-diagnostic evaluations",
+    "hard budget exhaustions"
+  ],
+  "cost_count_limits": "Named numerical evaluations/iterations are counted; low-level BLAS operations and FLOPs are not instrumented. Hidden features are inputs. Zero network backprop calls does not mean zero gradient computation.",
+  "lower_diagnostic": "E + lambda*(L-alpha) - 0.5*||g_X||^2, where g_X is the full whitened protection-tangent gradient, not only the retained target-rowspace gradient. Keep the maximum over inner points, final original-coordinate point and zero.",
+  "final_gates": {
+    "complete_vocabulary_loss": "L <= alpha without a positive feasibility tolerance",
+    "max_abs_P_U": 1e-08,
+    "energy_identity": "abs(E_original-E_reduced) <= 1e-8*max(1,E_original,E_reduced)",
+    "range_identity": "||H U-A V|| <= 1e-8*max(1,||H U||)",
+    "stationarity": "||N.T C^-1(Q U+lambda H.T D)|| <= 1e-7*max(1,sqrt(2 E_original))",
+    "relative_gap_upper": "(E_original-best_lower_diagnostic)/max(1,E_original,E_reduced) <= 1e-6",
+    "negative_gap_roundoff_allowance": "gap >= -64*eps*(T+d)*max(1,E_original,E_reduced)",
+    "all_numeric_outputs_finite": true
+  },
+  "reduction_gates": {
+    "metric_symmetry_input_relative_maxabs": 1e-12,
+    "Q_orthonormality_Frobenius": 1e-09,
+    "P_F_norm": "1e-10*max(1,||P||)",
+    "whitened_P_N_norm": "1e-10*max(1,||P C^-T||)",
+    "target_rowspace_residual": "1e-10*max(1,||H C^-T N||)"
+  },
+  "acceptance_interpretation": "Ordinary-F64 numerical diagnostics only; neither interval-certified lower bounds nor an actual model-generation result.",
+  "rejection_interpretation": "Record zero registered target rank, rank ambiguity, nonfinite arithmetic, bounded multiplier/iteration/evaluation exhaustion or failed final gates. Do not infer general infeasibility from bounded search failure.",
+  "synthetic_checks": [
+    "Two independent original-coordinate full-vocabulary SLSQP references from zero initialization, including non-diagonal Q and repeated targets",
+    "Analytic Lagrangian gradient vs central finite differences",
+    "Complete50304-vocabulary CE/gradient vs frozen-group logsumexp",
+    "Scalar analytic optimum and same-Q feasible exact-q energy upper bound",
+    "Zero update already feasible under full protection",
+    "Zero target rank with unmet probability floor",
+    "Redundant protection rank",
+    "Finite/shape/token/SPD/probability/solver-option input validation",
+    "Bounded rejection and hard evaluation-counter reconciliation"
+  ],
+  "actual_cases_registered": [],
+  "actual_candidate_or_model_reads_performed": 0,
+  "actual_model_forwards_performed": 0,
+  "physical_owner_jobs_performed": 0,
+  "before_any_real_experiment": "Root independent review, published source freeze and a separate declared actual-input/model/source/protocol registration are required. This draft does not authorize or claim an actual-case comparison.",
+  "claims_excluded": [
+    "New general algorithm",
+    "Closed-form solve",
+    "Full original-weight identification",
+    "Replacement of full-network training backpropagation",
+    "A speedup without isolated measurement",
+    "Real exact-q comparison before separately registered data access",
+    "General infeasibility decision from bounded optimizer rejection"
+  ],
+  "parent_v1_source_sha256": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57",
+  "development_origin": "V1 case03 stationarity rejection retained; same-case follow-up is development, not independent confirmation",
+  "original_probability_and_final_gates_unchanged": true,
+  "probability_buffer": 0.0,
+  "retain_candidate_default": false,
+  "inner_refinement": {
+    "name": "bounded Newton-PCG with gradient-residual Armijo merit",
+    "maximum_steps": 8,
+    "maximum_cg_iterations": 128,
+    "maximum_backtracking_evaluations": 24,
+    "armijo": 0.0001,
+    "backtracking_factor": 0.5,
+    "gradient_target": "L2 relative: inner_gtol*max(1,||V||_F), scalar 1e-10 reused; different from original SciPy absolute infinity-norm gtol",
+    "forcing_eta": "min(0.25,sqrt(||g||_2/max(1,||V||_F)))",
+    "PCG_direction_admission": [
+      "actual unpreconditioned ||H d+g||_2 <= eta*||g||_2",
+      "actual <g,Hd> < 0"
+    ],
+    "writable_probabilities": "stable complete denominator, frozen mass included; recompute directly, no gradient+onehot reconstruction",
+    "preconditioner": "exact-real Jacobi 1+lambda*(A*A).T@(p*(1-p)); no jitter",
+    "fallback_direction": null,
+    "rejected_trial_policy": "never replace last merit-admitted point",
+    "failed_attempts_counted": true,
+    "refinement_failure_is_not_infeasibility": true,
+    "internal_probability_qualification_failure": "bounded numerical rejection; never renormalize probabilities",
+    "PCG_iterations_count": "attempted iterations including a failed HVP; completed iterations also recorded per step"
+  },
+  "cost_bounds_v2": {
+    "maximum_inner_solves": 101,
+    "maximum_LBFGS_objective_gradient_evaluations": 404000,
+    "maximum_additional_HVP_evaluations": 104232,
+    "maximum_additional_grouped_gradient_evaluations": 19493,
+    "maximum_total_grouped_gradient_evaluations": 423594,
+    "per_HVP_arithmetic": "O(n*r*q)",
+    "auxiliary_storage": "O(n*q+r*q+n*r)",
+    "dense_Hessian_materialized": false,
+    "counter_identity": "grouped = lbfgs_objective_gradient + inner_solves + refinement_grouped"
+  },
+  "new_synthetic_checks": [
+    "independent dense Kronecker Hessian and spectral bounds",
+    "complete-vocabulary gradient directional difference",
+    "tiny target probability retained despite gradient cancellation",
+    "F64 objective plateau with improved stationarity",
+    "zero multiplier and zero step budget",
+    "PCG actual residual, curvature and finite budget",
+    "recursive residual fault injection",
+    "line search rejection rollback",
+    "failed numeric trial counted and current point retained",
+    "finite rejected candidate original-space check",
+    "all new counters and control validation",
+    "AST identity of original preparation/defaults/final gates/ready/diagnose",
+    "internal F64 probability-simplex qualification failure gives bounded trace",
+    "HVP failure retains attempted and completed PCG progress"
+  ],
+  "test_provenance": {
+    "parent_original_7_sha256": "e21f7178b39d90877e2082882324972d71eab55d4e2715aaa0dde3c6ed76924c",
+    "V2_regression_changes": "only two old counter assertions include new refinement grouped calls",
+    "independent_5_sha256": "b33371b6d8b87eb9e06137217903c1093fd53ab5355dcfa10c7c7342bb1f3feb",
+    "dual_sha256": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da"
+  },
+  "independent_review_blob": "e6cbe7b789bb53f8d047a29fb047e2554dab4ba8",
+  "synthetic_test_counts": {
+    "V1_original_control": 7,
+    "V2": 26,
+    "all_passed": true
+  }
+}

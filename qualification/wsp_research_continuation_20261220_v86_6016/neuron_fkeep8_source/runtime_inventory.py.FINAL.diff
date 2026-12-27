@@ -1,0 +1,38 @@
+--- v82/runtime_inventory.py
++++ v85/runtime_inventory.py
+@@ -5,8 +5,8 @@
+ import stat
+ import sys
+ 
+-LIMIT_FILE = 32 << 20
+-LIMIT_TOTAL = 128 << 20
++LIMIT_FILE = 256 << 20
++LIMIT_TOTAL = 768 << 20
+ 
+ 
+ def need(ok, message):
+@@ -79,13 +79,13 @@
+              and os.major(info.st_dev) == major and os.minor(info.st_dev) == minor,
+              "actual mapped image inode and device")
+         mapped.add(path); files.add(path)
+-    need(len(files) <= 256, "finite runtime file count")
++    need(len(files) <= 8192, "finite runtime file count")
+     records, total = [], 0
+     for path in sorted(files):
+         item = file_identity(path); total += item["bytes"]
+         need(total <= LIMIT_TOTAL, "finite runtime aggregate bytes")
+         records.append(item)
+-    return {"schema": "q147-v82-local-runtime-files-v1", "python_version": sys.version,
++    return {"schema": "fkeep-observed-runtime-files-v85", "python_version": sys.version,
+             "executable": executable, "files": records, "total_bytes": total,
+             "module_origins": dict(sorted(module_origins.items())), "mapped_paths": sorted(mapped),
+             "actual_mapped_inode_device_checked": True, "numpy_loaded": "numpy" in sys.modules}
+@@ -93,7 +93,7 @@
+ 
+ def verify(expected, excluded_source_roots):
+     actual = inventory(excluded_source_roots)
+-    need(expected["schema"] == actual["schema"] and not actual["numpy_loaded"]
++    need(expected["schema"] == actual["schema"] and actual["numpy_loaded"]
+          and expected["python_version"] == actual["python_version"]
+          and expected["executable"] == actual["executable"], "actual pinned Python runtime")
+     frozen = {item["path"]: item for item in expected["files"]}

@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.wsp.r22.t6-common-cb-policy.protocol.v1",
+  "status": "FROZEN_BEFORE_ORIGINAL_FINE_GRAINED_INPUT_READ_OR_REAL_POLICY_ENUMERATION",
+  "purpose": "Pure retained-IR extraction and exact deterministic common-CB terminal policy analysis. No new neural forward, decoder, gradient, model edit, graph, value DP, risk DP, or occupancy solve.",
+  "original_source": {
+    "directory": "/home/qian-qi/wsp-r22-t6-common-bias-ef7f2d66edc9-v1/source",
+    "source_lock": {
+      "bytes": 4722,
+      "sha256": "69b586a5b2338c3aba503aaa88cfe79a1b2f4faf5dca1b6b717366690458fd6b"
+    },
+    "protocol_sha256": "7f2a2d68df11b48fdaf0221541ef19cb219c59a836f335c7c6699fdb229f3874",
+    "original_capture_directory": "/home/qian-qi/wsp_belief_projection_t6_actual_20261215_5177_v1/actual_attempt_v1/evidence",
+    "original_roles": 302,
+    "original_bytes": 202684069,
+    "original_pin_sha256": "0172a860999e63a34551dca715621eb64a7efa391dadc1473c24cb0b5883d7f5",
+    "projected_pin_sha256": "7d6d9c8ecf007d7f5a399d94dd814d6479b4cc1a2dbb2796028c7497a5069abd"
+  },
+  "output_directory": "/home/qian-qi/wsp-r22-t6-cb-policy-ef7f2d66edc9-v1/evidence",
+  "dataset": {
+    "worlds": 32,
+    "roots": 64,
+    "laws": [
+      "learned",
+      "independent"
+    ],
+    "world_state_rows": 15066,
+    "all_CB_classes": 4986,
+    "T6_classes_expected": 2298,
+    "positive_occupancy_classes_expected": 64,
+    "groups": [
+      "iid/learned",
+      "iid/independent",
+      "ood/learned",
+      "ood/independent"
+    ],
+    "roots_per_group": 16,
+    "membership_sha256": "d46ec1a9acf5eb62ebde174df21bb7ed50abf0364bbe2159fc3607a630a5621c",
+    "known_development_exposure": true,
+    "new_holdout": false,
+    "statistical_independence_claim": false
+  },
+  "policy": {
+    "actions": [
+      0,
+      4,
+      5
+    ],
+    "one_action_per_class_across_both_complete_laws": true,
+    "prefix": "Entire original A before T6, including all pre-T6 terminations",
+    "incumbent_actions_may_vary_by_occurrence": true,
+    "primary": "Exact original stored terminal reward substitution; never substitute ideal posterior reward",
+    "risk": [
+      "lower_CVaR_1/20_nondecreasing_at_all64_roots",
+      "strict_negative_probability_nonincreasing_at_all64_roots"
+    ],
+    "primary_gate": "Four original 16-root group means nonnegative and at least one strictly positive",
+    "objective": "Maximize exact equal-weight64 mean delta",
+    "ES0": "report-only, not an added constraint",
+    "weight_representability": "UNKNOWN; no policy is reported as a checkpoint or model forward"
+  },
+  "caps": {
+    "active_classes": 64,
+    "roots": 64,
+    "worlds": 32,
+    "states_per_world": 1024,
+    "total_state_rows": 15066,
+    "classes_per_component": 8,
+    "total_local_ternary_tuples": 100000,
+    "total_local_root_policy_checks": 500000,
+    "master_combinations": 100000,
+    "positive_occurrences": 30132,
+    "root_atoms": 1458,
+    "fraction_numerator_bits": 16384,
+    "fraction_denominator_bits": 16384,
+    "source_total_bytes": 1048576,
+    "source_file_bytes": 1048576,
+    "input_role_bytes": 16777216,
+    "output_file_bytes": 16777216,
+    "output_total_bytes": 134217728,
+    "option_chunk_bytes": 4194304
+  },
+  "deterministic_order": {
+    "worlds": "iid_00..iid_15, ood_00..ood_15",
+    "laws": [
+      "learned",
+      "independent"
+    ],
+    "classes": "Original first encountered CB ordinal over all original rows, no renumbering",
+    "components": "Increasing minimum active class ordinal",
+    "actions": [
+      0,
+      4,
+      5
+    ],
+    "local_options": "Keep every root-risk-feasible action tuple in lexicographic order; no local group-mean filter, no dominance deletion",
+    "ties": "Lexicographically smallest complete active-class action tuple among equally maximal exact objective"
+  },
+  "global_master": {
+    "procedure": "First evaluate lexicographic independent local maxima against all four group means. If they attain a feasible upper bound, certify policy optimum. If sum of complete local maxima <=0, certify no strict improvement. Otherwise enumerate all option combinations only if product <=100000; if larger, enumerate all tied local-argmax combinations only if their product <=100000. If still not certified, report UNRESOLVED with local exact options and upper bound. No partial enumeration is called complete.",
+    "empty_local_option_set": "Exact common-CB root-risk infeasibility, but original A may not be CB-measurable",
+    "topology_cap": "Export admitted coefficients/topology and report TOPOLOGY_CAP; no infeasibility or optimality claim, no actual local enumeration",
+    "arithmetic_or_time_cap": "Preserve failures/partial evidence, completeness=false; no automatic scientific retry"
+  },
+  "validation": {
+    "reuse_unmodified_original_302_role_reader": true,
+    "old_root_reconstructions": 64,
+    "full_CB_membership_and_projected_input_word_equality": true,
+    "all_cached_projected_hidden48_probability_logit_and_route_word_bindings": true,
+    "new_model_calls": 0,
+    "new_first_layer_calls": 0,
+    "new_second_layer_calls": 0,
+    "new_sigmoid_calls": 0,
+    "new_occupancy_calls": 0,
+    "new_DP_calls": 0,
+    "accepted_positive_policy": "Independent unchanged original evaluate_T6_root over all64 roots, then unchanged summarize_primary; not a model inference",
+    "source_pin_and_current_job_identity": "Required before fine-grained reads; create-only evidence/STARTED marker; never reuse unknown attempt"
+  },
+  "private_exports": [
+    "Exact positive-occurrence d/q/charge/stored rewards and original action",
+    "Each root fixed prefix atom measure, baseline risk, class weighted atom measures and stored-reward coefficients",
+    "All active class membership identifiers, exact cached projected hidden48 little-endian words and hash",
+    "All local risk-feasible options and exact four group deltas",
+    "Full policy witness only if derived, with original independent full-law validation"
+  ],
+  "public_exports": [
+    "Source/input identities, counters, topology/caps, status, exact aggregate bounds, model/weight/production work zeros"
+  ],
+  "execution": {
+    "host": "rog",
+    "python_path": "/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/python_install/python/bin/python3.12",
+    "python_sha256": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "thread_environment_all": "1",
+    "memory_max_bytes": 1073741824,
+    "address_space_bytes": 1610612736,
+    "minimum_free_output_bytes": 536870912,
+    "science_seconds": 650,
+    "alarm_seconds": 700,
+    "cpu_soft_seconds": 660,
+    "cpu_hard_seconds": 680,
+    "H_timeout_seconds": 750,
+    "numpy_import": false,
+    "torch_import": false
+  },
+  "preparation_only": true,
+  "real_job_dispatched": false
+}

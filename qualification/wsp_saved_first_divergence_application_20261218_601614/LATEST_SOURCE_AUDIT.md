@@ -1,0 +1,17 @@
+# 最新源码审计边界
+
+本次研究分支 `research/wsp-checkpoint-audit-20261217-77ebb` 已按 `git ls-remote` 复核为 `c265a7b7df0ddc2a1b7ed45772d67ee973e8303d`。12月17日 Library v2 不是完整当前状态。以下工作已在最新源码完成，因此本任务没有重做并计为新贡献：reference-value joint196 solve、genuine autograd196/2048步、reachable-root A3、matched161 BP4/四轮8192 backward、A3/BP4 fixed-posthoc cross-constraint，以及精确首次分歧合成控制。
+
+这些来源位于冻结提交的 `qualification/wsp_continuation_synthesis_20261217_2a7`、`wsp_reference_value_solve_20261217_2a7`、`wsp_reference_autograd196_20261217_2a7`、`wsp_fit53_reachable_root_repair_20261217_2a7_v1`、`wsp_fit53_matched161_autograd_20261217_2a7_v2`、`wsp_fit53_matched161_fixed_posthoc_20261217_2a7_v1`、`wsp_saved_policy_first_divergence_20261218_2a7`。
+
+本次新增为真实保存证据的概率归因适配器及161世界应用，并追加固定后缀的单步反事实诊断。源 attributor 逐字节复用；未重新提出其数学恒等式或把它视为本次新发明。
+
+Fit53的85→48冻结表征与4行读出对应Q147、Belief49。Call/Put来自同一logit的±tanh(z/2)，不能独立随意编辑。First-Passage/Reset解析算子正确不足以证明学得的continuation Q在占用状态选对动作。别名hidden/mask状态共享分数；共同安全动作集合为空证明该组逐状态标签不可同实现，并不证明根NDU floor无解。
+
+固定策略上的自由Bellman下势可行性，与共享神经参数argmax决定策略后的联合问题，是不同对象。现有 adjustable Bellman lower-potential 完备性不使后者全局凸。冻结实际BP4 Belief49后优化Q147是一个新的受限凸问题，需要准确保持固定witness、法定margin、F32误差与原Actor全图门槛。
+
+A3违反BP4最终981条分数比较中涉及两状态的要求，BP4通过A3的112条分数比较。A3/BP4范数约0.01964756/0.10302046的5.24倍差距不能当成同一优化问题的求解器差距。原BP4 `STATE_CONSTRAINTS.private.json.gz`（SHA256 `1e72b37d710f9e73631d7b05473ecfadd8d74e0476a8dd4521a9f857d16cfd2c`）逐字核对为272个selected states/alias groups、981条分数比较、544条belief-trust约束及1条半径约束，共1526条。此前本说明将981误写成总约束数；这是文档计数更正，没有改动保存的实验数据。
+
+父任务独立检查的当前Pocket4 Laya/ModernBERT不是Fit53。其ACT低秩A采用随机非零初始化、B为零；这不构成双因子同时为零的dead-LoRA缺陷。父任务已核对training-only温度与实际base温度的区别。本子任务没有访问或修改live checkpoint，不将Fit53结果冒充当前大模型改善。
+
+原Fresh128已曝光；新matched161-heldout128也已有执行证据。父任务负责核对和公布该固定测试，不应重复抽样或因新增诊断修改旧测试协议。本子任务仅使用原有已曝光的161设计世界，无新世界或模型候选选择。

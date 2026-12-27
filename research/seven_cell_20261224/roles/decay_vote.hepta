@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v8 decay_vote
+exports(decay_vote)
+fn decay_vote(num:u64,den:u64) -> (u64) effects(trap) entry(entry)
+block entry(num:u64,den:u64)
+  lower:u64 = const() {"value":137438953472}
+  upper:u64 = const() {"value":1236950581248}
+  a:bool = compare.ge(den,lower)
+  b:bool = compare.le(den,upper)
+  valid:bool = bool.and(a,b)
+  branch valid bound(num,den) reject()
+block bound(top:u64,bottom:u64)
+  unit:u64 = const() {"value":4194304}
+  limit:u64 = int.mul.checked(bottom,unit)
+  ok:bool = compare.le(top,limit)
+  branch ok compute(top,bottom) reject()
+block compute(sum:u64,divisor:u64)
+  two:u64 = const() {"value":2}
+  half:u64 = int.div.checked(divisor,two)
+  rounded:u64 = int.add.checked(sum,half)
+  value:u64 = int.div.checked(rounded,divisor)
+  ret(value)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

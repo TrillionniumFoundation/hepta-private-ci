@@ -1,0 +1,69 @@
+{
+  "schema": "hcsn.cloud.plan-rejection.20261218.v1",
+  "request_id": "hcsn-causal-renewal-t4-20261218-v1",
+  "source_sha256": "36230bd39fb78696ad6f85c37c593b0d013d3569ddb10540e2308598f3fa5f5e",
+  "source_bytes": 53189,
+  "stage_job_id": "1a28becda66-774e-6cb9",
+  "plan_job_id": "1a28bed330d-774e-6cbe",
+  "plan": {
+    "error": {
+      "code": "COLAB_PROFILE_WALL_LIMIT_EXCEEDED",
+      "details": {}
+    },
+    "ok": false
+  },
+  "terminal": {
+    "at_unix_ms": 1797643909712,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "job_id": "1a28bed330d-774e-6cbe",
+    "launch_nonce": "49be3c21e9137814f038910a730f1bd0",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 79,
+        "stored": 79
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "execute_issued": false,
+  "allocation_observed": false,
+  "profile_override_attempted": false,
+  "followup_readonly_inspect_unknown": {
+    "job_id": "1a28bedccc1-774e-6cc8",
+    "request_digest": "70f5fba89cf5a8bb83d78a9db93323d09d71fb52cfa10732c9baf68860b7979d",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "original_request_replayed": false,
+    "fence_sha256": "26586f646eb2138d3457cedc19846ef9c6e82eec1758f033d33940282a4d31aa"
+  },
+  "original_request_inspection": {
+    "job_id": "1a28bef80ed-774e-6cdd",
+    "result": "REQUEST_NOT_FOUND",
+    "original_plan_created_no_retained_request": true
+  },
+  "continuation": "Parent authorized a 600-second profile-compliant cap; hold for separately frozen reporter v2 before any execution."
+}

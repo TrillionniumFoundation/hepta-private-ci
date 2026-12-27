@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.stats-only.native-validation.v1",
+  "commit": "25cd3427e015c2a751617d6f6501c55cc375f951",
+  "host": "rog",
+  "repo": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo",
+  "started_unix_ns": 1797264063915577979,
+  "completed_unix_ns": 1797264089866752518,
+  "stages": [
+    {
+      "stage": "build",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 4.916946807992645,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 898,
+      "stderr_sha256": "304e31778a4b073beaf0962f7490466e7939a63932265d16587ceb0ab3d49ac0"
+    },
+    {
+      "stage": "test",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.119870678987354,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 48002,
+      "stderr_sha256": "70ef40f01df21a3dbe7ed8fa1ac442a0847b7b3c3673f181e0ab3df3feb35293",
+      "summary_lines": [
+        "     Summary [   6.984s] 334 tests run: 334 passed, 0 skipped"
+      ]
+    },
+    {
+      "stage": "conformance",
+      "argv": [
+        "/usr/bin/python3",
+        "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/research/pft_boundary_solver_20261214/stats_only_import/stats_conformance.py",
+        "run",
+        "--fixture",
+        "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/research/pft_boundary_solver_20261214/stats_only_import/fixture",
+        "--binary",
+        "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile",
+        "--output",
+        "/run/user/1000/pft-sdd-conformance-20261214-v1/attempt1/conformance-results"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.06413814192637801,
+      "stdout_bytes": 4130,
+      "stdout_sha256": "336554500064ba9b9e183bba03ba9414fc171168c94bd7399ffe7d564da78cb2",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "fix",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 8.609939767979085,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 946,
+      "stderr_sha256": "a5fc7e0eb72f6775a133519329dc91d688d84a7b4c9c19caf91e37c7c24a2b57"
+    },
+    {
+      "stage": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "e57464dc4df042e6ec18303d4d27e2db3748d15c"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.15022582199890167,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "probes": [
+    {
+      "stage": "binary-file",
+      "argv": [
+        "/usr/bin/file",
+        "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.012333762017078698,
+      "stdout_bytes": 309,
+      "stdout_sha256": "ba50522b2ef61bdbda818fe506b0780479d632a9b2885542b585005fcc04c96a",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "binary-readelf",
+      "argv": [
+        "/usr/bin/readelf",
+        "--file-header",
+        "--program-headers",
+        "--dynamic",
+        "--version-info",
+        "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.00362026400398463,
+      "stdout_bytes": 7778,
+      "stdout_sha256": "9509f2a63159924697d81287b1862c3ed0b9e7f0e2fb2a0189c81f9db1437cc7",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "binary-ldd",
+      "argv": [
+        "/usr/bin/ldd",
+        "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile"
+      ],
+      "cwd": "/run/user/1000/pft-sdd-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.0034883670741692185,
+      "stdout_bytes": 238,
+      "stdout_sha256": "8771cc9f53a39b6c2253d63818daaad580d068f178c6398f7d0dd7bccce17d57",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "failure": null,
+  "all_stages_exit_zero": true,
+  "conformance_passed": true,
+  "conformance_binary_sha256": "3a5d9d1f3d4b036ab7cfe0e0dc7874fbd589475a134ba7115f7e7799e6032399",
+  "binary": {
+    "path": "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_sdd_compile",
+    "bytes": 16461792,
+    "sha256": "3a5d9d1f3d4b036ab7cfe0e0dc7874fbd589475a134ba7115f7e7799e6032399",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "os_release": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+    "probes": {
+      "binary-file": {
+        "returncode": 0,
+        "stdout_bytes": 309,
+        "stdout_sha256": "ba50522b2ef61bdbda818fe506b0780479d632a9b2885542b585005fcc04c96a",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary-readelf": {
+        "returncode": 0,
+        "stdout_bytes": 7778,
+        "stdout_sha256": "9509f2a63159924697d81287b1862c3ed0b9e7f0e2fb2a0189c81f9db1437cc7",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "binary-ldd": {
+        "returncode": 0,
+        "stdout_bytes": 238,
+        "stdout_sha256": "8771cc9f53a39b6c2253d63818daaad580d068f178c6398f7d0dd7bccce17d57",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "fix_fmt_patch_bytes": 31400,
+  "fix_fmt_patch_sha256": "00c4b7451778c8c66c0adf99052f6bc942691b8c73bbad36d52ddc38a820a51c",
+  "changed_paths": [
+    "codex-rs/hepta-neuron/examples/head_sdd_compile.rs",
+    "codex-rs/hepta-neuron/src/head_ridge.rs",
+    "codex-rs/hepta-neuron/src/head_sdd_moments.rs",
+    "codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs"
+  ],
+  "tests_repeated_after_fix_fmt": false,
+  "thresholds_or_fixture_changed": false
+}

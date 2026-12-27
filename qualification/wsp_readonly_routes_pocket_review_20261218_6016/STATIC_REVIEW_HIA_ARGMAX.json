@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.wsp.peer_static_review.v1",
+  "reviewer": "/root/wsp_literature",
+  "scope": "Read-only finite-F64 comparator generator, generated HIA, builder, control fixtures, and design review. No compiler/native/Actor execution.",
+  "root": "research_tmp/hia_f64_argmax_20261218",
+  "files": [
+    {
+      "path": "generate_argmax.py",
+      "bytes": 6212,
+      "sha256": "ea10e455bf49b382933f6ba1dd97e95a047648fdb1cbd615e9cc83d9a6c71c6f"
+    },
+    {
+      "path": "f64_first_legal_argmax.hepta",
+      "bytes": 10652,
+      "sha256": "01c87cb2b01eb501c0e854624fbe6da969edd7373decc1886e17cf51232cbf05"
+    },
+    {
+      "path": "hia_builder.py",
+      "bytes": 2696,
+      "sha256": "09ae8565d4e57c96a65f5d7f904a588e256c826ef805e171cf4989ff72e2f9c1"
+    },
+    {
+      "path": "DESIGN_FOR_REVIEW_ZH.md",
+      "bytes": 5950,
+      "sha256": "5c3ba952e971526f3712121d591ed38bdcf798e01fd5beace3a8068a5a17aa72"
+    },
+    {
+      "path": "argmax_cases.py",
+      "bytes": 4393,
+      "sha256": "658ba48a54efe8cc7f08511be1cf4f9b30f8b0f28978615c31cd75e8fbcc8674"
+    }
+  ],
+  "blocking_findings": [],
+  "verified": [
+    "Finite-word comparator handles both signed-zero encodings as equal, preserves unsigned ordering for nonnegative finite values and reverses it for negative values.",
+    "Scanning 0..5 and replacing only on strictly greater scores yields smallest-index legal argmax, including all-zero and negative-only rows.",
+    "All six scores, including masked actions, are finite-validated; mask must be in 1..63.",
+    "Header and N bounds precede size arithmetic; 1<=N<=4096 makes checked row offsets and shift amounts bounded.",
+    "Whole-batch validation precedes the first output store under the explicit valid/nonoverlapping/nonconcurrently-mutated borrowed-buffer assumption.",
+    "33,328 positive control rows derive as 4,032 signed-zero rows + 25,200 ordered boundary-pair rows + 4,096 maximum-size rows; 9 positive and 63 rejection calls total 72.",
+    "Fixture trailing-byte literal was statically parsed as one actual byte 0, not a four-character escaped string.",
+    "Design correctly limits evidence to saved-score→action and does not claim original parameter→score, Actor, DP, quality adoption or arbitrary pointer validity."
+  ],
+  "limits": [
+    "ABI implementation compatibility, actual compiler acceptance and emitted machine-code behavior still require the separately frozen qualification job.",
+    "Review did not execute fixtures or independently re-read the compiler closure; no native-pass claim follows from this record."
+  ],
+  "compiler_calls": 0,
+  "native_calls": 0,
+  "Actor_calls": 0
+}
+

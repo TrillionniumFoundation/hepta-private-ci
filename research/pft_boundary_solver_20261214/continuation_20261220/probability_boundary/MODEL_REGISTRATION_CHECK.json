@@ -1,0 +1,57 @@
+{
+  "schema": "pft.probability-model-runner-finite-review.v1",
+  "passed": true,
+  "scope": "finite arrays, input-byte checks and injected observation control flow; no real model",
+  "source_sha256": {
+    "run_model_experiment.py": "71105c0029687c4802afd2b0bf172a6a41fb9f10be482977f9fc791bf52a853b",
+    "check_model_registration.py": "e46cbd33b8eb5c926e4ebb9ed0924658bc0c643662e94869ee18b4627d82dce0",
+    "PROTOCOL.json": "1f4c9896cb8966f80878c38d2262cac61ef01303655dbd2be191e300f14dea4f",
+    "INPUT_SELECTION.json": "d70e322422892cf91ec6b42a9262c68bfe9a9f5fdfa2cfb393bf7df5c4f3c7ed"
+  },
+  "records": [
+    {
+      "case": "full_vocabulary_target_boundary",
+      "path_probability": 0.95,
+      "max_abs_token_log_error": 3.469446951953614e-18
+    },
+    {
+      "case": "full_vocabulary_nonwritable_installation_error",
+      "max_kl": 0.0002667546346174852,
+      "max_kl_minus_bound": -0.0012421637238358826
+    },
+    {
+      "case": "common_gauge_probability",
+      "path_probability": 0.9500000000000004
+    },
+    {
+      "case": "unchanged_complete_panel",
+      "rows": 3
+    },
+    {
+      "case": "teacher_all_true_prefixes_independent_of_failed_greedy",
+      "teacher_prefix_count": 3,
+      "greedy_prefix_count": 1
+    },
+    {
+      "case": "greedy_appends_actual_tokens_and_includes_eos",
+      "generated_tokens": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "case": "frozen_inherited_input_selection",
+      "cases": 4,
+      "protection_rows": 16,
+      "retention_rows": 64
+    },
+    {
+      "case": "no_torch_import_or_model_loading",
+      "torch_imported": false,
+      "model_loaded": false
+    }
+  ],
+  "record_count": 8,
+  "model_runs": 0
+}

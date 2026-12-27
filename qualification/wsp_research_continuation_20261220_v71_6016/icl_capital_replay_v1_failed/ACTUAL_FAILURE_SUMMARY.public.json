@@ -1,0 +1,257 @@
+{
+  "schema": "hepta-icl-capital-replay-v1-actual-failure-public-v1",
+  "scientific_key": "wsp601614-icl-capital-replay-20261220-v1",
+  "source_sha256": "9f5ba328ef3d210b3031f655a84c43bdd092fa018939e62a362ad1dc7d5090ee",
+  "source_bytes": 120873,
+  "method_scope": "Replay of the authors' frozen public delta; no new editor synthesis, search, or gradient training.",
+  "actual_outcome": {
+    "router_state": "COLLECTED",
+    "provider_state": "failed",
+    "compute_succeeded": false,
+    "model_quality_result": null,
+    "scientific_worker_status": "FAILED_PREFIX_RETAINED",
+    "scientific_worker_returncode": 2
+  },
+  "failure": {
+    "phase": "public_sources_and_dependencies",
+    "exception": "declared_dependency_install_failed",
+    "pip_returncode": 1,
+    "stderr_excerpt": "ERROR: Could not install packages due to an OSError: [Errno 27] File too large",
+    "last_stdout_wheel": "pyarrow-22.0.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+    "last_stdout_reported_size": "47.7 MB",
+    "pip_network_activity_did_occur": true,
+    "public_runner_resource_diagnosis_is_separate_from_this_original_failure": true
+  },
+  "actual_counts": {
+    "cloud_scientific_submit_attempts": 1,
+    "model_load_attempts": 0,
+    "tokenizer_load_attempts": 0,
+    "public_resource_downloads_attempted": 0,
+    "generate_calls_started": 0,
+    "generate_calls_returned": 0,
+    "model_forward_calls": 0,
+    "generation_sequences_durably_saved": 0,
+    "ppl_windows_returned": 0,
+    "patch_apply_attempted": false,
+    "new_editor_calls": 0,
+    "new_patch_searches": 0,
+    "optimizer_steps": 0,
+    "backward_calls": 0
+  },
+  "costs": {
+    "controller_waited_child_user_seconds": 1.741505,
+    "controller_waited_child_system_seconds": 0.232958,
+    "controller_waited_child_cpu_seconds": 1.974463,
+    "controller_own_cpu_seconds": 0.0043770459999999956,
+    "controller_whole_wall_seconds": 5.417111754000075,
+    "pip_waited_child_user_seconds": 1.604207,
+    "pip_waited_child_system_seconds": 0.212914,
+    "pip_child_cpu_is_already_in_controller_waited_child_total": true,
+    "worker_own_cpu_seconds": 0.028392083999999998,
+    "worker_wall_seconds": 5.161415786999896,
+    "gpu_model_work_occurred": false
+  },
+  "runtime_observed": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "pip": "26.2.2",
+    "accelerator_requested": "T4",
+    "accelerator_allocation_confirmed": "T4",
+    "gpu_model_execution_verified": false
+  },
+  "collection": {
+    "expected_artifacts": 31,
+    "collected_artifacts": 31,
+    "missing": [],
+    "logs": {
+      "stderr": {
+        "bytes": 838,
+        "sha256": "5d7e0fc33e78de601ce3652ee718fddbe75bad7e93f1b97747e64dcef620940b",
+        "complete": true
+      },
+      "stdout": {
+        "bytes": 225,
+        "sha256": "87b89eb748e5959e25b560325cfbf3b7b2a28b45e3ba2e11ca468226fc506025",
+        "complete": true
+      }
+    },
+    "release_phase": "released",
+    "release_submit_attempts": 1,
+    "runtime_submit_attempts": 1
+  },
+  "artifact_originals": [
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/CLOUD_PROCESS.json",
+      "bytes": 1893,
+      "sha256": "1d4277267202d5780619d29f518f3c71a6b8d4d0f3272da3898bdee4046fa1f4"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/CLOUD_STDERR.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/CLOUD_STDOUT.bin",
+      "bytes": 150,
+      "sha256": "43d547cc79b6bc895274b3c469f3a63a63593e1c6f336898ed6f58ff2c7920bc"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/COSTS.json",
+      "bytes": 966,
+      "sha256": "7d6b71a7199472f7c254c32dfd3b76cc5b46a91bdaff97904d4355a147b240bf"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/DECODE_LENGTH.json",
+      "bytes": 102,
+      "sha256": "e85b008344461bfa0102a11318ab958cc7b29b5d80e4a28ae73109a1c3cc58ba"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/DOWNLOADS.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/EDIT.jsonl",
+      "bytes": 246,
+      "sha256": "a6ae0a12dd31bff8773e6e5d3edf692b230c4247f3d5da7161336da751de745d"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/EDIT_SLICES.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/FAILURE.json",
+      "bytes": 1266,
+      "sha256": "c913c6c29ddb2ed8d8f95bc16e5bf84857a215c6ceaff074f3efc863d5379181"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/FORWARDS.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/GENERATIONS_00.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/GENERATIONS_01.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/GENERATIONS_02.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/GENERATIONS_03.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/INSTALL.json",
+      "bytes": 1210,
+      "sha256": "fda2caa161113222cc6b3385af3a1cc19126488137e535cfaa8e2bbedff82546"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/MODEL_BEFORE.json",
+      "bytes": 101,
+      "sha256": "c8fefeaef746280356ace33a0197b915d81b6267707ec3617e112ea2524319b3"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/MODEL_EDITED.json",
+      "bytes": 101,
+      "sha256": "8c6fe6fd54c92ba685ae0c18f502c604deb72b153c9490c661b7ffccd2de616c"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/MODEL_FINAL.json",
+      "bytes": 100,
+      "sha256": "72cbd6cc7360e948b6885f4e482e48d4b6c0528f3466f0e75870e8d5084f8a1f"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/MODEL_RESTORED.json",
+      "bytes": 103,
+      "sha256": "8cfca1146f6c13965a5e36c9d7ca1edc58b20993f7a00abe9f8467a273a2e755"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/MODULES_AFTER.json",
+      "bytes": 102,
+      "sha256": "e3ceff90ef92225c7a988fda4d2698c36b3f74032156b1ddd31174045da1c3b2"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/MODULES_BEFORE.json",
+      "bytes": 103,
+      "sha256": "2f9b4e1ade603a35884cf786b893dcb713cb74ae2eaf3325f9e0b734a2aef89f"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/OUTPUT_INDEX.json",
+      "bytes": 4367,
+      "sha256": "7161fa77aa360643f86988774d3598bff986fb8076b3b2a08b2b4fc2e388001f"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/PIP_REPORT.json",
+      "bytes": 79123,
+      "sha256": "bd0956779cac60f7c9532cc6d62da205c339a4bdde4abec84255d1c6bce2c6a1"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/PIP_STDERR.bin",
+      "bytes": 80,
+      "sha256": "04c8ad8d521e99e93492fa15eda0db3dff3717de2461d6c3138a8186a6faed4e"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/PIP_STDOUT.bin",
+      "bytes": 728,
+      "sha256": "b511efe7b6427441784ddb28bf422a6e8710ee381a9381ad32bcfd0b90dcf339"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/PROTOCOL.json",
+      "bytes": 12461,
+      "sha256": "ff4b73529e04c5c71ed3e2526a67c4e1e24730e13dfb1ac1ff30f9f98e96f106"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/RESTORATION.json",
+      "bytes": 194,
+      "sha256": "a4656928b062b073380710d74695a9e6444806afb27c88ea1e80d9c3547b0e67"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/RESULT.json",
+      "bytes": 2349,
+      "sha256": "5389612bf986db3248fbad36499975434d7b559b4adfbdd962ee45875a29342b"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/RUNTIME.json",
+      "bytes": 329,
+      "sha256": "c5c855f0e28c375bde6f770dee8a8ca7e46d4f1df495b1b414a576509adf07d2"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/SOURCE_EVIDENCE.zip",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "wsp601614-icl-capital-replay-20261220-v1/WIKITEXT.jsonl",
+      "bytes": 46,
+      "sha256": "eade33c65b9bb69eb2f53e0778e206b21b552c747e8fa042ac97d29433609659"
+    }
+  ],
+  "complete_private_archive": {
+    "filename": "Hepta_ICL_Capital_Replay_V1_Failure_Complete_20261220.private.zip",
+    "bytes": 132830,
+    "sha256": "d3595ad9db8359220ddbadbf36e1771a10f19de8d6fdaf50c605900b04a988c1",
+    "members": 50,
+    "uncompressed_bytes": 460283,
+    "all_member_bytes_verified": true,
+    "persistence": "ROG task-owned research directory; current new archive Library transfer pending while Codex workspace is offline",
+    "raw_account_and_control_receipts_in_private_archive": true
+  },
+  "interpretation": {
+    "patch_quality_evaluated": false,
+    "authors_accuracy_reproduced": false,
+    "gpt_new_program_generated": false,
+    "failure_and_all_costs_retained": true,
+    "not_produced_placeholders_are_not_model_outputs": true
+  }
+}

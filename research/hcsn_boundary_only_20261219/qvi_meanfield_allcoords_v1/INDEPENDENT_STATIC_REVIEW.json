@@ -1,0 +1,86 @@
+{
+  "schema": "hcsn.meanfield.allcoords.independent-static-review.v1",
+  "review_mode": "static code and protocol review; no scientific module imported or evaluated",
+  "blocking_flaws_found": [],
+  "ready_to_freeze": true,
+  "scientific_model_evaluations": 0,
+  "new_cases_executed": 0,
+  "source_inventory": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_meanfield_v2/meanfield.py",
+      "sha256": "d57508a3188a6e7022506be79a9778f424bba27b16c9464d0a564965789e6126",
+      "bytes": 20292
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_meanfield_v2/nonlinear.py",
+      "sha256": "762c471b58530c019545c82ac143ab87529c96014020dcfb0289e867a0c84cad",
+      "bytes": 3737
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8",
+      "bytes": 10717
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6",
+      "bytes": 13557
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead",
+      "bytes": 9004
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_meanfield_allcoords_v1/run_qualification.py",
+      "sha256": "a34eb33ff439bf864bf9a9ced52bf42224ce2e626638acf611301fa80f5197fc",
+      "bytes": 11895
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_meanfield_allcoords_v1/QUALIFICATION_PROTOCOL.json",
+      "sha256": "0d29845bb6c9c5aa0b0508170a1cbc992a673e1b539635cf17d4c8b1465b40c5",
+      "bytes": 3607
+    }
+  ],
+  "cases": [
+    {
+      "name": "single_negative_full_controller",
+      "cells": 1,
+      "controller_coordinates": 4,
+      "finite_difference_steps": 2,
+      "meanfield_solves": 17,
+      "initial_inverse_boundary_calls": 1,
+      "additional_initial_scalar_root_roundtrips": 1
+    },
+    {
+      "name": "three_cell_signed_boundary_coupling",
+      "cells": 3,
+      "controller_coordinates": 18,
+      "finite_difference_steps": 2,
+      "meanfield_solves": 73,
+      "initial_inverse_boundary_calls": 3,
+      "additional_initial_scalar_root_roundtrips": 3
+    }
+  ],
+  "total_meanfield_solves_planned": 90,
+  "additional_initialization_scalar_roots": 4,
+  "checks": {
+    "parameter_order_matches_frozen_model": true,
+    "all_row_major_W_entries_included": true,
+    "all_four_observable_jacobians_compared": true,
+    "both_difference_steps_retained": true,
+    "all_planned_signs_have_persisted_requests": true,
+    "failed_solves_make_case_fail": true,
+    "positive_domain_and_mass_checks_for_all_returned_traces": true,
+    "real_git_manifest_before_first_model_evaluation": true,
+    "five_model_dependency_hashes_pinned": true,
+    "model_imports_use_saved_snapshots": true,
+    "initial_centers_held_fixed_under_controller_perturbations": true
+  },
+  "qualifications": [
+    "Finite collocation controller-coordinate consistency only; no continuum gradient or general-parameter proof.",
+    "Four inverse-boundary setup calls each include a forward scalar root, separate from 90 meanfield solves. Inner setup root-iteration counts are unavailable, with full setup wall time retained.",
+    "The model dependencies are loaded from snapshots; the runner executes its already Git-verified source bytes.",
+    "New deterministic cases can fail the frozen gates; no empirical outcome is predicted by this static audit."
+  ]
+}

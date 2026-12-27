@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.mem.direct-quarter.elf-admission.v1",
+  "decision": "GO_STATIC_ACTUAL_ARTIFACT",
+  "source_manifest_sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e",
+  "build_result_sha256": "6d648b23bfa7a50c6e126fac4265ae47a066501a1d26fe8e9380934694f79509",
+  "library_sha256": "aeeeaf8824a93a13626c59d3bc26d91c7485c9111919a6049e0f19c052830571",
+  "library_bytes": 17256,
+  "object_sha256": "d4d54fbfc7dffae146e0f5f375c52260ea0044fe58b27c8141e81f4223fb1b11",
+  "module": "mem_direct_bias_quarter_q24_v1",
+  "application_return": "u32",
+  "native_stack_upper_bytes": 4496,
+  "DT_NEEDED": [],
+  "frame_review": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/actual-frame-review-v1/FRAME_CHECK_V1.json",
+    "bytes": 3681,
+    "sha256": "fe01ddf650d2fbb5591a0b2d7c5b09646fc4df6e20e4539af614d53dcdbc44c8"
+  },
+  "actual_text_sha256": "441bc3a012848adbd69c89768e2756c6446155df14452844650b35ead74ffd48",
+  "reviewed_call_path": [
+    "ABI entry",
+    "f0"
+  ],
+  "root_stack_arithmetic": "64 + 16 + 4400 + 16 = 4496 bytes, including the two saved frame pointers and return addresses.",
+  "build_job": "1a2a6ff0aa9-d253-1984a",
+  "collect_job": "1a2a705f6a3-d253-19969",
+  "retained_bytes_job": "1a2a70a9394-d253-19a44",
+  "frame_job": "1a2a70b834f-d253-19a75",
+  "all_original_terminal_exit_codes": 0,
+  "source_checker_reviewed": true,
+  "numerical_application_qualification": "PENDING_SEPARATE_33_NATIVE_6_HOST_REQUEST",
+  "scope": "Trusted root static admission for this exact retained ELF and declared borrowed-buffer ABI. Does not authenticate external code or prove task benefit. No application call is authorized by this admission alone."
+}

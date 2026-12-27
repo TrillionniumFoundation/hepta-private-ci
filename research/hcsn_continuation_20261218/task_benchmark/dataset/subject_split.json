@@ -1,0 +1,96 @@
+{
+  "schema": "hcsn.uci-har.subject-split.v1",
+  "selection_rule": "Sort official train subject IDs ascending; validation uses zero-based positions i % 5 == 4; training uses all other official train subjects. Official test remains unchanged.",
+  "selection_uses_labels_or_model_results": false,
+  "training_subject_ids": [
+    1,
+    3,
+    5,
+    6,
+    8,
+    11,
+    14,
+    15,
+    17,
+    19,
+    21,
+    22,
+    25,
+    26,
+    27,
+    28,
+    30
+  ],
+  "validation_subject_ids": [
+    7,
+    16,
+    23,
+    29
+  ],
+  "test_subject_ids": [
+    2,
+    4,
+    9,
+    10,
+    12,
+    13,
+    18,
+    20,
+    24
+  ],
+  "subsets": {
+    "training": {
+      "windows": 5962,
+      "official_train_indices_sha256": "6888ea2a10e5a9a78c591d2fca2b09ebb857923b76aad9090f1cd2cd9d1daa59",
+      "zero_based_label_counts": {
+        "0": 1006,
+        "1": 871,
+        "2": 790,
+        "3": 1041,
+        "4": 1110,
+        "5": 1144
+      }
+    },
+    "validation": {
+      "windows": 1390,
+      "official_train_indices_sha256": "1bdf836e84a6bef9c9a07a7d1025f64a6bbc08080b7d621bc2a8abe36a01019d",
+      "zero_based_label_counts": {
+        "0": 220,
+        "1": 202,
+        "2": 196,
+        "3": 245,
+        "4": 264,
+        "5": 263
+      }
+    }
+  },
+  "input_array": "signals_train/signals_test",
+  "input_shape_per_window": [
+    128,
+    9
+  ],
+  "channel_order": [
+    "body_acc_x",
+    "body_acc_y",
+    "body_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z",
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z"
+  ],
+  "normalization": {
+    "location": "Frozen benchmark runner; not applied to this package",
+    "fit_subset": "training only: 17 selected subjects",
+    "axes": [
+      "all training windows",
+      "all 128 time samples"
+    ],
+    "per_channel": true,
+    "standard_deviation": "population standard deviation (ddof=0)",
+    "std_floor": 1e-06,
+    "save_fitted_statistics_in_run_artifacts": true
+  },
+  "package_sha256": "9603bf9a53b8b5f4073d669b0d7737309cb75841a4a61ef21ca8c92a3d21aa34"
+}

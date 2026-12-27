@@ -1,0 +1,11 @@
+# B2 原始容量合同与静态core（保留版）
+
+此77成员冻结在原B1 73成员上增加明确512MiB容量合同，并统一Python runtime_measure、cost ledger与实际Rust A2容量门。源码改变六路径：五个既有文件及新增storage_contract；另加ACCOUNTING_B2/STORAGE_B2和原B1清单。完整差异及新旧manifest同时保留；其他旧源按原B1 manifest复原，不能借此重跑或改写原失败。
+
+科学方法、8seeds、2代、56units、阈值、T1normalizer、Q/K、25塑性参数域、1200s共享成本分配、2GiB、1CPU、E的112终态门均保持。容量依据是已观察的留存失败，因此明确承认B1已执行训练与V；E尚未释放。B2是新研究，不是B1续跑，512MiB估计不保证一定完成。
+
+原成本范围保持fixed_assets_prospective_B1；历史创建、传输和旧失败仍单独记录，未知不记零。首次origin之后实际复制与核验纳入共享时间。禁止在线删除、缩短或用压缩替换原件路径。
+
+本原始静态core的portable-parent缺口在正式部署准备时发现：storage_contract读取资格记录中Pocket旧parent绝对路径，ROG不可达。因此本版保留为原容量资格所测来源；正式运行将使用单独的最小metadata修订，并证明五个实际受测容量模块逐字不变。原q及其源路径不得重写，必须另以当前机器同字节parent副本准入。
+
+root已完整审阅差异、关键完整源、独立core/runner审阅，以及容量helper438行与四资格源。当前静态源码本身不构成正式GO；须核新build、新有限资格原h终态、wrapper/child/terminal/OBSERVED全部PASS，再审正式输入与独立curator合同。

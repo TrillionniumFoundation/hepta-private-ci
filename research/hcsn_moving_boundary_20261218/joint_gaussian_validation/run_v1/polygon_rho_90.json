@@ -1,0 +1,87 @@
+{
+  "case": {
+    "name": "polygon_rho_90",
+    "times": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "trend": [
+      0,
+      0.04,
+      -0.025,
+      0.06,
+      0.02
+    ],
+    "state_initial": 0.2,
+    "boundary_base": 0.0,
+    "drift_state": 0.03,
+    "drift_boundary": 0.02,
+    "sigma_state": 0.3,
+    "sigma_boundary": 0.2,
+    "correlation": 0.9
+  },
+  "effective_diffusion": 0.14832396974191323,
+  "quadrature": [
+    {
+      "hit_probability": 0.23676368146372823,
+      "survival_probability": 0.7632363185362617,
+      "discounted_hit": 0.15635615362482877,
+      "unallocated_mass": 1.0103029524088925e-14,
+      "endpoint_tail_bound": 6.300897560644285e-198,
+      "nodes": 128,
+      "cutoff": 4.0
+    },
+    {
+      "hit_probability": 0.23676368146372204,
+      "survival_probability": 0.7632363185362504,
+      "discounted_hit": 0.15635615362482475,
+      "unallocated_mass": 2.7533531010703882e-14,
+      "endpoint_tail_bound": 6.300897560644285e-198,
+      "nodes": 256,
+      "cutoff": 4.0
+    },
+    {
+      "hit_probability": 0.23676368146374221,
+      "survival_probability": 0.7632363185363462,
+      "discounted_hit": 0.15635615362483696,
+      "unallocated_mass": -8.837375276016246e-14,
+      "endpoint_tail_bound": 6.300897560644285e-198,
+      "nodes": 384,
+      "cutoff": 4.0
+    }
+  ],
+  "last_refinement_max_absolute_difference": 9.581224702515101e-14,
+  "monte_carlo": {
+    "samples": 262144,
+    "hits": 61839,
+    "probability": 0.23589706420898438,
+    "confidence_interval": [
+      0.23282096152265053,
+      0.23899243467066955
+    ],
+    "individual_alpha": 0.0002,
+    "conditional_bridge_mean": 0.23624759271914442,
+    "conditional_bridge_standard_error": 0.0007618101327493635,
+    "relative_variance_rate_independent_coefficients": 0.021999999999999992,
+    "empirical_terminal_relative_variance": 0.022048294392407217,
+    "expected_terminal_relative_variance": 0.021999999999999992
+  },
+  "independent_boundary_counterfactual": {
+    "hit_probability": 0.6161019334856631,
+    "survival_probability": 0.38389806651437186,
+    "discounted_hit": 0.4972896480899245,
+    "unallocated_mass": -3.497202527569243e-14,
+    "endpoint_tail_bound": 2.8315682625164886e-35,
+    "nodes": 384,
+    "cutoff": 4.0
+  },
+  "independence_assumption_risk_bias": 0.3793382520219209,
+  "checks": {
+    "within_monte_carlo_family_interval": true,
+    "last_refinement": true
+  },
+  "wall_seconds": 0.16837886399935087
+}

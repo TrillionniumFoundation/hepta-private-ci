@@ -1,0 +1,6 @@
+{
+  "when": "2026-12-10 11:35:12 UTC",
+  "after": "analytic hidden bank 58.89%, V8 linear 66.82%, two-layer CE 66.62%. Test exposed. Exploratory diagnostic conditional on fixed 768D learner only.",
+  "why": "in-sample scores on training states are easier to separate than unseen scores, and fitted output can discard ordering. Do not refit the final readout on in-sample scores alone.",
+  "fixed": "same four ridge experts at 0.3,3,30,300 times 4 followed by tanh; separate head trained using predictions excluding whole profile (leave one profile out). Also preserve the maximal class with identity wiring on each expert, and a joint nonnegative architecture training one scalar per expert. Compare simplex calibration on hidden scores and label-space least squares with and without cross-fit. Select ridge output and single expert by development balanced score. No held-out updates. Include cold-deletion setup time. Include same seeds, dev grids and historical strong baselines in provenance."
+}

@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "--user",
+    "show",
+    "hepta-wsp-pocket4-six-forward-20261218-6016-v1.service",
+    "--no-pager",
+    "--property=Id,Type,ExitType,RemainAfterExit,RuntimeMaxUSec,MemoryMax,CPUQuotaPerSecUSec,Nice,KillMode,TimeoutStopUSec,SendSIGKILL,KillSignal,FinalKillSignal,MainPID,ControlGroup"
+  ],
+  "cgroup_file": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-wsp-pocket4-six-forward-20261218-6016-v1.service\n",
+  "main_pid": 3359078,
+  "properties": {
+    "CPUQuotaPerSecUSec": "1s",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-wsp-pocket4-six-forward-20261218-6016-v1.service",
+    "ExitType": "main",
+    "FinalKillSignal": "9",
+    "Id": "hepta-wsp-pocket4-six-forward-20261218-6016-v1.service",
+    "KillMode": "control-group",
+    "KillSignal": "15",
+    "MainPID": "3359078",
+    "MemoryMax": "8589934592",
+    "Nice": "10",
+    "RemainAfterExit": "no",
+    "RuntimeMaxUSec": "5min 30s",
+    "SendSIGKILL": "yes",
+    "TimeoutStopUSec": "5s",
+    "Type": "exec"
+  },
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "Id=hepta-wsp-pocket4-six-forward-20261218-6016-v1.service\nType=exec\nExitType=main\nTimeoutStopUSec=5s\nRuntimeMaxUSec=5min 30s\nRemainAfterExit=no\nMainPID=3359078\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-wsp-pocket4-six-forward-20261218-6016-v1.service\nCPUQuotaPerSecUSec=1s\nMemoryMax=8589934592\nNice=10\nKillMode=control-group\nKillSignal=15\nFinalKillSignal=9\nSendSIGKILL=yes\n"
+}

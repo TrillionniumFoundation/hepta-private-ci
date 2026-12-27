@@ -1,0 +1,179 @@
+{
+  "schema": "hcsn.physical-target-learning.protocol.v3",
+  "status": "frozen",
+  "claim": "Conditional label-driven encoder A editing using analytic physical operators, an analytic Jacobian margin LP, feasible physical targets and protected linear solves; no reverse-mode BP. The known physical target removes the need for physical inverse identification.",
+  "source_manifest": "FROZEN_SOURCES_V3.json",
+  "seeds": [
+    20261218,
+    20261219,
+    20261220
+  ],
+  "cases": [
+    "full_rank",
+    "protected_rank8",
+    "duplicate_conflict",
+    "protected_collision",
+    "normalized_overcomplete"
+  ],
+  "dimensions": {
+    "input": 32,
+    "edit_examples": 12,
+    "populations": 4,
+    "classes": 3,
+    "overcomplete_classes": 32,
+    "protected_rank": 8,
+    "heldout_examples": 128
+  },
+  "physics": {
+    "horizon": 0.5,
+    "reset_margin": 0.17,
+    "drift": 0.0,
+    "feature_order": [
+      "call",
+      "C1_risk",
+      "mean_count",
+      "terminal_rate"
+    ]
+  },
+  "physical_box": {
+    "parameter_order": [
+      "x",
+      "sigma",
+      "refractory",
+      "kappa"
+    ],
+    "lower": [
+      0.08,
+      0.45,
+      0.26,
+      0.3
+    ],
+    "upper": [
+      0.35,
+      0.75,
+      0.35,
+      1.5
+    ],
+    "mapping": "coordinatewise logistic with strict open-box checks, without clipping"
+  },
+  "data": {
+    "input_distribution": "independent standard normal columns; no data-dependent normalization",
+    "rng": "NumPy default_rng(SeedSequence([seed, stream_id])); stream IDs are fixed below",
+    "streams": {
+      "edit_inputs": 101,
+      "heldout_inputs": 102,
+      "label_teacher": 103,
+      "encoder": 104,
+      "readout": 105,
+      "protected_basis": 106,
+      "overcomplete_teacher": 203,
+      "overcomplete_readout": 205
+    },
+    "teacher": "independent 3 by 32 N(0,1/32) fixed linear classifier; argmax labels; weights remain inside the data factory and are never passed to the editor",
+    "encoder_initial_std": "0.04/sqrt(32)",
+    "readout": "20 times three orthonormal rows obtained by QR of an independent 16 by 3 standard normal matrix; canonical positive R diagonal",
+    "bias": "negative B times the raw feature at zero latent; fixed throughout editing",
+    "protected_basis": "8 orthonormal columns from QR of an independent 32 by 8 standard normal matrix; canonical positive R diagonal",
+    "pairing": "the four three-class cases share initial A, B, bias, base inputs, Q and heldout; the overcomplete case shares A and input arrays but has its own fixed 32-class readout and teacher labels; each case starts from the same initial A",
+    "duplicate_conflict": "copy input column 0 to column 1 and set label 1 to (label 0 + 1) mod 3; Q has zero columns",
+    "protected_collision": "set input column 0 to Q[:,0], recompute that label with the factory-local teacher, and protect all eight Q columns",
+    "normalized_overcomplete": "32 classes; independent 32 by 32 N(0,1/32) teacher and independent 32 by 16 Gaussian readout, each row normalized to norm 20; Q has zero columns; fixed bias again cancels the zero-latent raw center",
+    "heldout_policy": "the editor receives no heldout arrays or labels; after termination evaluate both the retained initial A and final A once on the same 128 heldout examples; no selection or tuning uses these results"
+  },
+  "algorithm": {
+    "maximum_updates": 8,
+    "candidate_exponents": 31,
+    "candidate_alpha": "2**(-k), k=0,...,30, in this order",
+    "slack_fraction": 0.5,
+    "slack_roundoff_tolerance": 1e-12,
+    "direction": "For each training sample maximize gamma subject to (B_y-B_j) J(theta) diag(upper-lower) u >= gamma for every j != y, -0.5*s <= u <= 0.5*(1-s), gamma >= 0, s=(theta-lower)/(upper-lower). J is the analytic physical Jacobian.",
+    "lp_method": "scipy.optimize.linprog(method=highs)",
+    "lp_solver_tolerance": 1e-09,
+    "lp_validation_tolerance": 1e-08,
+    "lp_validation": "Independently recompute bounds and inequality violations from the returned solution; measured minimum linearized margin must be positive. All sample LPs are retained including failures. No alternate radius or direction fallback.",
+    "target": "theta_target=theta+alpha*diag(upper-lower)*u; raw_target=F(theta_target); z_target=log(theta_target-lower)-log(upper-theta_target). Physical inverse recovery is not called.",
+    "candidate_order": "construct and save physical/raw/latent target; evaluate all true-versus-other target margin increments; check half-slack and strict box; projected row-space feasibility; minimum-norm protected A solve; forward replay; actual per-example margins, CE, Armijo, raw/logit/latent residuals, protection and actual half-slack gates; immutable shard persists every rejection and acceptance",
+    "protection": "P=I-QQ.T, S=P@X, deltaA=deltaZ@pinv(S); B and bias never change",
+    "svd_relative_rank_threshold": 1e-12,
+    "relative_rowspace_residual_tolerance": 1e-08,
+    "relative_latent_target_residual_tolerance": 1e-08,
+    "relative_raw_target_residual_tolerance": 1e-07,
+    "relative_logit_target_residual_tolerance": 1e-07,
+    "relative_protection_residual_tolerance": 1e-11,
+    "ce_decrease_roundoff_factor": 64,
+    "margin_roundoff_factor": 64,
+    "armijo_fraction": 0.25,
+    "ce_acceptance": "actual mean CE decreases by >64*FP64_eps*max(1,old_mean_CE), each example CE strictly decreases, and mean decrease >= 0.25*alpha*mean((1-p_y)*measured_LP_margin_lower_bound)",
+    "margin_acceptance": "all actual and target true-versus-other margins increase by >64*FP64_eps*max(1,max_abs_current_logits,max_abs_target_logits); no class subsampling",
+    "residual_scaling": "row-space and latent errors divided by norm(deltaZ); raw by norm(F(theta_target)-F(theta)); logits by norm(B@(F(theta_target)-F(theta))); protection by norm(deltaA); zero required increments reject",
+    "selection": "first candidate meeting every gate; no best-of-grid selection",
+    "stall": "all 31 candidates rejected or any direction validation fails: preserve attempts and terminate the case; do not repeat unchanged steps",
+    "forbidden_fallbacks": [
+      "physical or target clipping",
+      "changing the slack fraction after seeing results",
+      "rank regularization claimed exact",
+      "tolerance widening",
+      "changing labels",
+      "BP/autograd",
+      "heldout selection",
+      "shrinking a radius solely to count 8 updates"
+    ]
+  },
+  "outcomes": {
+    "positive_cases": "The paired regression gate retains 8 accepted updates and unchanged readout/protected tolerance. Report actual CE decrease, every example margin, Armijo decrease, final slack, rejected candidates and full costs. Passing the update-count gate alone is not a useful-loss or generalization advantage.",
+    "negative_cases": "duplicate conflicting inputs and protected input collisions retain zero updates, unchanged A, recorded stall and at least one row-space incompatibility rejection",
+    "heldout": "evaluate initial and final states after editor termination, once per state; descriptive CE/accuracy/macro F1/confusion; report deteriorations; never used in target choice, stopping, radius or acceptance",
+    "comparison": "compare descriptive paired train/heldout outcomes with immutable V2 results; the adaptive development panel and changed I/O prevent a general optimizer or BP speed claim"
+  },
+  "accounting": {
+    "dtype": "float64",
+    "threads": "single-thread BLAS recorded via threadpoolctl; HiGHS uses the declared scipy options, not represented as a measured single-thread solver",
+    "counts": [
+      "all shared data and QR constructions",
+      "input projections and SVDs",
+      "analytic population Jacobians",
+      "Jacobian condition SVDs",
+      "all LP attempts/returns/exceptions/validations",
+      "target physical forwards",
+      "all candidates and rejected gates",
+      "row-space checks",
+      "weight solves",
+      "current/acceptance/protection/heldout forwards",
+      "immutable shard writes/bytes and final manifests"
+    ],
+    "timing": "monotonic total through final scientific save including imports, data, all candidates/LP failures, compression/hashing and manifests; disjoint phase timers and unclassified overhead; final cost receipt serialization and interpreter startup excluded; no human derivation or code authoring cost is asserted zero",
+    "persistence": "one immutable atomic NPZ per data/state/direction/candidate/heldout record, with JSON metadata inside the same NPZ; rejected arrays are never discarded; one final per-case summary is the ordered shard hash manifest; all case exceptions remain in the root report",
+    "run_policy": "one formal frozen run after root publication and explicit execution authorization; non-scientific syntax/serialization qualification only before publication; no exploratory training or retry"
+  },
+  "artifacts": [
+    "protocol/source identity and published commit",
+    "immutable initial data and A/B/b/X/labels/Q/heldout",
+    "all analytic Jacobians, LP matrices/solutions/validations/derivative bounds",
+    "every candidate physical/raw/latent target and loss/margin, computed updates and actual forward arrays",
+    "all rejected target prefixes and exceptions; absent uncomputed arrays are explicit in shard key lists",
+    "initial/final model state, protected logits and heldout outcomes",
+    "full cost ledgers and final shard hash manifests"
+  ],
+  "limitations": [
+    "raw four-channel chart only; no LayerNorm",
+    "strict r>T/2 only",
+    "finite-sample rank/capacity conditions",
+    "fixed readout and protected input subspace",
+    "no automatic protection of old samples outside span(Q)",
+    "no claim of physiological parameter recovery",
+    "no claim of large-model or HAR advantage",
+    "analytic Jacobians and constrained optimization are used; not derivative-free",
+    "the fixed 0.5 physical slack bound is finite-step, not a global convergence theorem",
+    "LP solve cost grows with feature dimension and all output classes; no vocabulary-scale claim",
+    "same seeds have prior V2 development observations",
+    "no physical inverse solve is required because the target parameters are chosen directly"
+  ],
+  "provenance": {
+    "v2_published_source_commit": "ff7e1d11a7bf8e9d0ab29d4f1115f286ee74fecb",
+    "v2_protocol_sha256": "f575f943994ca506c6c1d6480511e23e8a8802704242b3a29be036cbeb52bffb",
+    "development_panel_previously_observed_under_v2": true,
+    "motivation": "V2 seed 20261219 normalized_overcomplete reaches a near-saturated kappa face after 6 updates. A read-only saved-training-state LP diagnostic found alternative local physical directions. Heldout metrics did not select this method.",
+    "reuse_policy": "same 15 paired cases and initial arrays; this is an adapted development panel, not an unseen confirmatory benchmark",
+    "v2_sources_and_results": "read-only, original byte identities retained"
+  }
+}

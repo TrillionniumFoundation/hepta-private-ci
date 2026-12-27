@@ -1,0 +1,122 @@
+{
+  "attempt": 1,
+  "elapsed_seconds": 0.03464979000000312,
+  "error_details": [],
+  "errors": 0,
+  "failure_details": [],
+  "failures": 0,
+  "finished_utc": "2026-12-18T06:21:41.302886+00:00",
+  "frozen_core_absolute_path": "/tmp/pft_finite_bridge_independent_20261217/finite_cell_bridge.py",
+  "imported_core_absolute_path": "/tmp/pft_finite_bridge_independent_20261217/finite_cell_bridge.py",
+  "observations": {
+    "full_path_oracle": {
+      "all_path_likelihoods_match_independent_output_tilt": true,
+      "attained_output": [
+        "1/4",
+        "1/2",
+        "1/4"
+      ],
+      "exact_grouped_log_terms": [
+        {
+          "ratio": "1500/1943",
+          "weight": "1/4"
+        },
+        {
+          "ratio": "1000/953",
+          "weight": "1/2"
+        },
+        {
+          "ratio": "750/599",
+          "weight": "1/4"
+        }
+      ],
+      "input_sha256": "e590be54d7fdd1abb0705aab6cb614e88b7471d7bc54ee4f2c873a7fe18083b2",
+      "positive_reference_paths": 46,
+      "reference_output": [
+        "1943/6000",
+        "953/2000",
+        "599/3000"
+      ],
+      "requested_output": [
+        "1/4",
+        "1/2",
+        "1/4"
+      ],
+      "total_paths": 64
+    },
+    "hard_output": {
+      "historical_model_weights_recovered": false,
+      "minimum_path_KL_expression": "log(2)",
+      "surviving_parameter_state_support": [
+        1,
+        2
+      ],
+      "terminal_distribution": [
+        "0",
+        "2/5",
+        "3/5",
+        "0"
+      ]
+    },
+    "observable_snapshot_binding": {
+      "after_output_permutation": "340f5bce447599534ed2d18f468a1578a9668c30ac9332ed24de401896d29b9e",
+      "before": "e89b54e58af9fb1441588aa91f3f89cda123c43b160e5fec217c7f215f23e9f5",
+      "different_output_mapping_has_different_observable_input_sha256": true,
+      "same_terminal_bridge_input": true
+    }
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "hepta.finite-cell-observable-bridge.api-qualification.v1",
+  "scope": "Finite exact reference API only; no model call, production execution, physical decentralization or historical weight recovery.",
+  "skipped": 0,
+  "source_after": {
+    "finite_cell_bridge.py": {
+      "bytes": 8728,
+      "git_blob_sha1": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7",
+      "sha256": "60ca057733951f8eddb1585a275b4a312a90b212cdeba7bee1f95b862d3f79a5"
+    },
+    "observable_cell_bridge.py": {
+      "bytes": 8342,
+      "git_blob_sha1": "4bbceeed45a2390fcc6427d165bb1005e405fe33",
+      "sha256": "ac6fe2915ad5c19cbd829277200b2097409715cf0525860eec96f5b1d37a710e"
+    },
+    "qualify_observable_bridge.py": {
+      "bytes": 4021,
+      "git_blob_sha1": "f9be2fe64c3b3779cb0cc0586eac7436ee5b4fa4",
+      "sha256": "4b2d3a7ffbb94f47f7a8af8315e2ce4c2089de7d049232877b30c1892e111ce9"
+    },
+    "test_observable_cell_bridge.py": {
+      "bytes": 12891,
+      "git_blob_sha1": "a516f48e55cd54f68e0fa8f34bcda20a7a3e7359",
+      "sha256": "2eb356cab6f3c3081e3fe17b7a3aa13191f16f3dde4e6ac355f10c9b07709fbd"
+    }
+  },
+  "source_before": {
+    "finite_cell_bridge.py": {
+      "bytes": 8728,
+      "git_blob_sha1": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7",
+      "sha256": "60ca057733951f8eddb1585a275b4a312a90b212cdeba7bee1f95b862d3f79a5"
+    },
+    "observable_cell_bridge.py": {
+      "bytes": 8342,
+      "git_blob_sha1": "4bbceeed45a2390fcc6427d165bb1005e405fe33",
+      "sha256": "ac6fe2915ad5c19cbd829277200b2097409715cf0525860eec96f5b1d37a710e"
+    },
+    "qualify_observable_bridge.py": {
+      "bytes": 4021,
+      "git_blob_sha1": "f9be2fe64c3b3779cb0cc0586eac7436ee5b4fa4",
+      "sha256": "4b2d3a7ffbb94f47f7a8af8315e2ce4c2089de7d049232877b30c1892e111ce9"
+    },
+    "test_observable_cell_bridge.py": {
+      "bytes": 12891,
+      "git_blob_sha1": "a516f48e55cd54f68e0fa8f34bcda20a7a3e7359",
+      "sha256": "2eb356cab6f3c3081e3fe17b7a3aa13191f16f3dde4e6ac355f10c9b07709fbd"
+    }
+  },
+  "source_freeze_sha256": "5e47388c6ef9e0707f867a68de2cea2bd5f141d457dd76850742b1058062800b",
+  "sources_unchanged": true,
+  "successful": true,
+  "tests_run": 15,
+  "unittest_log_sha256": "0f51602b2a252f85641407bf4d633ea6577a8dede2f53bae53cd549568161218"
+}

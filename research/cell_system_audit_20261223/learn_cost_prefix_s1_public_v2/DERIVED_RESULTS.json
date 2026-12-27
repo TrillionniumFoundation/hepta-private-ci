@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.cost-prefix.aggregate-replay.public-derived.v2",
+  "kind": "derived_public_projection_not_raw_execution",
+  "result": {
+    "status": "AGGREGATE_METADATA_EQUIVALENT_ONLY",
+    "rows": 8052,
+    "boundaries": 94,
+    "invariant_groups": 12,
+    "aggregate_reads": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "original_phase_reads": 0,
+    "source_unchanged": true,
+    "scientific_status": "INCOMPLETE",
+    "original_failed_phase_count": 9,
+    "runner_observed_wall_ns": "16633583939",
+    "h_started_to_terminal_ms": 16974,
+    "h_job_id": "1a2a85dcbed-d253-1d0ac",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "retained_files_before_result": 101,
+    "retained_bytes_before_result": 23542885,
+    "result_bytes": 23332,
+    "result_sha256": "8a0162502cca3a1a15cc0cd8e4cff8a3463555756a8da310af2f9119690a1680",
+    "final_report_sha256": "10aab48c1b49e103afc47c1c314c6df7d0f078eb6778165567dd53f8679ef7f6",
+    "native_calls": 0,
+    "reader_calls": 0,
+    "model_calls": 0,
+    "live_wiring_executed": false,
+    "speedup_measured": false,
+    "per_phase_availability": false
+  },
+  "original_aggregate": {
+    "bytes": 7575598,
+    "sha256": "8392a0241d19d6b36bf0e891e95445fff9d3d7d6f1e119ae8c9e442b51ddffe3"
+  },
+  "original_v1_failure": {
+    "exit_code": 1,
+    "prefix_comparisons": 1,
+    "completed_prefix": 0,
+    "original_phase_reads": 0,
+    "reason": "first per-phase original unavailable",
+    "sha256": "2fed1cc04f466f24917a1fce375977dd2c942cabd68f4727be5f66d70f3a68c0"
+  },
+  "fixed_invariant_groups": [
+    {
+      "name": "duplicate_phase",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "duplicate_receipt",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "overlap",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "decreasing_output",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "unknown_stops_next",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "nullable_and_interval_projection",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "invalid_complete_counts",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "caller_mutation",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "retained_mismatch",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "missing_cost",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "foreign_or_stale_ticket",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    },
+    {
+      "name": "record_bound_and_budget",
+      "status": "PASS",
+      "artificial_cost_metadata": true
+    }
+  ],
+  "limits": {
+    "inner_seconds": 540,
+    "outer_seconds": 600,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100,
+    "output_bytes": 67108864,
+    "output_files": 512
+  },
+  "qualification_scope": "ORIGINAL_AGGREGATE_ONLY",
+  "unestablished": [
+    "per-phase original current availability",
+    "cold owner recovery",
+    "live wiring execution",
+    "wall-time speedup",
+    "scientific study completion",
+    "learning benefit"
+  ]
+}

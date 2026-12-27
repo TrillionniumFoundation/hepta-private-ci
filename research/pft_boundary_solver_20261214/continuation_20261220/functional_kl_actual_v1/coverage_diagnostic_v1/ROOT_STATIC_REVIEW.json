@@ -1,0 +1,123 @@
+{
+  "schema": "pft.functional-kl.coverage-root-static-review.v1",
+  "source_index_blob": "de09954c1ca9f9ce8ac17a0af9888c91883bd264",
+  "source_index_sha256": "69c1a8ee66195b61a5cf2e4885acb59af6efbdb18f4bf0c8a186d600ee1e452a",
+  "source_freeze_sha256": "3d2e584409e5f9d79ccc618479dedeed8476c77de72b7212f941b89be262681a",
+  "byte_and_AST_review": {
+    "source_files": [
+      {
+        "path": "analyze_archived_transfer.py",
+        "bytes": 23155,
+        "sha256": "497b0323b22b359371cf34170d6cfbee7f292e87826107c0402ebce17f6e485a",
+        "git_identity": "8eb34e7348e2ab516b49ab3b88d8c0b521e73999",
+        "match": true,
+        "AST_parsed": true
+      },
+      {
+        "path": "execute_registered.py",
+        "bytes": 27293,
+        "sha256": "b8c6c22d8a6e321b1b90aff125894beee622f3d7619e3f4d6d35bea8647605ac",
+        "git_identity": "4092de45c9b6d078fde6d8200f751a9b72b41923",
+        "match": true,
+        "AST_parsed": true
+      },
+      {
+        "path": "PROTOCOL.json",
+        "bytes": 22561,
+        "sha256": "58f571c6b4f1909af826ff97d7e1cdf872c20d221042fbf48a0f01954c26036e",
+        "git_identity": "39cce43110795eb51cba8ca309370a353af2f191",
+        "match": true
+      },
+      {
+        "path": "EXECUTION_ZH.md",
+        "bytes": 5828,
+        "sha256": "f6019fbbd0062b021de100c7abb1f99ca47fcf57f740527455b3c93a10d879e6",
+        "git_identity": "5f23e28aca4d766e157d6b71b42ce4dbae51b372",
+        "match": true
+      },
+      {
+        "path": "PRIOR_STATIC_REVIEW.json",
+        "bytes": 4827,
+        "sha256": "d0cac5d56b79f62eef47b8043da8dc1dc750d3e90be470e26e5d1b8fc87ae4f5",
+        "git_identity": "bb7266b7889369ac348cac6280de6f29ea35e54d",
+        "match": true
+      },
+      {
+        "path": "SOURCE_CHANGE_RECORD.json",
+        "bytes": 2277,
+        "sha256": "1f3d3a4f3b3cd6945c0e123df45f3216fafd68144e45ec800907f8f9c1562bc1",
+        "git_identity": "d463a70fe6399c4e674c08e9b7a66d70e64381bc",
+        "match": true
+      },
+      {
+        "path": "STATIC_REVIEW.json",
+        "bytes": 4511,
+        "sha256": "a543b50d6896c706f5ef51cf7fb94035fca19c28bfcd6f6fedc50410543f2235",
+        "git_identity": "bebfbeaec62ba1d20219d63d60e02e4e43a9ec3d",
+        "match": true
+      },
+      {
+        "path": "SOURCE_FREEZE.json",
+        "bytes": 2864,
+        "sha256": "3d2e584409e5f9d79ccc618479dedeed8476c77de72b7212f941b89be262681a",
+        "git_identity": "a581549538988bb25ef7fcdc9eab5404340ea8d3",
+        "match": true
+      }
+    ],
+    "all_source_files_match": true,
+    "all_ten_original_input_records_match": true,
+    "scientific_source_imports": 0,
+    "npz_arrays_opened": 0,
+    "model_calls": 0,
+    "solver_calls": 0,
+    "diagnostic_executions": 0
+  },
+  "reviewed_documents": [
+    "analyze_archived_transfer.py",
+    "execute_registered.py",
+    "PROTOCOL.json",
+    "EXECUTION_ZH.md",
+    "PRIOR_STATIC_REVIEW.json",
+    "SOURCE_CHANGE_RECORD.json",
+    "STATIC_REVIEW.json",
+    "SOURCE_FREEZE_PROPOSAL.json"
+  ],
+  "mathematical_checks": [
+    "Full candidate logits reconstructed from exact original parent and writable-column values, with whole candidate array identity checks.",
+    "Forward KL direction and NLL = KL - label alignment signs are preserved for every row.",
+    "Actual installed F32 differences define the linear update, distinct from planned numeric U.",
+    "Anchor span is the registered [P;R] row space with unchanged 1e-10 descriptive rank threshold.",
+    "Both complete squared-norm decompositions include every rounding cross term and signed discrepancy; no causal percentage interpretation.",
+    "Pointwise KL upper constant 1/4 and NLL Lipschitz constant sqrt(2) are correct; 1e-10 is a reconstruction tolerance only.",
+    "Original unbuffered .95 probability and all four failed >.01 transfer outcomes are retained."
+  ],
+  "launcher_checks": [
+    "Exact lexical venv path, prefix, Python and package versions before one worker.",
+    "One affinity CPU, observed one BLAS thread, nice 15, 1 GiB worker address space, 120 CPU seconds, 120 cold-worker wall seconds.",
+    "No NPZ member read in controller or worker preflight; ten complete NPZ files plus original results bound before and after.",
+    "Worker and diagnostic launches, returns, timeouts and unknown dispatches are distinct; no retries.",
+    "Owned child group cleanup has a two-second grace; source/input read failures and missing terminals remain recorded.",
+    "FINISHED binds RESULTS, derived NPZ file identity and entire output budget including outer terminal are checked."
+  ],
+  "planned_run": {
+    "authorization": "User requested active experiments and automatic GitHub publication; source must be published first.",
+    "host": "rog",
+    "run_id": "pft-aa90530a-coverage-diagnostic-v1",
+    "input_root": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/actual_runs_v1",
+    "source_root": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-coverage-v1-aa90530a/source_v1",
+    "output_root": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-coverage-v1-aa90530a/run_v1",
+    "maximum_attempts": 1,
+    "outer_controller_timeout_seconds": 180,
+    "outer_cpu_quota_percent": 100,
+    "outer_memory_max_bytes": 1073741824,
+    "original_frozen_worker_limits_unchanged": true
+  },
+  "static_science_counts": {
+    "source_imports": 0,
+    "NPZ_arrays_opened": 0,
+    "diagnostic_runs": 0,
+    "model_calls": 0,
+    "solver_calls": 0
+  },
+  "disposition": "No static blocker found. First execution may still fail a fixed numerical or resource gate; preserve it without changing the original study outcome."
+}

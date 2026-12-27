@@ -1,0 +1,43 @@
+{
+  "request": {
+    "artifact_profile": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "request_key": "hcsn-56b1-monotone-objective-v1",
+    "source": {
+      "kind": "utf8",
+      "text": "{\n  \"schema\": \"hepta.hia.agent.objective.v1\",\n  \"metric\": \"artifact_bytes\",\n  \"required_claims\": [\"core_admission\", \"encoding_check\"],\n  \"allow_unchanged\": true,\n  \"min_improvement_ratio\": 0.0,\n  \"require_net_benefit\": false\n}\n"
+    }
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a290d3653d-774e-a47e\",\"report_artifact\":null,\"request_sha256\":\"9c3ccce48f12b8987e0b1601f1a3444a5c7e83e317228e9e85bf416d45fe71e2\"},\"request_id\":\"hia_9c3ccce48f12b8987e0b1601f1a3444a5c7e83e317228e9e85bf416d45fe71e2\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a290d3653d-774e-a47e",
+        "report_artifact": null,
+        "request_sha256": "9c3ccce48f12b8987e0b1601f1a3444a5c7e83e317228e9e85bf416d45fe71e2"
+      },
+      "request_id": "hia_9c3ccce48f12b8987e0b1601f1a3444a5c7e83e317228e9e85bf416d45fe71e2",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "scope": "Original-key observation only; no candidate, context, compilation or verification requested."
+}

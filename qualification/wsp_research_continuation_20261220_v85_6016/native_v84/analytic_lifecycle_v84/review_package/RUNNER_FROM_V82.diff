@@ -1,0 +1,108 @@
+--- v82/run_native_lifecycle_once.py
++++ v84/run_native_lifecycle_once.py
+@@ -20,8 +20,8 @@
+ 
+ ROOT = Path(__file__).absolute().parent
+ BASE = Path('/tmp/wsp0b80-runtime-admission-20261221-v1')
+-EXPECTED_ROOT = BASE / 'cohort3072_analytic_wsp601614_v82'
+-CONFIG = ROOT / 'runtime-config-v82.json'
++EXPECTED_ROOT = BASE / 'cohort3072_analytic_wsp601614_v84'
++CONFIG = ROOT / 'runtime-config-v84.json'
+ STATE = ROOT / 'controller-state'
+ PROFILE = 'f32-storage-cohort-3072-v1'
+ TENSOR = 'model.scorer.1.A'
+@@ -277,7 +277,7 @@
+     def save(name, value):
+         exclusive(ROOT/name, encoded(value))
+     old_config = regular(BASE/'runtime-config.json', 65536, protocol['original_config'])
+-    config = strict(files['runtime-config-v82.json'])
++    config = strict(files['runtime-config-v84.json'])
+     before_config = strict(old_config)
+     need(config == dict(before_config, controller_workspace_roots=[str(ROOT)], state_dir=str(STATE))
+          and config['hosts']['unused']['allow_execute'] is False and config['weight_workers'] == {},
+@@ -286,12 +286,12 @@
+     build_raw = regular(Path(protocol['build_result']['path']), 65536, protocol['build_result'])
+     build = strict(build_raw)
+     need(build['status'] == protocol['required_build_status']
+-         and build['tests_passed'] == 6 and build['tests_failed'] == 0
++         and build['tests_passed'] == 16 and build['tests_failed'] == 0
+          and build['candidate_source_unchanged'] is True
+          and build['protocol_sha256'] == protocol['build_protocol_sha256']
+          and build['binary'] == {'path':protocol['runtime']['executable'],
+                                 'bytes':protocol['runtime']['bytes'],
+-                                'sha256':protocol['runtime']['sha256']}, 'ACTUAL_QUALIFIED_AUDIT_BUILD')
++                                'sha256':protocol['runtime']['sha256']}, 'ACTUAL_QUALIFIED_DESCRIPTOR_BUILD')
+     cohort_raw = regular(Path(protocol['prior_cohort_build']['path']), 65536, protocol['prior_cohort_build'])
+     cohort = strict(cohort_raw)
+     need(cohort['status'] == protocol['required_build_status']
+@@ -312,6 +312,26 @@
+                 if line.startswith('test ') and line.endswith(' ... ok')]
+     need(sorted(observed) == sorted(protocol['audit_tests']['exact_names'])
+          and '6 passed; 0 failed;' in audit_tests_raw.decode('utf-8'), 'EXACT_SIX_RETAINED_AUDIT_TESTS')
++    prior_audit_raw = regular(Path(protocol['prior_audit_build']['path']), 65536, protocol['prior_audit_build'])
++    prior_audit = strict(prior_audit_raw)
++    need(prior_audit['status'] == protocol['required_build_status']
++         and prior_audit['tests_passed'] == 6 and prior_audit['tests_failed'] == 0
++         and prior_audit['candidate_source_unchanged'] is True
++         and prior_audit['protocol_sha256'] == protocol['prior_audit_build']['protocol_sha256'],
++         'SEPARATE_ACTUAL_AUDIT_BUILD_PRESERVED')
++    descriptor_failure_raw = regular(Path(protocol['prior_descriptor_failure']['path']), 65536, protocol['prior_descriptor_failure'])
++    descriptor_failure = strict(descriptor_failure_raw)
++    need(descriptor_failure['status'] == 'FAILED' and descriptor_failure['native_patch_calls'] == 1
++         and descriptor_failure['native_restore_calls'] == 0 and descriptor_failure['native_status_calls'] == 0
++         and descriptor_failure['failure']['stage'] == 'native_patch'
++         and descriptor_failure['failure']['code'] == 'MCP_TOOL_REJECTION_weight_cohort3072_patch_v1'
++         and descriptor_failure['server_cleanup']['exit_observed'] is True
++         and descriptor_failure['server_cleanup']['exit_code'] == 0, 'ORIGINAL_V82_FAILURE_PRESERVED')
++    descriptor_tests_raw = regular(Path(protocol['descriptor_tests']['path']), 65536, protocol['descriptor_tests'])
++    observed = [line.split(' ... ')[0][5:] for line in descriptor_tests_raw.decode('utf-8').splitlines()
++                if line.startswith('test ') and line.endswith(' ... ok')]
++    need(sorted(observed) == sorted(protocol['descriptor_tests']['exact_names'])
++         and '16 passed; 0 failed;' in descriptor_tests_raw.decode('utf-8'), 'EXACT_SIXTEEN_DESCRIPTOR_TESTS')
+     baseline, expected = files['inputs/BASELINE_RANK4.safetensors'], files['inputs/ANALYTIC_V80.safetensors']
+     request, lifecycle = strict(files['PATCH_REQUEST.private.json']), strict(files['NATIVE_LIFECYCLE_FROZEN.json'])
+     mapping, origin = strict(files['BYTE_MAPPING.json']), strict(files['evidence/ORIGIN_RESULT.json'])
+@@ -341,12 +361,12 @@
+              'policy':'external_rejection','evidence_sha256':sha(files['evidence/ORIGIN_RESULT.json'])}
+          and request['plan']['effective_weight_control'] == {'policy':'not_evaluated'}, 'EXTERNAL_QUALITY_NOT_PROMOTED')
+     need(request['plan']['identity']['tensor_map_sha256'] == mapping['tensor_map_sha256'], 'FROZEN_TENSOR_MAP')
+-    save('RUN_ONCE_CLAIM.json', {'schema':'hepta.analytic-native3072-run-once.v82',
++    save('RUN_ONCE_CLAIM.json', {'schema':'hepta.analytic-native3072-run-once.v84',
+         'protocol_sha256':sha(protocol_raw), 'pid':os.getpid(), 'maximum_patch_calls':1,
+         'maximum_restore_calls':1, 'maximum_status_calls':2, 'automatic_retry':False})
+     lock = os.open(ROOT/'RUN_ONCE_CLAIM.json', os.O_RDONLY|os.O_NOFOLLOW)
+     fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
+-    out = {'schema':'hepta.analytic-native3072-result.v82', 'status':'FAILED',
++    out = {'schema':'hepta.analytic-native3072-result.v84', 'status':'FAILED',
+         'protocol_sha256':sha(protocol_raw), 'scope':'ISOLATED_ONE_MEMBER_FULL3072_ARTIFACT',
+         'native_inspect_calls':0, 'native_patch_calls':0, 'native_restore_calls':0, 'native_status_calls':0,
+         'patch_state':'NOT_SENT', 'restore_state':'NOT_SENT', 'selected_elements':3072, 'members':1,
+@@ -380,7 +400,7 @@
+         stage = 'initialize_and_catalogue'
+         server = helper['MCP'](runtime_fd, ROOT, CONFIG)
+         initial = server.request('initialize', {'protocolVersion':'2026-07-28','capabilities':{},
+-            'clientInfo':{'name':'wsp601614-native3072-analytic-v82','version':'1'}})
++            'clientInfo':{'name':'wsp601614-native3072-analytic-v84','version':'1'}})
+         save('INITIALIZE_RESPONSE.json',initial)
+         server.send({'jsonrpc':'2.0','method':'notifications/initialized','params':{}})
+         listed = server.request('tools/list',{})
+@@ -417,7 +437,7 @@
+         save('PATCH_COMPLETION.json',patch_binding)
+         out.update(patch_state='FULL_BYTES_AND_RETAINED_OWNER_VERIFIED',patch_binding=patch_binding)
+         stage = 'decline_adoption_without_native_quality_owner'
+-        decision = {'schema':'hepta.native3072-unqualified-decision.v82','artifact_id':patched['artifact_id'],
++        decision = {'schema':'hepta.native3072-unqualified-decision.v84','artifact_id':patched['artifact_id'],
+             'candidate_sha256':sha(expected),'external_V80_result_sha256':sha(files['evidence/ORIGIN_RESULT.json']),
+             'quality_qualified':False,'production_eligible':False,'scientific_evaluation_performed_here':False,
+             'reasons':['NO_NATIVE_SCIENTIFIC_OWNER_QUALIFICATION','NO_PRODUCTION_ADOPTION'],
+@@ -456,7 +476,9 @@
+              and regular(Path(restored['artifact_path']),16364) == baseline, 'OLD_CONFIG_AND_BOTH_ARTIFACTS_UNCHANGED')
+         for history_key, original_bytes in (
+                 ('build_result', build_raw), ('prior_cohort_build', cohort_raw),
+-                ('prior_native_failure', failure_raw), ('audit_tests', audit_tests_raw)):
++                ('prior_native_failure', failure_raw), ('audit_tests', audit_tests_raw),
++                ('prior_audit_build', prior_audit_raw), ('prior_descriptor_failure', descriptor_failure_raw),
++                ('descriptor_tests', descriptor_tests_raw)):
+             history_pin = protocol[history_key]
+             need(regular(Path(history_pin['path']),65536,history_pin) == original_bytes,
+                  'PRIOR_BUILD_AND_FAILURE_RECORDS_UNCHANGED')

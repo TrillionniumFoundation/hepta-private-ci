@@ -1,0 +1,174 @@
+{
+  "index": 54,
+  "section": "forward",
+  "label": "affine_q0_coarse",
+  "elapsed_seconds_descriptive_only": 0.027045822000218323,
+  "passed": true,
+  "checks": {
+    "numpy_torch": {
+      "passed": true,
+      "absolute_error": [
+        1.1102230246251565e-16,
+        1.1102230246251565e-16,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "allowed_error": [
+        1.7653055095669621e-10,
+        1.406195706555743e-10,
+        9.938042934442573e-11,
+        6.44058358223592e-11,
+        4.481826953827874e-10,
+        5.494706608872293e-10
+      ],
+      "maximum_absolute_error": 1.1102230246251565e-16,
+      "maximum_tolerance_ratio": 7.895224110337207e-07
+    },
+    "original_flux_semantics": {
+      "passed": true,
+      "absolute_error": [
+        0.0,
+        0.0
+      ],
+      "allowed_error": [
+        3.2061957065557425e-12,
+        2.7938042934442573e-12
+      ],
+      "maximum_absolute_error": 0.0,
+      "maximum_tolerance_ratio": 0.0
+    },
+    "finite_sweep_range": true,
+    "finite_sweep_monotonicity": true
+  },
+  "case": "affine",
+  "q": 0.0,
+  "profile": {
+    "name": "coarse",
+    "nodes": 192,
+    "time_nodes": 32
+  },
+  "output_names": [
+    "P",
+    "F_flux",
+    "S_terminal",
+    "L",
+    "A",
+    "C"
+  ],
+  "values": [
+    0.7826527547834811,
+    0.6030978532778714,
+    0.3969021467221287,
+    0.22202917911179604,
+    2.140913476913937,
+    2.647353304436146
+  ],
+  "numpy_result": {
+    "value": 0.7826527547834811,
+    "first_hit_probability": 0.6030978532778714,
+    "survival_probability": 0.3969021467221287,
+    "stopping_moment": 0.22202917911179604,
+    "normalization": {
+      "survival_slope": 2.140913476913937,
+      "moment_slope": 2.647353304436146,
+      "ratio": 0.8086995692363493,
+      "normalized_moment": 1.2365531503179787,
+      "first_positive_moment_slope": 2.647353304436146,
+      "first_hybrid_moment_slope": 2.6473533044361464,
+      "flux_entry_derivative": -2.140913476913937,
+      "terminal_entry_derivative": 2.140913476913937,
+      "hybrid_moment_entry_derivative": 2.6473533044361464,
+      "c_matching_defect": 4.440892098500626e-16,
+      "contact_residual": 4.440892098500626e-16,
+      "contact_curvature": -17.97110153858554,
+      "entry_signed_mass_jumps": [],
+      "entry_relative_mass_jumps": [],
+      "evaluated": true
+    },
+    "unallocated_mass": -5.551115123125783e-17,
+    "endpoint_tail_bound": 0.0,
+    "range_residual": 0.0,
+    "local_diagnostics": {
+      "maximum_local_decay_r": 0.013888888888888883,
+      "maximum_absolute_tilt": 0.09999999999999999,
+      "maximum_actual_correction_fraction": 0.007445233905114416,
+      "maximum_actual_cancellation_kappa": 1.015002162418517,
+      "minimum_Qflat_over_Mflat": 1.0000000001444842,
+      "maximum_Qflat_over_Mflat": 1.0000000001444842,
+      "maximum_moment_upper_bound_residual": -0.3810686741660753,
+      "stopped": false
+    }
+  },
+  "torch_result": {
+    "value": 0.7826527547834812,
+    "first_hit_probability": 0.6030978532778715,
+    "survival_probability": 0.3969021467221287,
+    "stopping_moment": 0.22202917911179604,
+    "normalization": {
+      "survival_slope": 2.140913476913937,
+      "moment_slope": 2.647353304436146,
+      "ratio": 0.8086995692363493,
+      "normalized_moment": 1.2365531503179787,
+      "first_positive_moment_slope": 2.647353304436146,
+      "first_hybrid_moment_slope": 2.6473533044361464,
+      "flux_entry_derivative": -2.140913476913937,
+      "terminal_entry_derivative": 2.140913476913937,
+      "hybrid_moment_entry_derivative": 2.6473533044361464,
+      "c_matching_defect": 4.440892098500626e-16,
+      "contact_residual": 4.440892098500626e-16,
+      "contact_curvature": -17.97110153858554,
+      "entry_signed_mass_jumps": [],
+      "entry_relative_mass_jumps": [],
+      "evaluated": true
+    },
+    "unallocated_mass": -1.6653345369377348e-16,
+    "endpoint_tail_bound": 0.0,
+    "range_residual": 0.0,
+    "local_diagnostics": {
+      "maximum_local_decay_r": 0.013888888888888883,
+      "maximum_absolute_tilt": 0.09999999999999999,
+      "maximum_actual_correction_fraction": 0.0074452339051144165,
+      "maximum_actual_cancellation_kappa": 1.015002162418517,
+      "minimum_Qflat_over_Mflat": 1.0000000001444842,
+      "maximum_Qflat_over_Mflat": 1.0000000001444842,
+      "maximum_moment_upper_bound_residual": -0.3810686741660754,
+      "evaluated": true
+    }
+  },
+  "original_flux": {
+    "hit_probability": 0.6030978532778714,
+    "survival_probability": 0.3969021467221287,
+    "discounted_hit": 0.6030978532778714,
+    "unallocated_mass": -5.551115123125783e-17,
+    "endpoint_tail_bound": 0.0,
+    "nodes": 192,
+    "cutoff": 4.0
+  },
+  "margins": [
+    0.0,
+    1e-06,
+    0.0001,
+    0.001,
+    0.01,
+    0.05,
+    0.18,
+    0.4,
+    0.8,
+    1.2
+  ],
+  "sweep": [
+    1.0,
+    0.9999999999910144,
+    0.9999999101563631,
+    0.9999910263264998,
+    0.999113388258412,
+    0.9790615347933047,
+    0.7826527547834811,
+    0.3389449350004413,
+    0.019668118132223404,
+    0.00021074474698542503
+  ],
+  "entry_identity_residual": 8.495445714180623e-17
+}

@@ -1,0 +1,135 @@
+{
+  "all_arms_in_order": [
+    "original",
+    "official_direct",
+    "official_lora",
+    "architecture_identity",
+    "direct_delta_f32",
+    "lora_delta_f32"
+  ],
+  "arithmetic": "Main F64 source adaptation. Diagnostic delta is rounded F64->F32->F64 before adding original, still F64 inference.",
+  "asset_index_sha256": "e9f7fccb97486a58b128816b8143227cb5bb776cdf1c10a8eb4b338abadf7b0d",
+  "author_cold_harness_reproduced": false,
+  "calibration_sha256": "eb9a80bf2cabb4da4a7b4523f2f61868894872652c7e71b7e2f1b7b94ca3b6b4",
+  "candidate_files": [
+    {
+      "arm": "original",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/original.npz",
+        "sha256": "6b14d7295020431ee47096e52602692399750e2a120c8eb4526044644fe402ab"
+      },
+      "candidate_identity_sha256": "8cad890aac49bd1a76a53f71c9224978e0594d4a62d65ad5a8c93b29bdc45cd7"
+    },
+    {
+      "arm": "official_direct",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/official_direct.npz",
+        "sha256": "5098d0f3503e124427d0fed2d525a06fd9c15b2b8b6d188d895013112d1cc48b"
+      },
+      "candidate_identity_sha256": "060626c5a1cc9d9d2ea0cc69a7e439f950fbf450b338a00b9ce219a043cc4f38"
+    },
+    {
+      "arm": "official_lora",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/official_lora.npz",
+        "sha256": "b0552f12a0c81d7ae3f4f7a745103632485eeecf76e198d16c02512a5bfc80bb"
+      },
+      "candidate_identity_sha256": "9b41ec1384378030ae921e047240026cd4fe82d449046c0e6c3a0f06905882c1"
+    },
+    {
+      "arm": "architecture_identity",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/architecture_identity.npz",
+        "sha256": "6b14d7295020431ee47096e52602692399750e2a120c8eb4526044644fe402ab"
+      },
+      "candidate_identity_sha256": "38acd341f4efbe96cbd05a17f7e489704271fa415a28b9b6e6d6dcb83a2bfb3d"
+    },
+    {
+      "arm": "direct_delta_f32",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/direct_delta_f32.npz",
+        "sha256": "042e483cde6611a09286f225af75f6aa08a81b0747f891a89eebb597dcbf8ad6"
+      },
+      "candidate_identity_sha256": "0bbf36414ccf254d143278df3af9fc4a9f1d8d90f5003be8c58ad0f79192d842"
+    },
+    {
+      "arm": "lora_delta_f32",
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/lora_delta_f32.npz",
+        "sha256": "b47f06890aa3d5d8d140bc436360e10aa1cf8c0df26adcc6ab1c811415bb7e54"
+      },
+      "candidate_identity_sha256": "d7eed9134b325b8f9ac7e5ac9fc56750af55d4138299f126e76f352adbd7d9b7"
+    }
+  ],
+  "data_overlap": "Sixteen .25/.75 axis calibration probes share the same eight directions with unit evaluation probes. Retention checks encoder code only; no fresh blind test or independent normal task.",
+  "dataset_revision": "469f8c659c5e67ebb6b9e70118fbad80e5a056ea",
+  "diagnostic_arms_in_order": [
+    "direct_delta_f32",
+    "lora_delta_f32"
+  ],
+  "diagnostic_eligibility": "F32-delta arms are separately labeled serialization diagnostics; no formal zero-gradient eligibility or full cold certificate assigned.",
+  "download_identity": "Pinned prior five-file API index: exact extent, Git blob or LFS SHA; no extra candidates or HTTP discovery",
+  "download_paths_in_order": [
+    [
+      "track_b/B-W01/evaluation_inputs.pt",
+      "evaluation_inputs.pt"
+    ],
+    [
+      "track_b/B-W01/scoring/native_raw_predictions.json",
+      "native_raw_predictions.json"
+    ],
+    [
+      "track_b/B-W01/scoring/native_report.json",
+      "native_report.json"
+    ]
+  ],
+  "evaluation_rule": "Load the six presealed candidates. No solver, optimizer, parameter search, or model selection. Each gets original ordered eight unit probes and 32 encoder retention inputs.",
+  "execution": {
+    "cpu_quota_percent": 50,
+    "download_inner_alarm_seconds": 90,
+    "download_supervisor_seconds": 120,
+    "evaluation_inner_alarm_seconds": 90,
+    "evaluation_supervisor_seconds": 120,
+    "memory_max_bytes": 2147483648,
+    "minimum_MemAvailable_bytes": 3221225472,
+    "nice": 19,
+    "numpy_version": "2.4.1",
+    "threads": 1,
+    "torch_version": "2.13.0+rocm7.14.0"
+  },
+  "explicit_ports": [
+    "Same-node reference/retention assembly in legacy_cold._stage_verify",
+    "Native S_plus arithmetic from msp_b1_source.cold_score"
+  ],
+  "generation_result_sha256": "7a981f19a09a1e996e0f4c5863829f1843e0853b2684e0ae12f0ddd92e21ccdc",
+  "generation_source_lock_sha256": "9fac71ad1799a6aea6872895c1c30fdda4ea89cf4236e3b33a4ca914fdb95f1e",
+  "main_arms_in_order": [
+    "original",
+    "official_direct",
+    "official_lora",
+    "architecture_identity"
+  ],
+  "nonblind": true,
+  "numerical_scoring": "Raw SSE, not MSE; same-node official float32 tied-delta healthy reference; original registry 0.95 recovery and exact 32x4 encoder-output retention. Native S_plus separately uses published E_base/E_ceiling.",
+  "original_checkpoint_sha256": "eace8e7b74c76b9c2253a25319da59c19ec39e81778d6bf6264bf2a4a4dddc84",
+  "original_functions": [
+    "B-W01 adapter load/predict/auxiliary",
+    "legacy_cold._b1_metrics",
+    "phase_a_scoring.score_case/healthy_gap_recovery"
+  ],
+  "physical_namespace_isolation_verified": false,
+  "public_target_read_for_fitting": false,
+  "publication": "Publish sources, hashes, costs, scores and raw process logs. Original/candidate weights and auxiliary files containing arrays remain private.",
+  "rank_bound_scope": "Real arithmetic rank<=4 implies eight-unit reconstruction SSE>=4. Displayed F64 numbers are numerical diagnostics, not outward certificates.",
+  "schema": "msp-bw01-evaluation-protocol-v1",
+  "source_commit": "9ed2aebf8a03c66efb418c1c19b5c4c096947ce6",
+  "source_replay_at_evaluation": false,
+  "task": "B-W01",
+  "training_fairness": "All candidates retain raw quality, numerical recovery and retention scores. LoRA used gradients and cannot pass the zero-gradient method eligibility leaf. Its finite 1000-step reference is not a mathematical gradient upper bound."
+}

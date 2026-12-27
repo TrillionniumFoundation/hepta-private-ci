@@ -1,0 +1,33 @@
+--- upstream/cost_owner.py
++++ candidate/cost_owner.py
+@@ -71,7 +71,7 @@
+         self.policy = validate_policy(cost_contract)
+         self.contract_id = sha256(wire(self.policy)).hexdigest()
+         self.backend = backend
+-        self.raw = _CostRawOwner(database, backend, quality_validator=quality_validator)
++        self.raw = self._make_raw_owner(database, backend, quality_validator=quality_validator)
+         self.raw.cost_owner = self
+         self.db = self.raw.db
+         if (self.db.execute('SELECT 1 FROM head').fetchone()
+@@ -104,6 +104,12 @@
+             raise
+         self._phase = None
+ 
++    def _make_raw_owner(self, database, backend, *, quality_validator):
++        return _CostRawOwner(database, backend, quality_validator=quality_validator)
++
++    def _planning_word_count(self, expected):
++        return expected['byte_length']//4
++
+     def close(self):
+         self.raw.close()
+ 
+@@ -153,7 +159,7 @@
+         raise OwnerRejected('E_WSP_COST_UNKNOWN', 'original cost phase is retained; no effect replay')
+ 
+     def _plan(self, expected, edits, mode):
+-        pages = self.raw._plan(edits, expected['byte_length']//4)
++        pages = self.raw._plan(edits, self._planning_word_count(expected))
+         count = len(pages)
+         calls = len(edits) if mode == 'scalar' else count
+         # Reserve both forward and complete inverse before the first effect.

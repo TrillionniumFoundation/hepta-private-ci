@@ -1,0 +1,206 @@
+{
+  "schema": "wsp-hia-published-contract-observation.v1",
+  "metadata_only": true,
+  "retained_profile_read_success_does_not_prove_runtime_launch": true,
+  "original_backend_describe_job_terminal": {
+    "state": "failed",
+    "exit_code": 127,
+    "cause": "installed_interpreter_path_missing",
+    "terminal_publication_confirmed": true
+  },
+  "main_Hepta_commit": "a2bc7dd6d479ca667098b83bc4c9fcce87e92580",
+  "main_opcode_catalog_blob_sha1": "a61f1a76cf756d2d8eb03b7976fb352ea855d244",
+  "source_originals": {
+    "bytes": 111272,
+    "sha256": "1f79824cf9c2adb0ed956ce54fc2459532b7a8a119417ec5726d2f8421048fca"
+  },
+  "profiles": {
+    "backend": {
+      "artifact_sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+      "contract": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "external_abi": "integer/bool scalar inputs, at most one scalar/unit result",
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "max_exports": 128,
+        "max_stack_frame_bytes": 65536,
+        "native_resource_limits": "disposable child wall/CPU/address-space limits; no VM tick guarantee",
+        "object_emission_external_tool": false,
+        "opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+        "runtime_imports": [
+          "abort",
+          "calloc",
+          "free",
+          "malloc",
+          "memcpy",
+          "memmove",
+          "memset"
+        ],
+        "schema": "hepta.hia.agent.backend-profile.v1",
+        "self_hosted": false,
+        "shared_linker": "GNU ld only",
+        "target": "x86_64-unknown-linux-gnu",
+        "universal_backend_refinement_proved": false
+      }
+    },
+    "target": {
+      "artifact_sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+      "contract": {
+        "abi": "SysV AMD64 LP64 scalar entries",
+        "features": [
+          "baseline-x86-64"
+        ],
+        "isa": "x86-64",
+        "max_memory_bytes": "4294967296",
+        "min_memory_bytes": "67108864",
+        "operating_system": "Linux",
+        "schema": "hepta.hia.agent.target-profile.v1",
+        "triple": "x86_64-unknown-linux-gnu"
+      }
+    },
+    "compiler": {
+      "artifact_sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06",
+      "contract": {
+        "backend": "hia-direct",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "external_assembler": false,
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "implicit_profitability_optimizer": false,
+        "llvm_codegen": false,
+        "schema": "hepta.hia.agent.compiler-profile.v1"
+      }
+    },
+    "lowering": {
+      "artifact_sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+      "contract": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "profitability_passes": [],
+        "rules": "fixed stack slots; fixed scratch registers; source block order; explicit control transfers",
+        "schema": "hepta.hia.agent.lowering-profile.v1",
+        "selection_authority": "semantic implementation only"
+      }
+    },
+    "validation": {
+      "artifact_sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32",
+      "contract": {
+        "behavior_equivalence": [
+          "exact Core identity",
+          "exhaustive pure acyclic scalar domain with at most 12 input bits",
+          "optional existing pinned-Z3 structural scalar/effect profile"
+        ],
+        "canonical_core_to_machine_refinement": "unsupported",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "core_admission": "existing whole-program verifier",
+        "encoding_check": "rederive entire object and linked image; validate retained identities and ABI",
+        "implementation": {
+          "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+          "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+          "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+        },
+        "independent_native_refinement": {
+          "artifact_profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+          "entry_abi": "one unsigned scalar acyclic function; no borrowed or foreign entries",
+          "foreign_buffer_exports": [],
+          "inputs": "the exact retained build object, final ELF and canonical Core; no reemission",
+          "limits": {
+            "abi_argument_words": 6,
+            "blocks": 16,
+            "borrowed_ranges": 1,
+            "core_paths": 1024,
+            "foreign_extent": 1048576,
+            "functions": 1,
+            "machine_paths": 4096,
+            "machine_steps_across_paths": 65536,
+            "machine_text_bytes": 65536,
+            "operations": 64,
+            "stack_bytes": 16384
+          },
+          "method": "independent_safe_core_machine_validation",
+          "output_kind": "shared",
+          "profile": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+          "proof_scope": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions."
+        },
+        "machine_plan_refinement": "separately checked layout, scratch-register, scalar register-lifetime and exact encoding choices relative to assumed-correct canonical lowering",
+        "proof_result_schema": "hepta.hia.agent.proof-result.v1",
+        "proved_meaning": "The identified checker established this property for this exact subject within this profile and under these assumptions. Unproved obligations remain open; this status is neither global safety nor execution authority.",
+        "sample_tests_are_proofs": false,
+        "schema": "hepta.hia.agent.validation-profile.v1",
+        "unscoped_legacy_receipts_accepted": false
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "baseline_policy": "same exact HIA image; functional qualification only",
+  "case_groups": {
+    "complete_graph": 10,
+    "declared_example_all_seed_sets": 256,
+    "each_single_edge_from_source": 64,
+    "eight_vertex_cycle": 8,
+    "empty_graph": 10,
+    "rotated_length_seven_paths": 64
+  },
+  "general_machine_proof_claimed": false,
+  "inputs": [
+    {
+      "bytes": 1720,
+      "name": "semantic_dependencies.hepta",
+      "sha256": "a4aaa7e06f4d256e3ebafeb1fb13b9408817f533ec46c3570bd465346aff578b"
+    },
+    {
+      "bytes": 5055,
+      "name": "freeze_workload.py",
+      "sha256": "62f54aa7acd2ba98bde2032dc0af9c5b7be69845a1065392507a43e4c314a53c"
+    },
+    {
+      "bytes": 49400,
+      "name": "workload.json",
+      "sha256": "fb0baa522f35bd014759d41ad9f3dad0484335fbf53e089ab7efb8843411f25c"
+    },
+    {
+      "bytes": 199,
+      "name": "objective.json",
+      "sha256": "cec38e016793baaa85dd68bdcf40349be9e0cc5664f924f652a066edbec57022"
+    },
+    {
+      "bytes": 188,
+      "name": "cost_policy.json",
+      "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f"
+    },
+    {
+      "bytes": 12768,
+      "name": "case_groups.json",
+      "sha256": "06dcc54e5ef27c24efe0f9c9fe806d700f0499f6304690b310ae42c0be1650c7"
+    }
+  ],
+  "model_inputs": 0,
+  "native_execution_performed_by_this_preparer": false,
+  "oracle": "queue/set graph reachability",
+  "planned_cases": 412,
+  "schema": "hepta.wsp.dependency-functional-input.v1",
+  "training_steps": 0
+}

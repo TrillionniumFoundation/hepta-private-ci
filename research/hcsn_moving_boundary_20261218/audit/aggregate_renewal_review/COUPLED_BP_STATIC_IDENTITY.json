@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.hcsn.coupled-bp.static-review.v1",
+  "manifest_sha256": "bc4edf6b09aa035759036a5c5320cc230f8cb253117e7c44faf2fc5e44681073",
+  "source_hashes": {
+    "sparse_cusp_renewal/__init__.py": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+    "sparse_cusp_renewal/forward.py": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+    "sparse_cusp_renewal/manual.py": "a4e2a4bf9cbdc24f82b3d3673c047ffc0ad6459a93092a3c8b105c76f9528150",
+    "sparse_cusp_renewal/torch_bridge.py": "67201b463b493fbda67093e0327239c94fa748e78b9a9d4e58dda312a9c3dba5",
+    "aggregate_renewal/__init__.py": "1b69b65948bd633f34e42ccbb952d6717ad64638e4b1ef25262b6b4f4f2feacb",
+    "aggregate_renewal/forward.py": "497028382e2e3e868ee9e7e5274ec90aefaba05cae581fa360f299ef5aeb6056",
+    "aggregate_renewal/manual.py": "d0590fa51f4969b7223acc92cf2e859a06f1ae5919171f2be90f41e6f1f8c81a",
+    "renewal_vjp/__init__.py": "7c2ae716cb42e61e233e8aeda129b04e0ca046cd02c4aff5d39015fdac709eff",
+    "renewal_vjp/manual.py": "7d0083e0c006f39e07b3de5ffa3cb8ab1389030de51850ccca02d52a999e5c1d",
+    "renewal_cusp/cusp.py": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "coupled_boundary_bp/__init__.py": "db951ce39ac1cd7879badb37304d380ff9242f77654fbd30dc23330359526ebd",
+    "coupled_boundary_bp/model.py": "c622a689f9a52df1e70c6b23d574d884fec9a18d48e33db12cd229d4f65ef166",
+    "coupled_boundary_bp/qualify.py": "010753cd123e35d503d974e6e1e393e7f1636c17363cc756f8d14b067459ec3f",
+    "coupled_boundary_bp/protocol_v1.json": "3d4b3d3cf898e98c7419641bf988f59713e26c1fe8043ca8dc1377a791f0d7c3",
+    "coupled_boundary_bp/THEORY_ZH.md": "9fbd1569a251550f9f576878ae9969e0dfc5083abe6f9e9617a9e9e8163d5a3e"
+  },
+  "all_sources_match": true,
+  "ast_parse": true,
+  "reviewer_scientific_runs": 0,
+  "scope": "Static equations, chain rules, SGD and evidence-flow inspection; no numerical qualification.",
+  "stencil_pairs": 48,
+  "component_comparisons": 96,
+  "updates": 12,
+  "recorded_states": 13,
+  "expected_success_stages": 82,
+  "execution_limit": "Scientific imports precede output reservation. External execution must retain console, exit and import/startup failures."
+}

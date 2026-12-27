@@ -1,0 +1,1408 @@
+{
+  "decision": {
+    "action": "RETAIN_SOURCE",
+    "reasons": [
+      "NO_WRITE_DOMINATES",
+      "ORIGINAL_ROW_BUDGET"
+    ]
+  },
+  "deployment_authorized": false,
+  "emitted_parameter_bytes": 0,
+  "hia_choice_count": 1,
+  "histories": [
+    {
+      "chain": "9a37174d6914e3b5893c796420053e64c336e28d76cae14e29565b227d4d841c",
+      "phase": "inspect"
+    },
+    {
+      "chain": "800f13a71890f68c6714c6139ff65178ce3290636a2a1074e00d704ca8c3bad9",
+      "phase": "allowlist"
+    },
+    {
+      "chain": "655f7ec1022a099beeffb319c58fea99dcbf77fd12817a540955667ee059e5a9",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "be2de3de8bf2d09b9763ff196024de58effb66146b7bf574b8bad3cab80824d0",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "bb54b1b1e77574f98e54674e8b81756af8dc0dbda543ea5fda7c7bb9cc9816e3",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "40349d10940339da5c23ef3771e8da9b8eca63749f45fbf0e9c0cdf9fe53b42a",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "7a146268bd064a9b7fde7f36e316c2b6209abfb6ee18f26556c32e32fb8cc18a",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "aa58556ddcccdbc39458a0599017c66755694e4ed741ae9f4a05430ff02919ee",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "fef16221ecdfb5d3b8232762b247a71e38f77161523c09a96bd382f8bb43ea2f",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "6c21cc6e5ada4816ab84296d17a05bc11b135ae86b90a571424ebabc82656dd5",
+      "phase": "preview_and_inverse"
+    },
+    {
+      "chain": "645c2c52136ae99c51a77483945fd9e984e224ad8c8df5b0d25a09d2a4e2e392",
+      "phase": "nominate"
+    },
+    {
+      "chain": "ee565c5f06b5f4317047ff8555860cacffdab5859da3425050b57e5d0f45631a",
+      "phase": "retention"
+    },
+    {
+      "chain": "3491752d1d43f3d11e4fb150d9d92c40a7aa7fb6a479d900692094d7cdd4fb94",
+      "phase": "new_day"
+    },
+    {
+      "chain": "64584b80f4061db904c0059607ce0df131630899f85e07f923ea3992bbb095af",
+      "phase": "stop"
+    }
+  ],
+  "live_writes": 0,
+  "metrics": {
+    "early177": {
+      "fit": {
+        "flips": 79,
+        "hits": 31,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 2,
+        "nll": 1.4944931015864196,
+        "pair": 0.6931471805599453,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 230,
+        "hits": 75,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 9,
+        "nll": 1.549284978543771,
+        "pair": 0.6931471805599472,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 37,
+        "hits": 15,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 2,
+        "nll": 1.5365407729195195,
+        "pair": 0.6931471805599457,
+        "pairs": 505
+      }
+    },
+    "external_eighth": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 1.9706968640684923,
+        "pair": 0.7020739880966483,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 1.9584676139109265,
+        "pair": 0.690109979696282,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 1.968469746618043,
+        "pair": 0.6965511503891143,
+        "pairs": 505
+      }
+    },
+    "external_quarter": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.002931225042359,
+        "pair": 0.7131770570009582,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 1.9769189419306883,
+        "pair": 0.6884757166905484,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 1.9975264188655453,
+        "pair": 0.7015467787865141,
+        "pairs": 505
+      }
+    },
+    "free7": {
+      "fit": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1689021626184366,
+        "pair": 0.7642244377789511,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.083105436859928,
+        "pair": 0.6926053560426535,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.1435627417550744,
+        "pair": 0.7286969831981319,
+        "pairs": 505
+      }
+    },
+    "free7_adam_ce": {
+      "fit": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1690202536050696,
+        "pair": 0.7642462141533644,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.0831748943127484,
+        "pair": 0.6926040072689432,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.1436489294711683,
+        "pair": 0.7286896459190009,
+        "pairs": 505
+      }
+    },
+    "free7_adam_energy": {
+      "fit": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1690203807928596,
+        "pair": 0.7642462395514049,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.0831749705378106,
+        "pair": 0.6926040069116571,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.143649025279765,
+        "pair": 0.7286896428515632,
+        "pairs": 505
+      }
+    },
+    "free7_adam_pair": {
+      "fit": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1690207447059224,
+        "pair": 0.7642463090597518,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.083175186362746,
+        "pair": 0.6926040038371977,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 1,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.1436492967095275,
+        "pair": 0.7286896291213689,
+        "pairs": 505
+      }
+    },
+    "keep8": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1700684698669326,
+        "pair": 0.7653644270717059,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.0840873143727365,
+        "pair": 0.6929052808680284,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.144968791439111,
+        "pair": 0.7296380625108387,
+        "pairs": 505
+      }
+    },
+    "keep8_adam_ce": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1714442968887724,
+        "pair": 0.7657855511888289,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.085011128841263,
+        "pair": 0.6929827862653166,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.1461877100896047,
+        "pair": 0.729893168076636,
+        "pairs": 505
+      }
+    },
+    "keep8_adam_energy": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.17144426112676,
+        "pair": 0.7657855265548186,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.0850110956899734,
+        "pair": 0.6929827764637512,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.1461876627360876,
+        "pair": 0.7298931358239327,
+        "pairs": 505
+      }
+    },
+    "keep8_adam_pair": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.1714444728968534,
+        "pair": 0.7657855587784623,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.0850112167883412,
+        "pair": 0.6929827706259462,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.14618781351018,
+        "pair": 0.7298931154837368,
+        "pairs": 505
+      }
+    },
+    "source": {
+      "fit": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 79,
+        "labels": 76,
+        "lost_hits": 0,
+        "nll": 2.3601039270765574,
+        "pair": 0.8198367666597017,
+        "pairs": 1031
+      },
+      "held": {
+        "flips": 0,
+        "hits": 9,
+        "inputs": 232,
+        "labels": 226,
+        "lost_hits": 0,
+        "nll": 2.2139760591456046,
+        "pair": 0.706268557137685,
+        "pairs": 3198
+      },
+      "validation": {
+        "flips": 0,
+        "hits": 2,
+        "inputs": 37,
+        "labels": 37,
+        "lost_hits": 0,
+        "nll": 2.310755676776714,
+        "pair": 0.7629632650560866,
+        "pairs": 505
+      }
+    }
+  },
+  "native_forward_count": 8,
+  "native_inverse_count": 8,
+  "new_day": {
+    "metrics": {
+      "A": {
+        "early177": {
+          "arm": "early177",
+          "clock": "A",
+          "flips_all": 39,
+          "flips_known": 38,
+          "hits": 19,
+          "known": 38,
+          "lost_hits": 2,
+          "nll": 1.4021828454655338,
+          "pair_loss": 0.6931471805599457,
+          "pairs": 488,
+          "top1": 0.5
+        },
+        "external_eighth": {
+          "arm": "external_eighth",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 1.9661945579724567,
+          "pair_loss": 0.6878297651050063,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "external_quarter": {
+          "arm": "external_quarter",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 1.9924373893680694,
+          "pair_loss": 0.6841911757807877,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "free7": {
+          "arm": "free7",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.122311013398326,
+          "pair_loss": 0.6840036560405803,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "free7_adam_ce": {
+          "arm": "free7_adam_ce",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.1224091735216755,
+          "pair_loss": 0.6840244034124404,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "free7_adam_energy": {
+          "arm": "free7_adam_energy",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.1224092782199415,
+          "pair_loss": 0.6840244231454141,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "free7_adam_pair": {
+          "arm": "free7_adam_pair",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.122409578635412,
+          "pair_loss": 0.6840244834400812,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "keep8": {
+          "arm": "keep8",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.124006819183199,
+          "pair_loss": 0.6838947528803442,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "keep8_adam_ce": {
+          "arm": "keep8_adam_ce",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.1251152566031557,
+          "pair_loss": 0.683954984100777,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "keep8_adam_energy": {
+          "arm": "keep8_adam_energy",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.1251152302884115,
+          "pair_loss": 0.683954996990724,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "keep8_adam_pair": {
+          "arm": "keep8_adam_pair",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.1251154026386687,
+          "pair_loss": 0.6839550386785865,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        },
+        "source": {
+          "arm": "source",
+          "clock": "A",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 2,
+          "known": 38,
+          "lost_hits": 0,
+          "nll": 2.270458646832763,
+          "pair_loss": 0.6955154268459153,
+          "pairs": 488,
+          "top1": 0.05263157894736842
+        }
+      },
+      "W": {
+        "early177": {
+          "arm": "early177",
+          "clock": "W",
+          "flips_all": 8,
+          "flips_known": 8,
+          "hits": 1,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 1.6344249766627983,
+          "pair_loss": 0.6931471805599456,
+          "pairs": 23,
+          "top1": 0.125
+        },
+        "external_eighth": {
+          "arm": "external_eighth",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 1.9734120150920227,
+          "pair_loss": 0.6941901289132317,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "external_quarter": {
+          "arm": "external_quarter",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.00570960997479,
+          "pair_loss": 0.6958181776785934,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "free7": {
+          "arm": "free7",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.1459255743220167,
+          "pair_loss": 0.7047183766170855,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "free7_adam_ce": {
+          "arm": "free7_adam_ce",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.1459583732132583,
+          "pair_loss": 0.7046934000935519,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "free7_adam_energy": {
+          "arm": "free7_adam_energy",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.145958418361219,
+          "pair_loss": 0.7046933772374288,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "free7_adam_pair": {
+          "arm": "free7_adam_pair",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.1459585323205403,
+          "pair_loss": 0.7046933037886625,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "keep8": {
+          "arm": "keep8",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.149395481989212,
+          "pair_loss": 0.7054796280881116,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "keep8_adam_ce": {
+          "arm": "keep8_adam_ce",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.150552226462895,
+          "pair_loss": 0.7055508758338562,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "keep8_adam_energy": {
+          "arm": "keep8_adam_energy",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.15055213308318,
+          "pair_loss": 0.7055508426383925,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "keep8_adam_pair": {
+          "arm": "keep8_adam_pair",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.150552163171753,
+          "pair_loss": 0.7055507834933289,
+          "pairs": 23,
+          "top1": 0.0
+        },
+        "source": {
+          "arm": "source",
+          "clock": "W",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.299124713632269,
+          "pair_loss": 0.71761623477059,
+          "pairs": 23,
+          "top1": 0.0
+        }
+      },
+      "X": {
+        "early177": {
+          "arm": "early177",
+          "clock": "X",
+          "flips_all": 7,
+          "flips_known": 7,
+          "hits": 3,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 1.5909696440844727,
+          "pair_loss": 0.6931471805599451,
+          "pairs": 24,
+          "top1": 0.375
+        },
+        "external_eighth": {
+          "arm": "external_eighth",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 1.9801587026066565,
+          "pair_loss": 0.6943729066704188,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "external_quarter": {
+          "arm": "external_quarter",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.0221480142266453,
+          "pair_loss": 0.6969229656394097,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "free7": {
+          "arm": "free7",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.2210968084926193,
+          "pair_loss": 0.7149864553252283,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "free7_adam_ce": {
+          "arm": "free7_adam_ce",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.221263699355033,
+          "pair_loss": 0.715073506105797,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "free7_adam_energy": {
+          "arm": "free7_adam_energy",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.2212638740328785,
+          "pair_loss": 0.7150735861636556,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "free7_adam_pair": {
+          "arm": "free7_adam_pair",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.2212643756002284,
+          "pair_loss": 0.7150738275509535,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "keep8": {
+          "arm": "keep8",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.224279566641452,
+          "pair_loss": 0.7147601533265687,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "keep8_adam_ce": {
+          "arm": "keep8_adam_ce",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.2259738992377964,
+          "pair_loss": 0.7149255464235006,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "keep8_adam_energy": {
+          "arm": "keep8_adam_energy",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.22597387102078,
+          "pair_loss": 0.7149256043988904,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "keep8_adam_pair": {
+          "arm": "keep8_adam_pair",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.225974161129915,
+          "pair_loss": 0.7149257698486524,
+          "pairs": 24,
+          "top1": 0.0
+        },
+        "source": {
+          "arm": "source",
+          "clock": "X",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 8,
+          "lost_hits": 0,
+          "nll": 2.4504146371791107,
+          "pair_loss": 0.7386948094999678,
+          "pairs": 24,
+          "top1": 0.0
+        }
+      },
+      "Y": {
+        "early177": {
+          "arm": "early177",
+          "clock": "Y",
+          "flips_all": 36,
+          "flips_known": 32,
+          "hits": 16,
+          "known": 35,
+          "lost_hits": 3,
+          "nll": 1.4629123359120857,
+          "pair_loss": 0.6931471805599454,
+          "pairs": 435,
+          "top1": 0.45714285714285713
+        },
+        "external_eighth": {
+          "arm": "external_eighth",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 1.9615657594329012,
+          "pair_loss": 0.6825937091251144,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "external_quarter": {
+          "arm": "external_quarter",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 1.9839286751521192,
+          "pair_loss": 0.6745807359518999,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "free7": {
+          "arm": "free7",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.107943067854794,
+          "pair_loss": 0.6658049240799916,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "free7_adam_ce": {
+          "arm": "free7_adam_ce",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.1080179845644187,
+          "pair_loss": 0.665797230278622,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "free7_adam_energy": {
+          "arm": "free7_adam_energy",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.108018068034399,
+          "pair_loss": 0.6657972231825532,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "free7_adam_pair": {
+          "arm": "free7_adam_pair",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.10801830360311,
+          "pair_loss": 0.6657972027314256,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "keep8": {
+          "arm": "keep8",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.109662835628003,
+          "pair_loss": 0.6653820556409088,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "keep8_adam_ce": {
+          "arm": "keep8_adam_ce",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.110766569633745,
+          "pair_loss": 0.6653920631974548,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "keep8_adam_energy": {
+          "arm": "keep8_adam_energy",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.1107665234258497,
+          "pair_loss": 0.665392056266407,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "keep8_adam_pair": {
+          "arm": "keep8_adam_pair",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.1107666504776517,
+          "pair_loss": 0.6653920439391966,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        },
+        "source": {
+          "arm": "source",
+          "clock": "Y",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 5,
+          "known": 35,
+          "lost_hits": 0,
+          "nll": 2.2600143530399044,
+          "pair_loss": 0.6736881386609447,
+          "pairs": 435,
+          "top1": 0.14285714285714285
+        }
+      },
+      "Z": {
+        "early177": {
+          "arm": "early177",
+          "clock": "Z",
+          "flips_all": 27,
+          "flips_known": 25,
+          "hits": 13,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 1.352110805243279,
+          "pair_loss": 0.693147180559946,
+          "pairs": 205,
+          "top1": 0.52
+        },
+        "external_eighth": {
+          "arm": "external_eighth",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 1.9647023777784538,
+          "pair_loss": 0.6821469930456351,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "external_quarter": {
+          "arm": "external_quarter",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 1.990785314712193,
+          "pair_loss": 0.6728861302515181,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "free7": {
+          "arm": "free7",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.1312381280302666,
+          "pair_loss": 0.6517502510609681,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "free7_adam_ce": {
+          "arm": "free7_adam_ce",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.131327359412383,
+          "pair_loss": 0.6517177214711258,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "free7_adam_energy": {
+          "arm": "free7_adam_energy",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.131327458030297,
+          "pair_loss": 0.6517176911018752,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "free7_adam_pair": {
+          "arm": "free7_adam_pair",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.131327735617357,
+          "pair_loss": 0.6517175972256585,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "keep8": {
+          "arm": "keep8",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.1338499842389806,
+          "pair_loss": 0.6532250025655956,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "keep8_adam_ce": {
+          "arm": "keep8_adam_ce",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.135099683130168,
+          "pair_loss": 0.6531800117466084,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "keep8_adam_energy": {
+          "arm": "keep8_adam_energy",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.1350996329680796,
+          "pair_loss": 0.6531799854861852,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "keep8_adam_pair": {
+          "arm": "keep8_adam_pair",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.135099781321331,
+          "pair_loss": 0.6531799142895663,
+          "pairs": 205,
+          "top1": 0.0
+        },
+        "source": {
+          "arm": "source",
+          "clock": "Z",
+          "flips_all": 0,
+          "flips_known": 0,
+          "hits": 0,
+          "known": 25,
+          "lost_hits": 0,
+          "nll": 2.3041869226581455,
+          "pair_loss": 0.6511751426882716,
+          "pairs": 205,
+          "top1": 0.0
+        }
+      }
+    },
+    "passes": true,
+    "proposal": "keep8",
+    "receipt_sha256": "50231aa2b6198c9ed85c0d7bdfcedaa3b3d7847a1ffc20a07f8b7deb76d0bbc4",
+    "status": "VERIFIED"
+  },
+  "program_sha256": "29e38d37c81f162e5ba1bbc61195f7fc49096f6c53eac7ab63b21d4244ce1aa8",
+  "proposals": {
+    "free7": {
+      "aggregate": 0.04899290612152956,
+      "centered_contrast_norms": {
+        "A": 1.382974342498746,
+        "B": 0.7115095763840525,
+        "interaction": 8.340576302298496
+      },
+      "changed": 7,
+      "inverse_readback": true,
+      "max_identity_residual": 8.326672684688674e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9079038464142337,
+      "readback_sha256": "cf5079e4baa7b151e242a8806e76ab3164f135655d3a803781842bb5e0aa0edf",
+      "row_radius": 0.04859980026260904,
+      "tape_sha256": "04ee5616a9b2e00b0fc9c961de2332838127c07d4d967c69f5c789b4fe1a928d"
+    },
+    "free7_adam_ce": {
+      "aggregate": 0.048992906415011285,
+      "centered_contrast_norms": {
+        "A": 1.3821617801833983,
+        "B": 0.7115095763840525,
+        "interaction": 8.335675822381216
+      },
+      "changed": 7,
+      "inverse_readback": true,
+      "max_identity_residual": 8.104628079763643e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9078690716427001,
+      "readback_sha256": "a4eb1d9cc09a23395df770e09c8f4909198389716e5307bfa95a1eae0e4f385e",
+      "row_radius": 0.04859980055846463,
+      "tape_sha256": "aed9d8222cd0d431c22186d21a46008da1fcfb25eccd04519d626ce20ab8b62a"
+    },
+    "free7_adam_energy": {
+      "aggregate": 0.0489929052516547,
+      "centered_contrast_norms": {
+        "A": 1.3821608629414306,
+        "B": 0.7115095763840525,
+        "interaction": 8.335670290589059
+      },
+      "changed": 7,
+      "inverse_readback": true,
+      "max_identity_residual": 7.93809462606987e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9078692061247831,
+      "readback_sha256": "784dc9cf9922b5bc4ffde9df2a5e11d726450693a0b94aa9cbe3d63948228a27",
+      "row_radius": 0.048599799385698084,
+      "tape_sha256": "9ced6b877ab2a21c47532ac2b2b7ca216477ee7f39c9f8d18a4d952f839f1ab0"
+    },
+    "free7_adam_pair": {
+      "aggregate": 0.04899290533988288,
+      "centered_contrast_norms": {
+        "A": 1.3821583011680116,
+        "B": 0.7115095763840525,
+        "interaction": 8.335654840796527
+      },
+      "changed": 7,
+      "inverse_readback": true,
+      "max_identity_residual": 7.605027718682322e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9078696588478666,
+      "readback_sha256": "7a30982bfa8dc4c16bef0bf2a5aa2d5ef47129bdc5ce57c16b3e4683ec3cf4b0",
+      "row_radius": 0.04859979947463991,
+      "tape_sha256": "96cf34f073dc3c90bb79b58001d540c997d8139f76c65928837d7edacf0e7685"
+    },
+    "keep8": {
+      "aggregate": 0.04899290651851522,
+      "centered_contrast_norms": {
+        "A": 1.349055128944455,
+        "B": 0.7115095763840525,
+        "interaction": 8.13601300703709
+      },
+      "changed": 8,
+      "inverse_readback": true,
+      "max_identity_residual": 5.35682609381638e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9050231445605075,
+      "readback_sha256": "0f865c403d79059502d225f9f4b276d4830471ed9c234899083572e0b9323ce1",
+      "row_radius": 0.04859980066280577,
+      "tape_sha256": "af380016d5b133f0b73af321853a840c8ef2638e9c74f3e6087c506d4321f29f"
+    },
+    "keep8_adam_ce": {
+      "aggregate": 0.04899290603106367,
+      "centered_contrast_norms": {
+        "A": 1.3364025825264365,
+        "B": 0.7115095763840525,
+        "interaction": 8.059706798328122
+      },
+      "changed": 8,
+      "inverse_readback": true,
+      "max_identity_residual": 6.661338147750939e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9044953387676982,
+      "readback_sha256": "fae6d0b3aa010ccf5cc18b00adbbdbcc4a817b5f036e4caebbc0e9c27cf594b9",
+      "row_radius": 0.0485998001714114,
+      "tape_sha256": "16d1cf80edb1cc9bfc5479502c50ec2a5e3d3ff03b14d5c5fdae147d20929964"
+    },
+    "keep8_adam_energy": {
+      "aggregate": 0.04899290658312113,
+      "centered_contrast_norms": {
+        "A": 1.3364031656279236,
+        "B": 0.7115095763840525,
+        "interaction": 8.059710314953337
+      },
+      "changed": 8,
+      "inverse_readback": true,
+      "max_identity_residual": 6.772360450213455e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9044955411061921,
+      "readback_sha256": "bc7678e41353642119881ff068c143d238cfd2e314251a5ac81d61bc62672300",
+      "row_radius": 0.04859980072793425,
+      "tape_sha256": "581bfd2922f8b98f2634445fa79223d3416ad03043a64ca8a5b86122fc94323f"
+    },
+    "keep8_adam_pair": {
+      "aggregate": 0.04899290606075069,
+      "centered_contrast_norms": {
+        "A": 1.3364018591264704,
+        "B": 0.7115095763840525,
+        "interaction": 8.059702435577178
+      },
+      "changed": 8,
+      "inverse_readback": true,
+      "max_identity_residual": 6.772360450213455e-15,
+      "original_row_budget": false,
+      "raw_l2": 0.9044959510346918,
+      "readback_sha256": "ac1f57ec117f75df5c71d5c5922b8218682e21aa9578a6c5bf523b1542b70134",
+      "row_radius": 0.048599800201338555,
+      "tape_sha256": "d2972441b4e728fa2882d0c0ef5f4e0e95cdc8189859e8965dff23c674a4a4cb"
+    }
+  },
+  "schema": "wsp20.price_agent_receipt.v1",
+  "selection": {
+    "choice": "keep8",
+    "eligible": [
+      "keep8"
+    ],
+    "selection_costs": {
+      "free7": 563678650404510,
+      "keep8": 729638062511
+    },
+    "withheld": {
+      "free7": [
+        "fit_retention",
+        "validation_retention"
+      ],
+      "keep8": []
+    }
+  },
+  "source_after": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "source_before": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+}

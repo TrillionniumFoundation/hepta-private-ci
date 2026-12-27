@@ -1,0 +1,214 @@
+--- V9/common_v9.py
++++ B2/common_b2.py
+@@ -1,4 +1,4 @@
+-"""Frozen A2 V9 orchestration. Import defines helpers only; no Cargo/data/model work."""
++"""Frozen A2 B2 orchestration. Import defines helpers only; no Cargo/data/model work."""
+ from pathlib import Path
+ import hashlib
+ import json
+@@ -11,14 +11,14 @@
+ HEAD = "555b6055d7ff17abf1e503821dd95f9839213511"
+ TREE = "ca426884ddc476d3f5e091b69c0751b9f1121537"
+ REPO = Path("/home/alex/work/cell-fcf2-canary-20261223")
+-ROOT = Path("/home/alex/work/cell-fcf2-learn-a2-owner-v9-20261223")
+-SOURCE = Path("/home/alex/work/cell-fcf2-learn-a2-static-v9-20261223")
+-MANIFEST = SOURCE / "EXECUTION_SOURCE_MANIFEST_V9.json"
+-SOURCE_SHA = "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d"
+-EVIDENCE = Path("/home/alex/work/cell-fcf2-learn-a2-validation-v9-20261223")
++ROOT = Path("/home/alex/work/cell-fcf2-learn-a2-capacity-b2-owner-20261223-v1")
++SOURCE = Path("/home/alex/work/cell-fcf2-learn-a2-capacity-b2-static-20261223-v1")
++MANIFEST = SOURCE / "EXECUTION_SOURCE_MANIFEST_B2.json"
++SOURCE_SHA = "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1"
++EVIDENCE = Path("/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1")
+ RUNNERS = Path(__file__).resolve().parent
+ TARGET = Path("/home/alex/work/cell-fcf2-canary-target-20261223")
+-TRANSPORT = Path("/home/alex/work/a2q9")
++TRANSPORT = Path("/home/alex/work/a2b2q")
+ ENV_FIXED = {
+     "PATH": "/home/alex/hepta-source-layout-tools-nextest-r1/bin:/home/alex/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+     "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_TARGET_DIR": str(TARGET),
+@@ -71,7 +71,7 @@
+ 
+ def runner_guard():
+     require(__debug__ and sys.flags.optimize == 0, "no Python optimization")
+-    raw = read(RUNNERS / "RUNNERS_MANIFEST_V9.json")
++    raw = read(RUNNERS / "RUNNERS_MANIFEST_B2.json")
+     value = json.loads(raw)
+     require(value["source_manifest_sha256"] == SOURCE_SHA and value["product_head"] == HEAD,
+             "runner and exact frozen source relationship")
+@@ -119,7 +119,7 @@
+     for row in reference["files"]:
+         require(identity(read(ROOT / row["path"])) == {
+             key: row[key] for key in ("bytes", "sha256", "git_blob")}, "product reference: " + row["path"])
+-    prepared = EVIDENCE / "PREPARED_V9.json"
++    prepared = EVIDENCE / "PREPARED_B2.json"
+     if prepared.exists():
+         for name, pin in load(prepared)["materialized_build_inputs"].items():
+             require(identity(read(ROOT / name)) == pin, "build input: " + name)
+@@ -140,7 +140,7 @@
+     return sorted(extra)
+ 
+ def require_tools():
+-    result = load(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_V9.json")
++    result = load(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_B2.json")
+     require(result["status"] == "PASS" and result["source_manifest_sha256"] == SOURCE_SHA
+             and result["runner_manifest_sha256"] == runner_guard()
+             and result["additional_override_keys_only"] == []
+@@ -182,7 +182,7 @@
+             and value["product_head"] == HEAD and value["product_tree"] == TREE
+             and value["source_manifest_sha256"] == SOURCE_SHA
+             and value["runner_manifest_sha256"] == runner_guard()
+-            and value["tool_observation_sha256"] == sha(read(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_V9.json")),
++            and value["tool_observation_sha256"] == sha(read(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_B2.json")),
+             "exact root stage GO")
+     for key, expected in (extra or {}).items():
+         require(value[key] == expected, "root GO actual artifact: " + key)
+--- V9/prepare_v9.py
++++ B2/prepare_b2.py
+@@ -4,7 +4,7 @@
+ import runpy
+ import json
+ import traceback
+-C = runpy.run_path(str(Path(__file__).with_name("common_v9.py")))
++C = runpy.run_path(str(Path(__file__).with_name("common_b2.py")))
+ globals().update({key: value for key, value in C.items() if not key.startswith("__")})
+ 
+ def main():
+@@ -12,7 +12,7 @@
+     require(not ROOT.exists() and not EVIDENCE.exists(), "new isolated checkout/evidence only")
+     require(git("rev-parse", HEAD + "^{tree}", cwd=REPO).decode().strip() == TREE, "available exact published555b")
+     EVIDENCE.mkdir(mode=0o700)
+-    save(EVIDENCE / "PREPARE_BEGIN_V9.json", {
++    save(EVIDENCE / "PREPARE_BEGIN_B2.json", {
+         "product_head": HEAD, "product_tree": TREE, "source_manifest_sha256": SOURCE_SHA,
+         "runner_manifest_sha256": runner_guard(), "new_checkout": str(ROOT),
+         "cargo_builds": 0, "reader_calls": 0, "native_calls": 0, "dataset_rows": 0,
+@@ -67,16 +67,16 @@
+               "all17_R1_final_exact": True, "materialized_build_inputs": protected,
+               "source_files": names, "cargo_builds": 0, "reader_calls": 0, "native_calls": 0,
+               "dataset_rows": 0, "source_tree_before_candidates_was_clean": True}
+-    save(EVIDENCE / "PREPARED_V9.json", result)
+-    print(json.dumps({"path": str(EVIDENCE / "PREPARED_V9.json"),
+-                      **identity(read(EVIDENCE / "PREPARED_V9.json"))}), flush=True)
++    save(EVIDENCE / "PREPARED_B2.json", result)
++    print(json.dumps({"path": str(EVIDENCE / "PREPARED_B2.json"),
++                      **identity(read(EVIDENCE / "PREPARED_B2.json"))}), flush=True)
+ 
+ if __name__ == "__main__":
+     try:
+         main()
+     except BaseException:
+-        if EVIDENCE.exists() and not (EVIDENCE / "PREPARATION_FAILURE_V9.json").exists():
+-            save(EVIDENCE / "PREPARATION_FAILURE_V9.json", {
++        if EVIDENCE.exists() and not (EVIDENCE / "PREPARATION_FAILURE_B2.json").exists():
++            save(EVIDENCE / "PREPARATION_FAILURE_B2.json", {
+                 "status": "FAILED", "traceback": traceback.format_exc(),
+                 "cargo_builds": 0, "reader_calls": 0, "native_calls": 0, "automatic_retry": False})
+         raise
+--- V9/observe_tools_v9.py
++++ B2/observe_tools_b2.py
+@@ -4,16 +4,16 @@
+ import runpy
+ import shutil
+ import tomllib
+-C = runpy.run_path(str(Path(__file__).with_name("common_v9.py")))
++C = runpy.run_path(str(Path(__file__).with_name("common_b2.py")))
+ globals().update({key: value for key, value in C.items() if not key.startswith("__")})
+ 
+ def main():
+     before = guards()
+-    prepared = load(EVIDENCE / "PREPARED_V9.json")
++    prepared = load(EVIDENCE / "PREPARED_B2.json")
+     require(prepared["status"] == "PREPARED_SOURCE_ONLY", "original source-only preparation")
+     extra = unreviewed_environment_keys()
+     if extra:
+-        save(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_V9.json", {
++        save(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_B2.json", {
+             "status": "BLOCKED_UNREVIEWED_ENVIRONMENT", "additional_override_keys_only": extra,
+             "source_manifest_sha256": SOURCE_SHA, "runner_manifest_sha256": runner_guard(),
+             "tool_commands_executed": 0, "cargo_builds": 0})
+@@ -69,9 +69,9 @@
+                                      "other_dev_defaults_not_overridden": True,
+                                      "not_claimed_equal_to_797_or_old_R1": True},
+               "cargo_builds": 0, "reader_calls": 0, "native_calls": 0, "dataset_rows": 0}
+-    save(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_V9.json", result)
+-    print(json.dumps({"path": str(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_V9.json"),
+-                      **identity(read(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_V9.json"))}), flush=True)
++    save(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_B2.json", result)
++    print(json.dumps({"path": str(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_B2.json"),
++                      **identity(read(EVIDENCE / "TOOL_ENVIRONMENT_OBSERVATION_B2.json"))}), flush=True)
+ 
+ if __name__ == "__main__":
+     main()
+--- V9/build_v9.py
++++ B2/build_b2.py
+@@ -3,17 +3,20 @@
+ from pathlib import Path
+ import runpy
+ import traceback
+-C = runpy.run_path(str(Path(__file__).with_name("common_v9.py")))
++C = runpy.run_path(str(Path(__file__).with_name("common_b2.py")))
+ globals().update({key: value for key, value in C.items() if not key.startswith("__")})
+ 
+ def main():
++    observed_start = time.monotonic_ns()
++    observer_boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
++    observer_namespace = os.readlink("/proc/self/ns/time")
+     before = guards()
+     tools = require_tools()
+-    go = root_go("ROOT_BUILD_GO_V9.json", "build")
++    go = root_go("ROOT_BUILD_GO_B2.json", "build")
+     require(go["shared_target_release_confirmed"] is True, "root-confirmed target handoff; A1 first")
+     limits = cgroup_limits(4 * 1024 * 1024 * 1024, 2)
+-    require(not (EVIDENCE / "BUILD_V9.BEGIN.json").exists(), "no retry or duplicate build")
+-    command = run("BUILD_V9", BUILD)
++    require(not (EVIDENCE / "BUILD_B2.BEGIN.json").exists(), "no retry or duplicate build")
++    command = run("BUILD_B2", BUILD)
+     after = None
+     error = None
+     binary = None
+@@ -31,7 +34,7 @@
+         require(binary["sha256"] == original_binary["sha256"], "exact isolated executable copy")
+     except BaseException:
+         error = traceback.format_exc()
+-    result = {"schema": "hepta.research.har.a2-build.v9",
++    result = {"schema": "hepta.research.har.a2-build.b2",
+               "status": "SUCCEEDED" if error is None else "FAILED",
+               "source_manifest_sha256": SOURCE_SHA, "product_head": HEAD, "product_tree": TREE,
+               "runner_manifest_sha256": runner_guard(), "command": BUILD, "cwd": str(ROOT / "codex-rs"),
+@@ -39,13 +42,30 @@
+               "source_before": before, "source_after": after, "error": error,
+               "binary": binary, "original_target_binary": original_binary,
+               "returncode": command["returncode"], "original_command_receipt": command,
+-              "raw_stdout": str(EVIDENCE / "BUILD_V9.stdout.log"),
+-              "raw_stderr": str(EVIDENCE / "BUILD_V9.stderr.log"),
++              "raw_stdout": str(EVIDENCE / "BUILD_B2.stdout.log"),
++              "raw_stderr": str(EVIDENCE / "BUILD_B2.stderr.log"),
+               "cargo_build_attempts": 1, "automatic_retry": False,
+               "reader_calls": 0, "native_calls": 0, "dataset_rows": 0, "training_updates": 0}
+-    save(EVIDENCE / "BUILD_RESULT_V9.json", result)
+-    print(json.dumps({"path": str(EVIDENCE / "BUILD_RESULT_V9.json"), "status": result["status"],
+-                      **identity(read(EVIDENCE / "BUILD_RESULT_V9.json"))}), flush=True)
++    save(EVIDENCE / "BUILD_RESULT_B2.json", result)
++    print(json.dumps({"path": str(EVIDENCE / "BUILD_RESULT_B2.json"), "status": result["status"],
++                      **identity(read(EVIDENCE / "BUILD_RESULT_B2.json"))}), flush=True)
++    observed_end = time.monotonic_ns()
++    save(EVIDENCE / "BUILD_OBSERVED_INTERVAL_B2.json", {
++        "schema": "hepta.research.har.a2-build-observed-interval.b2",
++        "original_monotonic_start_ns": observed_start,
++        "actual_monotonic_end_ns": observed_end,
++        "observed_elapsed_ns": observed_end - observed_start,
++        "clock_id": "CLOCK_MONOTONIC|" + observer_boot + "|" + observer_namespace,
++        "scope": "guards, actual build, binary identity/copy and BUILD_RESULT retention",
++        "bootstrap_before_main_included": False,
++        "final_interval_receipt_write_included": False,
++        "full_historical_total_active_ns": None,
++        "physical_bytes_written": None,
++        "is_nested_with_original_cargo_command": True,
++        "do_not_add_nested_timers": True,
++        "engineering_stage": "new B2 research-binary build",
++        "returncode": command["returncode"],
++    })
+     require(error is None, "one build failed; original compiler logs and result retained")
+ 
+ if __name__ == "__main__":

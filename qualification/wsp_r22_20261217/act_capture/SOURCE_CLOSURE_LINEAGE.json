@@ -1,0 +1,108 @@
+{
+  "schema": "wsp.r22.act.source-closure-execution-lineage.v1",
+  "model_executions": 0,
+  "attempts": [
+    {
+      "key": "wsp-r22-act-sourceclosure-ef7f2d66edc9-01",
+      "job_id": "1a2830b8c10-774e-103d",
+      "request_digest": "eccc7e51fed8384d952f2ad44141ca6ce958d93e0ffe31e425dd43e10e9d4290",
+      "source_sha256": "398d298cbd08790ce859e4829e776056c2d27521ec9407fb6c5a1dab7a5d4c48",
+      "launch_state": "launch_unknown",
+      "same_identity_reconciliation": true,
+      "remote_job_directory_absent_observed": true,
+      "fence_sha256": "7c8dc321e0db0fecf61253cc8537ceaffe630c2cc2d3e7f66ad08a7189f56d5c",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "current_process_quiescence_verified": false
+    },
+    {
+      "key": "wsp-r22-act-sourceclosure-ef7f2d66edc9-02",
+      "job_id": "1a283136abc-774e-10af",
+      "request_digest": "eccc7e51fed8384d952f2ad44141ca6ce958d93e0ffe31e425dd43e10e9d4290",
+      "source_sha256": "398d298cbd08790ce859e4829e776056c2d27521ec9407fb6c5a1dab7a5d4c48",
+      "terminal": {
+        "at_unix_ms": 1797495418904,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a283136abc-774e-10af",
+        "launch_nonce": "9bbd97cead01548aed07cb5bdd70762d",
+        "log_bytes": {
+          "stderr": {
+            "seen": 298,
+            "stored": 298
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "failure": "Own RUNTIME_PATH guard erroneously excluded four original pinned scripts/ Python files; failed before imports/model."
+    },
+    {
+      "key": "wsp-r22-act-sourceclosure-ef7f2d66edc9-03",
+      "job_id": "1a283156e2c-774e-10c0",
+      "request_digest": "b15355a3d40f9ae64c756c5971cee461d2513be1d48c1618c153803ff1413434",
+      "source_sha256": "e51e9a63301bb2b423bf40dfa3bc06f040294b77c71e0291d75ecb46b43b7085",
+      "terminal": {
+        "at_unix_ms": 1797495555282,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a283156e2c-774e-10c0",
+        "launch_nonce": "4be1271482ad5adc32b9357b33dc3230",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2727,
+            "stored": 2727
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_receipt_sha256": "efda151d64e709060f29f51783f2ed7fc6ca8c5f30d9e92dc4b21af06ac64b64"
+    }
+  ],
+  "source_integrity_scope": "Original source dataset only, not October/SCAN/T6; no model/optimizer in these preflights."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "pft.matched-recovery-check-events.v1",
+  "captured_checks": [
+    {
+      "script": "prepare_registered_inputs.py",
+      "returncode": 0,
+      "count": 28,
+      "stdout_sha256": "2f0069adf58d2f05cc7c2e9c327962a9012c8de397b26f0120c96cdb7a3e2e6a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "script": "check_recovery.py",
+      "returncode": 0,
+      "count": 40,
+      "stdout_sha256": "2c1ddc846750d033faf20c97165a66ca63d1f79d0c7db813f38baf012e7b50d5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "prior_uncaptured_stdout_checks": {
+    "preparation_count": 28,
+    "recovery_count": 40,
+    "both_passed": true
+  },
+  "reason_for_capture_run": "Persist raw stdout/stderr before source publication; no scientific data read.",
+  "actual_candidate_array_reads": 0,
+  "actual_model_calls": 0,
+  "actual_registered_worker_runs": 0
+}

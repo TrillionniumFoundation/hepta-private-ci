@@ -1,0 +1,163 @@
+{
+  "schema": "hcsn.boundary-only.cloud-final-redacted.v1",
+  "provider": "colab",
+  "accelerator": "cpu",
+  "scientific_source_commit": "02f19cdf8a9dd6a674a2e4030fdf15bfd1b161ba",
+  "state": "CLEANED_NOT_EXECUTED",
+  "last_error": "BOOTSTRAP_OPERATION_FAILED",
+  "outcome": {
+    "compute_succeeded": false,
+    "error_code": "BOOTSTRAP_OPERATION_FAILED",
+    "provider_terminal_state": "never_dispatched",
+    "resource_released": true
+  },
+  "effect_statuses": {
+    "allocate": {
+      "at": "2026-12-19T14:35:23.741137+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-19T14:35:42.655776+00:00",
+      "status": "unknown",
+      "error_code": "BOOTSTRAP_OPERATION_FAILED"
+    },
+    "close_unstarted": {
+      "at": "2026-12-19T14:43:04.054431+00:00",
+      "status": "confirmed"
+    }
+  },
+  "release_receipt": {
+    "cleanup_reason": "unstarted_compute",
+    "kernel_submit_attempts": 0,
+    "never_dispatched": true,
+    "owned_kernel": false,
+    "owned_runtime": true,
+    "phase": "released",
+    "runtime_submit_attempts": 1,
+    "updated_at": "2026-12-19T14:43:14.710404+00:00"
+  },
+  "cloud_scientific_execution": false,
+  "cloud_qualification_results_exist": false,
+  "original_controller_automatic_retry": false,
+  "separate_local_fallback_authorized": true,
+  "original_request_identity_sha256": "bcb31a3ce9a9e75cb4177a33392bd552f86b77639dbbf70cd4e9c59ea0eef65a",
+  "privacy": "Account aliases, provider endpoint, native job IDs and controller paths omitted. Raw receipts retained privately.",
+  "collection_cli_parser_failure": "First collect invocation included unsupported --json and failed during argparse before request handling; corrected invocation without --json completed cleanup under the same original scientific request.",
+  "raw_evidence": [
+    {
+      "file": "collect_corrected_launch.private.json",
+      "bytes": 1094,
+      "sha256": "fbc95659e5f50bed6756f0ac4ba865b7ff5b04e5a64c61221d10bb1a948d3b9b"
+    },
+    {
+      "file": "collect_corrected_original.private.json",
+      "bytes": 7165,
+      "sha256": "23f10ba0b528edba1d221ebb8197ca7920f4b56d4019205d9b04a4911eabb4c8"
+    },
+    {
+      "file": "collect_corrected_stdout_stderr.private.json",
+      "bytes": 16723,
+      "sha256": "90370e52fc8a2d216feb35f45b55956cf1a5656a12f63ab156acc6d8e16647bc"
+    },
+    {
+      "file": "collect_corrected_terminal.private.json",
+      "bytes": 954,
+      "sha256": "7310386fcf1327a97d7bfca531c1420b8bc3aaed0c6dc0c8d68c49d9c694a561"
+    },
+    {
+      "file": "collect_launch.private.json",
+      "bytes": 1095,
+      "sha256": "9a66eac2fcacecb54a992600ecedd300761f1f1992b3fc4e70b6a218ce958011"
+    },
+    {
+      "file": "collect_stdout_stderr.private.json",
+      "bytes": 1102,
+      "sha256": "c018d9312a7e8a9be7692a60854b44aee15d22732a78edd89429eaa28adce34c"
+    },
+    {
+      "file": "collect_terminal.private.json",
+      "bytes": 949,
+      "sha256": "76796a347ced2ab377153e3901a67e61905e61418a28467598ed61cca174f6cf"
+    },
+    {
+      "file": "execute_launch.private.json",
+      "bytes": 1042,
+      "sha256": "72ba2a208310f6d853982089f11fd59f966964614f5d59101afafd646d00b4b6"
+    },
+    {
+      "file": "execute_original.private.json",
+      "bytes": 4899,
+      "sha256": "38bc7c42a57302cad76b4213ab2fbe5110393f7ca90c896777a714f1ac90f844"
+    },
+    {
+      "file": "execute_stdout_stderr.private.json",
+      "bytes": 11619,
+      "sha256": "cc9b0249651657b320ab2073138fddb56200ecd88e9ca42f33f45bd3443fa4f5"
+    },
+    {
+      "file": "execute_terminal_recovered.private.json",
+      "bytes": 954,
+      "sha256": "5e7ff7afdefdcf0139ed74d104bd557cef5dfef2da3094795595be3e1a2ee153"
+    },
+    {
+      "file": "health_recovered.private.json",
+      "bytes": 580,
+      "sha256": "950ac01cd8e72d70ffd05bf81e980569945779b681560e48ecd6a8ad2b041de6"
+    },
+    {
+      "file": "inspect01_launch.private.json",
+      "bytes": 1044,
+      "sha256": "624ce46d9fc545177a8f9d527f31c523a8fa278e0648401cadd9a71a16af099e"
+    },
+    {
+      "file": "inspect01_original.private.json",
+      "bytes": 93,
+      "sha256": "06bfc6ac5cabca2472c76a2705565cea07a64ac8373cd36266fd1d16954304c5"
+    },
+    {
+      "file": "inspect01_terminal.private.json",
+      "bytes": 725,
+      "sha256": "7aeb84130ad5e06e10a3cc3b8259a4a06b696ca967e525853c9dd7a16ff8846c"
+    },
+    {
+      "file": "inspect02_original.private.json",
+      "bytes": 5011,
+      "sha256": "4389e2070208889f6da1b42dc19956d7b4571bc93e47d4581cdc4bb02c5c22f9"
+    },
+    {
+      "file": "inspect02_stdout_stderr.private.json",
+      "bytes": 11861,
+      "sha256": "d76116192762c3a1591ea666c33fbeb5116e7d29917cbc0d30bbf841b114daf7"
+    },
+    {
+      "file": "inspect02_terminal.private.json",
+      "bytes": 954,
+      "sha256": "8a67a6a3168513001c048d410bcb0a20abf6141399fbb907e03ec66daebafc86"
+    },
+    {
+      "file": "plan_launch.private.json",
+      "bytes": 1425,
+      "sha256": "7a345041f903baf20141bdd67f79abb0a5d4d6af09eff85b1ce4df96e3550adc"
+    },
+    {
+      "file": "plan_original.private.json",
+      "bytes": 2586,
+      "sha256": "44aeffb4982a1ab0b5a6065dd80e2d9764c6ec7de50dca9db7b092b79d699397"
+    },
+    {
+      "file": "plan_stdout_stderr.private.json",
+      "bytes": 6574,
+      "sha256": "2bca2ff85e4c9d9bc4e590ca64c95f1a8e7d1d7a7460a973a1dc5b5c8972fb12"
+    },
+    {
+      "file": "plan_terminal_status.private.json",
+      "bytes": 732,
+      "sha256": "5f82d53634559ab3a4bb02024c5bc8aabd38dd244847e74b1e59f557fd3cc9c4"
+    },
+    {
+      "file": "staged_identity.private.json",
+      "bytes": 541,
+      "sha256": "f6cbb78cd6317001cd61fd3762beaa269e485bd451e3c1075d51f659eaa29eb4"
+    }
+  ]
+}

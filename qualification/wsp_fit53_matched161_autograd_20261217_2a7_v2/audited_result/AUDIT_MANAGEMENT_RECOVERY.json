@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.matched161.independent-audit-management-recovery.v1",
+  "science": {
+    "job_id": "1a2874f4c5a-774e-42d7",
+    "digest": "f1e810620859ca769b23d01ebde834819a66d043becae7f099bab5e067da9ff5",
+    "status": "completed succeeded exit0",
+    "replayed": false
+  },
+  "old_audit": {
+    "job_id": "1a2877611d6-774e-43bc",
+    "digest": "2a82a46aeb40979e4a2cbfd0404e14b3e22b606156e858363406d7a09f52bd97",
+    "launch": "unknown",
+    "automatic_retry": false,
+    "subsequent_status": "original remote job directory missing",
+    "historical_execution_unknown": true
+  },
+  "inventory": {
+    "job_id": "1a287854429-774e-444c",
+    "digest": "50b7d58a7cc7ccb4936ea45ec8b153ee9443bc769a09dafcd4c2bc8919ffbc01",
+    "read_by": "/root/runtime_native_editor",
+    "stdout_bytes": 1026,
+    "complete_eof": true,
+    "stderr_bytes": 0,
+    "parsed": {
+      "audit_job_directory": {
+        "exists": false,
+        "is_dir": false,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2877611d6-774e-43bc"
+      },
+      "audit_output": {
+        "exists": false,
+        "is_dir": false,
+        "path": "/tmp/wsp2a7-matched161-independent-saved-review-v1"
+      },
+      "history": [
+        {
+          "exists": false,
+          "is_dir": false,
+          "matches": [],
+          "root": "/tmp/hepta-challenge128-frozen-endpoint-2a7-v1"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "matches": [],
+          "root": "/tmp/wsp2a7-latest128-history-restore-v1"
+        }
+      ],
+      "scope": "existence and hashes only; no model or challenge result parsing",
+      "unchanged_audit_inputs": [
+        {
+          "bytes": 37876,
+          "is_regular": true,
+          "is_symlink": false,
+          "path": "/tmp/wsp2a7-matched161-readonly-tools-v1/review_saved_bp.py",
+          "sha256": "a7f5f81039b9bf006ae17464d1cf61d976e5f499b4731702ccdab1ddb0dd84b5"
+        },
+        {
+          "bytes": 452520,
+          "is_regular": true,
+          "is_symlink": false,
+          "path": "/tmp/wsp2a7-matched161-complete-snapshot-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+          "sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585"
+        }
+      ]
+    }
+  },
+  "authorization": "Parent explicitly approved original-identity native retirement after absence inventory, followed only after authoritative future fence by same source and same manifest read-only audit in separate create-only output.",
+  "fence_status": "confirmed_published",
+  "replacement_audit_status": "succeeded exit0 complete durable; full REVIEW byte-verified and PASS",
+  "limits": [
+    "Absence now does not prove absence of historical execution.",
+    "Native future fence does not prove past non-execution or remote quiescence.",
+    "Only read-only verification may be recovered; scientific job and protocol remain unchanged."
+  ],
+  "source_sha256": "a7f5f81039b9bf006ae17464d1cf61d976e5f499b4731702ccdab1ddb0dd84b5",
+  "manifest_sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585",
+  "fence": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797570867296,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 2050,
+      "inode": 17448981,
+      "uid": 1000
+    },
+    "fence_bytes": 820,
+    "fence_sha256": "d046f45263ee0bc4a8a695e8901bc2a835237c50e6f30f52dc644aeace104e2f",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2877611d6-774e-43bc",
+    "job_id": "1a2877611d6-774e-43bc",
+    "launch_lock_identity": {
+      "device": 2050,
+      "inode": 17448982,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "2a82a46aeb40979e4a2cbfd0404e14b3e22b606156e858363406d7a09f52bd97",
+    "retirement_observed_unix_ms": 1797570867524,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a2877611d6-774e-43bc"
+  },
+  "replacement_job_id": "1a287932198-774e-44cd",
+  "replacement_request_digest": "eb6f8d62555bebe423e488c61a14cf224e34efade7a43446b0393e61cd18ac98",
+  "review_sha256": "8b4d3b34d9e3ccce955288b8048c588667283069776480e80cc9618e941b6a6c",
+  "review_bytes": 268058,
+  "remote_read_scope": "Full 268058-byte REVIEW reconstructed from five version-bound chunks, each SHA verified, then whole SHA verified. Ledger pinned by output manifest and retained remotely.",
+  "reviewer_execution": {
+    "job_id": "1a287932198-774e-44cd",
+    "request_digest": "eb6f8d62555bebe423e488c61a14cf224e34efade7a43446b0393e61cd18ac98",
+    "status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  }
+}

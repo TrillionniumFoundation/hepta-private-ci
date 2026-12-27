@@ -1,0 +1,104 @@
+{
+  "schema": "hepta-finite-rollout-qualification-v3",
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "counterexamples": {
+    "perfect_observation_diagnostic": {
+      "ideal_memory": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "actual_memory": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "current_payload": -1,
+      "current_cost_exact": [
+        "4236247/10485760",
+        "427819/1048576",
+        "427819/1048576"
+      ],
+      "current_cost": [
+        0.40399999618530275,
+        0.40799999237060547,
+        0.40799999237060547
+      ],
+      "two_step_Qb_exact": [
+        "82753617/104857600",
+        "83173047/104857600",
+        "925305389/1258291200"
+      ],
+      "two_step_Qb": [
+        0.7891999912261963,
+        0.793199987411499,
+        0.7353666536013286
+      ],
+      "myopic_action": 0,
+      "rollout_action": 2,
+      "R_minus_H_exact": "-13547603/251658240",
+      "R_minus_H": -0.05383333762486776,
+      "future_payload_law": {
+        "-1": "1/3",
+        "0": "1/3",
+        "1": "1/3"
+      },
+      "scope": "one exact finite-model state; not continuous-task performance evidence"
+    },
+    "noisy_MAP_continuation": {
+      "ideal_memory": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "actual_memory": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "current_payload": -1,
+      "current_cost_exact": [
+        "4236247/10485760",
+        "427819/1048576",
+        "427819/1048576"
+      ],
+      "current_cost": [
+        0.40399999618530275,
+        0.40799999237060547,
+        0.40799999237060547
+      ],
+      "two_step_Qb_exact": [
+        "5025845683/6291456000",
+        "5051011483/6291456000",
+        "3720070757/5033164800"
+      ],
+      "two_step_Qb": [
+        0.7988366576830546,
+        0.8028366538683573,
+        0.7391116533676784
+      ],
+      "myopic_action": 0,
+      "rollout_action": 2,
+      "R_minus_H_exact": "-501009649/8388608000",
+      "R_minus_H": -0.05972500431537628,
+      "future_payload_law": {
+        "-1": "1/3",
+        "0": "1/3",
+        "1": "1/3"
+      },
+      "scope": "one exact finite-model state; not continuous-task performance evidence"
+    }
+  },
+  "policy_improvement_checked_states": 60,
+  "exact_baseline_world_enumeration_cases": 9,
+  "scientific_E_runs": 0,
+  "actual_native_calls": 0,
+  "wall_seconds": 4.79157328600013,
+  "cpu_seconds": 4.772866181
+}

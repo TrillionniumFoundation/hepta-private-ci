@@ -1,0 +1,143 @@
+{
+  "schema": "pft.persistent-owner.cloud-environment.0bf8.v1",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "executable": "/usr/bin/python3",
+  "platform": {
+    "system": "Linux",
+    "release": "6.6.159+",
+    "machine": "x86_64"
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "threadpoolctl": "3.8.0"
+  },
+  "logical_cpu_count": 2,
+  "affinity_cpus": [
+    0,
+    1
+  ],
+  "affinity_cpu_count": 2,
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "bytecode_writes_disabled": false,
+  "clock": {
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "monotonic": true,
+    "resolution_seconds": 1e-09
+  },
+  "source": {
+    "owner_core.py": {
+      "sha256": "4fd94865e45a2fe8b637c533ed349e57d89112d3fc44f0123d034e8e57801641",
+      "bytes": 7738
+    },
+    "run.py": {
+      "sha256": "58314ea46e72ef75ececc5530b917c68ce861d817cfacd53825a7b00362b1286",
+      "bytes": 18493
+    },
+    "verify_saved.py": {
+      "sha256": "ddbfa779f6d30aa575de1a70956be96335e3276a5dfd4adc0bfc7d3a9b215026",
+      "bytes": 18492
+    },
+    "PROTOCOL.json": {
+      "sha256": "c932264bb7aa2b1d63f264f4aeb0c8998c3cf32c8331076ba3823bb4ce369818",
+      "bytes": 4422
+    },
+    "README_ZH.md": {
+      "sha256": "8d7896a86a685e24baeb3365b8c81911181e2e878a28d4ab3345bc92667298e3",
+      "bytes": 4067
+    }
+  },
+  "entry_sha256": "4d6fe22f0c75073d2f97ca053d1fce177f95d2ecf53294c06a4a90980d344347",
+  "registered_protocol_sha256": "c932264bb7aa2b1d63f264f4aeb0c8998c3cf32c8331076ba3823bb4ce369818",
+  "scope": "one Linux host; NumPy F64 synthetic fixture; no model, physical multi-host or HIA execution",
+  "automatic_retries": 0,
+  "required_artifact_paths": [
+    "owner_run_v1/DATA.npz",
+    "owner_run_v1/BOUND_PROTOCOL.json",
+    "owner_run_v1/shard_0.npz",
+    "owner_run_v1/shard_1.npz",
+    "owner_run_v1/worker_stderr.log",
+    "owner_run_v1/TRAJECTORIES.npz",
+    "owner_run_v1/RESULTS.json",
+    "owner_run_v1/MANIFEST.json",
+    "OWNER_INDEPENDENT.json",
+    "OWNER_ENVIRONMENT.json"
+  ],
+  "status": "succeeded",
+  "completed": true,
+  "all_gates_passed": true,
+  "phases": [
+    {
+      "source": "run.py",
+      "arguments": [
+        "--out",
+        "owner_run_v1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 29.013455799999974,
+      "controller_cpu_seconds": 0.5224181240000001
+    },
+    {
+      "source": "verify_saved.py",
+      "arguments": [
+        "owner_run_v1",
+        "--out",
+        "OWNER_INDEPENDENT.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.457080870000027,
+      "controller_cpu_seconds": 2.4535774249999998
+    }
+  ],
+  "entry_body_wall_before_final_metadata_seconds": 31.5103170079999,
+  "entry_controller_cpu_seconds": 3.015651029,
+  "entry_reaped_child_cpu_seconds": 40.454466,
+  "entry_total_cpu_seconds": 43.470117028999994,
+  "timing_scope": "Enclosing entry body includes source staging, the separate protocol probe, all original trials, archive creation and independent verification; excludes interpreter startup and final environment/artifact-manifest writes. Do not add nested phase/arm clocks to this enclosing clock. The provider runtime receipt is the wider execution window.",
+  "run_exit_code": 0,
+  "verification_exit_code": 0,
+  "binding_checks": {
+    "mu": true,
+    "owners": true,
+    "steps": true,
+    "repeats": true,
+    "shape": true,
+    "rows": true,
+    "anchor_rows": true,
+    "fixture": true,
+    "same_host_only": true,
+    "blas_threads_requested": true,
+    "source": true,
+    "registered_protocol_sha256": true,
+    "exact_raw_file_set": true,
+    "original_completed": true,
+    "original_gates_passed": true,
+    "independent_completed": true,
+    "independent_passed": true
+  },
+  "failure": null,
+  "thread_environment_after_run": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "numpy_loaded_version": "2.4.6",
+  "parent_threadpools_observed_after_timing": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+      "version": "0.3.31.188.0",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "worker_thread_scope": "Workers inherit requested thread environment; no independent per-worker thread census."
+}

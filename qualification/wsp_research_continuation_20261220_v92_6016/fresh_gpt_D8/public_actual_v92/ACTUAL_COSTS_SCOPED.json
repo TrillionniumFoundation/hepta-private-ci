@@ -1,0 +1,558 @@
+{
+  "accounting_rules": [
+    "Phase walls are components of worker wall; do not add them to worker wall.",
+    "Pip wall/supervisor CPU are nested in worker; outer waited child CPU includes reaped pip descendants.",
+    "Historical phase-wall sum is not end-to-end elapsed or exclusive GPU time.",
+    "Host forward-hook durations are asynchronous; no GPU kernel-time claim.",
+    "Public GET byte totals exclude pip/redirect/wire/controller/editor traffic.",
+    "No equal-total-discovery-cost or GPU-speed superiority claim."
+  ],
+  "actual_official_wheel_identities": [
+    {
+      "name": "huggingface-hub",
+      "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+      "url": "https://files.pythonhosted.org/packages/cb/bd/1a875e0d592d447cbc02805fd3fe0f497714d6a2583f59d14fa9ebad96eb/huggingface_hub-0.36.0-py3-none-any.whl",
+      "version": "0.36.0"
+    },
+    {
+      "name": "pyarrow",
+      "sha256": "e0a15757fccb38c410947df156f9749ae4a3c89b2393741a50521f39a8cf202a",
+      "url": "https://files.pythonhosted.org/packages/1b/8b/5362443737a5307a7b67c1017c42cd104213189b4970bf607e05faf9c525/pyarrow-22.0.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+      "version": "22.0.0"
+    },
+    {
+      "name": "safetensors",
+      "sha256": "dac7252938f0696ddea46f5e855dd3138444e82236e3be475f54929f0c510d48",
+      "url": "https://files.pythonhosted.org/packages/a0/60/429e9b1cb3fc651937727befe258ea24122d9663e4d5709a48c9cbfceecb/safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "0.7.0"
+    },
+    {
+      "name": "tokenizers",
+      "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+      "url": "https://files.pythonhosted.org/packages/d0/c6/dc3a0db5a6766416c32c034286d7c2d406da1f498e4de04ab1b8959edd00/tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "version": "0.22.1"
+    },
+    {
+      "name": "transformers",
+      "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4",
+      "url": "https://files.pythonhosted.org/packages/6a/6b/2f416568b3c4c91c96e5a365d164f8a4a4a88030aa8ab4644181fdadce97/transformers-4.57.3-py3-none-any.whl",
+      "version": "4.57.3"
+    }
+  ],
+  "archive_byte_verification": {
+    "archive_bytes": 1259450,
+    "local_verification_own_CPU_seconds": 0.20010367599999998,
+    "local_verification_wall_seconds": 0.2520734589998028,
+    "original_bytes": 7378549,
+    "original_files_verified": 34
+  },
+  "current_plus_historical_known_application_payload_bytes_excluding_pip_and_control": 2171669277,
+  "current_plus_historical_known_logical_HTTP_excluding_pip_redirects_provider_and_control": 146,
+  "historical_failed_desktop_preparation_and_metadata_known_totals": {
+    "application_payload_bytes": 1171328672,
+    "control_source_review_editor_and_wire_costs_not_fully_observed": true,
+    "known_parent_CPU_seconds_lower_bound": 52.197118829999994,
+    "logical_HTTP_requests_started": 136,
+    "one_earlier_metadata_CPU_unknown": true,
+    "phase_wall_seconds_sum": 3777.170735185966
+  },
+  "historical_failed_setup_scientific_arms": 0,
+  "historical_failed_setup_target_calls": 0,
+  "isolated_five_package_install": {
+    "automatic_retries": 0,
+    "dependency_resolution": false,
+    "global_environment_modified": false,
+    "passed": true,
+    "pip_version": "26.2.2",
+    "provider_torch_numpy_preserved": true,
+    "returncode": 0,
+    "supervisor_cpu_seconds": 0.012856456999999821,
+    "versions_from_report": {
+      "huggingface-hub": "0.36.0",
+      "pyarrow": "22.0.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.22.1",
+      "transformers": "4.57.3"
+    },
+    "waited_child_rusage_delta": {
+      "system": 0.9604469999999999,
+      "user": 11.718857
+    },
+    "wall_seconds": 13.872496042000023
+  },
+  "outer_wrapper": {
+    "attempts": 1,
+    "automatic_retries": 0,
+    "parent_own_cpu_seconds": 0.12180613,
+    "provider_wall_seconds": 600,
+    "returncode": 0,
+    "timeout": false,
+    "waited_child_rusage_delta": {
+      "scope": "waited worker and its reaped descendants; do not add inner pip CPU again",
+      "system": 14.35035,
+      "user": 257.698926
+    },
+    "whole_wall_seconds_before_artifact_finalization": 314.40201541100004,
+    "worker_deadline_seconds": 585
+  },
+  "phase_groups_from_original_records": {
+    "all_192_PPL_windows": {
+      "own_CPU_seconds": 29.904701287999963,
+      "phases": 8,
+      "wall_seconds": 32.16069215900001
+    },
+    "all_33_generation_conditions_including_final_restore": {
+      "own_CPU_seconds": 46.67629128799998,
+      "phases": 33,
+      "wall_seconds": 64.53073349499994
+    },
+    "declared_dependencies_and_public_downloads": {
+      "own_CPU_seconds": 7.132853321999999,
+      "phases": 1,
+      "wall_seconds": 26.14360380200003
+    },
+    "eight_assignment_and_support_verification": {
+      "own_CPU_seconds": 58.73784974800002,
+      "phases": 8,
+      "wall_seconds": 59.4563535690001
+    },
+    "eight_restored_full_hashes": {
+      "own_CPU_seconds": 53.49745091000004,
+      "phases": 8,
+      "wall_seconds": 53.949794836999956
+    },
+    "final_full_parameter_identity": {
+      "own_CPU_seconds": 22.85122448499999,
+      "phases": 1,
+      "wall_seconds": 23.98716827999999
+    },
+    "frozen_WikiText_inputs_without_teacher": {
+      "own_CPU_seconds": 0.3773325429999943,
+      "phases": 1,
+      "wall_seconds": 0.3810278239999434
+    },
+    "one_model_and_tokenizer_load": {
+      "own_CPU_seconds": 29.853301645000002,
+      "phases": 1,
+      "wall_seconds": 40.25361939200002
+    },
+    "source_inputs_and_runtime_precheck": {
+      "own_CPU_seconds": 7.301524854,
+      "phases": 1,
+      "wall_seconds": 11.598265103999978
+    }
+  },
+  "schema": "wsp-D8-actual-scoped-costs-public-v1",
+  "science_worker": {
+    "downloads": {
+      "attempts": 10,
+      "completed": 10,
+      "completed_bytes": 1000340605
+    },
+    "gpu_peak_allocated_bytes": 2647164416,
+    "gpu_peak_reserved_bytes": 2833252352,
+    "memory_scope": "cooperative observed peaks, not instantaneous cgroup or GPU limits",
+    "operations": {
+      "arm_count_complete": 8,
+      "arm_count_started": 8,
+      "attention_mask_slots": 313064,
+      "backwards": 0,
+      "batch_decode_calls": 132,
+      "buffer_raw_bytes_hashed": 2304,
+      "candidate_program_executions_by_worker": 0,
+      "full_hash_returned": 18,
+      "full_hash_started": 18,
+      "generate_calls_returned": 132,
+      "generate_calls_started": 132,
+      "generated_sequence_rows": 3762,
+      "input_token_slots": 150604,
+      "model_forward_no_output": 0,
+      "model_forward_returned": 1248,
+      "model_forward_started": 1248,
+      "model_load_returned": 1,
+      "model_load_started": 1,
+      "model_or_batch_retries": 0,
+      "new_editor_calls_by_worker": 0,
+      "non_support_restored_copy_bytes_hashed": 418381824,
+      "optimizer_steps": 0,
+      "parameter_raw_bytes_hashed": 35570359296,
+      "pending": null,
+      "ppl_windows_returned": 192,
+      "pre_hook_entries_rejected_before_compute": 0,
+      "restoration_attempts": 8,
+      "restoration_completions": 8,
+      "root_pre_hook_entries": 1248,
+      "root_sequence_rows": 30288,
+      "runtime_completed_manifest_hashed_bytes": 8519097484,
+      "runtime_hash_bytes_limit_per_pass": 8589934592,
+      "runtime_hash_work_for_unreturned_pass_unknown": false,
+      "runtime_manifest_returned": 2,
+      "runtime_manifest_started": 2,
+      "support_bytes_copied_to_host": 365568,
+      "support_reads_returned": 34,
+      "support_reads_started": 34,
+      "teacher_calls_returned": 0,
+      "teacher_calls_started": 0,
+      "tokenizer_call_sites": 133,
+      "tokenizer_load_returned": 1,
+      "tokenizer_load_started": 1
+    },
+    "phases": [
+      {
+        "name": "source_inputs_and_runtime_precheck",
+        "own_cpu_seconds": 7.301524854,
+        "wall_seconds": 11.598265103999978
+      },
+      {
+        "name": "declared_dependencies_and_public_downloads",
+        "own_cpu_seconds": 7.132853321999999,
+        "wall_seconds": 26.14360380200003
+      },
+      {
+        "name": "one_model_and_tokenizer_load",
+        "own_cpu_seconds": 29.853301645000002,
+        "wall_seconds": 40.25361939200002
+      },
+      {
+        "name": "frozen_WikiText_inputs_without_teacher",
+        "own_cpu_seconds": 0.3773325429999943,
+        "wall_seconds": 0.3810278239999434
+      },
+      {
+        "name": "arm/000/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 6.485110519999999,
+        "wall_seconds": 6.523087253000028
+      },
+      {
+        "name": "000/train/test114",
+        "own_cpu_seconds": 3.971946850000002,
+        "wall_seconds": 6.391016997000008
+      },
+      {
+        "name": "000/qa/test114",
+        "own_cpu_seconds": 1.2846959760000018,
+        "wall_seconds": 1.7514414799999827
+      },
+      {
+        "name": "000/arrow/test114",
+        "own_cpu_seconds": 1.4564589399999974,
+        "wall_seconds": 1.9621912910000106
+      },
+      {
+        "name": "000/word_answer/test114",
+        "own_cpu_seconds": 1.2999442750000014,
+        "wall_seconds": 1.7727011210000114
+      },
+      {
+        "name": "000/WikiText24",
+        "own_cpu_seconds": 3.489193988000004,
+        "wall_seconds": 3.8337136989999863
+      },
+      {
+        "name": "arm/000/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.382888596000001,
+        "wall_seconds": 6.4050231769999755
+      },
+      {
+        "name": "arm/001/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.583898298999998,
+        "wall_seconds": 7.682002467000018
+      },
+      {
+        "name": "001/train/test114",
+        "own_cpu_seconds": 1.3654591979999964,
+        "wall_seconds": 1.8965427100000056
+      },
+      {
+        "name": "001/qa/test114",
+        "own_cpu_seconds": 1.310221894999998,
+        "wall_seconds": 1.8215428149999866
+      },
+      {
+        "name": "001/arrow/test114",
+        "own_cpu_seconds": 1.2781277140000071,
+        "wall_seconds": 1.7827828869999962
+      },
+      {
+        "name": "001/word_answer/test114",
+        "own_cpu_seconds": 1.319574688000003,
+        "wall_seconds": 1.8144241200000124
+      },
+      {
+        "name": "001/WikiText24",
+        "own_cpu_seconds": 3.5068766849999946,
+        "wall_seconds": 3.8013867199999822
+      },
+      {
+        "name": "arm/001/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.3970798520000045,
+        "wall_seconds": 6.46015697200005
+      },
+      {
+        "name": "arm/010/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.550243066999997,
+        "wall_seconds": 7.652592666999965
+      },
+      {
+        "name": "010/train/test114",
+        "own_cpu_seconds": 1.3691032109999952,
+        "wall_seconds": 1.8153922409999836
+      },
+      {
+        "name": "010/qa/test114",
+        "own_cpu_seconds": 1.2814421670000087,
+        "wall_seconds": 1.729567836000001
+      },
+      {
+        "name": "010/arrow/test114",
+        "own_cpu_seconds": 1.2857362629999898,
+        "wall_seconds": 1.7483151650000082
+      },
+      {
+        "name": "010/word_answer/test114",
+        "own_cpu_seconds": 1.3173963050000026,
+        "wall_seconds": 1.784179626000025
+      },
+      {
+        "name": "010/WikiText24",
+        "own_cpu_seconds": 3.6347602489999957,
+        "wall_seconds": 3.88267936699998
+      },
+      {
+        "name": "arm/010/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.543381682000003,
+        "wall_seconds": 6.586741104999987
+      },
+      {
+        "name": "arm/011/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.320301438000001,
+        "wall_seconds": 7.412768493000044
+      },
+      {
+        "name": "011/train/test114",
+        "own_cpu_seconds": 1.3816270890000055,
+        "wall_seconds": 1.871314548999976
+      },
+      {
+        "name": "011/qa/test114",
+        "own_cpu_seconds": 1.3526264519999955,
+        "wall_seconds": 1.8603434880000123
+      },
+      {
+        "name": "011/arrow/test114",
+        "own_cpu_seconds": 1.2796632120000027,
+        "wall_seconds": 1.7532604900000024
+      },
+      {
+        "name": "011/word_answer/test114",
+        "own_cpu_seconds": 1.3009284169999944,
+        "wall_seconds": 1.7692173009999692
+      },
+      {
+        "name": "011/WikiText24",
+        "own_cpu_seconds": 3.6820514859999918,
+        "wall_seconds": 3.931218510000008
+      },
+      {
+        "name": "arm/011/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.810247946000004,
+        "wall_seconds": 6.883801178999988
+      },
+      {
+        "name": "arm/100/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.4235422640000195,
+        "wall_seconds": 7.510760857000037
+      },
+      {
+        "name": "100/train/test114",
+        "own_cpu_seconds": 1.3845501929999955,
+        "wall_seconds": 1.8735762349999732
+      },
+      {
+        "name": "100/qa/test114",
+        "own_cpu_seconds": 1.2686215100000027,
+        "wall_seconds": 1.7420637120000038
+      },
+      {
+        "name": "100/arrow/test114",
+        "own_cpu_seconds": 1.2719781170000033,
+        "wall_seconds": 1.7278966160000095
+      },
+      {
+        "name": "100/word_answer/test114",
+        "own_cpu_seconds": 1.2686431439999808,
+        "wall_seconds": 1.73574937799998
+      },
+      {
+        "name": "100/WikiText24",
+        "own_cpu_seconds": 3.8356971480000084,
+        "wall_seconds": 4.084355058000028
+      },
+      {
+        "name": "arm/100/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.736639488999998,
+        "wall_seconds": 6.791128173999994
+      },
+      {
+        "name": "arm/101/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.424921361999992,
+        "wall_seconds": 7.517455987000005
+      },
+      {
+        "name": "101/train/test114",
+        "own_cpu_seconds": 1.467397448000014,
+        "wall_seconds": 1.9833761300000106
+      },
+      {
+        "name": "101/qa/test114",
+        "own_cpu_seconds": 1.3432827179999833,
+        "wall_seconds": 1.8385677769999802
+      },
+      {
+        "name": "101/arrow/test114",
+        "own_cpu_seconds": 1.2981725840000138,
+        "wall_seconds": 1.8017551249999997
+      },
+      {
+        "name": "101/word_answer/test114",
+        "own_cpu_seconds": 1.3436655699999847,
+        "wall_seconds": 1.8545423869999809
+      },
+      {
+        "name": "101/WikiText24",
+        "own_cpu_seconds": 3.9732866909999984,
+        "wall_seconds": 4.275581043000045
+      },
+      {
+        "name": "arm/101/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.693538666000023,
+        "wall_seconds": 6.750685010999973
+      },
+      {
+        "name": "arm/110/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.49116776599999,
+        "wall_seconds": 7.595575236999991
+      },
+      {
+        "name": "110/train/test114",
+        "own_cpu_seconds": 1.4031439860000035,
+        "wall_seconds": 1.8817161940000346
+      },
+      {
+        "name": "110/qa/test114",
+        "own_cpu_seconds": 1.3177823359999934,
+        "wall_seconds": 1.7842059719999952
+      },
+      {
+        "name": "110/arrow/test114",
+        "own_cpu_seconds": 1.304456504000001,
+        "wall_seconds": 1.799422518999961
+      },
+      {
+        "name": "110/word_answer/test114",
+        "own_cpu_seconds": 1.3812987130000067,
+        "wall_seconds": 1.8708937580000224
+      },
+      {
+        "name": "110/WikiText24",
+        "own_cpu_seconds": 3.938051855999987,
+        "wall_seconds": 4.205862276000005
+      },
+      {
+        "name": "arm/110/restored_full_parameter_identity",
+        "own_cpu_seconds": 6.481464380999995,
+        "wall_seconds": 6.5577911809999705
+      },
+      {
+        "name": "arm/111/assignment_and_complete_support_validation",
+        "own_cpu_seconds": 7.458665032000027,
+        "wall_seconds": 7.562110608000012
+      },
+      {
+        "name": "111/train/test114",
+        "own_cpu_seconds": 1.3407997979999777,
+        "wall_seconds": 1.8012663860000657
+      },
+      {
+        "name": "111/qa/test114",
+        "own_cpu_seconds": 1.281823160000016,
+        "wall_seconds": 1.7256026839999095
+      },
+      {
+        "name": "111/arrow/test114",
+        "own_cpu_seconds": 1.27041278599998,
+        "wall_seconds": 1.7301459459999933
+      },
+      {
+        "name": "111/word_answer/test114",
+        "own_cpu_seconds": 1.3824127790000205,
+        "wall_seconds": 1.8649812710000333
+      },
+      {
+        "name": "111/WikiText24",
+        "own_cpu_seconds": 3.844783184999983,
+        "wall_seconds": 4.145895485999972
+      },
+      {
+        "name": "arm/111/restored_full_parameter_identity",
+        "own_cpu_seconds": 7.452210298000011,
+        "wall_seconds": 7.514468038000018
+      },
+      {
+        "name": "restored/train/test114",
+        "own_cpu_seconds": 1.492897290000002,
+        "wall_seconds": 1.9907372879999912
+      },
+      {
+        "name": "final_full_parameter_identity",
+        "own_cpu_seconds": 22.85122448499999,
+        "wall_seconds": 23.98716827999999
+      }
+    ],
+    "scope": "Host wall includes downloads/load/capture-or-validation, hashes and evidence; own CPU excludes GPU and pip-child CPU. Not an editor-total-cost comparison.",
+    "worker_own_cpu_seconds": 256.34210888999996,
+    "worker_peak_rss_KiB": 3870620,
+    "worker_wall_seconds": 312.47475480700007
+  },
+  "single_independent_audit": {
+    "initial_input_identity_hash_bytes": 7642197,
+    "network_calls": 0,
+    "new_DAG_executions": 0,
+    "new_editor_calls": 0,
+    "new_target_calls": 0,
+    "own_cpu_seconds": 0.7077332839999999,
+    "peak_rss_KiB": 47336,
+    "wall_seconds": 0.7184847960015759
+  },
+  "sources": {
+    "actual_colab_retained/artifacts/CLOUD_PROCESS.json": {
+      "bytes": 2760,
+      "sha256": "430fe1df1d8325c95186b41eb5b10dc618f3b381eecf1041abeea269a5a52923"
+    },
+    "actual_colab_retained/artifacts/COSTS.json": {
+      "bytes": 8503,
+      "sha256": "1da9c79a19d67baf1204538228759332589c0f29566beb9164b4bef8b2641042"
+    },
+    "actual_colab_retained/artifacts/INSTALL.json": {
+      "bytes": 1296,
+      "sha256": "92661d7e9f1cd1ce5725413da08a3c86dfbbdb35637febc8be6570108bf94c73"
+    },
+    "actual_colab_retained/independent_audit_v1/RESULT.json": {
+      "bytes": 46038,
+      "sha256": "3e24aa0c0bcbce9612233f121d122d41649bd9e689f1771dffe69e65c2e96aad"
+    },
+    "historical_desktop_costs": {
+      "bytes": 10948,
+      "sha256": "40829846205c9beccb6de6ba7f68890318b8d7298e4b396d22c690f5713d481f"
+    }
+  },
+  "unknown_not_zero": [
+    "GPU kernel seconds",
+    "provider monetary charge",
+    "historical editor tokens and monetary cost",
+    "control/research/review model tokens",
+    "pip HTTP count and transferred wheel bytes",
+    "wire retransmissions/redirect traffic",
+    "whole-project elapsed/cost"
+  ]
+}

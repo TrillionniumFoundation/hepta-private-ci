@@ -1,0 +1,54 @@
+{
+  "baseline_reference_action_identity_from_saved_forward": true,
+  "blas_threads": 1,
+  "continuation_actions": [
+    1,
+    2,
+    3
+  ],
+  "continuation_convention": "sum normalized stored p*(V_ref(child)-stored fee), original frozen evaluator",
+  "cpu_affinity": "one currently permitted CPU, lowest index",
+  "data_blind_preregistration_claimed": false,
+  "frozen_evaluator_sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314",
+  "full_safe_sets_saved_privately": true,
+  "groups": 8202,
+  "input_manifest_sha256": "4313268d3aec1ae18f5f2ccbee0dbc76a3fde67773612c9527e2249886762c1a",
+  "laws": [
+    "independent",
+    "learned"
+  ],
+  "no_new_Actor": true,
+  "no_new_mean_defined_as_NDU": true,
+  "no_new_policy_value_evaluation": true,
+  "no_optimizer": true,
+  "no_training": true,
+  "numpy_version": "2.3.5",
+  "output_bytes_cap": 67108864,
+  "python_version": "3.12.16",
+  "quantity": "A_ref(s,a)=Q_ref(s,a)-V_ref(s), all legal actions and both laws, exact Fraction",
+  "raw_edges_expected": 29164,
+  "reachability": [
+    "reference-policy exact probability plus structural zero-probability reach",
+    "union of common-safe-action edges: a consistency-relaxed upper bound only",
+    "reference-policy first-entry support with target group absorbing: sufficient tabular single-group root witness; no policy/model candidate constructed"
+  ],
+  "reference": "factorial_safeset_v1/closest_highest with existing fixed W1 charge-column deletion",
+  "reference_Bellman_rows_expected": 26904,
+  "reference_group_key": "finite binary64 numerical equality of hidden49 and bool mask, matching original compiler; validate maximal partition",
+  "safe_group": "intersection across every member of exact same hidden49/mask group",
+  "safe_state": "A_ref>=0 under both laws",
+  "schema": "hepta.reference-advantage.protocol.v1",
+  "scope": "33 already exposed Joint196 design worlds; distinct from current Trader and frozen2288",
+  "single_scientific_run_no_retry": true,
+  "states": 13452,
+  "strict_option": "common safe action with A_ref>0 for at least one member-law",
+  "terminal_actions": [
+    0,
+    4,
+    5
+  ],
+  "terminal_semantics": "actions0/4/5 stop; require exact reference root terminal mass=1",
+  "wall_limit_seconds": 90,
+  "worlds": 33,
+  "zero_probability_edges": "retained and counted; excluded only from positive-probability support"
+}

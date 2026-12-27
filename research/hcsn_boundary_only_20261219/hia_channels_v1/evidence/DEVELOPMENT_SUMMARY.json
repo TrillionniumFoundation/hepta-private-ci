@@ -1,0 +1,80 @@
+{
+  "arithmetic": {
+    "largest_absolute_value": 72057602359425056,
+    "operations": 204508
+  },
+  "development_only": true,
+  "generated_identity": {
+    "admission_or_native_execution_claimed": false,
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "core_contract_sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65",
+    "generated": {
+      "analytic_bounds.json": {
+        "bytes": 8098,
+        "sha256": "0ff16c04da3e475c110daed0a39fd75eb39cba40d8247ccadcd221eb948deea3"
+      },
+      "program.json": {
+        "bytes": 23916,
+        "sha256": "a9f0bed36158769939bdbbc6a756154af10fe48b0bbc9b7aa0b97be3f6ce0266"
+      },
+      "workload.json": {
+        "bytes": 36815,
+        "sha256": "9e90b9c2d25010d37254fe7b63a7734bff478dd7455f3d424b64a77f010a028f"
+      }
+    },
+    "schema": "hcsn.hia.q28.generated-artifacts.v1",
+    "sources": {
+      "build_core.py": "0fc65db42184c61e8fb5c74fa6f9640de12948d66afb213760420c7ab8a40771",
+      "fixed_point.py": "81c1e73c5e59d228facaca3e52e1e32915bc43ceaa772a4e4d54002c299043e2",
+      "prove_bounds.py": "4b7cded8d713ec6bf4df9580c59951ec388a224dfe4b79183fab87fc5bea461f"
+    },
+    "workload_contract_sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4"
+  },
+  "hia_admission": false,
+  "input_count": 2378,
+  "invalid_input_operation_counts": {
+    "bool.and": 8,
+    "call": 8,
+    "compare.ge": 8,
+    "compare.le": 8,
+    "const": 28
+  },
+  "local_workload_cases": 188,
+  "maximum_observed_error_inputs": {
+    "call": 63,
+    "exponential": 63,
+    "risk": 76351277
+  },
+  "maximum_observed_errors": {
+    "call": "1.154839717118515858507365212804492612377626456267432556287644276760771561E-7",
+    "exponential": "1.1548397171185158585073652128044926123776264562674325562876442767607715607E-7",
+    "risk": "8.558050066578671463300551469993809685742182307029113973602169856705225312E-8"
+  },
+  "native_execution": false,
+  "passed": true,
+  "random_seed": 2026121901,
+  "schema": "hcsn.hia.q28.development.v1",
+  "scope": "Finite development samples with Decimal(80) empirical references plus exact rational uniform derivation; no native/backend proof.",
+  "script_wall_seconds": 26.21634608000022,
+  "source_sha256": {
+    "ARITHMETIC_PROOF_ZH.md": "aa0d00d1e1b243052634b6c04208414ffdc835422dbabce46c6fd8e7a68d90cf",
+    "WORKLOAD_PROTOCOL.json": "402d4bdc830452ab3a673a51f4cba5beeec4fe2bb71b83e570ae7bcd91b121d8",
+    "build_core.py": "0fc65db42184c61e8fb5c74fa6f9640de12948d66afb213760420c7ab8a40771",
+    "develop.py": "9209c82a2a69f5f39951331769cfe3a29e702bc473e517f5807253c8c9a14033",
+    "fixed_point.py": "81c1e73c5e59d228facaca3e52e1e32915bc43ceaa772a4e4d54002c299043e2",
+    "local_core.py": "a51b1aef97562a714e3c910c24c0dcc9f928e77ef9d81c89f174f370a423ad90",
+    "prove_bounds.py": "4b7cded8d713ec6bf4df9580c59951ec388a224dfe4b79183fab87fc5bea461f"
+  },
+  "workload_operation_counts": {
+    "bool.and": 188,
+    "call": 188,
+    "compare.ge": 458,
+    "compare.le": 458,
+    "const": 2458,
+    "int.add.checked": 1260,
+    "int.div.checked": 2070,
+    "int.mul.checked": 1890,
+    "int.sub.checked": 90,
+    "select": 540
+  }
+}

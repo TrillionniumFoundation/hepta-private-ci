@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.stem-abi.root-static-review.v1",
+  "status": "REVIEWED_DESIGN_WITH_IDENTIFIED_IMPLEMENTATION_GAP",
+  "code_base": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "cj05_release": "47067a56e3dfdb2196e694e8fbbd7bf5037cd43c",
+  "archive_sha256": "e382e07909debe3bcbfd2797f51c7e87395605f0dbad03234aed1be50f9d4403",
+  "archive_bytes": 161178,
+  "retained_source_snapshots": 45,
+  "source_review_scope": "Root read both design documents and precise call map; original complete source reads and discovery records retained by architecture reviewer. Not all-repository line-by-line review.",
+  "decisions": [
+    "One shared execution/ownership contract, four compute families and seven functional lineages; preserve eleven numeric role tags.",
+    "Use existing runtime factory, source/parameter owners, journal and independent evaluator rather than another registry.",
+    "First concrete gap: real Sequence producer accepts CJ03 RunV1 whereas fixed Sparse/MEM consumer needs the same CJ04 journal.",
+    "New borrowed shared-owner entry must retain full typed table, all spectators, original witness/pending/capacity/deadline/readback.",
+    "Produce with the actual host first, then freeze the final read-use for the existing read-only V3 consumer; do not mutate its existing identity semantics.",
+    "Keep CJ05 Sparse-only split scope distinct from CJ04 shared-owner work.",
+    "PRED needs a real second head and causal task target; nonzero copied drive is insufficient.",
+    "Default provider/scorer configuration, actual encoder forward, learned parameter adoption and RSI remain separate open work."
+  ],
+  "new_rust_tests": 0,
+  "new_native_calls": 0,
+  "new_scientific_executions": 0,
+  "retained_correction": "CALL_PATHS_V1 falsely prefix-matched commit_mem_readback under commit_mem. Exact-name V2 map corrects this; original V1 is retained."
+}

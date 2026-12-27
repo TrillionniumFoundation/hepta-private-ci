@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.root-entropic.validation.v1",
+  "base_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+  "input_patch_sha256": "7c54cd199e72bb9f0a5b401140827f58c660c15a49dee926e9e9ca977f173655",
+  "validated_patch_sha256": "8c4558228c9b66786497a8855c22de6f73531e93914a80e230905ce2dfba614c",
+  "tool_versions": [
+    {
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "just 1.58.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.154 (9849ad241 2026-12-14)\nrelease: 0.9.154\ncommit-hash: 9849ad24192005e6bea8180681ceb80686fcd5ee\ncommit-date: 2026-12-14\nhost: x86_64-unknown-linux-gnu\n",
+      "stderr": ""
+    }
+  ],
+  "nextest_sha256": "571c10a14f02257f5407b85eed1b33ae6032542d13967bea4b8705869273b45d",
+  "stages": [
+    {
+      "stage": "test",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 12.25521225715056,
+      "source_before": {
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": "3fe9fa9716eb7654cb9feefacd5335e50fa5a16b037b9a2bdc183ca4a0d7e113",
+        "codex-rs/hepta-bellman-operator/src/lib.rs": "02009b42f0d5d103fbe148466896dce1304680271347ae3bae2d0c6e02316dc8",
+        "codex-rs/hepta-bellman-operator/src/root_entropic.rs": "51ed4fffb9c614b4f82a7886f31be1085c87ef8d824a5509be89c7cf340bbc21",
+        "codex-rs/hepta-bellman-operator/src/root_entropic_tests.rs": "c55e26f23623c5fd3ea5189a2116d02e0828b40bb1d7d7b1397b7e4d114959de",
+        "codex-rs/hepta-bellman-operator/ROOT_ENTROPIC.md": "4999b55550570cc8f6097c5b582709cdd4dd2b83bea1955d8a63ac24ac33398a"
+      },
+      "source_after": {
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": "3fe9fa9716eb7654cb9feefacd5335e50fa5a16b037b9a2bdc183ca4a0d7e113",
+        "codex-rs/hepta-bellman-operator/src/lib.rs": "02009b42f0d5d103fbe148466896dce1304680271347ae3bae2d0c6e02316dc8",
+        "codex-rs/hepta-bellman-operator/src/root_entropic.rs": "51ed4fffb9c614b4f82a7886f31be1085c87ef8d824a5509be89c7cf340bbc21",
+        "codex-rs/hepta-bellman-operator/src/root_entropic_tests.rs": "c55e26f23623c5fd3ea5189a2116d02e0828b40bb1d7d7b1397b7e4d114959de",
+        "codex-rs/hepta-bellman-operator/ROOT_ENTROPIC.md": "4999b55550570cc8f6097c5b582709cdd4dd2b83bea1955d8a63ac24ac33398a"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 13120,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "31103450f8d6b734eb4d27a7848a3b2e4614dfafba8e9b0b4136be632178c9f9"
+    },
+    {
+      "stage": "fix",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.090186207089573,
+      "source_before": {
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": "3fe9fa9716eb7654cb9feefacd5335e50fa5a16b037b9a2bdc183ca4a0d7e113",
+        "codex-rs/hepta-bellman-operator/src/lib.rs": "02009b42f0d5d103fbe148466896dce1304680271347ae3bae2d0c6e02316dc8",
+        "codex-rs/hepta-bellman-operator/src/root_entropic.rs": "51ed4fffb9c614b4f82a7886f31be1085c87ef8d824a5509be89c7cf340bbc21",
+        "codex-rs/hepta-bellman-operator/src/root_entropic_tests.rs": "c55e26f23623c5fd3ea5189a2116d02e0828b40bb1d7d7b1397b7e4d114959de",
+        "codex-rs/hepta-bellman-operator/ROOT_ENTROPIC.md": "4999b55550570cc8f6097c5b582709cdd4dd2b83bea1955d8a63ac24ac33398a"
+      },
+      "source_after": {
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": "3fe9fa9716eb7654cb9feefacd5335e50fa5a16b037b9a2bdc183ca4a0d7e113",
+        "codex-rs/hepta-bellman-operator/src/lib.rs": "02009b42f0d5d103fbe148466896dce1304680271347ae3bae2d0c6e02316dc8",
+        "codex-rs/hepta-bellman-operator/src/root_entropic.rs": "51ed4fffb9c614b4f82a7886f31be1085c87ef8d824a5509be89c7cf340bbc21",
+        "codex-rs/hepta-bellman-operator/src/root_entropic_tests.rs": "c55e26f23623c5fd3ea5189a2116d02e0828b40bb1d7d7b1397b7e4d114959de",
+        "codex-rs/hepta-bellman-operator/ROOT_ENTROPIC.md": "4999b55550570cc8f6097c5b582709cdd4dd2b83bea1955d8a63ac24ac33398a"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 2424,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9e1a8f66641a48401b6bf571648ab38842096d700f563bd74049f581eeac1a35"
+    },
+    {
+      "stage": "fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.16111709387041628,
+      "source_before": {
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": "3fe9fa9716eb7654cb9feefacd5335e50fa5a16b037b9a2bdc183ca4a0d7e113",
+        "codex-rs/hepta-bellman-operator/src/lib.rs": "02009b42f0d5d103fbe148466896dce1304680271347ae3bae2d0c6e02316dc8",
+        "codex-rs/hepta-bellman-operator/src/root_entropic.rs": "51ed4fffb9c614b4f82a7886f31be1085c87ef8d824a5509be89c7cf340bbc21",
+        "codex-rs/hepta-bellman-operator/src/root_entropic_tests.rs": "c55e26f23623c5fd3ea5189a2116d02e0828b40bb1d7d7b1397b7e4d114959de",
+        "codex-rs/hepta-bellman-operator/ROOT_ENTROPIC.md": "4999b55550570cc8f6097c5b582709cdd4dd2b83bea1955d8a63ac24ac33398a"
+      },
+      "source_after": {
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": "3fe9fa9716eb7654cb9feefacd5335e50fa5a16b037b9a2bdc183ca4a0d7e113",
+        "codex-rs/hepta-bellman-operator/src/lib.rs": "02009b42f0d5d103fbe148466896dce1304680271347ae3bae2d0c6e02316dc8",
+        "codex-rs/hepta-bellman-operator/src/root_entropic.rs": "cd4dfef1c412f7fc179c51742c2e38320237d7b2f382d50938191f35799bf93d",
+        "codex-rs/hepta-bellman-operator/src/root_entropic_tests.rs": "c354ec57b324505c960d62b3acace422b8ad99714c1cdc39644b4edc7782309b",
+        "codex-rs/hepta-bellman-operator/ROOT_ENTROPIC.md": "4999b55550570cc8f6097c5b582709cdd4dd2b83bea1955d8a63ac24ac33398a"
+      },
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "tests_after_fix_or_fmt": false,
+  "source_after_is_byte_verified": true,
+  "environment": "isolated ROG Linux checkout; local validation, not a cloud training claim"
+}

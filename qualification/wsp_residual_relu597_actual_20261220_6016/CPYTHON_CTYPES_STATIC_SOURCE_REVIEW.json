@@ -1,0 +1,26 @@
+{
+  "scope": "read-only source review; no ctypes getter, target import or execution",
+  "sources": [
+    {
+      "repository": "python/cpython",
+      "ref": "v3.12.16",
+      "path": "Modules/_ctypes/_ctypes.c",
+      "git_blob_sha": "d3b496887b569277a9c2a1a74f5f771d324024d6",
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ctypes/_ctypes.c"
+    },
+    {
+      "repository": "python/cpython",
+      "ref": "v3.12.16",
+      "path": "Modules/_ctypes/callproc.c",
+      "git_blob_sha": "f98479ee85f270a89915030ce05369cdeeecaadb",
+      "url": "https://github.com/python/cpython/blob/v3.12.16/Modules/_ctypes/callproc.c"
+    }
+  ],
+  "conclusions": [
+    "PyCFuncPtr_call directly calls _ctypes_callproc and does not raise ctypes.call_function.",
+    "The separate module-level debug call_function/call_cdeclfunction entry points raise ctypes.call_function; the frozen observer does not use them.",
+    "byref is a parameter wrapper with no audit event in this source; the observer does not use addressof/from_address/from_buffer/string_at.",
+    "Normal dlopen and dlsym events remain present and must match the existing strict observer audit checks.",
+    "This reviews the corresponding upstream source; it does not by itself prove an unrecorded deployed-binary build provenance or execute the observation."
+  ]
+}

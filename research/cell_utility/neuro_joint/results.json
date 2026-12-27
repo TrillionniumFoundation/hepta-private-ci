@@ -1,0 +1,1418 @@
+{
+  "measurement": {
+    "compile_ns": 822366170,
+    "native_ns": [
+      13302776,
+      14125650,
+      13700502,
+      12884809,
+      14566973,
+      14037539,
+      13156356,
+      13427342,
+      13364488,
+      12886771,
+      12925170,
+      13959741
+    ],
+    "projection_ns": {
+      "airline_claude": 367890927,
+      "airline_gpt": 117953378,
+      "gpt": 1074647228,
+      "o4": 1601591407,
+      "retail_claude": 931288163,
+      "retail_gpt": 1040908193
+    },
+    "workers_ns": 3218370177
+  },
+  "panels": {
+    "gpt": {
+      "audit": {
+        "changed_from_ema": 0,
+        "episodes": 456,
+        "memoryless": {
+          "activations_root": "5bd2044aa8d667e0c39728bb027bdc18061d1ba5e12c65fa66f83750c2bdf3e6",
+          "config": "012f088e87182c6432986fc956d95a16c8ef5d33e227e83770bced2345ff59ff",
+          "eligibility_projections": 0,
+          "terminal_root": "348320c8ef252aca75c2228384764d541e7abb932f31b1b9dc1b894f6864d6c9",
+          "ticks": 7785
+        },
+        "n": 7785,
+        "nonzero": {
+          "ema": 88860,
+          "lag": 178052,
+          "memoryless": 88860,
+          "raw": 193460,
+          "trace": 88860
+        },
+        "shortened": 4004,
+        "tasks": 114,
+        "trace": {
+          "activations_root": "90790609615acef6e5e4c1255865a84adf026937fc04e949f9eda9f03a0db85b",
+          "config": "949f2b63f78a69e6ec868b4185c02b4aa555ba65446243dfe0ac40e93aa9b4f9",
+          "eligibility_projections": 6873,
+          "terminal_root": "47c331a45b0e5b45fb12a875d1caeabc3a81fedc348caadb207b83b34d2233e2",
+          "ticks": 7785
+        }
+      },
+      "comparison": {
+        "pass_pooled": false,
+        "tasks": 114,
+        "variants": {
+          "ema": {
+            "balanced": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.5461595680893926,
+              "trace_minus": 0.0
+            },
+            "hit": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.4425176621708414,
+              "trace_minus": 0.0
+            }
+          },
+          "lag": {
+            "balanced": {
+              "interval": [
+                -0.11274502445587697,
+                -0.07405553838379544
+              ],
+              "rate": 0.6398312472873877,
+              "trace_minus": -0.09367167919799513
+            },
+            "hit": {
+              "interval": [
+                -0.21870651606851524,
+                -0.16509009976258146
+              ],
+              "rate": 0.6344251766217084,
+              "trace_minus": -0.191907514450867
+            }
+          },
+          "memoryless": {
+            "balanced": {
+              "interval": [
+                -0.022616825686641175,
+                2.8067653532221216e-05
+              ],
+              "rate": 0.5574499938535027,
+              "trace_minus": -0.011290425764110101
+            },
+            "hit": {
+              "interval": [
+                -0.058600165946774634,
+                -0.04043266654479373
+              ],
+              "rate": 0.49210019267822736,
+              "trace_minus": -0.04958253050738598
+            }
+          },
+          "raw": {
+            "balanced": {
+              "interval": [
+                -0.050771681897156175,
+                -0.025783758054911298
+              ],
+              "rate": 0.583991259429856,
+              "trace_minus": -0.03783169134046338
+            },
+            "hit": {
+              "interval": [
+                -0.09366121880123054,
+                -0.06843944487065141
+              ],
+              "rate": 0.5234425176621709,
+              "trace_minus": -0.0809248554913295
+            }
+          },
+          "trace": {
+            "balanced": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.5461595680893926,
+              "trace_minus": 0.0
+            },
+            "hit": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.4425176621708414,
+              "trace_minus": 0.0
+            }
+          }
+        }
+      },
+      "score": {
+        "ema": {
+          "airline_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "e83291fa81833a1b85534393d081c6605718a33c8f218bd211c6bbfeb482e012"
+            ],
+            "hit": 3429,
+            "n": 7785,
+            "per_class": [
+              458,
+              2971
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "047961c9bfd7c06ca57fd5eb50bc9e50919de76f7fcaf21dee4e237b01afa105"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "3d815b3f68129c4c463702ee7ced4998694a78918373a7b247b7fed7063e97f9"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "a4ff5cd3bcca5071b71b0114bffc34aa6b6c0ca01ba56f6ac9aaf58b57d132e1"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "6b985f099ab550b82f2e747132c3abe29da0ebeca6d5d23c59103bb845a3a31d"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          }
+        },
+        "lag": {
+          "airline_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "937ce46953e896f1fc957e76b27ec758a5b4cfddde46d3073c4f95202789013d"
+            ],
+            "hit": 4933,
+            "n": 7785,
+            "per_class": [
+              3023,
+              1910
+            ],
+            "rust_vectors": 446,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "fffa771e5d56a7c92b30a2c18f37ea1250249a94d427039832b8eadb5cd75dcc"
+            ],
+            "hit": 4992,
+            "n": 7785,
+            "per_class": [
+              3006,
+              1986
+            ],
+            "rust_vectors": 446,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "60d113a8de32ffaa4b1d2192fc0a730a25f97453f02a174baec4ba2160e4cc99"
+            ],
+            "hit": 4939,
+            "n": 7785,
+            "per_class": [
+              2951,
+              1988
+            ],
+            "rust_vectors": 446,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "a60961d478040e198e32b2a166e8970a91590f4114f3b83852499d3cc2146f5e"
+            ],
+            "hit": 5112,
+            "n": 7785,
+            "per_class": [
+              3383,
+              1729
+            ],
+            "rust_vectors": 446,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "9c594a901c0fdf044948d40ec4ed53aa18d81c771ddd119250765ee3e2bc20de"
+            ],
+            "hit": 4908,
+            "n": 7785,
+            "per_class": [
+              2953,
+              1955
+            ],
+            "rust_vectors": 446,
+            "ties": 0
+          }
+        },
+        "memoryless": {
+          "airline_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "d8da7b6b509b1ce1415936df095a934bae71bf190628d239655c1181897c60b1"
+            ],
+            "hit": 4101,
+            "n": 7785,
+            "per_class": [
+              1712,
+              2389
+            ],
+            "rust_vectors": 66,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "96202328f5d2a76fb31335d6bcb23530385046417a7bd3f37d5c49f0f9d901e6"
+            ],
+            "hit": 3925,
+            "n": 7785,
+            "per_class": [
+              1389,
+              2536
+            ],
+            "rust_vectors": 66,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "26b5e34687ca96efd6bfe75a8dfa7ffa7bf339e80ad30bf40d70ed0a99461ddb"
+            ],
+            "hit": 3831,
+            "n": 7785,
+            "per_class": [
+              1309,
+              2522
+            ],
+            "rust_vectors": 66,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "22eabbd05bd813d5907ffd2230c0d0f1c82c4ed37549a235d2282acd8731d733"
+            ],
+            "hit": 3770,
+            "n": 7785,
+            "per_class": [
+              1390,
+              2380
+            ],
+            "rust_vectors": 66,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "7acf73e701c25e48c9f70a2db597946a1873f9d6c8c46cdd13b77f4223d82061"
+            ],
+            "hit": 4029,
+            "n": 7785,
+            "per_class": [
+              1567,
+              2462
+            ],
+            "rust_vectors": 66,
+            "ties": 0
+          }
+        },
+        "raw": {
+          "airline_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "2ca702464c23423ccdbaf0b63a025ad69139fb7c67b546f41a26b962260983a0"
+            ],
+            "hit": 3885,
+            "n": 7785,
+            "per_class": [
+              1239,
+              2646
+            ],
+            "rust_vectors": 514,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "70a490e11001d6eb394ba9b8b3aef10274dda68ee63e8336a8a28a4f932f5fd8"
+            ],
+            "hit": 4092,
+            "n": 7785,
+            "per_class": [
+              1559,
+              2533
+            ],
+            "rust_vectors": 514,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "6b8f4c7a53538930287aa3dcad35b6e078a8a8c32d956ad1399203130e84dfe1"
+            ],
+            "hit": 4075,
+            "n": 7785,
+            "per_class": [
+              1536,
+              2539
+            ],
+            "rust_vectors": 514,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "fc3b8942450fbc6e9b15f7ed610f7976026c3bf20d0a74a4bb30c2011740e1ea"
+            ],
+            "hit": 3895,
+            "n": 7785,
+            "per_class": [
+              1579,
+              2316
+            ],
+            "rust_vectors": 514,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "a49015358f969a82d6f5de23221dd49c58fa3fd0beb6525ac9f74b0f662120e9"
+            ],
+            "hit": 3968,
+            "n": 7785,
+            "per_class": [
+              1559,
+              2409
+            ],
+            "rust_vectors": 514,
+            "ties": 0
+          }
+        },
+        "trace": {
+          "airline_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "e83291fa81833a1b85534393d081c6605718a33c8f218bd211c6bbfeb482e012"
+            ],
+            "hit": 3429,
+            "n": 7785,
+            "per_class": [
+              458,
+              2971
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "047961c9bfd7c06ca57fd5eb50bc9e50919de76f7fcaf21dee4e237b01afa105"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "3d815b3f68129c4c463702ee7ced4998694a78918373a7b247b7fed7063e97f9"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "a4ff5cd3bcca5071b71b0114bffc34aa6b6c0ca01ba56f6ac9aaf58b57d132e1"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4788,
+              2997
+            ],
+            "heads": [
+              "6b985f099ab550b82f2e747132c3abe29da0ebeca6d5d23c59103bb845a3a31d"
+            ],
+            "hit": 3445,
+            "n": 7785,
+            "per_class": [
+              458,
+              2987
+            ],
+            "rust_vectors": 28,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "o4": {
+      "audit": {
+        "changed_from_ema": 0,
+        "episodes": 456,
+        "memoryless": {
+          "activations_root": "8991648651a35235ca890bf67284ff50c5bb50560d76fd9a899fc1441b39007b",
+          "config": "012f088e87182c6432986fc956d95a16c8ef5d33e227e83770bced2345ff59ff",
+          "eligibility_projections": 0,
+          "terminal_root": "6ed51b0883cff5f071c9b9152f90ce25e6ac06555f9aa765de6970b2d0a037d9",
+          "ticks": 8070
+        },
+        "n": 8070,
+        "nonzero": {
+          "ema": 92298,
+          "lag": 209896,
+          "memoryless": 92298,
+          "raw": 226415,
+          "trace": 92298
+        },
+        "shortened": 4141,
+        "tasks": 114,
+        "trace": {
+          "activations_root": "d6850697204aa77c2091a2e2038f2d31994372480523a051c23b3e86a5832709",
+          "config": "949f2b63f78a69e6ec868b4185c02b4aa555ba65446243dfe0ac40e93aa9b4f9",
+          "eligibility_projections": 7158,
+          "terminal_root": "1442bcae0141a494fd174a24d323f0d671f86011185e0734d819408ac12ac40f",
+          "ticks": 8070
+        }
+      },
+      "comparison": {
+        "pass_pooled": false,
+        "tasks": 114,
+        "variants": {
+          "ema": {
+            "balanced": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.5549323454130647,
+              "trace_minus": 0.0
+            },
+            "hit": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.5567534076827757,
+              "trace_minus": 0.0
+            }
+          },
+          "lag": {
+            "balanced": {
+              "interval": [
+                -0.07781247097036322,
+                -0.05241331323931153
+              ],
+              "rate": 0.6202634172875565,
+              "trace_minus": -0.06533107187449183
+            },
+            "hit": {
+              "interval": [
+                -0.0840548098902265,
+                -0.042840104338313326
+              ],
+              "rate": 0.6204460966542751,
+              "trace_minus": -0.06369268897149938
+            }
+          },
+          "memoryless": {
+            "balanced": {
+              "interval": [
+                -0.06516298541263482,
+                -0.047279658534830855
+              ],
+              "rate": 0.6112311970270015,
+              "trace_minus": -0.05629885161393677
+            },
+            "hit": {
+              "interval": [
+                -0.06717646146245457,
+                -0.04280200410451886
+              ],
+              "rate": 0.6118959107806692,
+              "trace_minus": -0.05514250309789348
+            }
+          },
+          "raw": {
+            "balanced": {
+              "interval": [
+                -0.08287066843539756,
+                -0.058476785908717424
+              ],
+              "rate": 0.6255767481673045,
+              "trace_minus": -0.07064440275423978
+            },
+            "hit": {
+              "interval": [
+                -0.08517332163489269,
+                -0.05228238921133799
+              ],
+              "rate": 0.6257744733581165,
+              "trace_minus": -0.06902106567534083
+            }
+          },
+          "trace": {
+            "balanced": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.5549323454130647,
+              "trace_minus": 0.0
+            },
+            "hit": {
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "rate": 0.5567534076827757,
+              "trace_minus": 0.0
+            }
+          }
+        }
+      },
+      "score": {
+        "ema": {
+          "airline_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "e83291fa81833a1b85534393d081c6605718a33c8f218bd211c6bbfeb482e012"
+            ],
+            "hit": 4505,
+            "n": 8070,
+            "per_class": [
+              533,
+              3972
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "047961c9bfd7c06ca57fd5eb50bc9e50919de76f7fcaf21dee4e237b01afa105"
+            ],
+            "hit": 4493,
+            "n": 8070,
+            "per_class": [
+              493,
+              4000
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "3d815b3f68129c4c463702ee7ced4998694a78918373a7b247b7fed7063e97f9"
+            ],
+            "hit": 4493,
+            "n": 8070,
+            "per_class": [
+              493,
+              4000
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "a4ff5cd3bcca5071b71b0114bffc34aa6b6c0ca01ba56f6ac9aaf58b57d132e1"
+            ],
+            "hit": 4493,
+            "n": 8070,
+            "per_class": [
+              493,
+              4000
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "6b985f099ab550b82f2e747132c3abe29da0ebeca6d5d23c59103bb845a3a31d"
+            ],
+            "hit": 4500,
+            "n": 8070,
+            "per_class": [
+              470,
+              4030
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          }
+        },
+        "lag": {
+          "airline_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "937ce46953e896f1fc957e76b27ec758a5b4cfddde46d3073c4f95202789013d"
+            ],
+            "hit": 5025,
+            "n": 8070,
+            "per_class": [
+              2043,
+              2982
+            ],
+            "rust_vectors": 1372,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "fffa771e5d56a7c92b30a2c18f37ea1250249a94d427039832b8eadb5cd75dcc"
+            ],
+            "hit": 5013,
+            "n": 8070,
+            "per_class": [
+              2324,
+              2689
+            ],
+            "rust_vectors": 1372,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "60d113a8de32ffaa4b1d2192fc0a730a25f97453f02a174baec4ba2160e4cc99"
+            ],
+            "hit": 5007,
+            "n": 8070,
+            "per_class": [
+              2318,
+              2689
+            ],
+            "rust_vectors": 1372,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "a60961d478040e198e32b2a166e8970a91590f4114f3b83852499d3cc2146f5e"
+            ],
+            "hit": 5094,
+            "n": 8070,
+            "per_class": [
+              2492,
+              2602
+            ],
+            "rust_vectors": 1372,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "9c594a901c0fdf044948d40ec4ed53aa18d81c771ddd119250765ee3e2bc20de"
+            ],
+            "hit": 5022,
+            "n": 8070,
+            "per_class": [
+              2312,
+              2710
+            ],
+            "rust_vectors": 1372,
+            "ties": 0
+          }
+        },
+        "memoryless": {
+          "airline_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "d8da7b6b509b1ce1415936df095a934bae71bf190628d239655c1181897c60b1"
+            ],
+            "hit": 4964,
+            "n": 8070,
+            "per_class": [
+              1858,
+              3106
+            ],
+            "rust_vectors": 82,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "96202328f5d2a76fb31335d6bcb23530385046417a7bd3f37d5c49f0f9d901e6"
+            ],
+            "hit": 4964,
+            "n": 8070,
+            "per_class": [
+              1858,
+              3106
+            ],
+            "rust_vectors": 82,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "26b5e34687ca96efd6bfe75a8dfa7ffa7bf339e80ad30bf40d70ed0a99461ddb"
+            ],
+            "hit": 4938,
+            "n": 8070,
+            "per_class": [
+              1822,
+              3116
+            ],
+            "rust_vectors": 82,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "22eabbd05bd813d5907ffd2230c0d0f1c82c4ed37549a235d2282acd8731d733"
+            ],
+            "hit": 5022,
+            "n": 8070,
+            "per_class": [
+              1913,
+              3109
+            ],
+            "rust_vectors": 82,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "7acf73e701c25e48c9f70a2db597946a1873f9d6c8c46cdd13b77f4223d82061"
+            ],
+            "hit": 4852,
+            "n": 8070,
+            "per_class": [
+              1528,
+              3324
+            ],
+            "rust_vectors": 82,
+            "ties": 0
+          }
+        },
+        "raw": {
+          "airline_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "2ca702464c23423ccdbaf0b63a025ad69139fb7c67b546f41a26b962260983a0"
+            ],
+            "hit": 4969,
+            "n": 8070,
+            "per_class": [
+              1961,
+              3008
+            ],
+            "rust_vectors": 1533,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "70a490e11001d6eb394ba9b8b3aef10274dda68ee63e8336a8a28a4f932f5fd8"
+            ],
+            "hit": 5095,
+            "n": 8070,
+            "per_class": [
+              2368,
+              2727
+            ],
+            "rust_vectors": 1533,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "6b8f4c7a53538930287aa3dcad35b6e078a8a8c32d956ad1399203130e84dfe1"
+            ],
+            "hit": 5050,
+            "n": 8070,
+            "per_class": [
+              2325,
+              2725
+            ],
+            "rust_vectors": 1533,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "fc3b8942450fbc6e9b15f7ed610f7976026c3bf20d0a74a4bb30c2011740e1ea"
+            ],
+            "hit": 5100,
+            "n": 8070,
+            "per_class": [
+              2372,
+              2728
+            ],
+            "rust_vectors": 1533,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "a49015358f969a82d6f5de23221dd49c58fa3fd0beb6525ac9f74b0f662120e9"
+            ],
+            "hit": 5085,
+            "n": 8070,
+            "per_class": [
+              2377,
+              2708
+            ],
+            "rust_vectors": 1533,
+            "ties": 0
+          }
+        },
+        "trace": {
+          "airline_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "e83291fa81833a1b85534393d081c6605718a33c8f218bd211c6bbfeb482e012"
+            ],
+            "hit": 4505,
+            "n": 8070,
+            "per_class": [
+              533,
+              3972
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "airline_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "047961c9bfd7c06ca57fd5eb50bc9e50919de76f7fcaf21dee4e237b01afa105"
+            ],
+            "hit": 4493,
+            "n": 8070,
+            "per_class": [
+              493,
+              4000
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "none": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "3d815b3f68129c4c463702ee7ced4998694a78918373a7b247b7fed7063e97f9"
+            ],
+            "hit": 4493,
+            "n": 8070,
+            "per_class": [
+              493,
+              4000
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "retail_claude": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "a4ff5cd3bcca5071b71b0114bffc34aa6b6c0ca01ba56f6ac9aaf58b57d132e1"
+            ],
+            "hit": 4493,
+            "n": 8070,
+            "per_class": [
+              493,
+              4000
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          },
+          "retail_gpt": {
+            "counts": [
+              4018,
+              4052
+            ],
+            "heads": [
+              "6b985f099ab550b82f2e747132c3abe29da0ebeca6d5d23c59103bb845a3a31d"
+            ],
+            "hit": 4500,
+            "n": 8070,
+            "per_class": [
+              470,
+              4030
+            ],
+            "rust_vectors": 21,
+            "ties": 0
+          }
+        }
+      }
+    }
+  },
+  "passes": false,
+  "shards": {
+    "airline_claude": {
+      "changed_from_ema": 0,
+      "episodes": 68,
+      "memoryless": {
+        "activations_root": "67e4f8d7dcb824f4ec14e3f79b16c6ccb8b87c8c8fe10d7bd3514f3953fcd117",
+        "config": "012f088e87182c6432986fc956d95a16c8ef5d33e227e83770bced2345ff59ff",
+        "eligibility_projections": 0,
+        "terminal_root": "4f7df978cd9ead53a1507b8ef6524aee1b68b6b26b274b2abc48e86ec2a4a831",
+        "ticks": 924
+      },
+      "n": 924,
+      "nonzero": {
+        "ema": 10411,
+        "lag": 21956,
+        "memoryless": 10411,
+        "raw": 24218,
+        "trace": 10411
+      },
+      "shortened": 479,
+      "tasks": 21,
+      "trace": {
+        "activations_root": "2f486ca5b37157fad925e0608c60c41ffd5feea3dfea8762eacf9da3c40bb6d1",
+        "config": "949f2b63f78a69e6ec868b4185c02b4aa555ba65446243dfe0ac40e93aa9b4f9",
+        "eligibility_projections": 788,
+        "terminal_root": "f9bbf30206f5e34d23abb6240eb2ec23183cce3db48bb592ac14e5aa9a18721d",
+        "ticks": 924
+      }
+    },
+    "airline_gpt": {
+      "changed_from_ema": 0,
+      "episodes": 72,
+      "memoryless": {
+        "activations_root": "9aea52d7af83e46a5bf8c77e3a3ebabff68a1814214e5fc86a6f79cf5197296c",
+        "config": "012f088e87182c6432986fc956d95a16c8ef5d33e227e83770bced2345ff59ff",
+        "eligibility_projections": 0,
+        "terminal_root": "55592128252c0b7e9c40386255f7625ba00ca7f0cce203aaf913bf64a23fafcb",
+        "ticks": 659
+      },
+      "n": 659,
+      "nonzero": {
+        "ema": 7188,
+        "lag": 11791,
+        "memoryless": 7188,
+        "raw": 13835,
+        "trace": 7188
+      },
+      "shortened": 345,
+      "tasks": 25,
+      "trace": {
+        "activations_root": "8f686451f2117e0be83dc299f4eaa39518d1b7284f77ac682868a622e79f019a",
+        "config": "949f2b63f78a69e6ec868b4185c02b4aa555ba65446243dfe0ac40e93aa9b4f9",
+        "eligibility_projections": 515,
+        "terminal_root": "035f31d9860b7c9547b147843c24ce103315a85b1fb733c8ec868ea938065035",
+        "ticks": 659
+      }
+    },
+    "retail_claude": {
+      "changed_from_ema": 0,
+      "episodes": 254,
+      "memoryless": {
+        "activations_root": "10722b15324dd4898d7d86329154bf03f0f601bfbd2cfe105bad53a57661abe9",
+        "config": "012f088e87182c6432986fc956d95a16c8ef5d33e227e83770bced2345ff59ff",
+        "eligibility_projections": 0,
+        "terminal_root": "eaee29d8d7b3b6da061c9495a47e1495bec9857fd227c43a97409b03977e464e",
+        "ticks": 3518
+      },
+      "n": 3518,
+      "nonzero": {
+        "ema": 39682,
+        "lag": 80212,
+        "memoryless": 39682,
+        "raw": 88978,
+        "trace": 39682
+      },
+      "shortened": 1821,
+      "tasks": 72,
+      "trace": {
+        "activations_root": "f40aa4dca7cbf5984d5a950701c901ebfa2f3b5aea3760a31f0fb63dad2c998e",
+        "config": "949f2b63f78a69e6ec868b4185c02b4aa555ba65446243dfe0ac40e93aa9b4f9",
+        "eligibility_projections": 3010,
+        "terminal_root": "087809009f12fce531b7b23bee695d19e504e673ca8eefa5ff70c7db6bbea5e1",
+        "ticks": 3518
+      }
+    },
+    "retail_gpt": {
+      "changed_from_ema": 0,
+      "episodes": 237,
+      "memoryless": {
+        "activations_root": "ccd4b379533d6e1238f8d59ca41a3b20e4541cf22cdb428f261999d707b3fc11",
+        "config": "012f088e87182c6432986fc956d95a16c8ef5d33e227e83770bced2345ff59ff",
+        "eligibility_projections": 0,
+        "terminal_root": "819838baf76df828457c1a9f4b7ee895bd0f08f14eabd94d2aab745b161253ad",
+        "ticks": 2624
+      },
+      "n": 2624,
+      "nonzero": {
+        "ema": 29145,
+        "lag": 51250,
+        "memoryless": 29145,
+        "raw": 58821,
+        "trace": 29145
+      },
+      "shortened": 1369,
+      "tasks": 71,
+      "trace": {
+        "activations_root": "eb2e4ab2a033218e0727bdb293e134d718ec0443392e870bad508597f7fbdae1",
+        "config": "949f2b63f78a69e6ec868b4185c02b4aa555ba65446243dfe0ac40e93aa9b4f9",
+        "eligibility_projections": 2150,
+        "terminal_root": "2c30d3b0fffc03b45322d68db52c79e6f678ec8e4b998eaf2d9863ab3c6ed075",
+        "ticks": 2624
+      }
+    }
+  },
+  "solver": {
+    "build": {
+      "artifact_bytes": 25448,
+      "artifact_sha256": "06e1e1b3dde3b685b9128bd1e18c0a2b3c9178a056a71ad6785b5fd8e6551299",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "14914544cdcf2cdbdbed1eb94a555a95ddf8d796d172fd94332da136f1423d3a",
+      "core_sha256": "fabac865ab35386e844f75d4f838fbc93cf22f98ab8fe92094522fffb20d19a2",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "8453bdff90573f4efaeed643c810911e6354d1d8755949852e562acc54638747",
+      "python_emitter_used": false
+    },
+    "cases": 45,
+    "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "panel": "261094b2e3c4b2d071dd5d1c1c12ceea6c0c6a806dcf54b08bc80f77b3615056",
+    "rejected": 12,
+    "source": "d8329c5786ef479da852382429df3f4b902832d59573cc11dc665524620cf9a2"
+  },
+  "train": {
+    "ema-airline_claude": {
+      "gap_q24": 123,
+      "rows": 6801,
+      "wire_bytes": 17436
+    },
+    "ema-airline_gpt": {
+      "gap_q24": 140,
+      "rows": 7066,
+      "wire_bytes": 17436
+    },
+    "ema-none": {
+      "gap_q24": 95,
+      "rows": 7725,
+      "wire_bytes": 17436
+    },
+    "ema-retail_claude": {
+      "gap_q24": 148,
+      "rows": 4207,
+      "wire_bytes": 17436
+    },
+    "ema-retail_gpt": {
+      "gap_q24": 223,
+      "rows": 5101,
+      "wire_bytes": 17436
+    },
+    "lag-airline_claude": {
+      "gap_q24": 178,
+      "rows": 6801,
+      "wire_bytes": 17436
+    },
+    "lag-airline_gpt": {
+      "gap_q24": 214,
+      "rows": 7066,
+      "wire_bytes": 17436
+    },
+    "lag-none": {
+      "gap_q24": 165,
+      "rows": 7725,
+      "wire_bytes": 17436
+    },
+    "lag-retail_claude": {
+      "gap_q24": 160,
+      "rows": 4207,
+      "wire_bytes": 17436
+    },
+    "lag-retail_gpt": {
+      "gap_q24": 128,
+      "rows": 5101,
+      "wire_bytes": 17436
+    },
+    "memoryless-airline_claude": {
+      "gap_q24": 127,
+      "rows": 6801,
+      "wire_bytes": 17436
+    },
+    "memoryless-airline_gpt": {
+      "gap_q24": 96,
+      "rows": 7066,
+      "wire_bytes": 17436
+    },
+    "memoryless-none": {
+      "gap_q24": 89,
+      "rows": 7725,
+      "wire_bytes": 17436
+    },
+    "memoryless-retail_claude": {
+      "gap_q24": 124,
+      "rows": 4207,
+      "wire_bytes": 17436
+    },
+    "memoryless-retail_gpt": {
+      "gap_q24": 153,
+      "rows": 5101,
+      "wire_bytes": 17436
+    },
+    "pooled": {
+      "gap_q24": 208,
+      "rows": 7725,
+      "wire_bytes": 17436
+    },
+    "raw-airline_claude": {
+      "gap_q24": 110,
+      "rows": 6801,
+      "wire_bytes": 17436
+    },
+    "raw-airline_gpt": {
+      "gap_q24": 204,
+      "rows": 7066,
+      "wire_bytes": 17436
+    },
+    "raw-retail_claude": {
+      "gap_q24": 143,
+      "rows": 4207,
+      "wire_bytes": 17436
+    },
+    "raw-retail_gpt": {
+      "gap_q24": 241,
+      "rows": 5101,
+      "wire_bytes": 17436
+    },
+    "trace-airline_claude": {
+      "gap_q24": 123,
+      "rows": 6801,
+      "wire_bytes": 17436
+    },
+    "trace-airline_gpt": {
+      "gap_q24": 140,
+      "rows": 7066,
+      "wire_bytes": 17436
+    },
+    "trace-none": {
+      "gap_q24": 95,
+      "rows": 7725,
+      "wire_bytes": 17436
+    },
+    "trace-retail_claude": {
+      "gap_q24": 148,
+      "rows": 4207,
+      "wire_bytes": 17436
+    },
+    "trace-retail_gpt": {
+      "gap_q24": 223,
+      "rows": 5101,
+      "wire_bytes": 17436
+    }
+  },
+  "workers": 4
+}

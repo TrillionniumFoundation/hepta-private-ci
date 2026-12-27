@@ -1,0 +1,79 @@
+{
+  "closed_previous_issues": [
+    "Calibration ideal delta/classes exactly compared to SHA-pinned original training NPZ.",
+    "Physical installed_delta array SHA checked against actual installation record using exact original runtime byte rule."
+  ],
+  "document_sha256": "d25d61506450b4ed3b4610597ad650ded65a1c7f0dd510a270f5c12f75418d60",
+  "final_test_read": false,
+  "finite_local_checks": [
+    {
+      "array_sha256": "3908b45bc19903b00460c6a788ceea407dbb890161d4cd357ac9c0b9ad2d0554",
+      "name": "original_array_sha_noncontiguous_parity",
+      "passed": true
+    },
+    {
+      "actual": {
+        "full_vocabulary_ce_curvature_term": 0.0,
+        "gradient_displacement_term": 0.0,
+        "ideal_strong_convexity_gap_bound": 0.0,
+        "installation_error_frobenius": 0.5863019699779287,
+        "installed_global_gap_upper_bound": 0.6015625,
+        "objective_increase_upper_bound": 0.6015625,
+        "protection_curvature_term": 0.2578125,
+        "protection_maximum_either_direction_kl_bound": 0.06640625,
+        "protection_maximum_fixed_hidden_nll_change_bound": 0.7288689868556626,
+        "protection_mean_fixed_hidden_nll_change_bound": 0.562076847188355,
+        "ridge_curvature_term": 0.34375,
+        "training_maximum_either_direction_kl_bound": 0.0,
+        "training_maximum_fixed_hidden_nll_change_bound": 0.0,
+        "training_mean_fixed_hidden_nll_change_bound": 0.0
+      },
+      "expected_bound": 0.6015625,
+      "name": "exact_binary_rational_quadratic_penalties",
+      "passed": true
+    },
+    {
+      "actual": {
+        "full_vocabulary_ce_curvature_term": 0.04296875,
+        "gradient_displacement_term": 0.0,
+        "ideal_strong_convexity_gap_bound": 0.0,
+        "installation_error_frobenius": 0.5863019699779287,
+        "installed_global_gap_upper_bound": 0.38671875,
+        "objective_increase_upper_bound": 0.38671875,
+        "protection_curvature_term": 0.0,
+        "protection_maximum_either_direction_kl_bound": 0.0,
+        "protection_maximum_fixed_hidden_nll_change_bound": 0.0,
+        "protection_mean_fixed_hidden_nll_change_bound": 0.0,
+        "ridge_curvature_term": 0.34375,
+        "training_maximum_either_direction_kl_bound": 0.06640625,
+        "training_maximum_fixed_hidden_nll_change_bound": 0.7288689868556626,
+        "training_mean_fixed_hidden_nll_change_bound": 0.562076847188355
+      },
+      "expected_bound": 0.38671875,
+      "name": "exact_ce_curvature_factor_and_kl_factor",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Bound applies to fixed cached hidden states and real-arithmetic target; it excludes future FP32 forward GEMM/backbone roundoff.",
+    "Numerical consistency tolerance is diagnostic only; it does not replace any frozen training/calibration/final gate.",
+    "Unavailable installations remain separate and cannot establish full-nine availability."
+  ],
+  "mathematical_review": [
+    "Softmax covariance principal block has spectral bound 1/2.",
+    "Taylor curvature factors beta/(2m), lambda/2, 1/(4n) are correct.",
+    "Lambda-strong-convexity gap and Cauchy-Schwarz linear displacement bound combine correctly.",
+    "Fixed-hidden NLL bound sqrt(2)||hE|| and either-direction KL bound ||hE||^2/4 are correct.",
+    "Lower consistency check Jinstalled-Jideal >= -ideal_gap-tolerance is valid."
+  ],
+  "new_ce_value_or_gradient_calls": 0,
+  "passed": true,
+  "real_diagnostic_executed": false,
+  "real_model_loaded": false,
+  "real_training_or_calibration_npz_loaded": false,
+  "review_scope": "Isolated AST function evaluation on fixed 2x2 synthetic arrays only; no module main/run execution, original model import or scientific data access. FP64 checks are not interval arithmetic certification.",
+  "schema": "pft.fp32-bound.independent-static-review.v1",
+  "script_bytes": 12790,
+  "script_sha256": "9398b56951e9f042b41a112119bac8a31426f1e481166dfe30d19bb1e2fbacc2",
+  "source_modified": false
+}

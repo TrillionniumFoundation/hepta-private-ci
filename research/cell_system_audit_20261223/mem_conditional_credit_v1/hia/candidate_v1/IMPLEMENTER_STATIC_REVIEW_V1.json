@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.mem.direct-quarter.implementation-self-review.v1",
+  "role": "implementer source review; not independent peer qualification",
+  "decision": "READY_FOR_ROOT_SOURCE_REVIEW_ONLY",
+  "source_manifest": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/candidate-v1/SOURCE_MANIFEST_V1.json",
+    "bytes": 4609,
+    "sha256": "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e"
+  },
+  "actual_operations": {
+    "create_only_source_writes": true,
+    "exact_complete_UTF8_readback": true,
+    "candidate_imports": 0,
+    "AST_execution": 0,
+    "render": 0,
+    "assembler": 0,
+    "compiler": 0,
+    "application_native": 0,
+    "Rust": 0,
+    "training": 0,
+    "formal_payload_reads": 0
+  },
+  "first_core_unchanged": [
+    {
+      "path": "neuron-candidate/cell_version_trace_state.rs",
+      "bytes": 4342,
+      "sha256": "b3c9c9f4719de41db97ac3e7fa4e8c141256aa7de0a1d08067f92defb6f9eb86"
+    },
+    {
+      "path": "neuron-candidate/cell_version_trace.rs",
+      "bytes": 13510,
+      "sha256": "4bc039797664787c102309339bb17cb5b263e122e8fa18e014e8aee49df82c02"
+    },
+    {
+      "path": "neuron-candidate/forward_port.rs",
+      "bytes": 9427,
+      "sha256": "3e3f97037a930afa9ede362db1a0b0d736751ff08e01fc6cda4eb11157480827"
+    },
+    {
+      "path": "source/emitter.py",
+      "bytes": 5017,
+      "sha256": "89b2e91e3121e860cb868a13fd956321bc4b02219a70e030b49b401dbbfd51b4"
+    },
+    {
+      "path": "source/generate_direct_quarter.py",
+      "bytes": 3627,
+      "sha256": "ff585caf3b57bdd0f96c020cdc417b805a356fa78cd9ff8abc2be30617cb44a0"
+    }
+  ],
+  "reviewed_source_conditions": [
+    "Core shape/header/reserved/range/grid checks precede every store; all signed arithmetic follows the bound check.",
+    "Literal Fraction reference does not import generator/emitter/native; no oracle was executed.",
+    "Fixed33 native cases are10 valid/23 rejection by written roster; separate6 host cases have zero intended dispatch.",
+    "All known original native returns retained before semantic checks; dispatch-intent missing complete return remains UNKNOWN.",
+    "Compiler source and exact inherited-limit transport separated from u32 application ABI.",
+    "Compiler attempt intent gives [0,1] after dispatch; full durable u64 + whole output + identities required for [1,1].",
+    "Retained checker command/output names are distinct, and isolated Python child explicitly inserts only its fixed source parent.",
+    "Bounded final report reserve is included in8MiB logical-output limit; report/exit instrumentation tail still requires external terminal.",
+    "Old trace scalar dynamics never applied on MEM HOLD; real frozen one-step source is required at later owner integration.",
+    "Safe Rust candidates preserve raw outputs and do no native loading/adoption; receipt validation alone does not prove source lineage."
+  ],
+  "remaining_required_gates": [
+    "Root full source/contract review before one render/host assembly",
+    "Actual render result/private input bundle/cloud wrapper/availability/tool identities frozen",
+    "Separate unique Colab B3 build GO; actual object+ELF+frame static review",
+    "Separate exact application GO,33+6 once, retained byte checker, external terminal",
+    "Joint head/companion-owner source integration and real Rust/native vertical qualification; currently not implemented here"
+  ],
+  "no_positive_scientific_inference": "This is a restricted direct-writer interface with a fixed affine conditional sensitivity; no task-learning or RSI claim."
+}

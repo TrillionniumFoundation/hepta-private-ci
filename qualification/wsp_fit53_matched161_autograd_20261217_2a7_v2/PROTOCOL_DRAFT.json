@@ -1,0 +1,159 @@
+{
+  "schema": "matched161-real-autograd-BP-prefreeze-design-v2",
+  "status": "DRAFT_NOT_FROZEN_NO_SCIENCE",
+  "request_id": "wsp2a7-matched161-bp-20261217-v2",
+  "execution_root": "/tmp/wsp2a7-matched161-recovery-v2",
+  "new_alpha": 0,
+  "arms": [
+    "root_selected"
+  ],
+  "worlds": {
+    "count": 161,
+    "states": 71433,
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "scope": "all previously exposed old33 plus prior128 design worlds; no newest challenge data",
+    "root_floor": "max(V_parent_F32,V_initial_robust_F32) separately for every world and law"
+  },
+  "models": {
+    "fixed_body": "initial robust complete F32 W1/b1 and physical template",
+    "parameters": "4 by 49 head: WAIT, READ, REPAIR, Belief, including biases; 196 free F64 parameters cast once into complete F32 tensors per endpoint",
+    "initialization": "initial robust R every round, optimizer and multipliers reset every round",
+    "teacher": "for each world and law choose complete parent policy V iff its root value is strictly greater than R; else choose complete R V; no statewise value splicing"
+  },
+  "training": {
+    "optimizer": "torch.optim.Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0,
+    "steps": 2048,
+    "steps_per_rho": 256,
+    "rho": [
+      1,
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000,
+      1000000
+    ],
+    "objective": "0.5 ||theta-R||_2^2",
+    "constraints": "c=2^-14-q_witness(theta)+q_unsafe(theta)<=0 for every legal unsafe action in each accumulated exact-H49/legal-mask group",
+    "score": "[0,z0,z1,z2,1-2p,2p-1], p=1/(1+exp(-clip(z3,-700,700))), z=H49 @ theta.T",
+    "augmented_lagrangian": "objective + sum(relu(lambda+rho*c)^2-lambda^2)/(2*rho)",
+    "multiplier_update": "lambda=relu(lambda+rho*c) after each fixed 256-step stage",
+    "ray_projection": "after each Adam proposal ray from R, radius<=4 and |selected_group_H49 dot(delta Belief)|<=1; if clipped multiply ray scale by 1-2^-40",
+    "selected_states": "candidate-own cross-law union reachable negative teacher-advantage states; cumulative <=4096",
+    "selection": "only complete finite step2048 endpoint; logs every64 and snapshots0/256/2048 are not candidate choices",
+    "directions": {
+      "count": 6,
+      "expression": "cos(arange(196)+i), normalized, i=0..5",
+      "epsilon": 0.000001,
+      "tolerance": "absolute_error<=1e-7*(1+abs(analytic))",
+      "torch_numpy_score_tolerance": 2e-12
+    },
+    "training_inputs": [
+      "R_HEAD.npz",
+      "REPRESENTATIONS.npz",
+      "GROUPS.json"
+    ],
+    "excluded_training_information": [
+      "old QP C/k and multipliers",
+      "A3 weights or replay",
+      "newest challenge worlds or results"
+    ],
+    "OS_sandbox_claim": false
+  },
+  "round_flow": {
+    "maximum_candidates": 4,
+    "semantic_compiler": "unchanged original reach_constraints.py exact full-161 teacher/law logic",
+    "per_round_reset_R": true,
+    "stop_after_edit_gate_failure": true,
+    "stop_after_unavailable_or_incomplete_endpoint": true,
+    "continue_rule": "actual nonlinear edit gate passes but root floor fails and own-reach exact counterexamples exist",
+    "accepted": "first endpoint passing actual rounded region, original Actor fixed-witness margin and all322 root floors",
+    "failed_raw_endpoints": "all complete finite endpoints retained and evaluated by complete original Actor and exact known-law values even if geometry or conservative compiler fails",
+    "rollback": "separate complete byte-exact parent artifact only; no deployment mutation and no max(P,R) admission claim"
+  },
+  "gates": {
+    "migration": {
+      "all_policy_actions_exact": true,
+      "fields_absolute_bound": "2^-40 exact rational boundary",
+      "fields": [
+        "P q",
+        "R q/belief/logit/mass/bank",
+        "R direct represent mass/bank",
+        "all original H49"
+      ],
+      "training_H49": "frozen source-platform words",
+      "on_failure": "preserve complete migration evidence and stop before any training; skip A3 semantic evaluation",
+      "parent_approval": "Root had already seen newest challenge result when approving migration gate; the BP design author and all training inputs remain blinded. Gate is frozen before any matched161 Actor or BP."
+    },
+    "rounded_region": {
+      "head_radius": 4,
+      "belief_trust": 1,
+      "scope": "current accumulated alias-group H49 rows only"
+    },
+    "actual_margin": "original Actor exact stored-word q_w-q_unsafe >=2^-15 for every selected physical state; actual legal argmax must be in common safe set",
+    "root_quality": "all161 worlds times2 known laws V_candidate(root)>=max(V_parent(root),V_R(root))",
+    "compiler_diagnostics": "postfreeze newly compiled from same semantic groups only; no optimizer call; continuous/rounded conservative primal results are diagnostic, not primary gate",
+    "known_domain_difference": "true nonlinear feasible domain is generally wider than conservative QCQP; no same-QP optimum-gap claim"
+  },
+  "after_BP_comparator": {
+    "model": "fixed directA3 complete F32 SHA932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2",
+    "input": "inputs/eval_only/directA3.safetensors",
+    "timing": "only after every BP endpoint and final selection are pinned in BP_FINALIZATION.json; no later training or CE",
+    "evaluation": "same desktop original Actor and exact two-law values on all71433 states; 71433 extra Actor and322 extra DP",
+    "effect": "descriptive same-platform quality comparison only; cannot change BP selection/gates/thresholds",
+    "on_migration_failure": "skip without semantic A3 reads",
+    "on_comparator_error": "retain all finalized BP artifacts and partial comparator evidence; no retry"
+  },
+  "limits": {
+    "candidates_per_arm": 4,
+    "accumulated_states_per_arm": 4096,
+    "groups_per_problem": 4096,
+    "comparison_constraints": 20480,
+    "total_constraints": 28673,
+    "baseline_actor_calls": 142866,
+    "direct_representation_calls": 71433,
+    "candidate_actor_calls": 285732,
+    "directA3_actor_calls": 71433,
+    "total_actor_calls": 500031,
+    "value_passes": 1288,
+    "value_updates": 571464,
+    "directA3_value_passes": 322,
+    "directA3_value_updates": 142866,
+    "total_value_passes": 1610,
+    "total_value_updates": 714330,
+    "training_backward_calls": 8192,
+    "probe_autograd_backward_calls": 4,
+    "wall_seconds": 600,
+    "process_group_cpu_seconds": 500,
+    "process_group_rss_bytes": 1610612736,
+    "trainer_wall_seconds": 180,
+    "minimum_free_bytes": 536870912,
+    "own_directory_bytes": 536870912,
+    "solver_calls": 0,
+    "new_worlds": 0,
+    "new_scientific_entropy": 0
+  },
+  "reporting": [
+    "all failed/complete raw endpoints",
+    "root and all-state quality by old33/new128 and law; no hidden nonroot regressions",
+    "quality and geometry and conservative compiler separately",
+    "head change from R and parent",
+    "actual forward/backward/DP/time/resource counts",
+    "CPU/platform and F32 storage vs FP64 arithmetic",
+    "196-head fit is not full-network training",
+    "161 exposed design comparison is not prospective generalization",
+    "source recovery and prefreeze A3 revision; no old source-SHA identity claimed for reconstructed new files"
+  ]
+}
+

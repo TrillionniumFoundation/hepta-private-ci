@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.pft.independent-psd-boundary-review.v1",
+  "source_sha256": "af1d794af388ac01b52636504554f1bb1a261a409acbf1f5de4c51bdd33b8051",
+  "source": "/workspace/scratch/66c09050769a/code_audit/automatic_congruence/automatic_congruence.py",
+  "frozen_source": "/workspace/scratch/66c09050769a/theory_work/automatic_congruence_reviewed.py",
+  "cases": [
+    {
+      "case": "dense_full_width_known_row_gram",
+      "width": 65,
+      "rows": 65,
+      "status": "psd_transform_outside_native_word_bound",
+      "rank": 65,
+      "construction_seconds": 9.26388808900083,
+      "transform_max_bits": 4162,
+      "diagonal_max_bits": 8378,
+      "observed_reduced_bits": 4215,
+      "independent_row_witness": true
+    },
+    {
+      "case": "singular_full_width_known_row_gram",
+      "width": 65,
+      "rows": 9,
+      "status": "psd_transform_outside_native_word_bound",
+      "rank": 9,
+      "construction_seconds": 0.3109792260074755,
+      "transform_max_bits": 433,
+      "diagonal_max_bits": 912,
+      "observed_reduced_bits": 484,
+      "independent_row_witness": true
+    },
+    {
+      "case": "zero_pivot_after_positive_with_distant_cross",
+      "width": 65,
+      "quadratic": -117,
+      "verdict": "not_psd"
+    },
+    {
+      "case": "inclusive_entry_boundary",
+      "value": 1180591620717411303424,
+      "verdict": "psd"
+    },
+    {
+      "case": "inclusive_entry_boundary",
+      "value": -1180591620717411303424,
+      "verdict": "not_psd"
+    },
+    {
+      "case": "small_budget_preserves_unknown",
+      "verdict": "unresolved_bit_budget"
+    },
+    {
+      "case": "malformed_inputs",
+      "rejected": 7
+    }
+  ],
+  "all_checks_passed": true,
+  "limits": "Synthetic exact arithmetic checks; no native, model quality, or network claim."
+}

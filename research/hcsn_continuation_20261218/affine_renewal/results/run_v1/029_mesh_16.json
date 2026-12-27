@@ -1,0 +1,28 @@
+{
+  "name": "mesh_16",
+  "passed": true,
+  "required": false,
+  "steps": 16,
+  "nodes": 256,
+  "exact_count": 0.6926382139323747,
+  "grid_count": 0.6969622713971261,
+  "count_error": 0.004324057464751396,
+  "exact_rate": 0.6630336201571032,
+  "grid_rate": 0.6699666804989935,
+  "rate_error": 0.00693306034189034,
+  "single_evaluation_seconds": 0.07697052000003168,
+  "diagnostics": {
+    "saved_density_bytes": 34816,
+    "retained_array_bytes": 39320,
+    "estimated_array_bytes": 8491136,
+    "maximum_local_partition_error": 2.220446049250313e-16,
+    "minimum_local_quadrature_defect": 5.995204332975845e-15,
+    "maximum_local_quadrature_defect": 1.3766765505351941e-14,
+    "maximum_local_free_endpoint_tail_bound": 3.409057176624908e-35,
+    "terminal_grid_mass": 0.8102124380794489,
+    "terminal_mass_interpretation": "Discrete aggregate grid mass, not the old active_mass or a global conservation certificate.",
+    "rejection_scope": "Local aggregate checks differ from the old per-cohort guards.",
+    "budget_scope": "Named array estimate for one full-window tape and matrix/vector workspaces; not process RSS or library caches."
+  },
+  "scope": "retained discretization diagnostic against exact affine law; no convergence-rate assertion or task-speed claim"
+}

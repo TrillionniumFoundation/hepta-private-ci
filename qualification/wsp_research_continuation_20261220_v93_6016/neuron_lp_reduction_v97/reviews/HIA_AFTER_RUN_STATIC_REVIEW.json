@@ -1,0 +1,39 @@
+{
+  "files": {
+    "reduction_common.py": {
+      "bytes": 3969,
+      "path": "/workspace/scratch/601614ff46a5/neuron_lp_reduction_v97/reduction_common.py",
+      "sha256": "0365ee1abbafccbb6f85b98cf974eb2243a962843555ff923043f125974e2196"
+    },
+    "reduction_entry.py": {
+      "bytes": 11236,
+      "path": "/workspace/scratch/601614ff46a5/neuron_lp_reduction_v97/reduction_entry.py",
+      "sha256": "a280433f6d2f93204b9a5bf3cc4d63767975cd24ee3c74021896c56778a46f5b"
+    },
+    "reduction_owner.py": {
+      "bytes": 9586,
+      "path": "/workspace/scratch/601614ff46a5/neuron_lp_reduction_v97/reduction_owner.py",
+      "sha256": "d82399278ed4495f2ab6bfabf354d0e29b40a9b872a49c166ebb6eb828e2f89d"
+    }
+  },
+  "findings": [
+    "Parent hard CPU46 and hard AS1GiB exist before Popen; child preexec45/46 and1GiB are legal, then only parent lowers to5/6 and256MiB. Initial parent soft5 is not misrepresented as child hard cap.",
+    "Original Popen child wait, explicit timed_out/interrupted/error flags and exit0 are all required for completion. Cost uses RUSAGE_CHILDREN delta and actual launch-to-return wall; PID/start ticks binding scope is explicitly conditional when live proc identity could not be sampled.",
+    "Child first-source/resource checks precede declared dynamic modules and then installs file/import/exec/network audit restrictions. Output read paths include parts/index/RESULT and official local attestations, permitting the intended full readback.",
+    "After complete parts/index readback a successful result must re-pass original40CPU/55wall gate. Final RESULT reserves44/58, and parent separately requires whole child45/60 plus32 complete artifact pins and unchanged source/input bytes.",
+    "32MiB is explicitly the self-imposed32-artifact cap; two child logs each separately4MiB and parent metadata are not silently included."
+  ],
+  "limitations": [
+    "No claim of adversarial same-UID isolation; fixed reviewed source and owned private paths are assumptions. Parent imports common before manifest-based source verification, as the explicitly selected fixed entry.",
+    "Finite CPU/wall budgets do not guarantee successful collection on every slow host. A signal during parent post-child collection can prevent a final COMPLETION file; outer process state/logs must remain authoritative and must not be rewritten as success.",
+    "Only these three integration sources were re-read; no new numerical proof, reducer correctness qualification, data scan, solver or model operation is performed."
+  ],
+  "model_calls": 0,
+  "remote_RPC": 0,
+  "review_scope": "three fixed owner/entry/common sources only; after preparation, no code import or execution",
+  "schema": "hepta.wsp.independent-static-carrier-review.v97",
+  "solver_calls": 0,
+  "status": "NO_CONCRETE_NEW_BLOCKER_IN_REVIEWED_CARRIER_SCOPE",
+  "task_imports": 0,
+  "tests": 0
+}

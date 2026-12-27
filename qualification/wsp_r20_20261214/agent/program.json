@@ -1,0 +1,321 @@
+{
+  "decision": "fit and validation top1 preservation, then validation pair loss",
+  "evidence_sha256": "73cd70608f2b93fbd59c28b26d0f9fa709d806a00c2bf0633ac45c7961320e41",
+  "exit": "inverse_and_retain_or_offline_review_only",
+  "inspection": {
+    "archive_sha256": {
+      "bounds.gz": "29d2105266194ac079b908e1f5b8f2fdfdf0b0906b4f21834026677371b3ba5a",
+      "latest.safetensors": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "market.json": "7ea4669c0dc7f6542d026d7e357f53c62be5b06e061667f6b5e4722f17254d41",
+      "market.npz": "94cb77e571be63c74f69ed294b3042740650fc1d5943cb94850ed4e2d6cb14e5",
+      "parent.safetensors": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "score1.npz": "d56cedb38ab2b5d4461559334ea053564040d130e5e2cfb469c2fd0bc6aa089c"
+    },
+    "base_identity_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "bytes": 9988,
+    "checkpoint_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "diagnosis": "TEST_SHARED_READOUT_SCALE",
+    "effective_operators": [
+      {
+        "mutable": false,
+        "name": "scorer.1",
+        "parent_shift": 0.006038992989792293,
+        "rank": 2,
+        "shape": [
+          4,
+          768
+        ]
+      },
+      {
+        "mutable": true,
+        "name": "scorer.3",
+        "parent_shift": 0.0019524193524842236,
+        "rank": 1,
+        "shape": [
+          1,
+          768
+        ]
+      },
+      {
+        "mutable": false,
+        "name": "ACT",
+        "rank": 1,
+        "shape": [
+          2,
+          64
+        ]
+      }
+    ],
+    "fit": {
+      "flips": 0,
+      "hits": 2,
+      "inputs": 79,
+      "labels": 76,
+      "lost_hits": 0,
+      "nll": 2.3601039270765574,
+      "pair": 0.8198367666597017,
+      "pairs": 1031
+    },
+    "fit_external_eighth": {
+      "flips": 0,
+      "hits": 2,
+      "inputs": 79,
+      "labels": 76,
+      "lost_hits": 0,
+      "nll": 1.9706968640684923,
+      "pair": 0.7020739880966483,
+      "pairs": 1031
+    },
+    "fixed": [
+      "encoder",
+      "scorer.1",
+      "ACT",
+      "bias",
+      "all other bytes"
+    ],
+    "forward_scope": "historical cached hidden states",
+    "max_source_logit_error": 9.600473163118295e-07,
+    "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "path": [
+      "frozen scorer input [7,768]",
+      "scorer.1 first four channels + LoRA",
+      "GELU [7,768]",
+      "scorer.3 shared scalar + LoRA",
+      "PRICE [7]"
+    ],
+    "prior_sha256": "21cc42b83a839159d3fbc0be9b682c53b83516384b31b8bd2f836acd4018edfd",
+    "schema": "wsp20.inspect.v1",
+    "tensors": [
+      {
+        "dtype": "F32",
+        "mutable": false,
+        "shape": [
+          1,
+          64
+        ],
+        "start_byte": 472,
+        "stop_byte": 728,
+        "tensor": "model.act_head.2.A"
+      },
+      {
+        "dtype": "F32",
+        "mutable": false,
+        "shape": [
+          2,
+          1
+        ],
+        "start_byte": 728,
+        "stop_byte": 736,
+        "tensor": "model.act_head.2.B"
+      },
+      {
+        "dtype": "F32",
+        "mutable": false,
+        "shape": [
+          2,
+          768
+        ],
+        "start_byte": 736,
+        "stop_byte": 6880,
+        "tensor": "1.A"
+      },
+      {
+        "dtype": "F32",
+        "mutable": false,
+        "shape": [
+          4,
+          2
+        ],
+        "start_byte": 6880,
+        "stop_byte": 6912,
+        "tensor": "1.B"
+      },
+      {
+        "dtype": "F32",
+        "mutable": true,
+        "shape": [
+          1,
+          768
+        ],
+        "start_byte": 6912,
+        "stop_byte": 9984,
+        "tensor": "3.A"
+      },
+      {
+        "dtype": "F32",
+        "mutable": true,
+        "shape": [
+          1,
+          1
+        ],
+        "start_byte": 9984,
+        "stop_byte": 9988,
+        "tensor": "3.B"
+      }
+    ],
+    "words": 2379
+  },
+  "limits": {
+    "aggregate": 0.04900116063007394,
+    "max_words": 8,
+    "original_row": 0.0020821878778443555,
+    "raw_l2": 1,
+    "research_row": 0.0486
+  },
+  "no_write_controls": [
+    "source",
+    "early177",
+    "external_quarter",
+    "external_eighth"
+  ],
+  "objects": {
+    "w17_choose.o": "3d1f09fdcf49dd2be5f4cbb3c875814601efed47ae19973b682fa0beb549d59f",
+    "w17_exchange.o": "cfbef4e7c7e3e9c49c420f279470e02c6668d43e28eb0dd6dbf3d7496e726708"
+  },
+  "operations": [
+    {
+      "columns": [
+        45,
+        110,
+        238,
+        589,
+        623,
+        670,
+        715
+      ],
+      "expected_sha256": "0f865c403d79059502d225f9f4b276d4830471ed9c234899083572e0b9323ce1",
+      "expected_words": 8,
+      "name": "keep8",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": true,
+      "role": "proposal",
+      "solver": "direct"
+    },
+    {
+      "columns": [
+        45,
+        110,
+        238,
+        589,
+        623,
+        670,
+        715
+      ],
+      "expected_sha256": "ac1f57ec117f75df5c71d5c5922b8218682e21aa9578a6c5bf523b1542b70134",
+      "expected_words": 8,
+      "name": "keep8_adam_pair",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": true,
+      "role": "matched_control",
+      "solver": "pair"
+    },
+    {
+      "columns": [
+        45,
+        110,
+        238,
+        589,
+        623,
+        670,
+        715
+      ],
+      "expected_sha256": "bc7678e41353642119881ff068c143d238cfd2e314251a5ac81d61bc62672300",
+      "expected_words": 8,
+      "name": "keep8_adam_energy",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": true,
+      "role": "matched_control",
+      "solver": "energy"
+    },
+    {
+      "columns": [
+        45,
+        110,
+        238,
+        589,
+        623,
+        670,
+        715
+      ],
+      "expected_sha256": "fae6d0b3aa010ccf5cc18b00adbbdbcc4a817b5f036e4caebbc0e9c27cf594b9",
+      "expected_words": 8,
+      "name": "keep8_adam_ce",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": true,
+      "role": "matched_control",
+      "solver": "ce"
+    },
+    {
+      "columns": [
+        45,
+        74,
+        110,
+        589,
+        623,
+        670
+      ],
+      "expected_sha256": "cf5079e4baa7b151e242a8806e76ab3164f135655d3a803781842bb5e0aa0edf",
+      "expected_words": 7,
+      "name": "free7",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": false,
+      "role": "proposal",
+      "solver": "direct"
+    },
+    {
+      "columns": [
+        45,
+        74,
+        110,
+        589,
+        623,
+        670
+      ],
+      "expected_sha256": "7a30982bfa8dc4c16bef0bf2a5aa2d5ef47129bdc5ce57c16b3e4683ec3cf4b0",
+      "expected_words": 7,
+      "name": "free7_adam_pair",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": false,
+      "role": "matched_control",
+      "solver": "pair"
+    },
+    {
+      "columns": [
+        45,
+        74,
+        110,
+        589,
+        623,
+        670
+      ],
+      "expected_sha256": "784dc9cf9922b5bc4ffde9df2a5e11d726450693a0b94aa9cbe3d63948228a27",
+      "expected_words": 7,
+      "name": "free7_adam_energy",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": false,
+      "role": "matched_control",
+      "solver": "energy"
+    },
+    {
+      "columns": [
+        45,
+        74,
+        110,
+        589,
+        623,
+        670
+      ],
+      "expected_sha256": "a4eb1d9cc09a23395df770e09c8f4909198389716e5307bfa95a1eae0e4f385e",
+      "expected_words": 7,
+      "name": "free7_adam_ce",
+      "operation": "A3_SUPPORT_AND_B3",
+      "protected_fit_contrast": false,
+      "role": "matched_control",
+      "solver": "ce"
+    }
+  ],
+  "postcheck": "test NLL, pair loss, retention, no-write comparators, new-day attestation",
+  "protocol_sha256": "29003d43c28efa6054c26ecb73a261f5a826db24f38eede71ce571b990203e92",
+  "registry_sha256": "64ee49495ea7dbe7c14ae0044422c582bc64b330f258d7021eec3669d6fc63c2",
+  "schema": "wsp20.price_agent.v1"
+}

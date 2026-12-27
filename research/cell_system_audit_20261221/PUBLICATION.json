@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.cell-audit.publication.v1",
+  "initial_main": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+  "canary": {
+    "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8779",
+    "tests": "original logic commit lifecycle test step success in source-head and base-merge; exact repository rustfmt pass; final CI tracked separately",
+    "logic_commit": "020701128df50632221f2c81f5c5ea9ece806256",
+    "formatted_commit": "f20712c54d9dc81a284d08dc4714d8e6e7784704",
+    "formatted_head_ci_observation": "CANARY_FORMATTED_HEAD_CI.json",
+    "main_refresh_commit": "bec173c5d5378d00ac06a0056fe4a3243c19b981",
+    "merged_main": "fb2dadf20d79ed579c9047da993c1f9ab5f3519e",
+    "identity_failure_record": "CANARY_NEW_HEAD_FAILURE_ZH.md"
+  },
+  "continuous_gate_pair": {
+    "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781",
+    "initial_source_commit": "c4727d0ba2c2aa70c1e0a7cf252b74a3c8c0b564",
+    "branch": "research/cell-native-gate-pair-20261221-aaa23",
+    "frozen_source_files": {
+      "driver.py": "9d254f4336d960284eeaa9e2dfd5b074d7d3da1ff274b955554232dfd947771f",
+      "run.py": "281141e1b51e04e3bff99b9f8fcbbfe12f1808b15c4aa9b3bcc07a0f272400de",
+      "verify.py": "70d8319f8908770430fc0b09fbbda081a178141560107dc74ed15e2542f19031"
+    },
+    "audit_protocol_commit": "bbd2f54b6c89bf841645c85e6f2d2eadc2811865",
+    "execution_status": "completed; original independent verifier FAIL preserved; single schema assertion corrected; independent saved-evidence verification PASS",
+    "total_native_calls": 18305,
+    "owner_macros": 6144,
+    "cold_replays": 12,
+    "cold_replay_new_native_calls": 0,
+    "scientific_seed_units": 1,
+    "archive_sha256": "e60a4afc2bc6ac23aafa82613a20f3c3aa70f0944f368f5e9d910c5838a41d6e",
+    "corrected_verifier_sha256": "4b070f52f9f841a1c81ab31ddb80fa891eb6481d76ec335e98d09b1f3358aaca",
+    "results_commit": "0e048321ea461dc12f34edc62d76e3ca60c998ab"
+  }
+}

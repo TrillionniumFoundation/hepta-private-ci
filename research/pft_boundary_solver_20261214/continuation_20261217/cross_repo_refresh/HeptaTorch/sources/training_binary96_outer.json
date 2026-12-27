@@ -1,0 +1,2279 @@
+{
+  "Torch_executed": false,
+  "actual_backward_calls": 237,
+  "all_complete_inputs_unchanged": true,
+  "cases": 96,
+  "complete_original_controller_resource_and_numeric_predicates_unchanged": true,
+  "complete_output_tree": {
+    "files": 7743,
+    "identity": {
+      "bytes": 1452521,
+      "sha256": "8209660885f88da5cbafff54d78017337455d3c6217e8993b57c1be15f88efff"
+    },
+    "path": "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/complete-output-tree.json"
+  },
+  "complete_results_equal": true,
+  "genuine_Saved_errors": 12,
+  "group": "/data/heptatorch-native-gap-r6-binary96-3397-native-replay-r148-v1",
+  "independent_readback_of_transports_pending": true,
+  "inputs": {
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/controller/actual-spec.json": {
+      "bytes": 73714,
+      "sha256": "eed4a6b2969fba8daeb93210458033f477d8356939a06ed4a2d51714d4a68570"
+    },
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/controller/basis-controller3368.py": {
+      "bytes": 10684,
+      "sha256": "3e08b964031a0db6327848e80a0c54978dc38f7f213e0e4428f74235ff8aa183"
+    },
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/controller/basis-spec3368.json": {
+      "bytes": 56604,
+      "sha256": "50b2495f7f11942817b24182f9549956df6cbf09beff74656665d6d6ae21233e"
+    },
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/controller/controller-inverse.json": {
+      "bytes": 7822,
+      "sha256": "09ba78e6ed5c648bd99e5ae4ac3022f9a32334bd30f964094fe5e62b51cc6d90"
+    },
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/controller/run.py": {
+      "bytes": 12880,
+      "sha256": "29b05b5aec11f85fadc6bcf17cf14dde97cb1b12777318b2d549c4d12ae7aae1"
+    },
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/driver.py": {
+      "bytes": 10670,
+      "sha256": "412cf6c0a9876245de9362dcf3323f07f172ae42e35c036a09610a81d9dc05e5"
+    },
+    "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/request.json": {
+      "bytes": 414115,
+      "sha256": "b4c095acc5e872f5acff0472773924b20af788eb812c5c899f253374a94e4fa9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/README.md": {
+      "bytes": 1733,
+      "sha256": "14304cc9089576b24aa344b2a8594095cd3f1604f3333967911a0f1997039097"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/admission-inverse.json": {
+      "bytes": 20429,
+      "sha256": "604d95c2767c5e15355e574f5f1afe84709f5c80b472cc29a38804c29002fff5"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/admission.py": {
+      "bytes": 23042,
+      "sha256": "cb0de252f6582fcaf5c8057108bb1650e4227b6cab505130c4ad4e44c25fa57c"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-admission3227.py": {
+      "bytes": 6756,
+      "sha256": "0d770ea40d00c4f2e8dde32cfde266448137b0031a652c3137fdd694a51e75e3"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-admission3271.py": {
+      "bytes": 11492,
+      "sha256": "d813b90dafc99ef8558f9174e960b3187746a0cf4adf7f997e52854cc1536351"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-admission3368.py": {
+      "bytes": 14770,
+      "sha256": "05daa0fa2f6b965c8375878bba47ee2ee56ce1f6232e11f5e3e0a60c99df63e8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-admission3395.py": {
+      "bytes": 17598,
+      "sha256": "a4f94a1fce5d7182ce20a47186bef71e75c0db3ef517a22a0570c363f4c24e6e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-binding-wrapper3395.py": {
+      "bytes": 1519,
+      "sha256": "334395cd11e24f14d8cd83c02f554ae9b94d6fe2ff356ad3b543a5fb435b56c2"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-binding3168.py": {
+      "bytes": 8219,
+      "sha256": "4f9f0fcc9d27e22afb7ad58b6abfd1d627c29c7f829e2e7b712ead60bc31c498"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-binding3271.py": {
+      "bytes": 9851,
+      "sha256": "45572605bce58039e1974157b275d530da05ef23d156df03c0e70fc197680e81"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-binding3368.py": {
+      "bytes": 10724,
+      "sha256": "6ff7fadc2f2d5b4bac9c94d48a62ffbcb1792528f24fe6dceb476e19dfba0385"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-binding3395.py": {
+      "bytes": 10810,
+      "sha256": "3fc57a9ab038736e3c770759a8edb5eb76c216c844c87a362f9e6693441eb937"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-check3368.py": {
+      "bytes": 3636,
+      "sha256": "f63cc9eee8348cff8fc4589af07781f4b1c3db45e11a2777ec254099d2609b34"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-check3395.py": {
+      "bytes": 3640,
+      "sha256": "0f24b4c117d2188930c04948ba3d574ce2502f0fb5ce50b86d9b3f2c10f6bfaa"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-cold-contract3368.json": {
+      "bytes": 21350,
+      "sha256": "6df3a9c07e25d1c2a09bed84b3ed744c67f9a56dbcdc6a872f681e9f63a5eb6f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-cold-run3397.py": {
+      "bytes": 17040,
+      "sha256": "363f50bc6eb9cee63114f09e30a0dbefa56626fa37c2b44e7b2da8c36568f966"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-observe3271.py": {
+      "bytes": 3950,
+      "sha256": "daaa1506c04709f923fd7127c6e4fda872e2c47b2e7bfd8f11aca7a32495d68f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-observe3368.py": {
+      "bytes": 4622,
+      "sha256": "74bebc8a699b24ede0190ffd0295d939cd2dbf28d266434b488ef4a8f2c12fb5"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-observe3395.py": {
+      "bytes": 5122,
+      "sha256": "cc40a9120ad5cc882e09e3badfe93dff1a17ae99522248a00de712b2b1f64219"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/basis-source-lock3271.json": {
+      "bytes": 32276,
+      "sha256": "6966f199d2e75abbb1b722c584b24402da5c56e305d3a30c79d05bf1473a8621"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/binding-derivation.json": {
+      "bytes": 3856,
+      "sha256": "a8506f2f8bcaee4747e73e24681dab4e1b8d7bc5692e936c66d20e3e5fbc21e8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/binding-wrapper-inverse.json": {
+      "bytes": 1398,
+      "sha256": "9b9aa7676cafc31f66e23de3aa595b49c6b65f9c6c4acaa65d0dde4f8192de82"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/binding.py": {
+      "bytes": 1685,
+      "sha256": "a4f255d1cf98ecb0efb8fa8b0d873a109a87a26e00df433d1afce541bf8a08e0"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/check-derivation.json": {
+      "bytes": 2313,
+      "sha256": "26adbb6ff9d327cd36c4262dcd44334c3a3b198ce3e080c1228fceb4d0003a90"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/check.py": {
+      "bytes": 4633,
+      "sha256": "8eb151505deaa535848a69d5fdc2e918e4bba2acc9ddfca2622122cabd78f981"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/cold-contract.json": {
+      "bytes": 77399,
+      "sha256": "e3ba44d33d7942cc383feb525f7ac1b1f24037781816febdb407ac25eade1b4a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/execution-lock.json": {
+      "bytes": 1209,
+      "sha256": "2d260f508f31a7f3324449019e746fcc3fbc9b5753ef83c2a1fa48cf0468d80b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/observe.py": {
+      "bytes": 5270,
+      "sha256": "8ad18ad8a4f41ba9a7e8520ce3c170cc3c9b4dda8238e4b3ee1b9bf3b18a6647"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/observer-inverse.json": {
+      "bytes": 1904,
+      "sha256": "98e03bf432eb7309f73beb81eb1cf6df764108cbf32a07f3b4ed50bf358993cf"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/observer-source-lock.json": {
+      "bytes": 7726,
+      "sha256": "04c9d5fd3155b655dcaa46e4c6a59a84202ad57d85f6d40d99a84e8ee19fdb74"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-admission3271-inverse.json": {
+      "bytes": 11219,
+      "sha256": "2c38b530e81e8ceff37ec2017eb0e4e084b5f58ad956b56b226eccfb5e6b0880"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-admission3368-inverse.json": {
+      "bytes": 19944,
+      "sha256": "0365590fa7a5ac63b5570f59fb3c81afbeaabf1db766b16728f5cc5d50adfadc"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-admission3395-inverse.json": {
+      "bytes": 10099,
+      "sha256": "6c46bf3fb851e2bf152015921b3c43e800a557e3dffa196edbca1ea6c7e34189"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-binding3271-derivation.json": {
+      "bytes": 14138,
+      "sha256": "1bad5bdf50e5d9590af386e0b19a56b88fc941a7049f8c85fa4e5559374c6e2c"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-binding3368-derivation.json": {
+      "bytes": 12511,
+      "sha256": "3f59704f3d7085358c8e72ab251930822d75c629830a66e36f748c02de645a9a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-binding3395-derivation.json": {
+      "bytes": 3654,
+      "sha256": "f23a888e9857e8ba5d0923e2c44167f5355c06c1626742d54d7e74a11fefee8e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-check3395-derivation.json": {
+      "bytes": 918,
+      "sha256": "c3d9c541adbe53e6f41f1d25f00da0331ce86821a2ced644ff3924fd9ee8b33e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-observer3368-inverse.json": {
+      "bytes": 2351,
+      "sha256": "c0edd6626944f343b55fe19d98ac861b6d00708aa49e70932d31fcc675b87a77"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original-observer3395-inverse.json": {
+      "bytes": 2974,
+      "sha256": "f4aa7484b4bd46d7e1a09fc79ffe18a1164cc551b6f1b38122abfc6700fd7048"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/README.md": {
+      "bytes": 1816,
+      "sha256": "4a7acd1b47b184fb82fd09e096a54cfa6801640f4c3e29f85d60429166cd81af"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/admission-inverse.json": {
+      "bytes": 10099,
+      "sha256": "6c46bf3fb851e2bf152015921b3c43e800a557e3dffa196edbca1ea6c7e34189"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/admission.py": {
+      "bytes": 17598,
+      "sha256": "a4f94a1fce5d7182ce20a47186bef71e75c0db3ef517a22a0570c363f4c24e6e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-admission3227.py": {
+      "bytes": 6756,
+      "sha256": "0d770ea40d00c4f2e8dde32cfde266448137b0031a652c3137fdd694a51e75e3"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-admission3271.py": {
+      "bytes": 11492,
+      "sha256": "d813b90dafc99ef8558f9174e960b3187746a0cf4adf7f997e52854cc1536351"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-admission3368.py": {
+      "bytes": 14770,
+      "sha256": "05daa0fa2f6b965c8375878bba47ee2ee56ce1f6232e11f5e3e0a60c99df63e8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-binding3168.py": {
+      "bytes": 8219,
+      "sha256": "4f9f0fcc9d27e22afb7ad58b6abfd1d627c29c7f829e2e7b712ead60bc31c498"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-binding3271.py": {
+      "bytes": 9851,
+      "sha256": "45572605bce58039e1974157b275d530da05ef23d156df03c0e70fc197680e81"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-binding3368.py": {
+      "bytes": 10724,
+      "sha256": "6ff7fadc2f2d5b4bac9c94d48a62ffbcb1792528f24fe6dceb476e19dfba0385"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-check3368.py": {
+      "bytes": 3636,
+      "sha256": "f63cc9eee8348cff8fc4589af07781f4b1c3db45e11a2777ec254099d2609b34"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-cold-contract3368.json": {
+      "bytes": 21350,
+      "sha256": "6df3a9c07e25d1c2a09bed84b3ed744c67f9a56dbcdc6a872f681e9f63a5eb6f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-observe3271.py": {
+      "bytes": 3950,
+      "sha256": "daaa1506c04709f923fd7127c6e4fda872e2c47b2e7bfd8f11aca7a32495d68f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-observe3368.py": {
+      "bytes": 4622,
+      "sha256": "74bebc8a699b24ede0190ffd0295d939cd2dbf28d266434b488ef4a8f2c12fb5"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-source-lock3271.json": {
+      "bytes": 32276,
+      "sha256": "6966f199d2e75abbb1b722c584b24402da5c56e305d3a30c79d05bf1473a8621"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/binding-derivation.json": {
+      "bytes": 3654,
+      "sha256": "f23a888e9857e8ba5d0923e2c44167f5355c06c1626742d54d7e74a11fefee8e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/binding.py": {
+      "bytes": 1519,
+      "sha256": "334395cd11e24f14d8cd83c02f554ae9b94d6fe2ff356ad3b543a5fb435b56c2"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/check-derivation.json": {
+      "bytes": 918,
+      "sha256": "c3d9c541adbe53e6f41f1d25f00da0331ce86821a2ced644ff3924fd9ee8b33e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/check.py": {
+      "bytes": 3640,
+      "sha256": "0f24b4c117d2188930c04948ba3d574ce2502f0fb5ce50b86d9b3f2c10f6bfaa"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/cold-contract.json": {
+      "bytes": 26326,
+      "sha256": "bea44a2c8b31a909fdc105720402c28c0201d67f60b41062f47e77ce0b437518"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/execution-lock.json": {
+      "bytes": 1210,
+      "sha256": "5eab42505342109fe43c55ae745e47d2a8cc837551d6e70c7de933c1885dbd7d"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/observe.py": {
+      "bytes": 5122,
+      "sha256": "cc40a9120ad5cc882e09e3badfe93dff1a17ae99522248a00de712b2b1f64219"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/observer-inverse.json": {
+      "bytes": 2974,
+      "sha256": "f4aa7484b4bd46d7e1a09fc79ffe18a1164cc551b6f1b38122abfc6700fd7048"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/observer-source-lock.json": {
+      "bytes": 2173,
+      "sha256": "2d3e7ac8e71f3286894ebba51f6349841d603ae32bbd3437c117dab13cad8c8a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/original-admission3271-inverse.json": {
+      "bytes": 11219,
+      "sha256": "2c38b530e81e8ceff37ec2017eb0e4e084b5f58ad956b56b226eccfb5e6b0880"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/original-admission3368-inverse.json": {
+      "bytes": 19944,
+      "sha256": "0365590fa7a5ac63b5570f59fb3c81afbeaabf1db766b16728f5cc5d50adfadc"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/original-binding3271-derivation.json": {
+      "bytes": 14138,
+      "sha256": "1bad5bdf50e5d9590af386e0b19a56b88fc941a7049f8c85fa4e5559374c6e2c"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/original-binding3368-derivation.json": {
+      "bytes": 12511,
+      "sha256": "3f59704f3d7085358c8e72ab251930822d75c629830a66e36f748c02de645a9a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/original-observer3368-inverse.json": {
+      "bytes": 2351,
+      "sha256": "c0edd6626944f343b55fe19d98ac861b6d00708aa49e70932d31fcc675b87a77"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/original3395/source-lock.json": {
+      "bytes": 35033,
+      "sha256": "4b1d207b1c7def031429706c5f92ef6b6cd39931a3a0f011e65e0e42dad65811"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/source-gate-preservation.json": {
+      "bytes": 1020,
+      "sha256": "19c0c02feb8d6e13b932e8650f1d6b17147fdba60c969d3a8b70ec849959cce6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/combined_training_owner3397_shared_r148_v1/source-lock.json": {
+      "bytes": 43391,
+      "sha256": "3aab1b553d385dca38b797d017faabab74f0c16d249dcd647873883412b57f13"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/common2699_f64_factory_successor_v1/engine.py": {
+      "bytes": 9561,
+      "sha256": "347eeb1b6388f0e95c0083202fdd7bfdd814a1ad4f486e5dd45994ea9ca20adc"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/common2699_f64_factory_successor_v1/model.py": {
+      "bytes": 11341,
+      "sha256": "d79fd3fe4fea78da37b314f3176a24ae3616f355f503f7c39e8c42bbc6dd076f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/common2699_f64_factory_successor_v1/source-lock.json": {
+      "bytes": 6780,
+      "sha256": "fd0766e164a310f9b7873c3152388d2a1342476edb817d11115dd11dfe56cd18"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/common2699_f64_factory_successor_v1/transport.py": {
+      "bytes": 2868,
+      "sha256": "d1eb6550440e610fac48db70843d7d59ede9c601ed6c82bd828c152a78622d44"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/common2711_f64_seed_version_probe_v1/reference.py": {
+      "bytes": 5962,
+      "sha256": "948abede8a38607d6df27dda4d9919ef29d7c6675aa6090b69f4c3f1052ce962"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/adapter.py": {
+      "bytes": 1107,
+      "sha256": "12ec57a21d3cd9b12e09eac71f6822240054f4ce0209625e877d8d8186beed43"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/binding.py": {
+      "bytes": 3334,
+      "sha256": "b1c07edffc218ca83ca92a8db1a7e3298e776a093b592e49092584c390a52e14"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/check.py": {
+      "bytes": 4500,
+      "sha256": "6c1b590521fc44a460a3e8744929766da444da55f86ddeebe6d6c3c0c95d4567"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/derivations.json": {
+      "bytes": 7251,
+      "sha256": "7803bbc019d9fadbf801e9270ffe796e5416ef3e943cee8215d286bc9bd26195"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/execution-lock.json": {
+      "bytes": 368,
+      "sha256": "8b7daa04d6bd501a7c774cb091186c5ebef9b620406a5c6c7ab324a699a9e861"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/observe_build.py": {
+      "bytes": 1052,
+      "sha256": "c7925a1e882d26777435272079e2ae5a9c54cdcc065e9ac6b9f34f145f071c55"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/paired_readback.py": {
+      "bytes": 3486,
+      "sha256": "18c845efe7df1fbef1aa21de61e3681b9678983b4ce7f09ccf8dd49c096507b3"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3150_native_v1/source-lock.json": {
+      "bytes": 30474,
+      "sha256": "cf9ce92bacef21e6c24e0ebb836cb99e921792c8b07dabbc7347d816ff5501c0"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/adapter.py": {
+      "bytes": 1107,
+      "sha256": "12ec57a21d3cd9b12e09eac71f6822240054f4ce0209625e877d8d8186beed43"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/binding.py": {
+      "bytes": 3180,
+      "sha256": "3f540e9641b1af922a37a1e42e29997b653cdf099df5faeaf75ec0167fc91168"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/check.py": {
+      "bytes": 4580,
+      "sha256": "2107a729f8d7baa605231f2c1726a96c4e7ac771aa7403da239baee800920543"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/derivations.json": {
+      "bytes": 9147,
+      "sha256": "5ccf13baacf9a951e69a593431ee750e7a449f4a0ab1cc3600a40c03307e0d07"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/execution-lock.json": {
+      "bytes": 368,
+      "sha256": "9efc32cb0e94404dd6bb13f6d280cf0a3e98bcb79483ab134ef3f4b0da3afa20"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/observe_build.py": {
+      "bytes": 1027,
+      "sha256": "959214958cc28acd95777b7c78da06b8ff143b3698578fd3e10d5e15ab19f0aa"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/paired_readback.py": {
+      "bytes": 3333,
+      "sha256": "9a1f4fbcc66cdec0ac5d98bc1337ba380fc56b3ed81ed1a50b45b0173a9cbe14"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3152_native_v1/source-lock.json": {
+      "bytes": 33060,
+      "sha256": "427134ea8bfa1d2aa2d3b33973cd2e0b4ebaa4536bc8be6a332af2429c18c7bf"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/adapter.py": {
+      "bytes": 1107,
+      "sha256": "12ec57a21d3cd9b12e09eac71f6822240054f4ce0209625e877d8d8186beed43"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/binding.py": {
+      "bytes": 4058,
+      "sha256": "45891cd0de4936364e530f55004d29040dfd2d32abe7907806fdb28168aa14bf"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/check.py": {
+      "bytes": 5232,
+      "sha256": "4cafb06d0324ca2350d42363e3595c7f501520267634c53d6fb3f700446b6004"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/derivations.json": {
+      "bytes": 14365,
+      "sha256": "11789957ea264a9a7c02ee8e6f01c65e68473239a369e8d1cabcc86aa93de256"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/execution-lock.json": {
+      "bytes": 355,
+      "sha256": "6a2713eb654dc8edf872491add6e36ccf97c31f051b514dc8abbeef38b91b734"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/observe_build.py": {
+      "bytes": 1037,
+      "sha256": "f43ba89e354c1339c75aa7c873c0e28bc1eb05457220b9edff9914b5cf1c2fdc"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/paired_readback.py": {
+      "bytes": 7191,
+      "sha256": "46fb9af3c3ae7e984b448c21401b70e0432d22fff08630ca9284af6ffb8b6756"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current3168_native_v1/source-lock.json": {
+      "bytes": 89812,
+      "sha256": "49b134f3b262ed115f22d417c9fd97f4700309929d00e751bf729d6ec906a3e9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_clone3143_v1/binding.py": {
+      "bytes": 3083,
+      "sha256": "e34458cb85e2a300b702f6779f341e31d096f5c4b63f333af0e8ba18e3896b39"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_clone3143_v1/paired_readback.py": {
+      "bytes": 3506,
+      "sha256": "a8eb1df8264f7e87b838117055ba77074a53f2a92be7463615f80e99754fa1b4"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/adapter.py": {
+      "bytes": 1107,
+      "sha256": "12ec57a21d3cd9b12e09eac71f6822240054f4ce0209625e877d8d8186beed43"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/binding.py": {
+      "bytes": 3420,
+      "sha256": "5b5ee0005ab6d3f08f4b67cdf2a2e37c22db9b218fcd05d12cdc903222265bca"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/check.py": {
+      "bytes": 5039,
+      "sha256": "497ccff00a1201797b1236bff109d902c9f07d5c761937528e28771dc4f954b9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/derivations.json": {
+      "bytes": 20813,
+      "sha256": "14efc288e4d5560ad8bffe608e7780258c5c42f0f49918e3734f30e2e4b10e28"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/execution-lock.json": {
+      "bytes": 380,
+      "sha256": "ac91be838035e5a7b43114e9de744dff52ac44e28cfc4131ceb851a5635e6c71"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/gate_stage.py": {
+      "bytes": 939,
+      "sha256": "af88686cbafa802880049142d767e88ed9cd7cef26fbbe8715ec2d333f174cc3"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/observe_build.py": {
+      "bytes": 1088,
+      "sha256": "62d519ede7033b767b2205ae613d7880b8d3120f3c51c0a8fea324f6791c58e6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/paired_readback.py": {
+      "bytes": 3573,
+      "sha256": "5c0398a1f8bf9bda90bb8ce2446de2491f4373fde2de92600725c4124c8a5a9a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/run.py": {
+      "bytes": 899,
+      "sha256": "eb01f803c7328d292a1f614558b3ec188ebe59a1becb21fc61895742e3d0f3ae"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_sgd3147_saved_v1/source-lock.json": {
+      "bytes": 28118,
+      "sha256": "b6def439af12a03122b146c425add5e1e68c09ea192b48f218a8d2772989b836"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/adapter.py": {
+      "bytes": 1107,
+      "sha256": "12ec57a21d3cd9b12e09eac71f6822240054f4ce0209625e877d8d8186beed43"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/binding.py": {
+      "bytes": 4213,
+      "sha256": "296bc3908c353be3a4157751aa362fdc2884bb938f9048ae933de4c15c111172"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/check.py": {
+      "bytes": 4933,
+      "sha256": "2781fe0513e6ac73ce89ea7b03fa0a9bbcf7663ac6c03d9ee49de5379f81a0cc"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/derivations.json": {
+      "bytes": 10919,
+      "sha256": "349e3db0e9b52e59f425ca8b37357fc18f7f875b80d3e5167a9172214f15ca7e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/execution-lock.json": {
+      "bytes": 371,
+      "sha256": "b301a0e7ce03611b682a8a73403b0caadcad561961eb413179008f91be8835c3"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/gate_stage.py": {
+      "bytes": 925,
+      "sha256": "d24e66d372248ca0031269aae484a1048c24f6c82689f426025c4b0414c6d670"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/observe_build.py": {
+      "bytes": 1072,
+      "sha256": "33fbb2cb7c2cc69e059cfeaaeb8e9cabdfb45b28ff635d82ee78f693ae70fb93"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/paired_readback.py": {
+      "bytes": 3415,
+      "sha256": "54a0916c0bb3b7e198709a30f7a8de2d9d22273198b3e35974a669a922137041"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/run.py": {
+      "bytes": 885,
+      "sha256": "67c9efe80acb2290496e47137059610e2141a8da4c839490cc6fe13a3d24d966"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_f64_zero3146_sgd_saved_v1/source-lock.json": {
+      "bytes": 25439,
+      "sha256": "69a0996cea83f7f182da55f2f03854a0a45f25277e9e3d8dbfb463fb2a09cd22"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_runtime_process.py": {
+      "bytes": 9586,
+      "sha256": "36e3432deac48085ba0586c85547cee8432d1533c5915238db2439b43dbca523"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/current_saved3125_ad48_v1/binding_patch.py": {
+      "bytes": 14449,
+      "sha256": "e7e080244a21165c9cf069f666374c69acfeefe752ef8f343a296d34a4778d20"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/differentiable_view_native_review/owner_client.py": {
+      "bytes": 9780,
+      "sha256": "dee3e4cb25ee1e5e06513e2f33478fbe274d9510ce2aaab9525815c72312946b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/differentiable_view_native_review/protocol.py": {
+      "bytes": 4215,
+      "sha256": "7a30d7bca140e3a4cc9d63a3e6930b92d2ffd60ad4503895419d8a63e67c8bd9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/binding.py": {
+      "bytes": 7323,
+      "sha256": "b1db8fec245232e136c06ba4e580bfcd383e4685c384412eb318489f80d79d9b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/cases.py": {
+      "bytes": 955,
+      "sha256": "fcc59b1be96c766803e92f07e6a5feb0b5f71da09de3a0d4de5aa4a12ef6fdbe"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/collect_reference.py": {
+      "bytes": 750,
+      "sha256": "b0872fbe5415e0b3ec94d7ce129c03115717090f3ef4cb4f849754d7fce13ed8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/engine.py": {
+      "bytes": 6660,
+      "sha256": "feb77a435103a2692af0d81666d490319bc49c44e9842a2e541f42c260433a57"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/inputs-lock.json": {
+      "bytes": 998,
+      "sha256": "71d259c721f5902842233440521e4b31cb85852573b5fbba059ff24fab201802"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/model.py": {
+      "bytes": 11002,
+      "sha256": "e82f6894c4cafe61982f41f205fd256e96777ecceeadc910f6c9ed004e500b79"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/reader.py": {
+      "bytes": 6544,
+      "sha256": "436a047bf32fe716b37733e25fc5c3e745d79ae1f7b8f805c04669d22ce99d08"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/reference.py": {
+      "bytes": 3337,
+      "sha256": "0bbfe3db575c9679597cc791039207da010435c7c52a2f6e4b106792f49d5b64"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_clone_autograd_smoke_v1/run.py": {
+      "bytes": 6530,
+      "sha256": "0ff7820f230d4141099690a94a90418e4aa156b451c141bff19c70335852af73"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/binding.py": {
+      "bytes": 2964,
+      "sha256": "8ce0c3eaec69aeabd579d024e4ffe31fe30c8bec6212854a9d81afc5be8c4faa"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/cases.py": {
+      "bytes": 75043,
+      "sha256": "3ff380692e82b3f7fd5b750b74d4b0b1bcdf899a8e5790fec6df52d52c770dc9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/collect_reference.py": {
+      "bytes": 750,
+      "sha256": "b0872fbe5415e0b3ec94d7ce129c03115717090f3ef4cb4f849754d7fce13ed8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/engine.py": {
+      "bytes": 9269,
+      "sha256": "8b6cd9292b82ffc9f819fb9e60c66ecad381ff5369838d7a8c4f6d4984ad4390"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/gate-lock.json": {
+      "bytes": 2313,
+      "sha256": "48e343c6c163c6f7129de1a94f92f35673caf8a241fbb4cd549bd1b108fe0abc"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/gate_stage.py": {
+      "bytes": 4479,
+      "sha256": "ebdb1166311b07497281e162f970d5e9c7483ed0b003c5f17adb82395751a9c4"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/inputs-lock.json": {
+      "bytes": 2161,
+      "sha256": "3e09c27ea5c7b67a11b5f885b49fe5b0583010ffb169191c83b8c84d9622826a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/model.py": {
+      "bytes": 10843,
+      "sha256": "ca746215f57d97123967f52c61a9ebbfd1cf0e5bc147cbc48e64a0b2fc67da76"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/reader.py": {
+      "bytes": 13448,
+      "sha256": "5111ca4712d77a619fe594022ec420f7de78334cf9c2d1d895c16d98be6440fb"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/reference.py": {
+      "bytes": 11029,
+      "sha256": "7abb052af8d20678919fa65466bd9bcc7e198c83ace97aa9c44991391f4bf1bd"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/reference_preflight.py": {
+      "bytes": 3444,
+      "sha256": "aa61a8aa22b667c5ce45a3e0a1fe17e4d6a50da50f71d0ca3eb298f02518ac72"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/reference_stage.py": {
+      "bytes": 8114,
+      "sha256": "e259ea4e78e6a6e934945d38c43d35e2fb0c9198b505f35cfa614d651fc694e7"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v1/run.py": {
+      "bytes": 5243,
+      "sha256": "33d2eba36e0d5d2b3553dd7f2d6c470c08474ddc62d4587b6636131db986ef7b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v2/adapter.py": {
+      "bytes": 4860,
+      "sha256": "2ec43bbc0a4c6d53aa62353b42ec6b1bfec5c77f4fd32d6e1115048acbb85f91"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v2/check.py": {
+      "bytes": 5875,
+      "sha256": "b10cd4b6ddfc1ec322e138a18cdf0bd6cf20a4243e0b6537e05479211de68e6e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v2/gate_stage.py": {
+      "bytes": 270,
+      "sha256": "aa20b347b7a60c24bf8c30a1acf18a78146b71c305bdaa23690b43b3d7cfe452"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v2/run.py": {
+      "bytes": 294,
+      "sha256": "8a91363e7faa5d9fe50fa39315db8c413dc96b7866f8b70561d41726a886679d"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v2/source-lock.json": {
+      "bytes": 2434,
+      "sha256": "7ffe5875d1eb09d58be100317f361224b7cbec628ab4f335d02b25fef636954a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_inplace_ad_saved_v4/lifetime.py": {
+      "bytes": 9554,
+      "sha256": "31157a076fb3605640703a466adcebb8ef90491e39a5d7e438e490160552b1bb"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_sgd32_fixed_reference_r58_v1/basis-application32.py": {
+      "bytes": 16520,
+      "sha256": "1103b0c9c4bf4cd2cbb7765c98553f2dd62f54f5ae08b98988def5c5a286267e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_view/cases.py": {
+      "bytes": 10856,
+      "sha256": "f8086cc7db4d6bff4ea2ba5a487523d3fc76ae6f7bf6c51aa007d03160e2dfb2"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_view/legacy_successors.py": {
+      "bytes": 34532,
+      "sha256": "d07fcfcc0429161ea876a28259f6acc02a8cf2a7c1b8f2113f16a240a39b7dc0"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/f64_view/native.py": {
+      "bytes": 27876,
+      "sha256": "8c2c49b9c12369e4cddfce12feb7ec9a0525208c9a9421174e0be831572ee0cb"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/half_logical/__init__.py": {
+      "bytes": 83,
+      "sha256": "4c5fbdf0c7f8da54986ba8c0aef475abc92284941bcf215c0545a3528dc8b8fb"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/half_logical/native.py": {
+      "bytes": 29406,
+      "sha256": "9c2cd19a5bb04eaa037f5905a52bce2dcc31042101f72d07e71205745160a14f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/half_logical/reference.py": {
+      "bytes": 10182,
+      "sha256": "5bb6a3804717968dba37f3174809a7c1eee5b225f0a3085b44fcec7656155528"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/numeric_predicates/__init__.py": {
+      "bytes": 84,
+      "sha256": "7d9b42b2f3b86a533773fdb030f2cb539632f68ffdb22874a5071d0a4cc1b64f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/numeric_predicates/cases.py": {
+      "bytes": 5237,
+      "sha256": "e69bebed091db88ef81eda2ea2052af6b2d88c74840909ee27e2cbdf6a9ec694"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/numeric_predicates/native.py": {
+      "bytes": 12082,
+      "sha256": "c0e9d1ba6f0dac5499f091333611a5bea0fb6f4a25e74faa39f35486fd404d2d"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/rankn_float_unary_v1/reference.py": {
+      "bytes": 10635,
+      "sha256": "db6498310fad9bb61468efd279a4c25829934007dfd468eb7cadb6945daf97ce"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/rankn_float_unary_v1/reference_identity.py": {
+      "bytes": 5172,
+      "sha256": "cfcbc286fa7b06c5e0131d7c59422924bb7faa8412a47e845b9b6021108e71c4"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/rankn_minmax_v1/reference.py": {
+      "bytes": 9248,
+      "sha256": "39c9c306ed9ff2261e51bd9083599bfba9f33ff41bde9d58f69164ed44f65439"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/typed_relu/run.py": {
+      "bytes": 21343,
+      "sha256": "4bcaad8ebe594c7e09985159f0f13c5ab3f18fbc43cdb0b03c9a5dde08789edf"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/binding.py": {
+      "bytes": 7455,
+      "sha256": "d0008066df4fcec5a77017340b0b58456f2b565aa78becc2120c919838dc35a0"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/cases.json": {
+      "bytes": 48865,
+      "sha256": "a77a61bb089eb6117228bd64553ad36c562d8508a0b2e0dcc2803e5f2643e013"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/cases.py": {
+      "bytes": 2434,
+      "sha256": "419b13288862bdcab51e1d94bf679eeed7cfb1fd5e702019208edcf08b6f0667"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/check.py": {
+      "bytes": 4265,
+      "sha256": "daa257b98ea888b538b9e530fa613cd81b5898f11e8d083927a65eb8e5bce408"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/check_reference.py": {
+      "bytes": 2643,
+      "sha256": "1591771e00004fcf84932cce1ff9bf034e6b2e240cc5529346e353d4a389c46f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/collect_reference.py": {
+      "bytes": 750,
+      "sha256": "b0872fbe5415e0b3ec94d7ce129c03115717090f3ef4cb4f849754d7fce13ed8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/engine.py": {
+      "bytes": 4356,
+      "sha256": "927e23cb0a55d77f42366773141646434bd9ee8220f76be70d8aab3f1871f2ff"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/official-streams.json": {
+      "bytes": 5966,
+      "sha256": "67c2938efd6eae7e87ac580dcd326e358c6a698208c40d0a7dd981647cf463a5"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/official-terminal.json": {
+      "bytes": 732,
+      "sha256": "3b130e0a9248bb8677252fabb8f3f443d225ff6f8600458f1652c494c6c52a64"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/official.stderr": {
+      "bytes": 1614,
+      "sha256": "ad4e917874b4d100993c835c177a6c8c020dbd4a84e99da8d2e60bbc35d37b32"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/official.stdout": {
+      "bytes": 251,
+      "sha256": "f60cc84ff2bf6ac58c4f05cf4fedd650917fe0c306926582f929d76b2c01e44a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original-torch/autograd/graph.py": {
+      "bytes": 43905,
+      "sha256": "84a49d0a7e3fa695d1d0dd3bf49d696213fdc026626a2ab5f33bb5fcbbf0c44b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original-torch/include/torch/csrc/autograd/functions/accumulate_grad.h": {
+      "bytes": 15622,
+      "sha256": "ddaf7ca3b5d097fd0cb0a0de87c12ec3a707aac7b1a0bd67316eae86ea9d0a2b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original-torch/include/torch/csrc/autograd/utils/grad_layout_contract.h": {
+      "bytes": 3168,
+      "sha256": "fa6f24fed8c3541740950e87abbf78b58c5220b33a47f35632f28564df74f905"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/processes/actual-reference/runner.json": {
+      "bytes": 1363,
+      "sha256": "0eeeb311be5aa8206f85e4ad825924ffc53ee35d7b27c1c566e83dcb1b3575e9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/processes/oracle-before/runner.json": {
+      "bytes": 958,
+      "sha256": "92a0a968199544654948861683f7d7e4f05ff34689c59def07e9321762b78f83"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/reference/process.json": {
+      "bytes": 743,
+      "sha256": "29637219552025061449f83be1e87826dd89d180307beccfe30b126848fb4195"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/reference/process.stderr": {
+      "bytes": 537,
+      "sha256": "11c6b94979484beb92baac34bcecb0a5196a855b74018a44639958f3ee776535"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/reference/process.stdout": {
+      "bytes": 177,
+      "sha256": "70ea7523c66f3d7591562d6bc3acb9874db7f255f2fa047259113b6e7fc62b8f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/reference/report.json": {
+      "bytes": 6221,
+      "sha256": "7ff0cce7afbba387bf460720745c427cc50176d1708ea3a3e54cc5cd6bb73651"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/original/report.json": {
+      "bytes": 3315,
+      "sha256": "965fdf9da7d1324f6987401615dffbc03512095354975ec71927adb343fa4161"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/publication-manifest.json": {
+      "bytes": 6125,
+      "sha256": "5205c1f81baf8ac05c6d9aa2c244c987bd9335c27809502e09f1c0a167d5a966"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/evidence/actual-H-reference-v1-strict-failure/scope.json": {
+      "bytes": 1341,
+      "sha256": "41113ed6422763ce7988277cc929a30eba55923f10fc4be4a9ba54a468be518a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/execution-lock.json": {
+      "bytes": 359,
+      "sha256": "016af3f7e7ba852ac993470c34bcef7f3198b31fdc8fc4b827d69756bb9bc923"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/gate_stage.py": {
+      "bytes": 2129,
+      "sha256": "9153742599a2500ed25363654f8f7e15d171558372e6787e6ce03b2f5b768d56"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/inputs-lock.json": {
+      "bytes": 3049,
+      "sha256": "cc1a5b4637704f420c1f42f826878c79db82b4edef33a43678cd5c5ec503ee7e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/lifetime.py": {
+      "bytes": 457,
+      "sha256": "944b621422b885668909b907e0afe6f007f4ecc8dd5c3647c1e41d68c4cc1360"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/model.py": {
+      "bytes": 808,
+      "sha256": "f1e2be1ef03f47998c4746213457d2e812513c60fc8927b7e09a56704b135587"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/observe_build.py": {
+      "bytes": 2893,
+      "sha256": "329ce69a3c97c547c1fd9a152b3ed10400d423d87643be651cf1471a571ce622"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/paired_readback.py": {
+      "bytes": 6827,
+      "sha256": "841578c2d9737ce4074a82cf849b1ac33e973577ee78693dd453a836c507507d"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/reader.py": {
+      "bytes": 6634,
+      "sha256": "79125638882b8d1d77ec38bd537e953de847fdfcc1fc0a4bfca555562d9b96b8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/reference-derivation.json": {
+      "bytes": 6484,
+      "sha256": "bd8b0dcce17f2c231599987ee15c662281a41d4a9c75743413df154bf46db47a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/reference.py": {
+      "bytes": 7395,
+      "sha256": "d7a1c47724084bdb91761d58e1da9da0573d5947865ec6a82150fd740a22eb4b"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/reference_preflight.py": {
+      "bytes": 2643,
+      "sha256": "1591771e00004fcf84932cce1ff9bf034e6b2e240cc5529346e353d4a389c46f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/reference_stage.py": {
+      "bytes": 2796,
+      "sha256": "17e0ac3146f7eecd8e41784dce1c51358d685faa2098c20b15e8daee6476b3e9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/run.py": {
+      "bytes": 9897,
+      "sha256": "7d3ca531d78d1d071de667ae1b1b8d2664346b972aac1ad6714c1f1fc4dbe5ca"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/source-derivations.json": {
+      "bytes": 29677,
+      "sha256": "eef81999a2b439a8224a5683e1acf5a74675cfe6adf01c1483b93b6027e172a5"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v1/source-lock.json": {
+      "bytes": 12288,
+      "sha256": "c1c91ef5a7e6f3a2bd706c4df76162274f1d1993e45ab25b4b12bf1ce3ad0fb0"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/binding.py": {
+      "bytes": 7455,
+      "sha256": "d0008066df4fcec5a77017340b0b58456f2b565aa78becc2120c919838dc35a0"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/cases.json": {
+      "bytes": 48865,
+      "sha256": "a77a61bb089eb6117228bd64553ad36c562d8508a0b2e0dcc2803e5f2643e013"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/cases.py": {
+      "bytes": 2434,
+      "sha256": "419b13288862bdcab51e1d94bf679eeed7cfb1fd5e702019208edcf08b6f0667"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/check.py": {
+      "bytes": 4265,
+      "sha256": "daa257b98ea888b538b9e530fa613cd81b5898f11e8d083927a65eb8e5bce408"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/check_reference.py": {
+      "bytes": 2643,
+      "sha256": "1591771e00004fcf84932cce1ff9bf034e6b2e240cc5529346e353d4a389c46f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/check_warning.py": {
+      "bytes": 7632,
+      "sha256": "05870e3c225926cf5e63da4db1aeb9c47ef5b696e2682d6bd42547e314e076d8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/collect_reference.py": {
+      "bytes": 750,
+      "sha256": "b0872fbe5415e0b3ec94d7ce129c03115717090f3ef4cb4f849754d7fce13ed8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/engine.py": {
+      "bytes": 4356,
+      "sha256": "927e23cb0a55d77f42366773141646434bd9ee8220f76be70d8aab3f1871f2ff"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/execution-lock.json": {
+      "bytes": 359,
+      "sha256": "016af3f7e7ba852ac993470c34bcef7f3198b31fdc8fc4b827d69756bb9bc923"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/gate_stage.py": {
+      "bytes": 2129,
+      "sha256": "9153742599a2500ed25363654f8f7e15d171558372e6787e6ce03b2f5b768d56"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/inputs-lock.json": {
+      "bytes": 9094,
+      "sha256": "f32ecf8569eb3f550ba3f33ab6dfbc089468ae0a9bbd6760f818dd07798dd60a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/lifetime.py": {
+      "bytes": 457,
+      "sha256": "944b621422b885668909b907e0afe6f007f4ecc8dd5c3647c1e41d68c4cc1360"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/model.py": {
+      "bytes": 808,
+      "sha256": "f1e2be1ef03f47998c4746213457d2e812513c60fc8927b7e09a56704b135587"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/observe_build.py": {
+      "bytes": 2893,
+      "sha256": "329ce69a3c97c547c1fd9a152b3ed10400d423d87643be651cf1471a571ce622"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/paired_readback.py": {
+      "bytes": 6827,
+      "sha256": "841578c2d9737ce4074a82cf849b1ac33e973577ee78693dd453a836c507507d"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/reader.py": {
+      "bytes": 8909,
+      "sha256": "652fb24fb63723e50bc593db448095a7f900fa82f695c71713ce4b3b103cfe89"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/reference-derivation.json": {
+      "bytes": 6484,
+      "sha256": "bd8b0dcce17f2c231599987ee15c662281a41d4a9c75743413df154bf46db47a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/reference.py": {
+      "bytes": 9875,
+      "sha256": "b6de0f32113ad7219ff7373d95cb4372274b86da4fe542a60029b3b398b5a1d9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/reference_preflight.py": {
+      "bytes": 2643,
+      "sha256": "1591771e00004fcf84932cce1ff9bf034e6b2e240cc5529346e353d4a389c46f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/reference_stage.py": {
+      "bytes": 2796,
+      "sha256": "17e0ac3146f7eecd8e41784dce1c51358d685faa2098c20b15e8daee6476b3e9"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/run.py": {
+      "bytes": 9897,
+      "sha256": "7d3ca531d78d1d071de667ae1b1b8d2664346b972aac1ad6714c1f1fc4dbe5ca"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/source-derivations.json": {
+      "bytes": 29677,
+      "sha256": "eef81999a2b439a8224a5683e1acf5a74675cfe6adf01c1483b93b6027e172a5"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/source-lock.json": {
+      "bytes": 20058,
+      "sha256": "29836d9cb62f13f8ca017ea498a5d27dd4c412f212e3ef31e5166f25a3ad79e6"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/warning-derivation.json": {
+      "bytes": 10647,
+      "sha256": "4a35984b2af3f629f7d21a6e9df327847dd8e6ff1a4eb004e76de2d19dfe843a"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/warning-lock.json": {
+      "bytes": 4149,
+      "sha256": "3fce98e51c2ca98cd2aaa07f2b1143b06c3b9abd4eacb305b61da599e68a09ff"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified3131_sgd_saved_v2/warning_admission.py": {
+      "bytes": 10796,
+      "sha256": "846fc1e2e0aab639a1c37d005d87d1c8ddf0c212c79e4ec5d95e3a5fa904d7f8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified_retained_leaf_layout_v1/binding.py": {
+      "bytes": 8059,
+      "sha256": "5a8e08d596b6ced75d3d4f8c0416f6ea2980bd4586c7e0aa99514811467e1faf"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified_retained_unary_coexistence_v1/collect_reference.py": {
+      "bytes": 2563,
+      "sha256": "65b7936231464bc1027aeebba36e51db9421fc69c2bade53a21a8aaf3380435e"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/unified_retained_unary_coexistence_v1/support.py": {
+      "bytes": 9024,
+      "sha256": "aa3aa708540ed69fc7ceeab3e4331995b3e48e87eae879b39d962ae724aefca8"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tests/wide_neg/run.py": {
+      "bytes": 23821,
+      "sha256": "2ea0b003bdc371446da8efee479fb1b501808410fe9e48de8232babcbd4ad35f"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tools/ci/common2699_original_groups_v1/resource.py": {
+      "bytes": 7709,
+      "sha256": "20b20146ed9bd14c3ebf2f82fe5dd0ac8ecfaa80d8bd3c21994a4ab673a71aa3"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-admission-r148-v1/repository/tools/current_runtime/f64_unary_autograd_v1/emit.py": {
+      "bytes": 37691,
+      "sha256": "67ac190c307b1cd251f3739571d533bfbe50aac197fd1066718297449f8e1aa1"
+    },
+    "/data/heptatorch-native-gap-r6-shared3397-binding-r148-v1/source-index.json": {
+      "bytes": 42108,
+      "sha256": "b1d90ca65c9461f4b4ac5e3717ff6e4997374d51c0cb0ca32c9f044c395eb763"
+    },
+    "/data/heptatorch-root-unified257-inputs-r126-v1/fixtures/process.py": {
+      "bytes": 9586,
+      "sha256": "36e3432deac48085ba0586c85547cee8432d1533c5915238db2439b43dbca523"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/README.md": {
+      "bytes": 2086,
+      "sha256": "ebdff8879c28ea42725bfdbf638c0be9fdbc740fad2741e1b8fb7d1829785e61"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/adapter.py": {
+      "bytes": 3438,
+      "sha256": "1fff72e7c0aba00beac90634783b5943ade7362db18803d27388b2dcf190f00f"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/binding.py": {
+      "bytes": 3186,
+      "sha256": "fa4c6172883a93fb5cf55b8ddf2b8fed1944acd63485651a4d4a6649a696c08b"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/check.py": {
+      "bytes": 271,
+      "sha256": "62eab8a54c8836e5203c7e4173ce7e0d3b411c12c571c44d4d13462d3cceec72"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/complete-closure-pins.json": {
+      "bytes": 345952,
+      "sha256": "4097c78977a4fb94fba5e27954f9e2c9e47a46f9b5c926ca04bd64067b6209a0"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/complete-protocol-changes.json": {
+      "bytes": 78040,
+      "sha256": "1405deb7d6cf6005f7ccfe98cf26c6d16605593f89f6f6878dcb4699feeffd88"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/consumer-inverses.json": {
+      "bytes": 22009,
+      "sha256": "e94bd1b971227d53657680ef9e04697e06abac8959db5f4b91c8f0540e6b46c9"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/derivations.json": {
+      "bytes": 34497,
+      "sha256": "fad29c2f80eeb7920937b48e783c12992a2426dd08f2364420a9b94c8b344f86"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/gate_stage.py": {
+      "bytes": 276,
+      "sha256": "0ece94303fb85965d968b63cc98ef767800acfff458fd46a87558032667877e6"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/protocol-bridge.json": {
+      "bytes": 6257,
+      "sha256": "90f9bd44fff8889022cd2f39df32740ad4f619281265a190a50ea514403f5566"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/protocol_bridge.py": {
+      "bytes": 9221,
+      "sha256": "40f56c6e141fedc4e0b3dc3b61df6909c43cdf48322debcaf16cba6f6602d7b9"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/run.py": {
+      "bytes": 269,
+      "sha256": "7b419c9aa637142a1005b752deccfe352bf3d9b671ce1d99ef31ba7924354575"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/source-inspection.json": {
+      "bytes": 23708,
+      "sha256": "68b5a74dd34a7985c34c40430c9e9a095ff8d6cd38d1564f744738bbca1553e7"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_binary96_r148_v1/source-lock.json": {
+      "bytes": 71181,
+      "sha256": "e7c91c21d398a2e956d7cdd5d70295f0a66b20dd238a29223a81bfdce8f90ed3"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/README.md": {
+      "bytes": 1733,
+      "sha256": "14304cc9089576b24aa344b2a8594095cd3f1604f3333967911a0f1997039097"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/admission-inverse.json": {
+      "bytes": 20429,
+      "sha256": "604d95c2767c5e15355e574f5f1afe84709f5c80b472cc29a38804c29002fff5"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/admission.py": {
+      "bytes": 23042,
+      "sha256": "cb0de252f6582fcaf5c8057108bb1650e4227b6cab505130c4ad4e44c25fa57c"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-admission3227.py": {
+      "bytes": 6756,
+      "sha256": "0d770ea40d00c4f2e8dde32cfde266448137b0031a652c3137fdd694a51e75e3"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-admission3271.py": {
+      "bytes": 11492,
+      "sha256": "d813b90dafc99ef8558f9174e960b3187746a0cf4adf7f997e52854cc1536351"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-admission3368.py": {
+      "bytes": 14770,
+      "sha256": "05daa0fa2f6b965c8375878bba47ee2ee56ce1f6232e11f5e3e0a60c99df63e8"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-admission3395.py": {
+      "bytes": 17598,
+      "sha256": "a4f94a1fce5d7182ce20a47186bef71e75c0db3ef517a22a0570c363f4c24e6e"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-binding-wrapper3395.py": {
+      "bytes": 1519,
+      "sha256": "334395cd11e24f14d8cd83c02f554ae9b94d6fe2ff356ad3b543a5fb435b56c2"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-binding3168.py": {
+      "bytes": 8219,
+      "sha256": "4f9f0fcc9d27e22afb7ad58b6abfd1d627c29c7f829e2e7b712ead60bc31c498"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-binding3271.py": {
+      "bytes": 9851,
+      "sha256": "45572605bce58039e1974157b275d530da05ef23d156df03c0e70fc197680e81"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-binding3368.py": {
+      "bytes": 10724,
+      "sha256": "6ff7fadc2f2d5b4bac9c94d48a62ffbcb1792528f24fe6dceb476e19dfba0385"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-binding3395.py": {
+      "bytes": 10810,
+      "sha256": "3fc57a9ab038736e3c770759a8edb5eb76c216c844c87a362f9e6693441eb937"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-check3368.py": {
+      "bytes": 3636,
+      "sha256": "f63cc9eee8348cff8fc4589af07781f4b1c3db45e11a2777ec254099d2609b34"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-check3395.py": {
+      "bytes": 3640,
+      "sha256": "0f24b4c117d2188930c04948ba3d574ce2502f0fb5ce50b86d9b3f2c10f6bfaa"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-cold-contract3368.json": {
+      "bytes": 21350,
+      "sha256": "6df3a9c07e25d1c2a09bed84b3ed744c67f9a56dbcdc6a872f681e9f63a5eb6f"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-cold-run3397.py": {
+      "bytes": 17040,
+      "sha256": "363f50bc6eb9cee63114f09e30a0dbefa56626fa37c2b44e7b2da8c36568f966"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-observe3271.py": {
+      "bytes": 3950,
+      "sha256": "daaa1506c04709f923fd7127c6e4fda872e2c47b2e7bfd8f11aca7a32495d68f"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-observe3368.py": {
+      "bytes": 4622,
+      "sha256": "74bebc8a699b24ede0190ffd0295d939cd2dbf28d266434b488ef4a8f2c12fb5"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-observe3395.py": {
+      "bytes": 5122,
+      "sha256": "cc40a9120ad5cc882e09e3badfe93dff1a17ae99522248a00de712b2b1f64219"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/basis-source-lock3271.json": {
+      "bytes": 32276,
+      "sha256": "6966f199d2e75abbb1b722c584b24402da5c56e305d3a30c79d05bf1473a8621"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/binding-derivation.json": {
+      "bytes": 3856,
+      "sha256": "a8506f2f8bcaee4747e73e24681dab4e1b8d7bc5692e936c66d20e3e5fbc21e8"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/binding-wrapper-inverse.json": {
+      "bytes": 1398,
+      "sha256": "9b9aa7676cafc31f66e23de3aa595b49c6b65f9c6c4acaa65d0dde4f8192de82"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/binding.py": {
+      "bytes": 1685,
+      "sha256": "a4f255d1cf98ecb0efb8fa8b0d873a109a87a26e00df433d1afce541bf8a08e0"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/check-derivation.json": {
+      "bytes": 2313,
+      "sha256": "26adbb6ff9d327cd36c4262dcd44334c3a3b198ce3e080c1228fceb4d0003a90"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/check.py": {
+      "bytes": 4633,
+      "sha256": "8eb151505deaa535848a69d5fdc2e918e4bba2acc9ddfca2622122cabd78f981"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/cold-contract.json": {
+      "bytes": 77399,
+      "sha256": "e3ba44d33d7942cc383feb525f7ac1b1f24037781816febdb407ac25eade1b4a"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/execution-lock.json": {
+      "bytes": 1209,
+      "sha256": "2d260f508f31a7f3324449019e746fcc3fbc9b5753ef83c2a1fa48cf0468d80b"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/observe.py": {
+      "bytes": 5270,
+      "sha256": "8ad18ad8a4f41ba9a7e8520ce3c170cc3c9b4dda8238e4b3ee1b9bf3b18a6647"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/observer-inverse.json": {
+      "bytes": 1904,
+      "sha256": "98e03bf432eb7309f73beb81eb1cf6df764108cbf32a07f3b4ed50bf358993cf"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/observer-source-lock.json": {
+      "bytes": 7726,
+      "sha256": "04c9d5fd3155b655dcaa46e4c6a59a84202ad57d85f6d40d99a84e8ee19fdb74"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-admission3271-inverse.json": {
+      "bytes": 11219,
+      "sha256": "2c38b530e81e8ceff37ec2017eb0e4e084b5f58ad956b56b226eccfb5e6b0880"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-admission3368-inverse.json": {
+      "bytes": 19944,
+      "sha256": "0365590fa7a5ac63b5570f59fb3c81afbeaabf1db766b16728f5cc5d50adfadc"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-admission3395-inverse.json": {
+      "bytes": 10099,
+      "sha256": "6c46bf3fb851e2bf152015921b3c43e800a557e3dffa196edbca1ea6c7e34189"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-binding3271-derivation.json": {
+      "bytes": 14138,
+      "sha256": "1bad5bdf50e5d9590af386e0b19a56b88fc941a7049f8c85fa4e5559374c6e2c"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-binding3368-derivation.json": {
+      "bytes": 12511,
+      "sha256": "3f59704f3d7085358c8e72ab251930822d75c629830a66e36f748c02de645a9a"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-binding3395-derivation.json": {
+      "bytes": 3654,
+      "sha256": "f23a888e9857e8ba5d0923e2c44167f5355c06c1626742d54d7e74a11fefee8e"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-check3395-derivation.json": {
+      "bytes": 918,
+      "sha256": "c3d9c541adbe53e6f41f1d25f00da0331ce86821a2ced644ff3924fd9ee8b33e"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-observer3368-inverse.json": {
+      "bytes": 2351,
+      "sha256": "c0edd6626944f343b55fe19d98ac861b6d00708aa49e70932d31fcc675b87a77"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original-observer3395-inverse.json": {
+      "bytes": 2974,
+      "sha256": "f4aa7484b4bd46d7e1a09fc79ffe18a1164cc551b6f1b38122abfc6700fd7048"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/README.md": {
+      "bytes": 1816,
+      "sha256": "4a7acd1b47b184fb82fd09e096a54cfa6801640f4c3e29f85d60429166cd81af"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/admission-inverse.json": {
+      "bytes": 10099,
+      "sha256": "6c46bf3fb851e2bf152015921b3c43e800a557e3dffa196edbca1ea6c7e34189"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/admission.py": {
+      "bytes": 17598,
+      "sha256": "a4f94a1fce5d7182ce20a47186bef71e75c0db3ef517a22a0570c363f4c24e6e"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-admission3227.py": {
+      "bytes": 6756,
+      "sha256": "0d770ea40d00c4f2e8dde32cfde266448137b0031a652c3137fdd694a51e75e3"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-admission3271.py": {
+      "bytes": 11492,
+      "sha256": "d813b90dafc99ef8558f9174e960b3187746a0cf4adf7f997e52854cc1536351"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-admission3368.py": {
+      "bytes": 14770,
+      "sha256": "05daa0fa2f6b965c8375878bba47ee2ee56ce1f6232e11f5e3e0a60c99df63e8"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-binding3168.py": {
+      "bytes": 8219,
+      "sha256": "4f9f0fcc9d27e22afb7ad58b6abfd1d627c29c7f829e2e7b712ead60bc31c498"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-binding3271.py": {
+      "bytes": 9851,
+      "sha256": "45572605bce58039e1974157b275d530da05ef23d156df03c0e70fc197680e81"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-binding3368.py": {
+      "bytes": 10724,
+      "sha256": "6ff7fadc2f2d5b4bac9c94d48a62ffbcb1792528f24fe6dceb476e19dfba0385"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-check3368.py": {
+      "bytes": 3636,
+      "sha256": "f63cc9eee8348cff8fc4589af07781f4b1c3db45e11a2777ec254099d2609b34"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-cold-contract3368.json": {
+      "bytes": 21350,
+      "sha256": "6df3a9c07e25d1c2a09bed84b3ed744c67f9a56dbcdc6a872f681e9f63a5eb6f"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-observe3271.py": {
+      "bytes": 3950,
+      "sha256": "daaa1506c04709f923fd7127c6e4fda872e2c47b2e7bfd8f11aca7a32495d68f"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-observe3368.py": {
+      "bytes": 4622,
+      "sha256": "74bebc8a699b24ede0190ffd0295d939cd2dbf28d266434b488ef4a8f2c12fb5"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/basis-source-lock3271.json": {
+      "bytes": 32276,
+      "sha256": "6966f199d2e75abbb1b722c584b24402da5c56e305d3a30c79d05bf1473a8621"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/binding-derivation.json": {
+      "bytes": 3654,
+      "sha256": "f23a888e9857e8ba5d0923e2c44167f5355c06c1626742d54d7e74a11fefee8e"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/binding.py": {
+      "bytes": 1519,
+      "sha256": "334395cd11e24f14d8cd83c02f554ae9b94d6fe2ff356ad3b543a5fb435b56c2"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/check-derivation.json": {
+      "bytes": 918,
+      "sha256": "c3d9c541adbe53e6f41f1d25f00da0331ce86821a2ced644ff3924fd9ee8b33e"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/check.py": {
+      "bytes": 3640,
+      "sha256": "0f24b4c117d2188930c04948ba3d574ce2502f0fb5ce50b86d9b3f2c10f6bfaa"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/cold-contract.json": {
+      "bytes": 26326,
+      "sha256": "bea44a2c8b31a909fdc105720402c28c0201d67f60b41062f47e77ce0b437518"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/derive.py": {
+      "bytes": 774,
+      "sha256": "3301631596ba63ee6bf156fc26345a685abde8db361bbe404f16ef60908554a6"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/execution-lock.json": {
+      "bytes": 1210,
+      "sha256": "5eab42505342109fe43c55ae745e47d2a8cc837551d6e70c7de933c1885dbd7d"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/observe.py": {
+      "bytes": 5122,
+      "sha256": "cc40a9120ad5cc882e09e3badfe93dff1a17ae99522248a00de712b2b1f64219"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/observer-inverse.json": {
+      "bytes": 2974,
+      "sha256": "f4aa7484b4bd46d7e1a09fc79ffe18a1164cc551b6f1b38122abfc6700fd7048"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/observer-source-lock.json": {
+      "bytes": 2173,
+      "sha256": "2d3e7ac8e71f3286894ebba51f6349841d603ae32bbd3437c117dab13cad8c8a"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/original-admission3271-inverse.json": {
+      "bytes": 11219,
+      "sha256": "2c38b530e81e8ceff37ec2017eb0e4e084b5f58ad956b56b226eccfb5e6b0880"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/original-admission3368-inverse.json": {
+      "bytes": 19944,
+      "sha256": "0365590fa7a5ac63b5570f59fb3c81afbeaabf1db766b16728f5cc5d50adfadc"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/original-binding3271-derivation.json": {
+      "bytes": 14138,
+      "sha256": "1bad5bdf50e5d9590af386e0b19a56b88fc941a7049f8c85fa4e5559374c6e2c"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/original-binding3368-derivation.json": {
+      "bytes": 12511,
+      "sha256": "3f59704f3d7085358c8e72ab251930822d75c629830a66e36f748c02de645a9a"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/original-observer3368-inverse.json": {
+      "bytes": 2351,
+      "sha256": "c0edd6626944f343b55fe19d98ac861b6d00708aa49e70932d31fcc675b87a77"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/original3395/source-lock.json": {
+      "bytes": 35033,
+      "sha256": "4b1d207b1c7def031429706c5f92ef6b6cd39931a3a0f011e65e0e42dad65811"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/source-gate-preservation.json": {
+      "bytes": 1020,
+      "sha256": "19c0c02feb8d6e13b932e8650f1d6b17147fdba60c969d3a8b70ec849959cce6"
+    },
+    "/tmp/HeptaTorch-common2764-root-20261216/HeptaTorch/tests/combined_training_owner3397_shared_r148_v1/source-lock.json": {
+      "bytes": 43391,
+      "sha256": "3aab1b553d385dca38b797d017faabab74f0c16d249dcd647873883412b57f13"
+    }
+  },
+  "native": {
+    "bytes": 12533760,
+    "sha256": "e60c66ed129c5d8b5ed6956af5c8ea4343a1461491ca8591158f1bf06e043d98"
+  },
+  "native_Owner_reads": 45183,
+  "native_execution_requested": true,
+  "native_frames": 16295,
+  "new_cold_build_executed": false,
+  "numeric_cases": 85,
+  "original_reference_rerun": false,
+  "process": {
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/controller/run.py"
+    ],
+    "cleanup_errors": [],
+    "elapsed_seconds": 834.8390946458094,
+    "exit_code": 0,
+    "forced_cleanup": false,
+    "pid": 1222356,
+    "running_descendants_after_cleanup": [],
+    "started": true,
+    "stderr_EOF": true,
+    "stderr_bytes": 0,
+    "stderr_mirrored": true,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_EOF": true,
+    "stdout_bytes": 2903,
+    "stdout_sha256": "5cb529d1f4ec4072cd44afd50fb864ad3cea57d1a9434d767ca8cf89d8e05ca2",
+    "terminated_process_groups": [],
+    "termination_method": "exact-PID-starttime-and-pidfd-signals",
+    "timeout_seconds": 10800,
+    "tracked_processes": [
+      {
+        "pid": 1222356,
+        "ppid": 1222142,
+        "process_group": 1222356,
+        "session": 1222356,
+        "start_ticks": 292444208,
+        "state": "R"
+      },
+      {
+        "pid": 1222450,
+        "ppid": 1222356,
+        "process_group": 1222450,
+        "session": 1222450,
+        "start_ticks": 292444421,
+        "state": "R"
+      },
+      {
+        "pid": 1224465,
+        "ppid": 1222356,
+        "process_group": 1224465,
+        "session": 1224465,
+        "start_ticks": 292447814,
+        "state": "Z"
+      },
+      {
+        "pid": 1224510,
+        "ppid": 1222356,
+        "process_group": 1224510,
+        "session": 1224510,
+        "start_ticks": 292447868,
+        "state": "Z"
+      },
+      {
+        "pid": 1224543,
+        "ppid": 1222356,
+        "process_group": 1224543,
+        "session": 1224543,
+        "start_ticks": 292447921,
+        "state": "R"
+      },
+      {
+        "pid": 1224800,
+        "ppid": 1224543,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292448178,
+        "state": "R"
+      },
+      {
+        "pid": 1227330,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292451513,
+        "state": "S"
+      },
+      {
+        "pid": 1227501,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292451851,
+        "state": "R"
+      },
+      {
+        "pid": 1227610,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292452269,
+        "state": "S"
+      },
+      {
+        "pid": 1227697,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292452590,
+        "state": "R"
+      },
+      {
+        "pid": 1228072,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292453050,
+        "state": "S"
+      },
+      {
+        "pid": 1228268,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292453366,
+        "state": "S"
+      },
+      {
+        "pid": 1228548,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292453757,
+        "state": "S"
+      },
+      {
+        "pid": 1228750,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292454070,
+        "state": "S"
+      },
+      {
+        "pid": 1229103,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292454457,
+        "state": "S"
+      },
+      {
+        "pid": 1229206,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292454773,
+        "state": "S"
+      },
+      {
+        "pid": 1229495,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292455163,
+        "state": "S"
+      },
+      {
+        "pid": 1229803,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292455461,
+        "state": "R"
+      },
+      {
+        "pid": 1229914,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292455869,
+        "state": "S"
+      },
+      {
+        "pid": 1230077,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292456216,
+        "state": "S"
+      },
+      {
+        "pid": 1230245,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292456659,
+        "state": "S"
+      },
+      {
+        "pid": 1230546,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292457016,
+        "state": "S"
+      },
+      {
+        "pid": 1230787,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292457427,
+        "state": "S"
+      },
+      {
+        "pid": 1231068,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292457775,
+        "state": "S"
+      },
+      {
+        "pid": 1231760,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292458236,
+        "state": "S"
+      },
+      {
+        "pid": 1231864,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292458581,
+        "state": "S"
+      },
+      {
+        "pid": 1232144,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292459040,
+        "state": "S"
+      },
+      {
+        "pid": 1232317,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292459395,
+        "state": "S"
+      },
+      {
+        "pid": 1232560,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292459867,
+        "state": "R"
+      },
+      {
+        "pid": 1232673,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292460203,
+        "state": "S"
+      },
+      {
+        "pid": 1232970,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292460636,
+        "state": "S"
+      },
+      {
+        "pid": 1233018,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292460974,
+        "state": "S"
+      },
+      {
+        "pid": 1233289,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292461383,
+        "state": "S"
+      },
+      {
+        "pid": 1233384,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292461721,
+        "state": "R"
+      },
+      {
+        "pid": 1233521,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292462157,
+        "state": "R"
+      },
+      {
+        "pid": 1233719,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292462503,
+        "state": "S"
+      },
+      {
+        "pid": 1234028,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292462947,
+        "state": "S"
+      },
+      {
+        "pid": 1234366,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292463330,
+        "state": "S"
+      },
+      {
+        "pid": 1234702,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292463773,
+        "state": "S"
+      },
+      {
+        "pid": 1234883,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292464169,
+        "state": "S"
+      },
+      {
+        "pid": 1235048,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292464662,
+        "state": "S"
+      },
+      {
+        "pid": 1235251,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292465064,
+        "state": "S"
+      },
+      {
+        "pid": 1235436,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292465596,
+        "state": "S"
+      },
+      {
+        "pid": 1235647,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292465963,
+        "state": "R"
+      },
+      {
+        "pid": 1235862,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292466372,
+        "state": "S"
+      },
+      {
+        "pid": 1235903,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292466692,
+        "state": "S"
+      },
+      {
+        "pid": 1236177,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292467051,
+        "state": "S"
+      },
+      {
+        "pid": 1236223,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292467313,
+        "state": "R"
+      },
+      {
+        "pid": 1237168,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292467659,
+        "state": "S"
+      },
+      {
+        "pid": 1237254,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292467915,
+        "state": "S"
+      },
+      {
+        "pid": 1237351,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292468261,
+        "state": "S"
+      },
+      {
+        "pid": 1237604,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292468514,
+        "state": "S"
+      },
+      {
+        "pid": 1237803,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292468816,
+        "state": "S"
+      },
+      {
+        "pid": 1237894,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292469072,
+        "state": "R"
+      },
+      {
+        "pid": 1238178,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292469413,
+        "state": "S"
+      },
+      {
+        "pid": 1238345,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292469705,
+        "state": "S"
+      },
+      {
+        "pid": 1238573,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292470042,
+        "state": "S"
+      },
+      {
+        "pid": 1238761,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292470317,
+        "state": "S"
+      },
+      {
+        "pid": 1238965,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292470675,
+        "state": "S"
+      },
+      {
+        "pid": 1239194,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292470982,
+        "state": "R"
+      },
+      {
+        "pid": 1239394,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292471416,
+        "state": "R"
+      },
+      {
+        "pid": 1239546,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292471863,
+        "state": "S"
+      },
+      {
+        "pid": 1239797,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292472376,
+        "state": "S"
+      },
+      {
+        "pid": 1239900,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292472803,
+        "state": "S"
+      },
+      {
+        "pid": 1240070,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292473252,
+        "state": "S"
+      },
+      {
+        "pid": 1240175,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292473586,
+        "state": "R"
+      },
+      {
+        "pid": 1240455,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292474009,
+        "state": "S"
+      },
+      {
+        "pid": 1240572,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292474334,
+        "state": "R"
+      },
+      {
+        "pid": 1241061,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292474656,
+        "state": "S"
+      },
+      {
+        "pid": 1241180,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292474915,
+        "state": "S"
+      },
+      {
+        "pid": 1241298,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292475230,
+        "state": "S"
+      },
+      {
+        "pid": 1241402,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292475572,
+        "state": "S"
+      },
+      {
+        "pid": 1241618,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292475862,
+        "state": "S"
+      },
+      {
+        "pid": 1241777,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292476257,
+        "state": "S"
+      },
+      {
+        "pid": 1241943,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292476616,
+        "state": "S"
+      },
+      {
+        "pid": 1241984,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292476898,
+        "state": "S"
+      },
+      {
+        "pid": 1242075,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292477215,
+        "state": "S"
+      },
+      {
+        "pid": 1242120,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292477516,
+        "state": "S"
+      },
+      {
+        "pid": 1242214,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292477790,
+        "state": "S"
+      },
+      {
+        "pid": 1242386,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292478019,
+        "state": "S"
+      },
+      {
+        "pid": 1242460,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292478236,
+        "state": "S"
+      },
+      {
+        "pid": 1242762,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292478517,
+        "state": "S"
+      },
+      {
+        "pid": 1242890,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292478869,
+        "state": "R"
+      },
+      {
+        "pid": 1243019,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292479207,
+        "state": "S"
+      },
+      {
+        "pid": 1243153,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292479580,
+        "state": "S"
+      },
+      {
+        "pid": 1243287,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292479922,
+        "state": "S"
+      },
+      {
+        "pid": 1243584,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292480256,
+        "state": "S"
+      },
+      {
+        "pid": 1243758,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292480534,
+        "state": "S"
+      },
+      {
+        "pid": 1243950,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292480841,
+        "state": "S"
+      },
+      {
+        "pid": 1244054,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292481152,
+        "state": "S"
+      },
+      {
+        "pid": 1244151,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292481429,
+        "state": "S"
+      },
+      {
+        "pid": 1244198,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292481633,
+        "state": "S"
+      },
+      {
+        "pid": 1244221,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292481774,
+        "state": "S"
+      },
+      {
+        "pid": 1244231,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292481844,
+        "state": "S"
+      },
+      {
+        "pid": 1244267,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292481989,
+        "state": "S"
+      },
+      {
+        "pid": 1244286,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292482067,
+        "state": "S"
+      },
+      {
+        "pid": 1244509,
+        "ppid": 1224800,
+        "process_group": 1224800,
+        "session": 1224800,
+        "start_ticks": 292482447,
+        "state": "R"
+      },
+      {
+        "pid": 1246604,
+        "ppid": 1222356,
+        "process_group": 1246604,
+        "session": 1246604,
+        "start_ticks": 292486572,
+        "state": "R"
+      },
+      {
+        "pid": 1246690,
+        "ppid": 1246604,
+        "process_group": 1246690,
+        "session": 1246690,
+        "start_ticks": 292486826,
+        "state": "R"
+      }
+    ]
+  },
+  "refusal_controls": 11,
+  "replay_Owner_reads": 45183,
+  "replay_frames": 16295,
+  "schema": "heptatorch.combined3397.original-binary96-launch.r148.v1",
+  "source": {
+    "bytes": 11126583,
+    "sha256": "dd5b20e3d5f43402fd264d8d754c30267640ea8448a54a83a2012e2ad5ddeb4a"
+  },
+  "source_check": {
+    "bytes": 1341423,
+    "sha256": "351e1dc4ff3769f2a99165d18f16ab0a7084173df0f7e3bc68a1c6e0fcb47f38"
+  },
+  "source_controller": {
+    "bytes": 30794,
+    "sha256": "ca570e9dbc8afba73f28465128c23c26f31c1f19c26e31427590cdc369d84647"
+  },
+  "status": "PASS_COMPLETE_COMBINED3397_ORIGINAL_BINARY96_NATIVE_AND_REPLAY",
+  "transports": [
+    {
+      "name": "native/report.json",
+      "path": "/data/heptatorch-native-gap-r6-binary96-3397-native-replay-r148-v1/native/execution/report.json",
+      "raw": {
+        "bytes": 53866685,
+        "sha256": "a2286aeabbd672e204f21714ab3842d1b4ae1a55bc7493811d009c5d2bdd439a"
+      },
+      "transport": {
+        "gzip": {
+          "bytes": 1008954,
+          "sha256": "3362e5cfd3962b54d89de89256b5b2e01113cec9e1787f47b996ac8215816012"
+        },
+        "path": "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/transport/native-report.json.gz"
+      }
+    },
+    {
+      "name": "replay/report.json",
+      "path": "/data/heptatorch-native-gap-r6-binary96-3397-native-replay-r148-v1/replay/execution/report.json",
+      "raw": {
+        "bytes": 53866702,
+        "sha256": "534d8ec274910bbd50f69f90eadd4485a013e5a8dc957c14a3fd479fcad7b0b2"
+      },
+      "transport": {
+        "gzip": {
+          "bytes": 1008980,
+          "sha256": "c681274c00f97c0c034c303ded0ced2057c8ea0e4277b69595c1bc511e8f6031"
+        },
+        "path": "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/transport/replay-report.json.gz"
+      }
+    },
+    {
+      "files": 57,
+      "name": "source-controller-and-streams.json",
+      "raw": {
+        "bytes": 3484831,
+        "sha256": "201ebbf0b11fc230207a17296b34bc4b390f222c6bb68dbf59b19e80957b3ddf"
+      },
+      "transport": {
+        "gzip": {
+          "bytes": 668534,
+          "sha256": "b1ef8341f1890a02d4f0e26dbc4da99c9fd4185b9df460c98a0dffe6af6991e4"
+        },
+        "path": "/data/heptatorch-native-gap-r6-binary96-3397-launch-r148-v1/transport/source-controller-and-streams.json.gz"
+      }
+    }
+  ]
+}

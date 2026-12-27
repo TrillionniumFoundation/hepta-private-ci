@@ -1,0 +1,142 @@
+{
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "byteorder": "little",
+  "clarabel": "0.11.1",
+  "default_dtype": "torch.float64",
+  "dependency_pins": {
+    "clarabel_ELF": {
+      "bytes": 3055176,
+      "path": "/workspace/scratch/4f65de059a71/b49_matched_execution_preparation/dependencies/clarabel_site/clarabel/clarabel.abi3.so",
+      "sha256": "b84b62df13711e2c45d7a8f58072c2d812c79480ff4b2dba9b98dc94036db44f"
+    },
+    "clarabel_init": {
+      "bytes": 115,
+      "path": "/workspace/scratch/4f65de059a71/b49_matched_execution_preparation/dependencies/clarabel_site/clarabel/__init__.py",
+      "sha256": "7c0c6f2ac3561bcc0fbca30ac34b979a559c021d77b6892c8a1210ba0d8a537b"
+    },
+    "numpy_core": {
+      "bytes": 10808937,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+    },
+    "python": {
+      "bytes": 13363368,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "scipy_blas": {
+      "bytes": 1032665,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/linalg/_fblas.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "0e03bbae64d3a3a947a21db865aff984afa8867fa292273faf56dfc887fa71ac"
+    },
+    "torch_C": {
+      "bytes": 25137,
+      "path": "/workspace/scratch/4f65de059a71/b49_matched_execution_preparation/dependencies/torch_site/torch/_C.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "2a4e075c33f292a709006fe69bca669e681351fad1fcddd7c957fcf96362d1a8"
+    },
+    "torch_cpu": {
+      "bytes": 432269632,
+      "path": "/workspace/scratch/4f65de059a71/b49_matched_execution_preparation/dependencies/torch_site/torch/lib/libtorch_cpu.so",
+      "sha256": "94fa0a8828acc91faabb2689bc18fa2c4b58ab37feebb8b937d03370d1cf3d1d"
+    },
+    "torch_init": {
+      "bytes": 102969,
+      "path": "/workspace/scratch/4f65de059a71/b49_matched_execution_preparation/dependencies/torch_site/torch/__init__.py",
+      "sha256": "3caf7f40140ede2465bde40b9003af10cbbc8f7bcf436fa1de026471daa1b288"
+    }
+  },
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "fenv_rounding": 0,
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "readiness_wall_seconds": 4.610509761998401,
+  "required_dependencies": [
+    {
+      "actual": "4.6.2",
+      "name": "filelock",
+      "requirement": ""
+    },
+    {
+      "actual": "4.16.0",
+      "name": "typing-extensions",
+      "requirement": ">=4.10.0"
+    },
+    {
+      "actual": "84.2.1",
+      "name": "setuptools",
+      "requirement": ""
+    },
+    {
+      "actual": "1.14.0",
+      "name": "sympy",
+      "requirement": ">=1.13.3"
+    },
+    {
+      "actual": "3.7",
+      "name": "networkx",
+      "requirement": ">=2.5.1"
+    },
+    {
+      "actual": "3.1.6",
+      "name": "jinja2",
+      "requirement": ""
+    },
+    {
+      "actual": "2026.9.0",
+      "name": "fsspec",
+      "requirement": ">=0.8.5"
+    }
+  ],
+  "scientific_model_calls": 0,
+  "scientific_solver_calls": 0,
+  "scipy": "1.17.0",
+  "solver_settings_repr": "DefaultSettings {\n    max_iter: 200,\n    time_limit: 60.0,\n    verbose: false,\n    max_step_fraction: 0.99,\n    tol_gap_abs: 1e-8,\n    tol_gap_rel: 1e-8,\n    tol_feas: 1e-8,\n    tol_infeas_abs: 1e-8,\n    tol_infeas_rel: 1e-8,\n    tol_ktratio: 1e-6,\n    reduced_tol_gap_abs: 5e-5,\n    reduced_tol_gap_rel: 5e-5,\n    reduced_tol_feas: 0.0001,\n    reduced_tol_infeas_abs: 5e-12,\n    reduced_tol_infeas_rel: 5e-5,\n    reduced_tol_ktratio: 0.0001,\n    equilibrate_enable: true,\n    equilibrate_max_iter: 10,\n    equilibrate_min_scaling: 0.0001,\n    equilibrate_max_scaling: 10000.0,\n    linesearch_backtrack_step: 0.8,\n    min_switch_step_length: 0.1,\n    min_terminate_step_length: 0.0001,\n    max_threads: 1,\n    direct_kkt_solver: true,\n    direct_solve_method: \"qdldl\",\n    static_regularization_enable: true,\n    static_regularization_constant: 1e-8,\n    static_regularization_proportional: 4.930380657631324e-32,\n    dynamic_regularization_enable: true,\n    dynamic_regularization_eps: 1e-13,\n    dynamic_regularization_delta: 2e-7,\n    iterative_refinement_enable: true,\n    iterative_refinement_reltol: 1e-13,\n    iterative_refinement_abstol: 1e-12,\n    iterative_refinement_max_iter: 10,\n    iterative_refinement_stop_ratio: 5.0,\n    presolve_enable: true,\n    input_sparse_dropzeros: false,\n    chordal_decomposition_enable: true,\n    chordal_decomposition_merge_method: \"clique_graph\",\n    chordal_decomposition_compact: true,\n    chordal_decomposition_complete_dual: true,\n    pardiso_iparm: iparm array [i32; 64],\n    pardiso_verbose: false,\n}",
+  "tensor_arithmetic_calls": 0,
+  "threadpoolctl": "3.6.0",
+  "threadpools": [
+    {
+      "filepath": "/workspace/scratch/4f65de059a71/b49_matched_execution_preparation/dependencies/torch_site/torch/lib/libgomp.so.1",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "user_api": "openmp",
+      "version": null
+    },
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    },
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "torch": "2.9.1+cpu",
+  "torch_cuda_build": null,
+  "torch_interop_threads": 1,
+  "torch_threads": 1,
+  "training_steps": 0
+}

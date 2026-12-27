@@ -1,0 +1,39 @@
+{
+  "schema": "pft.calibration-forward.independent-review-checks.v1",
+  "review_date": "2026-12-19",
+  "review_timezone": "America/New_York",
+  "scope": "Local static review plus synthetic NumPy/source and minimal Torch-interface mock checks. No actual Torch/Transformer/model/dataset was loaded.",
+  "source_sha256": {
+    "calibration_forward.py": "87bbdf7f03dabb21d4a4c9d5af870c2c06da5027cef7e80106c1677aa92f6612",
+    "PROTOCOL.json": "882d14bc747c2c87a1621510c661e68ec91cc24517bd1d7edfa11d15a9e4086a",
+    "SOURCE_FREEZE.json": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d",
+    "original_worker/natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "original_worker/natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450",
+    "test_calibration_forward.py": "4bad3e01bc447ee8add7610324390c3d2804b1e0fcc6a71dd27ba161cda1541f"
+  },
+  "original_worker_copies_equal_original_checkout": true,
+  "existing_regressions": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -X pycache_prefix=/dev/null -m unittest -v test_calibration_forward.py",
+    "exit_code": 0,
+    "output": "test_candidate_and_receipt_identity_checks (test_calibration_forward.ForwardAdmissionTest.test_candidate_and_receipt_identity_checks) ... ok\ntest_context_label_and_position_identities (test_calibration_forward.ForwardAdmissionTest.test_context_label_and_position_identities) ... ok\ntest_full_vocabulary_scores_and_pointwise_forward_residual (test_calibration_forward.ForwardAdmissionTest.test_full_vocabulary_scores_and_pointwise_forward_residual) ... ok\ntest_only_two_calibration_npz_files_are_opened (test_calibration_forward.ForwardAdmissionTest.test_only_two_calibration_npz_files_are_opened) ... ok\ntest_original_runtime_import_uses_verified_source_only (test_calibration_forward.ForwardAdmissionTest.test_original_runtime_import_uses_verified_source_only) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.283s\n\nOK\n"
+  },
+  "independent_mock_checks": {
+    "ok": true,
+    "checks": [
+      "original ParentIdentity: literal F32 words, effective delta, finally restoration on body failure",
+      "canonical-call boundary: full contexts, exact flags, final vocabulary shape, batch counts, F32 refusal",
+      "score ties and parent-winner margins remain distinct from top-1 preservation",
+      "synthetic execute success: both fixed arms, count accounting, restoration, completed result",
+      "synthetic execute late-forward failure: previous artifacts retained, parent restored, no completed result"
+    ],
+    "real_torch_loaded": false,
+    "real_transformer_or_dataset_used": false,
+    "mock_does_not_qualify_actual_runtime": true,
+    "frozen_sources_unchanged": true,
+    "source_manifest_sha256": "65381d1db50aa5512a346908f8d8c197dda63110f135e529730c7e02d7fdec0d"
+  },
+  "actual_forward_executed": false,
+  "remote_actions": false,
+  "frozen_source_edits": false,
+  "review_conclusion": "No source-level blocker found for the registered descriptive calibration-forward experiment. Real CPU runtime, real installation, physical forward and resulting scientific measurements remain unverified by this review."
+}

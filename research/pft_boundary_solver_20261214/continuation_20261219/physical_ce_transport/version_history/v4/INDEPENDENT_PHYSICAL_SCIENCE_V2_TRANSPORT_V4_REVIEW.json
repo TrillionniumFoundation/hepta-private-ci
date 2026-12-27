@@ -1,0 +1,108 @@
+{
+  "actual_original_predecessor_admission": {
+    "ledger_events": 9,
+    "local_commands": 1,
+    "local_process_group_stopped": true,
+    "original_identity": {},
+    "original_keys": [],
+    "prior_cost_is_separate_from_new_run": true,
+    "returncode": 1
+  },
+  "author_validation_logs_reviewed": {
+    "physical_ce_owners": {
+      "author_run_exit": 0,
+      "log_sha256": "9f8bc00fe8b5163c024f3711b1058e49b3bc19bd511d326bcee32c08890a075b",
+      "reviewer_reran_suite": false,
+      "test_count": 12
+    },
+    "physical_ce_transport": {
+      "author_run_exit": 0,
+      "log_sha256": "bf34770035534b3cbcff438256166ff93176cad029389af7e9516ec50da4e92c",
+      "reviewer_reran_suite": false,
+      "test_count": 28
+    }
+  },
+  "deployed_archive_consistency": {
+    "science_v2": {
+      "all_members_match_frozen_local_files": true,
+      "bytes": 20382,
+      "members": 7,
+      "sha256": "467945fc22e3262237ea1421212647f1266dd8ce70d1cc45abdc20a6da3e16d1"
+    },
+    "transport_v4": {
+      "all_members_match_frozen_local_files": true,
+      "bytes": 23332,
+      "members": 5,
+      "sha256": "c66d6a4b0ecfb91666d684d875aa0ccda75ef46157339e905f9f41d2c69c1859"
+    }
+  },
+  "main_report_modified": false,
+  "new_guard_accepted_exact_six_scientific_sources": true,
+  "new_remote_observation_performed": false,
+  "numerical_review": {
+    "conditional_single_SciPy_LU": true,
+    "direct_solution_first": true,
+    "failure_arrays_and_trace_retained_before_owner_packet_writes": true,
+    "first_passing_iterate": true,
+    "longdouble_requires_extra_precision": true,
+    "max_corrections": 5,
+    "no_alpha_or_quality_selection": true,
+    "rigorous_error_bound_claimed": false,
+    "same_materialized_F64_Q": true,
+    "same_original_F64_gate": true
+  },
+  "objective_constants": {
+    "beta": 16,
+    "colab_bounded": {
+      "classes": 16,
+      "id": "distinct-prefix-train64-protection32-writable16",
+      "protection_rows": 32,
+      "training_rows": 64
+    },
+    "gap_tolerance": 1e-12,
+    "max_iterations": 64,
+    "rho": 1e-06,
+    "training": {
+      "bytes": 9389444,
+      "dimensions": {
+        "classes": 846,
+        "features": 128,
+        "protection_rows": 256,
+        "training_rows": 2048,
+        "vocabulary": 50304
+      },
+      "filename": "TRAINING_OBSERVATIONS.npz",
+      "sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4"
+    }
+  },
+  "objective_prefix_AST_identical": true,
+  "previously_observed_shell_wrapper_pin_matches": true,
+  "remaining_execution_requirements": [
+    "Fresh v4 output/run identity and actual source admission remain enforced by frozen supervisor.",
+    "Real v2 preparation and both physical owner responses have not been executed or qualified by this review.",
+    "Installed SciPy and extra longdouble precision are conditional central dependencies; missing dependencies stop without installation.",
+    "Previously recorded wrapper closure is not a new observation of live remote paths."
+  ],
+  "reviewer_execution_scope": "Only read/hash/AST/ZIP checks plus one pure original-receipt admission and one source-guard call; no numerical solver, model, CLI, shell wrapper, remote launch or broad suite executed.",
+  "runtime_source_pins_unchanged_and_match_prior_actual_readback": {
+    "account_launcher.py": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "colab_private_protocol.py": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "hepta_colab.py": "906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594",
+    "release_dispatcher.py": "e9b28803bd7a83dcbc9524fb98dbdc5c586c0d9c7f84a8ff9bffe1f3f471dbba",
+    "remote_runner.py": "c9f2abbcb97d77735fe5a811a80d61669a8e34cf27591e877469e9bf34097ec0",
+    "resource_profiles.py": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1"
+  },
+  "schema": "pft.independent.science-v2-transport-v4.review.v1",
+  "scientific_freeze_sha256": "e04bdff8aa4a90dd47d51bbb80c9a4baf142c1040de9b864639772b7e5ebc9cd",
+  "status": "NO_SOURCE_LEVEL_BLOCKER_FOUND",
+  "test_fixtures_equal_original_audit_bytes": true,
+  "transport_added_function": "verify_failed_preparation_predecessor",
+  "transport_changed_function": "Supervisor.prepare",
+  "transport_freeze_sha256": "ed18c73007be54b45d1eaa15dffadf09ac49c19cfef0d0dc499d154272144e62",
+  "unchanged_owner_runtime_files": [
+    "owner_worker.py",
+    "coordinator.py",
+    "wire.py",
+    "build_colab_task.py"
+  ]
+}

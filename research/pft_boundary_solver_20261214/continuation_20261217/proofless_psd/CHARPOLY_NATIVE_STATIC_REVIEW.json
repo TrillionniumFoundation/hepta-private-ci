@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.pft.charpoly-native-independent-static-review.v1",
+  "reviewer": "inverse_theory",
+  "reviewed_source": "head_charpoly_psd_math.rs",
+  "source_sha256": "496a3b418b1f193d32587a447a7ad722e316d34671b3f085227b9ec2fdad5268",
+  "tests_sha256": "80dfba2a86666ad63b5b53ad09f68872459edd322bb6cf1065aa887b9013a731",
+  "blocking_correctness_issue_found": false,
+  "checked": [
+    "real-symmetric spectrum criterion",
+    "strict coefficient bound for arbitrary indefinite input",
+    "adaptive ceil-log entry bound including zero and one",
+    "maximum 162 primes and 160 u32 capacity",
+    "u64 worst-case add_mul_small carry bound",
+    "mod_small capacity including u32::MAX in tests",
+    "halved canonical modulus and positive/negative strict coefficient gates",
+    "negative coefficient height via a+2^B>P; temporary below 2^5023",
+    "leading monic and canonical residue checks before nonPSD verdict",
+    "i128::MIN and width usize::MAX rejected before arithmetic",
+    "whole-row/whole-column permutation similarity",
+    "post-row-update inverse column operation",
+    "H=-G sign and ascending Hessenberg recurrence",
+    "separate arithmetic/bound errors and NegativeCoefficient"
+  ],
+  "native_compilation_observed_by_this_review": false,
+  "native_execution_observed_by_this_review": false,
+  "wire_ingress_reviewed": false,
+  "note": "Static review covers the pinned standalone mathematics core only. Any later compilation, fixture execution or integration needs its own receipt."
+}

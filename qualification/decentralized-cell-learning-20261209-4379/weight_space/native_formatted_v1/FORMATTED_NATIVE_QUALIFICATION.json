@@ -1,0 +1,225 @@
+{
+  "schema": "hepta-research-formatted-native-qualification-v1",
+  "execution_complete": true,
+  "format_scope": "Isolated git fixture with original base justfile, format.py and just-shell.py; only current qualification source paths changed. Synthetic local fixture commit is never published and is not a repository author or scheduler authentication claim.",
+  "repository_formatter_base": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "formatter_sources": {
+    "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "scripts/format.py": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+    "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+  },
+  "before_source_sha256": {
+    "edit_admissibility.rs": "27a3fd20f4b40746813d7e47090e80958b15bb187198ee28ed268ac8be713a75",
+    "edit_admissibility_tests.rs": "8338bb5d66702c7f21ca9847ef8c504d87d85b27110802921cbf305b4dffa6f3",
+    "edit_cli.rs": "e1e4c5f82b0147eff657fc129976e72a3e21338142ece8f4efde7ef3976e6932",
+    "edit_admissibility.py": "8cf30f796dab1ba46551b019ad3156f85b44ac69933774336243ed2a9d28c940",
+    "test_edit_admissibility.py": "70dc4c827463a88ef9493707a83c4a2e52b91895d13d496901fed9c3a3d34911",
+    "run_native_controls.py": "ccf6e40092d7b392cb87b7b84d54af4f78a27beb447ef81bea9b7a50ee2d4d48"
+  },
+  "after_source_sha256": {
+    "edit_admissibility.rs": "836a7f50173434aaef62b45f85470d7d2fccabe55ed012e18296ee50d9e949b7",
+    "edit_admissibility_tests.rs": "283a78759845bd93f606f0291b2d821ba36f4b84d1742e7f844e7d1058065ee7",
+    "edit_cli.rs": "8b8b02f3d403ea81f0e4a37759cfc597ea5456254d90682c31636341a31186c9",
+    "edit_admissibility.py": "8cf30f796dab1ba46551b019ad3156f85b44ac69933774336243ed2a9d28c940",
+    "test_edit_admissibility.py": "70dc4c827463a88ef9493707a83c4a2e52b91895d13d496901fed9c3a3d34911",
+    "run_native_controls.py": "ccf6e40092d7b392cb87b7b84d54af4f78a27beb447ef81bea9b7a50ee2d4d48"
+  },
+  "original_sources_unchanged": true,
+  "current_source_freeze_sha256": "7a279076132c48f1c275ac231b810c6554f1d378edae11f9105f789b548d42df",
+  "native_binary_sha256": "4dbf6bfafa5fabe1d6ad5793ade907e5be97516c0208878f12dd8e6bf7281560",
+  "rust_tests": 8,
+  "python_tests": 13,
+  "native_cases": 153,
+  "native_controls_sha256": "11fd351d05210bd92f7469f0c6cc738fdb11cfa8625b4781bfecb3e5627c291f",
+  "input_case_sha256": "41df75ec9e658c350834cf85c5196b34e9f67f8d7be49477faf346cdc853467b",
+  "model_calls": 0,
+  "backward_calls": 0,
+  "production_files_changed": false,
+  "commands": [
+    {
+      "name": "01_git_init",
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.0041926708072423935,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "02_git_add_base",
+      "argv": [
+        "git",
+        "add",
+        "justfile",
+        "scripts/format.py",
+        "scripts/just-shell.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.004765537101775408,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "03_git_fixture_base",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Hepta Formatting Fixture",
+        "-c",
+        "user.email=fixture@invalid",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "Immutable formatter fixture; never published"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.006760844029486179,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "04_just_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 0.27529492881149054,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "05_just_fmt_check",
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 0.2012085081078112,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "06_rustc_version",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/qualification/decentralized-cell-learning-20261209-4379/weight_space",
+      "exit_code": 0,
+      "wall_seconds": 0.022502381820231676,
+      "stdout_sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "07_compile_tests",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "--test",
+        "edit_admissibility.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/edit_tests"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/qualification/decentralized-cell-learning-20261209-4379/weight_space",
+      "exit_code": 0,
+      "wall_seconds": 1.498863363172859,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "08_rust_tests",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/edit_tests"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/qualification/decentralized-cell-learning-20261209-4379/weight_space",
+      "exit_code": 0,
+      "wall_seconds": 0.0034072482958436012,
+      "stdout_sha256": "722e31989c3128bac5477076c445730e8cc86606ccc1dc80618d566338458848",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "09_compile_cli",
+      "argv": [
+        "rustc",
+        "--edition=2021",
+        "edit_cli.rs",
+        "-o",
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/edit_cli"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/qualification/decentralized-cell-learning-20261209-4379/weight_space",
+      "exit_code": 0,
+      "wall_seconds": 0.4630452669225633,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "10_python_tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_edit_admissibility.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/qualification/decentralized-cell-learning-20261209-4379/weight_space",
+      "exit_code": 0,
+      "wall_seconds": 0.1253718351945281,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b86687286427197edb391d9f89c653ffd9ca8f4327a2cd7ea1437aabf06f7d8c"
+    },
+    {
+      "name": "11_native_controls",
+      "argv": [
+        "/usr/bin/python3",
+        "run_native_controls.py",
+        "--binary",
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/edit_cli",
+        "--out",
+        "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/native_controls.json"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo/qualification/decentralized-cell-learning-20261209-4379/weight_space",
+      "exit_code": 0,
+      "wall_seconds": 0.4980759648606181,
+      "stdout_sha256": "02d84c9af805bf44d81b68f7b3cb22f09f8755ff68f9e4daf1a159c3cf458548",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "12_stage_current_sources",
+      "argv": [
+        "git",
+        "add",
+        "qualification"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.0070773097686469555,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "13_diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/hepta-decentralized-437907/delivery-native-formatted-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.003345055039972067,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

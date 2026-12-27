@@ -1,0 +1,291 @@
+"""Bounded one-child supervisor for the saved278 exact residual scan."""
+import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+from pathlib import Path
+KEY="wsp601614-saved278-local-advantage-20261220-v1"
+MIB=1048576
+def need(ok,why):
+    if not ok:raise ValueError(why)
+def pin(b):return {"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+def encoded(x):return (json.dumps(x,sort_keys=True,indent=2,allow_nan=False)+"\n").encode()
+def create(path,raw,cap=24*MIB):
+    need(type(raw) is bytes and len(raw)<=cap,"bounded new file")
+    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+    try:
+        at=0
+        while at<len(raw):
+            n=os.write(fd,raw[at:]);need(n>0,"write progress");at+=n
+        os.fsync(fd)
+    finally:os.close(fd)
+    return pin(raw)
+def read_pin(item,cap=16*MIB):
+    p=Path(item["path"])
+    need(p.is_absolute() and p.resolve()==p and not p.is_symlink(),"canonical fixed source")
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as f:
+        a=os.fstat(f.fileno())
+        need(stat.S_ISREG(a.st_mode) and a.st_size<=cap and a.st_uid==os.getuid(),
+             "owned bounded regular source")
+        raw=f.read(a.st_size+1);b=os.fstat(f.fileno())
+    need(len(raw)==a.st_size and all(getattr(a,k)==getattr(b,k)
+         for k in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns")),
+         "stable source read")
+    need(pin(raw)=={k:item[k] for k in ("bytes","sha256")},"complete source pin")
+    return raw
+def read_interpreter(item):
+    p=Path(item["path"])
+    need(p.is_absolute() and p.resolve()==p and not p.is_symlink(),
+         "canonical pinned platform interpreter")
+    need((item["uid"],item["gid"],item["mode"])==(65534,65534,0o755),
+         "frozen observed platform interpreter metadata")
+    fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as f:
+        a=os.fstat(f.fileno())
+        need(stat.S_ISREG(a.st_mode) and a.st_size<=16*MIB
+             and a.st_uid==item["uid"] and a.st_gid==item["gid"]
+             and stat.S_IMODE(a.st_mode)==item["mode"] and not(a.st_mode&0o022),
+             "exact platform interpreter owner/mode; not group/world writable")
+        raw=f.read(a.st_size+1);b=os.fstat(f.fileno())
+    need(len(raw)==a.st_size and all(getattr(a,k)==getattr(b,k)
+         for k in ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns",
+                   "st_uid","st_gid","st_mode")),"stable platform interpreter")
+    need(pin(raw)=={k:item[k] for k in ("bytes","sha256")},"whole original interpreter pin")
+    return raw
+def usage(r):
+    return {k:getattr(r,k) for k in ("ru_utime","ru_stime","ru_maxrss","ru_minflt",
+        "ru_majflt","ru_inblock","ru_oublock","ru_nvcsw","ru_nivcsw")}
+def interrupt(signum,frame):raise TimeoutError("parent resource signal "+str(signum))
+def child_limits():
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    resource.setrlimit(resource.RLIMIT_CPU,(7,8))
+    resource.setrlimit(resource.RLIMIT_AS,(256*MIB,256*MIB))
+    resource.setrlimit(resource.RLIMIT_FSIZE,(MIB,MIB))
+    resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+    os.sched_setaffinity(0,{0})
+    os.setpriority(os.PRIO_PROCESS,0,15)
+def observed_tree(root):
+    result=[];total=0
+    for p in sorted(root.rglob("*")):
+        need(not p.is_symlink(),"no output symlink")
+        if p.is_dir():continue
+        st=p.stat()
+        need(stat.S_ISREG(st.st_mode) and st.st_uid==os.getuid() and st.st_nlink==1,
+             "owned unique output file")
+        need(st.st_size<=MIB,"one-MiB scientific/stream file cap")
+        raw=p.read_bytes();need(len(raw)==st.st_size,"stable output extent")
+        total+=len(raw);need(total<=16*MIB and len(result)<64,"raw prefix envelope")
+        result.append({"relative_path":str(p.relative_to(root)),**pin(raw)})
+    return result,total
+def main():
+    need(len(sys.argv)==3,"exact envelope and whole SHA")
+    envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+    need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+    env=json.loads(env_raw)
+    need(env["scientific_key"]==KEY and env["schema"]=="saved278-local-envelope-v3",
+         "fixed scientific problem and supervisor schema")
+    need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+    need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard":10,
+        "parent_wall_seconds":60,"parent_AS_bytes":536870912,
+        "child_cpu_soft":7,"child_cpu_hard":8,"child_wall_seconds":15,
+        "child_AS_bytes":268435456,"child_FSIZE_bytes":1048576,"child_NOFILE":64,
+        "worker_alarm_seconds":10,"raw_bytes":16777216,"archive_bytes":25165824,
+        "affinity":[0],"nice":15},"literal non-escalating resource envelope")
+    need(0 in os.sched_getaffinity(0),"required available CPU0")
+    start_wall,start_cpu=time.monotonic_ns(),time.process_time_ns()
+    start_usage=usage(resource.getrusage(resource.RUSAGE_SELF))
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    resource.setrlimit(resource.RLIMIT_CPU,(8,10))
+    resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
+    resource.setrlimit(resource.RLIMIT_FSIZE,(24*MIB,24*MIB))
+    resource.setrlimit(resource.RLIMIT_NOFILE,(96,96))
+    signal.signal(signal.SIGALRM,interrupt);signal.signal(signal.SIGXCPU,interrupt)
+    signal.alarm(60)
+    root=Path(env["execution_root"]);claim=Path(env["claim_path"])
+    need(root.is_absolute() and root.parent.resolve()==root.parent and not root.exists(),
+         "new exact execution root")
+    need(claim.is_absolute() and claim.parent.resolve()==claim.parent and not claim.exists(),
+         "new durable scientific claim")
+    need(env["scientific_output"]==str(root/"work"/"scientific"),
+         "exact scientific subdirectory")
+    before={};errors=[];retained=[];raw_total=0;proc=None;waited=None;returncode=None
+    launch_attempts=0;timeout=False;unknown=False;result=None;ending=False;archive=None
+    claim_payload={"scientific_key":KEY,"envelope_sha256":sys.argv[2],
+        "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+        "attempt_id":env["attempt_id"],"prior_zero_child_receipt":env["prior_attempt"]["process_receipt"],
+        "source_only_until_this_claim":True}
+    create(claim,encoded(claim_payload),MIB)
+    root.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+    scientific=work/"scientific";scientific.mkdir(mode=0o700)
+    control=root/"control";control.mkdir(mode=0o700)
+    frozen=root/"frozen";frozen.mkdir(mode=0o700)
+    create(control/"ENVELOPE_FROZEN.json",env_raw,MIB)
+    create(control/"CLAIM_ORIGINAL.json",encoded(claim_payload),MIB)
+    try:
+        prior=env["prior_attempt"]
+        prior_receipt=json.loads(read_pin(prior["process_receipt"],MIB))
+        need(prior_receipt["scientific_key"]==KEY
+             and prior_receipt["child_launch_attempts"]==0
+             and prior_receipt["child_pid"] is None
+             and prior_receipt["child_returncode"] is None
+             and prior_receipt["child_wait4"] is None
+             and prior_receipt["unknown_launch_outcome"] is False
+             and prior_receipt["scientific_completed"] is False
+             and prior_receipt["raw_output_bytes"]==0
+             and prior_receipt["errors"][0]["stage"]=="preflight_or_launch_or_wait"
+             and prior_receipt["errors"][0]["message"]=="owned bounded regular source",
+             "original V2 is an observed zero-child preflight failure")
+        need(pin(read_pin(prior["output_archive"],MIB))==prior_receipt["output_archive"],
+             "whole original failed archive bound")
+        prior_claim=json.loads(read_pin(prior["claim"],MIB))
+        need(prior_claim["scientific_key"]==KEY
+             and prior_claim["envelope_sha256"]==prior["envelope_sha256"]
+             and env["attempt_id"]=="causal278-platform-interpreter-v3",
+             "explicit new attempt; original V2 claim retained")
+        read_interpreter(env["interpreter"]);read_pin(env["runner"])
+        need(str(Path(sys.executable).resolve())==env["interpreter"]["path"],
+             "actual interpreter origin")
+        need(str(Path(__file__).resolve())==env["runner"]["path"],"actual runner origin")
+        need(len(env["files"])==env["file_count"]
+             and len({x["name"] for x in env["files"]})==env["file_count"],
+             "unique complete source/input closure")
+        for item in env["files"]:
+            name=Path(item["name"])
+            need(not name.is_absolute() and ".." not in name.parts,"archive relative source name")
+            raw=read_pin(item);before[item["name"]]=pin(raw)
+            dst=frozen/name;dst.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+            create(dst,raw,MIB)
+        create(control/"BEFORE_SOURCE_READBACK.json",encoded(before),MIB)
+        protocol_raw=read_pin(env["protocol"],MIB);protocol=json.loads(protocol_raw)
+        need(protocol["scientific_output"]==str(scientific)
+             and protocol["key"]==KEY,"bound child output/key")
+        argv=[env["interpreter"]["path"],"-I","-S","-B","-u",
+              env["worker"]["path"],env["protocol"]["path"],
+              env["protocol"]["sha256"],str(scientific)]
+        need(argv==env["child_argv"],"exact frozen child argv")
+        need(read_pin(env["worker"],MIB)==read_pin(protocol["worker"],MIB),
+             "same protocol-bound worker")
+        create(control/"LAUNCH_INTENT.json",encoded({"scientific_key":KEY,
+            "argv":argv,"monotonic_ns":time.monotonic_ns(),"parent_limits":{
+            "CPU":list(resource.getrlimit(resource.RLIMIT_CPU)),
+            "AS":list(resource.getrlimit(resource.RLIMIT_AS))},
+            "parent_direct_scientific_target_calls":0,"child_launch_attempts_max":1}),MIB)
+        stdout=os.open(work/"CHILD_STDOUT.log",os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+        stderr=os.open(work/"CHILD_STDERR.log",os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+        started=time.monotonic_ns()
+        try:
+            launch_attempts=1
+            proc=subprocess.Popen(argv,cwd=str(work),env={
+                "OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1"},
+                stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
+                close_fds=True,start_new_session=True,preexec_fn=child_limits)
+            create(control/"CHILD_STARTED.json",encoded({
+                "pid":proc.pid,"monotonic_ns":time.monotonic_ns(),
+                "launch_attempts":launch_attempts}),MIB)
+        except BaseException:
+            unknown=True;raise
+        finally:
+            os.close(stdout);os.close(stderr)
+        while True:
+            pid,status,rusage=os.wait4(proc.pid,os.WNOHANG)
+            if pid:
+                returncode=os.waitstatus_to_exitcode(status)
+                proc.returncode=returncode;waited=usage(rusage);break
+            if time.monotonic_ns()-started>=15000000000:
+                timeout=True
+                os.killpg(proc.pid,signal.SIGKILL)
+                pid,status,rusage=os.wait4(proc.pid,0)
+                returncode=os.waitstatus_to_exitcode(status)
+                proc.returncode=returncode;waited=usage(rusage);break
+            time.sleep(0.01)
+        create(control/"CHILD_WAIT4.json",encoded({"pid":proc.pid,"returncode":returncode,
+            "timeout":timeout,"rusage":waited,
+            "parent_observed_child_wall_ns":time.monotonic_ns()-started}),MIB)
+    except BaseException as exc:
+        errors.append({"stage":"preflight_or_launch_or_wait","type":type(exc).__name__,
+            "message":str(exc)[:4000],"traceback":traceback.format_exc()[-12000:]})
+        if proc is not None and proc.returncode is None:
+            try:
+                os.killpg(proc.pid,signal.SIGKILL)
+                pid,status,rusage=os.wait4(proc.pid,0)
+                returncode=os.waitstatus_to_exitcode(status);proc.returncode=returncode
+                waited=usage(rusage)
+            except BaseException as cleanup:
+                unknown=True;errors.append({"stage":"cleanup_wait","type":type(cleanup).__name__,
+                                            "message":str(cleanup)[:4000]})
+    try:
+        after={}
+        for item in env["files"]:
+            after[item["name"]]=pin(read_pin(item))
+        read_interpreter(env["interpreter"]);read_pin(env["runner"])
+        need(envelope_path.read_bytes()==env_raw,"unchanged full envelope")
+        ending=after==before and len(before)==env["file_count"]
+        create(control/"AFTER_SOURCE_READBACK.json",encoded(after),MIB)
+    except BaseException as exc:
+        errors.append({"stage":"ending_source_readback","type":type(exc).__name__,
+                       "message":str(exc)[:4000]})
+    try:
+        retained,raw_total=observed_tree(work)
+        result_path=scientific/"RESULT.json"
+        if result_path.exists():result=json.loads(result_path.read_bytes())
+    except BaseException as exc:
+        errors.append({"stage":"raw_prefix_collection","type":type(exc).__name__,
+                       "message":str(exc)[:4000]})
+    scientifically_complete=(returncode==0 and not timeout and not unknown
+        and type(result) is dict and result.get("key")==KEY
+        and result.get("science_completed") is True and result.get("passed") is True)
+    receipt={"schema":"saved278-local-process-v3","scientific_key":KEY,
+        "attempt_id":env["attempt_id"],"prior_attempt_preserved":env["prior_attempt"],
+        "physical_venue":"current-session normal local executor",
+        "provider_attestation":False,"child_launch_attempts":launch_attempts,
+        "child_pid":None if proc is None else proc.pid,"child_returncode":returncode,
+        "timeout":timeout,"unknown_launch_outcome":unknown,"child_wait4":waited,
+        "scientific_completed":scientifically_complete,
+        "ending_source_readback_passed":ending,"retained_outputs":retained,
+        "raw_output_bytes":raw_total,"errors":errors,
+        "parent_direct_target_or_numeric_calls":0,"automatic_retry":False,
+        "parent_cpu_increment_ns":time.process_time_ns()-start_cpu,
+        "parent_process_cpu_ns":time.process_time_ns(),
+        "parent_wall_ns":time.monotonic_ns()-start_wall,
+        "parent_initial_rusage":start_usage,"parent_final_rusage":usage(resource.getrusage(resource.RUSAGE_SELF)),
+        "overall_passed":scientifically_complete and ending and not errors}
+    create(control/"PROCESS_BEFORE_ARCHIVE.json",encoded(receipt),MIB)
+    try:
+        manifest=[]
+        for p in sorted(root.rglob("*")):
+            need(not p.is_symlink(),"archive regular sources only")
+            if p.is_file():
+                b=p.read_bytes();manifest.append({"name":str(p.relative_to(root)),**pin(b)})
+        need(len(manifest)<=128 and sum(x["bytes"] for x in manifest)<=20*MIB,
+             "complete raw+frozen archive input bound")
+        create(root/"OUTPUT_MANIFEST.json",encoded({"files":manifest,
+            "self_excluded":True,"archive_excluded":True}),MIB)
+        target=root/"OUTPUTS.zip"
+        with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_STORED,allowZip64=False) as z:
+            for item in manifest:
+                p=root/item["name"];raw=p.read_bytes();need(pin(raw)=={k:item[k] for k in ("bytes","sha256")},
+                    "unchanged archive input")
+                z.writestr(item["name"],raw)
+            z.writestr("OUTPUT_MANIFEST.json",(root/"OUTPUT_MANIFEST.json").read_bytes())
+        raw=target.read_bytes();need(len(raw)<=24*MIB,"archive size cap")
+        archive=pin(raw)
+        with zipfile.ZipFile(target,"r") as z:
+            expected={x["name"]:x for x in manifest}
+            expected["OUTPUT_MANIFEST.json"]=pin((root/"OUTPUT_MANIFEST.json").read_bytes())
+            need(set(z.namelist())==set(expected) and len(z.namelist())==len(expected),
+                 "complete archive member set")
+            for name,item in expected.items():
+                need(pin(z.read(name))=={k:item[k] for k in ("bytes","sha256")},
+                     "complete archive member bytes")
+    except BaseException as exc:
+        receipt["overall_passed"]=False;errors.append({"stage":"archive","type":type(exc).__name__,
+                                                      "message":str(exc)[:4000]})
+    receipt.update({"output_archive":archive,"errors":errors,
+        "parent_cpu_increment_ns_after_archive":time.process_time_ns()-start_cpu,
+        "parent_wall_ns_after_archive":time.monotonic_ns()-start_wall})
+    create(root/"PROCESS_RECEIPT.json",encoded(receipt),MIB)
+    signal.alarm(0)
+    print(json.dumps({"scientific_key":KEY,"execution_root":str(root),
+        "overall_passed":receipt["overall_passed"],"child_returncode":returncode,
+        "timeout":timeout,"unknown_launch_outcome":unknown,"output_archive":archive},
+        sort_keys=True),flush=True)
+    return 0 if receipt["overall_passed"] else 2
+if __name__=="__main__":raise SystemExit(main())

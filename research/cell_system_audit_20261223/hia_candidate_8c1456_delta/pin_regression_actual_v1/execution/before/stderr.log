@@ -1,0 +1,26 @@
+test_complete_postflight_rejects_content_replacement_metadata_and_population_changes (__main__.ManifestAdmissionTests.test_complete_postflight_rejects_content_replacement_metadata_and_population_changes) ... ok
+test_duplicate_json_and_nonfinite_json_are_rejected (__main__.ManifestAdmissionTests.test_duplicate_json_and_nonfinite_json_are_rejected) ... ok
+test_encoder_and_exact_minilm_assets_cannot_mint_generation_identity (__main__.ManifestAdmissionTests.test_encoder_and_exact_minilm_assets_cannot_mint_generation_identity) ... ok
+test_exact_selection_and_whole_manifest_are_retained (__main__.ManifestAdmissionTests.test_exact_selection_and_whole_manifest_are_retained) ... ok
+test_missing_manifest_and_missing_model_assets_fail_before_engine_load (__main__.ManifestAdmissionTests.test_missing_manifest_and_missing_model_assets_fail_before_engine_load) ... ok
+test_physical_input_pins_reject_changes_and_aliases_but_allow_own_read (__main__.ManifestAdmissionTests.test_physical_input_pins_reject_changes_and_aliases_but_allow_own_read) ... ok
+test_profile_types_and_asset_inventory_are_exact (__main__.ManifestAdmissionTests.test_profile_types_and_asset_inventory_are_exact) ... ok
+test_provider_model_revision_and_counting_profile_are_not_aliases (__main__.ManifestAdmissionTests.test_provider_model_revision_and_counting_profile_are_not_aliases) ... ok
+test_rust_producer_pin_matches_complete_repository_source (__main__.ManifestAdmissionTests.test_rust_producer_pin_matches_complete_repository_source) ... FAIL
+
+======================================================================
+FAIL: test_rust_producer_pin_matches_complete_repository_source (__main__.ManifestAdmissionTests.test_rust_producer_pin_matches_complete_repository_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/before-fixture/scripts/test_generation_tokenizer_manifest.py", line 70, in test_rust_producer_pin_matches_complete_repository_source
+    self.assertEqual(pins[0], hashlib.sha256(PATH.read_bytes()).hexdigest())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'c9d49344342b614e4d3afa3cd28cffa36dcd3e4c535586f40185c47c2d402a77' != '05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677'
+- c9d49344342b614e4d3afa3cd28cffa36dcd3e4c535586f40185c47c2d402a77
++ 05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+FAILED (failures=1)

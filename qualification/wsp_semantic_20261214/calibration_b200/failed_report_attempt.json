@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.wsp.B200-reporting-failure.v1",
+  "source_sha256": "205733d1dbf67f564bd4c706aab6e37172eceb0e13347e2dad8960fbe5d38d1c",
+  "protocol_sha256": "ef58e8e27ffea0dee17be7ef9217a4b419c9a09689d87b71a02b0e51c573f089",
+  "job_id": "1a2750b085b-10ced-19a67",
+  "request_digest": "7415b898c2803c2f65618178f4a4dacd9b01d1a7ab3682df5c0b90acf239d2ce",
+  "status": {
+    "at_unix_ms": 1797259993090,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2750b085b-10ced-19a67",
+    "launch_nonce": "e78dfc935e6378da930241a0b0377d72",
+    "log_bytes": {
+      "stderr": {
+        "seen": 466,
+        "stored": 466
+      },
+      "stdout": {
+        "seen": 213,
+        "stored": 213
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "FROZEN_B200_PROFILES {\"sha256\": \"1769e298a54f23cd56afcf438e1e7902554a75057c3fe5bee2d4e5359f48ee8f\", \"models\": [\"original\", \"direct_m4_r128\", \"CE_r128\", \"fullprice\"], \"rows\": 200, \"C_F_labels_used_for_fit\": false}\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 295, in <module>\n  File \"<stdin>\", line 275, in main\n  File \"/home/alex/.local/share/heptatrader/laya-runtime/venv/lib/python3.14/site-packages/numpy/_core/_methods.py\", line 45, in _amin\n    return umr_minimum(a, axis, None, out, keepdims, initial, where)\nnumpy._core._exceptions._UFuncNoLoopError: ufunc 'minimum' did not contain a loop with signature matching types (dtype('<U10'), dtype('<U10')) -> None\n",
+  "original_32_exact_check_passed": true,
+  "B200_fit_completed": true,
+  "profiles_frozen_before_CF": true,
+  "frozen_profile_sha256": "1769e298a54f23cd56afcf438e1e7902554a75057c3fe5bee2d4e5359f48ee8f",
+  "C_F_metrics_computed_in_memory": true,
+  "C_F_metrics_published": false,
+  "correction": "Only use Python min/max on date strings; replay must require the exact previously frozen research-profile bytes before C/F metrics."
+}

@@ -1,0 +1,14 @@
+{
+  "host": "x230",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-c",
+    "import json,urllib.request,hashlib,platform\nurl='https://pypi.org/pypi/z3-solver/4.15.4.0/json'\nwith urllib.request.urlopen(url,timeout=15) as r:\n raw=r.read(1048577)\n if len(raw)>1048576:raise RuntimeError('Metadata bound')\nv=json.loads(raw)\nassert v['info']['version']=='4.15.4.0' and v['info']['name']=='z3-solver'\nfiles=[{k:x[k] for k in ('filename','url','size','digests','packagetype','python_version','yanked')} for x in v['urls'] if 'manylinux' in x['filename'] and 'x86_64' in x['filename']]\nassert 1<=len(files)<=4\nprint(json.dumps({'schema':'hia-private-solver-official-metadata-v1','url':url,'metadata_sha256':hashlib.sha256(raw).hexdigest(),'metadata_bytes':len(raw),'system':platform.system(),'machine':platform.machine(),'files':files,'downloaded_wheels':0,'installed_packages':0,'model_calls':0,'solver_calls':0}))\n"
+  ],
+  "cpu_quota_percent": 50,
+  "memory_max_bytes": 268435456,
+  "nice": 10,
+  "timeout_seconds": 25,
+  "idempotency_key": "hepta-row-gain-z3-official-metadata-0910-001"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-decision-propensity-scope-independent-review-v1",
+  "reviewed_at_utc": "2026-12-10T07:04:43.701009+00:00",
+  "result": "PASS_SCOPE_CLARIFICATION",
+  "upstream_source": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "ledger_rs_sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f",
+  "evidence": [
+    "ProductionDecisionV2.selected_propensity has ProbabilityQ32 type, no Unknown/Option variant",
+    "LearningLedger::validate_authenticated_decision rejects selected_propensity.raw()==0 as ZeroSelectedPropensity",
+    "Signed Decision payload and event encoding bind the supplied exact Q32 value",
+    "New read view returns the admitted historical value unchanged and does not introduce an external teacher ingestion path"
+  ],
+  "necessary_precision": "The implementation mechanically checks a signed, nonzero supplied value. Agreement with the actual behavior probability remains the producer/source semantic contract; signature verification alone does not prove stochastic probability truth. Unknown must not be represented as an invented probability of one.",
+  "accepted_conclusion": "An explicitly distinct Unknown-propensity supervision source contract is still needed for teachers whose action probabilities are unavailable; this does not require weakening existing reward/off-policy admission.",
+  "math_sections_1_to_4_byte_identical": true,
+  "prior_math_reviewed_source_sha256": "34883a436e4652f637cb9a5381879a2fc66c52af8bdcab322bd492a368c0231f",
+  "current_scope_addended_source_sha256": "f07b1778c55eaaa27eaa8bffea02e2379d6e86ba29626892eaba5ff8468dadfa",
+  "decision_readme_sha256": "f54e2f6969e4009d4b9b301497f90b6d724a11f3c25e6d48e555507ce21fef6b",
+  "rust_method_source_sha256_unchanged": "ba1ebf86799de245d953f0950009721af7f8d80e4a0a091b477dec8443b71e92",
+  "new_model_solver_compile_test_calls": 0,
+  "new_mathematical_review_experiment": false
+}

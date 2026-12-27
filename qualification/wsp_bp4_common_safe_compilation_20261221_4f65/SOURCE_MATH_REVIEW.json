@@ -1,0 +1,224 @@
+{
+  "AST_count": 12,
+  "cost_before_result_serialization": {
+    "process_cpu_seconds": 0.05963177700000001,
+    "wall_seconds": 0.09406179300276563
+  },
+  "count_identities_checked": {
+    "baseline_zero_advantage_checks": 153968,
+    "hidden_F64_values_checked": 3695232,
+    "mapping_files": 531,
+    "mask_A_None_checks": 923808,
+    "root_action_records": 1062,
+    "saved_A_table_JSON_parses": 354,
+    "saved_A_table_rows": 153968,
+    "saved_H48_rows": 76984,
+    "uncompressed_hidden_bytes": 29561856
+  },
+  "document_pins_verified": [
+    {
+      "bytes": 3288,
+      "role": "method",
+      "sha256": "a2f0582a0dd09efd8fcd5e7cea32b012edb8875bf3be475e54272deebc606862"
+    },
+    {
+      "bytes": 7363,
+      "role": "mathematics",
+      "sha256": "363a9a0195cc2e5c494cf8fee2c7914c3aca71b6b4fda6d341a6d9e0f95a09e8"
+    }
+  ],
+  "manual_source_and_mathematics_review": "REPORT_ZH.md",
+  "remaining_blockers_in_review_scope": [],
+  "review_key": "wsp4f65-bp4-common-safe-source-math-auxiliary-review-v2",
+  "review_status": "PASS_AUXILIARY_SOURCE_MATH_SCOPE",
+  "review_work": {
+    "Actor": 0,
+    "DP": 0,
+    "actual_H_values_decoded": 0,
+    "actual_advantages_decoded": 0,
+    "author_function_calls": 0,
+    "head": 0,
+    "metadata_protocol_JSON_parses": 1,
+    "model_parses": 0,
+    "native": 0,
+    "parameter_candidates": 0,
+    "solver": 0,
+    "source_AST_parses": 12,
+    "source_and_document_hashes": 14
+  },
+  "schema": "wsp.independent.bp4-common-safe-source-math.v1",
+  "scientific_key": "wsp4f65-bp4-common-safe-protected-groups177-20261221-v1",
+  "scientific_protocol_sha256": "4f15f85a4f4e43f22e06ee3247c08a692c06666c6f418b3169c559b03d228251",
+  "scope_exclusions": [
+    "Actual H48, A tables, required-row archive and model parameters were not decoded.",
+    "Input provenance and parent/worker control admission remain the main reviewer's scope.",
+    "No author module was imported or executed and no qualification was replayed.",
+    "This compiler constructs action sets; it does not establish shared-head feasibility or quality improvement."
+  ],
+  "source_import_inventory": {
+    "consume_case.py": [
+      "fractions",
+      "gzip",
+      "json",
+      "math",
+      "safe_groups",
+      "struct",
+      "value_io"
+    ],
+    "contract.py": [
+      "copy",
+      "gzip",
+      "io",
+      "json",
+      "value_io",
+      "zipfile"
+    ],
+    "durability.py": [
+      "os",
+      "pathlib",
+      "value_io"
+    ],
+    "entry.py": [
+      "contract",
+      "durability",
+      "json",
+      "os",
+      "pathlib",
+      "resource",
+      "runtime_guard",
+      "sys",
+      "time",
+      "traceback",
+      "value_io",
+      "worker_once"
+    ],
+    "export_groups.py": [
+      "safe_groups",
+      "value_io"
+    ],
+    "parent_control.py": [
+      "durability",
+      "os",
+      "resource",
+      "signal",
+      "time",
+      "traceback"
+    ],
+    "run_once.py": [
+      "contract",
+      "durability",
+      "hashlib",
+      "json",
+      "os",
+      "parent_control",
+      "pathlib",
+      "sys",
+      "terminal_contract",
+      "time",
+      "value_io"
+    ],
+    "runtime_guard.py": [
+      "ctypes",
+      "errno",
+      "hashlib",
+      "math",
+      "os",
+      "pathlib",
+      "platform",
+      "resource",
+      "struct",
+      "sys",
+      "threadpoolctl"
+    ],
+    "safe_groups.py": [
+      "value_io"
+    ],
+    "terminal_contract.py": [
+      "contract"
+    ],
+    "value_io.py": [
+      "fractions",
+      "gzip",
+      "hashlib",
+      "io",
+      "json",
+      "os",
+      "pathlib",
+      "stat",
+      "struct",
+      "zipfile"
+    ],
+    "worker_once.py": [
+      "consume_case",
+      "contract",
+      "durability",
+      "export_groups",
+      "safe_groups",
+      "time",
+      "traceback",
+      "value_io"
+    ]
+  },
+  "source_pins_verified": [
+    {
+      "bytes": 3726,
+      "name": "consume_case.py",
+      "sha256": "de475a5f51654698abab95d84c8ec9318c1846dcbf3b406850fb5dac03e1a13d"
+    },
+    {
+      "bytes": 4240,
+      "name": "contract.py",
+      "sha256": "55be5ece7020e2a0f056d45109e5eebb0d562874381689f358693281cdb2063e"
+    },
+    {
+      "bytes": 913,
+      "name": "durability.py",
+      "sha256": "f4b390f3a0c7d535732e6cdaff66fac37b5f879c452a941ee47e8c65f1ba7aa6"
+    },
+    {
+      "bytes": 2996,
+      "name": "entry.py",
+      "sha256": "754ab7c78e013583db0a87da50dc2be409ea8a4439098f3ca52ebd44ed471f1d"
+    },
+    {
+      "bytes": 2851,
+      "name": "export_groups.py",
+      "sha256": "7a29a579a1dacbd11dde7ff306338e8bf1b04af009a317878d4a7d513107405c"
+    },
+    {
+      "bytes": 3260,
+      "name": "parent_control.py",
+      "sha256": "ea28b751dbd4c49752faf281d03c484e30d8031419fd832804d0a2ff17620000"
+    },
+    {
+      "bytes": 5594,
+      "name": "run_once.py",
+      "sha256": "dd0981600e17557be13173f35c5ce280f53f39144f141f42ac1a686154739171"
+    },
+    {
+      "bytes": 4566,
+      "name": "runtime_guard.py",
+      "sha256": "1d6ee5a6dca6d7bd4dfa540658c9167e0910d69b512bbdbe649114bad0cab94a"
+    },
+    {
+      "bytes": 3441,
+      "name": "safe_groups.py",
+      "sha256": "8b57bfa5314a081b38d8a371a150c22d2149aef3a6a26ccec18dde09c002893a"
+    },
+    {
+      "bytes": 3543,
+      "name": "terminal_contract.py",
+      "sha256": "349bdd2434ccd02e236cd45185a76f058212199fc60bca48ae975dd41c4896a1"
+    },
+    {
+      "bytes": 5656,
+      "name": "value_io.py",
+      "sha256": "e3cfba4afe7bc2ccca3e4a9b78aacf64c15ad7cec0117c69fbadd37fa88efaf2"
+    },
+    {
+      "bytes": 3885,
+      "name": "worker_once.py",
+      "sha256": "d948411ebb506435f68954d52973c54f38df9088490a0aa61b21f5d1bd94eac6"
+    }
+  ]
+}

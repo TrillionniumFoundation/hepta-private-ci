@@ -1,0 +1,463 @@
+{
+  "shapes": {
+    "pairs": {
+      "initial_sampling": {
+        "cells": [
+          31,
+          0,
+          19,
+          14
+        ],
+        "joint_fail_if_independent": 7.21875,
+        "best_share_a": 0.0,
+        "independent_share_a": 0.2774189945342964,
+        "cost_of_independence": 0.02394927941344327
+      },
+      "initial_acoustic": {
+        "cells": [
+          31,
+          0,
+          23,
+          10
+        ],
+        "joint_fail_if_independent": 5.15625,
+        "best_share_a": 0.0,
+        "independent_share_a": 0.20851344824140622,
+        "cost_of_independence": 0.025174308627019738
+      },
+      "initial_spelling": {
+        "cells": [
+          31,
+          0,
+          27,
+          6
+        ],
+        "joint_fail_if_independent": 3.09375,
+        "best_share_a": 0.0,
+        "independent_share_a": 0.11146601695005026,
+        "cost_of_independence": 0.01944214141050336
+      },
+      "sampling_acoustic": {
+        "cells": [
+          47,
+          3,
+          7,
+          7
+        ],
+        "joint_fail_if_independent": 2.1875,
+        "best_share_a": 0.35878368993546605,
+        "independent_share_a": 0.4310944537071098,
+        "cost_of_independence": 0.0014113808849854084
+      },
+      "sampling_spelling": {
+        "cells": [
+          49,
+          1,
+          9,
+          5
+        ],
+        "joint_fail_if_independent": 1.3125,
+        "best_share_a": 0.13379590377729672,
+        "independent_share_a": 0.33404702241575385,
+        "cost_of_independence": 0.009321247554910947
+      },
+      "acoustic_spelling": {
+        "cells": [
+          54,
+          0,
+          4,
+          6
+        ],
+        "joint_fail_if_independent": 0.9375,
+        "best_share_a": 0.0,
+        "independent_share_a": 0.40295256870864404,
+        "cost_of_independence": 0.017103427048377386
+      }
+    },
+    "joint_fail_ids": [
+      2,
+      23,
+      28,
+      32,
+      36
+    ],
+    "joint_fail_if_independent": 0.105743408203125,
+    "impossible_fields": [
+      [
+        23,
+        0
+      ],
+      [
+        28,
+        3
+      ],
+      [
+        32,
+        0
+      ]
+    ],
+    "common_asr_fail_ids": [
+      2
+    ],
+    "semantics": {
+      "latest": 59,
+      "vote": 58,
+      "complete_ceiling": 60,
+      "splice_ceiling": 61
+    }
+  },
+  "regions": {
+    "primary": {
+      "old": {
+        "cells": [
+          55,
+          0,
+          2,
+          3
+        ],
+        "joint_fail_if_independent": 0.25000000000000006,
+        "best_share_a": 0.0,
+        "independent_share_a": 0.40890938227198836,
+        "cost_of_independence": 0.013428301003757666
+      },
+      "new": {
+        "cells": [
+          34,
+          14,
+          7,
+          5
+        ],
+        "joint_fail_if_independent": 3.8000000000000003,
+        "best_share_a": 0.6155245300933242,
+        "independent_share_a": 0.6028602122636706,
+        "cost_of_independence": 9.565595669605558e-05
+      },
+      "target_best_ce": 0.4378490448297547,
+      "min_contamination": 0.38181818181818183,
+      "strategies": {
+        "old_optimum": {
+          "year_share": 0.0,
+          "old": 0.22334007511495135,
+          "transferred": 0.6507137252279459,
+          "one_draw": 0.6507137252279459,
+          "target_regret": 0.21286468039819126,
+          "margin_vs_best_single": -0.12665585181285932,
+          "diff_vs_old_rule_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "old_independent": {
+          "year_share": 0.40890938227198836,
+          "old": 0.23676837611870905,
+          "transferred": 0.4631511366704885,
+          "one_draw": 0.6045753062185836,
+          "target_regret": 0.02530209184073383,
+          "margin_vs_best_single": 0.06090673674459807,
+          "diff_vs_old_rule_interval": [
+            -0.25379131349534945,
+            -0.12983320309959878
+          ]
+        },
+        "equal": {
+          "year_share": 0.5,
+          "old": 0.24256984521129613,
+          "transferred": 0.4457934976104865,
+          "one_draw": 0.5933655952419434,
+          "target_regret": 0.007944452780731796,
+          "margin_vs_best_single": 0.0782643758046001,
+          "diff_vs_old_rule_interval": [
+            -0.2843622476276399,
+            -0.1386201840113651
+          ]
+        },
+        "year": {
+          "year_share": 1.0,
+          "old": 0.31727867017540395,
+          "transferred": 0.5240578734150866,
+          "one_draw": 0.5240578734150866,
+          "target_regret": 0.08620882858533198,
+          "margin_vs_best_single": 0.0,
+          "diff_vs_old_rule_interval": [
+            -0.26023265866176565,
+            -0.017883388815496115
+          ]
+        },
+        "robust_0.1": {
+          "year_share": 0.3529160449784427,
+          "old": 0.23387628799005863,
+          "transferred": 0.478561916080065,
+          "one_draw": 0.6112833805143018,
+          "target_regret": 0.040712871250310374,
+          "margin_vs_best_single": 0.0454959573350216,
+          "diff_vs_old_rule_interval": [
+            -0.22903401585350253,
+            -0.12120738380552787
+          ],
+          "worst_ce_regret": 0.04123212519229651
+        },
+        "robust_0.25": {
+          "year_share": 0.4113683266227452,
+          "old": 0.2369062303653645,
+          "transferred": 0.4625562003335842,
+          "one_draw": 0.6042776044737455,
+          "target_regret": 0.024707155503829514,
+          "margin_vs_best_single": 0.061501673081502395,
+          "diff_vs_old_rule_interval": [
+            -0.2547946176459529,
+            -0.13014543931832634
+          ],
+          "worst_ce_regret": 0.10984928173990066
+        },
+        "robust_0.5": {
+          "year_share": 0.4526049438087971,
+          "old": 0.23936660890005265,
+          "transferred": 0.4536186211679895,
+          "one_draw": 0.5992451029205738,
+          "target_regret": 0.01576957633823482,
+          "margin_vs_best_single": 0.07043925224709707,
+          "diff_vs_old_rule_interval": [
+            -0.27045562210569757,
+            -0.13531291390256572
+          ],
+          "worst_ce_regret": 0.23271861522152612
+        },
+        "robust_0.75": {
+          "year_share": 0.4767776254745378,
+          "old": 0.24094727597393525,
+          "transferred": 0.44929854154896764,
+          "one_draw": 0.5962593641445593,
+          "target_regret": 0.01144949671921293,
+          "margin_vs_best_single": 0.07475933186611894,
+          "diff_vs_old_rule_interval": [
+            -0.27759208387120143,
+            -0.1372551986463174
+          ],
+          "worst_ce_regret": 0.36026935394241266
+        },
+        "robust_1.0": {
+          "year_share": 0.5,
+          "old": 0.24256984521129613,
+          "transferred": 0.4457934976104865,
+          "one_draw": 0.5933655952419434,
+          "target_regret": 0.007944452780731796,
+          "margin_vs_best_single": 0.0782643758046001,
+          "diff_vs_old_rule_interval": [
+            -0.2843622476276399,
+            -0.1386201840113651
+          ],
+          "worst_ce_regret": 0.5
+        }
+      },
+      "robust_single": {
+        "0.1": {
+          "probability_year": 0.29161461709148095,
+          "worst_ce_regret": 0.10958462457620709,
+          "target_ce": 0.6184758103981159,
+          "target_regret": 0.09441793698302936
+        },
+        "0.25": {
+          "probability_year": 0.3903014287185382,
+          "worst_ce_regret": 0.26190444596607815,
+          "target_ce": 0.606819573318057,
+          "target_regret": 0.08276169990297044
+        },
+        "0.5": {
+          "probability_year": 0.43494138445087677,
+          "worst_ce_regret": 0.45395930815240293,
+          "target_ce": 0.6014100660480795,
+          "target_regret": 0.07735219263299287
+        },
+        "0.75": {
+          "probability_year": 0.4643024022150306,
+          "worst_ce_regret": 0.6200949898310772,
+          "target_ce": 0.5978036063456039,
+          "target_regret": 0.07374573293051734
+        },
+        "1.0": {
+          "probability_year": 0.5,
+          "worst_ce_regret": 0.7851467236712656,
+          "target_ce": 0.5933655952419434,
+          "target_regret": 0.06930772182685685
+        }
+      },
+      "best_single_ce": 0.5240578734150866
+    },
+    "dual": {
+      "old": {
+        "cells": [
+          38,
+          0,
+          6,
+          16
+        ],
+        "joint_fail_if_independent": 5.866666666666667,
+        "best_share_a": 0.0,
+        "independent_share_a": 0.42249046578159827,
+        "cost_of_independence": 0.013683930012172127
+      },
+      "new": {
+        "cells": [
+          8,
+          6,
+          16,
+          30
+        ],
+        "joint_fail_if_independent": 27.599999999999998,
+        "best_share_a": 0.33652845783137897,
+        "independent_share_a": 0.36931350687238806,
+        "cost_of_independence": 0.00020284805830077628
+      },
+      "target_best_ce": 0.8181438586184769,
+      "min_contamination": 0.7894736842105263,
+      "strategies": {
+        "old_optimum": {
+          "year_share": 0.0,
+          "old": 0.6021873731820181,
+          "transferred": 0.8406089381245391,
+          "one_draw": 0.8406089381245391,
+          "target_regret": 0.02246507950606214,
+          "margin_vs_best_single": 0.0,
+          "diff_vs_old_rule_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "old_independent": {
+          "year_share": 0.42249046578159827,
+          "old": 0.6158713031941903,
+          "transferred": 0.8195425067568437,
+          "one_draw": 0.8747743349238947,
+          "target_regret": 0.0013986481383666779,
+          "margin_vs_best_single": 0.02106643136769537,
+          "diff_vs_old_rule_interval": [
+            -0.05283803611759785,
+            0.006758611255082592
+          ]
+        },
+        "equal": {
+          "year_share": 0.5,
+          "old": 0.6207209517437454,
+          "transferred": 0.8232470719996795,
+          "one_draw": 0.8806791416716991,
+          "target_regret": 0.005103213381202597,
+          "margin_vs_best_single": 0.01736186612485957,
+          "diff_vs_old_rule_interval": [
+            -0.052554919756735985,
+            0.01341480411913798
+          ]
+        },
+        "year": {
+          "year_share": 1.0,
+          "old": 0.693065095669248,
+          "transferred": 0.9164452555070929,
+          "one_draw": 0.9164452555070929,
+          "target_regret": 0.09830139688861601,
+          "margin_vs_best_single": -0.07583631738255381,
+          "diff_vs_old_rule_interval": [
+            0.0166104250461927,
+            0.13151920359244895
+          ]
+        },
+        "robust_0.1": {
+          "year_share": 0.26441652193088366,
+          "old": 0.6087489248084023,
+          "transferred": 0.8191271177788391,
+          "one_draw": 0.8623977494996348,
+          "target_regret": 0.0009832591603621663,
+          "margin_vs_best_single": 0.02148182034570001,
+          "diff_vs_old_rule_interval": [
+            -0.044961791658337025,
+            -0.0006679533209803523
+          ],
+          "worst_ce_regret": 0.013463136976238564
+        },
+        "robust_0.25": {
+          "year_share": 0.35344595476958357,
+          "old": 0.6123616969754411,
+          "transferred": 0.8181978508793858,
+          "one_draw": 0.8694248464634479,
+          "target_regret": 5.399226090881232e-05,
+          "margin_vs_best_single": 0.022411087245153283,
+          "diff_vs_old_rule_interval": [
+            -0.05116523507419357,
+            0.0026572668260538336
+          ],
+          "worst_ce_regret": 0.03995222020259231
+        },
+        "robust_0.5": {
+          "year_share": 0.41207530580474105,
+          "old": 0.6152967631871712,
+          "transferred": 0.8192232744565495,
+          "one_draw": 0.8739728583496923,
+          "target_regret": 0.0010794158380725894,
+          "margin_vs_best_single": 0.021385663667989552,
+          "diff_vs_old_rule_interval": [
+            -0.052754622701690776,
+            0.006067423230184055
+          ],
+          "worst_ce_regret": 0.10711763388603975
+        },
+        "robust_0.75": {
+          "year_share": 0.4531445704732417,
+          "old": 0.6176639305379861,
+          "transferred": 0.8207252907357212,
+          "one_draw": 0.8771221352624411,
+          "target_regret": 0.002581432117244148,
+          "margin_vs_best_single": 0.01988364738881787,
+          "diff_vs_old_rule_interval": [
+            -0.052833790217411636,
+            0.009003034800273868
+          ],
+          "worst_ce_regret": 0.2288762090670895
+        },
+        "robust_1.0": {
+          "year_share": 0.5,
+          "old": 0.6207209517437454,
+          "transferred": 0.8232470719996795,
+          "one_draw": 0.8806791416716991,
+          "target_regret": 0.005103213381202597,
+          "margin_vs_best_single": 0.01736186612485957,
+          "diff_vs_old_rule_interval": [
+            -0.052554919756735985,
+            0.01341480411913798
+          ],
+          "worst_ce_regret": 0.5
+        }
+      },
+      "robust_single": {
+        "0.1": {
+          "probability_year": 0.038687354633320056,
+          "worst_ce_regret": 0.008276139960423512,
+          "target_ce": 0.8438872334406228,
+          "target_regret": 0.0032782953160837014
+        },
+        "0.25": {
+          "probability_year": 0.2933413786124105,
+          "worst_ce_regret": 0.10681098858243304,
+          "target_ce": 0.8646970757810232,
+          "target_regret": 0.0240881376564841
+        },
+        "0.5": {
+          "probability_year": 0.3919638122905677,
+          "worst_ce_regret": 0.25681441231860885,
+          "target_ce": 0.8724197462597555,
+          "target_regret": 0.03181080813521642
+        },
+        "0.75": {
+          "probability_year": 0.436029943061007,
+          "worst_ce_regret": 0.4483347989302034,
+          "target_ce": 0.8758133640753026,
+          "target_regret": 0.03520442595076356
+        },
+        "1.0": {
+          "probability_year": 0.5,
+          "worst_ce_regret": 0.7851467236712656,
+          "target_ce": 0.8806791416716991,
+          "target_regret": 0.040070203547160066
+        }
+      },
+      "best_single_ce": 0.8406089381245391
+    }
+  }
+}

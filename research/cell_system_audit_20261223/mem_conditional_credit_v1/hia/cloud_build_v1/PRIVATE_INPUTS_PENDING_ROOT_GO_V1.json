@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.mem.direct-quarter.pending-private-inputs.v1",
+  "status": "NOT_A_RUNNABLE_PRIVATE_INPUT_MANIFEST",
+  "task_id": "fcf2-mem-direct-quarter-cloud-build-v1-20261223",
+  "request_id": "cell-fcf2-mem-direct-quarter-build-v1",
+  "account": "qiqian",
+  "provider": "colab",
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "known_files": [
+    {
+      "name": "CANDIDATE_SOURCE_V1.tar.gz",
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-preparation-v1/CANDIDATE_SOURCE_V1.tar.gz",
+      "bytes": 40118,
+      "sha256": "c53d463c96fc179eb2a2ac32e116226d05c3d27f171ae009eeab1bf069516ba3"
+    },
+    {
+      "name": "ORIGINAL_B3_EXPORT_V1.tar.gz",
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-preparation-v1/ORIGINAL_B3_EXPORT_V1.tar.gz",
+      "bytes": 1300028,
+      "sha256": "3db886342f6abce2814e07096ed75eaaae4ca59e7aeed27088ec2b71cc84221c"
+    },
+    {
+      "name": "RENDER_ARTIFACT_V1.tar.gz",
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-preparation-v1/RENDER_ARTIFACT_V1.tar.gz",
+      "bytes": 20108,
+      "sha256": "e3d3fdd3bdb1f9a82c346d4ee6d414a251bb1d7d9120cc18827c11f2d49723ac"
+    }
+  ],
+  "known_total_bytes": 1360254,
+  "root_go": {
+    "name": "ROOT_BUILD_GO_V1.json",
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/ROOT_BUILD_GO_V1.json",
+    "bytes": null,
+    "sha256": null,
+    "maximum_bytes": 16384
+  },
+  "total_upper_bound_bytes": 1376638,
+  "normal_manifest_schema": "hepta-private-input-manifest-v1",
+  "normal_manifest_private_fields": {
+    "owning_task": "fcf2-mem-direct-quarter-cloud-build-v1-20261223",
+    "is_private": true,
+    "license_name": "private-task-research-use"
+  },
+  "private_mode": "0600, task-owned regular single-link files; no symlinks",
+  "artifacts": [
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part000",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part001",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part002",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part003",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part004",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part005",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part006",
+    "MEM_DIRECT_QUARTER_BUILD_RAW.part007",
+    "MEM_DIRECT_QUARTER_BUILD_ARCHIVE.json",
+    "MEM_DIRECT_QUARTER_BUILD_RESULT.json",
+    "MEM_DIRECT_QUARTER_BUILD_TERMINAL.json"
+  ],
+  "remaining_before_execute": [
+    "root complete wrapper review",
+    "root exact build GO file and identity",
+    "normal private manifest including actual GO (no null fields)",
+    "fresh normal SDK plan admits same account/profile/source/private bytes",
+    "root only execute after plan/digest identity confirmation"
+  ],
+  "automatic_retry": false,
+  "build_or_native_authorized_by_this_document": false
+}

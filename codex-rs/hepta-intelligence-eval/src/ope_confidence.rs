@@ -36,6 +36,14 @@ use super::fixed;
 use super::round_ratio;
 use crate::push_id;
 
+#[path = "ope_paired_confidence.rs"]
+mod paired;
+
+pub use paired::PairedClusterIpsErrorV1;
+pub use paired::PairedClusterIpsEstimateV1;
+pub use paired::PairedClusterIpsPlanV1;
+pub use paired::estimate_paired_cluster_ips_v1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ClusterAssignment {
     pub decision_id: StableId,

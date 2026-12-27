@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "Actor": 0,
+    "Boolean_passes": 0,
+    "head": 0,
+    "native": 0,
+    "new_model_inputs": 0,
+    "solver": 0,
+    "value_DP": 0,
+    "worker_functions_executed": 0
+  },
+  "created_unix": 1797619398.3344288,
+  "findings": [
+    {
+      "area": "K and C_K",
+      "result": "Reverse state-index order is justified by original prepare_law requiring i < child and tick+1. Eligible actions are exactly saved S_Q actions whose entire union of both positive supports lies in already computed K. Empty successor sets for terminals are accepted. Nonviability witnesses cover every allowed action, including the empty-allowed case."
+    },
+    {
+      "area": "fixed B / pointwise Q domain",
+      "result": "The first legal maximum among fixed terminal scores is computed with finite stored F64 values and action-index tie order. Every legal Q-controlled continuation remains pointwise eligible before S_Q intersection. This does not establish simultaneous realizability by a shared Q147 or a norm budget, and outputs explicitly decline that claim."
+    },
+    {
+      "area": "selector and closures",
+      "result": "The selector retains BP4 only when in C_K; otherwise it takes the lowest action ID. Only union-root-reachable states are changed, with BP4 preserved elsewhere. Every selected positive successor is checked in the constructed closure. Separate fixed-law closures are also traversed and their union is correctly asserted to be a subset of the switching-support closure."
+    },
+    {
+      "area": "value guarantee scope",
+      "result": "For each fixed original law separately, nonnegative saved envelope advantages and finite-DAG closure support induction V_policy >= L on the constructed closure. The code does not call core.evaluate, core._row or verify_baseline, and does not make an all-state, shared-weight, new numerical-value, or switching-payoff claim. Infinite Reset would need further transience/contraction conditions; method states that limitation."
+    },
+    {
+      "area": "input schema and identity",
+      "result": "Outer input hashes and original five inner TAR member hashes are checked; original world/law/state/mask/advantage fields are compared with the retained evidence. Static metadata inspection confirmed exactly one iid_17 row at global7533 and one iid_60 row at global26371, both fresh128/SQ/state0. No world-name collision occurs for these frozen inputs."
+    },
+    {
+      "area": "budget/one execution",
+      "result": "Launcher applies hard CPU10, AS512MiB, fixed one-core affinity and shared20s SIGALRM before source/input validation, then create-only execution root/claim. Worker caps match the two worlds/1010 states and four law graphs. Wall20 is a Python signal deadline, not a claim of kernel-forced termination at precisely20s; fatal CPU kill can omit final receipts, already disclosed in method."
+    }
+  ],
+  "input_metadata_identity": {
+    "path": "inputs/COMBINED2272_ROW_IDENTITIES.json",
+    "sample_values_or_graphs_read": false,
+    "sha256": "054ed274ef2cab13e99f65fed794bec613385179363d7c85b2c952445c1e8cb5"
+  },
+  "reviewer": "wsp_literature",
+  "schema": "hepta.complete2-ck.static-review.wsp.v1",
+  "scope": "Complete source/method/protocol read; zero source-module execution. The only input parsed was the existing 2272-row identity metadata, to confirm that the two world-name filters select exactly their single fresh128 root records. No graph/advantage arrays were evaluated.",
+  "source_pins": [
+    {
+      "bytes": 16198,
+      "path": "source/complete_two_ck.py",
+      "sha256": "3837ad0ade635b9e77db5e8ea220c1e21ed9ffe48f4901b85b1fb8d58efb401d"
+    },
+    {
+      "bytes": 4912,
+      "path": "source/fixed_value_core.py",
+      "sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+    },
+    {
+      "bytes": 3934,
+      "path": "launch_once.py",
+      "sha256": "d76216bdfe51f8c6ac42b10ad2021dbbe8a4621fa8b6c1b6ca660473d20f3ebe"
+    },
+    {
+      "bytes": 6934,
+      "path": "PROTOCOL_FROZEN.json",
+      "sha256": "f01018717630835fece2f45700279d7510f5e31bb631130967b7945f535cda5b"
+    },
+    {
+      "bytes": 5910,
+      "path": "METHOD_FROZEN_ZH.md",
+      "sha256": "0d418daf8e52da85535f7232e99936d6f22ee7fb3e9ea3afb798c30c61ab6999"
+    }
+  ],
+  "status": "NO_SUBSTANTIVE_STATIC_BLOCKER_FOUND"
+}

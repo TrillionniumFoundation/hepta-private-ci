@@ -1,0 +1,222 @@
+{
+  "schema": "hepta.hia-complete-packer.independent-static-review.v1",
+  "status": "GO_STATIC_WITH_LIMITS_PENDING_ROOT_DISPATCH",
+  "reviewed_version": 2,
+  "source_manifest": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/SOURCE_MANIFEST_V2.json",
+    "bytes": 2123,
+    "sha256": "33ed49ea2488f637047b9b257a403f9ec3d87d0db782ef0b70275ea6e30e5074"
+  },
+  "execution_plan": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/EXECUTION_PLAN_V2.json",
+    "bytes": 6124,
+    "sha256": "83e130620545a1e7a8fe325fdaff50476c93fa62208f480ca7c0ddb30b1348fa"
+  },
+  "coverage": {
+    "full_source_files": [
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/archive_io_v1.py",
+        "bytes": 9293,
+        "sha256": "94734fda9d75e899bc541da4ea528bfbd515bde52246c44d0df4a603b971d8a9"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/summarize_originals_v2.py",
+        "bytes": 15740,
+        "sha256": "6ba14b80c9e150445803b703ae5aa10857fdffc671754f1d4955359d68d98b3d"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/pack_delivery_v2.py",
+        "bytes": 7701,
+        "sha256": "9c65ba6d493f74e08f19c02152543f07a69c810c6e1b63eccb50cbdc0460dfc9"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/INPUTS_V2.json",
+        "bytes": 37808,
+        "sha256": "c16958616c0bafbbc91ec6d9b3e8194e481c62149c2f7f05e383e32e1db2d7c5"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/CONTRACT_V2_ZH.md",
+        "bytes": 6754,
+        "sha256": "6d645c5592724d04602f9c056b87b2a385b54eb2b9259d6dd2416526ae442a62"
+      }
+    ],
+    "additional_full_text": [
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/V1_TO_V2_STATIC.diff",
+        "bytes": 15200,
+        "sha256": "11ec6e7261eb5a8dae1531831f5fec75427a10f991db5b666aee503d8590b7ba"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/summarize_originals_v1.py",
+        "bytes": 15737,
+        "sha256": "448ace5eba33d42732996094fe9a80250b0253bca531bcf6957447658a9926d6"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1/pack_delivery_v1.py",
+        "bytes": 7701,
+        "sha256": "9c6182282b3c81f4d705d0e57f623cb22efabb8d65658da0195eb7c3910ec161"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/neuroscience-tokenizer-performance-review-v1/READONLY_EVIDENCE_AND_PERFORMANCE_REVIEW_V1_ZH.md",
+        "bytes": 10807,
+        "sha256": "2d3ede7002dafaacd360bc69c0676d89b4fbd3a14da05797462a0ec7d4ed6c4b"
+      },
+      {
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/neuroscience-tokenizer-performance-review-v1/REVIEW_INPUTS_V1.json",
+        "bytes": 37870,
+        "sha256": "bd73cf51e58498c4f313bab1ec20a3e2f164118586ce1797406b00c03b0692ac"
+      }
+    ],
+    "static_comparison": {
+      "summary_delta_exact_one_regex": true,
+      "packer_exact_four_literal_changes": true,
+      "trees": 32,
+      "files": 20,
+      "critical_pins": 75,
+      "unique_roles": 16,
+      "unique_jobs": 16,
+      "plan_roles_match_inputs": true,
+      "each_job_tree_declared": true,
+      "each_job_request_start_exit_critical": true,
+      "output_outside_inputs": true,
+      "raw_files_not_deduplicated": true
+    },
+    "method": "Read complete frozen source/data and source deltas. JSON/text comparisons only in the review host; no Python source execution or import.",
+    "not_repeated": "No reread of all sixteen original h directory contents, no whole original archive scan, no source test, no reconstruction of deleted fixtures. Their collection/validation paths were reviewed statically."
+  },
+  "findings": [
+    {
+      "id": "SCOPE16",
+      "status": "PASS_STATIC",
+      "detail": "All sixteen input roles/job IDs are unique and match EXECUTION_PLAN in original order. Every exact job directory is in the 32-tree allowlist, and request/started/exit for each is in 75 critical pins. 20 explicit files are separate; output lies outside all input trees. No reference-path traversal or general repository/home traversal."
+    },
+    {
+      "id": "ORIGINAL_TERMINALS",
+      "status": "PASS_STATIC",
+      "detail": "Summary checks actual request/start/terminal job ID, nonce and frozen digest, exit0/no cancellation/timeout, complete/durable/full stored log lengths with no truncation or log errors. Full declared runtime directories retain exit witness and original raw streams. This is a bounded archive of declared originals; it does not derive new execution authority from JSON."
+    },
+    {
+      "id": "BEFORE_FAILURE",
+      "status": "PASS_STATIC",
+      "detail": "The original before-regression child returncode1 and the sole named pin FAIL remain required; the other eight are required ok. After requires nine ok/returncode0; original child records and all surviving traceback/output are archived. No normalization of before into a clean run."
+    },
+    {
+      "id": "FULL86",
+      "status": "PASS_STATIC",
+      "detail": "Original UUID, all86 unique JUnit names, all86 exact PASS log names, failures/skips/retries absence, original timestamp and exact mtime interval remain required. V2 only permits padded whitespace after '(' in the displayed ordinal; whole V1 source plus that single change equals V2."
+    },
+    {
+      "id": "FOUR_LITERALS",
+      "status": "PASS_STATIC",
+      "detail": "pack_delivery_v1 plus exactly four literal replacements (manifest, entry filename, summary module, input filename) equals pack_delivery_v2. No resource, source-scan, success/failure or archive algorithm drift."
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "PASS_STATIC_WITH_LIMITS",
+      "detail": "Seven positive payloads across two traits give14 successful counts. The reported2992941902ns is the sequential burst, and within_one_second=false is retained. The fixed independent review distinguishes each call's separate1s acceptance gate from total-burst diagnostic. No per-call latency distribution/p95, whole-memory-window or production-model inference; both qualification flags remain false."
+    },
+    {
+      "id": "SOURCE_AND_ARCHIVE",
+      "status": "PASS_STATIC",
+      "detail": "All originals require physical ancestors and single-link regular files, bounded read with full content hash plus descriptor/path metadata equality. Before/after scans include directory populations. Tar writes original member bytes and four generated metadata members, then reads every member back; 480000-byte parts are reread and must reconstruct the archive SHA. Original-member manifest excludes four generated members explicitly, avoiding a self-hash cycle."
+    },
+    {
+      "id": "FAIL_STOP",
+      "status": "PASS_STATIC",
+      "detail": "Create-only output, internal300s/external360s, aggregate128MiB input and stated archive/part bounds preserved. Error retains partial outputs and packaging failure; original inputs are never intentionally rewritten. DELIVERY_INDEX may precede a final timeout, so root must require authoritative packaging h success plus COMPLETE and no PACKAGING_FAILURE, exactly as the plan says."
+    },
+    {
+      "id": "COST",
+      "status": "PASS_STATIC_WITH_LIMITS",
+      "detail": "Original Unix started-to-terminal spans stay labeled realtime rather than monotonic active/CPU. Regression, observer, download/fetch, Cargo/Nextest and positive burst intervals remain nested with add_to_parent=false. Full historical monotonic/CPU/physical-write totals stay null; index/write/runtime publication tails are not invented."
+    },
+    {
+      "id": "NO_SCIENCE",
+      "status": "PASS_STATIC",
+      "detail": "No subprocess/ctypes/Cargo/test/download/scientific-repository import path exists in the three packer modules. Imports are standard library plus the two task-owned metadata helpers. Stable original ELF is read as0600 bytes only. Official runtime payload, excluded archives, formal E/datasets, complete worktrees/shared targets and other task archives are outside scope."
+    }
+  ],
+  "bounded_cache_observation": {
+    "search_id": "9b9e6ce5065c0a203afe4c7bb795e949ca1e093e6d711e69e2e2317e58e45bd1",
+    "root": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1",
+    "kind": "file-name metadata only; *.pyc including hidden names",
+    "result_count": 0,
+    "entries": 15,
+    "coverage_complete": true,
+    "limit": "Current observation only. -B alone is not a universal prohibition on loading an existing pyc; this review does not assert future immutability beyond the frozen task-owned directory. No source or launcher change is requested on the observed fresh directory.",
+    "original_observation": {
+      "authenticated_chatgpt_caller_isolation": false,
+      "credential_metadata_resume": true,
+      "metadata_resume_after_restart": true,
+      "ownership_scope": "authenticated_private_operator_credential",
+      "search": {
+        "created_unix_ms": 1798113296348,
+        "host": "pocket4",
+        "kind": "files",
+        "reason": null,
+        "root": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/repair-complete-packer-static-v1",
+        "search_id": "9b9e6ce5065c0a203afe4c7bb795e949ca1e093e6d711e69e2e2317e58e45bd1",
+        "state": "completed"
+      },
+      "session_resume_after_restart": false,
+      "snapshot": {
+        "action": "results",
+        "backend": "native_search_worker",
+        "committed_result_bytes": 0,
+        "committed_results": 0,
+        "next_cursor": null,
+        "progressive": false,
+        "reason": null,
+        "results": [],
+        "search_id": "9b9e6ce5065c0a203afe4c7bb795e949ca1e093e6d711e69e2e2317e58e45bd1",
+        "snapshot_ready": true,
+        "state": "completed",
+        "statistics": {
+          "bytes": 0,
+          "coverage_complete": true,
+          "coverage_reasons": [],
+          "coverage_scope": "selected_authorized_regular_single_link_files",
+          "entries": 15,
+          "extracted_documents": 0,
+          "files": 0,
+          "results": 0,
+          "skipped_binary_or_non_utf8": 0,
+          "skipped_document_invalid": 0,
+          "skipped_document_limited": 0,
+          "skipped_document_unavailable": 0,
+          "skipped_hardlinks": 0,
+          "skipped_large": 0,
+          "skipped_protected": 0,
+          "skipped_special": 0,
+          "skipped_symlinks": 0,
+          "traversal_complete": true,
+          "unreadable": 0
+        }
+      },
+      "unfinished_search_after_controller_restart": "interrupted_without_relaunch"
+    }
+  },
+  "conclusion_zh": "未识别需要修改 V2 源码的具体执行前阻断。可按已冻结计划由根代理单次派发完整工程归档；本审不构成实际归档 PASS，也不授权新的测试/构建/模型。将14次单调用门、2.993秒总burst诊断、生产/MEM false与原预期失败按原件分开保留。",
+  "execution_counts": {
+    "packer_runs": 0,
+    "python_imports": 0,
+    "tests": 0,
+    "builds": 0,
+    "native_calls": 0,
+    "formal_data_reads": 0
+  },
+  "mutations": {
+    "review_metadata_only": true,
+    "candidate_sources": false,
+    "worktree": false,
+    "git_refs": false
+  },
+  "read_failure_history": [
+    {
+      "kind": "metadata-only read batch",
+      "result": "INVALID_ARGUMENT",
+      "cause": "initial per-file cap32768 below declared37870B review input",
+      "correction": "same exact five paths read once successfully with65536 per-file cap; no script or original changed"
+    }
+  ]
+}

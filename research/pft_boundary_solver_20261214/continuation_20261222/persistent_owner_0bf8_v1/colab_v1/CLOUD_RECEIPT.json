@@ -1,0 +1,170 @@
+{
+  "schema": "pft.colab.owner.receipt.20261222.v1",
+  "source_commit": "71f7aed14944c8b1f61bd2324ee16a1c9cc2386e",
+  "request_id": "pft-0bf8-persistent-owner-20261222-v1",
+  "provider": "colab",
+  "adapter_job_id": "1df931b8-bde9-4f86-a146-68ec0a3d2075",
+  "source_sha256": "4d6fe22f0c75073d2f97ca053d1fce177f95d2ecf53294c06a4a90980d344347",
+  "plan_digest": "d87706c9ffbc3cb27b4146f3dd8bff80bcb53b09649404bcef5420a533518d4e",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "compute_outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "collection_state": "COLLECTED",
+  "artifact_manifest": {
+    "OWNER_ARTIFACTS.json": {
+      "sha256": "c7df006a8cc43057846b676b91763d653989fac1dd65bcd191c4b3404c634e71",
+      "size": 2599
+    },
+    "OWNER_ENVIRONMENT.json": {
+      "sha256": "0d31cce742a1b4290205b58960c420ff3870ba9cf6f5119429bacc6a32c2a879",
+      "size": 4521
+    },
+    "OWNER_INDEPENDENT.json": {
+      "sha256": "db550388390a88e1ba4d2add3787c33f288f2dc798d7d08f36898baf012180e5",
+      "size": 2417
+    },
+    "owner_run_v1/BOUND_PROTOCOL.json": {
+      "sha256": "e5952370d13aca5e5aae744a42a4a03d6d3369ee5d387e70e3913fb9b623dba9",
+      "size": 762
+    },
+    "owner_run_v1/DATA.npz": {
+      "sha256": "d40a3f8a856940d6d69582800a20fce8a0c96105429dc7995bade54397cd006b",
+      "size": 76764
+    },
+    "owner_run_v1/MANIFEST.json": {
+      "sha256": "cf06ff51c31135c1ad7cb47c7586f0b760b7f98ee40f00f0842bad3fb396d513",
+      "size": 890
+    },
+    "owner_run_v1/RESULTS.json": {
+      "sha256": "7f1fc575395f0da83992610ebde91e2014aa285c1b7251ad0053f4657b62e022",
+      "size": 21254
+    },
+    "owner_run_v1/TRAJECTORIES.npz": {
+      "sha256": "7a3b2b98e83234347073ad55a071e9d262b5083880f1e4e3b9e1956b922b48b3",
+      "size": 175090
+    },
+    "owner_run_v1/shard_0.npz": {
+      "sha256": "598caf3da24ef065bf9dfe71a1b788b866e389b9b8fd5216025667f233e5f0bf",
+      "size": 39388
+    },
+    "owner_run_v1/shard_1.npz": {
+      "sha256": "6707aa0f8209c850175acf4ad7f3809b2c7dfd548943e240ee287fae9cc7efb8",
+      "size": 39388
+    },
+    "owner_run_v1/worker_stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "f53b0d2ed65723b83ad9b182a8f2a933df621030169df274ac091e366452fd7c",
+      "size": 540
+    }
+  },
+  "missing_expected_artifacts": [],
+  "cloud_execution_stopped": true,
+  "runtime_release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "release_submit_attempts": 1
+  },
+  "events": [
+    {
+      "at": "2026-12-23T01:10:54.283701+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-23T01:11:23.823014+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-23T01:11:27.923313+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-23T01:11:42.394304+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-23T01:11:42.399816+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-23T01:11:54.940773+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-23T01:11:54.944252+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-23T01:11:56.230663+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-23T01:11:56.234555+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-23T01:11:56.237690+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-23T01:13:05.572826+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-23T01:13:11.773095+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-23T01:13:58.387990+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-23T01:14:09.540341+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-23T01:14:09.544482+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-23T01:14:17.017151+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-23T01:14:17.021017+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "scope": "Task-owned CPU runtime; original request collected without resubmitting science. Account aliases and host paths omitted."
+}

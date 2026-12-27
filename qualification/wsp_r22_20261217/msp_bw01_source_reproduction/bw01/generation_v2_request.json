@@ -1,0 +1,25 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "from pathlib import Path\nimport hashlib,sys\nroot=Path('/home/alex/work/wsp-r22-msp-bw01-core-ef7f2d66edc9-v1/generation_v2')\nsource=(root/'run_generation.py').read_bytes()\nif hashlib.sha256(source).hexdigest()!='793b728d95a0cfbfcf90c474c2d15b33766118ee452497e77cc2d14f7e696dca':raise RuntimeError('generation source identity')\nif hashlib.sha256((root/'SOURCE_LOCK.json').read_bytes()).hexdigest()!='9fac71ad1799a6aea6872895c1c30fdda4ea89cf4236e3b33a4ca914fdb95f1e':raise RuntimeError('source lock identity')\nsys.argv=[str(root/'run_generation.py'),'9fac71ad1799a6aea6872895c1c30fdda4ea89cf4236e3b33a4ca914fdb95f1e']\nexec(compile(source,str(root/'run_generation.py'),'exec'),{'__name__':'__main__','__file__':str(root/'run_generation.py')})\n"
+  ],
+  "cpu_quota_percent": 50,
+  "cwd": "/home/alex/work/wsp-r22-msp-bw01-core-ef7f2d66edc9-v1/generation_v2",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "ROCR_VISIBLE_DEVICES": ""
+  },
+  "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+  "host": "pocket4",
+  "idempotency_key": "wsp-r22-msp-bw01-generate-ef7f2d66edc9-v2",
+  "memory_max_bytes": 2147483648,
+  "nice": 19,
+  "timeout_seconds": 180
+}

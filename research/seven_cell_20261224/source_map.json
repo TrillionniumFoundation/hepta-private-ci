@@ -1,0 +1,1555 @@
+[
+  {
+    "commit": "fd736034772fe27e3b7717aca8883909eea30843",
+    "crates": {
+      "hepta-agent-protocol": {
+        "lines": 1877,
+        "paths": 6
+      },
+      "hepta-agentd": {
+        "lines": 69711,
+        "paths": 165
+      },
+      "hepta-authbus": {
+        "lines": 5349,
+        "paths": 22
+      },
+      "hepta-authbus-p1-3-qualification": {
+        "lines": 178,
+        "paths": 2
+      },
+      "hepta-automation": {
+        "lines": 29893,
+        "paths": 49
+      },
+      "hepta-bao-adapter": {
+        "lines": 3969,
+        "paths": 11
+      },
+      "hepta-bellman-operator": {
+        "lines": 6541,
+        "paths": 23
+      },
+      "hepta-codex-adapter": {
+        "lines": 3644,
+        "paths": 12
+      },
+      "hepta-cognitive-read": {
+        "lines": 3235,
+        "paths": 9
+      },
+      "hepta-cognitive-store": {
+        "lines": 3299,
+        "paths": 7
+      },
+      "hepta-cognitive-types": {
+        "lines": 6102,
+        "paths": 19
+      },
+      "hepta-compact-engine": {
+        "lines": 12328,
+        "paths": 25
+      },
+      "hepta-compiled-use": {
+        "lines": 1007,
+        "paths": 4
+      },
+      "hepta-context-compiler": {
+        "lines": 7883,
+        "paths": 14
+      },
+      "hepta-contracts": {
+        "lines": 26313,
+        "paths": 46
+      },
+      "hepta-control-plane": {
+        "lines": 24738,
+        "paths": 61
+      },
+      "hepta-evidence": {
+        "lines": 16669,
+        "paths": 38
+      },
+      "hepta-fleet": {
+        "lines": 6595,
+        "paths": 21
+      },
+      "hepta-infer-core": {
+        "lines": 10329,
+        "paths": 25
+      },
+      "hepta-infer-worker-host": {
+        "lines": 24116,
+        "paths": 64
+      },
+      "hepta-inferd": {
+        "lines": 247,
+        "paths": 3
+      },
+      "hepta-intelligence": {
+        "lines": 16966,
+        "paths": 44
+      },
+      "hepta-intelligence-eval": {
+        "lines": 19421,
+        "paths": 67
+      },
+      "hepta-intuition": {
+        "lines": 4416,
+        "paths": 13
+      },
+      "hepta-kg": {
+        "lines": 2817,
+        "paths": 7
+      },
+      "hepta-learning-artifacts": {
+        "lines": 22813,
+        "paths": 63
+      },
+      "hepta-learning-ledger": {
+        "lines": 19261,
+        "paths": 44
+      },
+      "hepta-matrix-protocol": {
+        "lines": 1673,
+        "paths": 2
+      },
+      "hepta-matrix-sdk": {
+        "lines": 8919,
+        "paths": 29
+      },
+      "hepta-matrix-store": {
+        "lines": 14388,
+        "paths": 18
+      },
+      "hepta-matrixd": {
+        "lines": 15991,
+        "paths": 32
+      },
+      "hepta-memory": {
+        "lines": 62149,
+        "paths": 90
+      },
+      "hepta-memory-federation": {
+        "lines": 2515,
+        "paths": 5
+      },
+      "hepta-memory-retrieval": {
+        "lines": 10154,
+        "paths": 17
+      },
+      "hepta-native-gateway": {
+        "lines": 660,
+        "paths": 2
+      },
+      "hepta-ndu": {
+        "lines": 16303,
+        "paths": 56
+      },
+      "hepta-neuron": {
+        "lines": 34227,
+        "paths": 108
+      },
+      "hepta-objective": {
+        "lines": 7345,
+        "paths": 23
+      },
+      "hepta-operations": {
+        "lines": 6720,
+        "paths": 20
+      },
+      "hepta-operator-acceptance": {
+        "lines": 9113,
+        "paths": 29
+      },
+      "hepta-paths": {
+        "lines": 774,
+        "paths": 4
+      },
+      "hepta-plasticity": {
+        "lines": 9951,
+        "paths": 23
+      },
+      "hepta-prompt-optimizer": {
+        "lines": 9070,
+        "paths": 24
+      },
+      "hepta-prompt-registry": {
+        "lines": 7532,
+        "paths": 12
+      },
+      "hepta-runtime": {
+        "lines": 4864,
+        "paths": 7
+      },
+      "hepta-shadow-qualification": {
+        "lines": 9660,
+        "paths": 47
+      },
+      "hepta-supervisor": {
+        "lines": 29854,
+        "paths": 77
+      },
+      "hepta-types": {
+        "lines": 9459,
+        "paths": 38
+      },
+      "hepta-wire": {
+        "lines": 2373,
+        "paths": 15
+      }
+    },
+    "manifest_edges": {
+      "hepta-agent-protocol": [
+        "hepta-automation",
+        "hepta-contracts",
+        "hepta-fleet"
+      ],
+      "hepta-agentd": [
+        "hepta-agent-protocol",
+        "hepta-authbus",
+        "hepta-automation",
+        "hepta-bellman-operator",
+        "hepta-codex-adapter",
+        "hepta-cognitive-read",
+        "hepta-cognitive-store",
+        "hepta-compact-engine",
+        "hepta-context-compiler",
+        "hepta-contracts",
+        "hepta-control-plane",
+        "hepta-evidence",
+        "hepta-fleet",
+        "hepta-intelligence",
+        "hepta-intelligence-eval",
+        "hepta-intuition",
+        "hepta-learning-artifacts",
+        "hepta-learning-ledger",
+        "hepta-memory",
+        "hepta-memory-extension",
+        "hepta-memory-retrieval",
+        "hepta-ndu",
+        "hepta-neuron",
+        "hepta-objective",
+        "hepta-paths",
+        "hepta-plasticity",
+        "hepta-prompt-optimizer",
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-authbus": [
+        "hepta-types"
+      ],
+      "hepta-authbus-p1-3-qualification": [
+        "hepta-authbus",
+        "hepta-types"
+      ],
+      "hepta-automation": [
+        "hepta-contracts",
+        "hepta-operations",
+        "hepta-paths",
+        "hepta-types"
+      ],
+      "hepta-bao-adapter": [
+        "hepta-authbus",
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-bellman-operator": [
+        "hepta-learning-ledger",
+        "hepta-types"
+      ],
+      "hepta-codex-adapter": [
+        "hepta-prompt-extension",
+        "hepta-types",
+        "hepta-wire"
+      ],
+      "hepta-cognitive-read": [
+        "hepta-cognitive-types",
+        "hepta-types"
+      ],
+      "hepta-cognitive-store": [
+        "hepta-cognitive-types",
+        "hepta-memory",
+        "hepta-types"
+      ],
+      "hepta-cognitive-types": [
+        "hepta-types"
+      ],
+      "hepta-compact-engine": [
+        "hepta-cognitive-types",
+        "hepta-types"
+      ],
+      "hepta-compiled-use": [
+        "hepta-types"
+      ],
+      "hepta-context-compiler": [
+        "hepta-contracts",
+        "hepta-types",
+        "hepta-wire"
+      ],
+      "hepta-contracts": [],
+      "hepta-control-plane": [
+        "hepta-ndu",
+        "hepta-types"
+      ],
+      "hepta-evidence": [
+        "hepta-authbus",
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-fleet": [
+        "hepta-contracts",
+        "hepta-paths"
+      ],
+      "hepta-infer-core": [
+        "hepta-types"
+      ],
+      "hepta-infer-worker-host": [
+        "hepta-agentd",
+        "hepta-codex-adapter",
+        "hepta-contracts",
+        "hepta-infer-core",
+        "hepta-neuron",
+        "hepta-types"
+      ],
+      "hepta-inferd": [
+        "hepta-types"
+      ],
+      "hepta-intelligence": [
+        "hepta-cognitive-read",
+        "hepta-cognitive-types",
+        "hepta-context-compiler",
+        "hepta-intelligence-eval",
+        "hepta-intuition",
+        "hepta-learning-artifacts",
+        "hepta-learning-ledger",
+        "hepta-ndu",
+        "hepta-neuron",
+        "hepta-objective",
+        "hepta-plasticity",
+        "hepta-prompt-optimizer",
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-intelligence-eval": [
+        "hepta-learning-ledger",
+        "hepta-types"
+      ],
+      "hepta-intuition": [
+        "hepta-types"
+      ],
+      "hepta-kg": [
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-learning-artifacts": [
+        "hepta-types"
+      ],
+      "hepta-learning-ledger": [
+        "hepta-intuition",
+        "hepta-memory-retrieval",
+        "hepta-types"
+      ],
+      "hepta-matrix-protocol": [
+        "hepta-contracts"
+      ],
+      "hepta-matrix-sdk": [
+        "hepta-contracts",
+        "hepta-matrix-protocol",
+        "hepta-matrix-store",
+        "hepta-paths"
+      ],
+      "hepta-matrix-store": [
+        "hepta-contracts",
+        "hepta-matrix-protocol",
+        "hepta-paths"
+      ],
+      "hepta-matrixd": [
+        "hepta-agentd",
+        "hepta-contracts",
+        "hepta-fleet",
+        "hepta-matrix-protocol",
+        "hepta-matrix-sdk",
+        "hepta-matrix-store",
+        "hepta-paths"
+      ],
+      "hepta-memory": [
+        "hepta-cognitive-read",
+        "hepta-cognitive-types",
+        "hepta-contracts",
+        "hepta-kg",
+        "hepta-memory-federation",
+        "hepta-memory-retrieval",
+        "hepta-operations",
+        "hepta-paths",
+        "hepta-types"
+      ],
+      "hepta-memory-federation": [
+        "hepta-types"
+      ],
+      "hepta-memory-retrieval": [
+        "hepta-cognitive-types",
+        "hepta-types"
+      ],
+      "hepta-native-gateway": [
+        "hepta-paths",
+        "hepta-runtime"
+      ],
+      "hepta-ndu": [
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-neuron": [
+        "hepta-infer-core",
+        "hepta-types"
+      ],
+      "hepta-objective": [
+        "hepta-types"
+      ],
+      "hepta-operations": [
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-operator-acceptance": [],
+      "hepta-paths": [
+        "hepta-contracts"
+      ],
+      "hepta-plasticity": [
+        "hepta-types"
+      ],
+      "hepta-prompt-optimizer": [
+        "hepta-kg",
+        "hepta-learning-ledger",
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-prompt-registry": [
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-runtime": [
+        "hepta-contracts",
+        "hepta-control-plane",
+        "hepta-paths",
+        "hepta-plasticity",
+        "hepta-types",
+        "hepta-wire"
+      ],
+      "hepta-shadow-qualification": [],
+      "hepta-supervisor": [
+        "hepta-agent-protocol",
+        "hepta-contracts",
+        "hepta-control-plane",
+        "hepta-fleet",
+        "hepta-intelligence-eval",
+        "hepta-matrix-protocol",
+        "hepta-memory",
+        "hepta-paths",
+        "hepta-types"
+      ],
+      "hepta-types": [],
+      "hepta-wire": [
+        "hepta-types"
+      ]
+    },
+    "rust_files_per_symbol": {
+      "CellDefinitionV1": {
+        "hepta-infer-worker-host": {
+          "test_path": 1
+        },
+        "hepta-neuron": {
+          "other_source": 10
+        }
+      },
+      "CellDefinitionV2": {
+        "hepta-types": {
+          "other_source": 2
+        }
+      },
+      "CellExecutionError": {
+        "hepta-infer-worker-host": {
+          "other_source": 3,
+          "test_path": 2
+        },
+        "hepta-neuron": {
+          "other_source": 16,
+          "test_path": 15
+        }
+      },
+      "CellKernelV1": {},
+      "CellMemCreditOwnerV1": {},
+      "CellMemCreditReadRequestV1": {},
+      "CellOwnerJournalV1": {
+        "hepta-neuron": {
+          "other_source": 6,
+          "test_path": 8
+        }
+      },
+      "CellPopulationRunV1": {
+        "hepta-infer-worker-host": {
+          "other_source": 1,
+          "test_path": 1
+        },
+        "hepta-neuron": {
+          "other_source": 3,
+          "test_path": 2
+        }
+      },
+      "CellRoleV1": {
+        "hepta-types": {
+          "other_source": 9,
+          "test_path": 5
+        }
+      },
+      "CellSplitPlanV1": {
+        "hepta-agentd": {
+          "other_source": 1,
+          "test_path": 1
+        },
+        "hepta-runtime": {
+          "other_source": 2,
+          "test_path": 1
+        }
+      },
+      "CellStepReceiptV1": {
+        "hepta-types": {
+          "other_source": 2
+        }
+      },
+      "HNMF": {
+        "hepta-agentd": {
+          "other_source": 4,
+          "test_path": 3
+        },
+        "hepta-cognitive-types": {
+          "other_source": 2
+        },
+        "hepta-learning-ledger": {
+          "other_source": 1
+        },
+        "hepta-memory-retrieval": {
+          "other_source": 3,
+          "test_path": 1
+        },
+        "qualification": {
+          "other_source": 2
+        }
+      },
+      "LearningIterationCoordinatorV1": {
+        "hepta-learning-artifacts": {
+          "other_source": 4,
+          "test_path": 4
+        }
+      },
+      "MemDirectParameterV1": {},
+      "SequenceReader": {},
+      "SharedTerminal": {},
+      "SparseCheckpoint": {
+        "hepta-agentd": {
+          "other_source": 2
+        },
+        "hepta-neuron": {
+          "other_source": 13,
+          "test_path": 7
+        },
+        "research": {
+          "other_source": 2
+        }
+      },
+      "SparseConfig": {
+        "experiments": {
+          "other_source": 2
+        },
+        "hepta-agentd": {
+          "other_source": 5,
+          "test_path": 3
+        },
+        "hepta-infer-worker-host": {
+          "test_path": 1
+        },
+        "hepta-intelligence": {
+          "test_path": 2
+        },
+        "hepta-neuron": {
+          "examples_benches": 1,
+          "other_source": 12,
+          "test_path": 11
+        },
+        "qualification": {
+          "other_source": 1
+        },
+        "research": {
+          "other_source": 2
+        },
+        "tools": {
+          "other_source": 8
+        }
+      },
+      "collect_neural_signal": {
+        "hepta-agentd": {
+          "other_source": 1
+        },
+        "hepta-intelligence": {
+          "other_source": 5,
+          "test_path": 5
+        }
+      },
+      "sparse_tick": {
+        "experiments": {
+          "other_source": 1
+        },
+        "hepta-agentd": {
+          "other_source": 2,
+          "test_path": 2
+        },
+        "hepta-intelligence": {
+          "test_path": 1
+        },
+        "hepta-neuron": {
+          "other_source": 5,
+          "test_path": 6
+        },
+        "qualification": {
+          "other_source": 1
+        },
+        "research": {
+          "other_source": 2
+        }
+      }
+    },
+    "scope": "code paths, excluding symlinks. Lexical counts include comments and cfg blocks.",
+    "sparse_symbol_paths": {
+      "CellDefinitionV1": [
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "codex-rs/hepta-neuron/src/cell.rs",
+        "codex-rs/hepta-neuron/src/cell_binding.rs",
+        "codex-rs/hepta-neuron/src/cell_inference.rs",
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+        "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_test_support.rs",
+        "codex-rs/hepta-neuron/src/cell_types.rs",
+        "codex-rs/hepta-neuron/src/cell_update.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "CellDefinitionV2": [
+        "codex-rs/hepta-types/src/cell_role.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "CellOwnerJournalV1": [
+        "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_export_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_readback_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_population.rs",
+        "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "CellPopulationRunV1": [
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+        "codex-rs/hepta-neuron/src/cell_population.rs",
+        "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "CellRoleV1": [
+        "codex-rs/hepta-types/src/cell_role.rs",
+        "codex-rs/hepta-types/src/cell_role_gates.rs",
+        "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+        "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+        "codex-rs/hepta-types/src/cell_role_gates/tests.rs",
+        "codex-rs/hepta-types/src/cell_role_metric_policy.rs",
+        "codex-rs/hepta-types/src/cell_role_metric_policy_tests.rs",
+        "codex-rs/hepta-types/src/cell_role_split_admission.rs",
+        "codex-rs/hepta-types/src/cell_role_split_admission_tests.rs",
+        "codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+        "codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs",
+        "codex-rs/hepta-types/src/cell_split_proposal.rs",
+        "codex-rs/hepta-types/src/cell_split_proposal_tests.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "CellSplitPlanV1": [
+        "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+        "codex-rs/hepta-runtime/src/cell_split.rs",
+        "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+        "codex-rs/hepta-runtime/src/lib.rs"
+      ],
+      "CellStepReceiptV1": [
+        "codex-rs/hepta-types/src/cell_role.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "HNMF": [
+        "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs",
+        "codex-rs/hepta-agentd/src/config.rs",
+        "codex-rs/hepta-agentd/src/config_tests.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "codex-rs/hepta-learning-ledger/src/model.rs",
+        "codex-rs/hepta-memory-retrieval/src/decision.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+        "qualification/hnmf-adversarial-reference/src/lib.rs",
+        "qualification/hnmf-reference/src/lib.rs"
+      ],
+      "LearningIterationCoordinatorV1": [
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_profile_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_retained_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_test_support.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/lib.rs"
+      ],
+      "collect_neural_signal": [
+        "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "codex-rs/hepta-intelligence/src/canonical.rs",
+        "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+        "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+        "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+        "codex-rs/hepta-intelligence/src/pipeline.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs",
+        "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs"
+      ]
+    },
+    "summary": {
+      "hia": {
+        "bytes": 18841,
+        "lines": 510,
+        "paths": 13
+      },
+      "python": {
+        "bytes": 18421948,
+        "lines": 344427,
+        "paths": 1748
+      },
+      "rust": {
+        "bytes": 96157445,
+        "lines": 2708249,
+        "paths": 6970
+      },
+      "typescript": {
+        "bytes": 536216,
+        "lines": 12033,
+        "paths": 717
+      }
+    },
+    "tree": "90b010a8c97889152f7837f7c08f546a64f3d51f"
+  },
+  {
+    "commit": "daf747f89c32a3937db88c599522ef5842b191f0",
+    "crates": {
+      "hepta-agent-protocol": {
+        "lines": 1877,
+        "paths": 6
+      },
+      "hepta-agentd": {
+        "lines": 79499,
+        "paths": 210
+      },
+      "hepta-authbus": {
+        "lines": 5349,
+        "paths": 22
+      },
+      "hepta-authbus-p1-3-qualification": {
+        "lines": 178,
+        "paths": 2
+      },
+      "hepta-automation": {
+        "lines": 29893,
+        "paths": 49
+      },
+      "hepta-bao-adapter": {
+        "lines": 3969,
+        "paths": 11
+      },
+      "hepta-bellman-operator": {
+        "lines": 6541,
+        "paths": 23
+      },
+      "hepta-codex-adapter": {
+        "lines": 3644,
+        "paths": 12
+      },
+      "hepta-cognitive-read": {
+        "lines": 3235,
+        "paths": 9
+      },
+      "hepta-cognitive-store": {
+        "lines": 3299,
+        "paths": 7
+      },
+      "hepta-cognitive-types": {
+        "lines": 6102,
+        "paths": 19
+      },
+      "hepta-compact-engine": {
+        "lines": 12328,
+        "paths": 25
+      },
+      "hepta-compiled-use": {
+        "lines": 1007,
+        "paths": 4
+      },
+      "hepta-context-compiler": {
+        "lines": 7883,
+        "paths": 14
+      },
+      "hepta-contracts": {
+        "lines": 26313,
+        "paths": 46
+      },
+      "hepta-control-plane": {
+        "lines": 24738,
+        "paths": 61
+      },
+      "hepta-evidence": {
+        "lines": 16669,
+        "paths": 38
+      },
+      "hepta-fleet": {
+        "lines": 6595,
+        "paths": 21
+      },
+      "hepta-infer-core": {
+        "lines": 10344,
+        "paths": 25
+      },
+      "hepta-infer-worker-host": {
+        "lines": 26105,
+        "paths": 74
+      },
+      "hepta-inferd": {
+        "lines": 247,
+        "paths": 3
+      },
+      "hepta-intelligence": {
+        "lines": 16966,
+        "paths": 44
+      },
+      "hepta-intelligence-eval": {
+        "lines": 19421,
+        "paths": 67
+      },
+      "hepta-intuition": {
+        "lines": 4416,
+        "paths": 13
+      },
+      "hepta-kg": {
+        "lines": 2817,
+        "paths": 7
+      },
+      "hepta-learning-artifacts": {
+        "lines": 23603,
+        "paths": 65
+      },
+      "hepta-learning-ledger": {
+        "lines": 19261,
+        "paths": 44
+      },
+      "hepta-matrix-protocol": {
+        "lines": 1673,
+        "paths": 2
+      },
+      "hepta-matrix-sdk": {
+        "lines": 8915,
+        "paths": 29
+      },
+      "hepta-matrix-store": {
+        "lines": 14388,
+        "paths": 18
+      },
+      "hepta-matrixd": {
+        "lines": 15991,
+        "paths": 32
+      },
+      "hepta-memory": {
+        "lines": 62149,
+        "paths": 90
+      },
+      "hepta-memory-federation": {
+        "lines": 2515,
+        "paths": 5
+      },
+      "hepta-memory-retrieval": {
+        "lines": 10154,
+        "paths": 17
+      },
+      "hepta-native-gateway": {
+        "lines": 660,
+        "paths": 2
+      },
+      "hepta-ndu": {
+        "lines": 16303,
+        "paths": 56
+      },
+      "hepta-neuron": {
+        "lines": 49733,
+        "paths": 174
+      },
+      "hepta-objective": {
+        "lines": 7345,
+        "paths": 23
+      },
+      "hepta-operations": {
+        "lines": 6720,
+        "paths": 20
+      },
+      "hepta-operator-acceptance": {
+        "lines": 9113,
+        "paths": 29
+      },
+      "hepta-paths": {
+        "lines": 774,
+        "paths": 4
+      },
+      "hepta-plasticity": {
+        "lines": 10118,
+        "paths": 24
+      },
+      "hepta-prompt-optimizer": {
+        "lines": 9070,
+        "paths": 24
+      },
+      "hepta-prompt-registry": {
+        "lines": 7532,
+        "paths": 12
+      },
+      "hepta-runtime": {
+        "lines": 4864,
+        "paths": 7
+      },
+      "hepta-shadow-qualification": {
+        "lines": 9660,
+        "paths": 47
+      },
+      "hepta-supervisor": {
+        "lines": 29854,
+        "paths": 77
+      },
+      "hepta-types": {
+        "lines": 9459,
+        "paths": 38
+      },
+      "hepta-wire": {
+        "lines": 2373,
+        "paths": 15
+      }
+    },
+    "manifest_edges": {
+      "hepta-agent-protocol": [
+        "hepta-automation",
+        "hepta-contracts",
+        "hepta-fleet"
+      ],
+      "hepta-agentd": [
+        "hepta-agent-protocol",
+        "hepta-authbus",
+        "hepta-automation",
+        "hepta-bellman-operator",
+        "hepta-codex-adapter",
+        "hepta-cognitive-read",
+        "hepta-cognitive-store",
+        "hepta-compact-engine",
+        "hepta-context-compiler",
+        "hepta-contracts",
+        "hepta-control-plane",
+        "hepta-evidence",
+        "hepta-fleet",
+        "hepta-intelligence",
+        "hepta-intelligence-eval",
+        "hepta-intuition",
+        "hepta-learning-artifacts",
+        "hepta-learning-ledger",
+        "hepta-memory",
+        "hepta-memory-extension",
+        "hepta-memory-retrieval",
+        "hepta-ndu",
+        "hepta-neuron",
+        "hepta-objective",
+        "hepta-paths",
+        "hepta-plasticity",
+        "hepta-prompt-optimizer",
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-authbus": [
+        "hepta-types"
+      ],
+      "hepta-authbus-p1-3-qualification": [
+        "hepta-authbus",
+        "hepta-types"
+      ],
+      "hepta-automation": [
+        "hepta-contracts",
+        "hepta-operations",
+        "hepta-paths",
+        "hepta-types"
+      ],
+      "hepta-bao-adapter": [
+        "hepta-authbus",
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-bellman-operator": [
+        "hepta-learning-ledger",
+        "hepta-types"
+      ],
+      "hepta-codex-adapter": [
+        "hepta-prompt-extension",
+        "hepta-types",
+        "hepta-wire"
+      ],
+      "hepta-cognitive-read": [
+        "hepta-cognitive-types",
+        "hepta-types"
+      ],
+      "hepta-cognitive-store": [
+        "hepta-cognitive-types",
+        "hepta-memory",
+        "hepta-types"
+      ],
+      "hepta-cognitive-types": [
+        "hepta-types"
+      ],
+      "hepta-compact-engine": [
+        "hepta-cognitive-types",
+        "hepta-types"
+      ],
+      "hepta-compiled-use": [
+        "hepta-types"
+      ],
+      "hepta-context-compiler": [
+        "hepta-contracts",
+        "hepta-types",
+        "hepta-wire"
+      ],
+      "hepta-contracts": [],
+      "hepta-control-plane": [
+        "hepta-ndu",
+        "hepta-types"
+      ],
+      "hepta-evidence": [
+        "hepta-authbus",
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-fleet": [
+        "hepta-contracts",
+        "hepta-paths"
+      ],
+      "hepta-infer-core": [
+        "hepta-types"
+      ],
+      "hepta-infer-worker-host": [
+        "hepta-agentd",
+        "hepta-codex-adapter",
+        "hepta-contracts",
+        "hepta-infer-core",
+        "hepta-intelligence",
+        "hepta-intuition",
+        "hepta-neuron",
+        "hepta-types"
+      ],
+      "hepta-inferd": [
+        "hepta-types"
+      ],
+      "hepta-intelligence": [
+        "hepta-cognitive-read",
+        "hepta-cognitive-types",
+        "hepta-context-compiler",
+        "hepta-intelligence-eval",
+        "hepta-intuition",
+        "hepta-learning-artifacts",
+        "hepta-learning-ledger",
+        "hepta-ndu",
+        "hepta-neuron",
+        "hepta-objective",
+        "hepta-plasticity",
+        "hepta-prompt-optimizer",
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-intelligence-eval": [
+        "hepta-learning-ledger",
+        "hepta-types"
+      ],
+      "hepta-intuition": [
+        "hepta-types"
+      ],
+      "hepta-kg": [
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-learning-artifacts": [
+        "hepta-types"
+      ],
+      "hepta-learning-ledger": [
+        "hepta-intuition",
+        "hepta-memory-retrieval",
+        "hepta-types"
+      ],
+      "hepta-matrix-protocol": [
+        "hepta-contracts"
+      ],
+      "hepta-matrix-sdk": [
+        "hepta-contracts",
+        "hepta-matrix-protocol",
+        "hepta-matrix-store",
+        "hepta-paths"
+      ],
+      "hepta-matrix-store": [
+        "hepta-contracts",
+        "hepta-matrix-protocol",
+        "hepta-paths"
+      ],
+      "hepta-matrixd": [
+        "hepta-agentd",
+        "hepta-contracts",
+        "hepta-fleet",
+        "hepta-matrix-protocol",
+        "hepta-matrix-sdk",
+        "hepta-matrix-store",
+        "hepta-paths"
+      ],
+      "hepta-memory": [
+        "hepta-cognitive-read",
+        "hepta-cognitive-types",
+        "hepta-contracts",
+        "hepta-kg",
+        "hepta-memory-federation",
+        "hepta-memory-retrieval",
+        "hepta-operations",
+        "hepta-paths",
+        "hepta-types"
+      ],
+      "hepta-memory-federation": [
+        "hepta-types"
+      ],
+      "hepta-memory-retrieval": [
+        "hepta-cognitive-types",
+        "hepta-types"
+      ],
+      "hepta-native-gateway": [
+        "hepta-paths",
+        "hepta-runtime"
+      ],
+      "hepta-ndu": [
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-neuron": [
+        "hepta-infer-core",
+        "hepta-types"
+      ],
+      "hepta-objective": [
+        "hepta-types"
+      ],
+      "hepta-operations": [
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-operator-acceptance": [],
+      "hepta-paths": [
+        "hepta-contracts"
+      ],
+      "hepta-plasticity": [
+        "hepta-types"
+      ],
+      "hepta-prompt-optimizer": [
+        "hepta-kg",
+        "hepta-learning-ledger",
+        "hepta-prompt-registry",
+        "hepta-types"
+      ],
+      "hepta-prompt-registry": [
+        "hepta-contracts",
+        "hepta-types"
+      ],
+      "hepta-runtime": [
+        "hepta-contracts",
+        "hepta-control-plane",
+        "hepta-paths",
+        "hepta-plasticity",
+        "hepta-types",
+        "hepta-wire"
+      ],
+      "hepta-shadow-qualification": [],
+      "hepta-supervisor": [
+        "hepta-agent-protocol",
+        "hepta-contracts",
+        "hepta-control-plane",
+        "hepta-fleet",
+        "hepta-intelligence-eval",
+        "hepta-matrix-protocol",
+        "hepta-memory",
+        "hepta-paths",
+        "hepta-types"
+      ],
+      "hepta-types": [],
+      "hepta-wire": [
+        "hepta-types"
+      ]
+    },
+    "rust_files_per_symbol": {
+      "CellDefinitionV1": {
+        "hepta-agentd": {
+          "other_source": 3,
+          "test_path": 4
+        },
+        "hepta-infer-worker-host": {
+          "other_source": 1,
+          "test_path": 2
+        },
+        "hepta-neuron": {
+          "examples_benches": 1,
+          "other_source": 10
+        }
+      },
+      "CellDefinitionV2": {
+        "hepta-types": {
+          "other_source": 2
+        }
+      },
+      "CellExecutionError": {
+        "hepta-agentd": {
+          "other_source": 11,
+          "test_path": 2
+        },
+        "hepta-infer-worker-host": {
+          "other_source": 5,
+          "test_path": 2
+        },
+        "hepta-neuron": {
+          "examples_benches": 5,
+          "other_source": 50,
+          "test_path": 29
+        }
+      },
+      "CellKernelV1": {},
+      "CellMemCreditOwnerV1": {
+        "hepta-neuron": {
+          "other_source": 6
+        }
+      },
+      "CellMemCreditReadRequestV1": {
+        "hepta-neuron": {
+          "other_source": 7
+        }
+      },
+      "CellOwnerJournalV1": {
+        "hepta-agentd": {
+          "other_source": 5
+        },
+        "hepta-neuron": {
+          "examples_benches": 3,
+          "other_source": 16,
+          "test_path": 17
+        }
+      },
+      "CellPopulationRunV1": {
+        "hepta-agentd": {
+          "other_source": 3
+        },
+        "hepta-infer-worker-host": {
+          "other_source": 3,
+          "test_path": 2
+        },
+        "hepta-neuron": {
+          "other_source": 3,
+          "test_path": 2
+        }
+      },
+      "CellRoleV1": {
+        "hepta-types": {
+          "other_source": 9,
+          "test_path": 5
+        }
+      },
+      "CellSplitPlanV1": {
+        "hepta-agentd": {
+          "other_source": 1,
+          "test_path": 1
+        },
+        "hepta-runtime": {
+          "other_source": 2,
+          "test_path": 1
+        }
+      },
+      "CellStepReceiptV1": {
+        "hepta-types": {
+          "other_source": 2
+        }
+      },
+      "HNMF": {
+        "hepta-agentd": {
+          "other_source": 4,
+          "test_path": 3
+        },
+        "hepta-cognitive-types": {
+          "other_source": 2
+        },
+        "hepta-learning-ledger": {
+          "other_source": 1
+        },
+        "hepta-memory-retrieval": {
+          "other_source": 3,
+          "test_path": 1
+        },
+        "qualification": {
+          "other_source": 2
+        }
+      },
+      "LearningIterationCoordinatorV1": {
+        "hepta-learning-artifacts": {
+          "other_source": 4,
+          "test_path": 4
+        }
+      },
+      "MemDirectParameterV1": {
+        "hepta-agentd": {
+          "test_path": 1
+        },
+        "hepta-infer-worker-host": {
+          "other_source": 2
+        }
+      },
+      "SequenceReader": {
+        "hepta-infer-worker-host": {
+          "other_source": 1
+        }
+      },
+      "SharedTerminal": {},
+      "SparseCheckpoint": {
+        "hepta-agentd": {
+          "other_source": 2
+        },
+        "hepta-neuron": {
+          "other_source": 15,
+          "test_path": 9
+        },
+        "research": {
+          "other_source": 2
+        }
+      },
+      "SparseConfig": {
+        "experiments": {
+          "other_source": 2
+        },
+        "hepta-agentd": {
+          "other_source": 6,
+          "test_path": 3
+        },
+        "hepta-infer-worker-host": {
+          "test_path": 1
+        },
+        "hepta-intelligence": {
+          "test_path": 2
+        },
+        "hepta-neuron": {
+          "examples_benches": 2,
+          "other_source": 13,
+          "test_path": 11
+        },
+        "qualification": {
+          "other_source": 1
+        },
+        "research": {
+          "other_source": 2
+        },
+        "tools": {
+          "other_source": 8
+        }
+      },
+      "collect_neural_signal": {
+        "hepta-agentd": {
+          "other_source": 1,
+          "test_path": 1
+        },
+        "hepta-intelligence": {
+          "other_source": 5,
+          "test_path": 5
+        }
+      },
+      "sparse_tick": {
+        "experiments": {
+          "other_source": 1
+        },
+        "hepta-agentd": {
+          "other_source": 3,
+          "test_path": 1
+        },
+        "hepta-intelligence": {
+          "test_path": 1
+        },
+        "hepta-neuron": {
+          "other_source": 5,
+          "test_path": 8
+        },
+        "qualification": {
+          "other_source": 1
+        },
+        "research": {
+          "other_source": 2
+        }
+      }
+    },
+    "scope": "code paths, excluding symlinks. Lexical counts include comments and cfg blocks.",
+    "sparse_symbol_paths": {
+      "CellDefinitionV2": [
+        "codex-rs/hepta-types/src/cell_role.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "CellMemCreditOwnerV1": [
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_consume.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_test_support.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "CellMemCreditReadRequestV1": [
+        "codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_receipts.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_records.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_test_support.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_types.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_credit_wire.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "CellPopulationRunV1": [
+        "codex-rs/hepta-agentd/src/intelligence_cell.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_completion.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_test_support.rs",
+        "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+        "codex-rs/hepta-infer-worker-host/src/sequence_parameter_reader_v1.rs",
+        "codex-rs/hepta-infer-worker-host/tests/sequence_agentd/support.rs",
+        "codex-rs/hepta-neuron/src/cell_population.rs",
+        "codex-rs/hepta-neuron/src/cell_population_staged.rs",
+        "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "CellRoleV1": [
+        "codex-rs/hepta-types/src/cell_role.rs",
+        "codex-rs/hepta-types/src/cell_role_gates.rs",
+        "codex-rs/hepta-types/src/cell_role_gates/metric_kind.rs",
+        "codex-rs/hepta-types/src/cell_role_gates/metric_receipts.rs",
+        "codex-rs/hepta-types/src/cell_role_gates/tests.rs",
+        "codex-rs/hepta-types/src/cell_role_metric_policy.rs",
+        "codex-rs/hepta-types/src/cell_role_metric_policy_tests.rs",
+        "codex-rs/hepta-types/src/cell_role_split_admission.rs",
+        "codex-rs/hepta-types/src/cell_role_split_admission_tests.rs",
+        "codex-rs/hepta-types/src/cell_role_split_metrics.rs",
+        "codex-rs/hepta-types/src/cell_role_split_metrics_tests.rs",
+        "codex-rs/hepta-types/src/cell_split_proposal.rs",
+        "codex-rs/hepta-types/src/cell_split_proposal_tests.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "CellSplitPlanV1": [
+        "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+        "codex-rs/hepta-runtime/src/cell_split.rs",
+        "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+        "codex-rs/hepta-runtime/src/lib.rs"
+      ],
+      "CellStepReceiptV1": [
+        "codex-rs/hepta-types/src/cell_role.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "HNMF": [
+        "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs",
+        "codex-rs/hepta-agentd/src/config.rs",
+        "codex-rs/hepta-agentd/src/config_tests.rs",
+        "codex-rs/hepta-agentd/src/runtime.rs",
+        "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf.rs",
+        "codex-rs/hepta-cognitive-types/src/hnmf_learning.rs",
+        "codex-rs/hepta-learning-ledger/src/model.rs",
+        "codex-rs/hepta-memory-retrieval/src/decision.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+        "qualification/hnmf-adversarial-reference/src/lib.rs",
+        "qualification/hnmf-reference/src/lib.rs"
+      ],
+      "LearningIterationCoordinatorV1": [
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_profile_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_retained_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_scope_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_test_support.rs",
+        "codex-rs/hepta-learning-artifacts/src/learning_iteration_tests.rs",
+        "codex-rs/hepta-learning-artifacts/src/lib.rs"
+      ],
+      "MemDirectParameterV1": [
+        "codex-rs/hepta-agentd/tests/mem_direct_parameters.rs",
+        "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "codex-rs/hepta-infer-worker-host/src/mem_direct_parameter_v1.rs"
+      ],
+      "SequenceReader": [
+        "codex-rs/hepta-infer-worker-host/src/agentd_sequence_cell_v1.rs"
+      ],
+      "collect_neural_signal": [
+        "codex-rs/hepta-agentd/src/intelligence_cell_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "codex-rs/hepta-intelligence/src/canonical.rs",
+        "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+        "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+        "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+        "codex-rs/hepta-intelligence/src/pipeline.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+        "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs",
+        "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs"
+      ]
+    },
+    "summary": {
+      "hia": {
+        "bytes": 18841,
+        "lines": 510,
+        "paths": 13
+      },
+      "python": {
+        "bytes": 18459100,
+        "lines": 345358,
+        "paths": 1752
+      },
+      "rust": {
+        "bytes": 97209018,
+        "lines": 2736546,
+        "paths": 7094
+      },
+      "typescript": {
+        "bytes": 536216,
+        "lines": 12033,
+        "paths": 717
+      }
+    },
+    "tree": "971caa665985ffe346616a2023078ec9b2b28494"
+  }
+]

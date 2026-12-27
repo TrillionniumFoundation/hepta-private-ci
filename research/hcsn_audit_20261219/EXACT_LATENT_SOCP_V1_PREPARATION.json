@@ -1,0 +1,461 @@
+{
+  "schema": "hcsn.exact-latent-socp.preparation.v1",
+  "source_commit": "032e6bc920dbe1d3811bfc7d98e325ec35ebd568",
+  "expected_tree": "1b1a54dea1d8f01a9d0a2fcb0a793825c799e7bd",
+  "manifest_sha256": "28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c",
+  "tool_sha256": "0086dfa75aa9ce02c2562bd625244498922eeb3cf0a89f3155442f2a14312085",
+  "root": "/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9",
+  "solver_calls": 0,
+  "empirical_training_executed": false,
+  "phases": [
+    {
+      "operation": "git",
+      "arguments": [
+        "init",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0015161409974098206,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0006619661580771208,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "fetch",
+        "--quiet",
+        "--no-tags",
+        "--depth=1",
+        "--filter=blob:none",
+        "origin",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.389791127992794,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "cat-file",
+        "-e",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568^{commit}"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0008079279214143753,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "rev-parse",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568^{tree}"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0005967339966446161,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/FROZEN_SOURCES_V1.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.41287970286794,
+      "stdout_bytes": 2865,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/__init__.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.174587312852964,
+      "stdout_bytes": 84,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/__init__.py",
+      "wall_seconds": 5.505303852260113e-05
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/CAPABILITY_PROBE.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.425195732852444,
+      "stdout_bytes": 1480,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/chart.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.458388299914077,
+      "stdout_bytes": 3895,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/chart.py",
+      "wall_seconds": 0.0006922329775989056
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/cone.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.420023252023384,
+      "stdout_bytes": 6758,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/cone.py",
+      "wall_seconds": 0.0026600558776408434
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/DEPENDENCIES.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9635494030080736,
+      "stdout_bytes": 2415,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/protocol_v1.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.9675286889541894,
+      "stdout_bytes": 10865,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/qualification.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.4491871350910515,
+      "stdout_bytes": 4632,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/qualification.py",
+      "wall_seconds": 0.0007346109487116337
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/README.md"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9768830051179975,
+      "stdout_bytes": 4916,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/run_qualification.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.163837715983391,
+      "stdout_bytes": 7043,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/run_qualification.py",
+      "wall_seconds": 0.000879212049767375
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/runtime.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.940003704978153,
+      "stdout_bytes": 6306,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/runtime.py",
+      "wall_seconds": 0.0009842468425631523
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/solver.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.4235723030287772,
+      "stdout_bytes": 5419,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/solver.py",
+      "wall_seconds": 0.0008498369716107845
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/step.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.002892244141549,
+      "stdout_bytes": 12783,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/step.py",
+      "wall_seconds": 0.001716985134407878
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/THEORY_ZH.md"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.0905073559843,
+      "stdout_bytes": 9189,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/__init__.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.1816533349920064,
+      "stdout_bytes": 79,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/__init__.py",
+      "wall_seconds": 4.6546803787350655e-05
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/operators.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.178600481012836,
+      "stdout_bytes": 2557,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/operators.py",
+      "wall_seconds": 0.0007049860432744026
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/persistence.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.333291993010789,
+      "stdout_bytes": 2605,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/persistence.py",
+      "wall_seconds": 0.00047310395166277885
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/__init__.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.2216601299587637,
+      "stdout_bytes": 81,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/__init__.py",
+      "wall_seconds": 4.09870408475399e-05
+    },
+    {
+      "operation": "git",
+      "arguments": [
+        "show",
+        "032e6bc920dbe1d3811bfc7d98e325ec35ebd568:research/hcsn_continuation_20261218/inverse_target_learning/support.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.176328827859834,
+      "stdout_bytes": 2480,
+      "stderr_bytes": 0
+    },
+    {
+      "operation": "ast_parse",
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/support.py",
+      "wall_seconds": 0.0005804039537906647
+    },
+    {
+      "operation": "pinned_wheel_download",
+      "bytes": 1164345,
+      "wall_seconds": 3.8734044388402253
+    }
+  ],
+  "source_files": [
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/__init__.py",
+      "bytes": 84,
+      "sha256": "9da775f255ab5a5b9821890e4830620f9887e3e1787289796fed456073f0ab8d"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/CAPABILITY_PROBE.json",
+      "bytes": 1480,
+      "sha256": "99453c623dbeee76373d6b6db3459ae8ad89e265d26ed7807be2bbef2613df1a"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/chart.py",
+      "bytes": 3895,
+      "sha256": "6809a4732301d325a87cbff58056d00bfd99575e1d2971c5e053aba6165f50a0"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/cone.py",
+      "bytes": 6758,
+      "sha256": "186f37ca9eb44cc053b6f7fe4894486850a9a27a37fcfd1fca4616ee7f689ef5"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/DEPENDENCIES.json",
+      "bytes": 2415,
+      "sha256": "43af21a94a46f7a123c696eab38047d2e0d6ed28174e2ae53b8c1af2ad1a555b"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/protocol_v1.json",
+      "bytes": 10865,
+      "sha256": "a68e80a898e9d3a83e86bf784c0a8ffaec5851f950082b78f2c7255fb6dd0b5b"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/qualification.py",
+      "bytes": 4632,
+      "sha256": "d6d405c308a87fe0ee4dd528bc1742ca1c3343eb80f570001b57483ed35fa932"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/README.md",
+      "bytes": 4916,
+      "sha256": "a87ef98000d309e71f8f926fd9e32379b210e73e1855903cc9e87e1d19e1cb99"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/run_qualification.py",
+      "bytes": 7043,
+      "sha256": "b647288ea05668c082b5b6dfbca806d70d40634d13c50dee7f5f2f57a65edbe8"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/runtime.py",
+      "bytes": 6306,
+      "sha256": "97455b01045d99323b6179e70981e78d99aaabe26522600ddfa2d952ab982bcf"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/solver.py",
+      "bytes": 5419,
+      "sha256": "43038acbc9ec6e4b1f3c691c29cea441507a1e132b6750f6c94f0abc5771e167"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/step.py",
+      "bytes": 12783,
+      "sha256": "308cc8f0618e4890ee30b288d63ef29fc8ac9d750ac1c395054b5a2ef0922b42"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/THEORY_ZH.md",
+      "bytes": 9189,
+      "sha256": "ae073b9db992467e6af49309e01f83fee3446f5dd165a0119d475080311d9252"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/__init__.py",
+      "bytes": 79,
+      "sha256": "27be0c41e229908c55b895c70441f645bcb58b2692b9e0440038e24e9d456199"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/operators.py",
+      "bytes": 2557,
+      "sha256": "db62c32f1276d5d44d592794b3680ab2830cd539300f57ae85da4e4b0e5fe45c"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/persistence.py",
+      "bytes": 2605,
+      "sha256": "7e460f985518e0d7511b192182bd5acbf8669c40b60cab2fabecb044cf0f2454"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/__init__.py",
+      "bytes": 81,
+      "sha256": "f861b5ec8bd2c306b41560feec8b59e3a6cc1578a370dea6134517c7e504e85a"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/support.py",
+      "bytes": 2480,
+      "sha256": "b7e0d862c22e095a028491ec11ebec5ef5b0fcd36ad63ad4d3c9b25b1f9dbbb2"
+    },
+    {
+      "path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/FROZEN_SOURCES_V1.json",
+      "bytes": 2865,
+      "sha256": "28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c"
+    }
+  ],
+  "ast_python_files": 13,
+  "wheel": {
+    "path": "/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "bytes": 1164345,
+    "sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+    "expected_sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+    "url": "https://files.pythonhosted.org/packages/6b/a9/c76edf781ca3283186ff4b54a9a4fb51367fd04313a68e2b09f062407439/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  "status": "prepared",
+  "wall_seconds_before_receipt": 67.24170306697488
+}

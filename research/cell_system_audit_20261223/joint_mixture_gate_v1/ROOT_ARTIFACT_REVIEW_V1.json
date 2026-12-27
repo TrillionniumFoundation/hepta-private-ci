@@ -1,0 +1,231 @@
+{
+  "actual_execution_location": "ROG_CPU_LOCAL_FALLBACK",
+  "build_archive_members": 46,
+  "calls_by_library": {
+    "mixture": 3930,
+    "single": 1905
+  },
+  "case_counts": {
+    "mixture:boundary": 2025,
+    "mixture:path": 1583,
+    "mixture:random": 256,
+    "mixture:reject": 66,
+    "single:path": 1905
+  },
+  "limits": "Original bytes and records only; fixed paths are not independent Hepta benefit, throughput, deployment or RSI evidence.",
+  "new_native_VM_compiler_model_or_oracle_executions": 0,
+  "path_results": [
+    {
+      "horizon": 1280,
+      "label": "positive-volatile",
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            881,
+            2269959813,
+            1,
+            56196,
+            1171870965,
+            785015121,
+            176228543,
+            60532962,
+            32734957,
+            23592671,
+            19928398
+          ],
+          "reached": 1,
+          "steps": 881
+        },
+        "single": {
+          "final_state": [
+            1,
+            1280,
+            2987,
+            0
+          ],
+          "reached": 0,
+          "steps": 1280
+        }
+      }
+    },
+    {
+      "horizon": 256,
+      "label": "negative-volatile",
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            256,
+            65587741,
+            0,
+            0,
+            109505,
+            2263835,
+            6991568,
+            11175550,
+            13800395,
+            15245895,
+            16000993
+          ],
+          "reached": 0,
+          "steps": 256
+        },
+        "single": {
+          "final_state": [
+            1,
+            256,
+            0,
+            0
+          ],
+          "reached": 0,
+          "steps": 256
+        }
+      }
+    },
+    {
+      "horizon": 256,
+      "label": "zero-alternating",
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            256,
+            93630671,
+            0,
+            4325,
+            2234932,
+            10165850,
+            14804822,
+            16260854,
+            16646540,
+            16744448,
+            16768900
+          ],
+          "reached": 0,
+          "steps": 256
+        },
+        "single": {
+          "final_state": [
+            1,
+            256,
+            4325,
+            0
+          ],
+          "reached": 0,
+          "steps": 256
+        }
+      }
+    },
+    {
+      "horizon": 256,
+      "label": "positive-constant",
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            190,
+            2169566236,
+            1,
+            1829160926,
+            177735432,
+            54806904,
+            30351091,
+            22570772,
+            19460636,
+            18069288,
+            17411187
+          ],
+          "reached": 1,
+          "steps": 190
+        },
+        "single": {
+          "final_state": [
+            1,
+            113,
+            268435456,
+            1
+          ],
+          "reached": 1,
+          "steps": 113
+        }
+      }
+    }
+  ],
+  "qualification_archive_members": 28,
+  "recorded_ctypes_call_wall_ns": {
+    "mixture": 2920763,
+    "single": 1123260
+  },
+  "recorded_probability_levels_checked": 52,
+  "recorded_probability_nodes": 69628,
+  "recorded_probability_reference_vector_transitions": 69328,
+  "retained_native_calls_reviewed": 5835,
+  "retained_trace_records": 11670,
+  "schema": "hepta.joint-mixture.retained-artifact-review.v1",
+  "status": "PASS",
+  "tree_enumeration_reexecutions": 0,
+  "trees": [
+    {
+      "enumerated_nodes": 32767,
+      "first_crossing_probability": [
+        53,
+        4096
+      ],
+      "horizon": 14,
+      "k": 2,
+      "max_conditional_total_wealth_drift_q24": [
+        0,
+        1
+      ],
+      "nonabsorbed_reference_vector_transitions": 32470,
+      "policy": "fair"
+    },
+    {
+      "enumerated_nodes": 32767,
+      "first_crossing_probability": [
+        1,
+        16384
+      ],
+      "horizon": 14,
+      "k": 4,
+      "max_conditional_total_wealth_drift_q24": [
+        0,
+        1
+      ],
+      "nonabsorbed_reference_vector_transitions": 32766,
+      "policy": "fair"
+    },
+    {
+      "enumerated_nodes": 2047,
+      "first_crossing_probability": [
+        0,
+        1
+      ],
+      "horizon": 10,
+      "k": 2,
+      "max_conditional_total_wealth_drift_q24": [
+        -3,
+        1
+      ],
+      "nonabsorbed_reference_vector_transitions": 2046,
+      "policy": "predictable"
+    },
+    {
+      "enumerated_nodes": 2047,
+      "first_crossing_probability": [
+        0,
+        1
+      ],
+      "horizon": 10,
+      "k": 2,
+      "max_conditional_total_wealth_drift_q24": [
+        -3,
+        1
+      ],
+      "nonabsorbed_reference_vector_transitions": 2046,
+      "policy": "predictable-half"
+    }
+  ],
+  "zero_write_rejections_reviewed": 66
+}

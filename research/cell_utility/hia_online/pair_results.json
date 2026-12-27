@@ -1,0 +1,1159 @@
+{
+  "deleted": [
+    "airline_gpt",
+    "airline_claude",
+    "retail_gpt",
+    "retail_claude"
+  ],
+  "grid": {
+    "claude": {
+      "improvable": 28,
+      "loss_gap_units": 31859,
+      "negative": 51,
+      "optimum_ties": 10
+    },
+    "gpt": {
+      "improvable": 38,
+      "loss_gap_units": 21691,
+      "negative": 55,
+      "optimum_ties": 5
+    },
+    "no_airline_claude": {
+      "improvable": 34,
+      "loss_gap_units": 52682,
+      "negative": 56,
+      "optimum_ties": 10
+    },
+    "no_airline_gpt": {
+      "improvable": 36,
+      "loss_gap_units": 30008,
+      "negative": 55,
+      "optimum_ties": 4
+    },
+    "no_retail_claude": {
+      "improvable": 22,
+      "loss_gap_units": 12214,
+      "negative": 56,
+      "optimum_ties": 1
+    },
+    "no_retail_gpt": {
+      "improvable": 25,
+      "loss_gap_units": 32471,
+      "negative": 56,
+      "optimum_ties": 5
+    },
+    "pooled": {
+      "improvable": 35,
+      "loss_gap_units": 52409,
+      "negative": 56,
+      "optimum_ties": 5
+    }
+  },
+  "measurement": {
+    "compile_ns": 199347411,
+    "gradient_errors": {
+      "1": 248,
+      "10": 248,
+      "100": 128,
+      "1000": 46,
+      "10000": 24,
+      "100000": 0
+    },
+    "kernel_ns": [
+      46970,
+      46400,
+      46409,
+      46990,
+      46780,
+      45649,
+      46269,
+      46279,
+      45598,
+      46119,
+      46590,
+      46810,
+      64667,
+      46500,
+      48563,
+      46219,
+      45999,
+      144817,
+      47010,
+      45608,
+      275744,
+      122474,
+      97807,
+      46449,
+      107260,
+      46500,
+      45999,
+      45769,
+      45758,
+      46109,
+      45918,
+      45799,
+      46139,
+      46159,
+      45618,
+      46009,
+      74402,
+      46480,
+      84587,
+      46970,
+      46730,
+      45769,
+      46019,
+      45979,
+      45268,
+      45979,
+      45718,
+      45548,
+      45478,
+      45689
+    ],
+    "median_ns": {
+      "closed_from_counts": 85648.5,
+      "closed_from_rows": 5593727.5,
+      "last_gradient_from_rows": 990167957,
+      "native_from_counts": 134416.5,
+      "native_from_rows": 5782295.0,
+      "one_step_from_counts": 112523.5,
+      "one_step_from_rows": 5696712.5
+    },
+    "samples": {
+      "closed_from_counts": 50,
+      "closed_from_rows": 50,
+      "last_gradient_from_rows": 3,
+      "native_from_counts": 50,
+      "native_from_rows": 50,
+      "one_step_from_counts": 50,
+      "one_step_from_rows": 50
+    }
+  },
+  "native": {
+    "build": {
+      "artifact_bytes": 21352,
+      "artifact_sha256": "2199ef3ec70a7bf62284fa7990335764ecabe550161c05bb776570ecfcf8d29c",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "e20dc9656aba8899c13fa54cd664db73463a5af19a6bafd1e649a506c88e68db",
+      "core_sha256": "9c5f94b295d051c3047f5c4de85863ec5e424fe9c992f5ff25d3093568c5f5eb",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "1d71de17a09a7de94c752be55d7c4b49b15ce4d539b2ab9d47a75cb5e6ed594a",
+      "python_emitter_used": false
+    },
+    "cases": 92,
+    "coefficients": 43152,
+    "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "panel": "90ee5ee9333bb4ce30660317ddb91c72e9ebc6772ac7ae593536120cc1eb5586",
+    "source": "8b651d106a4827c57f3e5305e201d7a289c51be5d225af8ffbe190f0116bff48",
+    "statuses": {
+      "0": 79,
+      "100": 8,
+      "101": 2,
+      "102": 3
+    }
+  },
+  "panels": {
+    "gpt": {
+      "claude": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "7e44713052c5b8796e3b8ac8ceef1a4414160ffcb06f581f886cd96b5d98c1b8"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "94941631ad4b5c7a0a7dbfbe29f05c5386c90be9ef294f0af29f631880ff6270",
+            "affeb1b9beb3bcc1b2761a02e80d167389181ec294d3081b589a340d660c040b"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "76067cb35a97e0d1374d7d0208a93752642fdf34528a6139797f1b69e778397c"
+          ],
+          "hit": 4049,
+          "n": 7785,
+          "per_class": [
+            1556,
+            2493
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "a019c44e4f8d0e001f55be4a3b1aaf23b642e9288f96aaf9559691239b23c98e"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      },
+      "gpt": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "b4e7d919b5210556e49d1e1580c78ea539aa422e3121236de1ae9f43c152056a"
+          ],
+          "hit": 4788,
+          "n": 7785,
+          "per_class": [
+            4788,
+            0
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "7a26e44625f2ea92ed46bed1b86b01c95e1fd673863639328e2afd981dfabcda",
+            "60af59337940ac75db8339a4b622441d87086068318c2eafecc5cc310e6dbd8a"
+          ],
+          "hit": 4303,
+          "n": 7785,
+          "per_class": [
+            3675,
+            628
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "46802964dc158239954b5bf9b122971ef0062ddeff4ede8500cc72af12ec66e3"
+          ],
+          "hit": 3603,
+          "n": 7785,
+          "per_class": [
+            1289,
+            2314
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "b271e1c83c71b0cf13e59b2a50acee06be06a93f01205a2f9fc9a8346c2153d6"
+          ],
+          "hit": 2699,
+          "n": 7785,
+          "per_class": [
+            1348,
+            1351
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      },
+      "no_airline_claude": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "a244f650c721094347b988b88458665f424944d9f4082b778aab354776218790"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "8d77c1b761038b3889fc2193c3b5a54063fe2d5e5980034cdb15d2de1d471348",
+            "02b10ed0809cca0703286739dbe7b2553c32897fd96efadf85ff4c24160192b7"
+          ],
+          "hit": 3107,
+          "n": 7785,
+          "per_class": [
+            114,
+            2993
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "35fdd410db3be7fb4bfa429a5d1758d261f1fca521c2079436ef75aa3846ce2d"
+          ],
+          "hit": 3885,
+          "n": 7785,
+          "per_class": [
+            1239,
+            2646
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "15a688277d8a31757a29de2a704cbbe3b1d02f0e3008f719f20ba60af4b36c86"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      },
+      "no_airline_gpt": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "4bae45783b042f27d185546f8e6b8c94942ea4638e1549e5555c17b7a7592510"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "9ef9113f0dd87c64611bd941384b0824b4bf6ce6d469cf2ffeb01b8466e75b6b",
+            "390fd570ffe81b599c0bef3ac8c19ab156977e36755de318e2c6c25f546ff79e"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "efacd56e445885a2ba3acf0feb315c3d706813f2ed5749a8d9fc7613276581f0"
+          ],
+          "hit": 4092,
+          "n": 7785,
+          "per_class": [
+            1559,
+            2533
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "a0020e9c54216652de3d633226f8fa705b074520d0e6d48571bf41a7445eb9d7"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      },
+      "no_retail_claude": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "f3ac32ca738b869cc3c4a5a787a39b09e4ea57e9d0e831c0485608784ed95456"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "d202e82d396fb720b3cf314690d766252f55f3b6565819a21d376f6f1b570571",
+            "ff5e689b4a011ef4c37e7cee8fbda7aa5067c9fa39241ede77bb3ff3a9334fbe"
+          ],
+          "hit": 3262,
+          "n": 7785,
+          "per_class": [
+            269,
+            2993
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "0295f302574ce6415ba595e92f0bd042f026747ce089c5664a93b36bd68ffe7c"
+          ],
+          "hit": 3895,
+          "n": 7785,
+          "per_class": [
+            1579,
+            2316
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "88deaa7f42a1cf05645e8df60c3a5bf955de977bbb1ede5020ffa354019314fa"
+          ],
+          "hit": 2699,
+          "n": 7785,
+          "per_class": [
+            1348,
+            1351
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      },
+      "no_retail_gpt": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "c0a320a057c027e2dbb26324eb0c8f667ab2d50b79d504c559421b61ab3e0916"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "839280d4ccabb6ed57e09c443eb9af8020d36a634244e7297a1ba5f20ebae47f",
+            "0689ca29dcf61dba2e24fa736c06ce0e22e9760411525e63a16d8581b0e31d3c"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "221d6193790b687ed73421b5d36196c2f7cfaa9405d35a627787ddbcab6e571e"
+          ],
+          "hit": 3968,
+          "n": 7785,
+          "per_class": [
+            1559,
+            2409
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "c21b0615661c9d89f6497db9b2061a8c953be6a22b719dd57f181fe41863bb63"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      },
+      "pooled": {
+        "constant": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "7397c84abf332d023557d93bd202bfdb15d419a742c1585f1e2cf80f419fcbf8"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "e25abe6e754dcf76b5a9baff4e5a456e49b09fecd2e12544e701ad6d22a822d4",
+            "3e59442f9927f74c23c14956b7c62004866d1fe52722c8ef07420dee724d8daa"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "0768973390a44423e6d79ffb5e65389e7de2515dd474e4f0a74871758ab33ed2"
+          ],
+          "hit": 4075,
+          "n": 7785,
+          "per_class": [
+            1536,
+            2539
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4788,
+            2997
+          ],
+          "heads": [
+            "fa96aae8e070e641fcae224f2d5920756c986e7b3f4ccd42e55143199b1cde02"
+          ],
+          "hit": 2997,
+          "n": 7785,
+          "per_class": [
+            0,
+            2997
+          ],
+          "rust_vectors": 514,
+          "ties": 0
+        }
+      }
+    },
+    "o4": {
+      "claude": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "7e44713052c5b8796e3b8ac8ceef1a4414160ffcb06f581f886cd96b5d98c1b8"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "94941631ad4b5c7a0a7dbfbe29f05c5386c90be9ef294f0af29f631880ff6270",
+            "affeb1b9beb3bcc1b2761a02e80d167389181ec294d3081b589a340d660c040b"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "76067cb35a97e0d1374d7d0208a93752642fdf34528a6139797f1b69e778397c"
+          ],
+          "hit": 5119,
+          "n": 8070,
+          "per_class": [
+            2430,
+            2689
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "a019c44e4f8d0e001f55be4a3b1aaf23b642e9288f96aaf9559691239b23c98e"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      },
+      "gpt": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "b4e7d919b5210556e49d1e1580c78ea539aa422e3121236de1ae9f43c152056a"
+          ],
+          "hit": 4018,
+          "n": 8070,
+          "per_class": [
+            4018,
+            0
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "7a26e44625f2ea92ed46bed1b86b01c95e1fd673863639328e2afd981dfabcda",
+            "60af59337940ac75db8339a4b622441d87086068318c2eafecc5cc310e6dbd8a"
+          ],
+          "hit": 4458,
+          "n": 8070,
+          "per_class": [
+            3944,
+            514
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "46802964dc158239954b5bf9b122971ef0062ddeff4ede8500cc72af12ec66e3"
+          ],
+          "hit": 4899,
+          "n": 8070,
+          "per_class": [
+            2161,
+            2738
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "b271e1c83c71b0cf13e59b2a50acee06be06a93f01205a2f9fc9a8346c2153d6"
+          ],
+          "hit": 3674,
+          "n": 8070,
+          "per_class": [
+            1837,
+            1837
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      },
+      "no_airline_claude": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "a244f650c721094347b988b88458665f424944d9f4082b778aab354776218790"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "8d77c1b761038b3889fc2193c3b5a54063fe2d5e5980034cdb15d2de1d471348",
+            "02b10ed0809cca0703286739dbe7b2553c32897fd96efadf85ff4c24160192b7"
+          ],
+          "hit": 4288,
+          "n": 8070,
+          "per_class": [
+            248,
+            4040
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "35fdd410db3be7fb4bfa429a5d1758d261f1fca521c2079436ef75aa3846ce2d"
+          ],
+          "hit": 4969,
+          "n": 8070,
+          "per_class": [
+            1961,
+            3008
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "15a688277d8a31757a29de2a704cbbe3b1d02f0e3008f719f20ba60af4b36c86"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      },
+      "no_airline_gpt": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "4bae45783b042f27d185546f8e6b8c94942ea4638e1549e5555c17b7a7592510"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "9ef9113f0dd87c64611bd941384b0824b4bf6ce6d469cf2ffeb01b8466e75b6b",
+            "390fd570ffe81b599c0bef3ac8c19ab156977e36755de318e2c6c25f546ff79e"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "efacd56e445885a2ba3acf0feb315c3d706813f2ed5749a8d9fc7613276581f0"
+          ],
+          "hit": 5095,
+          "n": 8070,
+          "per_class": [
+            2368,
+            2727
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "a0020e9c54216652de3d633226f8fa705b074520d0e6d48571bf41a7445eb9d7"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      },
+      "no_retail_claude": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "f3ac32ca738b869cc3c4a5a787a39b09e4ea57e9d0e831c0485608784ed95456"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "d202e82d396fb720b3cf314690d766252f55f3b6565819a21d376f6f1b570571",
+            "ff5e689b4a011ef4c37e7cee8fbda7aa5067c9fa39241ede77bb3ff3a9334fbe"
+          ],
+          "hit": 4325,
+          "n": 8070,
+          "per_class": [
+            301,
+            4024
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "0295f302574ce6415ba595e92f0bd042f026747ce089c5664a93b36bd68ffe7c"
+          ],
+          "hit": 5100,
+          "n": 8070,
+          "per_class": [
+            2372,
+            2728
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "88deaa7f42a1cf05645e8df60c3a5bf955de977bbb1ede5020ffa354019314fa"
+          ],
+          "hit": 3674,
+          "n": 8070,
+          "per_class": [
+            1837,
+            1837
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      },
+      "no_retail_gpt": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "c0a320a057c027e2dbb26324eb0c8f667ab2d50b79d504c559421b61ab3e0916"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "839280d4ccabb6ed57e09c443eb9af8020d36a634244e7297a1ba5f20ebae47f",
+            "0689ca29dcf61dba2e24fa736c06ce0e22e9760411525e63a16d8581b0e31d3c"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "221d6193790b687ed73421b5d36196c2f7cfaa9405d35a627787ddbcab6e571e"
+          ],
+          "hit": 5085,
+          "n": 8070,
+          "per_class": [
+            2377,
+            2708
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "c21b0615661c9d89f6497db9b2061a8c953be6a22b719dd57f181fe41863bb63"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      },
+      "pooled": {
+        "constant": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "7397c84abf332d023557d93bd202bfdb15d419a742c1585f1e2cf80f419fcbf8"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "independent": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "e25abe6e754dcf76b5a9baff4e5a456e49b09fecd2e12544e701ad6d22a822d4",
+            "3e59442f9927f74c23c14956b7c62004866d1fe52722c8ef07420dee724d8daa"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "joint": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "0768973390a44423e6d79ffb5e65389e7de2515dd474e4f0a74871758ab33ed2"
+          ],
+          "hit": 5050,
+          "n": 8070,
+          "per_class": [
+            2325,
+            2725
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        },
+        "role": {
+          "counts": [
+            4018,
+            4052
+          ],
+          "heads": [
+            "fa96aae8e070e641fcae224f2d5920756c986e7b3f4ccd42e55143199b1cde02"
+          ],
+          "hit": 4052,
+          "n": 8070,
+          "per_class": [
+            0,
+            4052
+          ],
+          "rust_vectors": 1533,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "source_rows": 7725
+}

@@ -1,0 +1,201 @@
+{
+  "time": 600,
+  "radius": 0.014,
+  "normal_boxes": [
+    8,
+    6,
+    6,
+    4,
+    8,
+    6,
+    10
+  ],
+  "original_series_upper": {
+    ".0001": "1.212210544e-9",
+    ".00015": "3.426366637e-4",
+    ".0002": "2.117975157e-2",
+    ".0003": "3.295881695e-1",
+    ".0004": "9.612429929e-1",
+    ".0008": "1.000000000e0",
+    ".002": "1.000000000e0",
+    ".004": "1.000000000e0"
+  },
+  "original_polynomial": [
+    {
+      "sigma": ".0002",
+      "mode": "upper",
+      "degree": 12,
+      "bernstein_boxes": [
+        8,
+        14,
+        5
+      ],
+      "rate": ".000001",
+      "c": "1.0001",
+      "probability": "6.997500610e-4"
+    },
+    {
+      "sigma": ".0003",
+      "mode": "upper",
+      "degree": 10,
+      "bernstein_boxes": [
+        4,
+        12,
+        5
+      ],
+      "rate": ".00004",
+      "c": "1.002",
+      "probability": "2.566296432e-2"
+    },
+    {
+      "sigma": ".0004",
+      "mode": "upper",
+      "degree": 10,
+      "bernstein_boxes": [
+        4,
+        12,
+        5
+      ],
+      "rate": ".00025",
+      "c": "1.01",
+      "probability": "1.478138848e-1"
+    },
+    {
+      "sigma": ".001",
+      "mode": "lower",
+      "degree": 10,
+      "bernstein_boxes": [
+        6,
+        22
+      ],
+      "rate": ".0015",
+      "c": ".5",
+      "probability": "1.868606805e-1",
+      "survival_upper": "8.131393195e-1",
+      "low_write_survival_upper": "1.000000000e0"
+    },
+    {
+      "sigma": ".0015",
+      "mode": "lower",
+      "degree": 8,
+      "bernstein_boxes": [
+        8,
+        9
+      ],
+      "rate": ".006",
+      "c": ".20",
+      "probability": "8.633813877e-1",
+      "survival_upper": "1.366186123e-1",
+      "low_write_survival_upper": "4.386230530e-1"
+    },
+    {
+      "sigma": ".002",
+      "mode": "lower",
+      "degree": 8,
+      "bernstein_boxes": [
+        8,
+        10
+      ],
+      "rate": ".02",
+      "c": ".10",
+      "probability": "9.999385578e-1",
+      "survival_upper": "6.144212354e-5",
+      "low_write_survival_upper": "1.829700533e-4"
+    },
+    {
+      "sigma": ".004",
+      "mode": "lower",
+      "degree": 6,
+      "bernstein_boxes": [
+        4,
+        4
+      ],
+      "rate": ".080",
+      "c": ".1",
+      "probability": "9.999999999e-1",
+      "survival_upper": "1.425164083e-20",
+      "low_write_survival_upper": "3.388037271e-20"
+    }
+  ],
+  "reinforced": [
+    {
+      "sigma": ".002",
+      "low_write_exit_upper": "2.338020966e-7",
+      "lower": "3.093456065e-39",
+      "upper": "3.486125869e-39",
+      "min_mean": "1.721108251e41",
+      "max_mean": "1.933673363e41",
+      "survivor_budget": "1.625841413e0"
+    },
+    {
+      "sigma": ".004",
+      "low_write_exit_upper": "2.353499937e-2",
+      "lower": "1.440440184e-7",
+      "upper": "1.484033629e-7",
+      "min_mean": "4.043034767e9",
+      "max_mean": "4.156721829e9",
+      "survivor_budget": "1.214879618e0"
+    },
+    {
+      "sigma": ".0055",
+      "low_write_exit_upper": "1.552411543e-1",
+      "lower": "1.070415236e-2",
+      "upper": "1.087112873e-2",
+      "min_mean": "5.489255341e4",
+      "max_mean": "5.565370083e4",
+      "survivor_budget": "1.048452306e0"
+    },
+    {
+      "sigma": ".006",
+      "low_write_exit_upper": "2.787786409e-1",
+      "lower": "7.475161978e-2",
+      "upper": "7.569769482e-2",
+      "min_mean": "7.623325711e3",
+      "max_mean": "7.709630512e3",
+      "survivor_budget": "1.003795750e0"
+    },
+    {
+      "sigma": ".0065",
+      "low_write_exit_upper": "6.181626421e-1",
+      "lower": "2.996168975e-1",
+      "upper": "3.024944504e-1",
+      "min_mean": "1.666491172e3",
+      "max_mean": "1.682056424e3",
+      "survivor_budget": "9.636568237e-1"
+    },
+    {
+      "sigma": ".007",
+      "low_write_exit_upper": "1.000000000e0",
+      "lower": "6.912836991e-1",
+      "upper": "6.953138787e-1",
+      "min_mean": "5.057697695e2",
+      "max_mean": "5.096992456e2",
+      "survivor_budget": "9.258409109e-1"
+    },
+    {
+      "sigma": ".008",
+      "low_write_exit_upper": "1.000000000e0",
+      "lower": "9.985852143e-1",
+      "upper": "9.987305254e-1",
+      "min_mean": "9.082210049e1",
+      "max_mean": "9.132019958e1",
+      "survivor_budget": "8.596805592e-1"
+    }
+  ],
+  "read_at_618": [
+    {
+      "sigma": ".002",
+      "reinforced_center_lower": "3.186543142e-39",
+      "reinforced_center_upper": "3.590709645e-39",
+      "reinforced_low_write_upper": "2.338020966e-7",
+      "any_of_three_low_upper": "7.014062896e-7"
+    },
+    {
+      "sigma": ".004",
+      "reinforced_center_lower": "1.483743533e-7",
+      "reinforced_center_upper": "1.528554634e-7",
+      "reinforced_low_write_upper": "2.353500383e-2",
+      "any_of_three_low_upper": "7.060501147e-2"
+    }
+  ]
+}

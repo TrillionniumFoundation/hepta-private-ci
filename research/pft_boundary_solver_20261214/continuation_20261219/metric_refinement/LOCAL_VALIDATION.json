@@ -1,0 +1,47 @@
+{
+  "schema": "pft.metric-refinement.local-validation.v1",
+  "real_cache_run_performed": false,
+  "private_data_loaded": false,
+  "model_forward_performed": false,
+  "source_manifest_sha256": "99d26a16d2fa07dd0669e83a941d05eb5c24880a2ebc2f0ae8229d05f3f75614",
+  "files_sha256_before_this_record": {
+    "PROTOCOL.json": "7c5fb2a5229e09cabb4e020f5a63ff04bb97faba898642a7fb9d458f7a380e2e",
+    "README.md": "1a9c5337757040a4741ff221be47f2e9c246b445e5bdde53ad8f07699359d220",
+    "SOURCE_FREEZE.json": "99d26a16d2fa07dd0669e83a941d05eb5c24880a2ebc2f0ae8229d05f3f75614",
+    "SYNTHETIC_DIAGNOSTICS.json": "fce4998f1941bff8c122d9d4289e717fdcd82677f00bdadbefab93468dc92515",
+    "refine_cache.py": "9863891f0fe89f3e427095afbf9c96c41156528f903e22c817bb9d07975f0281",
+    "test_refinement.py": "68e1ab2dad1eb586946a1bf2481e47c918a86e4463f0f3bf1edc53769d874697"
+  },
+  "test_run": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -m unittest -v test_refinement.py",
+    "tests_run": 6,
+    "failures": 0,
+    "errors": 0,
+    "unittest_reported_seconds": 0.09,
+    "tool_exit_code": 0,
+    "tool_chunk_id": "31cc97"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "independent_math_glue_review": {
+    "reviewer": "inverse_theory",
+    "source_blocker_found": false,
+    "checks": [
+      "same-point CE gradient/slacks/adjoint",
+      "projection multipliers already penalty-scaled",
+      "feasible target bypass",
+      "actual post-ray matrix rechecked",
+      "nonconverged QP retains feasible current point"
+    ],
+    "finding": "One extra ray evaluation on the rejected-candidate branch was not counted; final source adds that count.",
+    "real_cache_run_performed": false
+  },
+  "independent_runtime_review": {
+    "status": "pending; reviewer is currently implementing separate two-host owner work",
+    "approval_claimed": false
+  },
+  "interpretation": "Synthetic full-vocabulary checks only. Prior frozen Q-ray construction and scalar solve are excluded from refinement timers. No new holdout or whole-model inverse result."
+}

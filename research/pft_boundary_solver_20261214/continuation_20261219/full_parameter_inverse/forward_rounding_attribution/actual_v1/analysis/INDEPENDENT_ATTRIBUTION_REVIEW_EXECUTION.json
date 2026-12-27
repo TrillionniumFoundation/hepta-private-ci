@@ -1,0 +1,47 @@
+{
+  "archive_first_attempt": {
+    "cause": "relative archive path was not normalized; scientific inputs unchanged",
+    "exit_code": 1,
+    "stage": "review helper path.relative_to"
+  },
+  "checks": "Original JSON identities, independent 2D arithmetic, all 46 archive member hashes, 36 historical point records, 12 new installation/restoration records and counters",
+  "correction": "Normalize the audit archive path; independently cross-check branch expected-word SHA against lifted_F32 or ideal_F64 word SHA",
+  "existing_test_suites_rerun": 0,
+  "files": [
+    {
+      "bytes": 21070,
+      "file": "audit/review_attribution_actual.py",
+      "sha256": "039b1e2ff61842bfbc6d0cc90e8baa71920abf3137c2b32c0747f60f7f0ae6be"
+    },
+    {
+      "bytes": 12896,
+      "file": "audit/INDEPENDENT_ATTRIBUTION_ACTUAL_REVIEW.md",
+      "sha256": "2b2b0b5eb7ddaf0566d6722ac5bd7553d53232612b4afffb896e592d5dfab0ad"
+    },
+    {
+      "bytes": 48313,
+      "file": "audit/INDEPENDENT_ATTRIBUTION_ACTUAL_REVIEW.json",
+      "sha256": "bb5ef73065cb46e83b7b09422bf6ded81d9544c7977b9787a6197b8c784ca48b"
+    },
+    {
+      "bytes": 32261,
+      "file": "audit/INDEPENDENT_ATTRIBUTION_ACTUAL_INITIAL_CHECKS.json",
+      "sha256": "c4164f58b1abf1e7f53665c383469364ad71e01e51567c3ee37615b27973a54c"
+    }
+  ],
+  "final_audit_execution": {
+    "archive_member_bytes": 2600418,
+    "archive_members_checked": 46,
+    "exit_code": 0,
+    "scientific_runs_repeated": 0,
+    "tool_reported_wall_seconds": 0.513398377
+  },
+  "frozen_scientific_sources_modified": false,
+  "initial_check": {
+    "archive_available": false,
+    "exit_code": 0
+  },
+  "model_runs": 0,
+  "remote_actions": 0,
+  "schema": "pft.independent-attribution-review-execution.v1"
+}

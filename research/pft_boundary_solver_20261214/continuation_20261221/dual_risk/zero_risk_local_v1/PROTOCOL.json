@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.pft.zero-risk-probability.protocol.v1",
+  "input_sha256": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+  "solver_sha256": "910242091545ac1ee116b7735bbdc5b6da30c24762c81c24cb437ac4429a53f5",
+  "runner_sha256": "c4ff240af11ecc374c5d392463de068de1468f8f1a030e7f1dd91b393acb3bd3",
+  "rho": 0.95,
+  "design_rho": 0.951,
+  "zero_risk_panel": "exposed calibration64 plus exposed transfer32",
+  "hard_protection_rows": 16,
+  "solver": "bounded HiGHS LP minimizing reduced-coordinate infinity norm",
+  "margin": "log(q/expm1(-log(design_rho)/n)) with q writable classes and one frozen bucket",
+  "installed_cache_risk_budget": 2.5e-05,
+  "installed_protection_max": 1e-05,
+  "install_simulation": "(parent_rows_F64+update_T_F64).astype(F32), subtract exact parent F32 values",
+  "source_data_are_already_exposed": true,
+  "new_model_calls": 0,
+  "new_backprop_calls": 0,
+  "new_unseen_quality_panel_loaded": false,
+  "optimization_global_energy_claim": false,
+  "inference": "a feasible construction can disprove extrapolating an affine-logit floor to the original probability task"
+}

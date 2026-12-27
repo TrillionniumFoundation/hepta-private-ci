@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_debit
+fn debit(head:u32,prior:u32,delta:u32,left:u32) -> (u32) effects() entry(entry)
+block entry(head:u32,prior:u32,delta:u32,left:u32)
+  zero:u32 = const() {"value":0}
+  last:u32 = const() {"value":3}
+  unit:u32 = const() {"value":16777216}
+  limit:u32 = const() {"value":536870912}
+  refuse:u32 = const() {"value":536870913}
+  space:u32 = int.sub.wrap(unit,prior)
+  twice:u32 = int.add.wrap(delta,delta)
+  four:u32 = int.add.wrap(twice,twice)
+  eight:u32 = int.add.wrap(four,four)
+  sixteen:u32 = int.add.wrap(eight,eight)
+  video:bool = compare.eq(head,last)
+  text:bool = compare.eq(head,zero)
+  high:u32 = select(video,sixteen,eight)
+  price:u32 = select(text,four,high)
+  net:u32 = int.sub.wrap(left,price)
+  bad_head:bool = compare.gt(head,last)
+  bad_prior:bool = compare.gt(prior,unit)
+  bad_size:bool = compare.gt(delta,space)
+  bad_left:bool = compare.gt(left,limit)
+  short:bool = compare.gt(price,left)
+  s0:u32 = select(short,refuse,net)
+  s1:u32 = select(bad_left,refuse,s0)
+  s2:u32 = select(bad_size,refuse,s1)
+  s3:u32 = select(bad_prior,refuse,s2)
+  out:u32 = select(bad_head,refuse,s3)
+  ret(out)
+end

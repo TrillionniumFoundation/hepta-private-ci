@@ -1,0 +1,840 @@
+--- V3/source/science_gate.py
++++ B1/source/science_gate.py
+@@ -1,6 +1,7 @@
+ """Execution admission for this research harness only; no production authority."""
+ import pathlib
+ from bindings import require, pinned, decode, read, sha, ARMS, SEEDS, PROTOCOL
++from prospective_accounting import MODE
+ 
+ def admit_sources(root, manifest_pin):
+     root = pathlib.Path(root)
+@@ -21,18 +22,22 @@
+             "actual science child and gate are frozen members")
+     return manifest
+ 
+-def admit_study(config_pin, go_pin, source_root):
++def admit_study_header(config_pin, go_pin, source_root):
+     config = decode(pinned(config_pin,1048576))
+     go = decode(pinned(go_pin,65536))
+     manifest_pin = config["source_manifest"]
+     admit_sources(source_root,manifest_pin)
+     units = [f"{arm}:{seed}" for arm in ARMS for seed in SEEDS]
+-    require(config["schema"] == "hepta.learn.har.a4-execution-inputs.v2"
++    require(config["schema"] == "hepta.learn.har.a4-execution-inputs.b1"
+             and config["protocol_sha256"] == PROTOCOL and config["unit_order"] == units
+             and config["learning_generations"] == [1,2]
+-            and config["normalizer_shared_across_all_units"] is True,
++            and config["normalizer_shared_across_all_units"] is True
++            and config["accounting_mode"] == MODE
++            and not any(k in config for k in ("prior_shared_cost_projection",
++                                               "prior_shared_science_receipts",
++                                               "prior_engineering_receipts")),
+             "original entire study denominator and shared preprocessing")
+-    require(go["schema"] == "hepta.learn.har.a4-execution-go.v2"
++    require(go["schema"] == "hepta.learn.har.a4-execution-go.b1"
+             and go["status"] == "GO" and go["stage"] == "fixed_har_study"
+             and go["source_manifest_sha256"] == manifest_pin["sha256"]
+             and go["execution_inputs_sha256"] == config_pin["sha256"]
+@@ -42,8 +47,18 @@
+             and go["memory_limit_bytes"] == 2*1024*1024*1024
+             and go["training_reader_limit_per_generation"] == 1024
+             and go["automatic_retries"] == 0
+-            and go["E_release_requires_all112_original_terminals"] is True,
++            and go["E_release_requires_all112_original_terminals"] is True
++            and go["accounting_mode"] == MODE
++            and go["accounting_contract"] == config["accounting_contract"]
++            and go["frozen_asset_manifest"] == config["frozen_asset_manifest"]
++            and go["historical_cost_inventory"] == config["historical_cost_inventory"]
++            and go["historical_raw_to_result_cost_complete"] is False
++            and go["curator_catalog_go"] == config["curator_catalog_request"]["go"],
+             "exact separately reviewed scientific execution GO, not the old A1 artificial GO")
++    return config
++
++def admit_study(config_pin, go_pin, source_root):
++    config = admit_study_header(config_pin, go_pin, source_root)
+     q = decode(pinned(config["a2_qualification"],1048576))
+     require(q["status"] == "PASS" and q["original_child"]["returncode"] == 0
+             and q["original_result"]["confirmed_reader_calls_from_original_checked_artifacts"] == 133
+--- V3/source/study_driver.py
++++ B1/source/study_driver.py
+@@ -145,12 +145,12 @@
+                 "schema":"hepta.learn.har.a4-original-e-slots.v3",
+                 "unit":session.identity,"slots":slots,"same_heads_still_require_distinct_calls":True},65536))
+ 
+-def run(*,root,source_root,config_pin,go_pin,config,modules):
++def run(*,root,source_root,config_pin,go_pin,config,modules,book,asset_receipt):
+     from science_gate import admit_sources
+     from study_terminal import retain
+     root=pathlib.Path(root)
+-    root.mkdir(mode=0o700)
+-    book=EnvelopeBook(root)
++    require(root.is_dir() and book.root==root and book.prior_shared is not None,
++            "the original entry-owned prospective book; no new measurement origin")
+     records=[]
+     chain=prepared=None
+     error=None
+@@ -164,20 +164,21 @@
+             "execution_inputs":config_pin,"original_go":go_pin,
+             "source_manifest":config["source_manifest"],
+             "original_runtime":book.last["owner_binding"],
+-            "pre_admission_work":"argument/source guards; retained by the original external h job",
++            "accounting_mode":config["accounting_mode"],
++            "accounting_contract":config["accounting_contract"],
++            "pre_admission_work":"included from the actual first prospective setup probe",
+             "single_controller":True,"unit_controller_children":0,
+-            "prior_shared_science_receipts":config["prior_shared_science_receipts"],
+-            "prior_engineering_receipts":config["prior_engineering_receipts"],
++            "historical_cost_inventory":config["historical_cost_inventory"],
++            "frozen_asset_manifest":config["frozen_asset_manifest"],
++            "actual_asset_admission":asset_receipt,
++            "historical_total_active_ns":None,
++            "raw_to_result_cost_complete":False,
+             "no_prior_cost_assumed_zero":True},1048576)
+-        from shared_costs import admitted
+-        prior=admitted(config,modules)
+-        book.bind_prior(prior)
+-        records.extend(prior["records"])
+-        prepared=prepare(root,source_root,config,modules)
++        prepared=prepare(root,source_root,config,modules,config_pin=config_pin,go_pin=go_pin)
+         original=bootstrap(root=root,source_root=source_root,config_pin=config_pin,go_pin=go_pin,
+             config=config,modules=modules,records=records,book=book,prepared=prepared)
+         chain=chain_bridge.new_chain({seed:row["facts"] for seed,row in original.items()},
+-                                    config["curator_catalog"],prepared["curator"],modules)
++                                    prepared["catalog"],prepared["curator"],modules)
+         retained=selections(root=root,source_root=source_root,config_pin=config_pin,go_pin=go_pin,
+             config=config,modules=modules,records=records,book=book,prepared=prepared,
+             original=original,chain=chain)
+@@ -205,5 +206,17 @@
+         put_json(root/"FINAL_IDENTITY_FAILURE.json",{"error":error,"automatic_retry":0},1048576)
+     # Malformed costs or a still-running child may prevent normalization.
+     # The original BEGIN/raw records survive; the outer h result must fail.
++    put_json(root/"ACCOUNTING_SCOPE_B1.json",{
++        "schema":"hepta.learn.har.a4-accounting-scope.b1",
++        "accounting_mode":config["accounting_mode"],
++        "original_contract":config["accounting_contract"],
++        "historical_cost_inventory":config["historical_cost_inventory"],
++        "historical_total_active_ns":None,"historical_raw_to_result_complete":False,
++        "actual_new_setup":book.prior_shared,
++        "required_cost_scope":"new setup, units, E and scientific retention",
++        "measurement_completion_requires_final_gross_and_h_terminal":True,
++        "final_status_applies_only_to_this_explicit_conditional_estimand":True,
++        "fixed_unit_denominator":56,"no_formal_outcome_used_to_choose_mode":True,
++    },1048576)
+     return retain(root,book=book,records=records,chain=chain,modules=modules,error=error,
+                   config_pin=config_pin,go_pin=go_pin,source_manifest=config["source_manifest"])
+--- V3/source/study_entry.py
++++ B1/source/study_entry.py
+@@ -1,44 +1,72 @@
+-"""Explicit source-reviewed single-controller entry; no dataset work on import."""
+-import argparse
+-import pathlib
++"""One B1 controller; the first probe precedes all scientific input admission."""
+ import sys
+ 
++
+ def main():
+-    require_runtime = (sys.flags.optimize==0 and sys.dont_write_bytecode and sys.flags.isolated==1)
+-    if not require_runtime:
+-        raise RuntimeError("use the original isolated, unoptimized, no-bytecode controller")
+-    parser=argparse.ArgumentParser()
+-    parser.add_argument("--inputs",required=True)
+-    parser.add_argument("--inputs-sha256",required=True)
+-    parser.add_argument("--go",required=True)
+-    parser.add_argument("--go-sha256",required=True)
+-    args=parser.parse_args()
+-    source=pathlib.Path(__file__).resolve().parent
+-    root=source.parent
+-    sys.path.insert(0,str(source))
+-    from bindings import require,pin,pinned,checked_path
+-    from science_gate import admit_study
+-    cp,gp=pin(args.inputs,1048576),pin(args.go,65536)
+-    require(cp["sha256"]==args.inputs_sha256 and gp["sha256"]==args.go_sha256,
+-            "original explicit input and GO bytes")
+-    config=admit_study(cp,gp,root)
+-    require(pathlib.Path(config["source_root"])==root,"same complete frozen source tree")
+-    output=checked_path(config["output_directory"])
+-    require(not output.exists() and output.parent.is_dir(),"new original study output only")
+-    transport=checked_path(config["transport_root"])
+-    require(not transport.exists() and transport.parent.is_dir(),"new short original transport root")
+-    for key in ("python","a2_binary"):
+-        pinned(config[key],128*1024*1024)
++    source_path = __file__.rsplit("/", 1)[0]
++    sys.path.insert(0, source_path)
++    from prospective_start import capture
++    origin = capture()
++    # Only standard-library measurement bootstrap has run before this origin.
++    # Argument parsing, source checks, runtime binding and all actual setup follow.
++    import argparse
++    import pathlib
++    import traceback
++    if not (sys.flags.optimize == 0 and sys.dont_write_bytecode and sys.flags.isolated == 1):
++        raise RuntimeError("original isolated, unoptimized, no-bytecode controller")
++    parser = argparse.ArgumentParser()
++    for name in ("inputs", "inputs-sha256", "go", "go-sha256"):
++        parser.add_argument("--" + name, required=True)
++    args = parser.parse_args()
++    source = pathlib.Path(source_path).resolve()
++    root = source.parent
++    from bindings import require, pin, checked_path, put_json
++    from science_gate import admit_study_header, admit_study
++    cp, gp = pin(args.inputs, 1048576), pin(args.go, 65536)
++    require(cp["sha256"] == args.inputs_sha256 and gp["sha256"] == args.go_sha256,
++            "original explicit B1 input and GO bytes")
++    config = admit_study_header(cp, gp, root)
++    require(pathlib.Path(config["source_root"]) == root, "same complete frozen source tree")
++    output = checked_path(config["output_directory"])
++    transport = checked_path(config["transport_root"])
++    require(not output.exists() and output.parent.is_dir(), "new original study output")
++    require(not transport.exists() and transport.parent.is_dir(), "new short transport root")
+     import runtime_owner
+-    binding=runtime_owner.configure(config["runtime_owner_contract"])
+-    require(binding["contract"]==config["runtime_owner_contract"]
+-            and binding["controller"]["executable"]==config["python"]["path"],
++    binding = runtime_owner.configure(config["runtime_owner_contract"])
++    require(binding["controller"]["executable"] == config["python"]["path"],
+             "original explicitly bound controller Python")
+-    from reference_loader import load_references
+-    modules=load_references(root/"references")
+-    transport.mkdir(mode=0o700)
+-    from study_driver import run
+-    return run(root=output,source_root=root,config_pin=cp,go_pin=gp,config=config,modules=modules)
++    output.mkdir(mode=0o700)
++    put_json(output / "B1_ORIGINAL_START.json", {
++        "schema": "hepta.learn.har.a4-start-record.b1", "original_before": origin,
++        "input": cp, "go": gp, "original_runtime": binding,
++        "history_assumed_zero": False, "restart_supported": False,
++    }, 65536)
++    from unit_envelope import EnvelopeBook
++    book = EnvelopeBook(output)
++    try:
++        from prospective_accounting import initial_shared, assets
++        initial = initial_shared(config, root, origin, book.last)
++        book.bind_prior(initial)
++        asset_receipt = assets(output, config)
++        require(admit_study(cp, gp, root) == config,
++                "full original A2 PASS gate after actual asset materialization")
++        from reference_loader import load_references
++        modules = load_references(root / "references")
++        transport.mkdir(mode=0o700)
++        from study_driver import run
++        return run(root=output, source_root=root, config_pin=cp, go_pin=gp,
++                   config=config, modules=modules, book=book, asset_receipt=asset_receipt)
++    except BaseException:
++        # A rejected or interrupted setup never becomes a successful zero row.
++        # Raw h identity/logs remain mandatory even if this write also fails.
++        put_json(output / "B1_ENTRY_FAILURE.json", {
++            "schema": "hepta.learn.har.a4-entry-failure.b1", "status": "UNKNOWN",
++            "original_start": origin, "last_original_observation": book.last,
++            "original_begin_still_retained": True, "error": traceback.format_exc(),
++            "no_retry_or_new_origin": True, "historical_total_active_ns": None,
++        }, 1048576)
++        raise
+ 
+-if __name__=="__main__":
++
++if __name__ == "__main__":
+     raise SystemExit(main())
+--- V3/source/study_setup.py
++++ B1/source/study_setup.py
+@@ -20,7 +20,7 @@
+     spec.loader.exec_module(module)
+     return module
+ 
+-def prepare(root,source_root,config,modules):
++def prepare(root,source_root,config,modules,*,config_pin,go_pin):
+     root=pathlib.Path(root)
+     dependency_pin=config["baseline_dependencies"]
+     pinned(dependency_pin,65536)
+@@ -31,6 +31,8 @@
+     heads={}
+     folder=root/"shared"
+     folder.mkdir()
++    from catalog_setup import prepare as prepare_catalog
++    catalog_pin=prepare_catalog(folder,source_root,config,config_pin,go_pin)
+     profile_pin=create(folder/"PROFILE.json",study_id=config["study_id"],
+         logical_cell_id=config["logical_cell_id"],curator_result_pin=config["curator_result"],
+         encoding_files=config["encoding_files"],
+@@ -39,7 +41,7 @@
+         valid_from_ms=config["owner_valid_from_ms"],expires_ms=config["owner_expires_ms"])
+     curator=CuratorInputs(config["curator_result"],profile_pin)
+     # Catalog contains fixed IDs and hashes, never E labels or feature values.
+-    catalog=decode(pinned(config["curator_catalog"],1048576))
++    catalog=decode(pinned(catalog_pin,1048576))
+     require(catalog["original_curator_result"]==config["curator_result"]
+             and catalog["labels_in_this_catalog"] is False,"original independent curator catalog")
+     for seed in SEEDS:
+@@ -49,7 +51,9 @@
+     put_json(root/"SHARED_INPUTS.json",{
+         "schema":"hepta.learn.har.a4-shared-inputs.v3","profile":profile_pin,
+         "schedules":schedules,"initial_head_files":heads,"baseline_dependency_admission":dependency_receipt,
+-        "original_catalog":config["curator_catalog"],"normalizers_fitted_here":0,
+-        "data_independent_schedules":True,"labels_or_E_read_by_setup":False},1048576)
+-    return {"profile":profile_pin,"curator":curator,"schedules":schedules,"heads":heads,
++        "original_catalog":catalog_pin,"normalizers_fitted_here":0,
++        "data_independent_schedules":True,"learner_feature_or_label_reads_during_setup":False,
++        "independent_curator_label_roles":["V1","V2","E"],
++        "curator_Reader_native_calls":0},1048576)
++    return {"profile":profile_pin,"curator":curator,"catalog":catalog_pin,"schedules":schedules,"heads":heads,
+             "dependencies":dependencies,"dependency_pin":dependency_pin}
+--- /dev/null
++++ B1/source/prospective_start.py
+@@ -0,0 +1,60 @@
++"""The one prospective start probe precedes all input/asset admission.
++
++Only this fixed standard-library measurement bootstrap runs before the probe.
++It grants no authority: later admission must bind both original process identities.
++"""
++import os
++import time
++
++
++def _read(path):
++    with open(path, encoding="utf-8") as stream:
++        return stream.read()
++
++
++def _process(pid, boot):
++    raw = _read(f"/proc/{pid}/stat")
++    end = raw.rfind(")")
++    if end < 0:
++        raise RuntimeError("original proc stat")
++    fields = raw[end + 2:].split()
++    if len(fields) <= 19 or int(raw.split("(", 1)[0]) != pid:
++        raise RuntimeError("original process identity")
++    return {"pid": pid, "parent_pid": int(fields[1]),
++            "identity": {"kind": "proc_start_ticks", "value": boot + ":" + fields[19]}}
++
++
++def capture():
++    info = time.get_clock_info("monotonic")
++    if not (info.monotonic and not info.adjustable
++            and info.implementation == "clock_gettime(CLOCK_MONOTONIC)"):
++        raise RuntimeError("original CLOCK_MONOTONIC probe")
++    rows = [r[3:] for r in _read("/proc/self/cgroup").splitlines() if r.startswith("0::")]
++    if len(rows) != 1 or not rows[0].startswith("/") or ".." in rows[0].split("/"):
++        raise RuntimeError("one original unified cgroup")
++    group = "/sys/fs/cgroup" + rows[0]
++    boot = _read("/proc/sys/kernel/random/boot_id").strip()
++    controller = _process(os.getpid(), boot)
++    supervisor = _process(os.getppid(), boot)
++    namespace = os.readlink("/proc/self/ns/time")
++    if os.readlink(f"/proc/{os.getppid()}/ns/time") != namespace:
++        raise RuntimeError("same original clock namespace")
++    pids = sorted(int(v) for v in _read(group + "/cgroup.procs").split())
++    quota = _read(group + "/cpu.max").split()
++    memory = _read(group + "/memory.max").strip()
++    cpu = dict(line.split() for line in _read(group + "/cpu.stat").splitlines())
++    # The CPU counter is sampled before the wall origin, as in runtime_measure.
++    # Its exact sample ordering is retained; no simultaneous probe is asserted.
++    cpu_ns = int(cpu["usage_usec"]) * 1000
++    observed = time.monotonic_ns()
++    return {"schema": "hepta.learn.har.a4-prospective-origin.b1",
++            "monotonic_ns": observed, "unix_ns": time.time_ns(),
++            "clock_id": "CLOCK_MONOTONIC|" + boot + "|" + namespace,
++            "boot_id": boot, "time_namespace": namespace, "cgroup": group,
++            "controller": controller, "supervisor": supervisor, "pids": pids,
++            "cpu_usage_ns": cpu_ns, "cpu_resolution_ns": 1000,
++            "cpu_counter_sampled_before_wall_origin": True,
++            "cpu_max": quota, "memory_max": memory,
++            "source_input_verification_started": False,
++            "scientific_modules_loaded": False,
++            "all_prior_history_costs_measured_here": False}
+--- /dev/null
++++ B1/source/prospective_accounting.py
+@@ -0,0 +1,163 @@
++"""B1: prospective costs conditional on fixed assets; history stays unknown."""
++import os
++import pathlib
++from bindings import require, pinned, pin, decode, put, put_json
++
++MODE = "fixed_assets_prospective_B1"
++HISTORY_SCHEMA = "hepta.learn.har.a4-historical-costs.b1"
++ASSET_SCHEMA = "hepta.learn.har.a4-frozen-assets.b1"
++MATERIALIZABLE = {
++    "a2_binary", "a2_source_manifest", "a2_qualification",
++    "encoding.encoder", "encoding.tokenizer", "encoding.quantization",
++    "encoding.preprocessing", "encoding.adapter", "library.eligibility", "library.update",
++}
++
++
++def contract(config, source_root):
++    require(config["accounting_mode"] == MODE, "explicit new prospective estimand")
++    expected = pin(pathlib.Path(source_root) / "protocol/ACCOUNTING_B1.json", 65536)
++    require(config["accounting_contract"] == expected, "original reviewed B1 extension")
++    value = decode(pinned(expected, 65536))
++    require(value["accounting_mode"] == MODE
++            and value["historical_raw_to_result_complete"] is False
++            and value["original_protocol_replaced"] is False
++            and value["unit_count"] == 56 and value["unit_active_limit_ns"] == 1_200_000_000_000,
++            "B1 changes the cost estimand, never methods or original limits")
++    return value
++
++
++def historical(config):
++    original = config["historical_cost_inventory"]
++    value = decode(pinned(original, 4 * 1048576))
++    require(value["schema"] == HISTORY_SCHEMA and value["accounting_mode"] == MODE
++            and value["raw_to_result_complete"] is False
++            and value["historical_total_active_ns"] is None
++            and value["historical_unknown_replaced_with_zero"] is False
++            and value["history_inventory_exhaustive"] is False,
++            "historical incompleteness remains explicit, never a zero COMPLETE row")
++    reports = value["original_scope_reports"]
++    require(type(reports) is list and 2 <= len(reports) <= 16,
++            "original A1/HAR and A2 scope reviews are retained")
++    seen = set()
++    for report in reports:
++        pinned(report, 4 * 1048576)
++        require(report["sha256"] not in seen, "unique original history scope report")
++        seen.add(report["sha256"])
++    require(value["known_failure_originals_retained"] is True
++            and value["conditional_run_is_not_total_historical_cost"] is True,
++            "old development, failure and UNKNOWN intervals are not deleted")
++    return {"inventory": original, "original_scope_reports": reports,
++            "historical_total_active_ns": None, "raw_to_result_complete": False,
++            "not_projected_into_complete_cost_rows": True}
++
++
++def initial_shared(config, source_root, origin, after):
++    """Bind the raw first probe to the subsequently verified original h owner."""
++    contract(config, source_root)
++    history = historical(config)
++    owner = after["owner_binding"]
++    require(origin["schema"] == "hepta.learn.har.a4-prospective-origin.b1"
++            and origin["source_input_verification_started"] is False
++            and origin["scientific_modules_loaded"] is False
++            and origin["all_prior_history_costs_measured_here"] is False,
++            "the actual first setup probe, not a history-derived timestamp")
++    require(origin["cgroup"] == after["cgroup"]
++            and origin["clock_id"] == after["clock_id"]
++            and origin["boot_id"] == owner["boot_id"]
++            and origin["time_namespace"] == owner["controller"]["time_namespace"]
++            and origin["pids"] == after["pids"] == owner["allowed_owner_pids"]
++            and after["quiescent"] is True, "same original exclusive runtime at both samples")
++    for role in ("controller", "supervisor"):
++        earlier, current = origin[role], owner[role]
++        require(earlier["pid"] == current["pid"]
++                and earlier["parent_pid"] == current["parent_pid"]
++                and earlier["identity"] == current["identity"],
++                "original boot/start-tick identity, never a reused PID: " + role)
++    require(origin["cpu_max"] == after["cpu_max"]
++            and origin["memory_max"] == str(after["memory_max_bytes"]),
++            "same bounded original cgroup")
++    start, end = origin["monotonic_ns"], after["clock"]["monotonic_ns"]
++    require(type(start) is int and type(end) is int and 0 <= start <= end,
++            "one actual monotonic interval, no Unix timestamp conversion")
++    cpu0, cpu1 = origin["cpu_usage_ns"], after["cpu_usage_ns"]
++    require(type(cpu0) is int and type(cpu1) is int and 0 <= cpu0 <= cpu1,
++            "original nondecreasing whole-cgroup CPU observations")
++    return {"schema": "hepta.learn.har.a4-prospective-initial-shared.b1",
++            "accounting_mode": MODE, "status": "COMPLETE_OBSERVED_INTERVAL",
++            "active_ns": end - start, "original_before": origin, "actual_after": after,
++            "cpu_ns": cpu1 - cpu0, "cpu_coverage": "COMPLETE_PROCESS_TREE",
++            "cpu_counter_sample_order": "before each wall timestamp; not simultaneous",
++            "cgroup_memory_peak_bytes": after["cgroup_memory_peak_bytes"],
++            "rss_basis": "TREE_PEAK_UPPER_BOUND", "physical_bytes_written": None,
++            "records": [], "history": history,
++            "interval_scope": "new controller setup, including argument/source/input/runtime admission",
++            "not_historical_prior_work": True,
++            "subsequent_setup_and_materialization_in_book_shared_intervals": True}
++
++
++def _roles(config):
++    values = {key: config[key] for key in (
++        "python", "a2_binary", "a2_source_manifest", "a2_qualification",
++        "baseline_dependencies", "curator_result")}
++    values.update({"encoding." + k: v for k, v in config["encoding_files"].items()})
++    values.update({"library." + k: v for k, v in config["libraries"].items()})
++    return values
++
++
++def assets(root, config):
++    """Verify/copy fixed assets once; never fit data or open held-out payloads."""
++    original = config["frozen_asset_manifest"]
++    value = decode(pinned(original, 4 * 1048576))
++    roles = _roles(config)
++    require(value["schema"] == ASSET_SCHEMA and value["accounting_mode"] == MODE
++            and value["source_manifest"] == config["source_manifest"]
++            and value["role_pins"] == roles,
++            "exact root-bound source and complete non-payload asset frontier")
++    require(value["decision_basis"]["curator_result"] == config["curator_result"]
++            and value["decision_basis"]["A2_qualification"] == config["a2_qualification"]
++            and value["decision_basis"]["formal_training_or_V_E_utility_observed"] is False
++            and value["original_asset_creation_costs_complete"] is False,
++            "prospective boundary declared after preparation/qualification, before utility")
++    copies = value["materializations"]
++    require(type(copies) is list and len(copies) <= len(MATERIALIZABLE),
++            "fixed bounded local materialization list")
++    folder = pathlib.Path(root) / "assets"
++    folder.mkdir()
++    seen, retained, total = set(), [], 0
++    for row in copies:
++        role = row["role"]
++        require(role in MATERIALIZABLE and role not in seen and row["destination"] == roles[role],
++                "one authorized asset copy, not preprocessing or arbitrary overwrite")
++        destination = row["destination"]
++        require(pathlib.Path(destination["path"]).parent == folder
++                and destination["path"] != row["origin"]["path"],
++                "new exact output asset path with a distinct fixed origin")
++        require(destination["bytes"] == row["origin"]["bytes"]
++                and destination["sha256"] == row["origin"]["sha256"],
++                "byte-preserving materialization of the already frozen artifact")
++        total += destination["bytes"]
++        require(total <= 160 * 1048576, "bounded fixed asset copy total")
++        raw = pinned(row["origin"], 128 * 1048576)
++        actual = put(destination["path"], raw, 128 * 1048576)
++        require(actual == destination, "actual copied bytes, never reconstructed parameters")
++        os.chmod(destination["path"], 0o700 if role == "a2_binary" else 0o600)
++        require(pin(destination["path"], 128 * 1048576) == destination, "retained fixed asset identity")
++        seen.add(role)
++        retained.append({"role": role, "origin": row["origin"], "actual_destination": actual})
++    for record in roles.values():
++        pinned(record, 128 * 1048576)
++    curator = decode(pinned(config["curator_result"], 1048576))
++    require(value["deferred_data_outputs"] == curator["outputs"]
++            and value["deferred_normalizer"] == curator["normalizer"],
++            "unchanged original prepared data pins, never a rewritten curator result")
++    # Metadata equality does not open any train/V/E feature or label file.
++    # Those original files keep their existing role-specific admission gates.
++    receipt = {"schema": "hepta.learn.har.a4-asset-admission.b1",
++               "accounting_mode": MODE, "original_manifest": original,
++               "materializations": retained, "verified_non_payload_roles": roles,
++               "original_deferred_payload_pins": curator["outputs"],
++               "official_feature_or_label_payloads_opened_here": 0,
++               "normalizer_refits": 0, "numeric_models_or_training": 0,
++               "all_actual_verification_and_copies_in_prospective_shared_time": True,
++               "cross_host_asset_acquisition_not_claimed_as_measured_here": True}
++    return put_json(pathlib.Path(root) / "FIXED_ASSET_ADMISSION.json", receipt, 4 * 1048576)
+--- /dev/null
++++ B1/source/catalog_setup.py
+@@ -0,0 +1,66 @@
++"""One independently authorized curator child, charged to prospective setup."""
++import pathlib
++import time
++from bindings import require, pin, pinned, decode, put_json
++import process_once
++import runtime_owner
++
++
++def prepare(root, source_root, config, config_pin, study_go_pin):
++    root, source_root = pathlib.Path(root), pathlib.Path(source_root)
++    request = config["curator_catalog_request"]
++    require(set(request) == {"go", "output", "maximum_active_ns"}
++            and request["maximum_active_ns"] == 60_000_000_000,
++            "one fixed independent curator request")
++    directory = root / "curator-catalog"
++    directory.mkdir()
++    output = directory / "CURATOR_CATALOG.json"
++    require(pathlib.Path(request["output"]) == output, "original catalog destination")
++    curator_go = decode(pinned(request["go"], 65536))
++    require(curator_go["schema"] == "hepta.learn.har.a4-curator-catalog.go.v1"
++            and curator_go["status"] == "GO" and curator_go["role"] == "independent_curator"
++            and curator_go["model_calls"] == curator_go["training_updates"] == 0
++            and curator_go["maximum_active_ns"] == request["maximum_active_ns"]
++            and curator_go["source_manifest_sha256"] == config["source_manifest"]["sha256"]
++            and curator_go["curator_result_sha256"] == config["curator_result"]["sha256"]
++            and curator_go["output"] == str(output)
++            and curator_go["label_identity_export_authorized"] is True,
++            "separate root authorization for curator label hashes only")
++    owner = runtime_owner.observed()
++    deadline = time.monotonic_ns() + request["maximum_active_ns"]
++    original = put_json(directory / "INPUT.json", {
++        "schema": "hepta.learn.har.a4-curator-child-input.b1",
++        "execution_inputs": config_pin, "study_go": study_go_pin,
++        "curator_go": request["go"], "source_root": str(source_root),
++        "original_controller": owner, "original_deadline_ns": deadline,
++        "output": str(output), "attempt": 1,
++        "reader_calls": 0, "native_calls": 0, "training_updates": 0,
++    }, 65536)
++    child = source_root / "source/curator_catalog_child.py"
++    actual = process_once.execute(directory=directory,
++        executable_pin=config["python"],
++        args=["-I", "-B", str(child), "--input", original["path"],
++              "--input-sha256", original["sha256"]],
++        deadline_ns=deadline, context_pin=original)
++    require(actual["result"]["status"] == "COMPLETE"
++            and actual["result"]["actual_child_exit_observed"] is True
++            and actual["result"]["returncode"] == 0,
++            "the original curator child must finish; no retry or substituted result")
++    result_pin = pin(directory / "CURATOR_RESULT.json", 65536)
++    result = decode(pinned(result_pin, 65536))
++    require(result["status"] == "COMPLETE" and result["original_input"] == original
++            and result["curator_go"] == request["go"]
++            and result["catalog"]["path"] == str(output)
++            and result["reader_calls"] == result["native_calls"] == result["training_updates"] == 0,
++            "same actual independently produced catalog")
++    pinned(result["catalog"], 1048576)
++    require(time.monotonic_ns() < deadline, "catalog parsing also fits original setup deadline")
++    put_json(directory / "PARENT_RETAINED.json", {
++        "original_input": original, "actual_process": actual["pin"],
++        "actual_result": result_pin, "catalog": result["catalog"],
++        "charged_as": "prospective_shared_science",
++        "learner_E_features_or_labels_opened_here": False,
++        "not_a_model_execution": True,
++    }, 65536)
++    require(time.monotonic_ns() < deadline, "catalog retention fits original deadline")
++    return result["catalog"]
+--- /dev/null
++++ B1/source/curator_catalog_child.py
+@@ -0,0 +1,71 @@
++"""A separate curator process reads label identities, never learner features."""
++import argparse
++import os
++import pathlib
++import sys
++import time
++
++
++def main():
++    if sys.flags.optimize or not sys.flags.isolated or not sys.dont_write_bytecode:
++        raise RuntimeError("original isolated curator child")
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--input", required=True)
++    parser.add_argument("--input-sha256", required=True)
++    args = parser.parse_args()
++    source_root = pathlib.Path(__file__).resolve().parent.parent
++    sys.path.insert(0, str(source_root / "source"))
++    from bindings import require, pin, pinned, decode, put_json
++    from science_gate import admit_study, admit_sources
++    from prospective_start import _process
++    original = pin(args.input, 65536)
++    require(original["sha256"] == args.input_sha256, "original curator dispatch bytes")
++    packet = decode(pinned(original, 65536))
++    require(packet["schema"] == "hepta.learn.har.a4-curator-child-input.b1"
++            and packet["attempt"] == 1 and pathlib.Path(packet["source_root"]) == source_root
++            and packet["reader_calls"] == packet["native_calls"] == packet["training_updates"] == 0,
++            "one actual fixed-scope curator dispatch")
++    deadline = packet["original_deadline_ns"]
++    require(type(deadline) is int and time.monotonic_ns() < deadline, "original curator deadline")
++    config = admit_study(packet["execution_inputs"], packet["study_go"], source_root)
++    require(packet["curator_go"] == config["curator_catalog_request"]["go"]
++            and packet["output"] == config["curator_catalog_request"]["output"],
++            "same original authorized curator subtask")
++    owner = packet["original_controller"]
++    boot = pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip()
++    parent = _process(os.getppid(), boot)
++    require(parent["pid"] == owner["controller"]["pid"]
++            and parent["identity"] == owner["controller"]["identity"]
++            and parent["parent_pid"] == owner["controller"]["parent_pid"]
++            and boot == owner["boot_id"]
++            and os.readlink("/proc/self/ns/time") == owner["controller"]["time_namespace"],
++            "actual original parent and clock, not a detached replay")
++    cgroups = [r[3:] for r in pathlib.Path("/proc/self/cgroup").read_text().splitlines()
++               if r.startswith("0::")]
++    require(len(cgroups) == 1 and "/sys/fs/cgroup" + cgroups[0] == owner["cgroup"],
++            "curator cost remains inside the original accounted cgroup")
++    go = decode(pinned(packet["curator_go"], 65536))
++    require(go["source_manifest_sha256"] == config["source_manifest"]["sha256"]
++            and go["maximum_active_ns"] == 60_000_000_000,
++            "source-bound independent curator GO, bound into the actual study GO")
++    from reference_loader import load_references
++    from curator_catalog import create
++    references = load_references(source_root / "references")
++    catalog = create(pathlib.Path(packet["output"]),
++        curator_result_pin=config["curator_result"],
++        original_curator_go_pin=packet["curator_go"], references=references)
++    admit_sources(source_root, config["source_manifest"])
++    require(time.monotonic_ns() < deadline, "original curator deadline after catalog retention")
++    put_json(pathlib.Path(packet["output"]).parent / "CURATOR_RESULT.json", {
++        "schema": "hepta.learn.har.a4-curator-child-result.b1", "status": "COMPLETE",
++        "original_input": original, "curator_go": packet["curator_go"],
++        "catalog": catalog, "reader_calls": 0, "native_calls": 0, "training_updates": 0,
++        "independent_curator_label_roles": ["V1", "V2", "E"],
++        "learner_E_release": False, "parent_shared_interval_accounts_actual_whole_child": True,
++    }, 65536)
++    require(time.monotonic_ns() < deadline, "original curator deadline after final child write")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- /dev/null
++++ B1/protocol/ACCOUNTING_B1.json
+@@ -0,0 +1,90 @@
++{
++  "schema": "hepta.learn.har.a4-accounting-contract.b1",
++  "accounting_mode": "fixed_assets_prospective_B1",
++  "base_protocol_sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b",
++  "original_protocol_replaced": false,
++  "historical_raw_to_result_complete": false,
++  "historical_total_active_ns": null,
++  "unit_count": 56,
++  "unit_active_limit_ns": 1200000000000,
++  "unit_output_limit_bytes": 134217728,
++  "scope_changed": "cost estimand only: one prospective run conditional on the exact frozen assets",
++  "decision_timing": {
++    "curator_prepared": true,
++    "A1_and_A2_artificial_qualifications_observed": true,
++    "formal_training_or_V_E_utility_observed": false
++  },
++  "fixed_asset_frontier": {
++    "local_original_files": "Exact pinned preexisting assets on the selected host are a condition, not free historical work.",
++    "new_local_materialization": "Any required copy into this run occurs after its new origin, with actual original and destination bytes retained.",
++    "cross_host_acquisition": "Not silently included or charged as zero; original acquisition/creation/transfer history remains separate and potentially unknown.",
++    "prepared_data": "Original single T1 normalizer and prepared role bytes; copying is never called preprocessing or refitting."
++  },
++  "prospective_origin": {
++    "implementation": "prospective_start.capture; before argument parsing or input/source verification",
++    "clock": "CLOCK_MONOTONIC",
++    "identity": "same original h supervisor/controller boot,startticks,time namespace,cgroup; initially raw sample later binds to actual owner",
++    "bootstrap_limit": "Only fixed standard-library measurement bootstrap precedes the origin; interpreter/h-supervisor startup is retained as measurement/history, not claimed inside the interval.",
++    "no_cross_domain_timestamp_substitution": true
++  },
++  "included_after_origin": [
++    "argument/source/input verification",
++    "runtime owner admission",
++    "fixed asset checking and new local materialization",
++    "dependency activation and actual source loading",
++    "one independent curator label-identity child and its retention",
++    "global profile and fixed schedules",
++    "all56 units, both generations, all methods and original failures",
++    "unique E release and three distinct actual slots per unit",
++    "actual process waits, scientific validation and retention",
++    "final scientific cost/chain/result checks and serialization"
++  ],
++  "independent_curator": {
++    "separate_process": true,
++    "separate_explicit_GO_required": true,
++    "maximum_active_ns": 60000000000,
++    "labels": [
++      "V1",
++      "V2",
++      "E"
++    ],
++    "returned_content": "IDs and hashes only, never labels or feature values",
++    "model_Reader_native_calls": 0,
++    "charged_as": "prospective_shared_science",
++    "learner_E_rule_unchanged": true
++  },
++  "history": {
++    "schema": "hepta.learn.har.a4-historical-costs.b1",
++    "old_complete_monotonic_interval_not_invented": true,
++    "Unix_spans_not_active_ns": true,
++    "nested_timers_not_added": true,
++    "UNKNOWN_not_zero": true,
++    "old_failures_retained": true,
++    "inventory_exhaustiveness_not_claimed": true,
++    "not_projected_into_current_COMPLETE_rows": true
++  },
++  "allocation": {
++    "denominator": 56,
++    "rule": "56*unit_gross_ns+all_current_shared_science_ns<=56*1200000000000",
++    "admission": "known shared allocation uses upward-rounded nanoseconds",
++    "same_rule_before_E_and_at_final": true,
++    "old_methods_seeds_thresholds_and_failure_rules_unchanged": true
++  },
++  "final_measurement": {
++    "scientific_retention_before_last_shared_sample": true,
++    "original_final_terminal_limit_bytes": 8192,
++    "measurement_tail_limit_ns": 60000000000,
++    "external_original_h_terminal_required": true,
++    "physical_write_unknown_not_zero": true,
++    "recursive_self_measurement_not_claimed": true
++  },
++  "claims": {
++    "this_conditional_run_may_complete": true,
++    "original_raw_to_result_cost_condition_closed": false,
++    "equal_total_historical_cost": false,
++    "production_adoption_or_RSI": false
++  },
++  "retries": 0,
++  "old_qualifications_to_repeat": 0,
++  "execution_authorized_by_this_document": false
++}
+--- /dev/null
++++ B1/README_B1_ZH.md
+@@ -0,0 +1,49 @@
++# B1：冻结资产条件下的一次前瞻运行
++
++状态：静态候选；没有正式训练、Reader、HIA 或 E 执行。父任务已选择 B1 成本口径，本目录保留原协议和完整 V3 源身份，不声称原 raw-to-result 成本条件已经闭合。
++
++## 改变与保持
++
++改变的是估计对象：从已固定资产开始，观察这次运行的实际准备、验证、加载、必要复制、全部单元科学工作及留存。旧开发、构建、准备、失败与未知成本继续作为历史原件。历史总 active_ns 保持 null；Unix 毫秒跨度不变成单调耗时，必要科学验证也没有被重标为免费工程。
++
++七臂、八个 seed、两代、每代唯一 candidate、完整 head 原字节、共同 T1 normalizer、固定 Q/K、160000 微秒行坐标、采用阈值、112 个原终态后唯一 E、56 分母和每单元 1200 秒全保持。旧 shared_costs.py 保留；它要求原 prior COMPLETE 的 V3 路径仍不具备可用输入。本 B1 不调用该旧入口，也不伪造其 COMPLETE 输入。
++
++## 起点与真实所有权
++
++新 study_entry.main 的第一项是 prospective_start.capture。只有固定标准库测量 bootstrap 在它之前；参数解析、GO/source/input 检查、runtime owner 校验、科学模块加载和所有真正准备在之后。原探针保留 CLOCK_MONOTONIC、cgroup CPU、双 PID、PPID、boot/start ticks、namespace、quota 和 memory。它本身不授予任何权限。
++
++runtime_owner.configure 完成后，prospective_accounting.initial_shared 将原探针与第一份实际 EnvelopeBook snapshot 逐字段绑定。同一原 owner、时钟和 cgroup 才能产生当前运行的实际 setup 间隔。它不是复制后来的 anchor 冒充先前读取。CPU 先于各 wall timestamp 采样的顺序明确保留，不声称同步探针。
++
++EnvelopeBook 仍是原已资格代码。其 prior_shared 这个旧变量名在 B1 只装本次运行、已真实观察到的首段 setup；里面有 not_historical_prior_work=true 和完整原前后样本。其后的准备、复制、子进程、日志都从 book.last 继续记 shared，历史未知不混入这段，也不改成 0。历史账和当前 gross/phase 账保持不同估计域。
++
++## 固定资产、复制与数据访问
++
++frozen_asset_manifest 明确所有实际角色 FilePin、源 manifest、原 curator 元数据及延迟读取的角色文件 pins。本机既有输入位置是条件的一部分；先前获取/跨主机运送/构建的成本不冒称由新计时覆盖，仍进历史缺口。正式 GO 之前必须给出实际所选主机的完整来源和这些路径，而不是只填预计地址。
++
++如需要将二进制、库、源描述或 encoding 文件复制到本次目录，固定 materializations 列表在新起点之后执行，原件与目标必须同字节，create-only，不覆盖旧文件。复制不是重新预处理、拟合或生成参数。新核验、读入、fsync 和复制时间都进入 shared。
++
++资产准入只核 prepared data 元数据的完整等式，不提前打开 T/V/E 特征或标签。实际数据仍走原 CuratorInputs 的角色门；E 特征和 learner 的 E 标签仍等唯一释放。单一 T1 normalizer 不重拟合。
++
++## 独立 curator 的完整父计时
++
++旧 curator_catalog_entry.py 保留但本次不执行；不能先跑它，再把新目录当免费资产。
++
++B1 的 catalog_setup 在首个单元前只派发一个独立 curator 子进程，使用原 process_once 的唯一 dispatch、真实 wait、退出/超时与日志留存。子进程与父 controller 在同一原 cgroup，因此从新起点到 child 的全部前置校验、目录导出、后置验证和父端留存均属于当前 shared science。父计时补足 child 自身结果写入之外的部分。
++
++curator_catalog_child 绑定实际原父 PID/start ticks、namespace 和 cgroup，独立 GO 必须批准 label_identity_export。原 curator_catalog.create 只读 V1/V2/E 标签导出 IDs 与 hash，返回不含标签或特征；没有 Reader、HIA 或训练。learner 主进程不在该阶段读取这些原标签。这个角色隔离不是 OS 防泄漏证明。
++
++授权依赖是无环的：固定 source/result/output -> 独立 curator GO -> study input -> study GO -> 原 dispatch。curator GO 不反向引用尚未生成的 study input hash。两个 GO 最后均由父任务审阅，当前均未生成或执行。
++
++## 历史账与结论
++
++historical_cost_inventory 必须绑定真实 A1/HAR 与 A2 计时范围报告，保留旧失败。历史 aggregate 明确为 null，inventory 不假称遍历了每一项开发行为。它不提供新的 owner、模型或执行 authority。
++
++实际 A1 父 command 的 422242978 ns、curator 父 command 的 12085384665 ns、A2 Cargo command 的 392507515240 ns 是各自有明确边界的真实已测区间。它们不覆盖全部原外围科学检查及留存，不能静默补成旧完整 prior。原监督 Unix span 只是另一个描述字段。
++
++原 study_terminal.py、unit_envelope.py 和全部原 20/gross2 覆盖模块不改。最终输入/ORIGINAL_ADMISSION/ACCOUNTING_SCOPE_B1 将 COMPLETE 的对象明确限定为 B1；只有原最终共享预算和原 h 终态均通过，才能说这次条件运行完整。原全历史成本、equal full-cost、生产热采用、RSI 都不由这个状态得到。
++
++## 静态变更与验证范围
++
++四个既有实际接线文件修改：science_gate、study_entry、study_driver、study_setup。四个新增文件：prospective_start、prospective_accounting、catalog_setup、curator_catalog_child。所有数值算法、原20/gross2的生产被测字节保持。
++
++本次只做 AST、逐字比较和差分封存。原 20 与 gross2 不重跑。拟议的最小新增人工门只针对新增 origin/history/asset 准入，见 FINITE_ADMISSION_PLAN_B1.json；任何执行仍须父任务对精确源码、输入、runner 和名单批准。没有新增参数扫描、方法、训练臂或正式数据读取。
+--- /dev/null
++++ B1/FINITE_ADMISSION_PLAN_B1.json
+@@ -0,0 +1,42 @@
++{
++  "schema": "hepta.learn.har.a4-b1-admission-finite-plan.v1",
++  "status": "PROPOSED_NOT_EXECUTION_AUTHORIZED",
++  "original20_to_repeat": 0,
++  "original_gross2_to_repeat": 0,
++  "actual_numeric_models": 0,
++  "official_data_reads": 0,
++  "E_reads": 0,
++  "reason": "New prospective-origin and historical/asset admission were not exercised by the original 20/gross2. Original budget mathematics and scientific methods remain byte-identical.",
++  "fixed_groups": [
++    {
++      "id": "original_runtime_origin",
++      "coverage": [
++        "one actual non-scientific h bootstrap probe bound to the real original runtime_owner and one real snapshot",
++        "positive measured interval preserved and original history aggregate remains null",
++        "single-field namespace/boot/startticks/parent/cgroup/counter regressions rejected without changing the original raw evidence"
++      ],
++      "requires_actual_runtime_only_no_model": true
++    },
++    {
++      "id": "history_and_asset_admission",
++      "coverage": [
++        "new mode required; historical_total_active_ns=0 and legacy prior COMPLETE inputs rejected",
++        "small artificial immutable local asset copied through the real materializer; source/destination FilePins and create-only behavior checked",
++        "deferred synthetic E role pin is retained as metadata without opening its nonexistent payload; no fake A2 PASS or real scientific model invocation"
++      ],
++      "artificial_bytes_only": true
++    }
++  ],
++  "limits_proposed": {
++    "outer_seconds": 90,
++    "internal_seconds": 60,
++    "memory_max_bytes": 268435456,
++    "cpu_quota_percent": 100,
++    "nice": 15,
++    "logical_output_bytes": 4194304
++  },
++  "establishes_formal_study": false,
++  "root_final_review_required": true,
++  "automatic_retries": 0,
++  "curator_child": "Static review of the actual parent-metered one-shot child; no extra official curator execution is authorized by this proposed finite plan."
++}

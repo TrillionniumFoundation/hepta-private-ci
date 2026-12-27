@@ -1,0 +1,33 @@
+--- v82/SOURCE_STAGE_FROZEN.private.py
++++ v84/SOURCE_STAGE_FROZEN.private.py
+@@ -4,9 +4,9 @@
+ from pathlib import Path
+ import base64,hashlib,io,json,os,stat,zipfile
+ BASE=Path('/tmp/wsp0b80-runtime-admission-20261221-v1')
+-ROOT=BASE/'cohort3072_analytic_wsp601614_v82'
+-BUNDLE_SHA256='4dfacbba85ce2934d84e9bd1433d39b4cd6db23f99f19431d263fd2e868fe591'
+-BUNDLE_BYTES=83671
++ROOT=BASE/'cohort3072_analytic_wsp601614_v84'
++BUNDLE_SHA256='1aae9c1a2dcaec0e9a5b7ed2aaf807e605dec87bd1ad96fd9eae0347624a8dac'
++BUNDLE_BYTES=84436
+ BUNDLE_BASE64=[EXACT_FROZEN_BUNDLE_SEPARATELY_VERIFIED]
+ def need(v,c):
+     if not v:raise ValueError(c)
+@@ -54,7 +54,7 @@
+         b=files[item['path']];need((len(b),sha(b))==(item['bytes'],item['sha256']),'ALL_STAGE_PINS')
+     q=json.loads(files['PROTOCOL.json']);need(q['remote_root']==str(ROOT),'FIXED_NEW_ROOT')
+     history={}
+-    for key in ('build_result','prior_cohort_build','prior_native_failure','audit_tests'):
++    for key in ('build_result','prior_cohort_build','prior_native_failure','audit_tests','prior_audit_build','prior_descriptor_failure','descriptor_tests'):
+         pin=q[key];body=read(Path(pin['path']),65536)
+         need((len(body),sha(body))==(pin['bytes'],pin['sha256']),'ACTUAL_BUILD_AND_HISTORY_PIN')
+         history[key]=body
+@@ -71,7 +71,7 @@
+     for key,body in history.items():
+         need(read(Path(q[key]['path']),65536)==body,'ORIGINAL_BUILD_AND_FAILURE_RECORDS_PRESERVED')
+     need(not os.path.lexists(ROOT/'controller-state'),'NO_OWNER_CREATED_BY_STAGE')
+-    print(json.dumps({'schema':'hepta-analytic-cohort3072-stage.v82','root':str(ROOT),
++    print(json.dumps({'schema':'hepta-analytic-cohort3072-stage.v84','root':str(ROOT),
+         'source_only':True,'bundle_sha256':BUNDLE_SHA256,'files':actual,'runtime_launches':0,
+         'native_calls':0,'old_config_unchanged':True,'active_pointer_changes':0},sort_keys=True))
+ if __name__=='__main__':main()

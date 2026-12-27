@@ -1,0 +1,64 @@
+{
+  "schema": "diagnosis-record-audit-frozen-v88-revision2",
+  "upstream_commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+  "inputs": [
+    {
+      "path": "submission_analysis/inventory.csv",
+      "bytes": 573269,
+      "sha256": "1c365dd1f5bf7e12af887e1a60c4def5f32ab9716c709f36c73c9d1b37190158",
+      "git_blob": "627a34e7babf9a7e0d488f03371a788be7b31d47"
+    },
+    {
+      "path": "submission_analysis/candidate_parameters.csv",
+      "bytes": 451657,
+      "sha256": "1dfeac8924006eca16167c18b905d95a401257d010da35044eeee6769f5c9055",
+      "git_blob": "c88dc7e09cc1e3863d680b6c855dd99dc197e3f9"
+    },
+    {
+      "path": "submission_analysis/inventory_check.json",
+      "bytes": 699,
+      "sha256": "a07db73d60779857ed7b8c7711c6e288e7ebdb907de6032da7a448fc759b20f2",
+      "git_blob": "64f36fdc68a60cbf0330afed1b27313d19bc80ae"
+    }
+  ],
+  "audit_source": {
+    "bytes": 5051,
+    "sha256": "a3c06dd1714b2a8b6b1a02f0bd0a1e3084eaa2b286d4a29aa899c2203d7d9807"
+  },
+  "limits": {
+    "CPU": [
+      5,
+      6
+    ],
+    "AS": 134217728,
+    "FSIZE": 4194304,
+    "wall_alarm": 8
+  },
+  "expected_record_counts": [
+    629,
+    147,
+    133,
+    581,
+    571,
+    146
+  ],
+  "source_checkpoints_read": false,
+  "method_training_or_editor_executed": false,
+  "new_model_calls": 0,
+  "prior_actual_failure": {
+    "execution": "RECORD_AUDIT_EXECUTION.json",
+    "exit_code": 1,
+    "reason": "220 missing heldout labels were incorrectly required to be Boolean; v2 preserves them as missing rather than False"
+  },
+  "missing_label_schema": {
+    "accepted_on_validation": [
+      "True",
+      "False"
+    ],
+    "accepted_and_positive_test_gain_and_retention": [
+      "True",
+      "False",
+      ""
+    ]
+  }
+}

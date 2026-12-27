@@ -1,0 +1,76 @@
+{
+  "schema": "wsp.r22.act.full-confidence-exact-box-lock.v1",
+  "status": "FROZEN_BEFORE_THIS_NEW_CACHE_ONLY_DIAGNOSTIC",
+  "purpose": "Exact rational real-operator ACT margin enclosure allowing arbitrary seven-class PRICE probability vectors; four old configured-parent training states",
+  "exploratory_order": "Designed after viewing previous parent ACT margins; not a fresh holdout or preregistered independent efficacy test",
+  "inputs": {
+    "snapshot_sha256": "5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3",
+    "snapshot_bytes": 747600,
+    "capture_receipt_sha256": "4b6cfbbe6d53cb444875c9d0d09e22315a16d45446a9d62e5b542bbc6bb5ee68",
+    "configured_parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "norm_reference_sha256": "15c6deef8b330261e7c0267fe94c94c00d23b705b8db7931b0dae30918dd0747"
+  },
+  "states": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "fixed_context": [
+    "Captured pooled 768 coordinates",
+    "ACT first 256x772 matrix and bias",
+    "Configured-parent full ACT final 2x256 matrix and bias",
+    "Fourth confidence coordinate is each captured F32 word interpreted exactly as a real"
+  ],
+  "allowed_family": {
+    "price_probabilities": "Any exact real vector in the 7-simplex, even beyond the original scorer profile",
+    "confidence_box": {
+      "top1": [
+        "1/7",
+        "1"
+      ],
+      "gap": [
+        "0",
+        "1"
+      ],
+      "normalized_clipped_entropy": [
+        "0",
+        "1"
+      ]
+    },
+    "act_effective_delta": "Any real 2x64 delta in rows0,1 columns0..63, rank relaxed",
+    "r_act_squared": "min(q_ACT/40000,sum_full_three_parent_q/160000)",
+    "global_other_layer_cost": "Relaxed to zero to cover all original scorer edits; no source ACT fixed cost",
+    "exact_budget_admission_is_additional": true,
+    "pure_trainer_F64_boundary_not_covered": true
+  },
+  "arithmetic": {
+    "f32_inputs": "Decode exact dyadic integers in units2^-149",
+    "affine": "Python arbitrary precision integer/Fraction",
+    "gelu": "ReLU(x)-1/2 <= x*Phi(x) <= ReLU(x), exact real operator theorem",
+    "sqrt": "Ceil upper square root on 80-bit binary fractional grid, verified by exact integer comparison",
+    "display_floats": "Not used for certification",
+    "no_transcendental_approximation_in_certificate": true
+  },
+  "outputs": [
+    "Per-state exact rational lower/upper margins and radius term",
+    "Exact strict-sign count",
+    "Read-only F64 parent layer-scale and pooled/confidence first-affine contribution diagnostics, separately labeled"
+  ],
+  "resource": {
+    "cpu_threads": 1,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "timeout_seconds": 120,
+    "nice": 15
+  },
+  "exclusions": [
+    "No Torch or model/encoder execution",
+    "No optimizer, candidate write, source adapter application or quality labels",
+    "No production write",
+    "No physical FP32/factor-gauge certificate",
+    "No October, SCAN or T6 data",
+    "No correctness, Call/Put or NDU improvement claim"
+  ]
+}

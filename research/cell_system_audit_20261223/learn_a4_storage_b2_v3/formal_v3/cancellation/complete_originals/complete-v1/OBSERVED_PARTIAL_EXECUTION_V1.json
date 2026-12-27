@@ -1,0 +1,1485 @@
+{
+  "E_scope": "No E release/invocation record; curator catalog may retain identity metadata. No E payload, label or metric is semantically read by this collector.",
+  "actual_exit": {
+    "at_unix_ms": 1798091308674,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a2a696bd16-d253-18a5b",
+    "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "all_observed_phase_begins": [
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s0/phase.a2.a0.s0.g1.vp.t0.000/PHASE_BEGIN.json",
+      "value": {
+        "actual_before": {
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "cgroup_memory_peak_bytes": 343465984,
+          "clock": {
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "kind": "CLOCK_MONOTONIC",
+            "monotonic_ns": 1617949820643779,
+            "time_namespace": "time:[4026531834]",
+            "unix_ns": 1798091228607509434
+          },
+          "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+          "controller_pid": 1925712,
+          "cpu_max": [
+            "100000",
+            "100000"
+          ],
+          "cpu_resolution_ns": 1000,
+          "cpu_usage_ns": 890802000,
+          "memory_max_bytes": 2147483648,
+          "owner_binding": {
+            "allowed_owner_pids": [
+              1925711,
+              1925712
+            ],
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "contract": {
+              "bytes": 441,
+              "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+              "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+            },
+            "controller": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+              },
+              "parent_pid": 1925711,
+              "pid": 1925712,
+              "start_ticks": 161794836,
+              "time_namespace": "time:[4026531834]"
+            },
+            "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+            "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+            "job_id": "1a2a696bd16-d253-18a5b",
+            "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+            "original_files": {
+              "child.json": {
+                "bytes": 118,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+                "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+              },
+              "launch.json": {
+                "bytes": 97,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+                "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+              },
+              "owner-intent.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              },
+              "request.json": {
+                "bytes": 1544,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+                "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+              },
+              "runner.py": {
+                "bytes": 40463,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+                "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+              },
+              "started.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              }
+            },
+            "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+            "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+            "supervisor": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+              },
+              "parent_pid": 2433,
+              "pid": 1925711,
+              "start_ticks": 161794832,
+              "time_namespace": "time:[4026531834]"
+            }
+          },
+          "physical_bytes_written": null,
+          "pids": [
+            1925711,
+            1925712
+          ],
+          "quiescent": true,
+          "retained_unit_output_bytes": 0,
+          "rss_basis": "TREE_PEAK_UPPER_BOUND",
+          "scope": "entire original cgroup including its bound h supervisor and controller"
+        },
+        "automatic_retries": 0,
+        "learning_generation": 1,
+        "native_reserved": 0,
+        "original_resume_deadline_ns": 1619149794827341,
+        "phase_id": "a2.a0.s0.g1.vp.t0.000",
+        "reader_reserved": 64,
+        "schema": "hepta.learn.har.a4-phase-begin.v2",
+        "stage": "validation_parent",
+        "unit": "frozen:20261223101"
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s1/phase.a2.a0.s1.g1.vp.t0.000/PHASE_BEGIN.json",
+      "value": {
+        "actual_before": {
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "cgroup_memory_peak_bytes": 406331392,
+          "clock": {
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "kind": "CLOCK_MONOTONIC",
+            "monotonic_ns": 1617971537542273,
+            "time_namespace": "time:[4026531834]",
+            "unix_ns": 1798091250324407086
+          },
+          "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+          "controller_pid": 1925712,
+          "cpu_max": [
+            "100000",
+            "100000"
+          ],
+          "cpu_resolution_ns": 1000,
+          "cpu_usage_ns": 21139388000,
+          "memory_max_bytes": 2147483648,
+          "owner_binding": {
+            "allowed_owner_pids": [
+              1925711,
+              1925712
+            ],
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "contract": {
+              "bytes": 441,
+              "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+              "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+            },
+            "controller": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+              },
+              "parent_pid": 1925711,
+              "pid": 1925712,
+              "start_ticks": 161794836,
+              "time_namespace": "time:[4026531834]"
+            },
+            "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+            "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+            "job_id": "1a2a696bd16-d253-18a5b",
+            "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+            "original_files": {
+              "child.json": {
+                "bytes": 118,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+                "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+              },
+              "launch.json": {
+                "bytes": 97,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+                "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+              },
+              "owner-intent.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              },
+              "request.json": {
+                "bytes": 1544,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+                "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+              },
+              "runner.py": {
+                "bytes": 40463,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+                "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+              },
+              "started.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              }
+            },
+            "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+            "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+            "supervisor": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+              },
+              "parent_pid": 2433,
+              "pid": 1925711,
+              "start_ticks": 161794832,
+              "time_namespace": "time:[4026531834]"
+            }
+          },
+          "physical_bytes_written": null,
+          "pids": [
+            1925711,
+            1925712
+          ],
+          "quiescent": true,
+          "retained_unit_output_bytes": 0,
+          "rss_basis": "TREE_PEAK_UPPER_BOUND",
+          "scope": "entire original cgroup including its bound h supervisor and controller"
+        },
+        "automatic_retries": 0,
+        "learning_generation": 1,
+        "native_reserved": 0,
+        "original_resume_deadline_ns": 1619171511678420,
+        "phase_id": "a2.a0.s1.g1.vp.t0.000",
+        "reader_reserved": 64,
+        "schema": "hepta.learn.har.a4-phase-begin.v2",
+        "stage": "validation_parent",
+        "unit": "frozen:20261223102"
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s2/phase.a2.a0.s2.g1.vp.t0.000/PHASE_BEGIN.json",
+      "value": {
+        "actual_before": {
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "cgroup_memory_peak_bytes": 413368320,
+          "clock": {
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "kind": "CLOCK_MONOTONIC",
+            "monotonic_ns": 1617993258957321,
+            "time_namespace": "time:[4026531834]",
+            "unix_ns": 1798091272045822264
+          },
+          "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+          "controller_pid": 1925712,
+          "cpu_max": [
+            "100000",
+            "100000"
+          ],
+          "cpu_resolution_ns": 1000,
+          "cpu_usage_ns": 41440501000,
+          "memory_max_bytes": 2147483648,
+          "owner_binding": {
+            "allowed_owner_pids": [
+              1925711,
+              1925712
+            ],
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "contract": {
+              "bytes": 441,
+              "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+              "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+            },
+            "controller": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+              },
+              "parent_pid": 1925711,
+              "pid": 1925712,
+              "start_ticks": 161794836,
+              "time_namespace": "time:[4026531834]"
+            },
+            "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+            "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+            "job_id": "1a2a696bd16-d253-18a5b",
+            "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+            "original_files": {
+              "child.json": {
+                "bytes": 118,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+                "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+              },
+              "launch.json": {
+                "bytes": 97,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+                "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+              },
+              "owner-intent.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              },
+              "request.json": {
+                "bytes": 1544,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+                "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+              },
+              "runner.py": {
+                "bytes": 40463,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+                "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+              },
+              "started.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              }
+            },
+            "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+            "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+            "supervisor": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+              },
+              "parent_pid": 2433,
+              "pid": 1925711,
+              "start_ticks": 161794832,
+              "time_namespace": "time:[4026531834]"
+            }
+          },
+          "physical_bytes_written": null,
+          "pids": [
+            1925711,
+            1925712
+          ],
+          "quiescent": true,
+          "retained_unit_output_bytes": 0,
+          "rss_basis": "TREE_PEAK_UPPER_BOUND",
+          "scope": "entire original cgroup including its bound h supervisor and controller"
+        },
+        "automatic_retries": 0,
+        "learning_generation": 1,
+        "native_reserved": 0,
+        "original_resume_deadline_ns": 1619193233038971,
+        "phase_id": "a2.a0.s2.g1.vp.t0.000",
+        "reader_reserved": 64,
+        "schema": "hepta.learn.har.a4-phase-begin.v2",
+        "stage": "validation_parent",
+        "unit": "frozen:20261223103"
+      }
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s3/phase.a2.a0.s3.g1.vp.t0.000/PHASE_BEGIN.json",
+      "value": {
+        "actual_before": {
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "cgroup_memory_peak_bytes": 422297600,
+          "clock": {
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "kind": "CLOCK_MONOTONIC",
+            "monotonic_ns": 1618014818729146,
+            "time_namespace": "time:[4026531834]",
+            "unix_ns": 1798091293605593999
+          },
+          "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+          "controller_pid": 1925712,
+          "cpu_max": [
+            "100000",
+            "100000"
+          ],
+          "cpu_resolution_ns": 1000,
+          "cpu_usage_ns": 61535127000,
+          "memory_max_bytes": 2147483648,
+          "owner_binding": {
+            "allowed_owner_pids": [
+              1925711,
+              1925712
+            ],
+            "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "contract": {
+              "bytes": 441,
+              "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+              "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+            },
+            "controller": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+              },
+              "parent_pid": 1925711,
+              "pid": 1925712,
+              "start_ticks": 161794836,
+              "time_namespace": "time:[4026531834]"
+            },
+            "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+            "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+            "job_id": "1a2a696bd16-d253-18a5b",
+            "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+            "original_files": {
+              "child.json": {
+                "bytes": 118,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+                "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+              },
+              "launch.json": {
+                "bytes": 97,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+                "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+              },
+              "owner-intent.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              },
+              "request.json": {
+                "bytes": 1544,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+                "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+              },
+              "runner.py": {
+                "bytes": 40463,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+                "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+              },
+              "started.json": {
+                "bytes": 333,
+                "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+                "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+              }
+            },
+            "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+            "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+            "supervisor": {
+              "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+              "executable": "/usr/bin/python3.14",
+              "identity": {
+                "kind": "proc_start_ticks",
+                "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+              },
+              "parent_pid": 2433,
+              "pid": 1925711,
+              "start_ticks": 161794832,
+              "time_namespace": "time:[4026531834]"
+            }
+          },
+          "physical_bytes_written": null,
+          "pids": [
+            1925711,
+            1925712
+          ],
+          "quiescent": true,
+          "retained_unit_output_bytes": 0,
+          "rss_basis": "TREE_PEAK_UPPER_BOUND",
+          "scope": "entire original cgroup including its bound h supervisor and controller"
+        },
+        "automatic_retries": 0,
+        "learning_generation": 1,
+        "native_reserved": 0,
+        "original_resume_deadline_ns": 1619214792763360,
+        "phase_id": "a2.a0.s3.g1.vp.t0.000",
+        "reader_reserved": 64,
+        "schema": "hepta.learn.har.a4-phase-begin.v2",
+        "stage": "validation_parent",
+        "unit": "frozen:20261223104"
+      }
+    }
+  ],
+  "bootstrap_invocation_results": 3,
+  "bootstrap_processes_started": 4,
+  "cancellation_is_not_negative_learning_effect": true,
+  "closed_complete_units": 0,
+  "closed_generation_records": 0,
+  "closure_scope": "Frozen bootstrap loop has only four starts, three returns; all eight bootstrap iterations are required before StudyChain creation. No selections or E gate reached.",
+  "collection_Reader": 0,
+  "collection_candidate_imports": 0,
+  "collection_models": 0,
+  "collection_native": 0,
+  "complete_bootstrap_envelopes": 3,
+  "complete_original_cost_projections": [
+    {
+      "cost_record": {
+        "bytes_written": null,
+        "category": "unit_science",
+        "cgroup_memory_peak_bytes": 406331392,
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "counts": {
+          "attention_pairs": 8704,
+          "head_decodes": 129,
+          "host_refusals": 0,
+          "journal_frames": 192,
+          "native_calls": {
+            "exact": 0,
+            "lower": 0,
+            "reserved": 0,
+            "upper": 0
+          },
+          "native_returned": 0,
+          "publications": 3,
+          "reader_calls": {
+            "exact": 64,
+            "lower": 64,
+            "reserved": 64,
+            "upper": 64
+          },
+          "reader_completed_records": 64,
+          "source_rows": 1024
+        },
+        "cpu_coverage": "COMPLETE_PROCESS_TREE",
+        "cpu_ns": 20229698000,
+        "finished_ns": 1617971514028424,
+        "learning_generation": 1,
+        "observed_through_ns": 1617971514028424,
+        "phase_id": "a2.a0.s0.g1.vp.t0.000",
+        "receipt_sha256": "e8ef05de53d69c3df141824e79bdd5300545cbd2cc3c830386e5abff29d4549b",
+        "retained_unit_output_bytes": 3141643,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "rss_bytes": 406331392,
+        "stage": "validation_parent",
+        "started_ns": 1617949820643779,
+        "status": "COMPLETE",
+        "unit": "frozen:20261223101"
+      },
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s0/phase.a2.a0.s0.g1.vp.t0.000/COST_PROJECTION.json"
+    },
+    {
+      "cost_record": {
+        "bytes_written": null,
+        "category": "unit_science",
+        "cgroup_memory_peak_bytes": 413368320,
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "counts": {
+          "attention_pairs": 8704,
+          "head_decodes": 129,
+          "host_refusals": 0,
+          "journal_frames": 192,
+          "native_calls": {
+            "exact": 0,
+            "lower": 0,
+            "reserved": 0,
+            "upper": 0
+          },
+          "native_returned": 0,
+          "publications": 3,
+          "reader_calls": {
+            "exact": 64,
+            "lower": 64,
+            "reserved": 64,
+            "upper": 64
+          },
+          "reader_completed_records": 64,
+          "source_rows": 1024
+        },
+        "cpu_coverage": "COMPLETE_PROCESS_TREE",
+        "cpu_ns": 20279550000,
+        "finished_ns": 1617993232772897,
+        "learning_generation": 1,
+        "observed_through_ns": 1617993232772897,
+        "phase_id": "a2.a0.s1.g1.vp.t0.000",
+        "receipt_sha256": "3fc8c9b80b65fb9830d52eadbc39c31deb56449969776862b81495d68e9e8ab0",
+        "retained_unit_output_bytes": 3142436,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "rss_bytes": 413368320,
+        "stage": "validation_parent",
+        "started_ns": 1617971537542273,
+        "status": "COMPLETE",
+        "unit": "frozen:20261223102"
+      },
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s1/phase.a2.a0.s1.g1.vp.t0.000/COST_PROJECTION.json"
+    },
+    {
+      "cost_record": {
+        "bytes_written": null,
+        "category": "unit_science",
+        "cgroup_memory_peak_bytes": 422297600,
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "counts": {
+          "attention_pairs": 8704,
+          "head_decodes": 129,
+          "host_refusals": 0,
+          "journal_frames": 192,
+          "native_calls": {
+            "exact": 0,
+            "lower": 0,
+            "reserved": 0,
+            "upper": 0
+          },
+          "native_returned": 0,
+          "publications": 3,
+          "reader_calls": {
+            "exact": 64,
+            "lower": 64,
+            "reserved": 64,
+            "upper": 64
+          },
+          "reader_completed_records": 64,
+          "source_rows": 1024
+        },
+        "cpu_coverage": "COMPLETE_PROCESS_TREE",
+        "cpu_ns": 20076946000,
+        "finished_ns": 1618014796164618,
+        "learning_generation": 1,
+        "observed_through_ns": 1618014796164618,
+        "phase_id": "a2.a0.s2.g1.vp.t0.000",
+        "receipt_sha256": "3ceffdb1c5ebecccc7e7d150057ffd12e590c89000c05ac41b8c4469cb17f3ef",
+        "retained_unit_output_bytes": 3141760,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "rss_bytes": 422297600,
+        "stage": "validation_parent",
+        "started_ns": 1617993258957321,
+        "status": "COMPLETE",
+        "unit": "frozen:20261223103"
+      },
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s2/phase.a2.a0.s2.g1.vp.t0.000/COST_PROJECTION.json"
+    }
+  ],
+  "completed_bootstrap_envelopes": [
+    {
+      "after_science_and_retention": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "cgroup_memory_peak_bytes": 406331392,
+        "clock": {
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "kind": "CLOCK_MONOTONIC",
+          "monotonic_ns": 1617971530997905,
+          "time_namespace": "time:[4026531834]",
+          "unix_ns": 1798091250317862959
+        },
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "controller_pid": 1925712,
+        "cpu_max": [
+          "100000",
+          "100000"
+        ],
+        "cpu_resolution_ns": 1000,
+        "cpu_usage_ns": 21133691000,
+        "memory_max_bytes": 2147483648,
+        "owner_binding": {
+          "allowed_owner_pids": [
+            1925711,
+            1925712
+          ],
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "contract": {
+            "bytes": 441,
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+            "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+          },
+          "controller": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+            },
+            "parent_pid": 1925711,
+            "pid": 1925712,
+            "start_ticks": 161794836,
+            "time_namespace": "time:[4026531834]"
+          },
+          "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+          "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+          "job_id": "1a2a696bd16-d253-18a5b",
+          "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+          "original_files": {
+            "child.json": {
+              "bytes": 118,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+              "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+            },
+            "launch.json": {
+              "bytes": 97,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+              "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+            },
+            "owner-intent.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            },
+            "request.json": {
+              "bytes": 1544,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+              "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+            },
+            "runner.py": {
+              "bytes": 40463,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+              "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+            },
+            "started.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            }
+          },
+          "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+          "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+          "supervisor": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+            },
+            "parent_pid": 2433,
+            "pid": 1925711,
+            "start_ticks": 161794832,
+            "time_namespace": "time:[4026531834]"
+          }
+        },
+        "physical_bytes_written": null,
+        "pids": [
+          1925711,
+          1925712
+        ],
+        "quiescent": true,
+        "retained_unit_output_bytes": 3196942,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "scope": "entire original cgroup including its bound h supervisor and controller"
+      },
+      "cgroup_cpu_ns": 20242889000,
+      "monotonic_wall_ns": 21710354126,
+      "original_before": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "cgroup_memory_peak_bytes": 343465984,
+        "clock": {
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "kind": "CLOCK_MONOTONIC",
+          "monotonic_ns": 1617949820643779,
+          "time_namespace": "time:[4026531834]",
+          "unix_ns": 1798091228607509434
+        },
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "controller_pid": 1925712,
+        "cpu_max": [
+          "100000",
+          "100000"
+        ],
+        "cpu_resolution_ns": 1000,
+        "cpu_usage_ns": 890802000,
+        "memory_max_bytes": 2147483648,
+        "owner_binding": {
+          "allowed_owner_pids": [
+            1925711,
+            1925712
+          ],
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "contract": {
+            "bytes": 441,
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+            "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+          },
+          "controller": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+            },
+            "parent_pid": 1925711,
+            "pid": 1925712,
+            "start_ticks": 161794836,
+            "time_namespace": "time:[4026531834]"
+          },
+          "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+          "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+          "job_id": "1a2a696bd16-d253-18a5b",
+          "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+          "original_files": {
+            "child.json": {
+              "bytes": 118,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+              "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+            },
+            "launch.json": {
+              "bytes": 97,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+              "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+            },
+            "owner-intent.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            },
+            "request.json": {
+              "bytes": 1544,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+              "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+            },
+            "runner.py": {
+              "bytes": 40463,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+              "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+            },
+            "started.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            }
+          },
+          "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+          "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+          "supervisor": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+            },
+            "parent_pid": 2433,
+            "pid": 1925711,
+            "start_ticks": 161794832,
+            "time_namespace": "time:[4026531834]"
+          }
+        },
+        "physical_bytes_written": null,
+        "pids": [
+          1925711,
+          1925712
+        ],
+        "quiescent": true,
+        "retained_unit_output_bytes": 0,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "scope": "entire original cgroup including its bound h supervisor and controller"
+      },
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s0/envelope.000.bootstrap/END.json",
+      "status": "KNOWN_RETURN",
+      "unit": "frozen:20261223101"
+    },
+    {
+      "after_science_and_retention": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "cgroup_memory_peak_bytes": 413368320,
+        "clock": {
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "kind": "CLOCK_MONOTONIC",
+          "monotonic_ns": 1617993251436472,
+          "time_namespace": "time:[4026531834]",
+          "unix_ns": 1798091272038302037
+        },
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "controller_pid": 1925712,
+        "cpu_max": [
+          "100000",
+          "100000"
+        ],
+        "cpu_resolution_ns": 1000,
+        "cpu_usage_ns": 41433795000,
+        "memory_max_bytes": 2147483648,
+        "owner_binding": {
+          "allowed_owner_pids": [
+            1925711,
+            1925712
+          ],
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "contract": {
+            "bytes": 441,
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+            "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+          },
+          "controller": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+            },
+            "parent_pid": 1925711,
+            "pid": 1925712,
+            "start_ticks": 161794836,
+            "time_namespace": "time:[4026531834]"
+          },
+          "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+          "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+          "job_id": "1a2a696bd16-d253-18a5b",
+          "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+          "original_files": {
+            "child.json": {
+              "bytes": 118,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+              "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+            },
+            "launch.json": {
+              "bytes": 97,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+              "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+            },
+            "owner-intent.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            },
+            "request.json": {
+              "bytes": 1544,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+              "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+            },
+            "runner.py": {
+              "bytes": 40463,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+              "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+            },
+            "started.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            }
+          },
+          "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+          "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+          "supervisor": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+            },
+            "parent_pid": 2433,
+            "pid": 1925711,
+            "start_ticks": 161794832,
+            "time_namespace": "time:[4026531834]"
+          }
+        },
+        "physical_bytes_written": null,
+        "pids": [
+          1925711,
+          1925712
+        ],
+        "quiescent": true,
+        "retained_unit_output_bytes": 3197737,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "scope": "entire original cgroup including its bound h supervisor and controller"
+      },
+      "cgroup_cpu_ns": 20294407000,
+      "monotonic_wall_ns": 21713894199,
+      "original_before": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "cgroup_memory_peak_bytes": 406331392,
+        "clock": {
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "kind": "CLOCK_MONOTONIC",
+          "monotonic_ns": 1617971537542273,
+          "time_namespace": "time:[4026531834]",
+          "unix_ns": 1798091250324407086
+        },
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "controller_pid": 1925712,
+        "cpu_max": [
+          "100000",
+          "100000"
+        ],
+        "cpu_resolution_ns": 1000,
+        "cpu_usage_ns": 21139388000,
+        "memory_max_bytes": 2147483648,
+        "owner_binding": {
+          "allowed_owner_pids": [
+            1925711,
+            1925712
+          ],
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "contract": {
+            "bytes": 441,
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+            "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+          },
+          "controller": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+            },
+            "parent_pid": 1925711,
+            "pid": 1925712,
+            "start_ticks": 161794836,
+            "time_namespace": "time:[4026531834]"
+          },
+          "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+          "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+          "job_id": "1a2a696bd16-d253-18a5b",
+          "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+          "original_files": {
+            "child.json": {
+              "bytes": 118,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+              "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+            },
+            "launch.json": {
+              "bytes": 97,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+              "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+            },
+            "owner-intent.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            },
+            "request.json": {
+              "bytes": 1544,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+              "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+            },
+            "runner.py": {
+              "bytes": 40463,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+              "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+            },
+            "started.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            }
+          },
+          "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+          "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+          "supervisor": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+            },
+            "parent_pid": 2433,
+            "pid": 1925711,
+            "start_ticks": 161794832,
+            "time_namespace": "time:[4026531834]"
+          }
+        },
+        "physical_bytes_written": null,
+        "pids": [
+          1925711,
+          1925712
+        ],
+        "quiescent": true,
+        "retained_unit_output_bytes": 0,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "scope": "entire original cgroup including its bound h supervisor and controller"
+      },
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s1/envelope.001.bootstrap/END.json",
+      "status": "KNOWN_RETURN",
+      "unit": "frozen:20261223102"
+    },
+    {
+      "after_science_and_retention": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "cgroup_memory_peak_bytes": 422297600,
+        "clock": {
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "kind": "CLOCK_MONOTONIC",
+          "monotonic_ns": 1618014812264628,
+          "time_namespace": "time:[4026531834]",
+          "unix_ns": 1798091293599129551
+        },
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "controller_pid": 1925712,
+        "cpu_max": [
+          "100000",
+          "100000"
+        ],
+        "cpu_resolution_ns": 1000,
+        "cpu_usage_ns": 61529544000,
+        "memory_max_bytes": 2147483648,
+        "owner_binding": {
+          "allowed_owner_pids": [
+            1925711,
+            1925712
+          ],
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "contract": {
+            "bytes": 441,
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+            "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+          },
+          "controller": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+            },
+            "parent_pid": 1925711,
+            "pid": 1925712,
+            "start_ticks": 161794836,
+            "time_namespace": "time:[4026531834]"
+          },
+          "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+          "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+          "job_id": "1a2a696bd16-d253-18a5b",
+          "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+          "original_files": {
+            "child.json": {
+              "bytes": 118,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+              "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+            },
+            "launch.json": {
+              "bytes": 97,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+              "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+            },
+            "owner-intent.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            },
+            "request.json": {
+              "bytes": 1544,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+              "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+            },
+            "runner.py": {
+              "bytes": 40463,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+              "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+            },
+            "started.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            }
+          },
+          "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+          "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+          "supervisor": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+            },
+            "parent_pid": 2433,
+            "pid": 1925711,
+            "start_ticks": 161794832,
+            "time_namespace": "time:[4026531834]"
+          }
+        },
+        "physical_bytes_written": null,
+        "pids": [
+          1925711,
+          1925712
+        ],
+        "quiescent": true,
+        "retained_unit_output_bytes": 3197061,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "scope": "entire original cgroup including its bound h supervisor and controller"
+      },
+      "cgroup_cpu_ns": 20089043000,
+      "monotonic_wall_ns": 21553307307,
+      "original_before": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "cgroup_memory_peak_bytes": 413368320,
+        "clock": {
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "kind": "CLOCK_MONOTONIC",
+          "monotonic_ns": 1617993258957321,
+          "time_namespace": "time:[4026531834]",
+          "unix_ns": 1798091272045822264
+        },
+        "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+        "controller_pid": 1925712,
+        "cpu_max": [
+          "100000",
+          "100000"
+        ],
+        "cpu_resolution_ns": 1000,
+        "cpu_usage_ns": 41440501000,
+        "memory_max_bytes": 2147483648,
+        "owner_binding": {
+          "allowed_owner_pids": [
+            1925711,
+            1925712
+          ],
+          "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+          "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+          "contract": {
+            "bytes": 441,
+            "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+            "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+          },
+          "controller": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+            },
+            "parent_pid": 1925711,
+            "pid": 1925712,
+            "start_ticks": 161794836,
+            "time_namespace": "time:[4026531834]"
+          },
+          "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+          "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+          "job_id": "1a2a696bd16-d253-18a5b",
+          "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+          "original_files": {
+            "child.json": {
+              "bytes": 118,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+              "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+            },
+            "launch.json": {
+              "bytes": 97,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+              "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+            },
+            "owner-intent.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            },
+            "request.json": {
+              "bytes": 1544,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+              "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+            },
+            "runner.py": {
+              "bytes": 40463,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+              "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+            },
+            "started.json": {
+              "bytes": 333,
+              "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+              "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+            }
+          },
+          "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+          "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+          "supervisor": {
+            "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+            "executable": "/usr/bin/python3.14",
+            "identity": {
+              "kind": "proc_start_ticks",
+              "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+            },
+            "parent_pid": 2433,
+            "pid": 1925711,
+            "start_ticks": 161794832,
+            "time_namespace": "time:[4026531834]"
+          }
+        },
+        "physical_bytes_written": null,
+        "pids": [
+          1925711,
+          1925712
+        ],
+        "quiescent": true,
+        "retained_unit_output_bytes": 0,
+        "rss_basis": "TREE_PEAK_UPPER_BOUND",
+        "scope": "entire original cgroup including its bound h supervisor and controller"
+      },
+      "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s2/envelope.002.bootstrap/END.json",
+      "status": "KNOWN_RETURN",
+      "unit": "frozen:20261223103"
+    }
+  ],
+  "confirmed_complete_reader_result_records": 236,
+  "confirmed_native_return_records": 0,
+  "final_candidate_source_guard_from_run_missing": true,
+  "final_cgroup_cpu_ns": null,
+  "final_scientific_active_ns": null,
+  "h_started_to_terminal_unix_ms": 81523,
+  "h_wall_clock_interval_is_not_complete_scientific_cost": true,
+  "known_prefix_cgroup_cpu_ns": 61500730000,
+  "known_prefix_monotonic_elapsed_ns": 66443805861,
+  "last_retained_global_cgroup_observation": {
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+    "cgroup_memory_peak_bytes": 422297600,
+    "clock": {
+      "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+      "kind": "CLOCK_MONOTONIC",
+      "monotonic_ns": 1618014818729146,
+      "time_namespace": "time:[4026531834]",
+      "unix_ns": 1798091293605593999
+    },
+    "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+    "controller_pid": 1925712,
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "cpu_resolution_ns": 1000,
+    "cpu_usage_ns": 61535127000,
+    "memory_max_bytes": 2147483648,
+    "owner_binding": {
+      "allowed_owner_pids": [
+        1925711,
+        1925712
+      ],
+      "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+      "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+      "contract": {
+        "bytes": 441,
+        "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-formal-preparation-20261223-v3/RUNTIME_OWNER_CONTRACT_B2_V3.json",
+        "sha256": "c39d8147b067c3b4df92cd84db5df07a5deba19bb68d89caa4e885040de9a484"
+      },
+      "controller": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "executable": "/usr/bin/python3.14",
+        "identity": {
+          "kind": "proc_start_ticks",
+          "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+        },
+        "parent_pid": 1925711,
+        "pid": 1925712,
+        "start_ticks": 161794836,
+        "time_namespace": "time:[4026531834]"
+      },
+      "invocation_id": "4c4b288639c7439f9989d0c2d5a66b60",
+      "job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b",
+      "job_id": "1a2a696bd16-d253-18a5b",
+      "launch_nonce": "00fa98aee34d3e0d842483fd909d8a5a",
+      "original_files": {
+        "child.json": {
+          "bytes": 118,
+          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/child.json",
+          "sha256": "d53ffe8e9c6fdbbcdeb75ce455144d3c568b0e4a673776d5f7af5ff7ea72b989"
+        },
+        "launch.json": {
+          "bytes": 97,
+          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/launch.json",
+          "sha256": "1d95cee5692472c83ebc0b1a521655e95812cc449748321cfbbd52603b42855a"
+        },
+        "owner-intent.json": {
+          "bytes": 333,
+          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/owner-intent.json",
+          "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+        },
+        "request.json": {
+          "bytes": 1544,
+          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/request.json",
+          "sha256": "81be0cf6b7a9d87170816dd88e91af831766a495470ba8276e55991d30249266"
+        },
+        "runner.py": {
+          "bytes": 40463,
+          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/runner.py",
+          "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+        },
+        "started.json": {
+          "bytes": 333,
+          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a696bd16-d253-18a5b/started.json",
+          "sha256": "1fefaeb979b95f178790fd2418ac26666f07df2d40506d0b296770f5a0ca1433"
+        }
+      },
+      "request_digest": "c1a04575f64a8f0aff8b81a904b22888a88639b6267567b4f694782dbdc23d35",
+      "schema": "hepta.learn.har.a4-runtime-owner-binding.v3",
+      "supervisor": {
+        "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+        "executable": "/usr/bin/python3.14",
+        "identity": {
+          "kind": "proc_start_ticks",
+          "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+        },
+        "parent_pid": 2433,
+        "pid": 1925711,
+        "start_ticks": 161794832,
+        "time_namespace": "time:[4026531834]"
+      }
+    },
+    "physical_bytes_written": null,
+    "pids": [
+      1925711,
+      1925712
+    ],
+    "quiescent": true,
+    "retained_unit_output_bytes": 0,
+    "rss_basis": "TREE_PEAK_UPPER_BOUND",
+    "scope": "entire original cgroup including its bound h supervisor and controller"
+  },
+  "learner_E_model_calls_observed": 0,
+  "learner_E_release_observed": false,
+  "native_reserved_in_all_observed_phases": 0,
+  "native_scope": "Only observed validation_parent bootstrap phases; no native phase or F0 record exists.",
+  "original_job": "1a2a696bd16-d253-18a5b",
+  "original_monotonic_origin": {
+    "all_prior_history_costs_measured_here": false,
+    "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2a696bd16-d253-18a5b.service",
+    "clock_id": "CLOCK_MONOTONIC|bbdfab8d-1977-47aa-825b-bd46958f1f60|time:[4026531834]",
+    "controller": {
+      "identity": {
+        "kind": "proc_start_ticks",
+        "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794836"
+      },
+      "parent_pid": 1925711,
+      "pid": 1925712
+    },
+    "cpu_counter_sampled_before_wall_origin": true,
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "cpu_resolution_ns": 1000,
+    "cpu_usage_ns": 34397000,
+    "memory_max": "2147483648",
+    "monotonic_ns": 1617948374923285,
+    "pids": [
+      1925711,
+      1925712
+    ],
+    "schema": "hepta.learn.har.a4-prospective-origin.b1",
+    "scientific_modules_loaded": false,
+    "source_input_verification_started": false,
+    "supervisor": {
+      "identity": {
+        "kind": "proc_start_ticks",
+        "value": "bbdfab8d-1977-47aa-825b-bd46958f1f60:161794832"
+      },
+      "parent_pid": 2433,
+      "pid": 1925711
+    },
+    "time_namespace": "time:[4026531834]",
+    "unix_ns": 1798091227161788509
+  },
+  "parameter_updates_or_effect_comparison": null,
+  "physical_write_bytes": null,
+  "reader_begin_records": 237,
+  "reader_completion_exact": null,
+  "reader_entry_range_scope": "Same frozen source emits one begin before each single Reader call. An unmatched begin does not prove entry or completion; no auto-retry. This is not a claim of a final A2 result.",
+  "schema": "hepta.research.cancelled-har-study-observation.v1",
+  "source_88_equal_frozen_after_cancel": true,
+  "source_conditional_reader_entry_lower": 236,
+  "source_conditional_reader_entry_upper": 237,
+  "status": "CANCELLED_NOT_SCIENTIFIC_COMPLETE",
+  "terminal_presence": {
+    "CHAIN_EVENTS.json": false,
+    "CONTROLLER_TERMINAL.json": false,
+    "COST_RECORDS.json": false,
+    "E_RELEASE.json": false,
+    "E_RELEASE_EVENT.json": false,
+    "GROSS_AND_SHARED_COST.json": false,
+    "SCIENTIFIC_RESULT.json": false
+  },
+  "unmatched_reader_begins": [
+    "/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-study-20261223-v3/units/a0.s3/a2.a0.s3.g1.vp.t0.000/CALL_044_BEGIN.json"
+  ]
+}

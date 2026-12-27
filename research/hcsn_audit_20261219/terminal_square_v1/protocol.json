@@ -1,0 +1,206 @@
+{
+  "schema": "hcsn.terminal-square.protocol.v1",
+  "dependency_commit": "9f6b39f23341ff44ccf19bbea621586f0fdecd11",
+  "network_fixture": "original_multilayer_protocol.json",
+  "new_head": {
+    "H_call": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    "H_risk": [
+      [
+        0.125,
+        -0.0625,
+        0.03125,
+        0
+      ],
+      [
+        -0.03125,
+        0.0625,
+        0,
+        0.125
+      ]
+    ],
+    "bias": [
+      0.0625,
+      -0.03125
+    ]
+  },
+  "one_hot_labels": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+  ],
+  "path_scales": [
+    0,
+    0.5,
+    1
+  ],
+  "ridge": 0.25,
+  "rcond": 1e-12,
+  "reference_row": [
+    0.75,
+    0.5,
+    -0.25,
+    0
+  ],
+  "left_unreachable_direction": [
+    1,
+    -2
+  ],
+  "left_unreachable_input": [
+    0.5,
+    -0.5,
+    0.25,
+    -0.25,
+    0,
+    0,
+    0,
+    0
+  ],
+  "protected_target_input": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    -1
+  ],
+  "tolerances": {
+    "matrix_atol": 2e-11,
+    "network_atol": 2e-10,
+    "normal_atol": 2e-10,
+    "nonzero_min": 0.001,
+    "objective_atol": 2e-10
+  },
+  "cases": [
+    {
+      "id": "onehot_terminal_ridge",
+      "old_head": "standard",
+      "new_head": "new",
+      "Q": "e4",
+      "target": "one_hot",
+      "ridge": 0.25,
+      "reference": "one_dimensional_normal",
+      "expected_nonzero": true,
+      "expected_exact": false
+    },
+    {
+      "id": "reachable_terminal_zero_ridge",
+      "old_head": "standard",
+      "new_head": "new",
+      "Q": "e4",
+      "target": "reachable_change",
+      "ridge": 0,
+      "reference": "explicit_R",
+      "expected_nonzero": true,
+      "expected_exact": true
+    },
+    {
+      "id": "unreachable_output_zero_ridge",
+      "old_head": "standard",
+      "new_head": "new",
+      "Q": "e4",
+      "target": "orthogonal_output_change",
+      "ridge": 0,
+      "reference": "zero",
+      "expected_nonzero": false,
+      "expected_exact": false
+    },
+    {
+      "id": "protected_input_conflict",
+      "old_head": "standard",
+      "new_head": "new",
+      "Q": "e4",
+      "target": "protected_input_change",
+      "ridge": 0,
+      "reference": "zero",
+      "expected_nonzero": false,
+      "expected_exact": false
+    },
+    {
+      "id": "same_protected_head",
+      "old_head": "standard",
+      "new_head": "same_old",
+      "Q": "e4",
+      "target": "unit_absolute",
+      "ridge": 0.25,
+      "reference": "zero",
+      "expected_nonzero": false,
+      "expected_exact": false
+    },
+    {
+      "id": "full_guard_forces_zero",
+      "old_head": "full_guard",
+      "new_head": "new",
+      "Q": "e4",
+      "target": "one_hot",
+      "ridge": 0.25,
+      "reference": "zero",
+      "expected_nonzero": false,
+      "expected_exact": false
+    },
+    {
+      "id": "all_inputs_protected",
+      "old_head": "standard",
+      "new_head": "new",
+      "Q": "full",
+      "target": "one_hot",
+      "ridge": 0.25,
+      "reference": "zero",
+      "expected_nonzero": false,
+      "expected_exact": false
+    }
+  ],
+  "domain_rejections": [
+    "negative_ridge",
+    "nonorthogonal_Q",
+    "target_column_mismatch",
+    "nonfinite_terminal_map",
+    "invalid_rcond"
+  ],
+  "scope": {
+    "solver_calls": 12,
+    "guard_calls": 7,
+    "baseline_network_calls": 21,
+    "path_network_calls": 63,
+    "actual_forward_calls": 84,
+    "path_sets": [
+      "train",
+      "probe",
+      "protected"
+    ],
+    "zero_ridge": "Well-separated singular spectra only; no qualification at cutoff or generic exact-rank recovery.",
+    "positive_ridge": "All computed A/S singular values participate. Guard truncation remains explicit.",
+    "reference": "No second solver. For 1D feasible output, reference R row4=(a.T@Y@X.T) projected to first3 coordinates /(2*||a||^2+gamma); explicit rational R for reachable case; exact zero for obstructions.",
+    "objective": "Terminal squared loss against saved absolute logits target, plus gamma*||R||^2. One-hot case uses fixed labels and original logits, without intermediate neural target construction.",
+    "network": "All nonlinear downstream q are recomputed by unchanged original forward. New logits computed from actual terminal states. Old head/risk/protected states retained.",
+    "not_qualified": [
+      "cross_entropy_optimization",
+      "held_out_quality",
+      "relative_training_speed",
+      "time_varying_feedback",
+      "arbitrary_multilayer_weight_changes",
+      "generic_near_rank_cutoff"
+    ],
+    "successful_solver_calls": 7,
+    "rejected_solver_calls": 5
+  }
+}

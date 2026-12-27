@@ -1,0 +1,29 @@
+{
+  "schema": "pft.probability-model-registration-readiness.v1",
+  "client_date": "2026-12-20",
+  "command": [
+    "/workspace/scratch/4864fb75520e/.venv-pft/bin/python",
+    "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/probability_boundary/run_model_experiment.py",
+    "--model",
+    "/workspace/scratch/4864fb75520e/model_cache/pythia-14m",
+    "--check-only"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 3.7128175149991876,
+  "readback": {
+    "source_freeze_sha256": "ae89b714f4c3354b00f3341829fef298ab86e9dab35fe26aa1c251b2792c307b",
+    "cases": [
+      "case_00",
+      "case_01",
+      "case_02",
+      "case_03"
+    ],
+    "sources_inputs_model_bytes_verified": true,
+    "torch_imported": false,
+    "model_loaded": false
+  },
+  "actual_model_forward_calls": 0,
+  "model_output_directory_created": false,
+  "scope": "preflight after prepublication wrapper amendment; file/model-byte/selected-array verification only",
+  "previous_prepublication_freeze_sha256": "820bd3309db7be93b00ccaeef526017ec8e3dbf5f645c33353db4a63e3378374"
+}

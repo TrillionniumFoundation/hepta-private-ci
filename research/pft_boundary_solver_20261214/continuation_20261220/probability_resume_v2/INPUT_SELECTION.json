@@ -1,0 +1,254 @@
+{
+  "schema": "pft.probability-input-selection.v1",
+  "archive": "../output_margin/INPUTS.npz",
+  "archive_sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+  "manifest": "../output_margin/INPUTS.json",
+  "manifest_sha256": "ac8e17662f071d4fbb551c1aaf29bf67a96935128e6f7327ed78539b7735e4e3",
+  "cases": [
+    {
+      "id": "case_01",
+      "role": "fixed_Alice_boundary",
+      "offset": 1024,
+      "target_length": 9,
+      "alias": "alice_offset1024_length9",
+      "prompt_key": "case_01_prompt",
+      "target_key": "case_01_target",
+      "prompt_length": 128,
+      "target_tokens": [
+        281,
+        1642,
+        731,
+        752,
+        253,
+        1416,
+        273,
+        253,
+        0
+      ],
+      "writable_tokens": [
+        0,
+        253,
+        273,
+        281,
+        731,
+        752,
+        1416,
+        1642
+      ]
+    },
+    {
+      "id": "case_02",
+      "role": "fixed_Alice_boundary",
+      "offset": 1024,
+      "target_length": 17,
+      "alias": "alice_offset1024_length17",
+      "prompt_key": "case_02_prompt",
+      "target_key": "case_02_target",
+      "prompt_length": 128,
+      "target_tokens": [
+        281,
+        1642,
+        731,
+        752,
+        253,
+        1416,
+        273,
+        253,
+        187,
+        18362,
+        310,
+        13,
+        368,
+        871,
+        15,
+        7764,
+        0
+      ],
+      "writable_tokens": [
+        0,
+        13,
+        15,
+        187,
+        253,
+        273,
+        281,
+        310,
+        368,
+        731,
+        752,
+        871,
+        1416,
+        1642,
+        7764,
+        18362
+      ]
+    },
+    {
+      "id": "case_03",
+      "role": "fixed_Alice_boundary",
+      "offset": 1024,
+      "target_length": 33,
+      "alias": "alice_offset1024_length33",
+      "prompt_key": "case_03_prompt",
+      "target_key": "case_03_target",
+      "prompt_length": 128,
+      "target_tokens": [
+        281,
+        1642,
+        731,
+        752,
+        253,
+        1416,
+        273,
+        253,
+        187,
+        18362,
+        310,
+        13,
+        368,
+        871,
+        15,
+        7764,
+        13,
+        7057,
+        457,
+        312,
+        13,
+        310,
+        436,
+        1457,
+        12123,
+        390,
+        6976,
+        7721,
+        187,
+        9,
+        395,
+        703,
+        0
+      ],
+      "writable_tokens": [
+        0,
+        9,
+        13,
+        15,
+        187,
+        253,
+        273,
+        281,
+        310,
+        312,
+        368,
+        390,
+        395,
+        436,
+        457,
+        703,
+        731,
+        752,
+        871,
+        1416,
+        1457,
+        1642,
+        6976,
+        7057,
+        7721,
+        7764,
+        12123,
+        18362
+      ]
+    }
+  ],
+  "arrays": {
+    "case_00_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "c11827fbcf06fe66bc36986905e6871e4c66f5bc4bc4d438185f4c375e08e009"
+    },
+    "case_00_target": {
+      "shape": [
+        2
+      ],
+      "dtype": "int64",
+      "sha256": "c2410bddf8e74461e22745e8d62c7e682e5e5d1980c49a624a89e5f282f9c694"
+    },
+    "case_01_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "case_01_target": {
+      "shape": [
+        9
+      ],
+      "dtype": "int64",
+      "sha256": "f649db549ffcde2fde78e89588820ae5cbafbe0bf9b334921028bbc34abe504d"
+    },
+    "case_02_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "case_02_target": {
+      "shape": [
+        17
+      ],
+      "dtype": "int64",
+      "sha256": "f6edf8ab763a01728ab8f7ca79e31373ef32e4e52e4ada26f37d2b2a879f051d"
+    },
+    "case_03_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "case_03_target": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+    },
+    "protection_contexts": {
+      "shape": [
+        16,
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "255f577661a28b217b429b68b6495388037c31ca3cecaa7467bab79871942bf1"
+    },
+    "protection_labels": {
+      "shape": [
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "0f60d82d7fbdb6bd30f4f8bea915606d543bdf17654f3751318ce45bf9f86e7e"
+    },
+    "holdout_contexts": {
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "479548fdf16ec706526c485eefe5094810e80ec580b975d9b9957b97801df06c"
+    },
+    "holdout_labels": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "sha256": "322cbc58f4964eff3c3a35841eae2e92f18c7cabb42a04f1ec15b3b57c1af66a"
+    }
+  },
+  "selected_by_predeclared_identity_not_model_observation": true,
+  "other_archive_cases_not_selected": true,
+  "retention_used_for_fit_or_selection": false,
+  "model_loaded_during_selection": false
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp-renewal-vjp.v1",
+  "scope": "One-path CPU FP64 first derivatives of normalized-cohort cusp quadrature restricted to a fixed macro boundary family. J and corrected count are joint outputs.",
+  "times": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "macro_indices": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "nodes": 128,
+  "cutoff": 4,
+  "mass_tolerance": 1e-8,
+  "array_budget_bytes": 67108864,
+  "initial_margin": 0.18,
+  "reset_margin": 0.12,
+  "drift": 0.02,
+  "sigma": 0.3,
+  "cases": [
+    {
+      "name": "hump_with_reset",
+      "theta": [
+        0.12,
+        0.15,
+        0.135,
+        0.1,
+        0.12
+      ],
+      "refractory": 0.2,
+      "mode": "signed_beta"
+    },
+    {
+      "name": "flat_with_reset",
+      "theta": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "refractory": 0.2,
+      "mode": "zero_beta_active"
+    },
+    {
+      "name": "flat_no_reset",
+      "theta": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "refractory": 1,
+      "mode": "zero_beta_count_only"
+    }
+  ],
+  "upstream": [
+    0,
+    0.2,
+    -0.3,
+    0.1,
+    0.4,
+    -0.15,
+    0.25,
+    -0.1,
+    0.3
+  ],
+  "objectives": [
+    "signed intensity functional",
+    "corrected count"
+  ],
+  "coordinates": [
+    "5 macro boundary heights",
+    "initial relative margin",
+    "reset relative margin",
+    "drift",
+    "sigma"
+  ],
+  "central_difference_steps": [
+    0.000001,
+    5e-7
+  ],
+  "finite_difference_absolute_tolerance": 5e-7,
+  "finite_difference_relative_tolerance": 0.000002,
+  "old_forward_absolute_tolerance": 2e-11,
+  "old_forward_relative_tolerance": 2e-11,
+  "old_gradient_absolute_tolerance": 2e-10,
+  "old_gradient_relative_tolerance": 2e-10,
+  "bridge_absolute_tolerance": 2e-12,
+  "bridge_relative_tolerance": 2e-12,
+  "mixed_count_upstream": 0.37,
+  "direction": "linspace(-0.7,0.8,9), normalized; hump_with_reset",
+  "invariances": {
+    "boundary_shift": 0.7,
+    "drift_and_boundary_velocity_shift": 0.04,
+    "value_absolute_tolerance": 2e-11,
+    "gradient_identity_absolute_tolerance": 2e-10
+  },
+  "checks": [
+    "3 cases times 2 objectives times 9 coordinates times 2 spacings = 108 coordinate comparisons",
+    "Old cusp on the same interpolated boundary has full gradient projected by fixed H transpose; record both finite-arithmetic graphs' J/count/macro/scalar differences",
+    "All current physical source hashes agree with the frozen manifest before and after",
+    "flat_with_reset keeps reachable unit rho even at beta=0; recursive beta adjoint of count is nonzero",
+    "flat_no_reset has no rho rows and zero reset gradients, but nonzero direct count beta chain",
+    "Every j+d>=N has zero recursive beta adjoint while count still has its direct beta contribution",
+    "hump records both signs of beta and its extra sigma beta chain",
+    "first reset derivative begins at J[d+2]; pure J[0] upstream yields zero physical gradients",
+    "translation and compensated drift/macro boundary velocity preserve values and gradient identities",
+    "Mixed J/count adjoints are linear and agree with a directional finite difference",
+    "Torch jointly differentiates J and corrected count; it does not apply a fixed reduction to J",
+    "Saved arrays and workspace estimate are reported, without RSS or speed claims"
+  ],
+  "contracts": [
+    "incorrect upstream shape",
+    "nonfinite count upstream",
+    "non-FP64 theta",
+    "physical theta tensor mutation triggers version check",
+    "second-order request rejected",
+    "trainable macro index configuration rejected",
+    "budget below declared estimate rejected",
+    "late-release negative count weight rejected even though no late correction cohort can affect J"
+  ],
+  "late_count_weight_rejection": {
+    "case": "flat_with_reset",
+    "internal_index": 6,
+    "target_beta": "-2*dt/E[N-j]",
+    "theta_edit": "modify final theta by target_beta*sigma*last_macro_duration/gamma",
+    "expected_exception": "ArithmeticError",
+    "required_message_fragment": "count",
+    "purpose": "All reachable convolution beta stay zero. The late j has no rho, but its count weight becomes -dt."
+  },
+  "one_step_torch": {
+    "case": "hump_with_reset",
+    "trainable_parameter": "reset_margin",
+    "target_reset_margin": 0.15,
+    "learning_rate": 0.001,
+    "loss": "half squared error to frozen same-map corrected count target",
+    "acceptance": "positive updated reset margin and strict loss decrease in exactly one SGD step"
+  },
+  "execution": {
+    "threads": 1,
+    "bytecode_disabled": true,
+    "publish_source_before_run": true,
+    "fresh_output_directory_required": true,
+    "retain_every_case_and_failure": true,
+    "performance_claim": false,
+    "no_monte_carlo": true,
+    "scientific_runs_before_publication": 0
+  },
+  "limits": [
+    "Only the fixed macro family is parameterized; this is not an equally expressive replacement for arbitrary independent fine knots",
+    "Rates computed from macro endpoint slopes and repeated may differ at roundoff level from old fine-boundary differences; both graph results must be retained",
+    "Common accepted domain only; aggregate/cohort local guards and mass diagnostics differ",
+    "Fixed r, times, macro positions, spatial nodes and cutoff; no derivatives of guards or terminal-state outputs",
+    "First order, one path, CPU FP64 only; no second order, streaming, GPU or production network claim",
+    "Existing cusp accuracy and uncorrected aggregate qualifications do not transfer automatically",
+    "Named-array accounting is not process RSS or whole-network training speed"
+  ]
+}

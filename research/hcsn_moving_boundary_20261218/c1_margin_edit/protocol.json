@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.hcsn.c1-margin-edit.protocol.v1",
+  "scope": "Known fixed deterministic polygon risk curve; only initial margin is inverted. Frozen features and protected rows; candidates do not mutate or adopt weights.",
+  "times": [0.0, 0.25, 0.6, 1.1, 1.6],
+  "curves": {
+    "flat": [0.0, 0.0, 0.0, 0.0, 0.0],
+    "hump": [0.0, 0.04, 0.075, 0.025, -0.02],
+    "alternating": [0.0, -0.025, 0.045, -0.035, 0.03]
+  },
+  "drift": 0.03,
+  "sigma": 0.28,
+  "discount": 0.7,
+  "coarse_profile": {"nodes": 192, "time_nodes": 32},
+  "reference_profile": {"nodes": 384, "time_nodes": 64},
+  "cutoff": 4.0,
+  "margin_bounds": [0.0, 1.5],
+  "probability_tolerance": 1e-10,
+  "margin_xtol": 1e-12,
+  "max_iterations": 128,
+  "refined_probability_tolerance": 2e-8,
+  "targets": [0.2, 0.5, 0.8],
+  "weights": [0.2, 0.0, 0.0],
+  "feature": [1.0, 1.0, 0.5],
+  "protected_rows": [[1.0, 0.0, 0.0]],
+  "constraint_tolerance": 1e-10,
+  "maximum_update_norm": 1.5,
+  "reference_decimal_digits": 100,
+  "affine_reference_margins": [0.05, 0.2, 0.6],
+  "affine_margin_tolerance": 2e-9,
+  "near_contact_deficits": [0.001, 0.0001, 0.00001],
+  "near_contact_probability_tolerance": 1e-12,
+  "target_difference_fraction": 0.01,
+  "last_contact_condition_relative_tolerance": 0.02,
+  "shared_consistent": {
+    "features": [[1, 1, 0], [1, 0, 1]],
+    "target_margins": [0.3, 0.6],
+    "protected_rows": [[1, 0, 0], [1, 0, 0]],
+    "expected_delta": [0.0, 0.1, 0.4]
+  },
+  "expected_failures": [
+    "unbracketed_target", "root_budget", "target_zero", "target_one",
+    "duplicate_feature_conflict", "fully_protected", "update_budget", "zero_feature"
+  ],
+  "cost_accounting": "Record one normalization construction per curve/profile, root function requests and actual cached channel evaluations, separately counted post-edit/reference evaluations, SVD calls and diagnostic wall times. No optimizer or cross-host speed comparison.",
+  "retention": "Refuse an existing output directory. Preserve every root history, edit candidate including rejection, high-precision reference, setup cost and all failed checks. No probability clipping, target replacement or tolerance retuning.",
+  "interpretation": "A small fixed-curve inversion plus frozen-feature edit closure, not hidden representation training, generic BP replacement, finite-grid global monotonicity proof or a financial contract. Existing qualification paths are reused and labeled as such."
+}

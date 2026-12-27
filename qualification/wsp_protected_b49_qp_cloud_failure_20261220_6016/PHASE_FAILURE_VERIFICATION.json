@@ -1,0 +1,87 @@
+{
+  "actual_solver_invocations_this_frozen_path_inferred": 0,
+  "adapter_job_id": "5c64a50f-dcfc-4d1e-a040-c930dd62d6b0",
+  "all_chain_binding_source_checks": true,
+  "all_enter_calls_finished_return_or_raise": true,
+  "complete_rows": 32,
+  "completed_call_count": 15,
+  "connection_failure_underlying_cause_proven": false,
+  "histogram": {
+    "archive_absence_check:ENTER": 1,
+    "archive_absence_check:RETURN": 1,
+    "archive_put:ENTER": 1,
+    "archive_put:RAISE": 1,
+    "archive_upload:ENTER": 1,
+    "archive_upload:RAISE": 1,
+    "claim_absence_check:ENTER": 1,
+    "claim_absence_check:RETURN": 1,
+    "claim_verify:ENTER": 1,
+    "claim_verify:RETURN": 1,
+    "local_archive_verify:ENTER": 1,
+    "local_archive_verify:RETURN": 1,
+    "local_dispatch_claimed:OBSERVED": 1,
+    "prepare_disconnect:ENTER": 1,
+    "prepare_disconnect:RETURN": 1,
+    "prepare_execute:ENTER": 1,
+    "prepare_execute:RETURN": 1,
+    "provider_disconnect:ENTER": 3,
+    "provider_disconnect:RETURN": 3,
+    "provider_open:ENTER": 3,
+    "provider_open:RETURN": 3,
+    "refresh_error_observed:OBSERVED": 1,
+    "upload_claim_verify:ENTER": 1,
+    "upload_claim_verify:RETURN": 1
+  },
+  "new_scientific_calls_from_verifier": 0,
+  "normal_router_cloud_stopped": false,
+  "normal_router_state": "RECONCILIATION_REQUIRED",
+  "numerical_solver_result_available": false,
+  "observations": [
+    {
+      "details": {
+        "submit_attempts": 1
+      },
+      "phase": "local_dispatch_claimed",
+      "sequence": 3
+    },
+    {
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      },
+      "phase": "refresh_error_observed",
+      "sequence": 22
+    }
+  ],
+  "old_unknown_jobs_replayed": false,
+  "permission_to_retry": false,
+  "phase_bytes": 44594,
+  "phase_sha256": "13347e49e2de59002079d3181354f6e04676e303c1ead05015d4638f8baddb9c",
+  "raised_calls": [
+    {
+      "error": {
+        "class": "ConnectionError",
+        "module": "requests.exceptions"
+      },
+      "phase": "archive_put",
+      "sequence": 20
+    },
+    {
+      "error": {
+        "class": "ConnectionError",
+        "module": "requests.exceptions"
+      },
+      "phase": "archive_upload",
+      "sequence": 21
+    }
+  ],
+  "remote_partial_upload_presence_or_bytes_known": false,
+  "request_id": "wsp601614-belief49-protected2271-qp-20261220-v1",
+  "router_submit_attempts": 1,
+  "schema": "hepta.qp2271.saved-phase-failure-verification.v1",
+  "science_wrapper_dispatch_reached": false,
+  "source_flow_read_tool": "be34f0",
+  "source_order_inference": "archive_upload raises inside _stage_private; exception bypasses immediately following science_wrapper_execute; private preparation is separate file-only source"
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.pft.native-fixture-independent-static-review.v1",
+  "reviewer": "inverse_theory",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "builder_blob": "e379173921820878f2dfe0838c45cff6eb1a3f4d",
+  "runner_blob": "b29c0f3c0ab42f500b7f63d31774926677162965",
+  "native_binding_reference_commit": "149e8ca264a664e76b8cd2aa5092b647c8b4162a",
+  "native_binding_reference_files": [
+    "codex-rs/hepta-neuron/src/cell_head.rs",
+    "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+    "codex-rs/hepta-neuron/src/head_ridge.rs"
+  ],
+  "checks": [
+    {
+      "name": "cell_head_digest_byte_layout",
+      "result": "matches",
+      "details": "Domain without NUL; UTF-8 cell ID with BE u64 byte length; generation; encoder digest; input/action widths; threshold; length-prefixed signed BE i64 weights and biases."
+    },
+    {
+      "name": "objective_digest_byte_layout",
+      "result": "matches",
+      "details": "Mean-square proximal bias-regularized domain with NUL and BE u32 lambda."
+    },
+    {
+      "name": "prior_digest_byte_layout",
+      "result": "matches_for_fixture",
+      "details": "Action-ID sorted prior weights/biases, then value/uncertainty rows and threshold. Fixture contract and prior encoder/generation/width/action count agree; native require_head enforces this equality."
+    },
+    {
+      "name": "contract_digest_byte_layout",
+      "result": "matches",
+      "details": "Six 32-byte pins, BE u64 generation/width/action count, action IDs in declared wire order."
+    },
+    {
+      "name": "archive_quantization",
+      "result": "matches_independent_prior_review",
+      "details": "Pinned float32 hidden divided by 128 and encoded Q24 via exact power-of-two multiplication 2^17, ties-to-even; gaps divided by 32 encoded with 2^19. Integer dot products compute original G and RHS; no clipping or new model forward."
+    },
+    {
+      "name": "ridge_rhs",
+      "result": "correct_for_declared_fixture",
+      "details": "H=G+n*Q^2 I for lambda_q24=Q. Proposal solves H p=Q b; missing explicit prior term is valid only because all action prior parameters in these fixtures are zero. Value/uncertainty/threshold are retained."
+    },
+    {
+      "name": "rounding",
+      "result": "intentional_native_convention",
+      "details": "Input quantization is ties-even; proposed parameter rounding is half-away-from-zero to mirror Rust f64::round. Independent float64 proposal equality may fail near half-integers; that must be retained as a failed test, not silently coerced."
+    },
+    {
+      "name": "exact_residual",
+      "result": "matches",
+      "details": "Runner recomputes max |G p+n lambda_q Q p-Q b-n lambda_q Q p0| with Python integers; error ceil(d*residual/(n lambda_q Q)); movement sum (p-p0)^2."
+    },
+    {
+      "name": "communication_counts",
+      "result": "correct_with_declared_scope",
+      "details": "Canonical signed word size=1+4+4L; full d^2 C including zero upper triangle and d diagonal D words counted. Moment numeric payload i128=16(d^2+d), rows i64=8 n d for one target, implicit constant bias omitted. Shared framing and IDs excluded from ratio; IDs and actual JSON byte sizes separately reported."
+    },
+    {
+      "name": "negative_controls",
+      "result": "six_declared_checks",
+      "details": "Tampered D, stale source head, duplicate sample ID, altered row oracle, legacy profile with new witness, noncanonical trailing-zero limb. Current runner requires exit 1 and empty stdout and retains stderr; specific-gate claims require inspecting that stderr."
+    }
+  ],
+  "hardening_recommendations": [
+    "Independently require recomputed error <= configured maximum and recomputed movement <= configured trust-region maximum, in addition to equality with reported values.",
+    "Hash executable before and after all executions and require equality; current reviewed runner only hashes at end. Source commit is correctly labeled a claim.",
+    "Label numeric_break_even_sample_count as holding the observed witness size fixed; changing data/sample count can change C/D limb count.",
+    "Keep original and reconstruction fixture-generation modes distinct in receipts; reconstruction success is not implied by the prior original-mode success."
+  ],
+  "scope": {
+    "builder_run_by_this_review": false,
+    "native_execution_observed_by_this_review": false,
+    "new_model_forward": false,
+    "task_quality_measured": false,
+    "physical_network_measurement": false,
+    "mathematical_blocker_found": false,
+    "conclusions_apply_only_to_reviewed_blob_versions": true
+  }
+}

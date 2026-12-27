@@ -1,0 +1,299 @@
+{
+  "core": {
+    "schema": "hepta.joint-owner.actual-tests.v1",
+    "stages": [
+      {
+        "argv": [
+          "/home/qian-qi/.cache/ndu-native-joint-tail-deadline-282018167c22-v1/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-ndu",
+          "-p",
+          "codex-hepta-bellman-operator"
+        ],
+        "job_id": "1a2a4be5698-d253-15e54",
+        "name": "ndu_bellman_tests_v3",
+        "request_digest": "0d97df511ab5626d9b262767869ddf32523ca0dddefe4a353fe9cb2e2c317ab5",
+        "status": {
+          "cancelled": false,
+          "exit_code": 0,
+          "output_complete": true,
+          "output_durable": true,
+          "state": "succeeded",
+          "terminal_publication_confirmed": true,
+          "timed_out": false
+        },
+        "streams": {
+          "stderr": {
+            "eof": true,
+            "gzip": {
+              "bytes": 7332,
+              "path": "logs/ndu_bellman_tests_v3.stderr.log.gz",
+              "sha256": "cb1f65b4892e965f99cf2b46e70d5ef39935b3035f2a6baf44d40c3b276272ce"
+            },
+            "original": {
+              "bytes": 33905,
+              "path": "logs/ndu_bellman_tests_v3.stderr.log",
+              "sha256": "a2797b7b3975df09d3a38624bd4def82476832bfa3d7d5720308ea88b2787238"
+            },
+            "warning_lines": 16
+          },
+          "stdout": {
+            "eof": true,
+            "gzip": {
+              "bytes": 20,
+              "path": "logs/ndu_bellman_tests_v3.stdout.log.gz",
+              "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+            },
+            "original": {
+              "bytes": 0,
+              "path": "logs/ndu_bellman_tests_v3.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "warning_lines": 0
+          }
+        },
+        "supervised_wall_ms": 18677,
+        "tests_passed": 228
+      }
+    ]
+  },
+  "finalization": [
+    {
+      "argv": [
+        "/home/qian-qi/.cache/ndu-native-joint-tail-deadline-282018167c22-v1/bin/just",
+        "fmt"
+      ],
+      "job_id": "1a2a4cdbe25-d253-15faf",
+      "name": "fmt_v3",
+      "request_digest": "ceaf2a3cf701e27733ad44158ac6a8258a0de5d12e8a10a1ee09ae9171a9088d",
+      "status": {
+        "at_unix_ms": 1798061277357,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a4cdbe25-d253-15faf",
+        "launch_nonce": "5af81a569efed23b492dbfd0b1e7bf8a",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "streams": {
+        "stderr": {
+          "eof": true,
+          "gzip": {
+            "bytes": 20,
+            "git_blob": "86e43ea3218b5890302b754bbf8927f94e79f7ee",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/fmt_v3.stderr.log.gz",
+            "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+          },
+          "original": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/fmt_v3.stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "stdout": {
+          "eof": true,
+          "gzip": {
+            "bytes": 20,
+            "git_blob": "86e43ea3218b5890302b754bbf8927f94e79f7ee",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/fmt_v3.stdout.log.gz",
+            "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+          },
+          "original": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/fmt_v3.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "tests_passed": null
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cache/ndu-native-joint-tail-deadline-282018167c22-v1/bin/just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-ndu",
+        "-p",
+        "codex-hepta-bellman-operator"
+      ],
+      "job_id": "1a2a4cdee9e-d253-15fb4",
+      "name": "scoped_fix_v3",
+      "request_digest": "bed8f24d27ffe11f927e4177a2988880326a760e5d17020ae8fe0cd11dc81154",
+      "status": {
+        "at_unix_ms": 1798061542621,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a4cdee9e-d253-15fb4",
+        "launch_nonce": "60cbd1d974a8c42abee814fc4066a60c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 98830,
+            "stored": 98830
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "streams": {
+        "stderr": {
+          "eof": true,
+          "gzip": {
+            "bytes": 17856,
+            "git_blob": "1fbca9ad35bccc487cbf8ce8ef43008d5a787cc0",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/scoped_fix_v3.stderr.log.gz",
+            "sha256": "f8c4fee7e75222a07d1faac6e33ab3f8c51934f062819d3f5bce8a27cde70087"
+          },
+          "original": {
+            "bytes": 98830,
+            "git_blob": "d69023afc2a5dc99a8259127f2040fac9cb488e7",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/scoped_fix_v3.stderr.log",
+            "sha256": "d38808b4849bdc86da8187c8608ab51705e6035eaeeec1c6ccb64d5dfa587e53"
+          }
+        },
+        "stdout": {
+          "eof": true,
+          "gzip": {
+            "bytes": 20,
+            "git_blob": "86e43ea3218b5890302b754bbf8927f94e79f7ee",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/scoped_fix_v3.stdout.log.gz",
+            "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+          },
+          "original": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/delivery_v3/validation_logs/scoped_fix_v3.stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "tests_passed": null
+    }
+  ],
+  "owner": {
+    "argv": [
+      "/home/qian-qi/.cache/ndu-native-joint-tail-deadline-282018167c22-v1/bin/just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "joint_portfolio_owner"
+    ],
+    "job_id": "1a2a4bf00e1-d253-15e67",
+    "request_digest": "0066d0d53e8031fda5dd87a6969d2a3fc21cb2c57c1d0b20f9286de041c3b7ad",
+    "schema": "hepta.joint-owner.actual-owner-test.v3",
+    "scientific_job_replayed": false,
+    "source_manifest": "/home/qian-qi/.cache/ndu-joint-portfolio-owner-282018167c22-v1/semantic_revision_v3/CANDIDATE_MANIFEST.json",
+    "status": {
+      "at_unix_ms": 1798060762834,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a4bf00e1-d253-15e67",
+      "launch_nonce": "9ccf7013ac7fb57c20c5e0d7d69537e9",
+      "log_bytes": {
+        "stderr": {
+          "seen": 94874,
+          "stored": 94874
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "streams": {
+      "stderr": {
+        "bytes": 94874,
+        "eof": true,
+        "sha256": "225a7104c90625303895d4a3c37c59b427a460cd716df853dc4f40beaafe3d07"
+      },
+      "stdout": {
+        "bytes": 0,
+        "eof": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "tests_passed": 6
+  },
+  "schema": "hepta.joint-owner.validation.v3",
+  "source_identity_not_test_substitution": true,
+  "tests_executed_after_fmt_or_fix": false,
+  "tests_executed_on_candidate_v3": 234
+}

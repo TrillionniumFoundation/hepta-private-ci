@@ -1,0 +1,437 @@
+{
+  "schema": "hcsn.event-id.development-summary.v1",
+  "original_archive_sha256": "42640e87a252f8d85e824ee86a5d94e95e6fac1e554b581b8fc1563073698817",
+  "passed": true,
+  "checks": [
+    {
+      "name": "seed_3301_train_full_replay",
+      "passed": true
+    },
+    {
+      "name": "seed_3301_heldout_full_replay",
+      "passed": true
+    },
+    {
+      "name": "seed_3301_parameter_recovery",
+      "passed": true
+    },
+    {
+      "name": "seed_3302_train_full_replay",
+      "passed": true
+    },
+    {
+      "name": "seed_3302_heldout_full_replay",
+      "passed": true
+    },
+    {
+      "name": "seed_3302_parameter_recovery",
+      "passed": true
+    },
+    {
+      "name": "seed_3303_train_full_replay",
+      "passed": true
+    },
+    {
+      "name": "seed_3303_heldout_full_replay",
+      "passed": true
+    },
+    {
+      "name": "seed_3303_parameter_recovery",
+      "passed": true
+    },
+    {
+      "name": "guard_nonzero_Z2",
+      "passed": true
+    },
+    {
+      "name": "guard_unknown_not_masked",
+      "passed": true
+    },
+    {
+      "name": "guard_teacher_field",
+      "passed": true
+    },
+    {
+      "name": "guard_rank_deficient_boundary",
+      "passed": true
+    },
+    {
+      "name": "guard_noninterior_event",
+      "passed": true
+    },
+    {
+      "name": "guard_short_prefix",
+      "passed": true
+    },
+    {
+      "name": "label_sensitivity_0.3",
+      "passed": true
+    },
+    {
+      "name": "label_sensitivity_1.1",
+      "passed": true
+    },
+    {
+      "name": "label_sensitivity_2.7",
+      "passed": true
+    },
+    {
+      "name": "sources_unchanged",
+      "passed": true
+    }
+  ],
+  "new_labels_generated": false,
+  "new_seed_used": false,
+  "cases": [
+    {
+      "seed": 3301,
+      "parameter_error": 1.9351187319216478e-13,
+      "parameters": [
+        1.1999999999999993,
+        1.0000000000000013,
+        0.8500000000000101,
+        0.3999999999998065,
+        0.6999999999999494
+      ],
+      "prefix_maximum_residual": 2.2810919819704623e-13,
+      "id_seconds": 5.915878181000153,
+      "id_counts": {
+        "scalar_qvi_solves": 8,
+        "scalar_root_iterations": 423,
+        "analytic_inverse_boundaries": 4,
+        "rate_evaluations": 4,
+        "event_logit_inversions": 12,
+        "rate_logit_inversions": 4,
+        "direct_sigmoid_evaluations": 4,
+        "linear_fits": 3,
+        "channel_2x2_solves": 1,
+        "design_svd_calls": 2,
+        "full_network_forward_calls": 0,
+        "model_reverse_calls": 0,
+        "parameter_gradient_updates": 0,
+        "optimizer_iterations": 0
+      },
+      "initial_boundary_design_condition": 8.415323901125381,
+      "channel_feature_condition": 2.5165472417690777,
+      "local_label_to_parameter_linf_amplification": 42069.30802398508,
+      "train": {
+        "loss": 9.815377829366101e-29,
+        "event_rmse": 2.802195971643111e-16,
+        "mass_error": 4.440892098500626e-16,
+        "minimum_state": 0.006202264213695879,
+        "counts": {
+          "forward_trajectories": 4,
+          "scalar_qvi_solves": 288,
+          "scalar_root_iterations": 14569,
+          "finite_cell_steps": 288
+        },
+        "seconds": 3.5873157699998046
+      },
+      "heldout": {
+        "loss": 1.1385461144293787e-28,
+        "event_rmse": 3.018007441249115e-16,
+        "mass_error": 8.881784197001252e-16,
+        "minimum_state": 0.003942098957597422,
+        "counts": {
+          "forward_trajectories": 3,
+          "scalar_qvi_solves": 432,
+          "scalar_root_iterations": 22790,
+          "finite_cell_steps": 432
+        },
+        "seconds": 6.935060689000238
+      }
+    },
+    {
+      "seed": 3302,
+      "parameter_error": 1.1213252548714081e-14,
+      "parameters": [
+        1.1999999999999995,
+        0.9999999999999998,
+        0.8499999999999999,
+        0.3999999999999888,
+        0.6999999999999975
+      ],
+      "prefix_maximum_residual": 1.4932499681208355e-14,
+      "id_seconds": 0.17783697499999107,
+      "id_counts": {
+        "scalar_qvi_solves": 8,
+        "scalar_root_iterations": 425,
+        "analytic_inverse_boundaries": 4,
+        "rate_evaluations": 4,
+        "event_logit_inversions": 12,
+        "rate_logit_inversions": 4,
+        "direct_sigmoid_evaluations": 4,
+        "linear_fits": 3,
+        "channel_2x2_solves": 1,
+        "design_svd_calls": 2,
+        "full_network_forward_calls": 0,
+        "model_reverse_calls": 0,
+        "parameter_gradient_updates": 0,
+        "optimizer_iterations": 0
+      },
+      "initial_boundary_design_condition": 8.326082938098512,
+      "channel_feature_condition": 2.5165472417690777,
+      "local_label_to_parameter_linf_amplification": 41361.684310724224,
+      "train": {
+        "loss": 4.028810971718254e-31,
+        "event_rmse": 1.7952851521066516e-17,
+        "mass_error": 6.661338147750939e-16,
+        "minimum_state": 0.0020540779458114097,
+        "counts": {
+          "forward_trajectories": 4,
+          "scalar_qvi_solves": 288,
+          "scalar_root_iterations": 15198,
+          "finite_cell_steps": 288
+        },
+        "seconds": 2.6163995429997158
+      },
+      "heldout": {
+        "loss": 2.8958956384924177e-31,
+        "event_rmse": 1.522076381392844e-17,
+        "mass_error": 8.881784197001252e-16,
+        "minimum_state": 0.005943167079913111,
+        "counts": {
+          "forward_trajectories": 3,
+          "scalar_qvi_solves": 432,
+          "scalar_root_iterations": 22851,
+          "finite_cell_steps": 432
+        },
+        "seconds": 3.5843296709999777
+      }
+    },
+    {
+      "seed": 3303,
+      "parameter_error": 8.826273045769994e-15,
+      "parameters": [
+        1.2,
+        0.9999999999999976,
+        0.8500000000000032,
+        0.40000000000000885,
+        0.700000000000006
+      ],
+      "prefix_maximum_residual": 3.7192471324942744e-15,
+      "id_seconds": 0.08821360900037689,
+      "id_counts": {
+        "scalar_qvi_solves": 8,
+        "scalar_root_iterations": 424,
+        "analytic_inverse_boundaries": 4,
+        "rate_evaluations": 4,
+        "event_logit_inversions": 12,
+        "rate_logit_inversions": 4,
+        "direct_sigmoid_evaluations": 4,
+        "linear_fits": 3,
+        "channel_2x2_solves": 1,
+        "design_svd_calls": 2,
+        "full_network_forward_calls": 0,
+        "model_reverse_calls": 0,
+        "parameter_gradient_updates": 0,
+        "optimizer_iterations": 0
+      },
+      "initial_boundary_design_condition": 7.191496316848202,
+      "channel_feature_condition": 2.5165472417690777,
+      "local_label_to_parameter_linf_amplification": 23035.43787143213,
+      "train": {
+        "loss": 5.009173260304041e-31,
+        "event_rmse": 2.001833811344796e-17,
+        "mass_error": 6.661338147750939e-16,
+        "minimum_state": 0.005700791136418809,
+        "counts": {
+          "forward_trajectories": 4,
+          "scalar_qvi_solves": 288,
+          "scalar_root_iterations": 14372,
+          "finite_cell_steps": 288
+        },
+        "seconds": 1.8491088499995385
+      },
+      "heldout": {
+        "loss": 4.214800300115024e-31,
+        "event_rmse": 1.836257127989438e-17,
+        "mass_error": 1.1102230246251565e-15,
+        "minimum_state": 0.008513984102286246,
+        "counts": {
+          "forward_trajectories": 3,
+          "scalar_qvi_solves": 432,
+          "scalar_root_iterations": 22415,
+          "finite_cell_steps": 432
+        },
+        "seconds": 2.450615652000124
+      }
+    }
+  ],
+  "execution_receipt": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_dynamic_event_id_v1/run_development.py",
+      "--original-archive",
+      "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_dynamic_v1/evidence/dynamic_qvi_qualification_v1.tar.gz",
+      "--output",
+      "/workspace/scratch/56b131d0779f/hcsn_resume_work/event_id_development_001"
+    ],
+    "exit_code": 0,
+    "process_wall_seconds": 36.22777108799983
+  },
+  "worker_wall_before_summary_seconds": 33.198958342999504,
+  "sensitivity_checks": [
+    {
+      "phase": 0.3,
+      "direction": [
+        0.29948176210962746,
+        0.976475032025778,
+        0.7557016607427595,
+        -0.15986033233038674,
+        -0.9284474730926697,
+        -0.8434242888484473,
+        0.01703929691264566,
+        0.861837031672996,
+        0.9142657740782993,
+        0.1261227801486532,
+        -0.7779769162046639,
+        -0.9668082236237819,
+        -0.26676050890775505,
+        0.678545587468945,
+        1.0,
+        0.4020590242673345
+      ],
+      "difference_step": 1e-08,
+      "analytic": [
+        135.25212324723267,
+        361.71465216342716,
+        -2408.898266692291,
+        89.06289149198165,
+        -186.84774342736773
+      ],
+      "finite_difference": [
+        135.25212321230384,
+        361.7146522971737,
+        -2408.8982660153133,
+        89.06288962162722,
+        -186.84774399368996
+      ],
+      "maximum_absolute_difference": 1.8703544242271164e-06,
+      "relative_to_unit_sensitivity": 7.764356220801883e-10
+    },
+    {
+      "phase": 1.1,
+      "direction": [
+        0.8918232632418991,
+        0.8638059207373503,
+        0.041609398351984746,
+        -0.8188426129866233,
+        -0.9264545022315159,
+        -0.18228839468859184,
+        0.7294728222650204,
+        0.9705600905644521,
+        0.3193188875661077,
+        -0.6255026280460178,
+        -0.9952399120857971,
+        -0.44995821073790393,
+        0.5090129944738134,
+        1.0,
+        0.571591617262466,
+        -0.38233546235638255
+      ],
+      "difference_step": 1e-08,
+      "analytic": [
+        121.98307424992375,
+        -660.6777973393664,
+        -1857.0649703616052,
+        -12103.508728941639,
+        -2284.717123988873
+      ],
+      "finite_difference": [
+        121.98307420829835,
+        -660.6777977202771,
+        -1857.0649691740382,
+        -12103.508790184404,
+        -2284.717138634207
+      ],
+      "maximum_absolute_difference": 6.12427647865843e-05,
+      "relative_to_unit_sensitivity": 5.059918256607853e-09
+    },
+    {
+      "phase": 2.7,
+      "direction": [
+        0.42741268092409807,
+        -0.5298768049452314,
+        -1.0,
+        -0.5507278067910482,
+        0.4048809921701867,
+        0.9882440741345123,
+        0.6630201118606177,
+        -0.271781483584025,
+        -0.956708436406043,
+        -0.7620420648833501,
+        0.1332422667560578,
+        0.9060242728181417,
+        0.8458117407962351,
+        0.007963794946960574,
+        -0.8372060272496273,
+        -0.9126524889663172
+      ],
+      "difference_step": 1e-08,
+      "analytic": [
+        -71.19454730451372,
+        -1119.1019833872924,
+        1564.9036179742466,
+        -11512.147990844056,
+        -1893.0392444096
+      ],
+      "finite_difference": [
+        -71.1945472797737,
+        -1119.1019832657023,
+        1564.903617895519,
+        -11512.148011952328,
+        -1893.0392496896432
+      ],
+      "maximum_absolute_difference": 2.110827153956052e-05,
+      "relative_to_unit_sensitivity": 1.833564992071726e-09
+    }
+  ],
+  "sources": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_event_id_v1/event_identifier.py",
+      "sha256": "d64763a0d3b904b63ad8664d48ec22527ebec63a5ce08cc6d392a2b138b9b1de",
+      "bytes": 20894
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_event_id_v1/THEORY_ZH.md",
+      "sha256": "db0ad0d7fcf67d2e9269330fa0875c6b4e83c05dabef574a1ea7fff67ae31812",
+      "bytes": 7861
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_event_id_v1/run_development.py",
+      "sha256": "7a2ed23faef6285f4c618d37b6e82082e9928537b2e97bfa386c872aceac03da",
+      "bytes": 12485
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_dynamic_v1/qvi_dynamic.py",
+      "sha256": "3c1a1508e3208f8674158e578ee50d86975548ea8abeea117daf9a1ab84cd463",
+      "bytes": 14850
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/qvi_boundary_layer.py",
+      "sha256": "5b5305d000ced35988733901c4f42bf2aa0e2198377fe12eee3d29d768d5eed8",
+      "bytes": 10717
+    },
+    {
+      "path": "research/hcsn_audit_20261219/causal_population_completion_v1/population_flow.py",
+      "sha256": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+      "bytes": 10630
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/two_regime.py",
+      "sha256": "2ec03b120dd68adecea24982c7c10ac9d4f37f5b3d9910ddb829495c2739d8a6",
+      "bytes": 13557
+    },
+    {
+      "path": "research/hcsn_audit_20261219/stationary_reset_qvi/two_regime_v1/stationary_reset_qvi.py",
+      "sha256": "34e394e63b1c1d91d8aa43d244ffa23d115abdc337e96dd99cc408f12798fead",
+      "bytes": 9004
+    }
+  ],
+  "archive": {
+    "file": "event_id_development_originals_v1.tar.gz",
+    "bytes": 286310,
+    "sha256": "8c78b974d7eedda7d04045c724e570b44fe2f878b53d0939eba0446d3926e56e"
+  }
+}

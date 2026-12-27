@@ -1,0 +1,153 @@
+{
+  "all_operational_checks_passed": true,
+  "artifacts": {
+    "OBSERVATIONS.npz": {
+      "bytes": 2495178,
+      "sha256": "e8aa3b614e0cbcab12cea63dcf4854b1dea279207ffb9abda8ccd1e4e8655eec"
+    },
+    "ROWS.jsonl": {
+      "bytes": 2043234,
+      "sha256": "3bc0ea18f93cecea537481d6ef76ddec40adf9c57cc6956c7c4004d2038d1ced"
+    },
+    "SAMPLES.json": {
+      "bytes": 61457,
+      "sha256": "aff93a5a530a70b979f78be70a3606ba238d2de42b350bddd90721a678585549"
+    }
+  },
+  "autograd_gradient_calls": 0,
+  "bound_result_sha256": "221109191075db1671e51c0667d58e0114007538e9efa271e87d32b2467000b6",
+  "candidate_fits": 0,
+  "completed": true,
+  "completed_draws": 5092,
+  "data_and_field_preparation_cpu_seconds": 0.502066747,
+  "data_and_field_preparation_wall_seconds": 0.5034688559826463,
+  "distinct_contexts_attempted": 5055,
+  "distinct_contexts_evaluated": 5055,
+  "entry_window_cpu_seconds": 69.027946184,
+  "entry_window_wall_seconds": 37.24900913797319,
+  "failure": null,
+  "field_apply_calls": 5092,
+  "field_apply_calls_started": 5092,
+  "field_apply_cpu_seconds": 0.8472556690001687,
+  "field_apply_wall_seconds": 0.4240836857352406,
+  "field_promotion_or_refit": false,
+  "finalization_errors": [],
+  "frozen_files_unchanged": {
+    "corpus": true,
+    "family/cloud_fit_v1/run_v1/FIELD.npz": true,
+    "family/field.py": true,
+    "family/theory/POPULATION_RISK_V2_INDEPENDENT_REVIEW_ZH.md": true,
+    "family/theory/population_risk_v2/PROOF_ZH.md": true,
+    "family/theory/population_risk_v2/PROTOCOL.json": true,
+    "family/theory/population_risk_v2/SOURCE_MANIFEST.json": true,
+    "family/theory/population_risk_v2/check_bound.py": true,
+    "family/theory/population_risk_v2/run_v1/RESULTS.json": true,
+    "model/config.json": true,
+    "model/generation_config.json": true,
+    "model/model.safetensors": true,
+    "model/special_tokens_map.json": true,
+    "model/tokenizer.json": true,
+    "model/tokenizer_config.json": true,
+    "study/fresh64/RUNTIME_PROFILE.json": true,
+    "study/fresh64/evidence.py": true,
+    "study/fresh64/runtime.py": true
+  },
+  "gradient_and_training_metadata_unchanged": true,
+  "imports_cpu_seconds": 0.252999539,
+  "imports_wall_seconds": 0.12862071604467928,
+  "inference": {
+    "absolute_expected_nll_change_upper_budget": 0.01,
+    "claim_distribution": {
+      "duplicates": "Retain repeated positions and contexts. No de-duplication, prior-panel exclusion, support-based selection, replacement or stopping on a hit.",
+      "eligible_positions": "Every label index t from 128 through N-1 inclusive, where N is the complete token count. Each has probability 1/(N-128).",
+      "input": "The preceding 128 token IDs, T[t-128:t]. Batch 1, attention mask all ones, no KV cache, fixed eager CPU/F32 model.",
+      "name": "uniform-fixed-corpus-token-position",
+      "sampler": "Exactly 5092 calls to secrets.randbelow(N-128), adding 128, under the standard independent uniform sampler assumption. Sampling with replacement; the entire ordered list is fsynced before loading the model.",
+      "scope": "This is a finite, named corpus distribution. Overlapping text windows are allowed because the positions themselves are sampled independently with replacement. No claim for another corpus or a general-language distribution.",
+      "target": "The corpus token T[t].",
+      "tokenization": "Tokenize the entire exact corpus with pinned tokenizer.json and tokenizers 0.22.2, add_special_tokens=False. No window-level retokenization."
+    },
+    "condition": "Complete fixed-n experiment with zero native support hits and unchanged frozen inputs/profile; iid uniform sampling assumed.",
+    "confidence_level": 0.95,
+    "exact_integer_design_check": true,
+    "gate_passed": true,
+    "interpretation": "A frequentist one-sided fixed-n bound on this fixed finite-corpus distribution. No inference for general language, altered banks, online updates or arbitrary sampling laws.",
+    "positive_expected_nll_change_upper_budget": 0.01,
+    "positive_hit_policy": "Retain all 5092 draws and report the preregistered gate as failed. No sample replacement, filtering or new-bank fit.",
+    "support_probability_upper_approx": 0.0005881483149504386,
+    "tail_failure_probability": "1/20"
+  },
+  "model_counters": {
+    "backbone_calls": 5092,
+    "backbone_calls_started": 5092,
+    "head_calls": 5092,
+    "head_calls_started": 5092,
+    "input_tokens": 651776,
+    "input_tokens_started": 651776,
+    "prompts": 5092,
+    "prompts_started": 5092
+  },
+  "model_loading_cpu_seconds": 1.798847216,
+  "model_loading_wall_seconds": 2.294774303911254,
+  "model_observation_cpu_seconds": 64.27250968000001,
+  "model_observation_wall_seconds": 33.008997147670016,
+  "model_parameter_writes": 0,
+  "observation_loop_cpu_seconds": 66.314346094,
+  "observation_loop_wall_seconds": 34.127512127161026,
+  "observed_summary": {
+    "alias_return_rows": 5092,
+    "all_nll_changes_exact_zero_by_alias": true,
+    "exact_unchanged_logit_rows": 5092,
+    "maximum_positive_nll_change_f64_descriptive": 0.0,
+    "mean_nll_change_f64_descriptive": 0.0,
+    "minimum_distance2_over_radius2": 2.402653005269393
+  },
+  "parent_state_after": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+  "parent_state_before": "ebb22308c7b862665b14e718abd8c2e8d5552a48fbd00ce421dd05ea0aa19f51",
+  "parent_state_unchanged": true,
+  "peak_rss_kib": 530388,
+  "planned_draws": 5092,
+  "protocol_sha256": "3422f159238a3328c7f2c0e33e3db04299eb453727cfca5eaa32758a28fff72a",
+  "registered_zero_hit_risk_gate_passed": true,
+  "runner_sources_unchanged": {
+    "PREPARATION_CHECKS.json": true,
+    "PROTOCOL.json": true,
+    "README_ZH.md": true,
+    "SOURCE_MANIFEST.json": true,
+    "run_population.py": true
+  },
+  "runtime_assumptions": [
+    "The reviewed population_risk_v2 RESULTS and independent proof review are fixed and hash-bound. All their stated arithmetic assumptions apply, including nearest standard F64/F32 operations, valid finite parent hidden/logits and the head norm bound.",
+    "The parent model produces well-defined finite outputs on the finite distribution. This experiment checks every sampled output but does not enumerate every population element or prove that assumption universally.",
+    "The sampler provides independent uniform draws, conditional on the frozen field, runtime, corpus and distribution. Sampling integrity is assumed; a sample histogram is not a proof of independence.",
+    "No model or field fit, parameter write, autograd step, candidate selection or sampling-law change occurs in this run."
+  ],
+  "runtime_norms2_sha256": "09007c69126c934318788a17b5f48d6971232d93ccd22c9b8fa8277b7a81197b",
+  "runtime_norms2_unchanged": true,
+  "schema": "pft.local-field.finite-corpus-iid.v1",
+  "scope": "Conditional finite-corpus population bound for the frozen contextual output-field and F32 runtime. Does not establish a general-language bound, historical-weight recovery, full-network training, novel-task transfer, online-bank stability or end-to-end training acceleration.",
+  "software": {
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.6.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "profile": {
+      "attention": "eager",
+      "blas_threads": 2,
+      "device": "cpu",
+      "interop_threads": 1,
+      "torch_threads": 2,
+      "use_cache": false
+    },
+    "python": "3.12.3"
+  },
+  "source_manifest_sha256": "7c1c303f5838184d6dc6bce0440d93f2fc6cf33c50e418192287a04e2782b3b5",
+  "support_hits": 0,
+  "tensors_bound": 77,
+  "timing_scope": "After stdlib imports, before argument parsing through verification; excludes final RESULTS save and interpreter startup."
+}

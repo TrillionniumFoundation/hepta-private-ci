@@ -1,0 +1,117 @@
+{
+  "schema": "hcsn.har.freeze-receipt.v1",
+  "execution": "none; AST/JSON parsing and independent static review only",
+  "qualification_files": [
+    "model.py",
+    "analytic.py",
+    "qualification.py",
+    "qualification_protocol_v1.json",
+    "QUALIFICATION_SOURCE_MANIFEST.json"
+  ],
+  "task_files": [
+    "model.py",
+    "analytic.py",
+    "qualification.py",
+    "runtime_common.py",
+    "train_model.py",
+    "ridge.py",
+    "runner.py",
+    "analyze.py",
+    "protocol_v1.json",
+    "qualification_protocol_v1.json",
+    "QUALIFICATION_SOURCE_MANIFEST.json",
+    "dataset/prepare_uci_har.py",
+    "dataset/subject_split.json",
+    "dataset/dataset_manifest.json",
+    "TASK_SOURCE_MANIFEST.json"
+  ],
+  "publication_files_excluding_receipt": [
+    {
+      "path": "INDEPENDENT_REVIEW_ZH.md",
+      "bytes": 8755,
+      "sha256": "5185843f383f977d0f232bdbdcc9fb8ac933d0f2a82590f6991ab43f00a7f0dd"
+    },
+    {
+      "path": "QUALIFICATION_SOURCE_MANIFEST.json",
+      "bytes": 824,
+      "sha256": "0957f479930767c4ab49eac222ae3b3ae55f33ccbf26d0d95d6e00aace7763ae"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8365,
+      "sha256": "17ea144297ee6ddb919631de9da4e18aec1d10e29b608b37ba816fbb49af739e"
+    },
+    {
+      "path": "STATIC_REVIEW_SNAPSHOT.json",
+      "bytes": 1571,
+      "sha256": "7899b25b4c3c3e5056837cda4091361da7a4b6803ecc65507fa7b2b575ac856d"
+    },
+    {
+      "path": "TASK_SOURCE_MANIFEST.json",
+      "bytes": 2355,
+      "sha256": "76c57728a56a65b1d015a866c1ecb2387bdc1d7ef2fca79c8777efdc0d3e68b0"
+    },
+    {
+      "path": "analytic.py",
+      "bytes": 1818,
+      "sha256": "599ccefc6e0478afc7a3f9c1da066f3edda334c00222fd3247cb925d8aa650e4"
+    },
+    {
+      "path": "analyze.py",
+      "bytes": 7888,
+      "sha256": "73f9d282d0ac575b50d8341a722856d9faa9c805b11b2922634edaef6971c163"
+    },
+    {
+      "path": "model.py",
+      "bytes": 5156,
+      "sha256": "8348f9be12cffc2999219a017f97addfa5f622e0f05cb94561caf23455a488a0"
+    },
+    {
+      "path": "protocol_draft.json",
+      "bytes": 6661,
+      "sha256": "ded8b99a8061549e47d606a3c9db7c30fd8ce6d1daf29e30bfed31966cffdab9"
+    },
+    {
+      "path": "protocol_v1.json",
+      "bytes": 7494,
+      "sha256": "e58329ed579533bbcb095edadc5721096c7069380e154aa5b37b1daaaeaea32e"
+    },
+    {
+      "path": "qualification.py",
+      "bytes": 8944,
+      "sha256": "dc254ea00cef28a89ed74fbc93210c1e68c87365f84cbdcdf952ecb2a5dd1cbb"
+    },
+    {
+      "path": "qualification_protocol_draft.json",
+      "bytes": 2068,
+      "sha256": "495f2499935e1859ca9b58643583a967efe12646b5d5a1a1c4cd72102cc24684"
+    },
+    {
+      "path": "qualification_protocol_v1.json",
+      "bytes": 2587,
+      "sha256": "5444df4f26af66d2384780414ea056043eb9ee461740169fe0ded6a5bfa311ce"
+    },
+    {
+      "path": "ridge.py",
+      "bytes": 6680,
+      "sha256": "f476203ddb82482a58e4b45f6bf4c27ea4c28753876da6b80f2e867f30a78d32"
+    },
+    {
+      "path": "runner.py",
+      "bytes": 8228,
+      "sha256": "8064b2e8f35e2c843411ca734b57a26db6b5e89f25ae5499aa0798f40bcde7f3"
+    },
+    {
+      "path": "runtime_common.py",
+      "bytes": 6950,
+      "sha256": "c2e8aa558cf66d8501b438d88019f147cf3910641b4b21bed72ece4b6be038eb"
+    },
+    {
+      "path": "train_model.py",
+      "bytes": 8463,
+      "sha256": "ef5683e04e4eb9ca01c53e5bbd82d1d91419ff9c9f32e7df9f280846612531e5"
+    }
+  ],
+  "publication_bytes_excluding_receipt": 94807,
+  "next_gate": "root publishes immutable source commit; run one separate data-independent qualification before any seed training"
+}

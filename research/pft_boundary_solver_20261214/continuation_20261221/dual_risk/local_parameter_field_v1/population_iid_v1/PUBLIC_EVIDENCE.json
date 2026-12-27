@@ -1,0 +1,72 @@
+{
+  "schema": "pft.population-iid.public-evidence-transport.v1",
+  "source_commit_before_sampling": "f23efb9140a6bb7c87e3612232af8a63ee04fe69",
+  "archive": {
+    "path": "EVIDENCE.zip",
+    "bytes": 2650439,
+    "sha256": "7d3e9735385e5bcd0e4219d654556760ae9b801230e6dec3907ff83c08fa93a0",
+    "git_blob": "a0468d0efbd0004a516f412d13bcd10f01ddb1d0",
+    "members": [
+      {
+        "path": "run_v1/OBSERVATIONS.npz",
+        "bytes": 2495178,
+        "sha256": "e8aa3b614e0cbcab12cea63dcf4854b1dea279207ffb9abda8ccd1e4e8655eec"
+      },
+      {
+        "path": "run_v1/RESULTS.json",
+        "bytes": 7784,
+        "sha256": "357b01faabec6346e37db8414ad16f80ed6e607cdbf184fd22d21eb022109f54"
+      },
+      {
+        "path": "run_v1/ROWS.jsonl",
+        "bytes": 2043234,
+        "sha256": "3bc0ea18f93cecea537481d6ef76ddec40adf9c57cc6956c7c4004d2038d1ced"
+      },
+      {
+        "path": "run_v1/SAMPLES.json",
+        "bytes": 61457,
+        "sha256": "aff93a5a530a70b979f78be70a3606ba238d2de42b350bddd90721a678585549"
+      },
+      {
+        "path": "PROTOCOL.json",
+        "bytes": 7650,
+        "sha256": "3422f159238a3328c7f2c0e33e3db04299eb453727cfca5eaa32758a28fff72a"
+      },
+      {
+        "path": "SOURCE_MANIFEST.json",
+        "bytes": 484,
+        "sha256": "7c1c303f5838184d6dc6bce0440d93f2fc6cf33c50e418192287a04e2782b3b5"
+      },
+      {
+        "path": "run_population.py",
+        "bytes": 26584,
+        "sha256": "bcfe26f588e40c34b8df9d985c234abbfe44bed699af1237e2911165c0b4d5e2"
+      },
+      {
+        "path": "README_ZH.md",
+        "bytes": 3143,
+        "sha256": "ad278ed489b9b61677c074dcde9f956192f5bbea65d95b5cc7464368fb21ebbe"
+      },
+      {
+        "path": "PREPARATION_CHECKS.json",
+        "bytes": 413,
+        "sha256": "8f1f774f49d8a6dc50bccccfc63202050e4b34e15bb823d138f79fe6499b1b9d"
+      }
+    ]
+  },
+  "independent_review": {
+    "stored_path": "../audit/population_iid_review_v1/run_v1/REVIEW.json.gz",
+    "stored_bytes": 127865,
+    "stored_sha256": "ec82c12477b7ee87a810bc4a61cf2879fe10812716ad2827699dbdc63c92b128",
+    "git_blob": "a3b768e29b1de13363f86cb99e902f4deb6ad9da",
+    "encoding": "gzip; decoded bytes are the original REVIEW.json",
+    "decoded_bytes": 1663353,
+    "decoded_sha256": "68acb6a824319b03f354f4934c40f67ab98a4bccc23f9366e3e4597d5c5012f8"
+  },
+  "excludes": [
+    "model weights",
+    "raw corpus",
+    "private transport and local credential paths"
+  ],
+  "reconstruction": "Extract EVIDENCE.zip into this directory; decompress independent REVIEW.json.gz to REVIEW.json in the audit run directory."
+}

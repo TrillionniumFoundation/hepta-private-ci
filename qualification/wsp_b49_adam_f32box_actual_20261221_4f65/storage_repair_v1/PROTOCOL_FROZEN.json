@@ -1,0 +1,162 @@
+{
+  "Fresh6_access": false,
+  "NDU_or_OOS_or_deployment_eligible": false,
+  "all_2288_rows_already_exposed": true,
+  "automatic_retry": false,
+  "coordinate_projection_count": 49,
+  "cumulative_candidates": 2,
+  "cumulative_training_updates": 1000,
+  "deterministic_method": "RN32(saved final theta64); clip each word to ceil_F32(BP4_i-eta)..floor_F32(BP4_i+eta); exact full196 R4 gate; no fallback/search if gate fails.",
+  "endpoint_count": 98,
+  "eta": {
+    "denominator": "2",
+    "numerator": "1"
+  },
+  "exact_theta64_words": 49,
+  "frozen_at_utc": "2026-12-21T05:36:09.072954+00:00",
+  "independent_rational_RN32_oracle_calls": 49,
+  "independent_review_required_fields": [
+    "status=PASS",
+    "scientific_key",
+    "protocol_sha256",
+    "worker_sha256",
+    "helper_sha256",
+    "launcher_sha256"
+  ],
+  "live_checkpoint_access": false,
+  "local_venue": {
+    "AS_bytes": 1073741824,
+    "CORE": 0,
+    "CPU_soft_hard_seconds": [
+      45,
+      46
+    ],
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 64,
+    "affinity_cpu": 0,
+    "external_wall_seconds": 60,
+    "internal_CPU_seconds": 40,
+    "internal_wall_seconds": 55,
+    "name": "isolated local CPU after unavailable preferred cloud routes",
+    "nice": 15
+  },
+  "maximum_F32_lift_word_checks": 392,
+  "maximum_OOS_calls": 0,
+  "maximum_body_represent_DP_calls": 0,
+  "maximum_nearest_distinct_neighbor_comparisons": 98,
+  "maximum_new_actual_heads": 4576,
+  "maximum_new_baseline_heads": 2288,
+  "maximum_new_candidate_heads": 2288,
+  "maximum_new_candidates": 1,
+  "maximum_new_executions": 1,
+  "maximum_new_gradients": 0,
+  "maximum_new_loss_evaluations": 0,
+  "maximum_new_solvers": 0,
+  "maximum_new_training_updates": 0,
+  "maximum_protected_comparisons": 7515,
+  "original_actual_heads": 0,
+  "original_failure_retained": true,
+  "original_key": "wsp601614-protected2271-adam-b49-20261220-v1",
+  "paired_head_implementation": "Unchanged original worker paired_heads and actual_head functions loaded from pinned original source; original scalar sigmoid and first-legal argmax.",
+  "pins": {
+    "launcher": {
+      "bytes": 6280,
+      "path": "storage_repair_v1/launch_repair_once.py",
+      "sha256": "a1850ffca95d98a7926e0efa5ee4ed7cb154f2b515c4bce4da38f38e54c15b90"
+    },
+    "local_environment_preflight": {
+      "bytes": 5209,
+      "path": "LOCAL_ENVIRONMENT_PREFLIGHT.json",
+      "sha256": "7dea63bb661b34b3a9daac3af2fcfa012f3d3c25a79e0c5c6f895f4a273942a8"
+    },
+    "method": {
+      "bytes": 4621,
+      "path": "storage_repair_v1/MATH_AND_SCOPE_ZH.md",
+      "sha256": "23c84bb2c7cbd1c21a95406427a065b79a3d465739afe13aea394961d587ee22"
+    },
+    "original_method": {
+      "bytes": 6651,
+      "path": "private_preparation/inputs16/METHOD_FOR_REVIEW.md",
+      "sha256": "f026cb8cf2c3ecbedb66c4548ebc23450d6b3d5de88d3812f3fdeceaa3fa4486"
+    },
+    "original_protocol": {
+      "bytes": 7648,
+      "path": "private_preparation/inputs16/PROTOCOL_FROZEN.json",
+      "sha256": "52b11cd3c961a3da2c2acf40e666dc81b236dd4098a063a78163883f49265ac4"
+    },
+    "original_source_bundle": {
+      "bytes": 64079,
+      "path": "private_preparation/inputs16/SOURCE_ORIGINALS.json",
+      "sha256": "843efd5f67292c4d5674dc9fb3d236fa6293dcfca97244f0d6bbde0adb8bc5d6"
+    },
+    "original_worker": {
+      "bytes": 25914,
+      "path": "private_preparation/inputs16/train_b49_adam.py",
+      "sha256": "923d0484b2de14205d50b8d443edd3f609c42c0a18239e2df8433e931afea669"
+    },
+    "prior_candidate": {
+      "bytes": 17592,
+      "path": "execution_local/scientific/B49_ADAM_FINAL.safetensors",
+      "sha256": "65b38a3cb4f61f5194fdb5668e798c540e0928c7f32d8553847328f2ca735057"
+    },
+    "prior_claim": {
+      "bytes": 1113,
+      "path": "SCIENTIFIC_EXECUTION_CLAIM.json",
+      "sha256": "426d51d64cd577f9bcc709aad6b83e633a782f5afb733012c7023806a05da25a"
+    },
+    "prior_receipt": {
+      "bytes": 13607,
+      "path": "LOCAL_RUN_RECEIPT.json",
+      "sha256": "9a6d58c51c44f08319443bae6b3eef99ad6d62d818ed6e7f90cf0090f57864f7"
+    },
+    "prior_result": {
+      "bytes": 11410,
+      "path": "execution_local/scientific/RESULT.json",
+      "sha256": "372e3e6492014655b5c12a4d6b39441e21f75f9b0509104a9fe6bbe871429a69"
+    },
+    "prior_venue_amendment": {
+      "bytes": 4450,
+      "path": "LOCAL_VENUE_AMENDMENT.json",
+      "sha256": "b83eb2e9dfd25ffc12f2edc707630f0ffce52c59eb3ecfa2337e3ab583f5a496"
+    },
+    "projection_helper": {
+      "bytes": 5156,
+      "path": "storage_repair_v1/f32_box_projection.py",
+      "sha256": "377ad1672e4fc7ad73601771e98c8fd8b8b2664a44c0043b33d92df06d2fab3b"
+    },
+    "synthetic_review": {
+      "bytes": 686,
+      "path": "storage_repair_v1/SYNTHETIC_REVIEW.json",
+      "sha256": "29f8effe3633c57fa76178cf1e6617f8651b0bed705e9e5314bb83b878bcc847"
+    },
+    "synthetic_test_source": {
+      "bytes": 3831,
+      "path": "storage_repair_v1/test_f32_box_synthetic.py",
+      "sha256": "f625878269ee810fd8d491e3e96506d7f9ccaf18f807d06c5b302fbbd9e65cbd"
+    },
+    "theta64": {
+      "bytes": 392,
+      "path": "execution_local/scientific/FINAL_UNROUNDED_B49.f64le",
+      "sha256": "27c0bf7ad266ccaa3a0ee6b1d48186b3c062558b9a2a27f7b8b77904971443b7"
+    },
+    "worker": {
+      "bytes": 14366,
+      "path": "storage_repair_v1/repair_and_pair_once.py",
+      "sha256": "5ee65be022caf6079a67b9a5f3c541825990f0f11c143a34cefa5d0ef9a74456"
+    }
+  },
+  "prepare_model_calls": 0,
+  "prepare_new_candidates": 0,
+  "profile_before_after_required": true,
+  "radius_squared": {
+    "denominator": "1",
+    "numerator": "16"
+  },
+  "root_authorization_source": "/root active task message: preserve original failure; new key; deterministic RN32 then inward F32 box clip; independent review; exact R4; one paired-head completion; no retraining/search.",
+  "root_conditional_execution_authorization": true,
+  "same_original_protected_2271": true,
+  "same_platform_baseline_candidate_pair_required": true,
+  "schema": "hepta.b49-f32box-storage-repair.v1",
+  "scientific_key": "wsp601614-b49-adam-f32box-repair-20261221-v1",
+  "status_at_freeze": "SOURCE_REVIEW_PENDING_NO_NEW_CANDIDATE_OR_ACTUAL_HEAD"
+}

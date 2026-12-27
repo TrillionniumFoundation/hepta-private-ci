@@ -1,0 +1,134 @@
+{
+  "original": {
+    "bytes": 7067,
+    "sha256": "9885c6ef44d28a79542e9a079798211f203fc4c03fc8e4ee52cbdcbdeafb6108"
+  },
+  "projection_not_original_bytes": true,
+  "schema": "public-evidence-projection-v1",
+  "value": {
+    "cpu_seconds": 0.4863598789999999,
+    "errors": 0,
+    "exact_test_names": [
+      "__main__.ContainerQualification.test_01_full3072_single_cost_forward_and_inverse",
+      "__main__.ContainerQualification.test_02_header_duplicate_and_overlapping_extent",
+      "__main__.ContainerQualification.test_03_partial_write_set_refused_before_effect",
+      "__main__.ContainerQualification.test_04_nonedited_byte_change_refused",
+      "__main__.ContainerQualification.test_05_old_word_and_candidate_pin_refused",
+      "__main__.ContainerQualification.test_06_whole_inverse_budget_reserved_before_first_page",
+      "__main__.ContainerQualification.test_07_exact_storage_budget_independent_from_BA",
+      "__main__.ContainerQualification.test_08_no_quality_acceptance_or_fabricated_completion",
+      "__main__.ContainerQualification.test_09_typed_generation_CAS_and_shape",
+      "__main__.ContainerQualification.test_10_existing_owner_never_opened_or_adopted",
+      "__main__.ContainerQualification.test_11_new_key_cannot_reset_completed_transaction",
+      "__main__.ContainerQualification.test_12_old_factory_and_planning_default_are_preserved"
+    ],
+    "failures": 0,
+    "model_calls": 0,
+    "page_backend": "explicit_Python_reference_fixture_only",
+    "passed": true,
+    "production_writes": 0,
+    "real_hia_calls": 0,
+    "real_native_calls": 0,
+    "schema": "hepta.wsp.container-host-functional-qualification.v1",
+    "scope": "12 finite host integration cases; not native qualification or model quality",
+    "sources_after": {
+      "$V9_ROOT/candidate/bounded_backend.py": {
+        "bytes": 10113,
+        "sha256": "039c95dec2d31efb15717ea105a648d9f2c09b1dcb6145d1a5ab60e02c4c254a"
+      },
+      "$V9_ROOT/candidate/cost_owner.py": {
+        "bytes": 23282,
+        "sha256": "93a12387e9faeecce6c6d5ad6103064cf9b9cfafa807524fa7238bedfdfa7380"
+      },
+      "$V9_ROOT/candidate/f32_page.hepta": {
+        "bytes": 15842,
+        "sha256": "566da7a3cd5362001e1e1d0bf5518a28bdade4b35489c97b6d9204a4a2caf49d"
+      },
+      "$V9_ROOT/candidate/f32_page.py": {
+        "bytes": 2358,
+        "sha256": "cc45110412e06358388fd82c5de55dc6fdd1481043bc22ca7d08398571c9e69f"
+      },
+      "$V9_ROOT/candidate/leased_backend.py": {
+        "bytes": 5828,
+        "sha256": "e024ac533997b710980238cebb40100cfa9d5291b4e4f9c9bef54773901eaa32"
+      },
+      "$V9_ROOT/candidate/owner_metadata_v2.py": {
+        "bytes": 14379,
+        "sha256": "a3e2b78fdcef090039de60c96b6a7e4b0005f871be2adb7b1f7b66139f0f0962"
+      },
+      "$V9_ROOT/candidate/paged_owner.py": {
+        "bytes": 14606,
+        "sha256": "a1b9365e8e17bc9af6145a043555275b0fc7d843986015c567f78dee691a4c88"
+      },
+      "$V9_ROOT/candidate/safetensors_scope_v1.py": {
+        "bytes": 11005,
+        "sha256": "3646fafe73ed8d678d4aaf4d61bac15580abc389a8e68a2e93cb6d8b99763064"
+      },
+      "$V9_ROOT/candidate/whole_container_owner_v1.py": {
+        "bytes": 15521,
+        "sha256": "2a4f3b252d18d837382ad21ea1f6b1eb30a62a69a96cf7bd380570a06dc51b66"
+      },
+      "$V9_ROOT/candidate/word_patch.py": {
+        "bytes": 2111,
+        "sha256": "6e08bb380f9a80b3be473ba3c8069eb3b270394e5c1afef182f5de45cc82d62a"
+      },
+      "$V9_ROOT/qualify_container_v1.py": {
+        "bytes": 17646,
+        "sha256": "3085ec61720f5f966cbac054cc8df9c71efb855fe1d006d1e993854e4e5c1230"
+      }
+    },
+    "sources_before": {
+      "$V9_ROOT/candidate/bounded_backend.py": {
+        "bytes": 10113,
+        "sha256": "039c95dec2d31efb15717ea105a648d9f2c09b1dcb6145d1a5ab60e02c4c254a"
+      },
+      "$V9_ROOT/candidate/cost_owner.py": {
+        "bytes": 23282,
+        "sha256": "93a12387e9faeecce6c6d5ad6103064cf9b9cfafa807524fa7238bedfdfa7380"
+      },
+      "$V9_ROOT/candidate/f32_page.hepta": {
+        "bytes": 15842,
+        "sha256": "566da7a3cd5362001e1e1d0bf5518a28bdade4b35489c97b6d9204a4a2caf49d"
+      },
+      "$V9_ROOT/candidate/f32_page.py": {
+        "bytes": 2358,
+        "sha256": "cc45110412e06358388fd82c5de55dc6fdd1481043bc22ca7d08398571c9e69f"
+      },
+      "$V9_ROOT/candidate/leased_backend.py": {
+        "bytes": 5828,
+        "sha256": "e024ac533997b710980238cebb40100cfa9d5291b4e4f9c9bef54773901eaa32"
+      },
+      "$V9_ROOT/candidate/owner_metadata_v2.py": {
+        "bytes": 14379,
+        "sha256": "a3e2b78fdcef090039de60c96b6a7e4b0005f871be2adb7b1f7b66139f0f0962"
+      },
+      "$V9_ROOT/candidate/paged_owner.py": {
+        "bytes": 14606,
+        "sha256": "a1b9365e8e17bc9af6145a043555275b0fc7d843986015c567f78dee691a4c88"
+      },
+      "$V9_ROOT/candidate/safetensors_scope_v1.py": {
+        "bytes": 11005,
+        "sha256": "3646fafe73ed8d678d4aaf4d61bac15580abc389a8e68a2e93cb6d8b99763064"
+      },
+      "$V9_ROOT/candidate/whole_container_owner_v1.py": {
+        "bytes": 15521,
+        "sha256": "2a4f3b252d18d837382ad21ea1f6b1eb30a62a69a96cf7bd380570a06dc51b66"
+      },
+      "$V9_ROOT/candidate/word_patch.py": {
+        "bytes": 2111,
+        "sha256": "6e08bb380f9a80b3be473ba3c8069eb3b270394e5c1afef182f5de45cc82d62a"
+      },
+      "$V9_ROOT/qualify_container_v1.py": {
+        "bytes": 17646,
+        "sha256": "3085ec61720f5f966cbac054cc8df9c71efb855fe1d006d1e993854e4e5c1230"
+      }
+    },
+    "sources_unchanged": true,
+    "test_output": {
+      "bytes": 1747,
+      "sha256": "8d96414a478361e7112a6562a3816e849d29051263dd36a93c953c824e5989c7"
+    },
+    "tests_run": 12,
+    "wall_seconds": 1.9770641479990445
+  }
+}

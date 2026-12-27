@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.congruence-moments.theory-source-scope.v1",
+  "observed_utc": "2026-12-14T17:28:07.509334+00:00",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "68f24751def55429f989be6befd1f2459b89d24f",
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "working_bytes_equal_commit": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68f24751def55429f989be6befd1f2459b89d24f/AGENTS.md"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "bytes": 9574,
+      "sha256": "f42eec4f6025f8a02803671a4f0429f6879d403dff18e0e7a54e8e7a2578d171",
+      "working_bytes_equal_commit": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68f24751def55429f989be6befd1f2459b89d24f/codex-rs/hepta-neuron/src/head_learning_contract.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_sdd_moments.rs",
+      "bytes": 7655,
+      "sha256": "5ba02fffc36522cfd9d5e249742fa8e02fde4298da065b0c03a38764a3fd5d49",
+      "working_bytes_equal_commit": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68f24751def55429f989be6befd1f2459b89d24f/codex-rs/hepta-neuron/src/head_sdd_moments.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "bytes": 13316,
+      "sha256": "97945afb3e623dd1e11472bc39ec56b2d643e61618bf4737720b5126e920cccb",
+      "working_bytes_equal_commit": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68f24751def55429f989be6befd1f2459b89d24f/codex-rs/hepta-neuron/src/head_ridge.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "working_bytes_equal_commit": true,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/68f24751def55429f989be6befd1f2459b89d24f/codex-rs/hepta-neuron/src/cell_head.rs"
+    }
+  ],
+  "draft_snapshots": [
+    {
+      "path": "/workspace/scratch/27970ba03330/congruence-work/head_congruence_moments.rs",
+      "bytes": 8582,
+      "sha256": "2babe327005b0a5130fff848fe73de3f917f480971c573e707450a62a60fc8ea",
+      "status": "read-only snapshot of unexecuted candidate; not a scientific-source freeze"
+    },
+    {
+      "path": "/workspace/scratch/27970ba03330/congruence-work/head_congruence_moments_tests.rs",
+      "bytes": 8087,
+      "sha256": "56a6bd634116e0ee8208ba5d00f2c04bff838a331f7680ab3b104ad5c46b7fdb",
+      "status": "read-only snapshot of unexecuted candidate; not a scientific-source freeze"
+    }
+  ],
+  "line_evidence": {
+    "head_learning_contract.rs": {
+      "profile": [
+        17,
+        18,
+        55,
+        69,
+        125,
+        143
+      ],
+      "from_rows": [
+        120,
+        170
+      ]
+    },
+    "cell_head.rs": {
+      "q24_word_limit": [
+        14
+      ],
+      "shape_and_extra_outputs": [
+        316,
+        337
+      ]
+    },
+    "head_sdd_moments.rs": {
+      "declared_moment_bounds": [
+        68,
+        131
+      ],
+      "old_sdd_gate": [
+        133,
+        156
+      ]
+    },
+    "head_ridge.rs": {
+      "config_u32_lambda": [
+        27,
+        34
+      ],
+      "binding_and_delta": [
+        176,
+        187
+      ],
+      "exact_residual_and_original_error": [
+        251,
+        271
+      ],
+      "trust_delta": [
+        285,
+        299
+      ]
+    }
+  },
+  "mathematical_qualification_executed": false,
+  "native_tests_executed_by_this_audit": false,
+  "rust_files_modified_by_this_audit": false,
+  "scope": "self-contained proofs and static design; PSD-G first route only; H-only kept independent",
+  "proof_origin": "independently derived applications of congruence, sum-of-squares PSD, and strong-convex residual bounds; not a new general LLM algorithm"
+}

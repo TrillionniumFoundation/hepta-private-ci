@@ -1,0 +1,212 @@
+{
+  "schema": "matched161-fixed-endpoint-prospective128-draft-v1",
+  "status": "DRAFT_NOT_FROZEN_NOT_EXECUTABLE",
+  "request_id": "wsp2a7-fit53-matched161-heldout128-v1",
+  "namespace": "wsp2a7_fit53_matched161_heldout128",
+  "final_fixed_root": null,
+  "created_by": "neuron_math_experiments; exact date will be recorded at final freeze",
+  "arms": [
+    "parent",
+    "robust_f32",
+    "direct_a3_f32",
+    "matched_bp4_f32"
+  ],
+  "checkpoint_pins": {
+    "parent": {
+      "name": "parent",
+      "bytes": 17592,
+      "sha256": "f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa",
+      "path": "inputs/models/parent.safetensors",
+      "storage": "F32",
+      "execution": "unchanged original FP64 Actor",
+      "tensors": 4,
+      "words": 4324
+    },
+    "robust_f32": {
+      "name": "robust_f32",
+      "bytes": 17592,
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429",
+      "path": "inputs/models/robust_f32.safetensors",
+      "storage": "F32",
+      "execution": "unchanged original FP64 Actor",
+      "tensors": 4,
+      "words": 4324
+    },
+    "direct_a3_f32": {
+      "name": "direct_a3_f32",
+      "bytes": 17592,
+      "sha256": "932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2",
+      "path": "inputs/models/direct_a3_f32.safetensors",
+      "storage": "F32",
+      "execution": "unchanged original FP64 Actor",
+      "tensors": 4,
+      "words": 4324
+    },
+    "matched_bp4_f32": {
+      "name": "matched_bp4_f32",
+      "bytes": 17592,
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+      "path": "inputs/models/matched_bp4_f32.safetensors",
+      "storage": "F32",
+      "execution": "unchanged original FP64 Actor",
+      "tensors": 4,
+      "words": 4324
+    }
+  },
+  "design_scope": {
+    "worlds": 161,
+    "states": 71433,
+    "sha256": "13cb6f9a455661c67adcd127704839fbceaf8fc98cb1dcce8b0e0775f0fd4c7b",
+    "same_design_world_exposure_for_A3_and_BP4": true,
+    "identical_optimization_paths": false,
+    "identical_constraint_sets": false,
+    "identical_compute_budget": false
+  },
+  "sampling": {
+    "all_worlds_saved_before_Actor": true,
+    "distribution": "Original generator family conditional on nonmembership in the complete known historical set.",
+    "domain_order": [
+      "iid",
+      "ood"
+    ],
+    "entropy_bytes": 131072,
+    "entropy_calls": 1,
+    "exhaustion": "Abort incomplete; no expanded tape, redraw or replacement after outcomes.",
+    "historical_rejection": "Only immutable full3824 set fixed before model outcomes; every proposal logged.",
+    "historical_signatures": 3824,
+    "n_iid": 64,
+    "n_ood": 64,
+    "new_duplicates": "Retained and counted as paired slots, never added to rejection set.",
+    "proposal_slots_per_domain": 4096,
+    "randomness_assumption": "System random tape blocks are independent uniform128; hashing proves identity only.",
+    "representation": "complete canonical semantic strings; full SHA256 binary bijection checked",
+    "seed_bits": 128,
+    "seed_byte_order": "big",
+    "source": "Pinned original single-proposal AST, six unchanged categorical choices.",
+    "unknown_external_history_not_verified": true,
+    "complete_history_sha256": "bcc0afab09b142642dda3e06bf5fbb7432a920f42ec6162e5fb0c91e3b9baa3a",
+    "history_union": "prior3696 plus latest exposed128; verify existing bytes and set equality before freeze"
+  },
+  "statistical_status": {
+    "candidate_selection": false,
+    "confidence_intervals_or_coverage_claim": false,
+    "larger_family_remaining_not_verified": true,
+    "native_admission_or_deployment": false,
+    "new_alpha_allocated": "0",
+    "prior_family_allocated_and_executed": "1/32",
+    "prospective_exploratory": true,
+    "statistical_tests": false
+  },
+  "limits": {
+    "actor_calls": 400000,
+    "all_world_archives_bytes": 134217728,
+    "external_wall_seconds": 300,
+    "minimum_free_bytes": 536870912,
+    "minimum_remaining_free_bytes": 536870912,
+    "per_world_archive_bytes": 31457280,
+    "process_group_cpu_seconds": 300,
+    "rss_bytes": 1610612736,
+    "science_wall_seconds": 300,
+    "states_per_world": 25000,
+    "total_states": 100000,
+    "value_passes": 1024,
+    "value_state_updates": 800000
+  },
+  "support_radius": {
+    "iid": "3553621580972037/1407374883553280",
+    "ood": "4292493394837509/1407374883553280"
+  },
+  "thread_keys": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS"
+  ],
+  "evaluation": {
+    "actor": "Unchanged original full Actor, all4 F32 tensors loaded into FP64 arithmetic, legal first-index argmax.",
+    "graph": "Complete legal T6 DAG, original binary64 reward/fee/probability words, exact rational row normalization and Bellman values.",
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "metrics": "Per IID/OOD/all and each law: absolute means; BP4-A3 primary descriptive paired mean/variance/SE/sign counts/worst; A3/BP4 each minus P/R; each edited endpoint minus rootmax(P,R); full-state harms; equal-world mean Brier/logloss.",
+    "no_cached_Actor": "All four complete forward passes will run in the same actually observed and pre-entropy frozen execution profile.",
+    "physical_template": "Identical nonnetwork physics/tables/confusion for all arms."
+  },
+  "pairwise_comparisons": [
+    [
+      "matched_bp4_f32",
+      "direct_a3_f32"
+    ],
+    [
+      "direct_a3_f32",
+      "parent"
+    ],
+    [
+      "direct_a3_f32",
+      "robust_f32"
+    ],
+    [
+      "matched_bp4_f32",
+      "parent"
+    ],
+    [
+      "matched_bp4_f32",
+      "robust_f32"
+    ]
+  ],
+  "root_floor_reported_arms": [
+    "direct_a3_f32",
+    "matched_bp4_f32"
+  ],
+  "failure_and_reentry": {
+    "claim": "Original fixed root plus create-only supervisor intent and science claim; no resume/retry.",
+    "cross_host": "No cloud/local duplication; root controller owns original request and reconciles unknown execution.",
+    "entropy": "Durable intent before the sole system random call, durable tape before proposals; missing tape after intent never permits redraw.",
+    "failure": "Any identity, graph, finite, support or budget error aborts, preserving all partial/exposed data; no skipped/replaced world.",
+    "partial": "Only all128 completed is a complete panel; incomplete outcomes never promoted to success.",
+    "resource_measurement": "100ms process-group sampling plus cooperative checks; cleanup latency reported, sampled RSS is not an instantaneous formal bound."
+  },
+  "resource": {
+    "status": "CURRENT_CLOUD_AVAILABILITY_AND_ACTUAL_PROFILE_PENDING",
+    "priority": [
+      "heptaruntime_colab",
+      "heptaruntime_kaggle"
+    ],
+    "fallback": "Only if current supported cloud path unavailable; explicit root decision and exact numerical profile before entropy.",
+    "single_execution_across_all_backends": true,
+    "private_input_must_be_complete": true,
+    "no_idle_cloud_task": true
+  },
+  "lineage": {
+    "original_challenge_freeze_commit": "4b42eb7aad3ee55aba0026d1a724322c2fbd6adb",
+    "original_challenge_results_commit": "de0b2376e20d08e96078d6a3d778c94606a48a67",
+    "matched_bp_freeze_commit": "05cca2eb0c97b1ba7977b028580f51d25ce5eb7c",
+    "matched_bp_audit_status": "PASS: independent saved-evidence v2, not causal re-forward",
+    "original_generator_sha256": "841aad7bf946dd5485760b1883df2ffb6d3a081e56dff9958584f4e23166c484",
+    "template_sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd",
+    "matched_bp_audit_result_sha256": "8b4d3b34d9e3ccce955288b8048c588667283069776480e80cc9618e941b6a6c",
+    "matched_bp_audit_publication_commit": "6f68b433bfa782de724da86d7a5d327bb7d51f90"
+  },
+  "pending_before_final_freeze": [
+    "Existing latest128 archive recovery and complete3824 history byte verification",
+    "Current runtime cloud inventory/health and supported transport choice",
+    "Complete input copies/manifest and four-arm canonical identities",
+    "Actual execution numerical profile",
+    "Complete source closure and data-free qualification",
+    "Independent final review and Git SHA readback"
+  ],
+  "new_entropy_calls": 0,
+  "new_worlds": 0,
+  "new_Actor_calls": 0,
+  "new_solver_calls": 0,
+  "new_backward_calls": 0,
+  "comparison_limits": [
+    "Equal design-world exposure does not imply identical selected constraints, optimization problem, optimization trajectory or compute.",
+    "A3/B3 identical bytes remain one arm.",
+    "This challenge never adjusts or selects endpoints, thresholds, metrics or budgets.",
+    "No new alpha, coverage, all-state safety, native F32 arithmetic or deployment claim."
+  ]
+}

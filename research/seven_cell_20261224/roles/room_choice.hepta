@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v8 room_choice
+exports(room_choice)
+fn room_choice(skip:u64,buy:u64,count:u64,price:u64) -> (u64) effects(trap) entry(entry)
+block entry(skip:u64,buy:u64,count:u64,price:u64)
+  limit:u64 = const() {"value":17592186044416}
+  cap:u64 = const() {"value":1048576}
+  unit:u64 = const() {"value":4194304}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(skip,limit)
+  b:bool = compare.le(buy,limit)
+  c:bool = compare.le(count,cap)
+  d:bool = compare.lt(zero,count)
+  e:bool = compare.le(price,unit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abcd:bool = bool.and(ab,cd)
+  ok:bool = bool.and(abcd,e)
+  branch ok compute(skip,buy,count,price) reject()
+block compute(x:u64,y:u64,n:u64,p:u64)
+  one:u64 = const() {"value":1}
+  none:u64 = const() {"value":0}
+  fee:u64 = int.mul.checked(n,p)
+  cost:u64 = int.add.checked(y,fee)
+  lower:bool = compare.lt(cost,x)
+  best:u64 = select(lower,cost,x)
+  action:u64 = select(lower,one,none)
+  top:u64 = int.shl.checked(best,one)
+  out:u64 = bit.or(top,action)
+  ret(out)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

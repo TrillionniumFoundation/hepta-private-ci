@@ -1,0 +1,90 @@
+{
+  "status": "ADMITTED_ONCE_AFTER_COMPLETE_STATIC_REVIEW",
+  "key": "wsp601614-verified-source-loader-functional6-20261220-v1",
+  "input_files": [
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/EXECUTION_REQUEST_FROZEN.json",
+      "bytes": 516,
+      "sha256": "ed861e422b3d0ffd4896034a33871e46a532ec0a448e5f4536a90297e7459240"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/INTEGRATION_STATIC_CHECK.json",
+      "bytes": 279,
+      "sha256": "6b4078b0e3d7777ba62737fd734b3e4f06dd012ed4c95113759b5c675a1956c2"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/LITERAL_LOADER_CASES.json",
+      "bytes": 2484,
+      "sha256": "a34054c199264514f35dc00f950dc83e541dd93f44ca671c80626109fe21ebf6"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/METHOD_FOR_REVIEW_ZH.md",
+      "bytes": 4721,
+      "sha256": "042557bafa37884de524b38f5417c71bc0c25f779dbec5fd11b179bbdc001620"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/ORIGINAL18_LOADER_INTEGRATION_REVIEW_ONLY.py",
+      "bytes": 17119,
+      "sha256": "411e8c75969844336523e18abbb2f67cd61eeb19882098141db100ab7c37812b"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/PROTOCOL_FROZEN.json",
+      "bytes": 2976,
+      "sha256": "998d8454ecaf29605b1b662f35078fd0af413315562e7b9f5fae5a156e2e3a06"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/SOURCE_LOAD_ONLY_INTEGRATION.diff",
+      "bytes": 7196,
+      "sha256": "cca6f11aee836196df3de15ad31f0e1d333555b71846e6bda1578c4223a1f744"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/run_loader_qualification_once.py",
+      "bytes": 15473,
+      "sha256": "f2a4716d5309ebb885b66476ac4e9612c7b9db1b21f554319c551e25f260a036"
+    },
+    {
+      "path": "/home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/verified_source_loader.py",
+      "bytes": 4159,
+      "sha256": "036132dae8572aaca3a7f870860f4b2378e86230fa0426de238f2e5affba8bc9"
+    }
+  ],
+  "interpreter": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "execution_directory_absent": true,
+  "maximum_cases": 6,
+  "old18_reruns_allowed": false,
+  "old_math_module_imports_allowed": false,
+  "scientific_calls_allowed": 0,
+  "resources": {
+    "CPU_hard_seconds": 6,
+    "CPU_soft_seconds": 5,
+    "address_space_bytes": 268435456,
+    "affinity": [
+      0
+    ],
+    "file_size_bytes": 1048576,
+    "nice": 15,
+    "open_files": 64,
+    "wall_seconds": 15
+  },
+  "reviewed": [
+    "whole-source verification before compilation",
+    "fixed dependency order and module identity",
+    "preexisting collision and bundle cleanup",
+    "all literal cases and exact count bounds",
+    "unchanged denied-cache scope",
+    "ending source/interpreter/resource readback"
+  ],
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S -B /home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/run_loader_qualification_once.py /home/agent/wsp601614-wsp-continuation-20261220/verified_source_loader_preparation_v1/PROTOCOL_FROZEN.json 998d8454ecaf29605b1b662f35078fd0af413315562e7b9f5fae5a156e2e3a06",
+    "login": false,
+    "max_output_tokens": 4000,
+    "shell": "/bin/bash",
+    "workdir": "/home/agent",
+    "yield_time_ms": 1000
+  },
+  "prior_execution_overall_failure_preserved": true
+}

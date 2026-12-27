@@ -1,0 +1,256 @@
+{
+  "schema": "hcsn.har.seed-controller-evidence.v1",
+  "request_id": "hcsn-har-seed-20261218-t4-v1",
+  "source_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+  "controller_jobs": [
+    {
+      "phase": "stage",
+      "host": "rog",
+      "id": "1a28c36f5cf-774e-70f1",
+      "idempotency_key": "hcsn-r18-har-seed-20261218-stage-v1",
+      "request_digest": "f9be2c14e613f96a7a1d4521ee9c973a8db929f8394f51b141b8bf4fad56407e",
+      "created_unix_ms": 1797648741839,
+      "launch_state": "launched",
+      "launch_error": null,
+      "terminal": {
+        "job_id": "1a28c36f5cf-774e-70f1",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797648743417,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 309,
+            "stored": 309
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    {
+      "phase": "plan",
+      "host": "rog",
+      "id": "1a28c3720aa-774e-70f6",
+      "idempotency_key": "hcsn-r18-har-seed-20261218-plan-v1",
+      "request_digest": "448a32ffbd800fba77143a8006e2b0017ab54b51afb8d6a339e987f10d4ff507",
+      "created_unix_ms": 1797648752810,
+      "launch_state": "launched",
+      "launch_error": null,
+      "terminal": {
+        "job_id": "1a28c3720aa-774e-70f6",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797648783954,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2925,
+            "stored": 2925
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    {
+      "phase": "execute_after_two_fenced_unknowns",
+      "host": "rog",
+      "id": "1a28c3abf1c-774e-711c",
+      "idempotency_key": "hcsn-r18-har-seed-20261218-execute-after-fence2-v1",
+      "request_digest": "8b63e9632f8841cf3728ba90393ff00affa1070a1712a9f52f6972f731ecaa0d",
+      "created_unix_ms": 1797648989980,
+      "launch_state": "launch_unknown",
+      "launch_error": "Remote launch outcome unavailable",
+      "terminal": {
+        "job_id": "1a28c3abf1c-774e-711c",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797649084395,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 7239,
+            "stored": 7239
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    {
+      "phase": "collect",
+      "host": "rog",
+      "id": "1a28c3cf893-774e-7134",
+      "idempotency_key": "hcsn-r18-har-seed-20261218-collect-v1",
+      "request_digest": "c9585579e2414994e015d999c797370442320594f6639c7cf55eeaed81d149d1",
+      "created_unix_ms": 1797649135763,
+      "launch_state": "launched",
+      "launch_error": null,
+      "terminal": {
+        "job_id": "1a28c3cf893-774e-7134",
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797649152303,
+        "automatic_retry": false,
+        "timed_out": false,
+        "cancelled": false,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 9541,
+            "stored": 9541
+          }
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    }
+  ],
+  "original_unknown_controller_records": "har_seed_20261218_controller_recovery_v1.json",
+  "provider_scientific_submission_count": 1,
+  "scientific_entry_started": false,
+  "original_failed_job_repeated": false,
+  "next_seed_dispatched": false,
+  "collection_followed_original_terminal": true,
+  "local_artifact_manifest_verified": true,
+  "events": [
+    {
+      "at": "2026-12-19T02:53:03.894078+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-19T02:57:03.116096+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-19T02:57:07.368961+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-19T02:57:21.315039+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-19T02:57:21.318629+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-19T02:57:35.025395+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-19T02:57:35.029785+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-19T02:57:36.103033+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-19T02:57:36.107257+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-19T02:57:36.109907+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-19T02:57:59.207928+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-19T02:58:04.363626+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-19T02:59:00.673317+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-19T02:59:03.866262+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-19T02:59:03.870472+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-19T02:59:12.270191+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-19T02:59:12.274502+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "owned_runtime_release_confirmed": true,
+  "private_account_and_runtime_identifiers_omitted": true
+}

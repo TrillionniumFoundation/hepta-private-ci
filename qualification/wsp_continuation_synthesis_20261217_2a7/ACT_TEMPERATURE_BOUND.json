@@ -1,0 +1,37 @@
+{
+  "schema": "act-fixed-temperature-illustrative-positive-probability-gain-bound-v2",
+  "temperature": 2688.9150390625,
+  "exact_temperature": "2753449/1024",
+  "inputs_are_rounded_previous_margin_bounds": true,
+  "theorem": "If delta raw binary-logit margin <= d with d >= 0, and T > 0 stays fixed, then max(0,sigmoid((m+delta)/T)-sigmoid(m/T)) <= tanh(d/(4T)) <= d/(4T).",
+  "rows": [
+    {
+      "maximum_positive_margin_increase_display_value": 0.03563884,
+      "positive_gain_tanh_bound_evaluated_in_float": 0.000003313496287734623,
+      "positive_gain_linear_bound_evaluated_in_float": 0.0000033134962877467496
+    },
+    {
+      "maximum_positive_margin_increase_display_value": 0.05065436,
+      "positive_gain_tanh_bound_evaluated_in_float": 0.000004709553785054355,
+      "positive_gain_linear_bound_evaluated_in_float": 0.000004709553785089174
+    },
+    {
+      "maximum_positive_margin_increase_display_value": 0.01631156,
+      "positive_gain_tanh_bound_evaluated_in_float": 0.0000015165559122383593,
+      "positive_gain_linear_bound_evaluated_in_float": 0.000001516555912239522
+    },
+    {
+      "maximum_positive_margin_increase_display_value": 0.01290603,
+      "positive_gain_tanh_bound_evaluated_in_float": 0.000001199929136148305,
+      "positive_gain_linear_bound_evaluated_in_float": 0.000001199929136148881
+    }
+  ],
+  "not_new_model_measurements": true,
+  "not_new_interval_validation_of_original_linear_algebra": true,
+  "input_scope": "Previous displayed d values bound the maximum positive margin increment from source in the frozen exact-real merged-matrix family; they do not bound |delta| for all admissible edits.",
+  "symmetric_extension": "The absolute probability difference has the same bound only under the additional two-sided premise |delta| <= d.",
+  "numeric_interpretation": "Rows illustrate positive probability gains using rounded previously published one-sided margin-increase bounds; not a bound on arbitrary decreases.",
+  "source_addendum_commit": "254173071bc5d342c3e4db177205869274a27321",
+  "source_addendum_path": "qualification/wsp_checkpoint_graph_audit_20261217_77ebb/neuron_act_audit/ACT_CURRENT100K_CHECKPOINT_ADDENDUM_20261217_ZH.md",
+  "revision_note": "The v1 conditional two-sided theorem was correct, but the actual input examples were one-sided maximum increases. This revision makes the applicable direction explicit; no model or numerical experiment rerun."
+}

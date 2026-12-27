@@ -68,6 +68,67 @@ fn wants_no_sandbox_approval_granular_respects_sandbox_flag() {
 }
 
 #[tokio::test]
+async fn unavailable_filesystem_remains_an_execution_error() {
+    use crate::session::step_context::StepContext;
+    use crate::session::tests::make_session_and_context_with_dynamic_tools_and_rx;
+    use codex_protocol::error::CodexErrorDetails;
+    use tokio_util::sync::CancellationToken;
+
+    let directory = tempfile::tempdir().expect("private test directory");
+    let path = directory.path().join("never-written.txt").abs();
+    let path_uri = PathUri::from_abs_path(&path);
+    let request = ApplyPatchRequest {
+        turn_environment: test_turn_environment(codex_exec_server::LOCAL_ENVIRONMENT_ID),
+        action: ApplyPatchAction::new_add_for_test(&path_uri, "ordinary fixture".to_string()),
+        file_paths: vec![path_uri],
+        changes: Arc::new(HashMap::new()),
+        exec_approval_requirement: ExecApprovalRequirement::Skip {
+            bypass_sandbox: false,
+            proposed_execpolicy_amendment: None,
+        },
+        additional_permissions: None,
+        permissions_preapproved: false,
+    };
+    let permissions = PermissionProfile::workspace_write();
+    let manager = SandboxManager::new();
+    let attempt = SandboxAttempt {
+        sandbox: SandboxType::None,
+        sandbox_requested: true,
+        permissions: &permissions,
+        exec_server_permissions: &permissions,
+        enforce_managed_network: false,
+        manager: &manager,
+        sandbox_cwd: &request.action.cwd,
+        workspace_roots: std::slice::from_ref(&request.action.cwd),
+        codex_linux_sandbox_exe: None,
+        use_legacy_landlock: false,
+        windows_sandbox_level: WindowsSandboxLevel::RestrictedToken,
+        windows_sandbox_private_desktop: true,
+        network_denial_cancellation_token: None,
+        network_proxy: None,
+    };
+    let (session, turn, _events) =
+        make_session_and_context_with_dynamic_tools_and_rx(Vec::new()).await;
+    let context = ToolCtx {
+        session,
+        step_context: StepContext::for_test(turn),
+        cancellation_token: CancellationToken::new(),
+        call_id: "unavailable-filesystem".to_string(),
+        tool_name: codex_tools::ToolName::plain("apply_patch"),
+    };
+
+    let mut runtime = ApplyPatchRuntime::new();
+    let Err(ToolError::Codex(error)) = runtime.run(&request, &attempt, &context).await else {
+        panic!("expected a typed execution failure");
+    };
+    assert!(
+        matches!(error.details(), CodexErrorDetails::UnsupportedOperation(_)),
+        "{error:?}"
+    );
+    assert!(!path.exists());
+}
+
+#[tokio::test]
 async fn approval_action_preserves_patch_path_uris() {
     let path = PathUri::parse("file:///C:/workspace/guardian-apply-patch-test.txt")
         .expect("valid foreign path URI");

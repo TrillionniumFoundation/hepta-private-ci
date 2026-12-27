@@ -1,0 +1,94 @@
+{
+  "schema": "pft.colab-case03-array-protocol.v1",
+  "id": "pft-colab-path-floor-case03-array-20261220-aa905-v1",
+  "scope": "One preexposed case_03 matrix diagnostic with identical frozen H/P/Z for both methods; not the three-case actual-model protocol, no model installation or quality/generation claim.",
+  "case": "case_03",
+  "rho": 0.95,
+  "metric": "identity",
+  "source_sha256": {
+    "path_probability_floor.py": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57",
+    "original_space_dual.py": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da",
+    "probability_boundary.py": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a",
+    "case03_array_runner.py": "94ece51a68288faa5712700f126f711e1459e5ba15eba3fc9bf6e03dfdb11a9f"
+  },
+  "source_origins": {
+    "path_probability_floor.py": {
+      "git_blob": "aaa9f2a234b069dbc50c4ac6a8f26c7e28caec8d",
+      "original_sha256": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57"
+    },
+    "original_space_dual.py": {
+      "git_blob": "aad8c6f56b4682ab70071dabdb58e7e7ec29d520",
+      "original_sha256": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da"
+    },
+    "probability_boundary.py": {
+      "commit": "b12e9b095e5771634c8f8bd7c1760d0710b72b40",
+      "path": "research/pft_boundary_solver_20261214/continuation_20261220/probability_resume_v2/probability_boundary.py"
+    }
+  },
+  "input_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/b12e9b095e5771634c8f8bd7c1760d0710b72b40/research/pft_boundary_solver_20261214/continuation_20261220/physical_target_gram/actual_two_hosts_v3/COORDINATOR_INPUTS.npz",
+  "input_sha256": "200f628fda3a9de5726c4510946817bac447176246220535aecff3d50868a97c",
+  "input_bytes": 12377376,
+  "input_download_max_bytes": 33554432,
+  "input_expanded_max_bytes": 33554432,
+  "dimensions": {
+    "H": [
+      33,
+      128
+    ],
+    "P": [
+      16,
+      128
+    ],
+    "Z": [
+      33,
+      50304
+    ],
+    "U": [
+      128,
+      28
+    ]
+  },
+  "solver_options": {
+    "rank_rtol": 1e-12,
+    "initial_lambda": 1.0,
+    "max_lambda": 1099511627776.0,
+    "max_bracket_steps": 41,
+    "max_bisections": 60,
+    "inner_maxiter": 2000,
+    "inner_maxfun": 4000,
+    "inner_maxls": 50,
+    "inner_gtol": 1e-10,
+    "inner_ftol": 1e-15,
+    "relative_gap_tolerance": 1e-06,
+    "stationarity_tolerance": 1e-07
+  },
+  "same_q_reference": {
+    "per_token_q": "exp(log(.95)/33)",
+    "rank_rtol": 1e-12,
+    "regularization": 0.0,
+    "strict_floor_rounding_failures_preserved": true
+  },
+  "additional_diagnostics": "full original-coordinate dual evaluated once after an accepted unchanged solver candidate; F64 diagnostic only, no tuning from diagnostic.",
+  "candidate_acceptance": "frozen solver accepted plus independent complete-vocabulary loss <= -log(.95), exp(-loss)>=.95, max_abs(PU)<=1e-8; no probability epsilon or safety buffer.",
+  "resource_policy": {
+    "provider": "colab",
+    "accelerator": "cpu",
+    "BLAS_threads": 1,
+    "task_owned_kernel": true,
+    "router_collect_releases_task_owned_runtime": true,
+    "package_installation": false,
+    "no_shared_runtime_changes": true
+  },
+  "soft_stop_seconds": 540,
+  "manager_timeout_seconds": 600,
+  "maximum_scientific_floor_solver_calls": 1,
+  "no_scientific_retry_on_rejection_or_timeout": true,
+  "output_artifacts": [
+    "STARTED.json",
+    "CLOUD_PROTOCOL.json",
+    "RESULTS.json",
+    "FLOOR_SOLVER.json",
+    "PROPOSALS.npz",
+    "PROGRESS.jsonl"
+  ]
+}

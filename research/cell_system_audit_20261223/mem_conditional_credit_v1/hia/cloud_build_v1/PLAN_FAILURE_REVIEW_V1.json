@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.mem.direct-quarter.private-manifest-refusal-review.v1",
+  "status": "DEFINITE_STATIC_CAUSE_IDENTIFIED_NO_REPLAN",
+  "original_job_id": "1a2a6f6711b-d253-19737",
+  "original_exit_code_reported_by_root": 2,
+  "original_error": {
+    "error": {
+      "code": "PRIVATE_INPUT_MANIFEST_INVALID",
+      "details": {}
+    },
+    "ok": false
+  },
+  "actual_manifest_original": {
+    "eof": true,
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/PRIVATE_INPUT_MANIFEST_V1.json",
+    "sha256": "0f907d1fb29633091ee3a94131065f48074493c86e6d21f0ff67e7fc5cd58dc7",
+    "size": 1369,
+    "text": "{\n  \"schema\": \"hepta-private-input-manifest-v1\",\n  \"owning_task\": \"fcf2-mem-direct-quarter-cloud-build-v1-20261223\",\n  \"is_private\": true,\n  \"license_name\": \"private-task-research-use\",\n  \"total_bytes\": 1362069,\n  \"files\": [\n    {\n      \"name\": \"CANDIDATE_SOURCE_V1.tar.gz\",\n      \"path\": \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-preparation-v1/CANDIDATE_SOURCE_V1.tar.gz\",\n      \"bytes\": 40118,\n      \"sha256\": \"c53d463c96fc179eb2a2ac32e116226d05c3d27f171ae009eeab1bf069516ba3\"\n    },\n    {\n      \"name\": \"ORIGINAL_B3_EXPORT_V1.tar.gz\",\n      \"path\": \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-preparation-v1/ORIGINAL_B3_EXPORT_V1.tar.gz\",\n      \"bytes\": 1300028,\n      \"sha256\": \"3db886342f6abce2814e07096ed75eaaae4ca59e7aeed27088ec2b71cc84221c\"\n    },\n    {\n      \"name\": \"RENDER_ARTIFACT_V1.tar.gz\",\n      \"path\": \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-preparation-v1/RENDER_ARTIFACT_V1.tar.gz\",\n      \"bytes\": 20108,\n      \"sha256\": \"e3d3fdd3bdb1f9a82c346d4ee6d414a251bb1d7d9120cc18827c11f2d49723ac\"\n    },\n    {\n      \"name\": \"ROOT_BUILD_GO_V1.json\",\n      \"path\": \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/ROOT_BUILD_GO_V1.json\",\n      \"bytes\": 1815,\n      \"sha256\": \"60b719b37578be83baa9260ab707801bd5c41ed8bf12e9cca10cd4e1e95ebb54\"\n    }\n  ]\n}\n",
+    "version": "66306:51044001:1369:1798097477944975109:1798097477944975109"
+  },
+  "actual_request_original": {
+    "eof": true,
+    "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6f6711b-d253-19737/request.json",
+    "sha256": "4d0cc2ceb54abd46a7f43c2fac2acd2f0cff2f2bca8258f2e4ab95e595741cea",
+    "size": 1956,
+    "text": "{\"allow_detached_fallback\": true, \"allow_job_network\": true, \"args\": [\"plan\", \"--provider\", \"colab\", \"--account\", \"qiqian\", \"--accelerator\", \"cpu\", \"--timeout\", \"600\", \"--json\", \"--request-id\", \"cell-fcf2-mem-direct-quarter-build-v1\", \"--source\", \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/CLOUD_BUILD_V1.py\", \"--private-input-manifest\", \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/PRIVATE_INPUT_MANIFEST_V1.json\", \"--colab-resource-profile\", \"private-ml-cpu600-as16g-art96m-v1\", \"--colab-private-inputs-cpu600-v1\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part000\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part001\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part002\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part003\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part004\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part005\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part006\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RAW.part007\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_ARCHIVE.json\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_RESULT.json\", \"--artifact\", \"MEM_DIRECT_QUARTER_BUILD_TERMINAL.json\"], \"cpu_quota_percent\": 100, \"cwd\": \"/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1\", \"default_cwd\": \"/home/qian-qi\", \"env\": {}, \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\", \"execution_mode\": \"operator\", \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6f6711b-d253-19737\", \"job_id\": \"1a2a6f6711b-d253-19737\", \"launch_nonce\": \"978d93531a138ea8f52b174313d4852b\", \"memory_max_bytes\": 268435456, \"nice\": 15, \"platform\": \"linux\", \"request_digest\": \"27d664e253227d857adb6addecfc07fccc51c60ef2f4dbc2f667bec96bc0a70c\", \"request_fingerprint\": \"27d664e253227d857adb6addecfc07fccc51c60ef2f4dbc2f667bec96bc0a70c\", \"terminal_publication_protocol\": 1, \"timeout_seconds\": 120, \"unit\": \"hepta-runtime-job-1a2a6f6711b-d253-19737\"}",
+    "version": "66306:51152125:1956:1798097499129485635:1798097499129485635"
+  },
+  "actual_GO_original": {
+    "eof": true,
+    "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/ROOT_BUILD_GO_V1.json",
+    "sha256": "60b719b37578be83baa9260ab707801bd5c41ed8bf12e9cca10cd4e1e95ebb54",
+    "size": 1815,
+    "text": "{\n  \"schema\": \"hepta.mem.direct-quarter.build-scope.v1\",\n  \"decision\": \"GO\",\n  \"request_id\": \"cell-fcf2-mem-direct-quarter-build-v1\",\n  \"stage\": \"build\",\n  \"wrapper_sha256\": \"91d571f776846070b3e16b5e8968bb8fd538ea28f9e48dfa164b92c2d578407a\",\n  \"source_manifest_sha256\": \"25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e\",\n  \"render_receipt_sha256\": \"5e8769b8729dbd8707cb2f020e6705b01637175187e1abcf0e404cde59604ad4\",\n  \"prepared_sha256\": \"f90bda06e2956520699ba27b90486bd5b0e8a96c495cb754094c522b1fada0d8\",\n  \"compiler_f0_max\": 1,\n  \"application_f0_max\": 0,\n  \"new_render_max\": 0,\n  \"provider\": \"colab\",\n  \"account\": \"qiqian\",\n  \"resource_profile\": \"private-ml-cpu600-as16g-art96m-v1\",\n  \"wrapper_wall_seconds\": 300,\n  \"provider_wall_seconds\": 600,\n  \"prerequisites\": [\n    \"root full source/contract/request review\",\n    \"exact actual GO FilePin in normal private manifest\",\n    \"fresh normal plan on fixed account\"\n  ],\n  \"subsequent_application_authorized\": false,\n  \"automatic_retry\": false,\n  \"unknown_policy\": \"Stop and reconcile the original request; no replacement execution.\",\n  \"root_review\": {\n    \"full_wrapper_source_reviewed\": true,\n    \"contract_and_request_reviewed\": true,\n    \"actual_render_commit\": \"77ecd4b9f9e4c8ed82dc9155597ef75e481b3d04\",\n    \"actual_render_job\": \"1a2a6e7ef0f-d253-19547\",\n    \"metadata_freeze_job\": \"1a2a6f278cc-d253-196ad\",\n    \"metadata_freeze_exit\": 0,\n    \"source_files\": 23,\n    \"compiler_source_files\": 254,\n    \"private_packages_bytes\": 1360254,\n    \"unknown_count_policy\": \"A dispatched or possibly dispatched compiler remains [0,1] without the complete original return; no automatic replacement.\",\n    \"application_admission\": \"Actual resulting ELF, frames and maximal call stack must be reviewed before any separate 33+6 application request.\"\n  }\n}\n",
+    "version": "66306:51043999:1815:1798097477943859504:1798097477943859504"
+  },
+  "root_cause": {
+    "installed_router": {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_base.py",
+      "bytes": 131364,
+      "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+      "function": "read_private_manifest",
+      "source_lines": "170-216; exact rejection 187-191; plan caller1262 before intent1264"
+    },
+    "predicate": "value.get('owning_task') != request_id",
+    "actual_owning_task": "fcf2-mem-direct-quarter-cloud-build-v1-20261223",
+    "actual_request_id": "cell-fcf2-mem-direct-quarter-build-v1",
+    "error_code": "PRIVATE_INPUT_MANIFEST_INVALID",
+    "independent_second_enforcement": {
+      "source_pin": {
+        "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/colab_private_cpu600.py",
+        "bytes": 16064,
+        "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+      },
+      "function": "declaration(raw, task_id)",
+      "predicate": "value['owning_task'] == task_id",
+      "route": "colab_private_plan chooses CPU600 then plan_contract(raw, request_id)"
+    }
+  },
+  "other_declaration_fields": {
+    "exact_top_level_set": true,
+    "schema_matches": true,
+    "is_private_boolean_true": true,
+    "license_name_matches_pattern": true,
+    "exact_file_field_sets": true,
+    "distinct_allowed_names": true,
+    "total_bytes_exact": 1362069,
+    "files": 4,
+    "largest_file_bytes": 1300028,
+    "cpu600_file_limit": 4194304,
+    "cpu600_total_limit": 8388608,
+    "cpu600_bundle_limit": 9437184,
+    "scope": "Static declaration comparison only; not a claim that future plan/resource admission is guaranteed."
+  },
+  "minimal_proposal": {
+    "do_not_overwrite_original": true,
+    "new_manifest_only_delta": {
+      "owning_task": "cell-fcf2-mem-direct-quarter-build-v1"
+    },
+    "unchanged": [
+      "four input bytes/SHA/path/name entries",
+      "total_bytes1362069",
+      "ROOT_BUILD_GO bytes/SHA",
+      "CLOUD_BUILD_V1.py",
+      "23 scientific source files",
+      "R1 render originals",
+      "SDK and resource limits",
+      "account/profile/request id"
+    ],
+    "root_owns_revised_manifest_and_any_new_plan": true
+  },
+  "responsibility": "The neuroscience schema example used a descriptive task label without checking the installed invariant owning_task == request_id. Old successful manifest structure was read, but that semantic equality was omitted. This error is retained; no SDK bypass is proposed.",
+  "observed_stage": "Router manifest validation, before its new intent construction in the inspected plan path.",
+  "executed_during_this_review": {
+    "SDK_import": 0,
+    "plan": 0,
+    "allocate": 0,
+    "compiler": 0,
+    "application": 0,
+    "Reader": 0,
+    "formal_data": 0
+  },
+  "source_edits": 0
+}

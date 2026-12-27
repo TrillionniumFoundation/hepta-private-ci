@@ -1,0 +1,129 @@
+{
+  "schema": "cusp_renewal_first_order_vjp_v1",
+  "scope": "Fixed deterministic path, time grid, refractory and cutoff; CPU float64; derivative of finite positive-weight quadrature only.",
+  "times": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "nodes": 128,
+  "cutoff": 4,
+  "mass_tolerance": 1e-8,
+  "array_budget_bytes": 67108864,
+  "initial_margin": 0.18,
+  "reset_margin": 0.12,
+  "drift": 0.02,
+  "sigma": 0.3,
+  "cases": [
+    {
+      "name": "hump_with_reset",
+      "refractory": 0.2,
+      "boundary": [
+        0.12,
+        0.135,
+        0.15,
+        0.145,
+        0.135,
+        0.12,
+        0.1,
+        0.11,
+        0.12
+      ]
+    },
+    {
+      "name": "flat_no_reset",
+      "refractory": 1,
+      "boundary": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    }
+  ],
+  "upstream": [
+    0.3,
+    0.2,
+    -0.4,
+    0.1,
+    0.35,
+    -0.2,
+    0.1,
+    0.25,
+    -0.15
+  ],
+  "objectives": [
+    "signed intensity projection",
+    "cusp-corrected mean count"
+  ],
+  "central_difference_steps": [
+    0.000001,
+    5e-7
+  ],
+  "finite_difference_absolute_tolerance": 5e-7,
+  "finite_difference_relative_tolerance": 0.000002,
+  "bridge_absolute_tolerance": 2e-12,
+  "bridge_relative_tolerance": 2e-12,
+  "invariances": {
+    "boundary_shift": 0.7,
+    "drift_and_boundary_velocity_shift": 0.04,
+    "value_absolute_tolerance": 2e-12,
+    "gradient_identity_absolute_tolerance": 2e-10
+  },
+  "directional": {
+    "case": "hump_with_reset",
+    "intervals": 16,
+    "nodes": 192,
+    "upstream": "cos(0.7 * arange(number_of_times))",
+    "count_upstream": 0.35,
+    "direction": "sin(arange(number_of_physical_coordinates) + 0.4) / sqrt(number_of_physical_coordinates)"
+  },
+  "contracts": [
+    "Full-coordinate finite differences for both paths and both objectives at both fixed steps",
+    "Forward intensity and count agree with the separately frozen cusp wrapper",
+    "Flat no-reset: beta is zero, reset-margin gradients are zero, recursive beta adjoint is zero, direct count beta boundary chain exceeds 1e-6",
+    "Hump: intensity objective recursive beta adjoint and count reset-margin gradient each exceed 1e-6",
+    "A budget equal to the old estimate rejects the new additional adjoint workspace",
+    "Trainable times, refractory and cutoff reject",
+    "Negative corrected weights reject before cohort evaluation",
+    "Torch in-place input mutation is rejected by version checking",
+    "An attempted second derivative raises RuntimeError"
+  ],
+  "one_step_torch": {
+    "case": "hump_with_reset",
+    "target_reset_margin": 0.15,
+    "learning_rate": 0.001,
+    "loss": "0.5 * (corrected_count - fixed_family_target_count)^2",
+    "updates": 1,
+    "acceptance": "finite positive updated reset margin and strictly decreased finite loss"
+  },
+  "execution": {
+    "threads": 1,
+    "publish_sources_before_execution": true,
+    "retain_all_stencils_and_failures": true,
+    "atomic_stage_checkpoints": true,
+    "new_monte_carlo": false,
+    "performance_claim": false,
+    "bytecode_cache_disabled": true
+  },
+  "not_supported": [
+    "second derivatives",
+    "GPU",
+    "trainable time nodes or delay",
+    "derivatives of rejection boundaries",
+    "continuum-gradient error bounds",
+    "mass conservation of the corrected map",
+    "production network training"
+  ]
+}

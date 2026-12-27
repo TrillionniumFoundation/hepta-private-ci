@@ -1,0 +1,50 @@
+{
+  "automatic_retry": false,
+  "date": "2026-12-20",
+  "inputs": {
+    "BP4": {
+      "bytes": 17592,
+      "path": "/tmp/wsp601614-closed2288-necessary-outer-preparation-20261218-v2/inputs/BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "R": {
+      "bytes": 17592,
+      "path": "/tmp/wsp601614-closed2288-necessary-outer-preparation-20261218-v2/inputs/R.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "combined": {
+      "bytes": 933616,
+      "path": "/tmp/wsp601614-closed2288-necessary-outer-preparation-20261218-v2/recovered_capture16/verified_originals/output/COMBINED2288_PROTECTED_INPUTS.private.npz",
+      "sha256": "02713e60d9a4bad094adbb36e48ae9fbbb96b82d47694303e12f4c68434200cd"
+    },
+    "comparison_ids": {
+      "bytes": 20504,
+      "path": "/tmp/wsp601614-closed2288-necessary-outer-preparation-20261218-v2/preflight_output/ROW_IDENTITIES.npz",
+      "sha256": "57d71ec860934efd697599c2b98e28fcead7ed590bacff5d8abfe19ebc5e7cd0"
+    },
+    "marginals": {
+      "bytes": 1408,
+      "path": "/tmp/wsp601614-closed2288-necessary-outer-execution-20261218-v1/output/RAW_INEQUALITY_MARGINALS.npz",
+      "sha256": "1a43e6220e21d2d3b281e14beb5514ddff933d12af0ee37900c1b7e0d535e132"
+    },
+    "proof": {
+      "bytes": 18810,
+      "path": "/tmp/wsp601614-closed2288-necessary-outer-execution-20261218-v1/output/EXACT_SEPARATION_CERTIFICATE.json",
+      "sha256": "1d70a5171744719a614e1f23469e129dd942fbcf15e87e5b9fdb08e9512f9de7"
+    }
+  },
+  "limits": {
+    "AS_bytes": 268435456,
+    "CPU_seconds": 10,
+    "output_file_bytes": 1048576,
+    "wall_scope": "30-second alarm covers input decoding, exact reconstruction and input post-hash only; INTENT creation/fsync and final RESULT serialization/fsync are outside that alarm. Overall elapsed time is reported, not falsely capped.",
+    "wall_seconds": 30
+  },
+  "maximum_executions": 1,
+  "new_model_solver_world_candidate_weight_write": 0,
+  "output_directory": "/workspace/scratch/601614ff46a5/research_resume20/raw2288_independent_replay_output",
+  "saved_score_first_argmax_replays": 2288,
+  "schema": "hepta.raw-input-2288-independent-replay.v1",
+  "scope": "Reconstruct all comparison identities and 99 supported exact RHS directly from original H/scores/masks/labels and actual F32 BP4/R; never read the compiled RHS system. Exact polynomial separation under inherited original gamma100 arithmetic.",
+  "worker_sha256": "41cbd97fbb8315b866aaeb1ace1dab4bc35c57ecfdf704b8c136259ea5040a6b"
+}

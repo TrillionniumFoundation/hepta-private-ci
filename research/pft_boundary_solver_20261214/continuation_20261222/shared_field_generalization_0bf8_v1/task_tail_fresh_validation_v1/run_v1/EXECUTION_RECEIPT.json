@@ -1,0 +1,296 @@
+{
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/source/tail_evaluate.py",
+        "--out",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/run_v1",
+        "--binding",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/source/BINDING.json",
+        "--binding-sha256",
+        "6aeca9e45c8b77c1043f26f378bd37435ca4bcae85c04a6e98129f050b58da4a",
+        "--old-coefficients",
+        "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2/COEFFICIENTS.npz",
+        "--tail-coefficients",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-tail-0bf8-20261222-stage-a-v1/run_v1/COEFFICIENTS.npz",
+        "--selection",
+        "/home/qian-qi/HeptaRuntimeTasks/pft-tail-0bf8-20261222-stage-a-v1/run_v1/SELECTION.json"
+      ],
+      "created_unix_ms": 1797997192785,
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/source",
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "PFT_FROZEN_COMMIT",
+        "PFT_READONLY_DATASET_CACHE",
+        "PFT_READONLY_MODEL_CACHE",
+        "PYTHONHASHSEED"
+      ],
+      "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a0fbe651-d253-f161",
+      "idempotency_key": "pft-0bf8-tail-fresh-validation-B-v1-17059b5e",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0fbe651-d253-f161",
+      "request_digest": "7e7514870a7de1964fdb19679b63a2b286db7932fafaa28b79effe2d32675660",
+      "request_fingerprint": 9112211991283229000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a0fbe651-d253-f161"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a0fbe651-d253-f161"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1797997201304,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a0fbe651-d253-f161",
+    "launch_nonce": "ae2395bc4d6dfc1f34f23386deafb1ba",
+    "log_bytes": {
+      "stderr": {
+        "seen": 145,
+        "stored": 145
+      },
+      "stdout": {
+        "seen": 108,
+        "stored": 108
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "audit_recorded": true,
+    "job_id": "1a2a0fbe651-d253-f161",
+    "stderr": {
+      "bytes_hex": "0d4c6f6164696e6720776569676874733a20202030257c202020202020202020207c20302f3736205b30303a30303c3f2c203f69742f735d0d4c6f6164696e6720776569676874733a20313030257ce29688e29688e29688e29688e29688e29688e29688e29688e29688e296887c2037362f3736205b30303a30303c30303a30302c2031363831322e363169742f735d0a",
+      "eof": true,
+      "next_offset": 145,
+      "offset": 0,
+      "size": 145,
+      "text": "\rLoading weights:   0%|          | 0/76 [00:00<?, ?it/s]\rLoading weights: 100%|██████████| 76/76 [00:00<00:00, 16812.61it/s]\n"
+    },
+    "stdout": {
+      "bytes_hex": "7b22636f6d707574655f737563636565646564223a20747275652c202264656c69766572795f636f6d706c657465223a20747275652c20227072696d6172795f73756363657373223a2066616c73652c202261727469666163745f6279746573223a20363036353433337d0a",
+      "eof": true,
+      "next_offset": 108,
+      "offset": 0,
+      "size": 108,
+      "text": "{\"compute_succeeded\": true, \"delivery_complete\": true, \"primary_success\": false, \"artifact_bytes\": 6065433}\n"
+    }
+  },
+  "source_stage": {
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "import sys,json,pathlib,hashlib,ast,os; d=json.load(sys.stdin); root=pathlib.Path(d['root']); root.mkdir(parents=True,exist_ok=False); out={};\nfor name,text in d['files'].items():\n raw=text.encode('utf-8'); ast.parse(text) if name.endswith('.py') else None\n with (root/name).open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\n out[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\nprint(json.dumps({'source_commit':d['source_commit'],'root':str(root),'files':out,'numerical_execution':False},sort_keys=True))\n"
+        ],
+        "created_unix_ms": 1797996740998,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2a0f50186-d253-f029",
+        "idempotency_key": "pft-0bf8-tail-validation-stage-f9e1884f-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0f50186-d253-f029",
+        "request_digest": "856b70c1d952ea9af672134b96e3c11b48658cc97e3f7061e18c1c62304af916",
+        "request_fingerprint": 9613901807429544000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2a0f50186-d253-f029"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a0f50186-d253-f029"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "terminal": {
+      "at_unix_ms": 1797996741447,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0f50186-d253-f029",
+      "launch_nonce": "e32129653a4475a471ac4c2e6e7d3ac4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 752,
+          "stored": 752
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "streams": {
+      "audit_recorded": true,
+      "job_id": "1a2a0f50186-d253-f029",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b2266696c6573223a207b2250524f544f434f4c2e6a736f6e223a207b226279746573223a20363834392c2022736861323536223a202264326466323136633465643838633431303035373936633334373532663637646165626434376137613162326134383933336432613530366431383933363561227d2c2022524541444d455f5a482e6d64223a207b226279746573223a20323631302c2022736861323536223a202236393039656437333232396561316665366431386130366335366636663162613931373731623466393861333466663137373237363432333366363062376662227d2c2022646174615f6d6f64656c2e7079223a207b226279746573223a20353834332c2022736861323536223a202235323361336237316661663632336339313730663732396432333231626139613933323166303465393434316433323635336233646431373038623032633931227d2c20226f626a6563746976652e7079223a207b226279746573223a20353230302c2022736861323536223a202235313164383335323761366630613230323933623963653561316263653962303765636138393066303863323235316636326233393034313434326634376530227d2c20227461696c5f6576616c756174652e7079223a207b226279746573223a2032303832362c2022736861323536223a202262306266306538313036616438656330323761633765663934663263353135386663313336393835346432653666386365613931643530633563613037666532227d7d2c20226e756d65726963616c5f657865637574696f6e223a2066616c73652c2022726f6f74223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d7461696c2d76616c69646174696f6e2d306266382d32303236313232322d76312f736f75726365222c2022736f757263655f636f6d6d6974223a202266396531383834666435303635376438383638316332346330363039363962663432383566383039227d0a",
+        "eof": true,
+        "next_offset": 752,
+        "offset": 0,
+        "size": 752,
+        "text": "{\"files\": {\"PROTOCOL.json\": {\"bytes\": 6849, \"sha256\": \"d2df216c4ed88c41005796c34752f67daebd47a7a1b2a48933d2a506d189365a\"}, \"README_ZH.md\": {\"bytes\": 2610, \"sha256\": \"6909ed73229ea1fe6d18a06c56f6f1ba91771b4f98a34ff1772764233f60b7fb\"}, \"data_model.py\": {\"bytes\": 5843, \"sha256\": \"523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91\"}, \"objective.py\": {\"bytes\": 5200, \"sha256\": \"511d83527a6f0a20293b9ce5a1bce9b07eca890f08c2251f62b39041442f47e0\"}, \"tail_evaluate.py\": {\"bytes\": 20826, \"sha256\": \"b0bf0e8106ad8ec027ac7ef94f2c5158fc1369854d2e6f8cea91d50c5ca07fe2\"}}, \"numerical_execution\": false, \"root\": \"/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/source\", \"source_commit\": \"f9e1884fd50657d88681c24c060969bf4285f809\"}\n"
+      }
+    }
+  },
+  "binding_stage": {
+    "start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-c",
+          "import sys,pathlib,hashlib,json,os; raw=sys.stdin.buffer.read(); p=pathlib.Path(sys.argv[1]);\nwith p.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\nprint(json.dumps({'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'path':str(p),'numerical_execution':False}))",
+          "/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/source/BINDING.json"
+        ],
+        "created_unix_ms": 1797997174596,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2a0fb9f44-d253-f158",
+        "idempotency_key": "pft-0bf8-tail-B-binding-17059b5e-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0fb9f44-d253-f158",
+        "request_digest": "b7c717806936facd9d6733f8e53a2cb9a0973d004b8eadf731d48ba354cd3d24",
+        "request_fingerprint": 13242579069594696000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2a0fb9f44-d253-f158"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a0fb9f44-d253-f158"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "terminal": {
+      "at_unix_ms": 1797997175060,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0fb9f44-d253-f158",
+      "launch_nonce": "7a38e7de938e3c758ea7b4fd5a7f1f06",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 224,
+          "stored": 224
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "streams": {
+      "audit_recorded": true,
+      "job_id": "1a2a0fb9f44-d253-f158",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b226279746573223a20313134342c2022736861323536223a202236616563613965343563386237376331303433663236663337386264333734333563613462636165383563303461366539383132396630353062353864613461222c202270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d7461696c2d76616c69646174696f6e2d306266382d32303236313232322d76312f736f757263652f42494e44494e472e6a736f6e222c20226e756d65726963616c5f657865637574696f6e223a2066616c73657d0a",
+        "eof": true,
+        "next_offset": 224,
+        "offset": 0,
+        "size": 224,
+        "text": "{\"bytes\": 1144, \"sha256\": \"6aeca9e45c8b77c1043f26f378bd37435ca4bcae85c04a6e98129f050b58da4a\", \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-tail-validation-0bf8-20261222-v1/source/BINDING.json\", \"numerical_execution\": false}\n"
+      }
+    }
+  }
+}

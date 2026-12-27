@@ -1,0 +1,247 @@
+--- published_direct/run_realize.py
++++ gradient/run_training.py
+@@ -1,8 +1,7 @@
+-"""One frozen, bounded actual terminal-row realization attempt.
+-
+-Only retained development data, fixed CB-v2 targets, and a private parameter
+-image are used. No encoder, first-layer call, gradient, new law, live write,
+-holdout read, or production adoption occurs.
++"""One frozen GD/Adam comparison on the same64 targets and49-word ball.
++
++This performs gradient training on previously exposed development data.
++No fresh entropy, new encoder pass, or original/live weight write occurs.
+ """
+ from collections import defaultdict
+ from fractions import Fraction as F
+@@ -21,11 +20,7 @@
+ HERE=Path(__file__).resolve().parent
+ THREADS=("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS",
+          "NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS","BLIS_NUM_THREADS")
+-CODE_BINDINGS=("run_realize.py","realize_core.py","realize_io.py","owned_shadow.py",
+-               "qualify.py","PROTOCOL.json","policy_core.py","retained_io.py",
+-               "resume_ir.py","CB_V2_PROTOCOL.json","CB_V2_SOURCE_LOCK.json",
+-               "qual_projection.py","qual_route_t6.py","qual_terminal_substitution.py",
+-               "qual_objective.py")
++CODE_BINDINGS=("run_training.py","gradient_core.py","gradient_validation.py","qualify_gradient.py","PROTOCOL_FROZEN.json","run_realize.py","realize_core.py","realize_io.py","owned_shadow.py","qualify.py","PROTOCOL.json","policy_core.py","retained_io.py","resume_ir.py","CB_V2_PROTOCOL.json","CB_V2_SOURCE_LOCK.json","qual_projection.py","qual_route_t6.py","qual_terminal_substitution.py","qual_objective.py")
+ 
+ def need(ok,message):
+     if not ok:raise ValueError(message)
+@@ -100,7 +95,13 @@
+     core=module("realize_core",files["realize_core.py"],HERE/"realize_core.py")
+     adapter=module("realize_io",files["realize_io.py"],HERE/"realize_io.py")
+     shadow=module("owned_shadow",files["owned_shadow.py"],HERE/"owned_shadow.py")
++    training=module("gradient_core",files["gradient_core.py"],HERE/"gradient_core.py")
++    validation=module("gradient_validation",files["gradient_validation.py"],HERE/"gradient_validation.py")
+     protocol=io.parse(files["PROTOCOL.json"]);cb=io.parse(files["CB_V2_PROTOCOL.json"])
++    need(identity(files["PROTOCOL_FROZEN.json"])==protocol["frozen_gradient_protocol"],
++         "original pre-result gradient-comparison protocol bytes")
++    need(os.environ.get("PYTHONPATH")==protocol["execution"]["PYTHONPATH"],
++         "same original bound numeric dependency paths")
+     need(identity(files["CB_V2_PROTOCOL.json"])==protocol["target"]["protocol"]
+          and identity(files["CB_V2_SOURCE_LOCK.json"])==protocol["target"]["source_lock"],
+          "exact prepublished CB-v2 protocol/source identity")
+@@ -117,7 +118,7 @@
+          and F(protocol["method"]["proposal_margin_exact"])==core.PROPOSAL_MARGIN
+          and tuple(protocol["method"]["checkpoints"])==core.CHECKPOINTS
+          and protocol["method"]["sweeps"]==core.CHECKPOINTS[-1],
+-         "exact frozen solver parameters")
++         "exact shared margin/checkpoint definitions")
+     exe=protocol["execution"]
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed ROG Python")
+     original=io.source_bundle(cb["original_source"]["directory"],cb)
+@@ -202,93 +203,132 @@
+             "source_head":identity(original_head),"active_classes":len(ids),
+             "hidden48_identity":identity(common.canonical(hidden_document["active_classes"])),
+             "inactive_T6_actions_free":True,"independent_original_law_admission":64})
+-        arms=[];success=False;row_result=None
+-        def execute(name,coordinates,bias_only,primal):
+-            check()
+-            raw=core.serialize(original_head,coordinates,bias_only=bias_only)
+-            mask=core.verify_image(original_head,raw,bias_only=bias_only)
+-            pin=e.raw("private/checkpoints/"+name+".HEAD.f64",raw)
+-            back=io.read_bound(out/"private/checkpoints"/(name+".HEAD.f64"),pin,65536)
+-            need(back==raw,"whole candidate serialization/readback")
+-            shadow_name="private/shadow_"+name+".HEAD.f64"
+-            e.raw(shadow_name,original_head)
++        # Bind completed direct evidence without rerunning or altering its candidate.
++        phase="completed direct comparator identity"
++        direct={}
++        dp=protocol["direct_comparator"]
++        for name,key in (("COMPLETE.json","complete"),("MANIFEST.json","manifest"),("RESULTS.json","result")):
++            raw=io.read_bound(Path(dp["directory"])/name,dp[key],protocol["caps"]["input_file_bytes"])
++            e.raw("direct_reference/"+name,raw);direct[name]=io.parse(raw)
++            cost["direct_reference_files_read"]+=1;cost["direct_reference_bytes_read"]+=len(raw)
++        need(direct["COMPLETE.json"]["results"]==dp["result"]
++             and direct["COMPLETE.json"]["manifest"]==dp["manifest"],
++             "completed direct result/manifest links")
++        dr=direct["RESULTS.json"]
++        need(dr["status"]=="ACTUAL_F64_TERMINAL_OPTIMUM_WITNESS"
++             and dr["source_lock"]==dp["source_lock"]
++             and dr["source_head"]==identity(original_head)
++             and dr["target_v2_complete"]==protocol["target"]["complete"]
++             and dr["target_active_assignment"]==target["active_assignment_identity"],
++             "same completed direct target/source")
++        direct49=[x for x in dr["serialized_actual_arms"] if x["name"]=="NEW49_ROW_BALL"]
++        need(len(direct49)==1 and direct49[0]["candidate"]==dp["candidate"]
++             and direct49[0]["active_targets_match"] is True
++             and direct49[0]["development_gate"]==target["full_witness"]["gate"],
++             "unique immutable direct49 comparator, no candidate selection")
++        arms=[]
++        for name in ("GD","ADAM"):
++            check();phase="fixed "+name+" gradient training"
++            trace=[]
++            def attempted(record):
++                cost["gradient_steps_attempted"]+=1
++            def record_step(record):
++                trace.append(record)
++                if record["status"]=="VALID_IN_BALL_ITERATE":
++                    cost["gradient_parameter_updates_completed"]+=1
++            def record_checkpoint(record):
++                e.save("private/"+name+"/checkpoint_"+str(record["step"]).zfill(4)+".json",record)
++            try:
++                fitted=training.fit(np,core,problem,original_head,name,
++                    emit_step=record_step,emit_checkpoint=record_checkpoint,check=check,
++                    emit_attempt=attempted)
++            finally:
++                e.save("private/"+name+"/STEP_TRACE.json",trace)
++            e.save("private/"+name+"/METHOD_RESULT.json",fitted)
++            chosen=fitted["candidate"]
++            raw=core.serialize(original_head,chosen)
++            mask=core.verify_image(original_head,raw)
++            need(identity(raw)["sha256"]==fitted["candidate_sha256"],"chosen complete payload SHA")
++            pin=e.raw("private/"+name+"/SELECTED.HEAD.f64",raw)
++            need(io.read_bound(out/("private/"+name+"/SELECTED.HEAD.f64"),pin,65536)==raw,
++                 "selected complete bytes read back")
++            phase="actual "+name+" candidate all-row/all-root/inverse"
++            shadow_path="private/"+name+"/SHADOW.HEAD.f64"
++            e.raw(shadow_path,original_head)
+             def validate(observed):
+-                need(identity(observed)==pin and observed==raw,"callback consumes actual candidate image")
+-                return adapter.candidate_forward_and_roots(
++                need(observed==raw and identity(observed)==pin,"callback uses actual current candidate bytes")
++                return validation.evaluate_fixed_candidate(
+                     np,observed,original_head,worlds,by_id,target,core,modules,cost,check)
+-            result,receipt=shadow.cycle(out/shadow_name,original_head,raw,validate)
++            actual,receipt=shadow.cycle(out/shadow_path,original_head,raw,validate)
+             need(receipt["inverse_restored"] is True
+-                 and receipt["restored"]==identity(original_head),"verified private inverse")
++                 and receipt["restored"]==identity(original_head),"candidate private inverse complete")
+             cost["private_candidate_applications_completed"]+=1
+             cost["private_inverse_restorations_completed"]+=1
++            need(actual["original64_root_evaluations"]==64,"no target-mismatch early root skip")
+             need(io.read_bound(head_pin["path"],head_pin["pin"],65536)==original_head,
+-                 "original head source still byte-identical")
+-            details={"name":name,"candidate":pin,"mask_and_budget":mask,
+-                     "exact_real_admission":primal,"actual_validation":result,
++                 "original source untouched")
++            details={"method":name,"candidate":pin,"optimization":fitted,
++                     "mask_and_budget":mask,"actual_validation":actual,
+                      "private_apply_inverse":receipt,"production_adoption":False}
+-            e.save("private/arms/"+name+".json",details)
+-            summary={"name":name,"candidate":pin,"mask_and_budget":mask,
+-                     "actual_validation_status":result["status"],
+-                     "active_targets_match":result["matches_all_active_targets"],
+-                     "actual_cached_hidden_rows":result["actual_cached_hidden_rows"],
+-                     "original64_root_evaluations":result["original64_root_evaluations"],
+-                     "development_gate":result["development_gate"],
+-                     "private_source_restored":receipt["restored"],
+-                     "source_and_protected_bytes_unchanged":True,
+-                     "production_adoption":False}
+-            arms.append(summary)
+-            return result["status"]=="ACTUAL_F64_WEIGHT_WITNESS_OF_EXACT_COMMON_POLICY_OPTIMUM"
+-        phase="original scalar-bias real interval"
+-        scalar=core.bias_interval(problem)
+-        e.save("private/SCALAR_REAL_INTERVAL.json",scalar)
+-        if scalar["candidate"] is not None:
+-            phase="actual scalar candidate apply/forward/root/inverse"
+-            success=execute("ORIGINAL_BIAS_ONLY",scalar["candidate"],True,scalar["admission"])
+-        if not success:
+-            phase="finite49-dimensional convex proposal"
+-            def emit(record):e.save("private/qp/checkpoint_"+str(record["sweep"]).zfill(4)+".json",record)
+-            row_result=core.solve(np,problem,emit,check)
+-            e.save("private/ROW_PROPOSAL.json",row_result)
+-            cost["closed_form_dual_coordinate_updates"]=row_result["coordinate_updates"]
+-            if row_result["candidate"] is not None:
+-                phase="actual49-word candidate apply/forward/root/inverse"
+-                success=execute("NEW49_ROW_BALL",row_result["candidate"],False,row_result["admission"])
++            e.save("private/"+name+"/ARM_RESULT.json",details)
++            arms.append({"method":name,"candidate":pin,"optimizer_status":fitted["status"],
++                "selected_step":fitted["selected_step"],
++                "gradient_steps_attempted":fitted["gradient_steps_attempted"],
++                "gradient_steps_completed":fitted["gradient_steps_completed"],
++                "projection_steps":fitted["projection_steps"],
++                "projection_nextafter_adjustments":fitted["projection_nextafter_adjustments"],
++                "checkpoint_steps":fitted["checkpoint_steps"],
++                "method_wall_seconds":fitted["method_wall_seconds"],
++                "method_cpu_seconds":fitted["method_cpu_seconds"],
++                "exact_admission":fitted["exact_admission"],
++                "mask_and_budget":mask,
++                "matches_all_active_targets":actual["matches_all_active_targets"],
++                "active_target_mismatch_rows":len(actual["active_target_mismatch_rows"]),
++                "actual_cached_hidden_rows":actual["actual_cached_hidden_rows"],
++                "original64_root_evaluations":actual["original64_root_evaluations"],
++                "development_gate":actual["development_gate"],
++                "realizes_common_policy_optimum":actual["realizes_common_policy_optimum"],
++                "private_source_restored":receipt["restored"],
++                "quality_used_for_candidate_selection":False,
++                "production_adoption":False})
+         modules["projection"].verify_prepared(prepared)
+         need(identity(common.canonical(parent))==modules["projection"].PARENT,
+              "complete original parent object unmodified")
+         need(io.read_bound(head_pin["path"],head_pin["pin"],65536)==original_head,
+-             "original source branch unchanged after all arms")
++             "original source branch unchanged")
+         need(io.source_bundle(cb["original_source"]["directory"],cb)==original
+              and package(expected)[0]==files,"all old/new source files unchanged")
+         after=numeric.numeric_profile(np,binding["numeric_profile"])
+-        need(before==after,"exact original numerical runtime unchanged")
+-        e.save("NUMERIC_PROFILE_AFTER.json",after)
+-        check()
+-        result={"schema":"hepta.wsp.r22.terminal-weight-realization.result.v1",
+-                "status":"ACTUAL_F64_TERMINAL_OPTIMUM_WITNESS" if success else "WEIGHT_REALIZATION_UNRESOLVED",
++        need(before==after,"same numerical runtime after both optimizers")
++        e.save("NUMERIC_PROFILE_AFTER.json",after);check()
++        result={"schema":"hepta.wsp.r22.terminal49-gradient-comparison.result.v1",
++                "status":"COMPLETE_FIXED_GD_ADAM_COMPARISON",
+                 "source_lock":package_pin,"protocol":identity(files["PROTOCOL.json"]),
+-                "source_head":identity(original_head),"target_v2_complete":protocol["target"]["complete"],
++                "frozen_gradient_protocol":identity(files["PROTOCOL_FROZEN.json"]),
++                "source_head":identity(original_head),
++                "target_v2_complete":protocol["target"]["complete"],
+                 "target_active_assignment":target["active_assignment_identity"],
+-                "scalar_interval_status":scalar["status"],
+-                "expanded_row_status":"SKIPPED_NARROWER_SCALAR_ALREADY_REALIZES_OPTIMUM" if row_result is None else row_result["status"],
+-                "serialized_actual_arms":arms,
+-                "actual_shared_weight_witness":success,
+-                "minimum_norm_global_optimality_claimed":False,
+-                "new_family_distinct_from_original_bias_profile":True,
+-                "all_physical_F64_parameter_infeasibility_claimed":False,
+-                "original_encoder_or_first_layer_calls":0,"backprop_calls":0,
+-                "gradient_training_steps":0,"new_graph_or_DP_or_occupancy_calls":0,
+-                "new_holdout":False,"production_writes":0,"automatic_adoption":False,
++                "gradient_arms":arms,"fixed_direct49":direct49[0],
++                "fixed_direct_result":dp["result"],"direct_prior_counts":dr["counts"],
++                "direct_prior_total_wall_seconds":dr["scientific_seconds"],
++                "direct_prior_total_cpu_seconds":dr["cpu_seconds"],
++                "direct_QP_only_timing":None,
++                "direct_QP_only_timing_note":"Not separately measured in the completed direct job; not inferred or rerun.",
++                "direct_original_scalar_and_v1_import_failure_costs_remain_retained":True,
++                "objectives_differ":"Hard-halfspace min-norm QP versus full-batch squared-hinge projected gradients; same targets, coordinates and budget.",
+                 "counts":dict(cost),"scientific_seconds":time.monotonic()-start,
+                 "cpu_seconds":time.process_time()-cpu_start,
+                 "peak_rss_bytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+-                "scope":"Actual F64 final-head on old cached projected hidden; fixed original A prefix and original64 whole-law root gates. Does not certify a full new encoder forward, new data, production, or all-network optimum."}
++                "gradient_training":True,"new_encoder_or_first_layer_calls":0,
++                "new_holdout":False,"RNG_consumed":False,"production_writes":0,
++                "automatic_adoption":False,
++                "scope":"Posthoc old development data, all cached4x48 rows and original64 exact root laws. No fresh32, full encoder, all-model optimum or effect attributed solely to absence/presence of gradients."}
+         e.complete(result)
+         print(json.dumps({"status":result["status"],"result":e.files["RESULTS.json"],
+               "complete":e.files["COMPLETE.json"],"counts":dict(cost),
+               "seconds":result["scientific_seconds"]},sort_keys=True),flush=True)
+     except BaseException as error:
+-        failed={"status":"FAILED_OR_INCOMPLETE_NO_FALSE_WEIGHT_OR_QUALITY_CLAIM",
++        failed={"status":"FAILED_OR_INCOMPLETE_NO_FALSE_COMPARISON_CLAIM",
+                 "phase":phase,"error_type":type(error).__name__,"error":str(error),
+                 "traceback":traceback.format_exc(),"counts":dict(cost),
+                 "source_lock":package_pin,"production_writes":0,"automatic_retry":False}

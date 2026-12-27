@@ -1,0 +1,54 @@
+{
+  "after_review_exec_command": {
+    "cmd": "/usr/bin/timeout --signal=TERM --kill-after=5 120 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /workspace/scratch/601614ff46a5/wsp_gpt_discovery_v4_implementation/qualification/qualify_local_once.py --output /workspace/scratch/601614ff46a5/wsp_gpt_discovery_v4_implementation/qualification/actual_v1",
+    "max_output_tokens": 5000,
+    "workdir": "/workspace/scratch/601614ff46a5",
+    "yield_time_ms": 1000
+  },
+  "cloud_calls_authorized_by_this_request": 0,
+  "command_argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5",
+    "120",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/601614ff46a5/wsp_gpt_discovery_v4_implementation/qualification/qualify_local_once.py",
+    "--output",
+    "/workspace/scratch/601614ff46a5/wsp_gpt_discovery_v4_implementation/qualification/actual_v1"
+  ],
+  "editor_calls_authorized_by_this_request": 0,
+  "output_directory": "/workspace/scratch/601614ff46a5/wsp_gpt_discovery_v4_implementation/qualification/actual_v1",
+  "protocol": {
+    "bytes": 2866,
+    "path": "PROTOCOL_FINITE_QUALIFICATION.json",
+    "sha256": "9f2a07eb54e7ae2fc72bb4c3035318ec842468c0c45eeb0febdf0776d0d497d0"
+  },
+  "schema": "wsp-v4-finite-local-qualification-request-v1",
+  "single_invocation": true,
+  "source_files": [
+    {
+      "bytes": 24606,
+      "path": "source/bounded_dag.py",
+      "sha256": "431982edcddbb37995bb6e4218c5f8b24509ad49a020d36d5786c76eb4bca8d0"
+    },
+    {
+      "bytes": 14934,
+      "path": "source/candidate_words.py",
+      "sha256": "066f4deb47f62e3e9abeafdc99ac8e09bdc2329079ae2536db29acb619de8644"
+    },
+    {
+      "bytes": 13797,
+      "path": "source/run_graph_once.py",
+      "sha256": "b7c894a8e438a66c671b5f501d963f44cf8e90b20a9970ebeb3e7d5686817d44"
+    },
+    {
+      "bytes": 27117,
+      "path": "qualification/qualify_local_once.py",
+      "sha256": "e06a245c2822ec6eb1e42496c026145d40851765016390e36c4cc80b249d2234"
+    }
+  ],
+  "status": "AWAITING_ROOT_SOURCE_REVIEW",
+  "target_calls_authorized_by_this_request": 0,
+  "working_directory": "/workspace/scratch/601614ff46a5"
+}

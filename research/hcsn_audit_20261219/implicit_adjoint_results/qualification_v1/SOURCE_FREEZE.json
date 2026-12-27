@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn.coupled-implicit-adjoint.freeze.v1",
+  "sources": [
+    {
+      "path": "research/hcsn_audit_20261219/implicit_adjoint.py",
+      "bytes": 19578,
+      "git_blob": "0ea0857c2e2ff00e78c96fa4267826d798bf2bd5",
+      "sha256": "25c1dce16ee814e5af5ca70aa74116e9afd36c4652facade958eaca30bbe3777"
+    },
+    {
+      "path": "research/hcsn_audit_20261219/coupled_renewal.py",
+      "bytes": 7440,
+      "git_blob": "50293bb0f14a134bb961617a7bedf84ccbce6df7",
+      "sha256": "e20a26c6f282684ee0746fb2381de0b45b156c03ae752b4ea10389dfc3f330a3"
+    }
+  ],
+  "static_report_git_blob": "c885782dd6de025422b488bf2492210f3d91aeb3",
+  "protocol_location": "PROTOCOL literal in the frozen source",
+  "case_grid_count": 8,
+  "parent_parity_count": 4,
+  "parameters": [
+    "input_offset",
+    "boundary_weight",
+    "flux_weight"
+  ],
+  "finite_difference_loss_comparisons": 48,
+  "state_jacobian_check": "One fixed directional JVP per base, not full columnwise finite differences.",
+  "nonzero_offset_working_points": 2,
+  "offset": 0.03,
+  "execution_contract": {
+    "host": "rog",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "threads": 1
+  },
+  "observed_environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "machine": "x86_64"
+  },
+  "scope": "Fixed-grid fixed-Gauss controller gradients only; no training, parameter selection, delay/diffusion gradient, or continuous-gradient convergence claim.",
+  "review_qualification": "The gain nonzero threshold is below the absolute finite-difference tolerance; pass does not imply that small gain derivatives attain the relative tolerance in isolation.",
+  "scientific_execution_at_freeze": false
+}

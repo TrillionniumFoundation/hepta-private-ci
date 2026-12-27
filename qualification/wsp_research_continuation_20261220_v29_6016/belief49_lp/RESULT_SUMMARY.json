@@ -1,0 +1,192 @@
+{
+  "CPU_seconds": 1.0376421070000001,
+  "LP": {
+    "automatic_retry": false,
+    "cost": {
+      "CPU_seconds": 0.022797480000000148,
+      "wall_seconds": 0.0776507510000215
+    },
+    "finite_99_vector_available": true,
+    "fun": 0.25004681450912625,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "nit": 196,
+    "solver_optimality_exactly_verified": false,
+    "status": 0,
+    "success": true,
+    "warnings": [
+      {
+        "text": "Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.",
+        "type": "OptimizeWarning"
+      }
+    ]
+  },
+  "OOS_evaluation": false,
+  "actual_FP_Belief_domain_exclusion_admitted": false,
+  "actual_FP_head_or_action_quality_verified": false,
+  "artifact_identities": {
+    "OUTPUTS.zip": {
+      "bytes": 494611,
+      "sha256": "741db429e53de7feccd0d081fb9d501ed4070da238372c5f3d7c0bc471f9b015"
+    },
+    "RESULT": {
+      "bytes": 181221,
+      "sha256": "bf2407a0e3c776d1c17ea366e6ca32397be7caf2489d4c27d8819fe429d74e81"
+    },
+    "SUPERVISOR_RESULT": {
+      "bytes": 4650,
+      "sha256": "d24f16a832d37b4a4cc51e12f2cb091d74683aaac011147e906c1aafca173550"
+    }
+  },
+  "automatic_retry": false,
+  "candidate_posterior": {
+    "B49_delta_L2_squared": {
+      "denominator": "2305843009213693952",
+      "numerator": "4952076788925513931"
+    },
+    "B49_delta_Linf": {
+      "denominator": "33554432",
+      "numerator": "8390179"
+    },
+    "OOS_evaluation": false,
+    "Q147_checkpoint_words_unchanged": true,
+    "actual_FP_head_or_action_quality_verified": false,
+    "actual_RN32_errors_within_reserved_bounds": true,
+    "actual_head_calls": 0,
+    "all50_post_round_exact_inner_intervals_passed": true,
+    "all_exact_unrounded_planning_inequalities_passed": false,
+    "candidate": {
+      "bytes": 17592,
+      "path": "CANDIDATE_B49.safetensors",
+      "sha256": "b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb"
+    },
+    "deployment_eligible": false,
+    "full196_L2_to_original_R_squared": {
+      "denominator": "295147905179352825856",
+      "numerator": "653841012268334516341"
+    },
+    "full2288_or_NDU_verified": false,
+    "ideal_same50_original_R4_feasibility_verified": true,
+    "minimum_Linf_optimality_exactly_verified": false,
+    "non_B_checkpoint_bytes_unchanged": true,
+    "original_R4_norm_gate_passed": true,
+    "raw_solver_vector_in_frozen_bounds": true
+  },
+  "cloud_chain": {
+    "account": "qiqian",
+    "adapter_job_id": "bc8bfe71-a01f-44c5-8b2c-242ec6d9f569",
+    "early_run_unknown_FileNotFoundError_preserved": true,
+    "normal_observation_same_original_binding_recovered_succeeded": true,
+    "provider": "colab",
+    "request_id": "wsp601614-belief49-colab-20261220-v1",
+    "resource_release_confirmed": true,
+    "scientific_submit_attempts": 1,
+    "state": "COLLECTED"
+  },
+  "counts": {
+    "F32_candidate_checkpoints_created": 1,
+    "LP_calls_returned": 1,
+    "LP_calls_started": 1,
+    "actual_model_H_head_sigmoid_log_training_DP_calls": 0,
+    "atanh_terms_per_enclosure": 24,
+    "exact_baseline_logit_dot_products": 50,
+    "exact_candidate_logit_dot_products": 50,
+    "original190_comparisons_recomputed": 0,
+    "original_unknown_joint_job_touched": 0,
+    "rational_logit_endpoint_requests": 74,
+    "states": 50,
+    "unique_logit_enclosures": 73
+  },
+  "deployment_eligible": false,
+  "exit_code": 0,
+  "full2288_or_NDU_verified": false,
+  "ideal_B49_within_R4_excluded": false,
+  "ideal_same50_original_R4_feasibility_verified": true,
+  "input_sources_unchanged": true,
+  "maxrss_KiB": 82924,
+  "observed_limits": {
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "rlimits": {
+      "0": [
+        45,
+        46
+      ],
+      "1": [
+        4194304,
+        4194304
+      ],
+      "4": [
+        0,
+        0
+      ],
+      "7": [
+        64,
+        64
+      ],
+      "9": [
+        1073741824,
+        1073741824
+      ]
+    }
+  },
+  "raw_exact_planning_violation_count": 10,
+  "raw_exact_planning_violations": [
+    {
+      "constraint_index": 9,
+      "kind": "upper",
+      "owner": 357
+    },
+    {
+      "constraint_index": 15,
+      "kind": "upper",
+      "owner": 448
+    },
+    {
+      "constraint_index": 19,
+      "kind": "upper",
+      "owner": 506
+    },
+    {
+      "constraint_index": 22,
+      "kind": "lower",
+      "owner": 761
+    },
+    {
+      "constraint_index": 24,
+      "kind": "lower",
+      "owner": 796
+    },
+    {
+      "constraint_index": 35,
+      "kind": "upper",
+      "owner": 963
+    },
+    {
+      "constraint_index": 48,
+      "kind": "lower",
+      "owner": 1192
+    },
+    {
+      "constraint_index": 52,
+      "kind": "lower",
+      "owner": 1262
+    },
+    {
+      "constraint_index": 66,
+      "kind": "lower",
+      "owner": 2067
+    },
+    {
+      "constraint_index": 82,
+      "kind": "lower",
+      "owner": 2192
+    }
+  ],
+  "schema": "hepta.belief49-same50-inner-result.v1",
+  "scientific_completed": true,
+  "scientific_key": "wsp601614-belief49-colab-20261220-v1",
+  "status": "F32_IDEAL_SAME50_R4_CANDIDATE_VERIFIED",
+  "wall_seconds": 1.1936769890000392
+}

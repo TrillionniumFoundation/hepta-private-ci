@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.wsp.parent-budget-diagnostic-lock.v1",
+  "status": "locked_before_new_budget_solver_or_candidate_readout",
+  "scope": "Already opened historical R18 B/C/F; exploratory classification diagnostic, not a new holdout, not economic validation and never production adoption. No October inputs.",
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "settlement_sha256": "0f24be9610e2a9d1874c5edccb56dfae4341274d631a7d6566885c47d9773f25",
+  "frozen_original_input_and_forward_code_sha256": "d6bcc8b7b3ac30553b6487899aac2131d03b3a3f9302fc6ac1e024800d35c928",
+  "training_model_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+  "training_resident_model_sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+  "data": {
+    "inputs": 935, "classes": 7, "hidden_width": 768,
+    "fit": "same 200 labeled B rows, y[:,0], original uniform row squared loss; no resampling or extra label columns",
+    "reporting": "original row mean and date mean NLL on old B/C/F; no C selection; both margins reported",
+    "prior": "B-only Jeffreys 0.5 class prior, same historical reference"
+  },
+  "targets": [1, 4],
+  "editable": "Only 768 F32 words of model.scorer.3.A; source B3 and every other byte fixed; preserve safetensors header and offsets",
+  "reference": "Configured-parent complete merged effective matrices evaluated by the pinned actual CPU Torch class and norm_report; parent action update is zero, not an invented missing tensor",
+  "profile": {
+    "layer_limit": 0.005, "global_limit": 0.0025,
+    "denominator": "sum of squared complete configured-parent F32 effective matrices, not LoRA-only BA",
+    "fixed_layers": ["scorer.1", "act_head.2"],
+    "radius_squared": "min((1/200)^2 * parent_output_norm_squared, (1/400)^2 * sum_parent_norm_squared - sum_fixed_delta_squared)",
+    "infeasibility": "Reject the entire fixed slice family if either fixed layer violates its layer bound or global remaining squared radius is negative",
+    "solver_inset": 0.0001,
+    "zero_radius": "Use the unique continuous parent output row; serialize once and reject if actual F32 merged row fails exact bounds"
+  },
+  "analytic_solver": "B-only SVD of original centered hidden design; 90 bisection iterations for the exact trust-region secular multiplier; zero nullspace component",
+  "objective_coordinates": "u=w-parent32; c=parent32-(base32+B_source32*A_source32 in real arithmetic); minimize ||X*u-(old_target-X*c)||^2",
+  "gradient": "Original full-batch accelerated projected gradient in the same SVD coordinates, zero start, 4096 fixed steps, shared SVD and same sphere; no new schedule or convergence-driven tuning",
+  "serialization": "A_new=F32((parent32+u-base32)/B_source32); one serialization only. Recompute actual F32 merged row and pinned norm_report. Exact rational-dyadic squared-norm check against layer 1/200 and global 1/400 limits; reject rounding escape, never post-hoc tune inset.",
+  "margins": "All 21 class pairs for every historical input, fixed source hidden state. Exact dyadic Cauchy sign tests over the full parent-centered 0.005 output ball (a superset of global feasible family). Report both real-linear impossibility and a conservative FP32 unmerged-forward error envelope; uncertain cases are only not excluded. This is not a certificate about other editable layers.",
+  "fp32_envelope": "u32=2^-24, eta=2^-149, gamma_772=772*u32/(1-772*u32); norm upper bounds by exact integer ceil-sqrt. Bound product/add merge roundoff plus gamma_772*(||h||*(||base||+Q)+|bias|)+4096*eta*(1+|B|)/(1-772*u32). Every pair subtracts both score error bounds before exact rational comparison. Assumes finite ordinary IEEE FP32 operations, no TF32 or overflow.",
+  "native_preview": "Preselected analytic m=1 only, if admitted by this offline full-profile check. Native apply/reverse is a private transaction check, not production deployment.",
+  "resources": {"device": "CPU", "threads": 2, "nice": 10, "timeout_seconds": 300},
+  "production_writes": 0,
+  "broker_calls": 0,
+  "selection_or_tuning_from_C_or_F": false
+}
