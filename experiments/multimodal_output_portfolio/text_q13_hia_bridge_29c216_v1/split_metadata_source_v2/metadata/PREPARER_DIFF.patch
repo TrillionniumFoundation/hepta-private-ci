@@ -1,0 +1,58 @@
+--- composed_v1/PREPARE_SOURCE.py
++++ split_v2/PREPARE_SOURCE.py
+@@ -14,12 +14,12 @@
+ import traceback
+ import zipfile
+ 
+-ROOT = Path('/home/qian-qi/work/ndu-text-q13-composed-29c21622-v1')
+-PACKET_SHA = 'f32d331bf29eb02f334fb4c5cc831f39c9d1ff94f8ade944654ef1cbcc023bfc'
+-MANIFEST_SHA = '2d8856f6d9a9563472b7c3d470df23921328fbae1a994d483bd8556030ea8a6f'
+-EXPECTED_FILES = 23
+-EXPECTED_AST = 10
+-EXPECTED_SIDECARS = {'NORMAL_LOGS.original.json': {'bytes': 2296, 'sha256': 'aa2ae2caab435156c84819d069a584bc889cecf6d5564e9c9b44265a279fd7db'}, 'NORMAL_REQUEST.original.json': {'bytes': 563, 'sha256': '731ffd33b72475888ecb40a9801a56728cd9256ee84cbaaf9f4a599ce0209771'}, 'NORMAL_START.original.json': {'bytes': 1506, 'sha256': '2e1fb0a003c9b8e7161359af9fbe4bc73cd0e3801e14470e5ab9a6ad5085ea5a'}, 'NORMAL_STATUS.original.json': {'bytes': 1010, 'sha256': '95b6e6f4ad9a3fef0ba38d028068b4a1f32ccce85f6adcc16e107d67dbebf271'}, 'PRIOR_READBACK.original.json': {'bytes': 904, 'sha256': 'ba485bc6c149e350fd4770962e93bc6c267a801fbd0987ff8223e1543c72cb42'}, 'PRIOR_READBACK_PROCESS.original.json': {'bytes': 380, 'sha256': '49edfa311a703f08c5230136e877e7d5523b207860dfb512f4c38f551c12b749'}, 'ROOT_BINDING.json': {'bytes': 3031, 'sha256': '623b544dd49279e6b032ee3e5a2528f5e9c02b495abae0bc109bbaf0630a604e'}}
++ROOT = Path('/home/qian-qi/work/ndu-text-q13-split-metadata-29c21622-v2')
++PACKET_SHA = '68da24cc508114adc47468329bca9f79f338a94f72da3ab36f87a2cca77f84f8'
++MANIFEST_SHA = '497945854c68c6d46a1693ec2c50bfb61a748d5fb33f602c17b7bbd96e1ed967'
++EXPECTED_FILES = 24
++EXPECTED_AST = 6
++EXPECTED_SIDECARS = {'ROOT_BINDING.json': {'bytes': 852, 'sha256': '0de7fb51e734d6dc392097ee730664d6df6ef32186124d600cdb49c76ecb9bee'}}
+ STARTED = time.monotonic()
+ 
+ 
+@@ -91,13 +91,13 @@
+     for item in packet['sidecars']:
+         name = item['name']
+         if name not in EXPECTED_SIDECARS or name in sidecars:
+-            raise ValueError('Only seven exact flat metadata sidecars')
++            raise ValueError('Only the exact ROOT_BINDING sidecar')
+         body = base64.b64decode(item['base64'], validate=True)
+         if pin(body) != EXPECTED_SIDECARS[name] or pin(body) != {k:item[k] for k in ('bytes','sha256')}:
+             raise ValueError('Original control or authorization sidecar identity')
+         sidecars[name] = body
+     if set(sidecars) != set(EXPECTED_SIDECARS) or sum(map(len, sidecars.values())) > 65536:
+-        raise ValueError('Complete bounded seven sidecars')
++        raise ValueError('Complete bounded metadata sidecar')
+     job = os.environ.get('HEPTA_RUNTIME_JOB_ID')
+     if not job or not job.isascii() or len(job) > 128 or any(c.isspace() for c in job):
+         raise ValueError('Actual original normal runtime parent job required')
+@@ -106,7 +106,7 @@
+         raise ValueError('Existing owned parent without symlink')
+     ROOT.mkdir(mode=0o700, exist_ok=False); syncdir(ROOT.parent)
+     package = ROOT/'source_package'; package.mkdir(mode=0o700, exist_ok=False)
+-    output = ROOT/'source_preparation_v1'; output.mkdir(mode=0o700, exist_ok=False); syncdir(ROOT)
++    output = ROOT/'source_preparation_v2'; output.mkdir(mode=0o700, exist_ok=False); syncdir(ROOT)
+     checked, sidecar_checked, python_files, error, archive = {}, {}, [], None, None
+     try:
+         write(output/'SOURCE_PACKET.original.json', raw)
+@@ -145,9 +145,9 @@
+         members = {'source_package/'+n: pin(b) for n,b in decoded.items()}
+         members.update({n: pin(b) for n,b in sidecars.items()})
+         for path in sorted(output.iterdir()):
+-            members['source_preparation_v1/'+path.name] = pin(path.read_bytes())
++            members['source_preparation_v2/'+path.name] = pin(path.read_bytes())
+         write(output/'FILE_MANIFEST.json', encode({'files': members}))
+-        members['source_preparation_v1/FILE_MANIFEST.json'] = pin((output/'FILE_MANIFEST.json').read_bytes())
++        members['source_preparation_v2/FILE_MANIFEST.json'] = pin((output/'FILE_MANIFEST.json').read_bytes())
+         path = ROOT/'SOURCE_PREPARATION.original.zip'
+         with path.open('xb') as f:
+             with zipfile.ZipFile(f, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:

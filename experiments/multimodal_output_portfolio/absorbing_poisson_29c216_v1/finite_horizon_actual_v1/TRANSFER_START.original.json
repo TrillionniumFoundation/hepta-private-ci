@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "\"\"\"Lossless transfer copy of a completed original ZIP; no scientific imports.\"\"\"\nfrom pathlib import Path\nimport gzip\nimport hashlib\nimport json\nimport os\nimport resource\nimport stat\nimport time\n\nSOURCE = Path('/home/qian-qi/work/ndu-absorbing-poisson-finite-horizon-29c21622-20261227-v1/first_finite_horizon_v1.original.zip')\nEXPECTED = {'bytes': 24453995, 'sha256': '8c5337b0d313dea41551225c316483dadcee2659194f60945bd398db73674062'}\nSTART = time.monotonic()\n\n\ndef bounded():\n    if time.monotonic() - START > 45:\n        raise TimeoutError('Lossless transfer wall bound')\n\n\ndef identity(s):\n    return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)\n\n\ndef main():\n    resource.setrlimit(resource.RLIMIT_AS, (128 << 20, 128 << 20))\n    resource.setrlimit(resource.RLIMIT_CPU, (30, 40))\n    dest = SOURCE.with_name(SOURCE.name + '.gz')\n    before = SOURCE.lstat()\n    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size != EXPECTED['bytes']:\n        raise ValueError('Pinned ordinary original ZIP required')\n    h = hashlib.sha256()\n    total = 0\n    fd = os.open(SOURCE, os.O_RDONLY | os.O_NOFOLLOW)\n    with os.fdopen(fd, 'rb') as src, dest.open('xb') as dst:\n        if identity(os.fstat(src.fileno())) != identity(before):\n            raise ValueError('Original descriptor identity changed')\n        with gzip.GzipFile(filename='', mode='wb', fileobj=dst, compresslevel=6, mtime=0) as gz:\n            for block in iter(lambda: src.read(65536), b''):\n                bounded()\n                total += len(block)\n                if total > EXPECTED['bytes']:\n                    raise ValueError('Original grew')\n                h.update(block)\n                gz.write(block)\n        if {'bytes': total, 'sha256': h.hexdigest()} != EXPECTED or identity(os.fstat(src.fileno())) != identity(before):\n            raise ValueError('Original full byte pin changed')\n        dst.flush()\n        os.fsync(dst.fileno())\n    dfd = os.open(SOURCE.parent, os.O_RDONLY | os.O_DIRECTORY)\n    try:\n        os.fsync(dfd)\n    finally:\n        os.close(dfd)\n    restored_hash = hashlib.sha256()\n    restored_size = 0\n    with gzip.open(dest, 'rb') as stream:\n        for block in iter(lambda: stream.read(65536), b''):\n            bounded()\n            restored_size += len(block)\n            if restored_size > EXPECTED['bytes']:\n                raise ValueError('Restored expansion exceeds original')\n            restored_hash.update(block)\n    if {'bytes': restored_size, 'sha256': restored_hash.hexdigest()} != EXPECTED or identity(SOURCE.lstat()) != identity(before):\n        raise ValueError('Lossless gzip full roundtrip failed')\n    compressed_hash = hashlib.sha256()\n    compressed_size = 0\n    with dest.open('rb') as stream:\n        for block in iter(lambda: stream.read(65536), b''):\n            bounded()\n            compressed_size += len(block)\n            compressed_hash.update(block)\n    report = {'passed': True, 'scope': 'lossless transport only', 'original': EXPECTED,\n              'original_untouched': True, 'gzip': {'path': str(dest), 'bytes': compressed_size, 'sha256': compressed_hash.hexdigest()},\n              'full_gzip_crc_eof_sha_roundtrip': True, 'scientific_model_native_calls': 0,\n              'wall_seconds': time.monotonic()-START, 'normal_job': os.environ.get('HEPTA_RUNTIME_JOB_ID')}\n    raw = (json.dumps(report, sort_keys=True) + '\\n').encode()\n    with SOURCE.with_name('first_finite_horizon_v1.TRANSFER_PROCESS.json').open('xb') as out:\n        out.write(raw)\n        out.flush()\n        os.fsync(out.fileno())\n    print(raw.decode(), end='', flush=True)\n\n\nif __name__ == '__main__':\n    main()\n"
+    ],
+    "created_unix_ms": 1798410554776,
+    "cwd": "/home/qian-qi/work/ndu-absorbing-poisson-finite-horizon-29c21622-20261227-v1",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b99f4d98-49c7-179a",
+    "idempotency_key": "ndu-poisson-horizon-retain-gzip-29c21622-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b99f4d98-49c7-179a",
+    "request_digest": "4ea5171875e0480cf0b26ee092fb318a2beff20bc64124d0d033e0570c934aeb",
+    "request_fingerprint": 5666961099939923980,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b99f4d98-49c7-179a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b99f4d98-49c7-179a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

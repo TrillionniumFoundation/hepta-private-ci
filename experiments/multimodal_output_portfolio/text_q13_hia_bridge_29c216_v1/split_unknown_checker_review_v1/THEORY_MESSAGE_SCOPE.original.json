@@ -1,0 +1,6 @@
+{
+  "message_type": "MESSAGE",
+  "scope": "Only symbolic expression hand-check; no new source/SMT/Core execution or complete source peer.",
+  "sender": "/root/ndu_theory",
+  "text": "仅按你给出的环表达式手核：对全部 u64 x,z,alpha，p 与 !p 完备互斥，ITE(p,A,B)+C = ITE(p,A+C,ITE(!p,B+C,0)) mod 2^64；改 helper 先算两完整 affine 再 select 仍与当前 split affine 全输入同函数。与最早 generic x*alpha+8192z 的等价范围仍仅实际 affine 调用的 alpha∈{21203,32768}；非affine保持原分支时无此alpha限制。这不是新 Core/SMT源码全文审阅或正式 proof 通过。"
+}

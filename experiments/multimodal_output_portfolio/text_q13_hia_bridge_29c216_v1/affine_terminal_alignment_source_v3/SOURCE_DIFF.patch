@@ -1,0 +1,189 @@
+--- frozen-v2/core/q13_affine.core.json
++++ source-only-v3/core/q13_affine_aligned.core.json
+@@ -35,6 +35,19 @@
+               ]
+             },
+             {
++              "args": [],
++              "attrs": {
++                "value": 8192
++              },
++              "op": "const",
++              "out": [
++                {
++                  "name": "scale",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
+               "args": [
+                 "x",
+                 "alpha_small"
+@@ -64,15 +77,57 @@
+             },
+             {
+               "args": [
++                "z",
++                "scale"
++              ],
++              "attrs": {},
++              "op": "int.mul.wrap",
++              "out": [
++                {
++                  "name": "scaled_base",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "small_product",
++                "scaled_base"
++              ],
++              "attrs": {},
++              "op": "int.add.wrap",
++              "out": [
++                {
++                  "name": "small_value",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
++                "full_product",
++                "scaled_base"
++              ],
++              "attrs": {},
++              "op": "int.add.wrap",
++              "out": [
++                {
++                  "name": "full_value",
++                  "type": "u64"
++                }
++              ]
++            },
++            {
++              "args": [
+                 "small",
+-                "small_product",
+-                "full_product"
++                "small_value",
++                "full_value"
+               ],
+               "attrs": {},
+               "op": "select",
+               "out": [
+                 {
+-                  "name": "product",
++                  "name": "value",
+                   "type": "u64"
+                 }
+               ]
+@@ -81,6 +136,10 @@
+           "params": [
+             {
+               "name": "x",
++              "type": "u64"
++            },
++            {
++              "name": "z",
+               "type": "u64"
+             },
+             {
+@@ -91,17 +150,21 @@
+           "term": {
+             "op": "ret",
+             "values": [
+-              "product"
++              "value"
+             ]
+           }
+         }
+       ],
+       "effects": [],
+       "entry": "entry",
+-      "name": "q13_alpha_scale",
++      "name": "q13_affine_value",
+       "params": [
+         {
+           "name": "x",
++          "type": "u64"
++        },
++        {
++          "name": "z",
+           "type": "u64"
+         },
+         {
+@@ -132,19 +195,6 @@
+               ]
+             },
+             {
+-              "args": [],
+-              "attrs": {
+-                "value": 8192
+-              },
+-              "op": "const",
+-              "out": [
+-                {
+-                  "name": "scale",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+               "args": [
+                 "f1",
+                 "alpha_small"
+@@ -161,40 +211,13 @@
+             {
+               "args": [
+                 "f0",
++                "f2",
+                 "small"
+               ],
+               "attrs": {
+-                "function": "q13_alpha_scale"
++                "function": "q13_affine_value"
+               },
+               "op": "call",
+-              "out": [
+-                {
+-                  "name": "scaled_total",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "f2",
+-                "scale"
+-              ],
+-              "attrs": {},
+-              "op": "int.mul.wrap",
+-              "out": [
+-                {
+-                  "name": "scaled_base",
+-                  "type": "u64"
+-                }
+-              ]
+-            },
+-            {
+-              "args": [
+-                "scaled_total",
+-                "scaled_base"
+-              ],
+-              "attrs": {},
+-              "op": "int.add.wrap",
+               "out": [
+                 {
+                   "name": "result",
+@@ -271,6 +294,6 @@
+       ]
+     }
+   ],
+-  "module": "ndu_q13_split_affine_v2",
++  "module": "ndu_q13_affine_terminal_alignment_v3",
+   "schema": "hepta.hia.program.v9"
+ }

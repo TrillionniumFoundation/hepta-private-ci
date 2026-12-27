@@ -1,0 +1,54 @@
+{
+  "schema": "ndu.poisson.stop-gap.root-readback.v1",
+  "status": "PASS",
+  "actual_process": {
+    "schema": "ndu.poisson.stop-gap.local-process.v1",
+    "exit_code": 0,
+    "exception": null,
+    "elapsed_seconds": 0.3150949850023608,
+    "stdout": {
+      "bytes": 257,
+      "sha256": "a32567cb6bbb596a96aa1ce8db6c24c7e790fb8b0a4412cf20a5554fe54bab40"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "automatic_retry": false,
+    "scientific_solver_calls": 0
+  },
+  "result_sha256": "addb8a05aaa8793f3681fb66bf07477de9cc66930e1089e6d728fc8795074ded",
+  "complete_retained_files": 29,
+  "two_complete_row_returns_and_checks_read": true,
+  "source_before_after_equal": true,
+  "display_only_decimal_values": [
+    {
+      "case": "SG01_P18_08",
+      "checks": 68,
+      "S": "0.732565586264405",
+      "b": "0.080870500549763",
+      "gap_lower": "0.013620294829434",
+      "new_net_upper": "0.705487696086613",
+      "static_net": "0.719107990916046",
+      "new_net_interval": [
+        "0.654254089101860",
+        "0.705487696086613"
+      ]
+    },
+    {
+      "case": "SG02_P31_06",
+      "checks": 68,
+      "S": "0.987307843352385",
+      "b": "0.126045856877186",
+      "gap_lower": "0.021228775895105",
+      "new_net_upper": "0.952621710527501",
+      "static_net": "0.973850486422606",
+      "new_net_interval": [
+        "0.898252224282688",
+        "0.952621710527501"
+      ]
+    }
+  ],
+  "new_solver_calls": 0,
+  "old_intervals_unchanged": true
+}

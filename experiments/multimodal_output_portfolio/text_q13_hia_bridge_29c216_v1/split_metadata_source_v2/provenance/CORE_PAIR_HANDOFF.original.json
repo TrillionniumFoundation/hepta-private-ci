@@ -1,0 +1,134 @@
+{
+  "canonical_root": "/workspace/scratch/29c21622cfa1/runtime_hia_q13_split_constants_v2",
+  "cores": {
+    "affine": {
+      "bytes": 5820,
+      "path": "core/q13_affine.core.json",
+      "sha256": "b118ba793a7ff6e5a5c02fa9669d6720cdd91bc1c6b1d17bf6811c14197e3e8f"
+    },
+    "sum": {
+      "bytes": 9682,
+      "path": "core/q13_sum.core.json",
+      "sha256": "9692e5a4033f32731b1a2d9b5bc191c0f9ddc4aac54169aa712fa9b74a9ec1d4"
+    }
+  },
+  "counts": {
+    "affine_calls": 752,
+    "cases_per_context": 188,
+    "classes": 752,
+    "contexts": 24,
+    "edges": 3760,
+    "first_metadata_cases_copied": 376,
+    "sum_calls": 3760,
+    "total_cases": 4512
+  },
+  "domain": {
+    "bytes": 4699,
+    "path": "CALL_DOMAIN.json",
+    "sha256": "625bd8e737052e160ca745be8de132f17ac3074fd147770ecc2e357e1f3e4aa9"
+  },
+  "failure_evidence": {
+    "bytes": 32782,
+    "path": "provenance/NATIVE_EVIDENCE_00.complete.original.json",
+    "sha256": "0ba8b3a59b3781f96706455a794cadd07fafe6a9247cacf2a29311a4e009972f"
+  },
+  "first_batches": [
+    {
+      "base64": {
+        "bytes": 46924,
+        "path": "first_workloads/WORKLOAD_00.v2.base64.txt",
+        "sha256": "c436f0d5ca004d8834fc608e8a69b9c7f4f9790a6086640e0c3b18de37671393"
+      },
+      "batch": 0,
+      "cases": 188,
+      "changed_fields": [
+        "case.function",
+        "MAP role/batch/local/core metadata"
+      ],
+      "mapping": {
+        "bytes": 154886,
+        "path": "first_workloads/WORKLOAD_00.MAP.json",
+        "sha256": "860a3efd66df9a3ccf6d1e402e7533b1fd7c61ea3ac5264fd4818286080d8862"
+      },
+      "native_actuals": 0,
+      "role": "sum",
+      "saved_input_trace": {
+        "bytes": 58565,
+        "path": "first_workloads/WORKLOAD_00.SAVED_INPUT_TRACE.json",
+        "sha256": "f4889bba8015bdac7c8218189812fe36287c4f9cb299efaa5f2f4799b6e71dde"
+      },
+      "workload": {
+        "bytes": 35193,
+        "path": "first_workloads/WORKLOAD_00.v2.json",
+        "sha256": "9a5974bfbd14acc4cdab6749360484e2fb83ce596bf15d522d1dcc9e4876a481"
+      }
+    },
+    {
+      "base64": {
+        "bytes": 40580,
+        "path": "first_workloads/WORKLOAD_20.v2.base64.txt",
+        "sha256": "a2715e5e8cbd1a03117a62937b1b58f6e0fb89a15d1efada8d2725c3ecc34b5c"
+      },
+      "batch": 20,
+      "cases": 188,
+      "changed_fields": [
+        "case.function",
+        "MAP role/batch/local/core metadata"
+      ],
+      "mapping": {
+        "bytes": 148278,
+        "path": "first_workloads/WORKLOAD_20.MAP.json",
+        "sha256": "f61076ee6158993ae794960e2029034e9331777eec9208b57b584a56172f4541"
+      },
+      "native_actuals": 0,
+      "role": "affine",
+      "saved_input_trace": {
+        "bytes": 58717,
+        "path": "first_workloads/WORKLOAD_20.SAVED_INPUT_TRACE.json",
+        "sha256": "734ec9b5644c2ae450b402cefbf6427ea16185f9f544d9f09c7ec4951fcf883e"
+      },
+      "workload": {
+        "bytes": 30435,
+        "path": "first_workloads/WORKLOAD_20.v2.json",
+        "sha256": "61608c4ffb4413e67a1fa13566a51a59db3ce469ce419f2c719b4ff37c944724"
+      }
+    }
+  ],
+  "first_role_workloads": {
+    "bytes": 2300,
+    "path": "FIRST_ROLE_WORKLOADS.json",
+    "sha256": "9302cc1e871252647aff6cfd58af620634d8b533aee2d1e484fda70519fb6c74"
+  },
+  "mandatory_admission_source": {
+    "bytes": 5775,
+    "path": "source/call_domain.py",
+    "sha256": "e94d61d4537328c43436c576ef58c547fc3f507fdaee08966f3de7d7c8ff950f"
+  },
+  "manifest": {
+    "bytes": 4531,
+    "path": "SOURCE_MANIFEST.json",
+    "sha256": "d89ef325d8e6b9adc9f6f71027ade87f1da1e36291da0a6fbc274f5a9d5d0b09"
+  },
+  "no_native_proof_or_execution": true,
+  "old_mixed_unknown_preserved": true,
+  "preserved_global_case": "6*class_index+step; role permutation only",
+  "proof": {
+    "bytes": 6503,
+    "path": "CORE_EQUIVALENCE_ZH.md",
+    "sha256": "1c925169a88f78af64523b55c3f48fa86002d832c53f73dc8f61095c2a46c605"
+  },
+  "protocol": {
+    "bytes": 2001,
+    "path": "PROTOCOL_ZH.md",
+    "sha256": "7b7566e98a6358b785818e0d6a13d5dc40edf244ff7656c1926ab9376e4181dd"
+  },
+  "remaining": "Root registers/proves the two new Core subjects under unchanged official profile; all24 role metadata materialization and actual-return decoder follow separately. Current actual native returns=0.",
+  "root": "/dev/shm/runtime_hia_q13_split_constants_v2",
+  "schema": "ndu.q13.split-constants.handoff.v2",
+  "source_static_only": {
+    "bytes": 1300,
+    "path": "FREEZE_STATIC_REPORT.json",
+    "sha256": "77edfa0c0581e1108a0280c09d0f87c2251670d8dd89a5a6d9a972c6f9e63bb6"
+  },
+  "status": "FROZEN_SOURCE_AND_FIRST_ROLE_METADATA_ONLY"
+}
