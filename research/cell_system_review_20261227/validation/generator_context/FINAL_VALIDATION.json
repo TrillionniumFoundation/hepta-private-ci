@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.cell-generator-context-validation.v1",
+  "reviewed_base": "0de78184cdf6892155b0ca6e9b15789409c3c99c",
+  "reviewed_candidate": "42a5717d4c79f04160998724c8efb3b3eb366475",
+  "status": "minimal_fix_applied_and_fresh_scoped_crate_regression_passed",
+  "production_files": [
+    {
+      "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "sha256": "964f1fc9ba5085871b17e3fad361f89aaad1ec4d9d6f2b6fa93d4400eb898d82",
+      "matches_fresh_test_bytes": true,
+      "matches_reviewed_branch_bytes": true
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/generator_v3_context_tests.rs",
+      "sha256": "499d55be5bca580456fc94070be5e6a43e4fb80e5a8fcd1ac471859f095c17da",
+      "matches_fresh_test_bytes": true,
+      "matches_reviewed_branch_bytes": true
+    }
+  ],
+  "test_entrypoint": "real repository justfile -> exact scripts/run-nextest.py -> cargo-nextest",
+  "toolchain": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "just": "1.51.0",
+    "cargo_nextest": "0.9.154 (9849ad241 2026-12-14)"
+  },
+  "fresh_original": {
+    "record": "red-isolated-scoped.json",
+    "exit_code": 100,
+    "selected_cases": 6,
+    "passed": 3,
+    "expected_failures": [
+      "generator_v3::context_tests::empty_signals_reject_another_policy_window_digest",
+      "generator_v3::context_tests::empty_signals_reject_another_policy_artifact",
+      "generator_v3::context_tests::empty_signals_reject_another_policy_window_id"
+    ],
+    "other_crate_tests_not_selected": 80,
+    "junit": {
+      "path": "red-isolated-scoped.junit.xml",
+      "sha256": "c45e94970c625ff0ffb23b08f8a3ece40606012e1e965bdb088871a0f0057399",
+      "cases": 6,
+      "failures": [
+        "generator_v3::context_tests::empty_signals_reject_another_policy_window_digest",
+        "generator_v3::context_tests::empty_signals_reject_another_policy_artifact",
+        "generator_v3::context_tests::empty_signals_reject_another_policy_window_id"
+      ],
+      "errors": [],
+      "skipped": []
+    }
+  },
+  "fresh_fixed": {
+    "record": "green-isolated.json",
+    "exit_code": 0,
+    "cases": 86,
+    "passed": 86,
+    "failed": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "green-isolated.junit.xml",
+      "sha256": "fff8710e735e08d55a95eef429051d724625919ea96b1b661eb1fac0ed20e739",
+      "cases": 86,
+      "failures": [],
+      "errors": [],
+      "skipped": []
+    }
+  },
+  "source_scope": {
+    "exact_production_crate_files": 80,
+    "all_final_tested_bytes_equal_main_working_tree": true,
+    "real_registry_dependencies": 10,
+    "every_version_and_checksum_matches_current_main_lock": true,
+    "fake_dependency_stubs": false,
+    "production_cargo_manifests_or_lock_modified": false
+  },
+  "workspace_gate": {
+    "record": "red-normal-workspace.json",
+    "exit_code": 101,
+    "status": "blocked_before_tests",
+    "reason": "unrelated crossterm Git patch unavailable in local offline cache",
+    "full_workspace_test_claimed": false
+  },
+  "isolated_runner_configuration": {
+    "record": "NEXTEST_SCOPE.json",
+    "production_config_modified": false,
+    "scope": "default/local nextest profiles preserved; absent other-crate override groups removed only from isolated harness"
+  },
+  "format": {
+    "command": [
+      "/workspace/scratch/e683e72245d6/toolchain/bin/just",
+      "fmt"
+    ],
+    "cwd": "/tmp/hepta-cell-222d/repo/codex-rs",
+    "exit_code": 0,
+    "elapsed_seconds": 0.7856220570029109,
+    "qa_files_unchanged": {
+      "qa/meta-network-scale/scale_matrix.py": true,
+      "qa/meta-network-scale/test_scale_matrix.py": true
+    },
+    "stdout": "format.stdout.log",
+    "stderr": "format.stderr.log"
+  },
+  "diff_check_exit_code": 0,
+  "patch": {
+    "path": "CONTEXT_BINDING_MAIN.patch",
+    "sha256": "b3198d5787273477beb6c438a1a8cb884a6ad49819938280c2b5ead34c289b4a",
+    "added_lines": 178,
+    "removed_lines": 0
+  },
+  "tests_rerun_after_format": false,
+  "git_commit_created": false,
+  "git_push_performed": false,
+  "remaining_scope": "No production provider, default HIA backend, seven-cell learning completion, or RSI capability is established by this functional fix."
+}
