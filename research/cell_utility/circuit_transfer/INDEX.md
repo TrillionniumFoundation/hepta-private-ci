@@ -2,10 +2,11 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[最新联合结论与验证](EVIDENCE_MENU.md) · [架构与论文](DESIGN_REVIEW.md) · [数值终态与计价](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE190.md) · [主干合并反例](UPDATE195.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[最新联合结论与验证](EVIDENCE_MENU.md) · [架构与论文](DESIGN_REVIEW.md) · [数值终态与计价](EVIDENCE_NUMERIC.md) · [教师接手与计价](EVIDENCE_FOLLOWUP.md) · [二十小时联合结论](EVIDENCE_20H.md) · [两仓审计](AUDIT.md) · [最新分支与退出计价](UPDATE198.md) · [此前分支更新](UPDATE190.md) · [主干合并反例](UPDATE195.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
+| 新来源加入后何时能记账 | [八种状态与退出余量](UPDATE198.md)重算净增 8、只给正增量计分反而累计 26 的反例 | 若所有人都可退出且无新保障，固定表可保证的总额为零 |
 | 来源退出能否准确撤回 | [两架构](MENU_RETRACT.md)各核对 864 次事件，每次 2,320 个实例，选择与独立批解一致 | 只撤回受控小头上的动作监督，最后一个支持者退出才减少训练行 |
 | 固定表示上直接编辑比反传快多少 | [训练目标](MENU_OBJECTIVE.md)与[两机实测](MENU_COST.md)显示三源 E5 直接解比线性两步拟合快，正确数 413 对 425 | 线性两步在四种语言上退步。整体没有无条件替换证据 |
 | 多个有用编辑能否相加 | [E6 组合反例](UPDATE195.md)和[整任务路由界](MENU_MIX.md) | 合并后均值下降。互斥执行的费用上限很低 |
@@ -358,7 +359,7 @@
 
 [四端自选连接](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/MENU_GRAPH.md)答对 1,028/2,320，比同边数固定图多 8 条，全连接还多 15 条。另见[固定算术图](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/CALC_GRAPH.md)、[在线试探](CALC_PEER.md)和[随机对照](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9b22925288319322929c75947a626235accadc17/qualification/trajectory-useful-learning/circuit_transfer/CALC_CHOICE.md)。
 
-[两仓联合复现](MENU_REPLAY.md) · [最新摘要校验](verify_joint.py) · [核验输出与时间范围](joint_heads.json) · [增量审计](UPDATE182.md) · [全部可见分支](UPDATE190.md) · [主干更新](UPDATE195.md)
+[两仓联合复现](MENU_REPLAY.md) · [最新摘要校验](verify_joint.py) · [核验输出与时间范围](joint_heads.json) · [增量审计](UPDATE182.md) · [前次分支](UPDATE190.md) · [6,348 个可见分支](UPDATE198.md) · [主干更新](UPDATE195.md)
 
 ## 阻碍真实部署的证据缺口
 
