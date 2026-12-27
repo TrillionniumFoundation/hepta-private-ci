@@ -620,3 +620,102 @@ fn original_owner_enrollment_is_read_only_exact_and_current() {
         Err(SignedEvidenceError::UnknownSigner)
     );
 }
+
+#[test]
+fn authenticated_time_recheck_rejects_expiry_and_scheduled_revocation() {
+    let mut host_trust = trust();
+    host_trust.signers[0].revoked_at = Some(51);
+    let verifier = LearningEvidenceVerifierV1::new(host_trust).expect("host trust");
+    let signed = sign(
+        &verifier,
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        /*seed*/ 1,
+        b"generator payload",
+    );
+    verifier
+        .verify(
+            LearningEvidenceRoleV1::Generator,
+            &signed,
+            b"generator payload",
+            /*now*/ 50,
+        )
+        .expect("initial authentication");
+    assert_eq!(
+        verifier.revalidate_authenticated_evidence_time(&signed, /*now*/ 50),
+        Ok(())
+    );
+    assert_eq!(
+        verifier.revalidate_authenticated_evidence_time(&signed, /*now*/ 51),
+        Err(SignedEvidenceError::Revoked)
+    );
+
+    let verifier = LearningEvidenceVerifierV1::new(trust()).expect("host trust");
+    let signed = sign(
+        &verifier,
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        /*seed*/ 1,
+        b"generator payload",
+    );
+    verifier
+        .verify(
+            LearningEvidenceRoleV1::Generator,
+            &signed,
+            b"generator payload",
+            /*now*/ 50,
+        )
+        .expect("initial authentication");
+    assert_eq!(
+        verifier.revalidate_authenticated_evidence_time(&signed, /*now*/ 91),
+        Err(SignedEvidenceError::ValidityWindow)
+    );
+    assert!(
+        verifier
+            .revalidate_authenticated_evidence_time(&signed, /*now*/ 101)
+            .is_err()
+    );
+}
+
+#[test]
+fn authenticated_time_recheck_preserves_original_activation_window() {
+    for (expires_at, root_revoked_at, rejected) in [
+        (60, None, SignedEvidenceError::ValidityWindow),
+        (80, Some(60), SignedEvidenceError::Revoked),
+    ] {
+        let verifier = must(LearningEvidenceVerifierV1::new(trust()), "host trust")
+            .with_activated_trust_window(50, expires_at, root_revoked_at);
+        let signed = sign(
+            &verifier,
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            1,
+            b"generator payload",
+        );
+        must(
+            verifier.verify(
+                LearningEvidenceRoleV1::Generator,
+                &signed,
+                b"generator payload",
+                50,
+            ),
+            "initial authentication under original activation",
+        );
+        assert_eq!(
+            verifier.revalidate_authenticated_evidence_time(&signed, 49),
+            Err(SignedEvidenceError::ValidityWindow)
+        );
+        assert_eq!(
+            verifier.revalidate_authenticated_evidence_time(&signed, 50),
+            Ok(())
+        );
+        assert_eq!(
+            verifier.revalidate_authenticated_evidence_time(&signed, 59),
+            Ok(())
+        );
+        assert_eq!(
+            verifier.revalidate_authenticated_evidence_time(&signed, 60),
+            Err(rejected)
+        );
+    }
+}
