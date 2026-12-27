@@ -29,8 +29,11 @@ def run(base,*steps):
 def material(base,step):
     index = json.loads((HERE/("source"+step+".json")).read_bytes())
     result = {}
-    for rev,name,h in index:
-        short = Path(name).name
+    for item in index:
+        check(len(item) in (3,4))
+        rev,name,h = item[:3]
+        short = item[3] if len(item)==4 else Path(name).name
+        check(short==Path(name).name or short=="/".join(Path(name).parts[-2:]))
         check(short not in result and not Path(name).is_absolute() and ".." not in Path(name).parts)
         check(len(rev)==40 and int(rev,16)>=0)
         result[short] = json.loads(read(base/("recheck"+step)/"delta"/rev/name,h))

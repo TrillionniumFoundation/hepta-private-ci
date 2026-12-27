@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE105.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE110.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -251,6 +251,8 @@
 [两端从原文独立重建](TALK_MACHINE.md)后，特征和标签相同，两个 zlib 版本在 42 个方案上的流量记录相同。另见 [Chain 的 677 种分组](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/RELAY_GAME.md)。
 
 [真实 HIA 打分和精确排序](TALK_HIA.md)中 737,900 个分数逐项相等。Q24 十个未决选择只需重算 446 个乘积。原生八列路径目前慢于稀疏数值库。
+
+[零点复查](UPDATE110.md)核对 51,584 个公开判分的分组计数。IFEval 同题两组记录的最保守净增为 222，由原模型均零命中子集的 +232 与其余题的 −10 组成。
 
 ## 阻碍真实部署的证据缺口
 
