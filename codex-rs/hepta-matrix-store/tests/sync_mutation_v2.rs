@@ -2950,3 +2950,6 @@ fn v2_validation_rejects_wrong_schema() -> TestResult {
     );
     Ok(())
 }
+
+#[path = "support/quarantine_original.rs"]
+mod quarantine_original;

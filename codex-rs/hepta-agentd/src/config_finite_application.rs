@@ -279,6 +279,7 @@ impl AgentdConfig {
         if self.notes_objective.is_none()
             || self.desktop_objective.is_some()
             || self.original_notes_seed_only
+            || self.dev_memory_owner_file.is_some()
             || self.memory_federation_host_profile != MemoryFederationHostProfile::default()
             || self.notes_ui.is_some()
             || self.notes_thread_tools.is_some()

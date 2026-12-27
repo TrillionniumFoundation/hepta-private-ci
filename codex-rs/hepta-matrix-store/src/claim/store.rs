@@ -66,6 +66,14 @@ impl MatrixDurableStore {
             if current != 1 {
                 return Err(MatrixDurableError::Conflict);
             }
+            if crate::quarantine::is_outbox_scope_quarantined_tx(
+                &mut transaction,
+                identity.stable_txn_id,
+            )
+            .await?
+            {
+                return Err(MatrixDurableError::AccessDenied);
+            }
             if let Some(previous) =
                 active_claim_tx(&mut transaction, identity.stable_txn_id).await?
             {
@@ -143,6 +151,14 @@ impl MatrixDurableStore {
             .map_err(unavailable)?;
         let identity = claim.identity();
         require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
+        if crate::quarantine::is_outbox_scope_quarantined_tx(
+            &mut transaction,
+            identity.stable_txn_id,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         if attempt_event_exists_tx(
             &mut transaction,
             &identity,
@@ -181,6 +197,14 @@ impl MatrixDurableStore {
         let identity = claim.identity();
         let active =
             require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
+        if crate::quarantine::is_outbox_scope_quarantined_tx(
+            &mut transaction,
+            identity.stable_txn_id,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         if active.phase == "dispatching" {
             return Err(MatrixDurableError::Conflict);
         }
@@ -257,9 +281,6 @@ impl MatrixDurableStore {
         let identity = claim.identity();
         let active =
             require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
-        if active.phase == "claimed" {
-            return Err(MatrixDurableError::Conflict);
-        }
         if crate::quarantine::is_scope_quarantined_tx(
             &mut transaction,
             &claim.record().room_id,
@@ -269,6 +290,9 @@ impl MatrixDurableStore {
         .await?
         {
             return Err(MatrixDurableError::AccessDenied);
+        }
+        if active.phase == "claimed" {
+            return Err(MatrixDurableError::Conflict);
         }
         if active.phase == "authorized" {
             let updated = sqlx::query(

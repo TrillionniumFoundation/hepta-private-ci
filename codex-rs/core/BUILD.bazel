@@ -87,6 +87,7 @@ codex_rust_crate(
     # silently skipping its runtime-security assertions on Windows.
     unit_test_extra_binaries = [
         "//codex-rs/cli:codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host",
     ],
     unit_test_timeout = "long",
 )

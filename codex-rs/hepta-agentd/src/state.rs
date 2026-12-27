@@ -764,6 +764,7 @@ impl AgentdState {
             || !runtime.revocation_ready
             || !runtime.required_ports_ready
             || !runtime.admission_open
+            || runtime.drain_requested
             || runtime.fenced
         {
             return Err(AgentdError::GenerationFenced(

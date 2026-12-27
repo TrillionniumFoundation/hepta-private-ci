@@ -3528,6 +3528,7 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "app_test_support",
+ "arc-swap",
  "base64 0.22.1",
  "codex-app-server",
  "codex-app-server-client",
@@ -4019,11 +4020,14 @@ name = "codex-hepta-learning-artifacts"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-cell-roles",
+ "codex-hepta-contracts",
  "codex-hepta-intuition",
  "codex-hepta-memory-retrieval",
  "codex-hepta-types",
+ "codex-utils-path",
  "ed25519-dalek",
  "pretty_assertions",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "tempfile",
@@ -4239,6 +4243,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-native-journal"
+version = "0.0.0"
+dependencies = [
+ "codex-utils-path",
+ "pretty_assertions",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "codex-hepta-ndu"
 version = "0.0.0"
 dependencies = [
@@ -4376,6 +4394,7 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-control-plane",
  "codex-hepta-intelligence",
+ "codex-hepta-learning-artifacts",
  "codex-hepta-learning-ledger",
  "codex-hepta-operator-acceptance",
  "codex-hepta-paths",
@@ -7026,17 +7045,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "derivative"
-version = "2.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fcc3dd5e9e9c0b295d6e1e4d811fb6f157d5ffd784b8d202fc62eac8035a770b"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
 name = "derive_more"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8144,15 +8152,6 @@ dependencies = [
  "memchr",
  "pin-project-lite",
  "slab",
-]
-
-[[package]]
-name = "fxhash"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c"
-dependencies = [
- "byteorder",
 ]
 
 [[package]]
@@ -11023,8 +11022,6 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-sqlite"
 version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e32264bbf75d12a27f0011356c4704ee20d532d49723ccd0ff0d5cb64c667e8"
 dependencies = [
  "as_variant",
  "async-trait",
@@ -12227,8 +12224,9 @@ dependencies = [
 [[package]]
 name = "paste"
 version = "1.0.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+dependencies = [
+ "pastey",
+]
 
 [[package]]
 name = "pastey"
@@ -15702,13 +15700,11 @@ dependencies = [
 [[package]]
 name = "starlark_map"
 version = "0.14.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "234877898fd216af93b2f5798b08cbbdc1a2e8f16a622a258b1db23a61a1c4ba"
 dependencies = [
  "allocative",
+ "codex-utils-stable-hash",
  "dupe",
  "equivalent",
- "fxhash",
  "hashbrown 0.16.1",
  "pagable",
  "serde",
@@ -15718,13 +15714,10 @@ dependencies = [
 [[package]]
 name = "starlark_syntax"
 version = "0.14.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7492c571c531e68099c911cfd909d32659f1cc0910cf3adee9fce66e39d21f14"
 dependencies = [
  "allocative",
  "annotate-snippets 0.9.2",
  "anyhow",
- "derivative",
  "derive_more 1.0.0",
  "dupe",
  "logos",
@@ -17707,11 +17700,8 @@ dependencies = [
 [[package]]
 name = "wasm_evt_listener"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc92d6378b411ed94839112a36d9dbc77143451d85b05dfb0cce93a78dab1963"
 dependencies = [
  "accessory",
- "derivative",
  "derive_more 1.0.0",
  "fancy_constructor",
  "futures-core",

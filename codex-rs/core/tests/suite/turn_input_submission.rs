@@ -182,6 +182,8 @@ async fn recover_turn_if_idle_preserves_id_and_resumes_plan_mode() {
     timeout(Duration::from_secs(5), server.wait_for_request_count(1))
         .await
         .expect("initial turn should reach the model");
+    let initial_response_requests = server.requests().await;
+    assert_eq!(initial_response_requests.len(), 1);
     let rollout_path = test.codex.rollout_path().expect("recovery rollout path");
     let (rollout_items, _, parse_errors) =
         codex_rollout::RolloutRecorder::load_rollout_items(&rollout_path)

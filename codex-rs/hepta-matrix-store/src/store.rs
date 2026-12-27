@@ -62,6 +62,9 @@ use crate::model::MAX_PAYLOAD_BYTES;
 #[path = "admission_diagnostics.rs"]
 mod admission_diagnostics;
 
+#[path = "migration_profile.rs"]
+mod migration_profile;
+
 #[path = "recovered_projection.rs"]
 mod recovered_projection;
 #[path = "recovery.rs"]
@@ -155,9 +158,9 @@ impl MatrixDurableStore {
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        if MIGRATOR.run(&pool).await.is_err() {
+        if let Err(error) = migration_profile::run(&pool).await {
             pool.close().await;
-            return Err(MatrixDurableError::Unavailable);
+            return Err(error);
         }
         protect_database_file(&path)?;
         sqlx::query(
@@ -271,6 +274,18 @@ impl MatrixDurableStore {
                     || draft.generation <= existing.generation
                 {
                     return Err(MatrixDurableError::Conflict);
+                }
+                // Exact idempotent reads retain the old binding. A new generation
+                // cannot erase an unresolved source quarantine.
+                if crate::quarantine::is_scope_quarantined_tx(
+                    &mut transaction,
+                    &existing.room_id,
+                    existing.revision,
+                    existing.generation,
+                )
+                .await?
+                {
+                    return Err(MatrixDurableError::AccessDenied);
                 }
                 let active_records: i64 = sqlx::query_scalar(
                     "SELECT
@@ -667,6 +682,16 @@ impl MatrixDurableStore {
         validate_payload(&draft.payload)?;
         if draft.binding_revision == 0 || draft.generation == 0 {
             return Err(MatrixDurableError::Invalid);
+        }
+        if crate::quarantine::is_scope_quarantined_tx(
+            transaction,
+            &draft.room_id,
+            draft.binding_revision,
+            draft.generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
         }
         let v2_kind = sqlx::query_scalar::<_, String>(
             "SELECT mutation_kind FROM matrix_sync_mutations_v2 WHERE source_event_id = ?",
@@ -3018,6 +3043,11 @@ async fn require_current_binding(
     if sync_v2_tombstone::is_room_tombstoned_tx(transaction, room_id, revision, generation).await? {
         return Err(MatrixDurableError::AccessDenied);
     }
+    if crate::quarantine::is_scope_quarantined_tx(transaction, room_id, revision, generation)
+        .await?
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
     Ok(())
 }
 
@@ -3880,7 +3910,7 @@ async fn verify_matrix_v2_schema(pool: &SqlitePool) -> Result<(), MatrixDurableE
 }
 
 async fn verify_matrix_dispatch_schema(pool: &SqlitePool) -> Result<(), MatrixDurableError> {
-    let expected = matrix_dispatch_schema_objects()?;
+    let expected = schema_objects(MATRIX_DISPATCH_SCHEMA_SOURCES.iter().copied())?;
     for (name, (object_type, expected_sql)) in expected {
         let row = sqlx::query("SELECT type, sql FROM sqlite_schema WHERE name = ?")
             .bind(&name)
@@ -3899,10 +3929,11 @@ async fn verify_matrix_dispatch_schema(pool: &SqlitePool) -> Result<(), MatrixDu
     Ok(())
 }
 
-fn matrix_dispatch_schema_objects() -> Result<BTreeMap<String, (String, String)>, MatrixDurableError>
-{
+fn schema_objects<'a>(
+    sources: impl IntoIterator<Item = &'a str>,
+) -> Result<BTreeMap<String, (String, String)>, MatrixDurableError> {
     let mut objects = BTreeMap::new();
-    for source in MATRIX_DISPATCH_SCHEMA_SOURCES {
+    for source in sources {
         let mut statement = String::new();
         let mut trigger = false;
         for line in source.lines() {
@@ -4643,3 +4674,7 @@ mod canonical_windows_tests {
         ));
     }
 }
+
+#[cfg(test)]
+#[path = "migration_profile_tests.rs"]
+mod migration_profile_tests;

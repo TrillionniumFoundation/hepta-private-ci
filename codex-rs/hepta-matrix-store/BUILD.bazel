@@ -2,9 +2,9 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-matrix-store",
-    compile_data = glob(["migrations/**"]),
+    compile_data = glob(["migrations/**", "migration_compat/**"]),
     crate_name = "codex_hepta_matrix_store",
-    integration_compile_data_extra = glob(["migrations/**"]) + [
+    integration_compile_data_extra = glob(["migrations/**", "migration_compat/**"]) + [
         "src/admission_diagnostics.rs",
         "src/admission_diagnostics_tests.rs",
     ],

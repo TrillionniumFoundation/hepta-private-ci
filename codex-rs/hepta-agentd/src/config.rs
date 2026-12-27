@@ -683,9 +683,10 @@ impl AgentdConfig {
     pub(crate) fn install_production_hosts(
         &mut self,
         host: std::sync::Arc<crate::AgentdProductionWriterHost>,
-        operations: crate::AgentdProductionOperationRuntimeConfig,
+        mut operations: crate::AgentdProductionOperationRuntimeConfig,
     ) -> Result<(), AgentdError> {
         self.require_unconfigured_production_hosts()?;
+        operations.verifier = self.retain_production_verifier(operations.verifier);
         operations.validate_for(self)?;
         let writer = host.writer();
         if writer.owner_agent_id() != &self.identity.agent_id
@@ -702,7 +703,13 @@ impl AgentdConfig {
         // live verifier immediately before publishing either handle.
         operations
             .verifier
-            .verify(&operations.authority, &self.identity.agent_id)
+            .verify_sender_process_binding(
+                &operations.authority,
+                &self.identity.agent_id,
+                &operations.lease_id,
+                operations.lease_generation,
+                self.identity.spawn_generation,
+            )
             .map_err(AgentdError::GenerationFenced)?;
         // No fallible operation follows either assignment. The caller has
         // revalidated this same original owner before this exclusive commit.
@@ -717,7 +724,7 @@ impl AgentdConfig {
     /// configuration explicitly.
     pub fn with_production_operations(
         mut self,
-        operations: crate::AgentdProductionOperationRuntimeConfig,
+        mut operations: crate::AgentdProductionOperationRuntimeConfig,
     ) -> Result<Self, AgentdError> {
         operations.validate_for(&self)?;
         if self.production_operations.is_some() {
@@ -725,6 +732,7 @@ impl AgentdConfig {
                 "production operation runtime already configured".to_string(),
             ));
         }
+        operations.verifier = self.retain_production_verifier(operations.verifier);
         self.production_operations = Some(operations);
         Ok(self)
     }
