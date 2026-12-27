@@ -2,6 +2,9 @@ use super::*;
 use std::time::Duration;
 use std::time::Instant;
 
+#[path = "canonical_neural_current_tests.rs"]
+mod neural_current;
+
 fn bounded_request() -> CanonicalIntelligenceRunRequestV1 {
     let mut req = request();
     req.budget.neural_micros = 1_000_000;
