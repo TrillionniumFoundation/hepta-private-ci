@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.minilm.observed-libc-source-v3-INDEX.v1",
+  "status": "source_only_ready_for_Root_review_and_controlled_materialization",
+  "suggested_normal_prefix": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/source_v3_observed_libc_v1/",
+  "immutable_delivery_objects": 3,
+  "execution_bundle": {
+    "name": "EXECUTION_BUNDLE.json",
+    "bytes": 3042105,
+    "sha256": "e3a033bc753c61f5ae75956ca541ff80e56fc3525a8767e1a3f92594e72a9c4a",
+    "blob": "a50fbc4e5d7e37b19bea516992d9e65e1cd853a6"
+  },
+  "manifest": {
+    "name": "MANIFEST.json",
+    "bytes": 9006,
+    "sha256": "896651e1fd9afd026bef92a2909877b7e85fdbc3a215a25b645ee4571f972783",
+    "blob": "7d9f73517319c077f4a069d035eb8a52d96d00fd"
+  },
+  "payload_count": 37,
+  "payload_bytes": 2822588,
+  "contained_native": {
+    "source_root": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v3",
+    "source_files": 24,
+    "source_inventory_with_freeze": 25,
+    "payload_files_per_host": 27,
+    "payload_bytes_per_host": 2266932,
+    "receipt_count": 1,
+    "total_created_regular_files_per_host": 28,
+    "compile_only_python_files": 14
+  },
+  "authority": {
+    "materialization_configs": "MATERIALIZE_CONFIGS.template.json",
+    "requests": "MATERIALIZE_REQUESTS.template.json",
+    "only_Root_config_edits": [
+      "approved=true",
+      "source_publication=accepted_normal_commit"
+    ],
+    "per_host_CONFIG_stdin_cap": 131072,
+    "wrapper_is_not_CONFIG": true,
+    "scientific_AUTH_created_by_materializer": false,
+    "scientific_field_table": "AUTH_AND_EXECUTION_FIELDS.json"
+  },
+  "source_delta": {
+    "SOURCE_DELTA": {
+      "targets": 6,
+      "hunks": 11,
+      "added": 39,
+      "removed": 11,
+      "all_forward_reverse_byte_exact": true
+    },
+    "METADATA_DELTA": {
+      "targets": 4,
+      "hunks": 4,
+      "added": 4,
+      "removed": 4,
+      "all_forward_reverse_byte_exact": true
+    },
+    "MATERIALIZER_DELTA": {
+      "targets": 1,
+      "hunks": 28,
+      "added": 169,
+      "removed": 80,
+      "all_forward_reverse_byte_exact": true
+    }
+  },
+  "complete_old_identity_preservation": {
+    "parent_index": {
+      "blob": "70146e07dd7daf22c5e136ca6e73949ee300afaa",
+      "bytes": 7177,
+      "sha256": "31452d96ed41a0eb5481bf0ad4b34b401eca4438a42ca5f8b33220de179a230f"
+    },
+    "unchanged_source_files": 16,
+    "unchanged_v6_files": 4,
+    "Owner": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "generic_single_default": true,
+    "original_Cargo_defaultfeatures_lock_and_8_4_1": true,
+    "retained_failed_build_run_v1": true
+  },
+  "evidence": {
+    "failure_normal": "ef86b0905064e18916b57bed633ae9e5b6f50d22",
+    "accepted_observation_normal": "142a5221246f7744765e6baa79f55e222afe7b44",
+    "observation": {
+      "bytes": 462654,
+      "sha256": "523f0e8d69bff8559ed3b973e522210f10aba381b40958e8b2c03c39d0d5e07a",
+      "blob": "b773e16e182f21bf6340800a582a467a1632e540",
+      "full_equal": true
+    },
+    "binding": {
+      "bytes": 74022,
+      "sha256": "07eb97941b1cf8201caa9a94d81d7469d440008511bf82c8ff79f16a2acc6e02",
+      "blob": "4731e566d6a46de6fae7beb8ec0f0787ada2947a",
+      "full_equal": true
+    },
+    "Root_additional_profile_reversal_normal": "5fccce685d6cde547448ee65e3eebad8084b59d8",
+    "additional_commit_read_by_author": false
+  },
+  "local_rule": {
+    "host": "desktop",
+    "role": "libc",
+    "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "pin": {
+      "bytes": 2125328,
+      "sha256": "18840a43bdeaf17ca5ff5d8f05c1faf72eba59697d0f272594fd35aa6d3a8e8a"
+    },
+    "metadata_raw": "[2050,36488508,33261,0,0,2,2125328,1797868309000000000,1798346058557242893]",
+    "uid": 0,
+    "gid": 0,
+    "mode": "0755",
+    "nlink": 2,
+    "other_single_link_gates_unchanged": true,
+    "second_hardlink_name_claimed": false,
+    "system_file_or_link_changes": false
+  },
+  "observed_manifest_adjustment": {
+    "count": 2,
+    "only_added_target": "rust-std-x86_64-pc-windows-gnu",
+    "full_old_pin_recovery_proved": true,
+    "no_added_compiler_path": true,
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "materialization_limits": {
+    "H_seconds": 120,
+    "memory_max_bytes": 268435456,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "read_requested_bytes": 16777216,
+    "write_bytes": 4194304,
+    "CONFIG_bytes": 131072,
+    "per_file_bytes": 4194304,
+    "receipt_bytes": 131072,
+    "minimum_free_bytes": 12884901888,
+    "prewrite_free_plus_write_bytes": 12889096192
+  },
+  "original_scientific_gates": {
+    "free_bytes": 12884901888,
+    "memory_bytes": 8589934592,
+    "owned_root_bytes": 12884901888,
+    "two_host_aggregate_bytes": 21474836480,
+    "desktop_commands": 11,
+    "ROG_commands": 2,
+    "original13_not_executed": true
+  },
+  "reading_order": [
+    "SOURCE_DELTA.patch",
+    "METADATA_DELTA.patch",
+    "source_v3/split_host.py",
+    "SOURCE_MAP.json",
+    "materialize_source_v3.py",
+    "MATERIALIZER_DELTA.patch",
+    "MATERIALIZE_CONFIGS.template.json",
+    "MATERIALIZE_REQUESTS.template.json",
+    "AUTH_AND_EXECUTION_FIELDS.json",
+    "CONTRACT.md",
+    "STATIC_REVIEW.json"
+  ],
+  "verification": {
+    "all37_inner_members_full_equal": true,
+    "all_source_and_materializer_patches_forward_reverse_exact": true,
+    "source14_and_materializer_lexical_delimiters": true,
+    "Python_parser_or_execution": false,
+    "new_materialization": false,
+    "compiler": false,
+    "Owner": false,
+    "model": false,
+    "H": false,
+    "normal_ref_writes": false
+  },
+  "actual": {
+    "publication": null,
+    "desktop_materialization": null,
+    "rog_materialization": null,
+    "build_run_v2": null,
+    "transfer": null,
+    "integration_run_v1": null
+  }
+}
