@@ -1,0 +1,45 @@
+hia-asm.v1 hepta.hia.program.v8 offset
+exports(terminal)
+fn terminal(lo:u64,hi:u64,fee:u64,eta:u64) -> (u64) effects(trap) entry(entry)
+block entry(lo:u64,hi:u64,fee:u64,eta:u64)
+  scale:u64 = const() {"value":1000000000}
+  charges:u64 = const() {"value":2000000}
+  bound:u64 = const() {"value":4000000}
+  a:bool = compare.le(lo,hi)
+  b:bool = compare.le(hi,scale)
+  c:bool = compare.le(fee,charges)
+  d:bool = compare.le(eta,bound)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok rank(lo,hi,fee,eta,scale,charges) invalid()
+block rank(low:u64,up:u64,paid:u64,shift:u64,p:u64,two:u64)
+  one:u64 = const() {"value":1000000}
+  five:u64 = const() {"value":5}
+  four:u64 = const() {"value":4}
+  stop:u64 = const() {"value":0}
+  cash:u64 = int.add.checked(paid,two)
+  pos:bool = compare.ge(cash,shift)
+  high:u64 = select(pos,cash,shift)
+  y:u64 = int.sub.checked(high,shift)
+  short:bool = compare.le(y,one)
+  small:bool = compare.le(y,two)
+  first:u64 = select(short,y,one)
+  second:u64 = select(small,y,two)
+  tail:u64 = int.mul.checked(first,five)
+  gain:u64 = int.mul.checked(second,five)
+  num:u64 = int.add.checked(one,tail)
+  den:u64 = int.add.checked(two,gain)
+  zero:u64 = int.sub.checked(p,up)
+  side:bool = compare.gt(low,zero)
+  success:u64 = select(side,low,zero)
+  action:u64 = select(side,five,four)
+  value:u64 = int.mul.checked(success,den)
+  price:u64 = int.mul.checked(p,num)
+  better:bool = compare.gt(value,price)
+  choice:u64 = select(better,action,stop)
+  ret(choice)
+block invalid()
+  fail:u64 = const() {"value":18446744073709551615}
+  ret(fail)
+end
