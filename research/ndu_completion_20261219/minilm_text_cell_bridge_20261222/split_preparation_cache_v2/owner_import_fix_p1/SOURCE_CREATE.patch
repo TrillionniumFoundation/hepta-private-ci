@@ -916,3 +916,483 @@
 +                if sink is not None:
 +                    sink.write(current, block)
 +                done += n
++                cursor += n
++                if done == current["pin"]["bytes"]:
++                    finish()
++                    while file_index < len(self.files) and current["pin"]["bytes"] == 0:
++                        finish()
++        need(file_index == len(self.files), "all_original_files_complete")
++        self.preflight_complete = sink is None
++        return got
++
++    def final_inputs(self):
++        for name, expected in self.input_rows.items():
++            path = self.path if name == "PACK.json" else self.path.parent / name
++            cap = 32 << 20 if name == "PACK.json" else PART + 65536
++            row, _ = self.io.read(path, cap)
++            need(row == expected, "transport_input_full_after:" + name)
++
++
++class CopySink:
++    def __init__(self, io, destination, fixed_specs):
++        self.io, self.destination, self.fixed_specs = io, Path(destination), fixed_specs
++        self.handle, self.link_buffer, self.outputs = None, bytearray(), {}
++
++    def begin(self, f):
++        need(f["path"] in self.fixed_specs, "fixed_receiver_path")
++        spec = self.fixed_specs[f["path"]]
++        need(f["mode"] == spec["mode"] and f["pin"]["bytes"] == spec["bytes"],
++             "received_member_exact_shape")
++        if spec.get("sha256") is not None:
++            need(f["pin"]["sha256"] == spec["sha256"], "received_expected_file_SHA")
++        self.link_buffer = bytearray()
++        if f["mode"] != "120000":
++            mode = 0o755 if f["mode"] == "100755" else 0o644
++            self.handle = self.io.open_new(self.destination / f["path"], spec["bytes"], mode)
++
++    def write(self, f, block):
++        if f["mode"] == "120000":
++            self.link_buffer.extend(block)
++            need(len(self.link_buffer) <= 7, "license_link_bound")
++        else:
++            self.io.append(self.handle, block)
++
++    def end(self, f):
++        if f["mode"] == "120000":
++            row = self.io.symlink(self.destination / f["path"], bytes(self.link_buffer))
++        else:
++            handle, self.handle = self.handle, None
++            row = self.io.finish(handle, f["pin"])
++        self.outputs[f["path"]] = {"pin": row["pin"], "metadata": row["metadata"]}
++
++    def close_partial(self, exc):
++        if self.handle is not None:
++            self.io.close(self.handle[0], exc)
++            self.io.close(self.handle[1], exc)
++            self.handle = None
+--- /dev/null
++++ b/research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/owner_import_fix_p1/source/split_git_export.py
+@@ -0,0 +1,228 @@
++"""One optional local Git object extraction using the unchanged original process Owner."""
++from pathlib import Path
++from types import ModuleType
++import os
++import stat
++import sys
++from split_prepare_io import ROOT, SOURCE, OWNER_PIN, need, pin, stamp, complete_H
++from split_materials import MATERIAL_PIN
++
++
++COMMON_FIXED_BUNDLE_PIN = {"bytes": 2288240, "sha256":
++    "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"}
++OWNER_HELPER_PIN = {"bytes": 9429, "sha256":
++    "872986ecef8101845f2f89c5addfe64ad6cba5e8be9e1b4974a20c6b96b471f6"}
++OWNER_HELPERS = ("check_time", "require", "write_json", "write_new")
++
++
++def _owner_from_verified_bytes(helper_raw, owner_raw, helper_origin, owner_origin, record):
++    need("byte_inputs" not in sys.modules and "split_original_Owner" not in sys.modules,
++         "fresh_original_Owner_module_names")
++    need(type(helper_raw) is bytes and pin(helper_raw) == OWNER_HELPER_PIN
++         and type(owner_raw) is bytes and pin(owner_raw) == OWNER_PIN,
++         "exact_original_Owner_and_helper_bytes")
++    record.update(helper_origin=helper_origin, owner_origin=owner_origin,
++                  helper_pin=pin(helper_raw), owner_pin=pin(owner_raw),
++                  compile_attempts=0, compile_returns=0, exec_attempts=0, exec_returns=0,
++                  helper_registered=False, owner_registered=False, imports={})
++    record["compile_attempts"] += 1
++    helper_code = compile(helper_raw, helper_origin, "exec", dont_inherit=True, optimize=0)
++    record["compile_returns"] += 1
++    record["compile_attempts"] += 1
++    owner_code = compile(owner_raw, owner_origin, "exec", dont_inherit=True, optimize=0)
++    record["compile_returns"] += 1
++    helper = ModuleType("byte_inputs")
++    helper.__file__, helper.__package__ = helper_origin, ""
++    sys.modules["byte_inputs"] = helper
++    record["helper_registered"] = True
++    record["exec_attempts"] += 1
++    exec(helper_code, helper.__dict__)
++    record["exec_returns"] += 1
++    owner = ModuleType("split_original_Owner")
++    owner.__file__, owner.__package__ = owner_origin, ""
++    sys.modules["split_original_Owner"] = owner
++    record["owner_registered"] = True
++    record["exec_attempts"] += 1
++    exec(owner_code, owner.__dict__)
++    record["exec_returns"] += 1
++    need(sys.modules["byte_inputs"] is helper and sys.modules["split_original_Owner"] is owner,
++         "original_Owner_module_identity_retained")
++    for name in OWNER_HELPERS:
++        record["imports"][name] = (getattr(owner, name, None) is getattr(helper, name, None)
++                                   and callable(getattr(helper, name, None)))
++    need(all(record["imports"].values()), "four_original_Owner_import_bindings")
++    return owner
++
++
++class Disk:
++    def __init__(self, io):
++        self.io, self.samples = io, []
++        self.last_completed_ns = None
++        self.last_completed_source = None
++        self.free_attempted = 0
++
++    def check_free(self, deadline=None, reason=None, force=False):
++        self.free_attempted += 1
++        return self.io.free()
++
++    def sample(self, root, deadline=None, strict=False):
++        need(Path(root) == ROOT, "fixed_preparation_disk_root")
++        import time
++        todo, entries, total = [ROOT], 0, 0
++        while todo:
++            self.io.check()
++            directory = todo.pop()
++            with os.scandir(directory) as scan:
++                for item in scan:
++                    entries += 1
++                    need(entries <= 25000, "bounded_preparation_root_inventory")
++                    s = self.io.meta(item.path)
++                    if stat.S_ISDIR(s.st_mode):
++                        todo.append(Path(item.path))
++                    elif stat.S_ISREG(s.st_mode) or stat.S_ISLNK(s.st_mode):
++                        total += s.st_size
++                    else:
++                        raise RuntimeError("no_special_preparation_member")
++        need(total <= 12 << 30, "original_owned_root_12GiB")
++        self.samples.append({"bytes": total, "entries": entries})
++        need(len(self.samples) <= 128, "preparation_disk_scan_cap")
++        self.last_completed_ns = time.monotonic_ns()
++        self.last_completed_source = "split_git_export_original_Owner"
++        return total
++
++    def report(self):
++        return {"samples": [dict(x) for x in self.samples],
++                "fixed_root": str(ROOT), "physical_IO_measured": False}
++
++
++def runtime(io, expected, record):
++    need(expected["schema"] == "hepta.minilm.desktop-owner7-runtime.v1"
++         and type(expected["files"]) is dict and len(expected["files"]) == 15,
++         "actual_fifteen_Owner_objects")
++    for path, wanted in expected["files"].items():
++        need(type(path) is str and path.startswith("/") and ".." not in Path(path).parts,
++             "absolute_observed_runtime_object")
++        row, _ = io.read(path, 32 << 20)
++        need(row["pin"] == wanted, "actual_current_Owner_runtime_pin")
++        record[path] = row
++
++
++def compiler(io, expected, plan, record):
++    need(expected["schema"] == "ndu.owner.compiler-profile.v1"
++         and len(expected["rows"]) == 97 and len(expected["objects"]) <= 97
++         and expected["snapshot_executes_compiler"] is False, "complete_current_compiler_profile")
++    need(set(expected["rows"]) == set(plan["files"]) and len(plan["manifests"]) == 5
++         and len(plan["fixed"]) == 7, "actual_original_97_5_7_profile")
++    for item in plan["manifests"] + plan["fixed"]:
++        row, _ = io.read(item["path"], 512 << 20)
++        need(row["pin"] == item["pin"], "actual_fixed_tool_or_manifest_pin")
++        record["fixed"][item["path"]] = row
++    for path, wanted in expected["objects"].items():
++        row, _ = io.read(path, 1 << 30, allow_multiple_links=True)
++        need(row == wanted, "fresh_observed_compiler_object")
++        record["objects"][path] = row
++    for path, wanted in expected["rows"].items():
++        p = Path(path)
++        observed = {"resolved": str(p.resolve(strict=True)),
++                    "link_target": os.readlink(p) if p.is_symlink() else None,
++                    "metadata": stamp(io.meta(p))}
++        need(observed == wanted and observed["resolved"] in expected["objects"],
++             "fresh_observed_compiler_alias")
++        record["rows"][path] = observed
++    need(sum(x["pin"]["bytes"] for x in record["objects"].values()) == expected["bytes"],
++         "same_compiler_profile_total")
++
++
++def export(io, materials, cfg, record):
++    need(cfg["host"] == "desktop" and sys.executable == "/usr/bin/python3.12",
++         "desktop_local_object_stage")
++    selected = cfg["git"]
++    need(type(selected) is dict and set(selected) == {
++        "directory", "observation_H", "compiler_profile_pin", "owner_runtime_pin", "tool_plan_pin"},
++        "one_explicit_existing_Git_and_profiles")
++    complete_H(selected["observation_H"])
++    gitdir = Path(selected["directory"])
++    need(gitdir.is_absolute() and gitdir.resolve(strict=True) == gitdir
++         and gitdir.is_dir() and ".." not in gitdir.parts
++         and not gitdir.is_relative_to(ROOT), "Root_selected_existing_local_git_directory")
++    prof_path = ROOT / "prepare_inputs_v1/COMPILER_PROFILE.desktop.actual.json"
++    rt_path = ROOT / "prepare_inputs_v1/OWNER_RUNTIME.desktop.json"
++    plan_path = ROOT / "prepare_inputs_v1/TOOL_PLAN.desktop.json"
++    prof, prof_row, _ = io.json(prof_path, selected["compiler_profile_pin"], 1 << 20)
++    rt, rt_row, _ = io.json(rt_path, selected["owner_runtime_pin"], 65536)
++    plan, plan_row, _ = io.json(plan_path, selected["tool_plan_pin"], 65536)
++    for label, path, row in (("Git_compiler_profile", prof_path, prof_row),
++                             ("Git_owner_runtime", rt_path, rt_row),
++                             ("Git_tool_plan", plan_path, plan_row)):
++        materials.inputs[label] = {"path": str(path), **row}
++    record["runtime_before"], record["runtime_after"] = {}, {}
++    record["compiler_before"] = {"rows": {}, "objects": {}, "fixed": {}}
++    record["compiler_after"] = {"rows": {}, "objects": {}, "fixed": {}}
++    runtime(io, rt, record["runtime_before"])
++    compiler(io, prof, plan, record["compiler_before"])
++    need("/usr/bin/git" in record["compiler_before"]["fixed"],
++         "actual_fixed_git_binary")
++    bundle_path = SOURCE / "COMMON_FIXED_BUNDLE.json"
++    bundle, bundle_row, _ = io.json(bundle_path, COMMON_FIXED_BUNDLE_PIN, 4 << 20)
++    materials.inputs["Git_owner_helper_bundle"] = {"path": str(bundle_path), **bundle_row}
++    need(bundle["schema"] == "hepta.minilm.split-common-fixed-bundle.v1"
++         and bundle["count"] == 21 and bundle["bytes"] == 2129306,
++         "fixed_original_Owner_helper_container")
++    member = bundle["files"]["byte_inputs.py"]
++    need(member["encoding"] == "utf-8" and type(member["content"]) is str
++         and member["pin"] == OWNER_HELPER_PIN, "exact_original_Owner_helper_member")
++    helper_raw = member["content"].encode("utf-8", "strict")
++    need(pin(helper_raw) == OWNER_HELPER_PIN, "whole_original_Owner_helper_content")
++    owner_row, owner_raw = io.read(SOURCE / "owned_command.py", OWNER_PIN["bytes"], keep=True)
++    need(owner_row["pin"] == OWNER_PIN, "unchanged_original_Owner7")
++    record["owner_import"] = {"helper_container": {"path": str(bundle_path), **bundle_row}}
++    owner = _owner_from_verified_bytes(
++        helper_raw, owner_raw, str(bundle_path) + "!byte_inputs.py",
++        str(SOURCE / "owned_command.py"), record["owner_import"])
++    output = ROOT / "git_export_v1"
++    io.new_dir(output)
++    io.new_dir(output / "commands")
++    original = [s for s in materials.files if s["path"].startswith("checkout_v1/")]
++    need(len(original) == 10505, "all_fixed_source_blob_requests")
++    data = "".join(s["git_blob"] + "\n" for s in original).encode("ascii")
++    need(len(data) == 430705, "fixed_cat_file_stdin_bytes")
++    command = ["/usr/bin/git", "--no-pager", "--no-replace-objects", "--no-lazy-fetch",
++               "--git-dir=" + str(gitdir),
++               "-c", "credential.helper=", "-c", "core.fsmonitor=false",
++               "cat-file", "--batch"]
++    env = {"PATH": "/usr/bin:/bin", "LANG": "C", "LC_ALL": "C",
++           "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0",
++           "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_SYSTEM": "/dev/null",
++           "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_TERMINAL_PROMPT": "0",
++           "GIT_NO_REPLACE_OBJECTS": "1", "GIT_ATTR_NOSYSTEM": "1",
++           "GIT_TRACE": "0", "GIT_TRACE_PACKET": "0", "GIT_CURL_VERBOSE": "0"}
++    disk = Disk(io)
++    disk.check_free(force=True)
++    io.external_write_upper = (128 << 20) + (8 << 20) + len(data) + (2 << 20)
++    need(io.write_bytes + io.external_write_upper <= io.write_cap, "one_Owner_total_write_reservation")
++    record["Owner_calls"] = 1
++    answer = owner.run(command, str(ROOT), env, output / "commands", "cat_file", io.work,
++                       128 << 20, stdin=data, disk_root=ROOT, disk_limit=12 << 30,
++                       stderr_limit=8 << 20, disk_measure=disk)
++    receipt, row, raw = io.json(output / "commands/cat_file.receipt.json", cap=1 << 20)
++    need(receipt == answer["receipt"] and receipt["passed"] is True
++         and receipt["first_error"] is None and receipt["cleanup_error"] is None
++         and receipt["wait_returned"] and receipt["waitpid_ECHILD"]
++         and receipt["process_group_absent"] and all(receipt["eof"].values()),
++         "original_Git_Owner_complete")
++    stdout, _ = io.read(output / "commands/cat_file.stdout.bin", 128 << 20)
++    need(stdout["pin"] == {"bytes": receipt["observed_bytes"]["stdout"],
++                          "sha256": receipt["observed_sha256"]["stdout"]},
++         "whole_original_Git_stdout")
++    record.update(schema="hepta.minilm.split-git-export.v1", stdout=stdout,
++                  Owner_complete=True, git_blob_requests=10505, material_pin=MATERIAL_PIN,
++                  original_receipt=row, no_network=True, no_checkout_mutation=True)
++    runtime(io, rt, record["runtime_after"])
++    compiler(io, prof, plan, record["compiler_after"])
++    need(record["runtime_before"] == record["runtime_after"]
++         and record["compiler_before"] == record["compiler_after"], "actual_Git_inputs_unchanged")
++    need(io.read(SOURCE / "owned_command.py", OWNER_PIN["bytes"])[0] == owner_row,
++         "same_original_Owner_source_after")
++    # Owner writes are separately budgeted at their retained caps; they are not IO.put calls.
++    record["Owner_write_upper_bytes"] = (128 << 20) + (8 << 20) + len(data) + (2 << 20)
++    record["Owner_observed_retained_bytes"] = sum(receipt["retained_log_bytes"].values()) + len(data)
+--- /dev/null
++++ b/research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/split_preparation_cache_v2/owner_import_fix_p1/source/split_install.py
+@@ -0,0 +1,241 @@
++"""Create original complete workspace/cache and exact shared split source namespace."""
++from pathlib import Path
++import os
++import stat
++from split_prepare_io import ROOT, SOURCE, LICENSE, need, pin, stamp, decode, complete_H, verify_content
++from split_materials import MATERIAL_PIN
++from split_pack import Archive, CopySink
++
++MAP_PIN = {"bytes": 4963, "sha256":
++    "bb379153ddeb82551f762e2c7df3afab509b4a29089355fff85edaf6dd2e168d"}
++FIXED_BUNDLE_PIN = {"bytes": 2288240, "sha256":
++    "7c37e3eb11ada95e56aa3f0a298cb15dff747549bafc8ddc61e229d2696b52fd"}
++NUMERIC_FILES = (
++    "qualification/memory-cell-v6/v6/__init__.py",
++    "qualification/memory-cell-v6/v6/encoder.py",
++    "qualification/memory-cell-v6/v6/minilm_text_frontend.py",
++    "qualification/memory-cell-v6/v6/minilm_text_real_checks.py",
++)
++
++
++def locate_input(io, materials, cfg):
++    accepted = cfg["accepted_locate"]
++    complete_H(accepted["H"])
++    path = ROOT / "prepare_inputs_v1" / ("LOCATE." + cfg["host"] + ".json")
++    value, row, _ = io.json(path, accepted["pin"], 32 << 20)
++    need(value["schema"] == "hepta.minilm.split-material-location.v1"
++         and value["complete"] is True and value["first_error"] is None
++         and value["cleanup_errors"] == [] and value["host"] == cfg["host"]
++         and value["scope"] == materials.scope and value["material_pin"] == MATERIAL_PIN,
++         "accepted_complete_fixed_local_inventory")
++    need(set(value["files"]).isdisjoint(value["missing"])
++         and set(value["files"]) | set(value["missing"]) == set(materials.by_path)
++         and len(value["missing"]) == len(set(value["missing"])),
++         "local_and_missing_exact_partition")
++    materials.inputs["accepted_locate"] = {"path": str(path), **row}
++    return value
++
++
++def common_input(io, cfg, materials, small):
++    path = ROOT / "prepare_inputs_v1/COMMON_INSTALL.json"
++    value, row, raw = io.json(path, cfg["common_install_pin"], 8 << 20)
++    source_map, map_row, _ = io.json(SOURCE / "SOURCE_MAP.template.json", MAP_PIN, 65536)
++    need(value["schema"] == "hepta.minilm.split-common-install.v1"
++         and value["host"] == cfg["host"]
++         and value["source_root"] == str(ROOT / "source_v1")
++         and type(value["source_publication"]) is str
++         and len(value["source_publication"]) == 40,
++         "Root_frozen_common_source_installation")
++    fixed_bundle, fixed_row, _ = io.json(SOURCE / "COMMON_FIXED_BUNDLE.json",
++                                         FIXED_BUNDLE_PIN, 4 << 20)
++    need(fixed_bundle["schema"] == "hepta.minilm.split-common-fixed-bundle.v1"
++         and fixed_bundle["count"] == 21 and fixed_bundle["bytes"] == 2129306
++         and value["fixed_source_bundle_pin"] == FIXED_BUNDLE_PIN,
++         "frozen_twenty_one_source_bundle")
++    need(set(value["source_files"]) == {"HOST_EPOCHS.json", "TOOL_PLAN.desktop.json",
++                                        "OWNER_RUNTIME.desktop.json"},
++         "only_three_Root_actual_source_descriptors")
++    all_source = dict(fixed_bundle["files"])
++    need(not set(all_source) & set(value["source_files"]), "new_descriptor_names")
++    all_source.update(value["source_files"])
++    fixed = {r["name"]: r for r in source_map["files"]}
++    need(len(fixed) == len(all_source) == 24
++         and set(fixed) == set(all_source), "exact_twenty_four_source_members")
++    source = {}
++    for name, f in all_source.items():
++        need(Path(name).name == name and f["encoding"] == "utf-8", "flat_source_member")
++        data = f["content"].encode("utf-8")
++        need(len(data) <= 4 << 20 and pin(data) == f["pin"], "full_common_source_pin")
++        if fixed[name]["sha256"] is not None:
++            need(f["pin"] == {k: fixed[name][k] for k in ("bytes", "sha256")},
++                 "unchanged_known_twenty_one_source_bytes")
++        else:
++            need(name in ("HOST_EPOCHS.json", "TOOL_PLAN.desktop.json",
++                          "OWNER_RUNTIME.desktop.json") and len(data) <= 65536,
++                 "only_three_actual_source_descriptors")
++        source[name] = data
++    freeze_raw = value["freeze"]["content"].encode("utf-8")
++    need(pin(freeze_raw) == value["freeze"]["pin"] and len(freeze_raw) <= 65536,
++         "actual_common_freeze_bytes")
++    freeze = decode(freeze_raw)
++    need(freeze["schema"] == "hepta.minilm.qualification-freeze.v1"
++         and freeze["source_root"] == str(ROOT / "source_v1")
++         and freeze["files"] == {k: pin(v) for k, v in source.items()},
++         "actual_freeze_exact_common_members")
++    epochs = decode(source["HOST_EPOCHS.json"])
++    stage = "build" if cfg["host"] == "desktop" else "integration"
++    host = epochs["hosts"][stage]
++    need(host["ready"] is True and host["host_alias"] == cfg["host"]
++         and host["hostname"] == os.uname().nodename and host["machine"] == "x86_64",
++         "actual_host_epoch_selected_before_copy")
++    complete_H(host["observation_H"])
++    profile_name = ("COMPILER_PROFILE.desktop.actual.json" if stage == "build"
++                    else "COMPILER_PROFILE.rog.actual.json")
++    profile = value["compiler_profile"]
++    profile_raw = profile["content"].encode("utf-8")
++    need(profile["name"] == profile_name and len(profile_raw) <= 1 << 20
++         and pin(profile_raw) == profile["pin"] == host["compiler_profile_pin"],
++         "original_raw_profile_for_selected_host")
++    profile_value = decode(profile_raw)
++    need(profile_value["schema"] == "ndu.owner.compiler-profile.v1"
++         and len(profile_value["rows"]) == 97, "original_compiler_profile_schema")
++    extra = {profile_name: profile_raw}
++    if cfg["host"] == "rog":
++        binding = value["numeric_binding"]
++        binding_raw = binding["content"].encode("utf-8")
++        need(pin(binding_raw) == binding["pin"] and len(binding_raw) <= 1 << 20,
++             "Root_accepted_original_numeric_binding_bytes")
++        extra["NUMERIC_BINDING.actual.json"] = binding_raw
++    else:
++        need(value["numeric_binding"] is None, "desktop_no_numeric_install_or_import")
++    compiled = []
++    for name, data in source.items():
++        if name.endswith(".py"):
++            compile(data, str(ROOT / "source_v1" / name), "exec", dont_inherit=True)
++            compiled.append("source_v1/" + name)
++    for name in NUMERIC_FILES:
++        key = "checkout_v1/" + name
++        data = small[key]
++        verify_content(materials.by_path[key], data)
++        compile(data, str(ROOT / key), "exec", dont_inherit=True)
++        compiled.append(key)
++    need(len(compiled) == 18 and sum(map(len, source.values())) <= 2325914,
++         "all_eighteen_Python_sources_compile_before_first_destination_write")
++    materials.inputs["COMMON_INSTALL"] = {"path": str(path), **row}
++    materials.inputs["SOURCE_MAP.template.json"] = map_row
++    materials.inputs["COMMON_FIXED_BUNDLE.json"] = fixed_row
++    return source, freeze_raw, extra, compiled
++
++
++def inventory(io, materials):
++    names, dirs = set(), 0
++    for top in ("checkout_v1", "cargo_home"):
++        expected = {k for k in materials.by_path if k.startswith(top + "/")}
++        if not expected:
++            need(not os.path.lexists(ROOT / top), "workspace_only_does_not_create_cache")
++            continue
++        for directory, subdirs, files in os.walk(ROOT / top, followlinks=False):
++            io.check()
++            dirs += 1
++            need(dirs <= 8192, "fixed_destination_directory_cap")
++            for name in subdirs:
++                need(not stat.S_ISLNK(io.meta(Path(directory) / name).st_mode),
++                     "no_destination_directory_symlink")
++            for name in files:
++                key = (Path(directory) / name).relative_to(ROOT).as_posix()
++                need(key in expected and key not in names, "exact_destination_inventory")
++                names.add(key)
++    need(names == set(materials.by_path), "complete_original_material_inventory")
++    return len(names)
++
++
++def install(io, materials, cfg, record):
++    local = locate_input(io, materials, cfg)
++    materials.attach_git(cfg["accepted_git_export"])
++    wanted_small = {"checkout_v1/" + name for name in NUMERIC_FILES}
++    small, selected = {}, {}
++    for name, source in local["files"].items():
++        row, raw = materials.source_read(materials.by_path[name], source["source"])
++        verify_content(materials.by_path[name], raw)
++        need(row == {k: source[k] for k in ("pin", "metadata")},
++             "local_source_fresh_whole_reattachment")
++        selected[name] = source
++        if name in wanted_small:
++            small[name] = raw
++    record["local_reused_count"] = len(selected)
++    record["transported_count"] = len(local["missing"])
++    archive = None
++    if local["missing"]:
++        accepted = cfg["accepted_pack"]
++        complete_H(accepted["H"])
++        archive = Archive(io, ROOT / "received_material_parts_v1/PACK.json",
++                          accepted["pin"], 454337778, 12773)
++        need(archive.value["boundary"] == {
++                 "kind": "fixed_material_subset", "material_pin": MATERIAL_PIN,
++                 "scope": materials.scope, "requested_locate_pin": cfg["accepted_locate"]["pin"]},
++             "transport_exact_requested_missing_set")
++        archive.bind_specs({k: materials.by_path[k] for k in local["missing"]})
++        small.update(archive.scan(wants=wanted_small & set(local["missing"])))
++    else:
++        need(cfg["accepted_pack"] is None, "zero_missing_requires_no_transport")
++    source, freeze_raw, extra, compiled = common_input(io, cfg, materials, small)
++    record["compile_only"] = compiled
++    for path in ("source_v1", "checkout_v1"):
++        need(not os.path.lexists(ROOT / path), "create_only_destination:" + path)
++    if materials.scope == "all":
++        need(not os.path.lexists(ROOT / "cargo_home"), "create_only_private_cache")
++    for name in extra:
++        need(not os.path.lexists(ROOT / name), "create_only_actual_profile_or_binding")
++    for forbidden in ("build_run_v1", "integration_run_v1",
++                      "AUTH_build_v1.json", "AUTH_integration_v1.json"):
++        need(not os.path.lexists(ROOT / forbidden), "no_early_science_or_AUTH")
++    io.new_dir(ROOT / "source_v1")
