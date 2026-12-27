@@ -97,6 +97,13 @@ pub(crate) struct ActionValueV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct OwnerMenuEntryV1 {
+    pub action: ActionV1,
+    pub cost_macs: u64,
+    pub eligible: bool,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum PortfolioError {
     InvalidConfiguration,
     InvalidProfile,
@@ -184,6 +191,62 @@ impl SessionV1 {
         Ok(())
     }
 
+    fn registered_cost_v1(&self, action: ActionV1) -> u64 {
+        match action {
+            ActionV1::Emit => 330_240,
+            ActionV1::Refine(m) => self.config.refine_macs[m as usize],
+        }
+    }
+
+    fn eligible_action_v1(&self, action: ActionV1, cost_macs: u64, depth: u16) -> bool {
+        let physically_feasible = match action {
+            ActionV1::Emit => self.state.remaining_macs >= 330_240,
+            ActionV1::Refine(_) => {
+                depth < self.config.max_refinements
+                    && cost_macs
+                        .checked_add(330_240)
+                        .is_some_and(|cost| cost <= self.state.remaining_macs)
+            }
+        };
+        let policy_feasible = match &self.config.policy {
+            PolicyV1::Adaptive => true,
+            PolicyV1::Clean => action == ActionV1::Emit,
+            PolicyV1::Committed(plan) => {
+                action
+                    == plan
+                        .get(usize::from(depth))
+                        .copied()
+                        .map_or(ActionV1::Emit, ActionV1::Refine)
+            }
+        };
+        physically_feasible && policy_feasible
+    }
+
+    /// Read-only menu from the same registered costs and eligibility as choose.
+    pub(crate) fn ready_menu_v1(&self) -> Result<[OwnerMenuEntryV1; 5], PortfolioError> {
+        match self.state.phase {
+            PhaseV1::Ready => {}
+            PhaseV1::Sealed => return Err(PortfolioError::Sealed),
+            _ => return Err(PortfolioError::PendingExecution),
+        }
+        let depth = self.state.total_refinements();
+        Ok([
+            ActionV1::Emit,
+            ActionV1::Refine(ModalityV1::Text),
+            ActionV1::Refine(ModalityV1::Audio),
+            ActionV1::Refine(ModalityV1::Image),
+            ActionV1::Refine(ModalityV1::Video),
+        ]
+        .map(|action| {
+            let cost_macs = self.registered_cost_v1(action);
+            OwnerMenuEntryV1 {
+                action,
+                cost_macs,
+                eligible: self.eligible_action_v1(action, cost_macs, depth),
+            }
+        }))
+    }
+
     pub fn choose(
         &mut self,
         session_id: u64,
@@ -206,10 +269,11 @@ impl SessionV1 {
             if !candidate.value.is_finite() {
                 return Err(PortfolioError::NonFiniteValue);
             }
-            let (index, cost) = match candidate.action {
-                ActionV1::Emit => (0, 330_240),
-                ActionV1::Refine(m) => (1 + m as usize, self.config.refine_macs[m as usize]),
+            let index = match candidate.action {
+                ActionV1::Emit => 0,
+                ActionV1::Refine(m) => 1 + m as usize,
             };
+            let cost = self.registered_cost_v1(candidate.action);
             if candidate.cost_macs != cost {
                 return Err(PortfolioError::CostMismatch);
             }
@@ -220,28 +284,7 @@ impl SessionV1 {
         let depth = self.state.total_refinements();
         let mut selected: Option<ActionValueV1> = None;
         for candidate in ordered.into_iter().flatten() {
-            let physically_feasible = match candidate.action {
-                ActionV1::Emit => self.state.remaining_macs >= 330_240,
-                ActionV1::Refine(_) => {
-                    depth < self.config.max_refinements
-                        && candidate
-                            .cost_macs
-                            .checked_add(330_240)
-                            .is_some_and(|cost| cost <= self.state.remaining_macs)
-                }
-            };
-            let policy_feasible = match &self.config.policy {
-                PolicyV1::Adaptive => true,
-                PolicyV1::Clean => candidate.action == ActionV1::Emit,
-                PolicyV1::Committed(plan) => {
-                    candidate.action
-                        == plan
-                            .get(usize::from(depth))
-                            .copied()
-                            .map_or(ActionV1::Emit, ActionV1::Refine)
-                }
-            };
-            if !physically_feasible || !policy_feasible {
+            if !self.eligible_action_v1(candidate.action, candidate.cost_macs, depth) {
                 if candidate.value != 0.0 {
                     return Err(PortfolioError::NonZeroIneligible);
                 }
@@ -261,6 +304,38 @@ impl SessionV1 {
             }
         };
         Ok(selected)
+    }
+
+    /// Build a complete value table before the original owner commits one choice.
+    ///
+    /// The evaluator must not dispatch external work or manufacture confirmation.
+    /// This method returns the original owner's pending snapshot after selection.
+    pub(crate) fn choose_joint_v1<F, E>(
+        &mut self,
+        expected: SnapshotV1,
+        evaluate: F,
+    ) -> Result<(ActionValueV1, SnapshotV1), E>
+    where
+        F: FnOnce(
+            &ConfigV1,
+            SnapshotV1,
+            &[OwnerMenuEntryV1; 5],
+        ) -> Result<[ActionValueV1; 5], E>,
+        E: From<PortfolioError>,
+    {
+        self.check_version(expected.session_id, expected.version)?;
+        if self.snapshot() != expected {
+            return Err(PortfolioError::SnapshotMismatch.into());
+        }
+        let menu = self.ready_menu_v1()?;
+        let actions = evaluate(&self.config, expected, &menu)?;
+        let selected = self.choose(
+            expected.session_id,
+            expected.version,
+            expected.joint_digest(),
+            &actions,
+        )?;
+        Ok((selected, self.snapshot()))
     }
 
     pub fn confirm_refinement(
@@ -321,3 +396,7 @@ impl SessionV1 {
 #[cfg(test)]
 #[path = "modality_portfolio_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "modality_portfolio_joint_adapter_tests.rs"]
+mod joint_adapter_tests;
