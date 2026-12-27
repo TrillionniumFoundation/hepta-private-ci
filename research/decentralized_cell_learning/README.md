@@ -1,5 +1,15 @@
 # Decentralized Cell learning: reproducible integration evidence
 
+## Continued execution and research
+
+- [Second-round audit, derivations, execution results and remaining blockers (Chinese)](ROUND2_PROGRESS.zh-CN.md).
+- [Observed agent trajectories, four editing methods and actual subsequent tool use](round2_trajectory/README.md).
+- [Physical conditional native execution and four preserved Circuit studies](round2_circuit/README.md).
+
+The sections below retain the first-round protocol and results. Later studies have
+their own frozen sources, data, failures and execution identities; they do not
+retroactively replace the first-round observations.
+
 ## Delivery map
 
 - [Overall source audit, theory and open blockers (Chinese)](AUDIT_AND_DESIGN.zh-CN.md).
