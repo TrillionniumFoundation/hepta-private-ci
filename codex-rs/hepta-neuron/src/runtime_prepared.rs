@@ -49,6 +49,23 @@ impl PreparedNeuronTickV1 {
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+    pub(super) fn apply_deferred_feature(
+        &mut self,
+        model: &mut impl NeuronModelPort,
+        input: NeuronTickInputV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        let mut prepared = self.prepare_model(model, input)?;
+        let measured = &mut prepared.output.tick.resource_receipt.execution_micros;
+        *measured = measured
+            .checked_add(prepared.model.runtime_receipt.latency_micros)
+            .ok_or(NeuronRuntimeError::Arithmetic)?;
+        if *measured > self.config.resource_envelope.p99_latency_micros {
+            prepared.output.tick.abstain = true;
+            prepared.output.signal.abstain = true;
+        }
+        self.commit_prepared(prepared)
+    }
+
     pub(super) fn prepare_model(
         &mut self,
         model: &mut impl NeuronModelPort,
@@ -186,7 +203,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         }
     }
 
-    fn preflight(
+    pub(super) fn preflight(
         &self,
         input: &NeuronTickInputV1,
     ) -> Result<(NeuronModelRequestV1, Option<JournalAnchor>), NeuronRuntimeError> {

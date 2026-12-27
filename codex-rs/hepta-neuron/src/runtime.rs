@@ -24,6 +24,10 @@ mod output;
 #[path = "runtime_prepared.rs"]
 mod prepared;
 
+#[path = "runtime_feature_request.rs"]
+mod feature_request;
+pub use feature_request::PreparedNeuronFeatureRequestV1;
+
 #[derive(Clone)]
 struct PendingWitness {
     input_digest: Digest32,
