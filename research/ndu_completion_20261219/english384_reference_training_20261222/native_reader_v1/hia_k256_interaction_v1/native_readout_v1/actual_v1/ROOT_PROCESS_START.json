@@ -1,0 +1,46 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "-c",
+      "import hashlib, json, sys, time\n_started = time.monotonic()\n_code = 1\ntry:\n    _raw = sys.stdin.buffer.read(1048577)\n    if len(_raw) > 1048576 or hashlib.sha256(_raw).hexdigest() != \"ae780809e78c81f2aaed8de473beec9ba5a434f4e0fba57825d498e8e6d61e7e\":\n        raise RuntimeError(\"exact_stdin_payload_pin\")\n    _payload = json.loads(_raw.decode(\"utf-8\"))\n    _row = next(x for x in _payload[\"sources\"] if x[\"path\"] == \"materialize_native.py\")\n    _source = _row[\"content\"].encode(\"utf-8\")\n    if len(_source) != _row[\"bytes\"] or hashlib.sha256(_source).hexdigest() != _row[\"sha256\"]:\n        raise RuntimeError(\"materializer_source_pin\")\n    _namespace = {\"__name__\": \"__verified_stdin_materializer__\"}\n    exec(compile(_source, \"<verified-stdin:materialize_native.py>\", \"exec\", dont_inherit=True), _namespace)\n    _code = _namespace[\"materialize\"](_payload, _started, hashlib.sha256(_raw).hexdigest())\nexcept BaseException as _error:\n    print(json.dumps({\"schema\":\"hepta.hia.k256-native-bootstrap-failure.v1\",\"passed\":False,\n                      \"first_error\":{\"type\":type(_error).__name__,\"message\":str(_error)[:2000]},\n                      \"elapsed_seconds\":time.monotonic()-_started,\n                      \"preserved_prefix_root\":\"/home/qian/.cache/ndu-hia-k256-native-readout-282018-v1\"},\n                     sort_keys=True), flush=True)\nraise SystemExit(_code)\n"
+    ],
+    "created_unix_ms": 1798400368786,
+    "cwd": "/home/qian/.cache/ndu-hia-checked-arithmetic-282018-v4",
+    "env_keys": [
+      "LANG",
+      "LC_ALL",
+      "LD_AUDIT",
+      "LD_BIND_NOW",
+      "LD_DEBUG",
+      "LD_LIBRARY_PATH",
+      "LD_PRELOAD",
+      "TZ"
+    ],
+    "executable": "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "x230",
+    "id": "1a2b903e092-49c7-d7b",
+    "idempotency_key": "ndu-hia-k256-native-readout-282018-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a2b903e092-49c7-d7b",
+    "request_digest": "bd1b3348cf7591d8a110717c7db61e99d23016a658105bfe7fd46a3a2462d081",
+    "request_fingerprint": 13626541485350818264,
+    "ssh_target": "x230-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b903e092-49c7-d7b"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2b903e092-49c7-d7b"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
