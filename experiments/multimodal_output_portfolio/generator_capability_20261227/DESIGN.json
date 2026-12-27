@@ -1,0 +1,144 @@
+{
+  "all_other_parameters_frozen": true,
+  "arms": {
+    "S0": {
+      "trainable_parameters": 0,
+      "updates": 0
+    },
+    "S_encoder": {
+      "fit_pool": "new_fit",
+      "trainable_parameters": 4826
+    },
+    "S_old": {
+      "fit_pool": "old1078",
+      "trainable_parameters": 4826
+    },
+    "S_probe": {
+      "fit_pool": "new_fit",
+      "trainable_parameters": 170
+    }
+  },
+  "checkpoint_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "contrasts": [
+    "S_encoder-S_old",
+    "S_encoder-S_probe",
+    "S_probe-S0"
+  ],
+  "data_duplicate_policy": "label-blind exact raw/canonical-clean identities; quarantine sealed matches to prior-observed pools; priority sealed>development>fit; never refill; abort if any pool below90% nominal",
+  "execution_priority": [
+    "HeptaRuntime Colab CPU",
+    "HeptaRuntime Kaggle CPU",
+    "explicitly authorized existing fallback"
+  ],
+  "existing_primary21_family_modified": false,
+  "fresh_evaluation_gate": "all eligible dataset identities and all12 candidate instances frozen before first sealed evaluation",
+  "inference_route": "static_STOP",
+  "linear_macs_per_forward": 5792,
+  "max_artifact_bytes": 33554432,
+  "max_work_file_bytes": 1073741824,
+  "metadata_only_sources": [
+    "https://keras.io/api/datasets/mnist/",
+    "https://www.tensorflow.org/datasets/catalog/mnist",
+    "https://docs.pytorch.org/vision/stable/_modules/torchvision/datasets/mnist.html"
+  ],
+  "new_data_downloaded": false,
+  "new_holdout_read": false,
+  "new_training_executed": false,
+  "nominal_source_rows": 60000,
+  "numeric_profile": "F64 copies of the same original F32 generator initializations",
+  "original_mnist_test_role": "historical_after_complete_R2_R3_evaluation",
+  "per_job_max_wall_seconds": 600,
+  "primary_diagnostic": "mean exact token probability of correct label",
+  "proposed_training": {
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "adam_lr": 0.001,
+    "batch_size": 128,
+    "checkpoints": "initial and each epoch end",
+    "gradient_clip_global_norm": 5.0,
+    "last_batch_rows": 80,
+    "loss": "mean token cross-entropy plus mean foreground-weighted pixel MSE",
+    "selection": "minimum development CE+weighted MSE; exact tie retains earliest",
+    "updates_per_arm": 3128,
+    "virtual_epochs": 8,
+    "visits_per_epoch": 50000
+  },
+  "publication_and_actual_resource_receipts_pending": true,
+  "required_implementation": [
+    "base-only analytic-gradient trainer and independent qualification",
+    "blinded input preparer and source/split identity receipts",
+    "fixed training and candidate sealing",
+    "target-blind STOP evaluator with complete10-leaf cross-check"
+  ],
+  "schema": "hepta.ndu.generator-capability-followup-design.v1",
+  "sources": [
+    {
+      "observed_sha256": null,
+      "publisher_md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz"
+    },
+    {
+      "observed_sha256": null,
+      "publisher_md5": "d53e105ee54ea40749a09fcbcd1e9432",
+      "url": "https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz"
+    }
+  ],
+  "split_draft": {
+    "bytes": 240128,
+    "data_downloaded": false,
+    "dataset": "MNIST official train split, nominal 60000 rows",
+    "deduplication": "Predeclared blinded quarantine before training; final eligible rows may decrease, never refill from outcome inspection.",
+    "images_or_labels_read": false,
+    "not_a_writer_disjointness_claim": true,
+    "numpy_version": "2.3.5",
+    "permutation_file": "mnist_train_row_order.npy",
+    "registered_as_published_protocol": false,
+    "rng": "PCG64",
+    "roles": {
+      "development": {
+        "nominal_rows": 5000,
+        "permutation_start": 50000,
+        "permutation_stop": 55000,
+        "row_ids_sha256": "f66fe6bc6b188bfb28ed0df4e287f1507f54721def4a878f405d25ce0ca3ead4"
+      },
+      "fit": {
+        "nominal_rows": 50000,
+        "permutation_start": 0,
+        "permutation_stop": 50000,
+        "row_ids_sha256": "acacba78501a679d6157176cbfd92982ed67bea65ec91cca5015f2e48d68567a"
+      },
+      "sealed": {
+        "nominal_rows": 5000,
+        "permutation_start": 55000,
+        "permutation_stop": 60000,
+        "row_ids_sha256": "161acdb6d873b5f42963877fd2351b92cd3ace3c465704c96f59a0cfc22a67ce"
+      }
+    },
+    "schema": "hepta.ndu.data-independent-train-pool-split-draft.v1",
+    "seed": 2026122711,
+    "sha256": "1f08218eb483a888d5b072f1651d6968f3b31ca6acb9ee94274bfacfaaf2a382"
+  },
+  "status": "design_only_not_published_preregistration",
+  "trainable_by_group": {
+    "170": [
+      "text_head.weight",
+      "text_head.bias"
+    ],
+    "4826": [
+      "encoder.0.weight",
+      "encoder.0.bias",
+      "encoder.2.weight",
+      "encoder.2.bias",
+      "text_head.weight",
+      "text_head.bias"
+    ]
+  },
+  "writer_independence_established": false
+}

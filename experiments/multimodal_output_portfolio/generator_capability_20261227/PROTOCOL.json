@@ -1,0 +1,303 @@
+{
+  "arm_order_per_seed": [
+    "S0",
+    "S_old",
+    "S_probe",
+    "S_encoder"
+  ],
+  "arms": {
+    "S0": {
+      "trainable": [],
+      "updates": 0
+    },
+    "S_encoder": {
+      "trainable": [
+        "encoder.0.weight",
+        "encoder.0.bias",
+        "encoder.2.weight",
+        "encoder.2.bias",
+        "text_head.weight",
+        "text_head.bias"
+      ],
+      "trainable_parameters": 4826,
+      "training_pool": "new_fit"
+    },
+    "S_old": {
+      "trainable": [
+        "encoder.0.weight",
+        "encoder.0.bias",
+        "encoder.2.weight",
+        "encoder.2.bias",
+        "text_head.weight",
+        "text_head.bias"
+      ],
+      "trainable_parameters": 4826,
+      "training_pool": "old_fit"
+    },
+    "S_probe": {
+      "trainable": [
+        "text_head.weight",
+        "text_head.bias"
+      ],
+      "trainable_parameters": 170,
+      "training_pool": "new_fit"
+    }
+  },
+  "augmentation": {
+    "batch_resumption_invariance": true,
+    "development": "fixed once per row via SeedSequence[2026122714,official_train_row_id] for all arms/checkpoints",
+    "draw_order": "uniformly choose sigma from0.05,0.2,0.4;64 Gaussian draws; add and clip[0,1];64 uniform visibility draws>=0.3; multiply; cast x and sigma tofloat32",
+    "epoch_indices": "Concatenate PCG64 SeedSequence[2026122712,source_code,epoch,cycle] permutations until50000 indices; source_code old0/new1; do not reintroduce quarantined rows.",
+    "old_input": "Re-corrupt old clean pixels with the same visit stream; do not reuse the original fixed x as the training augmentation.",
+    "pairing": "S_probe and S_encoder and all checkpoints share new row indices. S_old has its own old row indices but the same per-visit Gaussian/mask stream.",
+    "sealed": "fixed once per row via SeedSequence[2026122715,official_train_row_id], not opened by the trainer",
+    "shared_module": "training_inputs.py",
+    "train": "SeedSequence[2026122713,epoch,global_visit_index], PCG64; every visit receives a fresh corruption; no arm/checkpoint/pool ID enters the noise key."
+  },
+  "checkpoint_seed_order": [
+    1103,
+    2207,
+    3301
+  ],
+  "checkpoints": {
+    "1103": {
+      "bytes": 63135,
+      "path": "old_bundle/run/training/seed_1103/joint.npz",
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+      "stored_dtype": "float32",
+      "training_profile": "exact float64 conversion; original bytes never modified"
+    },
+    "2207": {
+      "bytes": 63092,
+      "path": "old_bundle/run/training/seed_2207/joint.npz",
+      "sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+      "stored_dtype": "float32",
+      "training_profile": "exact float64 conversion; original bytes never modified"
+    },
+    "3301": {
+      "bytes": 63069,
+      "path": "old_bundle/run/training/seed_3301/joint.npz",
+      "sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e",
+      "stored_dtype": "float32",
+      "training_profile": "exact float64 conversion; original bytes never modified"
+    }
+  },
+  "data_isolation": {
+    "evaluation_gate": "All twelve candidate instances and complete preparation identities must be published before sealed evaluation. No evaluator or trainer inspects sealed results to choose a method.",
+    "sealed_inputs": "sealed/sealed_inputs.npz: id,x,noise_sigma",
+    "sealed_targets": "sealed/sealed_targets.npz: id,target,label",
+    "trainer_allowed_files": [
+      "old_fit.npz",
+      "new_fit.npz",
+      "development.npz",
+      "TRAINING_IDENTITY.json"
+    ],
+    "trainer_excluded": [
+      "original60000 image/label archives",
+      "sealed images",
+      "sealed labels",
+      "sealed targets",
+      "curator source directory"
+    ]
+  },
+  "deduplication": {
+    "claim": "Exact duplicate exclusion only; near-duplicate and writer dependence not ruled out.",
+    "cross_role": "Every retained higher-priority row excludes matching lower-priority rows.",
+    "failure": "If any role retains below90% nominal, stop with all identity/quarantine records; emit no training or sealed package; do not alter rules based on label or model results.",
+    "historical_overlap_in_fit_development": "Allowed and counted as previously observed material; never presented as fresh.",
+    "keys": [
+      "shape/domain-qualified native uint8 raw bytes",
+      "canonical float32[64] bytes"
+    ],
+    "labels_parsed_after_deduplication": true,
+    "minimum_retained_fraction": 0.9,
+    "no_refill": true,
+    "role_priority": [
+      "sealed",
+      "development",
+      "fit"
+    ],
+    "sealed_prior_overlap": "Quarantine any nominal sealed row matching old5620 or historical MNISTtest10000 in either comparable key. Such already-seen rows are never evaluated as sealed.",
+    "within_role": "Keep the first eligible row in the already-frozen permutation order; quarantine every later raw or canonical duplicate.",
+    "writer_independence_established": false
+  },
+  "evaluation": {
+    "contrasts_per_seed": [
+      "S_encoder minus S_old",
+      "S_encoder minus S_probe",
+      "S_probe minus S0"
+    ],
+    "fixed_seed_summary": "Arithmetic mean of the three seed-specific metrics and contrasts; no winning-seed selection",
+    "fixed_shard_rows": 1000,
+    "old_primary21_family_modified": false,
+    "primary_metric": "Mean exact model token probability assigned to the correct label",
+    "rows": "All retained sealed IDs, no subsampling or replacement",
+    "scope": "Exact conditional-law summaries of this frozen finite benchmark. Writer-independence and population IID are not established.",
+    "secondary_metrics": [
+      "argmax token accuracy",
+      "actual sampled token accuracy",
+      "foreground-weighted pixel MSE for all outputs including wrong tokens",
+      "expected joint quality",
+      "actual joint quality",
+      "root certainty equivalent from mean exponential moment",
+      "mean conditional certainty equivalent",
+      "exact and actual MACs",
+      "actual token and64-pixel output arrays"
+    ],
+    "uncertainty": "No population confidence or significance claim registered by this preparation protocol; all negative results retained."
+  },
+  "goal": "Separate training-distribution adaptation, frozen-encoder readout capacity, and encoder adaptation under an identical real STOP generator and fixed inference MAC charge.",
+  "historical_reference": {
+    "download_historical_labels": false,
+    "historical_image_file": {
+      "magic": 2051,
+      "maximum_compressed_bytes": 2000000,
+      "md5": "9fb629c4189551a2d022fa330f9573f3",
+      "name": "t10k-images-idx3-ubyte.gz",
+      "sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+      "shape": [
+        10000,
+        28,
+        28
+      ],
+      "url": "https://storage.googleapis.com/cvdf-datasets/mnist/t10k-images-idx3-ubyte.gz"
+    },
+    "historical_mnist_rows": 10000,
+    "old_total_rows": 5620,
+    "pins_file": "REFERENCE_PINS.json",
+    "pins_sha256": "db3bbc3c865d3018101c129c9b9c0c68667c1c0ddaddbf9204150fd71b55f9d4"
+  },
+  "inference": {
+    "budget_definition": "Registered linear MACs only; nonlinear activations, random sampling, I/O and training are separately reported.",
+    "eta": 2.0,
+    "fee_per_mac": 5e-06,
+    "law": "Complete10-class conditional token law, shared deterministic64-pixel output; no simulated media.",
+    "linear_macs": 5792,
+    "route": "static STOP",
+    "token_rng": "SeedSequence[2026122716,checkpoint_seed,official_train_row_id], PCG64, same row draw for all four arms"
+  },
+  "new_source": {
+    "attribution": "Yann LeCun, Corinna Cortes and Christopher J. C. Burges, MNIST handwritten digit database",
+    "download_bases": [
+      "https://ossci-datasets.s3.amazonaws.com/mnist/",
+      "https://storage.googleapis.com/cvdf-datasets/mnist/"
+    ],
+    "files": {
+      "train-images-idx3-ubyte.gz": {
+        "magic": 2051,
+        "maximum_compressed_bytes": 16000000,
+        "md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
+        "shape": [
+          60000,
+          28,
+          28
+        ]
+      },
+      "train-labels-idx1-ubyte.gz": {
+        "magic": 2049,
+        "maximum_compressed_bytes": 1000000,
+        "md5": "d53e105ee54ea40749a09fcbcd1e9432",
+        "shape": [
+          60000
+        ]
+      }
+    },
+    "images_dtype": "uint8",
+    "labels_range": [
+      0,
+      9
+    ],
+    "license_reported_by_official_keras_docs": "CC-BY-SA-3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "metadata_urls": [
+      "https://keras.io/api/datasets/mnist/",
+      "https://www.tensorflow.org/datasets/catalog/mnist",
+      "https://docs.pytorch.org/vision/stable/_modules/torchvision/datasets/mnist.html"
+    ],
+    "name": "MNIST official training pool",
+    "nominal_rows": 60000,
+    "observed_sha256": "recorded only after authorized download; no fabricated digest",
+    "original_shape": [
+      28,
+      28
+    ]
+  },
+  "optimization": {
+    "batch_size": 128,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "checkpoints": "initial plus each of8 complete epoch ends",
+    "epochs": 8,
+    "eps": 1e-08,
+    "execution_order": "All three trained arms for each of1103,2207,3301, independent of intermediate outcomes. Parallel scheduling may change elapsed time, never the registered data/RNG/parameter sequence.",
+    "gradient_clip_global_norm": 5.0,
+    "last_batch_rows": 80,
+    "learning_rate": 0.001,
+    "loss": "mean(-log p[label] + 1.0 * sum((1+3*target)*(image-target)^2)/sum(1+3*target))",
+    "nonfinite": "Abort that arm, preserve current checkpoint, optimizer state and failure receipt; no unregistered fallback or removal of unsuccessful arms.",
+    "optimizer": "Adam",
+    "pixel_loss_coefficient": 1.0,
+    "selection": "strictly smallest complete development mean loss; exact equality retains earlier endpoint; development batch losses weighted by actual row count",
+    "updates_per_arm": 3128,
+    "visits_per_epoch": 50000
+  },
+  "preprocessing": {
+    "canonical_dtype": "float32",
+    "input_layout": "64 observed corrupted pixels, then64 visibility bits",
+    "mapping": "exact frozen pixel-area 28-to8 averaging, no crop, center, interpolation tuning or learned scale",
+    "old_targets": "retained clean float32 pixels; original raw scale16 and raw/clean identities are pinned",
+    "scale": "uint8 /255 in float64, area map, one final float32 cast; target shape[N,64]"
+  },
+  "prior_results_role": "All previous 5620 old rows and the complete MNIST test10000 evaluation are historical. No post-selection result is a new holdout.",
+  "publication": {
+    "candidate_and_data_seal_before_any_sealed_evaluation": true,
+    "download_gate_schema": "hepta.ndu.capability-ingest-publication-gate.v1",
+    "large_files": "Complete normal release assets with SHA; do not split large originals into Git blobs or weaken the repository512000-byte limit.",
+    "source_and_protocol_before_any_new_train_download": true
+  },
+  "resources": {
+    "max_artifact_bytes": 33554432,
+    "max_work_file_bytes": 1073741824,
+    "measurement": "Actual wall/process CPU/version/peak RSS when available, preparation vs training vs evaluation phases separated; job setup/collection not training throughput.",
+    "priority": [
+      "HeptaRuntime Colab",
+      "HeptaRuntime Kaggle",
+      "previously authorized fallback with recorded reason"
+    ],
+    "resume": "Checkpoint parameters, Adam moments, step, epoch and visit offset; restart only unfinished registered work, never change optimizer or data based on outcomes.",
+    "task_wall_limit_seconds": 600
+  },
+  "schema": "hepta.ndu.generator-capability-protocol.v1",
+  "scope": "Digit token plus 8x8 generated image, not natural text/audio/video; capability study, not a proof of full multimodal NDU optimality.",
+  "split": {
+    "permutation_file": "split_draft/mnist_train_row_order.npy",
+    "permutation_sha256": "1f08218eb483a888d5b072f1651d6968f3b31ca6acb9ee94274bfacfaaf2a382",
+    "rng": "PCG64(2026122711), data-independent exact retained artifact",
+    "roles": {
+      "development": [
+        50000,
+        55000
+      ],
+      "fit": [
+        0,
+        50000
+      ],
+      "sealed": [
+        55000,
+        60000
+      ]
+    },
+    "rows": 60000,
+    "selection_is_label_blind": true
+  },
+  "status": "pending_root_publication_before_ingest",
+  "study_id": "generator_capability_20261227",
+  "weight_profile": {
+    "actor": "original unused actor remains unused; not claimed trainable",
+    "image_head_and_refiners": "frozen for all arms; encoder updates may change outputs through the frozen image head",
+    "storage_original": "float32",
+    "training_and_execution": "float64 exact conversion from original arrays"
+  }
+}
