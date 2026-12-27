@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.cells.q32.preflight-resolution.v1",
+  "original_record_sha256": "7482c921d0cf98b6ca89bbe84ce96a97653568d9143e57b214b1b98442c8289d",
+  "issue": "Python fcntl module did not expose F_ADD_SEALS; original qualifier raised AttributeError before native execution.",
+  "resolution": "Use Linux UAPI numeric constants only when Python omits them; execute F_ADD_SEALS and verify all required bits with F_GET_SEALS. No unsealed fallback.",
+  "linux_uapi": {
+    "F_ADD_SEALS": 1033,
+    "F_GET_SEALS": 1034,
+    "required_seal_bits": 15
+  },
+  "actual_seals_readback": 15,
+  "source_headers": [
+    "linux/fcntl.h",
+    "asm-generic/fcntl.h",
+    "bits/fcntl-linux.h"
+  ],
+  "failed_attempt_native_execution": false,
+  "subsequent_native_report": "native_qualification.json"
+}
