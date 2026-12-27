@@ -1,0 +1,103 @@
+{
+  "candidate_policy_names": [
+    "direct_root_only",
+    "direct_all_heads",
+    "matched_RN_joint_train"
+  ],
+  "candidate_sha256": "ebbef91b7469304853af5bc85e574da6c5d611737e18f5fe6cd9ee8c524d4ef8",
+  "created_utc": "2026-12-27T10:20:36.485334+00:00",
+  "environment": {
+    "blas_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "scipy": "1.18.1"
+  },
+  "evaluation_arrays_parsed": false,
+  "generator_weights_updated": false,
+  "max_rss_platform_units": 369004,
+  "offline_enumeration_work": {
+    "enumerated_controller_feature_rows": 27555120,
+    "enumerated_input_rows": 1093,
+    "enumerator_controller_macs": 2985138000,
+    "enumerator_generator_macs": 130145696
+  },
+  "process_cpu_seconds": 69.03522452499999,
+  "qualified_registered_training_subset_and_all_reachable_paths": true,
+  "schema": "hepta.ndu.root-moment.candidate-seal.v2",
+  "seed": 2207,
+  "source_bindings": {
+    "PROTOCOL.json": "3c2c8a5e17dc800e0aa72466ce0cb80b688bfd083ecb0ffc66f043eacebfce76",
+    "generator_adapter.py": "1845105e11d7e336b5b8d7ec0d9f448fda05cec7e2ff7ce34caf7fbc44535a04",
+    "method.py": "d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586",
+    "run_experiment.py": "7c6f7c80cb04953b1b6bc5d296f301618c170e52b044e4586de02158e8101986"
+  },
+  "training": {
+    "direct_all_heads": {
+      "global_ce": 0.69313957016988,
+      "mean_conditional_ce": 0.7793402436760395,
+      "mean_macs": 7239.47116376391,
+      "mean_moment": 0.2500038052239918,
+      "mean_net_utility": 0.8217136565395748,
+      "mean_quality": 0.8579110123583944,
+      "route_mass": {
+        "I": 0.011720851349763525,
+        "IT": 0.04474756126626337,
+        "STOP": 0.6949389240268564,
+        "T": 0.24859266335711683,
+        "TI": 0.0
+      }
+    },
+    "direct_root_only": {
+      "global_ce": 0.6922267739909671,
+      "mean_conditional_ce": 0.7789965084903835,
+      "mean_macs": 7258.2665841066855,
+      "mean_moment": 0.2504606271186418,
+      "mean_net_utility": 0.821321231525993,
+      "mean_quality": 0.8576125644465264,
+      "route_mass": {
+        "I": 0.00667147899259234,
+        "IT": 0.05020320927002748,
+        "STOP": 0.6993440556294512,
+        "T": 0.24070247430963765,
+        "TI": 0.0030787817982913996
+      }
+    },
+    "matched_RN_joint_train": {
+      "global_ce": 0.6727723727950244,
+      "mean_conditional_ce": 0.7657765491352507,
+      "mean_macs": 8372.002062080173,
+      "mean_moment": 0.2603978186533548,
+      "mean_net_utility": 0.8101512321211504,
+      "mean_quality": 0.8520112424315512,
+      "route_mass": {
+        "I": 0.07831727318773898,
+        "IT": 0.12282874522076134,
+        "STOP": 0.5087077242712851,
+        "T": 0.28647230284393743,
+        "TI": 0.0036739544762765964
+      }
+    },
+    "original_RN_dynamic": {
+      "global_ce": 0.6689108622546385,
+      "mean_conditional_ce": 0.7623122871880865,
+      "mean_macs": 8396.809021626708,
+      "mean_moment": 0.26241666224752697,
+      "mean_net_utility": 0.8078991006712732,
+      "mean_quality": 0.8498831457794066,
+      "route_mass": {
+        "I": 0.09926003791914813,
+        "IT": 0.10557408916236892,
+        "STOP": 0.4886286291057541,
+        "T": 0.30136414300930797,
+        "TI": 0.005173100803420382
+      }
+    }
+  },
+  "training_rows": 1078,
+  "wall_seconds": 69.42772285400133
+}

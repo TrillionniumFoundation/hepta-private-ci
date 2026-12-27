@@ -1,0 +1,102 @@
+{
+  "candidate_files": {
+    "initial_soft": "ee17a91e3b232fed3633ee3fb2a86b9af8c00d6feede42c6a9f832170d8028e5",
+    "joint_expected_net": "25e9ba06e7d7ff9bf64ea5015f4c91936832e4e3f58b3460000369d9a944939f",
+    "joint_moment": "2263d1a12adf555d390d69f9884c58ad94cd081427fa6adb4ea454c6d78e58d9"
+  },
+  "created_utc": "2026-12-27T10:20:48.623341+00:00",
+  "environment": {
+    "blas_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "generator_weights_updated": true,
+  "initial_training": {
+    "maximum_mass_error": 4.440892098500626e-16,
+    "mean_conditional_ce": 0.7119631453133433,
+    "mean_moment": 0.29989856434459045,
+    "mean_net": 0.768371075992771,
+    "mean_quality": 0.8166687196167599,
+    "mean_selected_linear_macs": 9659.528724797809,
+    "root_ce": 0.6021554901761842
+  },
+  "margin": 0.02,
+  "max_rss_platform_units": 457832,
+  "new_dataset_parsed": false,
+  "new_dataset_read_authorized": false,
+  "process_cpu_seconds_before_seal_write": 6.1045256199999995,
+  "schema": "hepta.ndu.joint-training.candidate-seal.v1",
+  "seed": 1103,
+  "selection_inputs": "Original1078 training only",
+  "source_sha256": {
+    "PROTOCOL.json": "798b6d4e1b11dc8a128a1157c136cb95a4ba31718a447a741955416a90a41a8b",
+    "execution.py": "6d23026c959ac92394038655d6fa605f64765fff2a54c831a74b01e2a0c07af9",
+    "joint_model.py": "49649caa0901b747f260cdb2858c2ac65325b838f01b2c57843de9c434361d91",
+    "reverse_array.py": "ff91c627651bc98940ec615bda94137deb87ea07e3e6260d1f9f8ecec1951629",
+    "train_joint.py": "fa1b1b25960b7b3a95a700b899c1fd2cdebbe83b096871ce9da15a6258eecdaa"
+  },
+  "trained": {
+    "joint_expected_net": {
+      "arm": "joint_expected_net",
+      "backward_parameter_count": 18220,
+      "clipped_steps": 0,
+      "complete_terminal_leaves_per_row": 320,
+      "controller_delta_l2": 0.33958181825258377,
+      "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+      "generator_delta_l2": 2.239288246027157,
+      "gradient_steps": 272,
+      "objective": "negative_net",
+      "process_cpu_seconds": 3.097711608,
+      "seed": 1103,
+      "selected_epoch": 8,
+      "selected_training": {
+        "maximum_mass_error": 5.551115123125783e-16,
+        "mean_conditional_ce": 0.7934466012000593,
+        "mean_moment": 0.2466576140389717,
+        "mean_net": 0.8255414873464039,
+        "mean_quality": 0.8605433136958416,
+        "mean_selected_linear_macs": 7000.365269887546,
+        "root_ce": 0.6998770409837468
+      },
+      "training_input_row_visits": 8624,
+      "wall_seconds": 3.1272282610007096
+    },
+    "joint_moment": {
+      "arm": "joint_moment",
+      "backward_parameter_count": 18220,
+      "clipped_steps": 0,
+      "complete_terminal_leaves_per_row": 320,
+      "controller_delta_l2": 0.3347611881055018,
+      "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+      "generator_delta_l2": 2.2382087823260073,
+      "gradient_steps": 272,
+      "objective": "moment",
+      "process_cpu_seconds": 2.886529086,
+      "seed": 1103,
+      "selected_epoch": 8,
+      "selected_training": {
+        "maximum_mass_error": 5.551115123125783e-16,
+        "mean_conditional_ce": 0.7920247577949145,
+        "mean_moment": 0.24641380769959007,
+        "mean_net": 0.8244238023843062,
+        "mean_quality": 0.8595834704810367,
+        "mean_selected_linear_macs": 7031.933619346073,
+        "root_ce": 0.7003715055754925
+      },
+      "training_input_row_visits": 8624,
+      "wall_seconds": 2.894435333000729
+    }
+  },
+  "training_array_identities": {
+    "id": "054d1e95ddb014a0918975014a0e652f87d0d0ad147584a8d585e530fbc5591f",
+    "label": "5a80bc7239e7995f4902d679218b301eedbc94df3125f87aff755e60e8aeb458",
+    "target": "d326c17c4aa8044a00eca0a6a743ddd01363ae0dfeeca0c9e4880819b0e82a99",
+    "x": "befdfab7b21f5eca13543150e94af644bdd30d3a23bd2b18f30d5308ca85bf0b"
+  },
+  "wall_seconds_before_seal_write": 6.1449590969968995
+}

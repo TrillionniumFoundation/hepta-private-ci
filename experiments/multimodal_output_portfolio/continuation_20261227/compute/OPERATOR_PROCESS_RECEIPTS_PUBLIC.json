@@ -1,0 +1,264 @@
+{
+  "projection": "Only task-root file paths replaced; original stdout/stderr digests bind unredacted bytes retained in H job receipts.",
+  "records": [
+    {
+      "host": "pocket4",
+      "job_id": "1a2b702b318-d253-3ccb5",
+      "name": "r2_2207",
+      "status": {
+        "at_unix_ms": 1798366836685,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b702b318-d253-3ccb5",
+        "launch_nonce": "7dbc63b9f37f82fbf576017b46ed4307",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1368,
+            "stored": 1368
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_projection": "",
+      "stdout_original_sha256": "67b2ae53f98f907899317319a7b104ed94d050cc875c4edded69fdffbabe9641",
+      "stdout_public_projection": "{\"phase\": \"operator_cpu_training_started\", \"seed\": 2207, \"source_sha256\": \"1f60d131a47603ed4b8796ff54ea7d6f0645a82419172cd0d48ffda85352a27b\", \"scientific_git_commit\": \"277bc4187d18008498b11e3df8ff4458b1024699\", \"directory\": \"<POCKET4_R2_TASK_ROOT>/run_seed2207_cpu_v3\", \"blas_threads\": 1, \"nice\": 10, \"mnist_accessed\": false}\n{\"phase\": \"train\", \"seed\": 2207, \"configuration\": \"direct_root_only\", \"training_initial_moment\": 0.26241666224752697, \"training_final_moment\": 0.2504606271186418, \"wall_seconds\": 30.125266708997515}\n{\"phase\": \"train\", \"seed\": 2207, \"configuration\": \"direct_all_heads\", \"training_initial_moment\": 0.26241666224752697, \"training_final_moment\": 0.2500038052239918, \"wall_seconds\": 36.28159094300281}\n{\"phase\": \"train\", \"output\": \"r2_network_work_seed2207/result\", \"completed\": true, \"source_bindings\": {\"PROTOCOL.json\": \"3c2c8a5e17dc800e0aa72466ce0cb80b688bfd083ecb0ffc66f043eacebfce76\", \"method.py\": \"d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586\", \"generator_adapter.py\": \"1845105e11d7e336b5b8d7ec0d9f448fda05cec7e2ff7ce34caf7fbc44535a04\", \"run_experiment.py\": \"7c6f7c80cb04953b1b6bc5d296f301618c170e52b044e4586de02158e8101986\"}}\n{\"seed\": 2207, \"exit_code\": 0, \"artifact\": {\"name\": \"r2_seed2207_artifacts.zip\", \"bytes\": 445697, \"sha256\": \"e421d80dd200c161616ce137db85ce57f4e946288c3c900bd57f44234c2ebfb8\"}}\n"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2b702bb5e-d253-3ccb8",
+      "name": "r2_3301",
+      "status": {
+        "at_unix_ms": 1798366837963,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b702bb5e-d253-3ccb8",
+        "launch_nonce": "7c3426df09d2671594b811234bffba0c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1367,
+            "stored": 1367
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_projection": "",
+      "stdout_original_sha256": "57ba9863abcedffb9d13946e6246e850d6b3c6b0387dcb479ffde124eb9a31b0",
+      "stdout_public_projection": "{\"phase\": \"operator_cpu_training_started\", \"seed\": 3301, \"source_sha256\": \"3422cc2aedd5ad49f300790716894197ef0d4f88b6d0b151ea5d8541c9743590\", \"scientific_git_commit\": \"277bc4187d18008498b11e3df8ff4458b1024699\", \"directory\": \"<POCKET4_R2_TASK_ROOT>/run_seed3301_cpu_v3\", \"blas_threads\": 1, \"nice\": 10, \"mnist_accessed\": false}\n{\"phase\": \"train\", \"seed\": 3301, \"configuration\": \"direct_root_only\", \"training_initial_moment\": 0.2559616788614676, \"training_final_moment\": 0.24442139562247475, \"wall_seconds\": 29.690665420002915}\n{\"phase\": \"train\", \"seed\": 3301, \"configuration\": \"direct_all_heads\", \"training_initial_moment\": 0.2559616788614676, \"training_final_moment\": 0.24491104346229142, \"wall_seconds\": 36.8290914279969}\n{\"phase\": \"train\", \"output\": \"r2_network_work_seed3301/result\", \"completed\": true, \"source_bindings\": {\"PROTOCOL.json\": \"3c2c8a5e17dc800e0aa72466ce0cb80b688bfd083ecb0ffc66f043eacebfce76\", \"method.py\": \"d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586\", \"generator_adapter.py\": \"1845105e11d7e336b5b8d7ec0d9f448fda05cec7e2ff7ce34caf7fbc44535a04\", \"run_experiment.py\": \"7c6f7c80cb04953b1b6bc5d296f301618c170e52b044e4586de02158e8101986\"}}\n{\"seed\": 3301, \"exit_code\": 0, \"artifact\": {\"name\": \"r2_seed3301_artifacts.zip\", \"bytes\": 433866, \"sha256\": \"cb997700fb08ea008c1ce281a39875cf8c7af8ab59eb7ad1cae7865df93bd9b2\"}}\n"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2b703db09-d253-3cce3",
+      "name": "r3_1103",
+      "status": {
+        "at_unix_ms": 1798366848695,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b703db09-d253-3cce3",
+        "launch_nonce": "9b1613f32eebebd3649db949a5efcee1",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2962,
+            "stored": 2962
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_projection": "",
+      "stdout_original_sha256": "ed061200b4374b9808acf1065ca74101a6cb8a1371ad4bb5b9383be1a90724b9",
+      "stdout_public_projection": "{\"phase\": \"operator_cpu_joint_training_started\", \"seed\": 1103, \"source_sha256\": \"02644ce01bc5866936bb0e13a388ee1ecdcafe255205384b4017d2f17d7536fd\", \"scientific_git_commit\": \"8a617596112898a23aaeba0fdc8ff7aa511c61d7\", \"directory\": \"<POCKET4_R3_TASK_ROOT>/run_seed1103_cpu_v1\", \"blas_threads\": 1, \"nice\": 10, \"mnist_accessed\": false}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 1, \"accepted\": true, \"training_root_ce\": 0.6312196983021027, \"training_mean_net\": 0.7870861295721644}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 2, \"accepted\": true, \"training_root_ce\": 0.6468711430401863, \"training_mean_net\": 0.7964308840470801}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 3, \"accepted\": true, \"training_root_ce\": 0.6639166890805268, \"training_mean_net\": 0.805561935069684}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 4, \"accepted\": false, \"training_root_ce\": 0.6638353068227055, \"training_mean_net\": 0.8062826005120818}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 5, \"accepted\": true, \"training_root_ce\": 0.6816279812883749, \"training_mean_net\": 0.8153290302317737}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 6, \"accepted\": true, \"training_root_ce\": 0.6907694183932798, \"training_mean_net\": 0.819954465951986}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 7, \"accepted\": false, \"training_root_ce\": 0.6798452978816287, \"training_mean_net\": 0.8150493603331546}\n{\"seed\": 1103, \"arm\": \"joint_moment\", \"epoch\": 8, \"accepted\": true, \"training_root_ce\": 0.7003715055754925, \"training_mean_net\": 0.8244238023843062}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 1, \"accepted\": true, \"training_root_ce\": 0.6317980624338826, \"training_mean_net\": 0.7878615424583147}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 2, \"accepted\": true, \"training_root_ce\": 0.6474734014151377, \"training_mean_net\": 0.7975275322767768}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 3, \"accepted\": true, \"training_root_ce\": 0.6628484661664948, \"training_mean_net\": 0.8057422742716183}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 4, \"accepted\": true, \"training_root_ce\": 0.6672249987046337, \"training_mean_net\": 0.8088304663612047}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 5, \"accepted\": true, \"training_root_ce\": 0.6742936500733554, \"training_mean_net\": 0.8122993847616187}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 6, \"accepted\": true, \"training_root_ce\": 0.6885895121502849, \"training_mean_net\": 0.8199944007712566}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 7, \"accepted\": false, \"training_root_ce\": 0.6785213059380633, \"training_mean_net\": 0.8151833777089589}\n{\"seed\": 1103, \"arm\": \"joint_expected_net\", \"epoch\": 8, \"accepted\": true, \"training_root_ce\": 0.6998770409837468, \"training_mean_net\": 0.8255414873464039}\n{\"seed\": 1103, \"exit_code\": 0, \"artifact\": {\"name\": \"r3_seed1103_artifacts.zip\", \"bytes\": 536431, \"sha256\": \"63f978b6f39d11e76f0929dd4a674ad9280217efaf0457adb0b5f72aabf97b03\"}}\n"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2b704fc85-d253-3cd0a",
+      "name": "r3_2207",
+      "status": {
+        "at_unix_ms": 1798366914941,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b704fc85-d253-3cd0a",
+        "launch_nonce": "b4651745f067e37a3e1b68fb7637814a",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2956,
+            "stored": 2956
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_projection": "",
+      "stdout_original_sha256": "bbf1b0ed50e78ad6c12873623a978d4b3fe25d02f565214e0482bb25b83779d4",
+      "stdout_public_projection": "{\"phase\": \"operator_cpu_joint_training_started\", \"seed\": 2207, \"source_sha256\": \"1c2195c5c5ba7ba155f360df6613d54c2d1dfd53320297c8c06ba0c946fd366f\", \"scientific_git_commit\": \"8a617596112898a23aaeba0fdc8ff7aa511c61d7\", \"directory\": \"<POCKET4_R3_TASK_ROOT>/run_seed2207_cpu_v1\", \"blas_threads\": 1, \"nice\": 10, \"mnist_accessed\": false}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 1, \"accepted\": true, \"training_root_ce\": 0.6884550322943935, \"training_mean_net\": 0.819318146815852}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 2, \"accepted\": true, \"training_root_ce\": 0.7000997756715961, \"training_mean_net\": 0.8256081639640235}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 3, \"accepted\": true, \"training_root_ce\": 0.7118960804289349, \"training_mean_net\": 0.8308111644974089}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 4, \"accepted\": true, \"training_root_ce\": 0.7177606678181927, \"training_mean_net\": 0.8339514240409712}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 5, \"accepted\": true, \"training_root_ce\": 0.72370918496568, \"training_mean_net\": 0.8364913709753927}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 6, \"accepted\": true, \"training_root_ce\": 0.7281432262987192, \"training_mean_net\": 0.8380259808178012}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 7, \"accepted\": true, \"training_root_ce\": 0.7454452579591714, \"training_mean_net\": 0.8475165685686803}\n{\"seed\": 2207, \"arm\": \"joint_moment\", \"epoch\": 8, \"accepted\": true, \"training_root_ce\": 0.7481278880607967, \"training_mean_net\": 0.8490970955288564}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 1, \"accepted\": true, \"training_root_ce\": 0.6886644758489734, \"training_mean_net\": 0.8199885556098243}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 2, \"accepted\": true, \"training_root_ce\": 0.6971803014301466, \"training_mean_net\": 0.824677556172761}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 3, \"accepted\": true, \"training_root_ce\": 0.7149251927486924, \"training_mean_net\": 0.8333706362017189}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 4, \"accepted\": true, \"training_root_ce\": 0.725714348933638, \"training_mean_net\": 0.8391032267217448}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 5, \"accepted\": true, \"training_root_ce\": 0.7297967550824865, \"training_mean_net\": 0.8407460109906028}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 6, \"accepted\": false, \"training_root_ce\": 0.7285992001546253, \"training_mean_net\": 0.839632570959011}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 7, \"accepted\": true, \"training_root_ce\": 0.7451226054036347, \"training_mean_net\": 0.8483552753301032}\n{\"seed\": 2207, \"arm\": \"joint_expected_net\", \"epoch\": 8, \"accepted\": true, \"training_root_ce\": 0.7508747799856718, \"training_mean_net\": 0.8513930344200515}\n{\"seed\": 2207, \"exit_code\": 0, \"artifact\": {\"name\": \"r3_seed2207_artifacts.zip\", \"bytes\": 536523, \"sha256\": \"1d3696d40df096b00f27d01e138ed84e0355721804f64101fd4d29af26716032\"}}\n"
+    },
+    {
+      "host": "pocket4",
+      "job_id": "1a2b70534a7-d253-3cd11",
+      "name": "r3_3301",
+      "status": {
+        "at_unix_ms": 1798366927419,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2b70534a7-d253-3cd11",
+        "launch_nonce": "08c2583360348201dea0fc3ee18d402b",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2963,
+            "stored": 2963
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stderr_original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_public_projection": "",
+      "stdout_original_sha256": "94c439b652ff8604980d53071b55c0fc2c361e04ec7ebdb524f6ea5430eb1332",
+      "stdout_public_projection": "{\"phase\": \"operator_cpu_joint_training_started\", \"seed\": 3301, \"source_sha256\": \"49779d49c00f88cf13d2d0af52299ee9de2d7c8896c6261f674649e69e29f4d7\", \"scientific_git_commit\": \"8a617596112898a23aaeba0fdc8ff7aa511c61d7\", \"directory\": \"<POCKET4_R3_TASK_ROOT>/run_seed3301_cpu_v1\", \"blas_threads\": 1, \"nice\": 10, \"mnist_accessed\": false}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 1, \"accepted\": true, \"training_root_ce\": 0.6950263204055589, \"training_mean_net\": 0.8235507377406905}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 2, \"accepted\": true, \"training_root_ce\": 0.7112416228343672, \"training_mean_net\": 0.8312679326319385}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 3, \"accepted\": true, \"training_root_ce\": 0.7261341553224214, \"training_mean_net\": 0.8389684105461442}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 4, \"accepted\": false, \"training_root_ce\": 0.7249950743555956, \"training_mean_net\": 0.8385796611530397}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 5, \"accepted\": true, \"training_root_ce\": 0.7363859358061312, \"training_mean_net\": 0.8444481176586034}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 6, \"accepted\": true, \"training_root_ce\": 0.743052776435707, \"training_mean_net\": 0.8472601763506667}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 7, \"accepted\": false, \"training_root_ce\": 0.7413787614421747, \"training_mean_net\": 0.8470546435650623}\n{\"seed\": 3301, \"arm\": \"joint_moment\", \"epoch\": 8, \"accepted\": true, \"training_root_ce\": 0.7524387361613951, \"training_mean_net\": 0.8514341038715036}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 1, \"accepted\": true, \"training_root_ce\": 0.6950960299717764, \"training_mean_net\": 0.8243480437209104}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 2, \"accepted\": true, \"training_root_ce\": 0.7118360036222603, \"training_mean_net\": 0.8325694040822135}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 3, \"accepted\": true, \"training_root_ce\": 0.7266662415837467, \"training_mean_net\": 0.8403461312302882}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 4, \"accepted\": false, \"training_root_ce\": 0.7246462735858097, \"training_mean_net\": 0.8394565313183385}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 5, \"accepted\": true, \"training_root_ce\": 0.7367035698883763, \"training_mean_net\": 0.8458727139398416}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 6, \"accepted\": true, \"training_root_ce\": 0.744006543495533, \"training_mean_net\": 0.8491200557230915}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 7, \"accepted\": false, \"training_root_ce\": 0.7366405875537159, \"training_mean_net\": 0.8459961893773003}\n{\"seed\": 3301, \"arm\": \"joint_expected_net\", \"epoch\": 8, \"accepted\": true, \"training_root_ce\": 0.7566267900496307, \"training_mean_net\": 0.8550609745320703}\n{\"seed\": 3301, \"exit_code\": 0, \"artifact\": {\"name\": \"r3_seed3301_artifacts.zip\", \"bytes\": 535861, \"sha256\": \"fb25179f9a06e640ee53eacd69bbdfaed08d9136ee7f45051e0dee3980f52958\"}}\n"
+    }
+  ],
+  "resource_policy": {
+    "blas_threads_per_process": 1,
+    "initial_readiness": {
+      "load_average": [
+        4.46435546875,
+        5.04296875,
+        5.38525390625
+      ],
+      "logical_cpus": 24,
+      "memory": {
+        "MemAvailable": "11782324 kB",
+        "MemTotal": "31416616 kB"
+      },
+      "packages": {
+        "import_error": "No module named 'scipy'"
+      },
+      "python": "3.14.4",
+      "task_directory": "<POCKET4_R2_TASK_ROOT>",
+      "task_directory_free_bytes": 742790316032
+    },
+    "isolated_dependency_install": {
+      "phase": "isolated_dependency_install",
+      "returncode": 0,
+      "wall_seconds": 36.932796478271484
+    },
+    "max_simultaneous_scientific_processes": 3,
+    "nice": 10
+  },
+  "schema": "hepta.ndu.operator-training-receipts.v1"
+}

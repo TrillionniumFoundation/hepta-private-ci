@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.ndu.execution-command-public-projection.v1",
+  "projection": "Only task-directory and configured CLI absolute paths are replaced with named placeholders. Original H request digests refer to unmodified operator commands, not this projection.",
+  "jobs": [
+    {
+      "stage": "pool_initial",
+      "host": "rog",
+      "job_id": "1a2b6ec4b29-d253-3c9e4",
+      "created_utc": "2026-12-27T09:54:28.777Z",
+      "idempotency_key": "ndu-r2-readiness-20261227-84ab",
+      "request_digest_original": "d9d5c970ec8554e6362df08f4fab96e3e9fa49d481b45be93dc131c15c3f4804",
+      "command_public_projection": "-c hepta-compute evaluate --accelerator cpu --timeout 20 --json"
+    },
+    {
+      "stage": "restore",
+      "host": "rog",
+      "job_id": "1a2b6ec452c-d253-3c9e1",
+      "created_utc": "2026-12-27T09:54:27.244Z",
+      "idempotency_key": "ndu-r2-restore-20261227-84ab",
+      "request_digest_original": "4f25409540401d774bdce86c8ed21d2c87d171b706ab36b66abbc753c8989560",
+      "command_public_projection": "-c /usr/bin/python3 - <<'PY'\nfrom pathlib import Path\nimport json, hashlib, urllib.request, time\nroot=Path('<ROG_TASK_ROOT>/inputs')\nroot.mkdir(parents=True,exist_ok=True)\nbase='https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/6e802aa9b714ecb400f4489b619693816728859d/research/ndu_portfolio_20261226/'\ndef get(path):\n with urllib.request.urlopen(base+path,timeout=30) as response:\n  return response.read()\ndef digest(b): return hashlib.sha256(b).hexdigest()\nstorage=json.loads(get('EVIDENCE_STORAGE.json'))\nmanifest=json.loads(get('frozen_digits_entropic/run_01/FILE_MANIFEST.json'))\nrecords=[]\nfor name in ['RESTORED_INPUTS.zip','SOURCE.zip']:\n logical='frozen_digits_entropic/run_01/'+name\n expected=manifest[name]\n target=root/name\n if target.exists():\n  raw=target.read_bytes()\n  status='verified_existing'\n else:\n  matches=[e for e in storage['entries'] if e['logical_path']==logical]\n  if matches:\n   e=matches[0]\n   assert e['codec']=='identity'\n   chunks=[]\n   for p in e['parts']:\n    assert p['path'].startswith('evidence_parts/frozen_digits_entropic_run_01/') and '..' not in p['path']\n    b=get(p['path'])\n    assert len(b)==p['bytes'] and digest(b)==p['sha256']\n    chunks.append(b)\n   raw=b''.join(chunks)\n   assert len(raw)==e['stored_bytes'] and digest(raw)==e['stored_sha256']\n  else:\n   raw=get(logical)\n  assert len(raw)==expected['bytes'] and digest(raw)==expected['sha256']\n  with target.open('xb') as stream: stream.write(raw)\n  status='restored'\n assert len(raw)==expected['bytes'] and digest(raw)==expected['sha256']\n records.append({'name':name,'bytes':len(raw),'sha256':digest(raw),'status':status})\n print(json.dumps(records[-1]),flush=True)\nreceipt={'source_commit':'6e802aa9b714ecb400f4489b619693816728859d','files':records,'completed_unix':time.time(),'executed_restored_code':False}\n(root/'RESTORE_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\\n')\nprint(json.dumps({'output_root':str(root),'passed':True}),flush=True)\nPY"
+    },
+    {
+      "stage": "stage_frozen_sources",
+      "host": "rog",
+      "job_id": "1a2b6f9601d-d253-3cb67",
+      "created_utc": "2026-12-27T10:08:46.109Z",
+      "idempotency_key": "ndu-r2-stage-frozen-workers-277bc4-84ab",
+      "request_digest_original": "3b1ccda4763f9c5637d22958f2ede21d53379833bdd35f04d0904e025de7cc5f",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,subprocess,sys,urllib.request\nfrom pathlib import Path\nroot=Path('<ROG_TASK_ROOT>')\ncore=root/'source_277bc4'\ncore.mkdir(exist_ok=True)\ncommit='277bc4187d18008498b11e3df8ff4458b1024699'\nbase=f'https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/{commit}/experiments/multimodal_output_portfolio/root_moment_improvement_20261227/'\nexpected={'PROTOCOL.json':'3c2c8a5e17dc800e0aa72466ce0cb80b688bfd083ecb0ffc66f043eacebfce76','generator_adapter.py':'1845105e11d7e336b5b8d7ec0d9f448fda05cec7e2ff7ce34caf7fbc44535a04','method.py':'d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586','run_experiment.py':'7c6f7c80cb04953b1b6bc5d296f301618c170e52b044e4586de02158e8101986'}\nfor name,digest in expected.items():\n    path=core/name\n    data=path.read_bytes() if path.exists() else urllib.request.urlopen(base+name,timeout=30).read()\n    if hashlib.sha256(data).hexdigest()!=digest: raise RuntimeError('Source mismatch: '+name)\n    if not path.exists():\n        with path.open('xb') as handle: handle.write(data)\n    print(json.dumps({'phase':'source_verified','file':name,'sha256':digest,'bytes':len(data)}),flush=True)\nbuilder=root/'build_cloud_source_v2.py'\nassert hashlib.sha256(builder.read_bytes()).hexdigest()=='66174dc39bd153a14cb2a3cfe04a251c7e640185d4f37c06d4410f0f8543d11f'\noutput=root/'cloud_source_v2'\nif not output.exists():\n    subprocess.run([sys.executable,str(builder),'--r2',str(core),'--method',str(core/'method.py'),'--legacy',str(root/'inputs/SOURCE'),'--inputs',str(root/'inputs/RESTORED_INPUTS'),'--output',str(output)],check=True)\nworkers={'1103':(730683,'01843585e1a83d2ff86bc8eaffb0cadcc6610674fb7f016a80a633d01b523916'),'2207':(730646,'35edfb8aeac9875f0c44d162d81fb37b722984b410e93c8223925fa8c053f5b3'),'3301':(730606,'c2a436d087459fdd4a0694c230df5e904bba5cbc0e45b9a9ccd3f60069bdf4e8')}\nfor seed,(size,digest) in workers.items():\n    b=(output/f'train_seed{seed}.py').read_bytes()\n    actual=hashlib.sha256(b).hexdigest()\n    print(json.dumps({'phase':'worker_comparison','seed':seed,'bytes':len(b),'sha256':actual,'match':len(b)==size and actual==digest}),flush=True)\n    if len(b)!=size or actual!=digest:raise RuntimeError('Rebuilt worker byte mismatch')\nprint(json.dumps({'phase':'staging_complete','git_commit':commit,'training_executed':False,'mnist_accessed':False}),flush=True)\nPY"
+    },
+    {
+      "stage": "large_source_rejected_plan",
+      "host": "rog",
+      "job_id": "1a2b6f9e6d8-d253-3cb81",
+      "created_utc": "2026-12-27T10:09:20.600Z",
+      "idempotency_key": "ndu-r2-plan-1103-277bc4-84ab",
+      "request_digest_original": "3f42c2a17a737e1ce89cf9ad95ee071de72c397ac63aa09d47494ba930eec5c9",
+      "command_public_projection": "-c hepta-compute plan --provider colab --account tomas --accelerator cpu --timeout 600 --request-id ndu-r2-train-1103-277bc4-84ab --source <ROG_TASK_ROOT>/cloud_source_v2/train_seed1103.py --artifact r2_seed1103_receipt.json --artifact r2_seed1103_artifacts.zip --colab-resource-profile public-ml-600s-work1g-art32m-v1 --json"
+    },
+    {
+      "stage": "source_rejection_inspect",
+      "host": "rog",
+      "job_id": "1a2b6fb4359-d253-3cba9",
+      "created_utc": "2026-12-27T10:10:49.817Z",
+      "idempotency_key": "ndu-r2-inspect-rejected-plan-277bc4-84ab",
+      "request_digest_original": "9f580612318069b5ab06e35a59e0a56aaffc90d9460de14ea1a1a7b1eb4ed2cd",
+      "command_public_projection": "-c hepta-compute inspect --request-id ndu-r2-train-1103-277bc4-84ab"
+    },
+    {
+      "stage": "tomas_busy_plan",
+      "host": "rog",
+      "job_id": "1a2b6fcbfa1-d253-3cbe4",
+      "created_utc": "2026-12-27T10:12:27.169Z",
+      "idempotency_key": "ndu-r2-net-plan-1103-277bc4-84ab",
+      "request_digest_original": "d4fa5f7a4691f10f956b97724bc002d43515f616b415ceaba389e57e0cd845cb",
+      "command_public_projection": "-c hepta-compute plan --provider colab --account tomas --accelerator cpu --timeout 600 --request-id ndu-r2-net-train-1103-277bc4-84ab --source <ROG_TASK_ROOT>/train_seed1103_network_v3.py --artifact r2_seed1103_receipt.json --artifact r2_seed1103_artifacts.zip --colab-resource-profile public-ml-600s-work1g-art32m-v1 --json"
+    },
+    {
+      "stage": "pool_followup",
+      "host": "rog",
+      "job_id": "1a2b6fd5fdc-d253-3cc02",
+      "created_utc": "2026-12-27T10:13:08.188Z",
+      "idempotency_key": "ndu-r2-pool-reevaluate-after-tomas-busy-20261227-84ab",
+      "request_digest_original": "cf8da7da55daec43ce546a877e6c7c780c12be507956a69584f06ea5a16012dc",
+      "command_public_projection": "-c hepta-compute evaluate --accelerator cpu --timeout 20 --json"
+    },
+    {
+      "stage": "colab_plan_execute",
+      "host": "rog",
+      "job_id": "1a2b7000316-d253-3cc38",
+      "created_utc": "2026-12-27T10:16:01.046Z",
+      "idempotency_key": "ndu-r2-net-qiqian-plan-execute-1103-277bc4-84ab",
+      "request_digest_original": "d4bc8d72b19e839809dc7059175ae25ffb6fc2c33f8d81dff6e8dd19fa6c1ad2",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,subprocess,time\nfrom pathlib import Path\nbase=Path('<ROG_TASK_ROOT>')\nsource=base/'train_seed1103_network_v3.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='545aae2fe0f7618f3ee656bc8819b8f46267d4ccdcbea7137aec45d5dd9159c4'\nrequest='ndu-r2-net-qiqian-1103-277bc4-84ab'\ncli='hepta-compute'\ncommand=[cli,'plan','--provider','colab','--account','qiqian','--accelerator','cpu','--timeout','600','--request-id',request,'--source',str(source),'--artifact','r2_seed1103_receipt.json','--artifact','r2_seed1103_artifacts.zip','--colab-resource-profile','public-ml-600s-work1g-art32m-v1','--json']\nstart=time.time()\np=subprocess.run(command,capture_output=True,text=True,timeout=120)\nrecord={'command':command,'started_unix':start,'finished_unix':time.time(),'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nwith (base/(request+'_plan.json')).open('x') as f:json.dump(record,f,indent=2)\nresult=json.loads(p.stdout)\nprint(json.dumps({'phase':'plan','request_id':request,'response':result}),flush=True)\nif p.returncode or not result.get('ok'):raise SystemExit(p.returncode or 1)\nplan=result['result']\nassert plan['request_id']==request and plan['provider']=='colab' and plan['account']=='qiqian'\nassert plan['intent']['source_sha256']=='545aae2fe0f7618f3ee656bc8819b8f46267d4ccdcbea7137aec45d5dd9159c4'\ncommand=[cli,'execute','--request-id',request]\nstart=time.time()\np=subprocess.run(command,capture_output=True,text=True,timeout=360)\nrecord={'command':command,'started_unix':start,'finished_unix':time.time(),'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr}\nwith (base/(request+'_execute.json')).open('x') as f:json.dump(record,f,indent=2)\nprint(json.dumps({'phase':'execute','request_id':request,'returncode':p.returncode,'response':json.loads(p.stdout),'stderr':p.stderr}),flush=True)\nraise SystemExit(p.returncode)\nPY"
+    },
+    {
+      "stage": "colab_collect",
+      "host": "rog",
+      "job_id": "1a2b7091d14-d253-3cd7d",
+      "created_utc": "2026-12-27T10:25:57.524Z",
+      "idempotency_key": "ndu-r2-qiqian-collect-1103-277bc4-84ab",
+      "request_digest_original": "2bbe41faf9bd83daedcf7e0fbe06d06460971f09fd79e2054631a2d5502259bd",
+      "command_public_projection": "-c hepta-compute collect --request-id ndu-r2-net-qiqian-1103-277bc4-84ab --max-bytes 33554432"
+    },
+    {
+      "stage": "isolated_dependencies",
+      "host": "pocket4",
+      "job_id": "1a2b7014977-d253-3cc73",
+      "created_utc": "2026-12-27T10:17:24.599Z",
+      "idempotency_key": "ndu-r2-pocket4-isolated-scipy-20261227-84ab",
+      "request_digest_original": "6dd4cb6fd7606465d265ecc395d97a044997849e7e174f4f626ae77aa586d611",
+      "command_public_projection": "-c python3 - <<'PY'\nimport json,subprocess,sys,time\nfrom pathlib import Path\nroot=Path('<POCKET4_R2_TASK_ROOT>')\nvenv=root/'venv'\nif not (venv/'bin/python').exists():\n    subprocess.run([sys.executable,'-m','venv','--system-site-packages',str(venv)],check=True)\npython=str(venv/'bin/python')\nstart=time.time()\np=subprocess.run([python,'-m','pip','install','--index-url','https://pypi.org/simple','--only-binary=:all:','--report',str(root/'SCIPY_INSTALL_REPORT.json'),'scipy'],capture_output=True,text=True,timeout=180)\n(root/'SCIPY_INSTALL_STDOUT.log').write_text(p.stdout)\n(root/'SCIPY_INSTALL_STDERR.log').write_text(p.stderr)\nprint(json.dumps({'phase':'isolated_dependency_install','returncode':p.returncode,'wall_seconds':time.time()-start}),flush=True)\nif p.returncode:raise SystemExit(p.returncode)\nsubprocess.run([python,'-c','import json,numpy,scipy,platform; print(json.dumps({\"python\":platform.python_version(),\"numpy\":numpy.__version__,\"scipy\":scipy.__version__}))'],check=True)\nPY"
+    },
+    {
+      "stage": "r2_2207",
+      "host": "pocket4",
+      "job_id": "1a2b702b318-d253-3ccb5",
+      "created_utc": "2026-12-27T10:18:57.176Z",
+      "idempotency_key": "ndu-r2-pocket4-train-2207-277bc4-84ab",
+      "request_digest_original": "88797277205e423c9105b5cc32b3ec815fbd204e42bb68da323b71333f7129ee",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,os\nfrom pathlib import Path\nroot=Path('<POCKET4_R2_TASK_ROOT>')\nsource=root/'train_seed2207_network_v3.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='1f60d131a47603ed4b8796ff54ea7d6f0645a82419172cd0d48ffda85352a27b'\nrun=root/'run_seed2207_cpu_v3'\nrun.mkdir(exist_ok=False)\nos.chdir(run)\nfor name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[name]='1'\nos.nice(10)\nprint(json.dumps({'phase':'operator_cpu_training_started','seed':2207,'source_sha256':'1f60d131a47603ed4b8796ff54ea7d6f0645a82419172cd0d48ffda85352a27b','scientific_git_commit':'277bc4187d18008498b11e3df8ff4458b1024699','directory':str(run),'blas_threads':1,'nice':10,'mnist_accessed':False}),flush=True)\nos.execv(str(root/'venv/bin/python'),[str(root/'venv/bin/python'),str(source)])\nPY"
+    },
+    {
+      "stage": "r2_3301",
+      "host": "pocket4",
+      "job_id": "1a2b702bb5e-d253-3ccb8",
+      "created_utc": "2026-12-27T10:18:59.294Z",
+      "idempotency_key": "ndu-r2-pocket4-train-3301-277bc4-84ab",
+      "request_digest_original": "ede41ff56c443291f04930c422c1008d984a5d83bbd67e7ae0b7d53dfd0743f1",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,os\nfrom pathlib import Path\nroot=Path('<POCKET4_R2_TASK_ROOT>')\nsource=root/'train_seed3301_network_v3.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='3422cc2aedd5ad49f300790716894197ef0d4f88b6d0b151ea5d8541c9743590'\nrun=root/'run_seed3301_cpu_v3'\nrun.mkdir(exist_ok=False)\nos.chdir(run)\nfor name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[name]='1'\nos.nice(10)\nprint(json.dumps({'phase':'operator_cpu_training_started','seed':3301,'source_sha256':'3422cc2aedd5ad49f300790716894197ef0d4f88b6d0b151ea5d8541c9743590','scientific_git_commit':'277bc4187d18008498b11e3df8ff4458b1024699','directory':str(run),'blas_threads':1,'nice':10,'mnist_accessed':False}),flush=True)\nos.execv(str(root/'venv/bin/python'),[str(root/'venv/bin/python'),str(source)])\nPY"
+    },
+    {
+      "stage": "r3_1103",
+      "host": "pocket4",
+      "job_id": "1a2b703db09-d253-3cce3",
+      "created_utc": "2026-12-27T10:20:12.937Z",
+      "idempotency_key": "ndu-r3-pocket4-train-1103-8a6175-84ab",
+      "request_digest_original": "606251cf538d3a4ef634cae64c76125129ec84f7e79c731cc28fd94cfe934d9e",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,os,sys\nfrom pathlib import Path\nroot=Path('<POCKET4_R3_TASK_ROOT>')\nsource=root/'train_joint_seed1103_v1.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='02644ce01bc5866936bb0e13a388ee1ecdcafe255205384b4017d2f17d7536fd'\nrun=root/'run_seed1103_cpu_v1'\nrun.mkdir(exist_ok=False)\nos.chdir(run)\nfor name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[name]='1'\nos.nice(10)\nprint(json.dumps({'phase':'operator_cpu_joint_training_started','seed':1103,'source_sha256':'02644ce01bc5866936bb0e13a388ee1ecdcafe255205384b4017d2f17d7536fd','scientific_git_commit':'8a617596112898a23aaeba0fdc8ff7aa511c61d7','directory':str(run),'blas_threads':1,'nice':10,'mnist_accessed':False}),flush=True)\nos.execv(sys.executable,[sys.executable,str(source)])\nPY"
+    },
+    {
+      "stage": "r3_2207",
+      "host": "pocket4",
+      "job_id": "1a2b704fc85-d253-3cd0a",
+      "created_utc": "2026-12-27T10:21:27.045Z",
+      "idempotency_key": "ndu-r3-pocket4-train-2207-8a6175-84ab",
+      "request_digest_original": "bdaa8462740a192955991f3c17b6cabeb8297a6b60360ba0a9802388a1c04a64",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,os,sys\nfrom pathlib import Path\nroot=Path('<POCKET4_R3_TASK_ROOT>')\nsource=root/'train_joint_seed2207_v1.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='1c2195c5c5ba7ba155f360df6613d54c2d1dfd53320297c8c06ba0c946fd366f'\nrun=root/'run_seed2207_cpu_v1'\nrun.mkdir(exist_ok=False)\nos.chdir(run)\nfor name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[name]='1'\nos.nice(10)\nprint(json.dumps({'phase':'operator_cpu_joint_training_started','seed':2207,'source_sha256':'1c2195c5c5ba7ba155f360df6613d54c2d1dfd53320297c8c06ba0c946fd366f','scientific_git_commit':'8a617596112898a23aaeba0fdc8ff7aa511c61d7','directory':str(run),'blas_threads':1,'nice':10,'mnist_accessed':False}),flush=True)\nos.execv(sys.executable,[sys.executable,str(source)])\nPY"
+    },
+    {
+      "stage": "r3_3301",
+      "host": "pocket4",
+      "job_id": "1a2b70534a7-d253-3cd11",
+      "created_utc": "2026-12-27T10:21:41.415Z",
+      "idempotency_key": "ndu-r3-pocket4-train-3301-8a6175-84ab",
+      "request_digest_original": "100996f56c87a4c533dc920e2b4dad863478fdafefa04d36a3ff5d10c3cebd1b",
+      "command_public_projection": "-c python3 - <<'PY'\nimport hashlib,json,os,sys\nfrom pathlib import Path\nroot=Path('<POCKET4_R3_TASK_ROOT>')\nsource=root/'train_joint_seed3301_v1.py'\nassert hashlib.sha256(source.read_bytes()).hexdigest()=='49779d49c00f88cf13d2d0af52299ee9de2d7c8896c6261f674649e69e29f4d7'\nrun=root/'run_seed3301_cpu_v1'\nrun.mkdir(exist_ok=False)\nos.chdir(run)\nfor name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[name]='1'\nos.nice(10)\nprint(json.dumps({'phase':'operator_cpu_joint_training_started','seed':3301,'source_sha256':'49779d49c00f88cf13d2d0af52299ee9de2d7c8896c6261f674649e69e29f4d7','scientific_git_commit':'8a617596112898a23aaeba0fdc8ff7aa511c61d7','directory':str(run),'blas_threads':1,'nice':10,'mnist_accessed':False}),flush=True)\nos.execv(sys.executable,[sys.executable,str(source)])\nPY"
+    },
+    {
+      "stage": "ci_normal_cancel",
+      "host": "pocket4",
+      "job_id": "1a2b6f80045-d253-3cb1e",
+      "created_utc": "2026-12-27T10:07:16.037Z",
+      "idempotency_key": "ndu-r2-cancel-confirmed-stale-arch-20261227-84ab",
+      "request_digest_original": "548879956992462503ea050367d260f8f92047c37c65c07362d2a9f37aff9f79",
+      "command_public_projection": "-c python3 - <<'PY'\nimport json,subprocess,time\nrepo='TrillionniumFoundation/hepta-private-ci'\nrun='52084141607'\napi=['gh','api',f'repos/{repo}/actions/runs/{run}']\ndef state():\n    p=subprocess.run(api,capture_output=True,text=True,timeout=30)\n    if p.returncode:\n        print(json.dumps({'phase':'read_error','returncode':p.returncode,'stderr':p.stderr}));raise SystemExit(p.returncode)\n    value=json.loads(p.stdout)\n    return {k:value.get(k) for k in ('id','head_sha','head_branch','status','conclusion','run_attempt')}\nbefore=state()\nprint(json.dumps({'phase':'before','state':before}),flush=True)\nassert before['id']==52084141607\nassert before['head_sha']=='cef464c359e62e6c2ca8cd261a208b352bc2a317'\nassert before['head_branch']=='research/ndu-output-control-20261227-84ab'\nif before['status']!='completed':\n    started=time.time()\n    p=subprocess.run(['gh','run','cancel',run,'--repo',repo],capture_output=True,text=True,timeout=30)\n    print(json.dumps({'phase':'normal_cancel','started_unix':started,'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr}),flush=True)\nelse:\n    print(json.dumps({'phase':'no_action','reason':'already_completed'}),flush=True)\nprint(json.dumps({'phase':'after','state':state()}),flush=True)\nPY"
+    },
+    {
+      "stage": "ci_official_force_cancel",
+      "host": "pocket4",
+      "job_id": "1a2b700b550-d253-3cc51",
+      "created_utc": "2026-12-27T10:16:46.672Z",
+      "idempotency_key": "ndu-r2-force-cancel-confirmed-stale-arch-20261227-84ab",
+      "request_digest_original": "4204c9596e75fdc9478abf81c2f8b34a3c2c84e57171d53cb5732d3c6e2ec36e",
+      "command_public_projection": "-c python3 - <<'PY'\nimport json,subprocess,time\nrepo='TrillionniumFoundation/hepta-private-ci'\nrun='52084141607'\napi=['gh','api',f'repos/{repo}/actions/runs/{run}']\ndef state():\n    p=subprocess.run(api,capture_output=True,text=True,timeout=30)\n    if p.returncode:raise RuntimeError(p.stderr)\n    v=json.loads(p.stdout)\n    return {k:v.get(k) for k in ('id','head_sha','head_branch','status','conclusion','run_attempt','updated_at')}\nbefore=state()\nprint(json.dumps({'phase':'before_force','state':before}),flush=True)\nassert before['id']==52084141607 and before['head_sha']=='cef464c359e62e6c2ca8cd261a208b352bc2a317' and before['head_branch']=='research/ndu-output-control-20261227-84ab'\nif before['status']!='completed':\n    p=subprocess.run(['gh','api','-X','POST',f'repos/{repo}/actions/runs/{run}/force-cancel'],capture_output=True,text=True,timeout=30)\n    print(json.dumps({'phase':'force_cancel_once','returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr}),flush=True)\nelse:\n    print(json.dumps({'phase':'skip_force','reason':'already_completed'}),flush=True)\nprint(json.dumps({'phase':'after_force','state':state()}),flush=True)\nPY"
+    }
+  ]
+}

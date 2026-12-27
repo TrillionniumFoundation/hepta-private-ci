@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.hcsn.q30.remaining-original-access.v1",
+  "review_date": "2026-12-27",
+  "unresolved": [
+    {
+      "path": "FORMAT_RECEIPT.json",
+      "status": "original_complete_bytes_not_retrieved",
+      "expected_original": {
+        "bytes": 5054,
+        "sha256": "7e35bb79e274c918bce94d11d39aea2eda0bcb7b5624a9ee589f69da6a4a5843"
+      },
+      "public": {
+        "bytes": 4847,
+        "sha256": "f2837b03776b8ffd64062f17495a27e4b6fe67a97c44d65b424119849f7cb1ef"
+      },
+      "original_hash_matched": false,
+      "whole_object_projection_verified": false,
+      "reconstructed_from_public_or_job_logs": false
+    },
+    {
+      "path": "receipts/SUPPLEMENTAL_EXECUTION.json",
+      "status": "original_complete_bytes_not_retrieved",
+      "expected_original": {
+        "bytes": 3424,
+        "sha256": "932895242da3c9330f8917969052d5579d6330ddb8a3307b992ad4a82e80b9ee"
+      },
+      "public": {
+        "bytes": 2969,
+        "sha256": "71107bf9525aba60bc22f890185a848947ab77c1042d37baae76185c589060c2"
+      },
+      "original_hash_matched": false,
+      "whole_object_projection_verified": false,
+      "reconstructed_from_public_or_job_logs": false
+    }
+  ],
+  "successful_complete_original_reads": [
+    "receipts/CAPTURE_METADATA.json",
+    "receipts/COST_LEDGER_TASK.json"
+  ],
+  "unsuccessful_locator_attempts": [
+    {
+      "method": "HeptaRuntime read_multiple_files",
+      "scope": "two separately named files in the observed private capture directory",
+      "filenames": [
+        "FORMAT_RECEIPT.json",
+        "SUPPLEMENTAL_EXECUTION.json"
+      ],
+      "result": "read rejected",
+      "error": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets",
+      "interpretation": "The tool does not distinguish missing, inaccessible or invalid files in this error."
+    },
+    {
+      "method": "HeptaRuntime bounded file-name search",
+      "scope": "parent of the observed private capture directory",
+      "search_id": "044dc63e86b32004adffed41e4605e72474032a60264ef289cf765861a71c761",
+      "state": "completed",
+      "statistics": {
+        "bytes": 0,
+        "coverage_complete": true,
+        "coverage_reasons": [],
+        "coverage_scope": "selected_authorized_regular_single_link_files",
+        "entries": 28,
+        "extracted_documents": 0,
+        "files": 0,
+        "results": 0,
+        "skipped_binary_or_non_utf8": 0,
+        "skipped_document_invalid": 0,
+        "skipped_document_limited": 0,
+        "skipped_document_unavailable": 0,
+        "skipped_hardlinks": 0,
+        "skipped_large": 0,
+        "skipped_protected": 0,
+        "skipped_special": 0,
+        "skipped_symlinks": 0,
+        "traversal_complete": true,
+        "unreadable": 0
+      },
+      "matches": 0
+    },
+    {
+      "method": "HeptaRuntime bounded file-name search",
+      "scope": "source directory actually printed by the historical formatting job",
+      "search_id": "88f4b8e94117c9f19497e75a9635513df141d83c4a9059609d25dbe861748562",
+      "state": "completed",
+      "statistics": {
+        "bytes": 0,
+        "coverage_complete": true,
+        "coverage_reasons": [],
+        "coverage_scope": "selected_authorized_regular_single_link_files",
+        "entries": 49,
+        "extracted_documents": 0,
+        "files": 0,
+        "results": 0,
+        "skipped_binary_or_non_utf8": 0,
+        "skipped_document_invalid": 0,
+        "skipped_document_limited": 0,
+        "skipped_document_unavailable": 0,
+        "skipped_hardlinks": 0,
+        "skipped_large": 0,
+        "skipped_protected": 0,
+        "skipped_special": 0,
+        "skipped_symlinks": 0,
+        "traversal_complete": true,
+        "unreadable": 0
+      },
+      "matches": 0
+    },
+    {
+      "method": "HeptaRuntime process_list_page",
+      "scope": "historical retention host; original retained job metadata lookup",
+      "initial_state": "validation_pending",
+      "continuation_error_code": "INVALID_ARGUMENT",
+      "continuation_error": "durable inventory source entry bound exceeded",
+      "bypassed": false
+    }
+  ],
+  "historical_job_observations": [
+    {
+      "role": "formatting",
+      "job_id": "1a2a14bca3c-d253-fe5c",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "scope": "Existing authoritative status only; not the missing complete wrapper JSON."
+    },
+    {
+      "role": "supplemental",
+      "job_id": "1a2a14c854f-d253-fe87",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "scope": "Existing authoritative status only; not the missing complete wrapper JSON."
+    },
+    {
+      "role": "retention",
+      "job_id": "1a2a1545ef5-d253-ffc5",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "scope": "Existing authoritative status only; not the missing complete wrapper JSON."
+    }
+  ],
+  "status_or_stdout_used_to_recreate_missing_wrapper": false,
+  "private_paths_published": false,
+  "private_original_payloads_written_to_repository": false,
+  "native_execution_performed": false,
+  "original_manifest_or_binding_modified": false,
+  "conclusion": "Two original wrapper receipts remain unverified. No complete-byte or field-equivalence claim is made for them."
+}

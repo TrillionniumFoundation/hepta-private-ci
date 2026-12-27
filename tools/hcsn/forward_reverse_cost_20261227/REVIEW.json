@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.hcsn.forward-reverse-cost.independent-review.v1",
+  "review_date": "2026-12-27",
+  "review_scope": "Read-only static review before the single experiment, followed by receipt and byte-identity verification; no independent rerun",
+  "protocol_review": {
+    "reviewer": "editing_research",
+    "observed_before_results_directory": true,
+    "sha256": "fe25d4f62add8928c2dc8c2c7fd8e862c95862a3d56c28a82c293892a4fb3764",
+    "unchanged_after_execution": true
+  },
+  "implementation_reviews": {
+    "hcsn_math": "Approved actual discrete reverse carry, full-horizon SSE/head cotangents, physical-to-raw sigmoid chain, shared affine parameter ordering and common projected-gradient/nullspace/Armijo equations",
+    "editing_research": "Approved frozen task and equal baseline/tape/optimization/retention scopes, per-candidate path comparisons and independent full work accounting"
+  },
+  "final_receipt_review": {
+    "reviewer": "editing_research",
+    "passed": true,
+    "qualification_checks": 20,
+    "qualification_sha256": "6ccf02b47c03b0ee27417479509765cf738d6dbd64c0cee5227119885d97aaf5",
+    "source_identities_verified": {
+      "forward_tangent_edit_20261227/tangent.py": true,
+      "fixed_upper_moving_implicit_edit_20261222/implicit.py": true,
+      "fixed_upper_moving_phase_20261222/moving.py": true,
+      "fixed_upper_geometry_20261222/geometry.py": true,
+      "fixed_upper_cost_20261222/fixed_upper.py": true,
+      "forward_tangent_edit_20261227/qualify.py": true,
+      "forward_tangent_edit_20261227/PROTOCOL.json": true,
+      "forward_tangent_edit_20261227/THEORY.md": true,
+      "forward_tangent_edit_20261227/README.md": true,
+      "forward_reverse_cost_20261227/compare.py": true,
+      "forward_reverse_cost_20261227/PROTOCOL.json": true,
+      "forward_tangent_edit_20261227/results/final_verified/QUALIFICATION.json": true,
+      "forward_tangent_edit_20261227/results/final_verified/TRAJECTORIES.npz": true
+    },
+    "all_sources_match": true,
+    "pre_execution_source_identity_matches": true,
+    "protocol_changed": false,
+    "scientific_attempts": 1
+  },
+  "observed_inconvenient_results_retained": {
+    "fixed_initial_gradient_forward_over_reverse_median_total": 1.1034896759168082,
+    "fixed_initial_gradient_forward_over_reverse_median_derivative": 1.9822514564721394,
+    "single_three_update_seconds": {
+      "forward": 1.3120193799986737,
+      "reverse": 1.4055629689974012
+    },
+    "root_evaluations": {
+      "forward": 22381,
+      "reverse": 22327
+    },
+    "same_candidate_counts": {
+      "forward": 23,
+      "reverse": 23
+    },
+    "interpretation": "Opposite timing order between scopes, small shared-host samples, and unequal adaptive root counts do not establish a general training speed advantage"
+  },
+  "verification": {
+    "ast_parse": "passed",
+    "scientific_qualification": "20/20 passed",
+    "repository_formatter": {
+      "attempted": "just fmt with codex-rs working directory",
+      "completed": false,
+      "reason": "The lightweight checkout has no codex-rs directory; no Rust files changed and no large dependency checkout or install was attempted"
+    }
+  },
+  "unchanged_parent_sources": true
+}

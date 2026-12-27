@@ -1,0 +1,596 @@
+{
+  "billing_data_exposed": false,
+  "cloud_resource_release": "COLLECTED with confirmed release and release.phase=released; see COLAB_LIFECYCLE_PUBLIC.json",
+  "currency_cost_measured": false,
+  "gpu_execution_claimed": false,
+  "new_evaluation_dataset_read": false,
+  "operator_processes": "All five science jobs terminal succeeded, output complete and durable; see OPERATOR_PROCESS_RECEIPTS_PUBLIC.json",
+  "records": [
+    {
+      "artifact": {
+        "bytes": 450863,
+        "name": "r2_seed1103_artifacts.zip",
+        "sha256": "df5021082632a7ef73c3140108d2cdf5a0a8eab981c14914670986f4f9242da9"
+      },
+      "artifact_local_sha256": "df5021082632a7ef73c3140108d2cdf5a0a8eab981c14914670986f4f9242da9",
+      "candidate_file_sha256": "a81d783f5348054ec579c14854d3401a15896305cb4f6b52542efebaf4f4d6ea",
+      "environment": {
+        "blas_threads": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "numpy": "2.4.6",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python": "3.13.18",
+        "scipy": "1.16.3"
+      },
+      "file_manifest_verified": true,
+      "input_preparation_seconds": 2.9295857330000104,
+      "max_rss_linux_kib": 380896,
+      "mnist_accessed": false,
+      "origin": "Colab qiqian CPU",
+      "scientific_source_commit": "277bc4187d18008498b11e3df8ff4458b1024699",
+      "seed": 1103,
+      "study": "R2",
+      "training": {
+        "direct_all_heads": {
+          "global_ce": 0.6377337971991286,
+          "mean_conditional_ce": 0.7417697843415835,
+          "mean_macs": 7280.000547838507,
+          "mean_moment": 0.27930033840923174,
+          "mean_net_utility": 0.7922548575962197,
+          "mean_quality": 0.8286548603354122,
+          "route_mass": {
+            "I": 0.006248806451549801,
+            "IT": 0.0400225495249761,
+            "STOP": 0.6727359132632897,
+            "T": 0.2809927307601851,
+            "TI": 0.0
+          }
+        },
+        "direct_root_only": {
+          "global_ce": 0.635976605006732,
+          "mean_conditional_ce": 0.7405593699331112,
+          "mean_macs": 7382.594415580521,
+          "mean_moment": 0.2802836339844638,
+          "mean_net_utility": 0.7912587510954969,
+          "mean_quality": 0.8281717231733994,
+          "route_mass": {
+            "I": 0.0043351540218876305,
+            "IT": 0.06218437475659233,
+            "STOP": 0.6741458312479495,
+            "T": 0.2590627418915007,
+            "TI": 0.00027189808207029784
+          }
+        },
+        "matched_RN_joint_train": {
+          "global_ce": 0.6101275431636553,
+          "mean_conditional_ce": 0.7229698601652648,
+          "mean_macs": 8248.235551717231,
+          "mean_moment": 0.29515486734937657,
+          "mean_net_utility": 0.7751641001682317,
+          "mean_quality": 0.8164052779268179,
+          "route_mass": {
+            "I": 0.04971308377339139,
+            "IT": 0.10838559500052883,
+            "STOP": 0.5041796573350888,
+            "T": 0.33772166389099095,
+            "TI": 0.0
+          }
+        },
+        "original_RN_dynamic": {
+          "global_ce": 0.6157073477772089,
+          "mean_conditional_ce": 0.7265974369370491,
+          "mean_macs": 8253.541413152401,
+          "mean_moment": 0.2918793650245946,
+          "mean_net_utility": 0.7783929613914945,
+          "mean_quality": 0.8196606684572565,
+          "route_mass": {
+            "I": 0.07940057455995762,
+            "IT": 0.09084674223749915,
+            "STOP": 0.4922632409009185,
+            "T": 0.3372635556256033,
+            "TI": 0.0002258866760208378
+          }
+        }
+      },
+      "training_process_cpu_seconds": 169.409237658,
+      "training_rows": 1078,
+      "training_wall_seconds": 170.797514325,
+      "whole_training_child_cpu_seconds": 169.859367,
+      "whole_worker_wall_seconds": 174.29559284599998,
+      "worker_sha256": "545aae2fe0f7618f3ee656bc8819b8f46267d4ccdcbea7137aec45d5dd9159c4"
+    },
+    {
+      "artifact": {
+        "bytes": 445697,
+        "name": "r2_seed2207_artifacts.zip",
+        "sha256": "e421d80dd200c161616ce137db85ce57f4e946288c3c900bd57f44234c2ebfb8"
+      },
+      "artifact_local_sha256": "e421d80dd200c161616ce137db85ce57f4e946288c3c900bd57f44234c2ebfb8",
+      "candidate_file_sha256": "ebbef91b7469304853af5bc85e574da6c5d611737e18f5fe6cd9ee8c524d4ef8",
+      "environment": {
+        "blas_threads": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "numpy": "2.3.5",
+        "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+        "python": "3.14.4",
+        "scipy": "1.18.1"
+      },
+      "file_manifest_verified": true,
+      "input_preparation_seconds": 28.83008788100051,
+      "max_rss_linux_kib": 369004,
+      "mnist_accessed": false,
+      "origin": "Pocket4 operator CPU fallback",
+      "scientific_source_commit": "277bc4187d18008498b11e3df8ff4458b1024699",
+      "seed": 2207,
+      "study": "R2",
+      "training": {
+        "direct_all_heads": {
+          "global_ce": 0.69313957016988,
+          "mean_conditional_ce": 0.7793402436760395,
+          "mean_macs": 7239.47116376391,
+          "mean_moment": 0.2500038052239918,
+          "mean_net_utility": 0.8217136565395748,
+          "mean_quality": 0.8579110123583944,
+          "route_mass": {
+            "I": 0.011720851349763525,
+            "IT": 0.04474756126626337,
+            "STOP": 0.6949389240268564,
+            "T": 0.24859266335711683,
+            "TI": 0.0
+          }
+        },
+        "direct_root_only": {
+          "global_ce": 0.6922267739909671,
+          "mean_conditional_ce": 0.7789965084903835,
+          "mean_macs": 7258.2665841066855,
+          "mean_moment": 0.2504606271186418,
+          "mean_net_utility": 0.821321231525993,
+          "mean_quality": 0.8576125644465264,
+          "route_mass": {
+            "I": 0.00667147899259234,
+            "IT": 0.05020320927002748,
+            "STOP": 0.6993440556294512,
+            "T": 0.24070247430963765,
+            "TI": 0.0030787817982913996
+          }
+        },
+        "matched_RN_joint_train": {
+          "global_ce": 0.6727723727950244,
+          "mean_conditional_ce": 0.7657765491352507,
+          "mean_macs": 8372.002062080173,
+          "mean_moment": 0.2603978186533548,
+          "mean_net_utility": 0.8101512321211504,
+          "mean_quality": 0.8520112424315512,
+          "route_mass": {
+            "I": 0.07831727318773898,
+            "IT": 0.12282874522076134,
+            "STOP": 0.5087077242712851,
+            "T": 0.28647230284393743,
+            "TI": 0.0036739544762765964
+          }
+        },
+        "original_RN_dynamic": {
+          "global_ce": 0.6689108622546385,
+          "mean_conditional_ce": 0.7623122871880865,
+          "mean_macs": 8396.809021626708,
+          "mean_moment": 0.26241666224752697,
+          "mean_net_utility": 0.8078991006712732,
+          "mean_quality": 0.8498831457794066,
+          "route_mass": {
+            "I": 0.09926003791914813,
+            "IT": 0.10557408916236892,
+            "STOP": 0.4886286291057541,
+            "T": 0.30136414300930797,
+            "TI": 0.005173100803420382
+          }
+        }
+      },
+      "training_process_cpu_seconds": 69.03522452499999,
+      "training_rows": 1078,
+      "training_wall_seconds": 69.42772285400133,
+      "whole_training_child_cpu_seconds": 69.294379,
+      "whole_worker_wall_seconds": 98.59560125999997,
+      "worker_sha256": "1f60d131a47603ed4b8796ff54ea7d6f0645a82419172cd0d48ffda85352a27b"
+    },
+    {
+      "artifact": {
+        "bytes": 433866,
+        "name": "r2_seed3301_artifacts.zip",
+        "sha256": "cb997700fb08ea008c1ce281a39875cf8c7af8ab59eb7ad1cae7865df93bd9b2"
+      },
+      "artifact_local_sha256": "cb997700fb08ea008c1ce281a39875cf8c7af8ab59eb7ad1cae7865df93bd9b2",
+      "candidate_file_sha256": "48dc8f2869143caaaae8648d283b6de1254af64931998ca28744fe0c15480f3a",
+      "environment": {
+        "blas_threads": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "numpy": "2.3.5",
+        "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+        "python": "3.14.4",
+        "scipy": "1.18.1"
+      },
+      "file_manifest_verified": true,
+      "input_preparation_seconds": 27.969466986000043,
+      "max_rss_linux_kib": 369976,
+      "mnist_accessed": false,
+      "origin": "Pocket4 operator CPU fallback",
+      "scientific_source_commit": "277bc4187d18008498b11e3df8ff4458b1024699",
+      "seed": 3301,
+      "study": "R2",
+      "training": {
+        "direct_all_heads": {
+          "global_ce": 0.7034301111393998,
+          "mean_conditional_ce": 0.7913983789645846,
+          "mean_macs": 7208.726970748968,
+          "mean_moment": 0.24491104346229142,
+          "mean_net_utility": 0.8288890071762329,
+          "mean_quality": 0.8649326420299777,
+          "route_mass": {
+            "I": 0.00519576682895473,
+            "IT": 0.06161841512655724,
+            "STOP": 0.7260323830530724,
+            "T": 0.2071534349914154,
+            "TI": 0.0
+          }
+        },
+        "direct_root_only": {
+          "global_ce": 0.7044307560264605,
+          "mean_conditional_ce": 0.7918934845460746,
+          "mean_macs": 7215.199481213484,
+          "mean_moment": 0.24442139562247475,
+          "mean_net_utility": 0.8295321701443896,
+          "mean_quality": 0.865608167550457,
+          "route_mass": {
+            "I": 0.0018905983472038458,
+            "IT": 0.06414460791604004,
+            "STOP": 0.7261901945895232,
+            "T": 0.20772274411381147,
+            "TI": 5.1855033421117217e-05
+          }
+        },
+        "matched_RN_joint_train": {
+          "global_ce": 0.6793538286658626,
+          "mean_conditional_ce": 0.7739241945068628,
+          "mean_macs": 7995.522306636657,
+          "mean_moment": 0.25699268505018846,
+          "mean_net_utility": 0.8152979286402691,
+          "mean_quality": 0.8552755401734522,
+          "route_mass": {
+            "I": 0.04040229784470816,
+            "IT": 0.07332691423392794,
+            "STOP": 0.5236324199580468,
+            "T": 0.36256955942480984,
+            "TI": 6.880853850657096e-05
+          }
+        },
+        "original_RN_dynamic": {
+          "global_ce": 0.6813637688274623,
+          "mean_conditional_ce": 0.774982957086171,
+          "mean_macs": 7990.785787217352,
+          "mean_moment": 0.2559616788614676,
+          "mean_net_utility": 0.8160386646201476,
+          "mean_quality": 0.8559925935562344,
+          "route_mass": {
+            "I": 0.06114877201807858,
+            "IT": 0.05962041233652214,
+            "STOP": 0.51546299521314,
+            "T": 0.363698988983579,
+            "TI": 6.88314486798193e-05
+          }
+        }
+      },
+      "training_process_cpu_seconds": 69.06512163199999,
+      "training_rows": 1078,
+      "training_wall_seconds": 69.54215075200045,
+      "whole_training_child_cpu_seconds": 69.281553,
+      "whole_worker_wall_seconds": 97.77941954999915,
+      "worker_sha256": "3422cc2aedd5ad49f300790716894197ef0d4f88b6d0b151ea5d8541c9743590"
+    },
+    {
+      "artifact": {
+        "bytes": 536431,
+        "name": "r3_seed1103_artifacts.zip",
+        "sha256": "63f978b6f39d11e76f0929dd4a674ad9280217efaf0457adb0b5f72aabf97b03"
+      },
+      "artifact_local_sha256": "63f978b6f39d11e76f0929dd4a674ad9280217efaf0457adb0b5f72aabf97b03",
+      "candidate_files": {
+        "initial_soft": "ee17a91e3b232fed3633ee3fb2a86b9af8c00d6feede42c6a9f832170d8028e5",
+        "joint_expected_net": "25e9ba06e7d7ff9bf64ea5015f4c91936832e4e3f58b3460000369d9a944939f",
+        "joint_moment": "2263d1a12adf555d390d69f9884c58ad94cd081427fa6adb4ea454c6d78e58d9"
+      },
+      "environment": {
+        "blas_threads": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "numpy": "2.3.5",
+        "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+        "python": "3.14.4"
+      },
+      "file_manifest_verified": true,
+      "initial_training": {
+        "maximum_mass_error": 4.440892098500626e-16,
+        "mean_conditional_ce": 0.7119631453133433,
+        "mean_moment": 0.29989856434459045,
+        "mean_net": 0.768371075992771,
+        "mean_quality": 0.8166687196167599,
+        "mean_selected_linear_macs": 9659.528724797809,
+        "root_ce": 0.6021554901761842
+      },
+      "input_preparation_seconds": 28.672753912996995,
+      "max_rss_linux_kib": 457832,
+      "mnist_accessed": false,
+      "origin": "Pocket4 operator CPU fallback",
+      "scientific_source_commit": "8a617596112898a23aaeba0fdc8ff7aa511c61d7",
+      "seed": 1103,
+      "study": "R3",
+      "trained": {
+        "joint_expected_net": {
+          "arm": "joint_expected_net",
+          "backward_parameter_count": 18220,
+          "clipped_steps": 0,
+          "complete_terminal_leaves_per_row": 320,
+          "controller_delta_l2": 0.33958181825258377,
+          "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+          "generator_delta_l2": 2.239288246027157,
+          "gradient_steps": 272,
+          "objective": "negative_net",
+          "process_cpu_seconds": 3.097711608,
+          "seed": 1103,
+          "selected_epoch": 8,
+          "selected_training": {
+            "maximum_mass_error": 5.551115123125783e-16,
+            "mean_conditional_ce": 0.7934466012000593,
+            "mean_moment": 0.2466576140389717,
+            "mean_net": 0.8255414873464039,
+            "mean_quality": 0.8605433136958416,
+            "mean_selected_linear_macs": 7000.365269887546,
+            "root_ce": 0.6998770409837468
+          },
+          "training_input_row_visits": 8624,
+          "wall_seconds": 3.1272282610007096
+        },
+        "joint_moment": {
+          "arm": "joint_moment",
+          "backward_parameter_count": 18220,
+          "clipped_steps": 0,
+          "complete_terminal_leaves_per_row": 320,
+          "controller_delta_l2": 0.3347611881055018,
+          "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+          "generator_delta_l2": 2.2382087823260073,
+          "gradient_steps": 272,
+          "objective": "moment",
+          "process_cpu_seconds": 2.886529086,
+          "seed": 1103,
+          "selected_epoch": 8,
+          "selected_training": {
+            "maximum_mass_error": 5.551115123125783e-16,
+            "mean_conditional_ce": 0.7920247577949145,
+            "mean_moment": 0.24641380769959007,
+            "mean_net": 0.8244238023843062,
+            "mean_quality": 0.8595834704810367,
+            "mean_selected_linear_macs": 7031.933619346073,
+            "root_ce": 0.7003715055754925
+          },
+          "training_input_row_visits": 8624,
+          "wall_seconds": 2.894435333000729
+        }
+      },
+      "training_process_cpu_seconds": 6.1045256199999995,
+      "training_rows": 1078,
+      "training_wall_seconds": 6.1449590969968995,
+      "whole_training_child_cpu_seconds": 6.201673,
+      "whole_worker_wall_seconds": 34.93753875499897,
+      "worker_sha256": "02644ce01bc5866936bb0e13a388ee1ecdcafe255205384b4017d2f17d7536fd"
+    },
+    {
+      "artifact": {
+        "bytes": 536523,
+        "name": "r3_seed2207_artifacts.zip",
+        "sha256": "1d3696d40df096b00f27d01e138ed84e0355721804f64101fd4d29af26716032"
+      },
+      "artifact_local_sha256": "1d3696d40df096b00f27d01e138ed84e0355721804f64101fd4d29af26716032",
+      "candidate_files": {
+        "initial_soft": "709ac6f606889d924576df7d751509f318da8a51d122e9f3eadf3ac78677dc2f",
+        "joint_expected_net": "3885120e44a8404c5f86f30b51cdffdaa1c07c0cfda39c1d4def8ae9e583c450",
+        "joint_moment": "21df0450b4bf858ded7baf0248d03e12ad940fdfaf2cf756f7783e7b9b661b2f"
+      },
+      "environment": {
+        "blas_threads": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "numpy": "2.3.5",
+        "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+        "python": "3.14.4"
+      },
+      "file_manifest_verified": true,
+      "initial_training": {
+        "maximum_mass_error": 6.661338147750939e-16,
+        "mean_conditional_ce": 0.7521410610489012,
+        "mean_moment": 0.2670210854763361,
+        "mean_net": 0.8012733089832986,
+        "mean_quality": 0.8493945542567097,
+        "mean_selected_linear_macs": 9624.249054682232,
+        "root_ce": 0.6602138259392571
+      },
+      "input_preparation_seconds": 22.051459273003275,
+      "max_rss_linux_kib": 458080,
+      "mnist_accessed": false,
+      "origin": "Pocket4 operator CPU fallback",
+      "scientific_source_commit": "8a617596112898a23aaeba0fdc8ff7aa511c61d7",
+      "seed": 2207,
+      "study": "R3",
+      "trained": {
+        "joint_expected_net": {
+          "arm": "joint_expected_net",
+          "backward_parameter_count": 18220,
+          "clipped_steps": 0,
+          "complete_terminal_leaves_per_row": 320,
+          "controller_delta_l2": 0.3138522850279083,
+          "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+          "generator_delta_l2": 2.189896310685428,
+          "gradient_steps": 272,
+          "objective": "negative_net",
+          "process_cpu_seconds": 2.3855166710000004,
+          "seed": 2207,
+          "selected_epoch": 8,
+          "selected_training": {
+            "maximum_mass_error": 4.440892098500626e-16,
+            "mean_conditional_ce": 0.8244492699406176,
+            "mean_moment": 0.2227401218490236,
+            "mean_net": 0.8513930344200515,
+            "mean_quality": 0.8860344203638348,
+            "mean_selected_linear_macs": 6928.277188756655,
+            "root_ce": 0.7508747799856718
+          },
+          "training_input_row_visits": 8624,
+          "wall_seconds": 2.3890389959997265
+        },
+        "joint_moment": {
+          "arm": "joint_moment",
+          "backward_parameter_count": 18220,
+          "clipped_steps": 0,
+          "complete_terminal_leaves_per_row": 320,
+          "controller_delta_l2": 0.3081574181789855,
+          "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+          "generator_delta_l2": 2.1725486949608723,
+          "gradient_steps": 272,
+          "objective": "moment",
+          "process_cpu_seconds": 2.442982636,
+          "seed": 2207,
+          "selected_epoch": 8,
+          "selected_training": {
+            "maximum_mass_error": 6.661338147750939e-16,
+            "mean_conditional_ce": 0.8214690745141038,
+            "mean_moment": 0.22396717543049544,
+            "mean_net": 0.8490970955288564,
+            "mean_quality": 0.883910766604419,
+            "mean_selected_linear_macs": 6962.734215112517,
+            "root_ce": 0.7481278880607967
+          },
+          "training_input_row_visits": 8624,
+          "wall_seconds": 2.4654155440002796
+        }
+      },
+      "training_process_cpu_seconds": 4.941284144000001,
+      "training_rows": 1078,
+      "training_wall_seconds": 4.971186368999042,
+      "whole_training_child_cpu_seconds": 5.0476,
+      "whole_worker_wall_seconds": 27.15445298600025,
+      "worker_sha256": "1c2195c5c5ba7ba155f360df6613d54c2d1dfd53320297c8c06ba0c946fd366f"
+    },
+    {
+      "artifact": {
+        "bytes": 535861,
+        "name": "r3_seed3301_artifacts.zip",
+        "sha256": "fb25179f9a06e640ee53eacd69bbdfaed08d9136ee7f45051e0dee3980f52958"
+      },
+      "artifact_local_sha256": "fb25179f9a06e640ee53eacd69bbdfaed08d9136ee7f45051e0dee3980f52958",
+      "candidate_files": {
+        "initial_soft": "069807c4d4f87dea9ffcc217ad31bce32a1319799d53eae374e92112b9a26f25",
+        "joint_expected_net": "dda20b0c1011802bffa284b49827e3e2330b02410698431f96d560196e79a6e6",
+        "joint_moment": "7681449e4f345fc6430ac0ed641c5f7fecca182df23d6d0b3c5359ccd9a38181"
+      },
+      "environment": {
+        "blas_threads": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1"
+        },
+        "numpy": "2.3.5",
+        "platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+        "python": "3.14.4"
+      },
+      "file_manifest_verified": true,
+      "initial_training": {
+        "maximum_mass_error": 4.440892098500626e-16,
+        "mean_conditional_ce": 0.763895356827061,
+        "mean_moment": 0.2615604334323108,
+        "mean_net": 0.8078118522451574,
+        "mean_quality": 0.8556968356132725,
+        "mean_selected_linear_macs": 9576.996673623016,
+        "root_ce": 0.670544959592857
+      },
+      "input_preparation_seconds": 20.171384954999667,
+      "max_rss_linux_kib": 457588,
+      "mnist_accessed": false,
+      "origin": "Pocket4 operator CPU fallback",
+      "scientific_source_commit": "8a617596112898a23aaeba0fdc8ff7aa511c61d7",
+      "seed": 3301,
+      "study": "R3",
+      "trained": {
+        "joint_expected_net": {
+          "arm": "joint_expected_net",
+          "backward_parameter_count": 18220,
+          "clipped_steps": 0,
+          "complete_terminal_leaves_per_row": 320,
+          "controller_delta_l2": 0.3317843950425813,
+          "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+          "generator_delta_l2": 2.21530579820235,
+          "gradient_steps": 272,
+          "objective": "negative_net",
+          "process_cpu_seconds": 2.3510909869999996,
+          "seed": 3301,
+          "selected_epoch": 8,
+          "selected_training": {
+            "maximum_mass_error": 6.661338147750939e-16,
+            "mean_conditional_ce": 0.8319638438942234,
+            "mean_moment": 0.22019239763690204,
+            "mean_net": 0.8550609745320703,
+            "mean_quality": 0.889145627750428,
+            "mean_selected_linear_macs": 6816.93064367157,
+            "root_ce": 0.7566267900496307
+          },
+          "training_input_row_visits": 8624,
+          "wall_seconds": 2.3517365180014167
+        },
+        "joint_moment": {
+          "arm": "joint_moment",
+          "backward_parameter_count": 18220,
+          "clipped_steps": 0,
+          "complete_terminal_leaves_per_row": 320,
+          "controller_delta_l2": 0.32136382666033725,
+          "cost_scope": "Inference reports selected-path linear MACs. Training times include full-law forward/reverse and optimizer; no training FLOP/speed advantage claimed.",
+          "generator_delta_l2": 2.155002754404447,
+          "gradient_steps": 272,
+          "objective": "moment",
+          "process_cpu_seconds": 2.472261113,
+          "seed": 3301,
+          "selected_epoch": 8,
+          "selected_training": {
+            "maximum_mass_error": 5.551115123125783e-16,
+            "mean_conditional_ce": 0.8282153476705856,
+            "mean_moment": 0.22204449876190746,
+            "mean_net": 0.8514341038715036,
+            "mean_quality": 0.8857728756111782,
+            "mean_selected_linear_macs": 6867.754347934895,
+            "root_ce": 0.7524387361613951
+          },
+          "training_input_row_visits": 8624,
+          "wall_seconds": 2.4745583399999305
+        }
+      },
+      "training_process_cpu_seconds": 4.9310001009999995,
+      "training_rows": 1078,
+      "training_wall_seconds": 4.93653965699923,
+      "whole_training_child_cpu_seconds": 5.024954,
+      "whole_worker_wall_seconds": 25.21326001399939,
+      "worker_sha256": "49779d49c00f88cf13d2d0af52299ee9de2d7c8896c6261f674649e69e29f4d7"
+    }
+  ],
+  "schema": "hepta.ndu.r2-r3.training-compute-summary.v1",
+  "summed_scientific_process_cpu_seconds": 323.48639368,
+  "summed_scientific_task_wall_seconds": 325.82007305399696,
+  "wall_time_note": "Sum of task-local scientific wall times; not end-to-end elapsed time because tasks ran concurrently. Provisioning, downloads, transfer and qualification times are separate."
+}

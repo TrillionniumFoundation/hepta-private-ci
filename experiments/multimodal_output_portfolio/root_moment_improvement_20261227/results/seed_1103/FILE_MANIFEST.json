@@ -1,0 +1,131 @@
+{
+  "files": {
+    "ACTUAL_PATH_QUALIFICATION.json": {
+      "bytes": 3955,
+      "sha256": "0edbc70735c490857a071ae76d3889d1f118ba42d58dac97062a475b84cfc8ad"
+    },
+    "CANDIDATES.json": {
+      "bytes": 975409,
+      "sha256": "a81d783f5348054ec579c14854d3401a15896305cb4f6b52542efebaf4f4d6ea"
+    },
+    "CANDIDATE_SEAL.json": {
+      "bytes": 3451,
+      "sha256": "d01302a301c72db7d070db750d9f5de01bba110e061a29f2cd898488e353c9b9"
+    },
+    "FROZEN_HEAD_ARITHMETIC.json": {
+      "bytes": 766,
+      "sha256": "4ccaeb62ae4352f551b549fbb31c7aedfbdc9eb6e54811b64e44eb5bfc3443ab"
+    },
+    "TRAINING_HISTORY.json": {
+      "bytes": 46118,
+      "sha256": "ae667a8fabc2f73f68fd8690b95df98432d3f828b32d4acc5062e8a4c22f95fe"
+    },
+    "TRAINING_LAWS.npz": {
+      "bytes": 234460,
+      "sha256": "f5cfb76c5db060952cb0439f2d22732380e64971a69cb189c39b9920764e8861"
+    }
+  },
+  "metadata": {
+    "candidate_policy_names": [
+      "direct_root_only",
+      "direct_all_heads",
+      "matched_RN_joint_train"
+    ],
+    "candidate_sha256": "a81d783f5348054ec579c14854d3401a15896305cb4f6b52542efebaf4f4d6ea",
+    "created_utc": "2026-12-27T10:20:15.805295+00:00",
+    "environment": {
+      "blas_threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "numpy": "2.4.6",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "scipy": "1.16.3"
+    },
+    "evaluation_arrays_parsed": false,
+    "generator_weights_updated": false,
+    "max_rss_platform_units": 380896,
+    "offline_enumeration_work": {
+      "enumerated_controller_feature_rows": 27555120,
+      "enumerated_input_rows": 1093,
+      "enumerator_controller_macs": 2985138000,
+      "enumerator_generator_macs": 130145696
+    },
+    "process_cpu_seconds": 169.409237658,
+    "qualified_registered_training_subset_and_all_reachable_paths": true,
+    "schema": "hepta.ndu.root-moment.candidate-seal.v2",
+    "seed": 1103,
+    "source_bindings": {
+      "PROTOCOL.json": "3c2c8a5e17dc800e0aa72466ce0cb80b688bfd083ecb0ffc66f043eacebfce76",
+      "generator_adapter.py": "1845105e11d7e336b5b8d7ec0d9f448fda05cec7e2ff7ce34caf7fbc44535a04",
+      "method.py": "d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586",
+      "run_experiment.py": "7c6f7c80cb04953b1b6bc5d296f301618c170e52b044e4586de02158e8101986"
+    },
+    "training": {
+      "direct_all_heads": {
+        "global_ce": 0.6377337971991286,
+        "mean_conditional_ce": 0.7417697843415835,
+        "mean_macs": 7280.000547838507,
+        "mean_moment": 0.27930033840923174,
+        "mean_net_utility": 0.7922548575962197,
+        "mean_quality": 0.8286548603354122,
+        "route_mass": {
+          "I": 0.006248806451549801,
+          "IT": 0.0400225495249761,
+          "STOP": 0.6727359132632897,
+          "T": 0.2809927307601851,
+          "TI": 0.0
+        }
+      },
+      "direct_root_only": {
+        "global_ce": 0.635976605006732,
+        "mean_conditional_ce": 0.7405593699331112,
+        "mean_macs": 7382.594415580521,
+        "mean_moment": 0.2802836339844638,
+        "mean_net_utility": 0.7912587510954969,
+        "mean_quality": 0.8281717231733994,
+        "route_mass": {
+          "I": 0.0043351540218876305,
+          "IT": 0.06218437475659233,
+          "STOP": 0.6741458312479495,
+          "T": 0.2590627418915007,
+          "TI": 0.00027189808207029784
+        }
+      },
+      "matched_RN_joint_train": {
+        "global_ce": 0.6101275431636553,
+        "mean_conditional_ce": 0.7229698601652648,
+        "mean_macs": 8248.235551717231,
+        "mean_moment": 0.29515486734937657,
+        "mean_net_utility": 0.7751641001682317,
+        "mean_quality": 0.8164052779268179,
+        "route_mass": {
+          "I": 0.04971308377339139,
+          "IT": 0.10838559500052883,
+          "STOP": 0.5041796573350888,
+          "T": 0.33772166389099095,
+          "TI": 0.0
+        }
+      },
+      "original_RN_dynamic": {
+        "global_ce": 0.6157073477772089,
+        "mean_conditional_ce": 0.7265974369370491,
+        "mean_macs": 8253.541413152401,
+        "mean_moment": 0.2918793650245946,
+        "mean_net_utility": 0.7783929613914945,
+        "mean_quality": 0.8196606684572565,
+        "route_mass": {
+          "I": 0.07940057455995762,
+          "IT": 0.09084674223749915,
+          "STOP": 0.4922632409009185,
+          "T": 0.3372635556256033,
+          "TI": 0.0002258866760208378
+        }
+      }
+    },
+    "training_rows": 1078,
+    "wall_seconds": 170.797514325
+  }
+}
