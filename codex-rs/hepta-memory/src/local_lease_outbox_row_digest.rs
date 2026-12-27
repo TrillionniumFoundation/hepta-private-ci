@@ -16,7 +16,7 @@ use super::corrupt;
 /// stored digest authorizes this comparison.
 pub(super) fn checked_digest_from_row(
     row: &SqliteRow,
-    column: &str,
+    column: impl sqlx::ColumnIndex<SqliteRow> + Copy,
     recomputed: Sha256Digest,
     mismatch: &str,
 ) -> Result<Sha256Digest, LocalLeaseOutboxError> {
@@ -44,7 +44,7 @@ pub(super) fn checked_digest_from_row(
 /// caller retains its original owner comparison and rejection order.
 pub(super) fn agent_from_row_with_expected(
     row: &SqliteRow,
-    column: &str,
+    column: impl sqlx::ColumnIndex<SqliteRow> + Copy,
     expected: &AgentId,
 ) -> Result<AgentId, LocalLeaseOutboxError> {
     if row
@@ -54,6 +54,58 @@ pub(super) fn agent_from_row_with_expected(
         return Ok(expected.clone());
     }
     super::parse_agent(row, column)
+}
+
+/// A column position belongs only to the metadata of the query that resolved it.
+/// Values still pass through SQLx's checked decoder on every read. Another
+/// projection falls back to the original name lookup, including its error.
+#[derive(Clone, Copy)]
+pub(super) struct ResolvedColumn<'r> {
+    name: &'r str,
+    ordinal: Option<usize>,
+    columns: &'r [sqlx::sqlite::SqliteColumn],
+}
+
+impl std::fmt::Debug for ResolvedColumn<'_> {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        std::fmt::Debug::fmt(&self.name, formatter)
+    }
+}
+
+impl std::fmt::Display for ResolvedColumn<'_> {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        std::fmt::Display::fmt(&self.name, formatter)
+    }
+}
+
+impl sqlx::ColumnIndex<SqliteRow> for ResolvedColumn<'_> {
+    fn index(&self, row: &SqliteRow) -> Result<usize, sqlx::Error> {
+        if let Some(ordinal) = self.ordinal
+            && std::ptr::eq(self.columns, row.columns())
+        {
+            return Ok(ordinal);
+        }
+        sqlx::ColumnIndex::index(&self.name, row)
+    }
+}
+
+/// Resolve the fixed projection once for this fetched batch. SQLx shares its
+/// column metadata across these rows; neither values nor validation results
+/// are retained across rows, queries, or transactions.
+pub(super) fn resolve_columns<'r, const N: usize>(
+    rows: &'r [SqliteRow],
+    names: [&'r str; N],
+) -> [ResolvedColumn<'r>; N] {
+    let metadata = rows.first().map(|row| row.columns()).unwrap_or(&[]);
+    std::array::from_fn(|index| ResolvedColumn {
+        name: names[index],
+        // An absent column still fails at the original field read, through
+        // the named fallback. Resolving metadata must not reorder errors.
+        ordinal: rows
+            .first()
+            .and_then(|row| sqlx::ColumnIndex::index(&names[index], row).ok()),
+        columns: metadata,
+    })
 }
 
 #[cfg(test)]

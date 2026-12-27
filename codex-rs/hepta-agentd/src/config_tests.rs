@@ -199,3 +199,36 @@ fn canary_routes_the_original_request_partition_deterministically() {
         );
     }
 }
+
+#[test]
+fn retrieval_mode_selection_distinguishes_environment_default_from_explicit_compatibility() {
+    use super::parse_cognitive_retrieval_mode_selection;
+    use std::ffi::OsString;
+
+    assert_eq!(
+        parse_cognitive_retrieval_mode_selection(/*value*/ None).expect("unset default"),
+        None,
+    );
+    assert_eq!(
+        parse_cognitive_retrieval_mode_selection(Some(OsString::new())).expect("empty default"),
+        None,
+    );
+    for (name, mode) in [
+        ("compatibility", CognitiveRetrievalMode::Compatibility),
+        ("shadow", CognitiveRetrievalMode::Shadow),
+        ("canary", CognitiveRetrievalMode::Canary),
+        ("required", CognitiveRetrievalMode::HnmfRequired),
+        ("hnmf-required", CognitiveRetrievalMode::HnmfRequired),
+    ] {
+        assert_eq!(
+            parse_cognitive_retrieval_mode_selection(Some(OsString::from(name)))
+                .expect("explicit environment selection"),
+            Some(mode),
+        );
+    }
+    assert!(matches!(
+        parse_cognitive_retrieval_mode_selection(Some(OsString::from("auto"))),
+        Err(AgentdError::Invalid(message))
+            if message.contains("compatibility, shadow, canary, required or hnmf-required"),
+    ));
+}

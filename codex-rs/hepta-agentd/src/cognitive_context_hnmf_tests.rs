@@ -41,6 +41,9 @@ mod lease;
 #[path = "cognitive_context_modes_tests.rs"]
 mod modes;
 
+#[path = "cognitive_context_configuration_tests.rs"]
+mod configuration;
+
 #[path = "memory_cell_persistence_tests.rs"]
 mod persistence;
 
@@ -128,7 +131,15 @@ async fn fixture(
     let fleet = std::fs::canonicalize(&fleet).unwrap();
     let owner = AgentId::parse(format!("00000000-0000-4000-8000-{suffix:012}")).unwrap();
     let layout = HeptaFleetRoot::parse(fleet).unwrap().layout().agent(&owner);
-    let store = CognitiveStore::open(&layout).await.unwrap();
+    let (store, owner, context, first_id) = fixture_for_layout(&layout, owner).await;
+    (temp, store, owner, context, first_id)
+}
+
+async fn fixture_for_layout(
+    layout: &codex_hepta_paths::HeptaAgentLayout,
+    owner: AgentId,
+) -> (CognitiveStore, AgentId, RetrievalExecutionContextV1, String) {
+    let store = CognitiveStore::open(layout).await.unwrap();
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
     let citation = store
@@ -240,7 +251,6 @@ async fn fixture(
     };
     context.validate().unwrap();
     (
-        temp,
         store,
         owner,
         context,

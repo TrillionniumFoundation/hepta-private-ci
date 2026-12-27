@@ -184,9 +184,8 @@ fn recovery_handle_keeps_only_the_datagram_after_effect_owner_is_dropped() -> Te
     let (recovery, recovery_app) = UnixDatagram::pair()?;
     let channel = AgentdNotesChannel::from_private_channels(owner, recovery)?;
     let handle = channel.recovery_handle()?;
-    drop(channel);
-
     application.set_read_timeout(Some(Duration::from_secs(1)))?;
+    drop(channel);
     assert_eq!(application.read(&mut [0_u8; 1])?, 0);
     let request = serde_json::to_vec(&serde_json::json!({
         "schema_version": 1, "action": "read_previous_receipt",
@@ -312,5 +311,92 @@ fn closed_peer_partial_frame_still_returns_unexpected_eof() -> TestResult {
             .kind(),
         io::ErrorKind::UnexpectedEof
     );
+    Ok(())
+}
+
+#[test]
+fn detached_recovery_handles_correlate_reads_without_retaining_effect_authority() -> TestResult {
+    let (effect, mut application_effect) = UnixStream::pair()?;
+    let (recovery, application) = UnixDatagram::pair()?;
+    let channel = AgentdNotesChannel::from_private_channels(effect, recovery)?;
+    let recovery_only = channel.recovery_handle()?;
+    // Darwin may reject SO_RCVTIMEO after the peer closes. Set the same bound
+    // while both peers are live, then require EOF after dropping the effect owner.
+    application_effect.set_read_timeout(Some(Duration::from_secs(/*secs*/ 1)))?;
+    drop(channel);
+    assert_eq!(
+        application_effect.read(&mut [0_u8; 1])?,
+        0,
+        "a detached recovery handle cannot retain the effect stream"
+    );
+
+    assert!(
+        recovery_only
+            .exchange(br#"{"schema_version":1,"action":"fence_note_operation"}"#)
+            .is_err()
+    );
+    application.set_nonblocking(/*nonblocking*/ true)?;
+    assert_eq!(
+        application
+            .recv(&mut [0_u8; 1])
+            .expect_err("a fence effect must not be sent on recovery")
+            .kind(),
+        io::ErrorKind::WouldBlock
+    );
+    application.set_nonblocking(/*nonblocking*/ false)?;
+
+    let target = serde_json::json!({
+        "session_instance": "1".repeat(/*n*/ 32),
+        "task_id": 1,
+        "incarnation": "2".repeat(/*n*/ 32),
+    });
+    let cases = [
+        (
+            serde_json::json!({"schema_version":1,"action":"observe_fence",
+                "target":target,"operation_id":"exact-fence","payload_sha256":"a".repeat(/*n*/ 64)}),
+            serde_json::json!({"schema_version":1,"target":target,
+                "operation_id":"exact-fence","payload_sha256":"a".repeat(/*n*/ 64),
+                "result":{"status":"unknown","current_revision":1}}),
+        ),
+        (
+            serde_json::json!({"schema_version":1,"action":"read_document_state",
+                "target":target,"request_id":"3".repeat(/*n*/ 32)}),
+            serde_json::json!({"schema_version":1,"action":"document_state",
+                "target":target,"request_id":"3".repeat(/*n*/ 32),"revision":1,
+                "text_sha256":"b".repeat(/*n*/ 64),"receipt_pending":false}),
+        ),
+        (
+            serde_json::json!({"schema_version":1,"action":"read_previous_receipt",
+                "target":target,"request_id":"4".repeat(/*n*/ 32)}),
+            serde_json::json!({"schema_version":1,"action":"previous_receipt",
+                "target":target,"request_id":"4".repeat(/*n*/ 32),"pending_receipt":null}),
+        ),
+    ];
+    let peer_cases = cases.clone();
+    let peer = std::thread::spawn(move || -> io::Result<()> {
+        application.set_read_timeout(Some(Duration::from_secs(/*secs*/ 5)))?;
+        for (expected, response) in peer_cases {
+            let mut bytes = [0_u8; NOTES_REQUEST_MAX_BYTES];
+            let size = application.recv(&mut bytes)?;
+            assert_eq!(
+                serde_json::from_slice::<serde_json::Value>(&bytes[..size])?,
+                expected
+            );
+            let mut unrelated = response.clone();
+            if expected["action"] == "observe_fence" {
+                unrelated["payload_sha256"] = serde_json::json!("c".repeat(/*n*/ 64));
+            } else {
+                unrelated["request_id"] = serde_json::json!("5".repeat(/*n*/ 32));
+            }
+            application.send(&serde_json::to_vec(&unrelated)?)?;
+            application.send(&serde_json::to_vec(&response)?)?;
+        }
+        Ok(())
+    });
+    for (request, expected) in cases {
+        let raw = recovery_only.exchange(&serde_json::to_vec(&request)?)?;
+        assert_eq!(serde_json::from_slice::<serde_json::Value>(&raw)?, expected);
+    }
+    peer.join().expect("exact recovery reply peer")?;
     Ok(())
 }

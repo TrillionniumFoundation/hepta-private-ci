@@ -143,7 +143,11 @@ impl NotesRecoveryChannel for AgentdNotesRecoveryChannel {
             .ok_or("missing Notes recovery action")?;
         if !matches!(
             action,
-            "observe" | "acknowledge_terminal" | "read_document_state" | "read_previous_receipt"
+            "observe"
+                | "observe_fence"
+                | "acknowledge_terminal"
+                | "read_document_state"
+                | "read_previous_receipt"
         ) {
             return Err("Notes recovery cannot carry effects".to_string());
         }
@@ -201,7 +205,7 @@ impl NotesRecoveryChannel for AgentdNotesRecoveryChannel {
             {
                 continue;
             }
-            if action == "observe" && reply.get("result").is_some()
+            if matches!(action, "observe" | "observe_fence") && reply.get("result").is_some()
                 || action == "acknowledge_terminal"
                     && reply["receipt_sha256"] == expected["receipt_sha256"]
                     && reply.get("status").is_some()

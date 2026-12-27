@@ -4253,50 +4253,90 @@ async fn verify_operation_ledger(
             .or_insert(outbox);
     }
 
-    for row in rows {
+    let [
+        operation_id_column,
+        semantic_sha256_column,
+        subject_id_column,
+        destination_id_column,
+        payload_sha256_column,
+        scope_sha256_column,
+        policy_generation_column,
+        expected_predecessor_sha256_column,
+        lease_id_column,
+        event_id_column,
+        outbox_id_column,
+        owner_agent_id_column,
+        generation_column,
+        fencing_token_column,
+        authority_epoch_column,
+        owner_epoch_column,
+        bound_lease_column,
+    ] = row_digest::resolve_columns(
+        &rows,
+        [
+            "operation_id",
+            "semantic_sha256",
+            "subject_id",
+            "destination_id",
+            "payload_sha256",
+            "scope_sha256",
+            "policy_generation",
+            "expected_predecessor_sha256",
+            "lease_id",
+            "event_id",
+            "outbox_id",
+            "owner_agent_id",
+            "generation",
+            "fencing_token",
+            "authority_epoch",
+            "owner_epoch",
+            "bound_lease",
+        ],
+    );
+    for row in &rows {
         let stored = DurableOperationRow {
             operation_id: row
-                .try_get("operation_id")
+                .try_get(operation_id_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             semantic_sha256: row
-                .try_get("semantic_sha256")
+                .try_get(semantic_sha256_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             subject_id: row
-                .try_get("subject_id")
+                .try_get(subject_id_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             destination_id: row
-                .try_get("destination_id")
+                .try_get(destination_id_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             payload_sha256: row
-                .try_get("payload_sha256")
+                .try_get(payload_sha256_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             scope_sha256: row
-                .try_get("scope_sha256")
+                .try_get(scope_sha256_column)
                 .map_err(crate::cognitive_store::unavailable)?,
-            policy_generation: read_u64(&row, "policy_generation")?,
+            policy_generation: read_u64(row, policy_generation_column)?,
             expected_predecessor_sha256: row
-                .try_get("expected_predecessor_sha256")
+                .try_get(expected_predecessor_sha256_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             lease_id: row
-                .try_get("lease_id")
+                .try_get(lease_id_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             event_id: row
-                .try_get("event_id")
+                .try_get(event_id_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             outbox_id: row
-                .try_get("outbox_id")
+                .try_get(outbox_id_column)
                 .map_err(crate::cognitive_store::unavailable)?,
             owner_agent_id: row_digest::agent_from_row_with_expected(
-                &row,
-                "owner_agent_id",
+                row,
+                owner_agent_id_column,
                 expected_owner,
             )?,
-            generation: read_u64(&row, "generation")?,
+            generation: read_u64(row, generation_column)?,
             fencing_token: row
-                .try_get("fencing_token")
+                .try_get(fencing_token_column)
                 .map_err(crate::cognitive_store::unavailable)?,
-            authority_epoch: read_u64(&row, "authority_epoch")?,
-            owner_epoch: read_u64(&row, "owner_epoch")?,
+            authority_epoch: read_u64(row, authority_epoch_column)?,
+            owner_epoch: read_u64(row, owner_epoch_column)?,
         };
         if stored.owner_agent_id != *expected_owner || stored.subject_id != expected_owner.as_str()
         {
@@ -4328,7 +4368,7 @@ async fn verify_operation_ledger(
             ));
         }
         let bound_lease: i64 = row
-            .try_get("bound_lease")
+            .try_get(bound_lease_column)
             .map_err(crate::cognitive_store::unavailable)?;
         if bound_lease != 1 {
             return Err(corrupt(
@@ -4537,25 +4577,53 @@ async fn verify_event_chain(
     let mut outcome_states = BTreeMap::new();
     let mut seen_kinds = BTreeMap::new();
     let mut events = Vec::with_capacity(rows.len());
+    let [
+        event_sequence_column,
+        event_id_column,
+        occurrence_key_column,
+        owner_agent_id_column,
+        generation_column,
+        fencing_token_column,
+        event_kind_column,
+        payload_json_column,
+        payload_sha256_column,
+        previous_sha256_column,
+        event_sha256_column,
+    ] = row_digest::resolve_columns(
+        &rows,
+        [
+            "event_sequence",
+            "event_id",
+            "occurrence_key",
+            "owner_agent_id",
+            "generation",
+            "fencing_token",
+            "event_kind",
+            "payload_json",
+            "payload_sha256",
+            "previous_sha256",
+            "event_sha256",
+        ],
+    );
     for (index, row) in rows.iter().enumerate() {
-        let sequence = read_u64(row, "event_sequence")?;
+        let sequence = read_u64(row, event_sequence_column)?;
         if sequence != u64::try_from(index + 1).unwrap_or(u64::MAX) {
             return Err(corrupt("event sequence is not contiguous"));
         }
         let event_id: String = row
-            .try_get("event_id")
+            .try_get(event_id_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let occurrence_key: String = row
-            .try_get("occurrence_key")
+            .try_get(occurrence_key_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let owner =
-            row_digest::agent_from_row_with_expected(row, "owner_agent_id", expected_owner)?;
+            row_digest::agent_from_row_with_expected(row, owner_agent_id_column, expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("event journal contains a foreign owner"));
         }
-        let generation = read_u64(row, "generation")?;
+        let generation = read_u64(row, generation_column)?;
         let fencing_token: String = row
-            .try_get("fencing_token")
+            .try_get(fencing_token_column)
             .map_err(crate::cognitive_store::unavailable)?;
         validate_text(
             &fencing_token,
@@ -4571,26 +4639,26 @@ async fn verify_event_chain(
             ));
         }
         let kind: String = row
-            .try_get("event_kind")
+            .try_get(event_kind_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let payload_json: String = row
-            .try_get("payload_json")
+            .try_get(payload_json_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let payload_sha256 = row_digest::checked_digest_from_row(
             row,
-            "payload_sha256",
+            payload_sha256_column,
             Sha256Digest::for_bytes(payload_json.as_bytes()),
             "event payload digest mismatch",
         )?;
         let previous_sha256 = row_digest::checked_digest_from_row(
             row,
-            "previous_sha256",
+            previous_sha256_column,
             previous.clone(),
             "event previous digest mismatch",
         )?;
         let event_sha256 = row_digest::checked_digest_from_row(
             row,
-            "event_sha256",
+            event_sha256_column,
             event_digest(
                 lease_id,
                 sequence,
@@ -4850,28 +4918,58 @@ async fn verify_outbox_chain(
     }
     let mut previous = Sha256Digest::for_bytes(GENESIS_OUTBOX_SHA256);
     let mut outbox_rows = Vec::with_capacity(rows.len());
+    let [
+        outbox_sequence_column,
+        outbox_id_column,
+        event_id_column,
+        occurrence_key_column,
+        owner_agent_id_column,
+        generation_column,
+        fencing_token_column,
+        topic_column,
+        payload_json_column,
+        payload_sha256_column,
+        previous_sha256_column,
+        outbox_sha256_column,
+    ] = row_digest::resolve_columns(
+        &rows,
+        [
+            "outbox_sequence",
+            "outbox_id",
+            "event_id",
+            "occurrence_key",
+            "owner_agent_id",
+            "generation",
+            "fencing_token",
+            "topic",
+            "payload_json",
+            "payload_sha256",
+            "previous_sha256",
+            "outbox_sha256",
+        ],
+    );
     for (index, row) in rows.iter().enumerate() {
-        let sequence = read_u64(row, "outbox_sequence")?;
+        let sequence = read_u64(row, outbox_sequence_column)?;
         if sequence != u64::try_from(index + 1).unwrap_or(u64::MAX) {
             return Err(corrupt("outbox sequence is not contiguous"));
         }
         let outbox_id: String = row
-            .try_get("outbox_id")
+            .try_get(outbox_id_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let event_id: String = row
-            .try_get("event_id")
+            .try_get(event_id_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let occurrence_key: String = row
-            .try_get("occurrence_key")
+            .try_get(occurrence_key_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let owner =
-            row_digest::agent_from_row_with_expected(row, "owner_agent_id", expected_owner)?;
+            row_digest::agent_from_row_with_expected(row, owner_agent_id_column, expected_owner)?;
         if owner != *expected_owner {
             return Err(corrupt("outbox contains a foreign owner"));
         }
-        let generation = read_u64(row, "generation")?;
+        let generation = read_u64(row, generation_column)?;
         let fencing_token: String = row
-            .try_get("fencing_token")
+            .try_get(fencing_token_column)
             .map_err(crate::cognitive_store::unavailable)?;
         validate_text(
             &fencing_token,
@@ -4887,26 +4985,26 @@ async fn verify_outbox_chain(
             ));
         }
         let topic: String = row
-            .try_get("topic")
+            .try_get(topic_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let payload_json: String = row
-            .try_get("payload_json")
+            .try_get(payload_json_column)
             .map_err(crate::cognitive_store::unavailable)?;
         let payload_sha256 = row_digest::checked_digest_from_row(
             row,
-            "payload_sha256",
+            payload_sha256_column,
             Sha256Digest::for_bytes(payload_json.as_bytes()),
             "outbox payload digest mismatch",
         )?;
         let previous_sha256 = row_digest::checked_digest_from_row(
             row,
-            "previous_sha256",
+            previous_sha256_column,
             previous.clone(),
             "outbox previous digest mismatch",
         )?;
         let outbox_sha256 = row_digest::checked_digest_from_row(
             row,
-            "outbox_sha256",
+            outbox_sha256_column,
             outbox_digest(
                 lease_id,
                 sequence,
@@ -6042,9 +6140,12 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
 
-fn read_u64(row: &sqlx::sqlite::SqliteRow, column: &str) -> Result<u64, LocalLeaseOutboxError> {
+fn read_u64(
+    row: &sqlx::sqlite::SqliteRow,
+    column: impl sqlx::ColumnIndex<sqlx::sqlite::SqliteRow> + std::fmt::Display,
+) -> Result<u64, LocalLeaseOutboxError> {
     let value: i64 = row
-        .try_get(column)
+        .try_get(&column)
         .map_err(crate::cognitive_store::unavailable)?;
     u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative")))
 }
@@ -6090,7 +6191,7 @@ fn digest_from_row(
 
 fn parse_agent(
     row: &sqlx::sqlite::SqliteRow,
-    column: &str,
+    column: impl sqlx::ColumnIndex<sqlx::sqlite::SqliteRow>,
 ) -> Result<AgentId, LocalLeaseOutboxError> {
     let value: String = row
         .try_get(column)

@@ -174,9 +174,17 @@ fn parse_cognitive_retrieval_mode(
     }
 }
 
-fn cognitive_retrieval_mode_from_process_environment() -> Result<CognitiveRetrievalMode, AgentdError>
-{
-    parse_cognitive_retrieval_mode(std::env::var_os(HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV))
+fn parse_cognitive_retrieval_mode_selection(
+    value: Option<OsString>,
+) -> Result<Option<CognitiveRetrievalMode>, AgentdError> {
+    let explicit = value.as_ref().is_some_and(|value| !value.is_empty());
+    let mode = parse_cognitive_retrieval_mode(value)?;
+    Ok(explicit.then_some(mode))
+}
+
+fn cognitive_retrieval_mode_from_process_environment()
+-> Result<Option<CognitiveRetrievalMode>, AgentdError> {
+    parse_cognitive_retrieval_mode_selection(std::env::var_os(HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV))
 }
 
 enum WriterSource {
@@ -229,6 +237,7 @@ pub struct AgentdConfig {
     native_memory_process_host:
         Option<std::sync::Arc<crate::native_memory_host_bootstrap::NativeMemoryProcessHost>>,
     cognitive_retrieval_mode: CognitiveRetrievalMode,
+    cognitive_retrieval_mode_explicit: bool,
     memory_federation_host_profile: MemoryFederationHostProfile,
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
@@ -298,7 +307,10 @@ impl AgentdConfig {
             codex_home,
             current_dir,
         )
-        .map(|config| config.with_cognitive_retrieval_mode(cognitive_retrieval_mode))
+        .map(|config| match cognitive_retrieval_mode {
+            Some(mode) => config.with_cognitive_retrieval_mode(mode),
+            None => config,
+        })
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -443,6 +455,7 @@ impl AgentdConfig {
             #[cfg(target_os = "linux")]
             native_memory_process_host: None,
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
+            cognitive_retrieval_mode_explicit: false,
             memory_federation_host_profile: MemoryFederationHostProfile::default(),
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
@@ -879,16 +892,23 @@ impl AgentdConfig {
     /// and fails closed instead of silently falling back.
     pub fn with_cognitive_retrieval_mode(mut self, mode: CognitiveRetrievalMode) -> Self {
         self.cognitive_retrieval_mode = mode;
+        self.cognitive_retrieval_mode_explicit = true;
         self
     }
 
     pub(crate) fn cognitive_retrieval_mode(&self) -> CognitiveRetrievalMode {
-        self.cognitive_retrieval_mode
+        if !self.cognitive_retrieval_mode_explicit && self.cognitive_retrieval_context.is_some() {
+            CognitiveRetrievalMode::HnmfRequired
+        } else {
+            self.cognitive_retrieval_mode
+        }
     }
 
     /// Attach an authenticated external-generation/engram currentness source.
     /// The ordinary CLI never manufactures one. Once attached, any currentness
     /// failure closes HNMF retrieval instead of falling back to an older view.
+    /// Without an explicit mode selection, this retains the original Apply
+    /// behavior. An explicit mode wins regardless of builder order.
     pub fn with_cognitive_retrieval_context(
         mut self,
         current: std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
