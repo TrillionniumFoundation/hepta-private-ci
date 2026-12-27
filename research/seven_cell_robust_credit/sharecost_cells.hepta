@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 sharecost
+exports(benefit)
+fn benefit(old:u64,new:u64,rho:u64,extra:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,new:u64,rho:u64,extra:u64)
+  limit:u64 = const() {"value":6000000000000}
+  ppm:u64 = const() {"value":1000000}
+  a:bool = compare.le(old,limit)
+  b:bool = compare.le(new,limit)
+  c:bool = compare.le(rho,ppm)
+  d:bool = compare.le(extra,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid estimate(old,new,rho,extra,ppm) invalid()
+block estimate(x:u64,y:u64,e:u64,z:u64,u:u64)
+  low:u64 = int.sub.checked(u,e)
+  high:u64 = int.add.checked(u,e)
+  before:u64 = int.mul.checked(x,low)
+  core:u64 = int.mul.checked(y,high)
+  cost:u64 = int.mul.checked(z,u)
+  after:u64 = int.add.checked(core,cost)
+  win:bool = compare.gt(before,after)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  result:u64 = select(win,yes,no)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
