@@ -304,11 +304,7 @@ impl SessionV1 {
         evaluate: F,
     ) -> Result<(ActionValueV1, SnapshotV1), E>
     where
-        F: FnOnce(
-            &ConfigV1,
-            SnapshotV1,
-            &[OwnerMenuEntryV1; 5],
-        ) -> Result<[ActionValueV1; 5], E>,
+        F: FnOnce(&ConfigV1, SnapshotV1, &[OwnerMenuEntryV1; 5]) -> Result<[ActionValueV1; 5], E>,
         E: From<PortfolioError>,
     {
         self.check_version(expected.session_id, expected.version)?;
