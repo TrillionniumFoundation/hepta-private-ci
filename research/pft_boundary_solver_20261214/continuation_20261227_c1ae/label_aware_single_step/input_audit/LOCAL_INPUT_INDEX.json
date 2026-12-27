@@ -1,0 +1,438 @@
+{
+  "candidate_constructions": 0,
+  "gradient_calls": 0,
+  "inputs": {
+    "actual_AQ_F32_head": {
+      "bytes": 15214913,
+      "exists": true,
+      "expected_sha256": "609d8fde9e91c3d55bf7ed72a888110932b3484e5e98d95387d06b5273518da4",
+      "matches_expected": true,
+      "member_names": [
+        "weight.npy"
+      ],
+      "members": {
+        "weight.npy": {
+          "dtype": "<f4",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 25755776,
+          "npy_sha256": "c4a437eee0221960fea034956c82870dc60d35d08ba26713474496467e7cd173",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 25755648,
+          "raw_sha256": "fd27d33a6feec7db2c65948455df51f893d98d1770b20ed93166ce186bf0707b",
+          "shape": [
+            50304,
+            128
+          ],
+          "zip_crc32": 85026989
+        }
+      },
+      "members_read": [
+        "weight.npy"
+      ],
+      "path": "[WORKSPACE]/aq_preflight/construction/AQ_HEAD.npz",
+      "sha256": "609d8fde9e91c3d55bf7ed72a888110932b3484e5e98d95387d06b5273518da4"
+    },
+    "construction": {
+      "bytes": 63773,
+      "exists": true,
+      "expected_sha256": "4387f910ab127e3c7d3faae4a47be8b74dd95349678b24a01da668bf8e0eb9c0",
+      "matches_expected": true,
+      "member_names": [
+        "train_hidden.npy",
+        "train_task.npy",
+        "D.npy",
+        "right_E.npy",
+        "target_hidden.npy",
+        "target_labels.npy",
+        "target_tasks.npy",
+        "protection_hidden.npy",
+        "protection_labels.npy",
+        "protection_tasks.npy",
+        "prefix_tokens.npy",
+        "solution_tokens.npy"
+      ],
+      "members": {
+        "D.npy": {
+          "dtype": "<f8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 3219584,
+          "npy_sha256": "6207129be06618412f04920a9376b820ae2ed2974f58411835f282627f5b6af4",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 3219456,
+          "raw_sha256": "3ce3cb9b06a6bc17b9c301a979b0f14b0b19f2255b43b192c788d893aea6295a",
+          "shape": [
+            50304,
+            8
+          ],
+          "zip_crc32": 485996068
+        },
+        "prefix_tokens.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 640,
+          "npy_sha256": "166ac7529180c35ef0a9bd2dd1de7832837de8f3d89840ce987ac0efe4e27dee",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 512,
+          "raw_sha256": "14ae3d16d63ea3ccc9b79230c2978efc0a2971c121afdc539aea7e900a40e627",
+          "shape": [
+            64
+          ],
+          "zip_crc32": 854204749
+        },
+        "protection_hidden.npy": {
+          "dtype": "<f4",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 16512,
+          "npy_sha256": "7111e114e2c75e89ce3f67652c0ddc50ec594c663709476bcfdf2ebbe56bbfae",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 16384,
+          "raw_sha256": "f0902f3a73dec9c9fb75accbb2a33137e1500a498383f2f9fb1bb8a3fd5204ad",
+          "shape": [
+            32,
+            128
+          ],
+          "zip_crc32": 50549989
+        },
+        "protection_labels.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 384,
+          "npy_sha256": "01a04c982fc8e04aadbde1e385a943626efca22cbfea56890224b05e423166bf",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 256,
+          "raw_sha256": "5634109cd1fb6e27a9b4c74f83c595038a896034f4933c4b897821e7d35b81e8",
+          "shape": [
+            32
+          ],
+          "zip_crc32": 2270314065
+        },
+        "protection_tasks.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 384,
+          "npy_sha256": "2c4ade8bc3ac37f74b9c18caadc3fa140c38af90a927b08c2e661873d2fabb31",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 256,
+          "raw_sha256": "f6511b272adcb8c7659b4abf7b0926a9e623de5de334db20f278e8f1099c066f",
+          "shape": [
+            32
+          ],
+          "zip_crc32": 3340319461
+        },
+        "right_E.npy": {
+          "dtype": "<f8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 8320,
+          "npy_sha256": "699f9ff807bfbfa8a0e250c96c99b71cbb9aa62155d97033f9ecec6833fddc04",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 8192,
+          "raw_sha256": "b7ab882e5a4bba77eb34a4a80e69a0f97b3316be75a68448a590616a47d7f203",
+          "shape": [
+            8,
+            128
+          ],
+          "zip_crc32": 3717473325
+        },
+        "solution_tokens.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 192,
+          "npy_sha256": "003b797e3f314bd20822d9656f9e3a644d30a30a7f071542ff2c66b4612ca0a2",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 64,
+          "raw_sha256": "7b0f23f755f6d84774e69c3018282a3fb19a3a540d6f714698d86199b5b5c0bc",
+          "shape": [
+            8
+          ],
+          "zip_crc32": 3235254004
+        },
+        "target_hidden.npy": {
+          "dtype": "<f4",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 4224,
+          "npy_sha256": "b5e0a175a70650984f1c618692ca11032582c85409712a0dea9b6d1b1a08be86",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 4096,
+          "raw_sha256": "35bd11bd68cc028b7e895f891828f8796aa57fa2ef355b026546f82757973a13",
+          "shape": [
+            8,
+            128
+          ],
+          "zip_crc32": 2700535382
+        },
+        "target_labels.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 192,
+          "npy_sha256": "003b797e3f314bd20822d9656f9e3a644d30a30a7f071542ff2c66b4612ca0a2",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 64,
+          "raw_sha256": "7b0f23f755f6d84774e69c3018282a3fb19a3a540d6f714698d86199b5b5c0bc",
+          "shape": [
+            8
+          ],
+          "zip_crc32": 3235254004
+        },
+        "target_tasks.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 192,
+          "npy_sha256": "2eb81d0ef52d3fefabe65686ead4c8807d5bdf36aa809b8f360f5e1be3c0c4a9",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 64,
+          "raw_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+          "shape": [
+            8
+          ],
+          "zip_crc32": 2547053115
+        },
+        "train_hidden.npy": {
+          "dtype": "<f4",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 32896,
+          "npy_sha256": "3e109812112826e6c662c1f08014ab61b634c7f9a906bd75f4a2af3f580a5ef9",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 32768,
+          "raw_sha256": "16d0695822efc1f7047426e016070c8943e40415bb4aa1444f5ad4dbfa1c73a0",
+          "shape": [
+            64,
+            128
+          ],
+          "zip_crc32": 859274951
+        },
+        "train_task.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 640,
+          "npy_sha256": "0c70acdb14694b36b980f2a7bd28ab382ed2d163a5d8788ce8a12d8308eb9974",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 512,
+          "raw_sha256": "58722a83a698792790bbf9674a0d8dcfbef5247a303bb21489b2a695abedd629",
+          "shape": [
+            64
+          ],
+          "zip_crc32": 2500099895
+        }
+      },
+      "members_read": [
+        "train_hidden.npy",
+        "train_task.npy",
+        "D.npy",
+        "right_E.npy",
+        "target_hidden.npy",
+        "target_labels.npy",
+        "target_tasks.npy",
+        "protection_hidden.npy",
+        "protection_labels.npy",
+        "protection_tasks.npy",
+        "prefix_tokens.npy",
+        "solution_tokens.npy"
+      ],
+      "path": "[WORKSPACE]/aq_preflight/construction/CONSTRUCTION_INPUTS.npz",
+      "sha256": "4387f910ab127e3c7d3faae4a47be8b74dd95349678b24a01da668bf8e0eb9c0"
+    },
+    "original_study_allowed_members": {
+      "array_payload_workfiles_written": false,
+      "bytes": 135503,
+      "git_blob": "ab1749eaf2d7b00bc8dd9a0c14ea83f589613924",
+      "member_names": [
+        "train_hidden.npy",
+        "train_phi.npy",
+        "train_y.npy",
+        "train_task.npy",
+        "protection_hidden.npy",
+        "protection_phi.npy",
+        "protection_y.npy",
+        "protection_task.npy",
+        "development_hidden.npy",
+        "development_phi.npy",
+        "development_y.npy",
+        "development_task.npy",
+        "test_hidden.npy",
+        "test_phi.npy",
+        "test_y.npy",
+        "test_task.npy",
+        "train_prefix_tokens.npy",
+        "protection_prefix_tokens.npy",
+        "development_prefix_tokens.npy",
+        "test_prefix_tokens.npy"
+      ],
+      "members": {
+        "protection_hidden.npy": {
+          "dtype": "<f4",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 16512,
+          "npy_sha256": "569db8f644412ed47ee8b6eee9b4fd593493d175013efa38525b75365d1e4a81",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 16384,
+          "raw_sha256": "75f3e67e964f5e2286298cbfada10593b85cdd8c8356dedf2ec0c78b3e268689",
+          "shape": [
+            32,
+            128
+          ],
+          "zip_crc32": 921366402
+        },
+        "protection_task.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 384,
+          "npy_sha256": "3e655cbfd0e52263f89fbdd29c2d42b831e6b30a5a75ec21b700b27fa4a0ccf8",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 256,
+          "raw_sha256": "81867f180670aef7dccb8edbad029c5b92e7c6af6c9c084ae701524037afd272",
+          "shape": [
+            32
+          ],
+          "zip_crc32": 1567072387
+        },
+        "protection_y.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 384,
+          "npy_sha256": "01a04c982fc8e04aadbde1e385a943626efca22cbfea56890224b05e423166bf",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 256,
+          "raw_sha256": "5634109cd1fb6e27a9b4c74f83c595038a896034f4933c4b897821e7d35b81e8",
+          "shape": [
+            32
+          ],
+          "zip_crc32": 2270314065
+        },
+        "train_hidden.npy": {
+          "dtype": "<f4",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 32896,
+          "npy_sha256": "3e109812112826e6c662c1f08014ab61b634c7f9a906bd75f4a2af3f580a5ef9",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 32768,
+          "raw_sha256": "16d0695822efc1f7047426e016070c8943e40415bb4aa1444f5ad4dbfa1c73a0",
+          "shape": [
+            64,
+            128
+          ],
+          "zip_crc32": 859274951
+        },
+        "train_task.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 640,
+          "npy_sha256": "0c70acdb14694b36b980f2a7bd28ab382ed2d163a5d8788ce8a12d8308eb9974",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 512,
+          "raw_sha256": "58722a83a698792790bbf9674a0d8dcfbef5247a303bb21489b2a695abedd629",
+          "shape": [
+            64
+          ],
+          "zip_crc32": 2500099895
+        },
+        "train_y.npy": {
+          "dtype": "<i8",
+          "exists": true,
+          "fortran_order": false,
+          "npy_bytes": 640,
+          "npy_sha256": "dbd7e399faa2f4a008d8a2f79388464d312607be25105c22e76fc0cc39e78f4f",
+          "npy_version": [
+            1,
+            0
+          ],
+          "raw_bytes": 512,
+          "raw_sha256": "1973cb57de54d83c6923fb87a2d4a1a3cac3ebd809a9764cd6b2c8f69ecdc146",
+          "shape": [
+            64
+          ],
+          "zip_crc32": 1372952068
+        }
+      },
+      "members_read": [
+        "train_hidden.npy",
+        "train_y.npy",
+        "train_task.npy",
+        "protection_hidden.npy",
+        "protection_y.npy",
+        "protection_task.npy"
+      ],
+      "sha256": "0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed",
+      "source_commit": "9c6a95edc220021af828db888ba555263b9cc29f"
+    }
+  },
+  "new_forward_calls": 0,
+  "new_softmax_calls": 0,
+  "new_validation_access": false,
+  "numpy_imported": false,
+  "schema": "pft.aq-label-step.input-byte-index.v1",
+  "scope": "Only original train/protection/known-target arrays and exact stored AQ head; metadata and byte hashes only",
+  "spectral_decompositions": 0,
+  "torch_imported": false
+}

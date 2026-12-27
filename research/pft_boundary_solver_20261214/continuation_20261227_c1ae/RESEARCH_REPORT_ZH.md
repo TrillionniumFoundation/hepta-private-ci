@@ -130,6 +130,24 @@ AQ 原构造保留原八个端点和 32 个保护约束，使用原 64 行训练
 新增的[输出风险与 NLL 事后诊断](theory/OUTPUT_RISK_AND_NLL_ZH.md)证明了有限改动恒等式 ΔCE=(p−e_y)ᵀδ+KL(p‖q)、softmax Hessian≤½I 和 KL≤¼min_c‖δ−c1‖²，并给出固定 hidden 下的 trace 风险及有条件的分布转移界。本次 AQ 标签方向项均值约 **+0.004146146275665563**，加上正 KL 后产生已观测的正 ΔNLL；新面板 logit 风险比 AE 低约 5.70%，KL 却略增。原缓存的 49.48% 风险下降不能替代标签方向或新分布覆盖条件。后续应另行固定 CE/任务尾部与保护目标、新候选和未暴露队列，不能使用推理时未知标签；**本次八篇队列已经曝光，原失败结果保留。**
 
 
+### 针对标签损失的下一步：保持原参数预算的单步合同
+
+源码审查明确了 AQ 失败的一个方法层面缺口：原协方差构造使用训练 hidden 的二阶矩，但不使用这 64 行的真实训练标签。平方 logit 风险下降不决定交叉熵下降方向。现已补全一个标签感知的条件性方案：以实际 AQ F32 头 W₀ 为起点，联合保留 32 个原保护 hidden 和八个目标正确前缀；在相对 Parent 头 Wp 的已有 Frobenius 预算内，执行一次标准投影梯度。[原始源码合同与既有强基线](theory/AQ_SOURCE_CONTRACT_REVIEW_ZH.md)
+
+令 N 的正交列张成全部 40 个锚点的联合零空间，T₀=(W₀−Wp)N，R=||T₀||F，B=HN。完整词表 CE 的梯度坐标为 G_N=(P−Y)ᵀB/64，保守曲率取 Lbar=||B||F²/(2×64)。非退化时一次步为
+
+\[
+T_1=\operatorname{Proj}_{\|T\|_F\le R}
+\left(T_0-G_N/\overline L\right),\qquad
+W_1=W_0+(T_1-T_0)N^\top.
+\]
+
+在精确算术和声明的固定表示条件下，全部锚点 logits 保留，||W₁−Wp||F≤||W₀−Wp||F，且 F(W₁)≤F(W₀)−(Lbar/2)||W₁−W₀||F²。R 完全来自原 AQ 改动，不另挑数值半径；训练概率来自实际 W₀h，不能使用旧 Parent F32 缓存 logits 代替。此式是标准约束凸 CE 的一次解析梯度优化，上界子问题可直接计算，不是一般 CE 全局极小的闭式解，也不是零梯度训练。[完整证明、退化分支与 F32/greedy 条件](theory/LABEL_AWARE_PROTECTED_SINGLE_STEP_ZH.md)；[独立数学审查](theory/LABEL_AWARE_SINGLE_STEP_REVIEW_ZH.md)
+
+数值构造和真实部署仍须独立验收：浮点零空间、实际 F32 总预算、训练 CE、全部原锚点及实际八步 greedy 不能由实数证明替代。输入审计发现 AQ 原保护 hidden 与旧 study/typed 缓存同形但字节不同，后续固定使用 AQ/direct 原始保护数组。当前只读来源、dtype、raw SHA 与父头 F16→F32 的明确转换合同均已保存；本节尚未登记新候选执行成功。[输入索引与读取范围](label_aware_single_step/input_audit/README_ZH.md)
+
+未来队列的排除账本也已闭合到具体身份：该谱系共 137 篇，validation 40、test 48、train 49；每篇保留 split、article index、文章摘要和 first64-token 原始摘要。首次失败 study 的 dev16 是重复暴露，未增加独立样本。后续已事前声明 validation 新 16 篇、seed 2026122701，先排除同 split 的 40 个索引，再核对跨 split 的 137 组内容/前缀身份；不足或冲突失败，不更换队列。执行前必须先提交唯一候选并通过原生资格。本账本只覆盖已审计的研究谱系，不声称排除全部预训练或其他分支使用。[完整排除账本](theory/EXPOSED_COHORT_LEDGER.json)；[新质量合同](label_aware_single_step/FUTURE_QUALITY_CONTRACT.json)
+
 ## 五、本轮推进一：非线性参数块的有效区域与边界求解
 
 针对原稿真实使用的 \(a_\theta(z)=V\tanh(Uz)+b\)，本轮允许两个因子同时变化。设参数球半径为 \(R\)、\(V_R=\|V_0\|_{op}+R\)、\(Z=\|z\|\)，得到整个球上有效的交叉熵 Hessian 界

@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.pft.label-aware-future-quality-contract.v1",
+  "status": "DECLARED_BEFORE_CANDIDATE_CONSTRUCTION_NO_EVALUATION_AUTHORIZATION",
+  "candidate": "One F32 head from the fixed matched-parent-budget projected-gradient construction. Parent and actual AQ are frozen references.",
+  "native_qualification": {
+    "requires_committed_candidate_bytes_and_source": true,
+    "target_and_protection_only": true,
+    "exact_target_greedy_steps": 8,
+    "teacher_forced_target_margin_min": 0.9998,
+    "maximum_protection_logit_change_from_parent": 0.0002,
+    "maximum_anchor_change_from_AQ": 0.0002,
+    "protection_argmax_changes": 0,
+    "same_parent_backbone_tokenizer_attention_precision": true,
+    "scope": "Actual F32 untied head and original prefixes; no validation. Do not replace this with decoded F32 values scored by F64 matrix multiplication."
+  },
+  "fresh_validation": {
+    "requires_passed_construction_and_native_qualification": true,
+    "requires_committed_candidate_and_protocol_binding": true,
+    "dataset": "Salesforce/wikitext",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "config": "wikitext-2-raw-v1",
+    "split": "validation",
+    "split_file_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+    "seed": 2026122701,
+    "articles": 16,
+    "minimum_tokens": 129,
+    "hidden_positions": [
+      63,
+      127
+    ],
+    "label_positions": [
+      64,
+      128
+    ],
+    "exposure_ledger_sha256": "61bd6c93bdc0f5f94f8f80e0d4b8b39eca0e365e9d7c1cd906b598518fb7cee6",
+    "same_split_exclude_count": 40,
+    "cross_split_article_and_prefix_hash_exclusion_count": 137,
+    "selection": "Use original pinned top-level article parser and fixed index permutation. Skip only same-split excluded indices and articles with fewer than129 tokens; take the first16 eligible. Then check all137 prior article-content and first64-prefix hashes and within-panel duplicates. Any overlap or insufficient eligible count is a recorded failure, without replacement/redraw.",
+    "parser_source_sha256": "523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91",
+    "primary_mean_delta_NLL_relative_to_Parent_max": 0.0,
+    "primary_worst_four_task_mean_delta_NLL_relative_to_Parent_max": 0.0,
+    "primary_mean_Parent_to_candidate_KL_max": 0.01,
+    "secondary": "Report all paired candidate-minus-AQ metrics and every task outcome; do not switch the primary reference after seeing results.",
+    "read_barrier": "No new validation open/hash/download/selection/tokenization/model evaluation until exact candidate binding and separate evaluation source freeze are verified.",
+    "fresh_scope": "Fresh relative to the audited study/AE/tail/AQ lineage; unknown pretraining and unrelated branches remain outside this claim.",
+    "remaining_eligible_count": "Not measured; no new file was accessed to choose this panel. Insufficient count causes failure, not a changed count."
+  },
+  "failure_policy": "Keep all failures and unchanged artifact identities. No refit, changed budget, new seed, panel replacement, or threshold changes based on these results."
+}
