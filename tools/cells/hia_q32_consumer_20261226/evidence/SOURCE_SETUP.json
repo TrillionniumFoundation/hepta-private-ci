@@ -1,0 +1,77 @@
+[
+  {
+    "command": [
+      "git",
+      "init",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta"
+    ],
+    "exit_code": 0,
+    "seconds": 0.004624665001756512,
+    "stdout": "Initialized empty Git repository in /home/qq/hepta-q32-consumer-3aaa-20261226/hepta/.git/\n",
+    "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\n"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/TrillionniumFoundation/Hepta.git"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0011205679911654443,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta",
+      "fetch",
+      "--depth",
+      "1",
+      "--filter=blob:none",
+      "origin",
+      "5d680b82367d77337b17fabf0f61dec6d2edb057"
+    ],
+    "exit_code": 0,
+    "seconds": 6.257917679991806,
+    "stdout": "",
+    "stderr": "From https://github.com/TrillionniumFoundation/Hepta\n * branch            5d680b82367d77337b17fabf0f61dec6d2edb057 -> FETCH_HEAD\n"
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta",
+      "sparse-checkout",
+      "set",
+      "hepta",
+      "docs",
+      "examples",
+      "tools",
+      "scripts"
+    ],
+    "exit_code": 0,
+    "seconds": 0.0012698299979092553,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/home/qq/hepta-q32-consumer-3aaa-20261226/hepta",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    "exit_code": 0,
+    "seconds": 23.002618889004225,
+    "stdout": "",
+    "stderr": "HEAD is now at 5d680b8 Integrate v9 returned-loan Agent views with current Core main\n"
+  }
+]
