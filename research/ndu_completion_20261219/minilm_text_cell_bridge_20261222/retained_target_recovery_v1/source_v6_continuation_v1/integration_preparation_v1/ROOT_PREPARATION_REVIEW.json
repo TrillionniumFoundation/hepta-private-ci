@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.minilm.integration-preparation-review.v1",
+  "source_publication": "727efee4031720f11a949c5fa3d2b00d4416cb33",
+  "actual_build_publication": "898181504e6024da154b54f5df464290f3754ab8",
+  "materialization_publication": "074be8f6a0f45e17efea608bf04c5ec08e3c047e",
+  "accepted_original_observer_containing_publication": "898181504e6024da154b54f5df464290f3754ab8",
+  "checks": {
+    "sixteen_AUTH_fields": true,
+    "exact_actual_observation_H": true,
+    "exact_actual_observation_result": true,
+    "source_freeze": true,
+    "compiler_profile": true,
+    "numeric_binding": true,
+    "accepted_build_exact_fields": true,
+    "transfer_receipt_exact_fields": true,
+    "scopes_match_original_unbound": true,
+    "source_metadata_preserved": true,
+    "transfer_receipt_pin": true
+  },
+  "static_repair": "Use the exact observed H object from NUMERIC_BINDING.source_v6.actual.json; adding host would fail the original byte-value binding join.",
+  "integer_precision": "Nanosecond identities are serialized as exact JSON integer tokens, never rounded IEEE-754 numbers.",
+  "scope": "Original 8 pure tests have passed in desktop build. Future integration has exactly 4 real ORT forwards and 1 original Cell test with 2 packets/2 records, not a new training experiment.",
+  "current_runtime_blocker": "Current h_host_list reports tunnel_client_not_seen; no new H was dispatched.",
+  "host_writes_performed": 0,
+  "actual_integration": null
+}

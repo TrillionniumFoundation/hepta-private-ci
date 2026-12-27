@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.minilm.root-transfer-observation-recovery.v1",
+  "status": "transfer_observed_successfully_before_tool_context_replacement",
+  "host": "desktop",
+  "job_id": "1a2b7bf095b-d253-3e14e",
+  "request_digest": "a293080bb9139489e099580780f2daf51456b407dfc70afbf508f4d22a7302c7",
+  "exit_code": 0,
+  "complete": true,
+  "durable": true,
+  "terminal_confirmed": true,
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "stdout": {
+    "bytes": 8565,
+    "sha256": "da8de3ca244d2699d85f46b2d5a0f4b70d8f6d1e4358386f1270dab8e8288075"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "receiver_stdout": {
+    "bytes": 2317,
+    "sha256": "505c7eab8ff995744f823eeb492f74b59689c3866b9197f9bc3840ba659f7390"
+  },
+  "elapsed_seconds": 20.36326934400131,
+  "file_payload_bytes": 489179968,
+  "wire_bytes": 489179984,
+  "source_passes": 3,
+  "receiver_whole_readback": true,
+  "receiver_directory_fsync": true,
+  "ssh_exit_code": 0,
+  "Root_independent_destination_file_info": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_build_v1/desktop_RESULT.json",
+      "bytes": 7938046,
+      "sha256": "70207ab746fd5cd920f233ab1c6ce60bc84cd2543a91ae4864bde8fdcfb485df",
+      "version": "66306:29286191:7938046:1798379086535901700:1798379086535901700"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_build_v1/desktop_MANIFEST.json",
+      "bytes": 12442,
+      "sha256": "0ec27024407bbc9a03a4dcae8e1c72a935435dd3ddcf1bb58016a50a4c1fd1d2",
+      "version": "66306:29286193:12442:1798379086550901669:1798379086550901669"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/received_build_v1/worker_host_lib_test",
+      "bytes": 481229480,
+      "sha256": "e7e2a054ffa6012589ac09b406e1ad6cf96cb881d47e6ee20d88831940f25f4c",
+      "version": "66306:29286194:481229480:1798379095124884514:1798379095124884514"
+    }
+  ],
+  "original_raw_H_receipts_recovered_in_current_tool_context": false,
+  "provenance": "Root's previously observed complete H read/status and independent destination file-info results; this recovery record is not the original raw H response.",
+  "next": "Recover the original durable H logs without re-executing the transfer, then create only the two prepared authority files and run the fixed integration.",
+  "actual_real_ORT_forwards": 0,
+  "actual_real_Cell_tests": 0
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.minilm.source-v6.integration-request.prepared.v1",
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6/minilm_start.py",
+      "integration",
+      "56dde08a49c37eb27acc34efd0972b2cd9e86df8fa55949196c08f48859b4976",
+      "<FRESH_AUTH_RAW_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-mm384-split-282018-v2/source_v6",
+    "env": {},
+    "stdin": "",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "nice": 10,
+    "idempotency_key": "ndu-mm384-original4ort1cell-integration-rog-282018-v1"
+  },
+  "requires": [
+    "Recover and retain original transfer H/status logs; do not transfer again.",
+    "Keep all build/source/observation pins and exact H shapes unchanged.",
+    "Fill only both expires_at_ms values using the actual ROG clock and a bounded validity window covering this 600-second call.",
+    "Create TRANSFER_RECEIPT.json and AUTH_integration_v1.json with exclusive creation; reread full bytes and bind the resulting AUTH hash.",
+    "Require the integration output namespace to remain absent before first execution."
+  ],
+  "authority_template": {
+    "bytes": 4982,
+    "sha256": "d6072dcde2caf620eff4789ea57ee341b37d348647ae0b726ed4900517972e0d"
+  },
+  "transfer_receipt": {
+    "bytes": 2268,
+    "sha256": "a5d2afe2a0fe84199857d5068ae8cb52e3984379c91d868e614be093fee0da1a"
+  },
+  "timing": {
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "H_seconds": 600,
+    "numeric_Owner_seconds": 180,
+    "numeric_work_seconds": 160,
+    "numeric_final_seconds": 175,
+    "Cell_Owner_seconds": 120
+  },
+  "enclosing_resources": "Root-prepared 8 GiB / CPU 200% / nice 10 cap; fixed scientific work and internal deadlines unchanged.",
+  "actual": null
+}
