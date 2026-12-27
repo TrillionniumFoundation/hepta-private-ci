@@ -1,5 +1,9 @@
 # 从智能体示范到可验证的 Cell 学习
 
+**[短请求外部评测](MASSIVE_PLAN.md)**　采用 [MASSIVE 的公开数据和原分割](MASSIVE_DATA.md)。三位本地教师在 3,504 条请求上完成两步菜单前向。除[固定的特征与验收](MASSIVE_FEATURES.md)，另冻结[多语言编码器及九张均衡连接图](MASSIVE_CIRCUIT_PLAN.md)和[链侧联盟稳定条件](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d5f72389b5e2de6d957fb4bd6c8012505deb8205/qualification/cell-routing-20261226/COALITION_PLAN.md)。
+
+**[十种语言的合成转接](DESK_SEMANTIC.md)**　更换表示改变了教师合并收益。以同一 M 对话特征学习时，三源直接读出完成 3,120/4,608，BP 完成 3,552，单用 M 示范的直接读出完成 3,888。[在线增删计时](DESK_TIMING.md)测的是固定读出的拟合和更新。[分布变化下的替换条件](DESK_SHIFT.md)从 230 个正均值配对中仅留下 55 个满足经验一阶随机支配的配对。
+
 **[根据工具回传决定下一步](DESK.md)**　中秩校准后，三位开放模型提供 89 条去重合格示范。路由学生在 576 条新表达任务中完成 300 条。[独立最优性核对](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5b821d2653aa55b909d2a6837b90fca4fdceb318/qualification/cell-routing-20261226/DESK_BUDGET.md)证明开场后最多再看两次提示的所有策略最多完成 288 条。学生和最佳双源打平。另见[主线 E6 的时钟限制](E6_CLOCK.md)。
 
 **固定工具集合的早期对照**　[三个本地教师](THREE_TEACHERS.md)在 128 条短任务上共同产生 83 条不重复成功示范。合并读出在 512 条新表达上完成 191 条，优于最佳单源学生的 123 条，与最好的两源持平。加一个来源不一定有新增知识。
