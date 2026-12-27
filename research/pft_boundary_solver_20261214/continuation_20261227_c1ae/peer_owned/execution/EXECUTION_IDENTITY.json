@@ -1,0 +1,101 @@
+{
+  "actual_git_head": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+  "input": {
+    "bytes": 17810025,
+    "held_out_reads": 0,
+    "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+  },
+  "observed_central_blas_threads": 2,
+  "observed_each_peer_blas_threads": 1,
+  "observed_process_affinity": [
+    0,
+    1
+  ],
+  "operator_paths_redacted": true,
+  "protocol": {
+    "bytes": 4745,
+    "sha256": "ddcddde5dbbaa6ec99ef02f301b085fa09fc2c3311a0b0b81a32403c1d6e6384"
+  },
+  "qualification_gates_passed": 19,
+  "qualification_gates_total": 19,
+  "raw_launch_receipt_sha256": "d691664481ab56b977bd61d71177a179be78fbc959e7bb328d50883d4d639a4a",
+  "remote_branch_observation": "0cf32885d130afd83b7c44281ce7eda3e595da3f\trefs/heads/research/pft-shared-field-inverse-20261227-c1ae",
+  "repository": "https://github.com/TrillionniumFoundation/hepta-private-ci.git",
+  "requested_resource_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 900
+  },
+  "resource_limit_evidence": "Durable runtime request accepted the explicit quotas; every scientific process recorded the same owned cgroup and two-CPU affinity. Live cpu.max/memory.max values were not sampled before the unit exited.",
+  "runtime_job_id": "1a2b87d2bc9-49c7-360",
+  "runtime_request_sha256": "425f92946837a6610e3df03ea98e6934f3d4126d737a8b362e369dd48ef91ad6",
+  "schema": "hepta.pft.peer-owned-execution-identity.v1",
+  "scientific_runs": 1,
+  "source_branch": "refs/heads/research/pft-shared-field-inverse-20261227-c1ae",
+  "source_commit": "0cf32885d130afd83b7c44281ce7eda3e595da3f",
+  "source_files": {
+    "checks.py": {
+      "bytes": 6809,
+      "sha256": "cca46cad59b4fb1842d0f921ed633d8389a49f8532aefe1b02aa20db12b126ee"
+    },
+    "math_core.py": {
+      "bytes": 7792,
+      "sha256": "50e412d190db5232f0e15dd7eecaadd30732bbb99c6ba38fd25ce188b297f57d"
+    },
+    "measure.py": {
+      "bytes": 1786,
+      "sha256": "8f2f09c2ddfad8c47ce19162c94cd406ae643397605b5cd3b765d98feb45c264"
+    },
+    "run.py": {
+      "bytes": 13532,
+      "sha256": "c7b6544eeb24b3e52412ec2a3d475971a8c5d58ae6bf33d9f48ba52a9123c717"
+    },
+    "train.py": {
+      "bytes": 13058,
+      "sha256": "cd3eefe76206390822520d9cb84bfde009533d7b5e723ca84963ed17189c672d"
+    },
+    "wire.py": {
+      "bytes": 4382,
+      "sha256": "766af2d57644de39af4f4b76465194b3b41c9f84f68f53452606f7f08b0bb10b"
+    }
+  },
+  "source_git_clean_after": true,
+  "source_git_clean_before": true,
+  "terminal": {
+    "at_unix_ms": 1798391567419,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b87d2bc9-49c7-360",
+    "launch_nonce": "e201427b2febdaa174edc4e6beeac089",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 487,
+        "stored": 487
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}
