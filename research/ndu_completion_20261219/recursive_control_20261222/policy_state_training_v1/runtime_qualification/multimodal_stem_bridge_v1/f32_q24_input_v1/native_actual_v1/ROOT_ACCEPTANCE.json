@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.f32-q24-input-native-root-acceptance.v1",
+  "source_bundle": {
+    "blob": "26095fd65c3023ca8f5ac61b37a25ef90bf73e8d",
+    "bytes": 49325,
+    "sha256": "dd5de5ad256f9594d6f00884154fb3d4a164ed7e0c75e03717a37f9de6cb8653"
+  },
+  "actual_bundle": {
+    "blob": "c7dd0a917c7293798c437c347d621225ed1266e3",
+    "bytes": 86862,
+    "sha256": "70c24f544a5fd385531507db1d2db8a5ddaa8d08ee9c564dac6c3ea4cda7d434"
+  },
+  "retained_verifier": {
+    "sha256": "435c60d39b72e6056aa6d2054e9c7fe8b1d373a2b6848791dae11fcc2358e45d",
+    "runs_against_original_text": 1,
+    "host_reexecution": false
+  },
+  "verification": {
+    "complete": true,
+    "prepare_job": "1a2b881f024-49c7-3d6",
+    "test_job": "1a2b8828c64-49c7-3e5",
+    "original_test_names": [
+      "f32_q24_input::tests::adjacent_words_on_each_side_of_half_ticks_are_not_ties",
+      "f32_q24_input::tests::exact_targets_signed_zero_and_normal_shift_boundaries",
+      "f32_q24_input::tests::finite_values_beyond_eight_are_rejected_before_conversion",
+      "f32_q24_input::tests::infinities_and_nan_payloads_use_the_nonfinite_error",
+      "f32_q24_input::tests::signed_half_ticks_choose_the_even_integer",
+      "f32_q24_input::tests::signed_subnormals_and_small_normals_round_to_zero"
+    ],
+    "passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "source_files": 5,
+    "source_bytes": 7094,
+    "source_versions_unchanged": true,
+    "ELF_full_bytes_transported": false,
+    "full_hepta_neuron_qualification": false
+  }
+}
