@@ -1,0 +1,44 @@
+{
+  "candidate_import_or_call": 0,
+  "full_source_read_files": 8,
+  "future_selector_admission_still_requires_whole_archive_and_expanded_originals": true,
+  "git_operations": 0,
+  "h_calls": 0,
+  "local_metadata_attempts": [
+    {
+      "exit_code": 1,
+      "original_preserved": true,
+      "reason": "Peer-only incorrect 13-field count; frozen consumer and constructed object correctly contain 12 fields.",
+      "script": "extract_and_check_saved_metadata.py"
+    },
+    {
+      "exit_code": 0,
+      "reason": "Exact twelve-field set; reused previously extracted originals only after exact-byte comparison.",
+      "script": "verify_recovered_metadata_v2.py"
+    }
+  ],
+  "metadata_checks_passed": 46,
+  "model_freeze_original_ROG_paths_preserved": true,
+  "model_native_media_csv_target_or_selection_calls": 0,
+  "new_paths_are_actual_frozen_PLAN_paths_not_template_guesses": true,
+  "no_desktop_archives_or_checkpoint_arrays_loaded": true,
+  "normal_stderr_bytes": 0,
+  "normal_stdout_bytes": 104,
+  "normal_succeeded_exit0_complete_durable": true,
+  "original_exporter_normal_distinct_from_receiver_normal": true,
+  "producer_saved_checkpoint_binding_body_already_read": false,
+  "receiver_job_id": "1a2b790494a-d253-3db68",
+  "remaining_minimum": [
+    "CHECKPOINT_TRANSPORT_RECEIPT.json",
+    "first_receive_v1/CHECKPOINT_EXPORT_BINDING.proposed.json",
+    "first_receive_v1/RESULT.json",
+    "first_receive_v1/PROCESS.json"
+  ],
+  "schema": "repo-audit.n7.selector-binding-review.v2",
+  "selector_binding_complete_and_authorized": false,
+  "source_and_plan_matched_actual_request_sha256": true,
+  "source_semantic_notes": "Receiver verifies full archive then create-only expands and saves transport/binding; consumer re-verifies original exporter normal plus whole ZIP, members and checkpoint. This peer does not replace those runtime checks.",
+  "transport_receipt_body_already_read": false,
+  "v1_original_directory_unchanged": true,
+  "verdict": "ACTUAL_RECEIVER_INVOCATION_AND_PATHS_RECOVERED; ROOT_PRODUCT_READBACK_PENDING"
+}

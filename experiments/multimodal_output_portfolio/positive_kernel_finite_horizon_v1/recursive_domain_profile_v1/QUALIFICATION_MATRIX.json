@@ -1,0 +1,174 @@
+{
+  "admission_result_breakdown": {
+    "admitted": 13,
+    "structural_or_unsupported_refusal": 6,
+    "well_formed_mathematical_gate_failure": 15
+  },
+  "boundary_API_breakdown": {
+    "admit_node": 34,
+    "build_b2_contracts": 1,
+    "original_fees": 3,
+    "word_real": 1
+  },
+  "boundary_counts": {
+    "checks": 50,
+    "expected_exceptions": 6,
+    "groups": 7,
+    "requests": 39,
+    "returns": 33,
+    "typed_request_return_exception_records": 78
+  },
+  "fixed_fixture": {
+    "Stop_gross_range": [
+      "0/1",
+      "1/1"
+    ],
+    "all_eight_terminal_gross_ranges": [
+      "0/1",
+      "1/1"
+    ],
+    "boundary_child_word": "bfd999999999999a",
+    "children": [
+      "3fd0000000000000",
+      "3fe8000000000000"
+    ],
+    "fee_input_visible_counts": [
+      0,
+      26357,
+      26358
+    ],
+    "fees": "Exact frozen original_fees; all complete constructed request/return objects retained",
+    "increments": [
+      "bff0000000000000",
+      "3ff0000000000000"
+    ],
+    "interpretations": [
+      "nominal-rational-minus-two-fifths",
+      "exact-real-of-binary64-bfd999999999999a"
+    ],
+    "log_policy": [
+      "0000000000000000",
+      "0000000000000000",
+      "0000000000000000",
+      "0000000000000000",
+      "0000000000000000"
+    ],
+    "modalities": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rho_kappa_A": [
+      "3fb8000000000000",
+      "3fa0000000000000",
+      "3fc8000000000000"
+    ],
+    "weights": [
+      "3fe0000000000000",
+      "3fe0000000000000"
+    ]
+  },
+  "groups": [
+    {
+      "calls": 6,
+      "checks": 12,
+      "exceptions": 0,
+      "id": "R01",
+      "meaning": "Full [0,1] gross ranges, two explicit boxes, original boundary-word decoder, nominal rejects boundary child while word-real accepts; raw/IEEE null allowances",
+      "returns": 6
+    },
+    {
+      "calls": 6,
+      "checks": 10,
+      "exceptions": 0,
+      "id": "R02",
+      "meaning": "Original costs at V=26357 and V=26358, both boxes, all four current modalities; existing independently saved exact cost oracle",
+      "returns": 6
+    },
+    {
+      "calls": 5,
+      "checks": 5,
+      "exceptions": 0,
+      "id": "R03",
+      "mutations": [
+        {
+          "modality": 2,
+          "raw_weight_words": [
+            "0000000000000000",
+            "3ff0000000000000"
+          ]
+        },
+        {
+          "increment_words": [
+            "bfe0000000000000",
+            "3fe0000000000000"
+          ],
+          "modality": 3
+        },
+        {
+          "coefficient_words": [
+            "0000000000000000",
+            "3fa0000000000000",
+            "3fc8000000000000"
+          ],
+          "modality": 1
+        },
+        {
+          "coefficient_words": [
+            "3fb8000000000000",
+            "bfa0000000000000",
+            "3fc8000000000000"
+          ],
+          "modality": 3
+        },
+        {
+          "coefficient_words": [
+            "3fb8000000000000",
+            "3fa0000000000000",
+            "3fe0000000000000"
+          ],
+          "modality": 0
+        }
+      ],
+      "returns": 5
+    },
+    {
+      "calls": 5,
+      "checks": 5,
+      "exceptions": 0,
+      "id": "R04",
+      "meaning": "Individually add1/100 to current[0..3]; then move1/2000 from current[2] to terminal[2], which must still fail even though total path charge is equal",
+      "returns": 5
+    },
+    {
+      "calls": 4,
+      "checks": 4,
+      "exceptions": 2,
+      "id": "R05",
+      "meaning": "Stop gross[-1/1000,1/2], terminal[3][+] gross[0,1001/1000], then omit one terminal modality and one continuation modality",
+      "returns": 2
+    },
+    {
+      "calls": 4,
+      "checks": 4,
+      "exceptions": 4,
+      "id": "R06",
+      "meaning": "Reject old-profile/raw-unknown/IEEE-unknown interpretation strings; reject NaN coefficient word7ff8000000000000",
+      "returns": 0
+    },
+    {
+      "calls": 9,
+      "checks": 10,
+      "exceptions": 0,
+      "id": "R07",
+      "meaning": "One complete fixed-B2 public-byte conversion; all four node contracts in both boxes, actual complete Stop/terminal gross points and original all-modality charges",
+      "returns": 9
+    }
+  ],
+  "internal_helper_calls_are_not_claimed_fully_instrumented": true,
+  "readback_parser_calls": 1,
+  "schema": "ndu.b2.recursive-domain.fixed-qualification-matrix.v1",
+  "source_only_not_executed": true,
+  "these_are_one_pure_qualification_not_39_independent_experiments": true
+}
