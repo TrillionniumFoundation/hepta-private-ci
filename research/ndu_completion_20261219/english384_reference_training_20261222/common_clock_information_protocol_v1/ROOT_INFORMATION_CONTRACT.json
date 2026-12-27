@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.root.original-FIT64-input-information.v1",
+  "original_pin": {
+    "bytes": 59232,
+    "sha256": "b6e9d1f7c0a7b2509179de5efbfdd056ae5162b7249b8155799c279b5ab2f5d7"
+  },
+  "original_fields": [
+    "case_id_is_not_a_runtime_feature",
+    "episode_id",
+    "root_atom_weight",
+    "schema",
+    "sides",
+    "split"
+  ],
+  "case_id_is_not_runtime_feature": true,
+  "side_fields": [
+    "continuation",
+    "full",
+    "prefix",
+    "side"
+  ],
+  "original_source_rollout": "english_pair_reference.py:rollout receives raw row; learned critic receives only current packet features plus controls; get(side,level) selects prefix/full only when scheduled",
+  "original_oracle_source": "english_pair_recursive.py describes potential features/labels as offline inputs, not actor arguments",
+  "new_I0_projection_decision_pending": false,
+  "CALTEST_rows_read": 0,
+  "new_encoder_calls": 0,
+  "new_I0": {
+    "public": [
+      "sides[0].side",
+      "sides[0].prefix",
+      "sides[1].side",
+      "sides[1].prefix"
+    ],
+    "not_runtime_features": [
+      "episode_id",
+      "split",
+      "case_id_is_not_a_runtime_feature"
+    ],
+    "fixed_law_metadata": [
+      "root_atom_weight",
+      "schema"
+    ],
+    "potential_service_inputs_only": [
+      "sides[*].full",
+      "sides[*].continuation"
+    ],
+    "potential_features_private_until_matching_return": true,
+    "labels_offline_only": true
+  },
+  "original_group_contract": "english_pair_recursive.py includes both prefix text/384 words, then full text/384 words only in actual ordered Refine history.",
+  "new_common_prefix": {
+    "declared_finite_protocol": true,
+    "order": [
+      0,
+      1
+    ],
+    "service_units_each": 1,
+    "held_true_P": [
+      0,
+      0
+    ],
+    "controller_decisions": 0,
+    "successful_return_nominal_law_only": true,
+    "post_prefix_deadline": 9,
+    "whole_episode_deadline": 11,
+    "physical_latency_observed": false,
+    "physical_failure_law_qualified": false
+  },
+  "scope": "Extension of the original finite information-acquisition protocol. An application exposing full text initially requires a separate full-input I0 successor; this profile does not hide such input. Full observable-text oracle versus original 800-feature actor remains an explicit representation gap."
+}
