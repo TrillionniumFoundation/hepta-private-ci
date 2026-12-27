@@ -1,0 +1,72 @@
+{
+  "ablation_without_hcsn_rule_error": 2.0503997802734375e-05,
+  "actual_loaded_parameters": 100807692,
+  "alternate_state_rule_error": 3.0444003643381734e-05,
+  "cases": 256,
+  "checks": {
+    "actual_weight_edit_correct": true,
+    "all_tensor_sites_executed": true,
+    "chunk_one_stream_matches": true,
+    "known_rule_accuracy": true,
+    "no_autograd_or_optimizer": true,
+    "protected_semantic_lane": true,
+    "rollback_correct": true,
+    "rules_survive_state_change": true,
+    "state_region": true,
+    "temporal_branch_changes_hidden": true
+  },
+  "dense_forward_seconds": 0.46536866399401333,
+  "device": "cuda",
+  "direct_affine_cpu_seconds": 5.144700116943568e-05,
+  "direct_affine_error": 1.7763568394002505e-15,
+  "dynamic_hidden_effect": 0.032926179468631744,
+  "elapsed_seconds": 2.72141785799613,
+  "evaluation_source_hashes": {
+    "direct_programmed_stem_20261227/edit_rules.py": "a14b5e8f558359e7fdae94ae1b75f442fc1466f25ca2714c076be481678b19a8",
+    "direct_programmed_stem_20261227/evaluate.py": "fc6f16a84c3403a250568f3ea2d64cbd449f0556b3f8ab1e891b1b5ab0bb638d",
+    "direct_programmed_stem_20261227/rules.py": "5b9cd15cdb56654cf511734cdc4832c42a3582cb26010c2873260ad29ee498ce",
+    "rsi_stem_20261227/model.py": "544ced497284de23354b565edf8b0265e8074e70e1216d0cffc2e2d075198c0a"
+  },
+  "fixture_sha256": "f31031d63e512f3b8dd507a7b21586906f64d8f15cda418045d25053af55a2be",
+  "foundation_generalization_proved": false,
+  "gpu": "AMD Radeon 890M Graphics",
+  "known_rules_require_hcsn": false,
+  "model_identity": "b12fc20fc044a8ceb3d70b0fc0cebf4513fd36a40b944cf114c485d789ae8d77",
+  "nonlinear_dynamic_task_advantage_proved": false,
+  "optimization_steps": 0,
+  "passed": true,
+  "patch": {
+    "actual_changed_head_scalars": 3072,
+    "cpu_patch_loaded_for_gpu_evaluation": true,
+    "error_after_edit": 2.5913119316101074e-05,
+    "gamma": 0.975,
+    "parent_weight_restored_exactly": true,
+    "rollback_output_error": 0.0
+  },
+  "peak_gpu_allocated_bytes": 626387456,
+  "preset": "0.1B",
+  "protocol": {
+    "batch": 16,
+    "fixture_seed": 270127,
+    "fixture_type": "independent numeric domain checks, no fitting",
+    "general_language_or_rsi_evaluation": false,
+    "minimum_dynamic_effect": 1e-06,
+    "rule_atol": 0.0001,
+    "schema": "hepta.hcsn.direct-programmed-evaluation.v1",
+    "semantic_atol": 0.0001,
+    "sequence_length": 16,
+    "state_atol": 2e-06,
+    "stream_atol": 0.0002
+  },
+  "rule_max_abs_error": 3.275871276997577e-05,
+  "rule_outputs": 3072,
+  "schema": "hepta.hcsn.direct-programmed-evaluation.v1",
+  "semantic_max_abs_error": 1.5735626220703125e-05,
+  "state_range": [
+    0.16938015818595886,
+    0.9985837936401367
+  ],
+  "stream_hidden_error": 2.384185791015625e-07,
+  "tensor_hashes_verified": 196,
+  "torch": "2.13.0+rocm7.14.0"
+}
