@@ -1,0 +1,62 @@
+{
+  "fixed": {
+    "CPU_seconds": 180,
+    "address_space_bytes": 536870912,
+    "cubic_bisection_steps": 224,
+    "dyadic_bits": 200,
+    "exponential_Taylor_order": 96,
+    "log_atanh_terms": 96,
+    "maximum_interval_width": "2^-170",
+    "maximum_observed_word_deviation": "2^-40"
+  },
+  "inputs": {
+    "exponential_helper": {
+      "bytes": 2354,
+      "path": "/workspace/scratch/29c21622cfa1/root_logmass_gain_bridge_v1/interval_math.py",
+      "sha256": "8d725c0822acaeef2538975597ac634d20d213b7d279e09ed1e1b2d4acb00730"
+    },
+    "native_adapter_source": {
+      "bytes": 11039,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_missing_text_hard_head_profile_v2/source/native/native_weighted_adapter.py",
+      "sha256": "8915865b13d071c65e08ba0b0fd895ef4b2593bb0fed2538508496cf50edb8f6"
+    },
+    "objective_source": {
+      "bytes": 11387,
+      "path": "/workspace/scratch/29c21622cfa1/ndu_missing_text_hard_head_profile_v2/source/research/mth_objective.py",
+      "sha256": "8301c98c46e3657ae9c6b66f120edc35bf202f6d2a5e74e4ee617be8c8773f62"
+    },
+    "objectives": {
+      "bytes": 4927167,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_missing_text_actual_readonly_v3/full_readback_originals/COMPLETE_SAVED_OBJECTIVES.words.json",
+      "sha256": "9144944952b04e492a633fefea8edd11cfd0a65d7221b92559a1676dd2147323"
+    },
+    "policy_words": {
+      "bytes": 40165,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_missing_text_raw_law_projection_v1/originals/POLICY_LOG_WORDS.json",
+      "sha256": "e7daf579617b81e37e4ed5df8bba9a5686ef7813615dd7d3f97b1e6b5d2997af"
+    },
+    "scalar_words": {
+      "bytes": 471524,
+      "path": "/workspace/scratch/29c21622cfa1/repo_audit_missing_text_raw_law_projection_v1/originals/COMMON_SCALAR_WORDS.json",
+      "sha256": "c5177498a2827f42df8530ff5648087bc1cbff42dde217f792bec14b546313db"
+    }
+  },
+  "methods": {
+    "comparison": "Direct high-precision reference evaluation then exact difference from original returned F64 word",
+    "cubic": "Monotone exact rational bisection at RHS interval endpoints",
+    "exp": "Existing independently reviewed rational positive Taylor enclosure, no libm endpoints",
+    "log": "Exact power-of-two range reduction and atanh odd positive series with geometric tail"
+  },
+  "new_scientific_calls_authorized": 0,
+  "real_reference": {
+    "C0": "Exact saved rho/kappa/A F64 words, real cubic and tanh; fee outside cubic",
+    "action_law": "exp of exact original log-policy F64 words, not renormalized; -inf means exact zero",
+    "context_law": "Exactly (1/2,1/2); no claimed knowledge of unsaved temporary -np.log(2) word",
+    "event_law": "Exact normalized raw q/(q+p),p/(q+p); actual saved increments used unchanged",
+    "root_fee": "Exact sum of separately saved base_setup_copy_fee and extra_root_fee F64 words",
+    "scope": "Frozen finite utility graph only; upstream encoder/state/head/coefficient generation and future inputs excluded",
+    "terminal_quality": "Exact saved rational gross-quality fractions, not float projection"
+  },
+  "schema": "ndu.fixed-utility-interval-input.v1",
+  "test_data_or_mode_selection": false
+}

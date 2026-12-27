@@ -1,0 +1,17 @@
+{
+  "changes": [
+    "Validate exact original 8-byte header",
+    "Start contiguous group range at byte8",
+    "Independent audit schema v2"
+  ],
+  "new_model_native_target_calls": 0,
+  "original_audit_job": "1a2b62eeef2-d253-3ae08",
+  "original_audit_status": "FAILED",
+  "reason": "Initial independent reader incorrectly assumed ACK prefix starts at byte0; original journal source and first group require exact HN4GC04 newline header bytes0..7, first group offset8.",
+  "schema": "ndu.root-readonly-reader-format-correction.v1",
+  "scientific_code_or_artifacts_modified": false,
+  "scientific_job": "1a2b626d667-d253-3ac35",
+  "scientific_status_unchanged": "SUCCEEDED",
+  "source_v1": "0c91917ca7f49bd579d6d0f3014bbd72392c542f800ccfca190d702717681805",
+  "source_v2": "7eb545235e54682861db19291fccd0dae0fc5f67fd63923ecf3043c04291e847"
+}

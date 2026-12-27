@@ -1,0 +1,17 @@
+def _solve_cubic(rhs, rho, cubic):
+    linear = 1+rho
+    endpoint = rhs/linear
+    low, high = min(0.0, endpoint), max(0.0, endpoint)
+    for _ in range(128):
+        mid = low+(high-low)/2
+        if mid == low or mid == high:
+            break
+        residual = linear*mid+cubic*mid**3-rhs
+        if residual >= 0:
+            high = mid
+        else:
+            low = mid
+    candidates = (low, high, low+(high-low)/2)
+    value = min(candidates, key=lambda x: abs(linear*x+cubic*x**3-rhs))
+    residual = linear*value+cubic*value**3-rhs
+    return value, residual

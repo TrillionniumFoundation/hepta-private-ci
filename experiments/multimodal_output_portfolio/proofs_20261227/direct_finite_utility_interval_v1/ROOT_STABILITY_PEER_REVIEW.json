@@ -1,0 +1,34 @@
+{
+  "checks": 74,
+  "full_member_SHA_CRC_EOF": true,
+  "independent_direct_interval_crosscheck": {
+    "base_dynamic": {
+      "direct_error_upper": "182647284705255724438529335525923246282787137/1606938044258990275541962092341162602522202993782792835301376",
+      "enclosed": true,
+      "propagated_error_upper": "47283848968505574631060340840589331912499651/100433627766186892221372630771322662657637687111424552206336"
+    },
+    "shared_dynamic": {
+      "direct_error_upper": "124977136010426726172712565302689781803047097/1606938044258990275541962092341162602522202993782792835301376",
+      "enclosed": true,
+      "propagated_error_upper": "785662584088030315508810845882383840549018305/1606938044258990275541962092341162602522202993782792835301376"
+    }
+  },
+  "mathematical_review": [
+    "raw-weight TV denominator max(W,Wprime) follows symmetric normalization triangle bounds",
+    "pair-moment TV bounds retain support error; no unit covariance assumption",
+    "tanh squared is globally 1-Lipschitz and bounded in [0,1]",
+    "positive rho and nonnegative cubic give unique implicit root; current fee outside root",
+    "strict two-event derivative margin gives global child monotonicity and L<=1/(1+rho)",
+    "raw-log CE is monotone and translation equivariant despite mass discrepancy",
+    "context uses exact uniform reference without invented temporary log2 word",
+    "original pre-fee roots retained; no root reconstruction from net plus fee"
+  ],
+  "new_model_native_target_fd_calls": 0,
+  "passed": true,
+  "peer_archive_members": 50,
+  "peer_proof_source_executed_again": false,
+  "root_direct_result_sha256": "40a62cccbedfe25d7ca6e80cbd5ac718fabc8d02ca88c7b23bbec228da8f3e8c",
+  "schema": "ndu.root-independent-scalar-stability-review.v1",
+  "scope": "fixed scalar utility graph only",
+  "source_files_read_and_AST_checked": 3
+}
