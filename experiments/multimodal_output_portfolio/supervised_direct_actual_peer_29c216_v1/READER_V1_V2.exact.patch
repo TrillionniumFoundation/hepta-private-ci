@@ -1,0 +1,39 @@
+--- FAILED_READER_V1_SOURCE.py
++++ readback_direct.py
+@@ -286,12 +286,14 @@
+         assert equal_plain(fd_checks,fd_result["checks"])
+         assert fd_result["passed"] is True
+         assert all(s["h"] in (2.0**-12,2.0**-13) for s in fd_checks)
+-        analytic=0.0
++        analytic_terms=[];sequential_analytic=0.0
+         for i,name in enumerate(ACTIVE):
+             a=1.0+0.5*np.sin(np.arange(before[name].size,dtype="<f8")+i+1).reshape(before[name].shape)
+             d=a/np.linalg.norm(a)
+             assert d.tobytes()==fd_direction["direction"][name].tobytes()
+-            analytic+=float(np.sum(gradients[name]*d))
++            contribution=float(np.sum(gradients[name]*d))
++            analytic_terms.append(contribution);sequential_analytic+=contribution
++        analytic=sum(analytic_terms)
+         assert analytic==fd_direction["analytic"] and abs(analytic)>1e-11
+         for label,item in fd_owners.items():
+             o=owner_arrays(item["owner"]);old_o=owner_arrays(item["old_owner"])
+@@ -444,7 +446,7 @@
+             with (destination/filename).open("xb") as stream:
+                 np.savez(stream,**arrays);stream.flush();os.fsync(stream.fileno())
+             exports[filename]=pin_stream(destination/filename)
+-        output={"schema":"ndu.mm4.independent-Direct-once.archive-readback.v1","passed":True,
++        output={"schema":"ndu.mm4.independent-Direct-once.archive-readback.v2","passed":True,
+             "archive":archive_pin,"source_manifest_sha256":args.source_manifest,
+             "all_members_length_sha_crc_verified":True,"archive_members":len(members),
+             "content_addressed_blobs_verified":len(index["blobs"]),
+@@ -456,6 +458,10 @@
+             "inactive_drive_critic_raw_words_unchanged":True,"changed_words":changed,"clipped_words":clipped,
+             "complete_FD_parameter_points_verified":4,"group_directional_FD_checks_recomputed":2,
+             "maximum_parameter_FD_error":max(x["absolute_error"] for x in fd_checks),
++            "AD_block_contributions":analytic_terms,"AD_source_Python_sum":analytic,
++            "AD_sequential_addition":sequential_analytic,
++            "previous_reader_v1_failure_preserved":"1a2b8cf779c-49c7-9f4",
++            "reader_v2_fix":"Use the original Python 3.14 sum reduction; no tolerance or scientific result changed",
+             "exact_hard_modal_quality_comparisons":hard_count,"same_owner_static_CE_recomputed":32,
+             "same_fixed_smooth_context_CE_recomputed":6,"hard_payload_pairs_verified":128,
+             "before_smooth_static15_CE":result["before_smooth_static15_CE"],

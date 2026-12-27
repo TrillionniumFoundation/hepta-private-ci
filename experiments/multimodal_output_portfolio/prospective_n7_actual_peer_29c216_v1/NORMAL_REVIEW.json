@@ -1,0 +1,204 @@
+{
+  "G": {
+    "created_unix_ms": 1798396729298,
+    "idempotency_key": "ndu-prospective-n7-generation-runtime-io-recovery-93254713-v3",
+    "job_id": "1a2b8cc57d2-49c7-9bc",
+    "normal_success_verified_from_originals": true,
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8cc57d2-49c7-9bc",
+    "request": {
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/execution/execute_n7.py",
+        "--stage",
+        "G",
+        "--output",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/first_generation_r3",
+        "--source-manifest",
+        "d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c",
+        "--executor-manifest",
+        "0bb652ac5107e0861a02fabd4489a50c4b50daba78b11c6b7e56a4a4a9ac56ed",
+        "--published-commit",
+        "sha256:d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c",
+        "--publication",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_G_v1/PUBLICATION.json",
+        "--publication-sha256",
+        "a4405f317b8be8e980c7f067afd93aa1765379b29b69103effdb21249b7c75ee",
+        "--input-binding",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_G_v1/INPUT_BINDING.json",
+        "--input-binding-sha256",
+        "9803e5da31617ad390afd89da38bbbdeae5dc1fc517df9e6ef1db1702f84c9c6"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3",
+      "env": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "rog",
+      "idempotency_key": "ndu-prospective-n7-generation-runtime-io-recovery-93254713-v3",
+      "memory_max_bytes": 4294967296,
+      "nice": 15,
+      "timeout_seconds": 2400
+    },
+    "request_digest": "df71979ba8308ce9996909675f6e96d5d467939dfe3d20fd0efa2bc8e3a081b0",
+    "stdout_value": {
+      "control_archive": {
+        "bytes": 2359400,
+        "sha256": "515c69f6525463e138508c6d715b2add1ba48945d030b4cf84291f53f82b79b8"
+      },
+      "passed": true,
+      "science_archive": {
+        "bytes": 874957650,
+        "sha256": "ede41ad013c43ca22b71d4e51e06de7e336ba6d60e08e296bd2208a6b3502e97"
+      },
+      "stage": "G"
+    },
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 267,
+        "sha256": "f8d6a38d786f4e99a404331f8737c77adba6c2b7ac11bf3f60de6b556878b924"
+      }
+    },
+    "terminal_unix_ms": 1798396837196
+  },
+  "GR_qualification": {
+    "created_unix_ms": 1798397368249,
+    "idempotency_key": "ndu-n7-runtime-io-v3-G-R-complete-93254713-v1",
+    "job_id": "1a2b8d617b9-49c7-a54",
+    "normal_success_verified_from_originals": true,
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8d617b9-49c7-a54",
+    "request": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json,sys\nROOT=Path('/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3')\nsys.path.insert(0,str(ROOT/'frozen_source/source'))\nfrom n7_bootstrap import paths\npaths()\nfrom pp_io import save,external,parse\nfrom actor72_io import record\nfrom n7_runtime_io import manifest\nfrom n7_admission import checkpoint,generation,readback\nfrom n7_contract import STAGES\nspec=json.load(sys.stdin);out=ROOT/'G_R_FROZEN_BINDINGS_v1';out.mkdir(mode=0o700,exist_ok=False)\nn={k:save(out/('R_'+k.upper()+'.original.json'),v) for k,v in spec['R_normal'].items()}\nr=ROOT/STAGES['R']['output'];b={'root':str(r),'job_id':'1a2b8d2092f-49c7-a1f','normal_originals':n}\nfor k,p,cap in [('result',r/'science/RESULT.json',16<<20),('science_receipt',r/'control/science.RECEIPT.json',16<<20),\n ('outer_receipt',r/'OUTER_RECEIPT.json',16<<20),('science_archive',r/'science.original.zip',256<<20),\n ('control_archive',r/'control.original.zip',64<<20)]:b[k]={'path':str(p),**record(p,cap)}\nrp=save(out/'READBACK_BINDING.json',b)\ng=parse(external(spec['generation_binding'],1<<20));cp=parse(external(spec['checkpoint_binding'],1<<20))\nfreeze,_=checkpoint(cp,'a43b7cbc0cdc41e49a356c55885228ee2292c1c3e07b73852726c0a6108f99b9')\nsha=spec['source_manifest_sha256'];exe=spec['executor_manifest_sha256']\nscope={'source_sha':sha,'executor_sha':exe,'source_files':manifest(ROOT/'frozen_source','SOURCE_MANIFEST.json',sha),\n 'executor_files':manifest(ROOT/'execution','EXECUTOR_MANIFEST.json',exe)}\ngen,public,gproof,_=generation(g,freeze,**scope);rb,rproof,_=readback(b,freeze,g,gen,gproof,**scope)\nassert rb['full_payload_readback']['payloads_read_in_full']==112 and rb['new_model_codec_target_calls']==0\nassert not (ROOT/STAGES['T']['output']).exists()\noldg=parse(external(g['result'],16<<20))\nresult={'schema':'ndu.n7.actual-G-R-complete-before-T.v1','passed':True,\n 'generation_binding':spec['generation_binding'],'independent_readback_binding':rp,\n 'source_manifest_sha256':sha,'executor_manifest_sha256':exe,'generation_admission':gproof,\n 'readback_admission':rproof,'public_binding':public,\n 'preparation_plan_identity':oldg['preparation_plan']['identity'],\n 'model_freeze_identity':freeze['identity'],'actual_matrix':oldg['matrix'],\n 'G_inputs_named':sum(x['phase']['counts']['named_calls'] for x in gen['inputs'].values()),\n 'G_prediction_named':sum(x['phase']['counts']['named_calls'] for r in gen['predictions'].values() for x in r.values()),\n 'G_phases':len(gen['inputs'])+sum(len(x) for x in gen['predictions'].values()),\n 'R_payloads_read_in_full':112,'new_scientific_calls_in_this_qualification':0,\n 'new_private_targets_read_or_transferred':0,'T_barrier_active':True,\n 'T_requires_new_joint_Direct_frozen_code_and_actual_G_R':True}\nrr=save(out/'RESULT.json',result)\nprint(json.dumps({'passed':True,'result':rr,'readback_binding':rp,'G_phases':result['G_phases'],\n 'G_named':result['G_inputs_named']+result['G_prediction_named'],'R_payloads':112,'T_barrier_active':True},sort_keys=True,separators=(',',':')))\n"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3",
+      "env": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "rog",
+      "idempotency_key": "ndu-n7-runtime-io-v3-G-R-complete-93254713-v1",
+      "memory_max_bytes": 2147483648,
+      "nice": 15,
+      "stdin": "{\"source_manifest_sha256\":\"d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c\",\"upstream_binding\":{\"bytes\":32600,\"path\":\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-recovery-v1/cpu_public_qualification_v1/UPSTREAM_BINDING.json\",\"sha256\":\"7c03ee5e04e073e9eeeefa60dd81521919422c888150d1056e6e3d72e6b4c3bc\"},\"checkpoint_binding\":{\"bytes\":2444,\"path\":\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-recovery-v1/checkpoint_qualification_v1/CHECKPOINT_BINDING.json\",\"sha256\":\"9b7df2451511087ba9d468c56a8da774446eb5de51d1be00900355b1aa72e6ed\"},\"executor_manifest_sha256\":\"0bb652ac5107e0861a02fabd4489a50c4b50daba78b11c6b7e56a4a4a9ac56ed\",\"R_normal\":{\"request\":{\"args\":[\"-I\",\"-B\",\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/execution/execute_n7.py\",\"--stage\",\"R\",\"--output\",\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/first_generation_readback_r3\",\"--source-manifest\",\"d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c\",\"--executor-manifest\",\"0bb652ac5107e0861a02fabd4489a50c4b50daba78b11c6b7e56a4a4a9ac56ed\",\"--published-commit\",\"sha256:d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c\",\"--publication\",\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/PUBLICATION.json\",\"--publication-sha256\",\"98247a9b5806bf3bbb99b5a3165512bb3424283356e6754d53f821749ed58a9a\",\"--input-binding\",\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/INPUT_BINDING.json\",\"--input-binding-sha256\",\"2e1abff52c1ee8b92ff0e7008cd30a9cad5ae00d00b1ca92f959af7e5b2ac9fd\"],\"cpu_quota_percent\":100,\"cwd\":\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3\",\"env\":{\"MKL_NUM_THREADS\":\"1\",\"NUMEXPR_NUM_THREADS\":\"1\",\"OMP_NUM_THREADS\":\"1\",\"OPENBLAS_NUM_THREADS\":\"1\",\"PYTHONDONTWRITEBYTECODE\":\"1\"},\"executable\":\"/usr/bin/python3.14\",\"host\":\"rog\",\"idempotency_key\":\"ndu-prospective-n7-readback-runtime-io-recovery-93254713-v3\",\"memory_max_bytes\":4294967296,\"nice\":15,\"timeout_seconds\":2400},\"start\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job\\\": {\\n    \\\"args\\\": [\\n      \\\"-I\\\",\\n      \\\"-B\\\",\\n      \\\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/execution/execute_n7.py\\\",\\n      \\\"--stage\\\",\\n      \\\"R\\\",\\n      \\\"--output\\\",\\n      \\\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/first_generation_readback_r3\\\",\\n      \\\"--source-manifest\\\",\\n      \\\"d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c\\\",\\n      \\\"--executor-manifest\\\",\\n      \\\"0bb652ac5107e0861a02fabd4489a50c4b50daba78b11c6b7e56a4a4a9ac56ed\\\",\\n      \\\"--published-commit\\\",\\n      \\\"sha256:d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c\\\",\\n      \\\"--publication\\\",\\n      \\\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/PUBLICATION.json\\\",\\n      \\\"--publication-sha256\\\",\\n      \\\"98247a9b5806bf3bbb99b5a3165512bb3424283356e6754d53f821749ed58a9a\\\",\\n      \\\"--input-binding\\\",\\n      \\\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/INPUT_BINDING.json\\\",\\n      \\\"--input-binding-sha256\\\",\\n      \\\"2e1abff52c1ee8b92ff0e7008cd30a9cad5ae00d00b1ca92f959af7e5b2ac9fd\\\"\\n    ],\\n    \\\"created_unix_ms\\\": 1798397102383,\\n    \\\"cwd\\\": \\\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3\\\",\\n    \\\"env_keys\\\": [\\n      \\\"MKL_NUM_THREADS\\\",\\n      \\\"NUMEXPR_NUM_THREADS\\\",\\n      \\\"OMP_NUM_THREADS\\\",\\n      \\\"OPENBLAS_NUM_THREADS\\\",\\n      \\\"PYTHONDONTWRITEBYTECODE\\\"\\n    ],\\n    \\\"executable\\\": \\\"/usr/bin/python3.14\\\",\\n    \\\"execution_mode\\\": \\\"operator\\\",\\n    \\\"host\\\": \\\"rog\\\",\\n    \\\"id\\\": \\\"1a2b8d2092f-49c7-a1f\\\",\\n    \\\"idempotency_key\\\": \\\"ndu-prospective-n7-readback-runtime-io-recovery-93254713-v3\\\",\\n    \\\"launch_error\\\": null,\\n    \\\"launch_state\\\": \\\"launched\\\",\\n    \\\"remote_job_dir\\\": \\\"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8d2092f-49c7-a1f\\\",\\n    \\\"request_digest\\\": \\\"bc790eb2d30386d9d8d41157acd9fbadd1b3f201fb65e1bbbc6d9a852040f2b7\\\",\\n    \\\"request_fingerprint\\\": 13580902312519632601,\\n    \\\"ssh_target\\\": \\\"rog-ts\\\",\\n    \\\"system_jobctl\\\": false,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2b8d2092f-49c7-a1f\\\"\\n  },\\n  \\\"launch\\\": {\\n    \\\"backend\\\": \\\"systemd\\\",\\n    \\\"launcher_pid\\\": null,\\n    \\\"ok\\\": true,\\n    \\\"unit\\\": \\\"hepta-runtime-job-1a2b8d2092f-49c7-a1f\\\"\\n  },\\n  \\\"local_record_pending\\\": false,\\n  \\\"reused\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false},\"status\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"at_unix_ms\\\": 1798397174876,\\n  \\\"audit_recorded\\\": true,\\n  \\\"automatic_retry\\\": false,\\n  \\\"cancelled\\\": false,\\n  \\\"exit_code\\\": 0,\\n  \\\"job_id\\\": \\\"1a2b8d2092f-49c7-a1f\\\",\\n  \\\"launch_nonce\\\": \\\"fb823679e359a1fbc7ddc436391fba2d\\\",\\n  \\\"log_bytes\\\": {\\n    \\\"stderr\\\": {\\n      \\\"seen\\\": 0,\\n      \\\"stored\\\": 0\\n    },\\n    \\\"stdout\\\": {\\n      \\\"seen\\\": 264,\\n      \\\"stored\\\": 264\\n    }\\n  },\\n  \\\"log_errors\\\": {\\n    \\\"stderr\\\": null,\\n    \\\"stdout\\\": null\\n  },\\n  \\\"log_synced\\\": {\\n    \\\"stderr\\\": true,\\n    \\\"stdout\\\": true\\n  },\\n  \\\"log_truncated\\\": {\\n    \\\"stderr\\\": false,\\n    \\\"stdout\\\": false\\n  },\\n  \\\"output_complete\\\": true,\\n  \\\"output_durable\\\": true,\\n  \\\"state\\\": \\\"succeeded\\\",\\n  \\\"terminal_publication_confirmed\\\": true,\\n  \\\"terminal_publication_protocol\\\": 1,\\n  \\\"timed_out\\\": false\\n}\"}],\"structuredContent\":null,\"isError\":false},\"logs\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"audit_recorded\\\": true,\\n  \\\"job_id\\\": \\\"1a2b8d2092f-49c7-a1f\\\",\\n  \\\"stderr\\\": {\\n    \\\"bytes_hex\\\": \\\"\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 0,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 0,\\n    \\\"text\\\": \\\"\\\"\\n  },\\n  \\\"stdout\\\": {\\n    \\\"bytes_hex\\\": \\\"7b22636f6e74726f6c5f61726368697665223a207b226279746573223a20323332383933362c2022736861323536223a202231323537646339313063663031323962643762343536393737613533333034653432346363633164666663623162353832653563303463383632373438656362227d2c2022706173736564223a20747275652c2022736369656e63655f61726368697665223a207b226279746573223a203330333336372c2022736861323536223a202265613832376266633730343164303465333264643465636236313131323837646161316539633232646238663663336438663331653266653033643334343532227d2c20227374616765223a202252227d0a\\\",\\n    \\\"eof\\\": true,\\n    \\\"next_offset\\\": 264,\\n    \\\"offset\\\": 0,\\n    \\\"size\\\": 264,\\n    \\\"text\\\": \\\"{\\\\\\\"control_archive\\\\\\\": {\\\\\\\"bytes\\\\\\\": 2328936, \\\\\\\"sha256\\\\\\\": \\\\\\\"1257dc910cf0129bd7b456977a53304e424ccc1dffcb1b582e5c04c862748ecb\\\\\\\"}, \\\\\\\"passed\\\\\\\": true, \\\\\\\"science_archive\\\\\\\": {\\\\\\\"bytes\\\\\\\": 303367, \\\\\\\"sha256\\\\\\\": \\\\\\\"ea827bfc7041d04e32dd4ecb6111287daa1e9c22db8f6c3d8f31e2fe03d34452\\\\\\\"}, \\\\\\\"stage\\\\\\\": \\\\\\\"R\\\\\\\"}\\\\n\\\"\\n  }\\n}\"}],\"structuredContent\":null,\"isError\":false}},\"generation_binding\":{\"bytes\":2226,\"path\":\"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/GENERATION_BINDING.json\",\"sha256\":\"f9888842562cf31e99ebaba4eca3abff8c286e4f20a66a1acdb26fd495e8be00\"}}",
+      "timeout_seconds": 300
+    },
+    "request_digest": "a0aa0981f5ccd48ff68ddd15d1e7a23aa2b35ae2555ed16c52b938041f6213b9",
+    "stdout_value": {
+      "G_named": 735,
+      "G_phases": 35,
+      "R_payloads": 112,
+      "T_barrier_active": true,
+      "passed": true,
+      "readback_binding": {
+        "bytes": 2269,
+        "path": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/G_R_FROZEN_BINDINGS_v1/READBACK_BINDING.json",
+        "sha256": "d275ac3edfce8638f36e8d36d20f0e391b13eeb1dbffb746e077ab10366ed7cf"
+      },
+      "result": {
+        "bytes": 36581,
+        "path": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/G_R_FROZEN_BINDINGS_v1/RESULT.json",
+        "sha256": "9b364818f03f23a252d9542d9b004575ff6b2378ce8481843900790af5623045"
+      }
+    },
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 538,
+        "sha256": "79b3543ac8e2e3313998ce419b6505a21babd9a12e12f4834dd28ad47c319da5"
+      }
+    },
+    "terminal_unix_ms": 1798397373293
+  },
+  "R": {
+    "created_unix_ms": 1798397102383,
+    "idempotency_key": "ndu-prospective-n7-readback-runtime-io-recovery-93254713-v3",
+    "job_id": "1a2b8d2092f-49c7-a1f",
+    "normal_success_verified_from_originals": true,
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b8d2092f-49c7-a1f",
+    "request": {
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/execution/execute_n7.py",
+        "--stage",
+        "R",
+        "--output",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/first_generation_readback_r3",
+        "--source-manifest",
+        "d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c",
+        "--executor-manifest",
+        "0bb652ac5107e0861a02fabd4489a50c4b50daba78b11c6b7e56a4a4a9ac56ed",
+        "--published-commit",
+        "sha256:d9c3b7c7071398c870b1cf8c90916287e7274c9b516f395dd1562194d285956c",
+        "--publication",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/PUBLICATION.json",
+        "--publication-sha256",
+        "98247a9b5806bf3bbb99b5a3165512bb3424283356e6754d53f821749ed58a9a",
+        "--input-binding",
+        "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3/stage_controls_R_v1/INPUT_BINDING.json",
+        "--input-binding-sha256",
+        "2e1abff52c1ee8b92ff0e7008cd30a9cad5ae00d00b1ca92f959af7e5b2ac9fd"
+      ],
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v3",
+      "env": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executable": "/usr/bin/python3.14",
+      "host": "rog",
+      "idempotency_key": "ndu-prospective-n7-readback-runtime-io-recovery-93254713-v3",
+      "memory_max_bytes": 4294967296,
+      "nice": 15,
+      "timeout_seconds": 2400
+    },
+    "request_digest": "bc790eb2d30386d9d8d41157acd9fbadd1b3f201fb65e1bbbc6d9a852040f2b7",
+    "stdout_value": {
+      "control_archive": {
+        "bytes": 2328936,
+        "sha256": "1257dc910cf0129bd7b456977a53304e424ccc1dffcb1b582e5c04c862748ecb"
+      },
+      "passed": true,
+      "science_archive": {
+        "bytes": 303367,
+        "sha256": "ea827bfc7041d04e32dd4ecb6111287daa1e9c22db8f6c3d8f31e2fe03d34452"
+      },
+      "stage": "R"
+    },
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 264,
+        "sha256": "60a736127223bdf9846c62bfe193c62e244fc66290c03835131e9bbdd118f5da"
+      }
+    },
+    "terminal_unix_ms": 1798397174876
+  }
+}

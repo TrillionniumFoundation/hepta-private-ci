@@ -1,0 +1,50 @@
+{
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v2/first_generation_r2/control.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "errors": [
+      {
+        "message": "Fixed physical archive cap before member",
+        "stage": "archive_create_write_close",
+        "type": "ValueError"
+      }
+    ],
+    "full_member_sha_and_eof_crc_checked": false,
+    "partial_originals_preserved": true,
+    "preservation_passed": false,
+    "verification": null,
+    "within_fixed_cap": true
+  },
+  "automatic_followup": false,
+  "error": {
+    "message": "Finite exact source closure",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v2/execution/execute_n7.py\", line 40, in main\n    source_files=manifest(ROOT,'SOURCE_MANIFEST.json',args.source_manifest)\n  File \"/home/qian-qi/work/ndu-modal4-prospective-evaluator-93254713-runtime-v2/frozen_source/vendor_b2/vendor/actor72_io.py\", line 147, in manifest\n    raise ValueError(\"Finite exact source closure\")\nValueError: Finite exact source closure\n",
+    "type": "ValueError"
+  },
+  "failed_science_prefix": null,
+  "finalization_errors": [
+    {
+      "message": "Finite exact source closure",
+      "stage": "SOURCE_after",
+      "type": "ValueError"
+    },
+    {
+      "message": "Frozen EXECUTOR changed",
+      "stage": "EXECUTOR_after",
+      "type": "ValueError"
+    },
+    {
+      "message": "Complete archive preservation is a required success gate",
+      "stage": "complete_control_archive",
+      "type": "ValueError"
+    }
+  ],
+  "passed": false,
+  "schema": "ndu.modal4.n7.outer-receipt.v2",
+  "science_archive": null,
+  "stage": "G"
+}

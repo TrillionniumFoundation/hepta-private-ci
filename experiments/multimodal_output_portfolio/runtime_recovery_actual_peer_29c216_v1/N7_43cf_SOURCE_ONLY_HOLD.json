@@ -1,0 +1,18 @@
+{
+  "CPU_28_actual_success_unchanged": true,
+  "affected_package": "/workspace/scratch/29c21622cfa1/repo_audit_cpu_external_recovery_40af_v1",
+  "comparable_external_failure_job": "1a2b8ba87fa-49c7-8be",
+  "fault_location": "execution/execute_n7.py imports actor72_io.manifest; the outer source check rejects before child launch",
+  "future_fix_requires_separate_review": "Do not silently raise a vendor gate. Review the separately versioned external I/O adapter and its actual entry qualification.",
+  "listed_source_files": 252,
+  "normal_reader_v2_proposal": "PAUSED: an actual complete independent CPU admission already exists; do not duplicate",
+  "not_the_same_gate": "pp_io.source upper limit 256 does not alter actor72_io.manifest upper limit 192",
+  "preserve_sealed_package": true,
+  "schema": "repo.audit.n7.outer-source-gate-hold.v1",
+  "source_manifest": {
+    "bytes": 34949,
+    "sha256": "43cf0369d87ffc3c31c52cc57dca95d658ebe5d73033a1a610dfa78d6f7ae290"
+  },
+  "status": "HOLD_SOURCE_ONLY_NOT_EXECUTED",
+  "unchanged_vendor_manifest_upper_limit": 192
+}

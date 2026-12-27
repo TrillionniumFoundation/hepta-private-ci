@@ -1,0 +1,24 @@
+{
+  "definite_source_problem": {
+    "T_science_archive_cap_bytes": 16777216,
+    "consequence": "Any positive first member fails at 64MiB; any member fails under 16MiB. Do not repair only the 192 source gate.",
+    "control_archive_cap_bytes": 67108864,
+    "manifest_reserve_bytes": 67108864,
+    "old_before_member_predicate": "current_offset + member_bytes + MANIFEST_CAP <= cap"
+  },
+  "external_V3_actual_scope": "Two real entry imports, manifest and bounded fixture ZIP verification; no G main",
+  "external_actual_old_archive": {
+    "bytes": 22,
+    "job": "1a2b8ba87fa-49c7-8be",
+    "preservation_passed": false,
+    "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+  },
+  "old_mm4_archive_source": {
+    "bytes": 6564,
+    "sha256": "be234460f80ea2d9232f8d18a79692d5b749f0f3268bb907ea8eb2027a524a70"
+  },
+  "old_source_preserved": true,
+  "our_candidate_execution_count": 0,
+  "prior_hold": "N7_43cf_SOURCE_ONLY_HOLD.json",
+  "schema": "repo.audit.n7.old-archive-cap-hold.v1"
+}

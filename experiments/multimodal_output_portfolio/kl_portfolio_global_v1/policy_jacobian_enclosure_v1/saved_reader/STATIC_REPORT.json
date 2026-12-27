@@ -1,0 +1,64 @@
+{
+  "allowed_imports": [
+    "__future__",
+    "argparse",
+    "dataclasses",
+    "fractions",
+    "hashlib",
+    "json",
+    "os",
+    "pathlib",
+    "resource",
+    "signal",
+    "time",
+    "traceback",
+    "zipfile"
+  ],
+  "analysis_function_calls": 0,
+  "candidate_imports": 0,
+  "expected_case_analysis_requests": 5,
+  "expected_eligible_enclosures": 4,
+  "expected_no_guarantee": [
+    "C02"
+  ],
+  "expected_ordinary_containment_checks": 152,
+  "expected_returns": 5,
+  "expected_success_shape": [
+    3,
+    3,
+    3,
+    3,
+    5
+  ],
+  "forbidden_dynamic_and_scientific_calls_absent": true,
+  "input_identity_only_reads": [
+    {
+      "bytes": 729670,
+      "path": "/workspace/scratch/29c21622cfa1/root_kl_rog_actual_v1/KL_PORTFOLIO_ACTUAL_V1.zip",
+      "sha256": "679d1e9857781fb9ca80c630a24694fe2a07679cc1fb941434f2e35d497e0e8c"
+    },
+    {
+      "bytes": 961,
+      "path": "/workspace/scratch/29c21622cfa1/root_kl_rog_actual_v1/first_independent_readback_v1/RESULT.json",
+      "sha256": "14717f9ecd32ce1a9e7c898015705e457a86f80fd6c946b3405fa4c897626cf6"
+    },
+    {
+      "bytes": 511,
+      "path": "/workspace/scratch/29c21622cfa1/root_kl_stationarity_readback_v1/first_readback_v1/RESULT.json",
+      "sha256": "15a49bf50dfb42c1083d2407e61e5a98afe7809c1b8d18d60792f4315a39f13f"
+    },
+    {
+      "bytes": 33410,
+      "path": "/workspace/scratch/29c21622cfa1/root_kl_stationarity_readback_v1/first_readback_v1/SAVED_BOUNDS.json",
+      "sha256": "f33c947888f52865761c4920d2ef148e453cd89e88f33a5dff3bb5f65587a798"
+    }
+  ],
+  "passed": true,
+  "python_AST_and_compile_only": 1,
+  "schema": "ndu.kl-policy-jacobian.saved-readback.static.v1",
+  "source": {
+    "bytes": 22680,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_kl_jacobian_saved_enclosure_v1/source/analyze_saved.py",
+    "sha256": "268aa8ed0f986c72f5444dfec3e3a25606eb7f21946885c8ccb925e71d8e9749"
+  }
+}

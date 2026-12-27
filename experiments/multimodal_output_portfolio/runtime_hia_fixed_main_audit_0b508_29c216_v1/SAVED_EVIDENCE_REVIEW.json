@@ -1,0 +1,1246 @@
+{
+  "Git_writes": 0,
+  "H_calls": 0,
+  "Rust_or_CI_runs": 0,
+  "candidate_imports": 0,
+  "check_count": 2024,
+  "checks_original": {
+    "bytes": 191412,
+    "path": "/workspace/scratch/29c21622cfa1/runtime_hia_latest_hia_main_f62e010_v1/SAVED_EVIDENCE_CHECKS.json",
+    "sha256": "d9d1647d574ab3d4f40d5efa817a0552cd32beb7d4601d946a67897267030301"
+  },
+  "event": {
+    "cases": [
+      {
+        "external_cpu_s": 75.29504800000001,
+        "external_wall_s": 10.672394453999004,
+        "f32_payload_bytes": 403296368,
+        "gpu_peak_allocated_bytes": 449538560,
+        "layers": 24,
+        "linear_sites": 104,
+        "parameter_count": 100824092,
+        "parameter_tensors": 208,
+        "physical_checkpoint_bytes_reported": 403322992,
+        "preset": "0.1B",
+        "profile": {
+          "chunk": 1,
+          "cpu_threads": 2,
+          "cross_profile_bitwise_equality_claim": false,
+          "device": "cuda",
+          "device_name": "AMD Radeon 890M Graphics",
+          "dtype": "float32",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392,
+          "numpy": "2.4.1",
+          "python": "3.14.4",
+          "state_dtype": "float32",
+          "tf32": false,
+          "torch": "2.13.0+rocm7.14.0"
+        },
+        "raw_npz": {
+          "bytes": 6495015,
+          "path": "/home/alex/hcsn_direct_c7da57679085/qualification/0.1B_cuda_artifacts/numerical_outputs.npz",
+          "sha256": "cde283c57ebbda74b3486e62ec34fe90a2b1b83dc128fa76ad24ae2b67ac24d5"
+        },
+        "raw_npz_fetched_or_rehashed_in_this_review": false,
+        "recorded_check_count": 18,
+        "saved_cpu_gpu_diagnostic_max_abs": 7.450580596923828e-07,
+        "saved_seq_parallel_max_abs": 2.384185791015625e-07,
+        "saved_stream_max_abs": 1.1920928955078125e-07,
+        "state_scalars_per_item": 49152,
+        "width": 1024
+      },
+      {
+        "external_cpu_s": 166.489143,
+        "external_wall_s": 26.106991115004348,
+        "f32_payload_bytes": 2014748784,
+        "gpu_peak_allocated_bytes": 2078784000,
+        "layers": 30,
+        "linear_sites": 128,
+        "parameter_count": 503687196,
+        "parameter_tensors": 256,
+        "physical_checkpoint_bytes_reported": 2014812272,
+        "preset": "0.5B",
+        "profile": {
+          "chunk": 1,
+          "cpu_threads": 2,
+          "cross_profile_bitwise_equality_claim": false,
+          "device": "cuda",
+          "device_name": "AMD Radeon 890M Graphics",
+          "dtype": "float32",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392,
+          "numpy": "2.4.1",
+          "python": "3.14.4",
+          "state_dtype": "float32",
+          "tf32": false,
+          "torch": "2.13.0+rocm7.14.0"
+        },
+        "raw_npz": {
+          "bytes": 15469735,
+          "path": "/home/alex/hcsn_direct_c7da57679085/qualification/0.5B_cuda_artifacts/numerical_outputs.npz",
+          "sha256": "21f37aebf95b2f9b32d5575eb6ef46f0d75435fe3151898b046849aec7719081"
+        },
+        "raw_npz_fetched_or_rehashed_in_this_review": false,
+        "recorded_check_count": 18,
+        "saved_cpu_gpu_diagnostic_max_abs": 1.0132789611816406e-06,
+        "saved_seq_parallel_max_abs": 2.384185791015625e-07,
+        "saved_stream_max_abs": 1.1920928955078125e-07,
+        "state_scalars_per_item": 122880,
+        "width": 2048
+      },
+      {
+        "external_cpu_s": 282.31443399999995,
+        "external_wall_s": 52.57665713800088,
+        "f32_payload_bytes": 3986770032,
+        "gpu_peak_allocated_bytes": 4226327040,
+        "layers": 38,
+        "linear_sites": 160,
+        "parameter_count": 996692508,
+        "parameter_tensors": 320,
+        "physical_checkpoint_bytes_reported": 3986869360,
+        "preset": "1B",
+        "profile": {
+          "chunk": 1,
+          "cpu_threads": 2,
+          "cross_profile_bitwise_equality_claim": false,
+          "device": "cuda",
+          "device_name": "AMD Radeon 890M Graphics",
+          "dtype": "float32",
+          "gpu_free_bytes_before_load": 16081076224,
+          "gpu_total_bytes": 16085307392,
+          "numpy": "2.4.1",
+          "python": "3.14.4",
+          "state_dtype": "float32",
+          "tf32": false,
+          "torch": "2.13.0+rocm7.14.0"
+        },
+        "raw_npz": {
+          "bytes": 23807933,
+          "path": "/home/alex/hcsn_direct_c7da57679085/qualification/1B_cuda_artifacts/numerical_outputs.npz",
+          "sha256": "2d9af7277444f98ccac46656d0e5d57150ba4d188be5614050575f73339970c2"
+        },
+        "raw_npz_fetched_or_rehashed_in_this_review": false,
+        "recorded_check_count": 18,
+        "saved_cpu_gpu_diagnostic_max_abs": 2.384185791015625e-06,
+        "saved_seq_parallel_max_abs": 1.7881393432617188e-07,
+        "saved_stream_max_abs": 1.7881393432617188e-07,
+        "state_scalars_per_item": 194560,
+        "width": 2560
+      }
+    ],
+    "raw_parameter_or_forward_arrays_not_rehashed": true,
+    "v2_integration_scope": {
+      "checks": {
+        "cpu_only": true,
+        "failure_status": true,
+        "full_scale_v1_rerun": false,
+        "nan_diagnostic_explicit": true,
+        "normal_passed": true,
+        "raw_arrays_preserved": true,
+        "traceback_preserved": true
+      },
+      "model": "smoke",
+      "output": "/home/alex/hcsn_direct_c7da57679085/qualification_v2",
+      "passed": true,
+      "qualifier_sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+      "raw_array_keys": [
+        "inputs",
+        "cpu.hidden",
+        "cpu.state",
+        "cpu.head.PERC",
+        "cpu.head.MEM",
+        "cpu.head.PRED",
+        "cpu.head.CTRL",
+        "cpu.head.VERIFY",
+        "cpu.head.ACT",
+        "cpu.head.LEARN"
+      ],
+      "schema": "hepta.hcsn.reporting-v2.actual-qualifier-integration.v1",
+      "source": "/home/alex/hcsn_direct_c7da57679085/source_v2"
+    },
+    "version_differences": [
+      {
+        "differences": [
+          {
+            "actual_v1_pin": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+            "current_main_pin": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+            "path": "qualify.py"
+          },
+          {
+            "actual_v1_pin": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+            "current_main_pin": "83cfe111c758fdbf7020b543b393686bb0786e9d9c3b597028df0f1ea11380d6",
+            "path": "qualification_helpers.py"
+          }
+        ],
+        "preset": "0.1B"
+      },
+      {
+        "differences": [
+          {
+            "actual_v1_pin": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+            "current_main_pin": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+            "path": "qualify.py"
+          },
+          {
+            "actual_v1_pin": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+            "current_main_pin": "83cfe111c758fdbf7020b543b393686bb0786e9d9c3b597028df0f1ea11380d6",
+            "path": "qualification_helpers.py"
+          }
+        ],
+        "preset": "0.5B"
+      },
+      {
+        "differences": [
+          {
+            "actual_v1_pin": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+            "current_main_pin": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b",
+            "path": "qualify.py"
+          },
+          {
+            "actual_v1_pin": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+            "current_main_pin": "83cfe111c758fdbf7020b543b393686bb0786e9d9c3b597028df0f1ea11380d6",
+            "path": "qualification_helpers.py"
+          }
+        ],
+        "preset": "1B"
+      }
+    ]
+  },
+  "failed_checks": [],
+  "inventory": {
+    "base": "c185339f0bdc1cfcd72ea3b63c2d217d32781984",
+    "changed_bodies_not_fetched": [
+      "research/hcsn_foundation_20261227/BRANCH_FOLLOWUP_INVENTORY.json",
+      "research/hcsn_foundation_20261227/BUDGET_CONTROLLER_DERIVATION.md",
+      "research/hcsn_foundation_20261227/CELL_TASK_BENCHMARK.md",
+      "research/hcsn_foundation_20261227/README.md",
+      "research/hcsn_foundation_20261227/RESULTS.md",
+      "research/hcsn_foundation_20261227/SPARSE_RESIDUAL_CANDIDATE.md",
+      "research/hcsn_foundation_20261227/budget_controller_assignment.json",
+      "research/hcsn_foundation_20261227/budget_controller_checkpoint/chunk_00000000.npy",
+      "research/hcsn_foundation_20261227/budget_controller_checkpoint/chunk_00000001.npy",
+      "research/hcsn_foundation_20261227/budget_controller_checkpoint/chunk_00000002.npy",
+      "research/hcsn_foundation_20261227/budget_controller_checkpoint/manifest.json",
+      "research/hcsn_foundation_20261227/budget_controller_freeze.json",
+      "research/hcsn_foundation_20261227/budget_controller_protocol.json",
+      "research/hcsn_foundation_20261227/cell_task_input_freeze.json",
+      "research/hcsn_foundation_20261227/cell_task_protocol.json",
+      "research/hcsn_foundation_20261227/compact_checkpoint/chunk_00000000.npy",
+      "research/hcsn_foundation_20261227/compact_checkpoint/chunk_00000001.npy",
+      "research/hcsn_foundation_20261227/compact_checkpoint/chunk_00000002.npy",
+      "research/hcsn_foundation_20261227/compact_checkpoint/chunk_00000003.npy",
+      "research/hcsn_foundation_20261227/compact_checkpoint/chunk_00000004.npy",
+      "research/hcsn_foundation_20261227/compact_checkpoint/manifest.json",
+      "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_TEST_RESULTS.json",
+      "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_REVIEW.md",
+      "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_REVIEW_EVIDENCE.json",
+      "research/hcsn_foundation_20261227/direct_stem/direct_event_reports.zip",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/ARTIFACT_INDEX.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/README.md",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/README_v1_1.md",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/baseline.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/execution.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/prefix.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/resume.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/unit_tests.stderr",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_1/baseline.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_1/execution.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_1/prefix.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_1/resume.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_1/unit_tests.stderr",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/unit_tests.stderr",
+      "research/hcsn_foundation_20261227/direct_stem/qualifier_v2_failure_recording.patch",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda_artifacts/head_edit.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda_artifacts/head_edit.npz",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda_artifacts/head_edit.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda_artifacts/head_edit.npz",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda_artifacts/head_edit.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda_artifacts/head_edit.npz",
+      "research/hcsn_foundation_20261227/direct_stem/reporting_v2/injected_failure.json",
+      "research/hcsn_foundation_20261227/direct_stem/reporting_v2/smoke_cpu.json",
+      "research/hcsn_foundation_20261227/direct_stem/smoke_cpu_load.json",
+      "research/hcsn_foundation_20261227/hia_phase/AUTHORING_ATTEMPTS.json",
+      "research/hcsn_foundation_20261227/manifests/0.1B.json",
+      "research/hcsn_foundation_20261227/manifests/0.5B.json",
+      "research/hcsn_foundation_20261227/manifests/1B.json",
+      "research/hcsn_foundation_20261227/results/0.1B/edit_behavior_outputs.npz",
+      "research/hcsn_foundation_20261227/results/0.1B/edit_qualification.json",
+      "research/hcsn_foundation_20261227/results/0.1B/edited_heads.json",
+      "research/hcsn_foundation_20261227/results/0.1B/field_outputs.npz",
+      "research/hcsn_foundation_20261227/results/0.1B/qualification.json",
+      "research/hcsn_foundation_20261227/results/0.5B/edit_behavior_outputs.npz",
+      "research/hcsn_foundation_20261227/results/0.5B/edit_qualification.json",
+      "research/hcsn_foundation_20261227/results/0.5B/edited_heads.json",
+      "research/hcsn_foundation_20261227/results/0.5B/field_outputs.npz",
+      "research/hcsn_foundation_20261227/results/0.5B/qualification.json",
+      "research/hcsn_foundation_20261227/results/1B/edit_behavior_outputs.npz",
+      "research/hcsn_foundation_20261227/results/1B/edit_qualification.json",
+      "research/hcsn_foundation_20261227/results/1B/edited_heads.json",
+      "research/hcsn_foundation_20261227/results/1B/field_outputs.npz",
+      "research/hcsn_foundation_20261227/results/1B/qualification.json",
+      "research/hcsn_foundation_20261227/results/TRANSFER_MANIFEST.json",
+      "research/hcsn_foundation_20261227/results/budget_controller_raw_traces.zip",
+      "research/hcsn_foundation_20261227/results/budget_controller_result.json",
+      "research/hcsn_foundation_20261227/results/build_report.json",
+      "research/hcsn_foundation_20261227/results/cell_task_0.1B.json",
+      "research/hcsn_foundation_20261227/results/cell_task_0.5B.json",
+      "research/hcsn_foundation_20261227/results/cell_task_1B.json",
+      "research/hcsn_foundation_20261227/results/compact_build_report.json",
+      "research/hcsn_foundation_20261227/results/compact_smoke_comparison.json",
+      "research/hcsn_foundation_20261227/results/execution_environment.json",
+      "research/hcsn_foundation_20261227/results/figures/Hepta_HCSN_Scale_Comparison_20261227.svg",
+      "research/hcsn_foundation_20261227/results/implementation_comparison.json",
+      "research/hcsn_foundation_20261227/results/qualification_summary.json",
+      "research/hcsn_foundation_20261227/sparse_qualification/qualification.json",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_outputs.npz",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000000.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000001.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000002.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000003.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000004.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000005.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000006.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000007.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000008.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000009.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000010.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/chunk_00000011.npy",
+      "research/hcsn_foundation_20261227/sparse_qualification/sparse_program/manifest.json",
+      "tools/hcsn/direct_stem_20261227/__init__.py",
+      "tools/hcsn/direct_stem_20261227/build_scales.py",
+      "tools/hcsn/direct_stem_20261227/session_protocol_v1.json",
+      "tools/hcsn/direct_stem_20261227/session_protocol_v1_1.json",
+      "tools/hcsn/direct_stem_20261227/session_replay_v1.py",
+      "tools/hcsn/direct_stem_20261227/session_replay_v1_1.py",
+      "tools/hcsn/direct_stem_20261227/test_failure_recording.py",
+      "tools/hcsn/direct_stem_20261227/test_program.py",
+      "tools/hcsn/direct_stem_20261227/test_qualification.py",
+      "tools/hcsn/direct_stem_20261227/test_session_replay_v1_1.py",
+      "tools/hcsn/direct_stem_20261227/test_session_replay_v1_2.py",
+      "tools/hcsn/direct_stem_20261227/test_session_state_v1.py",
+      "tools/hcsn/direct_stem_20261227/upstream/__init__.py",
+      "tools/hcsn/foundation_20261227/budget_controller.py",
+      "tools/hcsn/foundation_20261227/budget_task.py",
+      "tools/hcsn/foundation_20261227/cell_task.py",
+      "tools/hcsn/foundation_20261227/plant_task.py",
+      "tools/hcsn/foundation_20261227/qualify_sparse.py",
+      "tools/hcsn/foundation_20261227/render_results.py",
+      "tools/hcsn/foundation_20261227/sparse.py",
+      "tools/hcsn/foundation_20261227/test_budget_controller.py",
+      "tools/hcsn/foundation_20261227/test_cell_task.py",
+      "tools/hcsn/foundation_20261227/test_sparse.py"
+    ],
+    "changed_bodies_read": [
+      "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+      "research/hcsn_foundation_20261227/BRANCH_FOLLOWUP.md",
+      "research/hcsn_foundation_20261227/BUDGET_CONTROLLER_RESULTS.md",
+      "research/hcsn_foundation_20261227/CELL_REQUIREMENTS.md",
+      "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+      "research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md",
+      "research/hcsn_foundation_20261227/INDEPENDENT_ARCHITECTURE_VERDICT.md",
+      "research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json",
+      "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md",
+      "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+      "research/hcsn_foundation_20261227/direct_stem/DIRECT_SOURCE_MANIFEST.json",
+      "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_V2.md",
+      "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.json",
+      "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md",
+      "research/hcsn_foundation_20261227/direct_stem/V2_PATCH_VALIDATION.json",
+      "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/baseline.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/execution.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/prefix.json",
+      "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/resume.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+      "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+      "research/hcsn_foundation_20261227/direct_stem/reporting_v2/integration_result.json",
+      "research/hcsn_foundation_20261227/hia_phase/BUILD_EVIDENCE.json",
+      "research/hcsn_foundation_20261227/hia_phase/EVALUATION_RECEIPT.json",
+      "research/hcsn_foundation_20261227/hia_phase/FILES_SHA256.tsv",
+      "research/hcsn_foundation_20261227/hia_phase/LOCAL_TRAJECTORY_QUALIFICATION.json",
+      "research/hcsn_foundation_20261227/hia_phase/NATIVE_BUILD.json",
+      "research/hcsn_foundation_20261227/hia_phase/NATIVE_MEASUREMENTS.json",
+      "research/hcsn_foundation_20261227/hia_phase/NATIVE_SUMMARY.json",
+      "research/hcsn_foundation_20261227/hia_phase/README.md",
+      "research/hcsn_foundation_20261227/hia_phase/REQUESTS.json",
+      "research/hcsn_foundation_20261227/hia_phase/TRAJECTORIES.json",
+      "research/hcsn_foundation_20261227/hia_phase/phase_step.so.base64",
+      "tools/hcsn/direct_stem_20261227/consumer.py",
+      "tools/hcsn/direct_stem_20261227/failure_recording.py",
+      "tools/hcsn/direct_stem_20261227/head_patch.py",
+      "tools/hcsn/direct_stem_20261227/program.py",
+      "tools/hcsn/direct_stem_20261227/qualification_helpers.py",
+      "tools/hcsn/direct_stem_20261227/qualification_input_freeze.json",
+      "tools/hcsn/direct_stem_20261227/qualification_protocol.json",
+      "tools/hcsn/direct_stem_20261227/qualification_reference.py",
+      "tools/hcsn/direct_stem_20261227/qualify.py",
+      "tools/hcsn/direct_stem_20261227/session_protocol_v1_2.json",
+      "tools/hcsn/direct_stem_20261227/session_replay_v1_2.py",
+      "tools/hcsn/direct_stem_20261227/session_state_v1.py",
+      "tools/hcsn/direct_stem_20261227/upstream/config.py",
+      "tools/hcsn/direct_stem_20261227/upstream/model.py",
+      "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+      "tools/hcsn/foundation_20261227/hia_phase/field_table.u64le.base64",
+      "tools/hcsn/foundation_20261227/hia_phase/phase_step.core.json",
+      "tools/hcsn/foundation_20261227/hia_phase/profile.json",
+      "tools/hcsn/foundation_20261227/hia_phase/workload.json",
+      "tools/hcsn/foundation_20261227/hia_phase_operator.py",
+      "tools/hcsn/foundation_20261227/test_hia_phase_operator.py"
+    ],
+    "entries": [
+      {
+        "blob_sha": "22abfbd3027652b7bd4b6cde7a6aef5cf2b7795b",
+        "bytes": 7515,
+        "id": 1,
+        "path": "research/hcsn_foundation_20261227/ARCHITECTURE.md",
+        "sha256": "80b0f20580a418e10797205de107d2c6497cc11578fed89da8e3a6c2b24bda99"
+      },
+      {
+        "blob_sha": "8bc6b5585a35c9e06f6f2109b421bdae647e2daf",
+        "bytes": 10199,
+        "id": 2,
+        "path": "research/hcsn_foundation_20261227/direct_stem/DESIGN_AND_PROVENANCE.md",
+        "sha256": "50235c02d146b44a3bdb5a5611e77d312c7a9909eaa359b6aa9d0c82bd789547"
+      },
+      {
+        "blob_sha": "bcbe2cc3317fe338284c340f92a86eba30a9374a",
+        "bytes": 1080,
+        "id": 3,
+        "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_SOURCE_MANIFEST.json",
+        "sha256": "ce87b10cb23f23a303895615d70e4068f680053b76202c46716a336027aaadd0"
+      },
+      {
+        "blob_sha": "dd95e3f2467f44e4a4634f823b048958d80bb721",
+        "bytes": 5097,
+        "id": 4,
+        "path": "research/hcsn_foundation_20261227/direct_stem/CONSTRUCTION_QUALIFICATION.json",
+        "sha256": "cae1eaba99dd59f4bf891be1a18a65f710fcf95f695746b97961a9360743babd"
+      },
+      {
+        "blob_sha": "a41dc30ff9b8184f826e00e844007bd26434a7a3",
+        "bytes": 8763,
+        "id": 5,
+        "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.md",
+        "sha256": "46c4f1b9a236b622ca0dceb591699ab16d0ed1f5d2ea6e711ca22757de4b1307"
+      },
+      {
+        "blob_sha": "525c8029fd72feeb873ffdebdcb7e0dd47f7065c",
+        "bytes": 4745,
+        "id": 6,
+        "path": "research/hcsn_foundation_20261227/direct_stem/INDEPENDENT_FUNCTIONAL_REVIEW.json",
+        "sha256": "63cefb2fdadf852da8c47b059a828eadd2a3dd10ece8f1b722382cd5683548e4"
+      },
+      {
+        "blob_sha": "e64802e2ce0f57349a236a515b5ecf63b8560fea",
+        "bytes": 6627,
+        "id": 7,
+        "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/execution.json",
+        "sha256": "4ee97c7f39f9746be758ca1b1d3dafb5ee0a5e57e1ad1ee8180a1b058e845ba6"
+      },
+      {
+        "blob_sha": "c520353487b6b22ef767df37c7ceaea191c59b52",
+        "bytes": 6748,
+        "id": 8,
+        "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/baseline.json",
+        "sha256": "50046e6411654d5c1e74c0d58608e608ae2e1ceb8f90b150b77a0ffb733fb0a4"
+      },
+      {
+        "blob_sha": "d39279725de5d9d7d303e9e7692227ff41ac45af",
+        "bytes": 9021,
+        "id": 9,
+        "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/prefix.json",
+        "sha256": "d94c4e906e2c64953f46ac88da84f26168ec5b49c3fb4fb308ba98d2a2c3ca94"
+      },
+      {
+        "blob_sha": "612bf241b125760fece626ec647de6024f970f02",
+        "bytes": 9427,
+        "id": 10,
+        "path": "research/hcsn_foundation_20261227/direct_stem/local_session_v1/v1_2/resume.json",
+        "sha256": "d50fbbd2e69af6137a5eb8f2e28974b0e4d39073db38d53501047cef24fe6c1a"
+      },
+      {
+        "blob_sha": "5183fa65a5914822ecf935264d8874daa2d1b895",
+        "bytes": 80723,
+        "id": 11,
+        "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.1B_cuda.json",
+        "sha256": "94d6d68cd99c0771c5a4331fe83f5121836ab48d66a22607aa6fb74c7b3fdf25"
+      },
+      {
+        "blob_sha": "358f2c81af8bac7c847a82866263cdbe9f628480",
+        "bytes": 92767,
+        "id": 12,
+        "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/0.5B_cuda.json",
+        "sha256": "983fc857beaff835d132537b5198b211cc659785192e23ac5a968bbb6b6aeb07"
+      },
+      {
+        "blob_sha": "08f8490c9b5232fb2883c2cc0d712e60cd7b0e53",
+        "bytes": 108813,
+        "id": 13,
+        "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/1B_cuda.json",
+        "sha256": "173f5360b86f730ec419962b41ab9dff53810199d8945a10716506f0544adc24"
+      },
+      {
+        "blob_sha": "39e349d6b79c369ffa180a86a735c30bdb3e3305",
+        "bytes": 1499,
+        "id": 14,
+        "path": "research/hcsn_foundation_20261227/direct_stem/remote_evidence/qualification/full_scale_execution.json",
+        "sha256": "6de482cd3d23f8bdc7ed94596c210aa1dff31b424371a94d1befa81806918688"
+      },
+      {
+        "blob_sha": "e7350cec2264428df460ec605a3f2a3ac7a60668",
+        "bytes": 12274,
+        "id": 15,
+        "path": "tools/hcsn/direct_stem_20261227/program.py",
+        "sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562"
+      },
+      {
+        "blob_sha": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af",
+        "bytes": 8760,
+        "id": 16,
+        "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+        "sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db"
+      },
+      {
+        "blob_sha": "0dcc037ba7997e53a5901635c2c32dcc5ada6c90",
+        "bytes": 4046,
+        "id": 17,
+        "path": "tools/hcsn/direct_stem_20261227/head_patch.py",
+        "sha256": "e5a2b7780538f700fa44dbefd08b778d5030b1bf5f94ed8da3e2a69d2063ab3d"
+      },
+      {
+        "blob_sha": "20f95ea5f7994ef2093e98267bae7ecf9dfd8b7e",
+        "bytes": 12653,
+        "id": 18,
+        "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+        "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+      },
+      {
+        "blob_sha": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+        "bytes": 4854,
+        "id": 19,
+        "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+        "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+      },
+      {
+        "blob_sha": "2f641fda6b5f70400b6c1203c85415c1c8666ca5",
+        "bytes": 9805,
+        "id": 20,
+        "path": "tools/hcsn/direct_stem_20261227/session_state_v1.py",
+        "sha256": "42de02c90d0f8747cf0ac94a210ba9300f57c418854adad146c032bdf8016f3c"
+      },
+      {
+        "blob_sha": "6d5481b62dd070c757baa2df960c255ef172e515",
+        "bytes": 15106,
+        "id": 21,
+        "path": "tools/hcsn/direct_stem_20261227/session_replay_v1_2.py",
+        "sha256": "efc9fea9a71f2f024f30a8fd9e27f1b25c66aff250ae8f378dd31a19fa9b7168"
+      },
+      {
+        "blob_sha": "61931fb69a260a292d86a406052e01db1022c3b1",
+        "bytes": 5746,
+        "id": 22,
+        "path": "tools/hcsn/direct_stem_20261227/session_protocol_v1_2.json",
+        "sha256": "a51d372c0791979d8b2631d8feb76ad86da2a11265e4d05c799588dab386f969"
+      },
+      {
+        "blob_sha": "e9ff67969a7f3f525a8d8555b0e892720b2205e1",
+        "bytes": 4911,
+        "id": 23,
+        "path": "tools/hcsn/direct_stem_20261227/qualification_protocol.json",
+        "sha256": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834"
+      },
+      {
+        "blob_sha": "1d42880dcb4b229acc27b66eff4e5f58cfdedbd1",
+        "bytes": 7968,
+        "id": 24,
+        "path": "tools/hcsn/direct_stem_20261227/qualification_reference.py",
+        "sha256": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2"
+      },
+      {
+        "blob_sha": "1664470457b6ac584b6df37df2f960398c0e5b03",
+        "bytes": 17368,
+        "id": 25,
+        "path": "tools/hcsn/direct_stem_20261227/qualify.py",
+        "sha256": "b441e4694b039f1a382c34c55cb661222c758b3019b1e3bfd4b8a7188558341b"
+      },
+      {
+        "blob_sha": "a47cf7528ed9945776830a7cd9eac1faf5864efa",
+        "bytes": 8638,
+        "id": 26,
+        "path": "research/hcsn_foundation_20261227/hia_phase/README.md",
+        "sha256": "f3c69f541294e776a895c0f15d5a4936fc33dd4633ba20fc42dac53418d6b50a"
+      },
+      {
+        "blob_sha": "20b768c2a2600dcd67b8ba85bff3128af6febb35",
+        "bytes": 2406,
+        "id": 27,
+        "path": "research/hcsn_foundation_20261227/hia_phase/FILES_SHA256.tsv",
+        "sha256": "c67ce53a87be2e1b2cb8236264180f1f07d7874405a1b7885465912684e7c782"
+      },
+      {
+        "blob_sha": "a763fda9c78b09ed32281324d8f0f2c4cfd1d875",
+        "bytes": 14521,
+        "id": 28,
+        "path": "research/hcsn_foundation_20261227/hia_phase/BUILD_EVIDENCE.json",
+        "sha256": "fd9635fd13b7d8a4a45ee54ccc54b686e4d840deaa7e21900f3c851a9ea7aaf7"
+      },
+      {
+        "blob_sha": "ac94279f0e563fb4310bac2bd9c131672bc2ca78",
+        "bytes": 2233,
+        "id": 29,
+        "path": "research/hcsn_foundation_20261227/hia_phase/EVALUATION_RECEIPT.json",
+        "sha256": "b03461dbabcdc1c3c8b5cd017bf3b522bd358953e583d5b44f65c15d0b2cc809"
+      },
+      {
+        "blob_sha": "59b414a166eb6dc3f7201719cd19f0b493ff9621",
+        "bytes": 7656,
+        "id": 30,
+        "path": "research/hcsn_foundation_20261227/hia_phase/LOCAL_TRAJECTORY_QUALIFICATION.json",
+        "sha256": "5e9208d71de5375df0d1ea7fa308d794f55283e4cfc6400f0332c4a77d65acbf"
+      },
+      {
+        "blob_sha": "fcf32be6ae1b9a1eb2b57b826bd410af3883255f",
+        "bytes": 9057,
+        "id": 31,
+        "path": "research/hcsn_foundation_20261227/hia_phase/NATIVE_BUILD.json",
+        "sha256": "973e5df00b0a85a3c94d6361fb5c550cfb2bf1aa2fb22c180a34a6308d53ec72"
+      },
+      {
+        "blob_sha": "d8bb743dc2c52e22b06571289f58a4f1084d330d",
+        "bytes": 80502,
+        "id": 32,
+        "path": "research/hcsn_foundation_20261227/hia_phase/NATIVE_MEASUREMENTS.json",
+        "sha256": "6292b630d7b73ddafd8af33033f97be4c7a953ac48891cb1d2bfd9f0348b92c0"
+      },
+      {
+        "blob_sha": "ddf85bd73b0b9ff594cce46f68e472ae649c282f",
+        "bytes": 2733,
+        "id": 33,
+        "path": "research/hcsn_foundation_20261227/hia_phase/NATIVE_SUMMARY.json",
+        "sha256": "6e928f6ef5e11407879061328aa45b1c0ed4dba83d24ac127104a0e61729e94f"
+      },
+      {
+        "blob_sha": "735f81a31ca0556d1c5f3775278ace05b180284f",
+        "bytes": 5752,
+        "id": 34,
+        "path": "research/hcsn_foundation_20261227/hia_phase/REQUESTS.json",
+        "sha256": "90f8b037dd51141ecf87a66307a76beeb80fcaca6c0b0e47ace940ca820dd868"
+      },
+      {
+        "blob_sha": "54d95142a2a3c12d0bfba1c7b28c2f7e9187fa1a",
+        "bytes": 425801,
+        "id": 35,
+        "path": "research/hcsn_foundation_20261227/hia_phase/TRAJECTORIES.json",
+        "sha256": "2dcd0b55fa8e3f1c6ee1d7616a4b2615bc8391aff4cf3e14d29c3b5663a07753"
+      },
+      {
+        "blob_sha": "f33d360e543d400b79baca11e2ae2ed5f0d45801",
+        "bytes": 29217,
+        "id": 36,
+        "path": "research/hcsn_foundation_20261227/hia_phase/phase_step.so.base64",
+        "sha256": "9743bd82d9bb384e4c7e41075cc96274ea55bfe4cf6dc20f6776808ffffad776"
+      },
+      {
+        "blob_sha": "5ae5f229bfd4624cf2354c4392436b27e01336f6",
+        "bytes": 8343,
+        "id": 37,
+        "path": "tools/hcsn/foundation_20261227/hia_phase_operator.py",
+        "sha256": "97dde998d2218f29d33a57f532384c4ca18576855fa95478835b19076674deca"
+      },
+      {
+        "blob_sha": "a2bf76b5fee999769ead328e4a5cba1706064ce6",
+        "bytes": 13091,
+        "id": 38,
+        "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+        "sha256": "0a2e7f70e75558fe5f936c2bb9d59d44067858ddfe7fcf2f76a4e0b9a733b9bf"
+      },
+      {
+        "blob_sha": "b92f3e8988ffa26f0b8139c73df2489e2713e9dd",
+        "bytes": 32799,
+        "id": 39,
+        "path": "tools/hcsn/foundation_20261227/hia_phase/phase_step.core.json",
+        "sha256": "4133b2238ed45caff76675be05219a91d28b67ff1b7a076e7c3ac42bc2f8bde7"
+      },
+      {
+        "blob_sha": "ce28f69e9d92c639c8901cceb7d28d85d727f7a9",
+        "bytes": 2466,
+        "id": 40,
+        "path": "tools/hcsn/foundation_20261227/hia_phase/profile.json",
+        "sha256": "d1809a451326276bef1f91b75a134ed26a7a860e934543219a9e098a8b358855"
+      },
+      {
+        "blob_sha": "ae8e847fc5261984036ab58e07edd5d5510e47a8",
+        "bytes": 62592,
+        "id": 41,
+        "path": "tools/hcsn/foundation_20261227/hia_phase/workload.json",
+        "sha256": "7a50c0927b02b249142c83a59c1f7273f9f2cd226da5a2fdbef9a1b2ada17ba2"
+      },
+      {
+        "blob_sha": "670309b8635058825abf0b5e753084be54d97a10",
+        "bytes": 9297,
+        "id": 42,
+        "path": "tools/hcsn/foundation_20261227/test_hia_phase_operator.py",
+        "sha256": "ad0e713d1be1c8ae1ce26c90e790f2e6ac69a9191035ef3e5234d4e74c316030"
+      },
+      {
+        "blob_sha": "12bfcd68f6e21f668e769394b0ab20aa663f4d5a",
+        "bytes": 6957,
+        "id": 43,
+        "path": "research/hcsn_foundation_20261227/BUDGET_CONTROLLER_RESULTS.md",
+        "sha256": "9a47ec4d1e2814a275697112e59c99b9cb9cd1e81f46c9781bdccb6fc202a937"
+      },
+      {
+        "blob_sha": "0c858f32bc43fd4d10b14986f65978cf647c9073",
+        "bytes": 20944,
+        "id": 44,
+        "path": "research/hcsn_foundation_20261227/CELL_REQUIREMENTS.md",
+        "sha256": "87c2cc500006cd6878c5d37889b5a2902550aacc9ee067d032622f605b73710b"
+      },
+      {
+        "blob_sha": "8b2284379fe339f510e40ddbe9a8985e3f168abd",
+        "bytes": 21343,
+        "id": 45,
+        "path": "research/hcsn_foundation_20261227/HCSN_PFT_AUDIT.md",
+        "sha256": "a083e2261c007d45df676037286005f23c67944aa01f88441b3a112a50515203"
+      },
+      {
+        "blob_sha": "0ca8415165478977130bb33276e1eef1b5457218",
+        "bytes": 10916,
+        "id": 46,
+        "path": "research/hcsn_foundation_20261227/INDEPENDENT_ARCHITECTURE_VERDICT.md",
+        "sha256": "7a4fe040c5e42230f5f0432875ef285a5055440a958667887d802d66bf0a9346"
+      },
+      {
+        "blob_sha": "57465e231216805c9b73e8839be88ff821011362",
+        "bytes": 21556,
+        "id": 47,
+        "path": "research/hcsn_foundation_20261227/CROSS_REPOSITORY_SCOPE.md",
+        "sha256": "577f8bbc908de78567663ef2368ea5992fe69b6a29516cba8319f3f89298dfd7"
+      },
+      {
+        "blob_sha": "ce5cefb6b98d2222a7886a4ed88a2986209e208a",
+        "bytes": 29482,
+        "id": 48,
+        "path": "research/hcsn_foundation_20261227/BRANCH_FOLLOWUP.md",
+        "sha256": "586d8aa3ca5b72be81bf4ad5d55438c7c018dbaa685ee243561ad229a5d0b2dc"
+      },
+      {
+        "blob_sha": "42969aea6f6ece445b8c36304d9f227396d36561",
+        "bytes": 4044,
+        "id": 49,
+        "path": "research/hcsn_foundation_20261227/DIRECT_STEM_QUALIFICATION_V1_ERRATA.md",
+        "sha256": "76ab94b379024474a60577e269f1d6d9dd13921cfa3b9824587cc2d8ff189c17"
+      },
+      {
+        "blob_sha": "c586d7b7e929641d368f3fcf1f77afa457eede6b",
+        "bytes": 5891,
+        "id": 50,
+        "path": "research/hcsn_foundation_20261227/direct_stem/FAILURE_RECORDING_V2.md",
+        "sha256": "c0bf777904cb6691a78c4e709c219216ffb8325f9218a25d9a7452bad0e76ab0"
+      },
+      {
+        "blob_sha": "42308e224f45dc8533ffae23cc728fb75310aaf2",
+        "bytes": 1185,
+        "id": 51,
+        "path": "research/hcsn_foundation_20261227/direct_stem/V2_PATCH_VALIDATION.json",
+        "sha256": "51538564e51c9e07e95a3c0ef1b1f0f9cebe61f180442e35e77d0c13fc0ede4c"
+      },
+      {
+        "blob_sha": "8f0ba7e82301345f4c7c435504ab00ec53678130",
+        "bytes": 787,
+        "id": 52,
+        "path": "research/hcsn_foundation_20261227/direct_stem/reporting_v2/integration_result.json",
+        "sha256": "c50f9b351046b05853a43e0acbe3161b6ed27d69776522e0977e9c2803620b4e"
+      },
+      {
+        "blob_sha": "7b139482a7603d18def3ec071a77160a7245bf17",
+        "bytes": 4454,
+        "id": 53,
+        "path": "research/hcsn_foundation_20261227/direct_stem/construction_receipt.json",
+        "sha256": "c470f9f4b32e2c1f6f361c27e7009af350d744235c654558d058bebb2b296ff0"
+      },
+      {
+        "blob_sha": "09a45f333c12afbca9c89d3299d68d5f68e9ac6e",
+        "bytes": 4752,
+        "id": 54,
+        "path": "research/hcsn_foundation_20261227/direct_stem/DIRECT_EVIDENCE_INDEX.json",
+        "sha256": "cc09ae1fdde7726e1b6d705ea43b15b717f7af0628abba4b7ba2d322561d3cbe"
+      },
+      {
+        "blob_sha": "e654088f3b7709cf71b32df1aafd714835a860b4",
+        "bytes": 18253,
+        "id": 55,
+        "path": "tools/hcsn/foundation_20261227/artifacts.py",
+        "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f"
+      },
+      {
+        "blob_sha": "6d4e2900f3f5e46bd2405f95509489cac699cfea",
+        "bytes": 7686,
+        "id": 56,
+        "path": "tools/hcsn/direct_stem_20261227/qualification_helpers.py",
+        "sha256": "83cfe111c758fdbf7020b543b393686bb0786e9d9c3b597028df0f1ea11380d6"
+      },
+      {
+        "blob_sha": "22e7cfe8b95cbce271a39d2629104114927a9b01",
+        "bytes": 10406,
+        "id": 57,
+        "path": "tools/hcsn/direct_stem_20261227/failure_recording.py",
+        "sha256": "389e6c50f0ab58538ee524e025bf7e03554d5db28bfe0cc392ce4419bd644187"
+      },
+      {
+        "blob_sha": "2958ec4799bd3ef38fd241ce230826eb29a88afa",
+        "bytes": 615,
+        "id": 58,
+        "path": "tools/hcsn/direct_stem_20261227/qualification_input_freeze.json",
+        "sha256": "7de5ae82126ab92ca59bcf25a739422692e50ef41a55b3d063d36047206f80ca"
+      },
+      {
+        "blob_sha": "881bda5c5c6fca5b5840fcdb5a38cc9117e893e1",
+        "bytes": 41281,
+        "id": 59,
+        "path": "tools/hcsn/foundation_20261227/hia_phase/field_table.u64le.base64",
+        "sha256": "b565d6131e16f68be63a054065ceecc77a42c625be2ddfb84691d81dd765d540"
+      },
+      {
+        "blob_sha": "122ac77a0a66aa5a1f8846166b8e11b1110d8518",
+        "bytes": 10878,
+        "id": 60,
+        "path": "tools/hcsn/foundation_20261227/hcsn_adapter.py",
+        "sha256": "acf21ea1c4a4a24e0b2e9a7f745bd991567d0a57711fcfe2484edc764748fccd"
+      },
+      {
+        "blob_sha": "712fe850d16abeea3dc859827e0082bf3343c780",
+        "bytes": 12226,
+        "id": 61,
+        "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+        "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6"
+      },
+      {
+        "blob_sha": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+        "bytes": 21476,
+        "id": 62,
+        "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+        "sha256": "e9d8f982810b4f76bcc000644acaa596af2dfd369ffb2ff371ec17f41f1b097b"
+      },
+      {
+        "blob_sha": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "bytes": 11146,
+        "id": 63,
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886"
+      },
+      {
+        "blob_sha": "b199071fc551314263d1904c537c83bae3e5084b",
+        "bytes": 22522,
+        "id": 64,
+        "path": "codex-rs/hepta-types/src/cell_role.rs",
+        "sha256": "2f9378c1211a14c4f52aee8944374d27f7231ef77e4f7de35500dcc5ba594ae6"
+      },
+      {
+        "blob_sha": "1830ff2ead109637e9995b0f81b0b32e29cdc860",
+        "bytes": 19589,
+        "id": 65,
+        "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+        "sha256": "bdc90cc12b593ca62125c683face4dfbff39f211f05492e78509391d9627784c"
+      },
+      {
+        "blob_sha": "0d85e9f710ca1d6f7f1244eb573aebee4f4b9c1c",
+        "bytes": 11544,
+        "id": 66,
+        "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs",
+        "sha256": "49f0d5cf9919d5830a18774f840697eb1399f7200d4b655663f3fa9bd9ecf2d0"
+      }
+    ],
+    "head": "0b508458f7fa0d5b6ac3345eae5100e21929410f",
+    "python_syntax": [
+      {
+        "classes": 1,
+        "functions": 14,
+        "path": "tools/hcsn/direct_stem_20261227/program.py"
+      },
+      {
+        "classes": 0,
+        "functions": 2,
+        "path": "tools/hcsn/direct_stem_20261227/consumer.py"
+      },
+      {
+        "classes": 0,
+        "functions": 3,
+        "path": "tools/hcsn/direct_stem_20261227/head_patch.py"
+      },
+      {
+        "classes": 4,
+        "functions": 21,
+        "path": "tools/hcsn/direct_stem_20261227/upstream/model.py"
+      },
+      {
+        "classes": 1,
+        "functions": 5,
+        "path": "tools/hcsn/direct_stem_20261227/upstream/config.py"
+      },
+      {
+        "classes": 0,
+        "functions": 11,
+        "path": "tools/hcsn/direct_stem_20261227/session_state_v1.py"
+      },
+      {
+        "classes": 0,
+        "functions": 17,
+        "path": "tools/hcsn/direct_stem_20261227/session_replay_v1_2.py"
+      },
+      {
+        "classes": 0,
+        "functions": 7,
+        "path": "tools/hcsn/direct_stem_20261227/qualification_reference.py"
+      },
+      {
+        "classes": 0,
+        "functions": 4,
+        "path": "tools/hcsn/direct_stem_20261227/qualify.py"
+      },
+      {
+        "classes": 3,
+        "functions": 10,
+        "path": "tools/hcsn/foundation_20261227/hia_phase_operator.py"
+      },
+      {
+        "classes": 1,
+        "functions": 21,
+        "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py"
+      },
+      {
+        "classes": 1,
+        "functions": 4,
+        "path": "tools/hcsn/foundation_20261227/test_hia_phase_operator.py"
+      },
+      {
+        "classes": 3,
+        "functions": 25,
+        "path": "tools/hcsn/foundation_20261227/artifacts.py"
+      },
+      {
+        "classes": 0,
+        "functions": 11,
+        "path": "tools/hcsn/direct_stem_20261227/qualification_helpers.py"
+      },
+      {
+        "classes": 0,
+        "functions": 9,
+        "path": "tools/hcsn/direct_stem_20261227/failure_recording.py"
+      },
+      {
+        "classes": 4,
+        "functions": 12,
+        "path": "tools/hcsn/foundation_20261227/hcsn_adapter.py"
+      }
+    ],
+    "total_bytes": 1493552
+  },
+  "native_or_model_calls": 0,
+  "passed": true,
+  "phase": {
+    "build_claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": true,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "build_runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+      "foreign caller supplies live, correctly sized allocations for the synchronous call",
+      "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+      "numeric guards do not prove allocation provenance or pointer liveness"
+    ],
+    "core_block_count": 3,
+    "core_function_count": 1,
+    "core_operation_count": 313,
+    "decoded_elf_bytes": 21912,
+    "decoded_elf_sha256": "1218de9c90d6e77f49bb8271bd7d6b370ef2e3038f46e2d748a73dbaacc4d3fa",
+    "decoded_table_bytes": 30960,
+    "decoded_table_sha256": "ef4f7e4a9d3cd05b1b54a055e498e2afecfbb50ee337133f9a81098e8f3a9541",
+    "native_loaded": false,
+    "new_physical_reference_computations": 0,
+    "observed_workload_cases": 2,
+    "opcode_inventory": {
+      "bool.and": 10,
+      "buffer.len": 2,
+      "buffer.load.u64.le": 11,
+      "buffer.store.u64.le": 8,
+      "compare.ge": 11,
+      "compare.gt": 3,
+      "compare.le": 10,
+      "compare.lt": 2,
+      "const": 97,
+      "int.add.checked": 23,
+      "int.cast": 27,
+      "int.div.checked": 32,
+      "int.mul.checked": 31,
+      "int.sub.checked": 30,
+      "select": 16
+    },
+    "profile": {
+      "alpha_q24": 3041193,
+      "boundary_high_q24": -4687381,
+      "boundary_low_q24": -14163040,
+      "boundary_points": 15,
+      "d_q24": 16961599,
+      "den_q24": 16944988,
+      "drive_abs_limit": 8,
+      "h_q24": 1677722,
+      "heps_q24": 167772,
+      "integer_division": "signed truncation toward zero; unsigned table lerps floor",
+      "iterations": 32,
+      "position_points": 129,
+      "q_fractional_bits": 24,
+      "reset_semantics": "reset/refractory-corrected Risk table; no hard phase reset",
+      "restoring_weight": 1.0,
+      "risk_weight": 1.0,
+      "schema": "hepta.hcsn.native-phase-profile.v1",
+      "source_configuration": {
+        "boundary_box": [
+          -0.844183015367999,
+          -0.2793896738555802
+        ],
+        "constants": {
+          "alpha": 0.18126924692201815,
+          "amplitude_shape_max": 0.7163859922700014,
+          "call_scale_min": 2.1517511227118025,
+          "call_shape_max": 0.8447652412212181,
+          "call_spatial_max": 0.9294755229310376,
+          "d": 1.010990099009901,
+          "denominator": 1.01,
+          "ell_max": 0.9442719099991588,
+          "ell_min": 0.9442719099991586,
+          "force_shape_max": 1.692838378543001,
+          "monotonicity_margin": 0.9978213845047228,
+          "q": 0.8187307530779818,
+          "risk_amplitude_max": 0.27891784910111067,
+          "risk_shape_max": 0.8480731373217829,
+          "risk_spatial_max": 0.13168714505178147
+        },
+        "controls": [
+          "drive",
+          "target_boundary"
+        ],
+        "cost_box": [
+          0.2,
+          0.8
+        ],
+        "damping": 0.1,
+        "derivative": "implicit-function derivative of the unique mathematical root, evaluated at its numerical approximation",
+        "epsilon": 0.1,
+        "gamma": 1.0,
+        "h": 0.1,
+        "physics": {
+          "delay": 0.1,
+          "diffusion": 0.03125,
+          "discount": 0.5,
+          "mu": -0.5,
+          "reset": 0.2,
+          "reward": 1.0,
+          "upper": 1.75
+        },
+        "profile": "hepta.hcsn.fixed-H.moving-phase.endpoint-implicit-Euler.v1",
+        "relaxation": 2.0,
+        "restoring": 1.0,
+        "risk_weight": 1.0,
+        "timing": "exact relaxed endpoint b; implicit Euler x/v fields evaluated at b_plus"
+      },
+      "state_abs_limit": 32,
+      "state_bytes": 64,
+      "state_layout": [
+        "x",
+        "v",
+        "b",
+        "margin",
+        "call",
+        "risk",
+        "root_residual_q24",
+        "iterations"
+      ],
+      "table_bytes": 30960,
+      "table_sha256": "ef4f7e4a9d3cd05b1b54a055e498e2afecfbb50ee337133f9a81098e8f3a9541",
+      "table_source_range_roundoff": 0.0,
+      "target_input": "physical boundary, preprocessed by caller; no native sigmoid",
+      "upper_q24": 29360128
+    },
+    "trajectory_summaries_recomputed_only_from_saved_words": [
+      {
+        "max_abs_saved_integer_residual": 1,
+        "max_abs_saved_physical_root_residual": 1.8809709749767478e-06,
+        "max_abs_vs_saved_physical_state": [
+          3.773676684848404e-05,
+          1.271498660984638e-05,
+          0.0
+        ],
+        "name": "zero",
+        "steps": 256
+      },
+      {
+        "max_abs_saved_integer_residual": 2,
+        "max_abs_saved_physical_root_residual": 4.9658851245748536e-05,
+        "max_abs_vs_saved_physical_state": [
+          0.000898232947795119,
+          0.00029001421591468013,
+          2.1587771137365763e-07
+        ],
+        "name": "oscillating",
+        "steps": 256
+      },
+      {
+        "max_abs_saved_integer_residual": 2,
+        "max_abs_saved_physical_root_residual": 4.2343768596075915e-05,
+        "max_abs_vs_saved_physical_state": [
+          0.0003078470928068455,
+          0.000103871798228794,
+          2.32736541372347e-07
+        ],
+        "name": "low_contact",
+        "steps": 256
+      },
+      {
+        "max_abs_saved_integer_residual": 2,
+        "max_abs_saved_physical_root_residual": 3.352883617968594e-05,
+        "max_abs_vs_saved_physical_state": [
+          0.00036580789501305944,
+          0.00019660465355997303,
+          2.1957580598197524e-07
+        ],
+        "name": "upper_exterior",
+        "steps": 256
+      },
+      {
+        "max_abs_saved_integer_residual": 2,
+        "max_abs_saved_physical_root_residual": 4.1320392266341877e-05,
+        "max_abs_vs_saved_physical_state": [
+          0.00043692330849243177,
+          0.0001402743353275393,
+          2.3032943419210028e-07
+        ],
+        "name": "boundary_sweep",
+        "steps": 256
+      },
+      {
+        "max_abs_saved_integer_residual": 3,
+        "max_abs_saved_physical_root_residual": 4.947269168709134e-05,
+        "max_abs_vs_saved_physical_state": [
+          0.0004242042044677041,
+          0.00011441673765437421,
+          1.9421203600877845e-07
+        ],
+        "name": "switching",
+        "steps": 256
+      },
+      {
+        "max_abs_saved_integer_residual": 2,
+        "max_abs_saved_physical_root_residual": 2.7573055056295814e-05,
+        "max_abs_vs_saved_physical_state": [
+          0.00030358509841144077,
+          0.00012326674962437334,
+          1.677237276842547e-07
+        ],
+        "name": "held_out_random",
+        "steps": 256
+      }
+    ]
+  },
+  "schema": "runtime-hia.saved-main-evidence-review.v1",
+  "scope": "Exact saved identities, complete JSON parsing, AST, arithmetic on saved metadata/words; no reproduction of candidate numerical tests.",
+  "session": {
+    "external_cpu_seconds": 36.665761,
+    "external_wall_seconds": 11.948370514997805,
+    "independent_npz_comparison_in_this_review": false,
+    "pids": [
+      2729369,
+      2729465,
+      2729552
+    ],
+    "raw_npz_identity_only": [
+      {
+        "bytes": 228558,
+        "path": "/home/alex/hcsn_direct_c7da57679085/local_session_v1/run_cpu_v1_2/baseline_outputs.npz",
+        "sha256": "b0eb5504a9edc01c65ff26641912bcb6944eb16932f2def6c12c98677ca2dda2"
+      },
+      {
+        "bytes": 211726,
+        "path": "/home/alex/hcsn_direct_c7da57679085/local_session_v1/run_cpu_v1_2/prefix_outputs.npz",
+        "sha256": "e40eaf8623bd8e39c74636df200fdb1f3b62d136d88bdabf171c26bdb7d61932"
+      },
+      {
+        "bytes": 215934,
+        "path": "/home/alex/hcsn_direct_c7da57679085/local_session_v1/run_cpu_v1_2/resumed_outputs.npz",
+        "sha256": "038a6c1bf1f94a01bfa902616e52f491c3e92bb2a5cf8b6350ae2103bfab5628"
+      }
+    ],
+    "reported_exact_output_count": 10,
+    "reported_identity_rejection_count": 10,
+    "snapshot": {
+      "binding": {
+        "base_manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+        "consumer_source_sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+        "encoder_id": "numeric32-uniform-pcg64-v1",
+        "generation": 7,
+        "head_edit": null,
+        "numerical_profile": {
+          "allow_tf32": false,
+          "deterministic_algorithms": true,
+          "device": "cpu",
+          "device_name": "x86_64:cpu",
+          "dtype": "float32",
+          "matmul_precision": "highest",
+          "mkldnn_enabled": true,
+          "numpy": "2.4.1",
+          "python": "3.14.4",
+          "scan_mode": "sequential",
+          "torch": "2.13.0+rocm7.14.0",
+          "torch_num_interop_threads": 2,
+          "torch_num_threads": 2
+        },
+        "preprocess_id": "identity-f32-box-v1",
+        "projection_id": "full-native-hidden-v1",
+        "session_id": "direct-stem-local-session-v1",
+        "state_shape": [
+          24,
+          1,
+          1024
+        ]
+      },
+      "bytes": 198326,
+      "next_event_index": 3,
+      "schema": "hepta.hcsn.direct-stem.local-session.v1",
+      "scope": "research-local continuation; no owner authority",
+      "snapshot_sha256": "3330ae933d365cef64f71ce1388385b93017e3f8f596d08c4cb2e37d4463a54e"
+    },
+    "unfetched_test_sources": [
+      {
+        "body_read": false,
+        "path": "test_session_replay_v1_2.py",
+        "reported_sha256": "2f4666a8ceea747ae898dba315d8c0afa2f69524173cefa72e5cb934c348a72d"
+      },
+      {
+        "body_read": false,
+        "path": "test_session_state_v1.py",
+        "reported_sha256": "439a79b74955758ae3d4bfb30cebcfaa47d526a5b9dc2368e312a8d3ae20ebcd"
+      }
+    ]
+  }
+}
