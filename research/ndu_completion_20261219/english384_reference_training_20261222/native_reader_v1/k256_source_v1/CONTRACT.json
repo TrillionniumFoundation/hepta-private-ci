@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.sequence-reader.critic4-k256-source-contract.v1",
+  "status": "Frozen source-only successor bound to accepted K256 Python original outputs; Rust has not been compiled or executed.",
+  "parent": {
+    "index": {
+      "blob_sha": "9e334e64dd0b1ed1783884883856392511706462",
+      "bytes": 7271,
+      "sha256": "17b392e523c431a38645ce6a74ddc60d48e6bb8c1a7fb901dc133b557e18a4af"
+    },
+    "bundle": {
+      "blob_sha": "8783b439f13b46aa2f6ed012fe0f2cf00feba983",
+      "bytes": 112368,
+      "sha256": "a6890a61159854ef590c00a355a76c6cfb2b308f8d7ffc67153a5e21eb86995b"
+    }
+  },
+  "scope": {
+    "host_crate": "codex-rs/hepta-infer-worker-host",
+    "new_binary": false,
+    "new_execution_framework": false,
+    "original_13_unchanged": true,
+    "original_Cell_scalar_unchanged": true,
+    "original_loader_and_sequence_kernel_unchanged": true,
+    "original_additive_entry_and_test_preserved": true
+  },
+  "arithmetic": {
+    "Q": 16777216,
+    "source_pair": "projection[1][0], projection[1][1]",
+    "fixed_expression": "J = -RNE(7 * (left + 8192) * (right + 8192) / 131072)",
+    "rne": "signed nearest integer, ties to even; negation after the single RNE",
+    "additive_precheck": "abs(left[a] + right[a] + RNE(control_total[a]/Q)) <= 53*Q/8",
+    "fusion": "slot1 += J; slot2 -= J; slots0/3 unchanged",
+    "postcheck": "abs(fused[a]) <= 962469039616",
+    "final": "clamp fused to [-Q/16,Q/16]; scoreQ32=(clamped<<8)*64; unique legal maximum else slot3",
+    "all_i128_checked_domain": true,
+    "full_kernel_projection_abs": 134217728,
+    "offset_abs": 134225920,
+    "numerator_abs_upper": 126116183198924800,
+    "numerator_less_than_2_57": true,
+    "J_abs_upper": 962190118400,
+    "fused_abs_upper": 962469039616,
+    "original_head_base_C": "all8 original norm/profile checks and original control L1/bias bounds remain",
+    "representation": "fixed cross-side interaction is a new model expression; base C membership does not make this an additive affine actor"
+  },
+  "interfaces": {
+    "original_entry": "evaluate_sequence_critic4_v1",
+    "K256_entry": "evaluate_sequence_critic4_k256_v1",
+    "original_test": "sequence_reader_provider_v1::critic_native_tests::accepted_eight_heads_and_88_keys_match_original_reader",
+    "K256_test": "sequence_reader_provider_v1::critic_native_tests::accepted_k256_eight_heads_and_88_keys_match_original_reader",
+    "K256_env": [
+      "HEPTA_CRITIC4_K256_FIXTURE",
+      "HEPTA_CRITIC4_K256_FIXTURE_SHA256",
+      "HEPTA_CRITIC4_K256_HEAD_DIRECTORY"
+    ],
+    "fixture_schema": "hepta.sequence-reader.critic4-k256-native-fixture.v1",
+    "expected_extension": {
+      "field": "rows[*].expected.interaction_q24",
+      "type": "signed i64",
+      "required": "K256: Some(actual Python J); additive: absent or null",
+      "original_Python_field": "same actual Python row.cross.correction_q24",
+      "source_status": "Exact fixture whole bytes fetched and checked; eight HEAD pins joined to original OUTPUT_MANIFEST. Root's full32-output acceptance is separately referenced."
+    },
+    "numeric_inputs": "only actual public800 words, legal mask, loaded8 HEADs and4 control vectors; expected J and expected other outputs remain assertions",
+    "output_schema": "hepta.sequence-reader.critic4-k256-native-check.v1",
+    "stdout_prefix": "HEPTA_CRITIC4_K256_NATIVE ",
+    "source_module_registration": "unchanged parent registration from native additive candidate",
+    "HEAD_file_names": "CRITIC_{emit,left,right,abstain}_{left,right}_HEAD.json",
+    "HEAD_cell_ids": "english-risk-fixed-{emit,left,right,abstain}-{left,right}",
+    "interaction_numerator_output": "exact signed decimal string in progress.interaction.numerator_decimal; core keeps i64 after the i128 domain gate"
+  },
+  "normal_logical_work": {
+    "rows": 88,
+    "original_HEAD_loads": 8,
+    "kernel_calls": 176,
+    "head_returns": 704,
+    "attention_pairs": 704,
+    "control_multiplies": 11264,
+    "control_RNE_returns": 352,
+    "score_words": 352,
+    "interaction_attempts": 88,
+    "interaction_offset_adds": 176,
+    "interaction_multiplies": 176,
+    "interaction_RNE_returns": 88,
+    "interaction_slot_adds": 176
+  },
+  "limits": {
+    "fixture_bytes": 2097152,
+    "HEAD_bytes_each": 65536,
+    "result_json_bytes": 262144,
+    "source_modules_lines_max": 500,
+    "number_rows": 88,
+    "normal_success_read_bytes": 1253816,
+    "actual_fixture_bytes": 552838,
+    "actual_HEAD_total_bytes": 49380,
+    "result_cap_scope": "262144 bytes limits serialized JSON, not libtest stdout. Existing Owner must retain this full JSON, marker/newline and harness output; no transport cap is silently changed here."
+  },
+  "failure_prefix": "fresh caller-owned progress retains successful side batches, interaction numerator/RNE/J when completed, per-slot aggregate prefix and exact logical counters; failure never grants a use or marks the readout complete",
+  "cost_and_clock": {
+    "logical_operations_only": true,
+    "CPU_cycles": null,
+    "physical_energy": null,
+    "wall_seconds": null,
+    "billing": null,
+    "registered_NDU_fee": null,
+    "registered_service_duration": null,
+    "automatic_inheritance_of_previous_fee_or_clock": false,
+    "required_future_step": "Root independently admits the new implementation's measured resource envelope and any nominal cost/clock contract"
+  },
+  "no_execution": {
+    "H": 0,
+    "compiler": 0,
+    "test": 0,
+    "model": 0,
+    "fit": 0,
+    "encoder": 0,
+    "normal_ref": 0
+  },
+  "Root_reported_actual_acceptance": {
+    "job_id": "1a2b6eb98cf-d253-3c9c4",
+    "request_digest": "11629127ec4be516bd9f1d327006ada0a7f29d66df2a1661c74d178e90d21e8d",
+    "checks": 1006,
+    "outputs": 32,
+    "output_bytes": 658209,
+    "typed_exports": 8,
+    "readouts": 88,
+    "minimum_margin_ticks": 3890,
+    "clip_events": 0,
+    "source": "Root accepted normal publication cf8f36692f44b95b373c1b744987e1a3dbdb1f18",
+    "Rust_executed": false,
+    "Cell_executed": false,
+    "new_fee_admission": false,
+    "review": {
+      "blob_sha": "ea3062e3485c3984900642af2a5e009be8da0bde",
+      "bytes": 43650,
+      "sha256": "26e2982785570400cf6bc408a9aec059fd79b72d783b88befa2c58f7e4f6be11",
+      "locally_fetched": false
+    }
+  },
+  "actual_inputs": {
+    "document": "ACTUAL_INPUTS.json",
+    "Python_publication": "cf8f36692f44b95b373c1b744987e1a3dbdb1f18",
+    "fixture_publication": "993d4125ac9d6a07903980597e603ff946c31649",
+    "fixture": {
+      "blob_sha": "d8eb9f77e9967d230325a4baee9d118884acb1dd",
+      "bytes": 552838,
+      "sha256": "0a957ce9220a4b69a9a98fb6f4e37505fe4c25d1389a043753ea0d63737646ba"
+    },
+    "scope": {
+      "principal_id": "hepta-fixed88-k256-kernel-test",
+      "purpose_id": "exact-eight-head-k256-cross-equivalence",
+      "scope_id": "accepted-k256-reader-fit64-public88",
+      "generation": 1,
+      "authority_epoch": 1,
+      "expires_at_ms": 1798452687413
+    }
+  },
+  "source_delta": {
+    "files": 2,
+    "hunks": 18,
+    "added": 159,
+    "removed": 24,
+    "forward_and_reverse_exact": true,
+    "registered_parent_module_unchanged": true
+  },
+  "future_actuals": {
+    "source_publication": null,
+    "compiled_artifact": null,
+    "Owner": null,
+    "H": null,
+    "acceptance": null,
+    "actor_Cell_authority": null,
+    "physical_cost": null,
+    "registered_nominal_cost": null,
+    "registered_service_duration": null
+  }
+}
