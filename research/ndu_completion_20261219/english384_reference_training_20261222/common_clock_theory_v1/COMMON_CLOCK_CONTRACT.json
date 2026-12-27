@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.ndu.common-clock-riccati-contract.v1",
+  "status": "mathematical_successor_source_only_not_executed",
+  "preserved": {
+    "atomic_operator_blob": "9eba7447c4560f59cad159891e8945fe5d06cea5",
+    "saved_bridge_blob": "4953784c3f23a693b508f1bba4ea1f4cdb40e0bb",
+    "original_200_fit_unchanged": true,
+    "original_Phi_before_expectation_unchanged": true,
+    "old_fees_unchanged": true,
+    "no_new_CAL_TEST_UJI_or_model_access": true
+  },
+  "distinct_variables": {
+    "q": "conditional full joint outcome/transition law",
+    "w": "legal resource/action allocation; any full-policy mixture separately registered",
+    "P": "subject endogenous preference state; public external schedule only in this minimal profile",
+    "C": "per-output conditional risk capital",
+    "X_H": "task/encoder/neuron state, not another independent NDU subject"
+  },
+  "minimal_profile": {
+    "epoch": "new common-clock nominal profile; does not reevaluate existing atomic experiment",
+    "interval": [
+      "-4",
+      "0"
+    ],
+    "time_origin": "two prefix encoder returns completed; their two fees remain in both ledgers",
+    "time_unit": "one declared service unit, not measured wall seconds",
+    "deadline": [
+      "9",
+      "1"
+    ],
+    "true_P_schedule": {
+      "left": [
+        "0",
+        "1"
+      ],
+      "right": [
+        "0",
+        "1"
+      ],
+      "public": true
+    },
+    "a": [
+      "1",
+      "64"
+    ],
+    "rate_units": "per declared clock unit",
+    "services": {
+      "full_encoder": [
+        "1",
+        "1"
+      ],
+      "compound_decision_including_critic": [
+        "1",
+        "1"
+      ],
+      "P_estimator": [
+        "1",
+        "1"
+      ],
+      "task_head": [
+        "1",
+        "1"
+      ],
+      "input_dependent_router": [
+        "1",
+        "1"
+      ]
+    },
+    "flow_applies_to": "every positive-duration service until the registered stopping boundary",
+    "terminal_rule": "immediate stopping at delivery, Abstain, registered failure or deadline; zero driver after absorbing stop",
+    "comparison_origin": "Conditional continuation at the shared prefix return. Entire Episode value from before prefix additionally composes the same registered prefix stopped operator; prior prefix flow/information is not erased by retaining its fees.",
+    "preprefix_transport": "Delta_U_pre=E_pre[Gamma_pre*D_after]. With duration<=T_pre, lower=e^(-L*T_pre)*E[D_after positive]+e^(L*T_pre)*E[D_after signed-negative]. Positive unweighted mean alone is insufficient."
+  },
+  "programs": {
+    "cheap": {
+      "precommitted": true,
+      "router_calls": 0,
+      "critic_calls": 0,
+      "P_estimator_calls": 0,
+      "after_prefix": [
+        "full_encoder_L",
+        "full_encoder_R",
+        "task_head_L",
+        "task_head_R"
+      ],
+      "remaining_duration": [
+        "4",
+        "1"
+      ]
+    },
+    "dynamic_LR": {
+      "after_prefix": [
+        "decision",
+        "full_encoder_L",
+        "P_estimator",
+        "decision",
+        "full_encoder_R",
+        "P_estimator",
+        "decision",
+        "task_head_L",
+        "task_head_R"
+      ],
+      "remaining_duration": [
+        "9",
+        "1"
+      ]
+    },
+    "router_rule": "Router work is irreversible. An input-dependent gate followed by full dynamic LR needs ten units and is infeasible under deadline nine. Turning to cheap does not refund router time or D fee.",
+    "policy_scope": "Only explicitly registered physical/information legal complete programs; optimality does not extend beyond the catalogue or imply NN parameter optimum."
+  },
+  "information": {
+    "actor": "Only returned paid packets, public schedule, full registered observation history and exact resource state; no labels, future head words or free precomputation.",
+    "evaluator": "One declared full joint law and regular filtration; true P may differ from actor-visible estimate in general. This minimal public constant P has no hidden preference.",
+    "return_time": "child packet is revealed at service completion",
+    "no_interior_reveal_backup": "F_E(sum_j p_j continuation_j)",
+    "early_reveal_alternative": "sum_j p_j F_E(continuation_j), a different registered information profile",
+    "legacy_atomic": "sum_j p_j Phi(continuation_j) is preserved; cannot substitute exact flow and claim unchanged filtration/target",
+    "unknown_interior_information": "requires a complete stopped BSDE/segment contract; endpoint law alone is insufficient",
+    "deterministic_computation": "Knowing full x mathematically can make future hidden states measurable; admissible-program work and field-access restrictions must still prevent unpaid computation."
+  },
+  "state": {
+    "exact": [
+      "clock",
+      "mode",
+      "history",
+      "active_outputs",
+      "paid_mask",
+      "completed_mask",
+      "returned_outputs",
+      "balance",
+      "held",
+      "spent",
+      "deadline",
+      "service_in_flight",
+      "failure_prefix"
+    ],
+    "preference": [
+      "true_P",
+      "P_hat",
+      "P_hat_version",
+      "P_hat_age"
+    ],
+    "compression": "Only under a proved same-action joint operator equality or uniform defect bound; final LR/RL neuron-word equality is insufficient.",
+    "paid": "head paid at service start; completed/output only on successful return",
+    "resource": "balance + held + spent = limit coordinatewise; every possible structural branch must be feasible even if empirical frequency is zero"
+  },
+  "utility": {
+    "terminal": "G = -eL - eR - E/32 - H/1024 - D/4096 - N_P/4096",
+    "Emit_H": 2,
+    "Abstain_H": 0,
+    "each_fee_once": true,
+    "recursive_driver": "f(t,y)=a(P_t)*y*(y+4), on [-4,0]",
+    "preference_shape": "monotone convex continuation evaluation, not a CRRA or automatic risk-averse profile",
+    "physical_price": "unknown; registered operation costs are not measured energy or price",
+    "failure": "Before execution, every failure/deadline branch must define spent/held settlement, deliverable completed outputs, remaining-output error mapping and stopping time. Missing witness forbids failure-inclusive adoption.",
+    "comparison": "candidate minus the same-world baseline at every fixed root mu; neither two independent worst values nor old common-paid LR minus 5/4096 identifies new cheap recursive value"
+  },
+  "exact_flow": {
+    "formula": "F_E(y)=4*E*y/(4+(1-E)*y), E=exp(4*A), A=integral a(P_t)dt",
+    "semigroup": "F_E1 composed F_E2 = F_(E1*E2)",
+    "derivative": "16*E/(4+(1-E)*y)^2",
+    "secant": "16*E/((4+(1-E)*x)*(4+(1-E)*y))",
