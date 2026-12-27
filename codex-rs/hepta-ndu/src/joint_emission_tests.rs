@@ -72,7 +72,7 @@ fn target(terminal_value: Option<f64>) -> FrozenJointEntropicTargetV1 {
     if let Some(value) = terminal_value {
         entries.push((terminal(), value));
     }
-    FrozenJointEntropicTargetV1::new(id("frozen-target"), contract(), 1.0, entries).unwrap()
+    FrozenJointEntropicTargetV1::new(id("frozen-target"), contract(), /*eta*/ 1.0, entries).unwrap()
 }
 
 fn stochastic_emit() -> Vec<(StableId, i64)> {
@@ -107,27 +107,46 @@ fn model(
             ModalityV1::Image => "image",
             ModalityV1::Video => "video",
         };
-        append(joint_portfolio_refine_id_v1(*modality).unwrap(), id(successor), 0);
+        append(
+            joint_portfolio_refine_id_v1(*modality).unwrap(),
+            id(successor),
+            /*outcome*/ 0,
+        );
     }
     for (successor, outcome) in emit {
-        append(joint_portfolio_emit_id_v1().unwrap(), successor.clone(), *outcome);
+        append(
+            joint_portfolio_emit_id_v1().unwrap(),
+            successor.clone(),
+            *outcome,
+        );
     }
     fit_joint_transition_model(id("joint-model"), digest("dataset"), rows).unwrap()
 }
 
-fn valuator(model: JointWorldModelV1, target: FrozenJointEntropicTargetV1) -> JointPortfolioValuatorV1 {
-    JointPortfolioValuatorV1::new(model, target, 2, digest("objective")).unwrap()
+fn valuator(
+    model: JointWorldModelV1,
+    target: FrozenJointEntropicTargetV1,
+) -> JointPortfolioValuatorV1 {
+    JointPortfolioValuatorV1::new(
+        model,
+        target,
+        /*objective_index*/ 2,
+        digest("objective"),
+    )
+    .unwrap()
 }
 
 fn control(units: u64) -> WorkControlV1 {
-    WorkControlV1::new(60_000, units).unwrap().0
+    WorkControlV1::new(/*max_duration_millis*/ 60_000, units)
+        .unwrap()
+        .0
 }
 
 #[test]
 fn stochastic_emit_ce_reverses_mean_based_stop_on_the_same_model_and_target() {
     let base = SessionV1::new(config(PolicyV1::Adaptive)).unwrap();
     let fitted = model(&base, &MODALITIES, &stochastic_emit());
-    let frozen = target(Some(0.0));
+    let frozen = target(/*terminal_value*/ Some(0.0));
     let model_digest = fitted.digest();
     let target_digest = frozen.digest();
     let adapter = valuator(fitted, frozen);
@@ -140,11 +159,15 @@ fn stochastic_emit_ce_reverses_mean_based_stop_on_the_same_model_and_target() {
         contract_digest: contract(),
         target_digest,
     };
-    let mean_record = adapter.choose(&mut mean_owner, external, &control(18)).unwrap();
+    let mean_record = adapter
+        .choose(&mut mean_owner, external, &control(/*units*/ 18))
+        .unwrap();
     assert_eq!(mean_record.selected.action, ActionV1::Emit);
 
     let mut owner = base.clone();
-    let record = adapter.choose_joint_emit(&mut owner, context(&base), &control(18)).unwrap();
+    let record = adapter
+        .choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 18))
+        .unwrap();
     assert_eq!(record.selected.action, ActionV1::Refine(ModalityV1::Text));
     assert!((record.selected.value + 0.2).abs() < 1e-14);
     assert_eq!(record.table.estimates().len(), 5);
@@ -153,7 +176,12 @@ fn stochastic_emit_ce_reverses_mean_based_stop_on_the_same_model_and_target() {
     assert_eq!(emit.source.action_id, joint_portfolio_emit_id_v1().unwrap());
     assert_eq!(emit.source.atoms.len(), 2);
     assert!((emit.value_f64 + 1.0_f64.cosh().ln()).abs() < 1e-14);
-    assert!(emit.source.atoms.iter().all(|atom| atom.next_state_id == terminal()));
+    assert!(
+        emit.source
+            .atoms
+            .iter()
+            .all(|atom| atom.next_state_id == terminal())
+    );
     for estimate in record.table.estimates() {
         assert_eq!(estimate.source.model_digest, model_digest);
         assert_eq!(estimate.target_digest, target_digest);
@@ -168,7 +196,10 @@ fn stochastic_emit_ce_reverses_mean_based_stop_on_the_same_model_and_target() {
     assert_eq!(record.generation_context, context(&base).generation_context);
     assert_eq!(record.before, base.snapshot());
     assert_eq!(record.after, owner.snapshot());
-    assert_eq!(record.after.phase, PhaseV1::AwaitRefinement(ModalityV1::Text));
+    assert_eq!(
+        record.after.phase,
+        PhaseV1::AwaitRefinement(ModalityV1::Text)
+    );
     assert_eq!(record.after.remaining_macs, 338_944);
     assert_eq!(record.authority, AuthorityPosture::DENY_ALL);
 }
@@ -176,13 +207,18 @@ fn stochastic_emit_ce_reverses_mean_based_stop_on_the_same_model_and_target() {
 #[test]
 fn missing_emit_support_cannot_be_replaced_by_a_zero_stop_value() {
     let base = SessionV1::new(config(PolicyV1::Adaptive)).unwrap();
-    let adapter = valuator(model(&base, &MODALITIES, &[]), target(Some(0.0)));
+    let adapter = valuator(
+        model(&base, &MODALITIES, &[]),
+        target(/*terminal_value*/ Some(0.0)),
+    );
     let mut owner = base.clone();
     assert_eq!(
-        adapter.choose_joint_emit(&mut owner, context(&base), &control(18)),
-        Err(JointEmissionError::Portfolio(JointPortfolioError::Estimation(
-            JointActionTableError::WorldModel(WorldModelError::UnsupportedStateAction),
-        ))),
+        adapter.choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 18)),
+        Err(JointEmissionError::Portfolio(
+            JointPortfolioError::Estimation(JointActionTableError::WorldModel(
+                WorldModelError::UnsupportedStateAction
+            ),)
+        )),
     );
     assert_eq!(owner, base);
 }
@@ -192,15 +228,27 @@ fn missing_and_nonzero_terminal_values_reject_before_any_owner_mutation() {
     let base = SessionV1::new(config(PolicyV1::Adaptive)).unwrap();
     let fitted = model(&base, &MODALITIES, &stochastic_emit());
     for (frozen, expected) in [
-        (target(None), JointEmissionError::MissingTerminalContinuation(terminal())),
-        (target(Some(0.5)), JointEmissionError::NonzeroTerminalContinuation {
-            terminal_state_id: terminal(), value: 0.5,
-        }),
+        (
+            target(/*terminal_value*/ None),
+            JointEmissionError::MissingTerminalContinuation(terminal()),
+        ),
+        (
+            target(/*terminal_value*/ Some(0.5)),
+            JointEmissionError::NonzeroTerminalContinuation {
+                terminal_state_id: terminal(),
+                value: 0.5,
+            },
+        ),
     ] {
         let mut owner = base.clone();
-        assert_eq!(valuator(fitted.clone(), frozen).choose_joint_emit(
-            &mut owner, context(&base), &control(18),
-        ), Err(expected));
+        assert_eq!(
+            valuator(fitted.clone(), frozen).choose_joint_emit(
+                &mut owner,
+                context(&base),
+                &control(/*units*/ 18),
+            ),
+            Err(expected)
+        );
         assert_eq!(owner, base);
     }
 }
@@ -212,12 +260,18 @@ fn every_emit_atom_requires_the_dedicated_terminal_even_if_other_values_are_zero
         (terminal(), -FixedQ32::ONE.raw()),
         (id("ordinary-zero"), FixedQ32::ONE.raw()),
     ];
-    let adapter = valuator(model(&base, &MODALITIES, &emit), target(Some(0.0)));
+    let adapter = valuator(
+        model(&base, &MODALITIES, &emit),
+        target(/*terminal_value*/ Some(0.0)),
+    );
     let mut owner = base.clone();
-    assert_eq!(adapter.choose_joint_emit(&mut owner, context(&base), &control(18)),
+    assert_eq!(
+        adapter.choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 18)),
         Err(JointEmissionError::UnexpectedEmitSuccessor {
-            expected: terminal(), actual: id("ordinary-zero"),
-        }));
+            expected: terminal(),
+            actual: id("ordinary-zero"),
+        })
+    );
     assert_eq!(owner, base);
 }
 
@@ -225,26 +279,42 @@ fn every_emit_atom_requires_the_dedicated_terminal_even_if_other_values_are_zero
 fn whole_table_work_includes_emit_and_cancellation_preserves_the_entire_owner() {
     let base = SessionV1::new(config(PolicyV1::Adaptive)).unwrap();
     let fitted = model(&base, &MODALITIES, &stochastic_emit());
-    let frozen = target(Some(0.0));
+    let frozen = target(/*terminal_value*/ Some(0.0));
     let state = joint_portfolio_state_id_v1(&base, context(&base).generation_context).unwrap();
     let mut actions = vec![joint_portfolio_emit_id_v1().unwrap()];
     actions.extend(MODALITIES.map(|modality| joint_portfolio_refine_id_v1(modality).unwrap()));
     for action in actions {
-        evaluate_joint_entropic_controlled_v1(&fitted, &state, &action, &frozen, &control(6)).unwrap();
+        evaluate_joint_entropic_controlled_v1(
+            &fitted,
+            &state,
+            &action,
+            &frozen,
+            &control(/*units*/ 6),
+        )
+        .unwrap();
     }
     let adapter = valuator(fitted, frozen);
     let mut owner = base.clone();
-    assert_eq!(adapter.choose_joint_emit(&mut owner, context(&base), &control(12)),
-        Err(JointEmissionError::Portfolio(JointPortfolioError::Estimation(
-            JointActionTableError::WorkControl(WorkControlError::OperationBudgetExceeded),
-        ))));
+    assert_eq!(
+        adapter.choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 12)),
+        Err(JointEmissionError::Portfolio(
+            JointPortfolioError::Estimation(JointActionTableError::WorkControl(
+                WorkControlError::OperationBudgetExceeded
+            ),)
+        ))
+    );
     assert_eq!(owner, base);
-    let (cancelled, cancellation) = WorkControlV1::new(60_000, 18).unwrap();
+    let (cancelled, cancellation) = WorkControlV1::new(
+        /*max_duration_millis*/ 60_000, /*max_operations*/ 18,
+    )
+    .unwrap();
     cancellation.cancel();
-    assert_eq!(adapter.choose_joint_emit(&mut owner, context(&base), &cancelled),
-        Err(JointEmissionError::Portfolio(JointPortfolioError::WorkControl(
-            WorkControlError::Cancelled,
-        ))));
+    assert_eq!(
+        adapter.choose_joint_emit(&mut owner, context(&base), &cancelled),
+        Err(JointEmissionError::Portfolio(
+            JointPortfolioError::WorkControl(WorkControlError::Cancelled,)
+        ))
+    );
     assert_eq!(owner, base);
 }
 
@@ -253,11 +323,16 @@ fn clean_emit_is_estimated_but_only_actual_outputs_acknowledge_completion() {
     let base = SessionV1::new(config(PolicyV1::Clean)).unwrap();
     let fitted = model(&base, &[], &stochastic_emit());
     // Negative zero is zero numerically; the frozen target retains its bits.
-    let frozen = target(Some(-0.0));
-    assert_eq!(frozen.continuation_value(&terminal()).unwrap().to_bits(), (-0.0_f64).to_bits());
+    let frozen = target(/*terminal_value*/ Some(-0.0));
+    assert_eq!(
+        frozen.continuation_value(&terminal()).unwrap().to_bits(),
+        (-0.0_f64).to_bits()
+    );
     let adapter = valuator(fitted, frozen);
     let mut owner = base.clone();
-    let record = adapter.choose_joint_emit(&mut owner, context(&base), &control(6)).unwrap();
+    let record = adapter
+        .choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 6))
+        .unwrap();
     assert_eq!(record.table.estimates().len(), 1);
     assert!((record.selected.value + 1.0_f64.cosh().ln()).abs() < 1e-14);
     assert_eq!(record.selected.action, ActionV1::Emit);
@@ -267,22 +342,44 @@ fn clean_emit_is_estimated_but_only_actual_outputs_acknowledge_completion() {
     assert_eq!(owner.output_digests(), None);
     let pending = owner.clone();
     let snapshot = owner.snapshot();
-    assert_eq!(adapter.choose_joint_emit(&mut owner, context(&pending), &control(6)),
+    assert_eq!(
+        adapter.choose_joint_emit(&mut owner, context(&pending), &control(/*units*/ 6)),
         Err(JointEmissionError::Portfolio(JointPortfolioError::Owner(
             PortfolioError::PendingExecution,
-        ))));
+        )))
+    );
     assert_eq!(owner, pending);
     let outputs = ["out-text", "out-audio", "out-image", "out-video"].map(digest);
     let mut incomplete = outputs;
     incomplete[2] = Digest32::ZERO;
-    assert_eq!(owner.confirm_emission(snapshot.session_id, snapshot.version,
-        snapshot.joint_digest(), incomplete), Err(PortfolioError::InvalidOutputs));
+    assert_eq!(
+        owner.confirm_emission(
+            snapshot.session_id,
+            snapshot.version,
+            snapshot.joint_digest(),
+            incomplete
+        ),
+        Err(PortfolioError::InvalidOutputs)
+    );
     assert_eq!(owner, pending);
-    assert_eq!(owner.confirm_emission(snapshot.session_id, snapshot.version,
-        digest("wrong-latents"), outputs), Err(PortfolioError::SnapshotMismatch));
+    assert_eq!(
+        owner.confirm_emission(
+            snapshot.session_id,
+            snapshot.version,
+            digest("wrong-latents"),
+            outputs
+        ),
+        Err(PortfolioError::SnapshotMismatch)
+    );
     assert_eq!(owner, pending);
-    owner.confirm_emission(snapshot.session_id, snapshot.version,
-        snapshot.joint_digest(), outputs).unwrap();
+    owner
+        .confirm_emission(
+            snapshot.session_id,
+            snapshot.version,
+            snapshot.joint_digest(),
+            outputs,
+        )
+        .unwrap();
     assert_eq!(owner.snapshot().phase, PhaseV1::Sealed);
     assert_eq!(owner.output_digests(), Some(outputs));
 }
@@ -290,14 +387,24 @@ fn clean_emit_is_estimated_but_only_actual_outputs_acknowledge_completion() {
 #[test]
 fn committed_refinement_does_not_require_currently_ineligible_emit_support() {
     let base = SessionV1::new(config(PolicyV1::Committed(vec![ModalityV1::Audio]))).unwrap();
-    let adapter = valuator(model(&base, &[ModalityV1::Audio], &[]), target(None));
+    let adapter = valuator(
+        model(&base, &[ModalityV1::Audio], &[]),
+        target(/*terminal_value*/ None),
+    );
     let mut owner = base.clone();
-    let record = adapter.choose_joint_emit(&mut owner, context(&base), &control(3)).unwrap();
+    let record = adapter
+        .choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 3))
+        .unwrap();
     assert_eq!(record.table.estimates().len(), 1);
-    assert_eq!(record.table.estimates()[0].source.action_id,
-        joint_portfolio_refine_id_v1(ModalityV1::Audio).unwrap());
+    assert_eq!(
+        record.table.estimates()[0].source.action_id,
+        joint_portfolio_refine_id_v1(ModalityV1::Audio).unwrap()
+    );
     assert_eq!(record.selected.action, ActionV1::Refine(ModalityV1::Audio));
-    assert_eq!(record.after.phase, PhaseV1::AwaitRefinement(ModalityV1::Audio));
+    assert_eq!(
+        record.after.phase,
+        PhaseV1::AwaitRefinement(ModalityV1::Audio)
+    );
     assert!(record.after.remaining_macs >= 330_240);
 }
 
@@ -306,46 +413,64 @@ fn refinement_cannot_skip_decoder_execution_by_reaching_the_emit_terminal() {
     let base = SessionV1::new(config(PolicyV1::Committed(vec![ModalityV1::Audio]))).unwrap();
     let action_id = joint_portfolio_refine_id_v1(ModalityV1::Audio).unwrap();
     let fitted = fit_joint_transition_model(
-        id("wrong-refinement-model"), digest("wrong-refinement-dataset"),
+        id("wrong-refinement-model"),
+        digest("wrong-refinement-dataset"),
         vec![WorldModelSampleV1 {
             sample_id: id("wrong-refinement-sample"),
-            state_id: joint_portfolio_state_id_v1(&base, context(&base).generation_context).unwrap(),
+            state_id: joint_portfolio_state_id_v1(&base, context(&base).generation_context)
+                .unwrap(),
             action_id: action_id.clone(),
             next_state_id: terminal(),
             outcome: FixedQ32::ZERO,
             evidence_digest: digest("wrong-refinement-evidence"),
         }],
-    ).unwrap();
-    let adapter = valuator(fitted, target(Some(0.0)));
+    )
+    .unwrap();
+    let adapter = valuator(fitted, target(/*terminal_value*/ Some(0.0)));
     let mut owner = base.clone();
-    assert_eq!(adapter.choose_joint_emit(&mut owner, context(&base), &control(3)),
-        Err(JointEmissionError::RefinementReachedTerminal { action_id }));
+    assert_eq!(
+        adapter.choose_joint_emit(&mut owner, context(&base), &control(/*units*/ 3)),
+        Err(JointEmissionError::RefinementReachedTerminal { action_id })
+    );
     assert_eq!(owner, base);
 }
 
 #[test]
 fn stale_snapshot_and_changed_generation_context_cannot_reuse_the_same_table() {
     let base = SessionV1::new(config(PolicyV1::Adaptive)).unwrap();
-    let adapter = valuator(model(&base, &MODALITIES, &stochastic_emit()), target(Some(0.0)));
+    let adapter = valuator(
+        model(&base, &MODALITIES, &stochastic_emit()),
+        target(/*terminal_value*/ Some(0.0)),
+    );
     let original = context(&base);
     let mut stale = original;
     stale.snapshot.version += 1;
     let zero_context = PortfolioJointContextV1 {
-        generation_context: Digest32::ZERO, ..original
+        generation_context: Digest32::ZERO,
+        ..original
     };
     let changed_context = PortfolioJointContextV1 {
-        generation_context: digest("different-decoder-law"), ..original
+        generation_context: digest("different-decoder-law"),
+        ..original
     };
     for (input, error) in [
         (stale, JointPortfolioError::SnapshotMismatch),
-        (zero_context, JointPortfolioError::Owner(PortfolioError::InvalidConfiguration)),
-        (changed_context, JointPortfolioError::Estimation(
-            JointActionTableError::WorldModel(WorldModelError::UnsupportedStateAction),
-        )),
+        (
+            zero_context,
+            JointPortfolioError::Owner(PortfolioError::InvalidConfiguration),
+        ),
+        (
+            changed_context,
+            JointPortfolioError::Estimation(JointActionTableError::WorldModel(
+                WorldModelError::UnsupportedStateAction,
+            )),
+        ),
     ] {
         let mut owner = base.clone();
-        assert_eq!(adapter.choose_joint_emit(&mut owner, input, &control(18)),
-            Err(JointEmissionError::Portfolio(error)));
+        assert_eq!(
+            adapter.choose_joint_emit(&mut owner, input, &control(/*units*/ 18)),
+            Err(JointEmissionError::Portfolio(error))
+        );
         assert_eq!(owner, base);
     }
 }
