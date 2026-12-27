@@ -1,0 +1,214 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_delivery_gate_v1
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, scratch:mutbuf)
+  size:usize = buffer.len(input)
+  room:usize = buffer.len(output)
+  length:usize = const() {"value":12}
+  width:usize = const() {"value":8}
+  ok1:bool = compare.eq(size,length)
+  ok2:bool = compare.ge(room,width)
+  fits:bool = bool.and(ok1,ok2)
+  branch fits parse(input,output) short()
+block parse(i:readbuf,o:mutbuf)
+  j0:usize = const() {"value":0}
+  j1:usize = const() {"value":1}
+  j2:usize = const() {"value":2}
+  j3:usize = const() {"value":3}
+  j4:usize = const() {"value":4}
+  j6:usize = const() {"value":6}
+  j8:usize = const() {"value":8}
+  r:u64 = call(i,j0,j1) {"function":"hr_read"}
+  k:u64 = call(i,j1,j1) {"function":"hr_read"}
+  s:u64 = call(i,j2,j1) {"function":"hr_read"}
+  mode:u64 = call(i,j3,j1) {"function":"hr_read"}
+  u:u64 = call(i,j4,j2) {"function":"hr_read"}
+  n:u64 = call(i,j6,j2) {"function":"hr_read"}
+  f:u64 = call(i,j8,j4) {"function":"hr_read"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  eight:u64 = const() {"value":8}
+  sixteen:u64 = const() {"value":16}
+  scale:u64 = const() {"value":4096}
+  cap:u64 = const() {"value":33554432}
+  total:u64 = int.add.wrap(u,n)
+  c1:bool = compare.ge(r,one)
+  c2:bool = compare.le(r,eight)
+  c3:bool = compare.ge(k,two)
+  c4:bool = compare.le(k,three)
+  c5:bool = compare.ge(s,one)
+  c6:bool = compare.le(s,sixteen)
+  c7:bool = compare.le(mode,two)
+  c8:bool = compare.le(total,scale)
+  c9:bool = compare.eq(n,zero)
+  c10:bool = compare.eq(k,three)
+  c11:bool = compare.le(f,cap)
+  v1:bool = bool.and(c1,c2)
+  v2:bool = bool.and(c3,c4)
+  v3:bool = bool.and(c5,c6)
+  v4:bool = bool.and(c7,c8)
+  v5:bool = bool.or(c9,c10)
+  v6:bool = bool.and(v1,v2)
+  v7:bool = bool.and(v3,v4)
+  v8:bool = bool.and(v5,c11)
+  v9:bool = bool.and(v6,v7)
+  valid:bool = bool.and(v8,v9)
+  branch valid price(o,r,k,s,mode,u,n,f,total) invalid()
+block price(po:mutbuf,pr:u64,pk:u64,ps:u64,pm:u64,pu:u64,pn:u64,pf:u64,pt:u64)
+  a16:u64 = const() {"value":16}
+  a1:u64 = const() {"value":1}
+  d:u64 = const() {"value":4096}
+  dd:u64 = const() {"value":16777216}
+  maxfee:u64 = const() {"value":33554432}
+  f16:u64 = int.mul.wrap(pf,a16)
+  fs:u64 = int.add.wrap(f16,ps)
+  numer:u64 = int.sub.wrap(fs,a1)
+  z:u64 = int.div.checked(numer,ps)
+  c:u64 = int.sub.wrap(d,pt)
+  u2:u64 = int.mul.wrap(pu,pu)
+  n2:u64 = int.mul.wrap(pn,pn)
+  csq:u64 = int.mul.wrap(c,c)
+  s1:u64 = int.add.wrap(u2,n2)
+  s2:u64 = int.add.wrap(csq,dd)
+  sum:u64 = int.add.wrap(s1,s2)
+  inrange:bool = compare.le(z,maxfee)
+  branch inrange choose(po,pr,pk,ps,pm,pu,pn,c,pf,z,sum) decline()
+block choose(co:mutbuf,cr:u64,ck:u64,cs:u64,cm:u64,cu:u64,cn:u64,cc:u64,cf:u64,cz:u64,ct:u64)
+  singleton:u64 = const() {"value":1}
+  last:bool = compare.eq(cr,singleton)
+  branch last exact(co,cu,cn,cc,cz,ct) many(co,cr,ck,cs,cm,cu,cf,cz,ct)
+block exact(eo:mutbuf,eu:u64,en:u64,ec:u64,ez:u64,et:u64)
+  empty:u64 = const() {"value":0}
+  twice:u64 = const() {"value":8192}
+  first:u64 = call(eu,en) {"function":"larger"}
+  largest:u64 = call(ec,first) {"function":"larger"}
+  offset:u64 = int.mul.wrap(largest,twice)
+  charge:u64 = int.add.wrap(offset,ez)
+  worth:bool = compare.lt(charge,et)
+  branch worth save(eo,empty) decline()
+block many(mo:mutbuf,mr:u64,mk:u64,ms:u64,mm:u64,mu:u64,mf:u64,mz:u64,mt:u64)
+  m0:u64 = const() {"value":0}
+  m1:u64 = const() {"value":1}
+  m2:u64 = const() {"value":2}
+  m16:u64 = const() {"value":16}
+  m4096:u64 = const() {"value":4096}
+  t:u64 = int.sub.wrap(mr,m1)
+  tk:u64 = int.mul.wrap(t,mk)
+  y:u64 = int.mul.wrap(tk,m2)
+  du:u64 = int.mul.wrap(mu,m4096)
+  m:u64 = int.mul.wrap(y,du)
+  sub:u64 = int.mul.wrap(du,m2)
+  loss:u64 = int.sub.wrap(mt,sub)
+  rate:u64 = call(mm,mr,ms,t) {"function":"deliver"}
+  raw:u64 = int.mul.wrap(loss,rate)
+  scaled:u64 = int.div.checked(raw,m16)
+  add:u64 = int.mul.wrap(t,mz)
+  combined:u64 = int.add.wrap(scaled,add)
+  common:bool = compare.eq(mm,m0)
+  branch common compare_cost(mo,mr,mk,mz,mz,combined,y,m) compare_cost(mo,mr,mk,mz,mf,combined,y,m)
+block compare_cost(bo:mutbuf,br:u64,bk:u64,bz:u64,ba:u64,bc:u64,by:u64,bm:u64)
+  paid:u64 = int.mul.wrap(br,ba)
+  positive:bool = compare.lt(paid,bc)
+  branch positive shift(bo,bk,bz,bc,paid,by,bm) decline()
+block shift(so:mutbuf,sk:u64,sz:u64,sc:u64,sp:u64,sy:u64,sm:u64)
+  unit:u64 = const() {"value":1}
+  factor:u64 = int.sub.wrap(sk,unit)
+  gap:u64 = int.sub.wrap(sc,sp)
+  w:u64 = int.mul.wrap(factor,gap)
+  small:bool = compare.le(w,sm)
+  branch small accept(so,sk,sz,sy,sm,factor,w) accept(so,sk,sz,sy,sm,factor,sm)
+block accept(ao:mutbuf,ak:u64,az:u64,ay:u64,am:u64,af:u64,aw:u64)
+  square:u64 = const() {"value":16777216}
+  doubled:u64 = int.add.wrap(am,am)
+  residual:u64 = int.sub.wrap(doubled,aw)
+  kw:u64 = int.mul.wrap(ak,aw)
+  left:u64 = int.mul.wrap(kw,residual)
+  yy:u64 = int.mul.wrap(ay,ay)
+  vsq:u64 = int.mul.wrap(yy,square)
+  fz:u64 = int.mul.wrap(af,az)
+  right:u64 = int.mul.wrap(fz,vsq)
+  buy:bool = compare.lt(right,left)
+  branch buy save(ao,aw) decline()
+block save(out:mutbuf,answer:u64)
+  start:usize = const() {"value":0}
+  write:u32 = call(out,start,answer) {"function":"hr_write"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block short()
+  length_error:u32 = const() {"value":102}
+  ret(length_error)
+block invalid()
+  field_error:u32 = const() {"value":100}
+  ret(field_error)
+block decline()
+  no:u32 = const() {"value":1}
+  ret(no)
+end
+
+fn larger(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  more:bool = compare.ge(a,b)
+  branch more finish(a) finish(b)
+block finish(x:u64)
+  ret(x)
+end
+
+fn deliver(mode:u64,r:u64,s:u64,t:u64) -> (u64) effects(trap) entry(entry)
+block entry(mode:u64,r:u64,s:u64,t:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  sixteen:u64 = const() {"value":16}
+  common:bool = compare.eq(mode,zero)
+  per:bool = compare.eq(mode,one)
+  supply:u64 = int.mul.wrap(s,r)
+  other:u64 = int.mul.wrap(t,sixteen)
+  take:u64 = call(supply,other) {"function":"larger"}
+  bound:u64 = int.sub.wrap(take,other)
+  branch common finish(sixteen) check(per,s,bound)
+block check(isper:bool,v:u64,h:u64)
+  branch isper finish(v) finish(h)
+block finish(value:u64)
+  ret(value)
+end
+
+fn hr_read(input:readbuf, offset:usize, width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf, offset:usize, width:usize)
+  zero:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  jump loop(input,offset,width,zero,empty,empty)
+block loop(li:readbuf,lp:usize,lw:usize,ln:usize,ls:u64,lv:u64)
+  raw:u8 = buffer.load(li,lp)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  part:u64 = int.shl.checked(byte,ls)
+  value:u64 = bit.or(lv,part)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(ls,eight)
+  done:bool = compare.eq(next,lw)
+  branch done finish(value) loop(li,next_at,lw,next,next_shift,value)
+block finish(result:u64)
+  ret(result)
+end
+
+fn hr_write(output:mutbuf, offset:usize, value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf, offset:usize, value:u64)
+  zero:usize = const() {"value":0}
+  jump loop(output,offset,value,zero)
+block loop(lo:mutbuf,lp:usize,lv:u64,ln:usize)
+  byte:u8 = int.cast(lv) {"mode":"wrap"}
+  _ = buffer.store(lo,lp,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ln,one)
+  next_at:usize = int.add.wrap(lp,one)
+  width:usize = const() {"value":8}
+  shift:u64 = const() {"value":8}
+  remain:u64 = int.shr.checked(lv,shift)
+  done:bool = compare.eq(next,width)
+  branch done finish() loop(lo,next_at,remain,next)
+block finish()
+  result:u32 = const() {"value":0}
+  ret(result)
+end
