@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE110.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/f008314ab5511b2a3538014df3917f98f4899f84/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE115.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/f008314ab5511b2a3538014df3917f98f4899f84/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -259,6 +259,8 @@
 [有依赖的工具](SDK_ORDER.md) 在本地 SDK 跑完 219 个偏序。重复同一偏好仍放弃 85 项，按环追问 45 次后全部完成。仅凭训练证据不能排除四项任务改变规则。
 
 [补问规模](ORDER_SCALE.md) 证明了只用第一轮偏好就能预选最少的一批问题，验收时仍只用成功记录。枚举六工具全部 130,023 个偏序，最少 97,630 次，逐环需 125,391 次。
+
+[00:30 复核](UPDATE115.md)核对 98 份变动文档与 22 份数表。原生回路增加分片有 12/32 种净退步。秩五通过指定编辑，未保护的另一任务有 31/48 次改变。
 
 ## 阻碍真实部署的证据缺口
 
