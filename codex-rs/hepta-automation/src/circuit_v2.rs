@@ -1796,6 +1796,7 @@ fn corrupt(message: impl Into<String>) -> TaskFlowError {
 mod tests {
     use super::*;
     use crate::CircuitEdgeV1;
+    use crate::CircuitGraphV1;
     use crate::CircuitNodeV1;
 
     fn digest(label: &str) -> Sha256Digest {
@@ -1807,19 +1808,21 @@ mod tests {
             "compat",
             1,
             None,
-            "observe",
-            vec![
-                CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
-                CircuitNodeV1::new("decide", CircuitNodeRoleV1::Decide),
-                CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
-                CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
-            ],
-            vec![
-                CircuitEdgeV1::new("observe", "decide"),
-                CircuitEdgeV1::new("decide", "success"),
-                CircuitEdgeV1::new("decide", "failure"),
-            ],
-            vec![],
+            CircuitGraphV1 {
+                entry_node: "observe".to_owned(),
+                nodes: vec![
+                    CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
+                    CircuitNodeV1::new("decide", CircuitNodeRoleV1::Decide),
+                    CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
+                    CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
+                ],
+                edges: vec![
+                    CircuitEdgeV1::new("observe", "decide"),
+                    CircuitEdgeV1::new("decide", "success"),
+                    CircuitEdgeV1::new("decide", "failure"),
+                ],
+                capability_set: vec![],
+            },
             digest("route"),
             digest("parameters"),
             digest("resources"),
