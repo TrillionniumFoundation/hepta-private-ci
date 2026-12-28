@@ -173,14 +173,20 @@ impl ProductTrustFixture {
             signature: [0_u8; 64],
         };
         manifest.signature = root
-            .sign(&manifest.signing_bytes().expect("manifest signing bytes"))
+            .sign(
+                &manifest
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("manifest signing bytes: {error:?}")),
+            )
             .to_bytes();
-        let manifest_bytes = manifest.encode().expect("canonical manifest");
+        let manifest_bytes = manifest
+            .encode()
+            .unwrap_or_else(|error| panic!("canonical manifest: {error:?}"));
         let registry = VerifiedCompactionTrustRegistryV1::verify(
             root.verifying_key().to_bytes(),
             &manifest_bytes,
         )
-        .expect("verified registry");
+        .unwrap_or_else(|error| panic!("verified registry: {error:?}"));
         Self {
             now,
             root,
@@ -210,7 +216,7 @@ fn snapshot_key(compact_generation: u64, frontier: u64) -> CognitiveSnapshotKeyV
         compact_checkpoint_generation: generation(compact_generation),
         prompt_registry_revision: revision(frontier),
         retrieval_profile_digest: codex_hepta_memory::sqlite_owner_retrieval_policy_v1()
-            .expect("existing retrieval policy")
+            .unwrap_or_else(|error| panic!("existing retrieval policy: {error:?}"))
             .digest(),
         encoder_preprocessor_digest: digest("encoder:e2e"),
         authority_epoch: frontier,
@@ -219,7 +225,7 @@ fn snapshot_key(compact_generation: u64, frontier: u64) -> CognitiveSnapshotKeyV
         template_digest: digest("template:e2e"),
         tool_schema_digest: digest("tools:e2e"),
     })
-    .expect("snapshot key")
+    .unwrap_or_else(|error| panic!("snapshot key: {error:?}"))
 }
 
 fn record(record_id: &str, revision_value: u64) -> MemoryRecord {
@@ -273,7 +279,8 @@ pub(super) fn sealed_publication(
             tokenization_receipt: tokenization_receipt(fixture, record.record_digest(), 64, 8),
             retention_reason_digest: digest(&format!("reason:{record_id}")),
             record,
-            retention_priority: u32::try_from(record_ids.len() - index).expect("priority"),
+            retention_priority: u32::try_from(record_ids.len() - index)
+                .unwrap_or_else(|error| panic!("priority: {error:?}")),
             encoded_bytes: 64,
             token_count: 8,
         });
@@ -282,16 +289,21 @@ pub(super) fn sealed_publication(
         generation(checkpoint_generation + 20),
         heads.into_values().collect(),
     )
-    .expect("source memory snapshot");
+    .unwrap_or_else(|error| panic!("source memory snapshot: {error:?}"));
     let policy = CompactionPolicyV2 {
         policy_id: id("policy:e2e"),
         algorithm_digest: digest("algorithm:e2e"),
         compatibility_digest: digest("compatibility:e2e"),
         tokenizer_digest: fixture.tokenizer.tokenizer_digest,
         tokenizer_implementation_digest: fixture.tokenizer.enrollment.implementation_digest,
-        maximum_retained_records: u32::try_from(record_ids.len()).expect("record limit"),
-        maximum_retained_bytes: u64::try_from(record_ids.len()).expect("records") * 64,
-        maximum_retained_tokens: u64::try_from(record_ids.len()).expect("records") * 8,
+        maximum_retained_records: u32::try_from(record_ids.len())
+            .unwrap_or_else(|error| panic!("record limit: {error:?}")),
+        maximum_retained_bytes: u64::try_from(record_ids.len())
+            .unwrap_or_else(|error| panic!("records: {error:?}"))
+            * 64,
+        maximum_retained_tokens: u64::try_from(record_ids.len())
+            .unwrap_or_else(|error| panic!("records: {error:?}"))
+            * 8,
         maximum_payload_bytes: 4_096,
         maximum_payload_tokens: 512,
         protected_record_ids: vec![id(record_ids[0])],
@@ -322,8 +334,8 @@ pub(super) fn sealed_publication(
     let payload_tokenization_receipt = tokenization_receipt(
         fixture,
         payload_digest,
-        u64::try_from(payload.len()).expect("payload bytes"),
-        u64::try_from(payload.len()).expect("payload tokens"),
+        u64::try_from(payload.len()).unwrap_or_else(|error| panic!("payload bytes: {error:?}")),
+        u64::try_from(payload.len()).unwrap_or_else(|error| panic!("payload tokens: {error:?}")),
     );
     let mut semantic_payload = CompactionSemanticPayloadV2 {
         source_snapshot_digest: source_snapshot.vector_digest,
@@ -376,7 +388,7 @@ pub(super) fn sealed_publication(
         inputs: inputs.clone(),
         verification_time_unix_seconds: fixture.now,
     })
-    .expect("qualified candidate");
+    .unwrap_or_else(|error| panic!("qualified candidate: {error:?}"));
     let mut qualification = CompactionQualificationV2 {
         tokenizer_implementation_digest: fixture.tokenizer.enrollment.implementation_digest,
         tokenizer_attestation_digest: fixture.tokenizer.enrollment.attestation_digest,
@@ -423,11 +435,11 @@ pub(super) fn sealed_publication(
         evaluation_receipt: &evaluation_receipt,
         verification_time_unix_seconds: fixture.now,
     })
-    .expect("qualified proof");
+    .unwrap_or_else(|error| panic!("qualified proof: {error:?}"));
     proof
         .witness
         .verify_proof(&proof.proof)
-        .expect("proof reconstruction");
+        .unwrap_or_else(|error| panic!("proof reconstruction: {error:?}"));
 
     let mut token_accounting_receipt = SignedCompactionTokenAccountingV1 {
         schema_version: 1,
@@ -449,7 +461,7 @@ pub(super) fn sealed_publication(
         .sign(
             &token_accounting_receipt
                 .signing_bytes()
-                .expect("token batch signing bytes"),
+                .unwrap_or_else(|error| panic!("token batch signing bytes: {error:?}")),
         )
         .to_bytes();
 
@@ -473,7 +485,7 @@ pub(super) fn sealed_publication(
         &fixture.registry,
         fixture.now,
     )
-    .expect("sealed publication")
+    .unwrap_or_else(|error| panic!("sealed publication: {error:?}"))
 }
 
 use std::fs;
@@ -525,7 +537,7 @@ use crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1;
 pub(super) fn actual_now() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .expect("test wall clock")
+        .unwrap_or_else(|error| panic!("test wall clock: {error:?}"))
         .as_secs()
 }
 
@@ -537,16 +549,27 @@ pub(super) struct ExternalFixture {
 
 impl ExternalFixture {
     pub(super) fn context(&self) -> RetrievalExecutionContextV1 {
-        self.context.lock().expect("fixture context").clone()
+        self.context
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture context: {error:?}"))
+            .clone()
     }
 
     pub(super) fn replace(&self, context: RetrievalExecutionContextV1) {
-        context.validate().expect("valid explicit external fixture");
-        *self.context.lock().expect("fixture context") = context;
+        context
+            .validate()
+            .unwrap_or_else(|error| panic!("valid explicit external fixture: {error:?}"));
+        *self
+            .context
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture context: {error:?}")) = context;
     }
 
     pub(super) fn threads(&self) -> Vec<ThreadId> {
-        self.threads.lock().expect("fixture call threads").clone()
+        self.threads
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture call threads: {error:?}"))
+            .clone()
     }
 }
 
@@ -561,7 +584,7 @@ impl CurrentMemoryRetrievalContext for ExternalFixture {
         }
         self.threads
             .lock()
-            .expect("fixture call threads")
+            .unwrap_or_else(|error| panic!("fixture call threads: {error:?}"))
             .push(std::thread::current().id());
         Ok(self.context())
     }
@@ -582,17 +605,21 @@ pub(super) fn context_from_publication(
         objective_digest: digest("fixture:external-objective"),
         approved_context_digest: publication.candidate().source_memory_snapshot_digest(),
         cue_profile_digest: sqlite_owner_cue_profile_digest(),
-        retrieval_policy: sqlite_owner_retrieval_policy_v1().expect("existing retrieval policy"),
+        retrieval_policy: sqlite_owner_retrieval_policy_v1()
+            .unwrap_or_else(|error| panic!("existing retrieval policy: {error:?}")),
         engram_snapshot: EngramSnapshotV1::new(
             vector.digest(),
             digest("fixture:external-engram"),
             Vec::new(),
             Vec::new(),
         )
-        .expect("valid explicitly external graph"),
-        dynamics_policy: EngramDynamicsPolicyV1::product_default().expect("existing dynamics"),
+        .unwrap_or_else(|error| panic!("valid explicitly external graph: {error:?}")),
+        dynamics_policy: EngramDynamicsPolicyV1::product_default()
+            .unwrap_or_else(|error| panic!("existing dynamics: {error:?}")),
     };
-    context.validate().expect("valid complete external context");
+    context
+        .validate()
+        .unwrap_or_else(|error| panic!("valid complete external context: {error:?}"));
     context
 }
 
@@ -744,16 +771,15 @@ impl Fixture {
             context: Mutex::new(context_from_publication(&first, true)),
             threads: Mutex::new(Vec::new()),
         });
-        let observer = SqlitePoolOptions::new()
-            .max_connections(1)
-            .connect_with(
-                database_url
-                    .parse::<SqliteConnectOptions>()
-                    .expect("SQLite observation URL")
-                    .read_only(true),
-            )
-            .await
-            .expect("read-only original owner observer");
+        let observer = codex_state::SqliteConfig::open_test_fixture_pool(
+            SqlitePoolOptions::new().max_connections(1),
+            database_url
+                .parse::<SqliteConnectOptions>()
+                .expect("SQLite observation URL")
+                .read_only(true),
+        )
+        .await
+        .expect("read-only original owner observer");
         Self {
             _temp: temp,
             config: Some(config),
@@ -783,11 +809,16 @@ impl Fixture {
             .vector
             .prompt_registry_revision;
         let mut registry = DurablePromptRegistry::open_state_dir(&registry_path, 64)
-            .expect("actual durable Prompt registry");
+            .unwrap_or_else(|error| panic!("actual durable Prompt registry: {error:?}"));
         // Advance only through its real registration API before handing the
         // sole owner to the product pipeline. No manifest is relabelled.
         for index in 0..target.get() {
-            if registry.registry().expect("Prompt state").revision() == target {
+            if registry
+                .registry()
+                .unwrap_or_else(|error| panic!("Prompt state: {error:?}"))
+                .revision()
+                == target
+            {
                 break;
             }
             registry
@@ -802,20 +833,25 @@ impl Fixture {
                     source: FactorSource::GovernedInternal,
                     lifecycle: Lifecycle::Draft,
                 })
-                .expect("actual Prompt registration");
+                .unwrap_or_else(|error| panic!("actual Prompt registration: {error:?}"));
         }
         assert_eq!(
-            registry.registry().expect("Prompt state").revision(),
+            registry
+                .registry()
+                .unwrap_or_else(|error| panic!("Prompt state: {error:?}"))
+                .revision(),
             target
         );
         drop(registry);
         let pipeline =
             AgentdPromptPipelineOwner::open_state_dirs(&registry_path, &runtime_path, 64)
-                .expect("retain that exact original Prompt owner");
+                .unwrap_or_else(|error| {
+                    panic!("retain that exact original Prompt owner: {error:?}")
+                });
         assert_eq!(
             pipeline
                 .current_registry()
-                .expect("Prompt CURRENT")
+                .unwrap_or_else(|error| panic!("Prompt CURRENT: {error:?}"))
                 .revision,
             target
         );
@@ -831,7 +867,7 @@ impl Fixture {
                 1,
             )
             .await
-            .expect("actual async Compact composition"),
+            .unwrap_or_else(|error| panic!("actual async Compact composition: {error:?}")),
         )
     }
 
@@ -847,7 +883,7 @@ impl Fixture {
         self.compact
             .publish_checkpoint("second", &publication, self.trust.now + 500, actual_now())
             .await
-            .expect("real successor publication");
+            .unwrap_or_else(|error| panic!("real successor publication: {error:?}"));
         publication
     }
 
@@ -860,18 +896,27 @@ impl Fixture {
             .entries
             .iter_mut()
             .find(|entry| entry.enrollment.role == CompactionTrustRoleV1::Evaluator)
-            .expect("original evaluator")
+            .unwrap_or_else(|| panic!("original evaluator"))
             .enrollment
             .revoked_at_unix_seconds = Some(now);
         manifest.signature = self
             .trust
             .root
-            .sign(&manifest.signing_bytes().expect("manifest bytes"))
+            .sign(
+                &manifest
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("manifest bytes: {error:?}")),
+            )
             .to_bytes();
         self.compact
-            .install_successor_manifest(&manifest.encode().expect("canonical manifest"), now)
+            .install_successor_manifest(
+                &manifest
+                    .encode()
+                    .unwrap_or_else(|error| panic!("canonical manifest: {error:?}")),
+                now,
+            )
             .await
-            .expect("actual signed revocation");
+            .unwrap_or_else(|error| panic!("actual signed revocation: {error:?}"));
     }
 
     pub(super) async fn snapshot(&self) -> OwnerSnapshot {
@@ -899,14 +944,14 @@ async fn snapshot(pool: &SqlitePool) -> OwnerSnapshot {
     )
     .fetch_all(pool)
     .await
-    .expect("complete application schema");
+    .unwrap_or_else(|error| panic!("complete application schema: {error:?}"));
     let names: Vec<String> = sqlx::query_scalar(
         "SELECT name FROM sqlite_schema
          WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
     )
     .fetch_all(pool)
     .await
-    .expect("application tables");
+    .unwrap_or_else(|error| panic!("application tables: {error:?}"));
     let mut tables = Vec::with_capacity(names.len());
     for name in names {
         let mut column_query = sqlx::QueryBuilder::<sqlx::Sqlite>::new("PRAGMA table_info(");
@@ -915,9 +960,12 @@ async fn snapshot(pool: &SqlitePool) -> OwnerSnapshot {
             .build()
             .fetch_all(pool)
             .await
-            .expect("application columns")
+            .unwrap_or_else(|error| panic!("application columns: {error:?}"))
             .into_iter()
-            .map(|row| row.try_get("name").expect("column name"))
+            .map(|row| {
+                row.try_get("name")
+                    .unwrap_or_else(|error| panic!("column name: {error:?}"))
+            })
             .collect();
         assert!(!columns.is_empty());
         let mut row_query = sqlx::QueryBuilder::<sqlx::Sqlite>::new("SELECT ");
@@ -935,11 +983,14 @@ async fn snapshot(pool: &SqlitePool) -> OwnerSnapshot {
             .build()
             .fetch_all(pool)
             .await
-            .expect("complete application rows")
+            .unwrap_or_else(|error| panic!("complete application rows: {error:?}"))
             .into_iter()
             .map(|row| {
                 (0..columns.len())
-                    .map(|index| row.try_get(index).expect("exact SQLite value"))
+                    .map(|index| {
+                        row.try_get(index)
+                            .unwrap_or_else(|error| panic!("exact SQLite value: {error:?}"))
+                    })
                     .collect()
             })
             .collect();

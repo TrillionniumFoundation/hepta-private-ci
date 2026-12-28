@@ -27,7 +27,8 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+    StableId::new(value.to_owned())
+        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -123,9 +124,12 @@ fn activate(trust: LearningEvidenceTrustV1, now: u64) -> ActivatedLearningTrustV
         signature: [0; 64],
     };
     distribution.signature = root_key
-        .sign(&distribution.signing_bytes().unwrap())
+        .sign(&distribution.signing_bytes().unwrap_or_else(|error| {
+            panic!("called `Result::unwrap()` on an `Err` value: {error:?}")
+        }))
         .to_bytes();
-    activate_learning_trust(&root, distribution, None, now).unwrap()
+    activate_learning_trust(&root, distribution, None, now)
+        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"))
 }
 
 fn fixture_evaluator_key() -> SigningKey {
@@ -232,8 +236,10 @@ pub(super) fn evidence_fixture(
         },
         roles.clone(),
     )
-    .unwrap();
-    let holdout_use = FinalHoldoutRegistry::new().consume(&frozen_plan).unwrap();
+    .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
+    let holdout_use = FinalHoldoutRegistry::new()
+        .consume(&frozen_plan)
+        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
 
     let bundle = IndependentEvaluationBundleV1 {
         evaluation_id: id("evaluation"),
@@ -275,7 +281,8 @@ pub(super) fn evidence_fixture(
     let trust = trust_fixture(objective_digest, now);
     let verifier = trust.verifier();
 
-    let payload = evaluation_signing_payload_v2(&bundle, &roles).unwrap();
+    let payload = evaluation_signing_payload_v2(&bundle, &roles)
+        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
     let evidence = SignedEvaluationEvidenceV1 {
         generator_plan: sign(
             verifier,
@@ -295,7 +302,8 @@ pub(super) fn evidence_fixture(
         ),
     };
 
-    let payload = intelligence_evaluation_binding_payload_v1(binding, &evidence).unwrap();
+    let payload = intelligence_evaluation_binding_payload_v1(binding, &evidence)
+        .unwrap_or_else(|error| panic!("called `Result::unwrap()` on an `Err` value: {error:?}"));
     let use_attestation = sign(
         verifier,
         &evaluator,

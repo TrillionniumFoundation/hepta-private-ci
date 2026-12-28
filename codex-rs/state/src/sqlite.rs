@@ -32,6 +32,9 @@ use std::time::Instant;
 mod commit_guard;
 #[path = "sqlite_owner_pool.rs"]
 mod owner_pool;
+#[cfg(any(test, feature = "test-support"))]
+#[path = "sqlite_test_support.rs"]
+mod test_support;
 
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
