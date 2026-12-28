@@ -264,6 +264,84 @@ async fn adopt_and_use() -> TestResult<()> {
             .collect()
     };
     let before_raw = journal()?;
+    let uncovered = host
+        .handle
+        .call(SharedTerminalRuntimeRequestV1::AdoptPolicy {
+            expected: baseline.revision().clone(),
+            host: Arc::clone(&replacement.host),
+            prepared: Box::new(replacement.prepared.clone()),
+            model: trained.model.clone(),
+            sensor: owners::id("canonical.trained-state")?,
+            action: owners::id("abstain")?,
+        })
+        .await;
+    // Observe the next covered call even when the first refusal has the wrong
+    // shape, so the regression records actual resident loss before asserting.
+    let covered = host
+        .handle
+        .call(SharedTerminalRuntimeRequestV1::Predict {
+            model: trained.model.clone(),
+            sensor: owners::id("canonical.trained-state")?,
+            action: owners::id("read")?,
+        })
+        .await;
+    let covered_value = match &covered {
+        Ok(SharedTerminalRuntimeReplyV1::Prediction(value)) => Some(value.value.raw()),
+        _ => None,
+    };
+    evidence(
+        "adoption",
+        serde_json::json!({
+            "stage":"uncovered-adoption-resident-probe",
+            "expected_revision":baseline.revision().revision(),
+            "selected_revision":owner.snapshot()?.revision().revision(),
+            "selected_model":owner.snapshot()?.revision().model_artifact_digest().to_string(),
+            "adoption_error":uncovered.as_ref().err().map(ToString::to_string),
+            "covered_prediction_error":covered.as_ref().err().map(ToString::to_string),
+            "covered_value_raw":covered_value,
+            "journal_changed":journal()? != before_raw,
+        }),
+    )?;
+    assert_eq!(journal()?, before_raw);
+    assert_eq!(host.records().await?, before_rejection);
+    let current_selection = owner.snapshot()?;
+    let current_revision = current_selection.revision();
+    assert_eq!(
+        (
+            current_revision.revision(),
+            current_revision.generation(),
+            current_revision.model_artifact_digest(),
+        ),
+        (
+            selected.revision().revision(),
+            selected.revision().generation(),
+            selected.revision().model_artifact_digest(),
+        ),
+    );
+    assert!(Arc::ptr_eq(current_selection.host(), selected.host()));
+    assert_eq!(current_selection.qualification(), selected.qualification());
+    let current_handoff = current_selection.handoff().ok_or("original handoff")?;
+    assert_eq!(
+        (
+            current_handoff.prepared_digest,
+            current_handoff.profile_qualification_payload_digest,
+            current_handoff.dataset_digest,
+            current_handoff.learning_head,
+            current_handoff.admitted_at,
+        ),
+        (
+            receipt.prepared_digest,
+            receipt.profile_qualification_payload_digest,
+            receipt.dataset_digest,
+            receipt.learning_head,
+            receipt.admitted_at,
+        ),
+    );
+    assert!(matches!(
+        uncovered,
+        Err(SharedTerminalRuntimeErrorV1::UncoveredCell { .. })
+    ));
+    assert_eq!(covered_value, Some(FixedQ32::ONE.raw()));
     let historical = host
         .handle
         .call(SharedTerminalRuntimeRequestV1::HistoricalDecision {
@@ -390,6 +468,85 @@ async fn adopt_and_use() -> TestResult<()> {
             "next_outcome":"censored","model_authority":"DENY_ALL"
         }),
     )?;
+    let replay_source = host
+        .source
+        .read_shared_experience(
+            &codex_hepta_memory::FederationConsumerAccess::new(
+                host.identity.agent_id.clone(),
+                codex_hepta_memory::workspace_binding_digest(&host.identity.workspace),
+            ),
+            &host.policy,
+            &codex_hepta_memory::SharedExperiencePurposeV1::Replay {
+                parameter_scope: "native.terminal".into(),
+                artifact_consumer: host.identity.agent_id.clone(),
+            },
+        )
+        .await?;
+    let current_journal = || -> TestResult<Vec<Vec<u8>>> {
+        ["ledger", "witness"]
+            .into_iter()
+            .map(|name| Ok(std::fs::read(host.root.path().join("learning").join(name))?))
+            .collect()
+    };
+    let before_revoked_probe = current_journal()?;
+    host.source
+        .revoke_shared_experience(
+            &codex_hepta_memory::CognitiveAccess::agent_private(
+                host.source.owner_agent_id().clone(),
+            ),
+            &replay_source,
+        )
+        .await?;
+    let revoked = host
+        .handle
+        .call(SharedTerminalRuntimeRequestV1::AdoptPolicy {
+            expected: baseline.revision().clone(),
+            host: Arc::clone(&replacement.host),
+            prepared: Box::new(replacement.prepared.clone()),
+            model: trained.model.clone(),
+            sensor: owners::id("canonical.trained-state")?,
+            action: owners::id("abstain")?,
+        })
+        .await;
+    let discarded = host
+        .handle
+        .call(SharedTerminalRuntimeRequestV1::Predict {
+            model: trained.model.clone(),
+            sensor: owners::id("canonical.trained-state")?,
+            action: owners::id("read")?,
+        })
+        .await;
+    evidence(
+        "adoption",
+        serde_json::json!({
+            "stage":"revoked-source-adoption-refusal",
+            "adoption_error":revoked.as_ref().err().map(ToString::to_string),
+            "covered_prediction_error":discarded.as_ref().err().map(ToString::to_string),
+            "selected_revision":owner.snapshot()?.revision().revision(),
+            "journal_changed":current_journal()? != before_revoked_probe,
+        }),
+    )?;
+    assert!(matches!(
+        revoked,
+        Err(SharedTerminalRuntimeErrorV1::Cell(
+            SharedTerminalCellError::Source(_)
+        ))
+    ));
+    assert!(matches!(
+        discarded,
+        Err(SharedTerminalRuntimeErrorV1::Binding(
+            "model is not resident"
+        ))
+    ));
+    assert_eq!(current_journal()?, before_revoked_probe);
+    assert_eq!(
+        owner.snapshot()?.revision().revision(),
+        selected.revision().revision()
+    );
+    assert_eq!(
+        owner.snapshot()?.revision().model_artifact_digest(),
+        model_digest
+    );
     host.shutdown().await;
     Ok(())
 }

@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use codex_hepta_bellman_operator::TabularPayloadError;
 use codex_hepta_types::StableId;
 use tokio_util::sync::CancellationToken;
 
@@ -16,6 +17,7 @@ use crate::AgentdState;
 use crate::PreparedAgentdIntuitionDecisionV3;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
+use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 
 impl SharedTerminalRuntimeOwnerV1 {
     #[allow(clippy::too_many_arguments)]
@@ -46,7 +48,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         // Revalidate original source permissions, the dataset and the real
         // artifact registry/payload before admitting a resident model.
-        tokio::select! {
+        let prediction = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Err(SharedTerminalRuntimeErrorV1::NotReady),
             prediction = self.replay.predict_with_ledger_check(
@@ -62,8 +64,22 @@ impl SharedTerminalRuntimeOwnerV1 {
                         candidate.revalidate_ledger(writer, clock.now()?)
                     }).map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
                 },
-            ) => { prediction?; }
+            ) => prediction,
+        };
+        if matches!(
+            &prediction,
+            Err(SharedTerminalCellError::Publication(
+                SharedTerminalPublicationErrorV1::Payload(TabularPayloadError::UnsupportedCell)
+            ))
+        ) {
+            // The original source and registry checks succeeded, and the inner
+            // payload cache retained this valid model. Restore its outer handle
+            // too; lack of a requested cell must not revoke other learned cells.
+            self.models.push(resident);
+            return Err(SharedTerminalRuntimeErrorV1::UncoveredCell { sensor, action });
         }
+        // Source, registry and admission failures still discard the resident.
+        prediction?;
         let adoption = owner.adopt(
             expected,
             host,
