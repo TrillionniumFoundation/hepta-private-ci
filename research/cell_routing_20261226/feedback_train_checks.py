@@ -14,7 +14,7 @@ def check(ok,msg):
         raise ArithmeticError(msg)
 
 
-def audit(trainer,reader):
+def audit(trainer,reader,capture=None):
     train,read=Train(trainer),Readout(reader)
     rng=random.Random(285285)
     totals=[0]*4
@@ -135,6 +135,8 @@ def audit(trainer,reader):
     a,b=[unpack_from("<36h",m,168) for m in (start,model)]
     jump=[sum(abs(x-y) for x,y in zip(a[j::4],b[j::4],strict=True)) for j in range(4)]
     check(all(updates) and all(by_step) and max(jump)>3,"coverage or displacement")
+    if capture is not None:
+        capture(model)
     return dict(editor_calls=totals,candidates=totals[0]*216,rows_or_stay=updates,
                 deltas_minus3_to_3=by_step,loss_decrease=aggregate,examples=witness,
                 trajectory_steps=256,final_to_initial_l1=jump,extra_state_checks=3*totals[0],
