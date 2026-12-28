@@ -1,0 +1,93 @@
+--- V1/README_ZH.md
++++ V1R1/README_ZH.md
+@@ -1,4 +1,6 @@
+-# portable 两个保存 owner 的严格值桥（SOURCE ONLY）
++# portable 两个保存 owner 的严格值桥 V1R1（SOURCE ONLY）
++
++V1 保留为不可改的历史源码，其 outer 的 PROCESS／RECEIPT 普通 float 无法通过整数／显式词投影，数学即使成功也不能正常封口。V1R1 仅在运行元数据入口把五个实际计时／CPU float 保全为显式有限 binary64 `f64_le` 原字；它们是秒单位测量，不是数值区间界。`words.canonical_json` 的严格类型门、整数区间核心、科学矩阵、预算均不改。run key 独立为 v1r1，来源与精确差分在 revision/；此修复未执行任何候选或区间函数。
+ 
+ 本包把已发表portable policy-only图的两组保存owner接到有界整数区间评估：固定48训练行、完整21节点/21路径、原费用位置、全J/H context CE。不重新训练、生成、量化、差分或读新目标。
+ 
+--- V1/source/profile.py
++++ V1R1/source/profile.py
+@@ -1,6 +1,6 @@
+ """Fixed, new interval-evaluation profile. No work is performed at import."""
+ SCHEMA = 'ndu.portable-strict-word-values.v1'
+-KEY = 'ndu-portable-strict-word-values-29c21622-v1'
++KEY = 'ndu-portable-strict-word-values-29c21622-v1r1'
+ Q = 192
+ EXP_TERMS = 128
+ EXP_SQUARINGS = 6
+--- V1/source/run_once.py
++++ V1R1/source/run_once.py
+@@ -11,11 +11,13 @@
+ import resource
+ import shutil
+ import signal
++import struct
+ import sys
+ import time
+ import traceback
+ import profile as P
+ import journal
++from words import Word
+ 
+ class MathematicalDeadline(TimeoutError):
+     pass
+@@ -37,6 +39,17 @@
+ 
+ def failure(exc):
+     return {'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
++
++def measurement_word(value):
++    """Preserve a finite runtime measurement's original F64 bits, not a bound.
++
++    Only this outer metadata adapter accepts Python floats. Strict arithmetic
++    inputs and canonical_json remain unchanged and continue to reject them.
++    Word rejects NaN/infinity without evaluating a numerical model.
++    """
++    if type(value) is not float:
++        raise TypeError('Runtime measurement must be its original binary64 value')
++    return Word(struct.pack('<d',value).hex())
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+@@ -140,12 +153,13 @@
+         except BaseException as exc:
+             closing_errors.append({'stage':'source-after','error':failure(exc)})
+         process={'schema':'ndu.portable-strict-values.process.v1',
+-                 'math_wall_seconds':math_end-started,
++                 'math_wall_seconds':measurement_word(math_end-started),
+                  'math_deadline_seconds':P.MATH_SECONDS,
+-                 'closing_deadline_offset':close_deadline-started,
+-                 'cpu_user_seconds':resource.getrusage(resource.RUSAGE_SELF).ru_utime,
+-                 'cpu_system_seconds':resource.getrusage(resource.RUSAGE_SELF).ru_stime,
++                 'closing_deadline_offset':measurement_word(close_deadline-started),
++                 'cpu_user_seconds':measurement_word(resource.getrusage(resource.RUSAGE_SELF).ru_utime),
++                 'cpu_system_seconds':measurement_word(resource.getrusage(resource.RUSAGE_SELF).ru_stime),
+                  'max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++                 'measurement_encoding':'finite original binary64 f64_le words; seconds are measurements, not strict bounds',
+                  'complete_matrix_returned':result is not None,'math_error':error,
+                  'closing_errors_before_archive':closing_errors}
+         try:
+@@ -170,7 +184,8 @@
+                  'source_manifest_sha256':hashlib.sha256(manifest_bytes).hexdigest(),
+                  'binding_sha256':hashlib.sha256(binding_bytes).hexdigest(),
+                  'key':P.KEY,'error':error,'closing_errors':closing_errors,
+-                 'archive':preservation,'elapsed_seconds':time.monotonic()-started,
++                 'archive':preservation,'elapsed_seconds':measurement_word(time.monotonic()-started),
++                 'measurement_encoding':'finite original binary64 f64_le words; elapsed_seconds is a measurement, not a strict bound',
+                  'deadline_scope':'same min(entry+540, math_end+60), including this receipt',
+                  'performance_or_improvement_gate_required_for_evaluation_success':False,
+                  'automatic_retry_or_adoption':False}
+--- V1/templates/RUN_BINDING.template.json
++++ V1R1/templates/RUN_BINDING.template.json
+@@ -11,7 +11,7 @@
+     "records/INDEX.json": "/workspace/scratch/29c21622cfa1/root_portable_colab_v1r2_actual/archive_recovered/records/INDEX.json",
+     "records/RETURNS.bin": "/workspace/scratch/29c21622cfa1/root_portable_colab_v1r2_actual/archive_recovered/records/RETURNS.bin"
+   },
+-  "key": "ndu-portable-strict-word-values-29c21622-v1",
++  "key": "ndu-portable-strict-word-values-29c21622-v1r1",
+   "root_launch_scope": "one new fixed interval numerical evaluation; not training or old-science replay",
+   "schema": "ndu.portable-strict-values.run-binding.v1",
+   "source_manifest_sha256": null
