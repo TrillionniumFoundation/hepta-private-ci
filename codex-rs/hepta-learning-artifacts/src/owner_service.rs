@@ -141,6 +141,7 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
         let recovery_required = recovery.first().cloned();
+        host.retain_withdrawal_frontier(&config.withdrawal_registry, config.storage_binding)?;
         Ok(Self {
             host,
             withdrawal_registry: config.withdrawal_registry,
@@ -172,6 +173,9 @@ impl LearningArtifactOwnerService {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, LearningArtifactOwnerServiceError> {
+        if self.draining {
+            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
+        }
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -192,6 +196,9 @@ impl LearningArtifactOwnerService {
         view: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<(), LearningArtifactOwnerServiceError> {
+        if self.draining {
+            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
+        }
         if let Some(operation_id) = &self.recovery_required {
             return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
                 operation_id.clone(),
@@ -268,8 +275,10 @@ impl LearningArtifactOwnerService {
         Ok(())
     }
 
-    /// Install a same-scope monotonic prefix extension. Authentication and
-    /// durable distribution of this frontier are host duties.
+    /// Retain a same-scope monotonic prefix extension under the writer fence
+    /// before installing it. Reopen requires the supplied source frontier to
+    /// include every retained exact prefix. Authentication, independent retention
+    /// and distribution of the source frontier remain host duties.
     pub fn install_withdrawal_frontier(
         &mut self,
         next: DatasetWithdrawalRegistry,
@@ -286,6 +295,15 @@ impl LearningArtifactOwnerService {
             || &next_snapshot.records()[..current.records().len()] != current.records()
         {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
+        }
+        if let Err(error) = self
+            .host
+            .retain_withdrawal_frontier(&next, self.storage_binding)
+        {
+            // A failed durable admission cannot leave this process accepting
+            // work against its older in-memory source frontier.
+            self.draining = true;
+            return Err(error.into());
         }
         self.withdrawal_registry = next;
         Ok(())

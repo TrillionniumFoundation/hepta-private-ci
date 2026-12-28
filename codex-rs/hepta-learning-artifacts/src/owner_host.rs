@@ -60,6 +60,9 @@ mod current_reader;
 #[path = "owner_drain_control.rs"]
 mod drain_control;
 
+#[path = "owner_withdrawal_floor.rs"]
+mod withdrawal_floor;
+
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
 
