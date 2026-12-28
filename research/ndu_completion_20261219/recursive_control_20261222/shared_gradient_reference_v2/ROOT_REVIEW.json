@@ -1,0 +1,95 @@
+{
+  "schema": "root-shared-gradient-reference-v2-review-v1",
+  "bundle_blob": "638059c3da12f90ec0282299ad167aaa8d24b9e1",
+  "bundle_pin": {
+    "bytes": 77744,
+    "sha256": "a706ee71abd97c4e6814bf33900c8c39b94a20e67a61550f7da0e5b38ce5f812"
+  },
+  "all_member_pins": 11,
+  "full_after_source_contract_and_peer_read": true,
+  "checks": [
+    {
+      "label": "original source bundle full readback joins Root",
+      "passed": true
+    },
+    {
+      "label": "original RUN exact Root frozen source",
+      "passed": true
+    },
+    {
+      "label": "forward exact RUN",
+      "passed": true
+    },
+    {
+      "label": "reverse exact RUN",
+      "passed": true
+    },
+    {
+      "label": "forward exact CONTRACT",
+      "passed": true
+    },
+    {
+      "label": "reverse exact CONTRACT",
+      "passed": true
+    },
+    {
+      "label": "request source pin",
+      "passed": true
+    },
+    {
+      "label": "request contract pin",
+      "passed": true
+    },
+    {
+      "label": "one frozen no-argument entry",
+      "passed": true
+    },
+    {
+      "label": "original budget unchanged",
+      "passed": true
+    },
+    {
+      "label": "syntax construction only",
+      "passed": true
+    }
+  ],
+  "independence": {
+    "generic_dual_quotient_not_closed_phi_partials": true,
+    "closed_reverse_B_L": true,
+    "unnormalized_forward_mu": true,
+    "full_path_score_and_predictable_baseline": true,
+    "independent_Phi_and_N0_hand_values": true
+  },
+  "scope": {
+    "fixed_models": 27,
+    "public_nodes": 216,
+    "full_paths": 486,
+    "negative_controls": 6,
+    "actual_negative_control_differences": null,
+    "new_training_steps": 0,
+    "real_media": 0,
+    "production_episode_changed": false
+  },
+  "failure_capture": {
+    "snapshot_deep_copy": true,
+    "original_exception_rethrown": true,
+    "no_reload_or_replay": true,
+    "bit_gate": "observed accepted 2048 bits; one rejected product at most 4096 bits",
+    "clock": "cooperative Date.now, not preemptive"
+  },
+  "authorization": {
+    "id": "shared-gradient-reference-snapshot-v2-once",
+    "entry": "runNduSharedGradientReference()",
+    "calls": 1,
+    "source": {
+      "bytes": 14697,
+      "sha256": "a44d72e195ba6ef6badb0d6973256f6732291fa0b7abc3beb58bcec78360941c"
+    },
+    "contract": {
+      "bytes": 3893,
+      "sha256": "a20c392bfa34e9d7789778ab9e786b18358267681d1feae38c300f7f5abaaff3"
+    },
+    "original_caps_unchanged": true
+  },
+  "actual": null
+}
