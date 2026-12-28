@@ -52,6 +52,7 @@ mod shared_encoder;
 mod sparse;
 mod task_head_native;
 mod weight_edit;
+mod weighted_gain;
 mod witness;
 
 pub use cell::commit_cell_step;
@@ -315,6 +316,12 @@ pub use weight_edit::WeightEditErrorV1;
 pub use weight_edit::WeightOutputGroupV1;
 pub use weight_edit::WeightTargetV1;
 pub use weight_edit::compile_affine_weight_edit_v1;
+pub use weighted_gain::MAX_WEIGHTED_GAIN_DIMENSION_V1;
+pub use weighted_gain::WEIGHTED_GAIN_Q24_V1;
+pub use weighted_gain::WeightedGainErrorV1;
+pub use weighted_gain::WeightedGainProfileV1;
+pub use weighted_gain::WeightedGainReportV1;
+pub use weighted_gain::WeightedGainRowV1;
 pub use witness::FileAnchorWitnessStore;
 
 // Pure state split planning is independent of worker and journal ownership.
