@@ -63,7 +63,7 @@ impl AutomationStore {
         let mut after_step = String::new();
         let mut after_attempt = 0_i64;
         loop {
-            let rows = sqlx::query(&query)
+            let rows = sqlx::query(query.as_str())
                 .bind(self.taskflow_owner_agent_id().as_str())
                 .bind(run_id)
                 .bind(&after_step)
