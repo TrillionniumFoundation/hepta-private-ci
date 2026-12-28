@@ -1,0 +1,72 @@
+"""Frozen synthetic problem and finite resource contract; no work at import."""
+PROFILE='ndu.portable-controlled-raw-state.public-cpu600.v1'
+KEY='ndu-portable-controlled-raw-state-29c21622-v1r2'
+ARMS=('coarse','raw_aware')
+COUNTS=((0,0,0,0),(0,1,1,1),(1,0,1,1),(1,1,0,1),(1,1,1,0),(3,3,3,3))
+HORIZON=2
+FEATURES=22
+PARAMETERS=115
+STEPS=16
+STEP=1.0/16.0
+ETA=4.0
+RHO=1.0/20.0
+KAPPA=1.0/32.0
+RISK_A=3.0/16.0
+PRICE=1.0/2000.0
+LOW=-0.35
+SPAN=1.35
+BOX=4.0
+BISECTIONS=64
+FD_STEP=2.0**-12
+FD_ATOL=2.0**-20
+FD_RTOL=2.0**-10
+MATH_SECONDS=480
+TOTAL_SECONDS=540
+CPU_LIMIT=(500,540)
+AS_LIMIT=512*1024**2
+RECORDS_CAP=27*1024**2
+ARCHIVE_CAP=30*1024**2
+ENTRY_SOURCE_CAP=1024**2
+META_CAP=512*1024
+MAX_FRAMES=12000
+INDEX_CAP=1536*1024
+TOTAL_EVIDENCE_CAP=29*1024**2
+ROOT_GRAD_CAP=12*1024
+ROOT_FORWARD_CAP=10*1024
+SMALL_RECORD_CAP=64*1024
+RESULT_RECORD_CAP=256*1024
+EXPECTED_CAPTURE_CALLS=5537
+EXPECTED_CAPTURE_FRAMES=11084
+EXPECTED_RETURN_LABELS={
+    'public.make_reachable_row':96,'actor.row_forward':2016,'actor.row_reverse':1536,
+    'actor.hard_path_metrics':384,'actor.context':42,'actor.context_hard_metrics':8,
+    'actor.fixed_initial_FD':2,'actor.single_block_normalized_update':32,
+    'baseline.preentry_stop':96,'baseline.stop_context':2,
+    'baseline.schedule_train_row':1008,'baseline.schedule_train_context':21,
+    'baseline.freeze_schedule':1,'baseline.selected_schedule_row':96,
+    'baseline.selected_schedule_context':2,'reference.exact_row_DP':96,
+    'reference.check_original_brackets':96,'reference.reachable_alias':1,
+    'reference.exact_rows_context_diagnostic':2}
+EXPECTED={'rows':96,'train_rows':48,'evaluation_rows':48,
+    'actor_row_forward':2016,'actor_row_reverse':1536,
+    'actor_nodes':10080,'reverse_nodes':7680,
+    'actor_refinement_edges':40320,'updates':32,'fd_checks':2,
+    'fd_endpoint_row_forward':192,'oracle_rows':96,'oracle_refinement_edges':1920,
+    'oracle_inverse_endpoints':3840,'schedule_train_rows':1008,
+    'schedule_evaluation_rows':96,'warmup_refinements':384}
+
+def declaration():
+    return {'schema':PROFILE,'arms':ARMS,'counts':COUNTS,'horizon':HORIZON,
+        'features':FEATURES,'parameters_per_arm':PARAMETERS,'steps':STEPS,'step':STEP,
+        'eta':ETA,'rho':RHO,'kappa':KAPPA,'risk_A_inactive_on_duplicate_children':RISK_A,
+        'price':PRICE,'head_low':LOW,'head_span':SPAN,'box':BOX,'bisections':BISECTIONS,
+        'split':'even number of positive input signs trains; odd only evaluation',
+        'fd':{'count':2,'step':FD_STEP,'atol':FD_ATOL,'rtol':FD_RTOL},
+        'resources':{'math_seconds':MATH_SECONDS,'total_seconds':TOTAL_SECONDS,
+            'cpu_soft_hard':CPU_LIMIT,'address_space':AS_LIMIT,'records_bytes':RECORDS_CAP,
+            'archive_bytes':ARCHIVE_CAP,'frames':MAX_FRAMES,'index_bytes':INDEX_CAP,
+            'total_evidence_bytes':TOTAL_EVIDENCE_CAP,'result_bytes':META_CAP,
+            'public_profile':'public-ml-600s-work1g-art32m-v1'},
+        'expected':EXPECTED,'capture_calls':EXPECTED_CAPTURE_CALLS,'capture_frames':EXPECTED_CAPTURE_FRAMES,
+        'return_labels':EXPECTED_RETURN_LABELS,'new_private_inputs':0,'new_native_encoder_model_calls':0,
+        'full_H2_qualification':False,'automatic_retry':False,'automatic_adoption':False}
