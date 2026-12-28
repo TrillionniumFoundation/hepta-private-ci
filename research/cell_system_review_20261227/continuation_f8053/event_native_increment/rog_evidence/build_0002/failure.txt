@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_agent_assembly.py", line 606, in _admit_assembly_document
+    return verify_program(document)
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_program.py", line 1020, in verify_program
+    _verify_function(data["schema"], fn, block_maps[fn["name"]], interfaces)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_program.py", line 970, in _verify_function
+    check.finish()
+    ~~~~~~~~~~~~^^
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_program.py", line 862, in finish
+    _reject(f"missing effects {sorted(self.required - set(self.fn['effects']))}", "E_HIA_EFFECT")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_program.py", line 63, in _reject
+    raise HIAProgramRejected(message, code, location=location, related_values=related_values)
+hepta.hia_program.HIAProgramRejected: E_HIA_EFFECT: missing effects ['alloc']
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/src/build_native.py", line 22, in main
+    document=assemble_program(source,source_name='event_stem_q40.hiaasm')
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_agent_assembly.py", line 596, in assemble_program
+    return _admit_assembly_document(document, raw, source_name=source_name)
+  File "/home/qian-qi/hepta-cell-hia-r2-f8053/compiler/hepta/hia_agent_assembly.py", line 617, in _admit_assembly_document
+    raise failure from exc
+hepta.hia_agent_assembly.HIAAssemblyRejected: E_HIA_EFFECT: missing effects ['alloc']

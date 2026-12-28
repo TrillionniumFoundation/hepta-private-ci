@@ -1,0 +1,82 @@
+"""All scalar numerical operations are emitted as integer HIA Core."""
+import math
+from fractions import Fraction
+from profile import Q, quantize
+
+
+def primitives(a):
+    v=a.function('clip', [('x','i64')], effects='')
+    x=a.select(a.cmp('lt',v['x'],a.c(0)),a.c(0),v['x'])
+    a.end(a.select(a.cmp('gt',x,a.c(Q)),a.c(Q),x))
+    v=a.function('qmul',[('x','i64'),('y','i64')],effects='trap')
+    x,y=a.abs(v['x']),a.abs(v['y']); q,h=a.c(Q),a.c(1<<20)
+    whole,rx=a.div(x,q),a.mod(x,q); b,ry=a.div(y,q),a.mod(y,q)
+    ah,al,bh,bl=a.div(rx,h),a.mod(rx,h),a.div(ry,h),a.mod(ry,h)
+    cross=a.add(a.mul(ah,bl),a.mul(al,bh))
+    frac=a.add(a.add(a.mul(ah,bh),a.div(cross,h)),a.div(a.add(a.mul(a.mod(cross,h),h),a.mul(al,bl)),q))
+    r=a.add(a.add(a.mul(whole,y),a.mul(rx,b)),frac)
+    sign=a.xor(a.cmp('lt',v['x'],a.c(0)),a.cmp('lt',v['y'],a.c(0)))
+    a.end(a.select(sign,a.neg(r),r))
+    fields=[('den','i64'),('neg','bool'),('whole','i64'),('r','i64'),('frac','i64'),('i','i64')]
+    v=a.function('qdiv',[('x','i64'),('y','i64')],effects='trap')
+    x,y=a.abs(v['x']),a.abs(v['y'])
+    sign=a.xor(a.cmp('lt',v['x'],a.c(0)),a.cmp('lt',v['y'],a.c(0)))
+    a.jump('bit',[y,sign,a.div(x,y),a.mod(x,y),a.c(0),a.c(0)])
+    v=a.block('bit',fields); r=a.mul(v['r'],a.c(2)); yes=a.cmp('ge',r,v['den'])
+    r=a.select(yes,a.sub(r,v['den']),r)
+    frac=a.add(a.mul(v['frac'],a.c(2)),a.select(yes,a.c(1),a.c(0)))
+    i=a.add(v['i'],a.c(1)); args=[v['den'],v['neg'],v['whole'],r,frac,i]
+    a.branch(a.cmp('lt',i,a.c(40)),'bit',args,'finish',args)
+    v=a.block('finish',fields); val=a.add(a.mul(v['whole'],a.c(Q)),v['frac'])
+    a.end(a.select(v['neg'],a.neg(val),val))
+    v=a.function('expneg',[('x','i64')],effects='trap')
+    r=a.neg(a.div(v['x'],a.c(64))); z=a.c(quantize(Fraction(1,math.factorial(16))))
+    for k in range(15,-1,-1): z=a.add(a.c(quantize(Fraction(1,math.factorial(k)))),a.qm(r,z))
+    z=a.call('clip',z)
+    for _ in range(6): z=a.qm(z,z)
+    a.end(a.call('clip',z))
+    v=a.function('phi',[('x','i64')],effects='trap')
+    r=a.neg(v['x']); z=a.c(quantize(Fraction(1,math.factorial(17))))
+    for k in range(15,-1,-1): z=a.add(a.c(quantize(Fraction(1,math.factorial(k+1)))),a.qm(r,z))
+    a.end(z)
+    v=a.function('sigmoid',[('x','i64')],effects='trap')
+    z=a.call('expneg',a.abs(v['x'])); pos=a.qd(a.c(Q),a.add(a.c(Q),z))
+    a.end(a.select(a.cmp('lt',v['x'],a.c(0)),a.sub(a.c(Q),pos),pos))
+    v=a.function('qsqrt',[('x','i64')],effects='trap')
+    fields=[('x','i64'),('lo','i64'),('hi','i64')]
+    a.jump('search',[v['x'],a.c(0),a.c(16*Q)])
+    v=a.block('search',fields); mid=a.div(a.add(a.add(v['lo'],v['hi']),a.c(1)),a.c(2))
+    yes=a.cmp('le',a.qm(mid,mid),v['x'])
+    lo=a.select(yes,mid,v['lo']);hi=a.select(yes,v['hi'],a.sub(mid,a.c(1)))
+    a.branch(a.cmp('lt',lo,hi),'search',[v['x'],lo,hi],'done',[lo])
+    v=a.block('done',[('z','i64')]);a.end(v['z'])
+
+
+def channel_scalar(a):
+    fields=[('w','mutbuf')]+[(k,'i64') for k in ('base','drive','time','gate','b','ready')]
+    v=a.function('scalar',fields,result='')
+    q=a.c(Q); c=lambda x:a.c(quantize(x)); clip=lambda x:a.call('clip',x)
+    cx=a.sub(c(Fraction(33,40)),v['drive']); y=a.select(a.cmp('lt',cx,a.c(0)),a.c(0),cx)
+    z=a.call('expneg',y);zz=a.qm(z,z);gap=a.sub(q,z)
+    ca=a.qm(c(Fraction(469,2474)),a.add(a.c(2*Q),z))
+    cu=a.qm(c(Fraction(2944,11133)),a.add(a.add(a.c(3*Q),a.mul(a.c(2),z)),zz))
+    call=clip(a.add(a.qm(a.qm(gap,gap),a.add(ca,cu)),a.qm(c(Fraction(640,3711)),a.sub(a.qm(y,a.qm(zz,zz)),gap))))
+    put=clip(a.qm(a.add(q,a.mul(a.c(3),y)),a.call('expneg',a.mul(a.c(3),y))))
+    pos=a.qm(a.add(c(Fraction(5,8)),a.qm(c(Fraction(1,2)),y)),zz)
+    negarg=a.select(a.cmp('lt',cx,a.c(0)),a.neg(a.mul(a.c(2),cx)),a.c(0))
+    neg=a.sub(q,a.qm(c(Fraction(3,8)),a.call('expneg',negarg)))
+    hit=clip(a.select(a.cmp('ge',cx,a.c(0)),pos,neg))
+    dt=a.add(c(Fraction(1,20)),a.qm(c(Fraction(19,20)),a.call('sigmoid',v['time'])))
+    lam=a.add(c(Fraction(1,2)),hit);eq=a.qd(c(Fraction(1,2)),lam)
+    steady=a.div(a.add(a.add(a.mul(a.c(3),call),a.mul(a.c(9),put)),a.mul(a.c(4),a.qm(eq,hit))),a.c(16))
+    db=a.call('expneg',a.qm(c(Fraction(3,4)),dt)); da=a.call('expneg',a.qm(lam,dt))
+    ph=a.call('phi',a.qm(a.sub(lam,c(Fraction(3,4))),dt))
+    integral=a.qm(a.qm(dt,db),ph)
+    g=a.qm(a.qm(c(Fraction(3,16)),hit),integral)
+    rb=a.sub(a.qm(a.sub(q,db),steady),a.qm(g,eq));ra=a.qm(a.sub(q,da),eq)
+    b=clip(a.add(a.add(a.qm(db,v['b']),a.qm(g,v['ready'])),rb))
+    ready=clip(a.add(a.qm(da,v['ready']),ra));boundary=a.mul(a.c(6),a.sub(b,c(Fraction(3,8))))
+    gate=a.call('sigmoid',v['gate']);mix=a.qm(boundary,gate)
+    for station,value in enumerate((dt,call,put,hit,db,g,rb,da,ra,b,ready,boundary,gate,mix),4):
+        a.store(v['w'],a.add(v['base'],a.c(station*64)),value)
+    a.end()
