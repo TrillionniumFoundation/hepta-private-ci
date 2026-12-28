@@ -20,6 +20,9 @@
 6. [完整资格报告](direct_stem/remote_evidence/qualification)、[原始输出索引](direct_stem/DIRECT_EVIDENCE_INDEX.json)、[manifest 压缩包](direct_stem/direct_event_reports.zip)。
 7. [实际三档头补丁](direct_stem/remote_evidence/qualification)及其父模型、source/profile 身份。
 8. [预算控制结果](BUDGET_CONTROLLER_RESULTS.md)：真实改善、完整失败场景与 80 条原始轨迹。
+9. [当前本地会话续算](direct_stem/local_session_v1/README.md)：reporting v2 源栈、严格字节一致、十项身份拒绝及 16 项测试。
+10. [原生两状态 HIA 递推](hia_renewal/README.md)：Core、机器码、6,144 步对照、显式验收门和保留的初次失败。
+11. [最终交付状态](FINAL_DELIVERY.json)：准确模型身份、已完成范围和原目标的剩余要求。
 
 ## 模型与执行位置
 
@@ -37,6 +40,10 @@ python -m tools.hcsn.direct_stem_20261227.qualify --model /absolute/new/model --
 其余规模用 0.5B 或 1B。输出必须是新路径。构造仅依赖 NumPy；消费者资格还需 Torch，精度/设备/source 与历史记录分别绑定。后续可靠性改动不能追溯改写冻结 v1 的数值结果。
 
 当前资格器已升级为报告可靠性 v2：保存异常前累积数组，以合法 JSON 明示 NaN/Inf，并标注 CPU/GPU 比较为独立诊断。12 项故障注入测试通过；真实 CPU smoke 正常完成，另一次在实际前向之后注入异常的运行保留了数组、traceback 和 NaN 诊断。三档 GPU 历史结果仍绑定 v1 @9f307033，没有重标为 v2 新结果。见 [v2 集成回执](direct_stem/reporting_v2/integration_result.json)。
+
+当前 session_replay_v1_2 明确固定 reporting v2 的全部 11 项来源。真实未编辑 0.1B 在三个独立 CPU 进程中完成 3+4 事件保存/续算；hidden、七个 heads 和终端 b/ready 原始字节全部一致，十项身份拒绝与 16 项单元测试通过。历史 v1/v1.1 保留在其冻结源栈下；当前复现入口及完整边界见上述会话说明。这项证据覆盖本地同机 CPU continuation。
+
+两状态 Q24 仿射递推已通过实际 HIA 机器码执行：268 个服务案例与 6,144 步独立轨迹通过，整数参考每步一致，独立 Float64 最大状态误差约 1.34e-6。最新资格器使用显式验收，记录 optimize=0，拒绝 -O 和已有输出目录；Core、ELF、数值场景及阈值未改变。完整矩阵、通道、RMS、门控与输出头仍按其独立 HIA 集成任务验收。
 
 ## 不同实验族与完成范围
 

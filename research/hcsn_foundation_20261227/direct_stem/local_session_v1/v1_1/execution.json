@@ -1,0 +1,163 @@
+{
+  "distinct_process_ids": [
+    2723312,
+    2723408,
+    2723495
+  ],
+  "external_child_cpu_seconds": 36.298679,
+  "frozen_v1_source_pins": {
+    "../foundation_20261227/artifacts.py": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+    "consumer.py": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "head_patch.py": "e5a2b7780538f700fa44dbefd08b778d5030b1bf5f94ed8da3e2a69d2063ab3d",
+    "program.py": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "qualification_helpers.py": "a560cfaf1dc2e348798bdc122d9306c675fb5ac9bbcc6113a2388576a37660c4",
+    "qualification_protocol.json": "7fe72bc06b9a2582d48b0311d9234d19ed323cf1147abdb664836e9d56003834",
+    "qualification_reference.py": "2706550c967e750a0839fed435619afe2f11e21775b026d6b2a623abe0aab0e2",
+    "qualify.py": "0551583b17a38c0348f281666d39126972b577301c2b0b0df7fd48d326c33075",
+    "upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+  },
+  "identity_rejections": {
+    "consumer": true,
+    "cursor": true,
+    "encoder": true,
+    "generation": true,
+    "head": true,
+    "model": true,
+    "preprocess": true,
+    "profile": true,
+    "projection": true,
+    "session": true
+  },
+  "input_sha256": "5ed2141a43558f62a62507a65ccb523fee06f034bfac858d560e35d590f135a5",
+  "orchestration_wall_seconds": 11.144958124998084,
+  "passed": true,
+  "phases": [
+    {
+      "exit_code": 0,
+      "external_cpu_seconds": 6.12357,
+      "external_wall_seconds": 0.6180393829999957,
+      "stage": "unit_tests"
+    },
+    {
+      "exit_code": 0,
+      "external_cpu_seconds": 10.215540999999998,
+      "external_wall_seconds": 3.8812365039993892,
+      "stage": "baseline"
+    },
+    {
+      "exit_code": 0,
+      "external_cpu_seconds": 9.921032999999998,
+      "external_wall_seconds": 3.4730106790011632,
+      "stage": "prefix"
+    },
+    {
+      "exit_code": 0,
+      "external_cpu_seconds": 10.038535000000001,
+      "external_wall_seconds": 3.1714821610003128,
+      "stage": "resume"
+    }
+  ],
+  "protocol_sha256": "7e6dc99615a010c7e701561df8a5f374837101e22bcc5850540d7685ebadcd9e",
+  "replay": {
+    "outputs": {
+      "b": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.ACT": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.CTRL": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.LEARN": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.MEM": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.PERC": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.PRED": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "head.VERIFY": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "hidden": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      },
+      "ready": {
+        "dtype_match": true,
+        "exact_bytes": true,
+        "max_abs": 0.0
+      }
+    },
+    "passed": true
+  },
+  "schema": "hepta.hcsn.local-session-replay-receipt.v1.1",
+  "scope": "research-local same-profile CPU continuation; no owner/fencing authority",
+  "snapshot": {
+    "binding": {
+      "base_manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+      "consumer_source_sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+      "encoder_id": "numeric32-uniform-pcg64-v1",
+      "generation": 7,
+      "head_edit": null,
+      "numerical_profile": {
+        "allow_tf32": false,
+        "deterministic_algorithms": true,
+        "device": "cpu",
+        "device_name": "x86_64:cpu",
+        "dtype": "float32",
+        "matmul_precision": "highest",
+        "mkldnn_enabled": true,
+        "numpy": "2.4.1",
+        "python": "3.14.4",
+        "scan_mode": "sequential",
+        "torch": "2.13.0+rocm7.14.0",
+        "torch_num_interop_threads": 2,
+        "torch_num_threads": 2
+      },
+      "preprocess_id": "identity-f32-box-v1",
+      "projection_id": "full-native-hidden-v1",
+      "session_id": "direct-stem-local-session-v1",
+      "state_shape": [
+        24,
+        1,
+        1024
+      ]
+    },
+    "bytes": 198326,
+    "next_event_index": 3,
+    "schema": "hepta.hcsn.direct-stem.local-session.v1",
+    "scope": "research-local continuation; no owner authority",
+    "snapshot_sha256": "3330ae933d365cef64f71ce1388385b93017e3f8f596d08c4cb2e37d4463a54e"
+  },
+  "source_pins": {
+    "session_protocol_v1_1.json": "7e6dc99615a010c7e701561df8a5f374837101e22bcc5850540d7685ebadcd9e",
+    "session_replay_v1_1.py": "95267b1214fea1d9e08969cf3386e53b418a8989520203c839d62b2ad0e7db6b",
+    "session_state_v1.py": "42de02c90d0f8747cf0ac94a210ba9300f57c418854adad146c032bdf8016f3c",
+    "test_session_replay_v1_1.py": "7477da1ef9a38ded5d55d2f381e36c31162dfcf99ae36e04b92b524251462ab2",
+    "test_session_state_v1.py": "439a79b74955758ae3d4bfb30cebcfaa47d526a5b9dc2368e312a8d3ae20ebcd"
+  }
+}

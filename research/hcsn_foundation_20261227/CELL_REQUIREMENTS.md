@@ -126,12 +126,18 @@ The current `pft_parameter_shards.rs` requires 2..16 logical owners, exactly one
 shard per owner, a maximum 64 MiB per shard, and F32LE or F64LE encoding. Its
 manifest compares total real parameter count to the admitted binding.
 
+For the actual direct event models (100,824,092 / 503,687,196 / 996,692,508
+parameters), the payload lower bounds are:
+
 | Encoding | Maximum complete V1 scalar count | 0.1B | 0.5B | 1B |
 |---|---:|---|---|---|
-| F32 | 268,435,456 | Fits if distributed over at least six shards | Does not fit | Does not fit |
-| F64 | 134,217,728 | Fits if distributed over at least twelve shards | Does not fit | Does not fit |
+| F32 | 268,435,456 | Fits if distributed over at least seven shards | Does not fit | Does not fit |
+| F64 | 134,217,728 | Fits if distributed over at least thirteen shards | Does not fit | Does not fit |
 
-Full 0.5B/1B F32 needs at least 30/60 physical 64 MiB payload chunks. F16/BF16 is
+Full actual 0.5B/1B F32 needs at least 31/60 physical 64 MiB payload chunks.
+These aggregate payload lower bounds exclude format headers and tensor-boundary
+packing; the research artifacts use their separately recorded chunk counts.
+F16/BF16 is
 not a current V1 encoding. These bounds are calculated from source constants and
 byte widths, not a measured model performance result.
 
