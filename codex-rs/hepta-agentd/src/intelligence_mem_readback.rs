@@ -127,6 +127,16 @@ where
         template: CalibratedDecisionRequestV1,
         execution: crate::AgentdCellStageExecutionV1,
     ) -> Result<AgentdMemCellStageCompletionV1, CanonicalPortFailureV1> {
+        self.complete_in_worker_v2(input, template, execution, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: crate::AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdMemCellStageCompletionV1, CanonicalPortFailureV1> {
         // The future is lazy: even file/clock reads occur only after the managed
         // token validates its thread, runtime and original execution deadline.
         let (checkpoint, window) = execution.drive(async {
@@ -204,6 +214,7 @@ where
             window,
             &mut self.clock,
             &mut self.scorer,
+            policy_state,
         )
     }
 }

@@ -25,18 +25,19 @@ impl AgentdCanonicalCellStageV2 {
         }
     }
 
-    pub(crate) fn complete_in_worker(
+    pub(crate) fn complete_in_worker_v2(
         &mut self,
         input: &CanonicalPortInputV1,
         template: CalibratedDecisionRequestV1,
         execution: crate::AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
     ) -> Result<CanonicalCellCompletion, CanonicalPortFailureV1> {
         match self {
             Self::Sparse(stage) => stage
-                .complete_in_worker(input, template, execution)
+                .complete_in_worker_v2(input, template, execution, policy_state)
                 .map(CanonicalCellCompletion::Sparse),
             Self::MemPair(stage) => stage
-                .complete_in_worker(input, template, execution)
+                .complete_in_worker_v2(input, template, execution, policy_state)
                 .map(CanonicalCellCompletion::MemPair),
         }
     }

@@ -112,6 +112,18 @@ pub trait AgentdCellScoringPortV1: Send {
         features: &AgentdCommittedCellFeaturesV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<AgentdCellScoredPolicyV1, CanonicalPortFailureV1>;
+
+    /// Produce fresh evidence for the requested state binding. The V1 default
+    /// refuses physical composition; it never edits or reuses old signatures.
+    fn score_committed_v2(
+        &mut self,
+        features: &AgentdCommittedCellFeaturesV1,
+        template: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        policy_state.require_committed()?;
+        self.score_committed(features, template)
+    }
 }
 
 /// Opaque completion after a witnessed commit and bound scoring material.
@@ -119,6 +131,7 @@ pub struct AgentdCellStageCompletionV1 {
     pub(crate) features: AgentdCommittedCellFeaturesV1,
     pub(crate) policy: AgentdCellScoredPolicyV1,
     template_digest: Digest32,
+    policy_state: crate::AgentdCellPolicyStateBindingV2,
 }
 
 impl AgentdCellStageCompletionV1 {
@@ -130,6 +143,15 @@ impl AgentdCellStageCompletionV1 {
         self.features.binds(input)
             && canonical_calibrated_request_digest_v1(template)
                 .is_ok_and(|digest| digest == self.template_digest)
+    }
+
+    pub(crate) fn binds_for_state(
+        &self,
+        input: &CanonicalPortInputV1,
+        template: &CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> bool {
+        self.policy_state == policy_state && self.binds(input, template)
     }
 }
 
@@ -183,6 +205,19 @@ pub trait AgentdCellStageV1: Send {
         _execution: AgentdCellStageExecutionV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
         self.complete(input, template)
+    }
+
+    /// Versioned physical composition. A V1 stage cannot silently provide a
+    /// checkpoint-only completion when the actual prompt-conditioned state is required.
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: crate::AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
+        policy_state.require_committed()?;
+        self.complete_in_worker(input, template, execution)
     }
 }
 
@@ -239,6 +274,41 @@ where
         input: &CanonicalPortInputV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
+        self.complete_for_state(input, template, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
+        match policy_state {
+            crate::AgentdCellPolicyStateBindingV2::Committed => {
+                self.complete_in_worker(input, template, execution)
+            }
+            crate::AgentdCellPolicyStateBindingV2::PromptConditioned { .. } => {
+                execution.drive(async { self.complete_for_state(input, template, policy_state) })
+            }
+        }
+    }
+}
+
+impl<W, E, C, K, S> AgentdCellPopulationStageV1<W, E, C, K, S>
+where
+    W: AnchorWitnessStore + Send,
+    E: CellInputEncoderV1 + Send,
+    C: NeuronInferenceControlPort + CellInferenceReadbackPortV1 + Send,
+    K: FnMut() -> u64 + Send,
+    S: AgentdCellScoringPortV1,
+{
+    fn complete_for_state(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
         let now = (self.clock)();
         let mut binding =
             AgentdCellStepBindingV1::new(&mut self.run, input, &self.step, template, now)?;
@@ -290,7 +360,7 @@ where
             }
             Err(error) => return Err(cell_failure(error)),
         };
-        binding.finish(receipt, (self.clock)(), &mut self.scorer)
+        binding.finish_v2(receipt, (self.clock)(), &mut self.scorer, policy_state)
     }
 }
 

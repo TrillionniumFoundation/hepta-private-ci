@@ -306,7 +306,19 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                 .ok_or_else(|| Self::reject(input.stage, "missing managed Cell worker"))?;
             let execution =
                 crate::AgentdCellStageExecutionV1::new(runtime.clone(), *deadline, input)?;
-            let completed = stage.complete_in_worker(input, template.clone(), execution)?;
+            let policy_state = match &self.prompt_delivery {
+                Some(prompt) => {
+                    let prompt = prompt.require_stage(input.objective_digest, input.snapshot_digest)
+                        .map_err(|_| Self::reject(input.stage, "original Cell prompt delivery"))?;
+                    crate::AgentdCellPolicyStateBindingV2::PromptConditioned {
+                        prompt_stage_digest: prompt.prompt_stage_digest,
+                    }
+                }
+                None => crate::AgentdCellPolicyStateBindingV2::Committed,
+            };
+            let completed = stage.complete_in_worker_v2(
+                input, template.clone(), execution, policy_state,
+            )?;
             let (output, policy) = match (&scopes, completed) {
                 (
                     crate::AgentdCanonicalCellScopesV1::Single(scope),
@@ -315,7 +327,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                     ),
                 ) => {
                     if &completed.features.checkpoint().partition_snapshot.scope != scope
-                        || !completed.binds(input, &template)
+                        || !completed.binds_for_state(input, &template, policy_state)
                     {
                         return Err(Self::reject(input.stage, "committed Cell input changed"));
                     }
@@ -331,7 +343,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                     ),
                 ) => {
                     if &completed.features.checkpoint().partition_snapshot.scope != scope
-                        || !completed.binds(input, &template)
+                        || !completed.binds_for_state(input, &template, policy_state)
                     {
                         return Err(Self::reject(input.stage, "committed MEM input changed"));
                     }
@@ -348,7 +360,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                 ) => {
                     if &completed.features.readset().sparse.partition_snapshot.scope != sparse
                         || &completed.features.readset().mem.partition_snapshot.scope != mem
-                        || !completed.binds(input, &template)
+                        || !completed.binds_for_state(input, &template, policy_state)
                     {
                         return Err(Self::reject(
                             input.stage,

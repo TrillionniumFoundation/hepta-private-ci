@@ -64,6 +64,16 @@ where
         template: CalibratedDecisionRequestV1,
         execution: crate::AgentdCellStageExecutionV1,
     ) -> Result<AgentdSparseMemStageCompletionV1, CanonicalPortFailureV1> {
+        self.complete_in_worker_v2(input, template, execution, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: crate::AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdSparseMemStageCompletionV1, CanonicalPortFailureV1> {
         execution.drive(async {
             self.read_use.require_binding(input, &template)?;
             let mut window = ReadWindow::start(input, &self.read_use, &mut self.clock)?;
@@ -90,7 +100,8 @@ where
                 .require_sparse_mem_readset_current(&self.read_use.query, &features.readset)
                 .map_err(cell_failure)?;
             window.observe((self.clock)())?;
-            let policy = self.scorer.score_committed(&features, template)?;
+            let required_state = policy_state.required_state(features.state_digest, features.feature_snapshot_digest)?;
+            let policy = self.scorer.score_committed_v2(&features, template, policy_state)?;
             window.observe((self.clock)())?;
 
             let mut identity = policy.request.clone();
@@ -98,7 +109,7 @@ where
             identity.completeness = original.completeness.clone();
             identity.state_digest = original.state_digest;
             if identity != original
-                || policy.request.state_digest != features.state_digest
+                || policy.request.state_digest != required_state
                 || canonical_candidate_identity_digest_v2(&policy.request.candidates)
                     != canonical_candidate_identity_digest_v2(&original.candidates)
                 || canonical_assignment_distribution_digest_v2(&policy.request)
@@ -127,6 +138,7 @@ where
                 policy,
                 template_digest,
                 expires_at: window.expires_at,
+                policy_state,
             })
         })
     }

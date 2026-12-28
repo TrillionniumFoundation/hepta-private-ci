@@ -516,6 +516,8 @@ mod intelligence_run_start;
 mod intelligence_canonical_cell;
 mod intelligence_canonical_cell_v3;
 mod intelligence_cell;
+mod intelligence_cell_policy_state;
+pub use intelligence_cell_policy_state::AgentdCellPolicyStateBindingV2;
 mod intelligence_forecast;
 mod intelligence_mem_cell;
 mod intelligence_sparse_mem;

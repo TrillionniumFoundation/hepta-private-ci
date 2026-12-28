@@ -24,6 +24,7 @@ pub(super) fn score(
     mut window: OriginalWindow,
     clock: &mut impl FnMut() -> AgentdMemClockSampleV1,
     scorer: &mut impl AgentdMemCellScoringPortV1,
+    policy_state: crate::AgentdCellPolicyStateBindingV2,
 ) -> Result<AgentdMemCellStageCompletionV1, CanonicalPortFailureV1> {
     window.observe(clock())?;
     let template_digest = canonical_calibrated_request_digest_v1(&template)
@@ -33,14 +34,18 @@ pub(super) fn score(
         checkpoint,
     };
     let original = template.clone();
-    let policy = scorer.score_committed(&features, template)?;
+    let required_state = policy_state.required_state(
+        features.checkpoint.partition_snapshot.checkpoint.digest(),
+        features.feature_snapshot_digest,
+    )?;
+    let policy = scorer.score_committed_v2(&features, template, policy_state)?;
     window.observe(clock())?;
     let mut identity = policy.request.clone();
     identity.candidates = original.candidates.clone();
     identity.completeness = original.completeness.clone();
     identity.state_digest = original.state_digest;
     if identity != original
-        || policy.request.state_digest != features.checkpoint.partition_snapshot.checkpoint.digest()
+        || policy.request.state_digest != required_state
         || canonical_candidate_identity_digest_v2(&policy.request.candidates)
             != canonical_candidate_identity_digest_v2(&original.candidates)
         || canonical_assignment_distribution_digest_v2(&policy.request)
@@ -64,5 +69,6 @@ pub(super) fn score(
         policy,
         template_digest,
         expires_at: window.expires_at,
+        policy_state,
     })
 }

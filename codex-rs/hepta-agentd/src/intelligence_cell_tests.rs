@@ -546,6 +546,8 @@ async fn expired_durable_run_and_extended_cell_window_refuse_dispatch() {
 
 #[path = "intelligence_cell_execution_tests.rs"]
 mod execution_lifetime;
+#[path = "intelligence_cell_physical_tests.rs"]
+mod physical;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn committed_cell_retains_current_product_qualification_in_the_shared_runner() {

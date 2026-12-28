@@ -65,6 +65,18 @@ pub trait AgentdMemCellScoringPortV1: Send {
         features: &AgentdCommittedMemFeaturesV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1>;
+
+    /// Produce fresh evidence for the requested state binding. The V1 default
+    /// refuses physical composition; it never edits or reuses old signatures.
+    fn score_committed_v2(
+        &mut self,
+        features: &AgentdCommittedMemFeaturesV1,
+        template: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        policy_state.require_committed()?;
+        self.score_committed(features, template)
+    }
 }
 
 /// Opaque completion with the original template and a private local expiry.
@@ -74,6 +86,7 @@ pub struct AgentdMemCellStageCompletionV1 {
     pub(crate) policy: crate::AgentdCellScoredPolicyV1,
     template_digest: Digest32,
     expires_at: Instant,
+    policy_state: crate::AgentdCellPolicyStateBindingV2,
 }
 
 impl AgentdMemCellStageCompletionV1 {
@@ -86,6 +99,15 @@ impl AgentdMemCellStageCompletionV1 {
             && self.features.binds(input)
             && canonical_calibrated_request_digest_v1(template)
                 .is_ok_and(|digest| digest == self.template_digest)
+    }
+
+    pub(crate) fn binds_for_state(
+        &self,
+        input: &CanonicalPortInputV1,
+        template: &CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> bool {
+        self.policy_state == policy_state && self.binds(input, template)
     }
 }
 
@@ -101,6 +123,19 @@ pub trait AgentdMemCellStageV1: Send {
         template: CalibratedDecisionRequestV1,
         execution: crate::AgentdCellStageExecutionV1,
     ) -> Result<AgentdMemCellStageCompletionV1, CanonicalPortFailureV1>;
+
+    /// Versioned physical composition. A V1 stage cannot silently provide a
+    /// checkpoint-only completion when the actual prompt-conditioned state is required.
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: crate::AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdMemCellStageCompletionV1, CanonicalPortFailureV1> {
+        policy_state.require_committed()?;
+        self.complete_in_worker(input, template, execution)
+    }
 }
 
 fn feature_digest(

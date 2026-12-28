@@ -11,12 +11,34 @@ impl AgentdCellScoringPortV1 for Scorer {
     fn score_committed(
         &mut self,
         features: &AgentdCommittedCellFeaturesV1,
+        request: CalibratedDecisionRequestV1,
+    ) -> Result<AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        self.score_for_state(features, request, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn score_committed_v2(
+        &mut self,
+        features: &AgentdCommittedCellFeaturesV1,
+        request: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        self.score_for_state(features, request, policy_state)
+    }
+}
+
+impl Scorer {
+    fn score_for_state(
+        &mut self,
+        features: &AgentdCommittedCellFeaturesV1,
         mut request: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
     ) -> Result<AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
         let checkpoint = features.checkpoint();
         self.0.lock().expect("capture").push(checkpoint.clone());
         let activation = checkpoint.activation_q24().expect("committed activation")[0];
-        request.state_digest = checkpoint.receipt.checkpoint_after;
+        request.state_digest = policy_state.required_state(
+            checkpoint.receipt.checkpoint_after, features.feature_snapshot_digest(),
+        )?;
         // Actual committed activation causally determines calibrated confidence.
         let confidence = (activation as u64) << 8;
         for candidate in &mut request.candidates {

@@ -86,6 +86,18 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
         now_micros: u64,
         scorer: &mut impl AgentdCellScoringPortV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
+        self.finish_v2(receipt, now_micros, scorer, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    /// Complete against an explicit scorer state contract, without altering its
+    /// returned policy or evidence. All original witnessed checks still apply.
+    pub fn finish_v2(
+        self,
+        receipt: CellDecisionReceiptV1,
+        now_micros: u64,
+        scorer: &mut impl AgentdCellScoringPortV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
         let replayed = match self
             .run
             .prepare_deferred_step(&CommittedOnlyEncoder, self.step, now_micros)
@@ -130,13 +142,17 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
             checkpoint,
         };
         let original = self.template.clone();
-        let policy = scorer.score_committed(&features, self.template)?;
+        let required_state = policy_state.required_state(
+            features.checkpoint.receipt.checkpoint_after,
+            features.feature_snapshot_digest,
+        )?;
+        let policy = scorer.score_committed_v2(&features, self.template, policy_state)?;
         let mut identity = policy.request.clone();
         identity.candidates = original.candidates.clone();
         identity.completeness = original.completeness.clone();
         identity.state_digest = original.state_digest;
         if identity != original
-            || policy.request.state_digest != features.checkpoint.receipt.checkpoint_after
+            || policy.request.state_digest != required_state
             || canonical_candidate_identity_digest_v2(&policy.request.candidates)
                 != canonical_candidate_identity_digest_v2(&original.candidates)
             || canonical_assignment_distribution_digest_v2(&policy.request)
@@ -159,6 +175,7 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
             features,
             policy,
             template_digest: self.template_digest,
+            policy_state,
         })
     }
 }

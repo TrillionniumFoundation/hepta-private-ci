@@ -6,6 +6,7 @@ use std::fs::File;
 
 use codex_hepta_agentd::AgentdCellParameterErrorV1;
 use codex_hepta_agentd::AgentdCellParameterReaderV1;
+use codex_hepta_agentd::AgentdCellPolicyStateBindingV2;
 use codex_hepta_agentd::AgentdCellScoringPortV1;
 use codex_hepta_agentd::AgentdCellStageCompletionV1;
 use codex_hepta_agentd::AgentdCellStageExecutionV1;
@@ -182,6 +183,16 @@ where
         template: CalibratedDecisionRequestV1,
         execution: AgentdCellStageExecutionV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
+        self.complete_in_worker_v2(input, template, execution, AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: AgentdCellStageExecutionV1,
+        policy_state: AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
         let now = (self.clock_micros)();
         let mut binding =
             AgentdCellStepBindingV1::new(&mut self.run, input, &self.step, template, now)?;
@@ -276,7 +287,7 @@ where
         if let Some(parameters) = self.parameters.as_mut() {
             parameters.require_current().map_err(parameter_failure)?;
         }
-        binding.finish(receipt, (self.clock_micros)(), &mut self.scorer)
+        binding.finish_v2(receipt, (self.clock_micros)(), &mut self.scorer, policy_state)
     }
 }
 

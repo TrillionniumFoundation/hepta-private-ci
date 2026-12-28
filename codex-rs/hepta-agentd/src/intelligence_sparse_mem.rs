@@ -73,6 +73,18 @@ pub trait AgentdSparseMemScoringPortV1: Send {
         features: &AgentdCommittedSparseMemFeaturesV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1>;
+
+    /// Produce fresh evidence for the requested state binding. The V1 default
+    /// refuses physical composition; it never edits or reuses old signatures.
+    fn score_committed_v2(
+        &mut self,
+        features: &AgentdCommittedSparseMemFeaturesV1,
+        template: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        policy_state.require_committed()?;
+        self.score_committed(features, template)
+    }
 }
 
 /// Opaque completion with the original use/template and non-renewable expiry.
@@ -81,6 +93,7 @@ pub struct AgentdSparseMemStageCompletionV1 {
     pub(crate) policy: crate::AgentdCellScoredPolicyV1,
     template_digest: Digest32,
     expires_at: Instant,
+    policy_state: crate::AgentdCellPolicyStateBindingV2,
 }
 
 impl AgentdSparseMemStageCompletionV1 {
@@ -98,6 +111,15 @@ impl AgentdSparseMemStageCompletionV1 {
             && canonical_calibrated_request_digest_v1(template)
                 .is_ok_and(|digest| digest == self.template_digest)
     }
+
+    pub(crate) fn binds_for_state(
+        &self,
+        input: &CanonicalPortInputV1,
+        template: &CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> bool {
+        self.policy_state == policy_state && self.binds(input, template)
+    }
 }
 
 /// Fixed host read plan, consumed only in the permit-holding worker. This port
@@ -111,6 +133,19 @@ pub trait AgentdSparseMemCellStageV1: Send {
         template: CalibratedDecisionRequestV1,
         execution: crate::AgentdCellStageExecutionV1,
     ) -> Result<AgentdSparseMemStageCompletionV1, CanonicalPortFailureV1>;
+
+    /// Versioned physical composition. A V1 stage cannot silently provide a
+    /// checkpoint-only completion when the actual prompt-conditioned state is required.
+    fn complete_in_worker_v2(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        execution: crate::AgentdCellStageExecutionV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<AgentdSparseMemStageCompletionV1, CanonicalPortFailureV1> {
+        policy_state.require_committed()?;
+        self.complete_in_worker(input, template, execution)
+    }
 }
 
 fn feature_digest(input: &CanonicalPortInputV1, state: Digest32, read_use: Digest32) -> Digest32 {

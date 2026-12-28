@@ -25,6 +25,15 @@ impl crate::AgentdSparseMemScoringPortV1 for CompositeScorer {
         features: &crate::AgentdCommittedSparseMemFeaturesV1,
         request: CalibratedDecisionRequestV1,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        self.score_committed_v2(features, request, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn score_committed_v2(
+        &mut self,
+        features: &crate::AgentdCommittedSparseMemFeaturesV1,
+        request: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
         let readset = features.readset();
         self.capture.lock().expect("capture").push(readset.clone());
         let activation = readset
@@ -55,12 +64,13 @@ impl crate::AgentdSparseMemScoringPortV1 for CompositeScorer {
         )
         .expect("nonnegative bounded values")
             << 6;
-        self.with_score(
+        self.with_score_for_state(
             features,
             request,
             confidence,
             digest("fixture-composite-scorer"),
             digest("fixture-mean-confidence"),
+            policy_state,
         )
     }
 }
@@ -69,12 +79,29 @@ impl CompositeScorer {
     pub(super) fn with_score(
         &self,
         features: &crate::AgentdCommittedSparseMemFeaturesV1,
-        mut request: CalibratedDecisionRequestV1,
+        request: CalibratedDecisionRequestV1,
         confidence: u64,
         model_digest: Digest32,
         score_semantics_digest: Digest32,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
-        request.state_digest = features.state_digest();
+        self.with_score_for_state(
+            features, request, confidence, model_digest, score_semantics_digest,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
+    }
+
+    fn with_score_for_state(
+        &self,
+        features: &crate::AgentdCommittedSparseMemFeaturesV1,
+        mut request: CalibratedDecisionRequestV1,
+        confidence: u64,
+        model_digest: Digest32,
+        score_semantics_digest: Digest32,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        request.state_digest = policy_state.required_state(
+            features.state_digest(), features.feature_snapshot_digest(),
+        )?;
         for candidate in &mut request.candidates {
             match candidate.candidate_id.as_str() {
                 "action.read" => candidate.calibrated_confidence = probability(confidence),

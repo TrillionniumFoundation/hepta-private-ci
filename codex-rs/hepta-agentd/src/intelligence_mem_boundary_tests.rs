@@ -7,6 +7,8 @@ use std::sync::atomic::Ordering;
 
 #[path = "intelligence_mem_execution_tests.rs"]
 mod execution_lifetime;
+#[path = "intelligence_mem_physical_tests.rs"]
+mod physical;
 
 fn boxed_stage<R, K>(
     path: &Path,

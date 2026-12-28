@@ -23,7 +23,27 @@ impl crate::AgentdMemCellScoringPortV1 for MemScorer {
     fn score_committed(
         &mut self,
         features: &crate::AgentdCommittedMemFeaturesV1,
+        request: CalibratedDecisionRequestV1,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        self.score_for_state(features, request, crate::AgentdCellPolicyStateBindingV2::Committed)
+    }
+
+    fn score_committed_v2(
+        &mut self,
+        features: &crate::AgentdCommittedMemFeaturesV1,
+        request: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
+    ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
+        self.score_for_state(features, request, policy_state)
+    }
+}
+
+impl MemScorer {
+    fn score_for_state(
+        &mut self,
+        features: &crate::AgentdCommittedMemFeaturesV1,
         mut request: CalibratedDecisionRequestV1,
+        policy_state: crate::AgentdCellPolicyStateBindingV2,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
         let checkpoint = features.checkpoint();
         self.capture
@@ -50,7 +70,9 @@ impl crate::AgentdMemCellScoringPortV1 for MemScorer {
         let confidence = u64::try_from(first.value_q24 + latest.value_q24)
             .expect("nonnegative fixture sum")
             << 7;
-        request.state_digest = checkpoint.partition_snapshot.checkpoint.digest();
+        request.state_digest = policy_state.required_state(
+            checkpoint.partition_snapshot.checkpoint.digest(), features.feature_snapshot_digest(),
+        )?;
         for candidate in &mut request.candidates {
             match candidate.candidate_id.as_str() {
                 "action.read" => candidate.calibrated_confidence = probability(confidence),
