@@ -1,0 +1,2130 @@
+{
+  "bazel": {
+    "chain": "TrillionniumFoundation/Trillionnium-Chain",
+    "commit": "e015a9783d0abd0b966cb877f068cf09f9610dbc",
+    "dependency": "660e56ddb933c9a30740599d86ea932d07dc6f5e",
+    "libraries": [
+      "artifact libcodex_hepta_fleet-2259406880.rlib 5607062 e2503e53b20c119efe9256a9f24c13993445410ce9e718e76117ad8ee9885e78",
+      "artifact libcodex_hepta_neuron-571023749.rlib 11713494 e5f166cfa8a8843e8f0f774b0d64642f3a35978c01a832ec251bbc8cf354b622"
+    ],
+    "locked_inputs": [
+      "fixed MODULE.bazel.lock 3c30c7669d11600cf913e733b3e861c811f40cab82c49d5c4444803b580a1d8d 1757163",
+      "fixed codex-rs/Cargo.lock b1c6bc688f21668874f3df25fe9c11ecfd73eef15ffbd36fdcd12cb2b32ae4a5 422162"
+    ],
+    "schema": 28,
+    "skipped": [
+      "//codex-rs/hepta-neuron:hepta-neuron-hcsn_pen_phase-test-windows-cross",
+      "//codex-rs/hepta-neuron:hepta-neuron-hcsn_qvi_golden-test-windows-cross",
+      "//codex-rs/hepta-neuron:hepta-neuron-hcsn_qvi_trained_predictions-test-windows-cross",
+      "//codex-rs/hepta-neuron:hepta-neuron-hcsn_shadow_readout-test-windows-cross",
+      "//codex-rs/hepta-neuron:hepta-neuron-plasticity_allocation_probe-test-windows-cross"
+    ],
+    "test_logs": [
+      [
+        "hepta-fleet",
+        "hepta-fleet-leased-bin-unit-tests",
+        0,
+        "a4dc931a45e2a708fa965330eac0a801e2098bf98434ae71daed70d697d8d6b2"
+      ],
+      [
+        "hepta-fleet",
+        "hepta-fleet-unit-tests",
+        54,
+        "ea1e5c221dea9563955f6b68e6e03b2c9f41ca11d17190dc25f50c4582029304"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-cell-population-bin-unit-tests",
+        0,
+        "026a7ff6426304a27c533e901b9cffff11926ea0d0d9c43e6c9ea3067cfeae7a"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-neuron-hcsn_pen_phase-test",
+        4,
+        "cdf7371edd739fa1b9ff32e0548e35f107ea64e4db0efc87f189ad278d1ea9d5"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-neuron-hcsn_qvi_golden-test",
+        4,
+        "c0bf607f6a2ef6cbf86519c333f83944161faab0965f9b3112218a0634f0d5eb"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-neuron-hcsn_qvi_trained_predictions-test",
+        1,
+        "a6babcc39289ac7c24714a0886e43fc74d4e7e46daeba1527a4bd7dc55a347a0"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-neuron-hcsn_shadow_readout-test",
+        7,
+        "20f70b32ccf69105fab14e1045ad4a225cf84c1e3269f348b5ae923c6f2b7b83"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-neuron-plasticity_allocation_probe-test",
+        3,
+        "643cc36034b5491d8d23d6dc0279eaf4a86dc7190987ffac85ad1406951d4823"
+      ],
+      [
+        "hepta-neuron",
+        "hepta-neuron-unit-tests",
+        303,
+        "c85a65cfe3a7b7ff40a196e3d8abf46c230dfb47fc2a954171dd14bdbf26eed5"
+      ]
+    ],
+    "version": "9.2.0"
+  },
+  "disk": {
+    "cases": [
+      "cell::archive::tests::partial_physical_reservation_keeps_complete_pending_root_across_restart",
+      "cell::discovery::tests::discovery_and_cell_requests_share_original_connection_and_actual_byte_budgets",
+      "cell::version_retention::tests::shard_plan::capacity::retained_shard_plan_initial_128_profile_accepts_complete_65_and_128_chunk_catalogs"
+    ],
+    "dedicated_62": [
+      [
+        [
+          "debug",
+          0,
+          2,
+          "tmpfs",
+          2972036286,
+          501025,
+          0,
+          8,
+          0,
+          true,
+          263,
+          "aacb70cc36d04be65f7a601bcde85169dfe6d9670b83cb94b4c54a43ee339218"
+        ],
+        [
+          "debug",
+          0,
+          1,
+          "tmpfs",
+          114510516,
+          22231,
+          0,
+          8,
+          0,
+          true,
+          1429,
+          "06c30baa4a8c83d62aadf1b0262c75a239a4e3a118042a5bcd8d0aaf02f8b785"
+        ],
+        [
+          "debug",
+          0,
+          0,
+          "tmpfs",
+          214818491,
+          38648,
+          0,
+          8,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ],
+        [
+          "debug",
+          1,
+          0,
+          "ext2/ext3",
+          2320088123,
+          246483,
+          0,
+          1464,
+          0,
+          true,
+          220,
+          "013aeb973375fe2a15690caa1da20559307b9093be17d1f72076ebaa802bd0d6"
+        ],
+        [
+          "debug",
+          1,
+          1,
+          "ext2/ext3",
+          1368144532,
+          171452,
+          16,
+          2824,
+          0,
+          true,
+          1434,
+          "e3a5f4fbfc56bae7f1d0112781ee5881b029288c86ac4c3f11c1cd77f2cf0822"
+        ],
+        [
+          "debug",
+          1,
+          2,
+          "ext2/ext3",
+          26885867887,
+          5359850,
+          64,
+          118264,
+          0,
+          true,
+          264,
+          "6a3977564e15908c8b1fcd232f506121daec4c121dd5fd5944f74c3cb44e4033"
+        ],
+        [
+          "debug",
+          2,
+          1,
+          "ext2/ext3",
+          1417864495,
+          179582,
+          16,
+          2824,
+          0,
+          true,
+          1434,
+          "ab391560a2f1d50393b0b540fe6e03b2a02afaa256bec6bca8c1030933e36321"
+        ],
+        [
+          "debug",
+          2,
+          2,
+          "ext2/ext3",
+          35948811619,
+          4140556,
+          856,
+          118160,
+          0,
+          true,
+          264,
+          "ee0693d41114aab7e07172509aef7b88728ef3e09ce01cf16b4aa8a11f663ac3"
+        ],
+        [
+          "debug",
+          2,
+          0,
+          "ext2/ext3",
+          1267931369,
+          98485,
+          832,
+          1464,
+          0,
+          true,
+          220,
+          "2aba9333aee4b59a348bdec66e1c0d5cbf6c95aaddbb7e9fe2c32c67b3ff4309"
+        ],
+        [
+          "debug",
+          3,
+          2,
+          "ext2/ext3",
+          24675536121,
+          3248286,
+          2168,
+          118552,
+          0,
+          true,
+          264,
+          "2645c12f20dc14e8e5dd5b266af68765e9234d14037e9fbb2a893d221eee9fe9"
+        ],
+        [
+          "debug",
+          3,
+          0,
+          "ext2/ext3",
+          1367233999,
+          175214,
+          16,
+          1464,
+          0,
+          true,
+          220,
+          "b4aa7717ae5aefaa36a7c4b70cd75f148e35487542753f893bd9f3bbb3206a1a"
+        ],
+        [
+          "debug",
+          3,
+          1,
+          "ext2/ext3",
+          1567974628,
+          277789,
+          1352,
+          2824,
+          0,
+          true,
+          1436,
+          "7f8eecd2c781a23abdb39dc345330fe251ec8b455cd8770ecfb43db8769d86b7"
+        ]
+      ],
+      [
+        [
+          "debug",
+          0,
+          2,
+          "tmpfs",
+          617732618,
+          0,
+          0,
+          8,
+          0,
+          true,
+          263,
+          "3aea34937cfda25c22e5d938e9fbffc580da1d997105776b3aa863d39446792c"
+        ],
+        [
+          "debug",
+          0,
+          1,
+          "tmpfs",
+          63571920,
+          0,
+          0,
+          8,
+          0,
+          true,
+          1429,
+          "2f966fedac5e9de57d051e30323d5c212a25e4313c08c2e0791a13665ed16cbe"
+        ],
+        [
+          "debug",
+          0,
+          0,
+          "tmpfs",
+          164432346,
+          0,
+          0,
+          8,
+          0,
+          true,
+          220,
+          "5230fafcef5ae4c04a6a2168c01d940f28bb8db00ecb8092a9cfa746f44475cc"
+        ],
+        [
+          "debug",
+          1,
+          0,
+          "ext2/ext3",
+          214604196,
+          3134,
+          8,
+          1464,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ],
+        [
+          "debug",
+          1,
+          1,
+          "ext2/ext3",
+          113676825,
+          9849,
+          16,
+          2824,
+          0,
+          true,
+          1429,
+          "97b91a6a54f2aa201cc8475ef153e50f6a96a9f7a78e66fca9d0425111f47aaf"
+        ],
+        [
+          "debug",
+          1,
+          2,
+          "ext2/ext3",
+          2026255107,
+          109830,
+          200,
+          118088,
+          0,
+          true,
+          263,
+          "70dd4aee39284096e54a15832bfed4260c0af69ba34f9839e2ca5e99dee3691b"
+        ],
+        [
+          "debug",
+          2,
+          1,
+          "ext2/ext3",
+          164505072,
+          8817,
+          16,
+          2824,
+          0,
+          true,
+          1429,
+          "a685ff63b4f6cf6cf60b264f4d1b58e294ab2fdec81c5243f6282ee7cb998ff6"
+        ],
+        [
+          "debug",
+          2,
+          2,
+          "ext2/ext3",
+          2030744914,
+          98638,
+          184,
+          118088,
+          0,
+          true,
+          263,
+          "f5e6e81ab114475ae50e1c5667d6ff106c4c145780de8f9cf7d57b177c0020d0"
+        ],
+        [
+          "debug",
+          2,
+          0,
+          "ext2/ext3",
+          215694663,
+          2477,
+          16,
+          1464,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ],
+        [
+          "debug",
+          3,
+          2,
+          "ext2/ext3",
+          2025776054,
+          99412,
+          208,
+          118088,
+          0,
+          true,
+          263,
+          "2e2ba827f00b38bd2995c3f04c3d4e067423a59db5cc012ca10155b1f2161637"
+        ],
+        [
+          "debug",
+          3,
+          0,
+          "ext2/ext3",
+          214997401,
+          3275,
+          0,
+          1464,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ],
+        [
+          "debug",
+          3,
+          1,
+          "ext2/ext3",
+          164332118,
+          4088,
+          16,
+          2824,
+          0,
+          true,
+          1429,
+          "d4551a76bc5a71c77101a87247e9a1ca8bc13bdf5b8d381d7046d943d83e81d6"
+        ]
+      ]
+    ],
+    "original_61": [
+      [
+        "debug",
+        0,
+        2,
+        "tmpfs",
+        3524631277,
+        924520,
+        272,
+        8,
+        0,
+        true,
+        263,
+        "6e33428062aab51d799d6388d3f8f9dfabb7316349b41b85dd3368ed49c99556"
+      ],
+      [
+        "debug",
+        0,
+        1,
+        "tmpfs",
+        214529221,
+        97740,
+        120,
+        8,
+        0,
+        true,
+        1429,
+        "859ae55f5e2294b3e697154570edf270030f3c861866ee16b978b7a9c06811ce"
+      ],
+      [
+        "debug",
+        0,
+        0,
+        "tmpfs",
+        515971430,
+        188408,
+        312,
+        8,
+        0,
+        true,
+        220,
+        "0838c9ea5ac8570c2025c09b177b15e6ec92ec30922dcdcaa937a03195f43994"
+      ],
+      [
+        "debug",
+        1,
+        0,
+        "ext2/ext3",
+        13298913722,
+        4712879,
+        416,
+        1024,
+        101,
+        false,
+        653,
+        "bd7e48370c8e794041657b1bcbd544131fd34a36e0c97fb07d67f635c639fcfb"
+      ],
+      [
+        "debug",
+        1,
+        1,
+        "ext2/ext3",
+        11792978107,
+        4527425,
+        1544,
+        1984,
+        101,
+        false,
+        928,
+        "fba2f4ba70d0a12c7740b22df1219a3f9d620b165086d3229f73c103dbe93b77"
+      ],
+      [
+        "debug",
+        1,
+        2,
+        "ext2/ext3",
+        48890324762,
+        20317350,
+        1760,
+        19832,
+        101,
+        false,
+        836,
+        "e5aa261d5c75316a4f3357fb742bd9153380b7941e7cccab9d9735b98e23db7e"
+      ],
+      [
+        "debug",
+        2,
+        1,
+        "ext2/ext3",
+        5780581987,
+        2730963,
+        8,
+        1984,
+        101,
+        false,
+        927,
+        "fd65725fff085fa2164a57957d9a1eb68c991937231f436285cb8d2c6153578d"
+      ],
+      [
+        "debug",
+        2,
+        2,
+        "ext2/ext3",
+        51047091883,
+        16859579,
+        3504,
+        21512,
+        101,
+        false,
+        854,
+        "b9169536655f9013e2292eddb4298dc42138d270478c65cac846600312e4ae11"
+      ],
+      [
+        "debug",
+        2,
+        0,
+        "ext2/ext3",
+        13000943683,
+        4597125,
+        1168,
+        1144,
+        101,
+        false,
+        645,
+        "fb27f7228df7b4eeeb1ed6f4578512c53020a236f25439cc12d7b06719863b2a"
+      ],
+      [
+        "debug",
+        3,
+        2,
+        "ext2/ext3",
+        56949729792,
+        23156767,
+        5920,
+        22616,
+        101,
+        false,
+        854,
+        "c3e64e1c39e9dd2cb97ebd0e8b7eea5928e3a26a2a1ad6e4de1ae6be87c660f7"
+      ],
+      [
+        "debug",
+        3,
+        0,
+        "ext2/ext3",
+        5078249997,
+        2135076,
+        256,
+        1032,
+        101,
+        false,
+        652,
+        "581c688d6aa35ed5595e6b3e811175368a9a25ce60d2a155adc91a508c9c163e"
+      ],
+      [
+        "debug",
+        3,
+        1,
+        "ext2/ext3",
+        6381190135,
+        2893926,
+        2264,
+        1864,
+        101,
+        false,
+        927,
+        "5442975f91143369cf2c022e3eaf6937d3a771aa8919bfa862d60eddfafccc7f"
+      ]
+    ],
+    "original_fields": [
+      "profile",
+      "round",
+      "case_index",
+      "filesystem",
+      "wall_ns",
+      "system_pressure_delta_us",
+      "child_input_blocks",
+      "child_output_blocks",
+      "exit",
+      "pass",
+      "log_bytes",
+      "sha256"
+    ],
+    "pair_commits": [
+      "5954959d8beba6f493a74f8febf65da5b345d644",
+      "10057bf99a27773b2a0a4f71ede7acd834420801"
+    ],
+    "pair_fields": [
+      "cycle",
+      "case_index",
+      "position",
+      "commit_index",
+      "wall_ns",
+      "system_pressure_delta_us",
+      "child_output_blocks",
+      "exit",
+      "pass",
+      "log_bytes",
+      "sha256"
+    ],
+    "pairs": [
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          866314182,
+          141580,
+          1464,
+          0,
+          true,
+          220,
+          "52166668c09a438fdc3a88ef2d3c045a778fe2101e577b18ac3a66df6df59edf"
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1117048003,
+          368195,
+          1464,
+          0,
+          true,
+          220,
+          "3abf0834ec0f3ad1b18a6e1d36111caf1a53b52c5249e5186467efcdd6342482"
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          1066901045,
+          253975,
+          1464,
+          0,
+          true,
+          220,
+          "e8b5e97cbbaa398edc44341f6e20f53e84e10cbf8e66437d85ed0c2d3199aa0f"
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          816695825,
+          68806,
+          1464,
+          0,
+          true,
+          220,
+          "849d0edfede5734de040a0a610f8c5e20d55e1268a56e54c7a492f14cc94777b"
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1167934337,
+          117876,
+          2824,
+          0,
+          true,
+          1434,
+          "ea3a06551606fcec354ec12ed0d1d8c2eba880f71dd232724be4cfffcd9f32c7"
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1268118496,
+          144661,
+          2824,
+          0,
+          true,
+          1434,
+          "13ba0ac38d5acdea9210bdf1fbb5f0dfad73280223975df760e4327b6c516557"
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          1368214200,
+          134115,
+          2824,
+          0,
+          true,
+          1434,
+          "7892b8c05683d30bdc2926e01c03d2068f09e3caa704590d0152b972d5a1739f"
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          1317454034,
+          138647,
+          2824,
+          0,
+          true,
+          1434,
+          "3b74a1e8db6a3a352ca901c45b1d483b80f8f1ffc4c42d1a4c5854407d0c3152"
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          32049043345,
+          4568320,
+          106128,
+          101,
+          false,
+          836,
+          "eb6e16d5f45f7a723d44bde98cbaf541228bc28f9dc6822a9542d549a8e148cd"
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          29944760977,
+          4870870,
+          118224,
+          0,
+          true,
+          264,
+          "8375cc822a778153781b193d9dddc4b3716d2eb2b7057cfdff287e3d3537579a"
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          27590981369,
+          3842763,
+          102896,
+          101,
+          false,
+          854,
+          "1843bfc444c529b8224187798bca4f7e8128152cb5f02bc1e8b3e949884a08d6"
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          31908141182,
+          9108629,
+          23592,
+          101,
+          false,
+          854,
+          "2cf4961312c6557ac9132e48025907815b3f5e8658bf5dcc43f5e10c4fcf392c"
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          23487169686,
+          6880540,
+          19288,
+          101,
+          false,
+          854,
+          "ea4c7fcbee9fb0c8e3b9b5f1da83ff0872e0d299a812018cfe3fe5d446234ebc"
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          29637265030,
+          12721583,
+          21008,
+          101,
+          false,
+          836,
+          "e18d558455a0e0f06f34d64712e31a97983070757984acb0e2970d94d598e3c1"
+        ],
+        [
+          1,
+          2,
+          2,
+          0,
+          62879038103,
+          22201317,
+          82408,
+          101,
+          false,
+          854,
+          "3e56be9e5d0acaedf3808c25983319d858db03371b94bfb437330b8d93698965"
+        ],
+        [
+          1,
+          2,
+          3,
+          1,
+          53856960878,
+          18772636,
+          81024,
+          101,
+          false,
+          836,
+          "4b36c6eac01bbaf9fd2ee5275a46b48327af8aee783acbfdaa01f9a30d5b3426"
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          3273114556,
+          942181,
+          2824,
+          0,
+          true,
+          1437,
+          "9d87dbeda8a8bb0a3847b6c32baf7e80d9733db13bae96050f6164d6136f797a"
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          4425856751,
+          1774540,
+          2752,
+          101,
+          false,
+          2178,
+          "6765d4c8d06c9181b08c55d3caf7cd80aea6589011931c62262cd9ac85658730"
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          5830227234,
+          2720965,
+          1848,
+          101,
+          false,
+          927,
+          "ff4a58f96cb02b3dd67f28fa45a4ffb2c9fadb250063fdb05c4d131d5969ce67"
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          6031698592,
+          2399436,
+          2744,
+          101,
+          false,
+          2175,
+          "2c460096637468ceee53dac170e12de8e1d9888b7725986c06fcac2db2b35ac9"
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          5580077369,
+          2704690,
+          1464,
+          0,
+          true,
+          220,
+          "1ee9899452a3804275857d270520b07eda8d65d369d8959f8b23bebae9f6d3f0"
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          7384312605,
+          3191456,
+          1024,
+          101,
+          false,
+          652,
+          "3ec1d9bb09ddf365fdf50407bd31f42df72098e85205a18525e1be0e31dcac0b"
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          9489335017,
+          3897935,
+          1024,
+          101,
+          false,
+          652,
+          "a41484db71d9cc351f706c2cf81b60bfd1423d1f0c201875324dd926a9f11f64"
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          8036957741,
+          3467732,
+          1024,
+          101,
+          false,
+          652,
+          "bb9270a71ef9e6ce795b9495fc5a4d7d9f3caa961120004a10e9ee2885c10b9d"
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          0,
+          213902066,
+          2727,
+          1464,
+          0,
+          true,
+          220,
+          "01aece95707788fba11421bf0016430bca98496417f94b6ddb329a513863732b"
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          215521139,
+          2621,
+          1464,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          214693543,
+          2108,
+          1464,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          214897324,
+          2569,
+          1464,
+          0,
+          true,
+          220,
+          "01aece95707788fba11421bf0016430bca98496417f94b6ddb329a513863732b"
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          164230830,
+          6204,
+          2824,
+          0,
+          true,
+          1429,
+          "b09c1be6c5929fd7878c95ee322fe751d580281f8d176dea421a35925cb0d3ce"
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          164300239,
+          8082,
+          2824,
+          0,
+          true,
+          1429,
+          "53a7f3349754bed2eb9b64a997391dfb2a5898cee8b2cb6007c7fae96ec112ac"
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          164147444,
+          8187,
+          2824,
+          0,
+          true,
+          1429,
+          "04669df9633354915902f1251577011fbdbaa37337bf8d31a9e97041c9e5c9e3"
+        ],
+        [
+          0,
+          1,
+          3,
+          1,
+          164401287,
+          6737,
+          2824,
+          0,
+          true,
+          1429,
+          "e6bff6eb7205271e3de383542f82012fd30cb45cb0bf437b11a75f94c6c447f4"
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          2082242010,
+          116051,
+          118088,
+          0,
+          true,
+          263,
+          "5150c663b0ad059c2850ad6414f6483d69232aae9dc6e53fb8a6e4fdb0b6bfce"
+        ],
+        [
+          0,
+          2,
+          1,
+          1,
+          2122697222,
+          374425,
+          118088,
+          0,
+          true,
+          263,
+          "bde8b52eb6a1edce7703bbcdf3d5fc456aaa4a3dc8dad411a8b20190fdf2d53a"
+        ],
+        [
+          0,
+          2,
+          2,
+          1,
+          2275287569,
+          204018,
+          118088,
+          0,
+          true,
+          263,
+          "7d3b464d98b3908fd7823511f596b65a4d059c3d30d8d6a95dcdb3fd6556ad24"
+        ],
+        [
+          0,
+          2,
+          3,
+          0,
+          1922956748,
+          264934,
+          118088,
+          0,
+          true,
+          263,
+          "bab2ec2013e97c5577a89426aaadebd3c34f31769ff4bf1dcec9f06f3b389d45"
+        ],
+        [
+          1,
+          2,
+          0,
+          1,
+          2023194551,
+          75407,
+          118088,
+          0,
+          true,
+          263,
+          "2e2ba827f00b38bd2995c3f04c3d4e067423a59db5cc012ca10155b1f2161637"
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          2267227355,
+          144476,
+          118088,
+          0,
+          true,
+          263,
+          "74857f1059648cc9d329de0763c26c37de18943aaab39a067c5cf2a364d0c1e1"
+        ],
+        [
+          1,
+          2,
+          2,
+          0,
+          1966247055,
+          124493,
+          118088,
+          0,
+          true,
+          263,
+          "ac1b22a92472d90895a08028750469a52e2a5946fa28a308b8b43b5bd8a00c01"
+        ],
+        [
+          1,
+          2,
+          3,
+          1,
+          4430464587,
+          457616,
+          118088,
+          0,
+          true,
+          263,
+          "f5a081ebcdf424d2b227613bff5c7e5bf73bd5ed995c1f028772ada67a2aff9b"
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          164225840,
+          5996,
+          2824,
+          0,
+          true,
+          1429,
+          "e94e10e359c2de33d22034257fcc0c56239601e3d571f334d00f98dc95a778e0"
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          163993256,
+          10696,
+          2824,
+          0,
+          true,
+          1429,
+          "b42523552fe814d6d3fb7e8790005a40d422fb76d2ff445e52eff2f93fa7554f"
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          163989028,
+          8712,
+          2824,
+          0,
+          true,
+          1429,
+          "133c1deaded37acaa27ccbdf72eee999b4de99765bea4b9c01ae8fbc8651262d"
+        ],
+        [
+          1,
+          1,
+          3,
+          0,
+          113978579,
+          10185,
+          2824,
+          0,
+          true,
+          1429,
+          "f226996cf1cc02f86bd58eed0c741a43ccca4cc5b4868fba54ae699c7ae89082"
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          214962615,
+          7139,
+          1464,
+          0,
+          true,
+          220,
+          "4141eb35a3e4e2e6b4120230867f8fba510c6b6a4cc24c80ccf592edc3244146"
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          214104252,
+          4761,
+          1464,
+          0,
+          true,
+          220,
+          "01aece95707788fba11421bf0016430bca98496417f94b6ddb329a513863732b"
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          214994826,
+          10016,
+          1464,
+          0,
+          true,
+          220,
+          "f3bdba14b0d92deadac1540a915c7ef6b385e415c9b9795c5009f30421aa5e61"
+        ],
+        [
+          1,
+          0,
+          3,
+          1,
+          214015046,
+          8533,
+          1464,
+          0,
+          true,
+          220,
+          "5f54e8ac178e969b7434332dce21d7496087fa6ce03a194cc32953740e284532"
+        ]
+      ]
+    ]
+  },
+  "gates": {
+    "blockers": [
+      {
+        "closed": false,
+        "id": "B01",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B02",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B03",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B04",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B05",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B06",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B07",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B08",
+        "priority": 0
+      },
+      {
+        "closed": false,
+        "id": "B09",
+        "priority": 1
+      },
+      {
+        "closed": false,
+        "id": "B10",
+        "priority": 1
+      },
+      {
+        "closed": false,
+        "id": "B11",
+        "priority": 1
+      },
+      {
+        "closed": false,
+        "id": "B12",
+        "priority": 2
+      }
+    ],
+    "closed_groups": [],
+    "independent_72h": false,
+    "new_independent_task_clusters_verified": 0,
+    "production": "HOLD_NO_GO",
+    "upgrade": "NO_UPDATE"
+  },
+  "pacing": {
+    "analysis_sha256": "1410664ce47564cc1b5c70663013dce870ba9cc139331213f87d9bd82d10f69c",
+    "commit": "3c2e8dd067a52ad39b78d6068e3603eb8d3cf037",
+    "exe_sha256": "18fae685bd22e90ac1f431ceccc32f87b1d0d613cbef313f721d1619b3a84362",
+    "layout": [
+      "min",
+      "median",
+      "nearest_rank_p95",
+      "max"
+    ],
+    "summaries": {
+      "growth": {
+        "before_drain_tps": 3.8518368788774078,
+        "confirmed": 80,
+        "hashes": [
+          "4e4d45638437a99fb2ee29827b97c821ba0c85f948d242287ac077c4f98b58ac",
+          "b4b9673c81452f20dd66453da63f9953dd7f2281aee4ad601263c9bd90610092"
+        ],
+        "metrics_ns": {
+          "ack_to_confirmation": [
+            4694727105,
+            6681435190.5,
+            8629517247,
+            8666929565
+          ],
+          "activate": [
+            42560311,
+            90023075,
+            345675343,
+            356058204
+          ],
+          "confirmation_rpc": [
+            2350809,
+            3977622,
+            6164580,
+            6506012
+          ],
+          "intake_to_ack": [
+            347081739,
+            922435508.5,
+            1350119353,
+            1812117732
+          ],
+          "intake_to_confirmation": [
+            5422500581,
+            7707266462,
+            9610316198,
+            9884970011
+          ],
+          "late": [
+            1593,
+            272343723,
+            1676201938,
+            1689664716
+          ],
+          "ready_to_ack": [
+            326392123,
+            701889896.5,
+            1335911688,
+            1798813663
+          ],
+          "sign": [
+            1241276,
+            2012168.5,
+            2404515,
+            4025587
+          ],
+          "transport_and_service": [
+            112522561,
+            381234573.5,
+            572498860,
+            1700861096
+          ],
+          "verify": [
+            49007233,
+            148217197.5,
+            309117908,
+            351425118
+          ],
+          "work": [
+            8174970,
+            17703911,
+            30894465,
+            30982839
+          ]
+        },
+        "overlap": {
+          "ack": [
+            20,
+            0,
+            20
+          ],
+          "confirmed": [
+            20,
+            99,
+            3
+          ]
+        },
+        "whole_tps": 2.592381004315294
+      },
+      "hot": {
+        "before_drain_tps": 4.019045651067372,
+        "confirmed": 80,
+        "hashes": [
+          "57a761ef9b3e1969144688b83993ca80afc3e4060a31cf3e50638f210b61e254",
+          "018f02dfeac085133bbb7db3ff7901ed6a5d6c34fd62849cc8f3ded7010f5d2f"
+        ],
+        "metrics_ns": {
+          "ack_to_confirmation": [
+            5439916228,
+            5963643142.5,
+            6324402531,
+            6495024933
+          ],
+          "activate": [
+            15430419,
+            37643709,
+            113288980,
+            121831184
+          ],
+          "confirmation_rpc": [
+            2290989,
+            3639736.5,
+            4922918,
+            5570281
+          ],
+          "intake_to_ack": [
+            125810952,
+            327014419,
+            765923164,
+            905162733
+          ],
+          "intake_to_confirmation": [
+            6182821977,
+            6312879234.5,
+            6726703969,
+            6917802713
+          ],
+          "late": [
+            899,
+            77233,
+            90889,
+            115189
+          ],
+          "ready_to_ack": [
+            116520512,
+            312515856.5,
+            759923155,
+            869350179
+          ],
+          "sign": [
+            937084,
+            1334251,
+            1942831,
+            1997850
+          ],
+          "transport_and_service": [
+            76609866,
+            204028530,
+            656745537,
+            735633628
+          ],
+          "verify": [
+            23199738,
+            60321455.5,
+            165424898,
+            218278352
+          ],
+          "work": [
+            4987368,
+            8560280,
+            47039971,
+            48120997
+          ]
+        },
+        "overlap": {
+          "ack": [
+            20,
+            0,
+            20
+          ],
+          "confirmed": [
+            20,
+            99,
+            3
+          ]
+        },
+        "whole_tps": 3.1399155278534026
+      }
+    },
+    "window_fields": [
+      "business",
+      "overlapping_pairs",
+      "max_nonoverlap"
+    ]
+  },
+  "private_chain": [
+    [
+      "ac9283c6a82c82853805891cc04585b2662b09cb",
+      "c5ff41e6fcd5604a9f02c8f435c377612cdfafdc",
+      "d59615e21b26664aea3c1f9cbaba0fe08b7a6833"
+    ],
+    [
+      "1429b5d6000200a7352f18127bc6ffb57bf09266",
+      "ac9283c6a82c82853805891cc04585b2662b09cb",
+      "d82f991e8895682b44b53b280ddf94ac4321c56f"
+    ],
+    [
+      "beac44e502ecb6e30bdeda6eff14b7d4c8853852",
+      "1429b5d6000200a7352f18127bc6ffb57bf09266",
+      "b0a53d9bb7bfc93783b6a113a33f6d121111f2c1"
+    ],
+    [
+      "91e6fdc0d1fbe7a8f69db0cfba18d1d265968d1a",
+      "beac44e502ecb6e30bdeda6eff14b7d4c8853852",
+      "30f091501fa4fd7a24deb6db49b829948be0865a"
+    ],
+    [
+      "2455fab34b8f08c3055aa9c8588d4005f00f6743",
+      "91e6fdc0d1fbe7a8f69db0cfba18d1d265968d1a",
+      "c0138d93338546e2e5ed228dd65046f51ae3c9e7"
+    ],
+    [
+      "c4572c551f3edd88c94de912493874546078f753",
+      "2455fab34b8f08c3055aa9c8588d4005f00f6743",
+      "74928bc6f1417fc06a3cb650fa798cce6a7036c9"
+    ],
+    [
+      "76141c2f35d8504d1cbe7cf08ba697b7f64249fb",
+      "c4572c551f3edd88c94de912493874546078f753",
+      "b211c5b6dd28ce3a00d1987bbd5bfe252ed2076a"
+    ],
+    [
+      "837736329f10a747703b2c3f4b6135b88fc72a8d",
+      "76141c2f35d8504d1cbe7cf08ba697b7f64249fb",
+      "817d907b2bd4db62389c33505a560abe36bc3812"
+    ],
+    [
+      "b0a585ea9dbd393fd4f47d8cd5011cd04b416f73",
+      "837736329f10a747703b2c3f4b6135b88fc72a8d",
+      "9393485929e1968eb6c2d8337f1441eb7e6a3161"
+    ],
+    [
+      "e015a9783d0abd0b966cb877f068cf09f9610dbc",
+      "b0a585ea9dbd393fd4f47d8cd5011cd04b416f73",
+      "5236d7bd8d38a39c7d613ac34abe25097c1b7e9f"
+    ]
+  ],
+  "production_activation": false,
+  "public_chain": [
+    [
+      "7fd46f29d2776b6fe880d32b264d239ee1381ce5",
+      "302da1a693bac9e2ffbc7f43ad39df37caf636d0",
+      "c624b7d0746d9ceca3129cefc944f1234e697d90",
+      1
+    ],
+    [
+      "91631e4da29f7e93a3f580e803cde33271110e19",
+      "7fd46f29d2776b6fe880d32b264d239ee1381ce5",
+      "f71b9c04d68142934b665a978ad8eda536fdd208",
+      3
+    ],
+    [
+      "acb53b570c1a23f3a2ec0b87f5a7bcf358d2c94f",
+      "91631e4da29f7e93a3f580e803cde33271110e19",
+      "eed28d8f14b4a6faf2651362051fdce1c7afeb71",
+      1
+    ],
+    [
+      "6cbaf301b29588620ee17c3fcba2cbb1f72fefb9",
+      "acb53b570c1a23f3a2ec0b87f5a7bcf358d2c94f",
+      "ef9ef09d58e5b384695211c2bcbb5ec0a2baf069",
+      3
+    ],
+    [
+      "1e5e9c87fc857d65bed742d9b72f3235dff963db",
+      "6cbaf301b29588620ee17c3fcba2cbb1f72fefb9",
+      "02d1d553cf4a31d27b71a412437e1f4730b74139",
+      1
+    ],
+    [
+      "bbf396f394468974a9d00e168d1b44b64d032174",
+      "1e5e9c87fc857d65bed742d9b72f3235dff963db",
+      "c27a9a0744d3c6f2629b31c428fd6da08280a867",
+      8
+    ],
+    [
+      "5954959d8beba6f493a74f8febf65da5b345d644",
+      "bbf396f394468974a9d00e168d1b44b64d032174",
+      "5a06943074be34c423aa89f2e76bd131955b6fe3",
+      1
+    ],
+    [
+      "10057bf99a27773b2a0a4f71ede7acd834420801",
+      "5954959d8beba6f493a74f8febf65da5b345d644",
+      "241986f63af49ee47cdbe33501ee21ee292fa41e",
+      2
+    ],
+    [
+      "c9cd885489dc61f9d2b487e47d492b34f4f2caa4",
+      "10057bf99a27773b2a0a4f71ede7acd834420801",
+      "6da93da39362d99b166a509386ecccdb85f4f4d1",
+      1
+    ],
+    [
+      "8f70905bf835151158ab7255d405f129a4682dc3",
+      "c9cd885489dc61f9d2b487e47d492b34f4f2caa4",
+      "1fd770c8ddfd8248a3418b2339f80528da94e118",
+      2
+    ],
+    [
+      "29b965e7900d90ba7915c97e158abb9e2d322e9b",
+      "8f70905bf835151158ab7255d405f129a4682dc3",
+      "90ba4fcceff0f45fb1508c4be3f855bb74883a5d",
+      2
+    ],
+    [
+      "3c2e8dd067a52ad39b78d6068e3603eb8d3cf037",
+      "29b965e7900d90ba7915c97e158abb9e2d322e9b",
+      "9a43f6175d6e03c35f4b7578ca2a810e8059557e",
+      1
+    ],
+    [
+      "33b7f02ac7ac2b143e83af9c3939a7bd95d98f6a",
+      "3c2e8dd067a52ad39b78d6068e3603eb8d3cf037",
+      "722aa7117ad22281ec8237b9ce4f9dd50c5ab364",
+      3
+    ],
+    [
+      "508b3388338a3dd581c25f1f1c8d78bb7bab3978",
+      "33b7f02ac7ac2b143e83af9c3939a7bd95d98f6a",
+      "e6b4b7cebe661175e1d80e1353496f0284d7718a",
+      1
+    ]
+  ],
+  "records": {
+    "s32a61": {
+      "exit": 0,
+      "lines": [
+        "response check 0 1c49f8a987065ef557bbf05592c8af7776d6dd9c09b8329f9a8e33a7056ba481 7284",
+        "response lint 0 30f88195eb9e942c0dd01979740a8c011aad747ff4becebd92e660e938a5d6b9 3839",
+        "response build 0 14f9be6036f16539b6456af60d49624b7889c740ee1e0169a2be034a16d5d389 6112",
+        "response tests 0 3e98c7c14334d72742e2c5602a9f1d68062c52430346cce08eaf95831684bfa6 76968",
+        "outcome [0, 0, 0, 0]"
+      ]
+    },
+    "s32pos": {
+      "exit": 0,
+      "lines": [
+        "result pq_openssl_native 0 249 825ed1dd7081be1e354e2f54af38d291c761a92099504720db2acdd7111e91df 0.286",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.28s",
+        "result pq_root_v3_native 0 407 849bfed555514b59d398f7d40836361466dc5e035ad215e6040361745dfcf784 28.425",
+        "counts test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 28.42s",
+        "result pq_cell_cli 0 189 0bf5aa97b0ab3e14d2b12f3325b00f5481e3dc8da58f31d3dcb19a1f24fcbdb4 2.19",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.19s",
+        "result pq3_quota_authority 0 356 a5b1b1d7936191d142f98711602a5735a4518a98e27a7bdafe0c5b41c6b075bb 1.574",
+        "counts test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.57s",
+        "result pq4_task_authority 0 399 fcc5a440b23a4e983e8b6928f08c99d086194685afd7fb05a8aea7c72ffa732e 7.129",
+        "counts test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 7.13s",
+        "result pq5_task_renewal 0 592 c165334e2ee15b24a3c06e815027f648f10632e799413170a86169d147feabe0 3.22",
+        "counts test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 3.22s",
+        "result pq_account_native 0 487 fbba1db4e369b91d12abcc45425d24ee9ef2a2053e74160730977d57b0ff4659 13.814",
+        "counts test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 13.81s",
+        "result pq_application_migration_v6 0 191 7ebfd8ef3b4197c67e34296816b4901184f3315aab06adff23a74a4a8a07ebd7 8.789",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 8.78s",
+        "result pq_migration_inventory 0 293 b20cef066e1cd24fba85fb0f3069541b6178a17f7d8a227155f46125e0072261 3.013",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.01s",
+        "result pq_parent_npq6_cli 0 302 eaf2afd429848b1fa1dd05e0386b66bf696c44c996b6b32852fbcc818d169512 65.392",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 65.39s",
+        "result hepta_handoff_pq 0 380 9666092af42ffc75cad19ebe28acabec4de82957638f2171a4da83239e15b006 0.464",
+        "counts test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.46s",
+        "result ed25519_rfc8032 0 216 938de18729a0fa9cc20985199f48972bdbe28c4098df67f11634732a3b567758 0.004",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "result pq_application_local_cli 0 286 e6acf558305873fa929e0f44dcfff3ac4996ca9ac36906884d8daeefd1207547 42.862",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 42.86s",
+        "result pq_parent_cli 0 309 c17d6c17bc257247227c74ade55bd543cee28acb94cecfa80e6e695df7fd665c 61.717",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 61.71s",
+        "result pq_tls_cli 0 210 b6e10be6666e6fdd01d83df77aeaecef793454f793f6e495d2f8fc66f2d58fab 9.225",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 9.22s",
+        "result root_recovery_v3_native 0 269 afc6205d74c95714b77791ce49fb0bf87fe9fb38175fe9113c316dd629ac57cd 87.238",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 87.23s",
+        "result root_witness_v6_receipts_native 0 300 6b44ea9ab0c488020a2b8e2849c592e8157aeca67292334e58c1046504a85aef 149.994",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 149.99s",
+        "result pq_account_owner 0 378 d5725c71d8e1ea9568bfac6ff5c04389fbbf2faffe6435e7b6f2df64baac3f1b 2.368",
+        "counts test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 2.36s",
+        "result root_witness_v5_durable_native 0 210 56018f9daebd5e27b42bce6a85df2b41a8bab97ba848519737fb7e0abc70b437 45.188",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 45.18s",
+        "outcome [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]"
+      ]
+    },
+    "s32posmem": {
+      "exit": 0,
+      "lines": [
+        "result pq_openssl_native 0 249 f3f4813374900446b31840860a09134a784c90bfe3b975f55c7d1410155bffb5 0.32",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.32s",
+        "result pq_root_v3_native 0 407 c55001635d27b30a1b607c6f37951cd1e247dd1bb6e7bb12bd5dadf24f4b37af 27.519",
+        "counts test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 27.51s",
+        "result pq_cell_cli 0 189 4820e54a073e708ebeec6f5af94a63bf8247a55c0660b61aa0f1f2efe4ac6b97 0.559",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.56s",
+        "result pq3_quota_authority 0 356 16eb8668c91d7e757c3b3b2586469509d72bc6534ea2ae7b892665e28de3c175 1.706",
+        "counts test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.70s",
+        "result pq4_task_authority 0 399 c790950cd707df2f1d4eea53c1d76cccc07668fa8f700cbb9fcaac73fa065d84 7.219",
+        "counts test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 7.21s",
+        "result pq5_task_renewal 0 592 01ff226766f1ace34eae51782c905e63db86bf829e2e0f50d105987f586c8090 3.354",
+        "counts test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 3.35s",
+        "result pq_account_native 0 486 51699998d7222e03a9c970cf24f6c47b7b7799c726f5d5ca683c41e66d4f79ad 4.147",
+        "counts test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 4.14s",
+        "result pq_application_migration_v6 0 191 0157171a003cd1a40f6a23d8007d880cf2c1cf4b0983c210f36600e63550d232 2.009",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 2.00s",
+        "result pq_migration_inventory 0 293 b02cdc081c609292f5d492a5b1c189c53d04822b6b29c0e35c1d47a8046d20cb 0.605",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.60s",
+        "result pq_parent_npq6_cli 0 302 166d0266e3c16fb0b6aa5b331d4e3497e569310bf4ef8ea169a7d27fdacdd100 62.219",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 62.21s",
+        "result hepta_handoff_pq 0 380 9928284ac28fe64b6b495197ba187122f303c20389a911ef036168c615911208 0.441",
+        "counts test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.44s",
+        "result ed25519_rfc8032 0 216 938de18729a0fa9cc20985199f48972bdbe28c4098df67f11634732a3b567758 0.005",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "result pq_application_local_cli 0 286 44a230a2c89f1b8519cd4b4a809bf5682641e3bb38b3ba3b2cd583a14a15ee37 23.215",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 23.21s",
+        "result pq_parent_cli 0 309 1e07b89496c6db9ca6128c716b2c2fd427e050324ef00992ce10ed0c6db14836 60.545",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 60.54s",
+        "result pq_tls_cli 0 210 6637853b5a870d191075b1fffa4d624f114661ff332ce10b436cb343eef471eb 5.285",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 5.28s",
+        "result root_recovery_v3_native 0 269 4e7fc9fa3398e316b7f368db1ce9acea0d04ddfe171690913e881c69a6e9081d 85.315",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 85.31s",
+        "result root_witness_v6_receipts_native 0 300 05318b3396c2542e4f75edaaf5b99f77f7f93bb51d3f5b3b813b1b2822c2d78f 141.541",
+        "counts test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 141.53s",
+        "result pq_account_owner 0 378 96c6261adb3f022a9cdf6f02069ff2ce28c2d866e43c78bc920f11adb769f539 2.664",
+        "counts test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 2.66s",
+        "result root_witness_v5_durable_native 0 210 653d4030bfd3a808da6bd5e83a9273a284a67ef909d6717941d3fb3bb1e67313 42.836",
+        "counts test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 42.83s",
+        "outcome [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]"
+      ]
+    },
+    "s32roster": {
+      "exit": 0,
+      "lines": [
+        "roster 385 127829 420c514753cc2a096b3c2052501899654c06a4510a4932e192dee314c83e850d",
+        "declared tests 6268 ignored 98 zero 9"
+      ]
+    },
+    "s32vreg": {
+      "exit": 0,
+      "lines": [
+        "result fmt 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1.844",
+        "result ordinary 0 33635 7744906ede1dc60833c2400605cc3ca0f17198089c7927162452ea0d4c60ca17 109.616",
+        "Summary [  21.801s] 4 tests run: 4 passed, 22 skipped",
+        "result fleet 0 21028 bf95486ad36109ba73949764da8aba99f668a45b893fd7315bdab8624522fc6f 9.87",
+        "Summary [   2.672s] 54 tests run: 54 passed, 0 skipped",
+        "outcome [0, 0, 0]"
+      ]
+    },
+    "s33da": {
+      "exit": 0,
+      "lines": [
+        "response fmt 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0",
+        "response lint 0 fe0f8b0c8ebd1f4257f2e6bf24e4ebe641fd4d7542fdb95303d48f7547d24207 3111",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 976 filtered out; finished in 0.05s",
+        "response direct 0 bef1a19e71c40f79e6d3913eb1cf12b1d11e56e65feed451abab84ba788014b5 2628",
+        "test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 946 filtered out; finished in 2.62s",
+        "response module 0 076fc73f05e1b6bf8ab4a2b894730621141a634ec26261839fc42ad6fff0bfc8 3885",
+        "test result: ok. 971 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 296.88s",
+        "response lib 0 1d24fb4e5ed965fd8fc0f327d7814b417bfb2878f28a673daa7b1980d5cec9f1 110196",
+        "outcome [0, 0, 0, 0, 0]"
+      ]
+    },
+    "s34balance": {
+      "exit": 0,
+      "lines": [
+        "response fmt 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0",
+        "response lint 0 0881f02e59e04684457c6eefa1be25bed874c80eac404ee4c515e96a6a021bd3 4660",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1701 filtered out; finished in 39.21s",
+        "response direct 0 bae3249cea3624ef3c7eae9c2c101f4913327f001663a577dec96c1640545869 80941",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1701 filtered out; finished in 38.32s",
+        "response original 0 9de9aa2c24cdc363301c27733bec9667c90a9e4329ddc7c70a9c0ff5f88ffc64 77301",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1701 filtered out; finished in 40.04s",
+        "response control 0 e3717ab67526d1dadd51334bc9e30e54078269141db3b26c8abc4eb8d60ca60c 77313",
+        "test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 1669 filtered out; finished in 610.97s",
+        "response module 0 774830e90942e2b8df86d91059012d71f571d5fc5a987bbb076859e90474ae46 4066",
+        "outcome [0, 0, 0, 0, 0, 0]"
+      ]
+    },
+    "s34eval": {
+      "exit": 0,
+      "lines": [
+        "result fmt 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1.129",
+        "result single 0 33813 7babc88f528d9afc7721c10741090235d443cdb64e445cbde7918e7b9ec521df 149.93",
+        "Summary [   3.234s] 1 test run: 1 passed, 267 skipped",
+        "result joint 0 44737 a6fabe4f7a5af66e3ab0601062fd52e651fdf15274d1b7f5ba53fc2531b5ffdf 40.087",
+        "Summary [  23.828s] 11 tests run: 11 passed, 257 skipped"
+      ]
+    },
+    "s35bound": {
+      "exit": 0,
+      "lines": [
+        "before 2 184 6f0904c266ae0412039d54897c158eaa15c377c02b14cdfc06a9d0cdbd685cdc 0",
+        "check 0 9301 5e26ace3f3b20c38483d7f9bd2617c69521df3e0bb583718da7f181756fc6c56 0",
+        "result check PASS HOLD_NO_GO 23 18 13",
+        "refusal 3 9364 9965677e55fe36d1b28ddf23ce471e943f3a063804dd4473d33924c4be446f43 0",
+        "result refusal PASS HOLD_NO_GO 23 18 13"
+      ]
+    },
+    "s35credit": {
+      "exit": 0,
+      "lines": [
+        "result fmt 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1.172",
+        "result credit 0 2702 29e50f4677c7e38864d1099eb38cfc3307e6a2a571b5f47ab7229b84fbecf47f 12.786",
+        "Summary [   0.623s] 6 tests run: 6 passed, 135 skipped",
+        "result ledger 0 22009 1e6b857321c9c727c40c0b5764bfa6c3a5ca4cf6bc4bfcb9b540a85309d880af 16.493",
+        "Summary [  13.635s] 140 tests run: 140 passed, 1 skipped",
+        "outcome [0, 0, 0]"
+      ]
+    },
+    "s35fees": {
+      "exit": 0,
+      "lines": [
+        "receipt 259 stdout 6148 721383b12b384937e4d0a06c8a70290e6688312f57a6a43aa6d062cf9df01d60",
+        "receipt 259 stderr 195 df32ce629c0e755f559a1f0320623f23a59d6e00b06f15ae15e9a4573a12c22d",
+        "summary 259 0 ['test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.74s']",
+        "receipt 350 stdout 675 201498e7a05aba5a094f2de12c381f7a94204564abd89f4b3ed14602488ad4f0",
+        "receipt 350 stderr 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summary 350 0 ['test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 132 filtered out; finished in 2.31s']",
+        "outcome [True, True]"
+      ]
+    },
+    "s35joint": {
+      "exit": 1,
+      "lines": [
+        "result build35 1 24032 c4737f2984768c6c0eaa0bc3b9250955fe7cc28477ca24ab92a709d22f902609 1798.704"
+      ]
+    },
+    "s35reread": {
+      "exit": 0,
+      "lines": [
+        "response fmt 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0",
+        "response lint 0 4ea0d35a1475027a513a67b976971e99d5e4aac5b5c8645459532ed56e05df3b 3123",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.08s",
+        "response direct 0 5f94264618a136d00d7df3259e9e39de8ebf2a768b04afe533b7308b1b94cee4 3413",
+        "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s",
+        "response module 0 f58b1668965162dd9ff5dc98f03a104f24c2fc21755b7373b350d55c73e2883d 450",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 970 filtered out; finished in 0.11s",
+        "response lib 0 eaca610151bb0fd0c5c263403b985b597db40d52b860393bc58acb2be27ec3f4 1301",
+        "outcome [0, 0, 0, 0, 0]"
+      ]
+    },
+    "s35rtdisk": {
+      "exit": 0,
+      "lines": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.48s",
+        "response disk0 0 61b87d779eee24ba2bc5c35ccb3cce4ec380be9478830714106fa0faf896eb60 1232",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.93s",
+        "response disk1 0 2f3e24baafbbc959c985a52eb9688f5e419154e4cba3fa267e388e953e1da91e 1232",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.40s",
+        "response disk2 0 f450a241a79f669fcc9f8c3243169fd87e156a11f92392dceeb38a9576cc8f79 1232",
+        "outcome [0, 0, 0]"
+      ]
+    },
+    "s36aws": {
+      "exit": 1,
+      "lines": [
+        "end 0 31555172 dbbff8b162e99a4de81c3662beee7c86af3dc3895f6ba6bbae188eddef695c21"
+      ]
+    },
+    "s36clock": {
+      "exit": 0,
+      "lines": [
+        "response fmt 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0",
+        "response lint 0 f9548ecccd3e384fc60188d272fecf3aad03c3bab5fdd5042a7fda0faad12b2d 4462",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s",
+        "response direct 0 81ef7fb54db801eb34d25b091493a0101ed2f4fa17c8b30fd0c36707ae5f48c5 3885",
+        "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "response example 0 3fa9a5d355b0a119f2c0170cdd26be0b50a9b9fa7abb57db2354ea3525e93556 1444",
+        "response release 0 988ab0feadebd770f2f01971f5481bc841f82ca36f3ee7ca84ed21ba38c21434 4464",
+        "outcome [0, 0, 0, 0, 0]"
+      ]
+    },
+    "s36design": {
+      "exit": 0,
+      "lines": [
+        "run -B 0 537a5a1748e6837d2dec2fc7ae99e5f5b01edd4d8d067d07b35615036266a6b0",
+        "run -BO 0 4c7a8cff198c7ec480cebb3d6326c61382f1f5f76d705907f885fb7dc77ffe73",
+        "Ran 55 tests in 1.681s",
+        "Ran 55 tests in 1.666s"
+      ]
+    },
+    "s36fleet": {
+      "exit": 0,
+      "lines": [
+        "result build36 0 3148 7e8b45d4a1fda31f0dfca4dca0f7bad6bedccfc134aea603befa8b934c3cc5fa 157.954",
+        "result test36 0 2725 fcdc5107764ea524b258873a3d00ef4eb8764f7ec8de05e43a0bf1ce3dc0fd74 10.201"
+      ]
+    },
+    "s36paced": {
+      "exit": 0,
+      "lines": [
+        "summary growth 4e4d45638437a99fb2ee29827b97c821ba0c85f948d242287ac077c4f98b58ac True True 80 80 0 None None False",
+        "original growth 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "summary hot 57a761ef9b3e1969144688b83993ca80afc3e4060a31cf3e50638f210b61e254 True True 80 80 0 None None False",
+        "original hot 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    },
+    "s36run": {
+      "exit": 0,
+      "lines": [
+        "summary plain 4230721812dbc2ba7a187a49a4fd5a34622809c51580a0b5dad59ce51c2835f9 True True 8 8 0 None None True",
+        "summary clock b4af6c0a93676cc64a0cb2ac23c70cb810fd30c8192b53fa8cb15ba8ea473df9 True True 8 8 0 None None True"
+      ]
+    },
+    "s36sub": {
+      "exit": 1,
+      "lines": [
+        "result sub36 1 13128 75adeb25fa251874278620f723c78b6352febaf2c444b793f3626097d500a3d2 1032.23"
+      ]
+    },
+    "s36terminal": {
+      "exit": 0,
+      "lines": [
+        "result fmt 0 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 1.253",
+        "result credit 0 33140 ade4538b62fb09ca9fe72dc99140ac5cf7a848c64016bd133e2f6a8e87014818 208.752",
+        "Summary [   3.648s] 6 tests run: 6 passed, 268 skipped",
+        "result terminal 0 33087 273f093c3f0621f5ceba44dadcaa6a6ab517ff432905d76c991243b748442a5d 29.853",
+        "Summary [  14.219s] 13 tests run: 13 passed, 261 skipped",
+        "outcome [0, 0, 0]"
+      ]
+    },
+    "s37ai": {
+      "exit": 0,
+      "lines": [
+        "end 0 145542555 a6bf6adfc5f9bba559d28554b7d3581b15f2813f03bc9f2ae19f0d915e97dadf",
+        "accepted v5.1.0.tar.gz a6bf6adfc5f9bba559d28554b7d3581b15f2813f03bc9f2ae19f0d915e97dadf"
+      ]
+    },
+    "s37disk": {
+      "exit": 0,
+      "lines": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.74s",
+        "response disk0 0 8273e03eedac26a1a2a0ac0b47c3ecf6f842f8381732ab32ab3ebf1bf8e3e111 1460",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.74s",
+        "response disk1 0 7feb8d31a35356c87ab649015934d9228bc01b4e449afca68556f2f09a230460 1460",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.61s",
+        "response disk2 0 68cbb84f731559526182130d16500a5ab6ca2212247f81db19204ec421af3307 1460",
+        "outcome [0, 0, 0]"
+      ]
+    },
+    "s37part": {
+      "exit": 0,
+      "lines": [
+        "result part37 0 3925 4aec26a28380b7e3607560d10646a04bbbe6279ee2ac4b1e0136af8c609eb8dd 280.176",
+        "result mtest37 0 4094 631af4af4741c08653183613e5a08fcc6bdf75318797943d875d3d95fa6133c7 66.224"
+      ]
+    },
+    "s37ret": {
+      "exit": 0,
+      "lines": [
+        "result retained 0 37520 32d6522e6c0f98b665e6cc58f38acc7f14596fb19f6905b8f9b8b6f65d2ebb6c 55.415",
+        "Summary [  47.677s] 39 tests run: 39 passed, 235 skipped",
+        "outcome [0]"
+      ]
+    },
+    "s37route": {
+      "exit": 0,
+      "lines": [
+        "response fmt 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0",
+        "response lint 0 ec6bc490d4682c38d850014721ad5479aaff941217daedad11bca5d87fe23ab1 3120",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.11s",
+        "response direct 0 1eddf2d983884ce95958bab349c614e247e09c2c4af5bcf2f52951e26a049ede 3638",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s",
+        "response module 0 c9f9693065ed9f7bd2c181a405654217ffaa5e14e28ae1000a6a0143f2eafff3 532",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 970 filtered out; finished in 0.07s",
+        "response lib 0 c3a7b5a61a19bb4243936db746f151d55ef20f88d45daa15eadc2ed7c2882faa 1299",
+        "outcome [0, 0, 0, 0, 0]"
+      ]
+    }
+  },
+  "registration": {
+    "bound": 23,
+    "check": 0,
+    "open": 13,
+    "registry": "config/pon/joint-consensus-qualification-v1.json",
+    "require_qualified": 3,
+    "unknown": 18
+  },
+  "route": {
+    "commit": "508b3388338a3dd581c25f1f1c8d78bb7bab3978",
+    "disk_sha256": [
+      "d1a83abd1a2056dca03330582dd5701a8bd098f7447e1f3594ab6780d8ad4d65",
+      "d1a83abd1a2056dca03330582dd5701a8bd098f7447e1f3594ab6780d8ad4d65",
+      "d1a83abd1a2056dca03330582dd5701a8bd098f7447e1f3594ab6780d8ad4d65"
+    ],
+    "receipt": {
+      "calls": 3,
+      "correct_by_role": [
+        [
+          100,
+          48
+        ],
+        [
+          132,
+          38
+        ]
+      ],
+      "cts1": [
+        "8feba75faa83360341fe64459d74fb04de9643c4da5593141ecca4a4455528f893e9a190be28b8df5c8797062e5eed04adb94eed0c51fe7e07c0d8d54debc816",
+        "954076e6bd3253ed7dd3d2166abc880c9959b81e4b3fef9094bc26bffa7c8168d8c2ba07eaec3f4f0a0a8e40dce7283397118acea660ac01306e4a166c7341ec"
+      ],
+      "distinct_predictions": 542,
+      "distinct_scores": 1626,
+      "durable_revision": 2,
+      "fixture": "63499d2249517e30d4344d2ed2c7a1717da94574f2d8880373caaecb365a3d7c",
+      "local_revisions": [
+        1,
+        2,
+        1
+      ],
+      "production_activation": false,
+      "same_process_reopen": true,
+      "score_sha256": [
+        "47b7f3fed2d96c2c4399f43aef0931fb0c6805dadfa6442f7a93d3f880107645",
+        "27e5627577108980d69ba85a532c81dd94c0e3e46340bd2cb9ae10b749a87ff6",
+        "27e5627577108980d69ba85a532c81dd94c0e3e46340bd2cb9ae10b749a87ff6"
+      ],
+      "tcv1": [
+        "aae48a921d1b0019677ee0ea139c124633f50bafa6ff6cab2f669296dbd97d1f888ed9dfe0c5bf5c028c1d960504d67c7671ac1f26c3cc4a03968d24d997054a",
+        "0829db7c3f796fd0cb32f112e3fbbbd148649983229c8e098cd451e8ca614bd9ea3545505069d629befb10f0325e53be4d8e8224bec3b32be46da8a715db79ce"
+      ]
+    }
+  },
+  "schedule_pins": [
+    {
+      "attempts": 192,
+      "copies": 2,
+      "frames": 324,
+      "online_histograms": [
+        [
+          0,
+          0,
+          0,
+          8,
+          12,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          12,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          12,
+          6,
+          1
+        ]
+      ],
+      "transfer_sha256": "3a845d2cccee284ddcf553da51a33e5f979b0a1ca2329f12ca3bde19c7f81d43"
+    },
+    {
+      "attempts": 192,
+      "copies": 3,
+      "frames": 588,
+      "online_histograms": [
+        [
+          0,
+          0,
+          9,
+          18,
+          15,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          9,
+          18,
+          15,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          9,
+          18,
+          15,
+          6,
+          1
+        ]
+      ],
+      "transfer_sha256": "bceb33d4984d5389acc1b0ad8c13448dd96bdbf079bcb80e91895ea9b8931ced"
+    }
+  ],
+  "schema": 1,
+  "scope": "Controlled functional checks on pinned feature commits. No independent operators or adoption."
+}
