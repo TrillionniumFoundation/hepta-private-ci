@@ -303,6 +303,7 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
     const MODEL: &str = "mock-model";
     const COMPLETE: &str = r#"{"answer":"observed answer","detail":"observed detail"}"#;
     let server = responses::start_mock_server().await;
+    let outcome: Result<()> = async {
     let bodies = [
         COMPLETE,
         COMPLETE,
@@ -502,6 +503,12 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
     issuer.await??;
     host.shutdown().await;
     Ok(())
+    }
+    .await;
+    if let Err(error) = &outcome {
+        eprintln!("native generation original failure before mock verification: {error:#}");
+    }
+    outcome
 }
 
 #[path = "native_generation_continuation_tests.rs"]
