@@ -122,6 +122,12 @@ pub enum SharedTerminalRuntimeRequestV1 {
         policy_id: Sha256Digest,
         history: Box<SharedRetrievalPublicationHistoryV1>,
     },
+    /// Explicit host handoff after startup. Lookup yields historical input;
+    /// the original Restore checks both Ledgers, current Memory and real ACK.
+    RestoreStoredRetrievalPublication {
+        policy_id: Sha256Digest,
+        operation_id: StableId,
+    },
     TrainRetrievalBound {
         policy_id: Sha256Digest,
         dataset: Box<SharedRetrievalDatasetV1>,

@@ -121,6 +121,10 @@ impl PreparedTerminalPublicationV1 {
         })
     }
 
+    pub(crate) fn request(&self) -> &LearningArtifactPublishRequestV1 {
+        &self.request
+    }
+
     pub(crate) fn acknowledged_receipt(
         &self,
         owner: &LearningArtifactOwnerService,
@@ -133,7 +137,7 @@ impl PreparedTerminalPublicationV1 {
         owner: &mut LearningArtifactOwnerService,
         now: u64,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
-        self.publish_inner(owner, now, /*retain_history*/ false)
+        self.publish_inner(owner, now, None)
     }
 
     pub(crate) fn publish_retaining_history(
@@ -141,17 +145,32 @@ impl PreparedTerminalPublicationV1 {
         owner: &mut LearningArtifactOwnerService,
         now: u64,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
-        self.publish_inner(owner, now, /*retain_history*/ true)
+        self.publish_inner(owner, now, Some(now))
+    }
+
+    /// Persisted preparation time is historical material only. The original
+    /// owner receives the fresh publication clock and records its real ACK time.
+    pub(crate) fn publish_with_persisted_history(
+        self,
+        owner: &mut LearningArtifactOwnerService,
+        now: u64,
+        prepared_at: u64,
+    ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        self.publish_inner(owner, now, Some(prepared_at))
     }
 
     fn publish_inner(
         mut self,
         owner: &mut LearningArtifactOwnerService,
         now: u64,
-        retain_history: bool,
+        historical_at: Option<u64>,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        let historical_request = historical_at.map(|prepared_at| {
+            let mut historical = self.request.clone();
+            historical.now = prepared_at;
+            historical
+        });
         self.request.now = now;
-        let historical_request = retain_history.then(|| self.request.clone());
         let manifest = self.request.admission.validated_manifest.clone();
         let storage_binding = self.request.signed_current_head.binding;
         let trust_digest = owner.trust_digest();
