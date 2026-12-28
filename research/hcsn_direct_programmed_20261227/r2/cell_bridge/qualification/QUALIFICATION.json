@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn.canonical-bridge-integration.v1",
+  "passed": true,
+  "model_identity": "836827181afaac04934aad1cbad6d37597a2ea2a0859e389a8ae8871dddce890",
+  "generation": 1,
+  "canonical_roles": [
+    "Predictor",
+    "Decision",
+    "Value"
+  ],
+  "normal_verified_invocations": 35,
+  "owner_and_head_rejections": 210,
+  "all_accepted_cells_share_one_feature_slice": true,
+  "two_interleaved_scopes_equal_independent_baselines": true,
+  "cold_native_owner_continuation_exact": true,
+  "same_current_input_different_history": {
+    "input_q24": [
+      0,
+      16777216,
+      6710886,
+      16777216,
+      4194304,
+      67108864
+    ],
+    "a_features_q24": [
+      10291690,
+      11078889,
+      7007803,
+      4167547,
+      3830578,
+      4167547,
+      192099,
+      238132
+    ],
+    "b_features_q24": [
+      16640518,
+      16073054,
+      8920033,
+      6219620,
+      6334054,
+      6334054,
+      192099,
+      238132
+    ],
+    "a_action": 0,
+    "b_action": 1
+  },
+  "committed_ack_fault": {
+    "physical_calls": 1,
+    "second_dispatch_refused": true,
+    "original_response_replayed_exactly": true,
+    "subsequent_state_equals_single_commit_reference": true
+  },
+  "production_adoption": false,
+  "server_caller_authentication": false,
+  "cell_owner_journal_integrated": false,
+  "executable_sha256": "cb996e1b763b105cdeaa49c7df1da6f0fe7f60f6a6b1be75361e591bea09db64"
+}

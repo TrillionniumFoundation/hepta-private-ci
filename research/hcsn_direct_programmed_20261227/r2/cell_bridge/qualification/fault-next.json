@@ -1,0 +1,157 @@
+{
+  "attempted_physical_calls": 1,
+  "canonical_roles": [
+    "Predictor",
+    "Decision",
+    "Value"
+  ],
+  "configuration_digest": "ddbbadea3ca58b37d7387495200f07a4c2ebd2bd83812370892edff86ad09601",
+  "final_revision": 2,
+  "generation": 1,
+  "inference_control_authority": false,
+  "initial_revision": 1,
+  "invocations": [
+    {
+      "elapsed_micros": 92408,
+      "request": {
+        "encoder_digest": "836827181afaac04934aad1cbad6d37597a2ea2a0859e389a8ae8871dddce890",
+        "expected_revision": 1,
+        "generation": 1,
+        "input_digest": "8d06226194e216f6b00ba9fc593f22dd51d97d3a619f15609b45bcbb63b2c0f8",
+        "input_features_q24": [
+          0,
+          0,
+          6710886,
+          16777216,
+          4194304,
+          67108864
+        ],
+        "request_id": "fault-next:0",
+        "schema": "hcsn.shared-encoder.bridge.v1"
+      },
+      "response": {
+        "encoder_digest": "836827181afaac04934aad1cbad6d37597a2ea2a0859e389a8ae8871dddce890",
+        "feature_vector_q24": [
+          1700428,
+          4320763,
+          4420164,
+          1547965,
+          442864,
+          1547965,
+          192099,
+          256141
+        ],
+        "generation": 1,
+        "input_digest": "8d06226194e216f6b00ba9fc593f22dd51d97d3a619f15609b45bcbb63b2c0f8",
+        "model_identity": "836827181afaac04934aad1cbad6d37597a2ea2a0859e389a8ae8871dddce890",
+        "provider_revision": 2,
+        "provider_scope": "fault",
+        "request_id": "fault-next:0",
+        "schema": "hcsn.shared-encoder.bridge.v1"
+      },
+      "status": "verified",
+      "stderr_bytes": 0
+    }
+  ],
+  "model_identity": "836827181afaac04934aad1cbad6d37597a2ea2a0859e389a8ae8871dddce890",
+  "production_adoption": false,
+  "rejections": [
+    {
+      "case": "generation",
+      "error": "GenerationMismatch",
+      "index": 0
+    },
+    {
+      "case": "input_digest",
+      "error": "InputDigestMismatch",
+      "index": 0
+    },
+    {
+      "case": "encoder",
+      "error": "EncoderBindingMismatch",
+      "index": 0
+    },
+    {
+      "case": "duplicate_cell",
+      "error": "DuplicateCellId(\"cell:hcsn:predictor\")",
+      "index": 0
+    },
+    {
+      "case": "stale_head_generation",
+      "error": "GenerationMismatch",
+      "index": 0
+    },
+    {
+      "case": "unlisted_cell",
+      "error": "CellNotInBatch",
+      "index": 0
+    }
+  ],
+  "rows": [
+    {
+      "all_three_cells_share_same_slice": true,
+      "feature_digest": "b974afc825be4cd9bf5cbba5d239c66869f3ee7ad23f74d2300d4a36982740fe",
+      "features_q24": [
+        1700428,
+        4320763,
+        4420164,
+        1547965,
+        442864,
+        1547965,
+        192099,
+        256141
+      ],
+      "heads": [
+        {
+          "abstain": false,
+          "action_digest": "5e82f2ae9f2968311f1d7173533369ab8d2fe05739f0b04dbaeefa7e95189711",
+          "action_logits_q24": [
+            4320763,
+            4420164
+          ],
+          "cell_id": "cell:hcsn:predictor",
+          "head_digest": "45bb52d003fa0c50c02fc86c2c37172e23901856cf5e3ab693244d9aa4403c78",
+          "non_ready_q24": 15076788,
+          "role": "predictor",
+          "value_q24": 6191860
+        },
+        {
+          "abstain": false,
+          "action_digest": "99c877e12d9e451361f07029306ba2d3391923cfb1d375d384bfeaec8d022c06",
+          "action_logits_q24": [
+            6191860,
+            1771456
+          ],
+          "cell_id": "cell:hcsn:decision",
+          "head_digest": "5394767ed44b1442d04598d51cff11da7832fa3e680247e9faf535944131e602",
+          "non_ready_q24": 15076788,
+          "role": "decision",
+          "value_q24": 6191860
+        },
+        {
+          "abstain": false,
+          "action_digest": "59bd9d7ad8ea07a5f2bb577c1caa4c8099897e4df8a659323e9759c23509a40b",
+          "action_logits_q24": [
+            6191860
+          ],
+          "cell_id": "cell:hcsn:value",
+          "head_digest": "a327ee656778017e0eac06f525f3e3d535727868b03a8e78ca8ee56f7335f9ea",
+          "non_ready_q24": 15076788,
+          "role": "value",
+          "value_q24": 6191860
+        }
+      ],
+      "input_q24": [
+        0,
+        0,
+        6710886,
+        16777216,
+        4194304,
+        67108864
+      ],
+      "request_id": "fault-next:0"
+    }
+  ],
+  "schema": "hcsn.canonical-shared-bridge.qualification.v1",
+  "successful_physical_calls": 1
+}
