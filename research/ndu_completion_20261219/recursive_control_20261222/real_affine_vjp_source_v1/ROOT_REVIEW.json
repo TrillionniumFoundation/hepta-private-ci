@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.ndu.real-affine-vjp.root-source-review.v1",
+  "source": {
+    "blob": "c609d30010cb1f2ff6b4b01360f72aa76c334b87",
+    "bytes": 417006,
+    "sha256": "4e013ff3701e6fbd2ec424810a470eedf926a6c78428c1b4b75c603718612536"
+  },
+  "status": "SOURCE_REVIEWED_NOT_COMPILED_OR_EXECUTED",
+  "checks": [
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_graph_episode.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_graph.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/lib.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_graph_tests.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_graph_credit.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_credit_bounds.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_credit_bounds_tests.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "parent_492e/codex-rs/hepta-ndu/src/riccati_graph_credit_tests.rs exact492e",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_graph_episode.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_graph_episode.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_graph.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_graph.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/lib.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/lib.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_graph_tests.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_graph_tests.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_vjp.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_vjp.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_vjp_kernel.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_vjp_kernel.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_vjp_tests.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_vjp_tests.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_head_vjp_tests.rs exact frozen patch",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/riccati_affine_head_vjp_tests.rs sourcefreeze",
+      "passed": true
+    },
+    {
+      "name": "nine authored regressions preserved",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-neuron/src/multimodal_stem.rs independent native original",
+      "passed": true
+    },
+    {
+      "name": "codex-rs/hepta-neuron/src/cell_head.rs independent native original",
+      "passed": true
+    }
+  ],
+  "manual_review": {
+    "read": "Both complete implementation modules; both complete regression modules; thin registration edits; concrete ModalityProjectorV1/CellHeadV1 forward originals; proof and backend audit; bounded qualification contract.",
+    "native_semantics": "Q24 accumulator truncates toward zero. Frozen residual r0 makes the continuous affine extension coincide at the baseline. The returned cotangent is for normalized real coordinates, not the integer quantizer derivative.",
+    "exact_adjoint": "Q32 cotangent intervals times signed Q24 coefficients are retained exactly as Q56 i128; optional Q32 conversion floors/ceils outward including negative values. No intermediate rounding.",
+    "ownership": "Existing completed private graph and same EpisodeCounter; no synthetic generic backward trait; immutable actual parameter/input fingerprints. The supplied output seed remains a caller claim, not a proven complete NDU/model chain.",
+    "bounds": "Existing[-8,8] input/parameter boundaries, head uncertainty/threshold boundaries, parameter/input/output caps and cotangent raw bounds are enforced. Structural precharge occurs before scans/hash/allocation/replay. No budget increase.",
+    "tests": "Nine authored tests, including eight independent exact finite-difference coordinates, true projector→explicit fixture IdentityEncoder→head path, native truncation contrast, interval signs, version bindings and retained failure prefix; execution count0.",
+    "compile_scope": "All eight candidate files are in hepta-ndu; no hepta-neuron or Cargo manifest writes."
+  },
+  "pending": [
+    "Exact rebase/merge onto final successful52 post-FMT source plus accepted75b/492e inputs as relevant",
+    "Ordinary bounded test→fix→fmt→capture under actual exact merged source",
+    "Full learned encoder VJP, conditional joint-law/terminal Jacobian and same-theta global accumulation",
+    "Finite deployed parameter update and heldout/risk adoption evidence"
+  ],
+  "new_executions": 0,
+  "production_ref_updated": false,
+  "approval_scope": "Source may be archived and used for preparing an exact successor; no H request or model update is authorized by this source-only receipt."
+}
