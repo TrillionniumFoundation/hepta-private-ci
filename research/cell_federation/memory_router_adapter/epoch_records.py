@@ -188,7 +188,7 @@ class EpochContext:
 @dataclass(frozen=True)
 class EpochSnapshot:
     owner_label: str
-    artifact_identity: str
+    artifact_identity: object
     context: object
     claimed_labels: tuple
     claimed_origins: tuple
