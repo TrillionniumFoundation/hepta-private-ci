@@ -153,11 +153,17 @@ async fn run_native_provider_turn(auth: ProviderAuth) -> Result<()> {
                 ("account/logout", serde_json::Value::Null),
                 ("getAuthStatus", serde_json::json!({"includeToken":true, "refreshToken":false})),
             ].into_iter().enumerate() {
-                let error = handle.request_json_rpc(codex_app_server_protocol::JSONRPCRequest {
+                let response = handle.request_json_rpc(codex_app_server_protocol::JSONRPCRequest {
                     trace: None,
                     id: codex_app_server_protocol::RequestId::Integer(index as i64 + 1),
                     method: method.into(), params: Some(params),
-                }).await?.expect_err("borrowed account mutation/export must be rejected");
+                }).await?;
+                let error = match response {
+                    Err(error) => error,
+                    Ok(response) => anyhow::bail!(
+                        "borrowed account mutation/export must be rejected: {response:?}"
+                    ),
+                };
                 ensure!(error.message.starts_with("borrowed provider authentication is owned by the host"));
             }
             let metadata = handle

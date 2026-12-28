@@ -356,7 +356,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let profile = TerminalCellProfileV1 {
         artifact_id: id("b04.cell"),
         producer_id: id("b04.producer"),
-        generation: Generation::new(1).expect("non-zero fixture generation"),
+        generation: Generation::new(1)?,
         sensor_id: id("b04-state"),
         objective_digest: digest("objective"),
         run_snapshot_digest: digest("run-snapshot"),

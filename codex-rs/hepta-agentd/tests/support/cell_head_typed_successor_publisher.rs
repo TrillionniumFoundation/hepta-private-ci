@@ -5,7 +5,10 @@ use super::numeric::Numerical;
 use super::numeric::TestResult;
 use codex_hepta_types::StableId;
 fn id(s: &str) -> StableId {
-    StableId::new(s).expect("bounded fixture identifier")
+    match StableId::new(s) {
+        Ok(id) => id,
+        Err(error) => panic!("bounded fixture identifier: {error:?}"),
+    }
 }
 fn d(s: &str) -> Digest32 {
     Digest32::of_bytes(s.as_bytes())
