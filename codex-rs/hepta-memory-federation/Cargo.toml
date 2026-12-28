@@ -15,7 +15,12 @@ workspace = true
 
 [features]
 default = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/federation-terminal-plan"]
 legacy-v1 = []
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }

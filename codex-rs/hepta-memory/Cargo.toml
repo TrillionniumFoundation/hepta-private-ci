@@ -12,6 +12,7 @@ doctest = false
 [features]
 sqlite-error-capture = ["dep:codex-utils-hia-native", "codex-utils-hia-native/sqlite-error-capture", "dep:flume"]
 hia-native = [
+    "codex-hepta-memory-federation/hia-native",
     "codex-utils-hia-native/cognitive-revalidation",
     "codex-utils-hia-native/memory-recall-decision",
     "codex-hepta-memory-retrieval/hia-native",
