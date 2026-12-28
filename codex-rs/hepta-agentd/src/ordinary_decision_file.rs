@@ -41,7 +41,7 @@ fn tag(id: Digest32, buf: &[u8]) -> Digest32 {
     ])
 }
 
-fn lock(file: &File) -> Result<()> {
+pub(super) fn lock(file: &File) -> Result<()> {
     if !file.metadata()?.is_file() {
         return Err(Error::Malformed);
     }

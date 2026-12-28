@@ -137,6 +137,67 @@ impl<'a> OrdinaryLearningHostV1<'a> {
         Ok(journal.reserve_once(file, directory, self.operation(request)?, original)?)
     }
 
+    fn lookup(&self, request_id: &str) -> Result<Digest32> {
+        if request_id.is_empty() {
+            return Err("missing ordinary lookup request ID".into());
+        }
+        let config = &self.driver.config;
+        let body = serde_json::to_vec(&(
+            "hepta.worker.ordinary-lookup.v1",
+            self.workspace.into_array(),
+            config.agent_id.as_str(),
+            config.generation,
+            &config.model,
+            self.policy.as_str(),
+            self.observer.endpoint_digest().to_string(),
+            request_id,
+        ))?;
+        Ok(Digest32::of_bytes(&body))
+    }
+
+    /// Sync two private files in the same directory on a blocking thread.
+    /// Associate the index with this request independently of the Decision.
+    /// Calling submit_once on the returned ticket requires no extra pin write.
+    pub fn reserve_indexed_once(
+        &self,
+        request: &NativeIntelligenceLearningRunV1,
+        journal: &OrdinaryDecisionJournalV1,
+        file: File,
+        index: File,
+        directory: &File,
+        original: &NativeTerminalDecisionV1,
+    ) -> Result<OrdinaryReservedDecisionV1> {
+        if original.decision.episode_id.as_str() != request.intelligence.run_id {
+            return Err("ordinary reservation does not identify this run".into());
+        }
+        Ok(journal.reserve_indexed_once(
+            file,
+            index,
+            directory,
+            self.lookup(&request.admission.request_id)?,
+            self.operation(request)?,
+            original,
+        )?)
+    }
+
+    /// The host supplies the configured ledger and the request's own private
+    /// index. No original prompt or in-memory operation digest is required.
+    /// Only reopens a record. It cannot reconstruct a submission ticket.
+    pub fn reopen_decision(
+        &self,
+        request_id: &str,
+        ledger: Digest32,
+        file: File,
+        index: File,
+    ) -> Result<OrdinaryDecisionFileV1> {
+        Ok(OrdinaryDecisionFileV1::reopen_indexed(
+            file,
+            index,
+            ledger,
+            self.lookup(request_id)?,
+        )?)
+    }
+
     /// The caller first persists both ticket identities in its private request
     /// record. Consume the ticket even on cancellation. A lost response after
     /// submission may mask a durable commit. Reconcile the file, never submit

@@ -102,7 +102,21 @@ async fn reserve_then_commit(
         OrdinaryDecisionSubmissionV1::RequestMismatch
     ));
     assert_eq!(host.records().await?, initial);
-    let ticket = reserve(path)?;
+    let create = |target: &Path| {
+        OpenOptions::new()
+            .create_new(true)
+            .read(true)
+            .write(true)
+            .open(target)
+    };
+    let ticket = learning.reserve_indexed_once(
+        &host.request(),
+        book,
+        create(path)?,
+        create(&path.with_extension("index"))?,
+        &owners::open_directory(host.root.path())?,
+        &host.original,
+    )?;
     let pin = ticket.intent_digest();
     assert_eq!(
         ticket.operation_digest(),
@@ -310,8 +324,17 @@ async fn run_fixture() -> TestResult<()> {
         client,
         Duration::from_secs(5),
     )?;
-    let restored_file =
-        OrdinaryDecisionFileV1::reopen(File::open(&decision_file)?, ledger, operation, pin)?;
+    let reopen = |id: &str| -> TestResult<_> {
+        recovered.reopen_decision(
+            id,
+            ledger,
+            File::open(&decision_file)?,
+            File::open(decision_file.with_extension("index"))?,
+        )
+    };
+    assert!(reopen("other-request").is_err());
+    let restored_file = reopen(&first_id)?;
+    assert_eq!(restored_file.operation_digest(), operation);
     assert!(
         recovered
             .reconcile(
@@ -328,7 +351,7 @@ async fn run_fixture() -> TestResult<()> {
         .reconcile(
             &mut control,
             &first_id,
-            operation,
+            restored_file.operation_digest(),
             &restored_file,
             &CancellationToken::new(),
         )
@@ -431,8 +454,12 @@ async fn run_fixture() -> TestResult<()> {
         Duration::from_secs(5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let second_file =
-        OrdinaryDecisionFileV1::reopen(File::open(&path)?, ledger, second_operation, next)?;
+    let reopen_second = |index: &Path| -> TestResult<_> {
+        owner.reopen_decision(&second_id, ledger, File::open(&path)?, File::open(index)?)
+    };
+    assert!(reopen_second(&decision_file.with_extension("index")).is_err());
+    let second_file = reopen_second(&path.with_extension("index"))?;
+    assert_eq!(second_file.operation_digest(), second_operation);
     // Reject a different signed Decision from the same ledger and host, as
     // well as cancellation. No query or fresh dispatch is needed for either.
     let cancel = CancellationToken::new();
@@ -479,7 +506,7 @@ async fn run_fixture() -> TestResult<()> {
         .reconcile(
             &mut control,
             &second_id,
-            second_operation,
+            second_file.operation_digest(),
             &second_file,
             &CancellationToken::new(),
         )
@@ -508,13 +535,12 @@ async fn run_fixture() -> TestResult<()> {
     drop(control);
     drop(second_file);
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let second_file =
-        OrdinaryDecisionFileV1::reopen(File::open(&path)?, ledger, second_operation, next)?;
+    let second_file = reopen_second(&path.with_extension("index"))?;
     let again = owner
         .reconcile(
             &mut control,
             &second_id,
-            second_operation,
+            second_file.operation_digest(),
             &second_file,
             &CancellationToken::new(),
         )

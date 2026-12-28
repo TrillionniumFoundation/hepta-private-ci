@@ -19,6 +19,8 @@ use crate::AgentdIntuitionPolicyError as PolicyError;
 use crate::NativeTerminalDecisionV1 as Intent;
 use crate::SharedTerminalRuntimeErrorV1;
 
+#[path = "ordinary_decision_index.rs"]
+mod index;
 #[path = "ordinary_decision_file.rs"]
 mod record;
 #[path = "ordinary_decision_wire.rs"]

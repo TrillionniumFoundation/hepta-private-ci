@@ -638,3 +638,98 @@ async fn rejected_ticket_releases_only_its_reservation_without_writing_a_suffix(
     task.await??;
     Ok(())
 }
+
+#[tokio::test]
+async fn owner_index_needs_request_and_ledger_and_complete_matching_files() -> Result<()> {
+    let f = Fixture::new(WitnessMode::Writable).await;
+    let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+    let book = Book::new(ledger, 1)?;
+    let root = f.root.path();
+    let dir = open_directory(root)?;
+    let intent = original(&f)?;
+    let op = digest("operation");
+    let key = digest("host-request");
+    let item = root.join("item");
+    let index = root.join("index");
+    let reserve = |path: &Path, idx: File| -> Result<_> {
+        Ok(book.reserve_indexed_once(new(path)?, idx, &dir, key, op, &intent)?)
+    };
+    let ticket = reserve(&item, new(&index)?)?;
+    let open = |source: &Path, anchor: &Path, writer, lookup| -> Result<_> {
+        Ok(Record::reopen_indexed(
+            File::open(source)?,
+            File::open(anchor)?,
+            writer,
+            lookup,
+        )?)
+    };
+    assert!(open(&item, &index, ledger, key).is_err());
+    drop(ticket);
+    let restored = open(&item, &index, ledger, key)?;
+    assert_eq!(restored.operation_digest(), op);
+    assert!(!restored.has_local_acknowledgement());
+    assert!(open(&item, &index, ledger, digest("another-request")).is_err());
+    assert!(open(&item, &index, digest("wrong-ledger"), key).is_err());
+    let actual = std::fs::read(&index)?;
+    let invalid = root.join("invalid");
+    for len in 0..actual.len() {
+        std::fs::write(&invalid, &actual[..len])?;
+        assert!(open(&item, &invalid, ledger, key).is_err());
+    }
+    let mut long = actual.clone();
+    long.push(0);
+    std::fs::write(&invalid, long)?;
+    assert!(open(&item, &invalid, ledger, key).is_err());
+    for i in [0, 31, 32, 63, 64, 95] {
+        let mut changed = actual.clone();
+        changed[i] ^= 1;
+        std::fs::write(&invalid, changed)?;
+        assert!(open(&item, &invalid, ledger, key).is_err());
+    }
+    let other = root.join("other");
+    let alternate = book.reserve_once(new(&other)?, &dir, digest("new-op"), &intent)?;
+    drop(alternate);
+    assert!(open(&other, &index, ledger, key).is_err());
+    assert!(reserve(&root.join("unused"), File::open(&index)?).is_err());
+    assert_eq!(std::fs::read(&index)?, actual);
+    Ok(())
+}
+
+#[tokio::test]
+async fn failed_index_after_intent_sync_releases_ticket_and_never_admits() -> Result<()> {
+    let f = Fixture::new(WitnessMode::Writable).await;
+    let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+    let book = Book::new(ledger, 1)?;
+    let root = f.root.path();
+    let dir = open_directory(root)?;
+    let intent = original(&f)?;
+    let op = digest("operation");
+    let key = digest("host-request");
+    let damaged = root.join("failed-index");
+    let item = root.join("item");
+    drop(new(&damaged)?);
+    let result =
+        book.reserve_indexed_once(new(&item)?, File::open(&damaged)?, &dir, key, op, &intent);
+    assert!(matches!(result, Err(Error::Io(_))));
+    assert!(std::fs::metadata(&item)?.len() > 0);
+    assert!(
+        Record::reopen_indexed(File::open(&item)?, File::open(&damaged)?, ledger, key).is_err()
+    );
+    let alias = new(&root.join("same-file"))?;
+    assert!(
+        book.reserve_indexed_once(alias.try_clone()?, alias, &dir, key, op, &intent)
+            .is_err()
+    );
+    let next = book.reserve_indexed_once(
+        new(&root.join("next"))?,
+        new(&root.join("next-index"))?,
+        &dir,
+        key,
+        op,
+        &intent,
+    )?;
+    let original = Record::reopen(File::open(&item)?, ledger, op, next.intent_digest())?;
+    assert!(!original.has_local_acknowledgement());
+    drop(next);
+    Ok(())
+}
