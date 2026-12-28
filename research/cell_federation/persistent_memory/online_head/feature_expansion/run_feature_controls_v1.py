@@ -80,7 +80,8 @@ def first_attempt_evidence(directory, expected):
             # Retry/error/skip nodes and any unrecognized nested representation refuse.
             if any(tag not in {"system-out", "system-err", "properties", "property"} for tag in tags):
                 item["issues"].append("retry_failure_skip_or_unrecognized_original_junit_node")
-        pattern = (r"\s*(?P<status>[A-Z][A-Z0-9 /()+-]*)\s+\[[^\]\r\n]+\]\s+\S+\s+"
+        pattern = (r"\s*(?P<status>[A-Z][A-Z0-9 /()+-]*)\s+\[[^\]\r\n]+\]\s+"
+                   r"(?:\(\d+/\d+\)\s+)?\S+\s+"
                    + re.escape(name) + r"\s*\n")
         for observation in status_lines:
             line = observation["raw_line_utf8"]
