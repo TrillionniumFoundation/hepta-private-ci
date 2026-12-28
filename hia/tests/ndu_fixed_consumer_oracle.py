@@ -1,6 +1,7 @@
 """Compare complete retained and native NDU preference trajectories and errors."""
 
 import os
+import re
 from pathlib import Path
 import subprocess
 
@@ -92,6 +93,32 @@ fn main() {
 '''
 
 
+# The current context-free solver adds a provenance field to each legacy
+# iteration receipt. Require that field to be absent; all eight original
+# fields and every surrounding state, termination and error byte stay exact.
+LEGACY_RECEIPT = re.compile(
+    r'NduSolverIterationReceipt \{ '
+    r'subject_id: StableId\(BoundedText\("preference-native-consumer"\)\), '
+    r'subject_class: (?:System|Domain|Agent|Episode), '
+    r'iteration: [0-9]+, '
+    r'predecessor_revision: Revision\([0-9]+\), '
+    r'next_revision: Revision\([0-9]+\), '
+    r'residual_raw: [0-9]+, '
+    r'projection_count: [0-9]+, '
+    r'state_digest: Digest32\("[0-9a-f]{64}"\) \}'
+)
+
+
+def require_preference_trace(original, current, index):
+    expected, count = LEGACY_RECEIPT.subn(
+        lambda match: match.group(0)[:-2] + ", source: None }", original)
+    require(count == original.count("NduSolverIterationReceipt {"),
+            f"unrecognized original preference receipt in case {index}")
+    require(current == expected,
+            f"complete preference state/receipt/error case {index} differs")
+    return count
+
+
 def compare_preference_consumers(work, directory, report, dependencies, bridge):
     manifest, sources, inputs = frozen_sources()
     authority = next(r for r in manifest["files"] if r["fixture"] == "preference.rs.txt")
@@ -125,7 +152,7 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
                 content = path.read_text()
             (folder / (name + ".rs")).write_text(content)
         if label == "current":
-            for name in ("fixed_native.rs", "preference_native.rs"):
+            for name in ("fixed_native.rs", "preference_native.rs", "preference_receipts.rs"):
                 path = ROOT / "codex-rs/hepta-ndu/src" / name
                 inputs[str(path)] = sha(path)
                 (folder / path.name).write_bytes(path.read_bytes())
@@ -166,8 +193,9 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
                          "output_sha256": sha(folder / "run.stdout")})
     require(len(outputs[0]) == len(outputs[1]) and len(outputs[0]) >= 360,
             "preference case inventory differs")
+    source_absent_receipts = 0
     for index, (expected, actual) in enumerate(zip(*outputs, strict=True)):
-        require(actual == expected, f"complete preference state/receipt/error case {index} differs")
+        source_absent_receipts += require_preference_trace(expected, actual, index)
     errors = {line.split("\t", 1)[1].removeprefix("Err(").split("(", 1)[0].split(" ", 1)[0].removesuffix(")")
               for line in outputs[0] if "\tErr(" in line}
     required = {"InvalidEta", "PreferenceDimensionLimitExceeded", "PreferenceValueOutOfRange",
@@ -182,6 +210,9 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
     report["preference_consumer"] = {
         "cases": len(outputs[0]), "authority": authority, "commands": commands, "binaries": binaries,
         "errors": sorted(errors), "inputs": dict(inputs), "passed": True,
+        "receipt_comparison": {"original_fields": 8, "current_source_required": None,
+                               "source_absent_receipts": source_absent_receipts,
+                               "original_case_outputs_unchanged": True},
         "scope": "Complete original/current solver, preference state, per-step revisions and digests, local termination, projection counts and typed failures with the actual native preference and multiplication adapters. No durable owner or product activation.",
     }
     return inputs
