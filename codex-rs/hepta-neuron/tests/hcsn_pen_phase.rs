@@ -2,6 +2,7 @@ use std::error::Error;
 
 use codex_hepta_neuron::HcsnPenPhaseErrorV1;
 use codex_hepta_neuron::HcsnPenPhaseV1;
+use codex_hepta_neuron::HcsnPenReadoutPairV1;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 
@@ -149,5 +150,42 @@ fn rejects_bad_raw_coordinates_and_finite_arithmetic_overflow() -> Result<(), Bo
         overflowing.predict(&[0; 16]).err(),
         Some(HcsnPenPhaseErrorV1::Arithmetic)
     );
+    Ok(())
+}
+
+#[test]
+fn paired_readouts_match_independent_models_in_load_order() -> Result<(), Box<dyn Error>> {
+    let pin = MODEL_PIN.parse()?;
+    let first = model()?;
+    let mut other = MODEL.to_vec();
+    // Negate the entire 10 x 48 readout and all ten intercepts in the fixture.
+    for word in other[8704..].chunks_exact_mut(4) {
+        word[3] ^= 0x80;
+    }
+    let other_pin = Digest32::of_bytes(&other);
+    let second = HcsnPenPhaseV1::load(&other, other_pin)?;
+    let pair = HcsnPenReadoutPairV1::load(MODEL, pin, &other, other_pin)?;
+    let reversed = HcsnPenReadoutPairV1::load(&other, other_pin, MODEL, pin)?;
+    let mut count = 0;
+    for row in ROWS[12..].chunks_exact(61) {
+        let x = &row[2..18];
+        let a = first.predict(x)?;
+        let b = second.predict(x)?;
+        assert_ne!(a.logits, b.logits);
+        assert_eq!(a.spike_count, b.spike_count);
+        for (actual, expected) in [
+            (pair.predict(x)?, [a, b]),
+            (reversed.predict(x)?, [b, a]),
+            (pair.predict(x)?, [a, b]),
+        ] {
+            for (got, want) in actual.into_iter().zip(expected) {
+                assert_eq!(got.spike_count, want.spike_count);
+                assert_eq!(got.logits.map(f32::to_bits), want.logits.map(f32::to_bits));
+                assert_eq!(got.class(), want.class());
+            }
+        }
+        count += 1;
+    }
+    assert_eq!(count, 8);
     Ok(())
 }
