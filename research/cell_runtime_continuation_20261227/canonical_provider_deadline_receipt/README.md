@@ -27,3 +27,5 @@ The required Bazel lock refresh, exact command and result are recorded separatel
 ## Claim boundary
 
 This remains a controlled local canonical fixture with a mock Responses provider, explicit synthetic qualification and DENY_ALL authority. Ordinary default-provider installation, governed positive parameter adoption, independent real-user utility and durable selected-policy recovery remain open. The current commit closes the earlier-validity wait and typed refusal, not those broader learning goals.
+
+The initial evidence commit omitted 165 Bazel-prefixed archives under the root bazel-* ignore rule. GIT_ARTIFACT_RETENTION.json retains that finding; the following evidence commit adds a receipt-local exception and verifies that all 478 manifest archives are tracked with their original bytes. Both evidence commits are required.
