@@ -104,6 +104,8 @@ fn preparation_preserves_small_image_bytes_and_replaces_remote_urls() {
 
 #[test]
 fn detail_policies_apply_the_expected_budgets() {
+    // Reuse input bytes across the three high-budget detail variants.
+    let (high_image_url, _) = png_data_url(/*width*/ 2048, /*height*/ 2048);
     for (detail, effective_detail, input_dimensions, expected_dimensions) in [
         (
             Some(ImageDetail::High),
@@ -131,7 +133,11 @@ fn detail_policies_apply_the_expected_budgets() {
         ),
         (None, ImageDetailSetting::High, (2048, 2048), (1600, 1600)),
     ] {
-        let (image_url, _) = png_data_url(input_dimensions.0, input_dimensions.1);
+        let image_url = if input_dimensions == (2048, 2048) {
+            high_image_url.clone()
+        } else {
+            png_data_url(input_dimensions.0, input_dimensions.1).0
+        };
         let mut items = vec![ResponseItem::Message {
             id: None,
             role: "user".to_string(),
