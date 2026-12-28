@@ -633,5 +633,9 @@ pub use agent_run_start_cancel::agent_run_start_cancel;
 
 #[cfg(feature = "compact-capacity")]
 mod compact_capacity;
+#[cfg(feature = "compact-retention")]
+mod compact_retention;
 #[cfg(feature = "compact-capacity")]
 pub use compact_capacity::compact_capacity;
+#[cfg(feature = "compact-retention")]
+pub use compact_retention::compact_retention;
