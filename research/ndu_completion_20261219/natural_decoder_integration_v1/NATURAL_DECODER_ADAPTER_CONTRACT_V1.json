@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.natural-decoder-adapter-contract.v1",
+  "status": "source-only; unregistered; uncompiled; unexecuted",
+  "source_basis": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+    "tree": "fd057bde6e18e0f4f7029708367744ac927b849a"
+  },
+  "scope": "Explicit encoder/layout/conditioning and decoder-return boundary for one existing MP1 four-modality Emit pending. It is not a provider implementation, inference authorization, or natural-quality acceptance.",
+  "modalities": {
+    "canonical_owner_order": [
+      "text",
+      "audio",
+      "image",
+      "video"
+    ],
+    "e64_historical_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "rollout_bits": {
+      "text": 1,
+      "image": 2,
+      "audio": 4,
+      "video": 8
+    },
+    "mapping_rule": "Resolve by exact modality name; verify an injective complete mapping. Never reorder by unlabelled positions."
+  },
+  "encoder_to_state": {
+    "raw_input": "Authorized task-owned originals, exact bytes and metadata pinned per named modality. Audit IDs do not become runtime features.",
+    "tensor_binding": [
+      "encoder model and revision",
+      "preprocessor and normalization",
+      "name",
+      "dtype including endian",
+      "full shape",
+      "stride/order",
+      "complete tensor byte digest",
+      "finite/range policy"
+    ],
+    "f32_seam": "Select an actually admitted conversion source/scale/profile and keep its source pin. Do not assume the separately accepted F32 bridge is present in this fixed main.",
+    "stem_api": "ModalityInputV1 -> MultimodalStemRequestV1 -> MultimodalStemOutputV1",
+    "stem_semantics": "Frozen Q24 affine and existing truncating integer division; each dense weight matrix <=262144 elements, input <=4096, output <=1024, total features <=4096.",
+    "dimension_example": {
+      "input_per_modality": 768,
+      "proposed_output_per_modality": 127,
+      "weights_per_modality": 97536,
+      "projected_features": 508,
+      "missing_mask": 4,
+      "combined_features": 512,
+      "status": "dimension-only, no weights provided, not a learned projection"
+    },
+    "forbidden_inferences": [
+      "768x768 dense matrix exceeds original cap",
+      "four 128 outputs plus four masks is 516, not admissible to the old 512-feature consumer",
+      "identity/truncation/padding/random projection cannot be called learned without actual provenance"
+    ],
+    "shared_api": "SharedEncoderOwnerV1::encode_for_cells calls injected SharedEncoderDriver::encode and returns validated SharedFeatureBatchV1; the driver remains an actual model dependency.",
+    "complete_state": [
+      "public observation identity",
+      "latent/features identities",
+      "model versions",
+      "target/objective version",
+      "remaining budget",
+      "clock/deadline",
+      "per-modality refine counts",
+      "phase",
+      "selector version"
+    ],
+    "state_vs_session": "Full state identity is distinct from MP1 latent-only joint_digest and from session identity. A reusable state may occur in distinct sessions.",
+    "present_e64_originals": null
+  },
+  "conditioning": {
+    "route_a": "A fixed, explicit public semantic-plan formatter creates the selected provider's valid request. This is an ordinary formatter, not a learned latent projection; its work and cost are recorded.",
+    "route_b": "A real trained adapter with exact weights maps the registered encoder/stem/shared representation to the actual selected decoder condition (tokens, codec codebook, VAE latent or other documented type).",
+    "required_binding": [
+      "selected route",
+      "input identity and shape/dtype",
+      "output condition identity and shape/dtype",
+      "adapter source",
+      "actual weights if learned",
+      "normalization",
+      "training/provenance if learned",
+      "model/target version"
+    ],
+    "forbidden": "An embedding cannot be treated as interchangeable with a decoder condition merely because dimensions match. Hidden assessment labels never enter actor inputs."
+  },
+  "backends": {
+    "text": {
+      "source_entry": "AppServerModelDriver::run_once",
+      "input": "UserInput::Text through a configured Agent/AppServer and existing TurnStartAuthorizer",
+      "readiness": null
+    },
+    "image": {
+      "source_entry": "CodexImagesBackend::generate/edit",
+      "source_model_string": "gpt-image-2",
+      "input": "prompt plus explicit references, at most five; source-validated generate/edit rules",
+      "readiness": null
+    },
+    "audio": {
+      "source_entry": "RealtimeConversation start_inner / RealtimeCallClient",
+      "source_default_model_strings": [
+        "gpt-realtime-1.5",
+        "gpt-live-1-codex"
+      ],
+      "input": "protocol-specific typed text/audio/session request",
+      "readiness": null,
+      "warning": "start/create can initiate model work and is not a read-only readiness API"
+    },
+    "video": {
+      "source_entry": null,
+      "model": null,
+      "readiness": null,
+      "status": "No concrete backend identified in the bounded source scope; not a global absence claim."
+    },
+    "identity_modes": {
+      "LocalPinned": [
+        "actual model digest",
+        "actual weights digest",
+        "runtime digest",
+        "device/execution profile digest"
+      ],
+      "HostedOpaque": [
+        "admitted provider binding digest",
+        "requested model alias",
+        "client source digest",
+        "actual server revision if the response exposes one, else unknown"
+      ],
+      "guarantee": "HostedOpaque does not invent a weights digest and cannot inherit fixed-server-weights or reproducible deterministic-model guarantees."
+    },
+    "existing_authority": "Reuse the selected existing owner/provider authority and stable request identity. This contract creates none.",
+    "no_work_readiness": "A status/capability observation must not create a thread, turn, Realtime call, task, runtime, or kernel."
+  },
+  "emit_protocol": {
+    "before_dispatch": "The actual owner must already be in its four-modality Emit/AwaitOutputs pending with current version and a frozen request. Refine pending is not eligible.",
+    "expected_source": "ExpectedCompletion is constructed from the actual owner state and frozen bindings, not from returned artifacts or expected answers.",
+    "calls": "Only the selected existing admitted drivers may run models; register each actual call and request identity.",
+    "partial_retention": "Persist all original wire chunks, provider artifacts, terminal observations and failures before joining, including failed canonicalization. Never overwrite a previous attempt.",
+    "join_checks": [
+      "pending_kind is EmitAll",
+      "exactly four observations",
+      "unique closed modality set",
+      "same session and pending version",
+      "same complete state and request",
+      "same per-modality conditioning and backend binding",
+      "Succeeded with terminal observed for that original request",
+      "checked layout and complete byte lengths",
+      "per-modality and total byte caps",
+      "recomputed digest of complete canonical bytes"
+    ],
+    "commit": "Under the original owner's serialization/fence, recheck current pending identity and call original EMITTED only after join returns all four digests. The pure join does not mutate the owner.",
+    "failure": "Do not turn failed/missing/unknown output into a zero, stale artifact or successful terminal. Preserve the original pending failure/uncertain path. Unknown requests are observed by their original identity; no automatic replay."
+  },
+  "artifacts": {
+    "original": "Retain full original provider wire/encoded artifact and its whole byte digest.",
+    "canonical": "Retain postprocessor source/parameters, exact raw layout and canonical bytes/digest separately.",
+    "raw_layouts": {
+      "text": "nonempty valid UTF8, <=1048576 bytes in the candidate and <=the frozen task output cap",
+      "audio": "PCM signed 16-bit little endian, interleaved channels; exact frames*channels*2 bytes; explicit positive sample rate/channels/frames",
+      "image": "RGB8 row-major packed H*W*3 bytes, positive dimensions",
+      "video": "frame-major packed RGB8, exact frames*H*W*3 bytes, positive dimensions/frames/fps numerator/denominator"
+    },
+    "caveat": "These are proposed canonical postprocessed artifacts, not claims about provider wire codecs. The adapter must prove its parsing/conversion and retain both forms. This v1 video artifact carries no implicit audio track.",
+    "no_semantic_inference": "Digest/layout agreement proves identity/layout only, not that the model was invoked, the output meets the task, risk is feasible, or NDU improves."
+  },
+  "budget": {
+    "immutable_existing_caps": true,
+    "existing_stem_weight_cap": 262144,
+    "candidate_join": "Four records; bounded hashes of the already supplied byte slices, one UTF8 validation, checked fixed-rank length products, no model/network/file writes.",
+    "expected_cap_binding": "Per-output maximum_output_bytes and maximum_total_bytes are positive predeclared task parameters, not learned from returned lengths. No actual model cap is fabricated here.",
+    "all_costs": [
+      "encoder",
+      "stem/shared",
+      "conditioning adapter",
+      "controller",
+      "decoder",
+      "postprocessor",
+      "transport and retained-artifact work"
+    ],
+    "accounting": "Actual wall/CPU/provider work and logical old-profile charges are separate. Original MP1 structural constants are not measured external model cost or latency.",
+    "actual_runtime_request": null
+  },
+  "candidate": {
+    "implementation": "decoder_completion_join_v1.rs",
+    "tests": "decoder_completion_join_v1_tests.rs",
+    "synthetic_tests": 17,
+    "crate_registration": null,
+    "compilation": null,
+    "test_execution": null,
+    "models_executed": 0
+  },
+  "next_real_acceptance": {
+    "required": [
+      "actual currently selected owner/provider/model and safe readiness evidence",
+      "explicit video backend contract",
+      "real conditioning formatter or trained adapter weights",
+      "authorized finite natural sample set and semantic/quality/risk acceptance",
+      "frozen resource/clock/cost/failure protocol"
+    ],
+    "dataset": null,
+    "model_bindings": null,
+    "natural_results": null,
+    "quality_improved": null
+  }
+}
