@@ -104,6 +104,23 @@ impl MemoryCellRidgeStateV1 {
         active: &MemoryCellArtifactV1,
         request: &MemoryCellRidgeProposalRequestV1,
     ) -> Result<MemoryCellRidgeProposalV1, MemoryCellRidgeProposalErrorV1> {
+        self.propose_with_solver(
+            active,
+            request,
+            MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1,
+            None,
+            |state| state.solve(),
+        )
+    }
+
+    pub(super) fn propose_with_solver(
+        &self,
+        active: &MemoryCellArtifactV1,
+        request: &MemoryCellRidgeProposalRequestV1,
+        solver_profile: &[u8],
+        numerical_input_binding: Option<Digest32>,
+        solver: impl FnOnce(&Self) -> Result<super::solve::SolvedHead, MemoryCellRidgeSolveErrorV1>,
+    ) -> Result<MemoryCellRidgeProposalV1, MemoryCellRidgeProposalErrorV1> {
         use MemoryCellRidgeProposalErrorV1 as E;
         let total_started = Instant::now();
         self.require_current(request.expected_epoch, request.expected_revision)
@@ -124,7 +141,7 @@ impl MemoryCellRidgeStateV1 {
         let prepared =
             prepare_memory_cell_edit(active, &request.hard_guards).map_err(E::Integer)?;
         let prepare_guards_wall_nanos = started.elapsed().as_nanos();
-        let solved = self.solve().map_err(E::Solver)?;
+        let solved = solver(self).map_err(E::Solver)?;
         let second = (active.input_dimension + 1) * active.hidden_width;
         let active_words = &active.weights[second..];
         let float_delta_l2 = solved
@@ -176,7 +193,7 @@ impl MemoryCellRidgeStateV1 {
         let objective_wall_nanos = started.elapsed().as_nanos();
         let mut digest = Digest32Builder::default();
         digest.update(b"hepta.memory.ridge.proposal-request.v1\0");
-        digest.update(MEMORY_CELL_RIDGE_SOLVER_PROFILE_V1);
+        digest.update(solver_profile);
         digest.update(state.epoch_binding.as_array());
         digest.update(state.contribution_set.as_array());
         digest.update(&state.revision.to_le_bytes());
@@ -184,6 +201,10 @@ impl MemoryCellRidgeStateV1 {
         digest.update(&request.active_generation.to_le_bytes());
         digest.update(&request.minimum_objective_improvement.to_le_bytes());
         digest.update(finished.request_digest.as_array());
+        if let Some(binding) = numerical_input_binding {
+            digest.update(b"\0hepta.memory.ridge.numerical-input.v1\0");
+            digest.update(binding.as_array());
+        }
         let receipt = MemoryCellRidgeProposalReceiptV1 {
             request_digest: digest.finish(),
             state,

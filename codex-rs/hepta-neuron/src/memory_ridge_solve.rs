@@ -1,4 +1,4 @@
-//! Fresh deterministic f64 Cholesky; exact integer statistics remain immutable.
+//! Deterministic f64 Cholesky and cached-factor solves; exact statistics stay immutable.
 //! The componentwise residual is a diagnostic, not a rounding-error certificate.
 
 use std::time::Instant;
@@ -25,6 +25,7 @@ pub struct MemoryCellRidgeSolveReportV1 {
     pub feature_width_with_bias: usize,
     pub output_bits: usize,
     pub maximum_relative_residual: f64,
+    /// Zero for a cached solve; earlier initialization/update costs are separate.
     pub factor_wall_nanos: u128,
     pub solve_wall_nanos: u128,
     pub diagnostic_wall_nanos: u128,
@@ -46,6 +47,13 @@ fn finite(value: f64) -> Result<f64, MemoryCellRidgeSolveErrorV1> {
 
 impl MemoryCellRidgeStateV1 {
     pub(super) fn solve(&self) -> Result<SolvedHead, MemoryCellRidgeSolveErrorV1> {
+        self.solve_with_factor(None)
+    }
+
+    pub(super) fn solve_with_factor(
+        &self,
+        cached: Option<&[f64]>,
+    ) -> Result<SolvedHead, MemoryCellRidgeSolveErrorV1> {
         #[cfg(test)]
         let trace_call = super::super::ridge_trace::Call::begin(
             super::super::ridge_trace::Operation::RidgeSolve,
@@ -66,25 +74,23 @@ impl MemoryCellRidgeStateV1 {
         {
             return Err(E::Statistics(MemoryCellRidgeErrorV1::InvalidStatistics));
         }
-        let started = Instant::now();
-        let mut lower = vec![0.0; p * p];
-        for row in 0..p {
-            for column in 0..=row {
-                let mut value = self.statistics.at(row, column) as f64;
-                for prior in 0..column {
-                    value = finite(value - lower[row * p + prior] * lower[column * p + prior])?;
-                }
-                lower[row * p + column] = if row == column {
-                    if value <= 0.0 {
-                        return Err(E::NonPositivePivot);
-                    }
-                    finite(value.sqrt())?
-                } else {
-                    finite(value / lower[column * p + column])?
-                };
+        let computed;
+        let factor_started = Instant::now();
+        let lower = match cached {
+            Some(lower) => {
+                validate_lower(lower, p)?;
+                lower
             }
-        }
-        let factor_wall_nanos = started.elapsed().as_nanos();
+            None => {
+                computed = fresh_factor(self)?;
+                &computed
+            }
+        };
+        let factor_wall_nanos = if cached.is_none() {
+            factor_started.elapsed().as_nanos()
+        } else {
+            0
+        };
         let started = Instant::now();
         let second = (self.anchor.input_dimension + 1) * self.anchor.hidden_width;
         let anchor = &self.anchor.weights[second..];
@@ -187,4 +193,66 @@ impl MemoryCellRidgeStateV1 {
             total,
         })
     }
+}
+
+pub(super) fn validate_lower(
+    lower: &[f64],
+    p: usize,
+) -> Result<(), MemoryCellRidgeSolveErrorV1> {
+    use MemoryCellRidgeSolveErrorV1 as E;
+    if !(2..=257).contains(&p) || lower.len() != p * p {
+        return Err(E::Statistics(MemoryCellRidgeErrorV1::InvalidStatistics));
+    }
+    for row in 0..p {
+        for column in 0..p {
+            finite(lower[row * p + column])?;
+            if row == column && lower[row * p + column] <= 0.0 {
+                return Err(E::NonPositivePivot);
+            }
+            if column > row && lower[row * p + column] != 0.0 {
+                return Err(E::Statistics(MemoryCellRidgeErrorV1::InvalidStatistics));
+            }
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn fresh_factor(
+    state: &MemoryCellRidgeStateV1,
+) -> Result<Vec<f64>, MemoryCellRidgeSolveErrorV1> {
+    #[cfg(test)]
+    let trace_call = super::rank_one_trace::Call::begin(
+        super::rank_one_trace::Operation::FreshFactor,
+    );
+    use MemoryCellRidgeSolveErrorV1 as E;
+    let (p, k) = (state.statistics.width, state.statistics.outputs);
+    if !(2..=257).contains(&p)
+        || p != state.anchor.hidden_width + 1
+        || k != state.anchor.output_bits
+        || state.statistics.s.len() != p * (p + 1) / 2
+        || state.statistics.b.len() != p * k
+    {
+        return Err(E::Statistics(MemoryCellRidgeErrorV1::InvalidStatistics));
+    }
+    let mut lower = vec![0.0; p * p];
+    for row in 0..p {
+        for column in 0..=row {
+            let mut value = state.statistics.at(row, column) as f64;
+            for prior in 0..column {
+                value = finite(value - lower[row * p + prior] * lower[column * p + prior])?;
+            }
+            lower[row * p + column] = if row == column {
+                if value <= 0.0 {
+                    return Err(E::NonPositivePivot);
+                }
+                finite(value.sqrt())?
+            } else {
+                finite(value / lower[column * p + column])?
+            };
+        }
+    }
+
+    #[cfg(test)]
+    trace_call.complete();
+    Ok(lower)
 }
