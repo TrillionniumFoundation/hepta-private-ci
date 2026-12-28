@@ -171,6 +171,14 @@ async fn c02_lost_reply_readback_preserves_original() {
 
 #[tokio::test]
 async fn c03_cold_recovery_original_query() {
+    use std::sync::Arc;
+    use std::sync::atomic::Ordering;
+
+    use codex_hepta_contracts::AgentId;
+    use codex_hepta_memory::ProductionAuthorityLease;
+    use codex_hepta_memory::ProductionAuthorityToken;
+    use codex_hepta_memory::ProductionAuthorityVerifier;
+
     let mut fixture = OwnerFixture::new().await;
     let observation = capture(INPUT, OUTPUT).await;
     let ingress = fixture.ingress();
@@ -226,6 +234,73 @@ async fn c03_cold_recovery_original_query() {
         fs::read(&predecessor_path).expect("source after stale recovery"),
         retained_predecessor
     );
+    let reused_token_started = Instant::now();
+    let reused_token_error = fixture
+        .open_recovered(&released_cut, /*generation*/ 2)
+        .await
+        .expect_err("a released generation must not reuse its old fencing token");
+    let reused_token_recovery_wall_ns = reused_token_started.elapsed().as_nanos();
+    assert!(
+        reused_token_error
+            .to_string()
+            .contains("fencing token was already used by this lease")
+    );
+    assert!(fixture.host.is_none());
+    assert_eq!(
+        fs::read(&predecessor_path).expect("source after rejected reused token"),
+        retained_predecessor
+    );
+
+    // C03 alone supplies a new external test grant for the released successor.
+    // This is not production enrollment, a renewed expiry, or source reingestion.
+    let predecessor_authority = fixture.authority.clone();
+    let successor_authority = ProductionAuthorityLease::from_verified_parts(
+        predecessor_authority.agent_id.clone(),
+        Sha256Digest::for_bytes(b"observed-source-test-successor-grant"),
+        predecessor_authority.authority_epoch,
+        predecessor_authority
+            .owner_epoch
+            .checked_add(1)
+            .expect("successor owner epoch"),
+        predecessor_authority.lease_expires_at_unix_seconds,
+        ProductionAuthorityToken::from_verified_bytes(
+            b"observed-source-test-successor-fence".to_vec(),
+        )
+        .expect("new external test token"),
+    )
+    .expect("distinct successor test authority");
+    assert_eq!(successor_authority.owner_epoch, 18);
+    assert_eq!(
+        successor_authority.lease_expires_at_unix_seconds,
+        predecessor_authority.lease_expires_at_unix_seconds
+    );
+    assert_ne!(
+        successor_authority.fencing_token_digest().expect("successor fence"),
+        predecessor_authority.fencing_token_digest().expect("predecessor fence")
+    );
+    let expected_authority = successor_authority.clone();
+    let live = Arc::clone(&fixture.authority_live);
+    let calls = Arc::clone(&fixture.verifier_calls);
+    let successor_verifier: Arc<dyn ProductionAuthorityVerifier> = Arc::new(
+        move |observed: &ProductionAuthorityLease, expected_owner: &AgentId| {
+            calls.fetch_add(1, Ordering::SeqCst);
+            if !live.load(Ordering::SeqCst) {
+                return Err("test source authority revoked".to_string());
+            }
+            if observed != &expected_authority || &observed.agent_id != expected_owner {
+                return Err("test successor authority association differs".to_string());
+            }
+            Ok(())
+        },
+    );
+    assert!(
+        successor_verifier
+            .verify(&predecessor_authority, &predecessor_authority.agent_id)
+            .is_err()
+    );
+    fixture.authority = successor_authority.clone();
+    fixture.verifier = successor_verifier;
+
     let recovery_started = Instant::now();
     fixture
         .open_recovered(&released_cut, /*generation*/ 2)
@@ -283,6 +358,10 @@ async fn c03_cold_recovery_original_query() {
         "predecessor_path":predecessor_path,"successor_path":successor_path,"stale_error":stale_error.to_string(),
         "release_wall_ns":release_wall_ns,"close_wall_ns":close_wall_ns,
         "stale_recovery_wall_ns":stale_recovery_wall_ns,"recovery_wall_ns":recovery_wall_ns,
+        "reused_token_error":reused_token_error.to_string(),
+        "reused_token_recovery_wall_ns":reused_token_recovery_wall_ns,
+        "predecessor_authority":predecessor_authority,"successor_authority":successor_authority,
+        "authority_expiry_refreshed":false,
         "read_wall_ns":read_wall_ns,"physical_activation_included":true}),
     );
     drop(successor);
