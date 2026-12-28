@@ -1,0 +1,37 @@
+--- R1/controls/INSTALL_SOURCE.py
++++ R2/controls/INSTALL_SOURCE.py
+@@ -10,7 +10,7 @@
+     p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--zip-sha',required=True)
+     p.add_argument('--source-sha',required=True);a=p.parse_args()
+     root=Path(a.root)
+-    if root!=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-W-gap-literal-29c21622-v1'):
++    if root!=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-W-gap-literal-29c21622-v1r2'):
+         raise ValueError('Fixed independent installation namespace')
+     root.mkdir(mode=0o700,parents=False,exist_ok=False)
+     def check():
+@@ -21,11 +21,20 @@
+         finally:os.close(fd)
+     sync(root);sync(root.parent)
+     def put(path,raw):
+-        check();path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+-        for ancestor in (path.parent,*path.parents):
+-            if ancestor==root.parent:break
+-            if ancestor.is_symlink():raise ValueError('No symlink in output')
+-            sync(ancestor)
++        check()
++        # Only a newly created directory changes its parent's directory entries.
++        # Every new file still fsyncs its own fd and direct parent below.
++        relative=path.parent.relative_to(root)
++        current=root
++        for component in relative.parts:
++            check();child=current/component
++            if child.exists():
++                if child.is_symlink() or not child.is_dir():
++                    raise ValueError('Only existing regular installation directories')
++            else:
++                child.mkdir(mode=0o700,parents=False,exist_ok=False)
++                sync(child);sync(current)
++            current=child
+         fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+         try:
+             at=0
