@@ -58,20 +58,20 @@ impl Drop for ClockPause {
 }
 
 impl GatedClock {
-    fn pause_after(&self, remaining_samples: usize) -> ClockPause {
+    fn pause_after(&self, remaining_samples: usize) -> Result<ClockPause, AuthorityTrustError> {
         let (entered_tx, entered_rx) = tokio::sync::oneshot::channel();
         let (release_tx, release_rx) = mpsc::sync_channel(/*bound*/ 1);
-        let mut gate = self.gate.lock().expect("clock gate");
+        let mut gate = self.gate.lock().map_err(|_| AuthorityTrustError::Unavailable)?;
         assert!(gate.is_none());
         *gate = Some(Gate {
             remaining_samples,
             entered: entered_tx,
             release: release_rx,
         });
-        ClockPause {
+        Ok(ClockPause {
             entered: Some(entered_rx),
             release: release_tx,
-        }
+        })
     }
 }
 
@@ -345,7 +345,7 @@ async fn caller_cancellation_keeps_each_real_commit_inside_the_original_revoke_m
 -> Result<(), Box<dyn std::error::Error>> {
     for mutation in MUTATIONS {
         let fixture = Fixture::open(mutation).await?;
-        let mut pause = fixture.clock.pause_after(/*remaining_samples*/ 1);
+        let mut pause = fixture.clock.pause_after(/*remaining_samples*/ 1)?;
         let caller = fixture.start();
         pause.entered().await?;
         caller.abort();
@@ -393,7 +393,7 @@ async fn every_actual_commit_rechecks_owner_time_after_preparation()
 -> Result<(), Box<dyn std::error::Error>> {
     for mutation in MUTATIONS {
         let fixture = Fixture::open(mutation).await?;
-        let mut pause = fixture.clock.pause_after(/*remaining_samples*/ 1);
+        let mut pause = fixture.clock.pause_after(/*remaining_samples*/ 1)?;
         let caller = fixture.start();
         pause.entered().await?;
         fixture.clock.now.store(/*val*/ 11_000, Ordering::SeqCst);
