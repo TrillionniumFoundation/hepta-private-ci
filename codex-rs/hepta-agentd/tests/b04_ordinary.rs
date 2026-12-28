@@ -231,8 +231,15 @@ impl SelectedInput<'_> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use() -> TestResult<()> {
-    let mut fleet = fleet::FleetHarness::new()?;
-    let agent = fleet.register("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12", "b04-consumer")?;
+    use std::os::unix::net::SocketAddr;
+
+    let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
+    let agent_id = AgentId::parse(identity).map_err(|error| error.to_string())?;
+    let mut fleet = fleet::FleetHarness::with_socket_budget(Some(&agent_id))?;
+    let agent = fleet.register(identity, "b04-consumer")?;
+    SocketAddr::from_pathname(agent.layout.agentd_control_socket())?;
+    SocketAddr::from_pathname(agent.layout.app_server_socket())?;
+    SocketAddr::from_pathname(agent.layout.matrixd_control_socket())?;
     let provider = responses::start_mock_server().await;
     MockResponsesConfig::new(&provider.uri()).write(agent.layout.home_root())?;
     let replies = [FIRST, NEXT].map(|label| {
@@ -441,12 +448,29 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     fleet.start(&agent)?;
     let (_, before) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     assert!(before.ready && !before.fenced);
-    let (authorizer, issuer) = effect::start(
-        &root.path().join("effect"),
-        agent.agent_id.to_string(),
-        /*expected_claims*/ 2,
-    )
-    .await?;
+    let effect_root = root.path().join("effect");
+    let issuer_temp = if SocketAddr::from_pathname(effect_root.join("issuer.sock")).is_err() {
+        Some(fleet::private_socket_temp(root.path())?)
+    } else {
+        None
+    };
+    let (authorizer, issuer) = if let Some(temp) = &issuer_temp {
+        SocketAddr::from_pathname(temp.path().join("issuer.sock"))?;
+        effect::start_with_socket_directory(
+            &effect_root,
+            temp.path(),
+            agent.agent_id.to_string(),
+            /*expected_claims*/ 2,
+        )
+        .await?
+    } else {
+        effect::start(
+            &effect_root,
+            agent.agent_id.to_string(),
+            /*expected_claims*/ 2,
+        )
+        .await?
+    };
     let authorizer = Arc::new(authorizer);
     let make_driver = |generation| -> TestResult<AppServerModelDriver> {
         Ok(AppServerModelDriver::new(NativeWorkerConfig {

@@ -26,9 +26,21 @@ pub(super) async fn start(
     UnixFinalUseAuthorizer,
     tokio::task::JoinHandle<TestResult<()>>,
 )> {
+    start_with_socket_directory(root, root, agent, expected_claims).await
+}
+
+pub(super) async fn start_with_socket_directory(
+    root: &Path,
+    socket_directory: &Path,
+    agent: String,
+    expected_claims: u8,
+) -> TestResult<(
+    UnixFinalUseAuthorizer,
+    tokio::task::JoinHandle<TestResult<()>>,
+)> {
     std::fs::create_dir(root)?;
     std::fs::set_permissions(root, std::fs::Permissions::from_mode(0o700))?;
-    let socket = root.join("issuer.sock");
+    let socket = socket_directory.join("issuer.sock");
     let listener = tokio::net::UnixListener::bind(&socket)?;
     std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o660))?;
     let signer = SigningKey::from_bytes(&[79; 32]);
