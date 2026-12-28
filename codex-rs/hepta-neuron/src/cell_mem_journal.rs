@@ -87,6 +87,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             max_records,
             /*split_descriptor*/ None,
             /*current*/ None,
+            super::profile::Profile::SPARSE,
         )
     }
 

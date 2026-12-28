@@ -31,6 +31,12 @@ mod representation;
 #[path = "cell_journal_transition_tests.rs"]
 mod transition;
 
+#[path = "cell_temporal_journal_tests.rs"]
+mod temporal;
+
+#[path = "cell_kernel_compat_tests.rs"]
+mod kernel_compat;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 pub(super) struct Fixture(pub(super) PathBuf);

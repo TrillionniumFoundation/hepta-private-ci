@@ -8,23 +8,26 @@ use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
 use codex_hepta_infer_core::verify_neuron_feature_receipt_view_v1;
 use codex_hepta_types::StableId;
 
+use crate::CellKernelV1;
 use crate::LocalModelRuntimeReceiptV1;
 use crate::NeuronModelError;
 use crate::NeuronModelOutputV1;
 use crate::NeuronModelPort;
 use crate::NeuronModelRequestV1;
+use crate::SparseConfig;
 use crate::canonical_model_output_digest_v1;
 
 /// Product hosts implement this port using the inference.control owner. The
 /// implementation may dispatch to a local worker, but this module never depends
-/// on worker-private APIs or grants.
-pub trait NeuronInferenceControlPort {
+/// on worker-private APIs or grants. Cell admission retains the selected kernel
+/// type; existing non-Cell and Sparse implementations use the default parameter.
+pub trait NeuronInferenceControlPort<K: CellKernelV1 = SparseConfig> {
     /// Bind metadata from the Cell owner's original durable admission before
     /// dispatch. This is not a new admission or execution capability. Existing
     /// non-Cell ports may ignore it; concrete Cell controls must bind it exactly.
     fn bind_cell_inference(
         &mut self,
-        _admission: &crate::CellInferenceAdmissionV1,
+        _admission: &crate::CellInferenceAdmissionV1<K>,
     ) -> Result<(), NeuronModelError> {
         Ok(())
     }
@@ -55,17 +58,28 @@ pub trait NeuronInferenceControlPort {
     }
 }
 
-pub struct InferenceControlModelPort<'a, P: NeuronInferenceControlPort> {
+pub struct InferenceControlModelPort<
+    'a,
+    P: NeuronInferenceControlPort<K>,
+    K: CellKernelV1 = SparseConfig,
+> {
     control: &'a mut P,
+    _kernel: std::marker::PhantomData<K>,
 }
 
-impl<'a, P: NeuronInferenceControlPort> InferenceControlModelPort<'a, P> {
+impl<'a, P: NeuronInferenceControlPort<K>, K: CellKernelV1> InferenceControlModelPort<'a, P, K>
+{
     pub fn new(control: &'a mut P) -> Self {
-        Self { control }
+        Self {
+            control,
+            _kernel: std::marker::PhantomData,
+        }
     }
 }
 
-impl<P: NeuronInferenceControlPort> NeuronModelPort for InferenceControlModelPort<'_, P> {
+impl<P: NeuronInferenceControlPort<K>, K: CellKernelV1> NeuronModelPort
+    for InferenceControlModelPort<'_, P, K>
+{
     fn execute(
         &mut self,
         request: &NeuronModelRequestV1,

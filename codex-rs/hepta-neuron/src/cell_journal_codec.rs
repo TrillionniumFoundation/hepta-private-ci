@@ -8,7 +8,8 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
-use crate::SparseCheckpoint;
+use crate::CellCheckpointV1;
+use crate::CellKernelV1;
 use crate::SparseTick;
 use crate::cell_journal::CellJournalPartitionV1;
 use crate::cell_owner::CellPartitionOwnerV1;
@@ -20,9 +21,9 @@ pub(crate) use transition::validate_commit;
 
 pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
 
-pub(crate) fn encode_commit(
+pub(crate) fn encode_commit<K: CellKernelV1>(
     index: usize,
-    proposal: &CellStateProposalV1,
+    proposal: &CellStateProposalV1<K>,
     committed_at_micros: u64,
 ) -> Vec<u8> {
     let mut bytes = vec![0];
@@ -88,7 +89,10 @@ pub(crate) fn encode_commit(
     bytes
 }
 
-pub(crate) fn encode_admission(index: usize, admission: &CellInferenceAdmissionV1) -> Vec<u8> {
+pub(crate) fn encode_admission<K: CellKernelV1>(
+    index: usize,
+    admission: &CellInferenceAdmissionV1<K>,
+) -> Vec<u8> {
     // Old tag 2 remains readable with an unknown host measurement. Every new
     // admission uses tag 3, including None, so old binaries refuse new pending
     // batches instead of recovering them with omitted host queue cost.
@@ -104,7 +108,7 @@ pub(crate) fn encode_admission(index: usize, admission: &CellInferenceAdmissionV
             .snapshot
             .checkpoint
             .as_ref()
-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
+            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
     ] {
         put_digest(&mut bytes, digest);
     }
@@ -153,8 +157,8 @@ pub(crate) fn encode_host_queue_age(
 
 /// Apply the same frozen model binding before append and during replay so an
 /// acknowledged admission cannot make its own journal unrecoverable.
-pub(crate) fn validate_admission_model(
-    definition: &CellDefinitionV1,
+pub(crate) fn validate_admission_model<K: CellKernelV1>(
+    definition: &CellDefinitionV1<K>,
     model_request: &NeuronModelRequestV1,
 ) -> Result<(), CellExecutionError> {
     let config = &definition.runtime;
@@ -180,10 +184,10 @@ pub(crate) fn encode_reset(index: usize, frontier: Digest32, epoch: u64) -> Vec<
     bytes
 }
 
-pub(crate) fn apply_record(
+pub(crate) fn apply_record<K: CellKernelV1>(
     bytes: &[u8],
-    specs: &[CellJournalPartitionV1],
-    owner: &mut CellPartitionOwnerV1,
+    specs: &[CellJournalPartitionV1<K>],
+    owner: &mut CellPartitionOwnerV1<K>,
 ) -> Result<(), CellExecutionError> {
     let mut read = Reader(bytes);
     let tag = read.byte()?;
@@ -218,7 +222,7 @@ pub(crate) fn apply_record(
                 != snapshot
                     .checkpoint
                     .as_ref()
-                    .map_or(Digest32::ZERO, SparseCheckpoint::digest)
+                    .map_or(Digest32::ZERO, CellCheckpointV1::digest)
         {
             return Err(CellExecutionError::JournalCorrupt);
         }

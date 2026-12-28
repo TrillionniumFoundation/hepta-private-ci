@@ -2,25 +2,28 @@
 
 use codex_hepta_types::Digest32;
 
-use crate::SparseCheckpoint;
+use crate::CellCheckpointV1;
+use crate::CellKernelV1;
 use crate::SparseTick;
 use crate::cell_journal::CellJournalPartitionV1;
 use crate::cell_types::*;
-use crate::sparse_tick;
 
-/// Recompute bounded sparse state without executing a model. The live owner
+/// Recompute bounded typed kernel state without executing a model. The live owner
 /// must compare the returned checkpoint with the proposed state before append;
-/// replay uses it directly because V1 records store the original sparse tick.
-pub(crate) fn validate_commit(
-    spec: &CellJournalPartitionV1,
-    snapshot: &CellOwnerSnapshotV1,
+/// replay uses it directly because V1 records store the original kernel tick.
+pub(crate) fn validate_commit<K: CellKernelV1>(
+    spec: &CellJournalPartitionV1<K>,
+    snapshot: &CellOwnerSnapshotV1<K>,
     tick: &SparseTick,
     receipt: &CellDecisionReceiptV1,
     deadline_micros: u64,
     decided_at_micros: u64,
     committed_at_micros: u64,
-) -> Result<SparseCheckpoint, CellExecutionError> {
-    let (checkpoint, _) = sparse_tick(&spec.definition.native, tick, snapshot.checkpoint.as_ref())
+) -> Result<K::Checkpoint, CellExecutionError> {
+    let (checkpoint, _) = spec
+        .definition
+        .native
+        .step(tick, snapshot.checkpoint.as_ref())
         .map_err(|_| CellExecutionError::InvalidInput)?;
     if deadline_micros <= tick.monotonic_micros
         || decided_at_micros < tick.monotonic_micros
@@ -38,7 +41,7 @@ pub(crate) fn validate_commit(
             != snapshot
                 .checkpoint
                 .as_ref()
-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
+                .map_or(Digest32::ZERO, CellCheckpointV1::digest)
         || receipt.checkpoint_after != checkpoint.digest()
         || receipt.model_output_digest.is_zero()
         || receipt.confidence_ppm > 1_000_000
