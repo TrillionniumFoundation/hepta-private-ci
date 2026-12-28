@@ -1,0 +1,59 @@
+hia-asm.v1 hepta.hia.program.v8 regread
+exports(regread)
+fn regread(mass:u64,bits:u64) -> (u64) effects(trap) entry(entry)
+block entry(mass:u64,bits:u64)
+  size:u64 = const() {"value":268435456}
+  mask:u64 = const() {"value":7}
+  probability:bool = compare.le(mass,size)
+  triple:bool = compare.le(bits,mask)
+  valid:bool = bool.and(probability,triple)
+  branch valid run(mass,bits) reject()
+block run(p:u64,b:u64)
+  unit:u64 = const() {"value":268435456}
+  rest:u64 = int.sub.checked(unit,p)
+  x21:u64 = const() {"value":21}
+  x35:u64 = const() {"value":35}
+  x15:u64 = const() {"value":15}
+  x41:u64 = const() {"value":41}
+  k0:u64 = const() {"value":0}
+  at0:bool = compare.le(b,k0)
+  k1:u64 = const() {"value":1}
+  at1:bool = compare.le(b,k1)
+  k2:u64 = const() {"value":2}
+  at2:bool = compare.le(b,k2)
+  k3:u64 = const() {"value":3}
+  at3:bool = compare.le(b,k3)
+  k4:u64 = const() {"value":4}
+  at4:bool = compare.le(b,k4)
+  k5:u64 = const() {"value":5}
+  at5:bool = compare.le(b,k5)
+  k6:u64 = const() {"value":6}
+  at6:bool = compare.le(b,k6)
+  f6:u64 = select(at6,x21,x35)
+  f5:u64 = select(at5,x35,f6)
+  f4:u64 = select(at4,x21,f5)
+  f3:u64 = select(at3,x35,f4)
+  f2:u64 = select(at2,x21,f3)
+  f1:u64 = select(at1,x35,f2)
+  f0:u64 = select(at0,x21,f1)
+  s6:u64 = select(at6,x35,x41)
+  s5:u64 = select(at5,x35,s6)
+  s4:u64 = select(at4,x21,s5)
+  s3:u64 = select(at3,x35,s4)
+  s2:u64 = select(at2,x21,s3)
+  s1:u64 = select(at1,x21,s2)
+  s0:u64 = select(at0,x15,s1)
+  left:u64 = int.mul.checked(p,f0)
+  right:u64 = int.mul.checked(rest,s0)
+  total:u64 = int.add.checked(left,right)
+  scale:u64 = const() {"value":16}
+  half:u64 = const() {"value":28}
+  parts:u64 = const() {"value":56}
+  exact:u64 = int.mul.checked(total,scale)
+  num:u64 = int.add.checked(exact,half)
+  answer:u64 = int.div.checked(num,parts)
+  ret(answer)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
