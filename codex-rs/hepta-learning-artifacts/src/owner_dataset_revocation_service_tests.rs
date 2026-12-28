@@ -366,7 +366,10 @@ fn dataset_revocation_cannot_reuse_a_live_or_physically_fenced_original_preparat
     let fenced = files(directory.path());
     assert!(matches!(
         service.prepare_restore_manifest_provenance_v1(
-            &head, &fixture::id("candidate"), b"not consumed after physical failure", now,
+            &head,
+            &fixture::id("candidate"),
+            b"not consumed after physical failure",
+            now,
         ),
         Err(LearningArtifactOwnerServiceError::Host(
             ArtifactOwnerHostError::Indeterminate

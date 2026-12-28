@@ -250,11 +250,14 @@ impl Probe {
             training_profile_digest: Digest32::from_array(self.profile),
             generation: Generation::new(1)?,
         };
-        let observed =
-            selected.with_current(reader.current_registry_view(OWNER_TIME)?, OWNER_TIME, |bytes| {
+        let observed = selected.with_current(
+            reader.current_registry_view(OWNER_TIME)?,
+            OWNER_TIME,
+            |bytes| {
                 let model = LoadedTabularOperatorV1::from_pinned_payload(bytes, &pin)?;
                 model.predict(&id("b04-state"), &id("read"))
-            })??;
+            },
+        )??;
         assert_eq!(observed.authority, AuthorityPosture::DENY_ALL);
         assert_eq!(observed.artifact_id, ticket.artifact_id);
         assert!(observed.learned && observed.synthetic);
