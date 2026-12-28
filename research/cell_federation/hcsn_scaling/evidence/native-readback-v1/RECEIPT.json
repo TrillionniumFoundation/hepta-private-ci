@@ -1,0 +1,356 @@
+{
+  "actual_new_native_scalar_calls": 2,
+  "archive": {
+    "bytes": 285312,
+    "entries": 70,
+    "filename": "NATIVE_READBACK_EVIDENCE.zip",
+    "sha256": "9937943a155a9d4755c332c2b81ba03c7b74373bcac44ad183e2872c238fcf67"
+  },
+  "case_observations": {
+    "mac_baseline": {
+      "test_path_replacement_during_readback_refuses_identical_bytes": {
+        "closed": true,
+        "observed": {
+          "kind": "returned",
+          "result": {
+            "closed": true,
+            "durable_bytes": 1690,
+            "durable_outcomes": 1,
+            "durable_prefix_sha256": "dbc4602d220fc128829b6bc57c46b2060462e49fc9b446351003b6144d66e2e5",
+            "durable_records": 4,
+            "exceptions_observed": 0,
+            "invocations_observed": 1,
+            "last_durable_record_sha256": "ea242664ae8a2461f2a49f351088102f26ae041368b406313716d2319e3066c3",
+            "last_observed": {
+              "call_sequence": 1,
+              "kind": "returned",
+              "raw_return": 7,
+              "raw_type": "int"
+            },
+            "normal_terminal_status": "external; not inferred",
+            "path": "NATIVE_RETURNS.jsonl",
+            "pending_request": null,
+            "poisoned": false,
+            "requests": 1,
+            "returns_observed": 1
+          }
+        },
+        "poisoned": false,
+        "read_calls": 5
+      },
+      "test_same_inode_growth_stops_at_frozen_record_count": {
+        "closed": false,
+        "observed": {
+          "exception": {
+            "message": "controlled growth exhausted the finite harness without a readback bound",
+            "module": "builtins",
+            "representation": "AssertionError('controlled growth exhausted the finite harness without a readback bound')",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 60, in finish\n    result = self.prefix.finish(outcome)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 272, in finish\n    self._verify()\n    ~~~~~~~~~~~~^^\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 224, in _verify\n    line = handle.readline(self.MAX_RECORD_BYTES+1)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 103, in readline\n    raise AssertionError(\"controlled growth exhausted the finite harness without a readback bound\")\nAssertionError: controlled growth exhausted the finite harness without a readback bound\n",
+            "type": "AssertionError"
+          },
+          "kind": "raised"
+        },
+        "poisoned": true,
+        "read_calls": 9
+      }
+    },
+    "mac_repaired": {
+      "test_normal_quiescent_prefix_finishes": {
+        "closed": true,
+        "observed": {
+          "kind": "returned",
+          "result": {
+            "closed": true,
+            "durable_bytes": 1690,
+            "durable_outcomes": 1,
+            "durable_prefix_sha256": "6426127aa30501fada0e04f2a4f819fb34bfaa42b0fbb73e66f48da1399be6e8",
+            "durable_records": 4,
+            "exceptions_observed": 0,
+            "invocations_observed": 1,
+            "last_durable_record_sha256": "84fcb462cc869ed63f20ea72549391e943dd01110ed49b18373cf851ff7f6219",
+            "last_observed": {
+              "call_sequence": 1,
+              "kind": "returned",
+              "raw_return": 7,
+              "raw_type": "int"
+            },
+            "normal_terminal_status": "external; not inferred",
+            "path": "NATIVE_RETURNS.jsonl",
+            "pending_request": null,
+            "poisoned": false,
+            "requests": 1,
+            "returns_observed": 1
+          }
+        },
+        "poisoned": false,
+        "read_calls": 0
+      },
+      "test_path_replacement_before_open_refuses_identical_bytes": {
+        "closed": false,
+        "observed": {
+          "exception": {
+            "message": "journal readback identity differs",
+            "module": "tools.hcsn.direct_stem_20261227.hia_renewal.native_renewal",
+            "representation": "RetentionError('journal readback identity differs')",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 60, in finish\n    result = self.prefix.finish(outcome)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 282, in finish\n    self._verify()\n    ~~~~~~~~~~~~^^\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 225, in _verify\n    raise RetentionError(\"journal readback identity differs\")\ntools.hcsn.direct_stem_20261227.hia_renewal.native_renewal.RetentionError: journal readback identity differs\n",
+            "type": "RetentionError"
+          },
+          "kind": "raised"
+        },
+        "poisoned": true,
+        "read_calls": 0
+      },
+      "test_path_replacement_during_readback_refuses_identical_bytes": {
+        "closed": false,
+        "observed": {
+          "exception": {
+            "message": "native journal path changed during readback",
+            "module": "tools.hcsn.direct_stem_20261227.hia_renewal.native_renewal",
+            "representation": "RetentionError('native journal path changed during readback')",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 60, in finish\n    result = self.prefix.finish(outcome)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 282, in finish\n    self._verify()\n    ~~~~~~~~~~~~^^\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 270, in _verify\n    raise RetentionError(\"native journal path changed during readback\")\ntools.hcsn.direct_stem_20261227.hia_renewal.native_renewal.RetentionError: native journal path changed during readback\n",
+            "type": "RetentionError"
+          },
+          "kind": "raised"
+        },
+        "poisoned": true,
+        "read_calls": 5
+      },
+      "test_recorded_exception_can_finish_as_failed": {
+        "closed": true,
+        "observed": {
+          "kind": "returned",
+          "result": {
+            "closed": true,
+            "durable_bytes": 3396,
+            "durable_outcomes": 2,
+            "durable_prefix_sha256": "84a674cef365b97540a55773a052134fd876b941dc3813aa2c04a8053d28822d",
+            "durable_records": 6,
+            "exceptions_observed": 1,
+            "invocations_observed": 2,
+            "last_durable_record_sha256": "30b2b2fd3dcd135463e5cb3db63dc1ceb4261fee5e424f316df874472fb67bd6",
+            "last_observed": {
+              "call_sequence": 2,
+              "exception": {
+                "message": "retained reference callback exception",
+                "module": "builtins",
+                "representation": "ValueError('retained reference callback exception')",
+                "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 175, in call\n    value = invoke(*arguments)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 196, in fail\n    raise ValueError(\"retained reference callback exception\")\nValueError: retained reference callback exception\n",
+                "type": "ValueError"
+              },
+              "kind": "raised"
+            },
+            "normal_terminal_status": "external; not inferred",
+            "path": "NATIVE_RETURNS.jsonl",
+            "pending_request": null,
+            "poisoned": false,
+            "requests": 2,
+            "returns_observed": 1
+          }
+        },
+        "poisoned": false,
+        "read_calls": 0
+      },
+      "test_same_inode_growth_stops_at_frozen_record_count": {
+        "closed": false,
+        "observed": {
+          "exception": {
+            "message": "native journal readback exceeded frozen bounds",
+            "module": "tools.hcsn.direct_stem_20261227.hia_renewal.native_renewal",
+            "representation": "RetentionError('native journal readback exceeded frozen bounds')",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 60, in finish\n    result = self.prefix.finish(outcome)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 282, in finish\n    self._verify()\n    ~~~~~~~~~~~~^^\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 232, in _verify\n    raise RetentionError(\"native journal readback exceeded frozen bounds\")\ntools.hcsn.direct_stem_20261227.hia_renewal.native_renewal.RetentionError: native journal readback exceeded frozen bounds\n",
+            "type": "RetentionError"
+          },
+          "kind": "raised"
+        },
+        "poisoned": true,
+        "read_calls": 5
+      },
+      "test_same_inode_oversized_read_stops_before_json_decode": {
+        "closed": false,
+        "observed": {
+          "exception": {
+            "message": "native journal readback exceeded frozen bounds",
+            "module": "tools.hcsn.direct_stem_20261227.hia_renewal.native_renewal",
+            "representation": "RetentionError('native journal readback exceeded frozen bounds')",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 60, in finish\n    result = self.prefix.finish(outcome)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 282, in finish\n    self._verify()\n    ~~~~~~~~~~~~^^\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 232, in _verify\n    raise RetentionError(\"native journal readback exceeded frozen bounds\")\ntools.hcsn.direct_stem_20261227.hia_renewal.native_renewal.RetentionError: native journal readback exceeded frozen bounds\n",
+            "type": "RetentionError"
+          },
+          "kind": "raised"
+        },
+        "poisoned": true,
+        "read_calls": 1
+      },
+      "test_same_inode_truncation_during_readback_refuses": {
+        "closed": false,
+        "observed": {
+          "exception": {
+            "message": "native journal changed during readback",
+            "module": "tools.hcsn.direct_stem_20261227.hia_renewal.native_renewal",
+            "representation": "RetentionError('native journal changed during readback')",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py\", line 60, in finish\n    result = self.prefix.finish(outcome)\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 282, in finish\n    self._verify()\n    ~~~~~~~~~~~~^^\n  File \"/Users/qianqi/hepta-f83-continuation-20261227/work-hcsn/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py\", line 266, in _verify\n    raise RetentionError(\"native journal changed during readback\")\ntools.hcsn.direct_stem_20261227.hia_renewal.native_renewal.RetentionError: native journal changed during readback\n",
+            "type": "RetentionError"
+          },
+          "kind": "raised"
+        },
+        "poisoned": true,
+        "read_calls": 1
+      }
+    }
+  },
+  "claims": {
+    "concurrent_writers_proved": false,
+    "model_training_performed": false,
+    "native_router_implemented": false
+  },
+  "cost_scope": "Measured process/test timings are retained; external model tokens and full research costs are unknown.",
+  "durable_jobs": {
+    "native_readback_baseline": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-baseline-v1",
+      "job_id": "1a2ba9f6c06-49c7-3259",
+      "output_durable": true,
+      "request_digest": "0ac5dad08f33b4643329d774754e77fa95a701ff0501ad7b7348331d22622a3a"
+    },
+    "native_readback_copy": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-copy-evidence-v1",
+      "job_id": "1a2bab4660c-49c7-3532",
+      "output_durable": true,
+      "request_digest": "b3209ad546a1824ee391b94255b73d64b2a1d6eeca3ae7699918f5b1470ec9f0"
+    },
+    "native_readback_fix": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-source-fix-v1",
+      "job_id": "1a2baa58108-49c7-332d",
+      "output_durable": true,
+      "request_digest": "78380b1e823e18cc8215fa0006e9d69fccc14cbb43aecaef959d934fe54ae312"
+    },
+    "native_readback_linux": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-linux-check-v1",
+      "job_id": "1a2bab0b189-49c7-34c5",
+      "output_durable": true,
+      "request_digest": "11be7bd8485c83f8fa48b9169ba22df7ddf298874ccff2d454d97aec8b2d2bed"
+    },
+    "native_readback_linux_archive": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-linux-evidence-v1",
+      "job_id": "1a2bab37b44-49c7-351a",
+      "output_durable": true,
+      "request_digest": "5f5fe26719da1602d798817b6b77e638f9c9bf1f2edd5edab7e9cba9426f4fb7"
+    },
+    "native_readback_linux_prepare": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-linux-prepare-v1",
+      "job_id": "1a2baab39f9-49c7-33fd",
+      "output_durable": true,
+      "request_digest": "3e1e59d1accf3a00a27b8017b16199732417b6d60dd05b0f1fa6d4586a652258"
+    },
+    "native_readback_package": {
+      "exit_code": 0,
+      "idempotency_key": "f83-hcsn-native-readback-source-package-v1",
+      "job_id": "1a2baa84cf5-49c7-3383",
+      "output_durable": true,
+      "request_digest": "72328b6aec6f9eef558e3f370d9a92af20fd734811a48edcde49f9d8601dde82"
+    }
+  },
+  "linux_interoperability": {
+    "actual_native_scalar_calls": 2,
+    "coefficients": [
+      11316612,
+      228200,
+      1349506,
+      11603603,
+      3683349
+    ],
+    "driver_process_cpu_ns": 8588678,
+    "existing_ELF_sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+    "expected_integer": [
+      5735861,
+      10935601
+    ],
+    "external_costs_complete": false,
+    "external_model_tokens": null,
+    "file_tests_passed": 7,
+    "model_weights_changed": false,
+    "native_return_retention": {
+      "closed": true,
+      "durable_bytes": 2425,
+      "durable_outcomes": 2,
+      "durable_prefix_sha256": "88e3c642d8376e6e8b13423d15844f5875eff5c060a4e3285807e7a3598c8e4d",
+      "durable_records": 6,
+      "exceptions_observed": 0,
+      "invocations_observed": 2,
+      "last_durable_record_sha256": "816a83a2ea956332fb901e4e1194398653c6b804237cdeaae70204d80d2a1d1e",
+      "last_observed": {
+        "call_sequence": 2,
+        "kind": "returned",
+        "raw_return": 10935601,
+        "raw_type": "int"
+      },
+      "normal_terminal_status": "external; not inferred",
+      "path": "NATIVE_RETURNS.jsonl",
+      "pending_request": null,
+      "poisoned": false,
+      "requests": 2,
+      "returns_observed": 2
+    },
+    "new_native_codegen": false,
+    "passed": true,
+    "prior_scale_experiment_rerun": false,
+    "profile_sha256": "a086dc550d29ad61c09636cffe908c67ebe57f82336c3513ca7f022b5d39f14b",
+    "returned": [
+      5735861,
+      10935601
+    ],
+    "runtime_source_sha256": "43355c46a635dce0973c44000d853f2c19cd19ac0340e17600bb2866aade3963",
+    "schema": "hepta.hcsn.native-readback-linux-check.v1",
+    "source_commit": "723c34ffc641713b7d102d79f9b702a84b918fc4",
+    "source_manifest": {
+      "files": {
+        "ORIGINAL_NATIVE_RENEWAL.py": {
+          "bytes": 29230,
+          "sha256": "48a55c78400ecb5a5d83e7310f5a9e78585f5355e11c79baec588560320e5bbf"
+        },
+        "RUN_READBACK_CHECK.py": {
+          "bytes": 5617,
+          "sha256": "20f2479e20714f33c32dc6a6308c52547f5b4b070edc6451ea02fc76b053c9ce"
+        },
+        "research/cell_federation/hcsn_scaling/NATIVE_READBACK_BOUND.md": {
+          "bytes": 3107,
+          "sha256": "e5a730026e107ef5ca400b31a29752daed8821ba075164d024ecdbdff9bdf5d5"
+        },
+        "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py": {
+          "bytes": 30078,
+          "sha256": "43355c46a635dce0973c44000d853f2c19cd19ac0340e17600bb2866aade3963"
+        },
+        "tools/hcsn/direct_stem_20261227/hia_renewal/test_native_readback_bounds.py": {
+          "bytes": 9590,
+          "sha256": "f4c2f2fc75daa43b76708fffe0cc38cd56b041b2bd722131c993a84f6764ec0f"
+        }
+      },
+      "prior_scale_experiment_rerun": false,
+      "schema": "hepta.hcsn.native-readback-fixed-source.v1",
+      "source_commit": "723c34ffc641713b7d102d79f9b702a84b918fc4"
+    },
+    "state": [
+      6291456,
+      10485760
+    ],
+    "wall_ns": 231058512
+  },
+  "new_native_codegen": false,
+  "old_scale_calls_rerun": 0,
+  "old_scale_evidence_commit": "df59c26e39bee16b12d2e9fc351a082228ffc18e",
+  "old_scale_native_calls": 15360,
+  "old_scale_runtime_relabelled": false,
+  "original_mac_expected_failures": 2,
+  "original_mac_unittest_exit_code": 1,
+  "original_runtime_sha256": "48a55c78400ecb5a5d83e7310f5a9e78585f5355e11c79baec588560320e5bbf",
+  "repaired_linux_tests_passed": 7,
+  "repaired_mac_tests_passed": 7,
+  "repaired_runtime_sha256": "43355c46a635dce0973c44000d853f2c19cd19ac0340e17600bb2866aade3963",
+  "schema": "hepta.hcsn.native-readback-repair.receipt.v1",
+  "source_commit": "723c34ffc641713b7d102d79f9b702a84b918fc4",
+  "source_test_SHA256": "f4c2f2fc75daa43b76708fffe0cc38cd56b041b2bd722131c993a84f6764ec0f"
+}
