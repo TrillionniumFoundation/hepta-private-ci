@@ -1,0 +1,70 @@
+{
+  "source_commit": "622ff06e19ac2d117cd70bde9169c3a7e790f174",
+  "canonical_comparison_commit": "30e0f35b4a49feb3b61de96c1804ee76ad21e695",
+  "sqlite_version": "3.55.0",
+  "validation_kind": "real in-memory SQLite DDL and exact migration rows; no Rust or production database execution",
+  "observed_historical_oracles": {
+    "18": "e846e183f76661fea81aaf57c135d0cc7b7dab28a68edba836927f39274ea865",
+    "19": "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb",
+    "20": "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d",
+    "21": "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
+    "22": "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1",
+    "23": "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f"
+  },
+  "historical_23_missing_current_objects": [
+    "cognitive_operation_pre_boundary_rejections_no_replace",
+    "cognitive_memory_cell_checkpoints",
+    "cognitive_memory_cell_checkpoints_no_update",
+    "cognitive_memory_cell_checkpoints_no_delete",
+    "cognitive_memory_cell_heads",
+    "cognitive_memory_cell_heads_no_delete",
+    "cognitive_memory_cell_heads_monotonic",
+    "memory_revisions_kind_predecessor",
+    "replay_grant_effect_v1",
+    "replay_grant_effect_v1_no_replace",
+    "replay_grant_effect_v1_no_update",
+    "replay_grant_effect_v1_no_delete"
+  ],
+  "old_23_schema_is_current_27": false,
+  "reconciled_22_and_replay_22_have_same_ddl_but_distinct_exact_ledgers": true,
+  "candidate_append": [
+    {
+      "version": 24,
+      "source_version": 22,
+      "source_path": "codex-rs/hepta-memory/migrations/0022_memory_cell_checkpoints.sql",
+      "description": "memory cell checkpoints",
+      "git_blob": "07e9553aa9afdee330e83148397125fc70053797",
+      "sha384": "fa66313ab66a475552a050d80e2a6a5bbfd70dc11e9183f908adf23d908d07e9f8b39b0581773aded484fc28bbc93c32"
+    },
+    {
+      "version": 25,
+      "source_version": 23,
+      "source_path": "codex-rs/hepta-memory/migrations/0023_memory_typed_admission.sql",
+      "description": "memory typed admission",
+      "git_blob": "df1d19f3679e115216fd19f31b9d6dffce1bc78c",
+      "sha384": "e67bd34015534c0495e8d392c3d249a4cc1f62e75e2e955513368ad05bf58c373454f67103b73f87b4af1b77f3d0bd17"
+    },
+    {
+      "version": 26,
+      "source_version": 24,
+      "source_path": "codex-rs/hepta-memory/migrations/0024_pre_boundary_rejection_insert_guard.sql",
+      "description": "pre boundary rejection insert guard",
+      "git_blob": "c7f41020d5730636003bab05b30040bcd688e3c5",
+      "sha384": "a33ef7cd10e99edff157e83bb31b67c0b488fcb11995ad1061cfe7e7514a0559321f83ff3703c79c011bfb23748d152e"
+    },
+    {
+      "version": 27,
+      "source_version": 26,
+      "source_path": "codex-rs/hepta-memory/migrations/0026_replay_grant_effect.sql",
+      "description": "replay grant effect",
+      "git_blob": "c4a8d44c3daf0f8232e91013d71b7747a62e9d81",
+      "sha384": "ad32f45186bb204b7c59edc26f5a0d0c8f56cb5677a8ffb3a93d53c39d15468511b145c051198b79cf10211e0126f187"
+    }
+  ],
+  "candidate_retains_all_six_original_ledger_columns": true,
+  "candidate_retains_original_federation_rows": true,
+  "candidate_schema_oracle": "c3ab97529ad553eccd70604d6f8a56ceddb7325517bcbaffd03e9fe6eb6af246",
+  "candidate_and_canonical_27_ledgers_are_distinct": true,
+  "runtime_transition_activated": false,
+  "host_Current_ACK_protocol_validated": false
+}
