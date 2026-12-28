@@ -62,6 +62,36 @@ class FormatterScopeTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             FMT.changed_paths("missing-base")
 
+    def test_json_build_record_is_excluded_from_full_and_changed_starlark(self):
+        record = "qualification/BUILD.json"
+        self.write(record, '{"binary_sha256": "example"}\n')
+        changed = FMT.changed_paths()
+        self.assertEqual(FMT.scoped_formatter_groups(changed, check=True), ())
+        sources = sorted(
+            [
+                "BUILD",
+                "MODULE.bazel",
+                "nested/WORKSPACE",
+                "nested/BUILD.bazel",
+                "external/BUILD.template",
+                "external/a.BUILD.bazel",
+                "external/a.MODULE.bazel",
+                "external/WORKSPACE.in",
+                "qualification/rules.bzl",
+                "qualification/rules.sky.in",
+            ]
+        )
+        for name in sources:
+            self.write(name, "# source\n")
+        self.git("add", record, sources[0])
+        for check in (False, True):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                changed = FMT.changed_paths()
+                (scoped,) = FMT.scoped_formatter_groups(changed, check=check)
+                self.assertEqual(full, scoped)
+                self.assertEqual(full.commands[0].args[4:], tuple(sources))
+
     def test_python_only_does_not_construct_rust_bazel_sdk_or_just_commands(self):
         groups = FMT.scoped_formatter_groups(
             ["scripts/first.py", "README.md"], check=False
