@@ -1,0 +1,169 @@
+--- v1/PROTOCOL_ZH.md
++++ v1r1/PROTOCOL_ZH.md
+@@ -52,7 +52,7 @@
+ <actual-python> source/run_point_once.py --root <physical-source-root> --source-sha <whole-MF-SHA> --binding <actual-absolute-binding.json> --binding-sha <whole-binding-SHA> --output <new-absolute-output>
+ ```
+ 
+-入口显式 bootstrap source，允许 root 采用 `-I`。normal key 固定 `ndu-encoder-gc-same-point-29c21622-v1`。实际 binding 的 root review 另存，`input_identity` 仅排除 review 描述符，既有输入和实际 source 仍全绑定；不包含前瞻 archive SHA。全局首跑声明为 null，须对该 key 的已知尝试诚实对账。
++入口显式 bootstrap source，允许 root 采用 `-I`。normal key 固定 `ndu-encoder-gc-same-point-29c21622-v1r1`。实际 binding 的 root review 另存，`input_identity` 仅排除 review 描述符，既有输入和实际 source 仍全绑定；不包含前瞻 archive SHA。全局首跑声明为 null，须对该 key 的已知尝试诚实对账。
+ 
+ 本 NDU normal 保留原 GH 资源上限：一 CPU，AS 3 GiB，CPU soft/hard 4200/4500 秒，work 3600 秒、close 900 秒、absolute total 4500 秒，父 normal 4800 秒。free disk 门 64 GiB。数值子进程原 20/25 秒 CPU、128 MiB AS、每命令/累积 I/O 门不变。F/R 仍是作者 desktop 自己的固定 CPU1380/16GiBAS/96MiBartifact profile，不能塞入 public600，也不能借 NDU 上限取消 provider 门。
+ 
+@@ -69,3 +69,11 @@
+ ### Desktop 准备来源边界
+ 
+ 原 V1 `cd801f74…` 的准备已由 root 报告网络失败，0模型，不作为真实 F 来源。完整 V1 仍原字保留在 `dependencies/projection_desktop_v1`。当前 V2 复制在 `dependencies/projection_desktop`。运行时 whole MF 从实际 F 和绑定共同取得；七算法/九 helper/环境薄边界/entry 严格同字，实际完整 provider source、controls、环境、normal 和输入仍必须 root 独立准入，不因数学相同自动通过。
++
++### V1R1：独立 worker 先决来源修复
++
++旧same_point_v1全部原件与MF保留于provenance/same_point_v1。实际GC数学、F/R算法、8 LIN/8 VJP主链、费用、计数及资源原字不改。新NDU namespace是ndu-encoder-gc-same-point-29c21622-v1r1，与旧未执行版本分离。
++
++旧包的可选eg_worker_check.py不由NDU入口调用，但仍含被真实wire拒绝的非归一RowB。此处逐字采用独立worker V1R2的合法dyadic RowB及预调用域检查；仅这个未调用辅助函数有数学输入变化。真实兼容前置由独立ndu_native_worker_six_v1r2完成，source、旧失败历史与新实际结果由root分别准入；本包不调用它，不将源码审阅填作passed。
++
++WIRE_DOMAIN_ADMISSION_ZH.md与原审计说明8个实际LINEARIZE均经过原adapter有限p/child盒与q补权门；8个VJP仅消费同一次issued primal。源级包含关系不是未来输入数值或全IEEE已通过。
+--- v1/ROOT_USAGE_ZH.md
++++ v1r1/ROOT_USAGE_ZH.md
+@@ -1,6 +1,6 @@
+ # 最短实际接线顺序
+ 
+-1. root 保全并独立审本包 MF/全部源。native 前置使用独立 `ndu_native_worker_six_v1r1`，不调用本包去重跑旧资格。新 binary 路径为 Cargo 原成品的同字单链接副本；旧 V1 的 0 调用失败保留。
++1. root 保全并独立审本包 MF/全部源。native 前置使用独立 `ndu_native_worker_six_v1r2`，不调用本包去重跑旧资格。新 binary 路径为 Cargo 原成品的同字单链接副本；旧V1零调用部署失败及V1R1的31记录/命令4 FixedInteriorLaw拒绝均保留。R2须先真实完成；本包不替root制造兼容通过。
+ 2. 完成实际 desktop provider 准备与两份 F。每份使用原四 observed 文件与原 W，独立 namespace。原 ep_entry 输出 `forward_once_v1/returns`、`FORWARD_REPORT.json`、完整 journal/readback、normal/完整 archive；不只取 VALUE_TICKET。
+ 3. 从 `metadata/ROOT_BINDING.template.json` 在源目录外生成 actual binding。所有路径换成实际规范物理路径；保持 observed/58-array checkpoint/三 export 的 bytes/SHA。填两个真实 F 的 store/report/journal、实际 provider whole MF、当前环境、native 兼容原件。
+ 4. root 的新 source/环境/F/native/目标授权 review 另存；`input_identity` 是 actual binding 去掉 `root_review` 字段后的 canonical compact JSON SHA256。review 只包含已存在来源，不前瞻绑定输出 archive。回填其 descriptor，再完整 hash actual binding；所有模板 false/null 必须实际闭合。
+--- v1/metadata/ROOT_BINDING.template.json
++++ v1r1/metadata/ROOT_BINDING.template.json
+@@ -52,7 +52,7 @@
+     "path": null,
+     "sha256": null
+   },
+-  "normal_key": "ndu-encoder-gc-same-point-29c21622-v1",
++  "normal_key": "ndu-encoder-gc-same-point-29c21622-v1r1",
+   "observed": [
+     [
+       {
+--- v1/metadata/STATIC_SOURCE_READBACK.json
++++ v1r1/metadata/STATIC_SOURCE_READBACK.json
+@@ -1455,10 +1455,10 @@
+       "sha256": "83c615a21ffeb38062a65c07914d0294beb8b4997f70c9dbf365863357aac163"
+     },
+     {
+-      "bytes": 3539,
++      "bytes": 3541,
+       "lines": 58,
+       "path": "source/eg_contract.py",
+-      "sha256": "4c745dc1426a09257bd4970cd643b2a58d5cc10b495d91d6560c5a696218cbfc"
++      "sha256": "f7038a997d35e9dc08b73efcb23ff143d23e636e427a2ab66a1d8c03cace0350"
+     },
+     {
+       "bytes": 3716,
+@@ -1497,10 +1497,10 @@
+       "sha256": "40ca4c90953a807c1dc0b861f5246e0dc845afd1944e6c603973d1f6ae272731"
+     },
+     {
+-      "bytes": 3739,
+-      "lines": 61,
++      "bytes": 4821,
++      "lines": 83,
+       "path": "source/eg_worker_check.py",
+-      "sha256": "11456b1df41c5d7535932d242c1ddea78bf92efc05fef7c7cb8c6ebc9c4bc4e5"
++      "sha256": "14aaacc0e07635694b5873dcc64191559e4634fce0901a4ad86351dbb69ce65a"
+     },
+     {
+       "bytes": 8567,
+--- v1/provenance/NATIVE_WORKER_PREREQUISITE.json
++++ v1r1/provenance/NATIVE_WORKER_PREREQUISITE.json
+@@ -3,10 +3,20 @@
+   "author_candidate_executions": 0,
+   "checks": 24,
+   "commands": 6,
+-  "immutable_zip": "5f97914191015fbe1a1886d63b6f68f6b61b5521",
+-  "prior_actual_job": "1a2bc53489a-49c7-75c3",
+-  "prior_v1_deployment_failed_before_native_calls": true,
++  "immutable_zip": "e51d0a96f81a236c32ae9ed921faa15697f80a79",
++  "input_domain_gates": 2,
++  "old_attempts_preserved": [
++    {
++      "failure": "binary nlink gate before all native calls",
++      "job": "1a2bc53489a-49c7-75c3"
++    },
++    {
++      "failure": "FixedInteriorLaw at sequence4;31 retained records",
++      "job": "1a2bc58df7e-49c7-76a6"
++    }
++  ],
+   "separate_from_this_NDU_commands": 18,
+-  "source_manifest_sha256": "7d4394030be5095fed51518153c213157c3b1a29a10badba8911edbda92664bb",
+-  "source_package": "ndu_native_worker_six_v1r1"
++  "source_manifest_sha256": "d016d43ee59c198cc6d8aeaf4c91bf5c6dace85eb2751dd28fe08301e09332e8",
++  "source_package": "ndu_native_worker_six_v1r2",
++  "unused_bundled_helper_same_as_R2": true
+ }
+--- v1/source/eg_contract.py
++++ v1r1/source/eg_contract.py
+@@ -3,7 +3,7 @@
+ These are declarations for a new experiment, not evidence that it ran.
+ """
+ PROFILE = 'ndu.encoder-GC.same-N2-hard-conditional.v1'
+-KEY = 'ndu-encoder-gc-same-point-29c21622-v1'
++KEY = 'ndu-encoder-gc-same-point-29c21622-v1r1'
+ HARD_GC_SOURCE = 'ac602bdf6a30e6d6dbd903bb1c7da7cec2c581003b57b7638d9cc11cbd619ad7'
+ PROJECTION_REFERENCE_SOURCE = '4e4fbdee7cadd7f6c6453350e38a5eab2d62c8af9efb797a8c8db0f87331d7a3'
+ DESKTOP_PROJECTION_REFERENCE_SOURCE = '1fbd42eaedb4e8a6ecb3a612c021a7eecc403b63976d84b421369cec566c48b1'
+--- v1/source/eg_worker_check.py
++++ v1r1/source/eg_worker_check.py
+@@ -6,6 +6,25 @@
+ from fractions import Fraction as F
+ from hashlib import sha256
+ import math
++import struct
++
++
++def _wire_domain(inputs):
++    finite = (type(inputs) is tuple and len(inputs) == 6
++        and all(type(x) is float and math.isfinite(x) for x in inputs))
++    if not finite:
++        return {'passed': False, 'finite_six_binary64_inputs': False}
++    q, p, xm, xp, um, up = inputs
++    word = lambda x: struct.pack('>d', x).hex()
++    tests = {'finite_six_binary64_inputs': True,
++        'probability_in_fixed_interior': 1.0/16.0 <= p <= 15.0/16.0,
++        'complement_word_exact': word(q) == word(1.0-p),
++        'signed_increments': xm < 0.0 < xp,
++        'both_children_in_original_box': -.35 <= um <= 1.0 and -.35 <= up <= 1.0}
++    return {'passed': all(tests.values()), 'tests': tests,
++        'input_words': tuple(word(x) for x in inputs),
++        'expected_complement_word': word(1.0-p),
++        'scope': 'FixedInteriorLaw precondition; native numerical admission remains authoritative'}
+ 
+ 
+ def qualify(binding, *, retain, check):
+@@ -21,11 +40,11 @@
+           'cross_moment': F(1,4), 'z': F(1,4)},
+          {'weight_minus': F(-1,4), 'weight_plus': F(1,4), 'increment_minus': F(1,8),
+           'increment_plus': F(-1,8), 'utility_minus': F(0), 'utility_plus': F(1), 'duration_seconds': F(0)}),
+-        ((2., 1., -1., 2., .25, .75),
+-         {'mean_increment': F(0), 'mean_utility': F(5,12), 'covariance': F(2),
+-          'cross_moment': F(1,3), 'z': F(1,6)},
+-         {'weight_minus': F(-1,18), 'weight_plus': F(1,9), 'increment_minus': F(1,18),
+-          'increment_plus': F(-1,18), 'utility_minus': F(1,3), 'utility_plus': F(2,3), 'duration_seconds': F(0)}))
++        ((.75, .25, -1., 3., .25, .75),
++         {'mean_increment': F(0), 'mean_utility': F(3,8), 'covariance': F(3),
++          'cross_moment': F(3,8), 'z': F(1,8)},
++         {'weight_minus': F(-1,8), 'weight_plus': F(3,8), 'increment_minus': F(1,32),
++          'increment_plus': F(-1,32), 'utility_minus': F(1,2), 'utility_plus': F(1,2), 'duration_seconds': F(0)}))
+     keep('worker.fixed_protocol', {'input': rows, 'seeds': (1., 1.), 'tolerance': F(1, 1 << 40),
+         'scope': 'finite same-wire/analytic compatibility, not uniform numerical equivalence'})
+     client = NativeClient(binding, retain=lambda v: keep('worker.actual_callback', v), before_compute=check)
+@@ -33,7 +52,10 @@
+     try:
+         for i, (inputs, primal_expected, reverse_expected) in enumerate(rows):
+             check(); digest = sha256(('encoder-GC-worker-fixed-' + str(i)).encode()).hexdigest()
+-            keep('worker.linearize.request', {'id': i, 'conditioning_digest': digest, 'input': inputs})
++            domain = _wire_domain(inputs)
++            keep('worker.linearize.request', {'id': i, 'conditioning_digest': digest,
++                'input': inputs, 'wire_domain': domain})
++            if not domain['passed']: raise ValueError('Fixed native wire-domain precondition')
+             primal = client.linearize(digest, *inputs)
+             keep('worker.linearize.return', {'id': i, 'value': primal})
+             keep('worker.vjp.request', {'id': i, 'primal': primal, 'mean_bar': 1., 'z_bar': 1.})
