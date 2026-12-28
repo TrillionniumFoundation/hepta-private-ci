@@ -1987,7 +1987,8 @@ def self_test():
             fixture_reach,
             fixture_reach,
             literal_git_paths,
-        )["touchedLeaseCount"] == 0,
+        )["touchedLeaseCount"]
+        == 0,
         "unrelated literal Git filenames do not activate a path lease",
     )
     cases.append("literal_git_filenames_preserve_lease_boundary")

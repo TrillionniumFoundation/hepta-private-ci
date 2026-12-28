@@ -186,6 +186,5 @@ class BlobSizePolicyTests(unittest.TestCase):
         self.assertNotIn(path, text)
 
 
-
 if __name__ == "__main__":
     unittest.main()

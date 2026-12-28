@@ -463,12 +463,10 @@ QUALIFICATION_SOURCE_SHA256 = {
         "ndu_next_candidate_gates_20261106/PRIMARY_SOURCE_MATRIX.md"
     ): "d702039899ce7f7eb0fc1881af354e29ce521bf16c00f2159ecbfe4f5f5ed505",
     (
-        "qualification/wsp_gauge_replay_20261212/lit_blind/results/"
-        "outcomes.csv.gz.b64"
+        "qualification/wsp_gauge_replay_20261212/lit_blind/results/outcomes.csv.gz.b64"
     ): "ff7055c29b7e1375336311e32fbf9ae5964b3f2875ad766c82fe3509361490c1",
     (
-        "qualification/wsp_gauge_replay_20261212/lit_blind/results/"
-        "selected.csv.gz.b64"
+        "qualification/wsp_gauge_replay_20261212/lit_blind/results/selected.csv.gz.b64"
     ): "5fb51f5655094dbe5a7017e42890a77ed4983c4461c2117f57fa63433e8f2c3a",
     (
         "qualification/wsp_gauge_replay_20261212/r16/bias/src/replay.py"

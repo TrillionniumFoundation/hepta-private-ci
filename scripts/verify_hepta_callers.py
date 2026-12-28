@@ -534,7 +534,13 @@ def _nominal_fields(
         library = cargo.get("lib", {})
         crate_name = library.get("name", package.replace("-", "_"))
         library_path = Path(library.get("path", "src/lib.rs"))
-    except (OSError, KeyError, TypeError, AttributeError, tomllib.TOMLDecodeError) as error:
+    except (
+        OSError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        tomllib.TOMLDecodeError,
+    ) as error:
         raise VerificationFailure("invalid nominal authority crate manifest") from error
     if library_path.is_absolute() or ".." in library_path.parts:
         raise VerificationFailure("nominal library must remain within its package")
@@ -555,7 +561,9 @@ def _nominal_fields(
             # ordinary whole-source verifier always supplies its same-read raw
             # index, including the original #[path] attribute literals.
             original = root / path
-            raw[path] = original.read_text(encoding="utf-8") if original.is_file() else code
+            raw[path] = (
+                original.read_text(encoding="utf-8") if original.is_file() else code
+            )
     if field_indexes is not None:
         # Include ordered complete bodies, not paths or object identities alone.
         field_key = (

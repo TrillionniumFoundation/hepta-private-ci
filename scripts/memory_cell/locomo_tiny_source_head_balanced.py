@@ -17,7 +17,6 @@ from locomo_tiny_source_head_transfer import (
     DEC_SHA,
     FEATURES,
     GENERATING,
-    POP_SHA,
     PUB_SHA,
     STEPS,
     canonical,

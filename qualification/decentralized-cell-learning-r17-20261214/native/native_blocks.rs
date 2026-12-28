@@ -5,9 +5,6 @@ use std::io::Write;
 use std::path::Path;
 use std::time::Instant;
 
-use codex_hepta_neuron::canonical_cell_head_digest_v1;
-use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
-use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
 use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_neuron::HeadLearningContractV1;
 use codex_hepta_neuron::SharedEncoderDriver;
@@ -15,11 +12,14 @@ use codex_hepta_neuron::SharedEncoderDriverError;
 use codex_hepta_neuron::SharedEncoderOutputV1;
 use codex_hepta_neuron::SharedEncoderOwnerV1;
 use codex_hepta_neuron::SharedEncoderRequestV1;
+use codex_hepta_neuron::canonical_cell_head_digest_v1;
+use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
+use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use serde_json::json;
 use serde_json::Value;
+use serde_json::json;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 

@@ -13,7 +13,6 @@ import json
 import math
 from pathlib import Path
 import re
-import time
 import zipfile
 
 PROFILE = "hepta.memorycell.locomo-selfsupervised-tiny-head-transfer.v1"

@@ -1227,11 +1227,12 @@ def top_level_rust_source(text: str) -> str:
     return "".join(output)
 
 
-def public_rust_functions(root: str) -> set[str]:
-    """Root free functions, following explicit local single-name re-exports.
+def public_rust_functions(root: str, namespace: str | None = None) -> set[str]:
+    """Free functions at the root or an explicitly mapped public namespace.
 
     Resolve file modules transitively, including literal path attributes.
     A source split must not hide an existing public function.
+    Namespace selection must identify a literal public module in the crate root.
     Associated methods, private helpers and type re-exports remain excluded.
     This bounded source inventory does not replace compiler qualification.
     """
@@ -1242,7 +1243,7 @@ def public_rust_functions(root: str) -> set[str]:
     declaration = r"\bpub\s+(?:(?:async|const|unsafe)\s+)*(?:extern\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\b"
     module_declaration = re.compile(
         r"(?P<attributes>(?:#\s*\[[^\]]*\]\s*)*)"
-        r"(?:pub(?:\s*\([^)]*\))?\s+)?mod\s+"
+        r"(?P<visibility>pub(?:\s*\([^)]*\))?\s+)?mod\s+"
         r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*;"
     )
     reexport = re.compile(
@@ -1251,6 +1252,42 @@ def public_rust_functions(root: str) -> set[str]:
     )
     cache: dict[Path, set[str]] = {}
     visiting: set[Path] = set()
+
+    def module_source(source: Path, original: str, binding) -> Path:
+        relative = source.resolve().relative_to(ROOT.resolve())
+        module = binding.group("name")
+        path_attributes = []
+        attribute_offset = binding.start("attributes")
+        for attribute in re.finditer(
+            r"#\s*\[\s*path\s*=[^\]]*\]", binding.group("attributes")
+        ):
+            # Select active attribute spans before recovering their literal text.
+            # Comments and documentation may contain unrelated path examples.
+            literal = original[
+                attribute_offset + attribute.start() : attribute_offset
+                + attribute.end()
+            ]
+            path_attribute = re.fullmatch(
+                r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', literal
+            )
+            if path_attribute is None:
+                raise ValueError(f"unsupported Rust module path: {relative}::{module}")
+            path_attributes.append(path_attribute.group(1))
+        if len(path_attributes) > 1:
+            raise ValueError(f"ambiguous Rust module path: {relative}::{module}")
+        if path_attributes:
+            candidates = [source.parent / path_attributes[0]]
+        else:
+            directory = (
+                source.parent
+                if source.name in {"lib.rs", "main.rs", "mod.rs"}
+                else source.with_suffix("")
+            )
+            candidates = [directory / f"{module}.rs", directory / module / "mod.rs"]
+        found = [path for path in candidates if path.is_file()]
+        if len(found) != 1:
+            raise ValueError(f"missing or ambiguous Rust module: {relative}::{module}")
+        return found[0]
 
     def exported(source: Path) -> set[str]:
         relative = source.resolve().relative_to(ROOT.resolve())
@@ -1271,51 +1308,30 @@ def public_rust_functions(root: str) -> set[str]:
             if binding is None:
                 # External crate exports are outside this local source inventory.
                 continue
-            path_attributes = []
-            attribute_offset = binding.start("attributes")
-            for attribute in re.finditer(
-                r"#\s*\[\s*path\s*=[^\]]*\]", binding.group("attributes")
-            ):
-                # Select active attribute spans before recovering their literal text.
-                # Comments and documentation may contain unrelated path examples.
-                literal = original[
-                    attribute_offset + attribute.start() : attribute_offset
-                    + attribute.end()
-                ]
-                path_attribute = re.fullmatch(
-                    r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', literal
-                )
-                if path_attribute is None:
-                    raise ValueError(
-                        f"unsupported Rust module path: {relative}::{module}"
-                    )
-                path_attributes.append(path_attribute.group(1))
-            if len(path_attributes) > 1:
-                raise ValueError(f"ambiguous Rust module path: {relative}::{module}")
-            if path_attributes:
-                candidates = [source.parent / path_attributes[0]]
-            else:
-                directory = (
-                    source.parent
-                    if source.name in {"lib.rs", "main.rs", "mod.rs"}
-                    else source.with_suffix("")
-                )
-                candidates = [
-                    directory / f"{module}.rs",
-                    directory / module / "mod.rs",
-                ]
-            found = [path for path in candidates if path.is_file()]
-            if len(found) != 1:
-                raise ValueError(
-                    f"missing or ambiguous Rust module: {relative}::{module}"
-                )
-            if name in exported(found[0]):
+            if name in exported(module_source(source, original, binding)):
                 functions.add(alias or name)
         visiting.remove(source)
         cache[source] = functions
         return functions
 
-    return exported(lib)
+    if namespace is None:
+        return exported(lib)
+    if not isinstance(namespace, str) or not re.fullmatch(
+        r"[A-Za-z_][A-Za-z0-9_]*", namespace
+    ):
+        raise ValueError("invalid public function namespace")
+    lib = checked_source_path(ROOT, str(lib.relative_to(ROOT)))
+    original = lib.read_text(encoding="utf-8")
+    bindings = [
+        binding
+        for binding in module_declaration.finditer(top_level_rust_source(original))
+        if binding.group("name") == namespace
+    ]
+    if not bindings:
+        return set()
+    if len(bindings) != 1 or (bindings[0].group("visibility") or "").strip() != "pub":
+        raise ValueError(f"namespace is not a unique public Rust module: {namespace}")
+    return exported(module_source(lib, original, bindings[0]))
 
 
 def verify(
@@ -1420,19 +1436,31 @@ def verify(
                 profile == "qualification"
                 and row.get("closedWorldPublicFunctions") is True
             ):
-                exported = set()
-                for root in resolved:
-                    if (checked_source_path(ROOT, root) / "Cargo.toml").is_file():
-                        exported.update(public_rust_functions(root))
-                mapped = {
-                    op.get("nativeSymbol")
-                    for op in ops
-                    if isinstance(op.get("nativeSymbol"), str)
-                }
-                if exported != mapped:
-                    raise ValueError(
-                        f"public function inventory differs: missing={sorted(exported - mapped)}, extra={sorted(mapped - exported)}"
-                    )
+                namespaces = {None}
+                for op in ops:
+                    if "nativeNamespace" in op:
+                        namespace = op["nativeNamespace"]
+                        if not isinstance(namespace, str) or not re.fullmatch(
+                            r"[A-Za-z_][A-Za-z0-9_]*", namespace
+                        ):
+                            raise ValueError("invalid public function namespace")
+                        namespaces.add(namespace)
+                for namespace in sorted(namespaces, key=lambda value: value or ""):
+                    exported = set()
+                    for root in resolved:
+                        if (checked_source_path(ROOT, root) / "Cargo.toml").is_file():
+                            exported.update(public_rust_functions(root, namespace))
+                    mapped = {
+                        op.get("nativeSymbol")
+                        for op in ops
+                        if isinstance(op.get("nativeSymbol"), str)
+                        and op.get("nativeNamespace") == namespace
+                    }
+                    if exported != mapped:
+                        label = "" if namespace is None else f" in {namespace}"
+                        raise ValueError(
+                            f"public function inventory differs{label}: missing={sorted(exported - mapped)}, extra={sorted(mapped - exported)}"
+                        )
 
             if mid == "learning.plasticity":
                 verify_plasticity_test_references(row, failures)

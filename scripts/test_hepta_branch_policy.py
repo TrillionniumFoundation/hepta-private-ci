@@ -95,7 +95,6 @@ class BranchPolicyTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
-
 class LiteralGitPathTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -108,14 +107,22 @@ class LiteralGitPathTests(unittest.TestCase):
             "vendor/array[0].txt",
             "vendor/hash!.txt",
         }
-        with tempfile.TemporaryDirectory(prefix="hepta-literal-git-paths-") as directory:
+        with tempfile.TemporaryDirectory(
+            prefix="hepta-literal-git-paths-"
+        ) as directory:
             root = Path(directory)
             command = [
-                "git", "-C", str(root),
-                "-c", "user.name=Hepta path test",
-                "-c", "user.email=hepta-path-test@invalid",
-                "-c", "commit.gpgsign=false",
-                "-c", f"core.hooksPath={root / 'unused-hooks'}",
+                "git",
+                "-C",
+                str(root),
+                "-c",
+                "user.name=Hepta path test",
+                "-c",
+                "user.email=hepta-path-test@invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                f"core.hooksPath={root / 'unused-hooks'}",
             ]
 
             def git(*args):
@@ -132,14 +139,20 @@ class LiteralGitPathTests(unittest.TestCase):
             git("commit", "-qm", "literal filenames")
             source = git("rev-parse", "HEAD")
             context = {
-                "base": base, "source": source, "number": 1,
-                "event": {"repository": {
-                    "id": self.docs["REPO_ID"],
-                    "full_name": self.docs["REPO"],
-                }},
+                "base": base,
+                "source": source,
+                "number": 1,
+                "event": {
+                    "repository": {
+                        "id": self.docs["REPO_ID"],
+                        "full_name": self.docs["REPO"],
+                    }
+                },
             }
             namespace = self.docs["pull_request_changed_paths"].__globals__
-            with patch.dict(namespace, {"ROOT": root, "event_context": lambda: context}):
+            with patch.dict(
+                namespace, {"ROOT": root, "event_context": lambda: context}
+            ):
                 observed = self.docs["pull_request_changed_paths"]()
 
         self.assertEqual(observed, paths)
@@ -149,8 +162,19 @@ class LiteralGitPathTests(unittest.TestCase):
 
     def test_literal_git_paths_still_reject_aliases_and_controls(self):
         for path in (
-            "", "/absolute/file", "~user/file", "a//b", "a/../b", "a/./b",
-            ".git/config", "a\\b", "a/\x00b", "a/\nb", "a/\x7fb", " a", "a ",
+            "",
+            "/absolute/file",
+            "~user/file",
+            "a//b",
+            "a/../b",
+            "a/./b",
+            ".git/config",
+            "a\\b",
+            "a/\x00b",
+            "a/\nb",
+            "a/\x7fb",
+            " a",
+            "a ",
         ):
             with self.subTest(path=repr(path)), self.assertRaises(SystemExit):
                 self.docs["canonical_exact_path"](path, "Git path", git_path=True)

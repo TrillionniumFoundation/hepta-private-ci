@@ -176,7 +176,8 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                 result = self.run_script(self.selector, "Windows", crlf=crlf)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(
-                    result.stdout.splitlines(), PREFIX + sorted([UNIT, NATIVE, OTHER_NATIVE])
+                    result.stdout.splitlines(),
+                    PREFIX + sorted([UNIT, NATIVE, OTHER_NATIVE]),
                 )
                 invocation = self.invocation()
                 self.assertEqual(invocation["msys"], "*")
@@ -374,7 +375,9 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                         if windows
                         else [UNIT, NATIVE, UNIX, OTHER_NATIVE]
                     )
-                    self.assertEqual(result.stdout.splitlines(), PREFIX + sorted(expected))
+                    self.assertEqual(
+                        result.stdout.splitlines(), PREFIX + sorted(expected)
+                    )
                     calls = json.loads((self.root / "arguments.json").read_text())
                     self.assertEqual(
                         [call["command"] for call in calls],

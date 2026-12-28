@@ -220,16 +220,12 @@ class CandidatePlanTests(unittest.TestCase):
     def test_modified_tracked_source_is_not_a_clean_candidate(self):
         (self.root / "source").write_text("ordinary source edit")
         with self.assertRaisesRegex(ValueError, "checkout is dirty"):
-            candidate_plan(
-                source=self.source, tested=self.source, lane="source-head"
-            )
+            candidate_plan(source=self.source, tested=self.source, lane="source-head")
 
     def test_untracked_source_is_not_a_clean_candidate(self):
         (self.root / "new-source").write_text("ordinary new source")
         with self.assertRaisesRegex(ValueError, "checkout is dirty"):
-            candidate_plan(
-                source=self.source, tested=self.source, lane="source-head"
-            )
+            candidate_plan(source=self.source, tested=self.source, lane="source-head")
 
     def run_artifact_binding(
         self, lane, *, event=None, inputs=None, github_sha=None, checkout=None

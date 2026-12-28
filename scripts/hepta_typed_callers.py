@@ -173,9 +173,7 @@ def _field_index(
         if target not in code:
             continue
         for declaration in re.finditer(r"\bstruct\s+(\w+)(?:\s*<[^{};]*>)?\s*\{", code):
-            end = _end(
-                code, declaration.end() - 1, "{", "}", call_indexes=call_indexes
-            )
+            end = _end(code, declaration.end() - 1, "{", "}", call_indexes=call_indexes)
             for field in re.finditer(
                 r"\b(\w+)\s*:\s*([^,;{}]+)", code[declaration.end() : end]
             ):
@@ -203,10 +201,7 @@ def _impl_owner(
         r"\bimpl(?:\s*<[^{}]*>)?\s+(?:[\w:]+(?:\s*<[^{}]*>)?\s+for\s+)?([\w:]+)(?:\s*<[^{}]*>)?\s*\{",
         code[:position],
     ):
-        if (
-            _end(code, match.end() - 1, "{", "}", call_indexes=call_indexes)
-            >= position
-        ):
+        if _end(code, match.end() - 1, "{", "}", call_indexes=call_indexes) >= position:
             owner = match.group(1).split("::")[-1]
     return owner
 
@@ -227,9 +222,7 @@ def _function_parameters(
             char = code[cursor]
             if char == "{":
                 # Const generic expressions may contain comparisons or shifts.
-                cursor = (
-                    _end(code, cursor, "{", "}", call_indexes=call_indexes) + 1
-                )
+                cursor = _end(code, cursor, "{", "}", call_indexes=call_indexes) + 1
                 continue
             if char == "<":
                 depth += 1
@@ -290,9 +283,7 @@ def _bindings(
     call_indexes: CallIndexes | None = None,
 ) -> dict[str, str | None]:
     function_start = _function_start(code, position, call_indexes=call_indexes)
-    parameters = _function_parameters(
-        code, function_start, call_indexes=call_indexes
-    )
+    parameters = _function_parameters(code, function_start, call_indexes=call_indexes)
     # A generic bound (including Fn(...)) is not a function parameter. Keep
     # the actual parameter list and the original subsequent local bindings.
     scope_start = parameters[0] + 1 if parameters is not None else function_start
