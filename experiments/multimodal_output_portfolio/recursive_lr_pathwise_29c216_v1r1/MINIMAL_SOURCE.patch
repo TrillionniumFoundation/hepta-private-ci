@@ -1,0 +1,19 @@
+--- V1/source/run_qualification.py
++++ V1R1/source/run_qualification.py
+@@ -182,11 +182,13 @@
+             "actual_scope":"one new exact algebra qualification; no model/native/targets/sampling",
+             "no_automatic_retry":True}
+         write(out/"RECEIPT.original.json",receipt);d.check()
+-        signal.setitimer(signal.ITIMER_REAL,0)
++    # The original absolute closing deadline also covers stdout and shutdown.
++    d.check()
+     print(json.dumps({"passed":passed,"requests":None if counts is None else counts["requests"],
+                       "returns":None if counts is None else counts["returns"],
+-                      "expected_rejections":None if counts is None else counts["failures"]}))
+-    return 0 if passed else 1
++                      "expected_rejections":None if counts is None else counts["failures"]}),flush=True)
++    d.check()
++    os._exit(0 if passed else 1)
+ 
+ if __name__=="__main__":raise SystemExit(main())
+ 
