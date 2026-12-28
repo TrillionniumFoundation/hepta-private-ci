@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.hcsn.scalable-implementation-contract.v1",
+  "registered_before_scale_execution": true,
+  "extends_protocol_sha256": "1c288521f42269e1c93ebf4e8d885f69fc5361df5e86f038d42103a5301860e2",
+  "existing_protocols_unchanged": true,
+  "core_source_commit": "927a7c524f6c875ed6159f698ebfc9ce8b073dd0",
+  "source_sha256": {
+    "scalable_circuit.py": "713a75c7397f0e9fa1e44ddcb30d00209afb95a2d66458641bfc8918a3590298",
+    "scalable_fixed_point.py": "c6e8c85bbb1fd0828c7a19ec79b449e1c96ce6c13addd145b49f029b7e3b2311",
+    "test_scalable_circuit.py": "59b6bafc75d7d654ad74ceadefd36cd0b3532008253c88be4fe5f17b1cb48b5f"
+  },
+  "initial_state": "Repeat the prior four-Cell 8-word pattern to 2*N words: Q*(1/4,3/4,3/8,5/8,1/2,1/2,5/8,3/8).",
+  "execution": {
+    "atomic_batch": "Sequentially compute B=N/4 blocks from one immutable pre-batch read vector, then publish one complete new owner pointer.",
+    "serial": "B=1. N=32 proposals remain 4096 words and must refuse; completed state transitions still advance their independent clock.",
+    "selected_cells": "Contiguous group (k mod H)*B through (k mod H)*B+B-1.",
+    "workers": "One existing NativeRenewal instance and one mandatory NativeReturnPrefix per worker slot. Workers are sequentially invoked; each native prefix has at most one pending scalar request.",
+    "failure": "Retain every earlier worker result and failing request/outcome. Keep old state, active generation, transition clock and pending staged endpoint; publish only poison. No retry or partial state publication.",
+    "physical_parallelism": false,
+    "network_execution": false,
+    "runtime_slot_adoption": false
+  },
+  "fixed_point": {
+    "method": "Exact rational elimination of self-plus-next ring, solve ready cycle, then boundary cycle; verify the original full physical operator residual equals zero.",
+    "independence": "Tested against independently assembled dense physical integer linear equations with Gaussian elimination at N=4 and N=8.",
+    "record": "Full rational fixed point once per distinct logical version, including exact residual status; transition records reference its version. Full routing factors are retained once per version.",
+    "failure": "Non-ring topology, noncontractive cycle product, physical-domain violation or nonzero exact residual fails the experiment. No float fallback.",
+    "scope": "General owner accepts any valid frozen stochastic graph; the preregistered scientific workload and its solver use the ring only."
+  },
+  "evidence": {
+    "main_journal": "Canonical checksum-linked JSONL; every request/observation fsynced before the next computation or scientific comparison; bounded streaming full readback before success.",
+    "max_record_bytes": 524288,
+    "max_total_bytes": 536870912,
+    "max_records": 32768,
+    "native_journals": "Original unchanged a09 NativeReturnPrefix per worker; original caps and full verification apply.",
+    "publication": "New output directories and create-only controls; no overwrite or truncation of an earlier run.",
+    "source_factors": "Complete Q24 peer matrices, actual local coefficient words, contracts, version lineage and source hashes; no dense matrix truncation.",
+    "failures": "Original exception and all retention errors, exact owner snapshot, per-worker calls and prefix states, measured elapsed costs, external durable process result.",
+    "cross_run_comparison": "Compare the complete integer and native deterministic transition traces; exclude timing and path metadata from that equality check."
+  },
+  "costs": {
+    "whole_case": "Wall and process CPU from just after output-directory creation through complete journal readback. Interpreter startup and external orchestration are outside that timer and remain unknown.",
+    "worker": "Record perf-counter start/end and current-thread CPU for each backend pair, including native-return fsync. Wrapper request and outcome journal writes are outside this interval.",
+    "batch": "Wall latency around owner.advance, including all sequential workers and wrapper journaling; explicitly not parallel speedup.",
+    "overlap": "Compute overlap from actual per-worker perf-counter intervals; expect zero with sequential execution.",
+    "communication": "Report actual canonical serialized request/response byte counts and journal file bytes. These are in-process/logging bytes, not measured network traffic.",
+    "model_tokens": null,
+    "external_orchestration_wall_ns": null,
+    "external_costs_complete": false
+  },
+  "comparisons": {
+    "independent_integer": "Recompute mixed old-state integer recurrence, held coordinates and transition/map clocks before checking the retained actual outputs.",
+    "mathematical": "New alpha=3/4 delayed recurrence and window-excess checks under each registered H, D=2, P_age=2.",
+    "float64": "Separate host Float64 recurrence and local RK4 diagnostic; bound (4/Q+128*2^-53)/(1-3/4), local RK4 tolerance 2e-9. No accuracy claim for transcendental preparation against arbitrary precision.",
+    "witnesses": "Record self-only counterfactuals per cell. Serial N=32 has no accepted coupling and is expected to have zero influence witnesses.",
+    "faults": "Reference-only same-transition aggregate probes, invalid rows/coordinates, stale ages/snapshot, exact-half rounding faults and partial-batch exception. Separate owners; never alter the registered main trace."
+  },
+  "output_claims": {
+    "fixed_N_only": true,
+    "foundation_weights_trained": false,
+    "semantic_circuit_learning": false,
+    "automatic_organization": false,
+    "reward_adoption": false,
+    "new_native_codegen": false,
+    "existing_renewal_ELF_reused": true,
+    "host_Q24_mixer": true,
+    "original_four_cell_results_relabelled": false
+  }
+}
