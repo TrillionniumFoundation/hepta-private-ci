@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.hcsn.provider-requalification.v1",
+  "passed": true,
+  "source_contract": {
+    "contract": {
+      "schema": "hepta.hcsn.composed-provider.v1",
+      "internal_time_to_seconds": 1,
+      "time_mapping": "declared synthetic law, not a physical calibration",
+      "max_events": 64,
+      "horizon_decisions": 3,
+      "publication_generation_minimum": 1,
+      "input_fields": [
+        "action_index",
+        "observation_index",
+        "duration_seconds",
+        "power_watts",
+        "resource_amount",
+        "episode_budget_utility"
+      ],
+      "feature_fields": [
+        "posterior_ready",
+        "hold_endpoint_ready",
+        "emit_endpoint_ready",
+        "hold_value_div4",
+        "emit_value_div4",
+        "value_div4",
+        "observed_cost_div4",
+        "budget_margin_div256"
+      ],
+      "action_profiles": [
+        {
+          "duration": 0.4,
+          "power": 0.0,
+          "resource": 0.0
+        },
+        {
+          "duration": 0.8,
+          "power": 5.0,
+          "resource": 3.02
+        }
+      ],
+      "execution_price_bounds": [
+        0.0,
+        1.0
+      ],
+      "scope_authentication": false,
+      "external_action_authority": false,
+      "dense_stem_integrated": false
+    },
+    "sources": {
+      "r2/provider.py": "dd5e42c8bc8e80b1ec554665682359755dc480c79bbc55442da725f55d453109",
+      "r2/journal.py": "4a1ae672cc3b86d99935b052253b5fdda661b7ee067b71e097bfeec780257d56",
+      "r2/dynamics/core.py": "1f019ee17b014ac750615d3be7a6b43c081b97ae936b2bc3075993bcb79c41b7",
+      "finite_control.py": "7aa8df10b5d02e11ca03069d5fab681f5206a9f7025061c691ca92cd9c6ba6c2",
+      "phase_primitives.py": "b1bf9e6d91a212cae3b857b26822ecfc5987ec272f8651291285d741172a48af",
+      "r2/knowledge/typed_knowledge.py": "3942ab570c950ea36cafcbd6e692cbb20f927f00ab322787802f061a5949b6b5",
+      "r2/knowledge/catalog.py": "70ccda12b6f03326d4c68e740cff9be751eb260899e448d0d4bd70805032ef2a",
+      "r2/knowledge/pft_constraints.py": "7e503d4751ec57034c852ef6c43d1cfd643d642081af37c3088a879011f76cfd"
+    }
+  },
+  "model_identity": "db1f5d6474fbd1ebd0f840e49cf84e5b420fe88756e75396d8b1080f291805e1",
+  "independent_posterior_events": 24,
+  "cold_process_restores": 24,
+  "max_posterior_error": 2.220446049250313e-16,
+  "generations": [
+    1,
+    2,
+    3
+  ],
+  "weight_rollback_preserves_current_state_and_cost": true,
+  "historical_retry_exact": true,
+  "mismatched_inner_request_rejected": true,
+  "audit": {
+    "schema": "hepta.hcsn.skill-journal.v1",
+    "committed_events": 29,
+    "revision": 28,
+    "generation": 3,
+    "head_digest": "e04d9ad40eaba908677e917bcac39fc9e384785b68cf7be886a24816374e7bc4",
+    "complete": true
+  },
+  "prior_execution": "Earlier five-group local run passed; files lost during scratch cleanup. This is a fresh retained run."
+}
