@@ -13,6 +13,7 @@ use codex_hepta_contracts::ProviderEffectKey;
 use codex_hepta_contracts::ProviderEffectLookup;
 use codex_hepta_contracts::Sha256Digest;
 use serde_json::Value;
+use std::convert::Infallible;
 use std::fs;
 use std::path::Path;
 use std::path::PathBuf;
@@ -68,7 +69,7 @@ pub(super) enum PonInvocation {
 }
 
 impl PonLocalProviderEffectAdapter {
-    fn validate_paths(&self) -> Result<(), ()> {
+    pub(super) fn validate_paths(&self) -> Result<(), ()> {
         let canonical_store = self.store.canonicalize().map_err(|_| ())?;
         if canonical_store != self.store || !canonical_store.is_dir() {
             return Err(());
@@ -108,39 +109,59 @@ impl PonLocalProviderEffectAdapter {
     }
 
     pub(super) fn invoke(&self, operation: &str, wire_payload: &[u8]) -> PonInvocation {
-        let Some(deadline) = Instant::now().checked_add(self.timeout) else {
+        let Ok(runtime) = tokio::runtime::Handle::try_current() else {
             return PonInvocation::BeforeStart;
         };
+        match runtime
+            .block_on(self.invoke_at_contact(operation, wire_payload, || Ok::<(), Infallible>(())))
+        {
+            Ok(outcome) => outcome,
+            Err(error) => match error {},
+        }
+    }
+
+    async fn invoke_at_contact<E>(
+        &self,
+        operation: &str,
+        wire_payload: &[u8],
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<PonInvocation, E> {
+        let Some(deadline) = Instant::now().checked_add(self.timeout) else {
+            return Ok(PonInvocation::BeforeStart);
+        };
         if wire_payload.len() > 1024 * 1024 || self.validate_paths().is_err() {
-            return PonInvocation::BeforeStart;
+            return Ok(PonInvocation::BeforeStart);
         }
         let Ok(executable) = pon_executable::PinnedExecutable::prepare(
             &self.binary,
             self.binary_sha256.as_str(),
             deadline,
         ) else {
-            return PonInvocation::BeforeStart;
+            return Ok(PonInvocation::BeforeStart);
         };
-        let Ok(runtime) = tokio::runtime::Handle::try_current() else {
-            return PonInvocation::BeforeStart;
-        };
-        // Provider methods enter here via their existing spawn_blocking scope.
+        // Legacy provider methods enter through their spawn_blocking scope;
+        // a guarded owner drives this future on its joined provider worker.
         // Hash/path verification is not preemptible, but no child may start if
         // it consumed the original deadline. The entire pipe exchange uses the
         // same deadline; stdout and stderr limits are equally authoritative.
-        match runtime.block_on(pon_process::run(
-            self.command(operation, executable.path()),
-            wire_payload,
-            deadline,
-            MAX_PON_PROCESS_OUTPUT_BYTES,
-        )) {
-            pon_process::Outcome::BeforeStart => PonInvocation::BeforeStart,
-            pon_process::Outcome::Unknown => PonInvocation::Unknown,
-            pon_process::Outcome::Complete(stdout) => match serde_json::from_slice(&stdout) {
-                Ok(value) => PonInvocation::Value(value),
-                Err(_) => PonInvocation::Unknown,
+        Ok(
+            match pon_process::run_at_contact(
+                self.command(operation, executable.path()),
+                wire_payload,
+                deadline,
+                MAX_PON_PROCESS_OUTPUT_BYTES,
+                at_contact,
+            )
+            .await?
+            {
+                pon_process::Outcome::BeforeStart => PonInvocation::BeforeStart,
+                pon_process::Outcome::Unknown => PonInvocation::Unknown,
+                pon_process::Outcome::Complete(stdout) => match serde_json::from_slice(&stdout) {
+                    Ok(value) => PonInvocation::Value(value),
+                    Err(_) => PonInvocation::Unknown,
+                },
             },
-        }
+        )
     }
 
     fn block_digest(value: &Value) -> Option<Sha256Digest> {
@@ -167,7 +188,31 @@ impl PonLocalProviderEffectAdapter {
                 reason_code: "pon_packet_payload_binding_invalid".to_string(),
             };
         }
-        match self.invoke("submit", &wire_payload) {
+        Self::dispatch_observation(intent, self.invoke("submit", &wire_payload))
+    }
+
+    pub(super) async fn dispatch_with_payload_at_contact<E>(
+        &self,
+        intent: &ProviderEffectIntent,
+        wire_payload: &[u8],
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<ProviderEffectDispatch, E> {
+        if Sha256Digest::for_bytes(wire_payload) != intent.payload_sha256 {
+            return Ok(ProviderEffectDispatch::NotDispatched {
+                reason_code: "pon_packet_payload_binding_invalid".to_string(),
+            });
+        }
+        let observation = self
+            .invoke_at_contact("submit", wire_payload, at_contact)
+            .await?;
+        Ok(Self::dispatch_observation(intent.clone(), observation))
+    }
+
+    fn dispatch_observation(
+        intent: ProviderEffectIntent,
+        observation: PonInvocation,
+    ) -> ProviderEffectDispatch {
+        match observation {
             PonInvocation::BeforeStart => ProviderEffectDispatch::NotDispatched {
                 reason_code: "pon_local_owner_unavailable_before_start".to_string(),
             },
@@ -194,7 +239,30 @@ impl PonLocalProviderEffectAdapter {
         if Sha256Digest::for_bytes(&wire_payload) != intent.payload_sha256 {
             return None;
         }
-        let PonInvocation::Value(value) = self.invoke("packet-status", &wire_payload) else {
+        self.chain_observation(intent, self.invoke("packet-status", &wire_payload))
+    }
+
+    pub(super) async fn observe_at_contact<E>(
+        &self,
+        intent: &ProviderEffectIntent,
+        wire_payload: &[u8],
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<Option<crate::AutomationEffectChainObservation>, E> {
+        if Sha256Digest::for_bytes(wire_payload) != intent.payload_sha256 {
+            return Ok(None);
+        }
+        let observation = self
+            .invoke_at_contact("packet-status", wire_payload, at_contact)
+            .await?;
+        Ok(self.chain_observation(intent.clone(), observation))
+    }
+
+    fn chain_observation(
+        &self,
+        intent: ProviderEffectIntent,
+        observation: PonInvocation,
+    ) -> Option<crate::AutomationEffectChainObservation> {
+        let PonInvocation::Value(value) = observation else {
             return None;
         };
         let mut observation = parse_pon_chain_observation(
@@ -217,7 +285,32 @@ impl PonLocalProviderEffectAdapter {
                 observed_payload_sha256: Some(Sha256Digest::for_bytes(&wire_payload)),
             };
         }
-        let PonInvocation::Value(value) = self.invoke("packet-status", &wire_payload) else {
+        self.lookup_observation(intent, self.invoke("packet-status", &wire_payload))
+    }
+
+    pub(super) async fn lookup_at_contact<E>(
+        &self,
+        intent: &ProviderEffectIntent,
+        wire_payload: &[u8],
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<ProviderEffectLookup, E> {
+        if Sha256Digest::for_bytes(wire_payload) != intent.payload_sha256 {
+            return Ok(ProviderEffectLookup::Conflict {
+                observed_payload_sha256: Some(Sha256Digest::for_bytes(wire_payload)),
+            });
+        }
+        let observation = self
+            .invoke_at_contact("packet-status", wire_payload, at_contact)
+            .await?;
+        Ok(self.lookup_observation(intent.clone(), observation))
+    }
+
+    fn lookup_observation(
+        &self,
+        intent: ProviderEffectIntent,
+        observation: PonInvocation,
+    ) -> ProviderEffectLookup {
+        let PonInvocation::Value(value) = observation else {
             return ProviderEffectLookup::Unknown;
         };
         let Some(observation) = parse_pon_chain_observation(

@@ -185,6 +185,10 @@ async fn act2_runtime_view_rejects_unavailable_or_mismatched_observer_evidence()
             .expect("wire");
         let intent = effect(&wire);
         let pending = AuthorizedEffectPending {
+            owner_agent_id: codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52").expect("fixture owner"),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             provider_effect_key: Some(
                 ProviderEffectKey::for_taskflow_step(
                     &intent.destination_id,
@@ -289,6 +293,8 @@ async fn invoke(
     .map_err(|error| format!("provider effect fixture binding: {error:?}"))?;
     Ok(driver
         .dispatch(AuthorizedProviderEffectRequest {
+            owner_agent_id: &codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52").expect("fixture owner"),
+            exact_recovery: false,
             operation_intent: &operation,
             intent,
             intent_digest: &digest,
@@ -401,6 +407,10 @@ async fn cancellation_and_rejection_do_not_erase_observed_effects() {
             expected
         );
         let pending = AuthorizedEffectPending {
+            owner_agent_id: codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52").expect("fixture owner"),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             provider_effect_key: Some(
                 ProviderEffectKey::for_taskflow_step(
                     &intent.destination_id,

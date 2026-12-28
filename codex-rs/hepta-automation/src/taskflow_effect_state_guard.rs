@@ -48,12 +48,26 @@ pub(crate) async fn guard_run_transition(
             ));
         }
         let expected = match outcome {
-            TaskFlowReconcileOutcome::Succeeded => EffectDispatchObservationKind::Succeeded,
-            TaskFlowReconcileOutcome::Failed => EffectDispatchObservationKind::Failed,
+            TaskFlowReconcileOutcome::Succeeded => Some(EffectDispatchObservationKind::Succeeded),
+            TaskFlowReconcileOutcome::Failed => Some(EffectDispatchObservationKind::Failed),
             TaskFlowReconcileOutcome::Cancelled => {
-                return Err(conflict(
-                    "no provider cancellation acknowledgement is defined",
-                ));
+                // The original exact-recovery owner may settle a requested
+                // logical cancellation while retaining the actual completed or
+                // failed provider fact. This never asserts provider cancellation.
+                let requested: i64 = sqlx::query_scalar(
+                    "SELECT cancel_requested FROM taskflow_runs WHERE owner_agent_id=? AND run_id=?",
+                )
+                .bind(store.taskflow_owner_agent_id().as_str())
+                .bind(run_id)
+                .fetch_one(&mut **tx)
+                .await
+                .map_err(|_| TaskFlowError::Unavailable)?;
+                if requested != 1 {
+                    return Err(conflict(
+                        "no provider cancellation acknowledgement is defined",
+                    ));
+                }
+                None
             }
         };
         let mut non_absent = 0;
@@ -64,7 +78,18 @@ pub(crate) async fn guard_run_transition(
                 .ok_or_else(|| conflict("another admitted effect still lacks provider evidence"))?;
             if observation.kind != EffectDispatchObservationKind::ProvenAbsent {
                 non_absent += 1;
-                if observation.kind != expected || observation.evidence_digest != *receipt_digest {
+                let matches_outcome = expected.map_or_else(
+                    || {
+                        attempt.recovery_material_profile == 1
+                            && matches!(
+                                observation.kind,
+                                EffectDispatchObservationKind::Succeeded
+                                    | EffectDispatchObservationKind::Failed
+                            )
+                    },
+                    |expected| observation.kind == expected,
+                );
+                if !matches_outcome || observation.evidence_digest != *receipt_digest {
                     return Err(conflict(
                         "run reconciliation differs from admitted provider evidence",
                     ));

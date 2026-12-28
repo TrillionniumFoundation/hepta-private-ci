@@ -39,6 +39,10 @@ async fn bound_provider_observation_keeps_terminal_state_without_dispatch() {
     let key = ProviderEffectKey::for_logical_effect(&intent.destination_id, &logical_id)
         .expect("original provider identity");
     let pending = AuthorizedEffectPending {
+        owner_agent_id: codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52").expect("fixture owner"),
+        exact_recovery: false,
+        wire_payload: None,
+        provider_ack: None,
         provider_effect_key: Some(key.clone()),
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),

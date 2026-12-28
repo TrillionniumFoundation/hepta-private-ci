@@ -119,6 +119,7 @@ impl FileEffectDriver {
         // A deliberate lost acknowledgement keeps the original attempt
         // indeterminate until this explicit provider fixture reconciles it.
         AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Indeterminate,
             receipt_digest: Sha256Digest::for_bytes(b"fixture contact without terminal ACK"),
         }

@@ -224,6 +224,7 @@ async fn effect_clock_second_unfinished_effect_keeps_original_fence_and_receipt(
             first.attempt,
             &fence(),
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(EFFECT_PAYLOAD),
             }),

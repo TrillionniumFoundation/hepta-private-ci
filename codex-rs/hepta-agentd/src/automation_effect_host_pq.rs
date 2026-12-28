@@ -1,20 +1,23 @@
 //! Ordinary effect composition. Public keys and signed feeds come from the
 //! operator; this host creates neither a root nor an external frontier.
 use super::*;
-use codex_hepta_contracts::AuthorityClock;
-use codex_hepta_contracts::AuthorityFrontierStore;
+use super::pon_adapter::PonLocalProviderEffectAdapter;
+use super::pon_config::verify_pinned_binary;
+use super::pon_observation::lower_hex_64;
+use crate::pq_final_use::PqDispatchLease;
+use crate::pq_final_use::PqFinalUseConfig;
+use crate::pq_final_use::PqFinalUseGate;
 use codex_hepta_contracts::FinalUseAuthenticationProfile;
 use codex_hepta_contracts::FinalUseBinding;
+#[cfg(test)]
 use codex_hepta_contracts::FinalUseFrontier;
-use codex_hepta_contracts::FinalUseRevocationFeedVerifier;
-use codex_hepta_contracts::FinalUseRevocationReceipt;
 use codex_hepta_contracts::PqAuthorityTrustKey;
+#[cfg(test)]
 use codex_hepta_contracts::SignedFinalUseRevocationUpdate;
-use codex_hepta_contracts::authority_trust_unix::UnixPqAuthorityClock;
-use codex_hepta_contracts::authority_trust_unix::UnixPqFinalUseFrontier;
 use codex_hepta_contracts::authority_trust_unix::UnixPqTrustEndpointConfig;
 use codex_hepta_contracts::pq_auth::PqNativeVerifier;
 use serde::Serialize;
+use serde_json::Value;
 use std::collections::BTreeSet;
 
 #[path = "automation_effect_host_pq_policy.rs"]
@@ -87,13 +90,10 @@ enum ProviderV4 {
 }
 
 pub(super) struct PqEffectRuntime {
-    clock: Arc<dyn AuthorityClock>,
-    frontier: Arc<dyn AuthorityFrontierStore<FinalUseFrontier>>,
-    signer_id: String,
-    feed: FinalUseRevocationFeedVerifier,
-    contract_epoch: u64,
+    gate: Arc<PqFinalUseGate>,
+    pub(super) spawn_generation: u64,
     recovery_scopes: Vec<Sha256Digest>,
-    refresh: Mutex<()>,
+    refresh: Arc<Mutex<()>>,
 }
 
 fn invalid(message: impl ToString) -> AgentdError {
@@ -113,6 +113,13 @@ pub(super) fn open(
     identity: &AgentdIdentity,
     bytes: &[u8],
 ) -> Result<AgentdAutomationEffectHost, AgentdError> {
+    if bytes.is_empty() || bytes.len() > 256 * 1024 {
+        return Err(invalid("host policy is empty or too large"));
+    }
+    let value: Value = serde_json::from_slice(bytes)?;
+    if value.get("schema_version").and_then(Value::as_u64) != Some(4) {
+        return Err(invalid("explicit PQ host schema 4 required"));
+    }
     let config: HostV4 = serde_json::from_slice(bytes)?;
     let scope = config.validate(identity)?;
     let adapter = match &config.provider {
@@ -209,65 +216,44 @@ pub(super) fn open(
     };
     let recovery_scopes = authenticate_recovery_policies(&config)?;
     let a = config.authority;
-    let clock: Arc<dyn AuthorityClock> =
-        Arc::new(UnixPqAuthorityClock::new(a.external_clock).map_err(invalid)?);
-    let frontier = Arc::new(UnixPqFinalUseFrontier::new(a.external_frontier).map_err(invalid)?);
-    let feed = FinalUseRevocationFeedVerifier::new_pq_with_keys(
-        a.revocation_distributor_id,
-        a.revocation_keys,
-    )
-    .map_err(invalid)?;
-    // Authenticate the initial head before any local authority file exists.
-    // No feed receipt is fabricated: only the original owner may apply it.
-    let now = clock.now_unix_ms().map_err(invalid)?;
-    let raw = read_protected_file(
-        &a.signed_revocations_file,
-        256 * 1024,
-        "signed PQ effect revocations",
-    )?;
-    let signed: SignedFinalUseRevocationUpdate = serde_json::from_slice(&raw)?;
-    let authenticated = feed
-        .authenticate_fresh_head(&signed, now)
-        .map_err(invalid)?;
-    if authenticated != a.head {
-        return Err(invalid(
-            "initial authority head must equal the authenticated signed feed",
-        ));
-    }
-    frontier.load(&a.signer_id).map_err(invalid)?;
     let root = identity
         .layout
         .automation_root()
         .join("final-use-authority-pq-v2");
-    let authority = FinalUseAuthority::open_pq_state_dir_with_issuer_keys(
-        &root,
-        a.signer_id.clone(),
-        a.issuer_keys,
-        authenticated,
-        clock.clone(),
-        frontier.clone(),
-    )
-    .map_err(invalid)?;
-    let runtime = Arc::new(PqEffectRuntime {
-        clock,
-        frontier,
+    let feed_path = a.signed_revocations_file.clone();
+    let (authority, gate) = PqFinalUseConfig {
         signer_id: a.signer_id,
-        feed,
-        contract_epoch: config.contract_authority_epoch,
+        issuer_keys: a.issuer_keys,
+        head: a.head,
+        revocation_distributor_id: a.revocation_distributor_id,
+        revocation_keys: a.revocation_keys,
+        signed_revocations_file: a.signed_revocations_file,
+        external_clock: a.external_clock,
+        external_frontier: a.external_frontier,
+    }
+    .open_ordinary(&root, &[&config.contract_root])
+    .map_err(invalid)?;
+    let gate = Arc::new(gate);
+    let refresh = Arc::new(Mutex::new(()));
+    let runtime = Arc::new(PqEffectRuntime {
+        gate: Arc::clone(&gate),
+        spawn_generation: config.spawn_generation,
         recovery_scopes,
-        refresh: Mutex::new(()),
+        refresh: Arc::clone(&refresh),
     });
-    runtime.refresh(&authority, &a.signed_revocations_file)?;
+    gate.refresh(&authority, &feed_path).map_err(invalid)?;
     Ok(AgentdAutomationEffectHost {
         agent_id: identity.agent_id.clone(),
         provider_scope: config.provider_scope,
         destination_id: config.destination_id,
         final_use_scope_digest: scope,
         authority,
-        revocations_file: a.signed_revocations_file,
-        #[cfg(test)]
-        revocation_refresh: Arc::new(Mutex::new(())),
-        adapter,
+        revocations_file: feed_path,
+        revocation_refresh: refresh,
+        pq_gate: Some(gate),
+        #[cfg(all(test, unix))]
+        retain_predispatch_fixture: false,
+        adapter: EffectProvider::Adapter(adapter),
         pq: Some(runtime),
     })
 }
@@ -293,56 +279,38 @@ fn attestation(
 }
 
 impl PqEffectRuntime {
+    #[cfg(test)]
     pub(super) fn refresh(
         &self,
         authority: &FinalUseAuthority,
         path: &Path,
-    ) -> Result<FinalUseRevocationReceipt, AgentdError> {
-        let _refresh = self
-            .refresh
-            .lock()
+    ) -> Result<(), AgentdError> {
+        let _refresh = self.refresh.lock()
             .map_err(|_| invalid("revocation refresh lock poisoned"))?;
-        let raw = read_protected_file(path, 256 * 1024, "signed PQ effect revocations")?;
-        let signed: SignedFinalUseRevocationUpdate = serde_json::from_slice(&raw)?;
-        let now = self.clock.now_unix_ms().map_err(invalid)?;
-        // Authenticate every presentation, including equal epoch/revision.
-        let receipt = self
-            .feed
-            .apply_or_confirm_current(authority, &signed, now)
-            .map_err(invalid)?;
-        if receipt.authority_epoch() != self.contract_epoch {
-            return Err(invalid(
-                "current epoch requires a newly signed provider contract",
-            ));
-        }
-        if self.frontier.load(&self.signer_id).map_err(invalid)?
-            != authority.frontier().map_err(invalid)?
-        {
-            return Err(invalid("external FinalUse frontier is not current"));
-        }
-        Ok(receipt)
+        self.gate.refresh(authority, path).map_err(invalid)
     }
 
+    #[cfg(test)]
     pub(super) fn validate_grant(
         &self,
         authority: &FinalUseAuthority,
         path: &Path,
         grant: &SignedFinalUseGrant,
     ) -> Result<(), AgentdError> {
-        let feed = self.refresh(authority, path)?;
-        let now = self.clock.now_unix_ms().map_err(invalid)?;
-        if grant.grant.schema_version != 2
-            || grant.grant.authority_epoch != feed.authority_epoch()
-            || grant.grant.expires_at_unix_ms > feed.valid_until_unix_ms()
-            || now < grant.grant.not_before_unix_ms
-            || now >= grant.grant.expires_at_unix_ms
-            || now >= feed.valid_until_unix_ms()
-        {
-            return Err(invalid(
-                "PQ grant must remain inside the current signed revocation lease",
-            ));
-        }
-        Ok(())
+        self.authenticate_grant(authority, path, grant).map(|_| ())
+    }
+
+    pub(super) fn authenticate_grant(
+        &self,
+        authority: &FinalUseAuthority,
+        path: &Path,
+        grant: &SignedFinalUseGrant,
+    ) -> Result<PqDispatchLease, AgentdError> {
+        let _refresh = self.refresh.lock()
+            .map_err(|_| invalid("revocation refresh lock poisoned"))?;
+        let lease = self.gate.authenticate(authority, path, grant).map_err(invalid)?;
+        lease.check().map_err(invalid)?;
+        Ok(lease)
     }
 }
 
@@ -379,4 +347,9 @@ pub(super) fn verify_pending_binding(
 
 #[cfg(all(test, target_os = "linux"))]
 #[path = "automation_effect_host_pq_tests.rs"]
+#[allow(
+    clippy::expect_used,
+    clippy::unwrap_used,
+    reason = "retained native composition fixtures fail immediately on invalid setup"
+)]
 mod tests;

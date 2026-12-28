@@ -1685,7 +1685,7 @@ pub(crate) fn objective_run_fence(identity: &AgentdIdentity, current_generation:
     Sha256Digest::for_bytes(&bytes).as_str().to_string()
 }
 
-fn unix_now_ms() -> Result<u64, AgentdError> {
+pub(crate) fn unix_now_ms() -> Result<u64, AgentdError> {
     let millis = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|_| AgentdError::Protocol("system clock precedes Unix epoch".to_string()))?

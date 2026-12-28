@@ -185,6 +185,7 @@ now_ms: /*now_ms*/ 30,
             }
         } else {
             AuthorizedEffectRecovery::Observed(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"provider-proved-success"),
             })

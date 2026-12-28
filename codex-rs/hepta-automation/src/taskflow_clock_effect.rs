@@ -75,6 +75,64 @@ impl TaskFlowClockClaim<'_> {
             .await
     }
 
+    /// Dispatch only through this live original-store/clock lease binding.
+    /// The caller still supplies the original signed grant and exact payload.
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect fields stay explicit"
+    )]
+    pub async fn execute_original_authorized_effect<D: AuthorizedEffectDriver>(
+        &self,
+        driver: &mut D,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        command_id: &str,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.store
+            .execute_original_authorized_taskflow_effect_with_time(
+                self.authority,
+                driver,
+                intent,
+                wire_payload,
+                &self.binding.fence,
+                signed_grant,
+                expected_binding,
+                command_id,
+                self.effect_time(),
+            )
+            .await
+    }
+
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect fields stay explicit"
+    )]
+    pub async fn execute_original_authorized_effect_async<D: AsyncAuthorizedEffectDriver>(
+        &self,
+        driver: &mut D,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        command_id: &str,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.store
+            .execute_original_authorized_taskflow_effect_async_with_time(
+                self.authority,
+                driver,
+                intent,
+                wire_payload,
+                &self.binding.fence,
+                signed_grant,
+                expected_binding,
+                command_id,
+                self.effect_time(),
+            )
+            .await
+    }
+
     fn effect_time(&self) -> EffectDispatchTime<'_> {
         EffectDispatchTime::Authority {
             authority: self.authority,

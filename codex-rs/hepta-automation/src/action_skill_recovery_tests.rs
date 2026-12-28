@@ -36,6 +36,10 @@ async fn retained_provider_keys_are_shared_with_the_current_authorized_owner() {
         )
         .expect("driver");
         let mut pending = AuthorizedEffectPending {
+            owner_agent_id: codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52").expect("fixture owner"),
+            exact_recovery: false,
+            wire_payload: None,
+            provider_ack: None,
             provider_effect_key: retained,
             run_id: intent.run_id.clone(),
             step_id: intent.step_id.clone(),
