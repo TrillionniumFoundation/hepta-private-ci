@@ -42,9 +42,11 @@ impl<D: ProcessDriver> Supervisor<D> {
             ..Request::default()
         });
         if entry.action == Action::FinalizeObservedExit {
-            let exit = slot
-                .observed_exit
-                .expect("HIA selected owned exit cleanup without an exit");
+            let exit = slot.observed_exit.ok_or_else(|| {
+                SupervisorError::Invalid(
+                    "HIA selected owned exit cleanup without an exit".to_owned(),
+                )
+            })?;
             // The retained owner already proved this exact terminal outcome.
             // Retry only durable cleanup, never a signal or another driver poll.
             self.finalize_exit(agent_id, slot, runtime, exit)?;
