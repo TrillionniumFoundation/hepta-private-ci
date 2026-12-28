@@ -1,0 +1,211 @@
+{
+  "actual_test_child_passed": 672,
+  "actual_tests_skipped": 9,
+  "base": "56ccc49c1ac10cff0a28dc45923754bc88f9ac84",
+  "branch": "feature/hepta-direct-pair-owner-20261228-f83",
+  "commits": [
+    {
+      "changed_lines": 135,
+      "commit": "2ec9018fab66e3215daf73d0ed05ae656e4b8046",
+      "kind": "tested-overlay",
+      "name": "current-trust-clock",
+      "parent": "56ccc49c1ac10cff0a28dc45923754bc88f9ac84",
+      "paths": [
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_clock.rs",
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_trust_owner.rs",
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_verify.rs",
+        "codex-rs/hepta-intelligence-eval/src/lib.rs",
+        "codex-rs/hepta-intelligence-eval/BUILD.bazel",
+        "codex-rs/hepta-learning-ledger/src/production.rs"
+      ],
+      "sequence": 1,
+      "tree": "354824665beaac4eda8a24bb8e1ae6cb4eeda2f9"
+    },
+    {
+      "changed_lines": 318,
+      "commit": "af90dbda4aa1a90b8c1c0234333d3069e767bd52",
+      "kind": "tested-overlay",
+      "name": "memory-host-current-read",
+      "parent": "2ec9018fab66e3215daf73d0ed05ae656e4b8046",
+      "paths": [
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_memory_host.rs"
+      ],
+      "sequence": 2,
+      "tree": "d1ebd58c7364de453ff39075d7de39bd08802535"
+    },
+    {
+      "changed_lines": 294,
+      "commit": "06e71547b1ae0de74f80aef74391c78adeeb5bf7",
+      "kind": "tested-overlay",
+      "name": "native-runtime-owner",
+      "parent": "af90dbda4aa1a90b8c1c0234333d3069e767bd52",
+      "paths": [
+        "codex-rs/Cargo.lock",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-agentd/src/intuition_policy.rs",
+        "codex-rs/hepta-agentd/src/intuition_policy_direct_pair.rs",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_direct_pair_lifetime_test_support.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_direct_pair_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_direct_pair_source.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs"
+      ],
+      "sequence": 3,
+      "tree": "cafc7bd664bf2c937d978523528e4f66fc334c0f"
+    },
+    {
+      "changed_lines": 411,
+      "commit": "71cfc7e23d25312352df366d0866624787a53c72",
+      "kind": "tested-overlay",
+      "name": "retained-owner-test-fixtures",
+      "parent": "06e71547b1ae0de74f80aef74391c78adeeb5bf7",
+      "paths": [
+        "codex-rs/hepta-agentd/src/direct_pair_owner_fixture.rs",
+        "codex-rs/hepta-agentd/src/direct_pair_owner_rotation_test_support.rs",
+        "codex-rs/hepta-agentd/src/direct_pair_owner_test_support.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs"
+      ],
+      "sequence": 4,
+      "tree": "6812674b53c41737e14665336621cf94d3e1d199"
+    },
+    {
+      "changed_lines": 356,
+      "commit": "5f89c0cb640751077edac056ee964298915fd8e1",
+      "kind": "tested-overlay",
+      "name": "native-owner-finite-controls",
+      "parent": "71cfc7e23d25312352df366d0866624787a53c72",
+      "paths": [
+        "codex-rs/hepta-agentd/src/direct_pair_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs"
+      ],
+      "sequence": 5,
+      "tree": "2374c9a2e381628264d2832b150d4062b1d13cb6"
+    },
+    {
+      "changed_lines": 111,
+      "commit": "32e68faec8dad22aa34dc8266bdd33537bff4884",
+      "kind": "tested-overlay",
+      "name": "adoption-cas-current-readback-probe",
+      "parent": "5f89c0cb640751077edac056ee964298915fd8e1",
+      "paths": [
+        "codex-rs/hepta-agentd/tests/native_terminal_policy_adoption.rs",
+        "codex-rs/hepta-agentd/tests/support/native_direct_pair_owner_probe.rs",
+        "codex-rs/hepta-agentd/BUILD.bazel"
+      ],
+      "sequence": 6,
+      "tree": "30271c9827bc17bb89b6e5882d0266085bae6656"
+    },
+    {
+      "changed_lines": 175,
+      "commit": "b0bc5d51fce5728d9dc3728d4a433b33540977ee",
+      "kind": "tested-overlay",
+      "name": "handoff-contract-and-roster",
+      "parent": "32e68faec8dad22aa34dc8266bdd33537bff4884",
+      "paths": [
+        "research/cell_federation/direct_pair_utility/OWNER_CONTROLS_V1.json",
+        "research/cell_federation/direct_pair_utility/OWNER_HANDOFF_V1.md"
+      ],
+      "sequence": 7,
+      "tree": "33f8bc288ce362f500598a803b2638d23ce22e7d"
+    },
+    {
+      "changed_lines": 4,
+      "commit": "7db6191db737ac538574852be5ea51c2ace3824a",
+      "kind": "post-test-clippy",
+      "name": "clippy-method-references",
+      "parent": "b0bc5d51fce5728d9dc3728d4a433b33540977ee",
+      "paths": [
+        "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+      ],
+      "sequence": 8,
+      "tree": "5147e88167dbd9309f6c14f08376adbdc3803623"
+    },
+    {
+      "changed_lines": 670,
+      "commit": "678b5b611a9edd49eafce23000d47e4107538af5",
+      "kind": "post-test-rustfmt",
+      "name": "rustfmt-1",
+      "parent": "7db6191db737ac538574852be5ea51c2ace3824a",
+      "paths": [
+        "codex-rs/hepta-agentd/src/direct_pair_owner_fixture.rs",
+        "codex-rs/hepta-agentd/src/direct_pair_owner_lifecycle_tests.rs"
+      ],
+      "sequence": 9,
+      "tree": "5cef19bf3eb4b8b8ff46fa0edbe9147df239ce16"
+    },
+    {
+      "changed_lines": 691,
+      "commit": "70e3080785372ded3090f596c89f0aa04d3e688f",
+      "kind": "post-test-rustfmt",
+      "name": "rustfmt-2",
+      "parent": "678b5b611a9edd49eafce23000d47e4107538af5",
+      "paths": [
+        "codex-rs/hepta-agentd/src/direct_pair_owner_rotation_test_support.rs",
+        "codex-rs/hepta-agentd/src/direct_pair_owner_test_support.rs",
+        "codex-rs/hepta-agentd/src/direct_pair_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/intuition_policy.rs",
+        "codex-rs/hepta-agentd/src/intuition_policy_direct_pair.rs",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_direct_pair_lifetime_test_support.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_direct_pair_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs"
+      ],
+      "sequence": 10,
+      "tree": "c6c284edecc18a3e26aafb185004c77b9d3c1880"
+    },
+    {
+      "changed_lines": 342,
+      "commit": "206b1a07a38aec9b9600e347d607a1549c9c7213",
+      "kind": "post-test-rustfmt",
+      "name": "rustfmt-3",
+      "parent": "70e3080785372ded3090f596c89f0aa04d3e688f",
+      "paths": [
+        "codex-rs/hepta-agentd/tests/support/native_direct_pair_owner_probe.rs",
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_clock.rs",
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_memory_host.rs",
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_trust_owner.rs",
+        "codex-rs/hepta-intelligence-eval/src/direct_pair_verify.rs",
+        "codex-rs/hepta-intelligence-eval/src/lib.rs"
+      ],
+      "sequence": 11,
+      "tree": "6b3eb7d715767c36322e48be58951f8298a9a3a2"
+    },
+    {
+      "changed_lines": 2,
+      "commit": "17f2434600c46e291923e49d511abcbf7ee21138",
+      "kind": "post-test-buildifier",
+      "name": "buildifier-attribute-order",
+      "parent": "206b1a07a38aec9b9600e347d607a1549c9c7213",
+      "paths": [
+        "codex-rs/hepta-intelligence-eval/BUILD.bazel"
+      ],
+      "sequence": 12,
+      "tree": "f075b513ba79bccda037f7e76ac987a203c5668d"
+    }
+  ],
+  "head": "17f2434600c46e291923e49d511abcbf7ee21138",
+  "narrow_buildifier_completion_accepted": true,
+  "new_test_model_calls": 0,
+  "original_finish": {
+    "bytes": 52990,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/direct-pair-owner-evidence/source-commit-delivery-v1/FINISH.json",
+    "sha256": "2474a4f14a93a4a3f17bbf83a8d600dfc377bf959449d5b3afbafe0932e836e6"
+  },
+  "original_gate_collection_accepted": false,
+  "original_just_fmt_accepted": false,
+  "production_reward_authorized": false,
+  "read_only_reconciliation_accepted": true,
+  "schema": "hepta.direct-pair.owner.source-delivery-summary.v1",
+  "source_mapping": {
+    "bytes": 54832,
+    "path": "/Users/qianqi/hepta-f83-continuation-20261227/direct-pair-owner-evidence/post-style-review-v1/INDEX.json",
+    "sha256": "5ef726aa0b58e0da9cc5c5b0cd02c06632934195fef72d37cd498cab8510b91a"
+  },
+  "tested_overlay_tree_later_represented_by": "b0bc5d51fce5728d9dc3728d4a433b33540977ee",
+  "tested_source_commit_in_original_receipts": null,
+  "tree": "f075b513ba79bccda037f7e76ac987a203c5668d"
+}
