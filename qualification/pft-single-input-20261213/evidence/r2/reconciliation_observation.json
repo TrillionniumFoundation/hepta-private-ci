@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-pft-r2-reconciliation-observation-v1",
+  "request_id": "pft-static-head-20261213-91d79-v1",
+  "provider": "kaggle",
+  "provider_request_id": "hc-a438ae9024a7f03cdc3b29f56c3da56680baf948",
+  "source_commit": "f43565c98ac0a56221043e04374deb23c16ed5a6",
+  "source_sha256": "e0efe221868e860e5658c0889d0d30ef6009f3cafc59365c760a7be17d351488",
+  "source_bytes": 1229951,
+  "source_upload_verified": true,
+  "plan_bound_source": true,
+  "plan_runtime_job_id": "1a27306b184-10ced-16898",
+  "execute_runtime_job_id": "1a2730757fe-10ced-168a5",
+  "inspect_runtime_job_id": "1a27308acd1-10ced-168cf",
+  "provider_diagnostic_runtime_job_id": "1a2730c33b9-10ced-1692c",
+  "state": "RECONCILIATION_REQUIRED",
+  "original_submit_error": {
+    "code": "HTTP_ERROR",
+    "message": "Kaggle HTTP request failed.",
+    "details": {
+      "api_error_code": 400,
+      "api_error_status": "INVALID_ARGUMENT",
+      "http_status": 400,
+      "remote_effect_unknown": true,
+      "rpc_action": "submit"
+    }
+  },
+  "provider_submission_state": "UNKNOWN",
+  "remote_effect_unknown": true,
+  "confirmed_kernel_id": null,
+  "submission_replayed": false,
+  "qualified_conclusion": "Original submit returned HTTP 400 INVALID_ARGUMENT. This is not a confirmed timeout or HTTP 413; the original provider ledger still marks the effect unknown. No absence, failure, successful execution, or scientific result is inferred."
+}

@@ -1,0 +1,144 @@
+{
+  "schema": "hcsn-integral-identification-protocol-v1",
+  "frozen_before_execution": true,
+  "design_date": "2026-12-15 America/New_York",
+  "source_sha256": {
+    "identify.py": "c3740a896fea92181b5f07c02b3b5c2893f8564b2ed25ad067e093412fc7608e",
+    "../guarded_clock/guarded_clock.py": "990ca8691de51dc651e76b7b7e204d9de896da8e23596ac06c1f95350187f946",
+    "../guarded_clock/protocol.json": "a63e0f481ecc30a46ac276806aeba5be19e867ff88bb3ab06a7dbff4773b6e14",
+    "../bounded_clock.py": "e3a021a15716d88179da1687f0c0e9c0c4bfa04bc29ed40b08a696b055fed833",
+    "../bounded_clock_protocol_v1.json": "ab148cad7d430636e0af8f370c4e15c988bf796814b2831801d389780b9223b0",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "teacher_theta": [
+    0.2,
+    0.7,
+    0.0004
+  ],
+  "duration": 20.0,
+  "measurement_steps": [
+    0.1,
+    0.05,
+    0.025
+  ],
+  "observation_noise_std": [
+    0.0,
+    1e-05,
+    0.0001
+  ],
+  "noise_seed": 20261215,
+  "fit_times": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0,
+    18.5,
+    19.0,
+    19.5,
+    20.0
+  ],
+  "train_initials": [
+    [
+      0.018,
+      0.1,
+      0.3,
+      -0.012,
+      0.2,
+      -0.2
+    ],
+    [
+      -0.12,
+      0.6,
+      -0.4,
+      0.11,
+      0.7,
+      0.5
+    ],
+    [
+      0.08,
+      0.9,
+      0.8,
+      -0.2,
+      1.1,
+      -0.7
+    ]
+  ],
+  "holdout_initials": [
+    [
+      0.03,
+      0.45,
+      -0.5,
+      0.08,
+      0.6,
+      0.4
+    ],
+    [
+      -0.25,
+      0.5,
+      0.7,
+      -0.1,
+      0.35,
+      -0.4
+    ]
+  ],
+  "holdout_fit": {
+    "measurement_step": 0.025,
+    "observation_noise_std": 0.0
+  },
+  "solver": {
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.05,
+    "max_rhs_calls": 100000
+  },
+  "fit_inputs": "Only measured x1,z1,x2,z2; known eta, amplitude and fixed channel dynamics. No recovery trajectory, unknown W or held-out sample enters fitting. Initial recovery of cell 2 is estimated separately for each training trajectory.",
+  "acceptance": {
+    "nominal_weight_absolute_error_max": 0.001,
+    "holdout_measured_state_rmse_max": 0.005,
+    "rank_required": 4,
+    "noise_and_refinement": "Report all nine cases; no success condition for noisy accuracy or monotone refinement. Holdout selection is fixed in advance."
+  },
+  "scope": "Known-family teacher trajectory identification of one recurrent boundary edge and three hidden initial recovery states by one linear least-squares solve, without BPTT. A mechanism reference, not representation learning or a speed comparison.",
+  "limits": [
+    "Frozen physical and adaptation parameters and known dynamics. Unknown neuron parameters generally leave a nonlinear outer identification problem.",
+    "Observed x and z are required here. No inference of z from noisy b or x from b derivatives is tested.",
+    "Source and target use the same known model family. Held-out conditions change initial state, not physical law or task.",
+    "Observed noisy covariates create an errors-in-variables problem; ordinary least squares is not claimed unbiased.",
+    "Only the one/two-cell parent graph and bounded weight range are used. Extra fan-in needs a new force bound.",
+    "Quadrature and floating-point errors are separate from the exact integral identity.",
+    "No Transformer/SNN comparison, unknown task, GPU, energy, global learning, or full weight-editing replacement claim."
+  ]
+}

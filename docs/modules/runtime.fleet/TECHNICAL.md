@@ -165,6 +165,8 @@ Negative tests cover denied capabilities, cross-owner writes, stale or revoked g
 
 The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/runtime.fleet.md) specifies this module's algorithm, pilot ceilings and capacity fixtures. Those target ceilings are not measurements and must not be reported as enforcement of an unimplemented API. Current native limits belong to [codex-rs/hepta-fleet/src/registry.rs](../../../codex-rs/hepta-fleet/src/registry.rs) and the linked implementation components.
 
+Manifest decoding uses the private [registry_manifest_cache.rs](../../../codex-rs/hepta-fleet/src/registry_manifest_cache.rs) cache. A registry and its clones share at most 256 decoded manifests, each with at most 64 KiB of source text. Every read still opens and reads the current manifest; reuse requires exact byte-for-byte equality. Filesystem structure, private directory permissions, workspace canonicalization, manifest validation, lifecycle and release state, and global workspace isolation are checked afresh. Lock contention or poison falls back to uncached decoding. Oversized source text and new identities beyond the entry capacity are parsed without being retained; existing matching entries remain reusable. This reduces repeated TOML parsing and allocation; it does not remove fleet traversal or filesystem reads.
+
 [Shared performance and capacity requirements](../README.md#shared-performance-and-capacity) define the measurement/overload obligations for a selected host.
 
 ## 11. Observability and operations
@@ -184,6 +186,7 @@ Current operating and state-format references:
 
 Current focused test sources (source references, not pass receipts):
 
+- [codex-rs/hepta-fleet/src/registry_isolation_tests.rs](../../../codex-rs/hepta-fleet/src/registry_isolation_tests.rs): warmed reads cover changed bytes at the same length and timestamp, redirected workspace paths, changed private-directory permissions, and newly overlapping peer workspaces.
 - [codex-rs/hepta-fleet/src/allocation_tests.rs](../../../codex-rs/hepta-fleet/src/allocation_tests.rs); named case: `weighted_allocation_reserves_minimums_and_conserves_capacity`.
 - [codex-rs/hepta-fleet/src/lease_ledger_tests.rs](../../../codex-rs/hepta-fleet/src/lease_ledger_tests.rs); named case: `conserves_capacity_and_reuses_identical_grant`.
 - [codex-rs/hepta-fleet/src/authority_port.rs](../../../codex-rs/hepta-fleet/src/authority_port.rs); named case: `allocation_issue_consumes_exact_live_kernel_authority_lease`.

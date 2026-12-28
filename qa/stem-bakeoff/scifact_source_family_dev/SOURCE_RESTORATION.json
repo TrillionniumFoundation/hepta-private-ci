@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.historical-source-restoration.v1",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "c734a2ec24dc08765885f08696d7fe53e6df3fb1",
+  "source_subtree": "qa/stem-bakeoff/scifact_source_family_dev",
+  "authoring_base": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "reason": "The proposed history-only consolidation retained the old ancestry but omitted these 17 unique QA files from the main tree. Restore their exact bytes so the historical experiment remains inspectable.",
+  "scope": "Historical negative retrieval diagnostic only; no product integration, model qualification, new experiment, or platform activation.",
+  "historical_result": "All three recorded frozen graph-fusion variants performed worse than BM25 on the retained SciFact diagnostic. Original failure, denominator, and provenance limits remain unchanged in README.md and evidence/.",
+  "reproduced_now": {
+    "stdlib_behavioral_tests": 4,
+    "result": "passed",
+    "command": "python3 -B -m unittest discover -s qa/stem-bakeoff/scifact_source_family_dev -p 'test_*.py' -v",
+    "python_version": "3.12.16",
+    "data_acquisition_executed": false,
+    "historical_scientific_run_repeated": false
+  },
+  "source_integrity": "All 17 restored files match their original Git blob hashes exactly; no original evidence, source script, README, or protocol bytes were changed.",
+  "excluded_changes": [
+    "historical .github/workflows/bazel.yml Intel timeout",
+    "historical .github/workflows/hepta-memory-nine-arm-shadow.yml quoting",
+    "any production source changes"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "git_blob": "6d4f3cd679b59b807ea6a6c36575be0896ecb0d3",
+      "sha256": "bba715642999d230490f73ae11e3da4078987ce205bf2db9f50295385bf80d2d",
+      "bytes": 69
+    },
+    {
+      "path": "ATTRIBUTION.md",
+      "git_blob": "7ef72006a0ee4f3737f6dabd16368748518fd752",
+      "sha256": "c25263b0f85b57cfc10c599b4066fe09fc094d3bbd0ab36a6a2e36404b100f17",
+      "bytes": 1262
+    },
+    {
+      "path": "README.md",
+      "git_blob": "1af1c1b227539cbc781c33ef192df802e05bf7f6",
+      "sha256": "ccd9f9c87711c04c06766f69a1d1a2b9d7d6174af25d800b5d497107bef70d54",
+      "bytes": 6155
+    },
+    {
+      "path": "acquire.py",
+      "git_blob": "9a56f698175fc5a7f235ca4ba05ce86b4568c7c5",
+      "sha256": "0b355b2579bbf398579da5066f09cecbcb2951e17b223690f06976e9f3d5d808",
+      "bytes": 2410
+    },
+    {
+      "path": "evidence/aggregate-report.json",
+      "git_blob": "2c2eecf3924b69d5ab00f14828be3c11ee04b29b",
+      "sha256": "4de5b41b3955dcbabf7d0da9145e3f7331617e051189d7c47353b5318a7afba3",
+      "bytes": 9364
+    },
+    {
+      "path": "evidence/execution.json",
+      "git_blob": "408b4d5a75c7d4d229baa28c8388615c05dd3cab",
+      "sha256": "b6ddc2f1194c37cbf70735f82a87a7d4cdca111fe0970a005e1b1e7cb531a061",
+      "bytes": 655
+    },
+    {
+      "path": "evidence/original-material-seal.json",
+      "git_blob": "5e73fcb62a9edb5f0d5d82a08846dc4d6b9f15bd",
+      "sha256": "df3d0aba579063bb60b46a41ad457974da6732a8ed6f1ffb23e4258c2773a89e",
+      "bytes": 4601
+    },
+    {
+      "path": "evidence/replay-verification.json",
+      "git_blob": "0a4bd3deb20e85aea4bf7df8fdef7ec46799dd23",
+      "sha256": "5cd3866497823110957d5b1fff44b5472ca54bcd7a40b44e48526924fad436af",
+      "bytes": 379
+    },
+    {
+      "path": "evidence/source-manifest.json",
+      "git_blob": "2b628c6b507b00ac18516b0128b76feecac7819d",
+      "sha256": "3474f8cb2c5ceb2d328366526536ea8215d73c13e400498b8c22c1eb8c86982f",
+      "bytes": 4179
+    },
+    {
+      "path": "evidence/split-summary.json",
+      "git_blob": "f5f339086db582efddd5f96f0cb9678d8a9dceb3",
+      "sha256": "eb48dfb0b97a091902ab055ced5d7925e77692aca2f821dc17fd1a8356d0e6b2",
+      "bytes": 375
+    },
+    {
+      "path": "prepare.py",
+      "git_blob": "91148f070c423ebd0c92bd0367d84c68c84f3b6e",
+      "sha256": "723bc6ec984d690a81f11286ef85d4c85eb52ce0f23f806b321d3c7495a27c84",
+      "bytes": 4178
+    },
+    {
+      "path": "protocol.json",
+      "git_blob": "4634a12f74103a9def10110fb023ae951866da79",
+      "sha256": "d93d962b849ce225962db8f27f077e0cc979e34ab83db118a6bdac423d89cebe",
+      "bytes": 5043
+    },
+    {
+      "path": "protocol.sha256",
+      "git_blob": "10dd9d97f66f0f59b81f5581c4145530e8d881a1",
+      "sha256": "5e307343e984c94bdbe2bb6aa72aa45629575c3d4a8a06808eccdfdf8eeab697",
+      "bytes": 80
+    },
+    {
+      "path": "retrieve.py",
+      "git_blob": "418e3e2a4b4f891287a568e461818def3e3dfe4a",
+      "sha256": "817dd255b7d242e151ad13bd61276f8276f3a03e6dd3c5b3ea3ad7b9ac2e3955",
+      "bytes": 6850
+    },
+    {
+      "path": "score.py",
+      "git_blob": "765dbcc00c5c41045061ca02d5a14a9f39cfa8fe",
+      "sha256": "5646f25fc00e4934ec97e644e0c77906a44f0248c470e1bdd7fe18673612152a",
+      "bytes": 3940
+    },
+    {
+      "path": "seal.py",
+      "git_blob": "6ed211692ecb0a4b1ab22c6f82d68fc341a05481",
+      "sha256": "6d1e0beb5c2eb5655f1420ad8cbe3b6eae265f4824081a3598587fac12452aac",
+      "bytes": 994
+    },
+    {
+      "path": "test_retrieval.py",
+      "git_blob": "1836b2206dfffbf8cc436fec42fc06085fc4d0f6",
+      "sha256": "5d3a26757718eda3044c61821b9a603c25f74d397105f5069a07a2274306c90f",
+      "bytes": 2431
+    }
+  ]
+}

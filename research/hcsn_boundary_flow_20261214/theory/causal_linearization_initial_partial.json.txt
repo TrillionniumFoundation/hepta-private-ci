@@ -1,0 +1,287 @@
+{
+  "schema": "hepta-hcsn-causal-linearization-result-v1",
+  "protocol": {
+    "schema": "hepta-hcsn-causal-linearization-protocol-v1",
+    "scope": "Local linearization of the exact clean calibrated four-state field, with actual finite-Newton prototype cross-checks. Fixed single-cell self-coupled family, not a global parameter search or a nonlinear periodic-orbit claim.",
+    "dependency_sha256": {
+      "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+      "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+      "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+    },
+    "graph": [
+      [
+        1.0
+      ]
+    ],
+    "equilibrium_margin": 0.05,
+    "amplitude": 0.0004,
+    "drive_policy": "v=-gain*equilibrium_margin; interpret this identity in real arithmetic for the mathematical family and record the actual floating-point RHS residual separately",
+    "receiver_ratios_at_eta_0_7": [
+      0.5,
+      2.0,
+      3.0
+    ],
+    "gain_cases": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "extra_rate_cases": [
+      {
+        "eta": 0.3,
+        "receiver_ratio": 2.0,
+        "gain": 0.0
+      },
+      {
+        "eta": 1.2,
+        "receiver_ratio": 2.0,
+        "gain": 0.0
+      }
+    ],
+    "continuous_gain_families": [
+      {
+        "eta": 0.7,
+        "receiver_ratio": 0.5
+      },
+      {
+        "eta": 0.7,
+        "receiver_ratio": 2.0
+      },
+      {
+        "eta": 0.7,
+        "receiver_ratio": 3.0
+      },
+      {
+        "eta": 0.3,
+        "receiver_ratio": 2.0
+      },
+      {
+        "eta": 1.2,
+        "receiver_ratio": 2.0
+      }
+    ],
+    "gain_domain": [
+      -0.5,
+      0.5
+    ],
+    "proof_arithmetic": {
+      "coefficients": "exact binary64 coefficients interpreted as fractions",
+      "interval_fraction_bits": 192,
+      "tanh": "positive exponential Taylor series with a rational geometric bound on the remaining terms",
+      "exp_series_degree": 24,
+      "candidate_root_policy": "enumerate all floating-point real roots of the quadratic third Hurwitz determinant in the declared gain domain; independently enclose each with exact rational sign brackets",
+      "initial_bracket_half_width": 0.0001,
+      "root_width_target": 1e-12,
+      "maximum_bisections": 64,
+      "numerical_side_offset": 0.001
+    },
+    "budgets": {
+      "actual_static_rhs_max_abs": 1e-10,
+      "actual_vs_formula_jacobian_max_abs": 1e-10,
+      "characteristic_coefficient_error": 1e-10,
+      "root_imaginary_pair_real_part_max_abs": 1e-08,
+      "root_equation_residual_max_abs": 1e-08
+    },
+    "interpretation": "Rational strict Hurwitz inequalities establish local linear stability or instability for listed exact-field cases. A simple imaginary pair with transverse crossing establishes a spectral Hopf point; attracting nonlinear periodic orbits and refractory behavior require additional nonlinear evidence.",
+    "frozen_before_execution": true
+  },
+  "protocol_sha256": "204bb7406841056c883d8cb1799ae1796c5af58939440c48681ef101440bf32f",
+  "probe_sha256": "5b332a18742d08242047168ed8dcf9da7e0cb9c664c3d867b7e7245404ae5859",
+  "network_sources": {
+    "prototype_sha256": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "base_sha256": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "financial_table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "financial_field_sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903"
+  },
+  "channel_intervals": {
+    "call": {
+      "lower_fraction": "52124424986217781968994098344254883128927178847501063229/6277101735386680763835789423207666416102355444464034512896",
+      "upper_fraction": "52124424986217781968994098344254883128927178865836122429/6277101735386680763835789423207666416102355444464034512896",
+      "display_only": [
+        0.008303899981797383,
+        0.008303899981797383
+      ]
+    },
+    "risk": {
+      "lower_fraction": "30034184436573395513980170008985615792063574613724236231/392318858461667547739736838950479151006397215279002157056",
+      "upper_fraction": "480546950985174328223682720143769852673017193849355129361/6277101735386680763835789423207666416102355444464034512896",
+      "display_only": [
+        0.07655554605338442,
+        0.07655554605338442
+      ]
+    },
+    "risk_x": {
+      "lower_fraction": "-496401230713123453010782887203320352161742753145080450367/784637716923335095479473677900958302012794430558004314112",
+      "upper_fraction": "-992802461426246906021565774406640704323485506237323028333/1569275433846670190958947355801916604025588861116008628224",
+      "display_only": [
+        -0.632650228260217,
+        -0.632650228260217
+      ]
+    },
+    "risk_z": {
+      "lower_fraction": "6616901152491806344440268678553716501554641871927361/196159429230833773869868419475239575503198607639501078528",
+      "upper_fraction": "211740836879737803022088597713718928049748544516461791/6277101735386680763835789423207666416102355444464034512896",
+      "display_only": [
+        3.373226144895263e-05,
+        3.373226144895263e-05
+      ]
+    },
+    "boundary_z": {
+      "lower_fraction": "5349931736871228495618780085739504920242560450473054031/1569275433846670190958947355801916604025588861116008628224",
+      "upper_fraction": "167185366777225890488086877679359528757580017779363627/49039857307708443467467104868809893875799651909875269632",
+      "display_only": [
+        0.003409173190048138,
+        0.003409173190048138
+      ]
+    },
+    "K": {
+      "lower_fraction": "3145012761893486633587596568062512060934563932954373989131/3138550867693340381917894711603833208051177722232017256448",
+      "upper_fraction": "393126595236685829198449571007814007616820491619583214511/392318858461667547739736838950479151006397215279002157056",
+      "display_only": [
+        1.0020588782761692,
+        1.0020588782761692
+      ]
+    },
+    "tanh_z": {
+      "lower_fraction": "156406535505705141180497484710236670879835503791523133413/1569275433846670190958947355801916604025588861116008628224",
+      "upper_fraction": "625626142022820564721989938840946683519342692575620404345/6277101735386680763835789423207666416102355444464034512896",
+      "display_only": [
+        0.09966799462495582,
+        0.09966799462495582
+      ]
+    }
+  },
+  "cases": [
+    {
+      "eta": 0.7,
+      "receiver_ratio": 0.5,
+      "gain": -0.5,
+      "drive": 0.025,
+      "equilibrium_numeric_state": [
+        0.05,
+        0.12401998460648278,
+        0.1,
+        0.1
+      ],
+      "jacobian": [
+        [
+          0.01806164903931482,
+          1.0,
+          -0.12266822503051361,
+          -0.125
+        ],
+        [
+          -0.030746801093446546,
+          -0.03,
+          1.639387906419098e-06,
+          0.0
+        ],
+        [
+          1.4,
+          0.0,
+          -0.7,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.35,
+          -0.35
+        ]
+      ],
+      "characteristic_coefficients": [
+        1.0,
+        1.061938350960685,
+        0.45947573517370555,
+        0.16114729576191256,
+        0.011040132755329843
+      ],
+      "eigenvalues": [
+        [
+          -0.7025826260432844,
+          0.0
+        ],
+        [
+          -0.1368764713697774,
+          0.40599195107173014
+        ],
+        [
+          -0.1368764713697774,
+          -0.40599195107173014
+        ],
+        [
+          -0.08560278217784652,
+          0.0
+        ]
+      ],
+      "rational_hurwitz": {
+        "a1": {
+          "lower_fraction": "1666473766422246642601946385900297098620294457827675011345/1569275433846670190958947355801916604025588861116008628224",
+          "upper_fraction": "104154610401390415162621649118768568663768403630016965185/98079714615416886934934209737619787751599303819750539264",
+          "display_only": [
+            1.061938350960685,
+            1.061938350960685
+          ]
+        },
+        "a2": {
+          "lower_fraction": "2884175934626938036468342455567703371978445235665267817735/6277101735386680763835789423207666416102355444464034512896",
+          "upper_fraction": "1442087967313469018234171227783851685989222618620805710737/3138550867693340381917894711603833208051177722232017256448",
+          "display_only": [
+            0.45947573517370555,
+            0.45947573517370555
+          ]
+        },
+        "a3": {
+          "lower_fraction": "505768984939986014013968140482997812946982722924728116057/3138550867693340381917894711603833208051177722232017256448",
+          "upper_fraction": "1011537969879972028027936280965995625893965446277500494465/6277101735386680763835789423207666416102355444464034512896",
+          "display_only": [
+            0.16114729576191256,
+            0.16114729576191256
+          ]
+        },
+        "a4": {
+          "lower_fraction": "17325009119345073490811668871301833532041798797315667727/1569275433846670190958947355801916604025588861116008628224",
+          "upper_fraction": "69300036477380293963246675485207334128167195189296359295/6277101735386680763835789423207666416102355444464034512896",
+          "display_only": [
+            0.011040132755329843,
+            0.011040132755329843
+          ]
+        },
+        "delta2": {
+          "lower_fraction": "2051279066018251298772422491905693973199103680583653454817/6277101735386680763835789423207666416102355444464034512896",
+          "upper_fraction": "1025639533009125649386211245952846986599551841574962584373/3138550867693340381917894711603833208051177722232017256448",
+          "display_only": [
+            0.32678760875490076,
+            0.32678760875490076
+          ]
+        },
+        "delta3": {
+          "lower_fraction": "126203759030918262602839445740687415488188390999924610927/3138550867693340381917894711603833208051177722232017256448",
+          "upper_fraction": "252407518061836525205678891481374830976376782714962275225/6277101735386680763835789423207666416102355444464034512896",
+          "display_only": [
+            0.04021083753333301,
+            0.04021083753333301
+          ]
+        }
+      },
+      "routh_first_column_signs": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "proved_rhp_root_count": 0,
+      "proved_locally_asymptotically_stable": true,
+      "proved_oscillatory_instability": false,
+      "metrics": {
+        "actual_static_rhs_max_abs": 4.225786387479502e-16,
+        "actual_vs_formula_jacobian_max_abs": 7.979727989493313e-17,
+        "characteristic_coefficient_error": 6.661338147750939e-16
+      },
+      "checks": {
+        "actual_static_rhs_max_abs": true,
+        "actual_vs_formula_jacobian_max_abs": true,
+        "characteristic_coefficient_error": true,
+        "rational_routh_matches_numeric_rhp_count": 

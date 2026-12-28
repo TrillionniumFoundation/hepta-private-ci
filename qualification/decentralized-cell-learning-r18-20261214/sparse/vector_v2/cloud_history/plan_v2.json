@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "result": {
+    "account": "tomas",
+    "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+    "created_at": "2026-12-14T09:08:00.229379+00:00",
+    "digest": "f9e780d704b552b18b9ba9b50528f2874a26fd26b7c5c7c0ed9db26667bddf45",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-14T09:08:00.224761+00:00",
+          "observed_at": "2026-12-14T09:07:46.234992+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 13.991,
+      "observed_at": "2026-12-14T09:08:00.225221+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-14T09:08:00.229387+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "sparse_direct_artifacts.zip",
+        "sparse_direct_execution.json",
+        "transport_receipt.json"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "tomas",
+      "requested_provider": "colab",
+      "source_sha256": "46dc8f18671a1ab91273bdc1ec51da09fd253703f8a99d8ad7e348a0789c1698",
+      "timeout": 600
+    },
+    "lease_until": 1797240180.2293868,
+    "provider": "colab",
+    "provider_request_id": "hc-f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4",
+    "provision_key": "hc-f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4",
+    "receipts": {},
+    "request_id": "cell-r18-sparse-direct-colab-tomas-f14e-20261214-v2",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/f444f9b6231c1c34aa374ea1cd47a77f3c92e7b4d89bf2cca8998859a48a1465/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-14T09:08:00.229384+00:00"
+  }
+}

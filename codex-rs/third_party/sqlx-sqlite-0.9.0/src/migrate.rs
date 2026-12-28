@@ -24,6 +24,24 @@ use std::time::Instant;
 pub(crate) use sqlx_core::migrate::*;
 use sqlx_core::query_scalar::query_scalar;
 
+fn observe_migration_phase(phase: &'static str, version: i64, elapsed: Duration) {
+    use std::io::Write as _;
+
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if !*ENABLED.get_or_init(|| {
+        std::env::var_os("HEPTA_SQLITE_STARTUP_PHASES").as_deref()
+            == Some(std::ffi::OsStr::new("1"))
+    }) {
+        return;
+    }
+    let process_id = std::process::id();
+    let elapsed_us = elapsed.as_micros();
+    let _ = writeln!(
+        std::io::stdout().lock(),
+        "SQLX_MIGRATION phase={phase} pid={process_id} version={version} elapsed_us={elapsed_us}"
+    );
+}
+
 impl MigrateDatabase for Sqlite {
     async fn create_database(url: &str) -> Result<(), Error> {
         let mut opts = SqliteConnectOptions::from_str(url)?.create_if_missing(true);
@@ -166,6 +184,7 @@ CREATE TABLE IF NOT EXISTS {table_name} (
         migration: &'e Migration,
     ) -> BoxFuture<'e, Result<Duration, MigrateError>> {
         Box::pin(async move {
+            observe_migration_phase("apply-enter", migration.version, Duration::ZERO);
             let start = Instant::now();
 
             if migration.no_tx {
@@ -185,6 +204,8 @@ CREATE TABLE IF NOT EXISTS {table_name} (
             // NOTE: The process may disconnect/die at this point, so the elapsed time value might be lost. We accept
             //       this small risk since this value is not super important.
             let elapsed = start.elapsed();
+            observe_migration_phase("migration-main-return", migration.version, elapsed);
+            let timing_update_started = Instant::now();
 
             // language=SQLite
             #[allow(clippy::cast_possible_truncation)]
@@ -199,6 +220,11 @@ CREATE TABLE IF NOT EXISTS {table_name} (
             .bind(migration.version)
             .execute(self)
             .await?;
+            observe_migration_phase(
+                "timing-update-return",
+                migration.version,
+                timing_update_started.elapsed(),
+            );
 
             Ok(elapsed)
         })

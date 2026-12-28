@@ -311,18 +311,26 @@ async fn conpty_delivers_input_to_foreground_children() -> anyhow::Result<()> {
     );
     let expected = "cafeé 漢字";
     let expected_marker = format!("{VALUE_MARKER}{}", utf8_hex(expected));
+    // Have both shells exit as part of the initial command. The child's output
+    // can reach ConPTY before the shell is ready to read another command.
     let mut shells = vec![WindowsShell {
         name: "cmd",
         program: std::env::var("COMSPEC").unwrap_or_else(|_| "cmd.exe".to_string()),
         args: vec!["/D".to_string(), "/Q".to_string()],
-        child_command: format!("\"{}\" -u -c \"{code}\"", python.replace('"', "\"\"")),
+        child_command: format!(
+            "\"{}\" -u -c \"{code}\" & exit",
+            python.replace('"', "\"\"")
+        ),
     }];
     if let Some(program) = find_powershell() {
         shells.push(WindowsShell {
             name: "PowerShell",
             program,
             args: vec!["-NoLogo".to_string(), "-NoProfile".to_string()],
-            child_command: format!("& '{}' -u -c \"{code}\"", python.replace('\'', "''")),
+            child_command: format!(
+                "& '{}' -u -c \"{code}\"; exit $LASTEXITCODE",
+                python.replace('\'', "''")
+            ),
         });
     }
     let env: HashMap<String, String> = std::env::vars().collect();
@@ -357,7 +365,6 @@ async fn conpty_delivers_input_to_foreground_children() -> anyhow::Result<()> {
                     anyhow::anyhow!("{} child received incorrect input: {err}", shell.name)
                 })?;
 
-        writer.send(b"exit 0\n".to_vec()).await?;
         let (remaining, exit_code) =
             collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 10_000).await;
         output.extend_from_slice(&remaining);
@@ -394,7 +401,15 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
     let (session, mut output_rx, exit_rx) = combine_spawned_output(spawned);
     let writer = session.writer_sender();
     writer.send(b"ping.exe -4 -t localhost\n".to_vec()).await?;
-    wait_for_output_contains(&mut output_rx, "127.0.0.1", /*timeout_ms*/ 10_000).await?;
+    // The address also appears in ping's startup header. Wait for a reply's
+    // TTL field before injecting the foreground interrupt.
+    let before_ctrl_c =
+        wait_for_output_contains(&mut output_rx, "TTL=", /*timeout_ms*/ 10_000).await?;
+    assert!(
+        String::from_utf8_lossy(&before_ctrl_c).contains("127.0.0.1"),
+        "ping readiness did not include the loopback address: {:?}",
+        String::from_utf8_lossy(&before_ctrl_c)
+    );
 
     writer.send(vec![0x03]).await?;
     tokio::time::sleep(tokio::time::Duration::from_millis(200)).await;
@@ -404,7 +419,14 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
         "Microsoft Windows",
         /*timeout_ms*/ 10_000,
     )
-    .await?;
+    .await
+    .map_err(|error| {
+        error.context(format!(
+            "PowerShell {program:?} output before Ctrl-C: {:?}; ConPTY writer diagnostics: {}",
+            String::from_utf8_lossy(&before_ctrl_c),
+            session.windows_writer_diagnostic_snapshot(),
+        ))
+    })?;
 
     writer.send(b"exit 0\n".to_vec()).await?;
     let (remaining, exit_code) =
@@ -413,8 +435,9 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
     assert_eq!(
         exit_code,
         0,
-        "PowerShell did not resume after Ctrl-C: {:?}",
-        String::from_utf8_lossy(&output)
+        "PowerShell did not resume after Ctrl-C: {:?}; ConPTY writer diagnostics: {}",
+        String::from_utf8_lossy(&output),
+        session.windows_writer_diagnostic_snapshot(),
     );
     Ok(())
 }

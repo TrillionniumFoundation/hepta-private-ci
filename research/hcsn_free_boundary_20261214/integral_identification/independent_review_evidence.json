@@ -1,0 +1,162 @@
+{
+  "schema": "hcsn-integral-identification-independent-review-v1",
+  "input_sha256": {
+    "identify.py": "c3740a896fea92181b5f07c02b3b5c2893f8564b2ed25ad067e093412fc7608e",
+    "protocol.json": "3d7c3010ffadfaebc733fcc169d734889c12cdf78a97322cdc4d6a06acad6697",
+    "RESULTS.json": "74ce6770fcd56486eacd1499ac467fca59714496a42029e6a998e6aaf281f192",
+    "raw_trajectories.json.gz": "80d66fad716b4525bf1bec165153dfec42d96192e37f9da92caddfe6add20913"
+  },
+  "review_script_sha256": "39a76605f616aad6cf6f7c20ed52494a8aaf3c6abf40ebdad1817fc669d42f42",
+  "new_ode_integrations": 0,
+  "frozen_inputs_unchanged": true,
+  "nominal_coefficients_w_then_h0": [
+    0.19999799873129584,
+    0.19998775943539815,
+    0.7000010349264724,
+    1.0999650980537867
+  ],
+  "data_independence_checks": {
+    "replace_all_holdout_data": true,
+    "replace_all_teacher_recovery_with_nan": true,
+    "replace_truth_weight_and_initial_metadata": true,
+    "changing_observed_training_data_changes_fit": true
+  },
+  "changed_observation_coefficient_max_effect": 0.00011010667589753109,
+  "all_nine_saved_fits_replicated": [
+    {
+      "measurement_step": 0.1,
+      "noise_std": 0.0,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.1,
+      "noise_std": 1e-05,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.1,
+      "noise_std": 0.0001,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.05,
+      "noise_std": 0.0,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.05,
+      "noise_std": 1e-05,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.05,
+      "noise_std": 0.0001,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.025,
+      "noise_std": 0.0,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.025,
+      "noise_std": 1e-05,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "measurement_step": 0.025,
+      "noise_std": 0.0001,
+      "coefficient_max_difference": 0.0,
+      "rank": 4,
+      "design_shape": [
+        120,
+        4
+      ],
+      "passed": true
+    }
+  ],
+  "quadrature_diagnostics": [
+    {
+      "measurement_step": 0.1,
+      "true_coefficient_integral_defect_rmse": 0.0017560081288280358,
+      "midpoint_recovery_rmse": 0.00010372035628142686,
+      "scope": "Teacher h and w used only after fitting to audit quadrature, never as fit inputs."
+    },
+    {
+      "measurement_step": 0.05,
+      "true_coefficient_integral_defect_rmse": 0.0011473626882509977,
+      "midpoint_recovery_rmse": 2.299908997884377e-05,
+      "scope": "Teacher h and w used only after fitting to audit quadrature, never as fit inputs."
+    },
+    {
+      "measurement_step": 0.025,
+      "true_coefficient_integral_defect_rmse": 0.00011309746775854352,
+      "midpoint_recovery_rmse": 5.909178051303891e-06,
+      "scope": "Teacher h and w used only after fitting to audit quadrature, never as fit inputs."
+    }
+  ],
+  "holdout_metric_recalculation": [
+    {
+      "observed_x_z_rmse": 1.1064409869942726e-07,
+      "target_cell_x_z_rmse": 1.5647438497727251e-07,
+      "target_cell_zero_edge_rmse": 0.00895708736631777
+    },
+    {
+      "observed_x_z_rmse": 9.022994593718414e-08,
+      "target_cell_x_z_rmse": 1.276044094440454e-07,
+      "target_cell_zero_edge_rmse": 0.020132735156933864
+    }
+  ],
+  "duplicate_input_rank": 2,
+  "duplicate_input_null_residual": 0.0,
+  "passed": true,
+  "scope": "Known fixed model family and stored observations; no statistical robustness, new trajectory, feedback loop, representation learning or speed claim."
+}

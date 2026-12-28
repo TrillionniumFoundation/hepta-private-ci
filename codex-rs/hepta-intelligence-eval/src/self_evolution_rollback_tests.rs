@@ -110,6 +110,8 @@ impl Fixture {
         let mut receipt = receipt();
         receipt.evaluation_trust_digest = verifier.trust_digest();
         let prepared = PreparedSelfEvolutionSelectionV1 {
+            product_qualification: None,
+            candidate_binding: None,
             receipt,
             generator,
             evaluator,
@@ -127,7 +129,7 @@ impl Fixture {
                 ),
             },
         };
-        let selector_payload = selection_signing_payload_v1(prepared.receipt())
+        let selector_payload = selection_signing_payload_v2(prepared.receipt())
             .unwrap_or_else(|error| panic!("payload: {error:?}"));
         let selector = signed(
             &verifier,

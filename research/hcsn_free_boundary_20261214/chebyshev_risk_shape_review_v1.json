@@ -1,0 +1,24 @@
+{
+  "schema": "hcsn-chebyshev-risk-shape-readonly-review-v1",
+  "reviewer": "repo_audit",
+  "recorded_by": "free_boundary_math",
+  "status": "accepted_with_stated_scope",
+  "mode": "independent read-only source, proof and receipt review; no rerun or source changes",
+  "sources": {
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "chebyshev_risk_shape_certificate.py": "d4d86f80bae3c02ee2523fe90880d1ef3cdc86a929844d0490f4610ac6d9d987",
+    "chebyshev_risk_shape_v1.json": "af50e3afdf72835df4f3f6650c6aa7f35aa40520bf8e2502a71a6d14caf56224",
+    "CHEBYSHEV_RISK_SHAPE_ZH.md": "96f24c2c2fbd0dea755b0f75bcef7a21cc91e5295ece71c649543850285fb381"
+  },
+  "receipt_source_identities_match": true,
+  "review_findings": [
+    "R_j uses exact stored L squared, and the physical state derivative is R_u/L.",
+    "The degree32 to degree31 Bernstein derivative coefficient identity is correct.",
+    "The mean-row Bernstein convex hull plus/minus the other Chebyshev rows max-absolute bounds covers the full two-dimensional rectangle.",
+    "The optional subdivision preserves the already represented physical R_x; no extra interval rescaling is introduced.",
+    "The negative-side bound from exp(1)<3 has the correct inequality directions for both R and R_x.",
+    "The shared rho includes x=0 with matching values and first derivatives.",
+    "The reported full-domain bounds agree with all seven checks and the single depth-zero positive cell."
+  ],
+  "scope": "Exact real approximate operator defined by the original frozen table; not a true-finance approximation bound, floating-point execution proof, or trajectory/network stability proof."
+}

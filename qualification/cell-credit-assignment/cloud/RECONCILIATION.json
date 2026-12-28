@@ -1,0 +1,193 @@
+{
+  "schema": "hepta-cell-credit-cloud-reconciliation-v1",
+  "evidence_kind": "sanitized_actual_adapter_receipts_and_failed_read_only_provider_probe",
+  "reviewed_date": "2026-12-14",
+  "request_id": "hepta-cell-credit-dbbcea-20261214-r1",
+  "provider": "kaggle",
+  "configured_account": "qiqian",
+  "provider_request_id": "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1",
+  "frozen_source": {
+    "commit_prefix": "95e88e40",
+    "original_sha256": "70d0b3a34ba3850bd12304922893662924d6f11d3b97f37c7a9c2734ae284ab9",
+    "execution_envelope_sha256": "97e980ffb4dbf30c0c7e4208dced5d955e9fa7d256bf7d72498935964b924339"
+  },
+  "requested_execution": {
+    "accelerator": "cpu",
+    "timeout_seconds": 120,
+    "internet": false,
+    "is_private": true
+  },
+  "verdict": {
+    "state": "RECONCILIATION_REQUIRED",
+    "original_exact_provider_job_existence": "unknown",
+    "original_submission_acceptance": "unconfirmed",
+    "original_execution_completion": "unknown",
+    "artifact_collection": "not_attempted_without_verified_original_execution_identity",
+    "success_claim_supported": false
+  },
+  "blockers": [
+    {
+      "stage": "original_submit",
+      "evidence_origin": "persisted_provider_adapter_last_error",
+      "http_status": 429,
+      "api_error_status": "RESOURCE_EXHAUSTED",
+      "remote_effect_unknown": true,
+      "interpretation": "服务端返回 429；适配器保留 MAY_HAVE_BEEN_SENT。该记录不能证明提交成功，也不能证明任务不存在；未推断具体配额或限流原因。"
+    },
+    {
+      "stage": "read_only_original_request_reconciliation",
+      "evidence_origin": "actual_batch_resume_response",
+      "http_status": 403,
+      "api_error_status": "PERMISSION_DENIED",
+      "denied_permission": "kernels.get",
+      "interpretation": "读取原 notebook 失败，未取得可校验的原始 kernel_id/version/session。GET 错误中的 remote_effect_unknown=false 只描述这次读取，不消除先前 submit 的未知副作用。"
+    }
+  ],
+  "router_inspection": {
+    "process_job_id": "1a27346733e-10ced-16e27",
+    "schema": "hepta-compute-job-v1",
+    "state": "RECONCILIATION_REQUIRED",
+    "updated_at": "2026-12-14T06:38:56.059764+00:00",
+    "effects": {
+      "submit": {
+        "at": "2026-12-14T06:37:18.435249+00:00",
+        "error_code": "HTTP_ERROR",
+        "status": "unknown"
+      }
+    },
+    "receipts": {},
+    "observation_error": "HTTP_ERROR"
+  },
+  "provider_status": {
+    "process": {
+      "job_id": "1a2734fd4da-10ced-16eef",
+      "host": "rog",
+      "state": "succeeded",
+      "exit_code": 0,
+      "completed_at": "2026-12-14T06:49:06.584Z",
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
+    },
+    "argv": [
+      "qiqian",
+      "batch",
+      "status",
+      "--request-id",
+      "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1"
+    ],
+    "observation_scope": "本地原请求 ledger receipt；observed_remote=false。",
+    "receipt": {
+      "ok": true,
+      "result": {
+        "schema": "hepta-kaggle-job-v1",
+        "request_id": "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1",
+        "input_digest": "e011980a28e2ea8dbd2a8240c9a0f3f82fe6cdd2bacbb3a267ac2ecb4d88d636",
+        "intent": {
+          "accelerator": "cpu",
+          "competition_sources": [],
+          "dataset_sources": [],
+          "internet": false,
+          "is_private": true,
+          "kernel_sources": [],
+          "kernel_type": "script",
+          "language": "python",
+          "model_sources": [],
+          "source_sha256": "97e980ffb4dbf30c0c7e4208dced5d955e9fa7d256bf7d72498935964b924339",
+          "timeout_seconds": 120
+        },
+        "submission_state": "UNKNOWN",
+        "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+        "remote_effect_unknown": true,
+        "remote_state": "UNKNOWN",
+        "notebook_ref": "alexqipku/hepta-hc-1d60f0d10063a3c-cee59e64964904c99f9dca70",
+        "notebook_version": null,
+        "kernel_id": null,
+        "kernel_session_id": null,
+        "created_at": "2026-12-14T06:37:19.873176+00:00",
+        "updated_at": "2026-12-14T06:37:22.329542+00:00",
+        "event_count": 4,
+        "last_error": {
+          "code": "HTTP_ERROR",
+          "details": {
+            "api_error_code": 429,
+            "api_error_status": "RESOURCE_EXHAUSTED",
+            "http_status": 429,
+            "remote_effect_unknown": true,
+            "rpc_action": "submit"
+          },
+          "message": "Kaggle HTTP request failed."
+        },
+        "identity_verified": false,
+        "observed_remote": false,
+        "creation_protocol": "SaveKernel.targetless-new-title.v1"
+      }
+    }
+  },
+  "provider_reconciliation": {
+    "process": {
+      "job_id": "1a273500d08-10ced-16ef7",
+      "host": "rog",
+      "state": "failed",
+      "exit_code": 1,
+      "completed_at": "2026-12-14T06:49:20.826Z",
+      "automatic_retry": false,
+      "output_complete": true,
+      "output_durable": true,
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      }
+    },
+    "argv": [
+      "qiqian",
+      "batch",
+      "resume",
+      "--request-id",
+      "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1"
+    ],
+    "operation_semantics": "已只读检查受信任发行版 kaggle_jobs.py 的 resume：检索 durable SaveKernel 证据及 GetKernel，不调用 submit。此处只对原请求执行一次。",
+    "receipt": {
+      "ok": false,
+      "error": {
+        "code": "HTTP_ERROR",
+        "message": "Kaggle HTTP request failed.",
+        "details": {
+          "rpc_action": "get",
+          "api_error_code": 403,
+          "api_error_status": "PERMISSION_DENIED",
+          "denied_permission": "kernels.get",
+          "http_status": 403,
+          "remote_effect_unknown": false
+        }
+      }
+    }
+  },
+  "collection": {
+    "budget_bytes": 67108864,
+    "downloaded_bytes": 0,
+    "artifacts": [],
+    "requested_artifacts": [
+      "cloud_evidence.tar.gz",
+      "cloud_receipt.json",
+      "cloud_summary.json"
+    ],
+    "reason": "原始提交身份未核实；不将同源码的 latest notebook、其他 job 或本地实验替代为本次云执行。"
+  },
+  "reconciliation_scope": {
+    "new_provider_submissions": 0,
+    "submission_replays": 0,
+    "account_rotations": 0,
+    "runtime_code_edits": 0,
+    "original_request_must_not_be_replayed": true,
+    "credential_material_included": false,
+    "sanitized_fields_removed": [
+      "provider_status.receipt.result.account"
+    ]
+  },
+  "next_required_evidence": "恢复原账户对原 notebook 的读取权限，或取得原始 SaveKernel durable acknowledgement；随后核对 source hash、kernel_id 和 pinned version，再读取该原始执行的状态与不超过 64 MiB 的产物。仅恢复 source-matching latest version 不足以识别原始执行。"
+}

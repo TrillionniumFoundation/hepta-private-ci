@@ -3,6 +3,7 @@ use std::io::BufReader;
 use std::io::Read;
 use std::io::Write;
 use std::net::Shutdown;
+use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -44,10 +45,25 @@ use crate::ProcessStream;
 use crate::SpawnSpec;
 use crate::driver::SpawnedProcess;
 
+#[path = "unix_connect.rs"]
+mod connect;
+
 #[path = "unix_process.rs"]
 mod process;
 
 use process::ReapedExit;
+
+#[cfg(target_os = "linux")]
+#[path = "precreated.rs"]
+mod precreated;
+#[cfg(target_os = "linux")]
+pub use precreated::PrecreatedChild;
+#[cfg(target_os = "linux")]
+pub use precreated::PrecreatedProcessDriver;
+#[cfg(target_os = "linux")]
+pub use precreated::receive_precreated_spawn;
+#[cfg(target_os = "linux")]
+pub use precreated::receive_precreated_spawn_with_descriptor;
 
 const LOG_CHUNK_BYTES: usize = 4_096;
 const HEALTH_PROBE_INTERVAL: Duration = Duration::from_millis(50);
@@ -84,7 +100,11 @@ pub struct UnixManagedProcess {
 
 enum UnixProcessHandle {
     Child(Child),
-    Adopted { process_id: u32 },
+    Adopted {
+        process_id: u32,
+    },
+    #[cfg(target_os = "linux")]
+    Precreated(precreated::PinnedChild),
 }
 
 impl UnixProcessHandle {
@@ -92,7 +112,17 @@ impl UnixProcessHandle {
         match self {
             Self::Child(child) => child.id(),
             Self::Adopted { process_id } => *process_id,
+            #[cfg(target_os = "linux")]
+            Self::Precreated(child) => child.pid,
         }
+    }
+
+    fn signal(&self, signal: i32) -> Result<(), ProcessDriverError> {
+        #[cfg(target_os = "linux")]
+        if let Self::Precreated(child) = self {
+            return child.signal(signal);
+        }
+        send_signal(self.process_id(), signal)
     }
 }
 
@@ -103,6 +133,19 @@ impl ProcessDriver for UnixProcessDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
+        // Check the raw inputs before Command converts them to C strings.
+        // Errors returned by Command::spawn remain indeterminate.
+        if spec.command.program.as_os_str().as_bytes().contains(&0)
+            || spec
+                .command
+                .args
+                .iter()
+                .any(|arg| arg.as_bytes().contains(&0))
+        {
+            return Err(ProcessDriverError::before_process_creation(
+                "child program or argument contains NUL",
+            ));
+        }
         let mut command = Command::new(&spec.command.program);
         command
             .args(&spec.command.args)
@@ -497,7 +540,7 @@ fn query_agent_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
+    let mut stream = connect::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;
@@ -580,7 +623,7 @@ fn read_agent_drain_frame(
     identity: &AgentHealthProbeIdentity,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)
+    let mut stream = connect::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)
         .map_err(|error| drain_io_error("connect", error))?;
     stream
         .set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))
@@ -693,7 +736,7 @@ fn query_matrix_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
+    let mut stream = connect::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;

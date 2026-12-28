@@ -1,0 +1,154 @@
+{
+  "schema": "hcsn-adaptive-field-hardware-observation-v1",
+  "scope": "Read-only snapshots; no CUDA context or scientific job started on these hosts.",
+  "hosts": [
+    {
+      "host": "rog",
+      "schema": "hepta-hardware-v1",
+      "platform": "linux",
+      "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "memory": {
+        "MemAvailable": "16945376 kB",
+        "MemTotal": "128651320 kB",
+        "SwapFree": "228 kB",
+        "SwapTotal": "8388604 kB"
+      },
+      "gpus": [
+        {
+          "busy_percent": 1,
+          "card": "card1",
+          "device": "0x1586",
+          "gtt_total": 107374182400,
+          "gtt_used": 575180800,
+          "mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+          "sclk": "0: 600Mhz \n1: 677Mhz *\n2: 2900Mhz",
+          "vendor": "0x1002",
+          "vram_total": 536870912,
+          "vram_used": 484655104
+        }
+      ],
+      "sampled_at_unix_ms": 1797237503535
+    },
+    {
+      "host": "desktop",
+      "schema": "hepta-hardware-v1",
+      "platform": "linux",
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2673 v3 @ 2.40GHz",
+      "memory": {
+        "MemAvailable": "38922008 kB",
+        "MemTotal": "131760784 kB",
+        "SwapFree": "0 kB",
+        "SwapTotal": "8388604 kB"
+      },
+      "gpus": [
+        {
+          "busy_percent": null,
+          "card": "card0",
+          "device": "0x2882",
+          "gtt_total": null,
+          "gtt_used": null,
+          "mclk": null,
+          "sclk": null,
+          "vendor": "0x10de",
+          "vram_total": null,
+          "vram_used": null
+        }
+      ],
+      "sampled_at_unix_ms": 1797237532851
+    },
+    {
+      "host": "ai395",
+      "schema": "hepta-hardware-v1",
+      "platform": "linux",
+      "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "memory": {
+        "MemAvailable": "17777004 kB",
+        "MemTotal": "128650956 kB",
+        "SwapFree": "70293552 kB",
+        "SwapTotal": "75497464 kB"
+      },
+      "gpus": [
+        {
+          "busy_percent": 0,
+          "card": "card0",
+          "device": "0x1586",
+          "gtt_total": 107374182400,
+          "gtt_used": 27070464,
+          "mclk": "0: 400Mhz \n1: 800Mhz \n2: 1000Mhz",
+          "sclk": "0: 600Mhz *\n1: 1100Mhz \n2: 2900Mhz",
+          "vendor": "0x1002",
+          "vram_total": 536870912,
+          "vram_used": 168366080
+        }
+      ],
+      "sampled_at_unix_ms": 1797237532689
+    },
+    {
+      "host": "pocket4",
+      "schema": "hepta-hardware-v1",
+      "platform": "linux",
+      "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+      "memory": {
+        "MemAvailable": "6782160 kB",
+        "MemTotal": "31417076 kB",
+        "SwapFree": "9493144 kB",
+        "SwapTotal": "58720244 kB"
+      },
+      "gpus": [
+        {
+          "busy_percent": 5,
+          "card": "card1",
+          "device": "0x150e",
+          "gtt_total": 16085540864,
+          "gtt_used": 2137337856,
+          "mclk": "0: 400Mhz \n1: 800Mhz \n2: 937Mhz *",
+          "sclk": "0: 600Mhz *\n1: 1100Mhz \n2: 2900Mhz",
+          "vendor": "0x1002",
+          "vram_total": 536870912,
+          "vram_used": 500494336
+        }
+      ],
+      "sampled_at_unix_ms": 1797237532672
+    }
+  ],
+  "desktop_nvidia_readiness": {
+    "at": "2026-12-14T08:39:37.442015+00:00",
+    "no_cuda_context_or_workload_created": true,
+    "nvidia_smi_available": true,
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": null
+    },
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "queries": [
+      {
+        "argv": [
+          "nvidia-smi",
+          "--query-gpu=index,name,uuid,driver_version,memory.total,memory.used,memory.free,utilization.gpu,compute_mode",
+          "--format=csv,noheader,nounits"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "0, NVIDIA GeForce RTX 4060, GPU-a33875b7-7eb7-679e-df08-19227d3decee, 580.178.04, 8188, 1130, 6676, 39, Default\n"
+      },
+      {
+        "argv": [
+          "nvidia-smi",
+          "--query-compute-apps=gpu_uuid,pid,used_gpu_memory",
+          "--format=csv,noheader,nounits"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "GPU-a33875b7-7eb7-679e-df08-19227d3decee, 9243, 414\n"
+      }
+    ],
+    "schema": "hcsn-readonly-nvidia-readiness-v1"
+  },
+  "assessment": {
+    "idle_cuda_device_proven": false,
+    "desktop_existing_compute_process": true,
+    "desktop_gpu_is_T4": false,
+    "hardware_allocation_attempted": false
+  },
+  "hostname_private_paths_and_unneeded_machine_identifiers_omitted": true
+}

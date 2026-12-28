@@ -1,0 +1,324 @@
+{
+  "schema": "hcsn-hia-fixed-point-contract-recovery-v1",
+  "scope": "Recovered retained contract bytes only. No candidate admission, native emission, evaluation, adoption, GPU execution, floating point support or autodiff qualification.",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "backend_profile": {
+    "id": "hia-backend-v1",
+    "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+  },
+  "language_catalog": {
+    "id": "hepta.hia.program.v8",
+    "sha256": "1b2680291060df62d51179b38628fbbc9e7a1af30e17990e4e120502af2b5d32"
+  },
+  "host_alias": "x230",
+  "original_describe_jobs": [
+    "1a1bc677552-138b0-241",
+    "1a2731fa720-10ced-16b06",
+    "1a2731fa67a-10ced-16b05"
+  ],
+  "original_describe_requests": [
+    {
+      "section": "manifest",
+      "request_sha256": "d83b83df5089c9baeea15976f0ba78dc80309672fce07c52197eadfb42fd2768",
+      "operation_id": "102fcc492bd1edff35aae35bb9557db7332025190bce9b3fa92431697bdca4b5"
+    },
+    {
+      "section": "backend",
+      "request_sha256": "6e8af23581771d884d9f15e1ed97ac46f10987bc2052bf3c2d70e559848e58a7",
+      "operation_id": "d8114f649c3b0f9fbbab2117ea4a6a0bb7a15b99e1439f5d6c3ff6c2a9c5ebe4"
+    },
+    {
+      "section": "examples",
+      "request_sha256": "282cac3c68a9157383685a4a156a894dacc931d7508a24be4276b38351f15a7d",
+      "operation_id": "ce282c0643de5ccf88b5bde6713948691958d43457756be2db371759e788c5fa"
+    }
+  ],
+  "typed_contract_reads": [
+    {
+      "section": "manifest",
+      "request": {
+        "artifact": {
+          "id": "a-7f9b7e5f5bb041c2aa4977e6cdc4b8db",
+          "sha256": "d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c",
+          "uri": "hia://artifacts/55e2e5105fec409f842905c2cbf9272e"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 24576
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OBSERVATION_UNAVAILABLE\",\"details_artifact\":null,\"message\":\"Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=18645949 initial_us=4906743 read_us=5756911 final_us=7982294 page_reads=1 validated_pages=1 windows=1 prefix_stdout=8443 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2733e85e4-10ced-16db1\",\"report_artifact\":null,\"request_sha256\":\"7a4a28255811701bc624bd3571bbfcd89d979b415f13d004c83b116ac9b6d6ab\"},\"request_id\":\"hia_7a4a28255811701bc624bd3571bbfcd89d979b415f13d004c83b116ac9b6d6ab\",\"status\":\"unknown\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "error": {
+            "code": "HIA_OBSERVATION_UNAVAILABLE",
+            "details_artifact": null,
+            "message": "Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=18645949 initial_us=4906743 read_us=5756911 final_us=7982294 page_reads=1 validated_pages=1 windows=1 prefix_stdout=8443 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.",
+            "phase": "runtime_observation",
+            "retry_action": "observe_original"
+          },
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2733e85e4-10ced-16db1",
+            "report_artifact": null,
+            "request_sha256": "7a4a28255811701bc624bd3571bbfcd89d979b415f13d004c83b116ac9b6d6ab"
+          },
+          "request_id": "hia_7a4a28255811701bc624bd3571bbfcd89d979b415f13d004c83b116ac9b6d6ab",
+          "status": "unknown",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "recovery_operation_id": "1f2f1cc1b72b2c3f929e911d4f343fb8d64e71f9a8912c5a7a48fb5d12fd1c30"
+    },
+    {
+      "section": "backend",
+      "request": {
+        "artifact": {
+          "id": "a-b6653ec8d54e4cc5a50cb5fe379c91aa",
+          "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+          "uri": "hia://artifacts/2dcefa4235bf49f29a06f7202e44f860"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 24576
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OBSERVATION_UNAVAILABLE\",\"details_artifact\":null,\"message\":\"Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=18200530 initial_us=4461141 read_us=5820869 final_us=7918518 page_reads=1 validated_pages=1 windows=1 prefix_stdout=2936 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2733e85e4-10ced-16db0\",\"report_artifact\":null,\"request_sha256\":\"0a8db84fa651930337917ce9a08fb74bd0f4aaecce67cd9b434597cf579e6964\"},\"request_id\":\"hia_0a8db84fa651930337917ce9a08fb74bd0f4aaecce67cd9b434597cf579e6964\",\"status\":\"unknown\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "error": {
+            "code": "HIA_OBSERVATION_UNAVAILABLE",
+            "details_artifact": null,
+            "message": "Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=18200530 initial_us=4461141 read_us=5820869 final_us=7918518 page_reads=1 validated_pages=1 windows=1 prefix_stdout=2936 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.",
+            "phase": "runtime_observation",
+            "retry_action": "observe_original"
+          },
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2733e85e4-10ced-16db0",
+            "report_artifact": null,
+            "request_sha256": "0a8db84fa651930337917ce9a08fb74bd0f4aaecce67cd9b434597cf579e6964"
+          },
+          "request_id": "hia_0a8db84fa651930337917ce9a08fb74bd0f4aaecce67cd9b434597cf579e6964",
+          "status": "unknown",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "recovery_operation_id": "7ed42df0d9eab0e3cc0f737163b7829f56893badcdb4ceaefad243cadfc825e2"
+    },
+    {
+      "section": "examples",
+      "request": {
+        "artifact": {
+          "id": "a-d179d9e73d0d45e8a3ab77ea6fa4690b",
+          "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9",
+          "uri": "hia://artifacts/9e18692a384344b8a63af482abb05904"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 24576
+      },
+      "tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OBSERVATION_UNAVAILABLE\",\"details_artifact\":null,\"message\":\"Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=18086584 initial_us=4722043 read_us=5370353 final_us=7994187 page_reads=1 validated_pages=1 windows=1 prefix_stdout=2214 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2733e86f4-10ced-16db2\",\"report_artifact\":null,\"request_sha256\":\"a17cd4579c5f23f019c51535843bcd99574901baa00d1f25488e3c0a6a7f60b1\"},\"request_id\":\"hia_a17cd4579c5f23f019c51535843bcd99574901baa00d1f25488e3c0a6a7f60b1\",\"status\":\"unknown\"}"
+          }
+        ],
+        "structuredContent": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "error": {
+            "code": "HIA_OBSERVATION_UNAVAILABLE",
+            "details_artifact": null,
+            "message": "Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=18086584 initial_us=4722043 read_us=5370353 final_us=7994187 page_reads=1 validated_pages=1 windows=1 prefix_stdout=2214 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.",
+            "phase": "runtime_observation",
+            "retry_action": "observe_original"
+          },
+          "operation": {
+            "host": "x230",
+            "job_id": "1a2733e86f4-10ced-16db2",
+            "report_artifact": null,
+            "request_sha256": "a17cd4579c5f23f019c51535843bcd99574901baa00d1f25488e3c0a6a7f60b1"
+          },
+          "request_id": "hia_a17cd4579c5f23f019c51535843bcd99574901baa00d1f25488e3c0a6a7f60b1",
+          "status": "unknown",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "recovery_operation_id": "1969d27d7aa0a27b1c9691d9b1abeb6e78d2787e42f2395ae223f70b8f23b69e"
+    }
+  ],
+  "initial_status_queries": {
+    "manifest_host": "x230",
+    "other_initial_host": "rog",
+    "other_result": "server rejected wrong host, identified owner x230",
+    "corrected_with_read_only_process_read": true
+  },
+  "status": "blocked_before_candidate_admission",
+  "exact_blocker": {
+    "code": "HIA_OBSERVATION_UNAVAILABLE",
+    "phase": "runtime_observation",
+    "stage": "final_publication",
+    "cause": "publication_changed",
+    "typed_final_success": false,
+    "worker_content_recovered": true,
+    "observing_saved_bytes_does_not_upgrade_typed_result": true
+  },
+  "native_stage": {
+    "context_created": false,
+    "candidate_imported": false,
+    "emitted": false,
+    "evaluated": false,
+    "adopted": false
+  },
+  "source_contract_not_read": [
+    "core_language",
+    "exact_opcode_catalog",
+    "assembly_grammar",
+    "validation_profile"
+  ],
+  "fixed_point_scope": {
+    "format": "Q31 with signed integer state",
+    "scale": "2/25",
+    "rounding": "nearest; half ties away from zero",
+    "physical_parameters": "fixed center only",
+    "channels": [
+      "call_positive",
+      "risk_positive",
+      "risk_negative"
+    ],
+    "not_covered": [
+      "financial approximation error",
+      "floating coefficient generation error",
+      "full recurrent trajectory",
+      "FP32 robustness",
+      "quantized differentiation",
+      "native refinement",
+      "whole-language support",
+      "training time advantage"
+    ]
+  },
+  "transport_payload_integrity": [
+    {
+      "kind": "original_describe_read",
+      "section": "manifest",
+      "bytes": 5370,
+      "sha256": "cb4b44014e4f7878e737c2e45caac86e67e898de9f85a7a9ad201f6808357c26",
+      "verified": true
+    },
+    {
+      "kind": "contract_read_recovery",
+      "section": "manifest",
+      "bytes": 28946,
+      "sha256": "61753d99d485f132ff78758949c1dc9501face60be2edb5cc8c17e462cbabeee",
+      "verified": true
+    },
+    {
+      "kind": "original_describe_read",
+      "section": "backend",
+      "bytes": 9908,
+      "sha256": "8e9baaa3ae5efe5d2da6d37f12d7e6297cdf2ebd64b40287db55820a0996e05d",
+      "verified": true
+    },
+    {
+      "kind": "contract_read_recovery",
+      "section": "backend",
+      "bytes": 10613,
+      "sha256": "207d4e9596146cbba54b7871dfb81b30b4ae9bdab374ad4dbbd89033edac7c89",
+      "verified": true
+    },
+    {
+      "kind": "original_describe_read",
+      "section": "examples",
+      "bytes": 5372,
+      "sha256": "63a7534da030cd8a59fb4248bbd084257eeff3121d2ac2cfab121191f2d392d5",
+      "verified": true
+    },
+    {
+      "kind": "contract_read_recovery",
+      "section": "examples",
+      "bytes": 8201,
+      "sha256": "2be192848d98c15a0fd632c354ed2cbc86c236feb01a9e5f3592a8e4c384badc",
+      "verified": true
+    }
+  ],
+  "files": [
+    {
+      "path": "hia_describe_manifest_20261214.stdout.jsonl",
+      "bytes": 1525,
+      "sha256": "be4d55f560b349623a9aab60186e9bbe0c21648504b0e54afd96d39ca9ca5281"
+    },
+    {
+      "path": "hia_read_manifest_20261214.stdout.jsonl",
+      "bytes": 8443,
+      "sha256": "04399a0826f75e0293778b29cb0c69feb6a1dac318ee66a5397e294a81867cc8"
+    },
+    {
+      "path": "hia_contract_manifest_v1.json",
+      "bytes": 7048,
+      "sha256": "d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c"
+    },
+    {
+      "path": "hia_describe_backend_20261214.stdout.jsonl",
+      "bytes": 2941,
+      "sha256": "7ba9cbd0f41605a093ae8eb3f4f9d61054f92d8513e00a0a4dd4e5b1b27f9739"
+    },
+    {
+      "path": "hia_read_backend_20261214.stdout.jsonl",
+      "bytes": 2936,
+      "sha256": "5a404bf7e3f484b16eecdaff4eb20ecaa88d800d1d56c088c9bd3cc259c00218"
+    },
+    {
+      "path": "hia_contract_backend_v1.json",
+      "bytes": 1843,
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    {
+      "path": "hia_describe_examples_20261214.stdout.jsonl",
+      "bytes": 1525,
+      "sha256": "de6cef00b2e5d9e90d96dae4316b138cf89e5631e1d6dfaa2317617d88c56da8"
+    },
+    {
+      "path": "hia_read_examples_20261214.stdout.jsonl",
+      "bytes": 2214,
+      "sha256": "375b37100a30bec36d064b69e76cf06e8258774d06c36fbf48c4e1b294b7d724"
+    },
+    {
+      "path": "hia_contract_examples_v1.json",
+      "bytes": 1162,
+      "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9"
+    },
+    {
+      "path": "HIA_FIXED_POINT_RECOVERY_ZH.md",
+      "bytes": 5157,
+      "sha256": "856806387084c363b2b3e84520149db07a05eaa5484ebb7800116e3eb2a03639"
+    }
+  ],
+  "local_reference_files": [
+    {
+      "path": "fixed_point_contact.py",
+      "bytes": 6232,
+      "sha256": "e352be0d7b939d222c8470a88503befd4ac30471b2308993660d88153198a9c5"
+    },
+    {
+      "path": "fixed_point_contact_v1.json",
+      "bytes": 6656,
+      "sha256": "c629acf9ab89fe659cb934ffeadacb8441a049b83a69ea4b68bd035005983ca2"
+    },
+    {
+      "path": "polynomial_contact.py",
+      "bytes": 5945,
+      "sha256": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hcsn-shared-adjoint-preflight-v1",
+  "pass": true,
+  "checks": {
+    "archived_torch_gradient": true,
+    "forward_reverse_gradient": true,
+    "archived_baseline_loss": true,
+    "initial_physical_z_inverse_chain": true
+  },
+  "absolute_tolerance": 1e-10,
+  "source_sha256": {
+    "shared_flow": "fc2f733944e4c71e24ba03eddfb2a046cb30ccdc03e9beaeaa6e01027f6d245e",
+    "preflight": "93c98aeb49c2ea4d77e059c1527a9886177b4619094cbab0ab412639e2feda09",
+    "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "historical_protocol": "d283cf7eb81f863dee588a674aff779ac66fa037db76f94c7a417625e41d47c0",
+    "archived_torch_result": "fa649e5a5bd1ea11cf0d77f0428fa27aa663ff171aed7d19353548fd418ce984"
+  },
+  "forward_normalized_gradient": [
+    -0.003340272067983314,
+    -0.0005347696098838089,
+    -0.001986072940960837
+  ],
+  "adjoint_normalized_gradient": [
+    -0.0033402720679833143,
+    -0.0005347696098838088,
+    -0.001986072940960836
+  ],
+  "forward_reverse_max_abs_difference": 1.3010426069826053e-18,
+  "archived_baseline_abs_difference": 3.0357660829594124e-18,
+  "archived_torch_comparisons": [
+    {
+      "coordinate": "raw_parameter_0",
+      "shared_adjoint": -0.0031478723968674754,
+      "archived_torch_autograd": -0.003147872396867477,
+      "absolute_difference": 1.734723475976807e-18,
+      "pass": true
+    },
+    {
+      "coordinate": "raw_parameter_1",
+      "shared_adjoint": -9.242931528855955e-05,
+      "archived_torch_autograd": -9.242931528855948e-05,
+      "absolute_difference": 6.776263578034403e-20,
+      "pass": true
+    },
+    {
+      "coordinate": "raw_parameter_2",
+      "shared_adjoint": -0.0004797677241804602,
+      "archived_torch_autograd": -0.0004797677241804602,
+      "absolute_difference": 0.0,
+      "pass": true
+    },
+    {
+      "coordinate": "fixed_physical_initial_a_0_0",
+      "shared_adjoint": 0.00039883517692650784,
+      "archived_torch_autograd": 0.00039883517692650985,
+      "absolute_difference": 2.0057740190981832e-18,
+      "pass": true
+    }
+  ],
+  "initial_physical_z_check": {
+    "analytic": -0.00028751576589705044,
+    "central_difference": -0.00028751576586130007,
+    "difference_step": 1e-05,
+    "absolute_difference": 3.5750374015319775e-14
+  },
+  "rhs_calls_including_checks": 9216,
+  "strict_state_checks": 18480,
+  "panel_evaluations": 4,
+  "seconds": 1.763839146000464,
+  "confirmation_training_executed": false,
+  "scope": "Independent archived Torch gradient plus forward/reverse and initial-inverse numerical checks; no confirmation optimization or general derivative proof."
+}

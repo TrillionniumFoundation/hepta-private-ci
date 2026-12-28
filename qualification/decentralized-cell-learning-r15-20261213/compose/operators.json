@@ -1,0 +1,660 @@
+{
+  "blocks/pick-up": {
+    "checked": 18,
+    "slots": [
+      [
+        "clear",
+        0
+      ],
+      [
+        "handempty"
+      ],
+      [
+        "holding",
+        0
+      ],
+      [
+        "ontable",
+        0
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":11}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":4}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":4}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":15}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "blocks/put-down": {
+    "checked": 18,
+    "slots": [
+      [
+        "clear",
+        0
+      ],
+      [
+        "handempty"
+      ],
+      [
+        "holding",
+        0
+      ],
+      [
+        "ontable",
+        0
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":4}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":11}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":11}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":15}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "blocks/stack": {
+    "checked": 34,
+    "slots": [
+      [
+        "clear",
+        0
+      ],
+      [
+        "clear",
+        1
+      ],
+      [
+        "handempty"
+      ],
+      [
+        "holding",
+        0
+      ],
+      [
+        "on",
+        0,
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":10}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":21}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":21}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":31}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "blocks/unstack": {
+    "checked": 34,
+    "slots": [
+      [
+        "clear",
+        0
+      ],
+      [
+        "clear",
+        1
+      ],
+      [
+        "handempty"
+      ],
+      [
+        "holding",
+        0
+      ],
+      [
+        "on",
+        0,
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":21}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":10}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":10}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":31}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "ferry/board": {
+    "checked": 66,
+    "slots": [
+      [
+        "at",
+        0,
+        1
+      ],
+      [
+        "at-ferry",
+        1
+      ],
+      [
+        "car",
+        0
+      ],
+      [
+        "empty-ferry"
+      ],
+      [
+        "location",
+        1
+      ],
+      [
+        "on",
+        0
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":31}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":54}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":32}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":63}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "ferry/debark": {
+    "checked": 66,
+    "slots": [
+      [
+        "at",
+        0,
+        1
+      ],
+      [
+        "at-ferry",
+        1
+      ],
+      [
+        "car",
+        0
+      ],
+      [
+        "empty-ferry"
+      ],
+      [
+        "location",
+        1
+      ],
+      [
+        "on",
+        0
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":54}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":31}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":9}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":63}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "ferry/sail": {
+    "checked": 66,
+    "slots": [
+      [
+        "at-ferry",
+        0
+      ],
+      [
+        "at-ferry",
+        1
+      ],
+      [
+        "location",
+        0
+      ],
+      [
+        "location",
+        1
+      ],
+      [
+        "not-eq",
+        0,
+        1
+      ],
+      [
+        "not-eq",
+        1,
+        0
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":61}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":62}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":2}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":63}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "gripper/drop": {
+    "checked": 130,
+    "slots": [
+      [
+        "at",
+        0,
+        1
+      ],
+      [
+        "at-robby",
+        1
+      ],
+      [
+        "ball",
+        0
+      ],
+      [
+        "carry",
+        0,
+        2
+      ],
+      [
+        "free",
+        2
+      ],
+      [
+        "gripper",
+        2
+      ],
+      [
+        "room",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":110}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":119}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":17}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":127}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "gripper/move": {
+    "checked": 18,
+    "slots": [
+      [
+        "at-robby",
+        0
+      ],
+      [
+        "at-robby",
+        1
+      ],
+      [
+        "room",
+        0
+      ],
+      [
+        "room",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":13}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":14}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":2}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":15}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "gripper/pick": {
+    "checked": 130,
+    "slots": [
+      [
+        "at",
+        0,
+        1
+      ],
+      [
+        "at-robby",
+        1
+      ],
+      [
+        "ball",
+        0
+      ],
+      [
+        "carry",
+        0,
+        2
+      ],
+      [
+        "free",
+        2
+      ],
+      [
+        "gripper",
+        2
+      ],
+      [
+        "room",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":119}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":110}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":8}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":127}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "miconic/board": {
+    "checked": 34,
+    "slots": [
+      [
+        "boarded",
+        1
+      ],
+      [
+        "floor",
+        0
+      ],
+      [
+        "lift-at",
+        0
+      ],
+      [
+        "origin",
+        1,
+        0
+      ],
+      [
+        "passenger",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":30}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":31}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":1}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":31}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "miconic/depart": {
+    "checked": 66,
+    "slots": [
+      [
+        "boarded",
+        1
+      ],
+      [
+        "destin",
+        1,
+        0
+      ],
+      [
+        "floor",
+        0
+      ],
+      [
+        "lift-at",
+        0
+      ],
+      [
+        "passenger",
+        1
+      ],
+      [
+        "served",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":31}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":62}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":32}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":63}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "miconic/down": {
+    "checked": 34,
+    "slots": [
+      [
+        "above",
+        1,
+        0
+      ],
+      [
+        "floor",
+        0
+      ],
+      [
+        "floor",
+        1
+      ],
+      [
+        "lift-at",
+        0
+      ],
+      [
+        "lift-at",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":15}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":23}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":16}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":31}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  },
+  "miconic/up": {
+    "checked": 34,
+    "slots": [
+      [
+        "above",
+        0,
+        1
+      ],
+      [
+        "floor",
+        0
+      ],
+      [
+        "floor",
+        1
+      ],
+      [
+        "lift-at",
+        0
+      ],
+      [
+        "lift-at",
+        1
+      ]
+    ],
+    "source": [
+      "hia-asm.v1 hepta.hia.program.v6 learned_op",
+      "exports(propose)",
+      "fn propose(x:u32) -> (u32) effects() entry(entry)",
+      "block entry(x:u32)",
+      "  v0:u32 = const() {\"value\":15}",
+      "  v1:u32 = bit.and(x,v0)",
+      "  v2:bool = compare.eq(v1,v0)",
+      "  v3:u32 = const() {\"value\":23}",
+      "  v4:u32 = bit.and(x,v3)",
+      "  v5:u32 = const() {\"value\":16}",
+      "  v6:u32 = bit.or(v4,v5)",
+      "  v7:u32 = const() {\"value\":65535}",
+      "  v8:u32 = select(v2,v6,v7)",
+      "  v9:u32 = const() {\"value\":31}",
+      "  v10:bool = compare.le(x,v9)",
+      "  v11:u32 = select(v10,v8,v7)",
+      "  ret(v11)",
+      "end"
+    ]
+  }
+}

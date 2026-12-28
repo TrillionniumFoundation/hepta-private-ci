@@ -1,0 +1,632 @@
+{
+  "schema": "hepta.stats-import.exact-readback.v1",
+  "passed": true,
+  "checks": {
+    "all_original_and_frozen_source_bytes": true,
+    "oracle_flags": true,
+    "oracle_common_candidate_binding": true,
+    "source_generation_binding": true,
+    "actual_replica_matches": true,
+    "rog_packet_binding": true,
+    "rog_declared_allocation_and_count": true,
+    "rog_exact_inverse": true,
+    "rog_canonical_numeric_gate": true,
+    "colab_packet_binding": true,
+    "colab_declared_allocation_and_count": true,
+    "colab_exact_inverse": true,
+    "colab_canonical_numeric_gate": true,
+    "canonical_sum_equals_actual_oracle": true,
+    "canonical_sum_equals_native_fixture": true,
+    "merged_count_and_id_disjointness": true,
+    "merged_numeric_gate": true,
+    "margin_sum_inequality": true,
+    "merged_known_minimum": true,
+    "caps_fit_declared_integer_types": true,
+    "residual_bound_arithmetic": true,
+    "delta_bound_arithmetic": true,
+    "fixed_affine_counterexample": true,
+    "fixed_rank_one_non_sdd": true,
+    "fixed_nonrealizable_examples_pass_numeric_gate": true
+  },
+  "source_manifest_sha256": "a09dad8b4aa8922a60ad2881b87d93142cc1c2672ff8a50ecc5b575cd12d607d",
+  "source_files": {
+    "common.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/colab-generate-merge/extracted/peer_round/common.json",
+      "bytes": 2020,
+      "sha256": "b6a10a9c2b3855d643118e9fad397c9ca6407c39aedffab15244594f0c9a70b5"
+    },
+    "rog_config.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/rog-generate/extracted/peer_round/own_config.json",
+      "bytes": 88,
+      "sha256": "ca50bcaa3aaef9636d42a872b90e23488d3d20c6719d32705f52cfc3cb1cc039"
+    },
+    "colab_config.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/colab-generate-merge/extracted/peer_round/own_config.json",
+      "bytes": 90,
+      "sha256": "a064e81947a37c60b485a7dd1c682f14f9dcd2a3be40190026d889c7caec971e"
+    },
+    "rog_packet.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/rog-generate/extracted/peer_round/output/own_packet.json",
+      "bytes": 27804,
+      "sha256": "e19a5ea799c42657fe48d202c41d187ada09c615567e8d01bc511a7249b013d4"
+    },
+    "colab_packet.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/colab-generate-merge/extracted/peer_round/output/own_packet.json",
+      "bytes": 27830,
+      "sha256": "cfaa075450b9d42e1a70665173f4bde033ba5c5425b2794bf7e033087daabacd"
+    },
+    "rog_result.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/rog-generate/extracted/peer_round/output/result.json",
+      "bytes": 1201,
+      "sha256": "333d8b8c39dcb9ce89b3ceb05bad9a55aab8f5181e5dd689516074d7768bab58"
+    },
+    "colab_result.json": {
+      "source_path": "/workspace/scratch/27970ba03330/runtime-audit/peer-round-20261214/colab-generate-merge/extracted/peer_round/output/result.json",
+      "bytes": 9522,
+      "sha256": "243c60d29aab0236a9ea7500d6570463751ce947dac0d66b405888073a47d8b0"
+    },
+    "actual_oracle.json": {
+      "source_path": "/workspace/scratch/27970ba03330/decentralization-audit/peer_actual_oracle_20261214/results.actual.json",
+      "bytes": 8569,
+      "sha256": "17ccac4d221d5b1410fd279e3200d198a677d3f02a49a66089d19e856611072a"
+    }
+  },
+  "roles": {
+    "rog": {
+      "n": 384,
+      "packet_sha256": "e19a5ea799c42657fe48d202c41d187ada09c615567e8d01bc511a7249b013d4",
+      "local_margins": [
+        "383/4",
+        "1803/16",
+        "851/8",
+        "489/4",
+        "2183/16",
+        "233/2",
+        "1871/16",
+        "421/4",
+        "1169/4"
+      ],
+      "local_is_sdd": true,
+      "canonical_margins": [
+        "383/4",
+        "1803/16",
+        "851/8",
+        "489/4",
+        "2183/16",
+        "233/2",
+        "1871/16",
+        "421/4",
+        "1169/4"
+      ],
+      "canonical_margins_q48": [
+        "26951229020045312",
+        "31718711438082048",
+        "29941900647596032",
+        "34410315902877696",
+        "38403742134960128",
+        "32791834786791424",
+        "32914980089102336",
+        "29625241298796544",
+        "82261061943689216"
+      ],
+      "minimum_canonical_margin_q48": "26951229020045312",
+      "numeric_gate": {
+        "symmetry": true,
+        "diagonal_dominance": true,
+        "strict_diagonal_dominance": true,
+        "gram_coordinate_caps": true,
+        "rhs_coordinate_caps": true,
+        "constant_bias_second_moment": true,
+        "bias_first_moments_integral": true
+      },
+      "canonical_gram_q48": [
+        [
+          "43435107343663104",
+          "2058285767196672",
+          "5101733952880640",
+          "1935140464885760",
+          "1161084278931456",
+          "-703687441776640",
+          "2234207627640832",
+          "-2374945115996160",
+          "914793674309632"
+        ],
+        [
+          "2058285767196672",
+          "44930443157438464",
+          "1372190511464448",
+          "-35184372088832",
+          "1794402976530432",
+          "-809240558043136",
+          "-3500845022838784",
+          "-686095255732224",
+          "-2955487255461888"
+        ],
+        [
+          "5101733952880640",
+          "1372190511464448",
+          "47340572645523456",
+          "-2392537302040576",
+          "844424930131968",
+          "-1987917023019008",
+          "492581209243648",
+          "2181431069507584",
+          "-3025855999639552"
+        ],
+        [
+          "1935140464885760",
+          "-35184372088832",
+          "-2392537302040576",
+          "43980465111040000",
+          "-369435906932736",
+          "-1477743627730944",
+          "404620279021568",
+          "1125899906842624",
+          "1829587348619264"
+        ],
+        [
+          "1161084278931456",
+          "1794402976530432",
+          "844424930131968",
+          "-369435906932736",
+          "47921114784989184",
+          "404620279021568",
+          "-422212465065984",
+          "17592186044416",
+          "4503599627370496"
+        ],
+        [
+          "-703687441776640",
+          "-809240558043136",
+          "-1987917023019008",
+          "-1477743627730944",
+          "404620279021568",
+          "45827644645703680",
+          "1424967069597696",
+          "-1372190511464448",
+          "4855443348258816"
+        ],
+        [
+          "2234207627640832",
+          "-3500845022838784",
+          "492581209243648",
+          "404620279021568",
+          "-422212465065984",
+          "1424967069597696",
+          "45299879064371200",
+          "-1020346790576128",
+          "2885118511284224"
+        ],
+        [
+          "-2374945115996160",
+          "-686095255732224",
+          "2181431069507584",
+          "1125899906842624",
+          "17592186044416",
+          "-1372190511464448",
+          "-1020346790576128",
+          "43259185483218944",
+          "-4855443348258816"
+        ],
+        [
+          "914793674309632",
+          "-2955487255461888",
+          "-3025855999639552",
+          "1829587348619264",
+          "4503599627370496",
+          "4855443348258816",
+          "2885118511284224",
+          "-4855443348258816",
+          "108086391056891904"
+        ]
+      ],
+      "canonical_rhs_q48_feature_major": [
+        [
+          "-4784524848267264",
+          "-817486895251456",
+          "5181448545894400"
+        ],
+        [
+          "7223241638674432",
+          "17552053870002176",
+          "-9139690405888000"
+        ],
+        [
+          "17306313021194240",
+          "-6904933022433280",
+          "12367306789224448"
+        ],
+        [
+          "-12999525975195648",
+          "11317273184698368",
+          "-5775734580707328"
+        ],
+        [
+          "-106102872080384",
+          "-11479451149795328",
+          "18458051451289600"
+        ],
+        [
+          "10464601917358080",
+          "4656981499445248",
+          "-328204220891136"
+        ],
+        [
+          "-17464642695593984",
+          "-18163932090859520",
+          "-16024282463207424"
+        ],
+        [
+          "-3631686906544128",
+          "218802813927424",
+          "5793326766751744"
+        ],
+        [
+          "-14546538835476480",
+          "-1757019581186048",
+          "13354668230967296"
+        ]
+      ]
+    },
+    "colab": {
+      "n": 384,
+      "packet_sha256": "cfaa075450b9d42e1a70665173f4bde033ba5c5425b2794bf7e033087daabacd",
+      "local_margins": [
+        "-31/16",
+        "-219/4",
+        "763/8",
+        "110",
+        "435/4",
+        "957/8",
+        "963/8",
+        "1597/16",
+        "143"
+      ],
+      "local_is_sdd": false,
+      "canonical_margins": [
+        "1377/16",
+        "863/8",
+        "1367/16",
+        "485/4",
+        "1745/16",
+        "1851/16",
+        "2085/16",
+        "1635/16",
+        "319"
+      ],
+      "canonical_margins_q48": [
+        "24224440183160832",
+        "30364113112662016",
+        "24048518322716672",
+        "34128840926167040",
+        "30698364647505920",
+        "32563136368214016",
+        "36679707902607360",
+        "28763224182620160",
+        "89790517570699264"
+      ],
+      "minimum_canonical_margin_q48": "24048518322716672",
+      "numeric_gate": {
+        "symmetry": true,
+        "diagonal_dominance": true,
+        "strict_diagonal_dominance": true,
+        "gram_coordinate_caps": true,
+        "rhs_coordinate_caps": true,
+        "constant_bias_second_moment": true,
+        "bias_first_moments_integral": true
+      },
+      "canonical_gram_q48": [
+        [
+          "41939771529887744",
+          "1407374883553280",
+          "-4415638697148416",
+          "1108307720798208",
+          "-3887873115815936",
+          "-2797157581062144",
+          "70368744177664",
+          "-932385860354048",
+          "-3096224743817216"
+        ],
+        [
+          "1407374883553280",
+          "44930443157438464",
+          "1600888930041856",
+          "-4327677766926336",
+          "-897201488265216",
+          "404620279021568",
+          "-826832744087552",
+          "3412884092616704",
+          "1688849860263936"
+        ],
+        [
+          "-4415638697148416",
+          "1600888930041856",
+          "41974955901976576",
+          "2251799813685248",
+          "52776558133248",
+          "5559130790035456",
+          "-1389782697508864",
+          "263882790666240",
+          "2392537302040576"
+        ],
+        [
+          "1108307720798208",
+          "-4327677766926336",
+          "2251799813685248",
+          "47569271064100864",
+          "-1899956092796928",
+          "615726511554560",
+          "-228698418577408",
+          "897201488265216",
+          "-2111062325329920"
+        ],
+        [
+          "-3887873115815936",
+          "-897201488265216",
+          "52776558133248",
+          "-1899956092796928",
+          "45405432180637696",
+          "-1073123348709376",
+          "562949953421312",
+          "4714705859903488",
+          "1618481116086272"
+        ],
+        [
+          "-2797157581062144",
+          "404620279021568",
+          "5559130790035456",
+          "615726511554560",
+          "-1073123348709376",
+          "48097036645433344",
+          "1600888930041856",
+          "2075877953241088",
+          "1407374883553280"
+        ],
+        [
+          "70368744177664",
+          "-826832744087552",
+          "-1389782697508864",
+          "-228698418577408",
+          "562949953421312",
+          "1600888930041856",
+          "47674824180367360",
+          "-2093470139285504",
+          "-4222124650659840"
+        ],
+        [
+          "-932385860354048",
+          "3412884092616704",
+          "263882790666240",
+          "897201488265216",
+          "4714705859903488",
+          "2075877953241088",
+          "-2093470139285504",
+          "44912850971394048",
+          "-1759218604441600"
+        ],
+        [
+          "-3096224743817216",
+          "1688849860263936",
+          "2392537302040576",
+          "-2111062325329920",
+          "1618481116086272",
+          "1407374883553280",
+          "-4222124650659840",
+          "-1759218604441600",
+          "108086391056891904"
+        ]
+      ],
+      "canonical_rhs_q48_feature_major": [
+        [
+          "-7160019720077312",
+          "2025300418363392",
+          "1831786371874816"
+        ],
+        [
+          "6646547789905920",
+          "15961610300424192",
+          "-9507477045379072"
+        ],
+        [
+          "17745567916490752",
+          "-2962634081042432",
+          "9936836336025600"
+        ],
+        [
+          "-11326619033534464",
+          "10711992033607680",
+          "-4505248894812160"
+        ],
+        [
+          "-111600430219264",
+          "-11786214893944832",
+          "18021545335062528"
+        ],
+        [
+          "13366762858872832",
+          "5272158255185920",
+          "253987186016256"
+        ],
+        [
+          "-17281574009569280",
+          "-17558650939768832",
+          "-18662560614055936"
+        ],
+        [
+          "-3731192708857856",
+          "1278182267289600",
+          "6912079848013824"
+        ],
+        [
+          "-8875257859407872",
+          "1073123348709376",
+          "15419551067930624"
+        ]
+      ]
+    }
+  },
+  "merged": {
+    "n": 768,
+    "margins_q48": [
+      "64158702503985152",
+      "69436358317309952",
+      "77071367060586496",
+      "78390781013917696",
+      "74872343805034496",
+      "74925120363167744",
+      "77651909200052224",
+      "62505037015810048",
+      "191473352907423744"
+    ],
+    "margins_normalized": [
+      "3647/16",
+      "3947/16",
+      "4381/16",
+      "557/2",
+      "266",
+      "4259/16",
+      "2207/8",
+      "3553/16",
+      "2721/4"
+    ],
+    "numeric_gate": {
+      "symmetry": true,
+      "diagonal_dominance": true,
+      "strict_diagonal_dominance": true,
+      "gram_coordinate_caps": true,
+      "rhs_coordinate_caps": true,
+      "constant_bias_second_moment": true,
+      "bias_first_moments_integral": true
+    }
+  },
+  "caps": {
+    "moment_abs": "1180591620717411303424",
+    "bias_cross_abs": "147573952589676412928",
+    "bias_diagonal": "18446744073709551616",
+    "off_diagonal_sum": "75557863725914323419136",
+    "d_strict_upper": "4722366482869645213696",
+    "accepted_sdd_row_l1_upper": "2361183241434822606848",
+    "hessian_diag_strict_upper": "9444732965739290427392",
+    "residual_abs_strict_upper": "2535301200456458802993406410752",
+    "residual_numerator_strict_upper": "324518553658426726783156020576256",
+    "all_action_delta_squared_strict_upper": "147573952589676412928"
+  },
+  "fixed_examples": {
+    "realizable_rank_one_not_sdd": {
+      "gram_normalized": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "margins": [
+        -1,
+        -1,
+        -1
+      ],
+      "rank": 1,
+      "n": 1,
+      "row": [
+        1,
+        1,
+        1
+      ]
+    },
+    "affine_sdd_not_invariant": {
+      "canonical_gram": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "local_from_canonical": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "local_gram": [
+        [
+          10,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "local_margins": [
+        6,
+        -2
+      ]
+    },
+    "sdd_does_not_imply_integer_rows": {
+      "n": 2,
+      "gram_q48": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "562949953421312"
+        ]
+      ],
+      "rhs_q48": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "reason": "sum x_i=0 forces x2=-x1; sum x_i^2=2*x1^2 cannot equal 1 for integer Q24 words"
+    },
+    "sdd_does_not_imply_rhs_range": {
+      "n": 2,
+      "gram_q48": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "562949953421312"
+        ]
+      ],
+      "rhs_q48": [
+        [
+          "1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "reason": "zero feature diagonal forces every real feature to zero, so nonzero feature RHS is impossible"
+    }
+  },
+  "source_sha256": "28047645c10600c85fab9ad78393e0c80b31e893b0b1935ad00aa5c4c2d175df",
+  "protocol_sha256": "372717e4267b78bc69063be4782777c2f87fc450eaa90ccff9111d2388b2eee2",
+  "row_generation": false,
+  "solver_run": false,
+  "scope": "Original peer statistics transformed exactly into the declared canonical basis; numerical gate only; no semantic-source authentication or owner permission inferred."
+}

@@ -77,7 +77,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Native cold builds need compilation time in addition to the smoke gate.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -86,6 +87,15 @@ jobs:
     permissions:
       contents: read
       actions: read
+    # Only this repository selects native builds for its existing V8 matrix.
+    # Build and staging share one explicit configuration; other callers
+    # retain the matrix's original remote execution policy.
+    env:
+      BAZEL_CONFIG: >-
+        ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+            (matrix.bazel_config == 'ci-v8' && 'ci-v8-native' ||
+             matrix.bazel_config == 'ci-macos' && 'ci-macos-native') ||
+            matrix.bazel_config }}
     environment:
       name: bazel
       deployment: false
@@ -196,6 +206,7 @@ jobs:
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
           toolchain: "1.96.0"
+          components: rust-src
 
       - name: Pin installed Cargo binary
         shell: bash
@@ -210,6 +221,8 @@ jobs:
           echo "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"
 
       - name: Build Bazel V8 release pair
+        # The cold Intel/MUSL builds still compiled at the previous two-hour cap.
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 300 || 30 }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
@@ -243,7 +256,7 @@ jobs:
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${BAZEL_CONFIG}"
           }
 
           set +e
@@ -265,7 +278,6 @@ jobs:
 
       - name: Stage release pair
         env:
-          BAZEL_CONFIG: ${{ matrix.bazel_config }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -291,6 +303,8 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        # Preserve the old 30-minute upper bound on the native smoke phase.
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -315,7 +329,7 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -324,6 +338,12 @@ jobs:
             cd codex-rs
             # Use the workspace compiler even inside a registry crate's source tree.
             workspace_toolchain="$(rustup show active-toolchain)"
+            cargo_version="$("${CARGO_1_95}" --version)"
+            rustc_version="$(RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" rustc --version)"
+            if [[ "${cargo_version}" != "cargo 1.96.0 "* || "${rustc_version}" != "rustc 1.96.0 "* ]]; then
+              printf 'Cargo/rustc toolchains differ from pinned 1.96.0: %s / %s\n' "${cargo_version}" "${rustc_version}" >&2
+              exit 1
+            fi
             RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" \
             CARGO_TARGET_DIR="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}" \
             RUSTY_V8_ARCHIVE="${GITHUB_WORKSPACE}/${archive}" \
@@ -342,7 +362,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    # Keep a separate compilation budget for the native Windows source pair.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 240 || matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -359,6 +380,15 @@ jobs:
             target: aarch64-pc-windows-msvc
 
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false
@@ -439,13 +469,14 @@ jobs:
         run: python3 tools/clang/scripts/update.py
 
       - name: Build upstream rusty_v8 sandbox release pair
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 180 || 90 }}
         env:
           SCCACHE_IDLE_TIMEOUT: 0
           TARGET: ${{ matrix.target }}
           V8_FROM_SOURCE: "1"
         shell: bash
         working-directory: upstream-rusty-v8
-        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox
+        run: cargo +1.91.0 build -vv --locked --release --target "${TARGET}" --features v8_enable_sandbox
 
       - name: Stage upstream sandbox release pair
         env:
@@ -460,6 +491,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

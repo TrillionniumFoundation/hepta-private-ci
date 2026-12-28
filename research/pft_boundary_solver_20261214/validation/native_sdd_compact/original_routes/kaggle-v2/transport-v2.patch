@@ -1,0 +1,85 @@
+--- v1/kaggle_sdd_worker.py
++++ v2/kaggle_sdd_worker.py
+@@ -15,7 +15,9 @@
+ import zipfile
+ 
+ 
+-REQUEST_ID = "pft-native-sdd-same-binary-kaggle-cpu-20261214-27970-v1"
++REQUEST_ID = "pft-native-sdd-same-binary-kaggle-cpu-20261214-27970-v2"
++TOTAL_WALL_SECONDS = 300
++PACKAGING_RESERVE_SECONDS = 30
+ BINARY_SHA256 = "3a5d9d1f3d4b036ab7cfe0e0dc7874fbd589475a134ba7115f7e7799e6032399"
+ BINARY_BYTES = 16461792
+ EXPECTED_INPUTS = {'stats_conformance.py': {'bytes': 22383, 'sha256': '1417afb5b8845cf8a9f58353ac7ad063531c71a4e48e060514d7523b9b5b59c2'}, 'STATS_PROTOCOL.zh-CN.md': {'bytes': 5251, 'sha256': '62e6162e8f610d7716d6cb2939509ae522852f81dc3980dbedf4e6e856f93964'}, 'native_input.json': {'bytes': 57164, 'sha256': 'a45fa6d51359b4646752fec185693385e1511bcb1a2f4d302487d90c79216ead'}, 'bad_asymmetric_input.json': {'bytes': 57164, 'sha256': 'cd0e39ecad29705b09e4bbd2e1f810c53ed14bafd09378dfdf07cc4ab93bb49f'}, 'bad_sdd_input.json': {'bytes': 57148, 'sha256': '04fac967b92dd25088823857a8fdd84b3234c6d5ef290c3c04cf85c3c9158853'}, 'expected.json': {'bytes': 8504, 'sha256': 'e20d53d6b29f778a5c9e88d6b39c581b08724e0ddf5f04b653b1c04cef55e4e1'}, 'preparation.json': {'bytes': 911, 'sha256': '0dbfc13a756275a2188c08126e793a9706fe5700413c2a272b1f18a7e53f8e66'}, 'head_sdd_compile.xz': {'bytes': 2418780, 'sha256': '43e92b0729d1a94321ce262ae4146f5aa153355355328927c7606ea5b342dcf5'}}
+@@ -29,6 +31,29 @@
+     with path.open("x", encoding="utf-8") as handle:
+         json.dump(value, handle, ensure_ascii=False, sort_keys=True, indent=2)
+         handle.write("\n")
++
++
++def remaining_timeout(outer_started, stage_limit):
++    remaining = (TOTAL_WALL_SECONDS - PACKAGING_RESERVE_SECONDS
++                 - (time.perf_counter() - outer_started))
++    if remaining <= 0:
++        raise TimeoutError("execution budget exhausted; reserving packaging time")
++    return min(stage_limit, remaining)
++
++
++def qualification_summary(qualification):
++    record = qualification if isinstance(qualification, dict) else {}
++    validation = record.get("validation")
++    runs = record.get("runs")
++    return {
++        "fixture_returncodes": None if not isinstance(runs, dict) else {
++            key: value.get("returncode") for key, value in runs.items()
++            if isinstance(value, dict)
++        },
++        "checks": validation.get("checks") if isinstance(validation, dict) else None,
++        "candidate_head_digest": (validation.get("candidate_head_digest")
++                                  if isinstance(validation, dict) else None),
++    }
+ 
+ 
+ def capture(out, stage, argv, timeout):
+@@ -120,7 +145,8 @@
+             ("abi-readelf", ["readelf", "--file-header", "--program-headers", "--dynamic", "--version-info", str(binary)]),
+             ("abi-ldd", ["ldd", str(binary)]),
+         ]:
+-            observation, stdout, stderr = capture(out, stage, argv, 30)
++            observation, stdout, stderr = capture(
++                out, stage, argv, remaining_timeout(outer_started, 30))
+             stages.append(observation)
+             if stage == "abi-ldd":
+                 text = (stdout + b"\n" + stderr).decode("utf-8", "replace")
+@@ -143,7 +169,7 @@
+         observation, _, _ = capture(out, "qualification", [
+             sys.executable, str(driver), "run", "--fixture", str(fixture),
+             "--binary", str(binary), "--output", str(out / "conformance-results"),
+-        ], 240)
++        ], remaining_timeout(outer_started, 240))
+         stages.append(observation)
+         result_file = out / "conformance-results" / "results.json"
+         if result_file.is_file():
+@@ -165,7 +191,10 @@
+         "inputs_verified": verified, "abi": abi, "stages": stages,
+         "native_qualification_started": binary_started,
+         "binary_sha256": BINARY_SHA256, "binary_bytes": BINARY_BYTES,
+-        "failure": failure, "passed": failure is None and qualification is not None and qualification.get("passed") is True,
++        "failure": failure, "passed": (failure is None and isinstance(qualification, dict)
++                                       and qualification.get("passed") is True),
++        "total_wall_seconds": TOTAL_WALL_SECONDS,
++        "packaging_reserve_seconds": PACKAGING_RESERVE_SECONDS,
+         "prepare_executed": False, "compiler_executed": False, "gpu_used": False,
+         "thresholds_changed": False, "consumer_rerun": False, "model_adopted": False,
+     }
+@@ -193,9 +222,7 @@
+         "binary_sha256": BINARY_SHA256, "binary_bytes": BINARY_BYTES,
+         "abi_passed": None if abi is None else abi.get("passed"),
+         "native_qualification_started": binary_started,
+-        "fixture_returncodes": None if qualification is None else {key: value["returncode"] for key, value in qualification["runs"].items()},
+-        "checks": None if qualification is None else qualification["validation"]["checks"],
+-        "candidate_head_digest": None if qualification is None else qualification["validation"]["candidate_head_digest"],
++        **qualification_summary(qualification),
+         "scope": "Same frozen native binary and three stats-only fixtures on a second platform; no additional model or training experiment.",
+     }
+     write_json(root / "sdd_native_summary.json", summary)

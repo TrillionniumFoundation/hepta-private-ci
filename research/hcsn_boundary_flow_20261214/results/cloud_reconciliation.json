@@ -1,0 +1,270 @@
+{
+  "schema": "hcsn.runtime.reconciliation.observation.v1",
+  "controller_job_id": "1a274447745-10ced-1881a",
+  "controller_request_digest": "ffe6fead620955c2bfe29392bd011b455726a036f8240d0f1c6540f48032db51",
+  "controller_status": {
+    "at_unix_ms": 1797247087969,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a274447745-10ced-1881a",
+    "launch_nonce": "4e62445fc3ed32524e082674d501e751",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3428,
+        "stored": 3428
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "result": {
+    "observed_utc": "2026-12-14T11:16:15.497405+00:00",
+    "launcher_exists": true,
+    "operations": [
+      {
+        "argv": [
+          "inspect",
+          "--request-id",
+          "hcsn-adaptive-field-gpu-20261214-v1"
+        ],
+        "exit_code": 0,
+        "stdout_bytes": 3537,
+        "stdout_sha256": "162fb5e79e7173a311b0818a3f2a184586f34ae109c3c59210618b9661c641b8",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result": {
+          "ok": true,
+          "result": {
+            "account": "qiqian",
+            "digest": "e32b807d59dd907bba4263172cafee5b82b6fd6c2e7d1f78e7fa2162bba737d5",
+            "effects": {
+              "submit": {
+                "at": "2026-12-14T08:35:43.936618+00:00",
+                "error_code": "HTTP_ERROR",
+                "status": "unknown"
+              }
+            },
+            "evaluation": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "qiqian",
+                  "authenticated": true,
+                  "blockers": [],
+                  "completed_at": "2026-12-14T08:33:14.682123+00:00",
+                  "notebook_scope_ready": false,
+                  "observed_at": "2026-12-14T08:33:08.279217+00:00",
+                  "provider": "kaggle",
+                  "ready": true,
+                  "resource": {
+                    "accelerator": "T4",
+                    "eligible": true,
+                    "remaining_seconds": 103795.57
+                  },
+                  "submission_ready": true,
+                  "submission_route": "SaveKernel.targetless-new-title.v1"
+                }
+              ],
+              "elapsed_seconds": 6.404,
+              "observed_at": "2026-12-14T08:33:14.682786+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            },
+            "provider": "kaggle",
+            "provider_request_id": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+            "provision_key": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+            "request_id": "hcsn-adaptive-field-gpu-20261214-v1",
+            "schema": "hepta-compute-job-v1",
+            "state": "RECONCILIATION_REQUIRED"
+          }
+        }
+      },
+      {
+        "argv": [
+          "collect",
+          "--request-id",
+          "hcsn-adaptive-field-gpu-20261214-v1",
+          "--max-bytes",
+          "65536"
+        ],
+        "exit_code": 2,
+        "stdout_bytes": 3674,
+        "stdout_sha256": "8eb52f82d1f673f04eb81fa7e0db31e15ffa5eece509eeb38c05ea04d0837f6f",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result": {
+          "error": {
+            "code": "REMOTE_COMPLETION_UNCONFIRMED"
+          },
+          "ok": false
+        }
+      },
+      {
+        "argv": [
+          "inspect",
+          "--request-id",
+          "hcsn-adaptive-field-gpu-20261214-v1"
+        ],
+        "exit_code": 0,
+        "stdout_bytes": 3693,
+        "stdout_sha256": "d2f8fb6e07350484830ad5798eeb1ab6f1004adbc3c81bc49ad3e9692a278cbc",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result": {
+          "ok": true,
+          "result": {
+            "account": "qiqian",
+            "digest": "e32b807d59dd907bba4263172cafee5b82b6fd6c2e7d1f78e7fa2162bba737d5",
+            "effects": {
+              "submit": {
+                "at": "2026-12-14T08:35:43.936618+00:00",
+                "error_code": "HTTP_ERROR",
+                "status": "unknown"
+              }
+            },
+            "evaluation": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "qiqian",
+                  "authenticated": true,
+                  "blockers": [],
+                  "completed_at": "2026-12-14T08:33:14.682123+00:00",
+                  "notebook_scope_ready": false,
+                  "observed_at": "2026-12-14T08:33:08.279217+00:00",
+                  "provider": "kaggle",
+                  "ready": true,
+                  "resource": {
+                    "accelerator": "T4",
+                    "eligible": true,
+                    "remaining_seconds": 103795.57
+                  },
+                  "submission_ready": true,
+                  "submission_route": "SaveKernel.targetless-new-title.v1"
+                }
+              ],
+              "elapsed_seconds": 6.404,
+              "observed_at": "2026-12-14T08:33:14.682786+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            },
+            "provider": "kaggle",
+            "provider_request_id": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+            "provision_key": "hc-3ee3be2c7f55d49edf674314b8a9a7d98e52758e",
+            "request_id": "hcsn-adaptive-field-gpu-20261214-v1",
+            "schema": "hepta-compute-job-v1",
+            "state": "RECONCILIATION_REQUIRED"
+          }
+        }
+      }
+    ]
+  },
+  "rog_python_packages": {
+    "system": {
+      "home": "<rog-home>",
+      "executable": "/usr/bin/python3",
+      "version": "3.14.4",
+      "modules": {
+        "torch": false,
+        "numpy": true,
+        "scipy": true
+      },
+      "commands": {
+        "python": "/usr/local/bin/python",
+        "python3": "/usr/bin/python3",
+        "uv": null,
+        "nvidia-smi": null
+      },
+      "candidate_dirs": [
+        ".hepta-runtime-successor-r6-20261014",
+        ".venvs",
+        "HeptaRuntimeTasks",
+        "chain-ccee9c-b09-torch-wheel-acquisition-once-v1",
+        "chain-ccee9c-b09-torch-wheel-acquisition-preparation-v1",
+        "hepta-runtime-gpu-image-262e72-20261209",
+        "hepta-runtime-obs-20261202-a0c846c577cc",
+        "heptatorch-independent-i16-20261116",
+        "ndu-torch-head-cpu-20261213-smoke001"
+      ]
+    },
+    "interpreters": {
+      "venv_dirs": [
+        "rocm10"
+      ],
+      "interpreters": [
+        {
+          "path": "/usr/local/bin/python",
+          "exit_code": 0,
+          "result": {
+            "executable": "/usr/local/bin/python",
+            "version": "3.14.4",
+            "modules": {
+              "torch": false,
+              "numpy": true,
+              "scipy": true
+            }
+          }
+        },
+        {
+          "path": "<rog-home>/.venvs/rocm10/bin/python",
+          "exit_code": 0,
+          "result": {
+            "executable": "<rog-home>/.venvs/rocm10/bin/python",
+            "version": "3.14.4",
+            "modules": {
+              "torch": true,
+              "numpy": true,
+              "scipy": false
+            }
+          }
+        }
+      ]
+    },
+    "torch_actual_import": {
+      "python": "3.14.4",
+      "torch": "2.13.0+rocm10.0.0",
+      "numpy": "2.5.2",
+      "hip_build": "7.15.26333",
+      "cuda_build": null,
+      "gpu_probe_performed": false,
+      "training_started": false
+    }
+  },
+  "interpretation": {
+    "original_request_predates_this_round": true,
+    "new_submission_attempted": false,
+    "scientific_pass_or_fail_observed": false,
+    "controller_success_is_scientific_success": false,
+    "colab_old_smoke_state": "RETIRED_REMOTE_ABSENT"
+  },
+  "new_independent_tasks": {
+    "kaggle_v1": "cloud_crosscheck_receipt.json",
+    "kaggle_v2": "cloud_crosscheck_v2_receipt.json",
+    "rocm_failed_v1": "cloud_crosscheck_rocm_v1_receipt.json",
+    "rocm_qualified_v2": "cloud_crosscheck_rocm_v2_receipt.json",
+    "old_unknown_not_reexecuted": true,
+    "new_tasks_are_not_a_resolution_of_old_unknown": true
+  }
+}

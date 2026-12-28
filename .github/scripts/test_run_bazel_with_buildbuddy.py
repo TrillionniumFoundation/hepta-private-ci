@@ -66,7 +66,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             "GITHUB_REPOSITORY": repository,
         }
 
-    def test_keyless_invocation_drops_remote_ci_configuration(self) -> None:
+    def test_keyless_invocation_keeps_local_ci_configuration(self) -> None:
         self.assertIsNone(
             run_bazel_with_buildbuddy.remote_config(
                 ["build", "--config=ci-linux", "//codex-rs/cli:codex"],
@@ -78,7 +78,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 ["build", "--config=ci-linux", "--", "//codex-rs/cli:codex"],
                 {},
             ),
-            ["build", "--", "//codex-rs/cli:codex"],
+            ["build", "--config=ci-bazel", "--", "//codex-rs/cli:codex"],
         )
 
     def test_program_arguments_after_separator_do_not_select_or_lose_rbe(self) -> None:
@@ -187,6 +187,44 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
+    def test_native_test_runner_strategies_keep_availability_and_exact_arguments(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for strategy in ("TestRunner=local", "TestRunner=sandboxed"):
+            for options in ([f"--strategy={strategy}"], ["--strategy", strategy]):
+                with self.subTest(strategy=strategy, options=options):
+                    args = [
+                        "test",
+                        "--config=ci-linux-native",
+                        *options,
+                        "--nocache_test_results",
+                        "--",
+                        "//codex-rs/core:core-all-test",
+                    ]
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
+                        [
+                            args[0],
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.remote_config(
+                            ["test", "--config=ci-linux", *options], env
+                        ),
+                        "buildbuddy-generic-rbe",
+                    )
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",
@@ -231,6 +269,20 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ["--noremote_local_fallback"],
             ["--experimental_remote_require_cached"],
             ["--strategy=TestRunner=remote"],
+            ["--strategy", "TestRunner=remote"],
+            ["--strategy=TestRunner=dynamic"],
+            ["--strategy=TestRunner=local,remote"],
+            ["--strategy=CppCompile=local"],
+            ["--strategy=TestRunner="],
+            ["--strategy="],
+            ["--strategy"],
+            ["--strategy", "--"],
+            ["--strategy=TestRunner=local", "--strategy=TestRunner=remote"],
+            ["--strategy=TestRunner=remote", "--strategy=TestRunner=sandboxed"],
+            ["--strategy=TestRunner=local", "--remote_executor=grpcs://caller.example"],
+            ["--strategy=TestRunner=local", "--config=custom"],
+            ["--strategy_regexp=.*=local"],
+            ["--genrule_strategy=local"],
             ["--spawn_strategy", "remote"],
         ):
             with self.subTest(options=options):
@@ -381,6 +433,51 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ],
         )
 
+    def test_native_disk_cache_follows_ci_config_and_preserves_remote_policy(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-token",
+            "BAZEL_DISK_CACHE": "/tmp/owned build cache",
+        }
+        command = run_bazel_with_buildbuddy.bazel_command(
+            "build",
+            "--config=ci-linux-native",
+            "--config=argument-comment-lint",
+            "--",
+            "//codex-rs/...",
+            env=env,
+        )
+        self.assertIn("--config=buildbuddy-generic-native", command)
+        self.assertIn("--remote_header=x-buildbuddy-api-key=test-token", command)
+        cache_arg = "--disk_cache=/tmp/owned build cache"
+        self.assertGreater(
+            command.index(cache_arg), command.index("--config=ci-linux-native")
+        )
+        self.assertLess(command.index(cache_arg), command.index("--"))
+        self.assertEqual(command[command.index("--") + 1 :], ["//codex-rs/..."])
+
+    def test_caller_disk_cache_settings_override_environment_default(self) -> None:
+        for settings in (
+            ["--disk_cache="],
+            ["--disk_cache", ""],
+            ["--disk_cache", "/caller cache"],
+        ):
+            with self.subTest(settings=settings):
+                command = run_bazel_with_buildbuddy.bazel_command(
+                    "build",
+                    *settings,
+                    "--",
+                    "//codex-rs/...",
+                    env={"BAZEL_DISK_CACHE": "/tmp/default-cache"},
+                )
+                self.assertEqual(
+                    command, ["bazel", "build", *settings, "--", "//codex-rs/..."]
+                )
+
     def test_main_preserves_spaced_argument_and_child_exit_status(self) -> None:
         spaced_arg = (
             r"--test_env=PATH=C:\Program Files\PowerShell\7;C:\Program Files\Git\bin"
@@ -409,6 +506,61 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
         )
 
         self.assertEqual(result.returncode, 37, result.stderr)
+
+    def test_buildbuddy_wrapper_is_executable_on_posix(self) -> None:
+        if os.name == "nt":
+            self.skipTest("POSIX executable mode is not represented by Windows ACLs")
+        script = Path(run_bazel_with_buildbuddy.__file__)
+        self.assertTrue(os.access(script, os.X_OK), f"{script} must be executable")
+
+    def test_private_native_v8_preserves_every_linux_pair_and_keyless_arguments(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+            "CODEX_BAZEL_BIN": "test-bazel",
+        }
+        for platform, target, cpu in (
+            ("linux_amd64", "x86_64-unknown-linux-gnu", "x64"),
+            ("linux_arm64", "aarch64-unknown-linux-gnu", "arm64"),
+            ("linux_amd64_musl", "x86_64-unknown-linux-musl", "x64"),
+            ("linux_arm64_musl", "aarch64-unknown-linux-musl", "arm64"),
+        ):
+            for sandbox in (False, True):
+                with self.subTest(target=target, sandbox=sandbox):
+                    kind = "sandbox_release_pair" if sandbox else "release_pair"
+                    suffix = target.replace("-", "_")
+                    args = [
+                        "--noexperimental_remote_repo_contents_cache",
+                        "build",
+                        f"--platforms=@llvm//platforms:{platform}",
+                        "--config=rusty-v8-upstream-libcxx",
+                        f"--config=v8-target-{cpu}",
+                        f"//third_party/v8:rusty_v8_{kind}_{suffix}",
+                        "--build_metadata=COMMIT_SHA=frozen-test-head",
+                    ]
+                    if not sandbox:
+                        args.append("--config=v8-release-compat")
+                    args.append("--config=ci-v8-native")
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_command(*args, env=env),
+                        [
+                            "test-bazel",
+                            *args[:2],
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[2:],
+                        ],
+                    )
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_command(
+                            *args, env=env | {"BUILDBUDDY_API_KEY": ""}
+                        ),
+                        ["test-bazel", *args],
+                    )
 
 
 if __name__ == "__main__":

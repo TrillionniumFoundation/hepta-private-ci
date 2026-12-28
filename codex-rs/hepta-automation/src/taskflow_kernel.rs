@@ -350,6 +350,7 @@ fn apply_replay_transition(
     transition: &TaskFlowTransition,
     recorded_at_ms: u64,
 ) -> Result<(), TaskFlowError> {
+    transition.validate_wait_evidence()?;
     match transition {
         TaskFlowTransition::Start => {
             if state.state != TaskFlowRunState::Queued || state.cancel_requested {
@@ -359,7 +360,10 @@ fn apply_replay_transition(
             }
             state.state = TaskFlowRunState::Running;
         }
-        TaskFlowTransition::Wait { token, resume_node } => {
+        TaskFlowTransition::Wait { token, resume_node }
+        | TaskFlowTransition::WaitWithEvidence {
+            token, resume_node, ..
+        } => {
             if state.state != TaskFlowRunState::Running {
                 return Err(invalid_transition("wait requires running state"));
             }
@@ -453,6 +457,19 @@ fn apply_replay_transition(
             state.state = TaskFlowRunState::Cancelled;
             state.terminal_reason = Some(reason.clone());
         }
+        TaskFlowTransition::CancelPendingEffect { reason } => {
+            if is_terminal_state(state.state) {
+                return Err(invalid_transition(
+                    "terminal run cannot accept pending cancellation",
+                ));
+            }
+            validate_text(reason, "cancel reason")?;
+            state.cancel_requested = true;
+            state.state = TaskFlowRunState::Indeterminate;
+            state.terminal_reason = Some(reason.clone());
+            state.wait_token = None;
+            state.retry_at_ms = None;
+        }
         TaskFlowTransition::Succeed { output_digest } => {
             if !matches!(
                 state.state,
@@ -537,11 +554,13 @@ fn transition_name(transition: &TaskFlowTransition) -> &'static str {
     match transition {
         TaskFlowTransition::Start => "started",
         TaskFlowTransition::Wait { .. } => "waiting",
+        TaskFlowTransition::WaitWithEvidence { .. } => "waiting_with_evidence",
         TaskFlowTransition::Resume { .. } => "resumed",
         TaskFlowTransition::Retry { .. } => "retry_scheduled",
         TaskFlowTransition::RequeueProvenAbsent { .. } => "requeued_proven_absent",
         TaskFlowTransition::CancelProvenAbsent { .. } => "cancelled_proven_absent",
         TaskFlowTransition::Cancel { .. } => "cancelled",
+        TaskFlowTransition::CancelPendingEffect { .. } => "cancel_pending_effect",
         TaskFlowTransition::Succeed { .. } => "succeeded",
         TaskFlowTransition::Fail { .. } => "failed",
         TaskFlowTransition::Indeterminate { .. } => "indeterminate",

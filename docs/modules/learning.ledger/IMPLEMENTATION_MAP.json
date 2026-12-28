@@ -34,7 +34,7 @@
       "designOperation": "durable_run_start_journal",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "adf96585c3efb947e35ae73cc096ca1d18d40a78"
+      "sourceBlob": "d3efe534f1585cbd812da7659fa18e205af8ab87"
     },
     {
       "operation": "append_decision",
@@ -67,7 +67,7 @@
           "symbol": "LearningEvidenceVerifierV1"
         }
       ],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "append_outcome",
@@ -83,7 +83,7 @@
       "designOperation": "append_outcome",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "append_credit_batch",
@@ -100,7 +100,7 @@
       "designOperation": "append_credit_batch",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "append_unlearning",
@@ -116,7 +116,7 @@
       "designOperation": "append_unlearning",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "freeze_dataset",
@@ -131,7 +131,7 @@
       "designOperation": "freeze_dataset",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "revalidate_dataset_snapshot",
@@ -146,7 +146,7 @@
       "designOperation": "revalidate_dataset_snapshot",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "rotate_segment",
@@ -162,7 +162,7 @@
       "designOperation": "rotate_segment",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "ledger_witness_store",
@@ -178,7 +178,7 @@
       "designOperation": "ledger_witness_store",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "ba44274288e20aa82a9fbb49967d6b520ae07d3c"
+      "sourceBlob": "5e2d670c9ca578eebd2fc9c852a81ef54bf9644b"
     },
     {
       "operation": "activate_learning_trust",
@@ -206,7 +206,7 @@
           "symbol": "LearningEvidenceVerifierV1"
         }
       ],
-      "sourceBlob": "4a077f8f9601b0ca1dc5973c044da2201b8c6686"
+      "sourceBlob": "8178658aa494314e8c4b9cad82404e19114ae0cc"
     },
     {
       "operation": "canonical_protocol_adapters",
@@ -251,7 +251,7 @@
       "designOperation": "validate_candidate_set_completeness",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "2bd6de5896b2cf1db2a65d82aeb3046dfa1a36af"
+      "sourceBlob": "fd27b8490d672106d5536ea20cff07273fb94870"
     },
     {
       "operation": "sync_directory_handle",
@@ -266,7 +266,7 @@
       "designOperation": "sync_directory_handle",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "LedgerWriter::rotate_trust",
@@ -280,7 +280,7 @@
         "codex-rs/hepta-learning-ledger/src/production_tests.rs"
       ],
       "delegatedCallees": [],
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "operation": "measure_ledger_recovery_work",
@@ -309,11 +309,45 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
-      "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+      "sourceBlob": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
+    },
+    {
+      "operation": "historical_decision_receipt",
+      "designOperation": "historical_decision_receipt",
+      "nativeSymbol": "LedgerWriter::historical_decision_receipt",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_retained_fact_observation_not_current_admission",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred.",
+      "sourcePathExists": true,
+      "sourceBlob": "7e8833a7bd438ca4b57c4ecf3dbaab4f5a29a028"
+    },
+    {
+      "operation": "historical_outcome_receipt",
+      "designOperation": "historical_outcome_receipt",
+      "nativeSymbol": "LedgerWriter::historical_outcome_receipt",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "mappingClass": "owner_native",
+      "state": "source_implemented_retained_fact_observation_not_current_admission",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs"
+      ],
+      "sourceSemantics": "Compares the exact original signed event and predecessor against the existing verified ledger/witness; distinguishes acknowledged from committed-unacknowledged. No append, witness advance, new authority or current eligibility is inferred.",
+      "sourcePathExists": true,
+      "sourceBlob": "7e8833a7bd438ca4b57c4ecf3dbaab4f5a29a028"
     }
   ],
   "repositoryControlledGaps": [
-    "Bind the durable run-start owner to the authenticated canonical objective/product producer and current-trust Agentd consumer; raw retained records are not self-authenticating current evidence.",
+    "The configured Agentd path now retains complete original RunStart provenance and uses current-trust admission; raw retained records remain non-authorizing. Default provider provisioning and selected live-host composition are still outside this source mapping.",
     "Keep restart recovery non-redispatchable after possible external dispatch and reconcile terminal observations through the existing execution owner.",
     "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
   ],
@@ -390,6 +424,12 @@
       "state": "source_composed_authenticated_terminal_closure_live_daemon_binding_pending",
       "sourcePath": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
       "nativeSymbol": "append_outcome_credit_v2"
+    },
+    {
+      "state": "source_composed_explicit_configured_policy_decision_default_provider_absent",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "nativeSymbol": "AgentdIntelligenceLearningHostV1::record_policy_decision",
+      "sourceSemantics": "Uses the same writer as the inference sink; rechecks current prepared proof and original RunStart admission after waiting. The durable outbox is recording/recovery state, not a second ledger writer."
     }
   ],
   "crossLaneRepositoryDependencies": [
@@ -399,8 +439,16 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
+      "object": "ca45e0e9f5923be6d7e1e140ae716c26c3b5af06"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
+      "object": "4b7b487da07a8571ba3c2f30d7e4245529ef23b7"
+    },
+    {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
-      "object": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28"
+      "object": "2259fa977ae4786cf6a873a7050f994a33b390fd"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
@@ -408,27 +456,27 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
-      "object": "d5bb2fcd262feead81536add997f5dd66917b90a"
+      "object": "94e4875662d97a1746ac472c4b5d66b39f3c5686"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
-      "object": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456"
+      "object": "4fc5e7b5264f13cf3896843bbc2978261a8f7789"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
-      "object": "b46598498d827b7bff37c46fe50029c35d6bf77f"
+      "object": "ae93679428c7f692dbda11a709addcaafec41bc7"
     },
     {
       "path": "codex-rs/hepta-learning-ledger",
-      "object": "2651852344baa58d2457121a4f246d4b5bf66b64"
+      "object": "3068bfb72987ff071c75864a6ffaec9a437d04e7"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
-      "object": "2bd6de5896b2cf1db2a65d82aeb3046dfa1a36af"
+      "object": "fd27b8490d672106d5536ea20cff07273fb94870"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/causal_v2_tests.rs",
-      "object": "a431b5dd2a92743068c331edd17cfc16acec2fc5"
+      "object": "7652e1692d8caa87211e8fda16988fb4b27aa951"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
@@ -436,23 +484,31 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/checkpoint_tests.rs",
-      "object": "25d5c9dfe53127fd6be104198d8b505a5197eeb2"
+      "object": "24d3d9b3b43c1dfb629d08044400975212ee0502"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/durable.rs",
-      "object": "5341095ea62c2738bec3ddacdf7974daa8698a53"
+      "object": "bb370de6b385f3f1ed0aad843ab64935bc5f2122"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "object": "7e8833a7bd438ca4b57c4ecf3dbaab4f5a29a028"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+      "object": "e07a1525fa8a8f10a480a90e0abc716c38e9deff"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
-      "object": "b8382d432d2aeec3644498a19c86156f887dfb3b"
+      "object": "c9f7ebcc0736aa1c1aead4a707c499ad860b1796"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production.rs",
-      "object": "9b45e099134fb06df367fd13eac87f06f26f4980"
+      "object": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
-      "object": "db99394dce5e97d1e229b0824374ecc9e083a407"
+      "object": "1b92d08fbf854020b0ac122d2807d46a300343d6"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/protocol.rs",
@@ -460,7 +516,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/protocol_tests.rs",
-      "object": "c8329feabf126ea1f50441cb3d8809df2eb28ee5"
+      "object": "93f2ae10cd6212c63318b4f336e4c258aabc7496"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/recovery_work.rs",
@@ -468,11 +524,11 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
-      "object": "850b31715a08f8221c5aab91686a5e44e5e17cd8"
+      "object": "d3efe534f1585cbd812da7659fa18e205af8ab87"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
-      "object": "2d45cdb87dbee3d10858f7ea6d61ac91b1efbd4c"
+      "object": "2079320d9fea71f2b228283f0ae9d7c7b07265f4"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/segments.rs",
@@ -480,27 +536,63 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
-      "object": "979019c0a447e0c7e61a730024d31e4e0873524b"
+      "object": "7343d28e2a5ddea25eddd30488ac7f50e5491eea"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/trust_distribution.rs",
-      "object": "4a077f8f9601b0ca1dc5973c044da2201b8c6686"
+      "object": "8178658aa494314e8c4b9cad82404e19114ae0cc"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/trust_distribution_tests.rs",
-      "object": "dc41111ed5077df4abe9210fae43a090a4f9e16e"
+      "object": "cbf430ec623cb3768c53d1f95cbbed026f4071f7"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
-      "object": "af0c935c3a3a0a7641e2e2d1a8c079811679a662"
+      "object": "5e2d670c9ca578eebd2fc9c852a81ef54bf9644b"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
-      "object": "df04fee5daa91f7d03648422b058a94b4661b3d7"
+      "object": "fdeeb723abc73672dee4eb4a73817f1fadbc761a"
     },
     {
       "path": "docs/modules/learning.ledger/TECHNICAL.md",
-      "object": "9ddcc6bf01d6ce9a61a804f0c38fdbfa3d690d54"
+      "object": "a19fef7f35d50f755bd50a74e658b3727b469cab"
     }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "17f4cde8f6075c0e9da4759527353c352d574379",
+    "tree": "45cee3bfbb68d0c824e516149fc5f33a57cddd44"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+    "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+    "codex-rs/hepta-learning-ledger",
+    "codex-rs/hepta-learning-ledger/src/causal_v2.rs",
+    "codex-rs/hepta-learning-ledger/src/causal_v2_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
+    "codex-rs/hepta-learning-ledger/src/checkpoint_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/durable.rs",
+    "codex-rs/hepta-learning-ledger/src/ledger_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/production.rs",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/protocol.rs",
+    "codex-rs/hepta-learning-ledger/src/protocol_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/recovery_work.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start.rs",
+    "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/segments.rs",
+    "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+    "codex-rs/hepta-learning-ledger/src/trust_distribution.rs",
+    "codex-rs/hepta-learning-ledger/src/trust_distribution_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/witness.rs",
+    "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+    "docs/modules/learning.ledger/TECHNICAL.md"
   ]
 }

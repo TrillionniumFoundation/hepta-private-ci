@@ -1,0 +1,233 @@
+{
+  "schema": "hcsn-moving-boundary-comparison-v1",
+  "exact_arithmetic_checks_pass": true,
+  "checks": {
+    "same_table_bounds": true,
+    "positive_liquidity_half": true,
+    "whole_amplitude_box_inside_table": true,
+    "fixed_amplitude_inside_box": true,
+    "fixed_eta_inside_box": true,
+    "nonconstant_boundary": true,
+    "positive_speed_bound": true,
+    "fixed_speed_within_whole_box": true
+  },
+  "protocol_sha256": "6a358bfe3cac38e2d013d95df5c0ba60274ff648b010ce2a0cea94a1a7457795",
+  "source_sha256": {
+    "theory/moving_boundary_bounds.py": "3ccfebab804c790f15f3dd9a0c0715f663a4594180862658bf9d5def4518b393",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "bounds": {
+    "beta_liquidity_derivative_abs": {
+      "numerator": "175511314429774957227137591013",
+      "denominator": "20282409603651688438345760768",
+      "display_only": 8.653375898600112
+    },
+    "boundary_z_abs_whole_box": {
+      "numerator": "99151876666871759475510831518641471716150615",
+      "denominator": "23384026197294467460446391462771042436480237568",
+      "display_only": 0.004240154190314055
+    },
+    "z_speed_abs_whole_box": {
+      "numerator": "126562235926786417680823324990505",
+      "denominator": "40564819207303340847894502572032",
+      "display_only": 3.1199999999999997
+    },
+    "boundary_speed_abs_whole_box": {
+      "numerator": "12548883207296252920023969517890293177703298742258905419610072131150024910575",
+      "denominator": "948568795032095115408226857648664924478209183744386051771999732585714392498176",
+      "display_only": 0.01322928107377985
+    },
+    "boundary_speed_abs_fixed_encoder": {
+      "numerator": "95610538722257170246396722317682583568648450214220032961647282378496270873449",
+      "denominator": "15177100720513521846531629722378638791651346939910176828351995721371430279970816",
+      "display_only": 0.006299657654180881
+    }
+  },
+  "endpoint_illustrations_binary64": [
+    {
+      "x": 0.01,
+      "time": 0.25,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.9165436052628941,
+        0.918024460897533,
+        0.9194903214170189
+      ],
+      "discounted_lower_static_upper": [
+        0.9154983343951162,
+        0.9169773403113007,
+        0.9184414448777503
+      ],
+      "uniform_absolute_error_upper_display": 0.00314982882709044,
+      "relative_recovery_change_upper_display": 0.0015761552425645517
+    },
+    {
+      "x": 0.01,
+      "time": 1.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.9560941594768573,
+        0.9576784023193121,
+        0.9592282009572326
+      ],
+      "discounted_lower_static_upper": [
+        0.9538827018422773,
+        0.9554618481245926,
+        0.9570073118123755
+      ],
+      "uniform_absolute_error_upper_display": 0.00314982882709044,
+      "relative_recovery_change_upper_display": 0.006319542230873176
+    },
+    {
+      "x": 0.01,
+      "time": 4.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.9758143190171442,
+        0.9775115686349235,
+        0.9791355292056811
+      ],
+      "discounted_lower_static_upper": [
+        0.9713957260437224,
+        0.9730738004814372,
+        0.9746843716298246
+      ],
+      "uniform_absolute_error_upper_display": 0.00314982882709044,
+      "relative_recovery_change_upper_display": 0.0255187997269477
+    },
+    {
+      "x": 0.05,
+      "time": 0.25,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.6044687786870442,
+        0.6093486090031481,
+        0.6142190076179057
+      ],
+      "discounted_lower_static_upper": [
+        0.6015739768736401,
+        0.606430152247083,
+        0.6112770743432168
+      ],
+      "uniform_absolute_error_upper_display": 0.015749144135452198,
+      "relative_recovery_change_upper_display": 0.0015761552425645517
+    },
+    {
+      "x": 0.05,
+      "time": 1.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.785934883647122,
+        0.7924407535847711,
+        0.7988592200605125
+      ],
+      "discounted_lower_static_upper": [
+        0.7776366429389743,
+        0.7840695154191839,
+        0.7904179155521384
+      ],
+      "uniform_absolute_error_upper_display": 0.015749144135452198,
+      "relative_recovery_change_upper_display": 0.006319542230873176
+    },
+    {
+      "x": 0.05,
+      "time": 4.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.8812593114226304,
+        0.8889182973017382,
+        0.8963100205740662
+      ],
+      "discounted_lower_static_upper": [
+        0.8622669847378978,
+        0.8697166339466721,
+        0.8769253607576344
+      ],
+      "uniform_absolute_error_upper_display": 0.015749144135452198,
+      "relative_recovery_change_upper_display": 0.0255187997269477
+    },
+    {
+      "x": 0.2,
+      "time": 0.25,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.04191317120734218,
+        0.0432710953232769,
+        0.04466474442048941
+      ],
+      "discounted_lower_static_upper": [
+        0.041446663279771506,
+        0.04278946334475629,
+        0.044167595013985574
+      ],
+      "uniform_absolute_error_upper_display": 0.06299657654180879,
+      "relative_recovery_change_upper_display": 0.0015761552425645517
+    },
+    {
+      "x": 0.2,
+      "time": 1.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.29196644376650427,
+        0.3016370400440956,
+        0.31146570107063537
+      ],
+      "discounted_lower_static_upper": [
+        0.2829430745230467,
+        0.2923127086481364,
+        0.3018364189792382
+      ],
+      "uniform_absolute_error_upper_display": 0.06299657654180879,
+      "relative_recovery_change_upper_display": 0.006319542230873176
+    },
+    {
+      "x": 0.2,
+      "time": 4.0,
+      "drift": 0.01,
+      "sigma": 0.2,
+      "rate": 0.06,
+      "speed_bound_display": 0.006299657654180881,
+      "first_passage_lower_static_upper": [
+        0.5663655635365865,
+        0.5860404193827156,
+        0.6056301892192599
+      ],
+      "discounted_lower_static_upper": [
+        0.5254280617798028,
+        0.5436172029314497,
+        0.5617545910149793
+      ],
+      "uniform_absolute_error_upper_display": 0.06299657654180879,
+      "relative_recovery_change_upper_display": 0.0255187997269477
+    }
+  ],
+  "scope": "Exact rational Chebyshev derivative and ODE-domain boundary-speed bounds. The stochastic comparison requires a pathwise finite-variation boundary-speed bound on the whole horizon, or an explicit exit probability allowance. Gaussian endpoints are binary64 illustrations, not interval endpoint enclosures. These are first-passage and debt-price comparison theorems, not a change of the frozen neuronal debt-loss channel semantics.",
+  "simulated_trajectories": 0,
+  "new_training_runs": 0,
+  "current_debt_loss_R_identified_with_first_passage": false,
+  "stochastic_state_box_invariance_proven": false
+}

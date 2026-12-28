@@ -1,0 +1,4465 @@
+{
+  "after_policy_state": {
+    "binding_digest": "79b01d375535d528b98cf09cf71c894d524a2e61080c8f12fdd3e409d0d10a44",
+    "cell_id": "mem",
+    "cursor": 1,
+    "eligibility": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "state_digest": "aa0897a147b7a85b026f11a2c870360de17a8d1c74026ad5dc97e77adde974c9"
+  },
+  "final_state": {
+    "binding_digest": "6bfac53cde723a03c2064ea0f377b5101a209279979b92d6e56793ead2062f0b",
+    "cell_id": "mem",
+    "cursor": 2,
+    "eligibility": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "state_digest": "21bad516a2fbd4dab838073bda7b5655fc179a15e6cfbaf139f78b2f5723a38b"
+  },
+  "initial_feedback": {
+    "raw_score": {
+      "input_sha256": "5a98c2f01eb2a1cbb56997cfe157cb55559bd2d4e3e7a7ee8689c50c7c4bf722",
+      "l1_norm": 29200377,
+      "native_identity": {
+        "abi": "HBSQ24V1",
+        "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+        "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+        "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+        "schema": "hepta.cell.logit-score-native.v1",
+        "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+      },
+      "output_sha256": "d49e3aceea9594604a1ebbf4aafe3a235c50c076e4b7b98f3aa0df17fb3435d2",
+      "sampled_probability_q24": 8388608,
+      "scores": [
+        3362866,
+        5027443,
+        -11727082,
+        694378,
+        -8388608
+      ]
+    },
+    "state": {
+      "binding_digest": "51bbc9245832be26a26aaa2ae1d4c39aee254ea2285494fee5bde6a820957df4",
+      "cell_id": "mem",
+      "cursor": 1,
+      "eligibility": [
+        3362866,
+        5027443,
+        -11727082,
+        694378,
+        -8388608
+      ],
+      "state_digest": "9012db6f9dec9302df16fad0ba4b15821c581456960ffed1f42251a344af9535"
+    },
+    "trace": {
+      "binding_digest": "51bbc9245832be26a26aaa2ae1d4c39aee254ea2285494fee5bde6a820957df4",
+      "cursor": 1,
+      "eligibility": [
+        3362866,
+        5027443,
+        -11727082,
+        694378,
+        -8388608
+      ],
+      "input_digest": "349385e04c2213a109acaef8b32386d1ae0a2945ab81486ebd3d0ccb1a9432e5",
+      "input_frame_digest": "3e572b4befbc0e5743bcc5f3e0384c6c3f027e09c2bf7937e58d1fb238bb92a6",
+      "invocation_id": "parent:trace:0",
+      "native_identity": {
+        "abi": "HVEQ24V1",
+        "archive_sha256": "f2be5efefd46af56edf839209dd779bcb06cd6e2f9d2e564056326afc9f6f633",
+        "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+        "core_sha256": "1c027348118be1b192946f1903711c1eb63e5336a9310bd733418d3fab71f64f",
+        "machine_sha256": "eb631b5455d79078a891ab6903b7d6b71cd90cad50ee55bf139fb5c1fea80549",
+        "manifest_sha256": "9a4a5fa4d7f75a1d3e790ed348b1f8b98f09d4b230ed63f164652cf9a82480a7",
+        "reused_artifact": true,
+        "schema": "hepta.cell.native-state-identity.v1",
+        "source_commit": "0ca91ec289ab7440ec02099547adbe69af352c4e",
+        "source_sha256": "9e3e3215117eb24aa1226f2723210534092af2d5d7c9e59efbe3676c90460a5c",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "new_state_digest": "9012db6f9dec9302df16fad0ba4b15821c581456960ffed1f42251a344af9535",
+      "old_state_digest": "7f874beff1e839c22e937c30b95f2bedf2aa4f9d821ca8538e2f2420a8ee78c3",
+      "output_frame_digest": "8249775b90989f819ecf4718091a9431556f0bc8df84e36db9fb7ef1a8819bda",
+      "projected": false,
+      "raw_l1_norm": 29200377,
+      "replayed": false,
+      "schema": "hepta.cell.native-state-receipt.v1"
+    }
+  },
+  "model_evaluation": {
+    "gate": {
+      "confirmation_sha256": "c4e2bc308cf7aec179d95d28b5d41d40cfe7e40bf102a0d9f72073b77c2a589f",
+      "native_training_sha256": "a942851e2f62e4ebb71184fa0fd5144335edd69a161c74f8fe14b055e8b6dc93",
+      "new_rule": {
+        "configuration": {
+          "delta_coordinate_cap": [
+            1,
+            16
+          ],
+          "delta_l1_cap": [
+            5,
+            16
+          ],
+          "epochs": 4,
+          "feature_absolute_bound": 4,
+          "feature_coordinates": [
+            "cue_0",
+            "cue_1",
+            "cue_2",
+            "cue_3",
+            "bias_1"
+          ],
+          "learning_rate": [
+            1,
+            64
+          ],
+          "maximum_parameter_updates": 1024,
+          "objective": "supervised binary log-likelihood in logit-difference coordinates",
+          "order": "original row order, repeated without reshuffle",
+          "parameter_absolute_bound": 8,
+          "parameter_projection": "coordinate box after every sample",
+          "probability": "host binary64 sigmoid; training-only RNE Q24 interior probability and features",
+          "serving_representation": "unchanged original numeric encoder on raw float cues; no inference quantizer",
+          "training_rows": 256,
+          "update": "native raw score, native delta, native bounded addition"
+        },
+        "implementation_sources": {
+          "experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+          "native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+          "producer.py": "ddb4cc22bc4a0cb5d5fb7428d9187ff944d9fab626cf15d6ab8a0a2da16a13e4"
+        },
+        "record": {
+          "configuration_digest": "f49d8b2216a689838ec80a3355eca0d1abaff23dca7de7b35c9b9b6619615aa8",
+          "implementation_digest": "d69386955ce8d99b25da06c83130ff96426202fe22f9995a41a3fae147bd378a",
+          "native_identity": {
+            "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+            "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+            "delta_and_add": {
+              "state": {
+                "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+                "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+                "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+                "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+              },
+              "vector": {
+                "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+                "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+                "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+                "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+              }
+            },
+            "fresh_compilation": false,
+            "schema": "hepta.native-supervised-head.v1",
+            "score": {
+              "abi": "HBSQ24V1",
+              "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+              "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+              "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+              "schema": "hepta.cell.logit-score-native.v1",
+              "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+            }
+          },
+          "schema": "hepta.native-head-budgeted-update-rule.v1"
+        },
+        "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+      },
+      "producer_receipts_sha256": "31e7a9bf12e01ca78d1668fe9ce4fe7e3d65244d01a6726f4d55c61dddb526bb",
+      "raw_sha256": "2be08b6a97913f3d5f144b740762159f29b6bf18d9fb9e5e839bfc896b6214c5",
+      "source_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83"
+    },
+    "passed": true,
+    "policy_receipt_digest": "ce20b62888007254d988650807a90d6e0e47217e62192908c5213a2ceb0c511e",
+    "proposal": {
+      "candidate_digest": "81368e57166edf2a1eed7e8e1081ee8a19b385713429998dc8ec5279bc42d685",
+      "source_digest": "3a0bcce1f079d4916ce77e919a9a0204c185c5c8c7b89e955298fc4bd80d958d",
+      "target_members": [
+        {
+          "cell_id": "act",
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          }
+        },
+        {
+          "cell_id": "ctrl",
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          }
+        },
+        {
+          "cell_id": "learn",
+          "identity": {
+            "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+            "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+            "effectful": true,
+            "implementation": "host_tool"
+          }
+        },
+        {
+          "cell_id": "mem",
+          "identity": {
+            "bundle_digest": "141c593be5b4b77b1ccc86c7d4302329c114348b5974bbda3a6a2840d9bfbf2e",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          }
+        },
+        {
+          "cell_id": "perc",
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          }
+        },
+        {
+          "cell_id": "pred",
+          "identity": {
+            "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          }
+        },
+        {
+          "cell_id": "verify",
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          }
+        }
+      ],
+      "transition_state_digest": "5e9a90ac88740e91c0c6b31a825436ec48b3e838fcddabac540a4c3767ffdf00"
+    },
+    "transition": {
+      "expected_state_digest": "bec268062715558cf66f629e50bcf46b0dcd41023643d71240782ccfeb5a0a0e",
+      "implementation_sha256": "e29d1c34116b53ab3e64ed9fa4447374c0d45b4f410fca537577c30069a3d174",
+      "preserve_cursor": true,
+      "previous_binding": {
+        "cell_id": "mem",
+        "kernel_digest": "e10ccc85d1bca978a40719a6c5dfdbbc0b251d5878c7ca2c98e4513cbbd454e6",
+        "owner_generation": 0,
+        "snapshot_digest": "3a0bcce1f079d4916ce77e919a9a0204c185c5c8c7b89e955298fc4bd80d958d",
+        "width": 5
+      },
+      "reason": "explicit reset after native MEM and original PRED parameter adoption"
+    }
+  },
+  "model_receipt": {
+    "accepted_snapshot": {
+      "definition_digest": "43f5964c227bf898f0dbc8c4c9cc37938fbd0ec5f540d8e36caa1db358680ffa",
+      "group_epoch": 2,
+      "group_id": "integrated:seven",
+      "members": [
+        {
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "act",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "ctrl",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+            "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "learn",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "141c593be5b4b77b1ccc86c7d4302329c114348b5974bbda3a6a2840d9bfbf2e",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 1,
+          "owner_generation": 1,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "mem",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "perc",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 1,
+          "owner_generation": 8,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "pred",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "verify",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        }
+      ],
+      "population_plan_digest": "cf38ca7289319547cd1da34fde61bce4e4f5f7c0aa88d3003e5881cf14cf2b22",
+      "schema": "hepta.joint-owner-snapshot.v1"
+    },
+    "checkpoints": {
+      "mem": {
+        "budget": {
+          "max_elapsed_ms": 60000,
+          "max_input_bytes": 65536,
+          "max_output_bytes": 65536,
+          "max_state_bytes": 65536,
+          "max_work_units": 1000000000
+        },
+        "digest": "e8b63bbe1875e261d53e85e53e83edfc1fe1a2ae76fabf0189dee8e4ea4917fc",
+        "epoch": 1,
+        "identity": {
+          "bundle_digest": "141c593be5b4b77b1ccc86c7d4302329c114348b5974bbda3a6a2840d9bfbf2e",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "shared-semantic-v1"
+        },
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "mem",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        },
+        "population": {
+          "cell_id": "mem",
+          "lineage": "MEM",
+          "logical_epoch": 1,
+          "plan_digest": "cf38ca7289319547cd1da34fde61bce4e4f5f7c0aa88d3003e5881cf14cf2b22",
+          "trainable": "heads"
+        },
+        "remaining_work_units": 999999988224,
+        "retrieval_view": {
+          "action": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ]
+          ],
+          "goal": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "length": 8,
+          "outcome": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+          "rows": 256,
+          "schema": "hepta.integration.synthetic-teacher.v1",
+          "scope": "synthetic exogenous teacher under the same trusted host",
+          "selected_arrays_sha256": "429accf4c12a6d99c11ee4d18877faed2c1528c3bbeb6e2980c9d9136ffa7113"
+        },
+        "sequence": 257,
+        "state": {
+          "bundle_digest": "141c593be5b4b77b1ccc86c7d4302329c114348b5974bbda3a6a2840d9bfbf2e",
+          "cell_id": "mem",
+          "observations": 0,
+          "partition": null,
+          "steps": 0
+        }
+      },
+      "pred": {
+        "budget": {
+          "max_elapsed_ms": 60000,
+          "max_input_bytes": 65536,
+          "max_output_bytes": 65536,
+          "max_state_bytes": 65536,
+          "max_work_units": 1000000000
+        },
+        "digest": "1f0f4a863afd6b92be987b2da0f47670f95db3b3a5669152f4cbc1374aec8ac8",
+        "epoch": 8,
+        "identity": {
+          "bundle_digest": "4c003cb2d9b62b72ba77aa45fe5dcf585a81e8707559f37f234e4574ee80c1b6",
+          "configuration_digest": null,
+          "effectful": false,
+          "implementation": "hepta.temporal.v1"
+        },
+        "partition": {
+          "agent_id": "agent:integration",
+          "cell_id": "pred",
+          "principal_id": "principal:integration",
+          "run_id": "train:0"
+        },
+        "population": {
+          "cell_id": "pred",
+          "lineage": "PRED",
+          "logical_epoch": 1,
+          "plan_digest": "cf38ca7289319547cd1da34fde61bce4e4f5f7c0aa88d3003e5881cf14cf2b22",
+          "trainable": "kernel_and_heads"
+        },
+        "remaining_work_units": 999999973760,
+        "retrieval_view": {
+          "action": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ],
+            [
+              -1.0
+            ]
+          ],
+          "goal": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "length": 8,
+          "outcome": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+          "rows": 256,
+          "schema": "hepta.integration.synthetic-teacher.v1",
+          "scope": "synthetic exogenous teacher under the same trusted host",
+          "selected_arrays_sha256": "429accf4c12a6d99c11ee4d18877faed2c1528c3bbeb6e2980c9d9136ffa7113"
+        },
+        "sequence": 72,
+        "state": {
+          "cell_id": "pred",
+          "config_sha256": "1a735b12f7ace5ea7c14ed80580875fb57a04fe87962081178f681bc901a4cc2",
+          "cursor": 0,
+          "episode_id": "train:0",
+          "hidden": {
+            "fast": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          "schema": "hepta.cell.temporal-state.v1",
+          "weights_sha256": "4dc2a0e813e59736903f97066e25991c46ce09d57c6e528da77aca22e5b0603c"
+        }
+      }
+    },
+    "mode": "adopt",
+    "operation_id": "model:native:1",
+    "qualification": {
+      "candidate_identity": "81368e57166edf2a1eed7e8e1081ee8a19b385713429998dc8ec5279bc42d685",
+      "evaluation_digest": "ccae340909fe4abe1558db520c47380627da94d25010e34f8b9b3fc58546f185",
+      "source_identity": "3a0bcce1f079d4916ce77e919a9a0204c185c5c8c7b89e955298fc4bd80d958d"
+    },
+    "request_digest": "34dbd48f62eb8a447dae9862b24abc62073522848d32760c8521792925dc7ad4",
+    "schema": "hepta.joint-transition-receipt.v1",
+    "source_snapshot": {
+      "definition_digest": "43f5964c227bf898f0dbc8c4c9cc37938fbd0ec5f540d8e36caa1db358680ffa",
+      "group_epoch": 1,
+      "group_id": "integrated:seven",
+      "members": [
+        {
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "act",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "ctrl",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+            "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "learn",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "mem",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "perc",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "b3e91b68db663b02784dbdd8029097a02c1888bee0f356ed685991cef34a9932",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 7,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "pred",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        },
+        {
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0,
+          "owner_generation": 0,
+          "partition": {
+            "agent_id": "agent:integration",
+            "cell_id": "verify",
+            "principal_id": "principal:integration",
+            "run_id": "train:0"
+          }
+        }
+      ],
+      "population_plan_digest": "cf38ca7289319547cd1da34fde61bce4e4f5f7c0aa88d3003e5881cf14cf2b22",
+      "schema": "hepta.joint-owner-snapshot.v1"
+    },
+    "transition_state_receipt": {
+      "binding_digest": "6bfac53cde723a03c2064ea0f377b5101a209279979b92d6e56793ead2062f0b",
+      "cursor": 2,
+      "migration_id": "model:native:1",
+      "new_state_digest": "21bad516a2fbd4dab838073bda7b5655fc179a15e6cfbaf139f78b2f5723a38b",
+      "old_binding_digest": "79b01d375535d528b98cf09cf71c894d524a2e61080c8f12fdd3e409d0d10a44",
+      "old_state_digest": "bec268062715558cf66f629e50bcf46b0dcd41023643d71240782ccfeb5a0a0e",
+      "policy": "explicit_zero_reset",
+      "reason": "explicit reset after native MEM and original PRED parameter adoption",
+      "replayed": false,
+      "schema": "hepta.cell.native-state-reset.v1"
+    }
+  },
+  "model_reset_calls": [
+    "model:native:1"
+  ],
+  "policy_and_model_ack_replay_equal": true,
+  "policy_evaluation": {
+    "gate": {
+      "confirmation_sha256": "c4e2bc308cf7aec179d95d28b5d41d40cfe7e40bf102a0d9f72073b77c2a589f",
+      "native_training_sha256": "a942851e2f62e4ebb71184fa0fd5144335edd69a161c74f8fe14b055e8b6dc93",
+      "new_rule": {
+        "configuration": {
+          "delta_coordinate_cap": [
+            1,
+            16
+          ],
+          "delta_l1_cap": [
+            5,
+            16
+          ],
+          "epochs": 4,
+          "feature_absolute_bound": 4,
+          "feature_coordinates": [
+            "cue_0",
+            "cue_1",
+            "cue_2",
+            "cue_3",
+            "bias_1"
+          ],
+          "learning_rate": [
+            1,
+            64
+          ],
+          "maximum_parameter_updates": 1024,
+          "objective": "supervised binary log-likelihood in logit-difference coordinates",
+          "order": "original row order, repeated without reshuffle",
+          "parameter_absolute_bound": 8,
+          "parameter_projection": "coordinate box after every sample",
+          "probability": "host binary64 sigmoid; training-only RNE Q24 interior probability and features",
+          "serving_representation": "unchanged original numeric encoder on raw float cues; no inference quantizer",
+          "training_rows": 256,
+          "update": "native raw score, native delta, native bounded addition"
+        },
+        "implementation_sources": {
+          "experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+          "native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+          "producer.py": "ddb4cc22bc4a0cb5d5fb7428d9187ff944d9fab626cf15d6ab8a0a2da16a13e4"
+        },
+        "record": {
+          "configuration_digest": "f49d8b2216a689838ec80a3355eca0d1abaff23dca7de7b35c9b9b6619615aa8",
+          "implementation_digest": "d69386955ce8d99b25da06c83130ff96426202fe22f9995a41a3fae147bd378a",
+          "native_identity": {
+            "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+            "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+            "delta_and_add": {
+              "state": {
+                "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+                "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+                "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+                "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+              },
+              "vector": {
+                "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+                "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+                "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+                "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+              }
+            },
+            "fresh_compilation": false,
+            "schema": "hepta.native-supervised-head.v1",
+            "score": {
+              "abi": "HBSQ24V1",
+              "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+              "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+              "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+              "schema": "hepta.cell.logit-score-native.v1",
+              "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+            }
+          },
+          "schema": "hepta.native-head-budgeted-update-rule.v1"
+        },
+        "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+      },
+      "producer_receipts_sha256": "31e7a9bf12e01ca78d1668fe9ce4fe7e3d65244d01a6726f4d55c61dddb526bb",
+      "raw_sha256": "2be08b6a97913f3d5f144b740762159f29b6bf18d9fb9e5e839bfc896b6214c5",
+      "source_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83"
+    },
+    "passed": true,
+    "proposal": {
+      "changed_rules": {
+        "mem": {
+          "new": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e",
+          "old": "520d4c5c856a2e0063e98bef0353fe5fef2cad078bc9bb607c8d84a3227c3a54"
+        }
+      },
+      "envelope_digest": "701d64d1d18fdc3011efb8b44112c3ee5e4299b9e6c2fa3c7c1b4bfb18d2729d",
+      "migration_digest": "c728f6daa74c3c475a99b383d4ea8d969bceb4c3813cfc34bd089c8cfbb8a98f",
+      "rule_contract": {
+        "mem": {
+          "configuration_digest": "f49d8b2216a689838ec80a3355eca0d1abaff23dca7de7b35c9b9b6619615aa8",
+          "implementation_digest": "d69386955ce8d99b25da06c83130ff96426202fe22f9995a41a3fae147bd378a",
+          "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+        }
+      },
+      "schema": "hepta.policy-migration-proposal.v1",
+      "source_digest": "fab94b630b641a23c5bfc222b0b29447e212467e0b6fa3882ea062cb52932df9",
+      "state_transition_digest": "3a7406ebe22a4ee2ba9b6601fbda1ad497c1010f0ab986c35bc5cb4fec3fc61f",
+      "target_plan": {
+        "agent_id": "agent:integration",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "3131c6b8f942b3ff5c82e9fba2aeff6fb0fa30d56026cf007dbca21a30d3c135",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 1,
+            "objective": "synthetic:act",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "d3acfd20d706ca26b2e6ac2bbcbdc72986efd2f4dc834ca6266f6b9af6f74a56",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 1,
+            "objective": "synthetic:ctrl",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "9408fd4bf9f379ac4f1c21a23c9a0d63d00363d492bbe409c59a4cb7b01e6ecb",
+            "kernel": "tool_wrapper",
+            "lineage": "LEARN",
+            "min_observations": 1,
+            "objective": "synthetic:learn",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "mem",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "shared_semantic",
+            "initial_identity": "875c497c0005cceec5005f34e65ec1220533cb703654abf7036f584117e274b9",
+            "kernel": "shared_head",
+            "lineage": "MEM",
+            "min_observations": 256,
+            "objective": "synthetic:mem",
+            "total_work_units": 1000000000000,
+            "trainable": "heads",
+            "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "shared_semantic",
+            "initial_identity": "15c8cf3eba42bf1a98a42a6eb0cd34b64884c8f3c96354faec27e41ea2b017e9",
+            "kernel": "shared_head",
+            "lineage": "PERC",
+            "min_observations": 1,
+            "objective": "synthetic:perc",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "stateful_temporal",
+            "initial_identity": "b2059a843cf10e2255c42cbdf339515447ae8ef98fb170847ed34bea37b34be1",
+            "kernel": "gru",
+            "lineage": "PRED",
+            "min_observations": 2048,
+            "objective": "synthetic:pred",
+            "total_work_units": 1000000000000,
+            "trainable": "kernel_and_heads",
+            "update_rule": "baa2752c92c23a03c88da2792866b0b2549c27ef5b05e194ec0aba491a3fb0ae"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "858ae481fba8733e2cd4c64ae671ae16a76311593fcef8396b0023a3f29451fd",
+            "kernel": "rule_verifier",
+            "lineage": "VERIFY",
+            "min_observations": 1,
+            "objective": "synthetic:verify",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 2,
+        "principal_id": "principal:integration",
+        "schema": "hepta.cell.population-plan.v1"
+      }
+    },
+    "scope": "functional bounded native admission; no improved-rule-over-incumbent claim",
+    "transition": {
+      "expected_state_digest": "9012db6f9dec9302df16fad0ba4b15821c581456960ffed1f42251a344af9535",
+      "implementation_sha256": "e29d1c34116b53ab3e64ed9fa4447374c0d45b4f410fca537577c30069a3d174",
+      "preserve_cursor": true,
+      "previous_binding": {
+        "cell_id": "mem",
+        "kernel_digest": "e10ccc85d1bca978a40719a6c5dfdbbc0b251d5878c7ca2c98e4513cbbd454e6",
+        "owner_generation": 0,
+        "snapshot_digest": "5d1aab38f5211823f4ab2b994b7641eda61db9ce1948cc3572836d4322441852",
+        "width": 5
+      },
+      "reason": "explicit reset after bounded native learning-rule migration"
+    }
+  },
+  "policy_receipt": {
+    "accepted": {
+      "current_models": [
+        {
+          "cell_id": "act",
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "ctrl",
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "learn",
+          "identity": {
+            "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+            "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "mem",
+          "identity": {
+            "bundle_digest": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "perc",
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "pred",
+          "identity": {
+            "bundle_digest": "b3e91b68db663b02784dbdd8029097a02c1888bee0f356ed685991cef34a9932",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "verify",
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0
+        }
+      ],
+      "envelope_digest": "701d64d1d18fdc3011efb8b44112c3ee5e4299b9e6c2fa3c7c1b4bfb18d2729d",
+      "groups": [
+        {
+          "definition_digest": "43f5964c227bf898f0dbc8c4c9cc37938fbd0ec5f540d8e36caa1db358680ffa",
+          "group_epoch": 1,
+          "group_id": "integrated:seven",
+          "members": [
+            {
+              "identity": {
+                "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "act",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "ctrl",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+                "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+                "effectful": true,
+                "implementation": "host_tool"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "learn",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "mem",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "perc",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "b3e91b68db663b02784dbdd8029097a02c1888bee0f356ed685991cef34a9932",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "hepta.temporal.v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 7,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "pred",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+                "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+                "effectful": false,
+                "implementation": "rule_verifier"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "verify",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            }
+          ],
+          "population_plan_digest": "cf38ca7289319547cd1da34fde61bce4e4f5f7c0aa88d3003e5881cf14cf2b22",
+          "schema": "hepta.joint-owner-snapshot.v1"
+        }
+      ],
+      "owner_limits": {
+        "max_cells": 128,
+        "max_checkpoints": 4096,
+        "max_epochs": 4096,
+        "max_intents": 8192
+      },
+      "policy_epoch": 1,
+      "population_plan": {
+        "agent_id": "agent:integration",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "3131c6b8f942b3ff5c82e9fba2aeff6fb0fa30d56026cf007dbca21a30d3c135",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 1,
+            "objective": "synthetic:act",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "d3acfd20d706ca26b2e6ac2bbcbdc72986efd2f4dc834ca6266f6b9af6f74a56",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 1,
+            "objective": "synthetic:ctrl",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "9408fd4bf9f379ac4f1c21a23c9a0d63d00363d492bbe409c59a4cb7b01e6ecb",
+            "kernel": "tool_wrapper",
+            "lineage": "LEARN",
+            "min_observations": 1,
+            "objective": "synthetic:learn",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "mem",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "shared_semantic",
+            "initial_identity": "875c497c0005cceec5005f34e65ec1220533cb703654abf7036f584117e274b9",
+            "kernel": "shared_head",
+            "lineage": "MEM",
+            "min_observations": 256,
+            "objective": "synthetic:mem",
+            "total_work_units": 1000000000000,
+            "trainable": "heads",
+            "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "shared_semantic",
+            "initial_identity": "15c8cf3eba42bf1a98a42a6eb0cd34b64884c8f3c96354faec27e41ea2b017e9",
+            "kernel": "shared_head",
+            "lineage": "PERC",
+            "min_observations": 1,
+            "objective": "synthetic:perc",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "stateful_temporal",
+            "initial_identity": "b2059a843cf10e2255c42cbdf339515447ae8ef98fb170847ed34bea37b34be1",
+            "kernel": "gru",
+            "lineage": "PRED",
+            "min_observations": 2048,
+            "objective": "synthetic:pred",
+            "total_work_units": 1000000000000,
+            "trainable": "kernel_and_heads",
+            "update_rule": "baa2752c92c23a03c88da2792866b0b2549c27ef5b05e194ec0aba491a3fb0ae"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "858ae481fba8733e2cd4c64ae671ae16a76311593fcef8396b0023a3f29451fd",
+            "kernel": "rule_verifier",
+            "lineage": "VERIFY",
+            "min_observations": 1,
+            "objective": "synthetic:verify",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 2,
+        "principal_id": "principal:integration",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "population_plan_digest": "cf38ca7289319547cd1da34fde61bce4e4f5f7c0aa88d3003e5881cf14cf2b22",
+      "schema": "hepta.policy-owner-snapshot.v1"
+    },
+    "objectives_evaluator_and_limits_unchanged": true,
+    "operation_id": "policy:native:1",
+    "predecessor": {
+      "current_models": [
+        {
+          "cell_id": "act",
+          "identity": {
+            "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "ctrl",
+          "identity": {
+            "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+            "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+            "effectful": false,
+            "implementation": "numeric_dot"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "learn",
+          "identity": {
+            "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+            "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+            "effectful": true,
+            "implementation": "host_tool"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "mem",
+          "identity": {
+            "bundle_digest": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "perc",
+          "identity": {
+            "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "shared-semantic-v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "pred",
+          "identity": {
+            "bundle_digest": "b3e91b68db663b02784dbdd8029097a02c1888bee0f356ed685991cef34a9932",
+            "configuration_digest": null,
+            "effectful": false,
+            "implementation": "hepta.temporal.v1"
+          },
+          "logical_epoch": 0
+        },
+        {
+          "cell_id": "verify",
+          "identity": {
+            "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+            "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+            "effectful": false,
+            "implementation": "rule_verifier"
+          },
+          "logical_epoch": 0
+        }
+      ],
+      "envelope_digest": "701d64d1d18fdc3011efb8b44112c3ee5e4299b9e6c2fa3c7c1b4bfb18d2729d",
+      "groups": [
+        {
+          "definition_digest": "43560d80b22e063f294d8bd7e1689f029349dd9a6392baac36a4d544abe96d71",
+          "group_epoch": 0,
+          "group_id": "integrated:seven",
+          "members": [
+            {
+              "identity": {
+                "bundle_digest": "efac66596426341dc5442e7f516672bbaf77a518b149475b9adc78913f1915cf",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "act",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "fbc258c56b9f3c46a86ba83391c1b582ce470a7023c7512368dac2458a38121d",
+                "configuration_digest": "7f09dacfd7710b6a8bd24a7a06c4414c223af0753b899a6849a246f5a3fe38be",
+                "effectful": false,
+                "implementation": "numeric_dot"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "ctrl",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "d8287f7fefa43dbfde2400814b349c7515d19bcac5353113451d7b2b8a3c6b45",
+                "configuration_digest": "be5ca8b810922ae44bd551732af27fabd4925bce5a802f2ffca1513e02fad916",
+                "effectful": true,
+                "implementation": "host_tool"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "learn",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "mem",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "c151e41990894a08138d7a46dd26c44449fea90ae34e8df4f971488c521e4b39",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "shared-semantic-v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "perc",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "b3e91b68db663b02784dbdd8029097a02c1888bee0f356ed685991cef34a9932",
+                "configuration_digest": null,
+                "effectful": false,
+                "implementation": "hepta.temporal.v1"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 7,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "pred",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            },
+            {
+              "identity": {
+                "bundle_digest": "b15e8e83b499eea4e07a00157d986a8e6e34facc01c8b90a32e6fde0fb42e045",
+                "configuration_digest": "bae41daa0a0bc1cada772d0623facf3a6ad9eb8565870b232d0dd123fea1b937",
+                "effectful": false,
+                "implementation": "rule_verifier"
+              },
+              "logical_epoch": 0,
+              "owner_generation": 0,
+              "partition": {
+                "agent_id": "agent:integration",
+                "cell_id": "verify",
+                "principal_id": "principal:integration",
+                "run_id": "train:0"
+              }
+            }
+          ],
+          "population_plan_digest": "b634de51b7505bab1e89ac75dea4ef9aa16e4b01216e5889dd647700cfaa0951",
+          "schema": "hepta.joint-owner-snapshot.v1"
+        }
+      ],
+      "owner_limits": {
+        "max_cells": 128,
+        "max_checkpoints": 4096,
+        "max_epochs": 4096,
+        "max_intents": 8192
+      },
+      "policy_epoch": 0,
+      "population_plan": {
+        "agent_id": "agent:integration",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "3131c6b8f942b3ff5c82e9fba2aeff6fb0fa30d56026cf007dbca21a30d3c135",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 1,
+            "objective": "synthetic:act",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "d3acfd20d706ca26b2e6ac2bbcbdc72986efd2f4dc834ca6266f6b9af6f74a56",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 1,
+            "objective": "synthetic:ctrl",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "9408fd4bf9f379ac4f1c21a23c9a0d63d00363d492bbe409c59a4cb7b01e6ecb",
+            "kernel": "tool_wrapper",
+            "lineage": "LEARN",
+            "min_observations": 1,
+            "objective": "synthetic:learn",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "mem",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "shared_semantic",
+            "initial_identity": "875c497c0005cceec5005f34e65ec1220533cb703654abf7036f584117e274b9",
+            "kernel": "shared_head",
+            "lineage": "MEM",
+            "min_observations": 256,
+            "objective": "synthetic:mem",
+            "total_work_units": 1000000000000,
+            "trainable": "heads",
+            "update_rule": "520d4c5c856a2e0063e98bef0353fe5fef2cad078bc9bb607c8d84a3227c3a54"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "shared_semantic",
+            "initial_identity": "15c8cf3eba42bf1a98a42a6eb0cd34b64884c8f3c96354faec27e41ea2b017e9",
+            "kernel": "shared_head",
+            "lineage": "PERC",
+            "min_observations": 1,
+            "objective": "synthetic:perc",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "stateful_temporal",
+            "initial_identity": "b2059a843cf10e2255c42cbdf339515447ae8ef98fb170847ed34bea37b34be1",
+            "kernel": "gru",
+            "lineage": "PRED",
+            "min_observations": 2048,
+            "objective": "synthetic:pred",
+            "total_work_units": 1000000000000,
+            "trainable": "kernel_and_heads",
+            "update_rule": "baa2752c92c23a03c88da2792866b0b2549c27ef5b05e194ec0aba491a3fb0ae"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "858ae481fba8733e2cd4c64ae671ae16a76311593fcef8396b0023a3f29451fd",
+            "kernel": "rule_verifier",
+            "lineage": "VERIFY",
+            "min_observations": 1,
+            "objective": "synthetic:verify",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 2,
+        "principal_id": "principal:integration",
+        "schema": "hepta.cell.population-plan.v1"
+      },
+      "population_plan_digest": "b634de51b7505bab1e89ac75dea4ef9aa16e4b01216e5889dd647700cfaa0951",
+      "schema": "hepta.policy-owner-snapshot.v1"
+    },
+    "proposal": {
+      "changed_rules": {
+        "mem": {
+          "new": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e",
+          "old": "520d4c5c856a2e0063e98bef0353fe5fef2cad078bc9bb607c8d84a3227c3a54"
+        }
+      },
+      "envelope_digest": "701d64d1d18fdc3011efb8b44112c3ee5e4299b9e6c2fa3c7c1b4bfb18d2729d",
+      "migration_digest": "c728f6daa74c3c475a99b383d4ea8d969bceb4c3813cfc34bd089c8cfbb8a98f",
+      "rule_contract": {
+        "mem": {
+          "configuration_digest": "f49d8b2216a689838ec80a3355eca0d1abaff23dca7de7b35c9b9b6619615aa8",
+          "implementation_digest": "d69386955ce8d99b25da06c83130ff96426202fe22f9995a41a3fae147bd378a",
+          "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+        }
+      },
+      "schema": "hepta.policy-migration-proposal.v1",
+      "source_digest": "fab94b630b641a23c5bfc222b0b29447e212467e0b6fa3882ea062cb52932df9",
+      "state_transition_digest": "3a7406ebe22a4ee2ba9b6601fbda1ad497c1010f0ab986c35bc5cb4fec3fc61f",
+      "target_plan": {
+        "agent_id": "agent:integration",
+        "cells": [
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "act",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "3131c6b8f942b3ff5c82e9fba2aeff6fb0fa30d56026cf007dbca21a30d3c135",
+            "kernel": "numerical",
+            "lineage": "ACT",
+            "min_observations": 1,
+            "objective": "synthetic:act",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "ctrl",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "d3acfd20d706ca26b2e6ac2bbcbdc72986efd2f4dc834ca6266f6b9af6f74a56",
+            "kernel": "numerical",
+            "lineage": "CTRL",
+            "min_observations": 1,
+            "objective": "synthetic:ctrl",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "learn",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "9408fd4bf9f379ac4f1c21a23c9a0d63d00363d492bbe409c59a4cb7b01e6ecb",
+            "kernel": "tool_wrapper",
+            "lineage": "LEARN",
+            "min_observations": 1,
+            "objective": "synthetic:learn",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "mem",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "shared_semantic",
+            "initial_identity": "875c497c0005cceec5005f34e65ec1220533cb703654abf7036f584117e274b9",
+            "kernel": "shared_head",
+            "lineage": "MEM",
+            "min_observations": 256,
+            "objective": "synthetic:mem",
+            "total_work_units": 1000000000000,
+            "trainable": "heads",
+            "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "perc",
+            "evaluation_profile": null,
+            "family": "shared_semantic",
+            "initial_identity": "15c8cf3eba42bf1a98a42a6eb0cd34b64884c8f3c96354faec27e41ea2b017e9",
+            "kernel": "shared_head",
+            "lineage": "PERC",
+            "min_observations": 1,
+            "objective": "synthetic:perc",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "pred",
+            "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+            "family": "stateful_temporal",
+            "initial_identity": "b2059a843cf10e2255c42cbdf339515447ae8ef98fb170847ed34bea37b34be1",
+            "kernel": "gru",
+            "lineage": "PRED",
+            "min_observations": 2048,
+            "objective": "synthetic:pred",
+            "total_work_units": 1000000000000,
+            "trainable": "kernel_and_heads",
+            "update_rule": "baa2752c92c23a03c88da2792866b0b2549c27ef5b05e194ec0aba491a3fb0ae"
+          },
+          {
+            "budget": {
+              "max_elapsed_ms": 60000,
+              "max_input_bytes": 65536,
+              "max_output_bytes": 65536,
+              "max_state_bytes": 65536,
+              "max_work_units": 1000000000
+            },
+            "cell_id": "verify",
+            "evaluation_profile": null,
+            "family": "deterministic",
+            "initial_identity": "858ae481fba8733e2cd4c64ae671ae16a76311593fcef8396b0023a3f29451fd",
+            "kernel": "rule_verifier",
+            "lineage": "VERIFY",
+            "min_observations": 1,
+            "objective": "synthetic:verify",
+            "total_work_units": 1000000000000,
+            "trainable": "frozen",
+            "update_rule": null
+          }
+        ],
+        "max_plastic_cells": 2,
+        "principal_id": "principal:integration",
+        "schema": "hepta.cell.population-plan.v1"
+      }
+    },
+    "qualification": {
+      "evaluation_digest": "d86e6d89b3d0af816b22d75e71288ff3e70750c3eb1193efda8c5c50e2e0f48b",
+      "evaluator_digest": "697d48d615305e425262577a2e7def8e581e7e72929ef64916a7be76c29bd446",
+      "migration_digest": "c728f6daa74c3c475a99b383d4ea8d969bceb4c3813cfc34bd089c8cfbb8a98f",
+      "source_snapshot_digest": "fab94b630b641a23c5bfc222b0b29447e212467e0b6fa3882ea062cb52932df9"
+    },
+    "request_digest": "495884aa97eda91b3079424bcbf57a45b375edfbdc0e7fc59bd21cc60cc6cf95",
+    "schema": "hepta.policy-migration-receipt.v1",
+    "state_receipt": {
+      "binding_digest": "79b01d375535d528b98cf09cf71c894d524a2e61080c8f12fdd3e409d0d10a44",
+      "cursor": 1,
+      "migration_id": "policy:native:1",
+      "new_state_digest": "aa0897a147b7a85b026f11a2c870360de17a8d1c74026ad5dc97e77adde974c9",
+      "old_binding_digest": "51bbc9245832be26a26aaa2ae1d4c39aee254ea2285494fee5bde6a820957df4",
+      "old_state_digest": "9012db6f9dec9302df16fad0ba4b15821c581456960ffed1f42251a344af9535",
+      "policy": "explicit_zero_reset",
+      "reason": "explicit reset after bounded native learning-rule migration",
+      "replayed": false,
+      "schema": "hepta.cell.native-state-reset.v1"
+    }
+  },
+  "policy_reset_calls": [
+    "policy:native:1"
+  ],
+  "post_policy_feedback": {
+    "raw_score": {
+      "input_sha256": "5a98c2f01eb2a1cbb56997cfe157cb55559bd2d4e3e7a7ee8689c50c7c4bf722",
+      "l1_norm": 29200377,
+      "native_identity": {
+        "abi": "HBSQ24V1",
+        "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+        "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+        "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+        "schema": "hepta.cell.logit-score-native.v1",
+        "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+      },
+      "output_sha256": "d49e3aceea9594604a1ebbf4aafe3a235c50c076e4b7b98f3aa0df17fb3435d2",
+      "sampled_probability_q24": 8388608,
+      "scores": [
+        3362866,
+        5027443,
+        -11727082,
+        694378,
+        -8388608
+      ]
+    },
+    "state": {
+      "binding_digest": "79b01d375535d528b98cf09cf71c894d524a2e61080c8f12fdd3e409d0d10a44",
+      "cell_id": "mem",
+      "cursor": 2,
+      "eligibility": [
+        3362866,
+        5027443,
+        -11727082,
+        694378,
+        -8388608
+      ],
+      "state_digest": "bec268062715558cf66f629e50bcf46b0dcd41023643d71240782ccfeb5a0a0e"
+    },
+    "trace": {
+      "binding_digest": "79b01d375535d528b98cf09cf71c894d524a2e61080c8f12fdd3e409d0d10a44",
+      "cursor": 2,
+      "eligibility": [
+        3362866,
+        5027443,
+        -11727082,
+        694378,
+        -8388608
+      ],
+      "input_digest": "1527e6cf5ebcda85187c864a9966750869bf7c5b8953234448c2e76337e03eab",
+      "input_frame_digest": "3e572b4befbc0e5743bcc5f3e0384c6c3f027e09c2bf7937e58d1fb238bb92a6",
+      "invocation_id": "policy:trace:1",
+      "native_identity": {
+        "abi": "HVEQ24V1",
+        "archive_sha256": "f2be5efefd46af56edf839209dd779bcb06cd6e2f9d2e564056326afc9f6f633",
+        "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+        "core_sha256": "1c027348118be1b192946f1903711c1eb63e5336a9310bd733418d3fab71f64f",
+        "machine_sha256": "eb631b5455d79078a891ab6903b7d6b71cd90cad50ee55bf139fb5c1fea80549",
+        "manifest_sha256": "9a4a5fa4d7f75a1d3e790ed348b1f8b98f09d4b230ed63f164652cf9a82480a7",
+        "reused_artifact": true,
+        "schema": "hepta.cell.native-state-identity.v1",
+        "source_commit": "0ca91ec289ab7440ec02099547adbe69af352c4e",
+        "source_sha256": "9e3e3215117eb24aa1226f2723210534092af2d5d7c9e59efbe3676c90460a5c",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "new_state_digest": "bec268062715558cf66f629e50bcf46b0dcd41023643d71240782ccfeb5a0a0e",
+      "old_state_digest": "aa0897a147b7a85b026f11a2c870360de17a8d1c74026ad5dc97e77adde974c9",
+      "output_frame_digest": "8249775b90989f819ecf4718091a9431556f0bc8df84e36db9fb7ef1a8819bda",
+      "projected": false,
+      "raw_l1_norm": 29200377,
+      "replayed": false,
+      "schema": "hepta.cell.native-state-receipt.v1"
+    }
+  },
+  "premature_model_refusal": "candidate changed the frozen update or evaluation rule",
+  "premature_refusal_preserved_owner_and_trace": true,
+  "qualifier_calls": {
+    "model_qualifier": 2,
+    "policy_qualifier": 1
+  },
+  "score_native_calls": 2,
+  "trace_native_calls": 2
+}

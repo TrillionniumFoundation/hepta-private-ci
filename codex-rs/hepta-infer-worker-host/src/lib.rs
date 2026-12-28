@@ -7,18 +7,53 @@
 
 #![forbid(unsafe_code)]
 
+pub mod batched_neuron;
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
+pub mod controlled_aggregate;
+pub mod controlled_funding;
 
+pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
+/// Production native WAL and its independently durable metrics journal.
+pub mod production_metrics;
+
+// Keep the original numerical reference driver outside default product builds.
+// Unit tests exercise its original receipt and rejection oracles on the current
+// worker contract; the explicit legacy feature exposes the qualification API.
+#[cfg(any(test, feature = "legacy-local-model-boundary"))]
+mod memory_cell_driver;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellBindingV1;
+#[cfg(feature = "legacy-local-model-boundary")]
+pub use memory_cell_driver::MemoryCellDriver;
 
 pub mod final_use_authorizer;
+pub mod final_use_grant_courier;
+#[cfg(feature = "experimental-local-model")]
+pub mod local_model;
 pub mod native_app_server;
 pub mod neuron_microbatch;
+mod ordinary_cpu_owner;
+mod ordinary_cpu_registration;
+mod ordinary_cpu_target;
+pub use ordinary_cpu_registration::DESTINATION as ORDINARY_CPU_DESTINATION_V1;
+pub use ordinary_cpu_registration::OrdinaryCpuBinding;
+pub use ordinary_cpu_registration::OrdinaryCpuRegistration;
+pub use ordinary_cpu_registration::TOPIC as ORDINARY_CPU_TOPIC_V1;
+pub use ordinary_cpu_target::OrdinaryCpuTarget;
+pub mod profiles;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
+
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_host;
+#[cfg(target_os = "linux")]
+pub mod smollm_cognitive_process;
+#[cfg(target_os = "linux")]
+pub mod smollm_neural_read;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
@@ -43,6 +78,34 @@ pub use neuron_microbatch::NeuronFeatureAcquisitionFenceErrorV2;
 pub use neuron_microbatch::SequenceReaderHostErrorV2;
 pub use neuron_microbatch::SequenceReaderHostOutcomeV2;
 pub use neuron_microbatch::SequenceReaderHostV2;
+
+mod actor_latency;
+mod actor_mailbox;
+mod actor_observation;
+mod actor_policy;
+mod actor_record_observation;
+pub mod control_actor;
+pub mod control_port;
+pub use actor_latency::NativeLatencySummary;
+pub use control_actor::DispatchedNativeEffect;
+pub use control_actor::NativeControlActorError;
+pub use control_actor::NativeJournalWriterActor;
+pub use control_actor::NativeJournalWriterHandle;
+pub use control_actor::NativePublishedMetrics;
+pub use control_actor::NativePublishedRecord;
+pub use control_actor::NativePublishedRecordCacheMetrics;
+pub use control_actor::NativeReconcilerActor;
+pub use control_actor::NativeWriterLimits;
+pub use control_actor::PreparedNativeEffect;
+pub use control_port::NativeControlPort;
+pub use control_port::NativeControlPortError;
+pub mod output_protection;
+pub mod unix_output_protector;
+pub use output_protection::NativeOutputProtectionFuture;
+pub use output_protection::NativeOutputProtector;
+pub use unix_output_protector::UnixOutputProtector;
+pub use unix_output_protector::UnixOutputProtectorConfig;
+pub mod private_documents;
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -294,6 +357,13 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
     bytes.extend_from_slice(&u32::try_from(raw.len()).unwrap_or(u32::MAX).to_be_bytes());
     bytes.extend_from_slice(raw);
 }
+
+#[cfg(test)]
+mod control_actor_signed_fixture;
+
+#[cfg(test)]
+#[path = "generation_owner_execution_tests.rs"]
+mod generation_owner_execution;
 
 #[cfg(test)]
 #[path = "lib_tests.rs"]

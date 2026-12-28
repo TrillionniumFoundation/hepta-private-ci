@@ -77,6 +77,27 @@ pub struct CnsRouteV1 {
     pub targets: Vec<OrganPathV1>,
 }
 
+/// Canonical digest of the concrete CNS route identity used by the binding.
+/// This binds route identity only; host admission and target input-port ABI
+/// checks remain separate owner responsibilities.
+pub fn cns_route_digest_v1(route: &CnsRouteV1) -> Digest32 {
+    let mut bytes = b"hepta.cns.cell-route.v1\0".to_vec();
+    append_id(&mut bytes, &route.cns);
+    bytes.extend_from_slice(&route.generation.get().to_be_bytes());
+    bytes.extend_from_slice(route.hierarchy_digest.as_array());
+    append_id(&mut bytes, &route.source.system);
+    append_id(&mut bytes, &route.source.organ);
+    append_id(&mut bytes, &route.source.driver);
+    bytes.extend_from_slice(&(route.output_port as u64).to_be_bytes());
+    bytes.extend_from_slice(&(route.targets.len() as u64).to_be_bytes());
+    for target in &route.targets {
+        append_id(&mut bytes, &target.system);
+        append_id(&mut bytes, &target.organ);
+        append_id(&mut bytes, &target.driver);
+    }
+    Digest32::of_bytes(&bytes)
+}
+
 /// Existing execution result plus its immutable hierarchy provenance.
 /// This does not convert a read-only result into an external-effect receipt.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -407,3 +428,7 @@ impl CnsOrganHostV1 {
 #[cfg(test)]
 #[path = "organ_hierarchy_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cns_route_digest_tests.rs"]
+mod route_digest_tests;

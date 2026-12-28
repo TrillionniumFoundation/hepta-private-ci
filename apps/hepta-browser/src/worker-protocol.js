@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 
 export const BROWSER_WORKER_PROTOCOL_VERSION = 1;
+export const BROWSER_OPERATION_RECEIPT_SCHEMA =
+  "hepta.browser.operation-receipt.v1";
 export const MAX_BROWSER_WORKER_FRAME_BYTES = 1_048_576;
 
 const SCHEMA = "hepta.browser.worker-frame.v1";

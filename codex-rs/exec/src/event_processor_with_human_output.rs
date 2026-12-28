@@ -135,10 +135,9 @@ impl EventProcessorWithHumanOutput {
                         );
                     }
                     CommandExecutionStatus::Failed => {
-                        let exit_code = exit_code.unwrap_or(1);
                         eprintln!(
                             "{}",
-                            format!(" exited {exit_code}{duration_suffix}:").style(self.red)
+                            failed_command_summary(exit_code, &duration_suffix).style(self.red)
                         );
                     }
                     CommandExecutionStatus::Declined => {
@@ -413,6 +412,13 @@ impl EventProcessor for EventProcessorWithHumanOutput {
                 message
             );
         }
+    }
+}
+
+fn failed_command_summary(exit_code: Option<i32>, duration_suffix: &str) -> String {
+    match exit_code {
+        Some(code) => format!(" exited {code}{duration_suffix}:"),
+        None => format!(" failed{duration_suffix}; exit unconfirmed:"),
     }
 }
 

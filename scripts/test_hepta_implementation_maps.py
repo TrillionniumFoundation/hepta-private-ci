@@ -27,7 +27,7 @@ class SourceIdentityTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.root_patch = patch.object(maps, "ROOT", self.root)
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
@@ -343,6 +343,74 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
             self.git("rev-parse", "HEAD:src/alpha/lib.rs"),
         )
         self.assertFalse(result["claimBoundary"]["productExecutionProved"])
+
+    def test_manifest_only_source_drift_is_persisted(self):
+        manifest_path = "host/caller.rs"
+        self.rows["alpha"]["exactSourceEvidence"] = {
+            "kind": "path_blob_manifest_v1",
+            "entries": [
+                {
+                    "path": path,
+                    "blobSha": self.git("rev-parse", f"HEAD:{path}"),
+                }
+                for path in ("src/alpha/lib.rs", manifest_path)
+            ],
+        }
+        self.change_maps()
+        self.normalize_maps()
+        self.verify()
+        before_bytes = self.map_bytes()
+        before_row = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
+
+        # This source is pinned only by the exact manifest, outside the module
+        # roots and other observations. Migration must still persist its blob.
+        self.write(manifest_path, "fn caller_v2() {}\n")
+        self.commit("change only an exact manifest input")
+        with self.assertRaisesRegex(SystemExit, "exact source blob drift"):
+            self.verify()
+        result = self.migrate(["alpha"])
+        self.assertEqual(result["migrated"], 1)
+        self.assertEqual(result["maps"], ["docs/modules/alpha/IMPLEMENTATION_MAP.json"])
+        expected = copy.deepcopy(before_row)
+        expected["exactSourceEvidence"]["entries"][1]["blobSha"] = self.git(
+            "rev-parse", f"HEAD:{manifest_path}"
+        )
+        self.assertEqual(
+            maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json"), expected
+        )
+        self.assertEqual(self.map_bytes()["beta"], before_bytes["beta"])
+        self.assertFalse(expected["claimBoundary"]["productExecutionProved"])
+
+        self.commit("persist the changed exact manifest")
+        self.verify()
+        stable_bytes = self.map_bytes()
+        self.assertEqual(self.migrate(["alpha"])["migrated"], 0)
+        self.assertEqual(self.map_bytes(), stable_bytes)
+
+    def test_execution_claim_cannot_rebind_manifest_only_source_drift(self):
+        manifest_path = "host/caller.rs"
+        self.rows["alpha"]["exactSourceEvidence"] = {
+            "kind": "path_blob_manifest_v1",
+            "entries": [
+                {
+                    "path": path,
+                    "blobSha": self.git("rev-parse", f"HEAD:{path}"),
+                }
+                for path in ("src/alpha/lib.rs", manifest_path)
+            ],
+        }
+        self.change_maps()
+        self.normalize_maps()
+        self.rows["alpha"]["claimBoundary"]["productExecutionProved"] = True
+        self.change_maps()
+        self.verify()
+        before = self.map_bytes()
+
+        self.write(manifest_path, "fn caller_v2() {}\n")
+        self.commit("change an execution manifest input")
+        with self.assertRaisesRegex(ValueError, "exact source blob drift"):
+            self.migrate(["alpha"])
+        self.assertEqual(self.map_bytes(), before)
 
     def test_exact_blob_verify_requires_explicit_current_observation(self):
         row = self.rows["alpha"]
@@ -1053,12 +1121,49 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
                 self.rows["alpha"]["claimBoundary"][claim] = False
                 self.change_maps()
 
+    def test_explicit_verification_scope_keeps_global_failures_visible(self):
+        self.rows["beta"]["schemaVersion"] = 0
+        self.change_maps()
+        before = self.map_bytes()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"])
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["modules"], 1)
+        self.assertEqual(report["moduleSelection"], "explicit")
+        self.assertEqual(report["selectedModules"], ["alpha"])
+        self.assertTrue(report["currentSourceIdentityRequired"])
+        self.assertFalse(report["productionImplementationProved"])
+        self.assertEqual(self.map_bytes(), before)
+        self.reject()
+
+    def test_invalid_verification_selection_cannot_pass_an_empty_scope(self):
+        before = self.map_bytes()
+        for selection in ([], ["unknown"], ["alpha", "alpha"], [""], ["alpha", 7]):
+            with self.subTest(selection=selection):
+                with self.assertRaises(SystemExit):
+                    maps.verify(selected_modules=selection)
+                self.assertEqual(self.map_bytes(), before)
+
+    def test_explicit_scope_retains_source_identity_and_checkout_checks(self):
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _revision = 1; }\n")
+        self.commit("selected module source drift")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+        self.migrate(["alpha"])
+        self.commit("rebind selected current source")
+        with contextlib.redirect_stdout(io.StringIO()):
+            maps.verify(selected_modules=["alpha"])
+        self.git("update-index", "--assume-unchanged", "README.md")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+
 
 class PublicReexportInventoryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.source = self.root / "owner-crate" / "src"
         self.source.mkdir(parents=True)
         patcher = patch.object(maps, "ROOT", self.root)

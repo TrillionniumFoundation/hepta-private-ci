@@ -295,6 +295,8 @@ pub enum Feature {
     HeptaMemoryReadOnly,
     /// Allow explicit structured writes to the Hepta Cognitive Plane.
     HeptaCognitiveWrite,
+    /// Restrict explicitly attached Notes/Desktop sessions to their dynamic catalog.
+    HeptaFiniteApplicationTools,
     /// Enable persisted thread goals and automatic goal continuation.
     Goals,
     /// Add current context-window metadata to model-visible context.
@@ -1468,6 +1470,12 @@ pub const FEATURES: &[FeatureSpec] = &[
     FeatureSpec {
         id: Feature::HeptaCognitiveWrite,
         key: "hepta_cognitive_write",
+        stage: Stage::UnderDevelopment,
+        default_enabled: false,
+    },
+    FeatureSpec {
+        id: Feature::HeptaFiniteApplicationTools,
+        key: "hepta_finite_application_tools",
         stage: Stage::UnderDevelopment,
         default_enabled: false,
     },

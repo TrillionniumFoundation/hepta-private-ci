@@ -150,6 +150,7 @@ pub enum AgentdIntelligenceEvaluationError {
     Ineligible,
     Evidence(SignedEvidenceError),
     Evaluation(SignedEvaluationError),
+    Product(codex_hepta_intelligence_eval::ProductEvaluationError),
 }
 
 impl fmt::Display for AgentdIntelligenceEvaluationError {

@@ -1,0 +1,53 @@
+{
+  "schema": "hepta-global-substep-reward-tail-v1",
+  "scope": "Fixed plans for raw augmented repeated polynomial: 96 identical-generator cases and one noncommuting piecewise case; no rounding enclosure.",
+  "precision_decimal_digits": 90,
+  "source_sha256": "f8b804f5dda404561e6d1d31aaac31997e08328e53bca8e910e5384f690fa00b",
+  "execution": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "mpmath": "1.3.0",
+    "elapsed_seconds": 1.1960047899999608
+  },
+  "cases": 97,
+  "criteria": {
+    "all_96_bounds": true,
+    "all_24_scalar_equalities": true,
+    "one_noncommuting_piecewise_case": true
+  },
+  "passed": true,
+  "maximum_raw_positive_excess": "1.043182361375766892532851540434583574132e-90",
+  "noncommuting_case": {
+    "name": "two_noncommuting_generators",
+    "substeps": 2,
+    "order": 3,
+    "generator_commutator": [
+      [
+        "2.0",
+        "-2.0"
+      ],
+      [
+        "2.0",
+        "-2.0"
+      ]
+    ],
+    "errors": [
+      "0.01807727178263695025877211491521024025306",
+      "0.0002553715704127764971481703111026959696192",
+      "0.01252614003159017587639722260620716262365",
+      "0.00009756216224821519746408164560943408658414"
+    ],
+    "bounds": [
+      "0.01807727178263695025877211491521024025306",
+      "0.03392216534341315570542569778129786567033",
+      "0.04485749075424075013854784170021005175447",
+      "0.04743231722422360884022055809119003032237"
+    ],
+    "comparison_margin": "1.0e-75",
+    "raw_largest_positive_excess": "3.06818341581107909568485747186642227686e-92",
+    "ordered_vs_averaged_exponential_linf": "0.0848005104909131396665493530399188440466",
+    "ordered_vs_reversed_exponential_linf": "0.1815452017593412044704422969198335921",
+    "bound_comparison_pass": true,
+    "noncommuting_and_order_matters": true
+  }
+}

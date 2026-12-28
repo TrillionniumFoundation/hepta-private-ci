@@ -31,7 +31,7 @@ async fn reports_refresh_failure_after_setup_completed() {
     let version = codex_windows_sandbox::SETUP_VERSION;
     for (path, contents) in [
         (
-            codex_windows_sandbox::sandbox_dir(home.path()).join("setup_marker.json"),
+            codex_windows_sandbox::setup_marker_path(home.path()),
             serde_json::json!({
                 "version": version,
                 "offline_username": codex_windows_sandbox::OFFLINE_USERNAME,
@@ -39,7 +39,7 @@ async fn reports_refresh_failure_after_setup_completed() {
             }),
         ),
         (
-            codex_windows_sandbox::sandbox_secrets_dir(home.path()).join("sandbox_users.json"),
+            codex_windows_sandbox::sandbox_users_path(home.path()),
             serde_json::json!({
                 "version": version,
                 "offline": {
@@ -53,9 +53,36 @@ async fn reports_refresh_failure_after_setup_completed() {
             }),
         ),
     ] {
-        std::fs::create_dir_all(path.parent().expect("fixture parent"))
-            .expect("create fixture directory");
-        std::fs::write(path, contents.to_string()).expect("write sandbox fixture");
+        if path == codex_windows_sandbox::sandbox_users_path(home.path()) {
+            // These environment values only name a candidate owner. Preparation
+            // verifies that its native SID equals this process's primary TokenUser.
+            let domain = std::env::var("USERDOMAIN").expect("fixture owner domain");
+            let username = std::env::var("USERNAME").expect("fixture owner username");
+            let real_user = format!("{domain}\\{username}");
+            let store = match codex_windows_sandbox::prepare_protected_sandbox_credentials(
+                home.path(),
+                &real_user,
+            )
+            .expect("prepare protected fixture credentials")
+            {
+                codex_windows_sandbox::ProtectedCredentialState::Vacant(store) => store,
+                codex_windows_sandbox::ProtectedCredentialState::Existing(_) => {
+                    panic!("new fixture unexpectedly had credentials");
+                }
+            };
+            let mut owner = store
+                .create_users_file()
+                .expect("create protected fixture credentials");
+            owner
+                .write_new_users(contents.to_string().as_bytes())
+                .expect("write sandbox fixture");
+            // Close the initialization writer before readiness opens its normal
+            // read-only credential handle.
+        } else {
+            std::fs::create_dir_all(path.parent().expect("fixture parent"))
+                .expect("create fixture directory");
+            std::fs::write(path, contents.to_string()).expect("write sandbox fixture");
+        }
     }
     assert!(codex_windows_sandbox::sandbox_setup_is_complete(
         home.path()

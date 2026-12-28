@@ -78,6 +78,46 @@ version, operation `runtime.codex.turn_start`, and the complete
 `FinalUseBinding`. The response carries exactly one signed grant or an
 explicit denial plus the issuer's revocation head.
 
+### Production entry and legacy compatibility
+
+Both production executables, `hepta-infer-worker` and
+`hepta-infer-authorized-worker`, use
+`UnixFinalUseAuthorizer::open_production` with the explicit configuration path.
+The file must be an absolute, bounded, non-symlink, single-link regular file
+owned by root or the caller and not writable by group or others. The production
+constructor does not discover an identity from the endpoint and does not retry
+with a weaker constructor.
+
+On Linux, production configuration must include `issuer_process_identity`
+with the independently provisioned executable, cgroup, and host boot-id SHA-256
+digests. Missing or malformed pins are rejected before opening authority state.
+The connected issuer's identity and process start time are checked before the
+request and again after the complete response; a same-UID process alone is not
+the configured issuer. The existing 30-second maximum issuer timeout, bounded
+configuration/request/response frames, and executable hashing limit are
+unchanged.
+
+On every Unix platform, production requests check the complete socket ancestry
+before connecting. Each directory must be a real directory owned by root, the
+caller, or the configured issuer. Group/other-writable directories are rejected
+except for existing root-owned sticky system directories. Socket metadata,
+immediate-parent permissions, and connected peer UID remain separately checked.
+Other Unix platforms do not claim Linux process-pin support; configuring a
+Linux pin there remains an error. Non-Unix production construction is refused.
+
+The existing `open` and `from_config` methods retain their explicit legacy
+compatibility behavior, including the optional Linux process pin. A configured
+Linux pin still receives the existing full-ancestry and before/after process
+checks. Those constructors remain available to trusted embedding/test callers;
+neither production executable uses them as a fallback. This split restores the
+production policy without reinterpreting legacy tests as production approval.
+
+The real-child Linux integration test provisions the known child fixture's pin
+into a protected file and uses the same production constructor. It retains the
+original frame and terminal assertions and 30-second budget. These tests provide
+repository behavior evidence only; deployment trust and actual target-host
+qualification still require the gates described below.
+
 ## 4. Revocation freshness boundary
 
 The endpoint response can advance the worker's durable monotonic revocation

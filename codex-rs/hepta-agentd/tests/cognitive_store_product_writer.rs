@@ -46,17 +46,25 @@ use codex_hepta_cognitive_types::hnmf::ProvenanceRefV1;
 use codex_hepta_cognitive_types::hnmf::RetentionPolicyV1;
 use codex_hepta_cognitive_types::hnmf::SpanRangeV1;
 use codex_hepta_compact_engine::durable_v2::COMPACTION_TRUST_SCHEMA_VERSION;
+use codex_hepta_compact_engine::durable_v2::CompactionOperationStatusV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustRoleV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustedPrincipalV1;
 use codex_hepta_compact_engine::durable_v2::SignedCompactionTrustManifestV1;
 use codex_hepta_compact_engine::durable_v2::TrustEnrollmentV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseBindingV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseErrorV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseFuture;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseValidatorV1;
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
+use codex_hepta_memory::LocalLeaseHeadDisposition;
 #[cfg(feature = "qualification-cognitive-write")]
 use codex_hepta_memory::LocalLeaseOutboxError;
 use codex_hepta_memory::LocalOutcomeState;
@@ -217,6 +225,26 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         1,
     )
     .await?;
+    assert!(
+        ProductionDurableWriter::open_with_live_verifier(
+            store.clone(),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "agentd-product-recovery-test",
+            /*generation*/ 1,
+        )
+        .await
+        .is_err(),
+        "the original writer fence must remain exclusive"
+    );
+    let lease_head = store
+        .inspect_local_lease_head("agentd-product-recovery-test")
+        .await?;
+    assert_eq!(lease_head.disposition, LocalLeaseHeadDisposition::Active);
+    assert_eq!(
+        lease_head.head.as_ref().map(|head| head.generation),
+        Some(1)
+    );
     let expected = predecessor.recovery_anchor().await?;
     assert_eq!(expected.profile, before_acquisition.profile);
     assert_eq!(expected.owner_agent_id, before_acquisition.owner_agent_id);
@@ -310,13 +338,22 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     .await?;
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
+    let compaction_clock = FixtureCompactionClock(compaction_now * 1_000);
+    assert_eq!(
+        compaction
+            .query_publication_operation("operation:qualification:absent", &compaction_clock)
+            .await?,
+        CompactionOperationStatusV1::Absent,
+    );
+    let source_validator = RejectUnexpectedCurrentSourceUse(AtomicBool::default());
     assert_eq!(compaction.metrics_snapshot().await.sample_count, 0);
     assert!(
         compaction
             .recover_current_checkpoint(
                 "scope:product-recovery",
                 "purpose:product-recovery",
-                compaction_now
+                &compaction_clock,
+                &source_validator,
             )
             .await?
             .is_none()
@@ -325,6 +362,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     assert_eq!(timing.sample_count, 1);
     assert_eq!(timing.successful_operations, 1);
     assert_eq!(timing.failed_operations, 0);
+    assert!(!source_validator.0.load(Ordering::SeqCst));
     assert_eq!(host.writer().recovery_anchor().await?, expected);
 
     let now = i64::try_from(now_unix_seconds()?)?;
@@ -530,6 +568,28 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         compaction.reconcile_startup(compaction_now + 1).await,
         Err(AgentdError::ProductionWriter(_))
     ));
+    assert!(matches!(
+        compaction
+            .query_publication_operation("operation:qualification:absent", &compaction_clock)
+            .await,
+        Err(AgentdError::ProductionWriter(_)),
+    ));
+    assert!(matches!(
+        compaction
+            .recover_current_checkpoint(
+                "scope:product-recovery",
+                "purpose:product-recovery",
+                &compaction_clock,
+                &source_validator,
+            )
+            .await,
+        Err(AgentdError::ProductionWriter(_)),
+    ));
+    let timing = compaction.metrics_snapshot().await;
+    assert_eq!(timing.sample_count, 2);
+    assert_eq!(timing.successful_operations, 1);
+    assert_eq!(timing.failed_operations, 1);
+    assert!(!source_validator.0.load(Ordering::SeqCst));
     let revoked_content = "This write must be rejected after live revocation.";
     let revoked_source = SourceDraft {
         scope: scope.clone(),
@@ -574,6 +634,31 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let post_recovery_anchor = reopened.recovery_anchor().await?;
     assert_ne!(post_recovery_anchor, expected);
     Ok(())
+}
+
+// Empty checkpoint recovery must never request source-owner admission.
+struct RejectUnexpectedCurrentSourceUse(AtomicBool);
+
+impl CurrentSourceUseValidatorV1 for RejectUnexpectedCurrentSourceUse {
+    fn validate_current_use<'a>(
+        &'a self,
+        _binding: &'a CurrentSourceUseBindingV1,
+        _now_unix_seconds: u64,
+    ) -> CurrentSourceUseFuture<'a> {
+        Box::pin(async move {
+            self.0.store(true, Ordering::SeqCst);
+            Err(CurrentSourceUseErrorV1::Unavailable)
+        })
+    }
+}
+
+// This explicit fixture clock is not a production source-owner validator.
+struct FixtureCompactionClock(u64);
+
+impl AuthorityClock for FixtureCompactionClock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0)
+    }
 }
 
 fn now_unix_seconds() -> Result<u64, std::time::SystemTimeError> {

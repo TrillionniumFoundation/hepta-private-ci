@@ -1,0 +1,1421 @@
+{
+  "extractor_sha256": "9ef44277c90b8a3c657c1cdcc8165ff9f445a4d13ba97d474f70cefdb1bdc8fe",
+  "input_spec_sha256": "f72b6a0dbee5c364b13fdaa212540671cd30b4624428761e90f83c1515fcc753",
+  "panels": [
+    {
+      "all_arm_cpu_ns": {
+        "float_resolve": [
+          322002569,
+          314406162,
+          302274582
+        ],
+        "q24_exact_blas": [
+          2684105828,
+          2624797330,
+          2623389580
+        ],
+        "q24_i64": [
+          2927835384,
+          2897198497,
+          2924216769
+        ],
+        "r16_q24": [
+          13356991077,
+          13396892973,
+          13236085783
+        ]
+      },
+      "boundary": "original online CPU loop",
+      "conditional_B_is_primary": false,
+      "environment": "original_Kaggle",
+      "integer_over_float": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "INTEGER_A",
+        "baseline_median_ns": 2924216769,
+        "baseline_ns_by_repeat": [
+          2927835384,
+          2897198497,
+          2924216769
+        ],
+        "candidate_arm": "FLOAT_RESOLVE",
+        "candidate_median_ns": 314406162,
+        "candidate_ns_by_repeat": [
+          322002569,
+          314406162,
+          302274582
+        ],
+        "median_paired_ratio": {
+          "denominator": 314406162,
+          "numerator": 2897198497
+        },
+        "paired_ratios": [
+          {
+            "denominator": 322002569,
+            "numerator": 2927835384
+          },
+          {
+            "denominator": 314406162,
+            "numerator": 2897198497
+          },
+          {
+            "denominator": 100758194,
+            "numerator": 974738923
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 104802054,
+          "numerator": 974738923
+        }
+      },
+      "primary": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "R16_Q24",
+        "baseline_median_ns": 13356991077,
+        "baseline_ns_by_repeat": [
+          13356991077,
+          13396892973,
+          13236085783
+        ],
+        "candidate_arm": "INTEGER_A",
+        "candidate_median_ns": 2924216769,
+        "candidate_ns_by_repeat": [
+          2927835384,
+          2897198497,
+          2924216769
+        ],
+        "median_paired_ratio": {
+          "denominator": 975945128,
+          "numerator": 4452330359
+        },
+        "paired_ratios": [
+          {
+            "denominator": 975945128,
+            "numerator": 4452330359
+          },
+          {
+            "denominator": 2897198497,
+            "numerator": 13396892973
+          },
+          {
+            "denominator": 2924216769,
+            "numerator": 13236085783
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 974738923,
+          "numerator": 4452330359
+        }
+      },
+      "source_id": "r17_fast",
+      "width": 8
+    },
+    {
+      "all_arm_cpu_ns": {
+        "float_resolve": [
+          33237132,
+          30107345,
+          29844313
+        ],
+        "q24_exact_blas": [
+          510778790,
+          511831892,
+          514200320
+        ],
+        "q24_i64": [
+          560805644,
+          567406492,
+          563072498
+        ],
+        "r16_q24": [
+          1761885832,
+          1893483913,
+          1846192017
+        ]
+      },
+      "boundary": "original online CPU loop",
+      "conditional_B_is_primary": false,
+      "environment": "original_Kaggle",
+      "integer_over_float": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "INTEGER_A",
+        "baseline_median_ns": 563072498,
+        "baseline_ns_by_repeat": [
+          560805644,
+          567406492,
+          563072498
+        ],
+        "candidate_arm": "FLOAT_RESOLVE",
+        "candidate_median_ns": 30107345,
+        "candidate_ns_by_repeat": [
+          33237132,
+          30107345,
+          29844313
+        ],
+        "median_paired_ratio": {
+          "denominator": 30107345,
+          "numerator": 567406492
+        },
+        "paired_ratios": [
+          {
+            "denominator": 8309283,
+            "numerator": 140201411
+          },
+          {
+            "denominator": 30107345,
+            "numerator": 567406492
+          },
+          {
+            "denominator": 29844313,
+            "numerator": 563072498
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 30107345,
+          "numerator": 563072498
+        }
+      },
+      "primary": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "R16_Q24",
+        "baseline_median_ns": 1846192017,
+        "baseline_ns_by_repeat": [
+          1761885832,
+          1893483913,
+          1846192017
+        ],
+        "candidate_arm": "INTEGER_A",
+        "candidate_median_ns": 563072498,
+        "candidate_ns_by_repeat": [
+          560805644,
+          567406492,
+          563072498
+        ],
+        "median_paired_ratio": {
+          "denominator": 563072498,
+          "numerator": 1846192017
+        },
+        "paired_ratios": [
+          {
+            "denominator": 20028773,
+            "numerator": 62924494
+          },
+          {
+            "denominator": 567406492,
+            "numerator": 1893483913
+          },
+          {
+            "denominator": 563072498,
+            "numerator": 1846192017
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 563072498,
+          "numerator": 1846192017
+        }
+      },
+      "source_id": "r17_fast",
+      "width": 256
+    },
+    {
+      "all_arm_cpu_ns": {
+        "DIRECT_A": [
+          4372921998,
+          5872357694,
+          4489144853
+        ],
+        "FLOAT_RESOLVE": [
+          498607451,
+          470719286,
+          565084865
+        ],
+        "RLS_A": [
+          4984722561,
+          4412258979,
+          4454046610
+        ]
+      },
+      "boundary": "original online CPU loop",
+      "environment": "heptaruntime_colab_original_v2",
+      "integer_over_float": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "DIRECT_A",
+        "baseline_median_ns": 4489144853,
+        "baseline_ns_by_repeat": [
+          4372921998,
+          5872357694,
+          4489144853
+        ],
+        "candidate_arm": "FLOAT_RESOLVE",
+        "candidate_median_ns": 498607451,
+        "candidate_ns_by_repeat": [
+          498607451,
+          470719286,
+          565084865
+        ],
+        "median_paired_ratio": {
+          "denominator": 498607451,
+          "numerator": 4372921998
+        },
+        "paired_ratios": [
+          {
+            "denominator": 498607451,
+            "numerator": 4372921998
+          },
+          {
+            "denominator": 235359643,
+            "numerator": 2936178847
+          },
+          {
+            "denominator": 565084865,
+            "numerator": 4489144853
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 498607451,
+          "numerator": 4489144853
+        }
+      },
+      "primary": {
+        "all_pairs_improve": false,
+        "all_pairs_worsen": false,
+        "baseline_arm": "RLS_A",
+        "baseline_median_ns": 4454046610,
+        "baseline_ns_by_repeat": [
+          4984722561,
+          4412258979,
+          4454046610
+        ],
+        "candidate_arm": "DIRECT_A",
+        "candidate_median_ns": 4489144853,
+        "candidate_ns_by_repeat": [
+          4372921998,
+          5872357694,
+          4489144853
+        ],
+        "median_paired_ratio": {
+          "denominator": 4489144853,
+          "numerator": 4454046610
+        },
+        "paired_ratios": [
+          {
+            "denominator": 1457640666,
+            "numerator": 1661574187
+          },
+          {
+            "denominator": 5872357694,
+            "numerator": 4412258979
+          },
+          {
+            "denominator": 4489144853,
+            "numerator": 4454046610
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 4489144853,
+          "numerator": 4454046610
+        }
+      },
+      "source_id": "r17_direct_colab",
+      "width": 8
+    },
+    {
+      "all_arm_cpu_ns": {
+        "DIRECT_A": [
+          617662089,
+          605776985,
+          608557855
+        ],
+        "FLOAT_RESOLVE": [
+          49442814,
+          48869888,
+          53889968
+        ],
+        "RLS_A": [
+          1320831827,
+          1304758315,
+          921596521
+        ]
+      },
+      "boundary": "original online CPU loop",
+      "environment": "heptaruntime_colab_original_v2",
+      "integer_over_float": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "DIRECT_A",
+        "baseline_median_ns": 608557855,
+        "baseline_ns_by_repeat": [
+          617662089,
+          605776985,
+          608557855
+        ],
+        "candidate_arm": "FLOAT_RESOLVE",
+        "candidate_median_ns": 49442814,
+        "candidate_ns_by_repeat": [
+          49442814,
+          48869888,
+          53889968
+        ],
+        "median_paired_ratio": {
+          "denominator": 48869888,
+          "numerator": 605776985
+        },
+        "paired_ratios": [
+          {
+            "denominator": 5493646,
+            "numerator": 68629121
+          },
+          {
+            "denominator": 48869888,
+            "numerator": 605776985
+          },
+          {
+            "denominator": 53889968,
+            "numerator": 608557855
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 49442814,
+          "numerator": 608557855
+        }
+      },
+      "primary": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "RLS_A",
+        "baseline_median_ns": 1304758315,
+        "baseline_ns_by_repeat": [
+          1320831827,
+          1304758315,
+          921596521
+        ],
+        "candidate_arm": "DIRECT_A",
+        "candidate_median_ns": 608557855,
+        "candidate_ns_by_repeat": [
+          617662089,
+          605776985,
+          608557855
+        ],
+        "median_paired_ratio": {
+          "denominator": 617662089,
+          "numerator": 1320831827
+        },
+        "paired_ratios": [
+          {
+            "denominator": 617662089,
+            "numerator": 1320831827
+          },
+          {
+            "denominator": 121155397,
+            "numerator": 260951663
+          },
+          {
+            "denominator": 608557855,
+            "numerator": 921596521
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 121711571,
+          "numerator": 260951663
+        }
+      },
+      "source_id": "r17_direct_colab",
+      "width": 256
+    },
+    {
+      "all_arm_cpu_ns": {
+        "DIRECT_A": [
+          4100681920,
+          4119906471,
+          2515977217
+        ],
+        "FLOAT_RESOLVE": [
+          780516516,
+          380919864,
+          443949693
+        ],
+        "RLS_A": [
+          3564088990,
+          3066903365,
+          4022948920
+        ]
+      },
+      "boundary": "original online CPU loop",
+      "environment": "local_cpu_fallback",
+      "integer_over_float": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "DIRECT_A",
+        "baseline_median_ns": 4100681920,
+        "baseline_ns_by_repeat": [
+          4100681920,
+          4119906471,
+          2515977217
+        ],
+        "candidate_arm": "FLOAT_RESOLVE",
+        "candidate_median_ns": 443949693,
+        "candidate_ns_by_repeat": [
+          780516516,
+          380919864,
+          443949693
+        ],
+        "median_paired_ratio": {
+          "denominator": 443949693,
+          "numerator": 2515977217
+        },
+        "paired_ratios": [
+          {
+            "denominator": 195129129,
+            "numerator": 1025170480
+          },
+          {
+            "denominator": 126973288,
+            "numerator": 1373302157
+          },
+          {
+            "denominator": 443949693,
+            "numerator": 2515977217
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 443949693,
+          "numerator": 4100681920
+        }
+      },
+      "primary": {
+        "all_pairs_improve": false,
+        "all_pairs_worsen": false,
+        "baseline_arm": "RLS_A",
+        "baseline_median_ns": 3564088990,
+        "baseline_ns_by_repeat": [
+          3564088990,
+          3066903365,
+          4022948920
+        ],
+        "candidate_arm": "DIRECT_A",
+        "candidate_median_ns": 4100681920,
+        "candidate_ns_by_repeat": [
+          4100681920,
+          4119906471,
+          2515977217
+        ],
+        "median_paired_ratio": {
+          "denominator": 410068192,
+          "numerator": 356408899
+        },
+        "paired_ratios": [
+          {
+            "denominator": 410068192,
+            "numerator": 356408899
+          },
+          {
+            "denominator": 4119906471,
+            "numerator": 3066903365
+          },
+          {
+            "denominator": 2515977217,
+            "numerator": 4022948920
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 410068192,
+          "numerator": 356408899
+        }
+      },
+      "source_id": "r17_direct_local",
+      "width": 8
+    },
+    {
+      "all_arm_cpu_ns": {
+        "DIRECT_A": [
+          391853957,
+          593494014,
+          340929840
+        ],
+        "FLOAT_RESOLVE": [
+          32251361,
+          40990273,
+          28486553
+        ],
+        "RLS_A": [
+          572787536,
+          522901562,
+          529926918
+        ]
+      },
+      "boundary": "original online CPU loop",
+      "environment": "local_cpu_fallback",
+      "integer_over_float": {
+        "all_pairs_improve": true,
+        "all_pairs_worsen": false,
+        "baseline_arm": "DIRECT_A",
+        "baseline_median_ns": 391853957,
+        "baseline_ns_by_repeat": [
+          391853957,
+          593494014,
+          340929840
+        ],
+        "candidate_arm": "FLOAT_RESOLVE",
+        "candidate_median_ns": 32251361,
+        "candidate_ns_by_repeat": [
+          32251361,
+          40990273,
+          28486553
+        ],
+        "median_paired_ratio": {
+          "denominator": 32251361,
+          "numerator": 391853957
+        },
+        "paired_ratios": [
+          {
+            "denominator": 32251361,
+            "numerator": 391853957
+          },
+          {
+            "denominator": 40990273,
+            "numerator": 593494014
+          },
+          {
+            "denominator": 28486553,
+            "numerator": 340929840
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 32251361,
+          "numerator": 391853957
+        }
+      },
+      "primary": {
+        "all_pairs_improve": false,
+        "all_pairs_worsen": false,
+        "baseline_arm": "RLS_A",
+        "baseline_median_ns": 529926918,
+        "baseline_ns_by_repeat": [
+          572787536,
+          522901562,
+          529926918
+        ],
+        "candidate_arm": "DIRECT_A",
+        "candidate_median_ns": 391853957,
+        "candidate_ns_by_repeat": [
+          391853957,
+          593494014,
+          340929840
+        ],
+        "median_paired_ratio": {
+          "denominator": 391853957,
+          "numerator": 572787536
+        },
+        "paired_ratios": [
+          {
+            "denominator": 391853957,
+            "numerator": 572787536
+          },
+          {
+            "denominator": 296747007,
+            "numerator": 261450781
+          },
+          {
+            "denominator": 56821640,
+            "numerator": 88321153
+          }
+        ],
+        "ratio_of_medians": {
+          "denominator": 391853957,
+          "numerator": 529926918
+        }
+      },
+      "source_id": "r17_direct_local",
+      "width": 256
+    },
+    {
+      "boundary": "original online plus separately retained full driver/diagnostic boundary",
+      "environment": "original_Colab_task",
+      "metrics": {
+        "cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": true,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 3946277653,
+          "baseline_ns_by_repeat": [
+            3910023390,
+            4191034107,
+            3946277653
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 4375040528,
+          "candidate_ns_by_repeat": [
+            4375040528,
+            5248675123,
+            4132248485
+          ],
+          "median_paired_ratio": {
+            "denominator": 2187520264,
+            "numerator": 1955011695
+          },
+          "paired_ratios": [
+            {
+              "denominator": 2187520264,
+              "numerator": 1955011695
+            },
+            {
+              "denominator": 5248675123,
+              "numerator": 4191034107
+            },
+            {
+              "denominator": 4132248485,
+              "numerator": 3946277653
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 4375040528,
+            "numerator": 3946277653
+          }
+        },
+        "outer_run_and_diagnostic_cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": true,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 22914309575,
+          "baseline_ns_by_repeat": [
+            23440605944,
+            22803817660,
+            22914309575
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 24137184944,
+          "candidate_ns_by_repeat": [
+            24156435164,
+            24137184944,
+            23240894461
+          ],
+          "median_paired_ratio": {
+            "denominator": 6039108791,
+            "numerator": 5860151486
+          },
+          "paired_ratios": [
+            {
+              "denominator": 6039108791,
+              "numerator": 5860151486
+            },
+            {
+              "denominator": 6034296236,
+              "numerator": 5700954415
+            },
+            {
+              "denominator": 23240894461,
+              "numerator": 22914309575
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 24137184944,
+            "numerator": 22914309575
+          }
+        },
+        "outer_run_and_diagnostic_wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": true,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 23149443180,
+          "baseline_ns_by_repeat": [
+            23655214207,
+            22993588932,
+            23149443180
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 24362094349,
+          "candidate_ns_by_repeat": [
+            24461074255,
+            24362094349,
+            23490302883
+          ],
+          "median_paired_ratio": {
+            "denominator": 24461074255,
+            "numerator": 23655214207
+          },
+          "paired_ratios": [
+            {
+              "denominator": 24461074255,
+              "numerator": 23655214207
+            },
+            {
+              "denominator": 24362094349,
+              "numerator": 22993588932
+            },
+            {
+              "denominator": 107261657,
+              "numerator": 105705220
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 24362094349,
+            "numerator": 23149443180
+          }
+        },
+        "wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": true,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 3958616115,
+          "baseline_ns_by_repeat": [
+            3923302527,
+            4222863172,
+            3958616115
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 4416423770,
+          "candidate_ns_by_repeat": [
+            4416423770,
+            5344676260,
+            4137650987
+          ],
+          "median_paired_ratio": {
+            "denominator": 4416423770,
+            "numerator": 3923302527
+          },
+          "paired_ratios": [
+            {
+              "denominator": 4416423770,
+              "numerator": 3923302527
+            },
+            {
+              "denominator": 121469915,
+              "numerator": 95974163
+            },
+            {
+              "denominator": 4137650987,
+              "numerator": 3958616115
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 883284754,
+            "numerator": 791723223
+          }
+        }
+      },
+      "not_production_deployment_cost": true,
+      "run_identities": {
+        "DENSE": [
+          "w8-DENSE-r0",
+          "w8-DENSE-r1",
+          "w8-DENSE-r2"
+        ],
+        "VECTOR": [
+          "w8-VECTOR-r0",
+          "w8-VECTOR-r1",
+          "w8-VECTOR-r2"
+        ]
+      },
+      "source_id": "r18_sparse",
+      "width": 8
+    },
+    {
+      "boundary": "original online plus separately retained full driver/diagnostic boundary",
+      "environment": "original_Colab_task",
+      "metrics": {
+        "cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 583563655,
+          "baseline_ns_by_repeat": [
+            606131487,
+            566403822,
+            583563655
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 818229843,
+          "candidate_ns_by_repeat": [
+            818229843,
+            820481586,
+            513754456
+          ],
+          "median_paired_ratio": {
+            "denominator": 90914427,
+            "numerator": 67347943
+          },
+          "paired_ratios": [
+            {
+              "denominator": 90914427,
+              "numerator": 67347943
+            },
+            {
+              "denominator": 136746931,
+              "numerator": 94400637
+            },
+            {
+              "denominator": 513754456,
+              "numerator": 583563655
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 818229843,
+            "numerator": 583563655
+          }
+        },
+        "outer_run_and_diagnostic_cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": true,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 19138186508,
+          "baseline_ns_by_repeat": [
+            19412883996,
+            19118552973,
+            19138186508
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 20003436043,
+          "candidate_ns_by_repeat": [
+            19638598326,
+            20003436043,
+            20065399853
+          ],
+          "median_paired_ratio": {
+            "denominator": 20003436043,
+            "numerator": 19118552973
+          },
+          "paired_ratios": [
+            {
+              "denominator": 3273099721,
+              "numerator": 3235480666
+            },
+            {
+              "denominator": 20003436043,
+              "numerator": 19118552973
+            },
+            {
+              "denominator": 20065399853,
+              "numerator": 19138186508
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 20003436043,
+            "numerator": 19138186508
+          }
+        },
+        "outer_run_and_diagnostic_wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": true,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 19299589200,
+          "baseline_ns_by_repeat": [
+            19615473486,
+            19278601325,
+            19299589200
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 20241064985,
+          "candidate_ns_by_repeat": [
+            19865199018,
+            20241064985,
+            20331576493
+          ],
+          "median_paired_ratio": {
+            "denominator": 4048212997,
+            "numerator": 3855720265
+          },
+          "paired_ratios": [
+            {
+              "denominator": 472980929,
+              "numerator": 467035083
+            },
+            {
+              "denominator": 4048212997,
+              "numerator": 3855720265
+            },
+            {
+              "denominator": 20331576493,
+              "numerator": 19299589200
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 4048212997,
+            "numerator": 3859917840
+          }
+        },
+        "wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DENSE",
+          "baseline_median_ns": 584299749,
+          "baseline_ns_by_repeat": [
+            608529070,
+            567008121,
+            584299749
+          ],
+          "candidate_arm": "VECTOR",
+          "candidate_median_ns": 828268227,
+          "candidate_ns_by_repeat": [
+            828268227,
+            844042425,
+            514253924
+          ],
+          "median_paired_ratio": {
+            "denominator": 828268227,
+            "numerator": 608529070
+          },
+          "paired_ratios": [
+            {
+              "denominator": 828268227,
+              "numerator": 608529070
+            },
+            {
+              "denominator": 281347475,
+              "numerator": 189002707
+            },
+            {
+              "denominator": 514253924,
+              "numerator": 584299749
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 276089409,
+            "numerator": 194766583
+          }
+        }
+      },
+      "not_production_deployment_cost": true,
+      "run_identities": {
+        "DENSE": [
+          "w256-DENSE-r0",
+          "w256-DENSE-r1",
+          "w256-DENSE-r2"
+        ],
+        "VECTOR": [
+          "w256-VECTOR-r0",
+          "w256-VECTOR-r1",
+          "w256-VECTOR-r2"
+        ]
+      },
+      "source_id": "r18_sparse",
+      "width": 256
+    },
+    {
+      "boundary": "original online plus separately retained full driver/diagnostic boundary",
+      "environment": "original_Colab_task",
+      "metrics": {
+        "boundary_cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 21521075785,
+          "baseline_ns_by_repeat": [
+            21521075785,
+            21330089832,
+            23030636792
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 22167704559,
+          "candidate_ns_by_repeat": [
+            22290437392,
+            22167704559,
+            20359944379
+          ],
+          "median_paired_ratio": {
+            "denominator": 22290437392,
+            "numerator": 21521075785
+          },
+          "paired_ratios": [
+            {
+              "denominator": 22290437392,
+              "numerator": 21521075785
+            },
+            {
+              "denominator": 7389234853,
+              "numerator": 7110029944
+            },
+            {
+              "denominator": 20359944379,
+              "numerator": 23030636792
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 2015245869,
+            "numerator": 1956461435
+          }
+        },
+        "boundary_wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 21702495026,
+          "baseline_ns_by_repeat": [
+            21702495026,
+            21510373057,
+            23405923834
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 22455928533,
+          "candidate_ns_by_repeat": [
+            22561544197,
+            22455928533,
+            20513595773
+          ],
+          "median_paired_ratio": {
+            "denominator": 22561544197,
+            "numerator": 21702495026
+          },
+          "paired_ratios": [
+            {
+              "denominator": 22561544197,
+              "numerator": 21702495026
+            },
+            {
+              "denominator": 22455928533,
+              "numerator": 21510373057
+            },
+            {
+              "denominator": 20513595773,
+              "numerator": 23405923834
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 22455928533,
+            "numerator": 21702495026
+          }
+        },
+        "cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 4133294594,
+          "baseline_ns_by_repeat": [
+            4133294594,
+            4080745639,
+            5490633291
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 4221802871,
+          "candidate_ns_by_repeat": [
+            4221802871,
+            4630511946,
+            3307534285
+          ],
+          "median_paired_ratio": {
+            "denominator": 29523097,
+            "numerator": 28904158
+          },
+          "paired_ratios": [
+            {
+              "denominator": 29523097,
+              "numerator": 28904158
+            },
+            {
+              "denominator": 4630511946,
+              "numerator": 4080745639
+            },
+            {
+              "denominator": 300684935,
+              "numerator": 499148481
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 29523097,
+            "numerator": 28904158
+          }
+        },
+        "wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 4140021388,
+          "baseline_ns_by_repeat": [
+            4140021388,
+            4087889870,
+            5659988307
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 4295818625,
+          "candidate_ns_by_repeat": [
+            4295818625,
+            4751768333,
+            3314974447
+          ],
+          "median_paired_ratio": {
+            "denominator": 4295818625,
+            "numerator": 4140021388
+          },
+          "paired_ratios": [
+            {
+              "denominator": 4295818625,
+              "numerator": 4140021388
+            },
+            {
+              "denominator": 4751768333,
+              "numerator": 4087889870
+            },
+            {
+              "denominator": 3314974447,
+              "numerator": 5659988307
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 4295818625,
+            "numerator": 4140021388
+          }
+        }
+      },
+      "not_production_deployment_cost": true,
+      "run_identities": {
+        "DIRECT_A": [
+          "w8-DIRECT_A-r0",
+          "w8-DIRECT_A-r1",
+          "w8-DIRECT_A-r2"
+        ],
+        "TIERED_GATE": [
+          "w8-TIERED_GATE-r0",
+          "w8-TIERED_GATE-r1",
+          "w8-TIERED_GATE-r2"
+        ]
+      },
+      "source_id": "r18_gate",
+      "width": 8
+    },
+    {
+      "boundary": "original online plus separately retained full driver/diagnostic boundary",
+      "environment": "original_Colab_task",
+      "metrics": {
+        "boundary_cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 17893181043,
+          "baseline_ns_by_repeat": [
+            17748959557,
+            17893181043,
+            18404752931
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 18649298438,
+          "candidate_ns_by_repeat": [
+            17705767373,
+            18649298438,
+            18882815904
+          ],
+          "median_paired_ratio": {
+            "denominator": 18882815904,
+            "numerator": 18404752931
+          },
+          "paired_ratios": [
+            {
+              "denominator": 2529395339,
+              "numerator": 2535565651
+            },
+            {
+              "denominator": 18649298438,
+              "numerator": 17893181043
+            },
+            {
+              "denominator": 18882815904,
+              "numerator": 18404752931
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 18649298438,
+            "numerator": 17893181043
+          }
+        },
+        "boundary_wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 18079017522,
+          "baseline_ns_by_repeat": [
+            17942755989,
+            18079017522,
+            18754462174
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 18922482371,
+          "candidate_ns_by_repeat": [
+            17888422778,
+            18922482371,
+            19178517550
+          ],
+          "median_paired_ratio": {
+            "denominator": 9589258775,
+            "numerator": 9377231087
+          },
+          "paired_ratios": [
+            {
+              "denominator": 215523166,
+              "numerator": 216177783
+            },
+            {
+              "denominator": 18922482371,
+              "numerator": 18079017522
+            },
+            {
+              "denominator": 9589258775,
+              "numerator": 9377231087
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 18922482371,
+            "numerator": 18079017522
+          }
+        },
+        "cpu_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 642127048,
+          "baseline_ns_by_repeat": [
+            640311337,
+            642127048,
+            661829157
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 925026990,
+          "candidate_ns_by_repeat": [
+            553298282,
+            925026990,
+            927643443
+          ],
+          "median_paired_ratio": {
+            "denominator": 309214481,
+            "numerator": 220609719
+          },
+          "paired_ratios": [
+            {
+              "denominator": 553298282,
+              "numerator": 640311337
+            },
+            {
+              "denominator": 462513495,
+              "numerator": 321063524
+            },
+            {
+              "denominator": 309214481,
+              "numerator": 220609719
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 462513495,
+            "numerator": 321063524
+          }
+        },
+        "wall_ns": {
+          "all_pairs_improve": false,
+          "all_pairs_worsen": false,
+          "baseline_arm": "DIRECT_A",
+          "baseline_median_ns": 642662235,
+          "baseline_ns_by_repeat": [
+            640634397,
+            642662235,
+            687922733
+          ],
+          "candidate_arm": "TIERED_GATE",
+          "candidate_median_ns": 949381983,
+          "candidate_ns_by_repeat": [
+            555658402,
+            951695574,
+            949381983
+          ],
+          "median_paired_ratio": {
+            "denominator": 949381983,
+            "numerator": 687922733
+          },
+          "paired_ratios": [
+            {
+              "denominator": 42742954,
+              "numerator": 49279569
+            },
+            {
+              "denominator": 317231858,
+              "numerator": 214220745
+            },
+            {
+              "denominator": 949381983,
+              "numerator": 687922733
+            }
+          ],
+          "ratio_of_medians": {
+            "denominator": 105486887,
+            "numerator": 71406915
+          }
+        }
+      },
+      "not_production_deployment_cost": true,
+      "run_identities": {
+        "DIRECT_A": [
+          "w256-DIRECT_A-r0",
+          "w256-DIRECT_A-r1",
+          "w256-DIRECT_A-r2"
+        ],
+        "TIERED_GATE": [
+          "w256-TIERED_GATE-r0",
+          "w256-TIERED_GATE-r1",
+          "w256-TIERED_GATE-r2"
+        ]
+      },
+      "source_id": "r18_gate",
+      "width": 256
+    }
+  ],
+  "protocol_sha256": "d8af70f4ad56160262cf5a9aa935e00c9f082f826fa41a38979e21cdb73f6d6e",
+  "r18_gate_lifecycle_as_recorded": {
+    "child_plus_outer_self_observed_cpu_seconds": 241.622025925,
+    "compact_outer_self_cpu_seconds": 0.966149925,
+    "compact_outer_wall_seconds": 244.2263514660001,
+    "compact_reconstruction_cpu_seconds": 0.45284146000000003,
+    "compact_reconstruction_wall_seconds": 0.4559178710001106,
+    "complete_child_cpu_seconds": 240.655876,
+    "complete_child_wall_ns": 243643708359,
+    "original_wrapper_self_cpu_ns": 488685478,
+    "original_wrapper_wall_ns": 243744299286
+  },
+  "schema": "hepta-r19-prior-measurement-extraction-v1",
+  "scope": {
+    "all_three_pairs_retained": true,
+    "cross_host_ratios": false,
+    "float_resolve_is_BP": false,
+    "full_quality_matched_BP_break_even_identified": false,
+    "hypothetical_positive_payoff_fitted": false,
+    "native_execution_or_array_replay": false,
+    "new_timing_runs": 0,
+    "new_training_runs": 0,
+    "numeric_rate_used_as_full_quality_admission": false,
+    "widths_fitted_as_common_setup_query_curve": false
+  },
+  "source_identities": {
+    "r17_direct_colab": {
+      "bytes": 33613,
+      "sha256": "ee9cc831718a2eb22e6857e232746979da71eae72df233c30a0afb23a94d9267"
+    },
+    "r17_direct_local": {
+      "bytes": 34473,
+      "sha256": "0fe684f5672cfe0c3986aa1d7e2c9ccfe75bbbd6691b9464fe7ada7a3af5932a"
+    },
+    "r17_fast": {
+      "bytes": 93771,
+      "sha256": "8bf58905ca4c830c51a32d8dfbfe5ff1b3118a231ea0ae67afbef6901c9c831d"
+    },
+    "r18_gate": {
+      "bytes": 31976,
+      "sha256": "4b3bb83ae00370d8a55124bbdaf18a47c12b812fb9ceca3b32b3300eb3177f4d"
+    },
+    "r18_gate_cost": {
+      "bytes": 17689,
+      "sha256": "84058b0b3894e9a91ed6c8920c205e2936d97df53cdfb0ac40f1f93c7d27737f"
+    },
+    "r18_sparse": {
+      "bytes": 31115,
+      "sha256": "f691692e4a71b65063b1043cac8781c9037e0ead9bd187dae569ad846c7557b4"
+    }
+  },
+  "unidentified_parameters": [
+    "full admission event under task/retention/assurance/currentness contract",
+    "complete eligible BP baseline cost",
+    "acceptance and actual fallback cost joint distribution",
+    "all program discovery and failed-candidate work",
+    "compatible target and snapshot invalidation/installation rates",
+    "differential fresh protection policy and valid remaining risk budget",
+    "actual compile/cache, network, deployment, withdrawal and rebuild cost",
+    "task outcomes, interacting model states and physical capacity at scale"
+  ]
+}

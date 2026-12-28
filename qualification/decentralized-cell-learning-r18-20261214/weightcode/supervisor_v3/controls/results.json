@@ -1,0 +1,60 @@
+{
+  "controls": [
+    {
+      "actual_supervisor_exit": 0,
+      "cleanup_wall_seconds": 8.285976946353912e-06,
+      "control_wall_seconds": 0.06452964094933122,
+      "expected_supervisor_exit": 0,
+      "name": "normal",
+      "passed": true,
+      "report_sha256": "fea322cc291025a4fce8af4fbf9c093feedd721aedf2cf2cad0f6901bcd8627b"
+    },
+    {
+      "actual_supervisor_exit": 125,
+      "cleanup_wall_seconds": 1.1191004887223244e-05,
+      "control_wall_seconds": 0.0639262410113588,
+      "expected_supervisor_exit": 125,
+      "name": "nonzero",
+      "passed": true,
+      "report_sha256": "f7d2eaf9f44b159744a1758b64dd0373a28cfe5e0cbdd0b19d75455d9574d93f"
+    },
+    {
+      "actual_supervisor_exit": 124,
+      "adopted_signaled_reaped": true,
+      "cleanup_wall_seconds": 0.04323534108698368,
+      "control_wall_seconds": 2.1185992900282145,
+      "descendant_pid": 840276,
+      "descendant_proc_visible_pid": 840276,
+      "expected_supervisor_exit": 124,
+      "name": "new_session_timeout",
+      "original_identity_absent": true,
+      "passed": true,
+      "proc_pid_absent": true,
+      "report_sha256": "866f07431692f99d234f2c3d83b67c95593254b3d438bb71808169b28e6a00ef",
+      "separate_session": true
+    },
+    {
+      "actual_supervisor_exit": 125,
+      "adopted_signaled_reaped": true,
+      "cleanup_wall_seconds": 0.021283037960529327,
+      "control_wall_seconds": 0.16470963403116912,
+      "descendant_pid": 840410,
+      "descendant_proc_visible_pid": 840410,
+      "expected_supervisor_exit": 125,
+      "name": "normal_leak",
+      "original_identity_absent": true,
+      "passed": true,
+      "proc_pid_absent": true,
+      "report_sha256": "f557a6eb6e5bf53f7da1e4cbf187ae496a20baf3d19691ec0e047f8fe830355f",
+      "separate_session": true
+    }
+  ],
+  "external_processes_signaled": false,
+  "model_executed": false,
+  "passed": true,
+  "provider_requested": false,
+  "repetitions_per_control": 1,
+  "schema": "r18-weightcode-supervisor-v3-four-controls-v1",
+  "scope": "Finite Linux process controls; not proof against arbitrary hostile code or provider SIGKILL",
+  "source_manifest_sha256": "d90ff4aa4317bdd118b8ea6a51d8a3a6b6b16a742c012f3a30c5a08801932df6"
+}

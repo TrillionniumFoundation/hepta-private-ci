@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/aggregate.py",
+    "--root",
+    "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate",
+    "--output",
+    "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/run/aggregate.json",
+    "--freeze-sha256",
+    "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+    "--left-receipt",
+    "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run/receipt_left.json",
+    "--right-receipt",
+    "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/incoming_receipt_right.json",
+    "--expected-left-sha256",
+    "ec31c284efb1cdff2e019ad5077088eee2718467c97003be710ea8e217a3940d",
+    "--expected-right-sha256",
+    "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc"
+  ],
+  "automatic_retry": false,
+  "case_id": "aggregate",
+  "control_error": null,
+  "elapsed_seconds": 0.11719530401751399,
+  "expected_returncodes": [
+    0
+  ],
+  "partial_output": false,
+  "passed": true,
+  "returncode": 0,
+  "started_unix_ns": 1797244259988940291,
+  "stderr": {
+    "bytes": 0,
+    "path": "stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 58778,
+    "path": "stdout.bin",
+    "sha256": "da5e04d77676c622024a1ca84c70c877de35ad3eec8cf3746f0560d134f4d96f"
+  },
+  "terminal_observed": true,
+  "termination": null,
+  "timed_out": false,
+  "timeout_seconds": 60.0,
+  "validation": {
+    "native_execution_claim_complete": true,
+    "observed_native_call_records": 300,
+    "passed": true,
+    "phase": "aggregate",
+    "receipt_bytes": 63059,
+    "receipt_sha256": "e471c662f60238a58eacdd14947df79949252b5aedc54d35d210ab9387ec13ce"
+  }
+}

@@ -36,5 +36,8 @@ walkdir = { workspace = true }
 [dev-dependencies]
 pretty_assertions = { workspace = true }
 
+[target.'cfg(windows)'.dev-dependencies]
+ctor = { workspace = true }
+
 [lib]
 doctest = false

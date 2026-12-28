@@ -131,11 +131,11 @@ Native in-process V2 contract surface:
 - `RemoteFederatedResponseV2`, `FederatedResultV2`;
 - `FederationCancellationRequestV2`, `FederationCancellationReceiptV2`.
 
-Registered cross-host wire protocol schemas:
+Registered candidate wire protocol schemas:
 
-None.
+The registered candidate supplied by `codex-hepta-memory-federation-wire` is described in [`WIRE_V1.md`](WIRE_V1.md). The current product adapter does not consume it; registration does not establish cross-host execution or deployment.
 
-The V2 Rust structs are an in-process checked-adapter contract, not a registered remote wire format. A future cross-process or multi-host transport must register an authenticated versioned schema and peer-identity/credential binding before these semantics may be carried across a host boundary. It may not serialize the Rust structs by convention and treat transport integrity as remote identity authentication.
+The V2 Rust structs remain an in-process checked-adapter contract. A future cross-process or multi-host transport must select a registered authenticated versioned schema and enforce peer-identity/credential binding before carrying these semantics across a host boundary. It may not serialize the Rust structs by convention and treat transport integrity as remote identity authentication.
 
 Native tests cover bounds, exact query/response digest binding, prefix-sensitive item ordering, duplicate identities, stale/revoked authority, cancellation/deadline races and result-digest stability. Product tests separately cover bounded aggregation, discovery failures, legacy-path exclusion and physical-send revalidation.
 
@@ -166,7 +166,7 @@ The canonical V2 engine is stateless across attempts. One call performs:
 5. a second live-authority observation;
 6. final validity/completeness/expiry calculation and result-digest sealing.
 
-The engine holds no global lock across I/O and owns no transaction. Product `CognitiveRuntime::AvailableFederatedV2` keeps only bounded owner-layout candidates plus the consumer identity, rediscovers current read-only grants for each physical retrieval, and caps total source slots at the existing federation bound. Discovery is concurrent across the bounded owner-candidate set; admitted peer attempts are then polled concurrently with `join_all` under one shared request horizon. Deterministic sorting/deduplication occurs before admission and again after results return, so completion order cannot change aggregate candidate order. The product budget includes discovery; individual attempts share the request's global horizon rather than each receiving a fresh unbounded timeout.
+The engine holds no global lock across I/O and owns no transaction. Product `CognitiveRuntime::AvailableFederatedV2` keeps only bounded owner-layout candidates plus the consumer identity, rediscovers current read-only grants for each physical retrieval, and caps total source slots at the existing federation bound. Discovery is concurrent across the bounded owner-candidate set; admitted peer attempts are then polled with the host profile's bounded `buffer_unordered` concurrency under one shared request horizon. Deterministic sorting/deduplication occurs before admission and again after results return, so completion order cannot change aggregate candidate order. The product budget includes discovery; individual attempts share the request's global horizon rather than each receiving a fresh unbounded timeout.
 
 The local in-process adapter may temporarily hold the retrieved batch in request-local memory until canonical V2 admission completes. Stale/revoked/failed results never release that captured batch to downstream attachment. Final model-input revalidation is another bounded read and drops the federated proposal on timeout or drift.
 

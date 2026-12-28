@@ -8,10 +8,68 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
+use codex_hepta_memory::MemoryFederationHostProfile;
 use codex_hepta_paths::HeptaAgentLayout;
 use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
+
+#[path = "config_finite_application.rs"]
+mod finite_application;
+
+#[path = "config_episodic.rs"]
+mod episodic;
+
+#[path = "config_circuit_task.rs"]
+mod circuit_task;
+
+#[cfg(target_os = "linux")]
+#[path = "config_run_start_retention.rs"]
+mod run_start_retention;
+
+#[cfg(target_os = "linux")]
+#[path = "config_source_capture.rs"]
+mod source_capture;
+
+#[cfg(target_os = "linux")]
+#[path = "config_q24_successor.rs"]
+mod q24_successor;
+
+#[cfg(target_os = "linux")]
+#[path = "config_initial_q24.rs"]
+mod initial_q24;
+
+#[path = "config_q24_circuit_task.rs"]
+#[cfg(target_os = "linux")]
+mod q24_circuit_task;
+
+#[cfg(target_os = "linux")]
+#[path = "config_q24_completed_history.rs"]
+mod q24_completed_history;
+
+#[cfg(target_os = "linux")]
+#[path = "config_q24_outcome.rs"]
+mod q24_outcome;
+
+#[cfg(target_os = "linux")]
+#[path = "config_resident_learning.rs"]
+mod resident_learning;
+
+#[cfg(target_os = "linux")]
+#[path = "config_root_learning.rs"]
+mod root_learning;
+
+#[path = "config_sockets.rs"]
+mod sockets;
+pub(crate) use sockets::AgentdSocketInputs;
+
+#[cfg(target_os = "linux")]
+#[path = "config_root_handoff.rs"]
+mod root_handoff;
+#[cfg(target_os = "linux")]
+pub use root_handoff::PreparedRootAgentdConfig;
+#[cfg(target_os = "linux")]
+pub use root_handoff::drop_root_native_owner_credentials;
 
 pub const HEPTA_AGENT_ID_ENV: &str = "HEPTA_AGENT_ID";
 pub const HEPTA_AGENT_GENERATION_ENV: &str = "HEPTA_AGENT_GENERATION";
@@ -36,13 +94,48 @@ pub struct AgentdIdentity {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CognitiveRetrievalMode {
     Compatibility,
+    Shadow,
+    Canary,
     HnmfRequired,
 }
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum CognitiveRetrievalApplication {
+    Compatibility,
+    ObserveOnly,
+    Apply,
+}
+
+/// Deterministic request-ID routing; this is not randomized experiment allocation.
+pub const COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR: u64 = 16;
 
 impl CognitiveRetrievalMode {
     #[must_use]
     pub const fn requires_current_context(self) -> bool {
-        matches!(self, Self::HnmfRequired)
+        !matches!(self, Self::Compatibility)
+    }
+
+    #[must_use]
+    pub(crate) const fn application(self, request_id: u64) -> CognitiveRetrievalApplication {
+        match self {
+            Self::Compatibility => CognitiveRetrievalApplication::Compatibility,
+            Self::Shadow => CognitiveRetrievalApplication::ObserveOnly,
+            Self::Canary => {
+                if request_id.is_multiple_of(COGNITIVE_RETRIEVAL_CANARY_DENOMINATOR) {
+                    CognitiveRetrievalApplication::Apply
+                } else {
+                    CognitiveRetrievalApplication::ObserveOnly
+                }
+            }
+            Self::HnmfRequired => CognitiveRetrievalApplication::Apply,
+        }
+    }
+}
+
+impl CognitiveRetrievalApplication {
+    #[must_use]
+    pub(crate) const fn applies_selection(self) -> bool {
+        matches!(self, Self::Apply)
     }
 }
 
@@ -59,9 +152,11 @@ fn parse_cognitive_retrieval_mode(
     })?;
     match value.as_str() {
         "compatibility" => Ok(CognitiveRetrievalMode::Compatibility),
-        "hnmf-required" => Ok(CognitiveRetrievalMode::HnmfRequired),
+        "shadow" => Ok(CognitiveRetrievalMode::Shadow),
+        "canary" => Ok(CognitiveRetrievalMode::Canary),
+        "required" | "hnmf-required" => Ok(CognitiveRetrievalMode::HnmfRequired),
         _ => Err(AgentdError::Invalid(format!(
-            "{HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV} must be compatibility or hnmf-required"
+            "{HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV} must be compatibility, shadow, canary, required or hnmf-required"
         ))),
     }
 }
@@ -71,30 +166,83 @@ fn cognitive_retrieval_mode_from_process_environment() -> Result<CognitiveRetrie
     parse_cognitive_retrieval_mode(std::env::var_os(HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV))
 }
 
+enum WriterSource {
+    OrdinaryPath,
+    #[cfg(target_os = "linux")]
+    RootDescriptor(std::sync::Arc<File>),
+}
+
 pub struct AgentdConfig {
     identity: AgentdIdentity,
+    sockets: AgentdSocketInputs,
     registry: FleetRegistry,
-    _writer_lock: File,
     authbus_trust_file: Option<PathBuf>,
     evidence_trust_file: Option<PathBuf>,
     automation_effect_host_file: Option<PathBuf>,
     evidence_recovery_frontier_file: Option<PathBuf>,
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
+    notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
+    desktop_objective: Option<crate::AgentdDesktopObjectiveConfig>,
+    original_notes_seed_only: bool,
+    #[cfg(target_os = "linux")]
+    notes_ui: Option<crate::AgentdNotesUiRuntime>,
+    #[cfg(target_os = "linux")]
+    notes_thread_tools: Option<crate::AgentdNotesThreadToolRuntime>,
+    #[cfg(target_os = "linux")]
+    desktop_thread_tools: Option<crate::AgentdDesktopThreadToolRuntime>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
+    episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
+    compaction_recovery_runtime: Option<crate::AgentdCompactionRecoveryRuntimeConfigV1>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
+    native_memory_cell: Option<std::sync::Arc<crate::AgentdNativeMemoryCell>>,
+    native_memory_registration: Option<std::sync::Arc<crate::AgentdNativeMemoryRegistrationV1>>,
+    #[cfg(target_os = "linux")]
+    native_memory_process_host:
+        Option<std::sync::Arc<crate::native_memory_host_bootstrap::NativeMemoryProcessHost>>,
     cognitive_retrieval_mode: CognitiveRetrievalMode,
+    memory_federation_host_profile: MemoryFederationHostProfile,
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
+    memory_cell_persistence: Option<std::sync::Arc<crate::AgentdMemoryCellPersistenceHostV1>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
+    learning_iteration_bootstrap: Option<crate::LearningIterationRuntimeBootstrapV1>,
+    #[cfg(target_os = "linux")]
+    root_learning_inputs: Option<crate::AgentdRootLearningInputsV1>,
+    #[cfg(target_os = "linux")]
+    resident_learning_delivery: Option<crate::AgentdRootResidentDeliveryV3>,
+    terminal_learning_bootstrap: Option<crate::TerminalLearningRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    neuron_generation_bootstrap: Option<crate::NeuronGenerationRuntimeBootstrapV2>,
+    circuit_task_bootstrap: Option<crate::CircuitTaskRuntimeBootstrapV1>,
+    #[cfg(target_os = "linux")]
+    original_q24_outcome_control:
+        Option<std::sync::Arc<crate::OriginalCellQ24TaskLedgerProducerV1>>,
+    #[cfg(target_os = "linux")]
+    original_q24_completed_history: Option<
+        std::sync::Arc<crate::root_completed_learning_history::OriginalCompletedLearningHistoryV1>,
+    >,
+    circuit_task_invocation:
+        Option<std::sync::Arc<dyn crate::AgentdCircuitTaskInvocationProviderV1>>,
+    #[cfg(target_os = "linux")]
+    original_source_close: Option<crate::circuit_task::OriginalCircuitSourceCloseV1>,
+    #[cfg(target_os = "linux")]
+    original_source_capture:
+        Option<crate::production_launcher::source_capture::OriginalSourceCaptureRequestV1>,
+    #[cfg(target_os = "linux")]
+    original_run_start_retention:
+        Option<crate::production_launcher::run_start_retention::OriginalInitialRunStartRetainerV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    intelligence_physical_host: Option<std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>>,
+    // Drop original facade state before the final registered process-owner file.
+    _writer_lock: std::sync::Arc<File>,
 }
 
 impl AgentdConfig {
@@ -135,6 +283,29 @@ impl AgentdConfig {
         codex_home: PathBuf,
         current_dir: PathBuf,
     ) -> Result<Self, AgentdError> {
+        Self::load_with_writer_source(
+            fleet_root,
+            agent_id,
+            spawn_generation,
+            home_root,
+            run_root,
+            codex_home,
+            current_dir,
+            WriterSource::OrdinaryPath,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn load_with_writer_source(
+        fleet_root: PathBuf,
+        agent_id: AgentId,
+        spawn_generation: u64,
+        home_root: PathBuf,
+        run_root: PathBuf,
+        codex_home: PathBuf,
+        current_dir: PathBuf,
+        writer_source: WriterSource,
+    ) -> Result<Self, AgentdError> {
         if spawn_generation == 0 {
             return Err(AgentdError::Invalid(
                 "spawn generation must be non-zero".to_string(),
@@ -170,12 +341,18 @@ impl AgentdConfig {
             )));
         }
 
-        let writer_lock = OpenOptions::new()
-            .create(true)
-            .truncate(false)
-            .read(true)
-            .write(true)
-            .open(record.layout.writer_lock())?;
+        let writer_lock = match writer_source {
+            WriterSource::OrdinaryPath => std::sync::Arc::new(
+                OpenOptions::new()
+                    .create(true)
+                    .truncate(false)
+                    .read(true)
+                    .write(true)
+                    .open(record.layout.writer_lock())?,
+            ),
+            #[cfg(target_os = "linux")]
+            WriterSource::RootDescriptor(file) => file,
+        };
         writer_lock.try_lock().map_err(|error| {
             AgentdError::Invalid(format!(
                 "agent {agent_id} already has a live writer lock: {error}"
@@ -199,6 +376,7 @@ impl AgentdConfig {
                 app_server_socket,
             },
             registry,
+            sockets: AgentdSocketInputs::Bind,
             _writer_lock: writer_lock,
             authbus_trust_file: None,
             evidence_trust_file: None,
@@ -206,20 +384,71 @@ impl AgentdConfig {
             evidence_recovery_frontier_file: None,
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
+            notes_objective: None,
+            desktop_objective: None,
+            original_notes_seed_only: false,
+            #[cfg(target_os = "linux")]
+            notes_ui: None,
+            #[cfg(target_os = "linux")]
+            notes_thread_tools: None,
+            #[cfg(target_os = "linux")]
+            desktop_thread_tools: None,
             objective_input_owner: None,
+            predecision_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
+            episodic_snapshot_import: None,
             production_operations: None,
+            compaction_recovery_runtime: None,
             production_writer_host: None,
+            native_memory_cell: None,
+            native_memory_registration: None,
+            #[cfg(target_os = "linux")]
+            native_memory_process_host: None,
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
+            memory_federation_host_profile: MemoryFederationHostProfile::default(),
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
+            memory_cell_persistence: None,
             plasticity_bootstrap: None,
+            learning_iteration_bootstrap: None,
+            #[cfg(target_os = "linux")]
+            root_learning_inputs: None,
+            #[cfg(target_os = "linux")]
+            resident_learning_delivery: None,
+            terminal_learning_bootstrap: None,
             shared_terminal_bootstrap: None,
+            neuron_generation_bootstrap: None,
+            circuit_task_bootstrap: None,
+            #[cfg(target_os = "linux")]
+            original_q24_outcome_control: None,
+            #[cfg(target_os = "linux")]
+            original_q24_completed_history: None,
+            circuit_task_invocation: None,
+            #[cfg(target_os = "linux")]
+            original_source_close: None,
+            #[cfg(target_os = "linux")]
+            original_source_capture: None,
+            #[cfg(target_os = "linux")]
+            original_run_start_retention: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
+            intelligence_physical_host: None,
         })
+    }
+
+    /// Select a deny-only App Server for the unused Notes thread seed.
+    /// The retained production attachment is installed only by the final owner.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_seed_only(mut self) -> Result<Self, AgentdError> {
+        crate::notes_thread_execution::inspect(&self.identity.home_root)?;
+        self.original_notes_seed_only = true;
+        Ok(self)
+    }
+
+    pub(crate) fn original_notes_seed_only(&self) -> bool {
+        self.original_notes_seed_only
     }
 
     /// Explicit owner-managed public-key/route registry. No file is generated
@@ -318,8 +547,105 @@ impl AgentdConfig {
         Ok(self)
     }
 
+    /// Attach the original selected genesis model to ordinary cognitive reads.
+    /// This distinct initial-only route preserves CURRENT/selector revalidation
+    /// and cannot satisfy the evaluated-child product qualification contract.
+    pub fn attach_selected_initial_neural_cognitive_bootstrap(
+        &mut self,
+        input: crate::InitialNeuralCognitiveBootstrapV2,
+    ) -> Result<(), AgentdError> {
+        if self.cognitive_ranker.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive ranker already configured".to_owned(),
+            ));
+        }
+        let ranker = crate::PinnedCognitiveRanker::load_selected_initial_neural(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.cognitive_ranker = Some(std::sync::Arc::new(ranker));
+        Ok(())
+    }
+
+    /// Reconstruct independent selection from complete original owner inputs,
+    /// then attach its exact published model to the ordinary cognitive request
+    /// path. Missing or invalid inputs fail installation; no default is inferred.
+    pub fn with_evaluated_cognitive_bootstrap(
+        self,
+        input: crate::EvaluatedCognitiveBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        let ranker = crate::cognitive_bootstrap::load_evaluated_cognitive_bootstrap_v1(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.with_cognitive_ranker(ranker)
+    }
+
+    /// Attach the exact neural family through the same canonical product
+    /// qualification and selector owners, then the ordinary cognitive path.
+    /// The host must supply the existing inference/FinalUse port explicitly;
+    /// a descriptor or local qualification fixture cannot grant installation.
+    pub fn with_evaluated_neural_cognitive_bootstrap(
+        self,
+        input: crate::EvaluatedNeuralCognitiveBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        let ranker = crate::cognitive_bootstrap::load_evaluated_neural_cognitive_bootstrap_v1(
+            self.identity.agent_id.clone(),
+            self.identity.spawn_generation,
+            input,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.with_cognitive_ranker(ranker)
+    }
+
     pub(crate) fn cognitive_ranker(&self) -> Option<std::sync::Arc<crate::PinnedCognitiveRanker>> {
         self.cognitive_ranker.clone()
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn require_unconfigured_production_hosts(&self) -> Result<(), AgentdError> {
+        if self.production_writer_host.is_some() || self.production_operations.is_some() {
+            return Err(AgentdError::Invalid(
+                "production host is already configured".to_string(),
+            ));
+        }
+        Ok(())
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn install_production_hosts(
+        &mut self,
+        host: std::sync::Arc<crate::AgentdProductionWriterHost>,
+        operations: crate::AgentdProductionOperationRuntimeConfig,
+    ) -> Result<(), AgentdError> {
+        self.require_unconfigured_production_hosts()?;
+        operations.validate_for(self)?;
+        let writer = host.writer();
+        if writer.owner_agent_id() != &self.identity.agent_id
+            || host.spawn_generation() != self.identity.spawn_generation
+            || writer.authority() != &operations.authority
+            || writer.lease_id() != operations.lease_id
+            || writer.generation() != operations.lease_generation
+        {
+            return Err(AgentdError::GenerationFenced(
+                "production recovered writer identity differs from Agentd".to_string(),
+            ));
+        }
+        // After every metadata callback and recovery await, recheck the same
+        // live verifier immediately before publishing either handle.
+        operations
+            .verifier
+            .verify(&operations.authority, &self.identity.agent_id)
+            .map_err(AgentdError::GenerationFenced)?;
+        // No fallible operation follows either assignment. The caller has
+        // revalidated this same original owner before this exclusive commit.
+        self.production_writer_host = Some(host);
+        self.production_operations = Some(operations);
+        Ok(())
     }
 
     /// Attach an externally-authorized long-lived production operation host.
@@ -346,6 +672,29 @@ impl AgentdConfig {
         self.production_operations.take()
     }
 
+    /// Schedule bounded metadata recovery for an explicitly opened compaction
+    /// host. The embedding supplies its recovered production writer and clock;
+    /// default process startup does not manufacture either authority.
+    pub fn with_compaction_recovery_runtime(
+        mut self,
+        recovery: crate::AgentdCompactionRecoveryRuntimeConfigV1,
+    ) -> Result<Self, AgentdError> {
+        if self.compaction_recovery_runtime.is_some() {
+            return Err(AgentdError::Invalid(
+                "compaction recovery runtime already configured".to_string(),
+            ));
+        }
+        recovery.require_configuration(&self)?;
+        self.compaction_recovery_runtime = Some(recovery);
+        Ok(self)
+    }
+
+    pub(crate) fn take_compaction_recovery_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdCompactionRecoveryRuntimeConfigV1> {
+        self.compaction_recovery_runtime.take()
+    }
+
     /// Attach an externally verified production cognitive writer to normal
     /// Agentd composition. Agentd never manufactures this authority.
     pub fn with_production_writer_host(
@@ -363,10 +712,10 @@ impl AgentdConfig {
                 "production cognitive writer owner does not match Agentd identity".to_string(),
             ));
         }
-        if writer.generation() != self.identity.spawn_generation {
+        if host.spawn_generation() != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
                 "production cognitive writer generation {} does not match Agentd spawn generation {}",
-                writer.generation(),
+                host.spawn_generation(),
                 self.identity.spawn_generation
             )));
         }
@@ -380,9 +729,83 @@ impl AgentdConfig {
         self.production_writer_host.clone()
     }
 
-    /// Select the retrieval product profile explicitly. Compatibility preserves
-    /// the legacy owner-ranked path. HnmfRequired forbids startup without a
-    /// current authenticated retrieval context and never silently falls back.
+    /// Explicit native decoder opt-in on the already recovered production
+    /// writer; neither a query nor daemon startup can choose model authority.
+    #[cfg(feature = "qualification-cognitive-write")]
+    pub fn with_native_memory_cell(
+        mut self,
+        cell: std::sync::Arc<crate::AgentdNativeMemoryCell>,
+    ) -> Result<Self, AgentdError> {
+        let host = self.production_writer_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "native memory requires the recovered production writer host".to_string(),
+            )
+        })?;
+        if self.native_memory_cell.is_some()
+            || self.native_memory_registration.is_some()
+            || !std::sync::Arc::ptr_eq(&cell.writer, &host.writer())
+        {
+            return Err(AgentdError::Invalid(
+                "native memory owner differs from registered production host".to_string(),
+            ));
+        }
+        self.native_memory_cell = Some(cell);
+        Ok(self)
+    }
+
+    pub(crate) fn native_memory_cell(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdNativeMemoryCell>> {
+        self.native_memory_cell.clone()
+    }
+
+    /// Install external NDU/clock owners after Agentd attaches its actual
+    /// Objective runtime and recovered writer. No run is required at startup.
+    pub fn with_native_memory_registration(
+        mut self,
+        registration: std::sync::Arc<crate::AgentdNativeMemoryRegistrationV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.native_memory_registration.is_some() || self.native_memory_cell.is_some() {
+            return Err(AgentdError::Invalid(
+                "native memory is already configured".to_string(),
+            ));
+        }
+        self.native_memory_registration = Some(registration);
+        Ok(self)
+    }
+
+    pub(crate) fn native_memory_registration(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdNativeMemoryRegistrationV1>> {
+        self.native_memory_registration.clone()
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn with_native_memory_process_host(
+        mut self,
+        host: std::sync::Arc<crate::native_memory_host_bootstrap::NativeMemoryProcessHost>,
+    ) -> Result<Self, AgentdError> {
+        if self.native_memory_process_host.is_some() {
+            return Err(AgentdError::Invalid(
+                "native memory process host is already configured".into(),
+            ));
+        }
+        self.native_memory_process_host = Some(host);
+        Ok(self)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn native_memory_process_host(
+        &self,
+    ) -> Option<std::sync::Arc<crate::native_memory_host_bootstrap::NativeMemoryProcessHost>> {
+        self.native_memory_process_host.clone()
+    }
+
+    /// Select a startup retrieval profile. Compatibility keeps owner-ranked
+    /// delivery; Shadow evaluates HNMF without applying its selection; Canary
+    /// applies it to request IDs divisible by 16. HnmfRequired always applies it.
+    /// Every non-compatibility mode requires an authenticated current context
+    /// and fails closed instead of silently falling back.
     pub fn with_cognitive_retrieval_mode(mut self, mode: CognitiveRetrievalMode) -> Self {
         self.cognitive_retrieval_mode = mode;
         self
@@ -448,6 +871,43 @@ impl AgentdConfig {
         self.cognitive_retrieval_learning.clone()
     }
 
+    /// Opt into graph/RecallPacket persistence on the same independently
+    /// recovered writer. The attached context provider must authenticate the
+    /// manifest/NDU state and durably retain exact checkpoint/recovery pins.
+    pub fn with_memory_cell_persistence(mut self) -> Result<Self, AgentdError> {
+        if self.memory_cell_persistence.is_some() {
+            return Err(AgentdError::Invalid(
+                "MemoryCell persistence already configured".into(),
+            ));
+        }
+        let host = self.production_writer_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "MemoryCell persistence requires the recovered production writer host".into(),
+            )
+        })?;
+        let current = self.cognitive_retrieval_context.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "MemoryCell persistence requires the authenticated retrieval context".into(),
+            )
+        })?;
+        let persistence = crate::AgentdMemoryCellPersistenceHostV1::new(
+            host.writer(),
+            std::sync::Arc::clone(current),
+            self.identity.spawn_generation,
+        )
+        .map_err(AgentdError::Invalid)?;
+        self.memory_cell_persistence = Some(std::sync::Arc::new(persistence));
+        Ok(self)
+    }
+
+    /// Retain this handle when the embedding needs to inspect or acknowledge a
+    /// checkpoint committed before external witness retention failed.
+    pub fn memory_cell_persistence(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdMemoryCellPersistenceHostV1>> {
+        self.memory_cell_persistence.clone()
+    }
+
     /// Attach one explicitly constructed governed plasticity bootstrap envelope.
     /// Agentd itself consumes the envelope, creates the bounded channel, retains
     /// the sole mutable owner and stores the producer handle in daemon state.
@@ -501,6 +961,97 @@ impl AgentdConfig {
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
     }
 
+    /// Explicit control-owner opt-in. Work runs separately from foreground turns.
+    /// The governed plasticity owner must also be attached before runtime start.
+    pub fn with_learning_iteration_bootstrap(
+        mut self,
+        bootstrap: crate::LearningIterationRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        #[cfg(target_os = "linux")]
+        self.require_root_learning_assembled()?;
+        bootstrap.require_identity(&self.identity)?;
+        #[cfg(target_os = "linux")]
+        if self.resident_learning_delivery.is_some() {
+            return Err(AgentdError::Invalid(
+                "resident learning already configured".into(),
+            ));
+        }
+        if self.learning_iteration_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "learning iteration owner already configured".into(),
+            ));
+        }
+        self.learning_iteration_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_learning_iteration_bootstrap(
+        &mut self,
+    ) -> Option<crate::LearningIterationRuntimeBootstrapV1> {
+        self.learning_iteration_bootstrap.take()
+    }
+
+    /// Attach the narrow native terminal-value learner explicitly. It shares
+    /// the existing ledger/Memory owners and runs outside foreground turns.
+    pub fn with_terminal_learning_bootstrap(
+        mut self,
+        bootstrap: crate::TerminalLearningRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.terminal_learning_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "terminal learning owner already configured".into(),
+            ));
+        }
+        self.terminal_learning_bootstrap =
+            Some(bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))?);
+        Ok(self)
+    }
+
+    pub(crate) fn take_terminal_learning_bootstrap(
+        &mut self,
+    ) -> Result<Option<crate::TerminalLearningRuntimeBootstrapV1>, AgentdError> {
+        self.terminal_learning_bootstrap
+            .take()
+            .map(|bootstrap| {
+                bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))
+            })
+            .transpose()
+    }
+
+    /// Attach an already admitted stateful control adapter and its exclusive
+    /// journal. Ordinary process configuration leaves this service absent.
+    pub fn with_neuron_generation_bootstrap(
+        mut self,
+        bootstrap: crate::NeuronGenerationRuntimeBootstrapV2,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        self.require_neuron_generation_profile()?;
+        self.neuron_generation_bootstrap =
+            Some(bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))?);
+        Ok(self)
+    }
+
+    /// Check the explicit generation profile before opening its durable owners.
+    pub fn require_neuron_generation_profile(&self) -> Result<(), AgentdError> {
+        if self.neuron_generation_bootstrap.is_some()
+            || self.notes_objective.is_some()
+            || self.desktop_objective.is_some()
+            || self.episodic_snapshot_import.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "generation service requires its own explicit non-finite profile".into(),
+            ));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn take_neuron_generation_bootstrap(
+        &mut self,
+    ) -> Option<crate::NeuronGenerationRuntimeBootstrapV2> {
+        self.neuron_generation_bootstrap.take()
+    }
+
     /// Attach the authenticated current intuition-policy product caller.
     /// The caller is pinned to this exact Agentd identity/generation and owns
     /// no model, scorer, RNG or learning facts itself.
@@ -531,6 +1082,7 @@ impl AgentdConfig {
         mut self,
         runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.intelligence_product_runner.is_some() {
             return Err(AgentdError::Invalid(
                 "intelligence product runner already configured".to_string(),
@@ -553,6 +1105,7 @@ impl AgentdConfig {
         mut self,
         provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.intelligence_invocation_provider.is_some() {
             return Err(AgentdError::Invalid(
                 "intelligence invocation provider already configured".to_string(),
@@ -566,6 +1119,42 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
         self.intelligence_invocation_provider.clone()
+    }
+
+    /// Install an explicit physical continuation using the original canonical
+    /// runner and policy recording owner. No request can select this profile.
+    pub fn with_intelligence_physical_host(
+        mut self,
+        host: std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>,
+    ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
+        let runner = self
+            .intelligence_product_runner
+            .as_ref()
+            .ok_or_else(|| AgentdError::Invalid("physical runner is not configured".into()))?;
+        let policy = self.intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid("physical policy owner is not configured".into())
+        })?;
+        let recording = policy
+            .learning_recording_owner()
+            .map_err(|e| AgentdError::Invalid(format!("physical recording owner: {e}")))?;
+        if self.intelligence_physical_host.is_some()
+            || self.intelligence_invocation_provider.is_none()
+            || !std::sync::Arc::ptr_eq(runner, host.runner())
+            || !std::sync::Arc::ptr_eq(&recording, host.learning())
+        {
+            return Err(AgentdError::Invalid(
+                "physical composition differs from original owners".into(),
+            ));
+        }
+        self.intelligence_physical_host = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn intelligence_physical_host(
+        &self,
+    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>> {
+        self.intelligence_physical_host.clone()
     }
 
     /// Opt in to bounded observation of authenticated objective publications.
@@ -590,11 +1179,55 @@ impl AgentdConfig {
         self.objective_input_owner.clone()
     }
 
+    /// Capture the actual structured invocation through its original durable
+    /// owner. The independently configured Objective owner is mandatory.
+    /// This does not restore a legacy provider or grant decision/use authority.
+    pub fn with_predecision_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner
+            .require_identity(&self.identity)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if self.predecision_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "predecision input owner already configured".to_string(),
+            ));
+        }
+        if self.objective_input_owner.is_none() {
+            return Err(AgentdError::Invalid(
+                "predecision requires original objective capture".to_string(),
+            ));
+        }
+        self.predecision_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn predecision_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>> {
+        self.predecision_input_owner.clone()
+    }
+
+    /// Select the validated host limits before the daemon composes federation.
+    /// Request payloads cannot replace this process-owned profile.
+    pub fn with_memory_federation_host_profile(
+        mut self,
+        profile: MemoryFederationHostProfile,
+    ) -> Self {
+        self.memory_federation_host_profile = profile;
+        self
+    }
+
+    pub const fn memory_federation_host_profile(&self) -> MemoryFederationHostProfile {
+        self.memory_federation_host_profile
+    }
+
     pub fn identity(&self) -> &AgentdIdentity {
         &self.identity
     }
 
-    pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {
+    pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, std::sync::Arc<File>) {
         (self.identity, self.registry, self._writer_lock)
     }
 }
@@ -641,3 +1274,26 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 #[cfg(test)]
 #[path = "config_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "compaction_recovery_runtime_fixture_tests.rs"]
+mod compaction_recovery_test_support;
+
+#[cfg(test)]
+#[path = "compaction_recovery_runtime_tests.rs"]
+mod compaction_recovery_tests;
+
+#[cfg(test)]
+#[path = "compaction_mutation_clock_tests.rs"]
+mod compaction_mutation_clock_tests;
+
+#[path = "owner_writer_custody.rs"]
+mod writer_custody;
+
+#[cfg(target_os = "linux")]
+#[path = "config_root_late_writer.rs"]
+mod root_writer_handoff;
+
+#[cfg(target_os = "linux")]
+#[path = "config_previous_recovery.rs"]
+mod previous_recovery;

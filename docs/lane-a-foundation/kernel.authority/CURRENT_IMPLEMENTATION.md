@@ -26,7 +26,7 @@ V1 general leases are registry-authoritative online references. Serialized lease
 
 `src/final_use.rs` implements a separately signed, short-lived final operation grant with exact subject/destination/request/scope/payload binding, strict Ed25519 verification, durable single-use nonce burn, monotonic revocation and opaque `VerifiedUseToken`.
 
-`FinalUseAuthority::open_state_dir_with_issuer_keys` binds a bounded issuer key ring with authority-epoch activation/retirement windows. The complete ring configuration is digest-pinned in durable store schema V2; legacy schema V1 remains a separate single-key compatibility model and is not silently migrated.
+`FinalUseAuthority::open_state_dir_with_issuer_keys` binds a bounded issuer key ring with authority-epoch activation/retirement windows. Current durable store schema V3 explicitly binds `SingleKey`, `IssuerKeyRing` or `ControlledProfileV1` trust. A ring pins its complete configuration digest; a mandatory-control owner pins its control-profile digest and rejects the legacy claim path. Compatible V1 single-key and V2 single-key/key-ring layouts migrate to V3 only when the constructor's exact signer and trust mode match; a constructor cannot silently change trust modes.
 
 `FinalUseAuthority::open_state_dir_with_trust` binds a host clock and an external `FinalUseFrontier` CAS store for the single-key compatibility path. The frontier digest includes both the complete revocation head and claimed nonce set. Every mutation advances the external frontier before the local fsync/rename. A local snapshot restored behind that frontier fails closed.
 
@@ -38,14 +38,16 @@ Compatibility constructors without an external frontier remain available for tes
 - `AuthorityClock`, `AuthorityFrontierStore`, `SystemAuthorityClock`: `codex-rs/hepta-contracts/src/authority_trust.rs`.
 - `FinalUseAuthority`, `VerifiedUseToken`, `claim_final_use`, `deliver_final_use`, `dispatch_final_use`: `codex-rs/hepta-contracts/src/final_use.rs`.
 - independent approval, revocation-feed freshness, epoch-window trust keys and signed convergence acknowledgements: `codex-rs/hepta-contracts/src/final_use_control.rs`.
-- owner-only nonce/revocation persistence: `codex-rs/hepta-contracts/src/final_use_store.rs`.
+- strict signature and single-use claim implementation: `codex-rs/hepta-contracts/src/final_use_claim.rs`.
+- owner-only nonce/revocation persistence: `codex-rs/hepta-contracts/src/final_use_store.rs` and `final_use_store_windows.rs`; general-lease Windows persistence: `authority_lease_windows.rs`.
 - strongest source-composed consumer boundary: `BaoFinalUseHost` and `RegisteredBaoConsumer` in `codex-rs/hepta-bao-adapter/src/final_use_host.rs`.
 
 ### Linearization
 
 - `deliver_final_use` / `with_verified_use`: the final live check is the consumer-entry linearization point and the lock is released before bounded consumer code.
 - `dispatch_final_use` / `with_dispatch_boundary`: the authority lock is retained only across a short local irreversible transition, never a remote wait or arbitrary plugin/user callback.
-- general `AuthorityLeaseVerifier::with_verified_use` uses the same consumer-entry model and additionally checks that the exact current lease record is unchanged.
+- `with_verified_effect` retains an active effect fence across the bounded synchronous effect; revocation updates reject while that fence is active.
+- general `AuthorityLeaseVerifier::with_verified_use` uses the same consumer-entry model and additionally checks that the exact current lease record is unchanged. Fleet mutations use the stronger `dispatch_authority_lease_with_witness` boundary for their local ledger transition and canonical audit witness.
 
 A completed revocation before the relevant linearization point denies entry. A change committed after entry does not retroactively undo the entered effect. Crash/lost acknowledgement after entry remains indeterminate and must be reconciled.
 
@@ -63,7 +65,7 @@ The grant issuer, approver and revocation distributor remain independently pinne
 
 ## Durability and activation
 
-Both local stores use owner-controlled Unix directories, no-follow opens, owner-only permissions, process locking, complete-state replacement, file fsync, rename and directory fsync. Equivalent non-Unix backends are not current.
+Both local stores have Unix and Windows implementations. Unix uses owner-controlled directories and no-follow descriptor-relative operations. Windows uses the shared private-state API on supported local fixed NTFS volumes, with retained directory handles, owner/ACL and file identity checks, reparse/hardlink rejection, private child creation and same-directory replacement. Claims append to a synced replay journal; snapshot transitions retain locking and file/directory durability checks. Other platforms fail closed. Source support does not establish Windows execution or selected-host storage qualification.
 
 Local filesystem durability protects crash/restart consistency but is not an external rollback oracle. The repository defines `AuthorityFrontierStore<F>` with durable load/CAS semantics and `AuthorityClock`; production qualification still requires concrete protected implementations supplied by the selected host/platform.
 
@@ -92,7 +94,7 @@ This closes the repository-controlled admission/convergence semantics but does n
 
 The registered Bao host remains the strongest final-use secret boundary. It uses a crate-private typed final-delivery gate. B4 requires zero non-test product callers of the public raw `BaoClient::consume_kv_v2` closure path and independently inventories the public authority APIs.
 
-Generic leases now also have one concrete owner-side consumer: `codex-rs/hepta-fleet/src/authority_port.rs` computes the exact authority binding from an `AllocationGrant`, verifies the live `AuthorityLeaseVerifier`, rechecks it at consumer entry, and only then executes the existing `LeaseLedger::issue` mutation. B4 admits that exact caller for `verify_use` and `with_verified_use`; arbitrary generic-lease product callers remain denied.
+Generic leases now also have one concrete owner-side consumer: `codex-rs/hepta-fleet/src/authority_port.rs` computes the exact authority binding from an `AllocationGrant`, verifies the live `AuthorityLeaseVerifier`, rechecks it at consumer entry, and only then executes the existing `LeaseLedger::issue` mutation. B4 admits that exact caller for `verify_use` and `dispatch_authority_lease_with_witness`; arbitrary generic-lease product callers remain denied.
 
 The fleet revocation control plane is separately source-composed in `revocation_control.rs`.
 
@@ -102,7 +104,7 @@ There is still no selected deployed product process for the Bao host or fleet au
 
 The other registered target ModulePorts (AuthBus, Servo, Matrix, inference, memory federation, Codex, fleet and supervisor generic-authority ports) do not become implemented merely because the general lease primitive exists. Existing module-specific authority/fence mechanisms keep their own semantics and are not re-labelled as kernel.authority composition.
 
-Fleet revocation transport/fanout, target-host trusted clock/frontier backends, HSM/KMS custody and cross-platform durable storage remain integration or external-evidence work. The signed feed and convergence verifier are repository primitives, not a claim that the fleet transport has been deployed.
+Deployed fleet revocation transport/fanout, target-host trusted clock/frontier backends, HSM/KMS custody, qualification of the existing Unix/Windows durable backends and support for other platforms remain integration or external-evidence work. The signed feed and convergence verifier are repository primitives, not a claim that the fleet transport has been deployed.
 
 ## Known limits and non-claims
 
@@ -111,7 +113,7 @@ Fleet revocation transport/fanout, target-host trusted clock/frontier backends, 
 - fleet revocation admission/convergence semantics are implemented, but no deployed wire fanout or measured production convergence/freshness SLA;
 - no qualified attested production clock or deployed rollback-resistant frontier store;
 - no qualified HSM/KMS custody, staged operator ceremony or compromise-response process;
-- no non-Unix durable authority backend;
+- no claim of native qualification for every supported Unix/Windows host, or a durable authority backend for other platforms;
 - no independent acceptance, activation, canary, promotion or release claim.
 
 These facts require named hosts, deployment configuration and exact-candidate evidence. Source compilation or an empty B4 caller set cannot substitute for product execution evidence.

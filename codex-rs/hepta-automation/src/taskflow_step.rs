@@ -45,6 +45,14 @@ pub const TASKFLOW_STEP_OUTBOX_EFFECTS: bool = false;
 pub const TASKFLOW_STEP_OUTBOX_PRODUCTION_CALLER: bool = false;
 pub const TASKFLOW_STEP_OUTBOX_SCHEDULER_AUTHORITY: bool = false;
 
+#[path = "taskflow_effect_admission.rs"]
+mod effect_admission;
+pub(crate) use effect_admission::EffectStepAdmission;
+#[path = "taskflow_effect_state_guard.rs"]
+mod effect_state_guard;
+pub(crate) use effect_admission::validate_effect_step_admission;
+pub(crate) use effect_state_guard::guard_run_transition as guard_effect_run_transition;
+
 const STEP_SCHEMA_VERSION: u32 = 1;
 const MAX_TEXT_BYTES: usize = 256;
 const MAX_STEP_ATTEMPT: u32 = 1_000_000;
@@ -477,6 +485,16 @@ impl AutomationStore {
                 "provider-absence cancellation requires prepared or claimed state",
             ));
         }
+        effect_state_guard::validate_step_observation(
+            self,
+            &mut tx,
+            run_id,
+            step_id,
+            attempt,
+            proof_digest,
+            crate::effect_dispatch_ledger::EffectDispatchObservationKind::ProvenAbsent,
+        )
+        .await?;
         let event = append_step_event(
             &mut tx,
             self,
@@ -524,13 +542,109 @@ impl AutomationStore {
             .await
     }
 
+    /// Check fresh provider admission separately from authority-free historical
+    /// reads. The dispatch barrier repeats this check under its write lock.
+    pub(crate) async fn verify_taskflow_effect_dispatch(
+        &self,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+        fence: &TaskFlowFence,
+        now_ms: u64,
+    ) -> Result<(), TaskFlowError> {
+        let mut transaction = self.begin_taskflow_write().await?;
+        self.verify_taskflow_effect_dispatch_tx(
+            &mut transaction,
+            run_id,
+            step_id,
+            attempt,
+            fence,
+            now_ms,
+        )
+        .await?;
+        transaction
+            .commit()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)
+    }
+
+    /// Keep the live lease and claimed step check in the same transaction as
+    /// the provider-attempt insert, so cancellation and admission are ordered.
+    pub(crate) async fn verify_taskflow_effect_dispatch_tx(
+        &self,
+        transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+        fence: &TaskFlowFence,
+        now_ms: u64,
+    ) -> Result<TaskFlowStepReceipt, TaskFlowError> {
+        validate_common_without_digests(run_id, step_id, attempt, "dispatch")?;
+        validate_fence(self, fence)?;
+        let run = load_run(transaction, self, run_id).await?;
+        check_active_run_fence(&run, fence, now_ms)?;
+        if run.state != crate::TaskFlowRunState::Running || run.cancel_requested {
+            return Err(TaskFlowError::Conflict(
+                "effect dispatch requires a running non-cancelled TaskFlow run".to_string(),
+            ));
+        }
+        let receipt = self
+            .read_taskflow_step_for_projection_tx(transaction, run_id, step_id, attempt)
+            .await?
+            .ok_or_else(|| TaskFlowError::Conflict("effect step is not prepared".to_string()))?;
+        check_step_fence(&receipt.fence, fence)?;
+        if receipt.state != TaskFlowStepState::Claimed {
+            return Err(TaskFlowError::Conflict(
+                "effect dispatch requires a claimed step".to_string(),
+            ));
+        }
+        // A provider outcome settles this entire run. Admit only one unfinished
+        // effect identity so another attempt cannot lose its recovery fence.
+        if self
+            .has_pending_effect_projection_tx(transaction, run_id, Some((step_id, attempt)))
+            .await?
+        {
+            return Err(TaskFlowError::Conflict(
+                "another TaskFlow effect must finish recovery before dispatch".to_string(),
+            ));
+        }
+        Ok(receipt)
+    }
+
+    /// Read verified evidence within an existing transaction without granting
+    /// authority to execute or requiring that its historical lease is live.
+    pub(crate) async fn read_taskflow_step_for_projection_tx(
+        &self,
+        transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+    ) -> Result<Option<TaskFlowStepReceipt>, TaskFlowError> {
+        validate_common_without_digests(run_id, step_id, attempt, "projection")?;
+        let run = load_run(transaction, self, run_id).await?;
+        let definition = load_definition(transaction, self, &run).await?;
+        validate_step_node(&definition, step_id)?;
+        let events = load_step_events(transaction, self, run_id, step_id, attempt).await?;
+        if events.is_empty() {
+            return Ok(None);
+        }
+        reconstruct_step(
+            self.taskflow_owner_agent_id(),
+            run_id,
+            step_id,
+            attempt,
+            &events,
+        )
+        .map(Some)
+    }
+
     pub(crate) async fn read_terminal_taskflow_step(
         &self,
         run_id: &str,
         step_id: &str,
         attempt: u32,
     ) -> Result<Option<TaskFlowStepReceipt>, TaskFlowError> {
-        self.read_verified_step(run_id, step_id, attempt, None)
+        self.read_verified_step(run_id, step_id, attempt, /*fence*/ None)
             .await
     }
 
@@ -915,6 +1029,37 @@ impl AutomationStore {
                 }
             }
             _ => unreachable!("operation validated above"),
+        }
+        let effect_kind = match operation_result {
+            StepOperationResult::None => None,
+            StepOperationResult::Observation(value) => Some(match value {
+                TaskFlowStepObservation::Succeeded => {
+                    crate::effect_dispatch_ledger::EffectDispatchObservationKind::Succeeded
+                }
+                TaskFlowStepObservation::Failed => {
+                    crate::effect_dispatch_ledger::EffectDispatchObservationKind::Failed
+                }
+                TaskFlowStepObservation::Indeterminate => {
+                    crate::effect_dispatch_ledger::EffectDispatchObservationKind::Indeterminate
+                }
+            }),
+            StepOperationResult::Outcome(value) => Some(match value {
+                TaskFlowReconcileOutcome::Succeeded => {
+                    crate::effect_dispatch_ledger::EffectDispatchObservationKind::Succeeded
+                }
+                TaskFlowReconcileOutcome::Failed => {
+                    crate::effect_dispatch_ledger::EffectDispatchObservationKind::Failed
+                }
+                TaskFlowReconcileOutcome::Cancelled => {
+                    crate::effect_dispatch_ledger::EffectDispatchObservationKind::ProvenAbsent
+                }
+            }),
+        };
+        if let (Some(kind), Some(receipt)) = (effect_kind, receipt_digest) {
+            effect_state_guard::validate_step_observation(
+                self, &mut tx, run_id, step_id, attempt, receipt, kind,
+            )
+            .await?;
         }
         let state = match operation {
             "claim" => TaskFlowStepState::Claimed,

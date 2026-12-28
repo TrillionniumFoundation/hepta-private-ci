@@ -214,7 +214,7 @@ pub fn read_artifact_lifecycle_snapshot(
     Ok(journal)
 }
 
-fn encode_withdrawal_snapshot(
+pub(crate) fn encode_withdrawal_snapshot(
     registry: &DatasetWithdrawalRegistry,
     binding: Digest32,
 ) -> Result<Vec<u8>, ArtifactStorageError> {
@@ -250,7 +250,7 @@ fn encode_withdrawal_snapshot(
     Ok(text.into_bytes())
 }
 
-fn decode_withdrawal_snapshot(
+pub(crate) fn decode_withdrawal_snapshot(
     bytes: &[u8],
     expected_binding: Digest32,
 ) -> Result<DatasetWithdrawalRegistry, ArtifactStorageError> {
@@ -652,7 +652,7 @@ mod tests {
                 &id("producer"),
                 actor.clone(),
                 trained_event(&actor),
-                20,
+                /*now*/ 20,
             )
             .unwrap_or_else(|error| panic!("lifecycle append failed: {error}"));
 
@@ -669,7 +669,13 @@ mod tests {
             ..trained_event(&actor)
         };
         assert_eq!(
-            recovered.append(recovered.head_digest(), &id("producer"), actor, next, 101),
+            recovered.append(
+                recovered.head_digest(),
+                &id("producer"),
+                actor,
+                next,
+                /*now*/ 101
+            ),
             Err(crate::ArtifactLifecycleJournalError::InvalidActorEvidence)
         );
     }

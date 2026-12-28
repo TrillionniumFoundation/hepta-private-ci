@@ -271,8 +271,11 @@ pub(crate) struct CognitiveExtension {
 }
 
 impl CognitiveExtension {
+    #[cfg(test)]
     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
-        Self::new_with_mutation(runtime, None, false)
+        Self::new_with_mutation(
+            runtime, /*production_mutation*/ None, /*qualification_write_enabled*/ false,
+        )
     }
 
     pub(crate) fn new_with_mutation(

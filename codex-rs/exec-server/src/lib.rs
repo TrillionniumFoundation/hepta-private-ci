@@ -4,6 +4,8 @@ mod capability_discovery;
 mod capability_discovery_cache;
 mod client;
 mod client_api;
+#[cfg(test)]
+mod client_stdio_tests;
 mod client_transport;
 mod connection;
 mod environment;
@@ -17,6 +19,8 @@ mod forward;
 mod fs_helper;
 mod fs_helper_main;
 mod fs_sandbox;
+#[cfg(target_os = "linux")]
+mod linux_authorized_read;
 mod local_file_system;
 mod local_process;
 mod network_policy_decisions;
@@ -25,6 +29,9 @@ mod noise_channel;
 mod noise_relay;
 mod process;
 mod process_sandbox;
+#[cfg(all(test, target_os = "linux"))]
+#[path = "read_delegation_guard_tests.rs"]
+mod read_delegation_guard_tests;
 mod regular_file;
 mod relay;
 mod relay_proto;
@@ -143,6 +150,8 @@ pub use protocol::EnvironmentStatusKind;
 pub use protocol::ExecClosedNotification;
 pub use protocol::ExecEnvPolicy;
 pub use protocol::ExecExitedNotification;
+pub use protocol::ExecIndeterminateReason;
+pub use protocol::ExecIndeterminateStatus;
 pub use protocol::ExecOutputDeltaNotification;
 pub use protocol::ExecOutputStream;
 pub use protocol::ExecParams;

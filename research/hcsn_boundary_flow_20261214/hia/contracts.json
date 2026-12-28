@@ -1,0 +1,385 @@
+{
+  "schema": "hcsn.restoring.q24.contracts.v1",
+  "manifest": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "cold_start": [
+      "read assembly_grammar/core_language and an exact opcode catalog",
+      "retain workload, objective and cost-policy JSON as artifacts",
+      "freeze context using discovered profiles",
+      "import or patch an explicit Core candidate",
+      "verify requested claims for the exact subject",
+      "emit using canonical lowering or a checked explicit machine plan",
+      "verify actual encoding and, when admitted, independent native refinement",
+      "evaluate baseline and candidate on the entire frozen workload",
+      "adopt only with qualifying receipts and expected generation/epoch"
+    ],
+    "cold_start_learning_or_net_benefit_proved": false,
+    "consumer_api": "HIAAgentService.acquire_slot/invoke_lease/release_slot",
+    "execution_authority": "administrator-installed runtime provider, never supplied context",
+    "initial_slot": "expected 0/0 retains the evaluation baseline at generation 0; candidate starts generation 1",
+    "installation": {
+      "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+      "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+      "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+    },
+    "profile_manifests": {
+      "artifact": {
+        "id": "a-7f3dcd5c8a4445459669778bf1395a9b",
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a",
+        "uri": "hia://artifacts/c28057fef18d43b9af3b5147ba143392"
+      },
+      "backend": {
+        "id": "a-b6653ec8d54e4cc5a50cb5fe379c91aa",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee",
+        "uri": "hia://artifacts/2dcefa4235bf49f29a06f7202e44f860"
+      },
+      "compiler": {
+        "id": "a-6a9f7920baf24338a5425ee584a11013",
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06",
+        "uri": "hia://artifacts/96759a24611642789504a19c5cf0b1d5"
+      },
+      "lowering": {
+        "id": "a-21dca1485f54409fa5c081759e3980bf",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+        "uri": "hia://artifacts/3956254046c64c429d673ae31e623562"
+      },
+      "plan": {
+        "id": "a-f61709e4b8c24d068cacd3003b934478",
+        "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162",
+        "uri": "hia://artifacts/e69e373aca2245e1abc102f763eb2f0a"
+      },
+      "target": {
+        "id": "a-205c74422d4a4dfc860692226304ef03",
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538",
+        "uri": "hia://artifacts/27acaae4460446c7a0531e4ce638195d"
+      },
+      "validation": {
+        "id": "a-c44f5abd37ed48889be24b108428ee19",
+        "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32",
+        "uri": "hia://artifacts/f3d446bccb3a4030b15744a695ea3b38"
+      }
+    },
+    "profiles": {
+      "artifact": {
+        "id": "hia-artifact-v1",
+        "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+      },
+      "backend": {
+        "id": "hia-backend-v1",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      },
+      "compiler": {
+        "id": "hia-compiler-v1",
+        "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+      },
+      "lowering": {
+        "id": "hia-lowering-v1",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+      },
+      "plan": {
+        "id": "hia-plan-v1",
+        "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+      },
+      "target": {
+        "id": "hia-target-v1",
+        "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+      },
+      "validation": {
+        "id": "hia-validation-v1",
+        "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+      }
+    },
+    "resources": {
+      "assembly_grammar": {
+        "id": "a-fc137d0364eb42dc89ae748b1c66a4db",
+        "sha256": "412afc4f48318cc3a8ec5c9c5aeeaa2f4d2a66cc654849a0f14ce6a083ff2732",
+        "uri": "hia://artifacts/603d997a9bdf41efa4387b193d1dbf4b"
+      },
+      "byte_bootstrap_guide": {
+        "id": "a-1a7448772fd34271abb8cf8d3249d64a",
+        "sha256": "0a0fbf2ef511ced354e93a042aa1e241038a91b81471c287dbaabc9f6445d353",
+        "uri": "hia://artifacts/0f7ea21bf55f47a28568bb74345dab09"
+      },
+      "core_language": {
+        "id": "a-42d313f951b743199c47536700624854",
+        "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65",
+        "uri": "hia://artifacts/c1f69430989a4e86b28297c8b315a2ba"
+      },
+      "cost_policy_schema": {
+        "id": "a-04fa045a94a54e5c93ad9e1014bfe7e3",
+        "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972",
+        "uri": "hia://artifacts/2466c496416e420097a8b0cd8b120c7c"
+      },
+      "diagnostics": {
+        "id": "a-737f8f7fb52f424d963287f17e1ea6d7",
+        "sha256": "8b20629e36cd0548d2a8940e032e96573ae0ec64304ae193d0a2bad2032552b2",
+        "uri": "hia://artifacts/bcda166307a349089c763311ec360ced"
+      },
+      "examples": {
+        "id": "a-d179d9e73d0d45e8a3ab77ea6fa4690b",
+        "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9",
+        "uri": "hia://artifacts/9e18692a384344b8a63af482abb05904"
+      },
+      "machine_plan_guide": {
+        "id": "a-345a16a6d5414083928e4b75b593bafb",
+        "sha256": "3e3a3c5d6d222e5f80fcf4c49ce3a0e6852d03dad08c4311a5eab764d7693ee4",
+        "uri": "hia://artifacts/8e36f7a2070c4ade9fa61a8ac598fb87"
+      },
+      "machine_validation_guide": {
+        "id": "a-26ced1c759374450b54d5fdf375e9e69",
+        "sha256": "4c679d0e198c3b0b3b8f81c02b03626d4179405955f3f474aa7f67e2b1f9381e",
+        "uri": "hia://artifacts/7a451bf39157431aa22c1374255e7f78"
+      },
+      "macro_policy": {
+        "id": "a-0a1f829a4d744eb083bb22062ea50de0",
+        "sha256": "ffd360aa4e0500ba136bca5105348cd96c40951c653b41f36ab267701c93c7c9",
+        "uri": "hia://artifacts/ac09ba15056e4c309a8634f52ba4e6a7"
+      },
+      "macro_policy_guide": {
+        "id": "a-20d3effb60304830bbfd821365b12f25",
+        "sha256": "18ae4193ef82c47ae8f657e23ec0170b8062c4ed9aa7b1f9456bd2d5f04de89c",
+        "uri": "hia://artifacts/c4b10645d2324ba2aa1fae95b7c091f6"
+      },
+      "objective_schema": {
+        "id": "a-c36842f87f6b4e39bae4e4ae696f4d99",
+        "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894",
+        "uri": "hia://artifacts/8ceeb2b22b3c4dfa9d822f1eed5c3702"
+      },
+      "plan_schema": {
+        "id": "a-44c0ef6d143f424dbc4a5bbcb88210aa",
+        "sha256": "712240f254dfbf621ccd2b23f9997753b0e3e2b1aa7b8da8ae41078030ab67e5",
+        "uri": "hia://artifacts/4e84f0f8e40444aeb48f9d6dc6706993"
+      },
+      "proof_contract": {
+        "id": "a-4105684e25034a9e9d85b5135550a2cd",
+        "sha256": "ac47613dcc4700dbef3ad1fd42a5e4c42efe953ff0c38f73891b52189376883c",
+        "uri": "hia://artifacts/110868f88ada4fe5bd1603ade79f7d86"
+      },
+      "proof_contract_guide": {
+        "id": "a-b554da0beefd47339385ff55091201b7",
+        "sha256": "94b994d8cec3abe8fda89852ca2c9ad6b67d519f48f86f328303a3e0eb480601",
+        "uri": "hia://artifacts/b67fbad26c174a158fc8da425acafea0"
+      },
+      "schema_registry": {
+        "id": "a-e1c92bdeb5654b6eb7bcc58a9c76529d",
+        "sha256": "7786dd8b4f789cd85ecb2002e8f43ce77f5396aebf1075e402699f7599ecb835",
+        "uri": "hia://artifacts/23ceda2072b54947b55bc6c180356274"
+      },
+      "self_hosting_core_guide": {
+        "id": "a-44686542ef7344daa9007a17ed1d784b",
+        "sha256": "dfd8a17190f3c134050030f5f90a425373d94ecd454894c77f88025fdaa174ae",
+        "uri": "hia://artifacts/9062f5c7491240cbae1115f29955d321"
+      },
+      "self_hosting_core_support": {
+        "id": "a-3aaa29307a22435990cc21ef7b77c082",
+        "sha256": "69202c3ecc52b0783cd3a73335c91d13adb50f1880390193e5278322c0e472ea",
+        "uri": "hia://artifacts/2818f70014044be5955552338cb41040"
+      },
+      "workload_schema": {
+        "id": "a-887aa5b3975d45e58d602c8e6018693e",
+        "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+        "uri": "hia://artifacts/675145b2ee364650a5d28a3684318f24"
+      }
+    },
+    "schema": "hepta.hia.agent.manifest.v1",
+    "status": "implemented_bounded_profiles",
+    "unknown_external_costs": "null and incomplete, never inferred as zero"
+  },
+  "read_contracts": {
+    "assembly_grammar": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-90ac778dac65855b7d5dded2135c4e416a67ea8c1bd303af30cf50533b4c1400",
+      "result": {
+        "artifact": {
+          "id": "a-fc137d0364eb42dc89ae748b1c66a4db",
+          "sha256": "412afc4f48318cc3a8ec5c9c5aeeaa2f4d2a66cc654849a0f14ce6a083ff2732",
+          "uri": "hia://artifacts/603d997a9bdf41efa4387b193d1dbf4b"
+        },
+        "content": "# Compact HIA assembly for Agent authoring\n\n`hepta.hia_agent_assembly` adds a deterministic text spelling of **primitive\nHIA v6/v7/v8**. It addresses redundant JSON syntax without changing execution,\ninventing a second integer/ownership semantics, or trusting a model's claims.\nThe complete translated program passes the existing `verify_program` checker.\n\n## Import through the eleven-tool contract\n\nDiscover the current `catalog_sha256`, profiles and references with\n`hia_describe`. Copy each returned object unchanged. SHA-256 values have exactly\n64 lowercase hexadecimal characters; a context or worker hash is not the\ncatalog hash. The frozen session binding, when supplied, contains the same\nauthoritative values.\n\n`hia_artifact` retains authored text using `source: {\"kind\":\"utf8\",\"text\":...}`\nand the discovered `artifact_profile`. Its `result.artifact` is the complete\n`{id,sha256,uri}` reference. Pass that reference to `hia_candidate` as\n`change: {\"kind\":\"import\",\"format\":\"hia-asm.v1\",\"source\":...}`. For a\ncomplete Core JSON document, retain its JSON text the same way and select\n`\"format\":\"core-json\"`. Neither inline text nor an inline Core object belongs\nin `change.source`. Artifact retention and Core admission are distinct steps.\n\nUse the field names and tagged alternatives in the tool's `inputSchema`.\nFor Core JSON, every block has `id`, `params`, `ops`, and `term`; the entry\nblock's parameters exactly repeat its function signature. The complete\nneutral examples returned by `hia_describe(section=\"examples\")` show both\nspellings without supplying a maintenance transformation.\n\nAn input rejection is evidence of a failed attempt. Read its field path and\nthe exact schema, correct the input, and keep it within the original budget.\nA request key may already have been claimed even for a rejected request:\nchanged arguments therefore require a new key after a confirmed rejection.\nAn accepted or unknown operation is different: retain its original arguments,\nkey and job identity and observe that operation. Do not use a new key to\nreplace an unknown outcome. Client cancellation alone does not identify who\ncaused it or prove whether a server mutation ran.\n\n```text\nhia-asm.v1 hepta.hia.program.v6 sums\nexports(total)\nfn total(a:u32,b:u32) -> (u64) effects() entry(entry)\nblock entry(a:u32,b:u32)\n  a64:u64 = int.cast(a) {\"mode\":\"wrap\"}\n  b64:u64 = int.cast(b) {\"mode\":\"wrap\"}\n  answer:u64 = int.add.wrap(a64,b64)\n  ret(answer)\nend\n```\n\nThe example widens each input **before** addition. The frontend does not choose\nthat repair. Replacing those instructions with a wrapping `u32` addition would\nproduce a different, well-typed program with different behavior. Type/ownership\nadmission alone is not proof of the requested functional specification.\n\n## Grammar and explicit semantics\n\n| Text | Exact primitive Core object |\n| --- | --- |\n| `hia-asm.v1 <schema> <module>` | Explicit `schema` and `module`; exactly one header |\n| `exports(f,g)` | Optional explicit scalar export list; absence and `exports()` stay distinct |\n| `fn f(a:u32) -> (u64) effects(trap) entry(start)` | Function name, parameter/result types, effect list, and entry block |\n| `block start(a:u32)` | Closed SSA block with all incoming values explicit |\n| `x:u64 = int.cast(a) {\"mode\":\"wrap\"}` | One typed instruction result, exact opcode, argument list, strict JSON attributes |\n| `owner:buffer,ok:bool = buffer.try_new(n)` | Multiple typed results; omitted attributes mean the empty object only |\n| `_ = owner.drop(owner)` | Zero-result instruction; cleanup remains an explicit operation |\n| `ret(x,y)` | Return the named values |\n| `jump next(owner,n)` | Explicit destination and all edge arguments |\n| `branch condition yes(a) no(b)` | Explicit condition and two complete edges |\n| `trap overflow` | Explicit trap terminator and code |\n| `end` | End the function after a complete block terminator |\n\nFunction parameters must equal the entry block parameters, exactly as required\nby Core. Types, integer wrapping/checked modes, calls, effects, ownership moves,\nborrow endings, cleanup, CFG edges, and trap behavior are never inferred. Every\nopcode and attribute is checked by the existing Core verifier. The parser has\nno expression evaluator, optimizer, automatic renamer, cast inserter, destructor\ninserter, or special knowledge of study tasks.\n\nWhitespace and blank lines are accepted; line endings are LF or CRLF. There is\nno comment syntax or multiline attribute object in this version. Names use the\nsame bounded ASCII spelling as Core. JSON attributes reject duplicate keys,\nnonstandard constants, excess nesting, and malformed input.\n\nHistorical Core schemas and nominal composite documents are rejected by this\ntext frontend. Their existing explicit adapters/elaborator remain responsible\nfor those inputs. In particular, rendering a composite document does not silently\ndiscard its nominal layout or produce a misleading identity round trip.\n\n## APIs and CLI\n\n```python\nfrom hepta.hia_agent_assembly import (\n    assemble_program, render_assembly, diagnose_assembly,\n)\n\nchecked = assemble_program(source_text)  # complete verify_program check\ncompact = render_assembly(checked)      # verifies exact canonical Core round trip\ndiagnostic = diagnose_assembly(compact)\n```\n\nThe integrated CLI exposes `hia import-assembly`, `hia render-assembly`, and\n`hia check-assembly`; use each command's `--help` for its file arguments.\nThe explicit `agent-assembly` route ends at the same checked Core used by the\nordinary interpreter and LLVM backend.\n\n`render_assembly` rechecks the input, constructs the complete representation,\nassembles it again, and requires byte-for-byte equality of canonical Core.\nFunction/block/operation order, schema, module, attributes, explicit exports,\nand all operational payloads are preserved. It fails if the representation\nexceeds its own bounds. A smaller representation is not a semantic proof.\n\nSyntax errors have a 1-based line number. Semantic errors retain the original\nCore error code and use `phase: core_verification`; their line is `null`, rather\nthan guessing a location for a cross-block or ownership error. A diagnostic\nwith `accepted: true` states that syntax and Core admission passed. It explicitly\nhas `deployment_authority: false`, `safety_certificate: false`, and\n`native_artifact_created: false`. The ordinary native build, proof, receipt,\nand loaded-image checks still apply.\n\n## Bounds\n\nThe frontend enforces a 1 MiB UTF-8 source limit and 16,384 lines, 16 KiB per line,\n256 functions, 4,096 blocks, 16,384 operations, and 256 items per list. Attribute\nJSON is preflighted before allocation with 2,048 nodes and depth 16. The existing\nCore byte/node/depth/type/ownership bounds apply afterwards. Neither excessive\nsource nor a forged diagnostic can skip those checks.\n\n## Qualification and the Agent experiment\n\nThe implementation controls cover actual mathematical output, checked overflow,\nownership moves, overlapping loans, missing cleanup, cross-block loan provenance,\nv7 recursive chains and allocation refusal, export preservation, cross-function\ninterface upgrades, duplicate keys, unsupported profiles, and bounded input.\n\n```bash\npython -B -m unittest tests.test_hia_agent_assembly -v\npython -B tools/qualify_hia_agent_assembly.py --out /tmp/new-assembly-qualification \\\n  --clang /absolute/path/to/clang\n```\n\nThe qualification tool keeps original Core, rendered text, reassembled Core,\nemitted LLVM equality, actual VM values/resource observations, and optional\nnative build/mapping evidence. The registered kernels supply an independent\narithmetic oracle. A run without `--clang` is explicitly VM-only; missing native\nexecution does not count as a pass of native qualification. Byte counts are\nreported as byte counts, with token counts unknown.\n\nThe separate\n[`hia_agent_assembly_v4_20261030`](../experiments/hia_agent_assembly_v4_20261030/README.md)\nstudy compares compact HIA, original JSON HIA, and Rust with four new maintenance\nand API-upgrade tasks and the same two pinned model families. All three arms\nreceive complete project context, task information, public feedback, and the\nsame generation budgets. JSON/compact HIA start from exactly the same Core;\ntheir comparison isolates representation within this finite task set. The Rust\ncomparison is reported separately. All actual tokens, failed attempts, timeouts,\nnative validation and preparation costs remain observable. Reference programs,\nmock orchestration controls, and parser tests never count as model successes.\n\nThe previous 16-cell negative study stays frozen. Neither concise syntax nor\npassing frontend controls establishes Agent productivity, Rust superiority,\ngeneral compiler correctness, or globally optimal code.\n\n## Instruction discovery and v8 returned loans\n\nThe generated [instruction reference](HIA_OPCODE_REFERENCE.md) and `hepta hia catalog --schema hepta.hia.program.v8` share the actual local checker contract. Function headers may append `return_loans([\"input\",null])` only under explicit primitive v8. Every returned loan is checked against its named original formal parameter. Rendering preserves absent versus explicit contracts and round trips through the whole-program verifier.\n",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "examples": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-8f026b5089ef093e6519fdc8caaeb7bc555cd009d8b4c2e3579478e319442440",
+      "result": {
+        "artifact": {
+          "id": "a-d179d9e73d0d45e8a3ab77ea6fa4690b",
+          "sha256": "0e473d21aecff3eebb9760cd10debff8d3894014db379e2d85281d53a5ea33e9",
+          "uri": "hia://artifacts/9e18692a384344b8a63af482abb05904"
+        },
+        "content": "{\"assembly\":\"hia-asm.v1 hepta.hia.program.v6 discovery_identity\\nfn identity(value:u8) -> (u8) effects() entry(entry)\\nblock entry(value:u8)\\n  ret(value)\\nend\\n\",\"core\":{\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[],\"params\":[{\"name\":\"value\",\"type\":\"u8\"}],\"term\":{\"op\":\"ret\",\"values\":[\"value\"]}}],\"effects\":[],\"entry\":\"entry\",\"name\":\"identity\",\"params\":[{\"name\":\"value\",\"type\":\"u8\"}],\"returns\":[\"u8\"]}],\"module\":\"discovery_identity\",\"schema\":\"hepta.hia.program.v6\"},\"cost_policy\":{\"expected_invocations\":\"0\",\"external_costs\":{\"discovery_wall_ns\":null,\"model_tokens\":null,\"model_wall_ns\":null},\"external_costs_complete\":false,\"schema\":\"hepta.hia.agent.cost-policy.v1\"},\"objective\":{\"allow_unchanged\":true,\"metric\":\"artifact_bytes\",\"min_improvement_ratio\":0.0,\"required_claims\":[\"core_admission\",\"encoding_check\"],\"schema\":\"hepta.hia.agent.objective.v1\"},\"schema\":\"hepta.hia.agent.examples.v1\",\"workload\":{\"cases\":[{\"arguments\":[23],\"expected\":{\"status\":\"returned\",\"values\":[23]},\"function\":\"identity\"}],\"repetitions\":1,\"schema\":\"hepta.hia.agent.workload.v1\",\"warmup_iterations\":0},\"wrong_reference\":\"Returning an undefined value fails whole-program admission.\"}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "objective_schema": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-662cc62426fc3ec2bc2a49cb34d43d113f7a36be13a5d53641a1e544cdc934ff",
+      "result": {
+        "artifact": {
+          "id": "a-c36842f87f6b4e39bae4e4ae696f4d99",
+          "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894",
+          "uri": "hia://artifacts/8ceeb2b22b3c4dfa9d822f1eed5c3702"
+        },
+        "content": "{\"additionalProperties\":false,\"properties\":{\"allow_unchanged\":{\"type\":\"boolean\"},\"metric\":{\"enum\":[\"latency_ns\",\"artifact_bytes\"]},\"min_improvement_ratio\":{\"maximum\":1,\"minimum\":0,\"type\":\"number\"},\"require_net_benefit\":{\"type\":\"boolean\"},\"required_claims\":{\"contains\":{\"const\":\"core_admission\"},\"items\":{\"enum\":[\"core_admission\",\"behavior_equivalence\",\"lowering_refinement\",\"encoding_check\"]},\"maxItems\":4,\"minItems\":1,\"type\":\"array\",\"uniqueItems\":true},\"schema\":{\"const\":\"hepta.hia.agent.objective.v1\"}},\"required\":[\"schema\",\"metric\",\"required_claims\",\"allow_unchanged\",\"min_improvement_ratio\"],\"type\":\"object\"}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "workload_schema": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-f05402e7894c2fa3b23d9c2afe75ec54a843213ceb88308da21a211a0ccf303d",
+      "result": {
+        "artifact": {
+          "id": "a-887aa5b3975d45e58d602c8e6018693e",
+          "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+          "uri": "hia://artifacts/675145b2ee364650a5d28a3684318f24"
+        },
+        "content": "{\"additionalProperties\":false,\"properties\":{\"cases\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"items\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"boolean\"},{\"type\":\"null\"}]},\"maxItems\":128,\"type\":\"array\"},\"expected\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"status\":{\"const\":\"returned\"},\"values\":{\"items\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"boolean\"},{\"type\":\"null\"}]},\"maxItems\":1,\"type\":\"array\"}},\"required\":[\"status\",\"values\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"status\":{\"const\":\"trapped\"}},\"required\":[\"status\"],\"type\":\"object\"}]},\"function\":{\"maxLength\":128,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"function\",\"arguments\"],\"type\":\"object\"},\"maxItems\":512,\"minItems\":1,\"type\":\"array\"},\"repetitions\":{\"maximum\":10000,\"minimum\":1,\"type\":\"integer\"},\"schema\":{\"const\":\"hepta.hia.agent.workload.v1\"},\"warmup_iterations\":{\"maximum\":100,\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"schema\",\"cases\",\"warmup_iterations\",\"repetitions\"],\"type\":\"object\"}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "cost_policy_schema": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-dccc5612ceb15c007a7d5122e2a154290d442b22fd0c8505b11036f3ec826cc6",
+      "result": {
+        "artifact": {
+          "id": "a-04fa045a94a54e5c93ad9e1014bfe7e3",
+          "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972",
+          "uri": "hia://artifacts/2466c496416e420097a8b0cd8b120c7c"
+        },
+        "content": "{\"additionalProperties\":false,\"properties\":{\"expected_invocations\":{\"pattern\":\"^(0|[1-9][0-9]{0,19})$\",\"type\":\"string\"},\"external_costs\":{\"additionalProperties\":false,\"properties\":{\"discovery_wall_ns\":{\"anyOf\":[{\"pattern\":\"^(0|[1-9][0-9]{0,19})$\",\"type\":\"string\"},{\"type\":\"null\"}]},\"model_tokens\":{\"anyOf\":[{\"maximum\":100000000,\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}]},\"model_wall_ns\":{\"anyOf\":[{\"pattern\":\"^(0|[1-9][0-9]{0,19})$\",\"type\":\"string\"},{\"type\":\"null\"}]}},\"required\":[\"model_tokens\",\"model_wall_ns\",\"discovery_wall_ns\"],\"type\":\"object\"},\"external_costs_complete\":{\"type\":\"boolean\"},\"schema\":{\"const\":\"hepta.hia.agent.cost-policy.v1\"}},\"required\":[\"schema\",\"external_costs\",\"external_costs_complete\",\"expected_invocations\"],\"type\":\"object\"}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "proof_contract_guide": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-663ccbf0877f4a944462c0c11f55f320b9671167f4838514513825a7f14366ec",
+      "result": {
+        "artifact": {
+          "id": "a-b554da0beefd47339385ff55091201b7",
+          "sha256": "94b994d8cec3abe8fda89852ca2c9ad6b67d519f48f86f328303a3e0eb480601",
+          "uri": "hia://artifacts/b67fbad26c174a158fc8da425acafea0"
+        },
+        "content": "# Reading a HIA proof result\n\nEvery element of `hia_verify.result.checks` is a complete\n`hepta.hia.agent.proof-result.v1` record. Keep that record intact when displaying,\nexporting or consuming a conclusion. This rule applies to `proved`, `refuted`,\n`unknown`, `unsupported` and `not_run`.\n\n`proved` means the identified checker established the stated property for the\nexact subject, within the stated profile, under the listed assumptions. It does\nnot establish global safety and does not grant permission to execute or adopt\nan artifact. An operation's top-level `completed` means the request ended.\n\n## Fields that carry the conclusion\n\n| Field | Meaning |\n| --- | --- |\n| `subject` | Exact candidate reference and canonical Core hash, optional exact base reference/hash, immutable context and target profile, plus the selected canonical lowering, Agent plan or native artifact/build receipt |\n| `property` | Stable property ID and the actual proposition being checked; `claim` remains the acceptance-policy ID |\n| `profile` | Validation profile ID and content hash; the compatibility field `validator` has the same value |\n| `domain` | The checker's concrete quantified or bounded domain and its result-specific diagnostic |\n| `assumptions` | Explicit premises with stable IDs; an assumption is not a proved obligation |\n| `checker` | Method and entry point, installed worker/backend/catalog hashes, Python implementation/version, and actual SMT checker/binding/library hashes when used |\n| `unproved_obligations` | Properties left open by this method, distinguishing model-level machine obligations that were checked from complete hardware ISA refinement, caller/loader validity, resources and side channels that remain open |\n| `evidence_artifact` | Retained checker evidence, including a complete binding to this result's scope and conclusion |\n| `assumptions_artifact` | Retained copy of the exact subject, property, profile, checker and assumptions |\n| `global_safety_proved`, `execution_authority_granted` | Always false |\n\nThe worker hash identifies the actual installed source inventory, including the\nproof contract implementation. It is not a claim that the checkout is clean.\nThe optional SMT identity names the library and Python binding actually used,\nnot merely a requested solver version.\n\n## What each existing method establishes\n\n| Method | Positive conclusion | Obligations that remain open |\n| --- | --- | --- |\n| Core admission | The installed whole-program verifier accepts the exact canonical Core bytes | Soundness of that verifier, behavior relative to a base, native behavior and all external execution assumptions |\n| Canonical Core identity | The exact admitted base and candidate bytes are identical; reflexivity under the same Core model | Model soundness, native execution and termination outside the stated profile |\n| Complete finite domain | All declared-width inputs in the supported pure scalar acyclic domain have equal return status, values, first trap and Core resource observations | Interpreter/model soundness and every native-level property; a partial enumeration is `unknown` |\n| Compositional scalar/effect checking | The pinned structural Core v1-v7 profile discharges all required scalar/effect/trap obligations with the identified solver | Checker/solver soundness, unsupported rewrites, native behavior and VM instruction-tick equality |\n| Explicit machine choices | The exact plan preserves the checked canonical CFG, value lifetimes and path effects relative to canonical lowering | Correctness of canonical lowering, encoder/relocations and actual hardware execution |\n| Canonical lowering refinement | This Agent profile returns `unsupported` | The requested Core-to-machine refinement has not been established |\n| Encoding check | Exact retained native bytes and object identity match complete reemission/linkage by the same installed implementation | Common encoder/lowering defects, independent ISA validation, ABI/FFI/loading safety and native resource bounds |\n| Independent native refinement | Exact retained shared ELF refines its single-function unsigned scalar acyclic Core in the independent Core/x86/ELF model, with modeled memory bounds, SysV saved state and terminal outcome coverage | Soundness of the models/solver, full hardware ISA refinement, real caller/stack/loader/abort validity, real resource exhaustion and side channels |\n\nA frozen-workload evaluation is observational evidence for those cases. Passing\nthat workload does not produce an all-input equivalence conclusion. An\n`encoding_check` is a same-implementation reconstruction check; it must never be\npresented as independent translation validation. The Safe Core validator is\ninvoked explicitly by `lowering_refinement` with a `native_artifact` subject.\nThe request must name the exact artifact and its build receipt. Its method is\n`independent_safe_core_machine_validation`; canonical-lowering requests still\nreturn `unsupported`, and plan conclusions retain their conditional scope.\n\n## Requesting independent native refinement\n\nRead `validation.independent_native_refinement` in the discovered validation\nprofile and the `machine_validation_guide` resource. The Agent projection is\n`hia.agent.safe-core.scalar-supplied-elf.x86_64.v1`: final shared ELF, one\nunsigned scalar acyclic function, and an empty foreign export manifest. The raw\nvalidator's borrowed-buffer support is not exposed through the Agent scalar ABI.\nThe profile records the raw checker ID and all fixed limits.\n\nAfter `hia_emit`, request `lowering_refinement` for the returned\n`native_artifact` and `build_receipt`. The build receipt retains an immutable\n`object_artifact` with the hash of the object actually emitted in that build.\nThe verifier reads and checks that object, the final ELF and canonical Core.\nIt never invokes the emitter or linker to manufacture replacement proof inputs.\nObject-only output and Core/ELF/instruction shapes outside the model are\n`unsupported`; missing or mismatched retained build identities are rejected.\n\nThe retained evidence includes the raw validator report, actual solver\nbinding/library identities, the independent consumer's source inventory and\ndigest, and immutable SMT query artifacts. A proof requires the exact five\nordered obligations: caller-contract nonvacuity must be `sat`; memory bounds,\nSysV state, terminal outcome coverage and Core-to-final return/abort/caller-byte\nrefinement must each be `unsat`. A concrete violation `sat` produces `refuted`;\nan exhausted budget, missing solver or incomplete check remains `unknown`.\nEven a last successful query cannot publish `proved` after the deadline.\n\nThe scoped native proof can satisfy a required `lowering_refinement` objective\nonly for that exact native artifact and build receipt. It does not establish\nbase-to-candidate equivalence or grant adoption/execution authority. Decoder,\nCore model and solver soundness, the real loader and caller contract, complete\nhardware ISA refinement and resources outside the model remain explicit.\n\n## Consumption and recovery\n\nEmission, evaluation and adoption read the server's retained receipt. The server\nrechecks the exact candidate and base Core identities, context, target, selected\nsubject and validation profile. It validates every required scope field and\ncompares the result against the retained checker conclusion and assumption\nrecord. A rewritten checker identity, weakened assumption, removed obligation,\nrelabelled status or receipt for another subject cannot satisfy a required claim.\n\nOld receipts without the complete scope are rejected; rerun `hia_verify` under\nthe installed catalog and profiles with a fresh request key to obtain new\nevidence. Cached verification responses are subject to the same scope and\nretained-conclusion checks; their original journal records are not rewritten.\nOld builds that did not retain the original object cannot gain an independent\nmachine proof by reemitting an object later; emit a new build under current\ndiscovered identities and verify that build.\nDo not patch a\nserialized receipt or add a producer-supplied `verified: true`. Use\n`E_HIA_PROOF_SCOPE` as a request to regenerate verification evidence, not as\npermission to weaken the acceptance objective.\n\n`refuted`, `unknown`, `unsupported` and `not_run` retain their full scope and open\nobligations. None can satisfy a required proof. Even a complete `proved` record\nis one input to the existing context, workload, resource and conditional\ngeneration/epoch gates.\n\n## Public scalar validator results\n\nThe direct Python APIs `validate_translation`, `validate_scalar_calls`,\n`validate_bounded_translation`, `validate_scalar_totality` and\n`validate_scalar_call_totality` use the same six mandatory concepts:\n`subject`, `property`, `profile`, `assumptions`, `checker` and\n`unproved_obligations`. Their additive envelope is identified by\n`proof_scope_schema: hepta.hia.scalar-proof-scope.v1`; their existing result\nschemas and compatibility fields remain available. Every `proved`, `disproved`\nand `unknown` result carries this envelope, including invalid input, unsupported\nshape, missing solver and exhausted proof budget. Unavailable identities are\nexplicitly null; an unknown result is not evidence that its requested property\nholds.\n\n| Direct API | Exact property and selected subject |\n| --- | --- |\n| `validate_translation` | All typed arguments preserve return values or the first specified Core trap for the selected before/after functions. |\n| `validate_scalar_calls` | The same property for the independently traversed bounded direct-call closures, including the identities of both complete Core programs. |\n| `validate_bounded_translation` | Every typed input respects the stated feedback-edge bound, and the candidate preserves the original return values or first trap. The bound is proved separately; it is not an assumption supplied by the producer. Its nested equivalence result also carries its own scope. |\n| `validate_scalar_totality` | Every typed input reaches a normal return in the selected acyclic scalar function. |\n| `validate_scalar_call_totality` | Every typed input reaches a normal return through the selected bounded direct-call closure. |\n\nSubject hashes come from fresh canonical verification. The existing\n`input_sha256` identity uses canonical primitive JSON; incidental JSON whitespace\nis not a different primitive program. If canonical verification has not completed,\nthat canonical subject identity is unavailable. No validator broadens the\nqualified Core v1-v7 scalar semantics merely because another Core version parses.\nEquivalence of a program that traps remains possible and leaves normal-return\ntotality open.\n\n`checker` names the actual Python entry point, the enumerated source-file hashes,\nthe Python implementation/version, and the actual Z3 binding and loaded native\nlibrary identities. The source inventory is observed before checking and\nrechecked before publishing a proof or counterexample. Missing or changed\nidentity leaves `unknown` and clears proof claims. This remains a trusted\nexecutable SMT checker; the source inventory does not attest imported memory or\nprove the Python/SMT implementation sound. Execution of those bytes and the\nabsence of concurrent tampering remain explicit assumptions.\n\nThese Core queries leave compiler-to-machine refinement, ABI/FFI/loading,\nphysical resources, other public exports and concurrency outside their\nconclusion. They never grant execution authority. Finite workloads and host\nchecks do not acquire this SMT proof label.\n\n`verify_translation_receipt` and `verify_bounded_translation_receipt` reconstruct\nthe required query from the current verified programs and require the recomputed\nscope. Receipts with missing, broadened or changed scope are rejected, including\nchanges to the bounded result's nested equivalence scope. Rerun the validator to\nreplace older unscoped evidence; do not add fields to an old serialized receipt.\n",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "artifact": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-c296250857c60724dd6b208bbc39dff735f7b39ff4511a8d6dab9c67d6f3bdea",
+      "result": {
+        "artifact": {
+          "id": "a-7f3dcd5c8a4445459669778bf1395a9b",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a",
+          "uri": "hia://artifacts/c28057fef18d43b9af3b5147ba143392"
+        },
+        "content": "{\"inline_utf8_characters\":65536,\"max_path_bytes\":8388608,\"path_authority\":\"administrator configured roots only\",\"path_root_count\":1,\"path_roots_sha256\":\"a070fca02db275ed770a95fe2a9d86da89a5d0b0a77d0dd562c7bdedbbcf092e\",\"schema\":\"hepta.hia.agent.artifact-profile.v1\",\"symlink_capture\":false}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "compiler": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-be9b13608eebf0e76b227188bba3e5f8d4dae735cf1856878f0b1a1a7ac04234",
+      "result": {
+        "artifact": {
+          "id": "a-6a9f7920baf24338a5425ee584a11013",
+          "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06",
+          "uri": "hia://artifacts/96759a24611642789504a19c5cf0b1d5"
+        },
+        "content": "{\"backend\":\"hia-direct\",\"catalog_sha256\":\"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8\",\"external_assembler\":false,\"implementation\":{\"backend_sha256\":\"929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe\",\"catalog_sha256\":\"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8\",\"worker_sha256\":\"7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642\"},\"implicit_profitability_optimizer\":false,\"llvm_codegen\":false,\"schema\":\"hepta.hia.agent.compiler-profile.v1\"}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "validation": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-f5908a014c775cf9c188bd7cf74f4e5227a7d8cbdc43f9730dfae3f8b6ee8696",
+      "result": {
+        "artifact": {
+          "id": "a-c44f5abd37ed48889be24b108428ee19",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32",
+          "uri": "hia://artifacts/f3d446bccb3a4030b15744a695ea3b38"
+        },
+        "content": "{\"behavior_equivalence\":[\"exact Core identity\",\"exhaustive pure acyclic scalar domain with at most 12 input bits\",\"optional existing pinned-Z3 structural scalar/effect profile\"],\"canonical_core_to_machine_refinement\":\"unsupported\",\"catalog_sha256\":\"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8\",\"core_admission\":\"existing whole-program verifier\",\"encoding_check\":\"rederive entire object and linked image; validate retained identities and ABI\",\"implementation\":{\"backend_sha256\":\"929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe\",\"catalog_sha256\":\"61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8\",\"worker_sha256\":\"7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642\"},\"independent_native_refinement\":{\"artifact_profile\":\"hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1\",\"entry_abi\":\"one unsigned scalar acyclic function; no borrowed or foreign entries\",\"foreign_buffer_exports\":[],\"inputs\":\"the exact retained build object, final ELF and canonical Core; no reemission\",\"limits\":{\"abi_argument_words\":6,\"blocks\":16,\"borrowed_ranges\":1,\"core_paths\":1024,\"foreign_extent\":1048576,\"functions\":1,\"machine_paths\":4096,\"machine_steps_across_paths\":65536,\"machine_text_bytes\":65536,\"operations\":64,\"stack_bytes\":16384},\"method\":\"independent_safe_core_machine_validation\",\"output_kind\":\"shared\",\"profile\":\"hia.agent.safe-core.scalar-supplied-elf.x86_64.v1\",\"proof_scope\":\"hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.\"},\"machine_plan_refinement\":\"separately checked layout, scratch-register, scalar register-lifetime and exact encoding choices relative to assumed-correct canonical lowering\",\"proof_result_schema\":\"hepta.hia.agent.proof-result.v1\",\"proved_meaning\":\"The identified checker established this property for this exact subject within this profile and under these assumptions. Unproved obligations remain open; this status is neither global safety nor execution authority.\",\"sample_tests_are_proofs\":false,\"schema\":\"hepta.hia.agent.validation-profile.v1\",\"unscoped_legacy_receipts_accepted\":false}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    },
+    "opcode": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "request_id": "r-216ec0d7baafcffb541101bad64eb59f6540e6193e41f3dcbe2ac5abd1583c31",
+      "result": {
+        "artifact": {
+          "id": "a-e05c9d7d20234f35b69dea7d5332d3bf",
+          "sha256": "1b2680291060df62d51179b38628fbbc9e7a1af30e17990e4e120502af2b5d32",
+          "uri": "hia://artifacts/ab24362f30c74e1984114accf9b6b5e2"
+        },
+        "content": "{\"admission_authority\":\"hepta.hia_program.verify_program\",\"backend_scope\":\"VM, direct LLVM and direct x86-64 machine backends have separate supported-target/entry-ABI checks; catalog inclusion grants no native entry ABI\",\"catalog_sha256\":\"ca5e51df74cd7cc7ad8eeb1354c98a403f1278a115c9016ccb88ca0a627f7f10\",\"conditional_effects\":{\"call\":\"all callee effects\",\"int.cast\":\"checked mode requires trap\"},\"core_schema\":\"hepta.hia.program.v8\",\"function_contract\":{\"return_loans\":\"explicit formal-name/null per return; parameter origin checked\"},\"generated_checker_scope\":\"opcode/version, operand/result signatures, attributes, effects, named resource guards\",\"instructions\":[{\"attributes\":[\"value\"],\"effects\":[],\"guards\":[],\"name\":\"const\",\"operands\":[],\"resource_transition\":\"none\",\"results\":[\"declared:scalar\"],\"semantic_rule\":\"exact_scalar_literal\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.add.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_add_checked\",\"since\":1,\"traps\":[\"overflow\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"int.add.wrap\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_add_wrap\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.sub.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_sub_checked\",\"since\":1,\"traps\":[\"overflow\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"int.sub.wrap\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_sub_wrap\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.mul.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_mul_checked\",\"since\":1,\"traps\":[\"overflow\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"int.mul.wrap\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_mul_wrap\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.div.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_div_checked\",\"since\":1,\"traps\":[\"division_by_zero\",\"overflow\"]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.rem.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_rem_checked\",\"since\":1,\"traps\":[\"division_by_zero\",\"overflow\"]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.shl.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_shl_checked\",\"since\":1,\"traps\":[\"overflow\"]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.shr.checked\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_shr_checked\",\"since\":1,\"traps\":[\"overflow\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bit.and\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"bit_and\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bit.or\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"bit_or\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bit.xor\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"bit_xor\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bit.not\",\"operands\":[\"integer\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"bit_not\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"trap\"],\"guards\":[],\"name\":\"int.neg.checked\",\"operands\":[\"integer\"],\"resource_transition\":\"none\",\"results\":[\"=0\"],\"semantic_rule\":\"integer_neg_checked\",\"since\":1,\"traps\":[\"overflow\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"compare.eq\",\"operands\":[\"equality\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"compare_eq\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"compare.ne\",\"operands\":[\"equality\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"compare_ne\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"compare.lt\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"compare_lt\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"compare.le\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"compare_le\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"compare.gt\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"compare_gt\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"compare.ge\",\"operands\":[\"integer\",\"=0\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"compare_ge\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bool.not\",\"operands\":[\"bool\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"bool_not\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bool.and\",\"operands\":[\"bool\",\"bool\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"bool_and\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"bool.or\",\"operands\":[\"bool\",\"bool\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"bool_or\",\"since\":1,\"traps\":[]},{\"attributes\":[\"mode\"],\"effects\":[],\"guards\":[],\"name\":\"int.cast\",\"operands\":[\"integer\"],\"resource_transition\":\"none\",\"results\":[\"declared:integer\"],\"semantic_rule\":\"integer_cast_mode\",\"since\":1,\"traps\":[\"overflow_when_checked\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"select\",\"operands\":[\"bool\",\"scalar\",\"=1\"],\"resource_transition\":\"none\",\"results\":[\"=1\"],\"semantic_rule\":\"scalar_select\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"alloc\",\"trap\"],\"guards\":[],\"name\":\"buffer.new\",\"operands\":[\"usize\"],\"resource_transition\":\"allocate\",\"results\":[\"buffer\"],\"semantic_rule\":\"zeroed_byte_allocation\",\"since\":1,\"traps\":[\"allocation\"]},{\"attributes\":[],\"effects\":[\"alloc\"],\"guards\":[],\"name\":\"buffer.try_new\",\"operands\":[\"usize\"],\"resource_transition\":\"allocate\",\"results\":[\"buffer\",\"bool\"],\"semantic_rule\":\"zeroed_byte_allocation_or_empty_owner_false\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"buffer.len\",\"operands\":[\"bytes\"],\"resource_transition\":\"none\",\"results\":[\"usize\"],\"semantic_rule\":\"byte_extent\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"chain.empty\",\"operands\":[],\"resource_transition\":\"empty_chain\",\"results\":[\"chain\"],\"semantic_rule\":\"empty_chain\",\"since\":7,\"traps\":[]},{\"attributes\":[],\"effects\":[\"alloc\"],\"guards\":[\"free:0\",\"free:1\"],\"name\":\"chain.try_push\",\"operands\":[\"chain\",\"buffer\"],\"resource_transition\":\"chain_transfer\",\"results\":[\"chain\",\"buffer\",\"bool\"],\"semantic_rule\":\"push_or_return_owned_inputs\",\"since\":7,\"traps\":[]},{\"attributes\":[],\"effects\":[\"alloc\"],\"guards\":[\"free:0\"],\"name\":\"chain.pop\",\"operands\":[\"chain\"],\"resource_transition\":\"chain_transfer\",\"results\":[\"chain\",\"buffer\",\"bool\"],\"semantic_rule\":\"pop_or_empty_payload_false\",\"since\":7,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"chain.is_empty\",\"operands\":[\"chain\"],\"resource_transition\":\"none\",\"results\":[\"bool\"],\"semantic_rule\":\"chain_empty_test\",\"since\":7,\"traps\":[]},{\"attributes\":[],\"effects\":[\"read\",\"trap\"],\"guards\":[],\"name\":\"chain.head_read\",\"operands\":[\"chain\"],\"resource_transition\":\"chain_borrow\",\"results\":[\"readbuf\"],\"semantic_rule\":\"shared_head_loan\",\"since\":7,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"read\",\"trap\"],\"guards\":[],\"name\":\"chain.head_mut\",\"operands\":[\"chain\"],\"resource_transition\":\"chain_borrow\",\"results\":[\"mutbuf\"],\"semantic_rule\":\"exclusive_head_loan\",\"since\":7,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"borrow.read\",\"operands\":[\"bytes\"],\"resource_transition\":\"borrow\",\"results\":[\"readbuf\"],\"semantic_rule\":\"shared_loan\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[],\"name\":\"borrow.mut\",\"operands\":[\"mutable_source\"],\"resource_transition\":\"borrow\",\"results\":[\"mutbuf\"],\"semantic_rule\":\"exclusive_loan\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[\"end_local_loan:0\"],\"name\":\"loan.end\",\"operands\":[\"view\"],\"resource_transition\":\"end_loan\",\"results\":[],\"semantic_rule\":\"end_local_childless_loan\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[],\"guards\":[\"free:0\"],\"name\":\"owner.move\",\"operands\":[\"owner\"],\"resource_transition\":\"move_owner\",\"results\":[\"=0\"],\"semantic_rule\":\"move_unborrowed_owner\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"alloc\"],\"guards\":[\"free:0\"],\"name\":\"owner.drop\",\"operands\":[\"owner\"],\"resource_transition\":\"drop_owner\",\"results\":[],\"semantic_rule\":\"release_unborrowed_owner\",\"since\":1,\"traps\":[]},{\"attributes\":[],\"effects\":[\"read\",\"trap\"],\"guards\":[\"read:0\"],\"name\":\"buffer.load\",\"operands\":[\"view\",\"usize\"],\"resource_transition\":\"none\",\"results\":[\"u8\"],\"semantic_rule\":\"checked_byte_load\",\"since\":1,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"write\",\"trap\"],\"guards\":[\"write:0\"],\"name\":\"buffer.store\",\"operands\":[\"mutbuf\",\"usize\",\"u8\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"checked_byte_store\",\"since\":1,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"write\"],\"guards\":[\"write:0\"],\"name\":\"buffer.fill\",\"operands\":[\"mutbuf\",\"u8\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"fill_entire_view\",\"since\":2,\"traps\":[]},{\"attributes\":[],\"effects\":[\"read\",\"write\",\"trap\"],\"guards\":[\"write:0\",\"read:1\",\"distinct:0:1\"],\"name\":\"buffer.copy\",\"operands\":[\"mutbuf\",\"readbuf\",\"usize\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"checked_disjoint_copy\",\"since\":2,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"read\",\"write\",\"trap\"],\"guards\":[\"write:0\"],\"name\":\"buffer.move_within\",\"operands\":[\"mutbuf\",\"usize\",\"usize\",\"usize\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"checked_overlap_memmove\",\"since\":3,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"read\",\"write\",\"trap\"],\"guards\":[\"write:0\"],\"name\":\"buffer.swap\",\"operands\":[\"mutbuf\",\"usize\",\"usize\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"check_both_indices_before_swap\",\"since\":4,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"read\",\"write\",\"trap\"],\"guards\":[\"write:0\",\"read:1\",\"distinct:0:1\"],\"name\":\"buffer.copy_range\",\"operands\":[\"mutbuf\",\"readbuf\",\"usize\",\"usize\",\"usize\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"checked_disjoint_offset_copy\",\"since\":5,\"traps\":[\"bounds\"]},{\"attributes\":[],\"effects\":[\"write\",\"trap\"],\"guards\":[\"write:0\"],\"name\":\"buffer.fill_range\",\"operands\":[\"mutbuf\",\"usize\",\"usize\",\"u8\"],\"resource_transition\":\"none\",\"results\":[],\"semantic_rule\":\"check_complete_range_before_fill\",\"since\":6,\"traps\":[\"bounds\"]},{\"attributes\":[\"function\"],\"effects\":[],\"guards\":[\"callee_interface\"],\"name\":\"call\",\"operands\":null,\"resource_transition\":\"call\",\"results\":null,\"semantic_rule\":\"checked_callee_and_parameter_loan_contract\",\"since\":1,\"traps\":[]}],\"not_generated_or_proved\":[\"CFG ownership algorithm\",\"interpreter\",\"LLVM lowering\",\"machine code\"],\"profile\":\"closed-ssa-parameter-loan-returns-64-v8\",\"resource_checks\":\"all guards, transitions, exact CFG joins and return cleanup remain mandatory\",\"safety_certificate\":false,\"schema\":\"hepta.hia.opcode-catalog.v1\",\"signature_rules\":{\"=N\":\"same type as zero-based operand N\",\"declared:T\":\"explicit result type in group T\",\"null\":\"arity/types/effects determined by verified callee interface\"},\"terminators\":[{\"fields\":[\"op\",\"values\"],\"name\":\"ret\"},{\"fields\":[\"op\",\"target\",\"args\"],\"name\":\"jump\"},{\"fields\":[\"op\",\"cond\",\"then\",\"else\"],\"name\":\"branch\"},{\"fields\":[\"op\",\"code\"],\"name\":\"trap\"}],\"type_groups\":{\"bytes\":[\"buffer\",\"mutbuf\",\"readbuf\"],\"equality\":[\"bool\",\"i16\",\"i32\",\"i64\",\"i8\",\"isize\",\"u16\",\"u32\",\"u64\",\"u8\",\"usize\"],\"integer\":[\"i16\",\"i32\",\"i64\",\"i8\",\"isize\",\"u16\",\"u32\",\"u64\",\"u8\",\"usize\"],\"mutable_source\":[\"buffer\",\"mutbuf\"],\"owner\":[\"buffer\",\"chain\"],\"scalar\":[\"bool\",\"i16\",\"i32\",\"i64\",\"i8\",\"isize\",\"u16\",\"u32\",\"u64\",\"u8\",\"unit\",\"usize\"],\"view\":[\"mutbuf\",\"readbuf\"]},\"types\":[\"bool\",\"buffer\",\"chain\",\"i16\",\"i32\",\"i64\",\"i8\",\"isize\",\"mutbuf\",\"readbuf\",\"u16\",\"u32\",\"u64\",\"u8\",\"unit\",\"usize\"],\"word_bits\":64}",
+        "encoding": "utf8",
+        "next_cursor": null
+      },
+      "status": "completed"
+    }
+  },
+  "large_read_rejection": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: HIA input does not match its advertised contract: arguments.max_bytes: number is outside its bound"
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: HIA input does not match its advertised contract: arguments.max_bytes: number is outside its bound",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "type": "json_rpc_error",
+        "code": -32602,
+        "message": "HIA input does not match its advertised contract: arguments.max_bytes: number is outside its bound"
+      }
+    },
+    "isError": true
+  },
+  "full_measurement_tail_observation": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "error": {
+      "code": "HIA_OPERATION_UNKNOWN",
+      "details_artifact": null,
+      "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+      "phase": "runtime_observation",
+      "retry_action": "observe_original"
+    },
+    "operation": {
+      "host": "x230",
+      "job_id": "1a27463aed6-10ced-18b94",
+      "report_artifact": null,
+      "request_sha256": "a702b7b4398a8f345e5cc4c310fb64d24049a837f5bdbeddfc83952aaa8b477f"
+    },
+    "request_id": "hia_a702b7b4398a8f345e5cc4c310fb64d24049a837f5bdbeddfc83952aaa8b477f",
+    "status": "unknown"
+  },
+  "full_measurement_recovery": {
+    "status": "complete",
+    "full_utf8_sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+    "full_utf8_bytes": 1129001,
+    "integrity_report": "artifact_integrity.json",
+    "retained_file": "measurements.retained.json.gz",
+    "prior_read_unknown_preserved": true,
+    "only_immutable_artifact_pages_read": true
+  }
+}

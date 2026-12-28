@@ -1,0 +1,14 @@
+{
+  "schema": "hcsn-boundary-response-protocol-v1",
+  "scope": "Known scalar boundary-response normalization with removable zero-amplitude limit, for the frozen one-dimensional liquidity field. No network training or noisy-state observer claim.",
+  "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+  "amplitudes": [-0.00049, -0.0001, -0.00000001, -0.000000000001, -1e-16, -1e-20, -1e-24, 0.0, 1e-24, 1e-20, 1e-16, 0.000000000001, 0.00000001, 0.0001, 0.00049],
+  "adaptation_states": [-2.0, -0.3, 0.0, 0.3, 2.0],
+  "runtime_profile": {"amplitude_abs_max": 0.00049, "state_abs_max": 2.0, "dtype": "float64 or complex128 local derivative probe"},
+  "target": "M(e,z)=[beta(ell0+e*tanh(z))-beta(ell0)]/e with its analytic removable extension, beta=log(B/B0)",
+  "stable_realization": "Exact-Fraction conversion of the stored degree6 Chebyshev b to monomials; drop the constant and evaluate the resulting degree5 quotient polynomial at (e/half)*tanh(z), multiplied by tanh(z)/half. Runtime never divides by amplitude or subtracts two close boundary values.",
+  "reference": {"precision_digits": 80, "financial_boundary": "Explicit CDF matching with original exact binary64 physical-center values", "fixed_table": "mpmath evaluation of exact binary64 Chebyshev coefficients at exact input increment"},
+  "budgets": {"fixed_table_value_absolute": 1e-12, "financial_value_absolute": 2e-7, "analytic_vs_complex_step_scaled_jacobian": 1e-11, "zero_amplitude_slope_absolute": 1e-12},
+  "naive_subtraction_comparison": "Retain every direct field-difference quotient for nonzero amplitudes; zero-amplitude quotient is undefined. These are cancellation diagnostics, not alternative candidates selected by validation.",
+  "frozen_before_execution": true
+}

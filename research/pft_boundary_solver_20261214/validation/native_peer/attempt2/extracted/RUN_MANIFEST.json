@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.peer-native-validation.v1",
+  "commit": "936a122c9ee85e34fbc6c1125b38578f52d4b198",
+  "host": "rog",
+  "repo": "/run/user/1000/pft-native-conformance-20261214-v1/repo",
+  "started_unix_ns": 1797262421690879730,
+  "completed_unix_ns": 1797262441744708608,
+  "stages": [
+    {
+      "stage": "test",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/run/user/1000/pft-native-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.013054430950433,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 47013,
+      "stderr_sha256": "bd8c74680fa4620bcd2f7bfc4685a72d7322969198b8590dec03859ca49cc0eb",
+      "summary_lines": [
+        "     Summary [   6.742s] 327 tests run: 327 passed, 0 skipped"
+      ]
+    },
+    {
+      "stage": "conformance",
+      "argv": [
+        "/usr/bin/python3",
+        "/run/user/1000/pft-native-conformance-20261214-v1/repo/research/pft_boundary_solver_20261214/peer_native_compile/native_conformance.py",
+        "run",
+        "--fixture",
+        "/run/user/1000/pft-native-conformance-20261214-v1/repo/research/pft_boundary_solver_20261214/peer_native_compile/fixture",
+        "--binary",
+        "/run/user/1000/pft-rust-staging-20261214-v1/target/debug/examples/head_ridge_compile",
+        "--output",
+        "/run/user/1000/pft-native-conformance-20261214-v1/attempt2/conformance-results"
+      ],
+      "cwd": "/run/user/1000/pft-native-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.07561100996099412,
+      "stdout_bytes": 3682,
+      "stdout_sha256": "3ccae4bbbf8293ccce9bf7936b00bcf38bc0d639a3fb03958dd4e63804e8070b",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "fix",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "head_ridge_compile"
+      ],
+      "cwd": "/run/user/1000/pft-native-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 7.819135413970798,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 958,
+      "stderr_sha256": "9d03304f33cc330e1399f949ee50a904ff14cc2c056dbbbc3e35fb45a7aa3378"
+    },
+    {
+      "stage": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "ae0650a6db596feb730a5120638e37bd91287969"
+      ],
+      "cwd": "/run/user/1000/pft-native-conformance-20261214-v1/repo/codex-rs",
+      "returncode": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.09808677807450294,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "failure": null,
+  "build_reused_from_attempt1": {
+    "commit": "936a122c9ee85e34fbc6c1125b38578f52d4b198",
+    "build_returncode": 0,
+    "build_seconds": 4.686537544010207,
+    "archive_sha256": "be7f94e8f4d7b0f3084caa748363f6eb905e9763d56403977605fcc3e04113c2"
+  },
+  "all_stages_exit_zero": true,
+  "conformance_passed": true,
+  "conformance_binary_sha256": "0176139d9085e58df9c29d8fe28bf0114ef9849b8150b5ebd8b64799bc969cec",
+  "fix_fmt_patch_bytes": 6964,
+  "fix_fmt_patch_sha256": "8bafcf496804fe33cce186ead8953c17f4aab49d74fb8b39f24d8b2b279004ab",
+  "changed_paths": [
+    "codex-rs/hepta-neuron/examples/head_ridge_compile.rs"
+  ],
+  "tests_repeated_after_fix_fmt": false,
+  "thresholds_or_fixture_changed": false
+}

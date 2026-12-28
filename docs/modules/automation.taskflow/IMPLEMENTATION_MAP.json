@@ -63,7 +63,7 @@
           "ownerModule": "runtime.agentd"
         }
       ],
-      "sourceBlob": "efd8ce9d853b5fc17f7f71b639aea3f778c0fc6e"
+      "sourceBlob": "e51c52a3f424acc119fd26987f7af61e346b1007"
     },
     {
       "designOperation": "materialize_due",
@@ -92,7 +92,7 @@
       "nativeSymbol": "pub async fn tick(",
       "sourcePath": "codex-rs/hepta-automation/src/scheduler.rs",
       "sourcePathExists": true,
-      "sourceBlob": "4cd695be9113d4e8cd0d4100fa7451ef95be2351"
+      "sourceBlob": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde"
     },
     {
       "designOperation": "claim_occurrence",
@@ -129,7 +129,7 @@
       "nativeSymbol": "pub async fn materialize_occurrence(",
       "sourcePath": "codex-rs/hepta-automation/src/lifecycle.rs",
       "sourcePathExists": true,
-      "sourceBlob": "4fd34632b554984ed193fa58ffa78a99efd937d2"
+      "sourceBlob": "c04840b662a6ef28ae2a74fcffce3da166a7d135"
     },
     {
       "designOperation": "execute_step",
@@ -185,7 +185,7 @@
       "sourcePathExists": true,
       "productCallers": [],
       "productCompositionState": "async_bridge_source_composed_named_independent_authority_provider_host_pending",
-      "sourceBlob": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+      "sourceBlob": "0b67137e0fb4e94162f7f3ceb13fcedd1277e3f5"
     }
   ],
   "repositoryControlledGaps": [],
@@ -231,8 +231,8 @@
     "codex-rs/hepta-automation"
   ],
   "observedAtHead": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "17f4cde8f6075c0e9da4759527353c352d574379",
+    "tree": "45cee3bfbb68d0c824e516149fc5f33a57cddd44"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "exactSourceEvidence": {
@@ -240,7 +240,7 @@
     "entries": [
       {
         "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
-        "blobSha": "efd8ce9d853b5fc17f7f71b639aea3f778c0fc6e"
+        "blobSha": "e51c52a3f424acc119fd26987f7af61e346b1007"
       },
       {
         "path": "codex-rs/hepta-automation/src/scheduler.rs",
@@ -248,11 +248,11 @@
       },
       {
         "path": "codex-rs/hepta-automation/src/lifecycle.rs",
-        "blobSha": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7"
+        "blobSha": "c04840b662a6ef28ae2a74fcffce3da166a7d135"
       },
       {
         "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "blobSha": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
+        "blobSha": "0b67137e0fb4e94162f7f3ceb13fcedd1277e3f5"
       }
     ]
   },
@@ -265,6 +265,7 @@
     "codex-rs/hepta-agent-protocol",
     "codex-rs/hepta-agentd/src/automation.rs",
     "codex-rs/hepta-agentd/src/automation_recovery.rs",
+    "codex-rs/hepta-agentd/src/automation_service.rs",
     "codex-rs/hepta-agentd/src/client.rs",
     "codex-rs/hepta-agentd/src/lib.rs",
     "codex-rs/hepta-agentd/src/runtime.rs",
@@ -272,9 +273,20 @@
     "codex-rs/hepta-agentd/src/state_control.rs",
     "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
     "codex-rs/hepta-automation",
+    "codex-rs/hepta-automation/src/authorized_effect.rs",
+    "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+    "codex-rs/hepta-automation/src/lifecycle.rs",
+    "codex-rs/hepta-automation/src/schedule_v2.rs",
+    "codex-rs/hepta-automation/src/scheduler.rs",
+    "codex-rs/hepta-automation/src/store.rs",
+    "codex-rs/hepta-automation/src/taskflow_step.rs",
+    "codex-rs/hepta-automation/tests/authorized_effect.rs",
+    "codex-rs/hepta-automation/tests/automation.rs",
+    "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
     "codex-rs/hepta-contracts",
     "codex-rs/hepta-operations",
-    "codex-rs/hepta-types"
+    "codex-rs/hepta-types",
+    "docs/modules/automation.taskflow/TECHNICAL.md"
   ],
   "repositoryControlledProductCompositionGaps": [
     "Async final-use/provider-effect bridge is source-composed, including exact wire-payload binding and durable provider-key recovery identity. Independently provisioned authority/provider configuration, deployed product selection and acceptance remain separately qualified."
@@ -312,27 +324,27 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
-      "object": "634da2d536b046f3884de82755df61426137109d"
+      "object": "0c86542720ca6fabc9e336c120fcbf55a7b545be"
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "910e377e54d75b4e293b3ef4ea527dc6b650c131"
+      "object": "b850a09b9cc1fb8d5e944f95dd4664ecbffd6d6d"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-      "object": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
+      "object": "0b67137e0fb4e94162f7f3ceb13fcedd1277e3f5"
     },
     {
       "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
-      "object": "46f85c1052b6d444229a1304cb87def38414db75"
+      "object": "b2427c9a7bd86bb2c87750729c556aa80010bc34"
     },
     {
       "path": "codex-rs/hepta-automation/src/lifecycle.rs",
-      "object": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7"
+      "object": "c04840b662a6ef28ae2a74fcffce3da166a7d135"
     },
     {
       "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
-      "object": "efd8ce9d853b5fc17f7f71b639aea3f778c0fc6e"
+      "object": "e51c52a3f424acc119fd26987f7af61e346b1007"
     },
     {
       "path": "codex-rs/hepta-automation/src/scheduler.rs",
@@ -340,27 +352,28 @@
     },
     {
       "path": "codex-rs/hepta-automation/src/store.rs",
-      "object": "6108778de4e8de48bab5ecc16ffebea338331039"
+      "object": "4868ab3be58376bf4ec7f069e2ebf23f651a1a5f"
     },
     {
       "path": "codex-rs/hepta-automation/src/taskflow_step.rs",
-      "object": "3d3004ff673750d58dd19ff7782c82b867dc69c7"
+      "object": "20fa3063934c4bac466d08e828d13f4ea9b57459"
     },
     {
       "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
-      "object": "cd38411236e725b4c81e40af5e034dfcc40d2071"
+      "object": "b525c687661079e39faf2b711b1853ab28e1f89b"
     },
     {
       "path": "codex-rs/hepta-automation/tests/automation.rs",
-      "object": "481710dfa8f41b67988f8b1cbb14dd42a5d86254"
+      "object": "1322abdb9276fbedd12329e326856c24532ce10f"
     },
     {
       "path": "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
-      "object": "da1bbf09fb31b3d1422020b129ee2333eb8824a6"
+      "object": "c0e773c96805e23f4eb0f18dc4e32658ffca95c9"
     },
     {
       "path": "docs/modules/automation.taskflow/TECHNICAL.md",
-      "object": "a18df0b8b1f375191e0918da82a3a979f7ae89dc"
+      "object": "328fde6d2c4eed73cd6b69a05372d37baf235f66"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

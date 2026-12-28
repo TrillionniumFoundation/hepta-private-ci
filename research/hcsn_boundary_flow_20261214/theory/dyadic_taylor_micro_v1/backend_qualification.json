@@ -1,0 +1,309 @@
+{
+  "pass": true,
+  "checks": {
+    "all_directed_arithmetic_cases": true,
+    "all_scalar_exponentials": true,
+    "all_formal_exp_coefficients": true,
+    "all_formal_inverse_coefficients": true
+  },
+  "arithmetic": [
+    {
+      "rational_inputs": [
+        [
+          "-1/3",
+          "2/7"
+        ],
+        [
+          "4/11",
+          "5/9"
+        ]
+      ],
+      "checks": {
+        "addition": true,
+        "subtraction": true,
+        "multiplication": true,
+        "division": true
+      },
+      "pass": true
+    },
+    {
+      "rational_inputs": [
+        [
+          "-7/5",
+          "-2/3"
+        ],
+        [
+          "-9/7",
+          "-1/11"
+        ]
+      ],
+      "checks": {
+        "addition": true,
+        "subtraction": true,
+        "multiplication": true,
+        "division": true
+      },
+      "pass": true
+    },
+    {
+      "rational_inputs": [
+        [
+          "-1/8",
+          "1/16"
+        ],
+        [
+          "-3/5",
+          "7/13"
+        ]
+      ],
+      "checks": {
+        "addition": true,
+        "subtraction": true,
+        "multiplication": true,
+        "zero_denominator_rejected": true
+      },
+      "pass": true
+    },
+    {
+      "rational_inputs": [
+        [
+          "1/17",
+          "9/11"
+        ],
+        [
+          "-4/3",
+          "-1/7"
+        ]
+      ],
+      "checks": {
+        "addition": true,
+        "subtraction": true,
+        "multiplication": true,
+        "division": true
+      },
+      "pass": true
+    },
+    {
+      "rational_inputs": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/3"
+        ]
+      ],
+      "checks": {
+        "addition": true,
+        "subtraction": true,
+        "multiplication": true,
+        "division": true
+      },
+      "pass": true
+    },
+    {
+      "rational_inputs": [
+        [
+          "17",
+          "19"
+        ],
+        [
+          "1/257",
+          "3/257"
+        ]
+      ],
+      "checks": {
+        "addition": true,
+        "subtraction": true,
+        "multiplication": true,
+        "division": true
+      },
+      "pass": true
+    }
+  ],
+  "scalar_exponentials": [
+    {
+      "argument_rational": "-4",
+      "pass": true,
+      "exact_output_lower_integer": "721672916984827865331273786914549701354418141639392609904179606108340839557958677017504111696120473243545924646206",
+      "exact_output_upper_integer": "721672916984827865331273786914549701354418141639392609904179606108340839557958677017504111696120473243545924646261"
+    },
+    {
+      "argument_rational": "-1",
+      "pass": true,
+      "exact_output_lower_integer": "14495188020563308645930416237798869768011433114697189027651587887970692317089014934716558043917371772652736025252337",
+      "exact_output_upper_integer": "14495188020563308645930416237798869768011433114697189027651587887970692317089014934716558043917371772652736025252607"
+    },
+    {
+      "argument_rational": "0",
+      "pass": true,
+      "exact_output_lower_integer": "39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306815",
+      "exact_output_upper_integer": "39402006196394479212279040100143613805079739270465446667948293404245721771497210611414266254884915640806627990306817"
+    },
+    {
+      "argument_rational": "1/8",
+      "pass": true,
+      "exact_output_lower_integer": "44648322369173909246913416349394003081866034881396991980386730635025921637065180220234151424793706715924113282810603",
+      "exact_output_upper_integer": "44648322369173909246913416349394003081866034881396991980386730635025921637065180220234151424793706715924113282810683"
+    },
+    {
+      "argument_rational": "1",
+      "pass": true,
+      "exact_output_lower_integer": "107105757448489815170353278210927838600564129700959040558470516132979978069607485761268141362848681194683778133513591",
+      "exact_output_upper_integer": "107105757448489815170353278210927838600564129700959040558470516132979978069607485761268141362848681194683778133515145"
+    },
+    {
+      "argument_rational": "6",
+      "pass": true,
+      "exact_output_lower_integer": "15895903821004698054670189059165865701435482402360683092685258992470550272411036434813810659620657500792647965227136952",
+      "exact_output_upper_integer": "15895903821004698054670189059165865701435482402360683092685258992470550272411036434813810659620657500792647965228984863"
+    }
+  ],
+  "series_exp_coefficients_pass": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "series_inverse_coefficients_pass": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "counts": {
+    "scalar_add": 572,
+    "scalar_multiply": 652,
+    "scalar_divide": 583,
+    "scalar_exp": 7,
+    "series_add": 0,
+    "series_multiply": 0,
+    "series_inverse": 1,
+    "series_exp": 1,
+    "convolution_products": 128
+  },
+  "scope": "Predeclared rational formula checks; these support the arithmetic implementation and are separate from the mathematical proof of directed rounding and series recurrences."
+}

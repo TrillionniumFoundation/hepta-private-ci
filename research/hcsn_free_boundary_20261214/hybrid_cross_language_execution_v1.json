@@ -1,0 +1,73 @@
+{
+  "schema": "hcsn-hybrid-cross-language-execution-v1",
+  "scope": "actual local research fixture and independent Rust receiver; no production authority",
+  "producer_environment_attempts": [
+    {
+      "command": "python -B research/hcsn_free_boundary_20261214/produce_hybrid_recall.py --output-dir research/hcsn_free_boundary_20261214/hybrid_recall_fixture_v1",
+      "tool_chunk": "341630",
+      "exit_code": 1,
+      "error": "ModuleNotFoundError: torch",
+      "phase": "import; before fixture creation or training"
+    },
+    {
+      "command": "PYTHONPATH=/dev/shm/hcsn-20261214-python python -B research/hcsn_free_boundary_20261214/produce_hybrid_recall.py --output-dir research/hcsn_free_boundary_20261214/hybrid_recall_fixture_v1",
+      "tool_chunks": [
+        "a2af7d",
+        "1b1c89"
+      ],
+      "exit_code": 0,
+      "result": {
+        "independent": 26,
+        "derived": 6,
+        "total": 32,
+        "steps": 3,
+        "binding_sha256": "25b09cfca2bb1f4f9584b3c8905f772556948041bacf3c83da11900340bfa57a",
+        "normal_residual_max": 7.563394355258879e-16
+      }
+    }
+  ],
+  "rust_example": {
+    "command": "cargo run --locked -p codex-hepta-learning-artifacts --example hcsn_hybrid_check -- ../research/hcsn_free_boundary_20261214/hybrid_recall_fixture_v1",
+    "working_directory": "codex-rs",
+    "tool_chunks": [
+      "a624d0",
+      "fac5b0"
+    ],
+    "exit_code": 0,
+    "reported_compile_seconds": 6.33,
+    "scope_of_duration": "engineering compile only, not a speed comparison"
+  },
+  "cross_language_checks": {
+    "command": "python -B research/hcsn_free_boundary_20261214/check_hybrid_recall.py --binary /dev/shm/hcsn-20261214-target/debug/examples/hcsn_hybrid_check --fixture research/hcsn_free_boundary_20261214/hybrid_recall_fixture_v1 --output research/hcsn_free_boundary_20261214/hybrid_cross_language_receipt_v1.json",
+    "tool_chunk": "afa073",
+    "exit_code": 0,
+    "passed": 10,
+    "total": 10,
+    "raw_outputs_path": "hybrid_cross_language_receipt_v1.json",
+    "receipt_sha256": "ee60ddc7654339e0d49a2a00398efd4efcfa503d5a864c0dc60609f5c563c8d4",
+    "binary_sha256": "12248ec15c1183cc975042f1b190b45f4282108b43b0f0931392cf0cc1f8d22c"
+  },
+  "crate_gate_after_new_example": {
+    "command": "just test -p codex-hepta-learning-artifacts",
+    "status": "execution_unconfirmed",
+    "failure": "unified exec process creation failed: transport disconnected and recovery timed out; no session or test output returned"
+  },
+  "recovery_note": "A subsequent executor replacement cleared tmpfs toolchain/binary and functions.store. The fixture and cross-language check receipt persisted. This summary preserves observed tool outcomes; it is not a byte-for-byte complete shell log.",
+  "frozen_sources_changed": false,
+  "source_sha256": {
+    "research/hcsn_free_boundary_20261214/check_hybrid_recall.py": "da503b624103963df4ad4448d446c94d9faabd70138dda276e2284cb00c7e949",
+    "research/hcsn_free_boundary_20261214/produce_hybrid_recall.py": "6616494984e6d1c88d128c99d5162649c9544c7ad4ed2167680b9530ae0c9855",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+    "codex-rs/hepta-learning-artifacts/examples/hcsn_hybrid_check.rs": "10532e7fd2baee2ada2ba9e749838c4834a281b2e85d84aed2109f8e8d051674",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs": "027bc7f438e3aa97e9ccaef90dc8f08023dc73567e9006c0d5211a4e82763c8d",
+    "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+  },
+  "not_claimed": [
+    "production worker or host/worker authority separation",
+    "publication/selection/activation",
+    "graph or derivative replay",
+    "held-out quality or speed superiority"
+  ]
+}

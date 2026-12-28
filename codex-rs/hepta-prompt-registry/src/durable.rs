@@ -53,11 +53,18 @@ use crate::protocol::LEGACY_UNRESOLVED_MODEL_VERSION;
 
 #[path = "durable_payloads.rs"]
 mod payloads;
+#[path = "durable_relations.rs"]
+mod relations;
 #[cfg(windows)]
 #[path = "durable_windows.rs"]
 mod windows;
 
+#[path = "durable_store_platform.rs"]
+mod platform;
+use platform::Directory;
+
 const STORE_SCHEMA: u32 = 2;
+const LEGACY_RELATION_STORE_SCHEMA: u32 = 4;
 const MAX_STATE_BYTES: u64 = 32 * 1024 * 1024;
 const LEGACY_CONTEXT_PROFILE_DOMAIN: &[u8] = b"hepta.prompt-registry.legacy-context-profile.v1";
 const MIGRATION_REASON_DOMAIN: &[u8] = b"hepta.prompt-registry.migration.v1-v2";
@@ -437,6 +444,12 @@ struct StoredV2 {
     maximum_records: usize,
     factors: Vec<StoredFactor>,
     realizations: Vec<StoredRealization>,
+    #[serde(
+        default,
+        deserialize_with = "relations::deserialize_present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    relations: Option<Vec<relations::StoredRelation>>,
     bindings: Vec<StoredBindingV2>,
     payloads: Vec<StoredPayload>,
     supersessions: Vec<StoredSupersession>,
@@ -603,6 +616,7 @@ fn stored_metadata(registry: &PromptRegistry) -> StoredV2 {
                 active: realization.active,
             })
             .collect(),
+        relations: relations::stored_relations(registry),
         bindings: registry
             .realization_bindings
             .values()
@@ -665,6 +679,15 @@ fn validate_stored_v2_header(
     if stored.maximum_records != configured_maximum {
         return Err(DurableRegistryError::ConfigurationMismatch);
     }
+    if stored
+        .factors
+        .len()
+        .saturating_add(stored.realizations.len())
+        .saturating_add(stored.relations.as_ref().map_or(/*default*/ 0, Vec::len))
+        > configured_maximum
+    {
+        return Err(DurableRegistryError::CapacityExceeded);
+    }
     Ok((revision, configured_maximum))
 }
 
@@ -690,10 +713,6 @@ fn restore_v2(
             return Err(DurableRegistryError::Corrupt);
         }
     }
-    if factors.len().saturating_add(realizations.len()) > configured_maximum {
-        return Err(DurableRegistryError::CapacityExceeded);
-    }
-
     let mut realization_bindings = BTreeMap::new();
     for stored_binding in stored.bindings {
         let binding = decode_binding_v2(stored_binding)?;
@@ -720,6 +739,8 @@ fn restore_v2(
             return Err(DurableRegistryError::Corrupt);
         }
     }
+
+    let relations = relations::restore_relations(stored.relations)?;
 
     let mut realization_supersessions = BTreeMap::new();
     for stored_supersession in stored.supersessions {
@@ -749,7 +770,7 @@ fn restore_v2(
         realization_bindings,
         realization_payloads,
         realization_supersessions,
-        relations: BTreeMap::new(),
+        relations,
         lifecycle_events,
         revision,
         lifecycle_frontier: stored.lifecycle_frontier,
@@ -893,6 +914,7 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
             .factors
             .len()
             .saturating_add(registry.realizations.len())
+            .saturating_add(registry.relations.len())
             > registry.maximum_records
     {
         return Err(DurableRegistryError::Corrupt);
@@ -905,6 +927,7 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
     // lifecycle byte. Imported migration events may share one revision; native
     // lifecycle mutations are strictly revision ordered.
     let mut replayed = BTreeMap::<StableId, Lifecycle>::new();
+    let mut ever_admitted = BTreeSet::new();
     let mut last_event_revision = 0_u64;
     let mut last_native_revision = 0_u64;
     let mut latest_revocation_revision = 0_u64;
@@ -978,6 +1001,9 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
                 Lifecycle::Revoked
             }
         };
+        if next == Lifecycle::Admitted {
+            ever_admitted.insert(&event.factor_id);
+        }
         replayed.insert(event.factor_id.clone(), next);
     }
     if replayed.len() != registry.factors.len()
@@ -993,6 +1019,8 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
             return Err(DurableRegistryError::Corrupt);
         }
     }
+
+    relations::validate_relations(registry, &ever_admitted)?;
 
     if registry.realizations.len() != registry.realization_bindings.len() {
         return Err(DurableRegistryError::Corrupt);
@@ -1241,8 +1269,8 @@ enum StoredAny {
 }
 
 struct Store {
-    root: File,
-    _lock: File,
+    root: Directory,
+    _lock: Option<File>,
     payloads: payloads::PayloadState,
     #[cfg(test)]
     fail_directory_sync_after_rename_once: Cell<bool>,
@@ -1250,19 +1278,32 @@ struct Store {
     fail_storage_full_before_rename_once: Cell<bool>,
 }
 
+impl Drop for Store {
+    fn drop(&mut self) {
+        // A concurrent fork may retain this file description until exec.
+        // The lock belongs to this owner, not to the inherited descriptor.
+        if let Some(lock) = &self._lock {
+            let _ = lock.unlock();
+        }
+    }
+}
+
 impl Store {
     fn open(
         directory: &Path,
         maximum_records: usize,
     ) -> Result<(Self, Option<StoredAny>), DurableRegistryError> {
-        let root = prepare_directory(directory)?;
-        let initialized = entry_exists(&root, "registry.lock")?;
-        let lock = open_private(&root, "registry.lock", Access::Create)?;
-        lock.try_lock()
-            .map_err(|_| DurableRegistryError::StateLocked)?;
+        Self::open_locked(platform::lock_directory(directory)?, maximum_records)
+    }
+
+    fn open_locked(
+        opened: platform::LockedDirectory,
+        maximum_records: usize,
+    ) -> Result<(Self, Option<StoredAny>), DurableRegistryError> {
+        let initialized = opened.initialized;
         let mut store = Self {
-            root,
-            _lock: lock,
+            root: opened.root,
+            _lock: opened.lock,
             payloads: payloads::PayloadState::default(),
             #[cfg(test)]
             fail_directory_sync_after_rename_once: Cell::new(false),
@@ -1297,7 +1338,7 @@ impl Store {
             2 => StoredAny::V2(
                 serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?,
             ),
-            3 => {
+            3..=5 => {
                 let manifest =
                     serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?;
                 let (payloads, state) =
@@ -1312,10 +1353,20 @@ impl Store {
 
     fn persist(&mut self, registry: &PromptRegistry) -> Result<(), DurableRegistryError> {
         let successor = self.payloads.successor(registry)?;
-        let bytes = serde_json::to_vec(&payloads::StoredV3 {
-            schema: 3,
-            state: stored_metadata(registry),
+        let mut state = stored_metadata(registry);
+        let payload_slot = successor.manifest_slot();
+        let schema = if payload_slot.is_some() {
+            state.schema = LEGACY_RELATION_STORE_SCHEMA;
+            state.relations.get_or_insert_with(Vec::new);
+            5
+        } else {
+            3
+        };
+        let bytes = serde_json::to_vec(&payloads::StoredManifest {
+            schema,
+            state,
             payload_references: successor.references(),
+            payload_slot,
         })
         .map_err(|_| DurableRegistryError::Unavailable)?;
         if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAX_STATE_BYTES {
@@ -1327,11 +1378,11 @@ impl Store {
         }
         self.payloads.stage(&successor, registry, &self.root)?;
         let mut file = open_private(&self.root, "registry.next", Access::Create)?;
-        file.set_len(0).map_err(map_precommit_io)?;
+        file.set_len(/*size*/ 0).map_err(map_precommit_io)?;
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(map_precommit_io)?;
-        replace_state(&self.root)?;
+        replace_state(&self.root, &file)?;
         // After rename succeeds the durable outcome is unknown if directory
         // fsync fails. The caller must poison this writer and reopen/reconcile;
         // treating this as an ordinary pre-commit failure could overwrite a
@@ -1340,8 +1391,7 @@ impl Store {
         if self.fail_directory_sync_after_rename_once.replace(false) {
             return Err(DurableRegistryError::IndeterminateDurability);
         }
-        self.root
-            .sync_all()
+        platform::sync_directory(&self.root)
             .map_err(|_| DurableRegistryError::IndeterminateDurability)?;
         self.payloads = successor;
         Ok(())
@@ -1430,12 +1480,12 @@ fn prepare_directory(_root: &Path) -> Result<File, DurableRegistryError> {
 }
 
 #[cfg(windows)]
-fn open_private(
-    directory: &File,
+fn open_private<'owner>(
+    directory: &'owner Directory,
     name: &str,
     access: Access,
-) -> Result<File, DurableRegistryError> {
-    windows::open_private(directory, name, access)
+) -> Result<platform::StoreFile<'owner>, DurableRegistryError> {
+    platform::open_private(directory, name, access)
 }
 
 #[cfg(all(not(unix), not(windows)))]
@@ -1457,8 +1507,8 @@ fn entry_exists(directory: &File, name: &str) -> Result<bool, DurableRegistryErr
 }
 
 #[cfg(windows)]
-fn entry_exists(directory: &File, name: &str) -> Result<bool, DurableRegistryError> {
-    windows::entry_exists(directory, name)
+fn entry_exists(directory: &Directory, name: &str) -> Result<bool, DurableRegistryError> {
+    platform::entry_exists(directory, name)
 }
 
 #[cfg(all(not(unix), not(windows)))]
@@ -1467,18 +1517,21 @@ fn entry_exists(_directory: &File, _name: &str) -> Result<bool, DurableRegistryE
 }
 
 #[cfg(unix)]
-fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
+fn replace_state(directory: &File, _stage: &File) -> Result<(), DurableRegistryError> {
     rustix::fs::renameat(directory, "registry.next", directory, "registry.json")
         .map_err(|_| DurableRegistryError::Unavailable)
 }
 
 #[cfg(windows)]
-fn replace_state(directory: &File) -> Result<(), DurableRegistryError> {
-    windows::replace_state(directory)
+fn replace_state(
+    directory: &Directory,
+    stage: &platform::StoreFile<'_>,
+) -> Result<(), DurableRegistryError> {
+    platform::replace_state(directory, stage)
 }
 
 #[cfg(all(not(unix), not(windows)))]
-fn replace_state(_directory: &File) -> Result<(), DurableRegistryError> {
+fn replace_state(_directory: &File, _stage: &File) -> Result<(), DurableRegistryError> {
     Err(DurableRegistryError::UnsafeStateDirectory)
 }
 
@@ -2545,6 +2598,39 @@ mod tests {
         ));
         drop(first);
         DurablePromptRegistry::open_state_dir(&root, 64).must("reopen after owner exit");
+    }
+
+    #[test]
+    fn owner_drop_releases_retained_descriptor_without_releasing_successor_lock() {
+        let temporary = tempfile::tempdir().must("tempdir");
+        let root = temporary.path().join("registry-retained-descriptor");
+        let first = DurablePromptRegistry::open_state_dir(&root, 64).must("first owner");
+        let before = first.registry().must("first registry").snapshot_digest();
+        // A duplicate retains the same open file description as a forked child.
+        let retained = first
+            .store
+            ._lock
+            .as_ref()
+            .must("first owner retains its lock")
+            .try_clone()
+            .must("retain descriptor");
+        assert!(matches!(
+            DurablePromptRegistry::open_state_dir(&root, 64),
+            Err(DurableRegistryError::StateLocked)
+        ));
+        drop(first);
+        let successor = DurablePromptRegistry::open_state_dir(&root, 64).must("successor owner");
+        assert_eq!(
+            successor.registry().must("registry").snapshot_digest(),
+            before
+        );
+        drop(retained);
+        assert!(matches!(
+            DurablePromptRegistry::open_state_dir(&root, 64),
+            Err(DurableRegistryError::StateLocked)
+        ));
+        drop(successor);
+        DurablePromptRegistry::open_state_dir(&root, 64).must("reopen after successor exit");
     }
 
     #[test]

@@ -134,6 +134,10 @@ pub(crate) struct ConnectionState {
     commit_hook_callback: Option<CommitHookHandler>,
 
     rollback_hook_callback: Option<RollbackHookHandler>,
+
+    // Fields drop in declaration order after Drop removes statements and hooks.
+    // Keep this last so the original resource outlives the SQLite handle.
+    _retained_resource: Option<crate::options::RetainedConnectionResource>,
 }
 
 impl ConnectionState {

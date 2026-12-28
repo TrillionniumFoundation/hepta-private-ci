@@ -7,6 +7,9 @@ mod config;
 mod connect_policy;
 mod credential_broker;
 mod environment_policy;
+#[cfg(test)]
+#[path = "hickory_dns_tests.rs"]
+mod hickory_dns_tests;
 mod http_proxy;
 mod mitm;
 mod mitm_hook;

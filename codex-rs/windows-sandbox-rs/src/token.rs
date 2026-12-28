@@ -1,7 +1,21 @@
+use crate::elevated_admission::require_elevated_filesystem_isolation;
 use crate::winutil::to_wide;
+#[path = "fresh_managed_base.rs"]
+pub(crate) mod fresh_managed_base;
+#[path = "token_full_restriction.rs"]
+mod full_restriction;
+#[cfg(test)]
+#[path = "token_prepared_filesystem.rs"]
+mod prepared_filesystem;
+#[path = "token_query.rs"]
+mod token_query;
 use anyhow::Result;
 use anyhow::anyhow;
+pub use full_restriction::UnqualifiedFullRestrictionToken;
+#[cfg(test)]
+pub(crate) use prepared_filesystem::PreparedFilesystemToken;
 use std::ffi::c_void;
+pub(crate) use token_query::TokenBytes;
 use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::Foundation::ERROR_SUCCESS;
 use windows_sys::Win32::Foundation::GetLastError;
@@ -106,6 +120,12 @@ unsafe fn set_default_dacl(h_token: HANDLE, sids: &[*mut c_void]) -> Result<()> 
     Ok(())
 }
 
+/// Returns the well-known Everyone SID in an owned byte buffer.
+///
+/// # Safety
+/// There are no additional caller preconditions: the Windows calls use buffers
+/// owned by this function. Any raw SID pointer derived from the returned buffer
+/// must remain within that buffer's lifetime.
 pub unsafe fn world_sid() -> Result<Vec<u8>> {
     let mut size: u32 = 0;
     CreateWellKnownSid(
@@ -191,6 +211,12 @@ pub unsafe fn get_current_token_for_restriction() -> Result<HANDLE> {
     Ok(h)
 }
 
+/// Copies the logon SID from the supplied token or its linked token.
+///
+/// # Safety
+/// `h_token` must be a valid token handle with `TOKEN_QUERY` access and must
+/// remain open for the entire call. The caller retains ownership of that handle;
+/// the returned buffer owns its copied SID bytes independently.
 pub unsafe fn get_logon_sid_bytes(h_token: HANDLE) -> Result<Vec<u8>> {
     unsafe fn scan_token_groups_for_logon(h: HANDLE) -> Option<Vec<u8>> {
         let mut needed: u32 = 0;
@@ -352,6 +378,7 @@ unsafe fn enable_single_privilege(h_token: HANDLE, name: &str) -> Result<()> {
 pub unsafe fn create_readonly_token_with_cap(
     psid_capability: *mut c_void,
 ) -> Result<(HANDLE, *mut c_void)> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     let base = get_current_token_for_restriction()?;
     let res = create_readonly_token_with_cap_from(base, psid_capability);
     CloseHandle(base);
@@ -368,6 +395,7 @@ pub unsafe fn create_readonly_token_with_cap_from(
     base_token: HANDLE,
     psid_capability: *mut c_void,
 ) -> Result<(HANDLE, *mut c_void)> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     let new_token = create_token_with_caps_from(
         base_token,
         &[psid_capability],
@@ -385,6 +413,7 @@ pub unsafe fn create_workspace_write_token_with_caps_from(
     base_token: HANDLE,
     psid_capabilities: &[*mut c_void],
 ) -> Result<HANDLE> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     create_token_with_caps_from(
         base_token,
         psid_capabilities,
@@ -393,19 +422,39 @@ pub unsafe fn create_workspace_write_token_with_caps_from(
     )
 }
 
-/// Create a restricted token that includes all provided capability SIDs, the token user SID, and
-/// any additional restricting SIDs.
+/// Test-only diagnostic constructor with a separate read-only restricting cohort.
+/// Read-only SIDs constrain read access but are not added to the child-object
+/// default DACL, which grants only the write-capability SIDs.
+#[cfg(test)]
+pub(crate) unsafe fn create_workspace_write_token_with_caps_and_read_sids_from(
+    base_token: HANDLE,
+    psid_capabilities: &[*mut c_void],
+    read_only_sids: &[*mut c_void],
+) -> Result<HANDLE> {
+    create_token_with_caps_from(
+        base_token,
+        psid_capabilities,
+        read_only_sids,
+        RestrictingIdentity::Exclude,
+    )
+}
+
+/// Compatibility entrypoint for the dedicated-account token backend.
 ///
-/// This is intended for the elevated sandbox backend, where the token user is the dedicated
-/// sandbox account rather than the real signed-in user.
+/// The shared admission guard refuses this unqualified filesystem-isolation
+/// request before inspecting the supplied token or creating a restricted token.
+/// Private native mechanism tests use the internal constructor explicitly.
 ///
 /// # Safety
-/// Caller must close the returned token handle; base_token must be a valid primary token.
+/// `base_token` must be a live primary token with `TOKEN_DUPLICATE` access.
+/// All supplied SID pointers must remain valid for the duration of the call.
+/// Any successfully returned token handle would be owned by the caller.
 pub unsafe fn create_workspace_write_token_with_caps_and_user_from(
     base_token: HANDLE,
     psid_capabilities: &[*mut c_void],
     additional_restricting_sids: &[*mut c_void],
 ) -> Result<HANDLE> {
+    require_elevated_filesystem_isolation()?;
     create_token_with_caps_user_and_additional_restrictions_from(
         base_token,
         psid_capabilities,
@@ -421,6 +470,7 @@ pub unsafe fn create_readonly_token_with_caps_from(
     base_token: HANDLE,
     psid_capabilities: &[*mut c_void],
 ) -> Result<HANDLE> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     create_token_with_caps_from(
         base_token,
         psid_capabilities,
@@ -429,19 +479,22 @@ pub unsafe fn create_readonly_token_with_caps_from(
     )
 }
 
-/// Create a restricted token that includes all provided capability SIDs, the token user SID, and
-/// any additional restricting SIDs.
+/// Compatibility entrypoint for the dedicated-account token backend.
 ///
-/// This is intended for the elevated sandbox backend, where the token user is the dedicated
-/// sandbox account rather than the real signed-in user.
+/// The shared admission guard refuses this unqualified filesystem-isolation
+/// request before inspecting the supplied token or creating a restricted token.
+/// Private native mechanism tests use the internal constructor explicitly.
 ///
 /// # Safety
-/// Caller must close the returned token handle; base_token must be a valid primary token.
+/// `base_token` must be a live primary token with `TOKEN_DUPLICATE` access.
+/// All supplied SID pointers must remain valid for the duration of the call.
+/// Any successfully returned token handle would be owned by the caller.
 pub unsafe fn create_readonly_token_with_caps_and_user_from(
     base_token: HANDLE,
     psid_capabilities: &[*mut c_void],
     additional_restricting_sids: &[*mut c_void],
 ) -> Result<HANDLE> {
+    require_elevated_filesystem_isolation()?;
     create_token_with_caps_user_and_additional_restrictions_from(
         base_token,
         psid_capabilities,
@@ -459,11 +512,13 @@ unsafe fn create_token_with_caps_user_and_additional_restrictions_from(
     let mut extra_restricting_sids = Vec::with_capacity(additional_restricting_sids.len() + 1);
     extra_restricting_sids.push(psid_user);
     extra_restricting_sids.extend_from_slice(additional_restricting_sids);
+    // Keep the dedicated account for owner-scoped named pipes, but do not let
+    // ambient Everyone or logon grants substitute for the selected capabilities.
     create_token_with_caps_from(
         base_token,
         psid_capabilities,
         &extra_restricting_sids,
-        RestrictingIdentity::Include,
+        RestrictingIdentity::Exclude,
     )
 }
 
@@ -477,6 +532,34 @@ unsafe fn create_token_with_caps_from(
     psid_capabilities: &[*mut c_void],
     extra_restricting_sids: &[*mut c_void],
     restricting_identity: RestrictingIdentity,
+) -> Result<HANDLE> {
+    // Capability-only workspace tokens must require BOTH the ordinary token
+    // identity and a capability SID for every access. WRITE_RESTRICTED checks
+    // only the restricting SID set for writes; FILE_DELETE_CHILD is not a
+    // sufficient boundary under inherited broad-identity directory ACEs.
+    let flags = DISABLE_MAX_PRIVILEGE
+        | LUA_TOKEN
+        | if matches!(restricting_identity, RestrictingIdentity::Include) {
+            WRITE_RESTRICTED
+        } else {
+            0
+        };
+
+    create_token_with_caps_and_explicit_flags_from(
+        base_token,
+        psid_capabilities,
+        extra_restricting_sids,
+        restricting_identity,
+        flags,
+    )
+}
+
+unsafe fn create_token_with_caps_and_explicit_flags_from(
+    base_token: HANDLE,
+    psid_capabilities: &[*mut c_void],
+    extra_restricting_sids: &[*mut c_void],
+    restricting_identity: RestrictingIdentity,
+    flags: u32,
 ) -> Result<HANDLE> {
     if psid_capabilities.is_empty() {
         return Err(anyhow!("no capability SIDs provided"));
@@ -509,13 +592,12 @@ unsafe fn create_token_with_caps_from(
     }
 
     let mut new_token: HANDLE = 0;
-    let flags = DISABLE_MAX_PRIVILEGE | LUA_TOKEN | WRITE_RESTRICTED;
     let ok = CreateRestrictedToken(
         base_token,
         flags,
-        0,
+        /*disablesidcount*/ 0,
         std::ptr::null(),
-        0,
+        /*deleteprivilegecount*/ 0,
         std::ptr::null(),
         entries.len() as u32,
         entries.as_mut_ptr(),
@@ -542,5 +624,25 @@ unsafe fn create_token_with_caps_from(
 }
 
 #[cfg(test)]
+#[path = "token_legacy_characterization_tests.rs"]
+pub(crate) mod legacy_characterization;
+
+#[cfg(test)]
 #[path = "token_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "token_delete_authorization_tests.rs"]
+mod delete_authorization_tests;
+
+#[cfg(test)]
+#[path = "token_full_restriction_tests.rs"]
+mod full_restriction_tests;
+
+#[cfg(test)]
+#[path = "prepared_launch_test_support.rs"]
+pub(crate) mod prepared_launch_test_support;
+
+#[cfg(test)]
+#[path = "token_prepared_filesystem_tests.rs"]
+mod prepared_filesystem_tests;

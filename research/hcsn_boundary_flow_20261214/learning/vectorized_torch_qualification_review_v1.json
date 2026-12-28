@@ -1,0 +1,446 @@
+{
+  "schema": "hcsn-vectorized-torch-qualification-record-review-v1",
+  "result_sha256": "947b55c130799b701e3e8761db74a6b835537c1fe4168cf5ef8b73698dc55b69",
+  "protocol_sha256": "08e887ca96e0684e237513b17e109a844ad0e381e4398adaa87deb0fc9bfa3f9",
+  "review_source_sha256": "2669e94df05a103ab24a51050caa83778b06785ded1bc0b65815261b42a2eadb",
+  "source_match": {
+    "reference/liquidity_field.py": true,
+    "reference/liquidity_field_table_v1.json": true,
+    "confinement.py": true,
+    "causal_network.py": true,
+    "smooth_receiver.py": true,
+    "learning/vectorized_torch_smooth.py": true,
+    "learning/qualify_vectorized_torch_smooth.py": true,
+    "learning/speech_models.py": true,
+    "learning/freeze_vectorized_torch_smooth.py": true
+  },
+  "checks": {
+    "protocol_identity": true,
+    "source_identity": true,
+    "official_source_identity": true,
+    "official_protocol_identity": true,
+    "no_optimizer": true,
+    "no_real_dataset": true,
+    "declared_runtime": true,
+    "original_complete": true,
+    "original_pass": true,
+    "all_retained_case_comparisons": true,
+    "receiver": true,
+    "first_order_only": true,
+    "anchor_edges": true,
+    "all_models": true,
+    "model_hcsn": true,
+    "model_linearized_hcsn": true,
+    "model_lif": true,
+    "model_sdpa": true,
+    "benchmark_financial": true,
+    "benchmark_linearized": true
+  },
+  "training_or_rollout_executed": false,
+  "scope": "Independent recomputation of retained gradient-comparison arithmetic, guards and operation counts. This script does not independently rerun Torch or rederive the retained NumPy finite differences.",
+  "cases": [
+    {
+      "name": "two_sample_core_financial",
+      "pass": true,
+      "comparisons": {
+        "state": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "loss": {
+          "pass": true,
+          "max_absolute_error": 1.734723475976807e-18,
+          "maximum_budget_fraction": 3.469446951953614e-07
+        },
+        "guards": {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        "initial_physical": {
+          "pass": true,
+          "max_absolute_error": 1.0022789889707617e-12,
+          "maximum_budget_fraction": 3.899769483677662e-05,
+          "reported_comparison_exact": true
+        },
+        "full_physical_W": {
+          "pass": true,
+          "max_absolute_error": 1.0118161123946583e-12,
+          "maximum_budget_fraction": 5.039023854272614e-05,
+          "reported_comparison_exact": true
+        },
+        "drive": {
+          "pass": true,
+          "max_absolute_error": 6.450558403398032e-13,
+          "maximum_budget_fraction": 2.9168234630241237e-05,
+          "reported_comparison_exact": true
+        }
+      }
+    },
+    {
+      "name": "two_sample_core_linearized",
+      "pass": true,
+      "comparisons": {
+        "state": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "loss": {
+          "pass": true,
+          "max_absolute_error": 3.469446951953614e-18,
+          "maximum_budget_fraction": 6.938893903907228e-07
+        },
+        "guards": {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        "initial_physical": {
+          "pass": true,
+          "max_absolute_error": 1.0844840650503507e-12,
+          "maximum_budget_fraction": 3.141476149582808e-05,
+          "reported_comparison_exact": true
+        },
+        "full_physical_W": {
+          "pass": true,
+          "max_absolute_error": 8.191879927220772e-13,
+          "maximum_budget_fraction": 4.050738787747359e-05,
+          "reported_comparison_exact": true
+        },
+        "drive": {
+          "pass": true,
+          "max_absolute_error": 9.232040045631384e-13,
+          "maximum_budget_fraction": 4.0945627725417844e-05,
+          "reported_comparison_exact": true
+        }
+      }
+    },
+    {
+      "name": "exterior_financial_financial",
+      "pass": true,
+      "comparisons": {
+        "state": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "loss": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "guards": {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        "initial_physical": {
+          "pass": true,
+          "max_absolute_error": 2.7980229244661814e-11,
+          "maximum_budget_fraction": 0.00014608872968392374,
+          "reported_comparison_exact": true
+        },
+        "full_physical_W": {
+          "pass": true,
+          "max_absolute_error": 4.1302811648255555e-11,
+          "maximum_budget_fraction": 0.001869761553398519,
+          "reported_comparison_exact": true
+        },
+        "drive": {
+          "pass": true,
+          "max_absolute_error": 9.76708557781647e-12,
+          "maximum_budget_fraction": 0.00036169820472865724,
+          "reported_comparison_exact": true
+        }
+      }
+    },
+    {
+      "name": "eight_cell_full_matrix_financial",
+      "pass": true,
+      "comparisons": {
+        "state": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "loss": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "guards": {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        "initial_physical": {
+          "pass": true,
+          "max_absolute_error": 3.2865359739231437e-12,
+          "maximum_budget_fraction": 0.00013184626116420685,
+          "reported_comparison_exact": true
+        },
+        "full_physical_W": {
+          "pass": true,
+          "max_absolute_error": 3.6305821901356367e-12,
+          "maximum_budget_fraction": 0.00018061447668447412,
+          "reported_comparison_exact": true
+        },
+        "drive": {
+          "pass": true,
+          "max_absolute_error": 1.83175089679688e-12,
+          "maximum_budget_fraction": 8.300416126870682e-05,
+          "reported_comparison_exact": true
+        }
+      }
+    },
+    {
+      "name": "eight_cell_full_matrix_linearized",
+      "pass": true,
+      "comparisons": {
+        "state": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "loss": {
+          "pass": true,
+          "max_absolute_error": 0.0,
+          "maximum_budget_fraction": 0.0
+        },
+        "guards": {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        "initial_physical": {
+          "pass": true,
+          "max_absolute_error": 2.864602652308257e-12,
+          "maximum_budget_fraction": 0.00011508391340561653,
+          "reported_comparison_exact": true
+        },
+        "full_physical_W": {
+          "pass": true,
+          "max_absolute_error": 2.5882882940869364e-12,
+          "maximum_budget_fraction": 0.0001292999854880247,
+          "reported_comparison_exact": true
+        },
+        "drive": {
+          "pass": true,
+          "max_absolute_error": 1.493892249487816e-12,
+          "maximum_budget_fraction": 6.932700068441052e-05,
+          "reported_comparison_exact": true
+        }
+      }
+    }
+  ],
+  "receiver_recalculated": {
+    "custom_plain": {
+      "pass": true,
+      "max_absolute_error": 8.881784197001252e-16,
+      "maximum_budget_fraction": 4.440892098500626e-06
+    },
+    "custom_numpy": {
+      "pass": true,
+      "max_absolute_error": 0.0,
+      "maximum_budget_fraction": 0.0
+    }
+  },
+  "benchmarks": {
+    "financial": {
+      "retained_seconds": [
+        0.676818780018948,
+        0.6816160270245746
+      ],
+      "median_seconds": 0.6792174035217613,
+      "guard_recalculation": [
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        }
+      ],
+      "peak_rss_cumulative_bytes": 983015424
+    },
+    "linearized": {
+      "retained_seconds": [
+        0.5853768830420449,
+        0.5747499109711498
+      ],
+      "median_seconds": 0.5800633970065974,
+      "guard_recalculation": [
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        },
+        {
+          "pass": true,
+          "checks": {
+            "recorded_qualified": true,
+            "finite": true,
+            "state_domain": true,
+            "physical_weights": true,
+            "drive": true,
+            "risk": true,
+            "inverse": true,
+            "step_count": true,
+            "rhs_count": true,
+            "inverse_count": true,
+            "newton_count": true,
+            "stage_network_count": true,
+            "stage_cell_count": true
+          }
+        }
+      ],
+      "peak_rss_cumulative_bytes": 983015424
+    }
+  },
+  "pass": true
+}

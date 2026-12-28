@@ -112,7 +112,12 @@ impl ProductionCognitiveMutationCapability {
             )
             .into());
         }
-        let prepared = self.prepare_semantic_mutation("remember", source, None, &(draft, facts))?;
+        let prepared = self.prepare_semantic_mutation(
+            "remember",
+            source,
+            /*expected_predecessor_revision*/ None,
+            &(draft, facts),
+        )?;
         Ok(ProductionCognitiveMutationQueryV1 {
             schema_version: 1,
             owner_agent_id: self.writer.owner_agent_id().clone(),

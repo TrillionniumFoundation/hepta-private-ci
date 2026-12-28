@@ -700,3 +700,100 @@ fn legacy_claim_preserves_frozen_c3_journal_frontier_and_witness_bytes() {
         FinalUseError::AlreadyClaimed
     );
 }
+
+#[test]
+fn retained_grant_only_port_cannot_drop_mandatory_control_roles() {
+    let f = Fixture::new();
+    let envelope = f.keys.envelope(21);
+    let binding = &envelope.grant.grant.binding;
+    let token = f.authority.claim_controlled(&envelope, binding).unwrap();
+    let ((), witness) =
+        dispatch_final_use_with_witness(&f.authority, token, binding, |_| ()).unwrap();
+    let frontier = f.authority.current_external_frontier().unwrap();
+    assert_eq!(frontier, f.frontier.load(OWNER).unwrap());
+    let claims = std::fs::read(f.directory.path().join("authority.claims")).unwrap();
+    let snapshot = std::fs::read(f.directory.path().join("authority.json")).unwrap();
+    assert_eq!(
+        f.authority
+            .verify_retained_use(&envelope.grant, binding, &witness),
+        Err(FinalUseError::ControlRequired),
+    );
+    assert_eq!(f.authority.current_external_frontier().unwrap(), frontier);
+    assert_eq!(f.frontier.commits.load(Ordering::SeqCst), 1);
+    assert_eq!(
+        std::fs::read(f.directory.path().join("authority.claims")).unwrap(),
+        claims
+    );
+    assert_eq!(
+        std::fs::read(f.directory.path().join("authority.json")).unwrap(),
+        snapshot
+    );
+}
+
+#[test]
+fn grant_only_readiness_cannot_drop_mandatory_control_roles() {
+    let f = Fixture::new();
+    let envelope = f.keys.envelope(/*nonce*/ 22);
+    let frontier = f.authority.current_external_frontier().unwrap();
+    let snapshot = std::fs::read(f.directory.path().join("authority.json")).unwrap();
+    assert_eq!(
+        f.authority
+            .check_unclaimed_grant(&envelope.grant, &envelope.grant.grant.binding),
+        Err(FinalUseError::ControlRequired)
+    );
+    assert_eq!(f.authority.current_external_frontier().unwrap(), frontier);
+    assert_eq!(
+        std::fs::read(f.directory.path().join("authority.json")).unwrap(),
+        snapshot
+    );
+    f.assert_unclaimed();
+}
+
+#[test]
+fn grant_only_readiness_fences_a_changed_original_frontier_without_claiming() {
+    let keys = Keys::default();
+    let directory = private_tempdir();
+    let clock = Arc::new(Clock::default());
+    clock.set(NOW);
+    let initial = FinalUseFrontier::for_initial_head(&head()).unwrap();
+    let frontier = Arc::new(Frontier::new(initial, clock.clone()));
+    let authority = FinalUseAuthority::open_state_dir_with_issuer_keys(
+        directory.path(),
+        OWNER.into(),
+        keys.issuer_keys(),
+        head(),
+        clock,
+        frontier.clone(),
+    )
+    .unwrap();
+    let envelope = keys.envelope(/*nonce*/ 23);
+    let binding = &envelope.grant.grant.binding;
+    let claims = std::fs::read(directory.path().join("authority.claims")).unwrap();
+    let snapshot = std::fs::read(directory.path().join("authority.json")).unwrap();
+    assert_eq!(
+        authority.check_unclaimed_grant(&envelope.grant, binding),
+        Ok(())
+    );
+    assert_eq!(frontier.load(OWNER).unwrap(), initial);
+    assert_eq!(frontier.commits.load(Ordering::SeqCst), 0);
+    // Advance only the fixture's independent publication after the successful
+    // readiness read. No nonce claim or replacement authority is manufactured.
+    frontier.value.lock().unwrap().revocation_revision += 1;
+    assert_eq!(
+        authority.check_unclaimed_grant(&envelope.grant, binding),
+        Err(FinalUseError::AntiRollbackViolation)
+    );
+    assert_eq!(
+        authority.capacity().unwrap_err(),
+        FinalUseError::Unavailable
+    );
+    assert_eq!(frontier.commits.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        std::fs::read(directory.path().join("authority.claims")).unwrap(),
+        claims
+    );
+    assert_eq!(
+        std::fs::read(directory.path().join("authority.json")).unwrap(),
+        snapshot
+    );
+}

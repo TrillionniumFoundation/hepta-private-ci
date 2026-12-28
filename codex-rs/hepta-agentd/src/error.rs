@@ -6,6 +6,10 @@ use std::path::PathBuf;
 use codex_hepta_automation::AutomationError;
 use codex_hepta_cognitive_store::DurableCognitiveStoreError;
 use codex_hepta_compact_engine::durable_v2::CompactionCoordinatorErrorV2;
+use codex_hepta_compact_engine::durable_v2::CompactionErrorClassV1;
+use codex_hepta_compact_engine::durable_v2::CompactionErrorSemanticsV1;
+use codex_hepta_compact_engine::durable_v2::CompactionRecoveryDirectiveV1;
+use codex_hepta_compact_engine::durable_v2::CurrentSourceValidatedRecoveryErrorV1;
 use codex_hepta_fleet::FleetRegistryError;
 use codex_hepta_memory::ProductionCognitiveMutationError;
 use codex_hepta_memory::ProductionWriterError;
@@ -22,6 +26,8 @@ pub enum AgentdError {
     Protocol(String),
     #[error("agentd protocol error: compact.engine product boundary rejected the operation: {0}")]
     Compaction(#[from] CompactionCoordinatorErrorV2),
+    #[error(transparent)]
+    CompactionSourceUse(#[from] CurrentSourceValidatedRecoveryErrorV1),
     /// Keep indeterminate append receipts available to the in-process recovery
     /// owner instead of erasing them into a protocol/debug string. Display uses
     /// the service's stable code and does not disclose signed evidence payloads.
@@ -43,6 +49,30 @@ pub enum AgentdError {
     ProductionCognitiveMutation(#[from] ProductionCognitiveMutationError),
     #[error(transparent)]
     CognitiveStore(#[from] DurableCognitiveStoreError),
+}
+
+impl AgentdError {
+    /// Preserve compact.engine's stable machine-readable error family through
+    /// the Agentd product adapter. Non-compaction errors intentionally return
+    /// `None` rather than being forced into a compaction recovery policy.
+    #[must_use]
+    pub fn compaction_error_class(&self) -> Option<CompactionErrorClassV1> {
+        match self {
+            Self::Compaction(error) => Some(error.error_class()),
+            Self::CompactionSourceUse(error) => Some(error.error_class()),
+            _ => None,
+        }
+    }
+
+    /// Recovery action paired with `compaction_error_class`.
+    #[must_use]
+    pub fn compaction_recovery_directive(&self) -> Option<CompactionRecoveryDirectiveV1> {
+        match self {
+            Self::Compaction(error) => Some(error.recovery_directive()),
+            Self::CompactionSourceUse(error) => Some(error.recovery_directive()),
+            _ => None,
+        }
+    }
 }
 
 impl From<crate::AgentdIntuitionServiceErrorV1> for AgentdError {

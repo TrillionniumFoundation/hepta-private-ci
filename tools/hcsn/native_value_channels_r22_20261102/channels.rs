@@ -1,5 +1,8 @@
-//! Full financial value/risk channels on a bounded continuation-only profile.
-//! Log-distance input is strictly above every R11 Taylor/blend interval.
+//! Full financial value/risk channels on a bounded continuation profile.
+//! At log-distance zero, risk tangents are continuation-side right derivatives.
+//! No negative-distance/default-region extension is defined by this operator.
+#[path = "equity_near_boundary.rs"]
+mod equity_near_boundary;
 use crate::dual::Dual;
 use std::error::Error;
 pub type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -158,8 +161,8 @@ pub fn evaluate(values: [f64; 10]) -> Result<[Dual; 5]> {
         )?;
     }
     ensure(
-        values[9].is_finite() && (0.005..=0.6).contains(&values[9]),
-        "log-distance outside continuation-only profile",
+        values[9].is_finite() && (0.0..=0.6).contains(&values[9]),
+        "log-distance outside nonnegative continuation profile",
     )?;
     let [r, delta, alpha, tax, coupon, principal, sigma, liquidity, m, x] =
         std::array::from_fn(|i| Dual::variable(values[i], i));
@@ -214,7 +217,7 @@ pub fn evaluate(values: [f64; 10]) -> Result<[Dual; 5]> {
         model.b.v.is_finite() && model.b.v > 0.0 && flow.v < -64.0 * f64::EPSILON * scale.max(1.0),
         "static boundary inadmissible",
     )?;
-    let equity = model.equity(x);
+    let equity = equity_near_boundary::evaluate(&model, x, r, flow);
     let (f, g) = model.first_hit(x);
     let debt = c / rate + discount * q * (1.0 - f) + (alpha * model.b / m - c / rate) * g;
     let outputs = [model.b, equity, f, g, debt];

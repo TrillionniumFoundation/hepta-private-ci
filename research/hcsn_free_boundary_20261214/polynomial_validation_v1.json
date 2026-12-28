@@ -1,0 +1,93 @@
+{
+  "status": "pass",
+  "checks": {
+    "degree_16_values": true,
+    "degree_16_jacobian": true,
+    "degree_16_near_zero_call": true,
+    "degree_32_values": true,
+    "degree_32_jacobian": true,
+    "degree_32_near_zero_call": true,
+    "same_weights_recurrent_features": true,
+    "same_weights_recurrent_gradient": true,
+    "fp32_remains_rejected": true
+  },
+  "torch": "2.13.0+cpu",
+  "dtype": "float64",
+  "device": "cpu",
+  "cuda_tested": false,
+  "scope": "sampled values and derivatives; no uniform truncation or rounding certificate",
+  "budgets": {
+    "boundary_absolute": 1e-10,
+    "other_values_absolute": 1e-12,
+    "jacobian_scaled": 1e-09,
+    "near_call_relative": 1e-10
+  },
+  "profiles": [
+    {
+      "degree": 16,
+      "rows": 3200,
+      "jacobian_entries": 115200,
+      "max_absolute_value_error": [
+        2.842170943040401e-14,
+        8.881784197001252e-16,
+        3.122502256758253e-17,
+        5.551115123125783e-16
+      ],
+      "max_scaled_jacobian_error": 3.8352109414173515e-14,
+      "max_near_zero_call_relative_error": 1.7763568394002505e-15,
+      "margins": [
+        -0.08,
+        -0.01,
+        0.0,
+        1e-12,
+        1e-08,
+        1e-05,
+        0.001,
+        0.01,
+        0.04,
+        0.08
+      ]
+    },
+    {
+      "degree": 32,
+      "rows": 3840,
+      "jacobian_entries": 138240,
+      "max_absolute_value_error": [
+        2.842170943040401e-14,
+        8.881784197001252e-16,
+        3.608224830031759e-16,
+        1.2212453270876722e-15
+      ],
+      "max_scaled_jacobian_error": 3.8352109414173515e-14,
+      "max_near_zero_call_relative_error": 1.7763568394002505e-15,
+      "margins": [
+        -0.1,
+        -0.01,
+        0.0,
+        1e-12,
+        1e-08,
+        1e-05,
+        0.001,
+        0.01,
+        0.04,
+        0.12,
+        0.2,
+        0.3
+      ]
+    }
+  ],
+  "recurrent_feature_max_error": 5.162537064506978e-15,
+  "recurrent_gradient_max_scaled_error": 8.723136089994367e-15,
+  "single_observation_seconds": {
+    "original": 0.04563751199930266,
+    "candidate": 0.03690518900020834,
+    "scope": "one derivative integration check, no speed conclusion"
+  },
+  "sources": {
+    "research/hcsn_free_boundary_20261214/verify_polynomial_contact.py": "38d716e64bff40f37a43a794b7967c67afac53e51d1a6cbc326d80b73317a361",
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc"
+  }
+}

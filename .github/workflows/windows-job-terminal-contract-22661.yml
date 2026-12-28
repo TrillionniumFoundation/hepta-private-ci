@@ -1,0 +1,71 @@
+name: Windows job terminal contract diagnostic 22661
+
+on:
+  push:
+    branches: [integration/rust-windows-job-terminal-contract-22661-v1]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-job-terminal-contract-22661-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  contract:
+    name: Isolated native contract (${{ matrix.arch }})
+    timeout-minutes: 10
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+          - arch: arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    env:
+      PROBE_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-msvc-env
+            .github/workflows/windows-job-terminal-contract-22661.yml
+            qualification/windows-job-terminal-contract-22661
+          sparse-checkout-cone-mode: false
+      - name: Bind the exact diagnostic and original SDK setup source
+        shell: pwsh
+        run: |
+          $entry = Join-Path $env:RUNNER_TEMP 'ci22661-job-terminal-contract-entry.py'
+          @'
+          import os
+          from pathlib import Path
+          import subprocess
+          body = subprocess.check_output(["git", "show", "HEAD:qualification/windows-job-terminal-contract-22661/run.py"])
+          with (Path(os.environ["RUNNER_TEMP"]) / "ci22661-job-terminal-contract-entry.py").open("xb") as stream:
+              stream.write(body)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python $entry --verify-source
+          exit $LASTEXITCODE
+      - uses: ./.github/actions/setup-msvc-env
+        with:
+          target: ${{ matrix.target }}
+      - name: Compile and execute the exact standalone contract diagnostic
+        shell: pwsh
+        run: |
+          python "$env:RUNNER_TEMP/ci22661-job-terminal-contract-entry.py"
+          exit $LASTEXITCODE
+      - name: Retain actual compiler, native observations and source identities
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-job-terminal-contract-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci22661-job-terminal-contract-v1/evidence/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,848 @@
+diff --git a/codex-rs/hepta-neuron/examples/head_sdd_compile.rs b/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
+--- a/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
++++ b/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
+@@ -1,12 +1,20 @@
+-//! Statistics-only research input: checked canonical SDD declarations -> candidate.
+-//! Provenance is a caller claim; this process receives no rows or generator seed.
++//! Bounded research input: checked PSD declarations -> immutable candidate.
++//! Legacy SDD input has no rows; the PSD-sum profile requires a central row oracle.
++//! Provenance fields remain caller claims, never source authentication or authority.
+ use std::collections::BTreeSet;
+ use std::io::Read;
+ 
+ use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::HeadCongruenceMomentsV1;
+ use codex_hepta_neuron::HeadLearningContractV1;
++use codex_hepta_neuron::HeadPsdMomentSourceV1;
++use codex_hepta_neuron::HeadPsdMomentSumV1;
+ use codex_hepta_neuron::HeadRidgeConfigV1;
+ use codex_hepta_neuron::HeadSddMomentsV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_neuron::HeadTrainingRowV1;
++use codex_hepta_neuron::compile_head_psd_sum_ridge_v1;
++use codex_hepta_neuron::compile_head_ridge_v1;
+ use codex_hepta_neuron::compile_head_sdd_ridge_v1;
+ use codex_hepta_neuron::head_ridge_objective_digest_v1;
+ use codex_hepta_neuron::head_ridge_prior_digest_v1;
+@@ -14,6 +22,7 @@
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ use serde::Deserialize;
++use serde_json::Value;
+ use serde_json::json;
+ 
+ #[derive(Deserialize)]
+@@ -60,6 +69,17 @@
+     sample_ids: Vec<String>,
+     gram_q48_decimal: Vec<String>,
+     rhs_q48_decimal: Vec<String>,
++    contract_digest: Option<String>,
++    source_head_digest: Option<String>,
++    transform: Option<Vec<i32>>,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Row {
++    sample_id: String,
++    features_q24: Vec<i64>,
++    targets_q24: Vec<i64>,
+ }
+ 
+ #[derive(Deserialize)]
+@@ -71,6 +91,7 @@
+     prior: Prior,
+     config: Config,
+     shards: Vec<Shard>,
++    central_rows: Option<Vec<Row>>,
+ }
+ 
+ fn parse_moments(values: &[String]) -> Result<Vec<i128>, Box<dyn std::error::Error>> {
+@@ -89,15 +110,37 @@
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     let mut input = Vec::new();
+     std::io::stdin().take(16_777_217).read_to_end(&mut input)?;
++    println!("{}", plan(&input)?);
++    Ok(())
++}
++
++fn plan(input: &[u8]) -> Result<Value, Box<dyn std::error::Error>> {
+     if input.len() > 16_777_216 {
+         return Err("input exceeds 16 MiB".into());
+     }
+-    let request: Request = serde_json::from_slice(&input)?;
+-    if request.profile != "hepta.head-sdd.import.research.v1"
++    let request: Request = serde_json::from_slice(input)?;
++    let psd_sum = request.profile == "hepta.head-psd-sum.row-oracle.research.v1";
++    if (!psd_sum && request.profile != "hepta.head-sdd.import.research.v1")
+         || !(1..=256).contains(&request.shards.len())
+         || request.provenance.packet_sha256.len() != request.shards.len()
+     {
+         return Err("unsupported profile or shard count".into());
++    }
++    if !psd_sum {
++        // Typed deserialization above keeps duplicate-field rejection. Presence
++        // is checked separately so even null new fields retain legacy rejection.
++        let fields: Value = serde_json::from_slice(input)?;
++        if fields.get("central_rows").is_some()
++            || fields["shards"].as_array().is_some_and(|shards| {
++                shards.iter().any(|shard| {
++                    ["contract_digest", "source_head_digest", "transform"]
++                        .iter()
++                        .any(|field| shard.get(*field).is_some())
++                })
++            })
++        {
++            return Err("PSD-sum fields require the explicit row-oracle profile".into());
++        }
+     }
+     let packet_ids = request
+         .provenance
+@@ -117,23 +160,24 @@
+     {
+         return Err("nonzero distinct provenance claims required".into());
+     }
+-    let raw = request.contract;
++    let raw = &request.contract;
+     let generation = Generation::new(raw.generation)?;
+     let encoder_digest = raw.encoder_digest.parse()?;
+     let actions = raw
+         .action_ids
+-        .into_iter()
++        .iter()
++        .cloned()
+         .map(StableId::new)
+         .collect::<Result<Vec<_>, _>>()?;
+     let prior = CellHeadV1::new(
+-        StableId::new(request.prior.cell_id)?,
++        StableId::new(request.prior.cell_id.clone())?,
+         generation,
+         encoder_digest,
+         request.prior.head_digest.parse()?,
+         raw.feature_width,
+         actions.len(),
+-        request.prior.weights_q24,
+-        request.prior.bias_q24,
++        request.prior.weights_q24.clone(),
++        request.prior.bias_q24.clone(),
+         request.prior.abstain_threshold_q24,
+     )?;
+     let config = HeadRidgeConfigV1 {
+@@ -152,6 +196,9 @@
+         feature_width: raw.feature_width,
+         action_ids: actions,
+     };
++    if psd_sum {
++        return plan_psd_sum(input, request, contract, prior, config);
++    }
+     let mut merged: Option<HeadSddMomentsV1> = None;
+     let mut shard_results = Vec::new();
+     for shard in request.shards {
+@@ -175,35 +222,166 @@
+     let moments = merged.ok_or("no moments")?;
+     let solution = compile_head_sdd_ridge_v1(&moments, &prior, &config)?;
+     let candidate = &solution.candidate;
+-    println!(
+-        "{}",
+-        json!({
+-            "profile":"hepta.head-sdd.import-result.research.v1",
+-            "request_sha256":Digest32::of_bytes(&input).to_string(),
+-            "provenance":{"common_sha256":request.provenance.common_sha256,
+-                "packet_sha256":request.provenance.packet_sha256,
+-                "canonical_candidate_sha256":request.provenance.canonical_candidate_sha256},
+-            "shards":shard_results,
+-            "contract_digest":moments.contract().digest()?.to_string(),
+-            "objective_digest":moments.contract().objective_digest.to_string(),
+-            "prior_digest":moments.contract().prior_digest.to_string(),
+-            "statistics_digest":solution.statistics_digest.to_string(),
+-            "source_head_digest":solution.source_head_digest.to_string(),
+-            "sample_count":moments.sample_count(),
+-            "gram_q48_decimal":moments.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
+-            "rhs_q48_decimal":moments.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
+-            "minimum_diagonal_margin_q48_decimal":moments.minimum_diagonal_margin_q48().to_string(),
+-            "maximum_normal_residual_q72_decimal":solution.maximum_normal_residual_q72.to_string(),
+-            "per_action_error_upper_q24_decimal":solution.per_action_error_upper_q24.to_string(),
+-            "delta_squared_q48_decimal":solution.delta_squared_q48.to_string(),
+-            "candidate":{"cell_id":candidate.cell_id().as_str(), "generation":candidate.generation().get(),
+-                "encoder_digest":candidate.encoder_digest().to_string(), "head_digest":candidate.head_digest().to_string(),
+-                "input_width":candidate.input_width(), "action_width":candidate.action_width(),
+-                "weights_q24":candidate.weights_q24(), "bias_q24":candidate.bias_q24(),
+-                "abstain_threshold_q24":candidate.abstain_threshold_q24()},
+-            "head_installed":false, "action_execution_allowed":false,
+-            "scope":"Checked convex quadratic declaration; no row witness, source truth, privacy, or installation claim",
++    Ok(json!({
++        "profile":"hepta.head-sdd.import-result.research.v1",
++        "request_sha256":Digest32::of_bytes(input).to_string(),
++        "provenance":{"common_sha256":request.provenance.common_sha256,
++            "packet_sha256":request.provenance.packet_sha256,
++            "canonical_candidate_sha256":request.provenance.canonical_candidate_sha256},
++        "shards":shard_results,
++        "contract_digest":moments.contract().digest()?.to_string(),
++        "objective_digest":moments.contract().objective_digest.to_string(),
++        "prior_digest":moments.contract().prior_digest.to_string(),
++        "statistics_digest":solution.statistics_digest.to_string(),
++        "source_head_digest":solution.source_head_digest.to_string(),
++        "sample_count":moments.sample_count(),
++        "gram_q48_decimal":moments.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++        "rhs_q48_decimal":moments.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++        "minimum_diagonal_margin_q48_decimal":moments.minimum_diagonal_margin_q48().to_string(),
++        "maximum_normal_residual_q72_decimal":solution.maximum_normal_residual_q72.to_string(),
++        "per_action_error_upper_q24_decimal":solution.per_action_error_upper_q24.to_string(),
++        "delta_squared_q48_decimal":solution.delta_squared_q48.to_string(),
++        "candidate":{"cell_id":candidate.cell_id().as_str(), "generation":candidate.generation().get(),
++            "encoder_digest":candidate.encoder_digest().to_string(), "head_digest":candidate.head_digest().to_string(),
++            "input_width":candidate.input_width(), "action_width":candidate.action_width(),
++            "weights_q24":candidate.weights_q24(), "bias_q24":candidate.bias_q24(),
++            "abstain_threshold_q24":candidate.abstain_threshold_q24()},
++        "head_installed":false, "action_execution_allowed":false,
++        "scope":"Checked convex quadratic declaration; no row witness, source truth, privacy, or installation claim",
++    }))
++}
++
++fn plan_psd_sum(
++    input: &[u8],
++    request: Request,
++    contract: HeadLearningContractV1,
++    prior: CellHeadV1,
++    config: HeadRidgeConfigV1,
++) -> Result<Value, Box<dyn std::error::Error>> {
++    let contract_digest = contract.digest()?;
++    let mut merged: Option<HeadPsdMomentSumV1> = None;
++    let mut shard_results = Vec::new();
++    for (index, shard) in request.shards.into_iter().enumerate() {
++        if shard
++            .contract_digest
++            .as_deref()
++            .ok_or("missing shard contract pin")?
++            .parse::<Digest32>()?
++            != contract_digest
++            || shard
++                .source_head_digest
++                .as_deref()
++                .ok_or("missing shard base pin")?
++                .parse::<Digest32>()?
++                != prior.head_digest()
++        {
++            return Err("shard contract or base head differs".into());
++        }
++        let ids = shard
++            .sample_ids
++            .iter()
++            .map(|value| value.parse())
++            .collect::<Result<Vec<_>, _>>()?;
++        let gram = parse_moments(&shard.gram_q48_decimal)?;
++        let rhs = parse_moments(&shard.rhs_q48_decimal)?;
++        let (source, admission) = match shard.transform {
++            Some(transform) => {
++                let moments = HeadCongruenceMomentsV1::from_declared_moments(
++                    contract.clone(),
++                    ids,
++                    gram,
++                    rhs,
++                    transform,
++                )?;
++                (
++                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Congruence(&moments)),
++                    "integer_congruence",
++                )
++            }
++            None => {
++                let moments =
++                    HeadSddMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
++                (
++                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Sdd(&moments)),
++                    "sdd",
++                )
++            }
++        };
++        shard_results.push(json!({
++            "packet_sha256_claim":request.provenance.packet_sha256[index], "admission":admission,
++            "sample_ids":shard.sample_ids, "sample_count":source.sample_count(),
++            "source_digests":source.source_digests().iter().map(ToString::to_string).collect::<Vec<_>>()
++        }));
++        merged = Some(match merged {
++            None => source,
++            Some(current) => current.merge_exact(&source)?,
++        });
++    }
++    let moments = merged.ok_or("no moments")?;
++    let rows = request
++        .central_rows
++        .ok_or("PSD-sum profile requires central rows")?
++        .into_iter()
++        .map(|row| {
++            Ok(HeadTrainingRowV1 {
++                sample_id: row.sample_id.parse()?,
++                features_q24: row.features_q24,
++                targets_q24: row.targets_q24,
++            })
+         })
+-    );
+-    Ok(())
+-}
++        .collect::<Result<Vec<_>, codex_hepta_types::DigestParseError>>()?;
++    let oracle = HeadStatisticsV1::from_rows(contract, &rows)?;
++    let oracle_ids = rows
++        .iter()
++        .map(|row| row.sample_id)
++        .collect::<BTreeSet<_>>();
++    if moments.sample_ids() != &oracle_ids
++        || moments.gram_q48() != oracle.gram_q48()
++        || moments.rhs_q48() != oracle.rhs_q48()
++    {
++        return Err("central row oracle differs in coverage or moments".into());
++    }
++    let solution = compile_head_psd_sum_ridge_v1(&moments, &prior, &config)?;
++    let mut oracle_solution = compile_head_ridge_v1(&oracle, &prior, &config)?;
++    let oracle_digest = oracle_solution.statistics_digest;
++    oracle_solution.statistics_digest = solution.statistics_digest;
++    if solution != oracle_solution {
++        return Err("central row oracle differs in the compiled solution".into());
++    }
++    let candidate = &solution.candidate;
++    Ok(json!({
++        "profile":"hepta.head-psd-sum.row-oracle-result.research.v1",
++        "request_sha256":Digest32::of_bytes(input).to_string(),
++        "provenance_claims":{"common_sha256":request.provenance.common_sha256,
++            "packet_sha256":request.provenance.packet_sha256,
++            "canonical_candidate_sha256":request.provenance.canonical_candidate_sha256},
++        "shards":shard_results,
++        "contract_digest":contract_digest.to_string(),
++        "objective_digest":moments.contract().objective_digest.to_string(),
++        "prior_digest":moments.contract().prior_digest.to_string(),
++        "statistics_digest":solution.statistics_digest.to_string(),
++        "source_head_digest":solution.source_head_digest.to_string(),
++        "sample_count":moments.sample_count(),
++        "sample_ids":moments.sample_ids().iter().map(ToString::to_string).collect::<Vec<_>>(),
++        "source_digests":moments.source_digests().iter().map(ToString::to_string).collect::<Vec<_>>(),
++        "gram_q48_decimal":moments.gram_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++        "rhs_q48_decimal":moments.rhs_q48().iter().map(ToString::to_string).collect::<Vec<_>>(),
++        "maximum_normal_residual_q72_decimal":solution.maximum_normal_residual_q72.to_string(),
++        "per_action_error_upper_q24_decimal":solution.per_action_error_upper_q24.to_string(),
++        "delta_squared_q48_decimal":solution.delta_squared_q48.to_string(),
++        "candidate":{"cell_id":candidate.cell_id().as_str(), "generation":candidate.generation().get(),
++            "encoder_digest":candidate.encoder_digest().to_string(), "head_digest":candidate.head_digest().to_string(),
++            "input_width":candidate.input_width(), "action_width":candidate.action_width(),
++            "weights_q24":candidate.weights_q24(), "bias_q24":candidate.bias_q24(),
++            "abstain_threshold_q24":candidate.abstain_threshold_q24()},
++        "central_row_oracle":{"statistics_digest":oracle_digest.to_string(), "sample_coverage_equal":true,
++            "moments_equal":true, "complete_solution_equal":true,
++            "solver":"existing native ridge; independent row-to-moment construction"},
++        "head_installed":false, "action_execution_allowed":false,
++        "scope":"Local declared-PSD conformance plan; no source authentication, independent operator or installation claim"
++    }))
++}
++
++#[cfg(test)]
++#[path = "head_sdd_compile/tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs b/codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/examples/head_sdd_compile/tests.rs
+@@ -0,0 +1,150 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++fn fixture() -> Value {
++    serde_json::from_str(include_str!(
++        "../../../../research/pft_boundary_solver_20261214/psd_sum_replay/request.json"
++    ))
++    .unwrap()
++}
++
++fn run(request: &Value) -> Result<Value, Box<dyn std::error::Error>> {
++    plan(&serde_json::to_vec(request)?)
++}
++
++#[test]
++fn mixed_declared_sources_compile_and_match_central_rows() {
++    let request = fixture();
++    let result = run(&request).unwrap();
++    assert_eq!(result["sample_count"], 3);
++    assert_eq!(result["source_digests"].as_array().unwrap().len(), 3);
++    assert_eq!(
++        result["central_row_oracle"]["complete_solution_equal"],
++        true
++    );
++    assert_eq!(result["central_row_oracle"]["sample_coverage_equal"], true);
++    assert_eq!(
++        result["candidate"]["generation"],
++        request["contract"]["generation"]
++    );
++    assert_eq!(
++        result["source_head_digest"],
++        request["prior"]["head_digest"]
++    );
++    assert_eq!(
++        (
++            result["head_installed"].clone(),
++            result["action_execution_allowed"].clone()
++        ),
++        (json!(false), json!(false))
++    );
++    let q = 1_i64 << 24;
++    // Independent rational solution: action 1 is (48/71, 0, 31/71).
++    let weight = (48 * q + 35) / 71;
++    let bias = (31 * q + 35) / 71;
++    assert_eq!(
++        result["candidate"]["weights_q24"],
++        json!([weight, 0, -weight, 0, q / 4, 0, 0, q / 8])
++    );
++    assert_eq!(
++        result["candidate"]["bias_q24"],
++        json!([bias, -bias, q / 8, q / 4])
++    );
++}
++
++#[test]
++fn every_shard_requires_the_same_contract_and_base() {
++    for field in ["contract_digest", "source_head_digest"] {
++        let mut request = fixture();
++        request["shards"][1][field] = json!(Digest32::of_bytes(b"different-pin").to_string());
++        assert!(run(&request).is_err());
++        request["shards"][1].as_object_mut().unwrap().remove(field);
++        assert!(run(&request).is_err());
++    }
++}
++
++#[test]
++fn row_oracle_rejects_a_valid_but_different_rhs_or_coverage() {
++    let mut request = fixture();
++    request["shards"][0]["rhs_q48_decimal"][0] = json!("0");
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["central_rows"].as_array_mut().unwrap().pop();
++    assert!(run(&request).is_err());
++    request = fixture();
++    request.as_object_mut().unwrap().remove("central_rows");
++    assert!(run(&request).is_err());
++}
++
++#[test]
++fn overlapping_shards_and_duplicate_packet_claims_are_rejected() {
++    let mut request = fixture();
++    request["shards"][1]["sample_ids"] = request["shards"][0]["sample_ids"].clone();
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["provenance"]["packet_sha256"][1] = request["provenance"]["packet_sha256"][0].clone();
++    assert!(run(&request).is_err());
++}
++
++#[test]
++fn bad_transform_noncanonical_moment_and_prior_tampering_are_rejected() {
++    let mut request = fixture();
++    request["shards"][0]["transform"] = json!([]);
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["shards"][0]["gram_q48_decimal"][1] = json!("+0");
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["prior"]["weights_q24"][0] = json!(1);
++    assert!(run(&request).is_err());
++}
++
++#[test]
++fn legacy_sdd_profile_remains_available_without_psd_fields() {
++    let mut request = fixture();
++    request["profile"] = json!("hepta.head-sdd.import.research.v1");
++    assert!(run(&request).is_err());
++    let mut shard = request["shards"][2].clone();
++    shard.as_object_mut().unwrap().remove("contract_digest");
++    shard.as_object_mut().unwrap().remove("source_head_digest");
++    request["shards"] = json!([shard]);
++    request["provenance"]["packet_sha256"] = json!([request["provenance"]["packet_sha256"][2]]);
++    request.as_object_mut().unwrap().remove("central_rows");
++    let result = run(&request).unwrap();
++    assert_eq!(
++        result["profile"],
++        "hepta.head-sdd.import-result.research.v1"
++    );
++    assert_eq!(result["sample_count"], 1);
++    assert_eq!(result["head_installed"], false);
++    request["central_rows"] = Value::Null;
++    assert!(run(&request).is_err());
++    request.as_object_mut().unwrap().remove("central_rows");
++    for field in ["contract_digest", "source_head_digest", "transform"] {
++        request["shards"][0][field] = Value::Null;
++        assert!(run(&request).is_err());
++        request["shards"][0].as_object_mut().unwrap().remove(field);
++    }
++}
++
++#[test]
++fn version_and_authority_fields_cannot_be_silently_ignored() {
++    let encoded = serde_json::to_string(&fixture()).unwrap();
++    let duplicate = format!(
++        "{{\"profile\":\"hepta.head-psd-sum.row-oracle.research.v1\",{}",
++        &encoded[1..]
++    );
++    assert!(plan(duplicate.as_bytes()).is_err());
++    let mut request = fixture();
++    request["profile"] = json!("hepta.head-psd-sum.row-oracle.research.v2");
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["install_head"] = json!(true);
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["contract"]["generation"] = json!(2);
++    assert!(run(&request).is_err());
++    request = fixture();
++    request["config"]["maximum_delta_squared_q48_decimal"] = json!("0");
++    assert!(run(&request).is_err());
++}
+diff --git a/research/pft_boundary_solver_20261214/psd_sum_replay/request.json b/research/pft_boundary_solver_20261214/psd_sum_replay/request.json
+new file mode 100644
+--- /dev/null
++++ b/research/pft_boundary_solver_20261214/psd_sum_replay/request.json
+@@ -0,0 +1,187 @@
++{
++  "central_rows": [
++    {
++      "features_q24": [
++        33554432,
++        0
++      ],
++      "sample_id": "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e",
++      "targets_q24": [
++        33554432,
++        -33554432
++      ]
++    },
++    {
++      "features_q24": [
++        50331648,
++        0
++      ],
++      "sample_id": "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043",
++      "targets_q24": [
++        50331648,
++        -50331648
++      ]
++    },
++    {
++      "features_q24": [
++        0,
++        0
++      ],
++      "sample_id": "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c",
++      "targets_q24": [
++        16777216,
++        -16777216
++      ]
++    }
++  ],
++  "config": {
++    "maximum_delta_squared_q48_decimal": "340282366920938463463374607431768211455",
++    "maximum_per_action_error_q24": 16,
++    "regularization_q24": 16777216
++  },
++  "contract": {
++    "action_ids": [
++      "left",
++      "right"
++    ],
++    "encoder_digest": "a6d1c29fd94232ac59e80eae9b8474dcb344230ec71fd5357265b853757246a9",
++    "feature_schema_digest": "46821936094d83066e2b84293c6664cabf98965dbad35c00b2ec19b731216d90",
++    "feature_width": 2,
++    "generation": 1,
++    "normalization_digest": "908640732bf4b22b766c64894048a01461a6b90a2224d26caf034087c669e905",
++    "target_units_digest": "1300ce8f4c94cd9e1f6df268d0b01067e3767565ffe135f86513e3924feb0a00"
++  },
++  "prior": {
++    "abstain_threshold_q24": 8388608,
++    "bias_q24": [
++      0,
++      0,
++      2097152,
++      4194304
++    ],
++    "cell_id": "cell:synthetic-psd-example",
++    "head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
++    "weights_q24": [
++      0,
++      0,
++      0,
++      0,
++      4194304,
++      0,
++      0,
++      2097152
++    ]
++  },
++  "profile": "hepta.head-psd-sum.row-oracle.research.v1",
++  "provenance": {
++    "canonical_candidate_sha256": "255e1a043069c812e616e3880824ebc9ae25388fb3b6813bd402520200967404",
++    "common_sha256": "41b0385b19c37287a6ee2bd4322a84987606c6374f5682d666848e3f5e396d44",
++    "packet_sha256": [
++      "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
++      "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
++      "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3"
++    ]
++  },
++  "shards": [
++    {
++      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
++      "gram_q48_decimal": [
++        "1125899906842624",
++        "0",
++        "562949953421312",
++        "0",
++        "0",
++        "0",
++        "562949953421312",
++        "0",
++        "281474976710656"
++      ],
++      "rhs_q48_decimal": [
++        "1125899906842624",
++        "0",
++        "562949953421312",
++        "-1125899906842624",
++        "0",
++        "-562949953421312"
++      ],
++      "sample_ids": [
++        "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
++      ],
++      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
++      "transform": [
++        1,
++        0,
++        0,
++        0,
++        1,
++        0,
++        -1,
++        0,
++        2
++      ]
++    },
++    {
++      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
++      "gram_q48_decimal": [
++        "2533274790395904",
++        "0",
++        "844424930131968",
++        "0",
++        "0",
++        "0",
++        "844424930131968",
++        "0",
++        "281474976710656"
++      ],
++      "rhs_q48_decimal": [
++        "2533274790395904",
++        "0",
++        "844424930131968",
++        "-2533274790395904",
++        "0",
++        "-844424930131968"
++      ],
++      "sample_ids": [
++        "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043"
++      ],
++      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
++      "transform": [
++        1,
++        0,
++        0,
++        0,
++        1,
++        0,
++        -1,
++        0,
++        3
++      ]
++    },
++    {
++      "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
++      "gram_q48_decimal": [
++        "0",
++        "0",
++        "0",
++        "0",
++        "0",
++        "0",
++        "0",
++        "0",
++        "281474976710656"
++      ],
++      "rhs_q48_decimal": [
++        "0",
++        "0",
++        "281474976710656",
++        "0",
++        "0",
++        "-281474976710656"
++      ],
++      "sample_ids": [
++        "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c"
++      ],
++      "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261"
++    }
++  ]
++}
+diff --git a/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py b/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py
+new file mode 100644
+--- /dev/null
++++ b/research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py
+@@ -0,0 +1,118 @@
++#!/usr/bin/env python3
++"""Independent exact-rational row oracle for the bounded research example."""
++
++import argparse
++from fractions import Fraction
++import hashlib
++import json
++from pathlib import Path
++
++Q = 1 << 24
++
++
++def require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def digest_json(value):
++    encoded = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
++    return hashlib.sha256(encoded).hexdigest()
++
++
++def solve(matrix, rhs):
++    """Gaussian elimination over rationals, independent of native Cholesky."""
++    n = len(rhs)
++    augmented = [list(map(Fraction, row)) + [Fraction(b)] for row, b in zip(matrix, rhs)]
++    for col in range(n):
++        pivot = next(row for row in range(col, n) if augmented[row][col])
++        augmented[col], augmented[pivot] = augmented[pivot], augmented[col]
++        scale = augmented[col][col]
++        augmented[col] = [value / scale for value in augmented[col]]
++        for row in range(n):
++            if row == col:
++                continue
++            factor = augmented[row][col]
++            augmented[row] = [a - factor * b for a, b in zip(augmented[row], augmented[col])]
++    return [row[-1] for row in augmented]
++
++
++def nearest_word(value):
++    magnitude = (2 * abs(value.numerator) + value.denominator) // (2 * value.denominator)
++    return magnitude if value >= 0 else -magnitude
++
++
++def verify(request, plan):
++    require(plan["profile"] == "hepta.head-psd-sum.row-oracle-result.research.v1", "wrong result profile")
++    contract, prior = request["contract"], request["prior"]
++    rows = request["central_rows"]
++    width, actions = contract["feature_width"] + 1, len(contract["action_ids"])
++    ids = sorted(row["sample_id"] for row in rows)
++    require(len(ids) == len(set(ids)) and ids == plan["sample_ids"], "sample coverage differs")
++    require(len(ids) == plan["sample_count"], "sample count differs")
++    gram = [[0] * width for _ in range(width)]
++    rhs = [[0] * width for _ in range(actions)]
++    for row in rows:
++        z = row["features_q24"] + [Q]
++        require(len(z) == width and len(row["targets_q24"]) == actions, "row shape differs")
++        for i in range(width):
++            for j in range(width):
++                gram[i][j] += z[i] * z[j]
++            for action in range(actions):
++                rhs[action][i] += z[i] * row["targets_q24"][action]
++    require([x for row in gram for x in row] == list(map(int, plan["gram_q48_decimal"])), "Gram differs")
++    require([x for row in rhs for x in row] == list(map(int, plan["rhs_q48_decimal"])), "RHS differs")
++    d = len(rows) * request["config"]["regularization_q24"] * Q
++    require(d > 0, "positive regularization required")
++    hessian = [[gram[i][j] + (d if i == j else 0) for j in range(width)] for i in range(width)]
++    candidate = plan["candidate"]
++    optimum, errors = [], []
++    for action in range(actions):
++        start = action * (width - 1)
++        p0 = prior["weights_q24"][start:start + width - 1] + [prior["bias_q24"][action]]
++        p = candidate["weights_q24"][start:start + width - 1] + [candidate["bias_q24"][action]]
++        exact = solve(hessian, [Q * b + d * old for b, old in zip(rhs[action], p0)])
++        require(p == [nearest_word(value) for value in exact], "candidate differs from nearest exact rational optimum")
++        error = sum((word - value) ** 2 for word, value in zip(p, exact))
++        require(error <= int(plan["per_action_error_upper_q24_decimal"]) ** 2, "reported exact error bound violated")
++        optimum.append([str(value) for value in exact])
++        errors.append(str(error))
++    offset = actions * (width - 1)
++    require(candidate["weights_q24"][offset:] == prior["weights_q24"][offset:], "non-action weights changed")
++    require(candidate["bias_q24"][actions:] == prior["bias_q24"][actions:], "non-action bias changed")
++    require(candidate["generation"] == contract["generation"], "generation changed")
++    require(plan["source_head_digest"] == prior["head_digest"], "base head changed")
++    require(plan["head_installed"] is False and plan["action_execution_allowed"] is False, "unexpected authority")
++    provenance = request["provenance"]
++    require(provenance["common_sha256"] == digest_json({key: request[key] for key in ["contract", "prior", "config"]}), "common fixture hash differs")
++    require(provenance["packet_sha256"] == [digest_json(shard) for shard in request["shards"]], "packet fixture hashes differ")
++    require(provenance["canonical_candidate_sha256"] == digest_json(candidate), "fixture candidate hash differs")
++    return {
++        "profile": "hepta.head-psd-sum.fraction-oracle.research.v1",
++        "method": "Python Fraction Gaussian elimination on independent central rows",
++        "sample_coverage_equal": True,
++        "moments_equal": True,
++        "nearest_q24_words_equal": True,
++        "exact_error_bound_verified": True,
++        "optimum_parameter_words_rational": optimum,
++        "per_action_l2_error_squared_parameter_words": errors,
++        "local_fixture_content_hashes_verified": True,
++        "independent_operator_authentication": False,
++        "native_plan": plan,
++    }
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("request", type=Path)
++    parser.add_argument("plan", type=Path)
++    args = parser.parse_args()
++    request_bytes = args.request.read_bytes()
++    plan = json.loads(args.plan.read_bytes())
++    require(plan["request_sha256"] == hashlib.sha256(request_bytes).hexdigest(), "request byte hash differs")
++    result = verify(json.loads(request_bytes), plan)
++    print(json.dumps(result, indent=2, sort_keys=True))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/research/pft_boundary_solver_20261214/psd_sum_replay/README.zh-CN.md b/research/pft_boundary_solver_20261214/psd_sum_replay/README.zh-CN.md
+new file mode 100644
+--- /dev/null
++++ b/research/pft_boundary_solver_20261214/psd_sum_replay/README.zh-CN.md
+@@ -0,0 +1,35 @@
++# PSD 分片汇总的原生调用入口
++
++此目录提供固定的本地数值夹具及独立有理数复核，复用现有 `head_sdd_compile` example；没有新增库级 DTO 或部署接口。需要 CI `5390d01b0c923d4013cc1472cc56680242a974d5` 的原生矩求解实现及后续 `HeadPsdMomentSumV1` 聚合补丁。
++
++## 复现
++
++从仓库根目录运行，使用仓库固定的 Rust 1.96.0：
++
++```bash
++just test -p codex-hepta-neuron --example head_sdd_compile --locked
++cargo run --manifest-path codex-rs/Cargo.toml -p codex-hepta-neuron --example head_sdd_compile --locked < research/pft_boundary_solver_20261214/psd_sum_replay/request.json > /tmp/head-psd-plan.json
++python3 research/pft_boundary_solver_20261214/psd_sum_replay/verify_fraction.py research/pft_boundary_solver_20261214/psd_sum_replay/request.json /tmp/head-psd-plan.json > /tmp/head-psd-verified.json
++```
++
++输入 profile 为 `hepta.head-psd-sum.row-oracle.research.v1`。它使用两个不同整数合同变换声明和一个 SDD 声明，来自三个明确的本地合成样本。样本特征分别为 `(2,0)`、`(3,0)`、`(0,0)`；第一个动作目标为 `2,3,1`，第二个动作取负。每片都必须显式绑定同一个 `contract_digest` 和 `source_head_digest`，各自采用原有构造器检查形状、数值范围和 PSD 证明，然后实际调用 `HeadPsdMomentSumV1::merge_exact` 与 `compile_head_psd_sum_ridge_v1`。
++
++省略 `transform` 表示 SDD 接纳；提供整数下三角 `transform` 表示合同变换接纳。请求保持 16 MiB 上限、1–256 片范围、严格 JSON 字段检查、非零且互异的 packet 声明、CellHead 参数摘要验证，以及原 solver 的实际先验、generation、正则、误差和信赖域约束。
++
++新 profile 必须携带 `central_rows`，由独立的行到矩构造路径检查完整样本覆盖、原始 Gram/RHS，并对照现有集中行求解结果；不一致即失败。原 `hepta.head-sdd.import.research.v1` 输入仍可用，但不能混入新 profile 的字段。输出是数值计划，包含合同、目标、先验、来源、完整样本覆盖、候选参数和 oracle 比较。候选保留源 generation，`head_installed` 与 `action_execution_allowed` 均为 false。入口不调用生产 owner 的更新或提交路径。
++
++## 独立 oracle
++
++`verify_fraction.py` 从原始行重新构造矩，使用 Python 标准库 `Fraction` 做精确高斯消元；不调用原生 Cholesky，也不使用分片声明来构造参考矩。它比较最近 Q24 参数字，并精确检查实际误差平方不超过 Rust 返回的误差界平方。本夹具的第一个动作实数最优参数为 `(48/71,0,31/71)`，第二个动作取负。
++
++该脚本还检查请求字节摘要、固定夹具 common/packet/candidate 内容摘要、完整覆盖、未改变的非动作行及无部署权限输出。内容摘要只证明本地内容匹配，无法证明不同运营者、真实数据来源、抽样诚实性或更新授权。Rust 中的 provenance 字段仍明确标记为 caller claims；不会据此授予权限。
++
++夹具的 common、packet 和 candidate 内容摘要采用排序键、紧凑 JSON 的 UTF-8 字节；请求摘要则绑定实际 stdin 原始字节。旧 SDD profile 对任何新字段保持拒绝，包括显式 `null`；结构化反序列化同时保留重复字段拒绝。
++
++## 本轮限定验收
++
++在 HeptaRuntime 已配置的 `mac` operator host 上，以独立任务目录、Rust 1.96.0、just 1.58.0、cargo-nextest 0.9.143 和固定锁文件离线执行，新增 example 的 7 个测试全部通过，0 跳过。实际运行生成 JSON 计划后，独立 Fraction oracle 通过；把第一个动作权重改动一个 Q24 参数字的负对照被拒绝。两个动作的实际误差平方均为 `754/5041` 个参数字平方，小于返回的行误差上界 `5` 的平方。
++
++`just fix`、`just fmt`、格式复核和补丁空白检查均通过。此前四文件聚合补丁的 SHA-256 在运行前后保持一致。此次仅验证新增入口；构建沿用三个 crate 的精确源码投影，不能记作全工作区 CI、生产部署或 Colab/Kaggle 训练。
++
++此演示要求提供行供复核，因此只证明限定头部数值接口的一致性。它不提供无行见证的来源真实性证明、独立多方去中心化资格、隐私保证或全参数大模型训练效率结论。

@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.stats-only.independent-frozen-readback.v1",
+  "passed": true,
+  "checks": {
+    "input_original_bytes:common.json": true,
+    "input_original_bytes:rog_packet.json": true,
+    "input_original_bytes:colab_packet.json": true,
+    "input_original_bytes:actual_oracle.json": true,
+    "input_original_bytes:old_native_baseline.json": true,
+    "five_source_names": true,
+    "frozen:stats_conformance.py": true,
+    "snapshot:stats_conformance.py": true,
+    "frozen:STATS_PROTOCOL.zh-CN.md": true,
+    "snapshot:STATS_PROTOCOL.zh-CN.md": true,
+    "frozen:INPUT_MANIFEST.json": true,
+    "snapshot:INPUT_MANIFEST.json": true,
+    "frozen:fixture/bad_asymmetric_input.json": true,
+    "frozen:fixture/bad_sdd_input.json": true,
+    "frozen:fixture/expected.json": true,
+    "frozen:fixture/native_input.json": true,
+    "frozen:fixture/preparation.json": true,
+    "frozen:prepare.first.stdout.json": true,
+    "frozen:prepare.first.stderr.txt": true,
+    "native_snapshot:codex-rs/hepta-neuron/src/head_sdd_moments.rs": true,
+    "native_snapshot:codex-rs/hepta-neuron/src/head_sdd_moments_tests.rs": true,
+    "native_snapshot:codex-rs/hepta-neuron/src/head_ridge.rs": true,
+    "native_snapshot:codex-rs/hepta-neuron/src/lib.rs": true,
+    "native_snapshot:codex-rs/hepta-neuron/examples/head_sdd_compile.rs": true,
+    "request_raw_sha_and_canonical_encoding": true,
+    "request_schema_only_numeric_input": true,
+    "fixed_config": true,
+    "actual_binding": true,
+    "expected_old_native_same_candidate": true,
+    "contract_prior_objective_equal_actual_old": true,
+    "preparation_no_native_claim": true,
+    "rog:packet_identity_and_allocation": true,
+    "rog:forward_affine_all_gram_rhs_entries": true,
+    "rog:independent_saved_readback_same_statistics": true,
+    "rog:margins_and_domain_digest": true,
+    "colab:packet_identity_and_allocation": true,
+    "colab:forward_affine_all_gram_rhs_entries": true,
+    "colab:independent_saved_readback_same_statistics": true,
+    "colab:margins_and_domain_digest": true,
+    "merge_complete_stats": true,
+    "merge_domain_identity": true,
+    "frozen_exact_solution_normal_equations_not_resolved": true,
+    "single_frozen_perturbation:bad_asymmetric_input.json": true,
+    "single_frozen_perturbation:bad_sdd_input.json": true
+  },
+  "inputs": {
+    "common.json": {
+      "bytes": 2020,
+      "sha256": "b6a10a9c2b3855d643118e9fad397c9ca6407c39aedffab15244594f0c9a70b5"
+    },
+    "rog_packet.json": {
+      "bytes": 27804,
+      "sha256": "e19a5ea799c42657fe48d202c41d187ada09c615567e8d01bc511a7249b013d4"
+    },
+    "colab_packet.json": {
+      "bytes": 27830,
+      "sha256": "cfaa075450b9d42e1a70665173f4bde033ba5c5425b2794bf7e033087daabacd"
+    },
+    "actual_oracle.json": {
+      "bytes": 8569,
+      "sha256": "17ccac4d221d5b1410fd279e3200d198a677d3f02a49a66089d19e856611072a"
+    },
+    "old_native_baseline.json": {
+      "bytes": 5669,
+      "sha256": "48f646091a9027fab96baa70afaa9427b8dc749ffbe120afe2ceede7467db72d"
+    }
+  },
+  "request": {
+    "bytes": 57164,
+    "sha256": "a45fa6d51359b4646752fec185693385e1511bcb1a2f4d302487d90c79216ead"
+  },
+  "source_sha256": "1417afb5b8845cf8a9f58353ac7ad063531c71a4e48e060514d7523b9b5b59c2",
+  "protocol_sha256": "62e6162e8f610d7716d6cb2939509ae522852f81dc3980dbedf4e6e856f93964",
+  "native_source_manifest_sha256": "d3b736b6ea184f67c9f8c8f0c365f1a798ba7a7917a2d8291a75b0289ffd0f27",
+  "roles": {
+    "rog": {
+      "local_minimum_margin": "383/4",
+      "canonical_minimum_margin": "383/4",
+      "sample_ids_json_bytes": 25729
+    },
+    "colab": {
+      "local_minimum_margin": "-219/4",
+      "canonical_minimum_margin": "1367/16",
+      "sample_ids_json_bytes": 25729
+    }
+  },
+  "merged_statistics_digest": "3fc073d98e3e2553dd3dfbfb882679b097991407987eafb63ecc0cd1ae7308cc",
+  "old_native_candidate_head_digest": "8b8ae201569d05f9e63211de0efa117b635a7fccf9810159e1293d15424e0668",
+  "native_executed": false,
+  "solver_run": false,
+  "row_generation": false,
+  "scope": "Frozen-source and actual-statistics readback, exact forward affine and normal-equation evaluation only. This is not new native execution or source-truth authentication."
+}

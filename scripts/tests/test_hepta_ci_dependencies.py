@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import contextlib
+import errno
 import importlib.util
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import unittest
 from pathlib import Path
@@ -21,12 +24,55 @@ sys.modules[spec.name] = ci
 spec.loader.exec_module(ci)
 
 
+def cleanup_git_fixture_with_bounded_retry(temp: tempfile.TemporaryDirectory) -> None:
+    """Retry only a transient nonempty Git directory during fixture teardown.
+
+    Git/runner filesystem activity can briefly race with TemporaryDirectory's
+    recursive removal after *all synchronous Git operations have returned*.
+    Preserve real test failure and do not silently ignore permanent cleanup
+    errors: the final cleanup attempt or a different errno must still raise.
+    """
+    for attempt in range(7):
+        try:
+            temp.cleanup()
+        except OSError as exc:
+            if exc.errno != errno.ENOTEMPTY or attempt == 6:
+                raise
+            time.sleep(min(0.02 * 2**attempt, 0.25))
+        else:
+            return
+
+
 class SelectionTests(unittest.TestCase):
     def setUp(self):
         self.graph = ci.Graph(
             {f"codex-rs/{n}": n for n in ("leaf", "owner", "host", "unrelated")},
             frozenset({("leaf", "owner", False), ("owner", "host", False)}),
         )
+
+    def test_git_fixture_cleanup_retries_only_enotempty(self):
+        class FlakyFixture:
+            def __init__(self, fail_errno, until):
+                self.attempts = 0
+                self.fail_errno = fail_errno
+                self.until = until
+
+            def cleanup(self):
+                self.attempts += 1
+                if self.attempts <= self.until:
+                    raise OSError(self.fail_errno, "test fixture cleanup failure")
+
+        transient = FlakyFixture(errno.ENOTEMPTY, 2)
+        cleanup_git_fixture_with_bounded_retry(transient)
+        self.assertEqual(transient.attempts, 3)
+        permanent = FlakyFixture(errno.EACCES, 1)
+        with self.assertRaises(OSError):
+            cleanup_git_fixture_with_bounded_retry(permanent)
+        self.assertEqual(permanent.attempts, 1)
+        persistent = FlakyFixture(errno.ENOTEMPTY, 7)
+        with self.assertRaises(OSError):
+            cleanup_git_fixture_with_bounded_retry(persistent)
+        self.assertEqual(persistent.attempts, 7)
 
     def test_reverse_transitive_closure_not_all_packages(self):
         result = ci.select_packages(
@@ -144,7 +190,7 @@ class ModulePathTests(unittest.TestCase):
 class GitGraphTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(cleanup_git_fixture_with_bounded_retry, self.temp)
         self.root = Path(self.temp.name)
         self.git("init", "-q")
         # These tests create many short-lived repositories; Git's opportunistic
@@ -253,7 +299,7 @@ renamed = { package = "leaf", path = "leaf" }
 class DocumentInputTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(cleanup_git_fixture_with_bounded_retry, self.tmp)
         self.root = Path(self.tmp.name)
         self.git("init", "-q")
         # These tests create many short-lived repositories; Git's opportunistic
@@ -439,6 +485,180 @@ class DocumentInputTests(unittest.TestCase):
         )
         self.assertTrue(json.loads(result.stdout)["scope"]["native"])
 
+    def install_reviewed_input_fixture(self, folder, package):
+        relative = folder.removeprefix("codex-rs/")
+        self.write(
+            "codex-rs/Cargo.toml",
+            '[workspace]\nmembers=["leaf","host","other",'
+            + json.dumps(relative)
+            + "]\n",
+        )
+        self.write(
+            folder + "/Cargo.toml",
+            "[package]\nname=" + json.dumps(package) + '\nversion="0.1.0"\n',
+        )
+        self.write(folder + "/src/lib.rs", "pub fn fixture() {}\n")
+        self.write(
+            "codex-rs/leaf/Cargo.toml",
+            '[package]\nname="leaf"\nversion="0.1.0"\n[dependencies]\n'
+            + package
+            + '={path="../'
+            + relative
+            + '"}\n',
+        )
+
+    def test_reviewed_build_contracts_bind_paths_bodies_and_configuration_inputs(self):
+        contracts = (
+            ("third_party/native-tls-0.2.14-source-chain", "native-tls"),
+            ("third_party/starlark-0.14.2-blake3-backport", "starlark"),
+        )
+        for relative, package in contracts:
+            with self.subTest(package=package):
+                folder = "codex-rs/" + relative
+                path = folder + "/build.rs"
+                body = (SCRIPT.parents[1] / path).read_bytes()
+                inputs = {
+                    path,
+                    "codex-rs/Cargo.toml",
+                    "codex-rs/Cargo.lock",
+                    "codex-rs/rust-toolchain.toml",
+                    ".cargo/config.toml",
+                    "codex-rs/.cargo/config.toml",
+                }
+                configuration = {
+                    config_path: (SCRIPT.parents[1] / config_path).read_bytes()
+                    for config_path in (
+                        ".cargo/config.toml",
+                        "codex-rs/.cargo/config.toml",
+                        "codex-rs/rust-toolchain.toml",
+                    )
+                }
+                self.assertEqual(
+                    ci.reviewed_build_script_inputs(
+                        path, body, inputs | {self.doc}, configuration.__getitem__
+                    ),
+                    frozenset(inputs),
+                )
+                for changed_path, changed_body in (
+                    (path + ".other", body),
+                    (path, body + b"\n"),
+                    (path, body.replace(b"fn main()", b"fn changed()")),
+                ):
+                    self.assertIsNone(
+                        ci.reviewed_build_script_inputs(
+                            changed_path,
+                            changed_body,
+                            inputs,
+                            configuration.__getitem__,
+                        )
+                    )
+                if package == "starlark":
+                    changed_configuration = dict(configuration)
+                    changed_configuration[".cargo/config.toml"] += b"\n# changed\n"
+                    self.assertIsNone(
+                        ci.reviewed_build_script_inputs(
+                            path, body, inputs, changed_configuration.__getitem__
+                        )
+                    )
+                    self.assertIsNone(
+                        ci.reviewed_build_script_inputs(
+                            path,
+                            body,
+                            inputs | {".cargo/config"},
+                            configuration.__getitem__,
+                        )
+                    )
+                self.install_reviewed_input_fixture(folder, package)
+                self.write(path, body.decode("utf-8"))
+                for config_path, config_body in configuration.items():
+                    self.write(config_path, config_body.decode("utf-8"))
+                base = self.commit()
+                graph = ci.graph(self.root, base)
+                self.assertNotIn(package, graph.opaque_input_consumers)
+                self.assertIn((".cargo/config.toml", package), graph.external_inputs)
+                self.write(path, body.decode("utf-8") + "\n// body changed\n")
+                changed = ci.graph(self.root, self.commit())
+                self.assertIn(package, changed.opaque_input_consumers)
+                self.assertEqual(
+                    ci.select_packages([self.doc], graph, changed)["packages"],
+                    sorted(["leaf", "host", package]),
+                )
+                self.write(path, body.decode("utf-8"))
+                self.write(
+                    folder + "/src/lib.rs",
+                    'const X: &str = include_str!(concat!(env!("UNKNOWN"), "/input"));\n',
+                )
+                self.assertIn(
+                    package,
+                    ci.graph(self.root, self.commit()).opaque_input_consumers,
+                )
+
+    def test_reviewed_macro_keeps_all_inputs_and_rejects_changed_source_or_missing_input(
+        self,
+    ):
+        import re
+
+        folder = "codex-rs/third_party/starlark-0.14.2-blake3-backport"
+        path = folder + "/src/tests/go.rs"
+        body = (SCRIPT.parents[1] / path).read_bytes()
+        text = body.decode("utf-8")
+        offset = text.index("include_str!(")
+        inputs = {
+            folder + "/testcases/eval/go/" + name
+            for name in re.findall(r'\btest_case!\("([^"]+)"\)', text)
+        }
+        self.assertTrue(inputs)
+        self.assertEqual(
+            ci.reviewed_embedded_include(path, body, offset, "include_str", inputs),
+            frozenset(inputs),
+        )
+        for changed_body, changed_offset, changed_macro, tracked in (
+            (body + b"\n", offset, "include_str", inputs),
+            (body, offset + 1, "include_str", inputs),
+            (body, offset, "include", inputs),
+            (body, offset, "include_str", inputs - {min(inputs)}),
+        ):
+            self.assertIsNone(
+                ci.reviewed_embedded_include(
+                    path, changed_body, changed_offset, changed_macro, tracked
+                )
+            )
+        self.install_reviewed_input_fixture(folder, "starlark")
+        self.write(folder + "/src/lib.rs", '#[path = "tests/go.rs"] mod tests;\n')
+        self.write(path, text)
+        for input_path in inputs:
+            self.write(input_path, "# synthetic input\n")
+        base = self.commit()
+        graph = ci.graph(self.root, base)
+        self.assertNotIn("starlark", graph.opaque_input_consumers)
+        self.assertTrue(
+            {(input_path, "starlark") for input_path in inputs} <= graph.external_inputs
+        )
+        self.write(min(inputs), "# changed synthetic input\n")
+        self.assertEqual(
+            ci.plan(self.root, base, self.commit())["packages"],
+            ["host", "leaf", "starlark"],
+        )
+        self.write(path, text + "\n// body changed\n")
+        changed = ci.graph(self.root, self.commit())
+        self.assertIn("starlark", changed.opaque_input_consumers)
+        self.assertEqual(
+            ci.select_packages([self.doc], graph, changed)["packages"],
+            ["host", "leaf", "starlark"],
+        )
+
+    def test_conditional_doc_attribute_keeps_unknown_embedded_input_opaque(self):
+        self.write(
+            "codex-rs/leaf/src/lib.rs",
+            '#[cfg_attr(test, doc = include_str!(concat!(env!("UNKNOWN"), "/input")))]\n'
+            "mod ordinary {}\n",
+        )
+        base = self.commit()
+        self.write(self.doc, "# possible input change\n")
+        self.assertEqual(
+            ci.plan(self.root, base, self.commit())["packages"], ["host", "leaf"]
+        )
+
 
 class ExecutionShardTests(unittest.TestCase):
     def test_shards_run_every_selected_package_once(self):
@@ -483,6 +703,112 @@ class ExecutionShardTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ci.execution_shard({**selected, "packages": packages}, 0, 4)
 
+    def test_v8_sandbox_feature_matches_verified_native_artifact(self):
+        for full_workspace in (False, True):
+            with self.subTest(full_workspace=full_workspace):
+                selected = {
+                    "packages": ["codex-core", "codex-v8-poc"],
+                    "full_workspace": full_workspace,
+                }
+                packages = (
+                    ["--workspace"]
+                    if full_workspace
+                    else ["-p", "codex-core", "-p", "codex-v8-poc"]
+                )
+                features = ["--features", "codex-v8-poc/sandbox"]
+                self.assertEqual(
+                    ci.execution_command(selected, "test"),
+                    ["just", "test", "--locked", *packages, *features],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "clippy"),
+                    [
+                        "cargo",
+                        "clippy",
+                        "--locked",
+                        *packages,
+                        *features,
+                        "--all-targets",
+                        "--",
+                        "-D",
+                        "warnings",
+                    ],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "fmt"),
+                    [
+                        "cargo",
+                        "fmt",
+                        *(["--all"] if full_workspace else packages),
+                        "--",
+                        "--check",
+                    ],
+                )
+                self.assertIsNone(ci.execution_command(selected, "plan"))
+                self.assertEqual(selected["packages"], ["codex-core", "codex-v8-poc"])
+
+    def test_v8_feature_follows_its_shard_without_changing_package_coverage(self):
+        packages = ["codex-core", "codex-v8-poc", "other", "unrelated"]
+        selected = {"packages": packages, "full_workspace": False}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
+        actual = []
+        for shard in shards:
+            with self.subTest(shard=shard["index"]):
+                scoped = {**selected, "packages": shard["packages"]}
+                command = ci.execution_command(scoped, "test")
+                self.assertEqual(command[:3], ["just", "test", "--locked"])
+                assigned = [
+                    command[index + 1]
+                    for index, argument in enumerate(command)
+                    if argument == "-p"
+                ]
+                self.assertEqual(assigned, shard["packages"])
+                actual.extend(assigned)
+                self.assertEqual("--features" in command, "codex-v8-poc" in assigned)
+                if "codex-v8-poc" in assigned:
+                    self.assertEqual(
+                        command[-2:], ["--features", "codex-v8-poc/sandbox"]
+                    )
+                else:
+                    self.assertEqual(
+                        command, ["just", "test", "--locked", "-p", assigned[0]]
+                    )
+                self.assertNotIn("--features", ci.execution_command(scoped, "fmt"))
+        self.assertEqual(sorted(actual), packages)
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_workspace_v8_feature_keeps_one_intact_execution(self):
+        selected = {
+            "packages": ["codex-core", "codex-v8-poc"],
+            "full_workspace": True,
+        }
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands,
+            [
+                [
+                    "just",
+                    "test",
+                    "--locked",
+                    "--workspace",
+                    "--features",
+                    "codex-v8-poc/sandbox",
+                ],
+                None,
+                None,
+                None,
+            ],
+        )
+
 
 class RuntimeBinaryTests(unittest.TestCase):
     def setUp(self):
@@ -497,8 +823,14 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.runtime = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.runtime)
         owners = [
+            ("arg0", "codex-arg0", ["test_arg0_preflight"]),
             ("cli", "codex-cli", ["codex"]),
             ("code-mode-host", "codex-code-mode-host", ["codex-code-mode-host"]),
+            (
+                "hepta-infer-worker-host",
+                "codex-hepta-infer-worker-host",
+                ["hepta-joint-propose"],
+            ),
             (
                 "rmcp-client",
                 "codex-rmcp-client",
@@ -507,7 +839,13 @@ class RuntimeBinaryTests(unittest.TestCase):
         ]
         consumers = [
             (name, "codex-" + name, [])
-            for name in ("core", "app-server", "tui", "hepta-infer-worker-host")
+            for name in (
+                "core",
+                "app-server",
+                "tui",
+                "hepta-neuron",
+                "hepta-agentd",
+            )
         ]
         self.folders = {name: folder for folder, name, _ in owners + consumers}
         self.fixture.write(
@@ -538,6 +876,14 @@ class RuntimeBinaryTests(unittest.TestCase):
                     "targets": targets,
                 }
             )
+        self.fixture.write(
+            "codex-rs/hepta-neuron/src/cell_joint_generation_tests.rs",
+            "// fixture for the helper metadata consumer\n",
+        )
+        self.fixture.write(
+            "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs",
+            "// fixture for synthetic Joint assets\n",
+        )
         self.target = self.root / "build artifacts"
         self.metadata = {"target_directory": str(self.target), "packages": packages}
         self.base = self.fixture.commit()
@@ -678,6 +1024,232 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.assertEqual(len(set(digests)), 1)
         self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
 
+    def test_agentd_native_tests_receive_the_built_cli_instead_of_a_stale_override(
+        self,
+    ):
+        self.select("codex-hepta-agentd")
+        with patch.dict(
+            "os.environ", {"HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex"}
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-hepta-agentd"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-hepta-agentd"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-cli",
+                    "--bin",
+                    "codex",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        (artifact,) = result["runtime_binary_artifacts"]
+        self.assertEqual(artifact["target"], "codex")
+        self.assertEqual(
+            self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]
+        )
+        self.assertEqual(self.test_environment["CARGO_BIN_EXE_codex"], artifact["path"])
+
+    def test_arg0_shard_builds_and_binds_only_its_normal_main_fixture(self):
+        self.select("codex-arg0")
+        with patch.dict(
+            "os.environ", {"CARGO_BIN_EXE_test_arg0_preflight": "/unverified/fixture"}
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-arg0"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-arg0"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-arg0",
+                    "--bin",
+                    "test_arg0_preflight",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        (artifact,) = result["runtime_binary_artifacts"]
+        self.assertEqual(artifact["target"], "test_arg0_preflight")
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_test_arg0_preflight"], artifact["path"]
+        )
+
+    def test_neuron_shard_binds_the_actual_joint_owner_without_selecting_its_tests(
+        self,
+    ):
+        self.select("codex-hepta-neuron")
+        with patch.dict(
+            "os.environ",
+            {
+                "CARGO_BIN_EXE_hepta-joint-propose": "/unverified/old-helper",
+                "CARGO_BIN_EXE_hepta_joint_propose": "/unverified/other-helper",
+            },
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-hepta-neuron"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-hepta-neuron"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-hepta-infer-worker-host",
+                    "--bin",
+                    "hepta-joint-propose",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        (artifact,) = result["runtime_binary_artifacts"]
+        self.assertEqual(artifact["package"], "codex-hepta-infer-worker-host")
+        self.assertEqual(artifact["target"], "hepta-joint-propose")
+        self.assertIn("build artifacts", artifact["path"])
+        self.assertTrue(Path(artifact["path"]).is_file())
+        for name in ("hepta-joint-propose", "hepta_joint_propose"):
+            self.assertEqual(
+                self.test_environment[f"CARGO_BIN_EXE_{name}"], artifact["path"]
+            )
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def stage_joint_archive(self):
+        helper_dir = self.target / "uploaded helpers"
+        with (
+            patch.object(subprocess, "run", side_effect=self.native),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            binding = self.runtime.stage_joint_helper(
+                self.root / "codex-rs",
+                helper_dir,
+                target="x86_64-unknown-linux-gnu",
+                profile="ci",
+            )
+        return helper_dir, binding
+
+    def load_joint_archive(self, helper_dir):
+        return self.runtime.joint_helper_environment(
+            self.root / "codex-rs",
+            helper_dir,
+            target="x86_64-unknown-linux-gnu",
+            profile="ci",
+        )
+
+    def test_joint_archive_transfer_uses_only_the_downloaded_verified_binary(self):
+        self.select("codex-hepta-neuron")
+        uploaded, binding = self.stage_joint_archive()
+        downloaded = self.target / "downloaded helpers"
+        shutil.copytree(uploaded, downloaded)
+        Path(binding["compiler_artifact"]["path"]).unlink()
+        shutil.rmtree(uploaded)
+        executable = downloaded / "hepta-joint-propose"
+        executable.chmod(0o600)
+        environment = self.load_joint_archive(downloaded)
+        self.assertEqual(
+            environment,
+            {
+                f"{prefix}_BIN_EXE_{name}": str(executable.resolve())
+                for prefix in ("CARGO", "NEXTEST")
+                for name in ("hepta-joint-propose", "hepta_joint_propose")
+            },
+        )
+        self.assertEqual(binding["source_commit"], self.head)
+        self.assertEqual(self.runtime.file_digest(executable), binding["binary_sha256"])
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_joint_archive_rejects_rebound_source_build_or_owner_metadata(self):
+        self.select("codex-hepta-neuron")
+        helper_dir, binding = self.stage_joint_archive()
+        binding_file = helper_dir / "joint-binding.json"
+        mutations = {
+            "schema": "other-helper",
+            "source_commit": "0" * 40,
+            "target_triple": "aarch64-unknown-linux-gnu",
+            "cargo_profile": "release",
+            "source_files": {},
+            "binary_file": "../hepta-joint-propose",
+            "binary_sha256": "0" * 64,
+            "compiler_artifact": {
+                **binding["compiler_artifact"],
+                "package": "codex-hepta-neuron",
+            },
+        }
+        for key, value in mutations.items():
+            with self.subTest(field=key):
+                binding_file.write_text(
+                    json.dumps({**binding, key: value}), encoding="utf-8"
+                )
+                with self.assertRaisesRegex(ValueError, "Joint"):
+                    self.load_joint_archive(helper_dir)
+        binding_file.write_text(json.dumps(binding), encoding="utf-8")
+        self.assertEqual(len(self.load_joint_archive(helper_dir)), 4)
+
+    def test_joint_archive_rejects_changed_bytes_dirty_source_and_missing_binary(self):
+        self.select("codex-hepta-neuron")
+        helper_dir, binding = self.stage_joint_archive()
+        executable = helper_dir / "hepta-joint-propose"
+        original = executable.read_bytes()
+        executable.write_bytes(original + b"changed")
+        with self.assertRaisesRegex(ValueError, "changed after staging"):
+            self.load_joint_archive(helper_dir)
+        executable.write_bytes(original)
+        source = "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs"
+        self.fixture.write(source, "// changed after the archive was built\n")
+        try:
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.load_joint_archive(helper_dir)
+        finally:
+            self.fixture.git("checkout", "--", source)
+        executable.unlink()
+        with self.assertRaisesRegex(ValueError, "regular staged executable"):
+            self.load_joint_archive(helper_dir)
+        self.assertEqual(binding["source_commit"], self.head)
+
+    def test_joint_archive_rejects_source_changes_during_helper_build(self):
+        self.select("codex-hepta-neuron")
+        original_native = self.native
+        source = "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs"
+
+        def change_source_after_build(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// changed during helper preparation\n")
+            return result
+
+        try:
+            with patch.object(self, "native", side_effect=change_source_after_build):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    self.stage_joint_archive()
+            self.assertFalse(
+                (self.target / "uploaded helpers" / "joint-binding.json").exists()
+            )
+            self.assertEqual(
+                sum(command[:2] == ["cargo", "build"] for command in self.calls), 1
+            )
+        finally:
+            self.fixture.git("checkout", "--", source)
+
     def test_shared_consumers_build_each_target_once_without_owner_tests(self):
         plan = self.runtime.binary_plan(
             ["codex-core", "codex-app-server", "codex-rmcp-client"]
@@ -746,6 +1318,122 @@ class RuntimeBinaryTests(unittest.TestCase):
                 self.assertEqual(status, expected)
                 self.assertNotIn("runtime_binary_artifacts", result)
                 self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+
+    def test_dirty_preparation_stops_suite_without_hiding_build_exit(self):
+        self.select("codex-rmcp-client")
+        source = "codex-rs/rmcp-client/src/lib.rs"
+        original_native = self.native
+
+        def dirty_after_build(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// modified during preparation\n")
+            return result
+
+        for code, expected in ((0, 1), (7, 7), (-15, 143)):
+            with self.subTest(code=code):
+                self.build_code = code
+                diagnostics = io.StringIO()
+                try:
+                    with (
+                        patch.object(self, "native", side_effect=dirty_after_build),
+                        contextlib.redirect_stderr(diagnostics),
+                    ):
+                        status, result = self.dispatch()
+                    self.assertEqual(status, expected)
+                    self.assertNotIn("runtime_binary_artifacts", result)
+                    self.assertEqual(
+                        json.loads(diagnostics.getvalue()),
+                        {
+                            "kind": "runtime_binary_source_check",
+                            "tested_sha": self.head,
+                            "status": "failed",
+                            "source_unchanged": False,
+                            "error_type": "CalledProcessError",
+                            "preparation_failed": code != 0,
+                        },
+                    )
+                    self.assertFalse(
+                        any(cmd[:2] == ["just", "test"] for cmd in self.calls)
+                    )
+                    self.assertEqual(
+                        sum(cmd[:2] == ["cargo", "build"] for cmd in self.calls), 1
+                    )
+                    self.assertTrue(self.fixture.git("diff", "HEAD", "--", source))
+                finally:
+                    self.fixture.git("checkout", "--", source)
+
+    def test_source_check_error_stops_suite_without_hiding_build_exit(self):
+        self.select("codex-rmcp-client")
+        original_native = self.native
+        for code, expected in ((0, 2), (7, 7), (-15, 143)):
+            with self.subTest(code=code):
+                self.build_code = code
+                built = False
+
+                def unavailable_after_build(command, **kwargs):
+                    nonlocal built
+                    if built and command[0] == "git" and "diff" in command:
+                        raise OSError("source check unavailable after preparation")
+                    result = original_native(command, **kwargs)
+                    if command[:2] == ["cargo", "build"]:
+                        built = True
+                    return result
+
+                diagnostics = io.StringIO()
+                with (
+                    patch.object(self, "native", side_effect=unavailable_after_build),
+                    contextlib.redirect_stderr(diagnostics),
+                ):
+                    status, result = self.dispatch()
+                self.assertEqual(status, expected)
+                self.assertNotIn("runtime_binary_artifacts", result)
+                self.assertEqual(
+                    json.loads(diagnostics.getvalue()),
+                    {
+                        "kind": "runtime_binary_source_check",
+                        "tested_sha": self.head,
+                        "status": "failed",
+                        "source_unchanged": None,
+                        "error_type": "OSError",
+                        "preparation_failed": code != 0,
+                    },
+                )
+                self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+                self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_dirty_source_does_not_mask_artifact_validation_failure(self):
+        self.select("codex-rmcp-client")
+        self.corrupt = "source"
+        source = "codex-rs/rmcp-client/src/lib.rs"
+        original_native = self.native
+
+        def dirty_after_build(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// modified during preparation\n")
+            return result
+
+        diagnostics = io.StringIO()
+        with (
+            patch.object(self, "native", side_effect=dirty_after_build),
+            contextlib.redirect_stderr(diagnostics),
+            self.assertRaisesRegex(ValueError, "wrong target"),
+        ):
+            self.dispatch()
+        self.assertEqual(
+            json.loads(diagnostics.getvalue()),
+            {
+                "kind": "runtime_binary_source_check",
+                "tested_sha": self.head,
+                "status": "failed",
+                "source_unchanged": False,
+                "error_type": "CalledProcessError",
+                "preparation_failed": True,
+            },
+        )
+        self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+        self.assertTrue(self.fixture.git("diff", "HEAD", "--", source))
 
     def test_recorded_builds_keep_separate_records_and_the_original_test_command(self):
         self.select("codex-core")

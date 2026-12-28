@@ -1,0 +1,609 @@
+{
+  "checks": {
+    "values_and_jacobians_finite": true,
+    "node_fit": true,
+    "independent_values": true,
+    "independent_liquidity_derivatives": true,
+    "independent_margin_derivatives": true,
+    "near_contact_call_relative": true,
+    "C1_common_contact": true,
+    "C1_near_values": true,
+    "C1_near_jacobians": true,
+    "candidate_finite_difference": true,
+    "profile_and_dtype_guards": true,
+    "original_short_fixed_a_state": true,
+    "original_short_fixed_a_theta_gradient": true,
+    "original_short_fixed_a_old_short_identity": true,
+    "original_short_fixed_x_state": true,
+    "original_short_fixed_x_theta_gradient": true,
+    "original_short_fixed_x_old_short_identity": true,
+    "planned_dynamic_workload_fixed_a_state": true,
+    "planned_dynamic_workload_fixed_a_theta_gradient": true,
+    "planned_dynamic_workload_fixed_a_old_short_identity": true,
+    "planned_dynamic_workload_fixed_x_state": true,
+    "planned_dynamic_workload_fixed_x_theta_gradient": true,
+    "planned_dynamic_workload_fixed_x_old_short_identity": true
+  },
+  "points": 1446,
+  "jacobian_entries": 8676,
+  "coordinates_little_endian_float64_sha256": "71c63ba73cfee8d0f89a1d6848d89518abb964c1f3958166c68746bf117500ce",
+  "max_scaled_value_errors_b_A_R": [
+    7.464618286165374e-16,
+    1.8369433548537893e-16,
+    8.546335418025423e-16
+  ],
+  "max_scaled_jacobian_errors_rows_b_A_R_columns_ell_x": [
+    [
+      9.898115995369163e-13,
+      0.0
+    ],
+    [
+      2.900120334571451e-12,
+      7.618645235827481e-16
+    ],
+    [
+      1.0618807778201493e-11,
+      2.3174961513584857e-15
+    ]
+  ],
+  "near_call_relative_error": 1.2212453270876722e-15,
+  "near_call_points": 205,
+  "C1_zero_formula_error": 1.1102230246251565e-16,
+  "C1_near_value_error": 7.950211676519111e-10,
+  "C1_near_jacobian_error": 7.120183930764511e-09,
+  "candidate_fd_max_scaled_error": 6.668506525070144e-09,
+  "guards": [
+    {
+      "name": "ell_low",
+      "rejected": true
+    },
+    {
+      "name": "ell_high",
+      "rejected": true
+    },
+    {
+      "name": "x_low",
+      "rejected": true
+    },
+    {
+      "name": "x_high",
+      "rejected": true
+    },
+    {
+      "name": "nonfinite",
+      "rejected": true
+    },
+    {
+      "name": "ell_float32",
+      "rejected": true
+    },
+    {
+      "name": "x_float32",
+      "rejected": true
+    },
+    {
+      "name": "absolute_float32",
+      "rejected": true
+    }
+  ],
+  "worst_value_cases": [
+    {
+      "output": "b",
+      "index": 1390,
+      "liquidity": 0.0346782773238197,
+      "margin": 0.1743428378389209,
+      "candidate": -0.002774892416527744,
+      "reference": -0.0027748924165269953
+    },
+    {
+      "output": "A",
+      "index": 1393,
+      "liquidity": 0.03472655554906022,
+      "margin": 0.2900810694520992,
+      "candidate": 0.20877219397276858,
+      "reference": 0.2087721939727688
+    },
+    {
+      "output": "R",
+      "index": 1159,
+      "liquidity": 0.035475,
+      "margin": 0.3,
+      "candidate": 0.006774017164997731,
+      "reference": 0.006774017164998591
+    }
+  ],
+  "short_dynamics": [
+    {
+      "profile": {
+        "name": "original_short",
+        "duration": 0.2,
+        "steps": 64
+      },
+      "initial_policy": "fixed_a",
+      "candidate_initial": [
+        0.019002922266926122,
+        0.0,
+        0.3,
+        -0.012680157129439698,
+        0.0,
+        -0.2
+      ],
+      "reference_initial": [
+        0.019002922266926122,
+        0.0,
+        0.3,
+        -0.012680157129439698,
+        0.0,
+        -0.2
+      ],
+      "candidate_final": [
+        -0.007547728067791627,
+        0.0010669211639151505,
+        0.26201652298503714,
+        -0.0024098291799819612,
+        0.0011633424914164019,
+        -0.17556358278841622
+      ],
+      "reference_final": [
+        -0.007547728067791663,
+        0.0010669211639151516,
+        0.2620165229850372,
+        -0.0024098291799819834,
+        0.0011633424914163997,
+        -0.17556358278841608
+      ],
+      "candidate_loss": 0.0004951062489962713,
+      "reference_loss": 0.0004951062489962711,
+      "candidate_theta_gradient": [
+        0.006904064991447692,
+        -0.00019072413427627155,
+        3.4562298436995684
+      ],
+      "reference_theta_gradient": [
+        0.006904064991452687,
+        -0.00019072413427634972,
+        3.4562298437018355
+      ],
+      "trajectory_state_max_error": 3.920475055707584e-16,
+      "theta_gradient_max_scaled_error": 5.087429274970446e-13,
+      "quad_vs_original_short_state_max_error": 3.0357660829594124e-18,
+      "sampled_margin_bounds": [
+        -0.012000000000000373,
+        0.018000000000000016
+      ],
+      "sampled_liquidity_bounds": [
+        0.03492104987191004,
+        0.03511652504498064
+      ],
+      "boundary_range_per_cell": [
+        0.0001208915474949537,
+        8.133078092510942e-05
+      ]
+    },
+    {
+      "profile": {
+        "name": "original_short",
+        "duration": 0.2,
+        "steps": 64
+      },
+      "initial_policy": "fixed_x",
+      "candidate_initial": [
+        0.019002922266926105,
+        0.0,
+        0.3,
+        -0.012680157129439325,
+        0.0,
+        -0.2
+      ],
+      "reference_initial": [
+        0.019002922266926122,
+        0.0,
+        0.3,
+        -0.012680157129439698,
+        0.0,
+        -0.2
+      ],
+      "candidate_final": [
+        -0.007547728067791646,
+        0.001066921163915151,
+        0.26201652298503714,
+        -0.0024098291799815575,
+        0.001163342491416399,
+        -0.17556358278841605
+      ],
+      "reference_final": [
+        -0.007547728067791663,
+        0.0010669211639151516,
+        0.2620165229850372,
+        -0.0024098291799819834,
+        0.0011633424914163997,
+        -0.17556358278841608
+      ],
+      "candidate_loss": 0.0004951062489962859,
+      "reference_loss": 0.0004951062489962711,
+      "candidate_theta_gradient": [
+        0.006904064991447848,
+        -0.00019072413427627426,
+        3.346325700626612
+      ],
+      "reference_theta_gradient": [
+        0.006904064991452687,
+        -0.00019072413427634972,
+        3.3463257006287592
+      ],
+      "trajectory_state_max_error": 4.432218481120742e-16,
+      "theta_gradient_max_scaled_error": 4.940198865709566e-13,
+      "quad_vs_original_short_state_max_error": 3.0357660829594124e-18,
+      "sampled_margin_bounds": [
+        -0.012,
+        0.018
+      ],
+      "sampled_liquidity_bounds": [
+        0.03492104987191004,
+        0.03511652504498064
+      ],
+      "boundary_range_per_cell": [
+        0.0001208915474949537,
+        8.133078092510942e-05
+      ]
+    },
+    {
+      "profile": {
+        "name": "planned_dynamic_workload",
+        "duration": 0.24,
+        "steps": 12
+      },
+      "initial_policy": "fixed_a",
+      "candidate_initial": [
+        0.019002922266926122,
+        0.0,
+        0.3,
+        -0.012680157129439698,
+        0.0,
+        -0.2
+      ],
+      "reference_initial": [
+        0.019002922266926122,
+        0.0,
+        0.3,
+        -0.012680157129439698,
+        0.0,
+        -0.2
+      ],
+      "candidate_final": [
+        -0.013094405590191538,
+        0.001306741768934511,
+        0.25416351434569473,
+        -0.0008233346711277222,
+        0.001385620902354047,
+        -0.1707716649057753
+      ],
+      "reference_final": [
+        -0.013094405590191581,
+        0.0013067417689345132,
+        0.25416351434569473,
+        -0.0008233346711262519,
+        0.00138562090235404,
+        -0.17077166490577506
+      ],
+      "candidate_loss": 0.0006553423022876019,
+      "reference_loss": 0.0006553423022876593,
+      "candidate_theta_gradient": [
+        0.009001673790166751,
+        -0.00023948086070153056,
+        4.507459335706729
+      ],
+      "reference_theta_gradient": [
+        0.009001673790174289,
+        -0.00023948086070167058,
+        4.507459335710114
+      ],
+      "trajectory_state_max_error": 1.4702865661075926e-15,
+      "theta_gradient_max_scaled_error": 6.145933635006577e-13,
+      "quad_vs_original_short_state_max_error": 6.938893903907228e-18,
+      "sampled_margin_bounds": [
+        -0.013951134550015886,
+        0.018000000000000016
+      ],
+      "sampled_liquidity_bounds": [
+        0.03492104987191004,
+        0.03511652504498064
+      ],
+      "boundary_range_per_cell": [
+        0.00014619330710175936,
+        9.736279461622637e-05
+      ]
+    },
+    {
+      "profile": {
+        "name": "planned_dynamic_workload",
+        "duration": 0.24,
+        "steps": 12
+      },
+      "initial_policy": "fixed_x",
+      "candidate_initial": [
+        0.019002922266926105,
+        0.0,
+        0.3,
+        -0.012680157129439325,
+        0.0,
+        -0.2
+      ],
+      "reference_initial": [
+        0.019002922266926122,
+        0.0,
+        0.3,
+        -0.012680157129439698,
+        0.0,
+        -0.2
+      ],
+      "candidate_final": [
+        -0.013094405590191552,
+        0.0013067417689345113,
+        0.2541635143456947,
+        -0.0008233346711273038,
+        0.0013856209023540426,
+        -0.17077166490577517
+      ],
+      "reference_final": [
+        -0.013094405590191581,
+        0.0013067417689345132,
+        0.25416351434569473,
+        -0.0008233346711262519,
+        0.00138562090235404,
+        -0.17077166490577506
+      ],
+      "candidate_loss": 0.0006553423022876181,
+      "reference_loss": 0.0006553423022876593,
+      "candidate_theta_gradient": [
+        0.009001673790166953,
+        -0.0002394808607015347,
+        4.375114858605882
+      ],
+      "reference_theta_gradient": [
+        0.009001673790174289,
+        -0.00023948086070167058,
+        4.3751148586091135
+      ],
+      "trajectory_state_max_error": 1.0518929477454364e-15,
+      "theta_gradient_max_scaled_error": 6.011393571792757e-13,
+      "quad_vs_original_short_state_max_error": 6.938893903907228e-18,
+      "sampled_margin_bounds": [
+        -0.0139511345500159,
+        0.018
+      ],
+      "sampled_liquidity_bounds": [
+        0.03492104987191004,
+        0.03511652504498064
+      ],
+      "boundary_range_per_cell": [
+        0.00014619330710175936,
+        9.736279461622637e-05
+      ]
+    }
+  ],
+  "schema": "hcsn-liquidity-field-finite-cpu-qualification-v1",
+  "status": "pass",
+  "protocol": {
+    "schema": "hcsn-liquidity-field-protocol-v1",
+    "scope": "Candidate one-dimensional liquidity-conditioned binary64 operator; seven other physical parameters frozen. Finite CPU qualification precedes any GPU experiment.",
+    "physical_order": [
+      "r",
+      "delta",
+      "tax",
+      "coupon",
+      "principal",
+      "sigma",
+      "liquidity",
+      "maturity"
+    ],
+    "fixed_center_binary64": [
+      0.08,
+      0.02,
+      0.27,
+      6.390000000000001,
+      61.68,
+      0.23,
+      0.035,
+      1
+    ],
+    "variable_physical_coordinate": 6,
+    "liquidity_bounds": [
+      0.0345,
+      0.0355
+    ],
+    "margin_bounds": [
+      -1,
+      0.3
+    ],
+    "liquidity_degree": 6,
+    "liquidity_nodes": 7,
+    "node_rule": "Gauss-Chebyshev cos((2k+1)*pi/14); map to binary64 ell, then use its actual normalized coordinate in the interpolation matrix",
+    "normalization": "mid=(lo+hi)/2; half=max(mid-lo,hi-mid); t=(ell-mid)/half; JSON and hex recorded.",
+    "state_degree": 32,
+    "state_scale": 0.3,
+    "table_shape": [
+      7,
+      64
+    ],
+    "table_columns": {
+      "b": [
+        0,
+        1
+      ],
+      "rho": [
+        1,
+        2
+      ],
+      "P": [
+        2,
+        33
+      ],
+      "Q": [
+        33,
+        64
+      ]
+    },
+    "coefficient_meaning": "b=log(B/B0), rho=s/M_inf, P_k=a_(k+2)*.3^k, Q_k=-m_(k+2)/M_inf*.3^k for k=0..30; a_n is normalized E/B coefficient, m_n debt M coefficient.",
+    "channels": "u=x_+/.3; A=x_+^2*P. R(x>0)=1-rho-rho*x+x^2*Q; R(x<=0)=1-rho*exp(x). Shared rho forces joint C1 in ell,x.",
+    "output_order": [
+      "b",
+      "A",
+      "R"
+    ],
+    "reference": "Independent per-query closed_model and original 16-point Green quadrature, exact liquidation formula for x<=0. No table/state-series coefficients used by reference.",
+    "qualification": {
+      "seed": 2026121462,
+      "liquidity_grid_count": 41,
+      "margins": [
+        -1,
+        -0.8,
+        -0.5,
+        -0.35,
+        -0.2,
+        -0.100001,
+        -0.1,
+        -0.08,
+        -0.02,
+        -0.0001,
+        -1e-08,
+        -1e-12,
+        0,
+        1e-14,
+        1e-12,
+        1e-10,
+        1e-08,
+        1e-06,
+        0.0001,
+        0.001,
+        0.01,
+        0.03,
+        0.05,
+        0.08,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ],
+      "random_points": 257,
+      "complex_step": 1e-28,
+      "finite_difference_liquidity_step": 1e-08,
+      "finite_difference_margin_step": 1e-06,
+      "finite_difference_liquidity_count": 17,
+      "finite_difference_margins": [
+        -0.2,
+        0.04
+      ],
+      "c1_epsilon": 1e-09
+    },
+    "short_dynamics": {
+      "theta": [
+        0.2,
+        0.7,
+        0.0004
+      ],
+      "theta_order": [
+        "coupling_weight",
+        "adaptation_rate",
+        "liquidity_amplitude"
+      ],
+      "relative_initial": [
+        0.018,
+        0,
+        0.3,
+        -0.012,
+        0,
+        -0.2
+      ],
+      "initial_policies": [
+        "fixed_a",
+        "fixed_x"
+      ],
+      "profiles": [
+        {
+          "name": "original_short",
+          "duration": 0.2,
+          "steps": 64
+        },
+        {
+          "name": "planned_dynamic_workload",
+          "duration": 0.24,
+          "steps": 12
+        }
+      ],
+      "terminal_target": [
+        0.01,
+        0.003,
+        0.25,
+        -0.02,
+        0.004,
+        -0.15
+      ],
+      "terminal_weights": [
+        1,
+        2,
+        0.05,
+        2,
+        2,
+        0.05
+      ],
+      "parameter_gradient": "Complex-step complete discrete RK4 in w,eta,amp including initial policy; no optimizer/reverse-BP claim."
+    },
+    "budgets": {
+      "node_fit_scaled": 1e-12,
+      "value_scaled": 1e-11,
+      "margin_jacobian_scaled": 5e-10,
+      "liquidity_jacobian_scaled": 2e-08,
+      "near_call_relative": 2e-09,
+      "finite_difference_scaled": 3e-07,
+      "c1_near_value_scaled": 1e-08,
+      "c1_near_jacobian_scaled": 2e-07,
+      "short_trajectory_state_atol": 5e-10,
+      "short_parameter_gradient_scaled": 2e-07,
+      "old_short_reference_atol": 5e-10
+    },
+    "acceptance": "Freeze source/table/protocol; preserve first failure without changing degree, nodes, points, tolerances or trajectories to manufacture pass.",
+    "excluded": [
+      "uniform approximation error proof",
+      "full pricing or eight-physical-parameter gradient qualification",
+      "adaptive cycle proof",
+      "whole-path domain guarantee",
+      "FP32",
+      "native HIA",
+      "training",
+      "speed or energy advantage"
+    ],
+    "approximation_layers": [
+      "degree6 liquidity interpolation",
+      "degree32 positive-state truncation",
+      "binary64 table generation/evaluation",
+      "financial-reference arithmetic"
+    ]
+  },
+  "sources": {
+    "research/hcsn_free_boundary_20261214/liquidity_field_check.py": "a983114000648a239303dfd74ee4acbef38e754f564526e0be008a5d616d70dc",
+    "research/hcsn_free_boundary_20261214/liquidity_field_protocol_v1.json": "3b228125400093e517cb2f6d1fa4601b5420e231d04e190979153256260f59f3",
+    "research/hcsn_free_boundary_20261214/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "research/hcsn_free_boundary_20261214/liquidity_field_strict.py": "dcf3f7bad1459b14d90a9ce6ff3663e01cc2d7c1f295602a30424d54c766ec82",
+    "research/hcsn_free_boundary_20261214/liquidity_field_build.py": "bc678edd3c5069cb69c833386b29e9a06d2ec41f34b13630bd8bb35b4dbb7328",
+    "research/hcsn_free_boundary_20261214/numpy_contact_reference.py": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149",
+    "research/hcsn_free_boundary_20261214/adaptive_cycle_reference.py": "08f1ca26e0bd3a3519e4d76a17d6727512fbce841246488ea2ff1a89f907e1d7",
+    "research/hcsn_free_boundary_20261214/adaptive_cycle_protocol_v1.json": "2cca40da88adefa5b8020ca512dc6409e47851adb0a7e8cb56ea7c973e290df1",
+    "research/hcsn_free_boundary_20261214/adaptive_boundary_reference.py": "888a7088f9deb8a4b7148b2f7eaffff8df32cc230aac2f1a2ede01ee9f1afd16",
+    "research/hcsn_free_boundary_20261214/adaptive_boundary_protocol_v1.json": "36aa99beabd06f7f1555ca9ab7cdd924cd953e10bc608f97b881bb48c14b4ab5",
+    "research/hcsn_free_boundary_20261214/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "elapsed_seconds": 2.8875664899987896,
+  "torch_runtime_executed": false,
+  "optimizer_steps": 0,
+  "uniform_error_proved": false,
+  "full_eight_parameter_gradient_api": false
+}

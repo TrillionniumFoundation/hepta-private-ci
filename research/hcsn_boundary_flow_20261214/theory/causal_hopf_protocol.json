@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-hcsn-single-family-hopf-protocol-v1",
+  "scope": "First Lyapunov coefficient for the already enclosed primary clean four-state spectral crossing; no parameter selection or nonlinear trajectory claim",
+  "family": {
+    "eta": 0.7,
+    "receiver_ratio": 2.0,
+    "boundary_amplitude": 0.0004,
+    "equilibrium_margin": 0.05,
+    "graph": [
+      [
+        1.0
+      ]
+    ],
+    "drive": "v=-gain*equilibrium_margin"
+  },
+  "source_sha256": {
+    "theory/causal_linearization_protocol.json": "204bb7406841056c883d8cb1799ae1796c5af58939440c48681ef101440bf32f",
+    "theory/causal_linearization_probe.py": "c6becc8ce0e68eb9dcacafbdf4f3b66b387392b5c7d7939581f4de3a12049249",
+    "theory/causal_linearization_v1.json": "8dc0bcec4be693e3a70590e656c926bef100e2ee2d3530b8f2aa13acc85f0feb",
+    "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "critical_parameter_policy": "Use the exact rational root interval already reported for eta=.7 and ratio=2; do not reselect the family using the Lyapunov coefficient",
+  "normalization": "A*q=i*omega*q; norm(q,2)=1; q_x is real positive; p conjugate transpose times q equals 1; A transpose times p=-i*omega*p",
+  "multilinear_convention": "B=D^2 f, C=D^3 f with no factorial factors; f(y)=A*y+B(y,y)/2+C(y,y,y)/6+... ",
+  "coefficient": "l1=Re[p^*(C(q,q,qbar)-2 B(q,A^-1 B(q,qbar))+B(qbar,(2 i omega I-A)^-1 B(q,q)))]/(2 omega)",
+  "proof": {
+    "arithmetic": "outward rational real and complex intervals",
+    "fraction_bits": 192,
+    "exp_taylor_degree": 24,
+    "square_root": "integer-square-root outward rational enclosure",
+    "linear_solve": "complex interval Gaussian elimination with nonzero pivot enclosures",
+    "nonlinear_derivatives": "explicit polynomial and liquidity chain derivatives up to third order, at the positive-margin core equilibrium"
+  },
+  "independent_numeric_check": {
+    "decimal_precisions": [
+      80,
+      120
+    ],
+    "derivatives": "mpmath direct multivariate differentiation of a separately evaluated local x,z field",
+    "critical_gain": "high-precision root inside the retained interval",
+    "sign_not_preselected": true
+  },
+  "budgets": {
+    "high_precision_l1_absolute_difference": 1e-40,
+    "normalization_and_eigenvector_residual": 1e-60,
+    "all_high_precision_tensors_inside_rational_intervals": true,
+    "l1_rational_interval_excludes_zero": true
+  },
+  "claim_boundary": "A nonzero l1 together with the existing transverse spectral crossing gives a local Hopf result for the exact field. It does not establish a global attracting cycle, threshold crossing x=0, refractory behavior, arbitrary-input robustness or task quality.",
+  "frozen_before_execution": true
+}

@@ -13,6 +13,19 @@
 #[allow(clippy::large_enum_variant)]
 mod canonical;
 
+mod cell_ndu_selection;
+
+pub use cell_ndu_selection::CellNduCandidateEvidenceV1;
+pub use cell_ndu_selection::CellNduEvaluationReceiptV1;
+pub use cell_ndu_selection::CellNduEvaluationRequestV1;
+pub use cell_ndu_selection::CellNduExecutionReceiptV1;
+pub use cell_ndu_selection::CellNduSelectionDecisionV1;
+pub use cell_ndu_selection::CellNduSelectionErrorV1;
+pub use cell_ndu_selection::CellSelectionTokenV1;
+pub use cell_ndu_selection::evaluate_cell_ndu_v1;
+pub use cell_ndu_selection::execute_cell_ndu_v1;
+pub use cell_ndu_selection::select_cell_ndu_v1;
+
 pub use canonical::AdvisoryDecisionReceiptV1;
 pub use canonical::AdvisoryDecisionV1;
 pub use canonical::CanonicalBudgetV1;
@@ -47,7 +60,12 @@ pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
 mod cell_circuit_route;
+mod cell_composite_current;
 mod evaluated_shadow;
+mod generation_episode;
+#[cfg(test)]
+pub(crate) mod generation_episode_test_support;
+mod memory_head_candidate;
 mod ndu_stochastic_admission;
 mod neuron_observation;
 mod neuron_runtime;
@@ -57,6 +75,10 @@ pub use cell_circuit_route::CellCircuitBranchV1;
 pub use cell_circuit_route::CellCircuitDecisionV1;
 pub use cell_circuit_route::CellCircuitRouteErrorV1;
 pub use cell_circuit_route::CellCircuitRoutePolicyV1;
+pub use cell_composite_current::CellCompositeCurrentErrorV1;
+pub use cell_composite_current::CellCompositeLoadRequestV1;
+pub use cell_composite_current::CellCompositeReadReceiptV1;
+pub use cell_composite_current::SelectedCellCompositeV1;
 pub use evaluated_shadow::EvaluatedShadowError;
 pub use evaluated_shadow::EvaluatedShadowReceiptV1;
 pub use evaluated_shadow::EvaluatedShadowRequestV1;
@@ -64,12 +86,28 @@ pub use evaluated_shadow::evaluated_candidate_signing_payload_v1;
 pub use evaluated_shadow::evaluated_candidate_signing_payload_v2;
 pub use evaluated_shadow::evaluated_shadow_production_decision_v2;
 pub use evaluated_shadow::run_evaluated_shadow_v1;
+pub use generation_episode::FrozenGenerationEpisodeInputV1;
+pub use generation_episode::FrozenGenerationEpisodeV1;
+pub use generation_episode::GenerationEpisodeErrorV1;
+pub use generation_episode::GenerationEpisodeEvidenceV1;
+pub use generation_episode::append_generation_outcome_credit_v1;
+pub use generation_episode::append_generation_outcome_v1;
+pub use memory_head_candidate::MemoryHeadCandidateContextV1;
+pub use memory_head_candidate::MemoryHeadCandidateErrorV1;
+pub use memory_head_candidate::MemoryHeadCandidateRequestV1;
+pub use memory_head_candidate::PreparedMemoryHeadCandidateV1;
+pub use memory_head_candidate::memory_head_candidate_signing_payload_v1;
+pub use memory_head_candidate::prepare_memory_head_candidate_v1;
 pub use outcome_credit_v2::ObservedOutcomeRequestV2;
 pub use outcome_credit_v2::OutcomeCreditClosureErrorV2;
 pub use outcome_credit_v2::OutcomeCreditClosureReceiptV2;
 pub use outcome_credit_v2::OutcomeCreditClosureRequestV2;
+pub use outcome_credit_v2::OutcomeCreditHistoryReceiptV1;
+pub use outcome_credit_v2::OutcomeCreditHistoryRequestV1;
+pub use outcome_credit_v2::OutcomeCreditHistoryStateV1;
 pub use outcome_credit_v2::append_observed_outcome_v2;
 pub use outcome_credit_v2::append_outcome_credit_v2;
+pub use outcome_credit_v2::read_outcome_credit_history_v1;
 
 mod objective_run;
 
@@ -83,12 +121,33 @@ pub use objective_run::ObjectiveRunError;
 pub use objective_run::PublishedObjectiveRunV1;
 pub use objective_run::compile_and_publish_objective_run_v1;
 
+mod learning_decision;
+mod learning_decision_types;
 mod plasticity_product;
+
+pub use learning_decision::complete_authenticated_learning_decision_v1;
+pub use learning_decision::learning_decision_inventory_v1;
+pub use learning_decision::learning_decision_plan_digest_v1;
+pub use learning_decision::learning_decision_signing_payload_v1;
+pub use learning_decision_types::LearningAttemptPhaseV1;
+pub use learning_decision_types::LearningAttemptStatusV1;
+pub use learning_decision_types::LearningAttemptV1;
+pub use learning_decision_types::LearningCandidateResultV1;
+pub use learning_decision_types::LearningCycleDispositionV1;
+pub use learning_decision_types::LearningDecisionAttestationsV1;
+pub use learning_decision_types::LearningDecisionErrorV1;
+pub use learning_decision_types::LearningDecisionInputV1;
+pub use learning_decision_types::LearningDecisionPinsV1;
+pub use learning_decision_types::LearningDecisionPlanV1;
+pub use learning_decision_types::LearningDecisionReceiptV1;
+pub use learning_decision_types::LearningDecisionSummaryV1;
+pub use learning_decision_types::LearningStopV1;
 
 pub use plasticity_product::AnchoredPlasticityWriterErrorV1;
 pub use plasticity_product::AnchoredPlasticityWriterV1;
 pub use plasticity_product::CandidateEvaluationAdmissionV1;
 pub use plasticity_product::ParameterPlasticityDispositionV1;
+pub use plasticity_product::ParameterPlasticityProductBindingV1;
 pub use plasticity_product::ParameterPlasticityProductErrorV1;
 pub use plasticity_product::ParameterPlasticityProductReceiptV1;
 pub use plasticity_product::ParameterPlasticityProductRequestV1;
@@ -97,7 +156,10 @@ pub use plasticity_product::PlasticityAnchorCommitterV1;
 pub use plasticity_product::PlasticityWriterStateV1;
 pub use plasticity_product::no_change_disposition_signing_payload_v1;
 pub use plasticity_product::plasticity_admission_signing_payload_v1;
+pub use plasticity_product::plasticity_admission_signing_payload_v2;
 pub use plasticity_product::propose_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::replay_authenticated_parameter_plasticity_v1;
+pub use plasticity_product::validate_authenticated_parameter_plasticity_v1;
 
 mod topology_canary_product;
 mod topology_product;
@@ -148,6 +210,7 @@ pub use capability_snapshot::CapabilitySnapshotRequestV2;
 pub use capability_snapshot::CapabilitySnapshotV2;
 
 mod prompt_pipeline;
+mod prompt_product_v3;
 
 pub use prompt_pipeline::PreparedPromptContextV1;
 pub use prompt_pipeline::PreparedPromptDeliveryV1;
@@ -160,11 +223,14 @@ pub use prompt_pipeline::PromptSerializationProofV1;
 pub use prompt_pipeline::compile_exercised_prompt_context_v1;
 pub use prompt_pipeline::observe_prompt_delivery_v1;
 pub use prompt_pipeline::prepare_prompt_delivery_v1;
+mod prompt_pipeline_tokenizer;
+pub use prompt_pipeline_tokenizer::prepare_prompt_delivery_with_tokenizer_v1;
 
 mod ndu_snapshot;
 mod pipeline_v2;
 mod pipeline_v3;
 mod prompt_delivery;
+mod provider_bound_prompt;
 
 pub use ndu_snapshot::NduSnapshotRefError;
 pub use ndu_snapshot::NduSnapshotRefV1;
@@ -180,6 +246,23 @@ pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;
 pub use prompt_delivery::compile_prompt_registry_v2;
+pub use provider_bound_prompt::PreparedProviderBoundPromptV2;
+pub use provider_bound_prompt::ProviderBoundPromptErrorV2;
+pub use provider_bound_prompt::ProviderBoundPromptPrepareRequestV2;
+pub use provider_bound_prompt::ProviderRequestBuilderV2;
+pub use provider_bound_prompt::ProviderRequestMaterializationV2;
+pub use provider_bound_prompt::prepare_provider_bound_prompt_v2;
+
+pub use prompt_product_v3::PreparedPromptDeliveryV3;
+pub use prompt_product_v3::PromptExactTokenizerV3;
+pub use prompt_product_v3::PromptExecutionProfileV3;
+pub use prompt_product_v3::PromptProductV3Error;
+pub use prompt_product_v3::PromptRegistryCompilationRequestV3;
+pub use prompt_product_v3::PromptRegistryCompiledContextV3;
+pub use prompt_product_v3::PromptTokenizerIdentityV3;
+pub use prompt_product_v3::compile_prompt_registry_v3;
+pub use prompt_product_v3::observe_prompt_delivery_v3;
+pub use prompt_product_v3::prepare_prompt_delivery_v3;
 
 mod pipeline;
 

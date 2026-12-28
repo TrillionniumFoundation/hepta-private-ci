@@ -296,3 +296,6 @@ fn live_revocation_frontier_blocks_previously_signed_write() {
         ))
     ));
 }
+
+#[path = "owner_current_tests.rs"]
+mod current_tests;

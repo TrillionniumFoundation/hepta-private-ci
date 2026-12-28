@@ -1,0 +1,56 @@
+{
+  "schema": "hcsn-vectorized-gpu-frozen-source-v1",
+  "request_id": "hcsn-vectorized-contact-gpu-20261214-v1",
+  "harness_sha256": "f0356135185e516cdb8b77821d58c4265f74d06d2061003a1a6f7821bcbe2baa",
+  "harness_bytes": 74536,
+  "sources": {
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693",
+    "research/hcsn_free_boundary_20261214/vectorized_contact.py": "c8b41ad4c42366e898b40e7bab86765a6d7c9a8a7d1288d4053502d0da0f31b8",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "research/hcsn_free_boundary_20261214/log_margin_transport.py": "cf1a2563d3ccfa6970cf3d3d3fbfe1d3ba3eec104fb40adba6a56e387b3516aa",
+    "research/hcsn_free_boundary_20261214/verify_log_margin_transport.py": "6fd113dc6893ab8be13d79612b26b26cfe4647afeba96ee294817f514ab573a1",
+    "research/hcsn_free_boundary_20261214/LOG_MARGIN_PROTOCOL_ZH.md": "b71545f1b616abfb093ea3a99c05273f9cfdaa6881b799bdfc0decda509b973a"
+  },
+  "protocol": {
+    "version": "hcsn-vectorized-cuda-v1",
+    "dtype": "float64",
+    "device": "cuda:0",
+    "accelerator": "T4",
+    "seed": 2026121404,
+    "warmup_rounds": 3,
+    "timed_rounds": 6,
+    "point_batches": [
+      32,
+      256
+    ],
+    "preparation_batches": [
+      8,
+      256
+    ],
+    "recurrent_batch": 128,
+    "recurrent_steps": 12,
+    "recurrent_hidden_units": 8,
+    "science_budget_seconds": 180,
+    "timing": "perf_counter around full eager call and CUDA synchronize; interleaved deterministic variant rotation",
+    "setup_policy": "coefficient/model preparation is inside every complete contact and recurrent forward/backward call; separate preparation-only forward observations also retained",
+    "recurrent_objective": "same fixed weights, ordinary trainable readout, squared task loss and readout ridge penalty; gradients for all independent parameters; no optimizer update or training quality claim",
+    "thresholds": {
+      "boundary_absolute": 1e-10,
+      "other_values_absolute": 1e-12,
+      "jacobian_scaled": 1e-09,
+      "near_call_relative": 1e-10,
+      "recurrent_features_absolute": 1e-11,
+      "recurrent_gradient_scaled": 1e-09
+    },
+    "timing_scope": "single owned GPU session, six samples per variant; not a throughput guarantee or training speedup claim",
+    "baseline_harness_sha256": "404d5d62f5d0962ed49cb9e97e47f733aea8fa93f08b5fb72f90fd713f834e01",
+    "candidate_frozen_sha256": "c8b41ad4c42366e898b40e7bab86765a6d7c9a8a7d1288d4053502d0da0f31b8",
+    "cpu_preflight": "12 points per degree plus scalar/shared broadcasting and FP32 rejection; same thresholds",
+    "cpu_transport": "unmodified frozen verifier, 45 second subprocess cap; separate CPU receipt",
+    "wider_domain_baseline": "degree16 is never evaluated outside [-.08,.08]; polynomial32 is used on the wider degree32 domain",
+    "variant_order": "cyclic rotation, same three warmups and six timed repetitions; not complete counterbalancing for four/five variants"
+  },
+  "science_executed_at_freeze": false
+}

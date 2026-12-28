@@ -1,6 +1,7 @@
 use std::fmt;
 
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::ReleaseId;
 use codex_hepta_memory::H7SignedArtifactEnvelope;
@@ -19,6 +20,8 @@ use crate::ProductionRecoveryDecision;
 pub const SUPERVISORD_CONTROL_SCHEMA_VERSION: u32 = 2;
 pub const MAX_SUPERVISORD_CONTROL_FRAME_BYTES: u64 = 65_536;
 pub const MAX_SUPERVISORD_ROSTER: u16 = 256;
+pub(crate) const MAX_SUPERVISORD_ROSTER_BYTES: usize = 1_048_576;
+pub(crate) const MAX_SUPERVISORD_ROSTER_PAGE_REQUESTS: usize = 16;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -56,6 +59,19 @@ impl SupervisordRequest {
                     Err(SupervisordRequestValidationError::InvalidRequest)
                 }
             }
+            SupervisordMethod::RosterPage { limit, cursor } => {
+                if !(1..=MAX_SUPERVISORD_ROSTER).contains(limit)
+                    || cursor.as_ref().is_some_and(|cursor| {
+                        cursor.snapshot.limit != *limit
+                            || cursor.snapshot.total_agents == 0
+                            || cursor.snapshot.total_agents > *limit
+                    })
+                {
+                    Err(SupervisordRequestValidationError::InvalidRequest)
+                } else {
+                    Ok(())
+                }
+            }
             SupervisordMethod::Start { fence, .. }
             | SupervisordMethod::Drain { fence }
             | SupervisordMethod::Stop { fence }
@@ -86,6 +102,11 @@ pub enum SupervisordMethod {
     Health,
     Roster {
         limit: u16,
+    },
+    /// Continuation of one bounded, read-only snapshot. No authority is cached.
+    RosterPage {
+        limit: u16,
+        cursor: Option<SupervisordRosterCursor>,
     },
     Snapshot {
         agent_id: AgentId,
@@ -321,6 +342,22 @@ impl SupervisordControlFence {
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
+pub struct SupervisordRosterSnapshot {
+    pub supervisor_epoch: SupervisorEpoch,
+    pub sha256: Sha256Digest,
+    pub limit: u16,
+    pub total_agents: u16,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SupervisordRosterCursor {
+    pub snapshot: SupervisordRosterSnapshot,
+    pub after_agent_id: AgentId,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct SupervisordResponse {
     pub schema_version: u32,
     pub request_id: u64,
@@ -333,6 +370,11 @@ pub enum SupervisordPayload {
     Health(SupervisordHealth),
     Roster {
         agents: Vec<SupervisordAgentStatus>,
+    },
+    RosterPage {
+        snapshot: SupervisordRosterSnapshot,
+        agents: Vec<SupervisordAgentStatus>,
+        next_cursor: Option<SupervisordRosterCursor>,
     },
     Agent(SupervisordAgentStatus),
     ReleaseSelection {
@@ -462,7 +504,10 @@ mod tests {
 
     #[test]
     fn exact_v2_mutation_request_json_is_frozen() {
-        let request = SupervisordRequest::new(41, SupervisordMethod::Restart { fence: fence() });
+        let request = SupervisordRequest::new(
+            /*request_id*/ 41,
+            SupervisordMethod::Restart { fence: fence() },
+        );
         let encoded = serde_json::to_string(&request).expect("serialize request");
         assert_eq!(
             encoded,
@@ -479,7 +524,7 @@ mod tests {
     #[test]
     fn exact_v2_upgrade_and_success_payload_json_are_frozen() {
         let request = SupervisordRequest::new(
-            42,
+            /*request_id*/ 42,
             SupervisordMethod::Upgrade {
                 fence: fence(),
                 release_id: ReleaseId::parse("agentd-v2").expect("fixed release"),
@@ -604,7 +649,10 @@ mod tests {
 
     #[test]
     fn request_validation_rejects_schema_identity_and_incoherent_fences() {
-        let mut request = SupervisordRequest::new(1, SupervisordMethod::Drain { fence: fence() });
+        let mut request = SupervisordRequest::new(
+            /*request_id*/ 1,
+            SupervisordMethod::Drain { fence: fence() },
+        );
         assert_eq!(request.validate(), Ok(()));
         request.schema_version = 1;
         assert_eq!(
@@ -621,7 +669,11 @@ mod tests {
         let mut incoherent = fence();
         incoherent.runtime_generation = None;
         assert_eq!(
-            SupervisordRequest::new(2, SupervisordMethod::Drain { fence: incoherent }).validate(),
+            SupervisordRequest::new(
+                /*request_id*/ 2,
+                SupervisordMethod::Drain { fence: incoherent }
+            )
+            .validate(),
             Err(SupervisordRequestValidationError::InvalidRequest)
         );
     }
@@ -629,7 +681,7 @@ mod tests {
     #[test]
     fn strict_wire_rejects_unknown_fields_and_bad_typed_identities() {
         let valid = serde_json::to_value(SupervisordRequest::new(
-            7,
+            /*request_id*/ 7,
             SupervisordMethod::Restart { fence: fence() },
         ))
         .expect("serialize request");
@@ -655,7 +707,7 @@ mod tests {
         }
 
         let mut bad_release = serde_json::to_value(SupervisordRequest::new(
-            8,
+            /*request_id*/ 8,
             SupervisordMethod::Upgrade {
                 fence: fence(),
                 release_id: ReleaseId::parse("agentd-v2").expect("fixed release"),

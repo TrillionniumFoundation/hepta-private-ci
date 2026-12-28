@@ -1,0 +1,381 @@
+{
+  "schema": "hcsn-event-mass-memory-v1",
+  "scope": "Separate observation-event mass from elapsed physical time in a diagnostic.\n\nThis changes the recurrence, not merely its weights. The supplied binary mark\nspecifies event mass; it is not an endogenous free-boundary spike detector.\n",
+  "protocol": {
+    "schema": "hcsn-event-mass-protocol-v1",
+    "declared_before_execution_utc": "2026-12-14T06:20:23.218443+00:00",
+    "scope": "Post hoc structural repair hypothesis; fixed prior programmed weights, fresh data seeds, no refitting or selection; event mark is externally provided.",
+    "data_seeds": [
+      2026121431,
+      2026121432,
+      2026121433
+    ],
+    "rows": 512,
+    "max_prediction_error": 2e-05,
+    "conditions": [
+      {
+        "name": "normal",
+        "length": 12,
+        "dt": [
+          0.5,
+          1.5
+        ],
+        "noise": 0.02
+      },
+      {
+        "name": "long",
+        "length": 96,
+        "dt": [
+          0.5,
+          6.0
+        ],
+        "noise": 0.02
+      },
+      {
+        "name": "noise",
+        "length": 24,
+        "dt": [
+          0.5,
+          1.5
+        ],
+        "noise": 0.1
+      },
+      {
+        "name": "small_dt",
+        "length": 12,
+        "dt": [
+          0.0001,
+          0.0003
+        ],
+        "noise": 0.02
+      },
+      {
+        "name": "mixed_small_dt",
+        "length": 96,
+        "dt": [
+          0.0001,
+          6.0
+        ],
+        "noise": 0.02
+      },
+      {
+        "name": "zero_dt_events",
+        "length": 12,
+        "dt": [
+          0,
+          0
+        ],
+        "noise": 0.02
+      }
+    ]
+  },
+  "completed": true,
+  "status": "pass",
+  "checks": {
+    "same_frozen_weights": true,
+    "all_event_mass_conditions_copy_observations": true,
+    "all_parameter_and_input_gradients_finite": true
+  },
+  "parameter_count": 218,
+  "gradient_update_count": 0,
+  "derivative_diagnostic_count": 1,
+  "frozen_weight_sha256": "435bc6dc22d45fa2b5203b2b0cc3fb195b9aabff71a961db8e2cf869a293b0d0",
+  "torch": "2.13.0+cpu",
+  "results": [
+    {
+      "condition": "normal",
+      "data_seed": 2026121431,
+      "event_mass": false,
+      "mse": 0.0004021585134642054,
+      "oracle_mse": 0.0004021600031327648,
+      "max_prediction_minus_oracle": 3.819982860253646e-06
+    },
+    {
+      "condition": "normal",
+      "data_seed": 2026121431,
+      "event_mass": true,
+      "mse": 0.00040215851365736047,
+      "oracle_mse": 0.0004021600031327648,
+      "max_prediction_minus_oracle": 3.819982860253646e-06
+    },
+    {
+      "condition": "normal",
+      "data_seed": 2026121432,
+      "event_mass": false,
+      "mse": 0.00043601581823404437,
+      "oracle_mse": 0.0004360190921049945,
+      "max_prediction_minus_oracle": 3.84829982080781e-06
+    },
+    {
+      "condition": "normal",
+      "data_seed": 2026121432,
+      "event_mass": true,
+      "mse": 0.0004360158183376485,
+      "oracle_mse": 0.0004360190921049945,
+      "max_prediction_minus_oracle": 3.847995568628804e-06
+    },
+    {
+      "condition": "normal",
+      "data_seed": 2026121433,
+      "event_mass": false,
+      "mse": 0.0004007397329699023,
+      "oracle_mse": 0.00040074171226639206,
+      "max_prediction_minus_oracle": 3.6991569327682328e-06
+    },
+    {
+      "condition": "normal",
+      "data_seed": 2026121433,
+      "event_mass": true,
+      "mse": 0.00040073973309710787,
+      "oracle_mse": 0.00040074171226639206,
+      "max_prediction_minus_oracle": 3.699155220804329e-06
+    },
+    {
+      "condition": "long",
+      "data_seed": 2026121431,
+      "event_mass": false,
+      "mse": 0.0004205970767621038,
+      "oracle_mse": 0.0004205993034462226,
+      "max_prediction_minus_oracle": 3.6748594200997076e-06
+    },
+    {
+      "condition": "long",
+      "data_seed": 2026121431,
+      "event_mass": true,
+      "mse": 0.00042059707676602614,
+      "oracle_mse": 0.0004205993034462226,
+      "max_prediction_minus_oracle": 3.6748594200997076e-06
+    },
+    {
+      "condition": "long",
+      "data_seed": 2026121432,
+      "event_mass": false,
+      "mse": 0.00039910165767969425,
+      "oracle_mse": 0.0003991018601526435,
+      "max_prediction_minus_oracle": 3.773799349460205e-06
+    },
+    {
+      "condition": "long",
+      "data_seed": 2026121432,
+      "event_mass": true,
+      "mse": 0.0003991016577082424,
+      "oracle_mse": 0.0003991018601526435,
+      "max_prediction_minus_oracle": 3.773799349460205e-06
+    },
+    {
+      "condition": "long",
+      "data_seed": 2026121433,
+      "event_mass": false,
+      "mse": 0.0003874255991937152,
+      "oracle_mse": 0.00038742691350199655,
+      "max_prediction_minus_oracle": 3.696557771437625e-06
+    },
+    {
+      "condition": "long",
+      "data_seed": 2026121433,
+      "event_mass": true,
+      "mse": 0.00038742559916544615,
+      "oracle_mse": 0.00038742691350199655,
+      "max_prediction_minus_oracle": 3.696557771437625e-06
+    },
+    {
+      "condition": "noise",
+      "data_seed": 2026121431,
+      "event_mass": false,
+      "mse": 0.009766986359135763,
+      "oracle_mse": 0.009767044906555538,
+      "max_prediction_minus_oracle": 4.905418539813411e-06
+    },
+    {
+      "condition": "noise",
+      "data_seed": 2026121431,
+      "event_mass": true,
+      "mse": 0.009766986359820262,
+      "oracle_mse": 0.009767044906555538,
+      "max_prediction_minus_oracle": 4.905415758926779e-06
+    },
+    {
+      "condition": "noise",
+      "data_seed": 2026121432,
+      "event_mass": false,
+      "mse": 0.009651931798326952,
+      "oracle_mse": 0.009651952716187547,
+      "max_prediction_minus_oracle": 4.666162322530809e-06
+    },
+    {
+      "condition": "noise",
+      "data_seed": 2026121432,
+      "event_mass": true,
+      "mse": 0.00965193179670961,
+      "oracle_mse": 0.009651952716187547,
+      "max_prediction_minus_oracle": 4.666161966371263e-06
+    },
+    {
+      "condition": "noise",
+      "data_seed": 2026121433,
+      "event_mass": false,
+      "mse": 0.009668382158683656,
+      "oracle_mse": 0.00966842014795826,
+      "max_prediction_minus_oracle": 5.198677843987198e-06
+    },
+    {
+      "condition": "noise",
+      "data_seed": 2026121433,
+      "event_mass": true,
+      "mse": 0.009668382159474711,
+      "oracle_mse": 0.00966842014795826,
+      "max_prediction_minus_oracle": 5.198677843987198e-06
+    },
+    {
+      "condition": "small_dt",
+      "data_seed": 2026121431,
+      "event_mass": false,
+      "mse": 0.31748774248836575,
+      "oracle_mse": 0.00042786020089395063,
+      "max_prediction_minus_oracle": 1.016578118436004
+    },
+    {
+      "condition": "small_dt",
+      "data_seed": 2026121431,
+      "event_mass": true,
+      "mse": 0.00042785649780160246,
+      "oracle_mse": 0.00042786020089395063,
+      "max_prediction_minus_oracle": 3.7269389638883155e-06
+    },
+    {
+      "condition": "small_dt",
+      "data_seed": 2026121432,
+      "event_mass": false,
+      "mse": 0.32909855878125593,
+      "oracle_mse": 0.00041991155280340475,
+      "max_prediction_minus_oracle": 1.034051444472276
+    },
+    {
+      "condition": "small_dt",
+      "data_seed": 2026121432,
+      "event_mass": true,
+      "mse": 0.00041990975461687403,
+      "oracle_mse": 0.00041991155280340475,
+      "max_prediction_minus_oracle": 3.743209988193996e-06
+    },
+    {
+      "condition": "small_dt",
+      "data_seed": 2026121433,
+      "event_mass": false,
+      "mse": 0.3181183230398692,
+      "oracle_mse": 0.00040987179640162625,
+      "max_prediction_minus_oracle": 1.0283641069370142
+    },
+    {
+      "condition": "small_dt",
+      "data_seed": 2026121433,
+      "event_mass": true,
+      "mse": 0.0004098708997021474,
+      "oracle_mse": 0.00040987179640162625,
+      "max_prediction_minus_oracle": 3.7807143018486755e-06
+    },
+    {
+      "condition": "mixed_small_dt",
+      "data_seed": 2026121431,
+      "event_mass": false,
+      "mse": 0.0008035854083349875,
+      "oracle_mse": 0.0003682983742296828,
+      "max_prediction_minus_oracle": 0.4501319533127907
+    },
+    {
+      "condition": "mixed_small_dt",
+      "data_seed": 2026121431,
+      "event_mass": true,
+      "mse": 0.0003682971326926506,
+      "oracle_mse": 0.0003682983742296828,
+      "max_prediction_minus_oracle": 3.715011572813509e-06
+    },
+    {
+      "condition": "mixed_small_dt",
+      "data_seed": 2026121432,
+      "event_mass": false,
+      "mse": 0.0021997265214237795,
+      "oracle_mse": 0.00040106975483253837,
+      "max_prediction_minus_oracle": 1.168745963932597
+    },
+    {
+      "condition": "mixed_small_dt",
+      "data_seed": 2026121432,
+      "event_mass": true,
+      "mse": 0.0004010698314103814,
+      "oracle_mse": 0.00040106975483253837,
+      "max_prediction_minus_oracle": 3.620093911527178e-06
+    },
+    {
+      "condition": "mixed_small_dt",
+      "data_seed": 2026121433,
+      "event_mass": false,
+      "mse": 0.001728795406723954,
+      "oracle_mse": 0.000406903189085213,
+      "max_prediction_minus_oracle": 0.9966075087809239
+    },
+    {
+      "condition": "mixed_small_dt",
+      "data_seed": 2026121433,
+      "event_mass": true,
+      "mse": 0.00040689985991852436,
+      "oracle_mse": 0.000406903189085213,
+      "max_prediction_minus_oracle": 3.697060218854631e-06
+    },
+    {
+      "condition": "zero_dt_events",
+      "data_seed": 2026121431,
+      "event_mass": false,
+      "mse": 0.3318045204775816,
+      "oracle_mse": 0.0004135077453922155,
+      "max_prediction_minus_oracle": 1.0398782215461118
+    },
+    {
+      "condition": "zero_dt_events",
+      "data_seed": 2026121431,
+      "event_mass": true,
+      "mse": 0.0004135032905582416,
+      "oracle_mse": 0.0004135077453922155,
+      "max_prediction_minus_oracle": 3.713549068473654e-06
+    },
+    {
+      "condition": "zero_dt_events",
+      "data_seed": 2026121432,
+      "event_mass": false,
+      "mse": 0.32650906821180486,
+      "oracle_mse": 0.0004087045530851596,
+      "max_prediction_minus_oracle": 1.031078752514659
+    },
+    {
+      "condition": "zero_dt_events",
+      "data_seed": 2026121432,
+      "event_mass": true,
+      "mse": 0.00040870204593208815,
+      "oracle_mse": 0.0004087045530851596,
+      "max_prediction_minus_oracle": 3.7927134521886785e-06
+    },
+    {
+      "condition": "zero_dt_events",
+      "data_seed": 2026121433,
+      "event_mass": false,
+      "mse": 0.3485921302329777,
+      "oracle_mse": 0.0003934103005678995,
+      "max_prediction_minus_oracle": 1.0237300308537294
+    },
+    {
+      "condition": "zero_dt_events",
+      "data_seed": 2026121433,
+      "event_mass": true,
+      "mse": 0.00039340877963750737,
+      "oracle_mse": 0.0003934103005678995,
+      "max_prediction_minus_oracle": 3.7042361618055963e-06
+    }
+  ],
+  "sources": {
+    "research/hcsn_free_boundary_20261214/event_mass_memory.py": "9daf2cd6c4997a02c366c374a5a582f444f32aa7648fd19a15ac5c086154b718",
+    "research/hcsn_free_boundary_20261214/event_mass_protocol.json": "22068c4440ca80849aba34fcf40e19dc490551d74fb6c643555b048e79a04519",
+    "research/hcsn_free_boundary_20261214/programmed_memory_v1.json": "cd93c428f44e2aa2f2afead8b09cd5ed1fe80a442af714eabf407143db51964a",
+    "research/hcsn_free_boundary_20261214/programmed_memory.py": "2a9e93e13aa36a68a2505895e8e9911cbe6412fa19020dc4ef14ab988507e52d",
+    "research/hcsn_free_boundary_20261214/polynomial_contact.py": "954db98baf29a9ff55e0297561a6c0c0f5ec5f875e5f1e224f4fa9f305cc9693"
+  }
+}

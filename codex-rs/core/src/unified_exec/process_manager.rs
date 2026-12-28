@@ -50,6 +50,7 @@ use crate::unified_exec::UnifiedExecError;
 use crate::unified_exec::UnifiedExecProcessManager;
 use crate::unified_exec::WriteStdinInteractionEvent;
 use crate::unified_exec::WriteStdinRequest;
+use crate::unified_exec::approval_terminal::ExecApprovalTerminal;
 use crate::unified_exec::async_watcher::emit_exec_end_for_unified_exec;
 use crate::unified_exec::async_watcher::emit_failed_exec_end_for_unified_exec;
 use crate::unified_exec::async_watcher::spawn_exit_watcher;
@@ -375,6 +376,7 @@ fn fail_process_with_message(process: &UnifiedExecProcess, message: String) -> U
 #[allow(clippy::too_many_arguments)]
 async fn emit_failed_initial_exec_end_if_unstored(
     process_started_alive: bool,
+    exit_code: Option<i32>,
     context: &UnifiedExecContext,
     request: &ExecCommandRequest,
     cwd: PathUri,
@@ -383,6 +385,7 @@ async fn emit_failed_initial_exec_end_if_unstored(
     fallback_output: String,
     message: String,
     wall_time: Duration,
+    approval_terminal: Option<Arc<ExecApprovalTerminal>>,
 ) {
     if process_started_alive {
         return;
@@ -400,6 +403,8 @@ async fn emit_failed_initial_exec_end_if_unstored(
         fallback_output,
         message,
         wall_time,
+        exit_code,
+        approval_terminal,
     )
     .await;
 }
@@ -465,11 +470,41 @@ impl UnifiedExecProcessManager {
         }
     }
 
+    async fn check_process_admission(&self) -> Result<(), UnifiedExecError> {
+        let (removed, at_capacity) = {
+            let mut store = self.process_store.lock().await;
+            if store.processes.values().any(|entry| {
+                !entry.process.has_exited() && entry.process.failure_message().is_some()
+            }) {
+                return Err(UnifiedExecError::process_failed(
+                    "a retained process has no confirmed exit; new execution is refused"
+                        .to_string(),
+                ));
+            }
+            let removed = Self::prune_processes_if_needed(&mut store);
+            let at_capacity = store.processes.len() >= MAX_UNIFIED_EXEC_PROCESSES;
+            (removed, at_capacity)
+        };
+        if let Some(entry) = removed {
+            unregister_network_approval_for_entry(&entry).await;
+        }
+        if at_capacity {
+            return Err(UnifiedExecError::process_failed(
+                "process capacity is retained until an actual exit is observed".to_string(),
+            ));
+        }
+        Ok(())
+    }
+
     pub(crate) async fn exec_command(
         &self,
         request: ExecCommandRequest,
         context: &UnifiedExecContext,
     ) -> Result<ExecCommandToolOutput, UnifiedExecError> {
+        if let Err(error) = self.check_process_admission().await {
+            self.release_process_id(request.process_id).await;
+            return Err(error);
+        }
         let cwd = request.cwd.clone();
         let process = self
             .open_session_with_sandbox(&request, cwd.clone(), context)
@@ -597,6 +632,7 @@ impl UnifiedExecProcessManager {
             .await;
             emit_failed_initial_exec_end_if_unstored(
                 process_started_alive,
+                process.exit_code(),
                 context,
                 &request,
                 cwd.clone(),
@@ -605,6 +641,7 @@ impl UnifiedExecProcessManager {
                 text.clone(),
                 message.clone(),
                 wall_time,
+                process.approval_terminal(),
             )
             .await;
             self.release_process_id(request.process_id).await;
@@ -618,6 +655,7 @@ impl UnifiedExecProcessManager {
             .await;
             emit_failed_initial_exec_end_if_unstored(
                 process_started_alive,
+                process.exit_code(),
                 context,
                 &request,
                 cwd.clone(),
@@ -626,6 +664,7 @@ impl UnifiedExecProcessManager {
                 text.clone(),
                 message.clone(),
                 wall_time,
+                process.approval_terminal(),
             )
             .await;
             self.release_process_id(request.process_id).await;
@@ -690,6 +729,7 @@ impl UnifiedExecProcessManager {
             if let Err(message) = finish_result {
                 emit_failed_initial_exec_end_if_unstored(
                     process_started_alive,
+                    process.exit_code(),
                     context,
                     &request,
                     cwd.clone(),
@@ -698,6 +738,7 @@ impl UnifiedExecProcessManager {
                     text.clone(),
                     message.clone(),
                     wall_time,
+                    process.approval_terminal(),
                 )
                 .await;
                 self.release_process_id(request.process_id).await;
@@ -720,6 +761,7 @@ impl UnifiedExecProcessManager {
                 text.clone(),
                 exit,
                 wall_time,
+                process.approval_terminal(),
             )
             .await;
 
@@ -1495,6 +1537,14 @@ impl UnifiedExecProcessManager {
                 .map(|process| process.interaction_lock())
                 && let Ok(_interaction_guard) = interaction_lock.try_lock_owned()
             {
+                if !candidate_has_exited {
+                    if let Some(process) = candidate_process.as_ref() {
+                        process.terminate();
+                    }
+                    // Preserve the original owner while its existing waiter
+                    // settles. A cleanup request cannot free capacity by itself.
+                    return None;
+                }
                 return store.remove(process_id);
             }
             found_locked_exited_process |= candidate_has_exited
@@ -1535,18 +1585,28 @@ impl UnifiedExecProcessManager {
     }
 
     pub(crate) async fn terminate_all_processes(&self) {
-        let entries: Vec<ProcessEntry> = {
-            let mut processes = self.process_store.lock().await;
-            let entries: Vec<ProcessEntry> = processes
-                .processes
-                .drain()
-                .map(|(_, entry)| entry)
-                .collect();
-            processes.reserved_process_ids.clear();
-            entries
+        let (retained, removed) = {
+            let mut store = self.process_store.lock().await;
+            let ids = store.processes.keys().copied().collect::<Vec<_>>();
+            let mut retained = Vec::new();
+            let mut removed = Vec::new();
+            for id in ids {
+                if let Some(entry) = store.remove(id) {
+                    removed.push(entry);
+                } else if let Some(entry) = store.processes.get(&id) {
+                    retained.push(Arc::clone(&entry.process));
+                }
+            }
+            let retained_ids = store.processes.keys().copied().collect::<HashSet<_>>();
+            store
+                .reserved_process_ids
+                .retain(|id| retained_ids.contains(id));
+            (retained, removed)
         };
-
-        for entry in entries {
+        for process in retained {
+            process.terminate();
+        }
+        for entry in removed {
             unregister_network_approval_for_entry(&entry).await;
             entry.process.terminate();
         }

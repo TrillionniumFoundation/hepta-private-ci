@@ -19,6 +19,7 @@ single_version_override(
         "//patches:llvm_windows_mingw_compat.patch",
         "//patches:llvm_windows_msvc_header_parser.patch",
         "//patches:llvm_archive_current_owner.patch",
+        "//patches:llvm_musl_source_mirror.patch",
     ],
 )
 
@@ -356,6 +357,32 @@ crate.from_cargo(
 
 bazel_dep(name = "zstd", version = "1.5.7")
 
+# Match the AgentLoop BUILD target before resolving its optional workspace
+# dependencies into all_crate_deps().
+crate.annotation(
+    crate = "codex-hepta-agent-loop",
+    crate_features = [
+        "automation-effects",
+        "context-v2",
+        "taskflow-owner",
+        "managed-responses",
+        "responses-api",
+    ],
+    repositories = ["crates"],
+)
+
+# Resolve the explicit desktop variant's optional path dependency and features
+# on the Linux platforms that support the original authenticated owner transport.
+# The default Agentd Bazel library still does not enable this variant.
+crate.annotation(
+    crate = "codex-hepta-agentd",
+    crate_features_select = {
+        "aarch64-unknown-linux-gnu": ["desktop-objective-ui"],
+        "aarch64-unknown-linux-musl": ["desktop-objective-ui"],
+        "x86_64-unknown-linux-gnu": ["desktop-objective-ui"],
+        "x86_64-unknown-linux-musl": ["desktop-objective-ui"],
+    },
+)
 crate.annotation(
     # The Windows lint toolchain cannot reliably materialize blake3's native x86 assembly archives.
     crate = "blake3",
@@ -556,6 +583,52 @@ rama_dns_bindgen_env = """{
     "BINDGEN_EXTRA_CLANG_ARGS": "--target=%s --sysroot=/dev/null -nostdlibinc -isystem $(location @kernel_headers//:kernel_headers_directory) -isystem $(location @llvm//runtimes/glibc:glibc_headers_include_search_directory) -Xclang -internal-isystem -Xclang $(location @llvm//:builtin_resource_dir)/include",
     "LIBCLANG_PATH": "$(location @llvm-project//clang:libclang_interface_output)"
 }"""
+
+# Keep the pinned rustc_private/Clippy pair while adapting newer workspace
+# dependencies to stable syntax available in its nightly. Versions and semantics
+# remain fixed; the separate lint crate repository keeps its original graph.
+crate.annotation(
+    crate = "faster-hex",
+    patch_args = ["-p1"],
+    patches = ["//patches:faster_hex_nightly_cpuid_compat.patch"],
+    repositories = ["crates"],
+    version = "2.1.0",
+)
+crate.annotation(
+    crate = "lock_api",
+    patch_args = ["-p1"],
+    patches = ["//patches:lock_api_nightly_pointer_compat.patch"],
+    repositories = ["crates"],
+    version = "0.5.0",
+)
+crate.annotation(
+    crate = "matrix-sdk",
+    patch_args = ["-p1"],
+    patches = ["//patches:matrix_sdk_nightly_cfg_select_compat.patch"],
+    repositories = ["crates"],
+    version = "0.20.1",
+)
+crate.annotation(
+    crate = "matrix-sdk-crypto",
+    patch_args = ["-p1"],
+    patches = ["//patches:matrix_sdk_crypto_nightly_cfg_select_compat.patch"],
+    repositories = ["crates"],
+    version = "0.20.1",
+)
+crate.annotation(
+    crate = "parking_lot",
+    patch_args = ["-p1"],
+    patches = ["//patches:parking_lot_nightly_atomic_compat.patch"],
+    repositories = ["crates"],
+    version = "0.13.0",
+)
+crate.annotation(
+    crate = "parking_lot_core",
+    patch_args = ["-p1"],
+    patches = ["//patches:parking_lot_core_nightly_compat.patch"],
+    repositories = ["crates"],
+    version = "0.10.0",
+)
 
 # The argument-comment lint uses nightly-2025-09-18. Preserve initialized-prefix
 # access without enabling unstable library features on third-party crates.

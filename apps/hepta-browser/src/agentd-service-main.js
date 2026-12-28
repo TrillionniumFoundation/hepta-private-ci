@@ -8,6 +8,7 @@ import {
   ParentFinalUseAuthority,
 } from "./agentd-service.js";
 import { FileBrowserOperationJournal } from "./journal.js";
+import { runOwnedBrowserService } from "./service-lifecycle.js";
 import { BrowserProfileHost } from "./runtime.js";
 import {
   LinuxBubblewrapLauncher,
@@ -68,19 +69,26 @@ const driver = new SubprocessBrowserDriver({
 const journal = new FileBrowserOperationJournal(
   requiredAbsolutePath("HEPTA_BROWSER_JOURNAL_PATH"),
 );
+const driverCallTimeoutMs = optionalPositiveInteger(
+  "HEPTA_BROWSER_DRIVER_TIMEOUT_MS",
+  30_000,
+);
 const host = new BrowserProfileHost({
   driver,
   authority,
   journal,
-  driverCallTimeoutMs: optionalPositiveInteger(
-    "HEPTA_BROWSER_DRIVER_TIMEOUT_MS",
-    30_000,
-  ),
+  driverCallTimeoutMs,
 });
 const service = new BrowserAgentdService({ host, channel, authority });
 
 try {
-  await service.run();
+  await runOwnedBrowserService({
+    service,
+    channel,
+    host,
+    driver,
+    timeoutMs: driverCallTimeoutMs,
+  });
 } catch (error) {
   process.stderr.write(
     `hepta-browser Agentd service failed: ${String(error?.message ?? error)}\n`,

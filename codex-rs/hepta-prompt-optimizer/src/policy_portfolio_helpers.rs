@@ -21,6 +21,16 @@ struct PackageEvaluation {
     marginal_utility: FixedQ32,
 }
 
+struct PackageEvalContext<'a> {
+    selected: &'a BTreeSet<StableId>,
+    price_map: &'a BTreeMap<StableId, &'a PromptPricingReceiptV1>,
+    constraints: &'a ConstraintIndex,
+    interactions: &'a InteractionIndex,
+    missing_policy: PromptMissingInteractionPolicyV1,
+    budget: &'a PromptPortfolioBudgetV1,
+    used_tokens: u32,
+}
+
 fn validate_portfolio_inputs(
     pricing: &PromptPricingBatchV1,
     interactions: &PromptInteractionGraphV1,
@@ -48,7 +58,10 @@ fn validate_portfolio_inputs(
     }
     validate_identifier(&budget.portfolio_id, "portfolio")?;
     validate_nonzero_digest(interactions.candidate_set_digest, "candidate set")?;
-    validate_nonzero_digest(interactions.source_evidence_digest, "interaction source evidence")?;
+    validate_nonzero_digest(
+        interactions.source_evidence_digest,
+        "interaction source evidence",
+    )?;
     if pricing.candidate_set_digest != interactions.candidate_set_digest {
         return Err(PolicyError::CandidateSetDigestMismatch);
     }
@@ -57,10 +70,7 @@ fn validate_portfolio_inputs(
 }
 
 fn validate_factor_id_list(factor_ids: &[StableId]) -> Result<(), PolicyError> {
-    if factor_ids
-        .windows(2)
-        .any(|pair| pair[0] >= pair[1])
-    {
+    if factor_ids.windows(2).any(|pair| pair[0] >= pair[1]) {
         return Err(PolicyError::NonCanonicalFactorOrder);
     }
     let mut seen = BTreeSet::new();
@@ -93,7 +103,11 @@ fn index_prices<'a>(
 fn validate_interaction_graph(
     graph: &PromptInteractionGraphV1,
 ) -> Result<InteractionIndex, PolicyError> {
-    let known = graph.candidate_factor_ids.iter().cloned().collect::<BTreeSet<_>>();
+    let known = graph
+        .candidate_factor_ids
+        .iter()
+        .cloned()
+        .collect::<BTreeSet<_>>();
     let mut edges = BTreeMap::new();
     let mut previous: Option<(StableId, StableId)> = None;
     for edge in &graph.edges {
@@ -101,11 +115,13 @@ fn validate_interaction_graph(
             return Err(PolicyError::InvalidInteractionEndpoints);
         }
         if !known.contains(&edge.left_factor_id) || !known.contains(&edge.right_factor_id) {
-            return Err(PolicyError::UnknownFactor(if !known.contains(&edge.left_factor_id) {
-                edge.left_factor_id.to_string()
-            } else {
-                edge.right_factor_id.to_string()
-            }));
+            return Err(PolicyError::UnknownFactor(
+                if !known.contains(&edge.left_factor_id) {
+                    edge.left_factor_id.to_string()
+                } else {
+                    edge.right_factor_id.to_string()
+                },
+            ));
         }
         if edge.support_reference_digest.is_zero() {
             return Err(PolicyError::EmptyDigest("interaction support"));
@@ -115,7 +131,10 @@ fn validate_interaction_graph(
             return Err(PolicyError::NonCanonicalInteractionOrder);
         }
         previous = Some(key.clone());
-        if edges.insert(key.clone(), edge.marginal_utility_q32).is_some() {
+        if edges
+            .insert(key.clone(), edge.marginal_utility_q32)
+            .is_some()
+        {
             return Err(PolicyError::DuplicateInteraction(
                 key.0.to_string(),
                 key.1.to_string(),
@@ -178,33 +197,47 @@ fn validate_constraint_graph(
         if kind == 0 {
             conflicts.insert((left.clone(), right.clone()));
         } else {
-            requires.entry(left.clone()).or_default().push(right.clone());
+            requires
+                .entry(left.clone())
+                .or_default()
+                .push(right.clone());
         }
     }
 
     for dependencies in requires.values_mut() {
         dependencies.sort();
     }
-    let index = ConstraintIndex { requires, conflicts };
+    let index = ConstraintIndex {
+        requires,
+        conflicts,
+    };
     detect_requires_cycles(factor_ids, &index)?;
     detect_constraint_contradictions(factor_ids, &index)?;
     Ok(index)
 }
 
-fn constraint_parts(
-    constraint: &PromptHardConstraintV1,
-) -> (u8, &StableId, &StableId, Digest32) {
+fn constraint_parts(constraint: &PromptHardConstraintV1) -> (u8, &StableId, &StableId, Digest32) {
     match constraint {
         PromptHardConstraintV1::Conflict {
             left_factor_id,
             right_factor_id,
             support_reference_digest,
-        } => (0, left_factor_id, right_factor_id, *support_reference_digest),
+        } => (
+            0,
+            left_factor_id,
+            right_factor_id,
+            *support_reference_digest,
+        ),
         PromptHardConstraintV1::Requires {
             factor_id,
             prerequisite_factor_id,
             support_reference_digest,
-        } => (1, factor_id, prerequisite_factor_id, *support_reference_digest),
+        } => (
+            1,
+            factor_id,
+            prerequisite_factor_id,
+            *support_reference_digest,
+        ),
     }
 }
 
@@ -326,14 +359,15 @@ fn emit_prerequisites(
 
 fn evaluate_package(
     root: &StableId,
-    selected: &BTreeSet<StableId>,
-    price_map: &BTreeMap<StableId, &PromptPricingReceiptV1>,
-    constraints: &ConstraintIndex,
-    interactions: &InteractionIndex,
-    missing_policy: PromptMissingInteractionPolicyV1,
-    budget: &PromptPortfolioBudgetV1,
-    used_tokens: u32,
+    ctx: &PackageEvalContext<'_>,
 ) -> Result<Option<PackageEvaluation>, PolicyError> {
+    let selected = ctx.selected;
+    let price_map = ctx.price_map;
+    let constraints = ctx.constraints;
+    let interactions = ctx.interactions;
+    let missing_policy = ctx.missing_policy;
+    let budget = ctx.budget;
+    let used_tokens = ctx.used_tokens;
     let ordered_package = ordered_prerequisite_package(root, constraints, selected)?;
     if ordered_package.is_empty() {
         return Ok(None);
@@ -450,13 +484,15 @@ fn portfolio_candidate_audit(
         } else {
             classify_unselected_factor(
                 factor_id,
-                selected,
-                price_map,
-                constraints,
-                interaction_index,
-                graph.missing_interaction_policy,
-                budget,
-                used_tokens,
+                &PackageEvalContext {
+                    selected,
+                    price_map,
+                    constraints,
+                    interactions: interaction_index,
+                    missing_policy: graph.missing_interaction_policy,
+                    budget,
+                    used_tokens,
+                },
             )?
         };
         decisions.push(PromptPortfolioCandidateAuditV1 {
@@ -469,14 +505,13 @@ fn portfolio_candidate_audit(
 
 fn classify_unselected_factor(
     factor_id: &StableId,
-    selected: &BTreeSet<StableId>,
-    price_map: &BTreeMap<StableId, &PromptPricingReceiptV1>,
-    constraints: &ConstraintIndex,
-    interaction_index: &InteractionIndex,
-    missing_policy: PromptMissingInteractionPolicyV1,
-    budget: &PromptPortfolioBudgetV1,
-    used_tokens: u32,
+    ctx: &PackageEvalContext<'_>,
 ) -> Result<PromptPortfolioDispositionV1, PolicyError> {
+    let selected = ctx.selected;
+    let price_map = ctx.price_map;
+    let constraints = ctx.constraints;
+    let budget = ctx.budget;
+    let used_tokens = ctx.used_tokens;
     let package = ordered_prerequisite_package(factor_id, constraints, selected)?;
     if package_conflicts(&package, selected, constraints) {
         return Ok(PromptPortfolioDispositionV1::HardConflict);
@@ -503,16 +538,7 @@ fn classify_unselected_factor(
     {
         return Ok(PromptPortfolioDispositionV1::OverTokenBudget);
     }
-    let Some(evaluation) = evaluate_package(
-        factor_id,
-        selected,
-        price_map,
-        constraints,
-        interaction_index,
-        missing_policy,
-        budget,
-        used_tokens,
-    )? else {
+    let Some(evaluation) = evaluate_package(factor_id, ctx)? else {
         return Ok(PromptPortfolioDispositionV1::HeuristicExcluded);
     };
     if evaluation.marginal_utility <= FixedQ32::ZERO {
