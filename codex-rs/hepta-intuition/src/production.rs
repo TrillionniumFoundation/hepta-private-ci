@@ -263,19 +263,36 @@ pub fn decide_calibrated_v4(
         map_disposition(&legacy.disposition)
     };
 
-    let mut bytes = b"hepta.intuition.production-decision.v1\0".to_vec();
-    bytes.extend_from_slice(request_digest.as_array());
-    bytes.extend_from_slice(profile_digest.as_array());
-    bytes.extend_from_slice(legacy.receipt_digest.as_array());
-    bytes.push(risk_code(original_risk_class));
-    bytes.push(risk_rule_code(matched_risk_rule));
-    push_production_disposition(&mut bytes, &disposition)?;
-    for propensity in &legacy.propensities {
-        push_id(&mut bytes, &propensity.candidate_id)?;
-        bytes.extend_from_slice(&propensity.probability.raw().to_be_bytes());
-    }
-    bytes.extend_from_slice(&legacy.abstain_probability.raw().to_be_bytes());
-    bytes.extend_from_slice(&legacy.slow_path_probability.raw().to_be_bytes());
+    let receipt_digest = {
+        #[cfg(feature = "hia-native")]
+        {
+            crate::calibrated::encoding_native::production_receipt(
+                request_digest,
+                profile_digest,
+                &legacy,
+                original_risk_class,
+                matched_risk_rule,
+                &disposition,
+            )?
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut bytes = b"hepta.intuition.production-decision.v1\0".to_vec();
+            bytes.extend_from_slice(request_digest.as_array());
+            bytes.extend_from_slice(profile_digest.as_array());
+            bytes.extend_from_slice(legacy.receipt_digest.as_array());
+            bytes.push(risk_code(original_risk_class));
+            bytes.push(risk_rule_code(matched_risk_rule));
+            push_production_disposition(&mut bytes, &disposition)?;
+            for propensity in &legacy.propensities {
+                push_id(&mut bytes, &propensity.candidate_id)?;
+                bytes.extend_from_slice(&propensity.probability.raw().to_be_bytes());
+            }
+            bytes.extend_from_slice(&legacy.abstain_probability.raw().to_be_bytes());
+            bytes.extend_from_slice(&legacy.slow_path_probability.raw().to_be_bytes());
+            Digest32::of_bytes(&bytes)
+        }
+    };
 
     Ok(ProductionIntuitionReceiptV1 {
         decision_id: legacy.decision_id,
@@ -287,7 +304,7 @@ pub fn decide_calibrated_v4(
         slow_path_probability: legacy.slow_path_probability,
         profile_digest,
         legacy_receipt_digest: legacy.receipt_digest,
-        receipt_digest: Digest32::of_bytes(&bytes),
+        receipt_digest,
         authority: AuthorityPosture::DENY_ALL,
     })
 }
@@ -635,6 +652,7 @@ const fn risk_requires_slow_path(rule: CanonicalRiskRuleV1, risk: RiskClass) -> 
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn push_production_disposition(
     bytes: &mut Vec<u8>,
     disposition: &ProductionDispositionV1,
@@ -679,6 +697,7 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) -> Result<(), ProductionPolicyErr
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn risk_code(value: RiskClass) -> u8 {
     match value {
         RiskClass::Low => 0,
@@ -687,6 +706,7 @@ const fn risk_code(value: RiskClass) -> u8 {
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 const fn risk_rule_code(value: CanonicalRiskRuleV1) -> u8 {
     match value {
         CanonicalRiskRuleV1::HighOnlySlowPath => 0,

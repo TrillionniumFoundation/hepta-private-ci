@@ -7,6 +7,7 @@ use super::AssignmentModeV1;
 use super::CalibratedCandidatePropensityV1;
 use super::CalibratedDecisionRequestV1;
 use super::CalibratedDispositionV1;
+#[cfg(feature = "hia-oracle-components")]
 use super::CalibratedError;
 use super::SlowPathReasonV1;
 use crate::MAX_CANDIDATES;

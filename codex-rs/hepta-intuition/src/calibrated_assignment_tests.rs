@@ -487,7 +487,7 @@ fn typed_reply_admission_rejects_corruption_unknown_status_and_forged_error_indi
         let changed = valid_reply(&source, status, 0);
         assert!(std::panic::catch_unwind(|| decode(&value, &source, written, &changed)).is_err());
     }
-    let mut deterministic = value.clone();
+    let mut deterministic = value;
     deterministic.assignment = AssignmentModeV1::Deterministic;
     let source = encode(&deterministic, &[]);
     for status in [1, 2, 3, 4] {

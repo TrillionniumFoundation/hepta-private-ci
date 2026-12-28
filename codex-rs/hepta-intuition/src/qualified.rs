@@ -210,12 +210,26 @@ pub fn decide_calibrated_v3(
         effective.risk_class = RiskClass::High;
     }
     let mut receipt = decide_calibrated_v2(effective)?;
-    let mut bytes = b"hepta.intuition.calibrated-decision.v3\0".to_vec();
-    bytes.extend_from_slice(original_request_digest.as_array());
-    bytes.extend_from_slice(profile_digest.as_array());
-    bytes.extend_from_slice(receipt.receipt_digest.as_array());
-    bytes.push(u8::from(force_slow_path));
-    receipt.receipt_digest = Digest32::of_bytes(&bytes);
+    receipt.receipt_digest = {
+        #[cfg(feature = "hia-native")]
+        {
+            crate::calibrated::encoding_native::receipt_v3(
+                original_request_digest,
+                profile_digest,
+                receipt.receipt_digest,
+                force_slow_path,
+            )
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut bytes = b"hepta.intuition.calibrated-decision.v3\0".to_vec();
+            bytes.extend_from_slice(original_request_digest.as_array());
+            bytes.extend_from_slice(profile_digest.as_array());
+            bytes.extend_from_slice(receipt.receipt_digest.as_array());
+            bytes.push(u8::from(force_slow_path));
+            Digest32::of_bytes(&bytes)
+        }
+    };
     Ok(receipt)
 }
 

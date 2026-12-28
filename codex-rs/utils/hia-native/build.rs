@@ -17,6 +17,9 @@ fn main() {
         link_native("intuition_calibrated");
         link_native("intuition_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_INTUITION_ENCODING").is_some() {
+        link_native("intuition_encoding");
+    }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
         link_native("objective_timestamp");
     }

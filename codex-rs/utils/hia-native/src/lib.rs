@@ -53,6 +53,7 @@ impl Error for NativeAbiError {}
 #[cfg(any(
     feature = "federation-terminal-plan",
     feature = "intuition-calibrated",
+    feature = "intuition-encoding",
     feature = "objective-timestamp",
     feature = "objective-compile-plan",
     feature = "artifact-lifecycle",
@@ -676,3 +677,8 @@ pub use supervisor_lifecycle::supervisor_lifecycle;
 mod federation_terminal_plan;
 #[cfg(feature = "federation-terminal-plan")]
 pub use federation_terminal_plan::federation_terminal_plan;
+
+#[cfg(feature = "intuition-encoding")]
+mod intuition_encoding;
+#[cfg(feature = "intuition-encoding")]
+pub use intuition_encoding::intuition_encoding;
