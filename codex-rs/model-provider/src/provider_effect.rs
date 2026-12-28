@@ -7,6 +7,7 @@
 //! for a future qualified adapter, and a fail-closed adapter that refuses to
 //! dispatch when the provider contract is not qualified.
 
+use std::convert::Infallible;
 use std::fmt;
 use std::net::IpAddr;
 use std::time::Duration;
@@ -324,57 +325,75 @@ impl HttpProviderEffectAdapter {
         (bytes.len() <= 65_536).then(|| bytes.to_vec())
     }
 
-    async fn dispatch_http(
+    /// Checks the caller's live owner boundary after preparing the exact
+    /// request and immediately before entering HTTP send. The caller retains
+    /// execution custody until this future completes; the check is not a token.
+    pub async fn dispatch_with_payload_at_contact<E>(
         &self,
         intent: &ProviderEffectIntent,
         wire_payload: &[u8],
-    ) -> ProviderEffectDispatch {
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<ProviderEffectDispatch, E> {
         let prepared = match prepare_provider_effect_dispatch(intent, wire_payload) {
             Ok(value) => value,
             Err(_) => {
-                return ProviderEffectDispatch::NotDispatched {
+                return Ok(ProviderEffectDispatch::NotDispatched {
                     reason_code: "provider_effect_payload_binding_invalid".to_string(),
-                };
+                });
             }
         };
         let mut headers = self.config.headers.clone();
         for (name, value) in &prepared.headers {
             headers.insert(name.clone(), value.clone());
         }
-        let response = match self
+        let request = self
             .client
             .post(&self.config.dispatch_url)
             .headers(headers)
             .timeout(self.config.timeout)
-            .body(prepared.payload)
-            .send()
-            .await
-        {
+            .body(prepared.payload);
+        at_contact()?;
+        let response = match request.send().await {
             Ok(value) => value,
-            Err(_) => return ProviderEffectDispatch::Unknown,
+            Err(_) => return Ok(ProviderEffectDispatch::Unknown),
         };
         if !response.status().is_success() {
-            return ProviderEffectDispatch::Unknown;
+            return Ok(ProviderEffectDispatch::Unknown);
         }
         let body = match Self::body(response).await {
             Some(value) => value,
-            None => return ProviderEffectDispatch::Unknown,
+            None => return Ok(ProviderEffectDispatch::Unknown),
         };
-        match parse_wire_ack(&body).and_then(|ack| {
+        Ok(match parse_wire_ack(&body).and_then(|ack| {
             ack.validate_for(intent)
                 .map(|_| ack)
                 .map_err(|error| format!("{error:?}"))
         }) {
             Ok(ack) => ProviderEffectDispatch::Ack(ack),
             Err(_) => ProviderEffectDispatch::Unknown,
-        }
+        })
     }
 
-    async fn lookup_http(
+    /// Rechecks the live lookup boundary for this exact key and payload.
+    /// Refusal stays an error rather than becoming a provider observation.
+    pub async fn lookup_for_intent_at_contact<E>(
+        &self,
+        intent: &ProviderEffectIntent,
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<ProviderEffectLookup, E> {
+        if intent.validate().is_err() {
+            return Ok(ProviderEffectLookup::Unknown);
+        }
+        self.lookup_http(&intent.key, Some(&intent.payload_sha256), at_contact)
+            .await
+    }
+
+    async fn lookup_http<E>(
         &self,
         key: &ProviderEffectKey,
         payload_sha256: Option<&Sha256Digest>,
-    ) -> ProviderEffectLookup {
+        at_contact: impl FnOnce() -> Result<(), E> + Send,
+    ) -> Result<ProviderEffectLookup, E> {
         let url = self
             .config
             .lookup_url_template
@@ -398,32 +417,31 @@ impl HttpProviderEffectAdapter {
             HeaderName::from_static(PROVIDER_EFFECT_SCHEMA_VERSION_HEADER),
             HeaderValue::from_static("1"),
         );
-        let response = match self
+        let request = self
             .client
             .get(url)
             .headers(headers)
-            .timeout(self.config.timeout)
-            .send()
-            .await
-        {
+            .timeout(self.config.timeout);
+        at_contact()?;
+        let response = match request.send().await {
             Ok(value) => value,
-            Err(_) => return ProviderEffectLookup::Unknown,
+            Err(_) => return Ok(ProviderEffectLookup::Unknown),
         };
         let status = response.status().as_u16();
         let body = Self::body(response).await;
         if status == 404 {
-            return ProviderEffectLookup::NotFound;
+            return Ok(ProviderEffectLookup::NotFound);
         }
         if status == 409 {
-            return ProviderEffectLookup::Conflict {
+            return Ok(ProviderEffectLookup::Conflict {
                 observed_payload_sha256: body.as_deref().and_then(parse_wire_conflict_digest),
-            };
+            });
         }
         if !(200..300).contains(&status) {
-            return ProviderEffectLookup::Unknown;
+            return Ok(ProviderEffectLookup::Unknown);
         }
         let Some(ack) = body.as_deref().and_then(|bytes| parse_wire_ack(bytes).ok()) else {
-            return ProviderEffectLookup::Unknown;
+            return Ok(ProviderEffectLookup::Unknown);
         };
         // Keep the adapter boundary key-bound even when a caller bypasses
         // the higher-level coordinator.  A provider response for another
@@ -431,9 +449,9 @@ impl HttpProviderEffectAdapter {
         // usable status observation.
         if ack.key != *key || payload_sha256.is_some_and(|expected| ack.payload_sha256 != *expected)
         {
-            return ProviderEffectLookup::Unknown;
+            return Ok(ProviderEffectLookup::Unknown);
         }
-        ProviderEffectLookup::Ack(ack)
+        Ok(ProviderEffectLookup::Ack(ack))
     }
 }
 
@@ -467,7 +485,15 @@ impl ProviderEffectAdapter for HttpProviderEffectAdapter {
         intent: &'a ProviderEffectIntent,
         wire_payload: &'a [u8],
     ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
-        Box::pin(async move { self.dispatch_http(intent, wire_payload).await })
+        Box::pin(async move {
+            match self
+                .dispatch_with_payload_at_contact(intent, wire_payload, || Ok::<(), Infallible>(()))
+                .await
+            {
+                Ok(outcome) => outcome,
+                Err(error) => match error {},
+            }
+        })
     }
 
     fn lookup<'a>(
@@ -475,7 +501,13 @@ impl ProviderEffectAdapter for HttpProviderEffectAdapter {
         key: &'a ProviderEffectKey,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         Box::pin(async move {
-            self.lookup_http(key, /*payload_sha256*/ None).await
+            match self
+                .lookup_http(key, /*payload_sha256*/ None, || Ok::<(), Infallible>(()))
+                .await
+            {
+                Ok(outcome) => outcome,
+                Err(error) => match error {},
+            }
         })
     }
 
@@ -484,11 +516,13 @@ impl ProviderEffectAdapter for HttpProviderEffectAdapter {
         intent: &'a ProviderEffectIntent,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         Box::pin(async move {
-            if intent.validate().is_err() {
-                return ProviderEffectLookup::Unknown;
-            }
-            self.lookup_http(&intent.key, Some(&intent.payload_sha256))
+            match self
+                .lookup_for_intent_at_contact(intent, || Ok::<(), Infallible>(()))
                 .await
+            {
+                Ok(outcome) => outcome,
+                Err(error) => match error {},
+            }
         })
     }
 }
@@ -622,6 +656,10 @@ impl ProviderEffectAdapter for FailClosedProviderEffectAdapter {
 }
 
 #[cfg(test)]
+#[path = "provider_effect_contact_tests.rs"]
+mod contact_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use codex_hepta_contracts::PROVIDER_EVIDENCE_SCHEMA_VERSION;
@@ -641,7 +679,7 @@ mod tests {
     use wiremock::matchers::path;
     use wiremock::matchers::path_regex;
 
-    fn attested_fixture_config(
+    pub(super) fn attested_fixture_config(
         server_uri: &str,
         contract_id: &str,
         authority_epoch: u64,
@@ -677,7 +715,7 @@ mod tests {
         config
     }
 
-    fn intent() -> ProviderEffectIntent {
+    pub(super) fn intent() -> ProviderEffectIntent {
         let binding = ProviderRequestBinding {
             schema_version: PROVIDER_EVIDENCE_SCHEMA_VERSION,
             thread_id: "thread-effect".to_string(),
