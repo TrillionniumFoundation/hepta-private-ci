@@ -348,7 +348,14 @@ def admit_report(path, *, library_dir=None, live=True, require_current=True):
     contract = json.loads((runtime.ROOT / 'hia' / (module + '.buffer_contract.json')).read_bytes())
     require(report['current_qualification_sources'] == contract['qualification_sources'], 'current qualification rows differ')
     for row in contract['qualification_sources']:
+        require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                and type(row["bytes"]) is int, "qualification row fields differ")
         require(originals.info_equal(row, runtime.identity(runtime.ROOT / row['path'])), 'current qualification file changed')
+        if "git_blob" in row:
+            raw = (runtime.ROOT / row["path"]).read_bytes()
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            require(hashlib.sha256(raw).hexdigest() == row["sha256"] and blob == row["git_blob"],
+                    "qualification Git blob differs: " + row["path"])
     if require_current:
         directory = Path(library_dir) if library_dir is not None else (Path(report['library']['path']).parent if live else root / 'native')
         library = directory / ('libcodex_hia_' + module + '.so')

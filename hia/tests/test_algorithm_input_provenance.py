@@ -360,6 +360,26 @@ class LearnedOrderSourceInventoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.admit()
 
+    def test_current_caller_git_blob_is_checked_independently(self):
+        rows = copy.deepcopy(self.rows)
+        for row in rows:
+            raw = (self.repo / row["path"]).read_bytes()
+            row["git_blob"] = hashlib.sha1(
+                b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        self.rewrite_inventory(rows)
+        self.assertEqual(self.admit(), self.value["source_and_library"])
+        rows[0]["git_blob"] = "0" * 40
+        self.rewrite_inventory(rows)
+        with self.assertRaisesRegex(ValueError, "Git blob"):
+            self.admit()
+
+    def test_unknown_current_caller_identity_extension_is_rejected(self):
+        rows = copy.deepcopy(self.rows)
+        rows[0]["unknown"] = "metadata must not be ignored"
+        self.rewrite_inventory(rows)
+        with self.assertRaisesRegex(ValueError, "fields differ"):
+            self.admit()
+
 
 if __name__ == "__main__":
     unittest.main()

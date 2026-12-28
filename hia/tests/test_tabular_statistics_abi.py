@@ -140,11 +140,16 @@ def current_sources(source, report):
             "current numerical source inventory differs")
     bound = {str(contract_path): sha(contract_path)}
     for row in rows:
-        require(set(row) == {"path", "bytes", "sha256"}, "qualification source fields differ")
+        require(type(row) is dict and set(row) in ({"path", "bytes", "sha256"}, {"path", "bytes", "sha256", "git_blob"})
+                and type(row["bytes"]) is int, "qualification source fields differ")
         path = ROOT / row["path"]
         require(path.is_file() and not path.is_symlink(), "qualification source must be regular")
-        require(path.stat().st_size == row["bytes"] and sha(path) == row["sha256"],
-                "current numerical qualification source changed: " + row["path"])
+        raw = path.read_bytes()
+        require(len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"],
+                "current statistics qualification source changed: " + row["path"])
+        if "git_blob" in row:
+            blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            require(blob == row["git_blob"], "qualification Git blob differs: " + row["path"])
         bound[str(path)] = row["sha256"]
     require(json.loads((ROOT / "hia/toolchain.json").read_bytes())["revision"]
             == contract["hepta_revision"] == "dc7c2d68440cc030426054e19665b6f20a85290a"
