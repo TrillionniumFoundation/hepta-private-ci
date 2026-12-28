@@ -193,16 +193,21 @@ fn route(
     )
 }
 
-pub(super) fn run(path: &Path, bytes: &[u8]) -> Result<Value> {
+pub(super) fn run(path: &Path, bytes: &[u8], grouped: bool) -> Result<Value> {
+    let schema = if grouped {
+        "hepta.native-module-route.v2"
+    } else {
+        SCHEMA
+    };
     let input: Input = serde_json::from_slice(bytes)?;
-    if input.schema != SCHEMA {
+    if input.schema != schema {
         return Err("unknown module route schema".into());
     }
     StableId::new(input.request_id.clone())?;
     StableId::new(format!("{}-3", input.request_id))?;
     let request = input.request_id.as_str();
     let context = input.context;
-    match input.command {
+    let mut result = match input.command {
         Route::InstallAndEvaluate {
             operation_id,
             expected_selection,
@@ -212,41 +217,36 @@ pub(super) fn run(path: &Path, bytes: &[u8]) -> Result<Value> {
         } => {
             let x = features(input_i8)?;
             let population = load(&model_directory, &matrix_sha256, &context)?;
-            let mut store = Store::open(path)?;
-            let receipt = store.execute(Command::Install {
-                operation_id,
-                expected_selection,
-                population,
-            })?;
-            let expected = receipt["selection"]["selection_digest"]
-                .as_str()
-                .ok_or("missing installed selection")?;
-            route(&mut store, context, request, expected, Some(&x))
+            Store::module_call(path, grouped, |store| {
+                let receipt = store.execute(Command::Install {
+                    operation_id,
+                    expected_selection,
+                    population,
+                })?;
+                let expected = receipt["selection"]["selection_digest"]
+                    .as_str()
+                    .ok_or("missing installed selection")?;
+                route(store, context, request, expected, Some(&x))
+            })
         }
         Route::EvaluateCurrent {
             selection_digest,
             input_i8,
         } => {
             let x = features(input_i8)?;
-            route(
-                &mut Store::open(path)?,
-                context,
-                request,
-                &selection_digest,
-                Some(&x),
-            )
+            Store::module_call(path, grouped, |store| {
+                route(store, context, request, &selection_digest, Some(&x))
+            })
         }
         Route::Reopen { selection_digest } => {
             if !path.is_file() {
                 return Err("missing route journal".into());
             }
-            route(
-                &mut Store::open(path)?,
-                context,
-                request,
-                &selection_digest,
-                None,
-            )
+            Store::module_call(path, grouped, |store| {
+                route(store, context, request, &selection_digest, None)
+            })
         }
-    }
+    }?;
+    result["schema"] = json!(schema);
+    Ok(result)
 }
