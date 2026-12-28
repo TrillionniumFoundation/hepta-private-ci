@@ -41,6 +41,7 @@ impl<A: RuntimeProcessOwner> AsyncAuthorizedEffectDriver for RuntimeProcessDrive
                 self.intent.payload_sha256.as_str()
             );
             Ok(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Indeterminate,
                 receipt_digest: Sha256Digest::for_bytes(bytes.as_bytes()),
             })

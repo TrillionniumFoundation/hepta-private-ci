@@ -32,6 +32,7 @@ impl AuthorizedEffectDriver for LegacyStatusDriver {
             .persist(&intent, request.wire_payload)
             .expect("actual legacy fixture effect and acknowledgement");
         Ok(AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Indeterminate,
             receipt_digest: Sha256Digest::for_bytes(b"legacy dispatch reply unavailable"),
         })

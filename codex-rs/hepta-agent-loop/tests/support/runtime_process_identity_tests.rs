@@ -24,6 +24,7 @@ impl AuthorizedEffectDriver for LegacyProcessDriver {
         state.dispatches += 1;
         state.request = Some((self.intent.clone(), request.wire_payload.to_vec()));
         Ok(AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: AuthorizedEffectOutcome::Indeterminate,
             receipt_digest: Sha256Digest::for_bytes(b"keyless legacy process reply unavailable"),
         })

@@ -16,6 +16,7 @@ impl AsyncAuthorizedEffectDriver for InflightDriver {
                 .dispatch(&request.provider_intent, request.wire_payload)
                 .await;
             Ok(AuthorizedEffectProviderReceipt {
+                provider_ack: None,
                 outcome: AuthorizedEffectOutcome::Indeterminate,
                 receipt_digest: Sha256Digest::for_bytes(
                     b"fixture contacted original process without terminal reply",
