@@ -30,3 +30,20 @@
 原不可变候选包为 Git blob d3f81717b6ec65323480d15439e8bf56f4d68c4e，15,355 字节，SHA256 16942dbbd79e6600830c9cfe888f0d06afcd98feab9478ca19286ac00dbcc120；包含 before/after 全部字节。candidate/learned_strict.rs 是该 after 的直接副本。
 
 本记录的执行状态为 actual=null。它不声称修复已编译、测试或并入 main。该独立候选将按正常 Bazel→限定 crate 测试→fix→fmt 流程验证，原 Riccati 候选和已通过的 F32 workspace 保持隔离。
+
+## 后续落实：生产研究分支已含修复
+
+本节更新历史候选的源码状态，保留前文原 `actual=null` 作为当时记录。
+Root 已全文核对固定提交 [4f9fd71ab0332fe3efbc3e65098719ec19a8b9c6](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4f9fd71ab0332fe3efbc3e65098719ec19a8b9c6)
+中的 `codex-rs/hepta-bellman-operator/src/learned_strict.rs`：
+Git blob `c47fac7254716803f5da2f74bae8b3e10199fb83`，7,362 B /
+SHA256 `14b2e8a07f09e52839ca3fa76f374c830aae98af7a1bc9f51e53aae8dc0868d8`，
+与已保留的完整源码捕获逐字一致。
+
+源码已删除准入前重复 collect/sort，保留底层去重及原 DuplicateEvidence 错误映射，
+并含“取消且重复”与“超限且重复”两项回归。这里没有为这些 Bellman 单元测试补写一个不存在的执行结果：
+后续 343 项普通门禁指定的是 `codex-hepta-ndu`，其依赖构建不能替代 Bellman crate 单元测试执行。
+本更新没有新增 H、Rust、模型或采样调用；此前实际结果继续以各自原门禁记录为准。
+
+经验联合模型仍只提供固定支持的配对计数。其 prediction 的 `synthetic=true` 与 `DENY_ALL` 表示当前接口的输出边界；
+样本带有 ID 和 evidence digest 不能单独证明真实自然模态来源、联合 law 校准或已完成自然 decoder 接线。

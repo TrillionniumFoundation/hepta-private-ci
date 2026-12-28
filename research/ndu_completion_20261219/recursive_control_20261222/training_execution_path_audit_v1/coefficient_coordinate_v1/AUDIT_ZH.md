@@ -31,3 +31,20 @@ Z 是对驱动增量的效用敏感度，仍需生成动力学、Encoder 和参�
 独立 whitening 接口的 quantization error 相对其计算出的 f64 原坐标值，不是下三角求解相对于精确实数问题的外向误差区间。后续全局控制若依赖严格包络，应另行传播求解误差，不能把半个 Q24 单位的量化界当成完整坐标变换误差界。
 
 当前修复阻止系数桥中不应发生的 whitening 运算。Standalone f64 影子接口与已验证的 Q38/Taylor40/Q48 Riccati 整数内核具有独立的数值合同。
+
+## 后续落实：已发布源码与 343 项普通 Rust 门禁
+
+本节更新前文历史候选的落实状态，不修改当时保留的 `actual=null` 记录。
+Root 已全文核对生产研究分支的固定提交 [4f9fd71ab0332fe3efbc3e65098719ec19a8b9c6](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4f9fd71ab0332fe3efbc3e65098719ec19a8b9c6)：
+`coefficient_profile.rs` 为 8,182 B / SHA256 `07ddfc65bd5eb6ea59e7495af83ed7b9b9b66a43272d445738bc4a7baf594cbe`，
+`coefficient_profile_tests.rs` 为 6,263 B / `f3d4216054adb63f3897873aab0ee58fc407f2142a53e0eabc1459beeec0878d`。
+两文件与已保留的完整源码捕获逐字一致。生产入口已经拒绝把原始增量协方差输出绑定到 whitened-input 转换，独立合法 whitening 转换仍保留。
+
+后续 [普通 Rust 实际门禁](../../account_hia_normal_343_v2/README_ZH.md) 的原始 H 为 `desktop/1a2bbcea9fa-49c7-5ddc`，
+原命令 `just test --locked -p codex-hepta-ndu` 返回 0；343 项 PASS、1 项需外部原生宿主的测试默认跳过。
+原始 stderr 的第 1–4 项正是本模块四项测试，包含
+`original_covariance_z_cannot_be_reinterpreted_as_whitened_coefficients`。
+完整原件包 `617a61e46f8e1d6b1364189344e5ff23423ed6e4` 为 1,442,246 B /
+SHA256 `f308ef435ee09f5cb06e61bcdb13f5641321d467e6d6bcc91edc58c28fb6d071`。
+
+此更新只接合真实已执行结果，没有重跑测试。研究分支上的实现和本地普通门禁通过，不等同于合入 main 或 required CI 全部通过。
