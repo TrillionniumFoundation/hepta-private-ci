@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.memory-feedback.existing-risk-input.v1",
+  "path": "/Users/qianqi/hepta-f83-continuation-20261227/hcsn-runs/memory-router-query-epochs-run-v1/cases/Q01/RISK.sqlite",
+  "bytes": 16384,
+  "sha256_before": "f0985d888afbf59c7cde1b2ff607696789148809b739b5751bee285fd44fc6c0",
+  "observed_version_before": "16777232:885639826:16384:1798464915166664674:1798464915166664674",
+  "plan": {
+    "global_alpha": "1/100",
+    "maximum_trials": 8,
+    "plan_id": "query-owner-control-Q01",
+    "protocol_sha256": "cb5ebd5d091668b51b52dd3236f33d84cdeb4448b929f5c96caf42c7844f7a18"
+  },
+  "plan_binding": "751166322bae1417667b5de8643e580d988ecd1a9936b0f116bbbe9f05bf766d",
+  "existing_allocations": [
+    {
+      "alpha": "1/200",
+      "contract_sha256": "69c2838f94998422dc564d371756e931a249a55c6c743d1057dd0873eea41901",
+      "evaluation_execution_authorized": false,
+      "ordinal": 1,
+      "plan_binding": "751166322bae1417667b5de8643e580d988ecd1a9936b0f116bbbe9f05bf766d",
+      "production_adoption_authorized": false,
+      "production_reward_authorized": false,
+      "trial_id": "query-control-Q01-seed"
+    },
+    {
+      "alpha": "1/600",
+      "contract_sha256": "40a422b994a00ad4005269799979b89b4b5cf02ecaa9fcc77f34a42b408fa1f1",
+      "evaluation_execution_authorized": false,
+      "ordinal": 2,
+      "plan_binding": "751166322bae1417667b5de8643e580d988ecd1a9936b0f116bbbe9f05bf766d",
+      "production_adoption_authorized": false,
+      "production_reward_authorized": false,
+      "trial_id": "query-control-Q01-extension"
+    }
+  ],
+  "spent_alpha_before": "1/150",
+  "remaining_alpha_before": "1/300",
+  "read_only_prefix_observation": true,
+  "ledger_file_reused_in_place": true,
+  "new_ledger_creates": 0,
+  "new_reservations": 0,
+  "new_trials": 0,
+  "old_queries_or_models_replayed": 0,
+  "trust_boundary": "existing controlled local Q01 fixture ledger; no production risk approval"
+}
