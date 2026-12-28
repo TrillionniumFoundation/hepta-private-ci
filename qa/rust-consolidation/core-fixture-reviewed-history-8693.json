@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.rust-reviewed-merge.v1",
+  "pull_request": 8693,
+  "base": "e3c0ac69845a23a28a87a35c5dad83d1878fc119",
+  "donor": "334b6934e01c1fcf32069b4e89a7e5b975e9e1fa",
+  "method": "ordinary recursive merge, two individually reviewed conflicts",
+  "source_tree_before_audit": "d87fa5bd8e30b62cfe2dbc7be939873e293f1093",
+  "source_tree_unchanged": true,
+  "review": {
+    "fixture": "Complete shutdown_and_wait method bytes equal donor; retained exact state_db field/import/initializer. Original five-second thread and pool close limits remain. Keep the later AgentGraphStore import.",
+    "code_mode": "The donor adds one explicit shutdown per iteration. Current tests already call that same helper after all assertions, in each of the 64 registered test_case variants per test. Keep current parameterized bodies and diagnostics instead of reintroducing the old loop braces."
+  },
+  "registered_variants": {
+    "code_mode_excludes_mcp_servers_using_their_configured_identity": 64,
+    "mcp_code_mode_exclusion_does_not_change_direct_mode_tool_exposure": 64
+  },
+  "native_validation": "The history merge changes no source. Runtime execution of these fixture cases remains a separate native gate."
+}
