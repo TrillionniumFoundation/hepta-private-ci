@@ -1,0 +1,61 @@
+{
+  "original_queue_cost_recovered": true,
+  "owner_revision": 1,
+  "physical_calls": 0,
+  "readback_reads": 2,
+  "receipt": {
+    "authority_granted": false,
+    "checkpoint_after": "581ed93e187986d090929929c92d074f3168425097516affd087c7839b150685",
+    "checkpoint_before": "0000000000000000000000000000000000000000000000000000000000000000",
+    "confidence_ppm": 920777,
+    "cost": {
+      "checkpoint_bytes": 448,
+      "consumed_input_bytes": 46,
+      "model_latency_micros": 385115,
+      "queue_age_micros": 995,
+      "resident_bytes": 55201792,
+      "transient_allocation_bytes": 12003278,
+      "truncated_input_bytes": 0
+    },
+    "deadline_exceeded": false,
+    "drive_q24": [
+      0,
+      21266464,
+      21266344,
+      0,
+      0
+    ],
+    "model_output_digest": "ee409941800d6eced32cbb3553554e297ef58853036fe5e69c63040b8b0e5a05",
+    "ood_ppm": 79223,
+    "operation_digest": "787e1e4848b8bd3cd46d105c690a9985bb7b0057068195183331d845010cd1c0",
+    "operation_id": "fault-1",
+    "policy": [
+      {
+        "allowed": true,
+        "candidate": "stop",
+        "probability_ppm": 0
+      },
+      {
+        "allowed": true,
+        "candidate": "hold",
+        "probability_ppm": 1000000
+      },
+      {
+        "allowed": true,
+        "candidate": "emit",
+        "probability_ppm": 0
+      }
+    ],
+    "prediction_q24": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "selected_candidate": "hold",
+    "semantic_request_digest": "addf1a00660c59e9dc841f4f2f998fa6038d0cc8959a9ba2426afe690605f753"
+  },
+  "schema": "hcsn.cell-owner-qualification.v2",
+  "status": "recovered-committed"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.hcsn.root-publication-check.v1",
+  "verified_files": 130,
+  "manifest_sha256": "69b7235666f7aeb43bf032c278c2ef09b53c68dfe00b0ef3fd13a80d07d8f196",
+  "frozen_build_source_hashes_match": true,
+  "local_formatter": {
+    "command": "python3 scripts/format.py --base HEAD",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "==> Rust formatter failed\n$ rustfmt --edition 2021 --config imports_granularity=Item,skip_children=true -- /workspace/hcsn_active_7ccdb09f/publish/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v2/control.rs\n[Errno 2] No such file or directory: 'rustfmt'\nFormatting failed: Rust\n"
+  },
+  "remote_formatter": "Original just fmt was run on Pocket4; formatted source hashes in BUILD_RECEIPT.json match all six delivered authored sources. Actual process and build/qualification evidence retained. Local environment lacks rustfmt.",
+  "canonical_sources_modified": false
+}

@@ -1,0 +1,220 @@
+{
+  "advisory": true,
+  "budget_decision": {
+    "action": "hold",
+    "advisory": true,
+    "already_overspent": false,
+    "feasible_policy": true,
+    "feasible_policy_count": 723,
+    "horizon_decisions": 3,
+    "max_cost": 0.7199999964237214,
+    "max_cost_exact": {
+      "denominator": "72057594037927936",
+      "numerator": "51881467449610077"
+    },
+    "model_identity": "61d26c5a689d8128f54bfbc985d1f624991e62819ff6b3048bfefc2a1451c66a",
+    "policy_index": 130,
+    "remaining_budget_exact": {
+      "denominator": "1",
+      "numerator": "4"
+    },
+    "root_scores": {
+      "emit": 0.5766374012352523,
+      "hold": 0.7333077260702722,
+      "stop": 0.0
+    },
+    "value": 0.7333077260702722
+  },
+  "budget_margin": 4.0,
+  "decoded_features": [
+    0.4,
+    0.49246126020449354,
+    0.3534129474608134,
+    0.18332693151756804,
+    0.14415935030881308,
+    0.18332693151756804,
+    0.0,
+    0.015625,
+    0.0
+  ],
+  "effect_authority": "none",
+  "event_count": 0,
+  "feature_vector_q24": [
+    6710886,
+    8262129,
+    5929285,
+    3075716,
+    2418593,
+    3075716,
+    0,
+    262144,
+    0
+  ],
+  "future_cost_contract": "declared Q24 action profiles; past realized costs are retained exactly",
+  "generation": 1,
+  "internal_time": 0.0,
+  "model_identity": "eff7be5e858b450698e57025c81c807c897b940505ae90561d591ce49322b986",
+  "observed_cost": 0.0,
+  "ok": true,
+  "planning_horizon": 3,
+  "posterior": [
+    0.6,
+    0.4
+  ],
+  "profile_mismatches": 0,
+  "q24_action_ambiguous": false,
+  "q24_utility_regret": 0.0,
+  "q24_utility_regret_bound": 2.384185791015625e-07,
+  "quantized_policy": {
+    "action": "hold",
+    "feasible": true,
+    "max_cost_exact": {
+      "denominator": "72057594037927936",
+      "numerator": "51881467449610077"
+    },
+    "plan": {
+      "action": "hold",
+      "after_observation": {
+        "active": {
+          "action": "emit",
+          "after_observation": {
+            "active": {
+              "action": "emit",
+              "after_observation": {
+                "active": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                },
+                "quiet": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                }
+              },
+              "max_cost_exact": {
+                "denominator": "9007199254740992",
+                "numerator": "3152519728421929"
+              }
+            },
+            "quiet": {
+              "action": "hold",
+              "after_observation": {
+                "active": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                },
+                "quiet": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                }
+              },
+              "max_cost_exact": {
+                "denominator": "72057594037927936",
+                "numerator": "1441151794859213"
+              }
+            }
+          },
+          "max_cost_exact": {
+            "denominator": "4503599627370496",
+            "numerator": "3152519728421929"
+          }
+        },
+        "quiet": {
+          "action": "hold",
+          "after_observation": {
+            "active": {
+              "action": "emit",
+              "after_observation": {
+                "active": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                },
+                "quiet": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                }
+              },
+              "max_cost_exact": {
+                "denominator": "9007199254740992",
+                "numerator": "3152519728421929"
+              }
+            },
+            "quiet": {
+              "action": "hold",
+              "after_observation": {
+                "active": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                },
+                "quiet": {
+                  "action": "stop",
+                  "additional_cost_exact": {
+                    "denominator": "1",
+                    "numerator": "0"
+                  }
+                }
+              },
+              "max_cost_exact": {
+                "denominator": "72057594037927936",
+                "numerator": "1441151794859213"
+              }
+            }
+          },
+          "max_cost_exact": {
+            "denominator": "72057594037927936",
+            "numerator": "26661309622234645"
+          }
+        }
+      },
+      "max_cost_exact": {
+        "denominator": "72057594037927936",
+        "numerator": "51881467449610077"
+      }
+    },
+    "policy_index": 130,
+    "value": 0.7333077260702722
+  },
+  "remaining_budget_exact": {
+    "denominator": "1",
+    "numerator": "4"
+  },
+  "request_id": "initialize",
+  "revision": 0,
+  "root_values": {
+    "emit": 0.5766374012352523,
+    "hold": 0.7333077260702722,
+    "stop": 0.0
+  },
+  "scope": {
+    "cell": "shared",
+    "principal": "local-provider",
+    "run": "owner-fault"
+  },
+  "selected_action": "hold",
+  "selected_action_q24": "hold",
+  "spent_utility": 0.0,
+  "spent_utility_exact": {
+    "denominator": "1",
+    "numerator": "0"
+  }
+}

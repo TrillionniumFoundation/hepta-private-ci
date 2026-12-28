@@ -1,0 +1,64 @@
+{
+  "model_record": "/home/alex/hcsn_direct_7ccdb09f/r2_cell_owner_qualification_v2b/owner-fault/executions/9055e0d0cee21cbf88e7688bebae18bb8697ad9f9c21dbf6f7bd13aafdaed395.json",
+  "native_allocation_coverage_complete": false,
+  "owner_revision": 2,
+  "physical_calls": 1,
+  "product_calibration_qualified": false,
+  "production_adoption": false,
+  "provider_revision": 2,
+  "receipt": {
+    "authority_granted": false,
+    "checkpoint_after": "747b437e60535c893b0644b7c8b1cc0e96219983111daf47dcfdbd59e79d9db6",
+    "checkpoint_before": "581ed93e187986d090929929c92d074f3168425097516affd087c7839b150685",
+    "confidence_ppm": 908284,
+    "cost": {
+      "checkpoint_bytes": 448,
+      "consumed_input_bytes": 46,
+      "model_latency_micros": 390409,
+      "queue_age_micros": 1048,
+      "resident_bytes": 55566336,
+      "transient_allocation_bytes": 12004596,
+      "truncated_input_bytes": 0
+    },
+    "deadline_exceeded": false,
+    "drive_q24": [
+      0,
+      24219564,
+      24619916,
+      0,
+      0
+    ],
+    "model_output_digest": "45e1c151d48a10ed29462afc4a15fedf48b15ca52ddea0dfc77ae40d194952ed",
+    "ood_ppm": 91716,
+    "operation_digest": "3f8d46e13440350408bdf4801fd00c06ed9c800bd1096a36546721432bb87d73",
+    "operation_id": "fault-2",
+    "policy": [
+      {
+        "allowed": true,
+        "candidate": "stop",
+        "probability_ppm": 0
+      },
+      {
+        "allowed": true,
+        "candidate": "hold",
+        "probability_ppm": 0
+      },
+      {
+        "allowed": true,
+        "candidate": "emit",
+        "probability_ppm": 1000000
+      }
+    ],
+    "prediction_q24": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "selected_candidate": "emit",
+    "semantic_request_digest": "f868c951ea197760b8a6b5db941eba18323d1b00f8202a6aaf46803c8696c427"
+  },
+  "schema": "hcsn.cell-owner-qualification.v2",
+  "status": "committed"
+}

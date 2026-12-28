@@ -1,0 +1,119 @@
+{
+  "schema": "hcsn.canonical-cell-owner-integration.v2",
+  "passed": true,
+  "canonical_source_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "model_identity": "eff7be5e858b450698e57025c81c807c897b940505ae90561d591ce49322b986",
+  "physical_provider_executions": 5,
+  "owner_commits": 5,
+  "cold_owner_continuation": true,
+  "exact_committed_replay": true,
+  "actual_fault_process_exit": 73,
+  "pending_second_dispatch_refused": true,
+  "read_only_recovery": true,
+  "exact_original_queue_cost_recovered_after_crash": true,
+  "missing_result_retains_pending": true,
+  "altered_original_result_rejected": true,
+  "independent_witness_detects_journal_rollback": true,
+  "zero_budget_cell_selects_stop": true,
+  "scope_and_operation_conflicts_rejected": true,
+  "authority_granted": false,
+  "action_activation_indices": {
+    "stop": 0,
+    "hold": 1,
+    "emit": 2
+  },
+  "explicit_zero_padding_indices": [
+    3,
+    4
+  ],
+  "padding_is_legal_action": false,
+  "product_registration": false,
+  "product_calibration_qualified": false,
+  "full_native_allocation_coverage": false,
+  "all_crash_gaps_closed": false,
+  "executable_sha256": "3cd58660ba4b67b8ebe1eecc339f242737ddc8f8105d6220c87e41311e6dd961",
+  "provider_sources": {
+    "provider.py": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+    "readback.py": "5a7f35e5bbcc6edd761eb915f85d96fe5cb79e9f92381aab5c39b245441fb764",
+    "budget_features.py": "005952fcbb5a1c850860783d629de045b077bccd437e8e92e259508599eaded0",
+    "journal.py": "4a1ae672cc3b86d99935b052253b5fdda661b7ee067b71e097bfeec780257d56"
+  },
+  "runs": [
+    {
+      "name": "init-owner-normal",
+      "exit_code": 0
+    },
+    {
+      "name": "init-owner-fault",
+      "exit_code": 0
+    },
+    {
+      "name": "init-owner-zero",
+      "exit_code": 0
+    },
+    {
+      "name": "normal-first",
+      "exit_code": 0
+    },
+    {
+      "name": "normal-cold-next",
+      "exit_code": 0
+    },
+    {
+      "name": "normal-committed-replay",
+      "exit_code": 0
+    },
+    {
+      "name": "zero-budget",
+      "exit_code": 0
+    },
+    {
+      "name": "fault-process-exit",
+      "exit_code": 73
+    },
+    {
+      "name": "cold-pending-retry-refused",
+      "exit_code": 0
+    },
+    {
+      "name": "original-readback-absent",
+      "exit_code": 0
+    },
+    {
+      "name": "missing-result-retains-pending",
+      "exit_code": 0
+    },
+    {
+      "name": "original-readback-present",
+      "exit_code": 0
+    },
+    {
+      "name": "changed-readback-rejected",
+      "exit_code": 1
+    },
+    {
+      "name": "read-only-recovery",
+      "exit_code": 0
+    },
+    {
+      "name": "recovered-committed-replay",
+      "exit_code": 0
+    },
+    {
+      "name": "recovered-stream-next",
+      "exit_code": 0
+    },
+    {
+      "name": "same-operation-changed-input",
+      "exit_code": 1
+    },
+    {
+      "name": "changed-owner-scope",
+      "exit_code": 1
+    },
+    {
+      "name": "witness-detects-journal-rollback",
+      "exit_code": 1
+    }
+  ]
+}
