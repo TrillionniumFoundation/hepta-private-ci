@@ -1,0 +1,37 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "python3 - <<'PY'\nfrom pathlib import Path, PurePosixPath\nimport hashlib,json,subprocess,tarfile\nroot=Path('/home/alex/hcsn_direct_7ccdb09f/format_checkout')\nresearch=root/'research/hcsn_direct_programmed_20261227/r2/dynamics/projective_stem'\nsource=root/'tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem'\nmanifest=json.loads('''{\"archive_bytes\":54498,\"archive_sha256\":\"bf0854a766e5db91c7afaef9d1211e945827434076e8a7414b24e8ff9af25926\",\"files\":[{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/artifact.py\",\"sha256\":\"60d5a189fd5a318c1d20ea84531d43fad28bb8a137912406db4ee7c758805390\",\"size\":9813},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/cold_resume.py\",\"sha256\":\"3d4c886236a6cde7dda17f8648dc17a0f0a253838e270aa8151871ee9f2ea2fd\",\"size\":1554},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/compile_projective.py\",\"sha256\":\"62968efbde60096ce2aace190947dbac8e8968d41f89b006e6dfafef1982fc87\",\"size\":7487},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/dense_adapter.py\",\"sha256\":\"4a7a97ae33fd1bd0ea3e970b487209e40e57c39706d1d6591ad6175203350e3d\",\"size\":3872},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/make_cases.py\",\"sha256\":\"e97d85fa5bf25f2d1f65804a9b8d6fa820bdc279827eaee3cab1034d7ee4ae9f\",\"size\":4950},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/projective_model.py\",\"sha256\":\"2496622445f3c81628bfca7c52445150a7a8ea2319291451c788c3fee4b8e984\",\"size\":7875},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/qualify_compact.py\",\"sha256\":\"a8ab2458691acb53194bb5348384e48ee34d96ad5028892c28a072daa672a143\",\"size\":17478},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/qualify_dense_projective.py\",\"sha256\":\"2011de81459ce219b28d88677f42d073accdc3032ec2527157f1a5094dc6f40b\",\"size\":11474},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/reference.py\",\"sha256\":\"35220ac91f87378aa033cc077b4e6d30d839db4fd31ca6fffa404e3403622d53\",\"size\":5234},{\"path\":\"tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/projective_stem/run_campaign.py\",\"sha256\":\"56d433f46335d4b3f3eee5b762aab224d21c839fa13f96ae3644044c1165ff74\",\"size\":3037},{\"path\":\"research/hcsn_direct_programmed_20261227/r2/dynamics/projective_stem/weights_v2/manifest.json\",\"sha256\":\"c8a59459bc93e00de23bb6994c99ce8908df80bbf645147229d36c425d34123e\",\"size\":6299},{\"path\":\"research/hcsn_direct_programmed_20261227/r2/dynamics/projective_stem/weights_v2/weights.npz\",\"sha256\":\"c1b9ad6eeae612435a3b0f1528ec4c1a0d6823e7e1d6b0005e0680cd82f35c19\",\"size\":235692},{\"path\":\"research/hcsn_direct_programmed_20261227/r2/dynamics/projective_stem/cases_v2.json\",\"sha256\":\"86108dd715082ba8aac5d65ad8f92bf806e8aa9870772469097cfc5bd2a219c0\",\"size\":115117}]}''')\narchive=research/'candidate_v2.tar.gz'\nassert hashlib.sha256(archive.read_bytes()).hexdigest()==manifest['archive_sha256']\nexpected={r['path']:r for r in manifest['files']}\nwith tarfile.open(archive,'r:gz') as tar:\n members=tar.getmembers();assert {v.name for v in members}==set(expected)\n for member in members:\n  assert member.isfile() and not PurePosixPath(member.name).is_absolute() and '..' not in PurePosixPath(member.name).parts\n  row=expected[member.name];data=tar.extractfile(member).read();assert len(data)==row['size'] and hashlib.sha256(data).hexdigest()==row['sha256']\n  path=root/member.name;path.parent.mkdir(parents=True,exist_ok=True)\n  if path.exists():assert path.read_bytes()==data\n  else:path.write_bytes(data)\n(research/'EXTRACTION.json').write_text(json.dumps(manifest,sort_keys=True)+'\\n')\nhia_root=root/'research/hcsn_direct_programmed_20261227/r2/dynamics/hia_bayes'\nlisting=subprocess.run(['rg','--files',str(hia_root)],capture_output=True,text=True,check=True)\nbinding='8ab3564fba24848d5dbf55d065f997ab28c4d336a00538c247221a567aec65b6'\nfound=[Path(v).parent for v in listing.stdout.splitlines() if Path(v).name=='binding.json' and hashlib.sha256(Path(v).read_bytes()).hexdigest()==binding]\nassert len(found)==1,found\nnative_source=root/'tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/hia_bayes/native_bayes.py'\nassert native_source.exists()\ngpu_python='/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python'\ncmd=['python3',str(source/'run_campaign.py'),'--weights',str(research/'weights_v2'),'--cases',str(research/'cases_v2.json'),'--output',str(research/'campaign_v2'),'--gpu-python',gpu_python,'--native-source',str(native_source),'--native-bundle',str(found[0]),'--native-binding',binding,'--parent-root','/home/alex/hcsn_direct_7ccdb09f/campaign_v1/models','--readout-root',str(root/'research/hcsn_direct_programmed_20261227/r2/dynamics/dense_integration/campaign_v1/readouts'),'--source-root',str(root/'tools/hcsn/direct_programmed_stem_20261227')]\n(research/'LAUNCH_DECLARATION.json').write_text(json.dumps(dict(command=cmd,source_files=manifest['files'],gpu_weight_updates=0),sort_keys=True)+'\\n')\nresult=subprocess.run(cmd,cwd=root,timeout=850)\nraise SystemExit(result.returncode)\nPY"
+    ],
+    "created_unix_ms": 1798422994568,
+    "cwd": "/home/alex/hcsn_direct_7ccdb09f/format_checkout",
+    "env_keys": [
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/bin/sh",
+    "execution_mode": "operator",
+    "host": "pocket4",
+    "id": "1a2ba5d1e88-49c7-27cc",
+    "idempotency_key": "dyn_projective_campaign_v2_20261227",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2ba5d1e88-49c7-27cc",
+    "request_digest": "937c2be61c8a1412b7adefcf122c93e0a164a0c8000c12a9d13d02621213d6df",
+    "request_fingerprint": 10627417488008811538,
+    "ssh_target": "hepta-pocket4",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2ba5d1e88-49c7-27cc"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2ba5d1e88-49c7-27cc"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
