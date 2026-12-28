@@ -6,13 +6,17 @@ use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_learning_artifacts as artifacts;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CreditAllocationBatchV1;
+use codex_hepta_learning_ledger::CreditAllocationV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::OutcomeTerminalityV1;
 use codex_hepta_learning_ledger::OutcomeWatermarkV1;
+use codex_hepta_learning_ledger::credit_batch_signing_payload_v2;
 use codex_hepta_learning_ledger::dataset_freeze_signing_payload_v2;
 use codex_hepta_learning_ledger::decision_signing_payload_v2;
+use codex_hepta_learning_ledger::finalize_credit_batch;
 use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
@@ -130,7 +134,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         let outcome = AuthenticatedOutcomeV1 {
             record_id: id(&format!("{name}.outcome-record")),
             outcome_id: id(&format!("{name}.outcome")),
-            episode_id: request.episode_id,
+            episode_id: request.episode_id.clone(),
             observer: fixture.signing.principals[1].clone(),
             observed_at: Some(now - 20),
             value: Some(value),
@@ -161,7 +165,38 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         else {
             panic!("expected append")
         };
-        predecessor = receipt.chain_digest;
+        let batch = CreditAllocationBatchV1 {
+            batch_id: id(&format!("{name}.credit")),
+            episode_id: request.episode_id,
+            outcome_id: id(&format!("{name}.outcome")),
+            allocator: fixture.signing.principals[3].clone(),
+            terminal_outcome: value,
+            allocations: vec![CreditAllocationV1 {
+                target_id: id("native-terminal-policy"),
+                credit: value,
+            }],
+            conservation_residual: FixedQ32::ZERO,
+            support_digest: digest("native-credit-support"),
+            finalized: true,
+        };
+        let finalized = finalize_credit_batch(batch.clone(), now).expect("conserved credit");
+        let evidence = fixture.signing.sign(
+            LearningEvidenceRoleV1::CreditAllocator,
+            &credit_batch_signing_payload_v2(&batch, finalized.batch_digest),
+        );
+        let Reply::Append(credit) = fixture
+            .handle
+            .call(Request::Credit {
+                predecessor: receipt.chain_digest,
+                batch: Box::new(batch),
+                evidence: Box::new(evidence),
+            })
+            .await
+            .expect("same owner independent Credit")
+        else {
+            panic!("expected Credit append")
+        };
+        predecessor = credit.chain_digest;
     }
     let Reply::Snapshot(snapshot) = fixture
         .handle

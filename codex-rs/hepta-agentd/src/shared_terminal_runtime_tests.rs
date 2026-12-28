@@ -386,3 +386,6 @@ mod capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;
+
+#[path = "shared_terminal_runtime_credit_tests.rs"]
+mod credit;
