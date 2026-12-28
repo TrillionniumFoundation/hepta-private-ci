@@ -47,13 +47,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 "process exit witness belongs to a different agent".to_string(),
             ));
         }
-        // The legacy journal never settles or overrides an unresolved modern owner.
         #[cfg(unix)]
-        if !witness.phase.terminal() {
-            crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
-            crate::process_exit_witness::check_startable(record.layout.run_root(), agent_id)?;
-            crate::process_absence_witness::check_startable(record.layout.run_root(), agent_id)?;
-        }
+        let witness = self.qualify_legacy_exit_bridge(agent_id, record, witness)?;
         let published = read_lease(record.layout.run_root())?;
         match witness.phase {
             ProcessExitWitnessPhase::LaunchPrepared => Err(SupervisorError::Invalid(
@@ -233,32 +228,69 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(), SupervisorError> {
         let lease = witness.lease().map_err(fault)?;
         self.validate_exit_cleanup(agent_id, witness)?;
+        let kind = witness.observation_kind.ok_or_else(|| {
+            SupervisorError::CorruptLease("validated observation kind is missing".to_owned())
+        })?;
+        let exit = witness.exit().ok_or_else(|| {
+            SupervisorError::CorruptLease("validated exact exit is missing".to_owned())
+        })?;
+        let cleanup = witness.cleanup.ok_or_else(|| {
+            SupervisorError::CorruptLease("validated fixed cleanup observation is missing".to_owned())
+        })?;
+        #[cfg(unix)]
+        let bridge_proof = self.acknowledge_exit_bridge(agent_id, witness)?;
         // Reopen is not a durable acknowledgement of an earlier ambiguous write.
-        process_exit_witness::observe(
-            record.layout.run_root(),
-            &lease,
-            witness.observation_kind.ok_or_else(|| {
-                SupervisorError::CorruptLease("validated observation kind is missing".to_string())
-            })?,
-            witness.exit().ok_or_else(|| {
-                SupervisorError::CorruptLease("validated exact exit is missing".to_string())
-            })?,
-            witness.cleanup.ok_or_else(|| {
-                SupervisorError::CorruptLease(
-                    "validated fixed cleanup observation is missing".to_string(),
-                )
-            })?,
-        )
-        .map_err(fault)?;
+        // A V3 record must retain the full modern observation throughout replay.
+        #[cfg(unix)]
+        if let Some(bridge) = &witness.observed_exit_bridge {
+            process_exit_witness::observe_bridged(
+                record.layout.run_root(), &lease, kind, exit, cleanup, bridge.clone(),
+            )
+            .map_err(fault)?;
+        } else {
+            process_exit_witness::observe(record.layout.run_root(), &lease, kind, exit, cleanup)
+                .map_err(fault)?;
+        }
+        #[cfg(not(unix))]
+        process_exit_witness::observe(record.layout.run_root(), &lease, kind, exit, cleanup)
+            .map_err(fault)?;
+        #[cfg(unix)]
+        if let Some(proof) = bridge_proof.as_ref() {
+            crate::process_exit_witness::remove_observed_lease(proof)?;
+        } else {
+            ProcessLeaseRemoval::for_observed_exit(record.layout.run_root(), &lease)
+                .finish(record.layout.run_root(), &lease)?;
+        }
+        #[cfg(not(unix))]
         ProcessLeaseRemoval::for_observed_exit(record.layout.run_root(), &lease)
             .finish(record.layout.run_root(), &lease)?;
         let generation = self.apply_exit_cleanup(agent_id, slot, witness)?;
+        #[cfg(unix)]
+        if let Some(proof) = bridge_proof.as_ref() {
+            crate::process_exit_witness::complete(proof)?;
+        }
         process_exit_witness::complete(record.layout.run_root(), &lease).map_err(fault)?;
         // A completed old owner cannot select legacy cleanup for a later launch.
         slot.exit_lease_removal = None;
-        if let Some(exit) = witness.exit() {
-            slot.event(generation, SupervisorEventKind::Exited(exit));
-        }
+        let generation = if let Some(bridge) = &witness.observed_exit_bridge {
+            if !bridge.already_fenced && bridge.expected.generation != bridge.runtime_generation {
+                slot.event(
+                    bridge.runtime_generation,
+                    SupervisorEventKind::GenerationFenced {
+                        runtime: bridge.runtime_generation,
+                        registry: bridge.expected.generation,
+                    },
+                );
+            }
+            if bridge.already_fenced || bridge.expected.generation != bridge.runtime_generation {
+                bridge.runtime_generation
+            } else {
+                generation
+            }
+        } else {
+            generation
+        };
+        slot.event(generation, SupervisorEventKind::Exited(exit));
         Ok(())
     }
     fn validate_exit_cleanup(
@@ -270,6 +302,15 @@ impl<D: ProcessDriver> Supervisor<D> {
             SupervisorError::Invalid("exit witness has no cleanup observation".to_string())
         })?;
         let current = self.record(agent_id)?.lifecycle;
+        if let Some(bridge) = &witness.observed_exit_bridge
+            && current != bridge.expected
+            && current != bridge.settled
+        {
+            return Err(SupervisorError::CorruptLease(
+                "bridged exit does not own this complete lifecycle pre-state or successor"
+                    .to_owned(),
+            ));
+        }
         let generation_matches = current.generation == cleanup.generation
             || (cleanup.lifecycle == Some(current.lifecycle)
                 && cleanup.generation.checked_add(1) == Some(current.generation))

@@ -68,6 +68,26 @@ pub(super) async fn migrate_owner(
             return Err(AutomationError::AccessDenied);
         }
     }
+    // Matching metadata cannot authorize task rows owned by another agent.
+    // Check the retained facts under the same write transaction before any
+    // migration identity is remapped or schema change is attempted.
+    let has_tasks: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema WHERE type='table' AND name='automation_tasks')",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    if has_tasks
+        && sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS(SELECT 1 FROM automation_tasks WHERE owner_agent_id IS NOT ?)",
+        )
+        .bind(owner_agent_id.as_str())
+        .fetch_one(&mut *transaction)
+        .await
+        .map_err(unavailable)?
+    {
+        return Err(AutomationError::AccessDenied);
+    }
     let migrator = lineage::reconcile(&mut transaction).await?;
     migrator
         .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)

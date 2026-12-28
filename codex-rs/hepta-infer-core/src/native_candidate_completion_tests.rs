@@ -457,3 +457,49 @@ fn generic_compaction_keeps_native_candidate_cut_and_historical_source() {
         assert_eq!(checked(held_journal_bytes(&reopened.file)), before);
     }
 }
+
+#[test]
+fn reconciliation_marker_is_not_an_observed_candidate_payload() {
+    let fixture = Fixture::new();
+    let mut control = fixture.open();
+    start(&mut control, "source");
+    let source = checked(control.settle_native("source", output()));
+    let prepared =
+        checked(control.prepare_native_candidate(binding(&source), output().output.into_bytes()));
+    assert_eq!(
+        NativeCandidateJournalV1::validate(&prepared, &control.native.records),
+        Ok(())
+    );
+
+    // A typed validation fixture only. It does not issue signed evidence or
+    // install this synthetic source into the owner or its physical journal.
+    let mut opaque_source = source;
+    let marker = format!("hepta-reconciled-output-v1:{}", digest("protected output"));
+    opaque_source
+        .observation
+        .as_mut()
+        .expect("observation")
+        .output = marker.clone();
+    opaque_source.reconciliation = Some(super::super::native::NativeReconciliationAudit {
+        receipt_digest: digest("receipt"),
+        authenticated_key_id: "fixture-key".into(),
+        terminal_sequence: 1,
+        usage_microunits: None,
+        output_digest: Some(digest("protected output")),
+        encrypted_output_reference: None,
+    });
+    let mut opaque = prepared;
+    opaque.binding.output_digest = Digest32::of_bytes(marker.as_bytes()).to_string();
+    opaque.source = opaque_source.clone();
+    opaque.output_bytes = marker.into_bytes();
+    opaque.preparation_digest = checked(preparation_digest(
+        &opaque.binding,
+        &opaque.source,
+        &opaque.output_bytes,
+    ));
+    let sources = BTreeMap::from([(opaque_source.request.request_id.clone(), opaque_source)]);
+    assert_eq!(
+        NativeCandidateJournalV1::validate(&opaque, &sources),
+        Err(Error::AssignmentMismatch)
+    );
+}

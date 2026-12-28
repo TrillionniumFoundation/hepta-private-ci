@@ -93,6 +93,38 @@ impl ExitWitness {
         Ok(record)
     }
 
+    pub(crate) fn bridge(&self) -> crate::process_exit_bridge::ObservedExitBridge {
+        crate::process_exit_bridge::ObservedExitBridge {
+            runtime_generation: self.runtime_generation,
+            expected: self.expected.clone(),
+            settled: self.settled.clone(),
+            already_fenced: self.already_fenced,
+            operation_sha256: self.operation_sha256.clone(),
+        }
+    }
+
+    pub(crate) fn from_bridge(
+        lease: ProcessLease,
+        exit: ProcessExit,
+        bridge: &crate::process_exit_bridge::ObservedExitBridge,
+    ) -> Result<Self, SupervisorError> {
+        let target = (bridge.expected != bridge.settled).then_some(bridge.settled.lifecycle);
+        let record = Self::observed(
+            lease,
+            bridge.runtime_generation,
+            bridge.expected.clone(),
+            target,
+            bridge.already_fenced,
+            exit,
+        )?;
+        if record.bridge() != *bridge {
+            return Err(corrupt(
+                "portable observed-exit bridge differs from its exact operation",
+            ));
+        }
+        Ok(record)
+    }
+
     pub(crate) fn completed(&self) -> bool {
         self.phase == Phase::Completed
     }

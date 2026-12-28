@@ -10,6 +10,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::test_support::FixtureValue;
 use crate::*;
@@ -339,5 +340,22 @@ fn a_clock_rollback_cannot_reopen_a_selected_candidate() {
         cache
             .with_current(&f.verifier, f.current(), 61, |_| panic!("reopened clock"))
             .is_err()
+    );
+}
+
+#[test]
+fn cached_selection_rejects_rotated_artifact_owner_trust() {
+    let fixture = Fixture::new();
+    let selected = fixture
+        .verifier
+        .verify(&fixture.signed, &fixture.current(), 30)
+        .fixture("signed selection");
+    let mut rotated_owner = fixture.owner.clone();
+    rotated_owner.minimum_authority_epoch = 2;
+    let verifier = ArtifactSelectionVerifierV1::new(fixture.trust.clone(), &rotated_owner)
+        .fixture("rotated owner trust");
+    assert_eq!(
+        verifier.revalidate_selection(&selected, 31),
+        Err(ArtifactSelectionError::OwnerTrustMismatch)
     );
 }

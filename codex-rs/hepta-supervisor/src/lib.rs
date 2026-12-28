@@ -26,6 +26,8 @@ mod durability;
 mod durable_publish;
 mod error;
 mod lease;
+#[cfg(unix)]
+mod legacy_exit_bridge_recovery;
 mod legacy_process_exit_witness;
 #[cfg(unix)]
 mod lock_metrics;
@@ -42,6 +44,7 @@ mod process_absence_settlement;
 #[cfg(unix)]
 mod process_absence_witness;
 mod process_deadline;
+mod process_exit_bridge;
 mod process_exit_recovery;
 #[cfg(unix)]
 mod process_exit_settlement;

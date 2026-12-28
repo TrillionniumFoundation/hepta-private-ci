@@ -1,6 +1,8 @@
 //! Real Agentd control state and native owner permits with controlled source
 //! authority. No decoder is dispatched and no trained-model claim is made.
 
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::time::Duration;
@@ -157,6 +159,12 @@ async fn direct_native_memory_snapshot_waits_for_work_completion() {
     if std::env::var_os(CHILD_ENV).is_none() {
         // App Server discovers CODEX_HOME at startup. Isolate that lookup in a
         // child process; never mutate the test runner's global environment.
+        #[cfg(unix)]
+        let home = tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()
+            .unwrap();
+        #[cfg(not(unix))]
         let home = tempfile::tempdir().unwrap();
         let mut command = tokio::process::Command::new(std::env::current_exe().unwrap());
         command

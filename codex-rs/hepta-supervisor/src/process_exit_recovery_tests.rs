@@ -509,3 +509,7 @@ mod launch_failure_tests;
 
 #[path = "legacy_exit_current_boundary_tests.rs"]
 mod current_boundary_tests;
+
+#[cfg(unix)]
+#[path = "legacy_exit_bridge_recovery_tests.rs"]
+mod bridge_recovery_tests;

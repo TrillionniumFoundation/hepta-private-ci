@@ -185,6 +185,29 @@ pub(crate) fn observe(
     exit: ProcessExit,
     cleanup: ExitCleanup,
 ) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
+    observe_with_bridge(run_root, lease, kind, exit, cleanup, None)
+}
+
+#[cfg(unix)]
+pub(crate) fn observe_bridged(
+    run_root: &Path,
+    lease: &ProcessLease,
+    kind: ProcessExitObservationKind,
+    exit: ProcessExit,
+    cleanup: ExitCleanup,
+    bridge: crate::process_exit_bridge::ObservedExitBridge,
+) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
+    observe_with_bridge(run_root, lease, kind, exit, cleanup, Some(bridge))
+}
+
+fn observe_with_bridge(
+    run_root: &Path,
+    lease: &ProcessLease,
+    kind: ProcessExitObservationKind,
+    exit: ProcessExit,
+    cleanup: ExitCleanup,
+    bridge: Option<crate::process_exit_bridge::ObservedExitBridge>,
+) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
     let current = required(run_root)?;
     if !current.matches_lease(lease) {
         return Err(ProcessExitWitnessError::Invalid(
@@ -193,12 +216,13 @@ pub(crate) fn observe(
     }
     let observed = match current.phase {
         ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished => {
-            current.observed(kind, exit, cleanup)?
+            current.observed(kind, exit, cleanup, bridge)?
         }
         ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
             if current.observation_kind == Some(kind)
                 && current.exit() == Some(exit)
-                && current.cleanup == Some(cleanup) =>
+                && current.cleanup == Some(cleanup)
+                && current.observed_exit_bridge == bridge =>
         {
             current
         }

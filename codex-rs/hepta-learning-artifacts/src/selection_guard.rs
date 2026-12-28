@@ -29,6 +29,12 @@ impl ArtifactSelectionVerifierV1 {
         {
             return Err(ArtifactSelectionError::SelectorRevoked);
         }
+        // Retain the existing generic token posture and credential issuance
+        // checks as well as this guarded interface's exclusive expiry.
+        self.revalidate_window_for_use(selected, now)?;
+        if selected.artifact_owner_trust_digest != self.artifact_owner_trust_digest {
+            return Err(ArtifactSelectionError::OwnerTrustMismatch);
+        }
         Ok(())
     }
 }

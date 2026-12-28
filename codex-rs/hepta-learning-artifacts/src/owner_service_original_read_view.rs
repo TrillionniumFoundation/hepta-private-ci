@@ -16,4 +16,12 @@ impl LearningArtifactOwnerService {
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
         Self::open_with_original_withdrawal_floor(config)
     }
+
+    /// Retain complete V2 provenance and the independently supplied withdrawal
+    /// floor while exposing the same original exact-operation read view.
+    pub fn open_with_complete_provenance_and_original_read_view(
+        config: LearningArtifactOwnerServiceConfigV1,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_with_complete_provenance(config)
+    }
 }

@@ -123,7 +123,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(true)
     }
 
-    fn require_exit_state(
+    pub(crate) fn require_exit_state(
         record: &AgentRecord,
         witness: &ExitWitness,
     ) -> Result<(), SupervisorError> {
