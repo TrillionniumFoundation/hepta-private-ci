@@ -280,3 +280,7 @@ impl<'a> MemoryFeedbackGainV1<'a> {
 #[cfg(test)]
 #[path = "memory_feedback_gain_trace.rs"]
 mod trace;
+
+#[cfg(test)]
+#[path = "memory_feedback_gain_tests.rs"]
+mod tests;
