@@ -1,0 +1,86 @@
+{
+  "schema": "ndu.colab.existing-runtime.contract-source-review.v1",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "commit": "ea03612e3814a02c0121e68dab66cd26e2eca0d1",
+  "deployed_source_byte_equality_observed": false,
+  "current_provider_result_source": "root message: job 1a2bba8b0f6-49c7-56a6 succeeded exit0,737/0",
+  "current_provider_result": {
+    "account": "qiqian",
+    "authenticated": true,
+    "cpu_eligible": true,
+    "active_runtime_count": 1,
+    "profile_binding_ready": true,
+    "allocation_blockers": [],
+    "ready": false,
+    "blockers": [
+      "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+    ]
+  },
+  "commands_not_dispatched": true,
+  "authorization": "readonly contract/source preparation; root sole H calls; no allocation/bind/stop/restart/takeover",
+  "understood_commands": {
+    "inventory": [
+      "qiqian",
+      "manage",
+      "inventory"
+    ],
+    "select": [
+      "qiqian",
+      "manage",
+      "select",
+      "--kind",
+      "cpu",
+      "--accelerator",
+      "NONE",
+      "--shape",
+      "standard"
+    ],
+    "readiness": [
+      "qiqian",
+      "manage",
+      "readiness"
+    ],
+    "reconcile_requires_real_provision_key": [
+      "qiqian",
+      "manage",
+      "reconcile",
+      "--key",
+      "<OBSERVED_ORIGINAL_PROVISION_KEY>"
+    ],
+    "inspect_key_requires_observed_bound_profile": [
+      "qiqian",
+      "--provision-key",
+      "<OBSERVED_ORIGINAL_PROVISION_KEY>",
+      "run",
+      "inspect-key",
+      "--key",
+      "<OBSERVED_ORIGINAL_JOB_KEY>"
+    ],
+    "bound_job_local_status": [
+      "qiqian",
+      "--provision-key",
+      "<OBSERVED_ORIGINAL_PROVISION_KEY>",
+      "run",
+      "status",
+      "--job-id",
+      "<OBSERVED_ORIGINAL_JOB_ID>",
+      "--local"
+    ],
+    "bind_mutation_not_a_probe": [
+      "qiqian",
+      "--provision-key",
+      "<ADMITTED_PROVISION_KEY>",
+      "manage",
+      "bind",
+      "--key",
+      "<SAME_ADMITTED_PROVISION_KEY>"
+    ]
+  },
+  "missing_observations": [
+    "fresh provider inventory exact endpoint/spec/subscription/consumption",
+    "ownership/provision-key and original job ledger linkage",
+    "same endpoint/kernel current work, including foreign notebook kernels; no CLI generic occupancy verdict in reviewed source",
+    "actual deployed manage help/source identity",
+    "private saved-data input/transport/runtime profile capacity before any H2 cloud execution"
+  ]
+}

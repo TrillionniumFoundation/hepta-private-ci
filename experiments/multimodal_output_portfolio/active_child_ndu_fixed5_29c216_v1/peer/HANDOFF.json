@@ -1,0 +1,51 @@
+{
+  "schema": "repo-audit.gain-bridge.peer-handoff.v1",
+  "status": "HOLD_GC_B01_SOURCE_ONLY",
+  "source_root": "/workspace/scratch/29c21622cfa1/ndu_gain_continuation_graph_v1",
+  "source_manifest": {
+    "bytes": 62769,
+    "sha256": "53f349d9f27b49ed58d20230ae809ea1226687c9ec4e24ee6f3c549947fb33ee"
+  },
+  "review": {
+    "bytes": 9074,
+    "sha256": "cb969d9c7a46254c963f0d63ef0bb70ca437e21f31e37095a649fbed21dda3d0"
+  },
+  "index": {
+    "bytes": 818,
+    "sha256": "e3faa34884ca9477844db604adab5b1dc1c51317b578a5946d082d29227c76b8"
+  },
+  "read_list": {
+    "bytes": 12963,
+    "sha256": "c210d448a0d84827112335e19363773716523126fd36231e95eac2396e801e0b"
+  },
+  "static_metadata": {
+    "bytes": 129744,
+    "sha256": "e7f4c85d6d35b4c94698e045c2c88b6d2041b16ae7fb65e559da936a4affa1a7"
+  },
+  "blockers": [
+    {
+      "id": "GC-B01",
+      "classification": "deterministic runtime interface failure",
+      "summary": "center reverse clears packet identity; numeric candidate request stencil retention must refuse"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "GC-P01",
+      "classification": "documented named-call count",
+      "per_row_Recorder_calls_actual_static": 194,
+      "old_documented": 186
+    }
+  ],
+  "scope": {
+    "new_python_full_read": 21,
+    "semantic_read_files_full_or_declared_parts": 56,
+    "whole_zip_members_verified": 312,
+    "AST_compile_only": 151,
+    "candidate_imports": 0,
+    "numerical_functions_executed": 0,
+    "H_calls": 0,
+    "git_ref_writes": 0
+  },
+  "next": "Root owns isolated v1r1; require exact delta and final MF closure. Original V1 preserved."
+}
