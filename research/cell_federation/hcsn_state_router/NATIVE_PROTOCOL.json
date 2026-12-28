@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.hcsn.state-router.hybrid-native.protocol.v1",
+  "status": "registered_future_experiment_not_executed",
+  "predecessor_host_evidence": "ef7adf2e32096102c3e6655d4f61373855a991a2",
+  "old_data_unchanged": true,
+  "cells": 4,
+  "Q": 16777216,
+  "alpha": "27/32",
+  "epsilon": "5/(4Q)",
+  "target": "1/16",
+  "D": 2,
+  "P_age": 2,
+  "local_profile": "frozen actual prepare/quantize for drives(-3/16,-1/16,1/16,3/16),time_pre=0; exact coefficient words checked",
+  "supports": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "router": "opposite +/-(1/4)*(ready_i-1/2) logits,tau=1; first-port bias of row0 edited",
+  "native_ELF_sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+  "native_prefix_source_sha256": "43355c46a635dce0973c44000d853f2c19cd19ac0340e17600bb2866aade3963",
+  "cases": [
+    {
+      "name": "serial",
+      "B": 1,
+      "H": 4,
+      "transitions": 256,
+      "nu_max": "3276775/12884901888",
+      "floor": "9/200+8/Q",
+      "aggregate_probe_unit": "1/1024",
+      "probe_single_drift": "3/16384",
+      "probe_double_drift": "3/8192"
+    },
+    {
+      "name": "atomic_batch",
+      "B": 2,
+      "H": 2,
+      "transitions": 128,
+      "nu_max": "3276775/8589934592",
+      "floor": "3/100+8/Q",
+      "aggregate_probe_unit": "3/2048",
+      "probe_single_drift": "9/32768",
+      "probe_double_drift": "9/16384"
+    }
+  ],
+  "modes": [
+    "integer_reference",
+    "native"
+  ],
+  "initial_state_words": [
+    4194304,
+    12582912,
+    6291456,
+    10485760,
+    8388608,
+    8388608,
+    10485760,
+    6291456
+  ],
+  "scheduling": "contiguous group k%H; increasing Cell/slot order; sequential calculation, one atomic publication",
+  "updates_per_cell": 64,
+  "backend_pairs_per_case": 256,
+  "scalar_calls_per_native_case": 512,
+  "total_main_native_scalar_calls": 1024,
+  "manual_edits": {
+    "round": "floor(k/H)",
+    "bias": "1/1024 on even rounds,0 on odd rounds",
+    "stage": "only at k%H=0",
+    "nonzero_edits_per_case": 64,
+    "maximum_drift": "3/16384",
+    "zero_function_generations_created": false,
+    "online_learning": false
+  },
+  "reads": {
+    "value_age": "min(k,(k+r)%3)",
+    "feature_age": "min(k,(k+2*r+1)%3)",
+    "parameter_age": "min(k,(2*k+1)%3)",
+    "clock": "prestate x^k; logical F_k; age0 uses F_k,positive age uses F_(k-age); publish x^(k+1),retain(k,F_k)",
+    "terminal": "F_T=F_(T-1),no extra update/edit/generation"
+  },
+  "fixed_point": {
+    "endpoints": [
+      "bias0",
+      "bias1/1024"
+    ],
+    "initial": "all eight words Q/2",
+    "method": "exactly128 synchronous host Q24 Picard steps,then independent continuous-image residual",
+    "steps_per_endpoint": 128,
+    "local_blocks_per_step": 4,
+    "host_local_evaluations_per_case_per_mode": 1024,
+    "host_local_evaluations_per_mode": 2048,
+    "host_local_evaluations_reference_plus_native": 4096,
+    "residual_probability_evaluations_per_case": 8,
+    "residual_extra_integer_evaluations": 0,
+    "radius": "maximum_coordinate_interval_residual/(1-alpha)",
+    "maximum_radius": "1/65536",
+    "reuse": "full functional-parameter equality within case; fresh process per case",
+    "failure": "retain wide/failed enclosure; no additional iterations or changed tolerances"
+  },
+  "tracking": {
+    "error": "prestate e_k=||x^k-p_k||; poststate distance to p_k separately labeled",
+    "initial_envelope": "B_t=1 for integer0<=t<H+D",
+    "recurrence": "B_t=alpha*max(B_s,t-H-D<=s<=t-1)+(H+alpha*D)*nu/(1-alpha)+epsilon+P_age*nu",
+    "error_interval": "L=max(0,distance_to_q-radius); U=distance_to_q+radius",
+    "consistency": "U_t<=B_t+2*radius_t; interval-readback consistency,not observed exact error",
+    "terminal_gates": [
+      "theoretical B_T<=1/16",
+      "independently observed U_T<=1/16"
+    ],
+    "floor_not_used_for_early_times": true
+  },
+  "failure_probe": {
+    "scheduler": "atomic_batch",
+    "phase": "separate_expected_failed_batch",
+    "main_included": false,
+    "worker0": "one genuine native pair,exactly2 scalar invocations and returns",
+    "worker1": "injected exception before FFI,zero native calls",
+    "expected_native_scalar_calls": 2,
+    "expected_publications": 0,
+    "required": "preserve old state/clock/active/staged/histories,add poison,retain outcomes,refuse retry",
+    "native_trap_test": false
+  },
+  "owner_checks": [
+    "active-anchored aggregate rejection preserves first pending in both H cases",
+    "separate old feature/value reads and one complete old parameter version",
+    "stale snapshot,foreign owner context,age3 refuse before backend",
+    "exact nearest-half-up including half-LSB negative case",
+    "partial batch retains outcomes without state/clock publication",
+    "real Event/Barrier contention with bounded waits; no sleep-based ordering"
+  ],
+  "trace_comparison": "within each scheduler compare all semantic states,versions,read ages/indices,probability words,mixed states,returns,admissions/refusals",
+  "trace_metadata": "retain complete raw traces; timing/host/process/path/fresh owner labels separately reported with declared owner correspondence",
+  "costs": {
+    "denominators": [
+      "completed global transitions",
+      "256 main backend pairs per case",
+      "512 observed native scalar calls per successful case",
+      "1024 fixed-point host local evaluations per case/mode",
+      "separate actual failed-batch prefix"
+    ],
+    "phases": [
+      "source preparation",
+      "fixed-point setup",
+      "host router/mixer",
+      "backend pair including repaired prefix retention",
+      "independent verification",
+      "journal publication",
+      "full child process"
+    ],
+    "cache": "before/after hits,misses,currsize,maxsize by phase; selected orders separate from recomputations",
+    "failure_counts": "attempted/completed groups separate; incomplete internal counts unknown; actual native prefix retained",
+    "unit_tests": "separate retained development jobs outside four main-case denominators",
+    "external_model_tokens": null,
+    "external_costs_complete": false
+  },
+  "execution": {
+    "source_frozen_before_runs": true,
+    "independent_review": true,
+    "source_evidence_separate": true,
+    "reference_runs_per_case": 1,
+    "native_runs_per_case": 1,
+    "no_adaptive_expansion_or_rerun": true,
+    "journals": "one repaired NativeReturnPrefix per worker; bounded main trace and final path identity",
+    "native_worker_overlap": false,
+    "softmax_and_mixer": "host",
+    "new_native_codegen": false,
+    "schedulers_are_identical_workload": false,
+    "distributed_execution": false,
+    "semantic_utility_measured": false,
+    "online_learned_weights": false,
+    "foundation_weights_trained": false
+  }
+}
