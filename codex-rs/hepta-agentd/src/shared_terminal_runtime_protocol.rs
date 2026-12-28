@@ -95,6 +95,12 @@ pub enum SharedTerminalRuntimeRequestV1 {
         profile: TerminalCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
+    TrainBoundSubset {
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: codex_hepta_bellman_operator::TerminalCellSubsetProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
     Publish {
         candidate: Box<SharedTerminalCandidateV1>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -105,6 +111,16 @@ pub enum SharedTerminalRuntimeRequestV1 {
         payload: File,
     },
     Predict {
+        model: SharedTerminalRuntimeModelV1,
+        sensor: StableId,
+        action: StableId,
+    },
+    /// Explicit host-owned adoption of a current resident model. The prepared
+    /// qualification retains the exact original independent signatures.
+    AdoptPolicy {
+        expected: crate::AgentdIntuitionPolicyRevisionV1,
+        host: Arc<crate::AgentdIntuitionPolicyHostV1>,
+        prepared: Box<crate::PreparedAgentdIntuitionDecisionV3>,
         model: SharedTerminalRuntimeModelV1,
         sensor: StableId,
         action: StableId,
@@ -133,6 +149,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
+    PolicyAdopted(Box<crate::AgentdIntuitionPolicyHandoffReceiptV1>),
     PenPhasePrediction(HcsnPenModelPredictionV1),
 }
 
@@ -144,12 +161,15 @@ pub enum SharedTerminalRuntimeRecoveryV1 {
     LedgerCommittedUnacknowledged(AppendReceipt),
     PublicationAcknowledged(ArtifactPublicationReceiptV1),
     HistoricalAppend(HistoricalAppendReceiptV1),
+    PolicyAdopted(crate::AgentdIntuitionPolicyHandoffReceiptV1),
 }
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalRuntimeErrorV1 {
     #[error("terminal runtime queue is full; request was not admitted")]
     Busy,
+    #[error("terminal model has no learned cell for sensor {sensor} and action {action}")]
+    UncoveredCell { sensor: StableId, action: StableId },
     #[error("terminal model cache is full; drop unused handles before loading")]
     ModelCapacity,
     #[error("terminal response unavailable; durable work may need reconciliation")]
@@ -193,6 +213,7 @@ impl SharedTerminalRuntimeErrorV1 {
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
             Self::CaptureRefused(_)
+            | Self::UncoveredCell { .. }
             | Self::Busy
             | Self::ModelCapacity
             | Self::Closed
@@ -257,11 +278,22 @@ impl SharedTerminalRuntimeHandleV1 {
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainBoundSubset {
+            source_bindings, ..
         } = &request
             && !(1..=4096).contains(&source_bindings.len())
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
+            ));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainBoundSubset { profile, .. } = &request
+            && (!(1..=128).contains(&profile.trained_action_ids.len())
+                || !(1..=128).contains(&profile.complete.action_ids.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "trained action bounds",
             ));
         }
         if let SharedTerminalRuntimeRequestV1::Credit { batch, .. }

@@ -131,4 +131,20 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Native providers may await the actual shared model owner. Existing
+    /// synchronous providers retain their original behavior.
+    fn build_async<'a>(
+        &'a self,
+        identity: &'a AgentdIdentity,
+        record: &'a RunStartRecordV1,
+    ) -> std::pin::Pin<
+        Box<
+            dyn std::future::Future<Output = Result<AgentdIntelligenceInvocationV1, AgentdError>>
+                + Send
+                + 'a,
+        >,
+    > {
+        Box::pin(async move { self.build(identity, record) })
+    }
 }

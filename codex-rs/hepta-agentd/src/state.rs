@@ -42,6 +42,8 @@ pub(crate) struct AgentdState {
     pub(crate) cognitive_retrieval_learning:
         std::sync::OnceLock<Arc<crate::CognitiveRetrievalLearningSink>>,
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
+    pub(crate) intuition_policy_owner:
+        std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyOwnerV1>>,
     pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
@@ -205,6 +207,7 @@ impl AgentdState {
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
             intuition_policy: std::sync::OnceLock::new(),
+            intuition_policy_owner: std::sync::OnceLock::new(),
             intuition_serving_profile,
             runtime: Mutex::new(RuntimeState {
                 current_generation: identity.spawn_generation,
@@ -673,7 +676,8 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let invocation = provider.build_async(&self.identity, record).await?;
+        self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,

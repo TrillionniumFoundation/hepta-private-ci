@@ -146,6 +146,12 @@ pub struct PublishedSharedTerminalModelV1 {
     loaded: LoadedPublishedTerminalV1,
 }
 
+impl PublishedSharedTerminalModelV1 {
+    pub(crate) fn candidate(&self) -> &SharedTerminalCandidateV1 {
+        &self.candidate
+    }
+}
+
 /// Loaded read-only baseline whose use still requires current source permission.
 pub struct SharedTerminalModelV1 {
     candidate: SharedTerminalCandidateV1,

@@ -9,6 +9,7 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_intelligence::AuthenticatedIntuitionDecisionV2;
@@ -45,6 +46,12 @@ use codex_hepta_types::StableId;
 /// Immutable owner identities admitted by the historical Agentd composition.
 #[path = "intuition_policy_capture.rs"]
 mod capture;
+#[path = "intuition_policy_owner.rs"]
+mod owner;
+pub use owner::AgentdIntuitionPolicyHandoffReceiptV1;
+pub use owner::AgentdIntuitionPolicyOwnerV1;
+pub use owner::AgentdIntuitionPolicyRevisionV1;
+pub use owner::AgentdIntuitionPolicySelectionV1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdIntuitionPolicyPinsV1 {
@@ -90,6 +97,8 @@ pub struct IntuitionPolicyLearningSink {
 struct IntuitionPolicyLearningOwner {
     writer: LedgerWriter,
     originals: capture::RetainedPolicyDecisions,
+    policy_owner: Option<Weak<()>>,
+    selected_policy: Option<Weak<AgentdIntuitionPolicyHostV1>>,
 }
 
 impl IntuitionPolicyLearningSink {
@@ -99,6 +108,8 @@ impl IntuitionPolicyLearningSink {
             writer: Mutex::new(IntuitionPolicyLearningOwner {
                 writer,
                 originals: capture::RetainedPolicyDecisions::default(),
+                policy_owner: None,
+                selected_policy: None,
             }),
         }
     }
@@ -122,6 +133,7 @@ impl IntuitionPolicyLearningSink {
 
     fn with_current_writer<T>(
         &self,
+        policy_host: &AgentdIntuitionPolicyHostV1,
         clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
         operation: impl FnOnce(
             &mut LedgerWriter,
@@ -133,8 +145,19 @@ impl IntuitionPolicyLearningSink {
             .writer
             .lock()
             .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
+        if let Some(selection_owner) = &owner.policy_owner
+            && (selection_owner.upgrade().is_none()
+                || owner
+                    .selected_policy
+                    .as_ref()
+                    .is_none_or(|selected| !std::ptr::eq(selected.as_ptr(), policy_host)))
+        {
+            return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
+        }
         let now = clock()?;
-        let IntuitionPolicyLearningOwner { writer, originals } = &mut *owner;
+        let IntuitionPolicyLearningOwner {
+            writer, originals, ..
+        } = &mut *owner;
         operation(writer, originals, now)
     }
 
@@ -611,7 +634,7 @@ impl AgentdIntuitionPolicyHostV1 {
         }
         let (production_record_id, learning, original_decision) = product
             .learning
-            .with_current_writer(clock, |writer, originals, now| {
+            .with_current_writer(self, clock, |writer, originals, now| {
                 if writer.verifier().trust_digest() != prepared.owner_trust_digest {
                     return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
                 }
@@ -1089,8 +1112,10 @@ mod tests {
 
         let fixture = Fixture::new(WitnessMode::Writable).await;
         let learning = &fixture.learning;
+        let host = fixture.state.intuition_policy.get().expect("product host");
         let now = learning
             .with_current_writer(
+                host,
                 || {
                     assert!(matches!(
                         learning.writer.try_lock(),
@@ -1106,6 +1131,7 @@ mod tests {
 
         assert!(matches!(
             learning.with_current_writer(
+                host,
                 || Err(AgentdIntuitionPolicyError::PreparedClockReversed),
                 |_, _, _| -> Result<(), AgentdIntuitionPolicyError> {
                     panic!("must not run the operation without a clock")
