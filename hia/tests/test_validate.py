@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -592,22 +593,25 @@ args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))
 
         output = self.root / "capture-validation"
         output.mkdir()
-        parent = Path(os.environ.get("HIA_VALIDATION_TMP_ROOT", Path.home()))
-        with tempfile.TemporaryDirectory(prefix="hia-env-", dir=parent) as base:
-            with patch.dict(os.environ, {
-                "HIA_VALIDATION_TMP_ROOT": base,
-                "HEPTA_NATIVE_CAPTURE_TEST_TMPDIR": str(self.root / "stale-capture"),
-            }), patch.object(validate.Run, "stage", stage), \
-                 patch.object(validate, "prepare_runtime_support", return_value={}), \
-                 patch.object(validate, "owner_tests"):
-                returned = validate.validate(repo, output, self.root / "compiler", None)
-            self.assertEqual(returned, 0)
-            summary = json.loads((output / "summary.json").read_text())
-            recorded = summary["temporary_directory"]["path"]
-            capture = output / "reports/supervisor_restart-abi.environment.json"
-            self.assertEqual(set(json.loads(capture.read_text()).values()), {recorded})
-            self.assertEqual(summary["environment"]["HEPTA_NATIVE_CAPTURE_TEST_TMPDIR"], recorded)
-            self.assertTrue(Path(recorded).is_relative_to(base))
+        parent = Path(os.environ.get(
+            "HIA_VALIDATION_TMP_ROOT", Path.home() / ".cache" / "hia-tmp"))
+        # The configured base already reserves space for the validator's own
+        # private child. Nesting another fixture directory consumes that budget.
+        with patch.dict(os.environ, {
+            "HEPTA_NATIVE_CAPTURE_TEST_TMPDIR": str(self.root / "stale-capture"),
+        }), patch.object(validate.Run, "stage", stage), \
+             patch.object(validate, "prepare_runtime_support", return_value={}), \
+             patch.object(validate, "owner_tests"):
+            returned = validate.validate(repo, output, self.root / "compiler", None)
+        summary = json.loads((output / "summary.json").read_text())
+        self.assertEqual(returned, 0, json.dumps(summary, sort_keys=True))
+        recorded = summary["temporary_directory"]["path"]
+        self.addCleanup(shutil.rmtree, recorded)
+        capture = output / "reports/supervisor_restart-abi.environment.json"
+        self.assertEqual(set(json.loads(capture.read_text()).values()), {recorded})
+        self.assertEqual(summary["environment"]["HEPTA_NATIVE_CAPTURE_TEST_TMPDIR"], recorded)
+        self.assertEqual(Path(recorded).parent, parent.resolve(strict=True))
+        self.assertLessEqual(len(os.fsencode(recorded)), 64)
 
 
 class NduValidationTests(unittest.TestCase):
