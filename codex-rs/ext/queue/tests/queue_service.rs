@@ -171,7 +171,10 @@ fn queue_python_hook_command(script_path: &Path) -> String {
     }
 
     #[cfg(not(windows))]
-    format!("python3 \"{}\"", script_path.display())
+    format!(
+        "python3 '{}'",
+        script_path.display().to_string().replace('\'', "'\\''")
+    )
 }
 
 fn write_queue_hook(home: &Path, command: String) {
@@ -240,8 +243,22 @@ if payload["prompt"] in ["delay exact persistence", "delay exact rejection"]:
 fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()> {
     let root = tempfile::tempdir()?;
     let home = root.path().join("queue hook's spaces");
-    std::fs::create_dir(&home)?;
-    write_rejecting_prompt_hook(&home);
+    run_rejecting_queue_hook_at(&home)
+}
+
+#[cfg(not(windows))]
+#[test]
+fn rejecting_queue_hook_keeps_shell_expansion_in_the_script_path_literal() -> anyhow::Result<()> {
+    let root = tempfile::tempdir()?;
+    let home = root
+        .path()
+        .join("queue hook's $hepta_path `printf expanded`");
+    run_rejecting_queue_hook_at(&home)
+}
+
+fn run_rejecting_queue_hook_at(home: &Path) -> anyhow::Result<()> {
+    std::fs::create_dir(home)?;
+    write_rejecting_prompt_hook(home);
     let hooks: serde_json::Value =
         serde_json::from_slice(&std::fs::read(home.join("hooks.json"))?)?;
     let hook = hooks
@@ -259,7 +276,7 @@ fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()
     let program = argv.remove(0);
     let _ = argv.pop();
     let mut command = std::process::Command::new(program);
-    command.args(&argv).current_dir(&home);
+    command.args(&argv).current_dir(home);
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
