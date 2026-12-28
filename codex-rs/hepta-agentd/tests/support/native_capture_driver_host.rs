@@ -34,6 +34,8 @@ mod canonical;
 pub(super) mod handoff;
 #[path = "native_capture_policy.rs"]
 mod policy;
+#[path = "native_provider_wait.rs"]
+pub(super) mod provider_wait;
 
 #[derive(Clone, Copy)]
 enum AdmissionMode {
@@ -64,18 +66,39 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
-        Self::start_with_admission(base_url, AdmissionMode::Compatibility).await
+        Self::start_with_admission(
+            base_url,
+            AdmissionMode::Compatibility,
+            /*deadline*/ None,
+        )
+        .await
     }
 
     pub async fn start_canonical(base_url: &str) -> TestResult<Self> {
-        Self::start_with_admission(base_url, AdmissionMode::Canonical).await
+        Self::start_with_admission(base_url, AdmissionMode::Canonical, /*deadline*/ None).await
     }
 
     pub async fn start_canonical_learning(base_url: &str) -> TestResult<Self> {
-        Self::start_with_admission(base_url, AdmissionMode::CanonicalLearning).await
+        Self::start_with_admission(
+            base_url,
+            AdmissionMode::CanonicalLearning,
+            /*deadline*/ None,
+        )
+        .await
     }
 
-    async fn start_with_admission(base_url: &str, admission: AdmissionMode) -> TestResult<Self> {
+    pub async fn start_canonical_learning_with_deadline(
+        base_url: &str,
+        deadline: &str,
+    ) -> TestResult<Self> {
+        Self::start_with_admission(base_url, AdmissionMode::CanonicalLearning, Some(deadline)).await
+    }
+
+    async fn start_with_admission(
+        base_url: &str,
+        admission: AdmissionMode,
+        deadline: Option<&str>,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -161,7 +184,7 @@ impl DriverHost {
         let objective = match admission {
             AdmissionMode::Compatibility => None,
             AdmissionMode::Canonical | AdmissionMode::CanonicalLearning => {
-                Some(canonical::objective::ObjectiveFixture::new()?)
+                Some(canonical::objective::ObjectiveFixture::new(deadline)?)
             }
         };
         let now = owners::now_ms()?;
@@ -345,18 +368,40 @@ impl DriverHost {
         })
     }
 
+    pub fn hold_canonical_request(
+        &self,
+        run_id: &str,
+        sequence: u64,
+        expires_at_ms: u64,
+        mode: provider_wait::WaitMode,
+    ) -> TestResult<(Arc<provider_wait::ProviderWait>, AuthBusObjectiveIngress)> {
+        self.canonical_provider
+            .as_ref()
+            .ok_or("canonical provider absent")?
+            .hold_request(&self.identity, run_id, sequence, expires_at_ms, mode)
+    }
+
+    pub fn canonical_provider_calls(&self) -> TestResult<usize> {
+        Ok(self
+            .canonical_provider
+            .as_ref()
+            .ok_or("canonical provider absent")?
+            .calls
+            .load(std::sync::atomic::Ordering::SeqCst))
+    }
+
     pub async fn admit_next_canonical(&mut self) -> TestResult<()> {
+        self.admit_canonical_run("canonical.native.next", /*sequence*/ 2)
+            .await
+    }
+
+    pub async fn admit_canonical_run(&mut self, run_id: &str, sequence: u64) -> TestResult<()> {
         let provider = self
             .canonical_provider
             .as_ref()
             .ok_or("canonical provider absent")?;
         let (original, intelligence, receipt) = provider
-            .admit_run(
-                &self.identity,
-                &self.handle,
-                "canonical.native.next",
-                /*sequence*/ 2,
-            )
+            .admit_run(&self.identity, &self.handle, run_id, sequence)
             .await?;
         self.original = original;
         self.intelligence = intelligence;

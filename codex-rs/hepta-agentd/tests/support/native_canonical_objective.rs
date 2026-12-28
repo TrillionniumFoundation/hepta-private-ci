@@ -30,11 +30,16 @@ pub(crate) struct ObjectiveFixture {
 }
 
 impl ObjectiveFixture {
-    pub fn new() -> TestResult<Self> {
+    pub fn new(deadline: Option<&str>) -> TestResult<Self> {
         let profile =
             decode_admission_profile_json_v1(include_bytes!("native_canonical_profile.json"))?;
         let mut value: serde_json::Value =
             serde_json::from_str(include_str!("native_canonical_source.json"))?;
+        // Bind a finite deadline before the immutable policy, trust, and source
+        // identities are created. A later request cannot change this objective.
+        if let Some(deadline) = deadline {
+            value["deadline"] = deadline.into();
+        }
         let original = decode_source_envelope_json_v1(&serde_json::to_vec(&value)?)?;
         value["intentDigest"] = canonical_objective_intent_digest_v1(&original)?
             .to_string()
@@ -123,12 +128,25 @@ impl ObjectiveFixture {
         run_id: &str,
         sequence: u64,
     ) -> TestResult<AuthBusObjectiveIngress> {
+        self.request_with_validity(identity, run_id, sequence, owners::now_ms()? + 30_000)
+    }
+
+    pub fn request_with_validity(
+        &self,
+        identity: &AgentdIdentity,
+        run_id: &str,
+        sequence: u64,
+        expires_at_ms: u64,
+    ) -> TestResult<AuthBusObjectiveIngress> {
+        // A fresh request receives one signature; its original source and
+        // deadline remain the ones bound before host initialization.
+        let source_envelope_json = self.source_json.clone();
         let body = AuthBusObjectiveBody {
             frozen_credit_v1: None,
             spawn_generation: identity.spawn_generation,
             run_id: run_id.into(),
             objective_revision: 1,
-            source_envelope_json: self.source_json.clone(),
+            source_envelope_json,
             runtime_body_digest: digest("runtime").to_string(),
             preference_state_digest: digest("preference").to_string(),
             model_tuple_digest: digest("model").to_string(),
@@ -146,7 +164,7 @@ impl ObjectiveFixture {
             scope_digest: Digest32::of_bytes(&scope),
             payload_digest: Digest32::of_bytes(&serde_json::to_vec(&body)?),
             sequence,
-            expires_at_ms: owners::now_ms()? + 30_000,
+            expires_at_ms,
         };
         let key = SigningKey::from_bytes(&[93; 32]);
         Ok(AuthBusObjectiveIngress {

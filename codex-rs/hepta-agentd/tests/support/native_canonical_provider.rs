@@ -41,6 +41,7 @@ pub(super) struct Provider {
     owners: Vec<OwnerBindingV1>,
     predecessor: Digest32,
     expected: Mutex<Option<NativeTerminalDecisionV1>>,
+    pending_wait: Mutex<Option<Arc<super::provider_wait::ProviderWait>>>,
     pub calls: AtomicUsize,
     pub learning: Option<learning::LearningProvider>,
 }
@@ -131,6 +132,7 @@ impl Provider {
             owners,
             predecessor,
             expected: Mutex::new(/*t*/ None),
+            pending_wait: Mutex::new(/*t*/ None),
             calls: AtomicUsize::new(/*v*/ 0),
             learning,
         });
@@ -138,6 +140,29 @@ impl Provider {
             .with_intelligence_product_runner(Arc::new(runner))?
             .with_intelligence_invocation_provider(provider.clone())?;
         Ok((config, provider))
+    }
+
+    pub fn hold_request(
+        &self,
+        identity: &AgentdIdentity,
+        run_id: &str,
+        sequence: u64,
+        expires_at_ms: u64,
+        mode: super::provider_wait::WaitMode,
+    ) -> TestResult<(
+        Arc<super::provider_wait::ProviderWait>,
+        AuthBusObjectiveIngress,
+    )> {
+        let request =
+            self.objective
+                .request_with_validity(identity, run_id, sequence, expires_at_ms)?;
+        let wait = Arc::new(super::provider_wait::ProviderWait::new(mode));
+        let mut pending = self.pending_wait.lock().map_err(|_| "provider wait lock")?;
+        if pending.is_some() {
+            return Err("provider already has a pending wait".into());
+        }
+        *pending = Some(Arc::clone(&wait));
+        Ok((wait, request))
     }
 
     fn invocation(
@@ -329,17 +354,32 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
         >,
     > {
         Box::pin(async move {
-            let Some(learning) = &self.learning else {
-                return self.build(identity, record);
+            let wait = self
+                .pending_wait
+                .lock()
+                .map_err(|_| AgentdError::Protocol("fixture provider wait lock".into()))?
+                .take();
+            if let Some(wait) = &wait
+                && wait.cooperative()
+            {
+                wait.suspend(record).await?;
+            }
+            let invocation = if let Some(learning) = &self.learning {
+                self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+                let selection = learning.prepare().await.map_err(|error| {
+                    AgentdError::Invalid(format!("canonical selected model: {error}"))
+                })?;
+                self.invocation(identity, record, Some(&selection))
+                    .map_err(|error| {
+                        AgentdError::Invalid(format!("canonical selected invocation: {error}"))
+                    })?
+            } else {
+                self.build(identity, record)?
             };
-            self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
-            let selection = learning.prepare().await.map_err(|error| {
-                AgentdError::Invalid(format!("canonical selected model: {error}"))
-            })?;
-            self.invocation(identity, record, Some(&selection))
-                .map_err(|error| {
-                    AgentdError::Invalid(format!("canonical selected invocation: {error}"))
-                })
+            if let Some(wait) = wait {
+                wait.return_after_expiry(record)?;
+            }
+            Ok(invocation)
         })
     }
 
