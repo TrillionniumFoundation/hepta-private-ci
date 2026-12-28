@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.rust-reviewed-merge.v1",
+  "base": "295a8f7759c316afdd0499f88736513b0a074f36",
+  "donor": "cc1e325268522b0b2fc51bccdbc38ebdcc7cca7e",
+  "merge_base": "0ee2e903989acacb471fdb183b163f6d6208fd88",
+  "pull_request": 8827,
+  "also_contains_pull_request": 8826,
+  "source_tree_before_audit": "bdf3f4a7e70886433082e630c15e607a249c1868",
+  "source_tree_unchanged": true,
+  "method": "ordinary recursive merge; explicitly reviewed four conflicts; no strategy override",
+  "decisions": {
+    "manifest_and_lock": "The donor adds only the full Bellman-owner dependency. Keep the pure-core edge and encoder-core edge; the same joint implementation is reexported by the owner. Locked metadata and actual boundary checks remain required.",
+    "modality_portfolio": "Keep nine public API visibilities and eligible_actions. Removing precisely those extensions yields exact donor bytes.",
+    "joint_protocol": "Replacing the donor import prefix with the pure-core prefix yields exact current bytes.",
+    "protocol": "Keep the original wire protocol plus the typed encoder wrapper and public run visibility; removing exactly those extensions yields donor bytes.",
+    "tests": "Both complete donor test files are byte-identical to the retained current files."
+  },
+  "paths": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "current_blob": "15c230410d9f13eb1a06f9483e9ac1a21979c406",
+      "donor_blob": "43e5326a00fb2d1dda406b6aaed7cdad18c0e857"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "current_blob": "7d172d85c5d950f226f3615b218602b635b70a5f",
+      "donor_blob": "86ad620c4b55f859b8d7bd0c1fd4891163f52010"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "current_blob": "1aeee6a4c58ecf168122d4601059ca087abfb74b",
+      "donor_blob": "05456476e9f5c16beb9785124553e59f811e6f56"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_joint_adapter_tests.rs",
+      "current_blob": "1935cc3ae36cb781a22498a2d3d235fac2e177d2",
+      "donor_blob": "1935cc3ae36cb781a22498a2d3d235fac2e177d2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_joint_protocol.rs",
+      "current_blob": "8ce57c73df74bed6619ddc5eff62dfda6661b7b1",
+      "donor_blob": "f331c23fc0684cb283995355b51fa4f51fb98386"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_joint_protocol_tests.rs",
+      "current_blob": "e2825a7931b484ce04719d1abf1fe60a7ee445ec",
+      "donor_blob": "e2825a7931b484ce04719d1abf1fe60a7ee445ec"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "current_blob": "1fd6e1bd012eef1b2d95913a97a76cdc2aa79d8d",
+      "donor_blob": "140a789de67478ae9154fa88180b02d30f900fe0"
+    }
+  ],
+  "native_validation": "This history merge changes no source. Native validation of the underlying composition is still running; no new Rust pass is asserted."
+}
