@@ -407,3 +407,9 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-compact-engine:__pkg__"],
 )
+
+filegroup(
+    name = "memory_engram_expansion_original_fixture",
+    srcs = ["tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt"],
+    visibility = ["//codex-rs/hepta-memory-retrieval:__pkg__"],
+)

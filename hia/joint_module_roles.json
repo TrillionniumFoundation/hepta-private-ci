@@ -4163,6 +4163,56 @@
         }
       ],
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "memory_engram_expansion",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_expansion.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Only IndexedSnapshot::expand, reached by settle_engram_with_path_order after original snapshot, cue, candidate-union, index and policy validation. Agentd execute_owner_observation reaches this path through Memory recall_generated_with_engram and Retrieval recall_with_engram. HIA owns ordered bounded graph expansion. Rust retains seed construction, recurrence, resource accounting, receipt/digest construction, identity validation and all effect owners. No whole owner migration or target deployment is established.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_expansion_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA source authored from the exact aa76 original IndexedSnapshot::expand. Complete original struct/impl and tests are frozen; historical execution qualification is not transferred.",
+      "source_git_blob": "585a34a27622c52040a5a0db92feed11f9032827",
+      "source_sha256": "e70ce6224528eec951b48690f0400cd9b33ebbb6e3f02f5b09199486af7f3421",
+      "authored_from_revision": "aa76d309903ba14918963855d06795622dceeb3d",
+      "abi_contract": "hia/memory_engram_expansion.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

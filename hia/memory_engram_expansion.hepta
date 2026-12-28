@@ -1,0 +1,255 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_engram_expansion
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  work_size:usize = buffer.len(workspace)
+  prefix:usize = const() {"value":64}
+  zero:usize = const() {"value":0}
+  enough:bool = compare.ge(size,prefix)
+  work_ok:bool = compare.eq(work_size,zero)
+  valid:bool = bool.and(enough,work_ok)
+  branch valid header(source,output,size) invalid()
+block header(h_source:readbuf,h_output:mutbuf,h_size:usize)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  at48:usize = const() {"value":48}
+  at56:usize = const() {"value":56}
+  schema:u64 = buffer.load.u64.le(h_source,at0)
+  nodes:u64 = buffer.load.u64.le(h_source,at8)
+  edges:u64 = buffer.load.u64.le(h_source,at16)
+  hops:u64 = buffer.load.u64.le(h_source,at24)
+  reserved0:u64 = buffer.load.u64.le(h_source,at32)
+  reserved1:u64 = buffer.load.u64.le(h_source,at40)
+  reserved2:u64 = buffer.load.u64.le(h_source,at48)
+  reserved3:u64 = buffer.load.u64.le(h_source,at56)
+  one:u64 = const() {"value":1}
+  empty:u64 = const() {"value":0}
+  node_limit:u64 = const() {"value":4096}
+  edge_limit:u64 = const() {"value":32768}
+  hop_limit:u64 = const() {"value":255}
+  schema_ok:bool = compare.eq(schema,one)
+  nodes_ok:bool = compare.le(nodes,node_limit)
+  edges_ok:bool = compare.le(edges,edge_limit)
+  hops_ok:bool = compare.le(hops,hop_limit)
+  reserved_a:u64 = bit.or(reserved0,reserved1)
+  reserved_b:u64 = bit.or(reserved2,reserved3)
+  reserved:u64 = bit.or(reserved_a,reserved_b)
+  reserved_ok:bool = compare.eq(reserved,empty)
+  valid_a:bool = bool.and(schema_ok,nodes_ok)
+  valid_b:bool = bool.and(edges_ok,hops_ok)
+  valid_c:bool = bool.and(valid_a,valid_b)
+  valid_d:bool = bool.and(valid_c,reserved_ok)
+  branch valid_d extent(h_source,h_output,h_size,nodes,edges,hops) invalid()
+block extent(e_source:readbuf,e_output:mutbuf,e_size:usize,e_nodes_word:u64,e_edges_word:u64,e_hops:u64)
+  e_nodes:usize = int.cast(e_nodes_word) {"mode":"checked"}
+  e_edges:usize = int.cast(e_edges_word) {"mode":"checked"}
+  e_prefix:usize = const() {"value":64}
+  e_node_width:usize = const() {"value":8}
+  e_edge_width:usize = const() {"value":16}
+  e_node_bytes:usize = int.mul.checked(e_nodes,e_node_width)
+  e_edge_base:usize = int.add.checked(e_prefix,e_node_bytes)
+  e_edge_bytes:usize = int.mul.checked(e_edges,e_edge_width)
+  e_expected:usize = int.add.checked(e_edge_base,e_edge_bytes)
+  e_size_ok:bool = compare.eq(e_size,e_expected)
+  e_first:usize = const() {"value":0}
+  branch e_size_ok nodes_loop(e_source,e_output,e_nodes,e_edges,e_hops,e_edge_base,e_first) invalid()
+block nodes_loop(n_source:readbuf,n_output:mutbuf,n_count:usize,n_edges:usize,n_hops:u64,n_edge_base:usize,n_index:usize)
+  n_more:bool = compare.lt(n_index,n_count)
+  branch n_more node(n_source,n_output,n_count,n_edges,n_hops,n_edge_base,n_index) edges_start(n_source,n_output,n_count,n_edges,n_hops,n_edge_base)
+block node(v_source:readbuf,v_output:mutbuf,v_count:usize,v_edges:usize,v_hops:u64,v_edge_base:usize,v_index:usize)
+  v_width:usize = const() {"value":8}
+  v_prefix:usize = const() {"value":64}
+  v_offset:usize = int.mul.checked(v_index,v_width)
+  v_at:usize = int.add.checked(v_prefix,v_offset)
+  v_distance:u64 = buffer.load.u64.le(v_source,v_at)
+  v_limit:u64 = const() {"value":255}
+  v_ok:bool = compare.le(v_distance,v_limit)
+  v_step:usize = const() {"value":1}
+  v_next:usize = int.add.checked(v_index,v_step)
+  branch v_ok nodes_loop(v_source,v_output,v_count,v_edges,v_hops,v_edge_base,v_next) invalid()
+block edges_start(s_source:readbuf,s_output:mutbuf,s_nodes:usize,s_edges:usize,s_hops:u64,s_base:usize)
+  s_first:usize = const() {"value":0}
+  jump edges_loop(s_source,s_output,s_nodes,s_edges,s_hops,s_base,s_first)
+block edges_loop(l_source:readbuf,l_output:mutbuf,l_nodes:usize,l_edges:usize,l_hops:u64,l_base:usize,l_index:usize)
+  l_more:bool = compare.lt(l_index,l_edges)
+  branch l_more edge(l_source,l_output,l_nodes,l_edges,l_hops,l_base,l_index) capacity(l_source,l_output,l_nodes,l_edges,l_hops,l_base)
+block edge(r_source:readbuf,r_output:mutbuf,r_nodes:usize,r_edges:usize,r_hops:u64,r_base:usize,r_index:usize)
+  r_width:usize = const() {"value":16}
+  r_offset:usize = int.mul.checked(r_index,r_width)
+  r_at:usize = int.add.checked(r_base,r_offset)
+  r_packed:u64 = buffer.load.u64.le(r_source,r_at)
+  r_limit:u64 = const() {"value":34359738367}
+  r_mask:u64 = const() {"value":65535}
+  r_shift:u64 = const() {"value":16}
+  r_source_id:u64 = bit.and(r_packed,r_mask)
+  r_upper:u64 = int.shr.checked(r_packed,r_shift)
+  r_target_id:u64 = bit.and(r_upper,r_mask)
+  r_nodes_word:u64 = int.cast(r_nodes) {"mode":"checked"}
+  r_packed_ok:bool = compare.le(r_packed,r_limit)
+  r_source_ok:bool = compare.lt(r_source_id,r_nodes_word)
+  r_target_ok:bool = compare.lt(r_target_id,r_nodes_word)
+  r_endpoints_ok:bool = bool.and(r_source_ok,r_target_ok)
+  r_valid:bool = bool.and(r_packed_ok,r_endpoints_ok)
+  r_step:usize = const() {"value":1}
+  r_next:usize = int.add.checked(r_index,r_step)
+  branch r_valid edges_loop(r_source,r_output,r_nodes,r_edges,r_hops,r_base,r_next) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_nodes:usize,c_edges:usize,c_hops:u64,c_base:usize)
+  c_available:usize = buffer.len(c_output)
+  c_enough:bool = compare.ge(c_available,c_base)
+  branch c_enough execute(c_source,c_output,c_nodes,c_edges,c_hops,c_base) short()
+block execute(x_source:readbuf,x_output:mutbuf,x_nodes:usize,x_edges:usize,x_hops:u64,x_base:usize)
+  x_unreached:bool = call(x_source,x_output,x_nodes) {"function":"initialize"}
+  branch x_unreached expand(x_source,x_output,x_edges,x_hops,x_base) finish(x_base)
+block expand(a_source:readbuf,a_output:mutbuf,a_edges:usize,a_hops:u64,a_base:usize)
+  _ = call(a_source,a_output,a_edges,a_hops,a_base) {"function":"expand_graph"}
+  jump finish(a_base)
+block finish(f_required:usize)
+  f_written:u32 = int.cast(f_required) {"mode":"checked"}
+  ret(f_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn initialize(source:readbuf,output:mutbuf,count:usize) -> (bool) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,count:usize)
+  first:usize = const() {"value":0}
+  jump header(source,output,count,first)
+block header(h_source:readbuf,h_output:mutbuf,h_count:usize,h_offset:usize)
+  h_end:usize = const() {"value":64}
+  h_more:bool = compare.lt(h_offset,h_end)
+  branch h_more copy_header(h_source,h_output,h_count,h_offset) nodes_start(h_source,h_output,h_count)
+block copy_header(c_source:readbuf,c_output:mutbuf,c_count:usize,c_offset:usize)
+  c_word:u64 = buffer.load.u64.le(c_source,c_offset)
+  _ = buffer.store.u64.le(c_output,c_offset,c_word)
+  c_width:usize = const() {"value":8}
+  c_next:usize = int.add.checked(c_offset,c_width)
+  jump header(c_source,c_output,c_count,c_next)
+block nodes_start(s_source:readbuf,s_output:mutbuf,s_count:usize)
+  s_first:usize = const() {"value":0}
+  s_empty:bool = const() {"value":false}
+  jump nodes(s_source,s_output,s_count,s_first,s_empty)
+block nodes(n_source:readbuf,n_output:mutbuf,n_count:usize,n_index:usize,n_unreached:bool)
+  n_more:bool = compare.lt(n_index,n_count)
+  branch n_more copy_node(n_source,n_output,n_count,n_index,n_unreached) done(n_unreached)
+block copy_node(v_source:readbuf,v_output:mutbuf,v_count:usize,v_index:usize,v_unreached:bool)
+  v_width:usize = const() {"value":8}
+  v_prefix:usize = const() {"value":64}
+  v_offset:usize = int.mul.checked(v_index,v_width)
+  v_at:usize = int.add.checked(v_prefix,v_offset)
+  v_distance:u64 = buffer.load.u64.le(v_source,v_at)
+  _ = buffer.store.u64.le(v_output,v_at,v_distance)
+  v_sentinel:u64 = const() {"value":255}
+  v_unknown:bool = compare.eq(v_distance,v_sentinel)
+  v_any:bool = bool.or(v_unreached,v_unknown)
+  v_step:usize = const() {"value":1}
+  v_next:usize = int.add.checked(v_index,v_step)
+  jump nodes(v_source,v_output,v_count,v_next,v_any)
+block done(d_unreached:bool)
+  ret(d_unreached)
+end
+fn expand_graph(source:readbuf,output:mutbuf,edges:usize,hops:u64,base:usize) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,edges:usize,hops:u64,base:usize)
+  first:u64 = const() {"value":0}
+  jump loop(source,output,edges,hops,base,first)
+block loop(l_source:readbuf,l_output:mutbuf,l_edges:usize,l_hops:u64,l_base:usize,l_hop:u64)
+  l_more:bool = compare.lt(l_hop,l_hops)
+  branch l_more scan(l_source,l_output,l_edges,l_hops,l_base,l_hop) done()
+block scan(s_source:readbuf,s_output:mutbuf,s_edges:usize,s_hops:u64,s_base:usize,s_hop:u64)
+  s_changed:bool = call(s_source,s_output,s_edges,s_base,s_hop) {"function":"scan_edges"}
+  s_one:u64 = const() {"value":1}
+  s_next:u64 = int.add.checked(s_hop,s_one)
+  branch s_changed loop(s_source,s_output,s_edges,s_hops,s_base,s_next) done()
+block done()
+  ret()
+end
+fn scan_edges(source:readbuf,output:mutbuf,count:usize,base:usize,hop:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,count:usize,base:usize,hop:u64)
+  first:usize = const() {"value":0}
+  empty:bool = const() {"value":false}
+  jump loop(source,output,count,base,hop,first,empty)
+block loop(l_source:readbuf,l_output:mutbuf,l_count:usize,l_base:usize,l_hop:u64,l_index:usize,l_changed:bool)
+  l_more:bool = compare.lt(l_index,l_count)
+  branch l_more edge(l_source,l_output,l_count,l_base,l_hop,l_index,l_changed) done(l_changed)
+block edge(e_source:readbuf,e_output:mutbuf,e_count:usize,e_base:usize,e_hop:u64,e_index:usize,e_changed:bool)
+  e_width:usize = const() {"value":16}
+  e_offset:usize = int.mul.checked(e_index,e_width)
+  e_at:usize = int.add.checked(e_base,e_offset)
+  e_new:bool = call(e_source,e_output,e_at,e_hop) {"function":"propagate"}
+  e_any:bool = bool.or(e_changed,e_new)
+  e_step:usize = const() {"value":1}
+  e_next:usize = int.add.checked(e_index,e_step)
+  jump loop(e_source,e_output,e_count,e_base,e_hop,e_next,e_any)
+block done(d_changed:bool)
+  ret(d_changed)
+end
+fn propagate(source:readbuf,output:mutbuf,at:usize,hop:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,at:usize,hop:u64)
+  gap:usize = const() {"value":8}
+  weight_at:usize = int.add.checked(at,gap)
+  weight:u64 = buffer.load.u64.le(source,weight_at)
+  zero:u64 = const() {"value":0}
+  enabled:bool = compare.ne(weight,zero)
+  branch enabled endpoints(source,output,at,hop) inert()
+block endpoints(e_source:readbuf,e_output:mutbuf,e_at:usize,e_hop:u64)
+  packed:u64 = buffer.load.u64.le(e_source,e_at)
+  mask:u64 = const() {"value":65535}
+  shift16:u64 = const() {"value":16}
+  shift32:u64 = const() {"value":32}
+  source_word:u64 = bit.and(packed,mask)
+  upper:u64 = int.shr.checked(packed,shift16)
+  target_word:u64 = bit.and(upper,mask)
+  relation:u64 = int.shr.checked(packed,shift32)
+  source_id:usize = int.cast(source_word) {"mode":"checked"}
+  target_id:usize = int.cast(target_word) {"mode":"checked"}
+  width:usize = const() {"value":8}
+  prefix:usize = const() {"value":64}
+  source_offset:usize = int.mul.checked(source_id,width)
+  target_offset:usize = int.mul.checked(target_id,width)
+  source_at:usize = int.add.checked(prefix,source_offset)
+  target_at:usize = int.add.checked(prefix,target_offset)
+  source_distance:u64 = buffer.load.u64.le(e_output,source_at)
+  target_distance:u64 = buffer.load.u64.le(e_output,target_at)
+  sentinel:u64 = const() {"value":255}
+  source_ready:bool = compare.eq(source_distance,e_hop)
+  target_unknown:bool = compare.eq(target_distance,sentinel)
+  forward:bool = bool.and(source_ready,target_unknown)
+  e_one:u64 = const() {"value":1}
+  next_distance:u64 = int.add.checked(e_hop,e_one)
+  unchanged:bool = const() {"value":false}
+  branch forward forward_write(e_output,source_at,target_at,relation,e_hop,next_distance) reverse(e_output,source_at,target_at,relation,e_hop,next_distance,unchanged)
+block forward_write(f_output:mutbuf,f_source_at:usize,f_target_at:usize,f_relation:u64,f_hop:u64,f_next:u64)
+  _ = buffer.store.u64.le(f_output,f_target_at,f_next)
+  f_changed:bool = const() {"value":true}
+  jump reverse(f_output,f_source_at,f_target_at,f_relation,f_hop,f_next,f_changed)
+block reverse(r_output:mutbuf,r_source_at:usize,r_target_at:usize,r_relation:u64,r_hop:u64,r_next:u64,r_changed:bool)
+  associative:u64 = const() {"value":0}
+  contradicts:u64 = const() {"value":7}
+  association:bool = compare.eq(r_relation,associative)
+  contradiction:bool = compare.eq(r_relation,contradicts)
+  bidirectional:bool = bool.or(association,contradiction)
+  branch bidirectional reverse_check(r_output,r_source_at,r_target_at,r_hop,r_next,r_changed) done(r_changed)
+block reverse_check(c_output:mutbuf,c_source_at:usize,c_target_at:usize,c_hop:u64,c_next:u64,c_changed:bool)
+  c_source:u64 = buffer.load.u64.le(c_output,c_source_at)
+  c_target:u64 = buffer.load.u64.le(c_output,c_target_at)
+  c_sentinel:u64 = const() {"value":255}
+  c_source_unknown:bool = compare.eq(c_source,c_sentinel)
+  c_target_ready:bool = compare.eq(c_target,c_hop)
+  c_reverse:bool = bool.and(c_source_unknown,c_target_ready)
+  branch c_reverse reverse_write(c_output,c_source_at,c_next) done(c_changed)
+block reverse_write(w_output:mutbuf,w_source_at:usize,w_next:u64)
+  _ = buffer.store.u64.le(w_output,w_source_at,w_next)
+  w_changed:bool = const() {"value":true}
+  ret(w_changed)
+block done(d_changed:bool)
+  ret(d_changed)
+block inert()
+  inert_result:bool = const() {"value":false}
+  ret(inert_result)
+end
