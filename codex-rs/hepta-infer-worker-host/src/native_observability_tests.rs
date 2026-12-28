@@ -15,7 +15,7 @@ fn snapshot_distinguishes_held_unknown_from_terminal_missing_usage() {
     metrics.record(request, true, false, 102);
     let terminal = metrics.snapshot(102);
     assert_eq!(terminal.indeterminate_current, before.indeterminate_current);
-    assert!(terminal.missing_usage_current >= before.missing_usage_current + 1);
+    assert!(terminal.missing_usage_current > before.missing_usage_current);
     metrics.record(request, true, true, 103);
     assert_eq!(metrics.snapshot(104).missing_usage_current, 0);
 }

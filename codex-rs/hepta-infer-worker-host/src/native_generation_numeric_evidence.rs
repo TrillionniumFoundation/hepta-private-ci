@@ -97,7 +97,7 @@ impl NativeGenerationStepInputsV1 {
             "risk_ceilings": limits(&utility.risk_ceilings),
             "resource_ceilings": limits(&utility.resource_ceilings),
             "required_organs": utility.required_organs.organ_ids.iter()
-                .map(|id| id.as_str()).collect::<Vec<_>>(),
+                .map(codex_hepta_types::StableId::as_str).collect::<Vec<_>>(),
         });
         let evaluation_policy = json!({
             "policy_id": policy.policy_id.as_str(),
@@ -221,7 +221,7 @@ impl NativeGenerationStepInputsV1 {
                 "policy": self.evaluation.evaluation_policy_digest.to_string(),
                 "v2": self.evaluation.evaluation_digest_v2.to_string(),
                 "advisory_recommendation": base.advisory_recommendation.as_ref()
-                    .map(|id| id.as_str()),
+                    .map(codex_hepta_types::StableId::as_str),
             },
             "numeric_producer": self.numeric_evidence.clone().unwrap_or(Value::Null),
             "physical_generation_cost": Value::Null,
