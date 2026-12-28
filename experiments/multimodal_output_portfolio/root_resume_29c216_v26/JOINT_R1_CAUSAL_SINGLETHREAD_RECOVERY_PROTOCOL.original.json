@@ -1,0 +1,24 @@
+{
+  "initial_job_id": "1a2bb6266d3-49c7-4b9d",
+  "exit_code": 1,
+  "complete_stdout_bytes": 0,
+  "complete_stderr_bytes": 76,
+  "actual_stderr": "OpenBLAS error: Memory allocation still failed after 10 retries, giving up.\n",
+  "full_result_observed": false,
+  "reader_source_manifest_sha256": "a08fd74775491c3051fedd9d9277b970eccfc1b70ce8a2631218ec27061a9dbd",
+  "producer_source_manifest_sha256": "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4",
+  "scientific_producer_reexecution_authorized": false,
+  "recovery": {
+    "kind": "explicit fixed single-thread environment for saved-data readback",
+    "same_reader_source": true,
+    "same_saved_inputs": true,
+    "resource_caps_unchanged": true,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "causal_thread_count_diagnosis_proved": false,
+    "automatic_retry": false
+  }
+}

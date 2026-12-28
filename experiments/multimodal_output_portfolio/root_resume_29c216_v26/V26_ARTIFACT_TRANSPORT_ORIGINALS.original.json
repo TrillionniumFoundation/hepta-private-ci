@@ -1,0 +1,236 @@
+{
+  "schema": "root.ndu.transport-observation-and-artifact-preparation.v1",
+  "purpose": "preserve all original preparation and observation failures; no scientific replay",
+  "initial_prepare": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "-u",
+        "/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/prepare_joint_artifact_commit_v1.py"
+      ],
+      "cwd": "/home/qian-qi/work/ndu-artifact-publication-29c21622-v1",
+      "env": {
+        "GIT_TERMINAL_PROMPT": "0"
+      },
+      "idempotency_key": "ndu-joint-original-artifacts-prepare-commit-29c21622-v1",
+      "timeout_seconds": 630,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1610612736,
+      "nice": 15
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/prepare_joint_artifact_commit_v1.py\"\n    ],\n    \"created_unix_ms\": 1798441028120,\n    \"cwd\": \"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1\",\n    \"env_keys\": [\n      \"GIT_TERMINAL_PROMPT\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb704a18-49c7-4dad\",\n    \"idempotency_key\": \"ndu-joint-original-artifacts-prepare-commit-29c21622-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb704a18-49c7-4dad\",\n    \"request_digest\": \"e62b32a9aadc8c1feed30225991c9ea2687a9687d0429d460dd2cb58fd9ab423\",\n    \"request_fingerprint\": 16585405757019425823,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb704a18-49c7-4dad\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb704a18-49c7-4dad\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798441202047,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2bb704a18-49c7-4dad\",\n  \"launch_nonce\": \"347530183dbacbbb4fb1c08318f06cdc\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 1597,\n      \"stored\": 1597\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "logs": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2bb704a18-49c7-4dad\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f776f726b2f6e64752d61727469666163742d7075626c69636174696f6e2d32396332313632322d76312f707265706172655f6a6f696e745f61727469666163745f636f6d6d69745f76312e7079222c206c696e65203136382c20696e203c6d6f64756c653e0a202020206d61696e28290a202020207e7e7e7e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f776f726b2f6e64752d61727469666163742d7075626c69636174696f6e2d32396332313632322d76312f707265706172655f6a6f696e745f61727469666163745f636f6d6d69745f76312e7079222c206c696e65203135312c20696e206d61696e0a2020202074726565203d20676974282777726974652d7472656527292e737472697028290a20202020202020202020207e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f776f726b2f6e64752d61727469666163742d7075626c69636174696f6e2d32396332313632322d76312f707265706172655f6a6f696e745f61727469666163745f636f6d6d69745f76312e7079222c206c696e652038342c20696e206769740a2020202070203d2073756270726f636573732e72756e285b272f7573722f62696e2f676974272c20272d2d6769742d646972272c20737472285245504f292c202a617267735d2c20656e763d656e762c0a20202020202020202020202020202020202020202020207374646f75743d73756270726f636573732e504950452c207374646572723d73756270726f636573732e504950452c2074696d656f75743d313530290a202046696c6520222f7573722f6c69622f707974686f6e332e31342f73756270726f636573732e7079222c206c696e65203535372c20696e2072756e0a202020207374646f75742c20737464657272203d2070726f636573732e636f6d6d756e696361746528696e7075742c2074696d656f75743d74696d656f7574290a2020202020202020202020202020202020202020207e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f7573722f6c69622f707974686f6e332e31342f73756270726f636573732e7079222c206c696e6520313232312c20696e20636f6d6d756e69636174650a202020207374646f75742c20737464657272203d2073656c662e5f636f6d6d756e696361746528696e7075742c20656e6474696d652c2074696d656f7574290a2020202020202020202020202020202020202020207e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f7573722f6c69622f707974686f6e332e31342f73756270726f636573732e7079222c206c696e6520323135342c20696e205f636f6d6d756e69636174650a2020202073656c662e5f636865636b5f74696d656f757428656e6474696d652c206f7269675f74696d656f75742c207374646f75742c20737464657272290a202020207e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f7573722f6c69622f707974686f6e332e31342f73756270726f636573732e7079222c206c696e6520313236382c20696e205f636865636b5f74696d656f75740a2020202072616973652054696d656f757445787069726564280a202020202e2e2e3c32206c696e65733e2e2e2e0a2020202020202020202020207374646572723d6227272e6a6f696e287374646572725f73657129206966207374646572725f73657120656c7365204e6f6e65290a73756270726f636573732e54696d656f7574457870697265643a20436f6d6d616e6420275b272f7573722f62696e2f676974272c20272d2d6769742d646972272c20272f686f6d652f7169616e2d71692f776f726b2f6e64752d61727469666163742d7075626c69636174696f6e2d32396332313632322d76312f7265706f2e676974272c202777726974652d74726565275d272074696d6564206f757420616674657220313530207365636f6e64730a\",\n    \"eof\": true,\n    \"next_offset\": 1597,\n    \"offset\": 0,\n    \"size\": 1597,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/prepare_joint_artifact_commit_v1.py\\\", line 168, in <module>\\n    main()\\n    ~~~~^^\\n  File \\\"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/prepare_joint_artifact_commit_v1.py\\\", line 151, in main\\n    tree = git('write-tree').strip()\\n           ~~~^^^^^^^^^^^^^^\\n  File \\\"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/prepare_joint_artifact_commit_v1.py\\\", line 84, in git\\n    p = subprocess.run(['/usr/bin/git', '--git-dir', str(REPO), *args], env=env,\\n                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=150)\\n  File \\\"/usr/lib/python3.14/subprocess.py\\\", line 557, in run\\n    stdout, stderr = process.communicate(input, timeout=timeout)\\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.14/subprocess.py\\\", line 1221, in communicate\\n    stdout, stderr = self._communicate(input, endtime, timeout)\\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.14/subprocess.py\\\", line 2154, in _communicate\\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.14/subprocess.py\\\", line 1268, in _check_timeout\\n    raise TimeoutExpired(\\n    ...<2 lines>...\\n            stderr=b''.join(stderr_seq) if stderr_seq else None)\\nsubprocess.TimeoutExpired: Command '['/usr/bin/git', '--git-dir', '/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/repo.git', 'write-tree']' timed out after 150 seconds\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "recovery_prepare": {
+    "request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "-u",
+        "/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/recover_joint_artifact_commit_v1.py"
+      ],
+      "cwd": "/home/qian-qi/work/ndu-artifact-publication-29c21622-v1",
+      "env": {
+        "GIT_TERMINAL_PROMPT": "0"
+      },
+      "idempotency_key": "ndu-joint-original-artifacts-recovery-prepare-29c21622-v1",
+      "timeout_seconds": 630,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1610612736,
+      "nice": 15
+    },
+    "start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1/recover_joint_artifact_commit_v1.py\"\n    ],\n    \"created_unix_ms\": 1798441455470,\n    \"cwd\": \"/home/qian-qi/work/ndu-artifact-publication-29c21622-v1\",\n    \"env_keys\": [\n      \"GIT_TERMINAL_PROMPT\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2bb76cf6e-49c7-4e9a\",\n    \"idempotency_key\": \"ndu-joint-original-artifacts-recovery-prepare-29c21622-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bb76cf6e-49c7-4e9a\",\n    \"request_digest\": \"9867fd97883263783df071e25cbb2c9c81fa7e940015572a0b25a2835db4ead5\",\n    \"request_fingerprint\": 10982025043633136504,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bb76cf6e-49c7-4e9a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bb76cf6e-49c7-4e9a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "observations": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    ],
+    "logs": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    ],
+    "result_read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "active_reader_metadata": {
+    "write_request": {
+      "host": "rog",
+      "path": "/home/qian-qi/work/ndu-active-mask-fixed76-29c21622-v1/READER_NORMAL_START.original.json",
+      "expected_version": "absent",
+      "data_base64": "ewogICJjb250ZW50IjogWwogICAgewogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInRleHQiOiAie1xuICBcImF1ZGl0X3JlY29yZGVkXCI6IHRydWUsXG4gIFwiam9iXCI6IHtcbiAgICBcImFyZ3NcIjogW1xuICAgICAgXCItSVwiLFxuICAgICAgXCItQlwiLFxuICAgICAgXCItdVwiLFxuICAgICAgXCIvaG9tZS9xaWFuLXFpL3dvcmsvbmR1LWFjdGl2ZS1tYXNrLWZpeGVkNzYtMjljMjE2MjItdjEvc291cmNlX3BhY2thZ2Uvc291cmNlL3J1bl9vbmNlLnB5XCIsXG4gICAgICBcIi0tcm9vdFwiLFxuICAgICAgXCIvaG9tZS9xaWFuLXFpL3dvcmsvbmR1LWFjdGl2ZS1tYXNrLWZpeGVkNzYtMjljMjE2MjItdjEvc291cmNlX3BhY2thZ2VcIixcbiAgICAgIFwiLS1zb3VyY2Utc2hhXCIsXG4gICAgICBcIjFjZDU2ODE2NTc1MTRmYzBkNjdkZjIxYzIyZjA1OTVkM2VhNzVlYzFiYjJhOGVlNGViMTU2ZGIzODUzODg2MjhcIixcbiAgICAgIFwiLS1iaW5kaW5nXCIsXG4gICAgICBcIi9ob21lL3FpYW4tcWkvd29yay9uZHUtYWN0aXZlLW1hc2stZml4ZWQ3Ni0yOWMyMTYyMi12MS9jb250cm9scy9ST09UX1JVTl9CSU5ESU5HLmpzb25cIixcbiAgICAgIFwiLS1iaW5kaW5nLXNoYVwiLFxuICAgICAgXCI2YWMyYTk2M2ZkMzhlMzQ0OWE5YjcxY2Y5OWQ4YjI3YjdjNzM3ZjE0MjEyZDZhYmQzZTgyMDk5ZTE1NDcxNTczXCIsXG4gICAgICBcIi0tb3V0cHV0XCIsXG4gICAgICBcIi9ob21lL3FpYW4tcWkvd29yay9uZHUtYWN0aXZlLW1hc2stZml4ZWQ3Ni0yOWMyMTYyMi12MS9maXJzdF9xdWFsaWZpY2F0aW9uX3YxXCJcbiAgICBdLFxuICAgIFwiY3JlYXRlZF91bml4X21zXCI6IDE3OTg0NDA1NTc4MzIsXG4gICAgXCJjd2RcIjogXCIvaG9tZS9xaWFuLXFpL3dvcmsvbmR1LWFjdGl2ZS1tYXNrLWZpeGVkNzYtMjljMjE2MjItdjFcIixcbiAgICBcImVudl9rZXlzXCI6IFtcbiAgICAgIFwiTUtMX05VTV9USFJFQURTXCIsXG4gICAgICBcIk9NUF9OVU1fVEhSRUFEU1wiLFxuICAgICAgXCJPUEVOQkxBU19OVU1fVEhSRUFEU1wiXG4gICAgXSxcbiAgICBcImV4ZWN1dGFibGVcIjogXCIvdXNyL2Jpbi9weXRob24zLjE0XCIsXG4gICAgXCJleGVjdXRpb25fbW9kZVwiOiBcIm9wZXJhdG9yXCIsXG4gICAgXCJob3N0XCI6IFwicm9nXCIsXG4gICAgXCJpZFwiOiBcIjFhMmJiNjkxZDA4LTQ5YzctNGNhOVwiLFxuICAgIFwiaWRlbXBvdGVuY3lfa2V5XCI6IFwibmR1LWFjdGl2ZS1tYXNrLWZpeGVkNzYtMjljMjE2MjItdjFcIixcbiAgICBcImxhdW5jaF9lcnJvclwiOiBudWxsLFxuICAgIFwibGF1bmNoX3N0YXRlXCI6IFwibGF1bmNoZWRcIixcbiAgICBcInJlbW90ZV9qb2JfZGlyXCI6IFwiL2hvbWUvcWlhbi1xaS8ubG9jYWwvc3RhdGUvaGVwdGEtcnVudGltZS1tYWMtd29ya2VyL2pvYnMvMWEyYmI2OTFkMDgtNDljNy00Y2E5XCIsXG4gICAgXCJyZXF1ZXN0X2RpZ2VzdFwiOiBcIjkzODU4ZjBmYmNjOWQyYzJlMGY5MzRiYTgyZmZjMmQwMTUyNzM0ZTcwZmE3YzUxNWY0YWQzZWY0MzFjYjFjYmZcIixcbiAgICBcInJlcXVlc3RfZmluZ2VycHJpbnRcIjogMTA2MzAwNTk3OTMyMzI1NDg1NDYsXG4gICAgXCJzc2hfdGFyZ2V0XCI6IFwicm9nLXRzXCIsXG4gICAgXCJzeXN0ZW1fam9iY3RsXCI6IGZhbHNlLFxuICAgIFwidW5pdFwiOiBcImhlcHRhLXJ1bnRpbWUtam9iLTFhMmJiNjkxZDA4LTQ5YzctNGNhOVwiXG4gIH0sXG4gIFwibGF1bmNoXCI6IHtcbiAgICBcImJhY2tlbmRcIjogXCJzeXN0ZW1kXCIsXG4gICAgXCJsYXVuY2hlcl9waWRcIjogbnVsbCxcbiAgICBcIm9rXCI6IHRydWUsXG4gICAgXCJ1bml0XCI6IFwiaGVwdGEtcnVudGltZS1qb2ItMWEyYmI2OTFkMDgtNDljNy00Y2E5XCJcbiAgfSxcbiAgXCJsb2NhbF9yZWNvcmRfcGVuZGluZ1wiOiBmYWxzZSxcbiAgXCJyZXVzZWRcIjogZmFsc2Vcbn0iCiAgICB9CiAgXSwKICAic3RydWN0dXJlZENvbnRlbnQiOiBudWxsLAogICJpc0Vycm9yIjogZmFsc2UKfQo="
+    },
+    "write_response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "file_info": [
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    ],
+    "reader_process_requested": false
+  },
+  "archive_git_commit_pushed": false,
+  "publication_decision": "Publish complete available new qualification/evidence through authenticated GitHub connector while ROG observations recover. Any prepared ROG commit parented at V25 must later be reconciled/reparented to the new head; never force-push it.",
+  "preserved_original_strings_not_reencoded_scientific_u64": true
+}
