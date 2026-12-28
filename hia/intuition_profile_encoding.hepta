@@ -86,18 +86,18 @@ block entry(source:readbuf,operation:u64,total:u64,cursor:u64)
   profile:bool = compare.eq(operation,zero)
   branch profile profile_size(source,size,reserved_ok) qualification_size(source,size,reserved_ok)
 block profile_size(p_source:readbuf,p_size:usize,p_reserved:bool)
-  required:usize = const() {"value":584}
-  size_ok:bool = compare.eq(p_size,required)
-  valid:bool = bool.and(size_ok,p_reserved)
-  branch valid fields(p_source) invalid()
+  p_required:usize = const() {"value":584}
+  p_size_ok:bool = compare.eq(p_size,p_required)
+  p_valid:bool = bool.and(p_size_ok,p_reserved)
+  branch p_valid fields(p_source) invalid()
 block qualification_size(q_source:readbuf,q_size:usize,q_reserved:bool)
-  required:usize = const() {"value":616}
-  size_ok:bool = compare.eq(q_size,required)
-  valid:bool = bool.and(size_ok,q_reserved)
-  branch valid fields(q_source) invalid()
+  q_required:usize = const() {"value":616}
+  q_size_ok:bool = compare.eq(q_size,q_required)
+  q_valid:bool = bool.and(q_size_ok,q_reserved)
+  branch q_valid fields(q_source) invalid()
 block fields(f_source:readbuf)
-  valid:bool = call(f_source) {"function":"check_profile_fields"}
-  ret(valid)
+  f_valid:bool = call(f_source) {"function":"check_profile_fields"}
+  ret(f_valid)
 block invalid()
   no:bool = const() {"value":false}
   ret(no)
@@ -206,11 +206,11 @@ block entry(source:readbuf,output:mutbuf,position:usize,write:bool,operation:u64
   profile:bool = compare.eq(operation,zero)
   branch profile profile_payload(source,output,position,write) qualification_payload(source,output,position,write)
 block profile_payload(p_source:readbuf,p_output:mutbuf,p_position:usize,p_write:bool)
-  end:usize = call(p_source,p_output,p_position,p_write) {"function":"encode_profile"}
-  ret(end)
+  p_end:usize = call(p_source,p_output,p_position,p_write) {"function":"encode_profile"}
+  ret(p_end)
 block qualification_payload(q_source:readbuf,q_output:mutbuf,q_position:usize,q_write:bool)
-  end:usize = call(q_source,q_output,q_position,q_write) {"function":"encode_qualification"}
-  ret(end)
+  q_end:usize = call(q_source,q_output,q_position,q_write) {"function":"encode_qualification"}
+  ret(q_end)
 end
 fn encode_profile(source:readbuf,output:mutbuf,position:usize,write:bool) -> (usize) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf,position:usize,write:bool)
