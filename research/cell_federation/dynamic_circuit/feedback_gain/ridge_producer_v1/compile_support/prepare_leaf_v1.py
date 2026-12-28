@@ -88,13 +88,27 @@ def validate_templates(repo, workspace_raw, lock_raw):
             require(len(matches) == 1, "unambiguous_locked_dependency")
             edges.append(key(matches[0]))
         return sorted(edges, key=lambda value:tuple("" if part is None else part for part in value))
-    graph = []
+    graph, omitted = [], []
+    selected_keys = {key(row) for row in selected}
     for row in selected:
         leaf_edges = resolved_edges(row, selected)
         original_edges = resolved_edges(by_key[key(row)], packages)
-        require(leaf_edges == original_edges, "same_normalized_locked_edges")
-        graph.append(dict(package=key(row), edges=leaf_edges, checksum=row.get("checksum")))
-    return root_raw, root_lock, graph
+        projected = [edge for edge in original_edges if edge in selected_keys]
+        require(leaf_edges == projected, "same_selected_lock_graph_projection")
+        outside = [edge for edge in original_edges if edge not in selected_keys]
+        omitted.extend((row["name"], edge[0], edge[1]) for edge in outside)
+        graph.append(dict(package=key(row), edges=leaf_edges,
+            full_workspace_edges=original_edges, outside_leaf_edges=outside,
+            checksum=row.get("checksum")))
+    require(set(omitted) == {
+        ("crypto-common", "rand_core", "0.6.4"),
+        ("digest", "subtle", "2.6.1"),
+        ("generic-array", "zeroize", "1.9.1"),
+        ("serde_json", "foldhash", "0.2.0"),
+        ("serde_json", "indexmap", "2.14.2"),
+        ("sha2", "sha2-asm", "0.6.4"),
+    } and len(omitted) == 6, "exact_original_outside_leaf_edges")
+    return root_raw, root_lock, graph, sorted(omitted)
 
 
 def prepare(repo, workspace_path, lock_path, destination):
@@ -102,7 +116,7 @@ def prepare(repo, workspace_path, lock_path, destination):
     require(all(path.is_absolute() for path in (repo, workspace_path, lock_path, destination))
             and not destination.exists(), "absolute_new_leaf_directory")
     workspace_raw, lock_raw = workspace_path.read_bytes(), lock_path.read_bytes()
-    original_workspace, original_lock, lock_graph = validate_templates(repo, workspace_raw, lock_raw)
+    original_workspace, original_lock, lock_graph, omitted_edges = validate_templates(repo, workspace_raw, lock_raw)
     destination.mkdir()
     leaf = destination/"leaf"
     write(destination/"ORIGINAL_WORKSPACE.toml", original_workspace)
@@ -187,8 +201,10 @@ def prepare(repo, workspace_path, lock_path, destination):
         lock_template=dict(path=str(lock_path), bytes=len(lock_raw), sha256=sha(lock_raw)),
         original_workspace_sha256=sha(original_workspace), original_lock_sha256=sha(original_lock),
         external_lock_entries_same_source_version_checksum=True, lock_entries=27,
-        normalized_locked_dependency_edges_equal=True, locked_graph=lock_graph,
-        graph_scope="package version source checksum and resolved dependency edges; not feature or binary equivalence",
+        normalized_full_locked_dependency_edges_equal=False,
+        normalized_selected_graph_projection_equal=True, locked_graph=lock_graph,
+        exact_outside_leaf_edges=omitted_edges,
+        graph_scope="package version source checksum and exact selected graph projection; six full-workspace-only edges retained explicitly; not full graph, feature or binary equivalence",
         compile_attempts=0, model_calls=0)
     raw = (json.dumps(result, sort_keys=True, indent=2)+"\n").encode()
     write(destination/"SOURCES.json", raw)
