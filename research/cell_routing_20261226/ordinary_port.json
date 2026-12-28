@@ -1,0 +1,113 @@
+{
+  "base": "c701a2538a5301c45fc453ca5a7e5af4b70cc2d3",
+  "commit": "c05b8d4db114b9638e5108b8a0e275d87e40f575",
+  "tree": "93897111dc0ea3ffddf5e231a4b215e255799f1a",
+  "branch": "feature/ordinary-index-8809-528c",
+  "files": {
+    "codex-rs/hepta-agentd/src/intuition_policy.rs": "8712653582617296d6814e3cfcd076bdbc3de866",
+    "codex-rs/hepta-agentd/src/lib.rs": "db9d194345816e395639f03b4fcc08759279772a",
+    "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs": "4f3d6e1fc7f1b4815cc49a0ea10174ebc92faf27",
+    "codex-rs/hepta-agentd/src/ordinary_decision.rs": "00eea43e0ba8754f3109f2c249ee431157db66a3",
+    "codex-rs/hepta-agentd/src/ordinary_decision_file.rs": "dfc42b36fe6054f8f0cd06748bf353b42c9b0b4d",
+    "codex-rs/hepta-agentd/src/ordinary_decision_index.rs": "c3b2184c5b4617595b999a80cbb656d31f714a47",
+    "codex-rs/hepta-agentd/src/ordinary_decision_tests.rs": "26663e8c3728a87d64c6cb359fbbf95d077230e4",
+    "codex-rs/hepta-agentd/src/ordinary_decision_wire.rs": "ad07a06d44201a30ea810b5b6763a8dce92ee0bf",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": "beac269ce0ac7295f2791b07e1e705f53e21c343",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "ccd8d6f04a88439b214cfa6ec5a37930bab65f6c",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs": "25cfd24ef60ad72a5d19e3df66010b124267de0d",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs": "a06e42cc32f0e2b54b5d06f853a5bfca83719ef0",
+    "codex-rs/hepta-agentd/tests/intuition_policy_commit_boundary.rs": "3a7d716fd6cb17d1031148737486ced3512e6766",
+    "codex-rs/hepta-agentd/tests/native_terminal_indexed_request.rs": "99462e15f28c5258ec9a956d4080993f41beb74a",
+    "codex-rs/hepta-agentd/tests/support/native_capture_cold_process.rs": "6bcbf4ff1d96f8d01b31c8c46a305e9930d4fa60",
+    "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs": "159d82515cd35fe568214da93f77a7283e4cfdc7",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "65c45b4831963b255818756cf78cee11b78ba41f",
+    "codex-rs/hepta-infer-worker-host/src/ordinary_learning_host.rs": "8b8ae04b2b3d338b905d7ba224be819e848657f2",
+    "codex-rs/hepta-infer-worker-host/src/native_original_cognitive_history_tests.rs": "1c7f5d1165981d3d42691fb2c669dec0d2aea8f7",
+    "codex-rs/hepta-infer-worker-host/src/native_persistent_history_tests.rs": "05e9f6614a71c14bcdd5a698e3ce9bf3337c5922",
+    "codex-rs/hepta-agentd/src/app_runtime.rs": "dae934f1e8bee86dbf8f8fd7d0ec77dad871935d",
+    "codex-rs/hepta-agentd/src/prompt_runtime.rs": "ae011faebd5e5519fefbae963147b9e95a1485c1",
+    "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs": "21aa8f6c02ecb77eb1c0d8618ae00b75ca5fb733",
+    "codex-rs/hepta-learning-artifacts/src/learned_owner_recovery_tests.rs": "cf793c7e88e71c889f9c53b460ae2a7e17c1a4e3"
+  },
+  "physical": {
+    "modified": 16,
+    "untracked_at_test": 8,
+    "verified_blob_count": 24
+  },
+  "results": [
+    {
+      "label": "prompt_runtime",
+      "start": "2026-12-28T12:25:29+00:00",
+      "end": "2026-12-28T12:29:45+00:00",
+      "exit": 0,
+      "log_sha256": "2bd5c94c58f8523bf7229b20bc2316cc5045f457cb87415475fc046f7530125c",
+      "passed": 33,
+      "skipped": 2846,
+      "order_sha256": "1afa798b2c4b0184f05ea11a256b7d352dd2eea51d66fff296c64d44cf84027b"
+    },
+    {
+      "label": "codex CLI build",
+      "start": "2026-12-28T12:29:45+00:00",
+      "end": "2026-12-28T12:33:03+00:00",
+      "exit": 0,
+      "log_sha256": "3f30c9da5338a047cb05d90f69b386601c0d835d615b4a4a4833dfb6186d15d3"
+    },
+    {
+      "label": "two persistent history tests",
+      "start": "2026-12-28T12:33:03+00:00",
+      "end": "2026-12-28T12:34:56+00:00",
+      "exit": 0,
+      "log_sha256": "0a33d046b8ac15f7b72cbda8e54033af05147e22bc3ae27daaf22ede992c319b",
+      "passed": 2,
+      "skipped": 639,
+      "order_sha256": "c3b89c622964f307d9fe2658f3a52cddce19e0500ec93415949b7134706c29f1"
+    },
+    {
+      "label": "native_app_server::tests",
+      "start": "2026-12-28T12:34:56+00:00",
+      "end": "2026-12-28T12:35:15+00:00",
+      "exit": 0,
+      "log_sha256": "617e7d0fc90b288458682adf2af1dfb40c191cff9bb040e21478d53b4f47c759",
+      "passed": 75,
+      "skipped": 566,
+      "order_sha256": "ef2d25198a999577f19c250e5f3eecf2284c32b94e28786825f1fbc6dd7d7599"
+    },
+    {
+      "label": "ordinary plus history",
+      "start": "2026-12-28T12:35:15+00:00",
+      "end": "2026-12-28T12:36:14+00:00",
+      "exit": 0,
+      "log_sha256": "80e242b147efaa9cf47898eee50b6651ccffefb10c0ed9fa7410f18b2d50f601",
+      "passed": 32,
+      "skipped": 609,
+      "order_sha256": "662823b99fe9df7b34c7658372d17dff188ee08dd66f9e57c18ffff26c816cb6"
+    },
+    {
+      "label": "selected Clippy checks",
+      "start": "2026-12-28T12:36:14+00:00",
+      "end": "2026-12-28T12:37:38+00:00",
+      "exit": 0,
+      "log_sha256": "f35fe559df93aab5947a6ef56be7713638560288b39043ec7a8e8afbfb43c627"
+    },
+    {
+      "label": "intuition_policy_commit_boundary and native capture plus indexed request",
+      "start": "2026-12-28T12:37:38+00:00",
+      "end": "2026-12-28T12:38:31+00:00",
+      "exit": 0,
+      "log_sha256": "cdd7ecd066e91a8bc597ed05933503454e762e04ef4d6a2e2971ca02a7d9ceec",
+      "passed": 9,
+      "skipped": 1,
+      "order_sha256": "97288fc5899e23e288f429d370cd97a2bb1e81284fbffa21137bf779e4d229e4"
+    },
+    {
+      "label": "shared_terminal_runtime",
+      "start": "2026-12-28T12:38:31+00:00",
+      "end": "2026-12-28T12:39:37+00:00",
+      "exit": 0,
+      "log_sha256": "1527141f677ea9dfeb9e6296e0fb88f6fe2586edbe90dc51ea98a7c49702b790",
+      "passed": 50,
+      "skipped": 2829,
+      "order_sha256": "de8d2d10d55805320b73c16462a4b0497731f503b745ff5c55560cffae2d3103"
+    }
+  ]
+}
