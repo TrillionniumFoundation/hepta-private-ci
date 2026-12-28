@@ -1,0 +1,320 @@
+error: expected one of `extern` or `fn`, found keyword `pub`
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/fixture.rs:41:12
+   |
+31 | unsafe impl GlobalAlloc for TrackedAllocator {
+   |                                              - while parsing this item list starting here
+...
+41 |     unsafe pub(crate) fn dealloc(&self, pointer: *mut u8, layout: Layout) {
+   |     -------^^^-------
+   |     |      |
+   |     |      expected one of `extern` or `fn`
+   |     help: visibility `pub(crate)` must come before `unsafe`: `pub(crate) unsafe`
+...
+45 | }
+   | - the item list ends here
+
+error: visibility `pub(crate)` is not followed by an item
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/fixture.rs:132:1
+    |
+132 | pub(crate) pub(crate) fn definition(
+    | ^^^^^^^^^^ the visibility
+    |
+    = help: you likely meant to define an item, e.g., `pub(crate) fn foo() {}`
+
+error: expected item, found keyword `pub`
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/fixture.rs:132:12
+    |
+132 | pub(crate) pub(crate) fn definition(
+    |            ^^^ expected item
+    |
+    = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>
+
+error[E0425]: cannot find type `AnyError` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:18:34
+   |
+18 | fn run() -> Result<(Value, i32), AnyError> {
+   |                                  ^^^^^^^^ not found in this scope
+   |
+note: type alias `crate::control::AnyError` exists but is inaccessible
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/../v2/control.rs:41:1
+   |
+41 | type AnyError = Box<dyn std::error::Error>;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+error[E0425]: cannot find function `id` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:29:19
+   |
+29 |         agent_id: id("hcsn-local-qualification-host")?,
+   |                   ^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 7 + use std::process::id;
+   |
+
+error[E0425]: cannot find function `id` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:30:18
+   |
+30 |         cell_id: id("hcsn-budget-decision-cell")?,
+   |                  ^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 7 + use std::process::id;
+   |
+
+error[E0425]: cannot find function `id` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:31:17
+   |
+31 |         run_id: id(scope_name)?,
+   |                 ^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 7 + use std::process::id;
+   |
+
+error[E0422]: cannot find struct, variant or union type `Encoder` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:42:25
+   |
+42 |     let input_encoder = Encoder {
+   |                         ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `id` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:69:49
+   |
+69 |             let receipt = owner.lookup(&scope, &id(text(&cfg,"operation_id")?)?,
+   |                                                 ^^ not found in this scope
+   |
+help: consider importing this function
+   |
+ 7 + use std::process::id;
+   |
+
+error[E0425]: cannot find function `id` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:125:23
+    |
+125 |         operation_id: id(text(&cfg, "operation_id")?)?,
+    |                       ^^ not found in this scope
+    |
+help: consider importing this function
+    |
+  7 + use std::process::id;
+    |
+
+error[E0425]: cannot find type `AnyError` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:143:39
+    |
+143 |             .collect::<Result<Vec<_>, AnyError>>()?,
+    |                                       ^^^^^^^^ not found in this scope
+    |
+note: type alias `crate::control::AnyError` exists but is inaccessible
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/../v2/control.rs:41:1
+    |
+ 41 | type AnyError = Box<dyn std::error::Error>;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+
+warning: unused import: `fixture::*`
+ --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:7:5
+  |
+7 | use fixture::*;
+  |     ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:27:22
+   |
+27 |     let scope_name = text(&cfg, "provider_scope")?;
+   |                      ^^^^ not found in this scope
+
+error[E0425]: cannot find function `d` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:32:27
+   |
+32 |         principal_digest: d("hcsn-local-fixture-principal-no-external-authority"),
+   |                           ^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:34:38
+   |
+34 |     let encoder = Digest32::from_str(text(&cfg, "model_identity")?)?;
+   |                                      ^^^^ not found in this scope
+
+error[E0425]: cannot find function `num` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:35:38
+   |
+35 |     let generation = Generation::new(num(&cfg, "generation")?)?;
+   |                                      ^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:40:30
+   |
+40 |         std::path::Path::new(text(&cfg, "provider_cwd")?),
+   |                              ^^^^ not found in this scope
+
+error[E0425]: cannot find function `definition` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:36:22
+   |
+36 |     let definition = definition(
+   |                      ^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:46:30
+   |
+46 |     let root = PathBuf::from(text(&cfg, "state_dir")?);
+   |                              ^^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:47:16
+   |
+47 |     let mode = text(&cfg, "mode")?;
+   |                ^^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:48:46
+   |
+48 |     let source_frontier = Digest32::from_str(text(&cfg, "source_frontier")?)?;
+   |                                              ^^^^ not found in this scope
+
+error[E0425]: cannot find function `num` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:49:24
+   |
+49 |     let writer_epoch = num(&cfg, "writer_epoch")?;
+   |                        ^^^ not found in this scope
+
+error[E0425]: cannot find function `d` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:50:21
+   |
+50 |     let objective = d("hcsn-budget-policy-integration-v2");
+   |                     ^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:69:52
+   |
+69 |             let receipt = owner.lookup(&scope, &id(text(&cfg,"operation_id")?)?,
+   |                                                    ^^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:70:36
+   |
+70 |                 Digest32::from_str(text(&cfg,"semantic_request_digest")?)?)?.ok_or("committed operation absent")?;
+   |                                    ^^^^ not found in this scope
+
+error[E0425]: cannot find function `receipt_json` in this scope
+  --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:71:33
+   |
+71 |             result["receipt"] = receipt_json(&receipt);
+   |                                 ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `d` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:115:41
+    |
+115 |         owner.reset_at_frontier(&scope, d("v3-probe-frontier"), writer_epoch+1)?;
+    |                                         ^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:125:26
+    |
+125 |         operation_id: id(text(&cfg, "operation_id")?)?,
+    |                          ^^^^ not found in this scope
+
+error[E0425]: cannot find function `d` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:129:30
+    |
+129 |         ndu_snapshot_digest: d("hcsn-local-qualification-ndu-v2"),
+    |                              ^ not found in this scope
+
+error[E0425]: cannot find function `num` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:130:27
+    |
+130 |         monotonic_micros: num(&cfg, "monotonic_micros")?,
+    |                           ^^^ not found in this scope
+
+error[E0425]: cannot find function `num` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:131:26
+    |
+131 |         deadline_micros: num(&cfg, "deadline_micros")?,
+    |                          ^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:150:44
+    |
+150 |             original_lookup: PathBuf::from(text(&cfg, "readback_observation")?),
+    |                                            ^^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:195:13
+    |
+195 |             now(),
+    |             ^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:199:54
+    |
+199 |                 let proposal = decide_cell(inferred, now())?;
+    |                                                      ^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:200:70
+    |
+200 |                 let receipt = commit_cell_step(&mut owner, proposal, now())?;
+    |                                                                      ^^^ not found in this scope
+
+error[E0425]: cannot find function `receipt_json` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:203:82
+    |
+203 |                     "physical_calls":0,"readback_reads":readback.reads,"receipt":receipt_json(&receipt),
+    |                                                                                  ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:216:87
+    |
+216 |     let entered = enter_cell_step(&definition, &owner, &input_encoder, input.clone(), now());
+    |                                                                                       ^^^ not found in this scope
+
+error[E0425]: cannot find function `receipt_json` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:231:62
+    |
+231 |             "status":"replayed","physical_calls":0,"receipt":receipt_json(&receipt),
+    |                                                              ^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `text` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:248:36
+    |
+248 |                 cwd: PathBuf::from(text(&cfg, "provider_cwd")?),
+    |                                    ^^^^ not found in this scope
+
+error[E0425]: cannot find function `num` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:249:36
+    |
+249 |                 expected_revision: num(&cfg, "expected_revision")?,
+    |                                    ^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:258:31
+    |
+258 |                 let sampled = now();
+    |                               ^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:278:50
+    |
+278 |             let proposal = decide_cell(inferred, now())?;
+    |                                                  ^^^ not found in this scope
+
+error[E0425]: cannot find function `now` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:279:66
+    |
+279 |             let receipt = commit_cell_step(&mut owner, proposal, now())?;
+    |                                                                  ^^^ not found in this scope
+
+error[E0425]: cannot find function `receipt_json` in this scope
+   --> /home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/main.rs:282:58
+    |
+282 |                 "physical_calls":control.calls,"receipt":receipt_json(&receipt),"model_record":control.last_record,
+    |                                                          ^^^^^^^^^^^^ not found in this scope
+
+error: aborting due to 43 previous errors; 1 warning emitted
+
+Some errors have detailed explanations: E0422, E0425.
+For more information about an error, try `rustc --explain E0422`.

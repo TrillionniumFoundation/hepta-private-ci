@@ -1,0 +1,103 @@
+{
+  "schema": "hcsn.v3-actual-provider-bindings.v1",
+  "publication_lineage": [
+    {
+      "generation": 1,
+      "model_identity": "eff7be5e858b450698e57025c81c807c897b940505ae90561d591ce49322b986",
+      "bundle_digest": "aebbdd40ee3bb97e52e19cfe00f6ac693a655b997b0177d3ea8d8c937e74f173",
+      "definition_digest": "c4252dbe1a39cfaeb0a83d6dce243b0d98275e0ab3903bee25dfbf3df7116de1",
+      "writer_epoch": 1
+    },
+    {
+      "generation": 2,
+      "model_identity": "d5c9fa5f9822f591917cb6e97671332548cbf73afb55a2f3b0c25588d033c6c8",
+      "bundle_digest": "e3661a08b1d8238b0ccfb039fc51879fb56073e9d83fa8f0b1c3743d1f70e992",
+      "definition_digest": "201d88942fa39c417592136113f0b5dc9126aee34c04cdbe816501b46573a7b8",
+      "writer_epoch": 2
+    },
+    {
+      "generation": 3,
+      "model_identity": "eff7be5e858b450698e57025c81c807c897b940505ae90561d591ce49322b986",
+      "bundle_digest": "afc9c80f42f549bcf5b1209736ffcb954eed57407cb080f7fd5d17da1c2c005a",
+      "definition_digest": "57878124dbc2716b09090ec2f12f33fc7aa5a3bdbaf0913f1e3c18cdccfbf32d",
+      "writer_epoch": 3
+    }
+  ],
+  "source_contract": {
+    "contract": {
+      "action_profiles": [
+        {
+          "duration": 0.4,
+          "power": 0.0,
+          "resource": 0.0
+        },
+        {
+          "duration": 0.8,
+          "power": 5.0,
+          "resource": 3.02
+        }
+      ],
+      "decision_action_order": [
+        "stop",
+        "hold",
+        "emit"
+      ],
+      "decision_head_fields": [
+        "stop_value_div4",
+        "hold_value_div4",
+        "emit_value_div4"
+      ],
+      "dense_stem_integrated": false,
+      "exact_budget_constraint": "maximum undiscounted cost over all conditional branches",
+      "execution_price_bounds": [
+        0.0,
+        1.0
+      ],
+      "external_action_authority": false,
+      "feature_fields": [
+        "posterior_ready",
+        "hold_endpoint_ready",
+        "emit_endpoint_ready",
+        "hold_value_div4",
+        "emit_value_div4",
+        "value_div4",
+        "observed_cost_div4",
+        "budget_margin_div256",
+        "stop_value_div4"
+      ],
+      "future_cost_coordinates": "Q24 action profiles",
+      "horizon_decisions": 3,
+      "input_fields": [
+        "action_index",
+        "observation_index",
+        "duration_seconds",
+        "power_watts",
+        "resource_amount",
+        "episode_budget_utility"
+      ],
+      "internal_time_to_seconds": 1,
+      "max_events": 64,
+      "publication_generation_minimum": 1,
+      "schema": "hepta.hcsn.composed-provider.v2",
+      "scope_authentication": false,
+      "time_mapping": "declared synthetic law, not a physical calibration"
+    },
+    "sources": {
+      "finite_control.py": "7aa8df10b5d02e11ca03069d5fab681f5206a9f7025061c691ca92cd9c6ba6c2",
+      "phase_primitives.py": "b1bf9e6d91a212cae3b857b26822ecfc5987ec272f8651291285d741172a48af",
+      "r2/budget_features.py": "005952fcbb5a1c850860783d629de045b077bccd437e8e92e259508599eaded0",
+      "r2/dynamics/core.py": "1f019ee17b014ac750615d3be7a6b43c081b97ae936b2bc3075993bcb79c41b7",
+      "r2/journal.py": "4a1ae672cc3b86d99935b052253b5fdda661b7ee067b71e097bfeec780257d56",
+      "r2/knowledge/budget/budget_policies.py": "92b07064d2c09fb1dc5a7c3d3327f21eb3ed1a47bdd525ce4115fa5c157efc2c",
+      "r2/knowledge/catalog.py": "70ccda12b6f03326d4c68e740cff9be751eb260899e448d0d4bd70805032ef2a",
+      "r2/knowledge/pft_constraints.py": "7e503d4751ec57034c852ef6c43d1cfd643d642081af37c3088a879011f76cfd",
+      "r2/knowledge/typed_knowledge.py": "3942ab570c950ea36cafcbd6e692cbb20f927f00ab322787802f061a5949b6b5",
+      "r2/provider.py": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+      "r2/readback.py": "5a7f35e5bbcc6edd761eb915f85d96fe5cb79e9f92381aab5c39b245441fb764"
+    }
+  },
+  "protected_digest": "d4d53c80750fde8bce43fdd0290d9fd72b771b3f3becd7d3e9700040c1db53a0",
+  "provider_profile": "frozen composed-provider v2, nine numeric features",
+  "artifact_provider_integrated": false,
+  "dense_stem_integrated": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "hcsn.v3-independent-sqlite-chain-audit.v1",
+  "passed": true,
+  "raw_database_sha256": "72b31475ab8771e61077e3b0a2476771ad3e058f2b11f90589855b22b3c8c74b",
+  "event_counts": {
+    "initialize": 4,
+    "encode": 8,
+    "propose_cost": 3,
+    "adopt": 3,
+    "rollback": 1
+  },
+  "total_events": 19,
+  "scopes": [
+    {
+      "scope": {
+        "cell": "shared",
+        "principal": "local-provider",
+        "run": "handoff-crash-publication"
+      },
+      "generation": 2,
+      "revision": 4,
+      "event_count": 5,
+      "head_digest": "721ee3ee7141ce257ff742e9a777321daf5f2d2108b7aece23d1be55c4401ec0",
+      "physical_events": 2
+    },
+    {
+      "scope": {
+        "cell": "shared",
+        "principal": "local-provider",
+        "run": "handoff-crash-successor"
+      },
+      "generation": 2,
+      "revision": 4,
+      "event_count": 5,
+      "head_digest": "e8785bf16febaf80ddfdce162453f9d1f4b73c245cc8f46e27d5bd57581dfa12",
+      "physical_events": 2
+    },
+    {
+      "scope": {
+        "cell": "shared",
+        "principal": "local-provider",
+        "run": "lifecycle-main"
+      },
+      "generation": 3,
+      "revision": 6,
+      "event_count": 7,
+      "head_digest": "fff298a70245ec1cb629446d817ec01791fb9aaeefc2816aace934672b97c235",
+      "physical_events": 3
+    },
+    {
+      "scope": {
+        "cell": "shared",
+        "principal": "local-provider",
+        "run": "pending-owner"
+      },
+      "generation": 1,
+      "revision": 1,
+      "event_count": 2,
+      "head_digest": "a5a03198a5541c2395bee8e7e64320167ed14f4b18609d4495a159bb5eab58c8",
+      "physical_events": 1
+    }
+  ]
+}

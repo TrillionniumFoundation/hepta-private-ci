@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/qualify.py", line 213, in <module>
+    main()
+    ~~~~^^
+  File "/home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/qualify.py", line 154, in main
+    recovered = host('handoff-crash').reconcile()
+  File "/home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/lifecycle.py", line 276, in reconcile
+    require(row[0] == p.journal.digest(request) and record['request'] == request and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            p.journal.digest(record) == row[2], 'publication readback binding mismatch')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alex/hcsn_direct_7ccdb09f/provider_v2_checkout/tools/hcsn/direct_programmed_stem_20261227/r2/cell_bridge/v3_generation/lifecycle.py", line 26, in require
+    raise ValueError(detail)
+ValueError: publication readback binding mismatch

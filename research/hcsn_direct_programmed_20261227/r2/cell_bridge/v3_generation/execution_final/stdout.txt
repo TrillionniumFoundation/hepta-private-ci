@@ -1,0 +1,150 @@
+{
+  "schema": "hcsn.cell-owner-lifecycle-build.v3",
+  "canonical_source_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "canonical_sources_modified": false,
+  "canonical_files": 218,
+  "executable": "/home/alex/hcsn_direct_7ccdb09f/r2_cell_bridge_build/canonical/hcsn_cell_owner_v3",
+  "executable_sha256": "49abbabffa503a63f0f6988a8529acafaa11e82cb21a3c7be08c5a30b3f1b9ed",
+  "reused_frozen_v2": {
+    "control.rs": "7dc81392b9881f598275addbc73c69cd04a9415caac518faf01286eed95115b2",
+    "process_driver.rs": "d7c1e972a18b09aaab5104bd94a7bce2daba035a767ed6b6247cab51be285e00"
+  },
+  "authored_sources": {
+    "build.py": "ac346ef2dc917424d4508a88968bb4b2ab36b1ee491c8c485d8f0a490f10aad5",
+    "fixture.rs": "d15b9564dc194e06963e68b08d2bf0e79a7cab81240ba15483e4384638a71724",
+    "lifecycle.py": "82e3ba73450030d8cff4e48bd23a885881963734fcbd4098d831dc248fd359a8",
+    "main.rs": "334781469a286107571dd3695a05d80c436cbd06e0d1d4bfa957451ada358883",
+    "qualify.py": "1bcdc803cf689f48c4ffd00eab35da79eae496b667b9e3af1a05730d54a25d14"
+  },
+  "linked_libraries": {
+    "codex_hepta_neuron": "c42ccf0e7c5309d911b8b0da45767c63a53b1a1f761e16f1d697de05b18234de",
+    "codex_hepta_infer_core": "e5e5db969da0eca5f98c1829969d40181a35204a7d858f802236b988c0e468ae",
+    "codex_hepta_types": "89d367f13d89b35f5186ea6ec4aaf94c8f420b29e5d2fb938bc4084fae143410",
+    "serde_json": "d44b386941fb4bd12ae44c3edf89e6a8b0db9bd3098880527cc763db39d88e1b"
+  }
+}
+{
+  "schema": "hcsn.canonical-cell-owner-lifecycle-qualification.v3",
+  "passed": true,
+  "canonical_source_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "checks": [
+    {
+      "name": "actual_generations_1_2_3",
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "sparse_checkpoint_transferred": false,
+      "original_cost": 0.019999998807907107,
+      "edited_cost": 0.07999999523162843,
+      "provider_event_count": 3,
+      "past_cost_preserved": true,
+      "physical_state_preserved": true,
+      "historical_replay_exact": true,
+      "old_definition_generation_source_rejected": true
+    },
+    {
+      "name": "unpublished_rejection_reconciled",
+      "mutation_executed": false,
+      "unchanged_provider_head": true,
+      "old_owner_preserved": true,
+      "active_generation": 3
+    },
+    {
+      "name": "pending_blocks_lifecycle",
+      "native_exit": 73,
+      "no_new_owner": true,
+      "original_generation": 1,
+      "provider_unchanged": true,
+      "reset_rejected": true,
+      "unresolved_original_operation_retained": true,
+      "model_record": "/home/alex/hcsn_direct_7ccdb09f/cell_owner_v3_qualification_final/pending-owner/owners/generation-1/executions/fd92052098e658999bda7b068909d263b80109d6096dd6f9dad0a1a5e9643fff.json"
+    },
+    {
+      "name": "publication_crash_and_cold_reconcile",
+      "native_exit": 74,
+      "reused_pristine_successor": false,
+      "exact_original_publication_lookup": true,
+      "publication_reexecuted": false,
+      "old_replay_during_handoff": true,
+      "successor_used": true
+    },
+    {
+      "name": "successor_crash_and_cold_reconcile",
+      "native_exit": 75,
+      "reused_pristine_successor": true,
+      "exact_original_publication_lookup": true,
+      "publication_reexecuted": false,
+      "old_replay_during_handoff": true,
+      "successor_used": true
+    },
+    {
+      "name": "source_and_protected_state_rejections",
+      "corrupted_copies": 2,
+      "original_provider_unchanged": true
+    }
+  ],
+  "rejections": [
+    {
+      "name": "boolean-generation",
+      "error": "generation requires a positive integer"
+    },
+    {
+      "name": "retired-generation-dispatch",
+      "error": "retired generation cannot dispatch"
+    },
+    {
+      "name": "changed-committed-handoff-request",
+      "error": "handoff request identity conflict"
+    },
+    {
+      "name": "invalid-adoption-before-publication",
+      "error": "stale or mismatched proposal"
+    },
+    {
+      "name": "pending-adoption",
+      "error": "pending admission prevents owner retirement"
+    },
+    {
+      "name": "pending-rollback",
+      "error": "pending admission prevents owner retirement"
+    },
+    {
+      "name": "unfinished-handoff-dispatch-publication",
+      "error": "handoff pending; read-only reconciliation required"
+    },
+    {
+      "name": "unfinished-handoff-dispatch-successor",
+      "error": "handoff pending; read-only reconciliation required"
+    },
+    {
+      "name": "changed-source-state",
+      "error": "provider source or typed contract changed"
+    },
+    {
+      "name": "changed-protected-state",
+      "error": "persisted skill identity differs from its declared law"
+    }
+  ],
+  "provider_event_counts": {
+    "initialize": 4,
+    "encode": 8,
+    "propose_cost": 3,
+    "adopt": 3,
+    "rollback": 1
+  },
+  "physical_provider_executions": 8,
+  "canonical_commits": 7,
+  "actual_process_exits": [
+    73,
+    74,
+    75
+  ],
+  "lifecycle_authentication": false,
+  "product_registration": false,
+  "source_code_migration": false,
+  "all_crash_gaps_closed": false,
+  "native_executable_sha256": "49abbabffa503a63f0f6988a8529acafaa11e82cb21a3c7be08c5a30b3f1b9ed",
+  "host_source_sha256": "82e3ba73450030d8cff4e48bd23a885881963734fcbd4098d831dc248fd359a8"
+}
