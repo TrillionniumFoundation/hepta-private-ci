@@ -17,6 +17,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
         link_native("objective_timestamp");
     }
+    if std::env::var_os("CARGO_FEATURE_OBJECTIVE_COMPILE_PLAN").is_some() {
+        link_native("objective_compile_plan");
+    }
     if std::env::var_os("CARGO_FEATURE_ARTIFACT_LIFECYCLE").is_some() {
         link_native("artifact_lifecycle");
     }

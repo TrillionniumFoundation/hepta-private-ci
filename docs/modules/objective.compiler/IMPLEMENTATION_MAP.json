@@ -182,15 +182,58 @@
         {
           "path": "codex-rs/hepta-objective/src/compiler_tests.rs",
           "symbol": "contradictory_hard_bounds_return_inclusion_minimal_pair"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+          "symbol": "complete_original_compiler_matches_native_plan_at_original_bounds"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+          "symbol": "original_full_overlap_replay_and_scalar_first_precedence_are_preserved"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_tests.rs",
+          "symbol": "corrupt_native_plans_never_publish_partial_original_objects"
+        },
+        "hia/tests/test_objective_compile_plan_abi.py",
+        {
+          "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+          "symbol": "multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen"
         }
       ],
       "designOperation": "compile",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/compiler.rs",
+          "symbol": "compile_with_published_conflict"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+          "symbol": "canonicalize"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_codec.rs",
+          "symbol": "encode"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_reply.rs",
+          "symbol": "decode"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/objective_compile_plan.rs",
+          "symbol": "objective_compile_plan"
+        },
+        {
+          "path": "hia/objective_compile_plan.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
       "publicCompatibilityEntrypoint": "compile_prevalidated_legacy_objective_v1",
       "publicCompatibilityFeature": "qualification-legacy-compile",
-      "sourceBlob": "74d3da0017f74320ac47839e46988f8cd051c587"
+      "sourceBlob": "74d3da0017f74320ac47839e46988f8cd051c587",
+      "sourceSemantics": "Under hia-native, compile_with_published_conflict first executes the unchanged validate_source checks, then delegates stable ordering of all five original collections, forbidden-ID deduplication, the complete ordered action-overlap sequence, intrinsic abstain insertion and compile disposition to objective_compile_plan. The typed adapter checks complete permutations, stable adjacent order, dedup bits, lower-bound predecessor/successor witnesses, counts, echoes and abstain boundaries before moving any original objects. It does not sort or compute a replacement plan. All original 256/128/128/128/64 collection bounds, the 127 caller slots without abstain, 128-byte IDs and complete numeric/evidence/confirmation payloads remain intact. The existing scalar-conflict call remains before action-conflict publication, and the full overlap sequence preserves legacy published_conflict_digest replay. Native failure returns OBJ-E010 with no Rust fallback. Default Rust compilation, validation, canonical hashes, admission, journals and authority remain with their existing owners. This is a source-wired canonical-plan slice, not whole-owner migration or target activation."
     },
     {
       "operation": "encode_objective_function_v1",
@@ -310,7 +353,7 @@
       ],
       "sourcePathExists": true,
       "sourceBlob": "87f72baa003556720db120827442a838b391cd3f",
-      "sourceSemantics": "Under the hia-native feature, the existing UTC parser uses the bounded objective_timestamp HIA kernel for Gregorian calendar validation and exact microsecond conversion. Observation parsing still precedes clock, future and stale checks; deadline parsing remains at its original later callsite. Epoch zero, years 1970 through 9999 and optional one-to-six fractional digits preserve the original behavior. Invalid text retains its original semantic rejection and field-specific OBJ-E001 mapping; native invocation or reply failure propagates as OBJ-E010 without executing the Rust parser as a fallback. Other admission checks, compilation, destination journal ownership and product activation remain unchanged."
+      "sourceSemantics": "Under the hia-native feature, the existing UTC parser uses the bounded objective_timestamp HIA kernel for Gregorian calendar validation and exact microsecond conversion. Observation parsing still precedes clock, future and stale checks; deadline parsing remains at its original later callsite. Epoch zero, years 1970 through 9999 and optional one-to-six fractional digits preserve the original behavior. Invalid text retains its original semantic rejection and field-specific OBJ-E001 mapping; native invocation or reply failure propagates as OBJ-E010 without executing the Rust parser as a fallback. Other admission checks, destination journal ownership and product activation remain unchanged. The separate compile operation documents its feature-gated canonical-plan delegation."
     },
     {
       "operation": "compile_admitted_objective_v1",
@@ -337,10 +380,23 @@
           "path": "codex-rs/hepta-objective/src/compiler.rs",
           "symbol": "crate::compiler::compile",
           "role": "source_declaration"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+          "symbol": "compile_admitted_objective_for_replay_v1"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler.rs",
+          "symbol": "compile_with_published_conflict"
+        },
+        {
+          "path": "codex-rs/hepta-objective/src/compiler_plan_native.rs",
+          "symbol": "canonicalize"
         }
       ],
       "sourcePathExists": true,
-      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f"
+      "sourceBlob": "87f72baa003556720db120827442a838b391cd3f",
+      "sourceSemantics": "The opaque admitted-objective product entry reaches compiler::compile and, under hia-native, the objective_compile_plan canonical-plan kernel. Authenticated replay continues through compile_admitted_objective_for_replay_v1 and compile_with_published_conflict with the original published digest. Admission, scalar feasibility, canonical digest construction and destination-owned publication retain their existing behavior; source wiring grants no deployment or whole-owner qualification."
     },
     {
       "operation": "decode_objective_function_v1",

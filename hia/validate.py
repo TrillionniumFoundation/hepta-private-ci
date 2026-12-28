@@ -238,6 +238,20 @@ def git_oracles(repo):
             rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
                          "sha256": authority["sha256"], "bytes": authority["bytes"],
                          "git_blob": authority["git_blob"], "ancestor": True})
+    objective_plan = repo / "hia/tests/fixtures/objective_compile_plan/manifest.json"
+    if objective_plan.is_file():
+        require(sha(objective_plan) == "10460ba0da556ae9903945453047eee287af4c5cdb6baa57f27e4210febc703e",
+                "original Objective compile-plan manifest differs")
+        manifest = json.loads(objective_plan.read_text())
+        require(manifest["schema"] == "codex.hia.objective-compile-plan-original.v1"
+                and manifest["revision"] == "63c4a1cfb1d61daec1148fe003751e87c4a91ca7"
+                and manifest["tree"] == "da60658f59295809615bf4cb63e7f2f3aa141353",
+                "original Objective compile-plan commit/tree differs")
+        for authority in manifest["sources"]:
+            rows.append({"revision": manifest["revision"], "tree": manifest["tree"],
+                         "path": authority["source_path"], "sha256": authority["sha256"],
+                         "bytes": authority["bytes"], "git_blob": authority["git_blob"],
+                         "ancestor": True})
     return rows
 
 
@@ -1165,6 +1179,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_inference_journal_budget_abi.py",
                           "test_compact_capacity_abi.py",
                           "test_compact_retention_abi.py",
+                          "test_objective_compile_plan_abi.py",
                           "test_memory_engram_expansion_abi.py",
                           "test_memory_engram_sparse_select_abi.py",
                           "test_memory_engram_confidence_abi.py",

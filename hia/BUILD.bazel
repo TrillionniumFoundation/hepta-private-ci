@@ -413,3 +413,9 @@ filegroup(
     srcs = ["tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt"],
     visibility = ["//codex-rs/hepta-memory-retrieval:__pkg__"],
 )
+
+filegroup(
+    name = "objective_compile_plan_original_fixture",
+    srcs = ["tests/fixtures/objective_compile_plan/compiler_core.rs.inc"],
+    visibility = ["//codex-rs/hepta-objective:__pkg__"],
+)

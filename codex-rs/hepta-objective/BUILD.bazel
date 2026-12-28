@@ -2,6 +2,7 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-objective",
+    compile_data = ["//hia:objective_compile_plan_original_fixture"],
     crate_name = "codex_hepta_objective",
     unit_test_features = ["qualification-legacy-compile"],
 )

@@ -4239,6 +4239,54 @@
       "authored_from_revision": "aa76d309903ba14918963855d06795622dceeb3d",
       "abi_contract": "hia/memory_engram_expansion.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "objective_compile_plan",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_compile_plan.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Only the canonical compile plan inside compile_with_published_conflict after unchanged validate_source: HIA stable ordering, forbidden deduplication, complete ordered action-overlap sequence and intrinsic abstain plan. Existing scalar-conflict precedence and authenticated legacy full-overlap replay are preserved. Rust verifies returned ordering/membership witnesses before moving complete original objects; no sorting, overlap-search or decision fallback. Authentication, scalar feasibility, canonical digests, clocks, journals and effects retain their existing owners.",
+      "raw_abi_gate": "test_objective_compile_plan_abi.py",
+      "source_revision": null,
+      "source_git_blob": "04df999ba7cd9e232aa9b7eacfc1064b6eecec70",
+      "source_sha256": "7564437b4381a7b031623cd9a015fbbfdd9543ebddf990b6579d84933316262b",
+      "authored_from_revision": "63c4a1cfb1d61daec1148fe003751e87c4a91ca7",
+      "abi_contract": "hia/objective_compile_plan.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective",
+          "link_feature": "objective-compile-plan"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "link_feature": "objective-compile-plan",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "link_feature": "objective-compile-plan",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        }
+      ],
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
