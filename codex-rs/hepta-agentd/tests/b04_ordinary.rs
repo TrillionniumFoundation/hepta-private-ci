@@ -46,6 +46,8 @@ mod fleet;
 )]
 #[path = "../src/native_terminal_owners_test_support.rs"]
 mod owners;
+#[path = "support/b04_pon_stage_tests.rs"]
+mod pon_stage;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication;
 #[path = "support/b04_probe.rs"]
@@ -231,6 +233,15 @@ impl SelectedInput<'_> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use() -> TestResult<()> {
+    run_selected_turns(false).await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn ordinary_turn_stages_one_authorized_local_reference_after_restart() -> TestResult<()> {
+    run_selected_turns(true).await
+}
+
+async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -445,7 +456,12 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         selected,
     };
 
-    fleet.start(&agent)?;
+    let stage = if stage_reference {
+        Some(pon_stage::Stage::start(&mut fleet, &agent, root.path()).await?)
+    } else {
+        fleet.start(&agent)?;
+        None
+    };
     let (_, before) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     assert!(before.ready && !before.fenced);
     let effect_root = root.path().join("effect");
@@ -537,6 +553,11 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         }
     })
     .await??;
+    let pending = if let Some(stage) = &stage {
+        Some(stage.prepare(&agent, &saved).await?)
+    } else {
+        None
+    };
     fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
     let (_, after) = fleet
         .wait_new_spawn(&agent, /*previous_generation*/ 1)
@@ -552,6 +573,14 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let driver = make_driver(generation)?;
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     assert_eq!(control.native_record(FIRST), Some(&saved));
+    if let Some(delivery) = pending {
+        let stage = stage.as_ref().ok_or("missing reference fixture")?;
+        let reopened = control
+            .native_record(FIRST)
+            .ok_or("first absent after restart")?;
+        let client = fleet.control_client(&agent, generation)?;
+        stage.deliver(&client, delivery, reopened).await?;
+    }
     // Request an independent read after the supervised Agentd restart.
     // This private pipe conveys public caller pins only. The child must
     // fetch its own signed ticket, verified CURRENT, Replay and model bytes.
@@ -748,5 +777,9 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         .filter(|request| request.url.path().ends_with("/responses"))
         .count();
     assert_eq!(sends, 2);
+    if let Some(stage) = &stage {
+        stage.check().await?;
+        eprintln!("B04_LOCAL_REFERENCE next=true stop_denied=true deliveries=1");
+    }
     Ok(())
 }
