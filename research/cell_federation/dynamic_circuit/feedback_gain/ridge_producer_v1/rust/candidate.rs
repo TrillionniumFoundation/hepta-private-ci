@@ -7,27 +7,42 @@ use serde_json::json;
 use serde_json::Value;
 
 use crate::encode;
-use crate::journal::{Api, Journal};
+use crate::journal::Api;
+use crate::journal::Journal;
 use crate::source::model_identity;
 use crate::wire::Request;
 
 pub fn publish(
-    bytes: &[u8], receipt: &MemoryCellRidgeProposalReceiptV1,
-    request: &Request, journal: &mut Journal,
+    bytes: &[u8],
+    receipt: &MemoryCellRidgeProposalReceiptV1,
+    request: &Request,
+    journal: &mut Journal,
 ) -> Result<Value, String> {
-    let artifact_attachment = journal.attach("candidate.artifact.bin", bytes,
-                                              MAX_MEMORY_CELL_ARTIFACT_BYTES)?;
-    let (_, candidate) = journal.call(Api::ArtifactFromBytes,
+    let artifact_attachment = journal.attach(
+        "candidate.artifact.bin",
+        bytes,
+        MAX_MEMORY_CELL_ARTIFACT_BYTES,
+    )?;
+    let (_, candidate) = journal.call(
+        Api::ArtifactFromBytes,
         json!({"role": "returned_candidate", "attachment": artifact_attachment}),
-        || MemoryCellArtifactV1::from_bytes(bytes), encode::artifact)?;
+        || MemoryCellArtifactV1::from_bytes(bytes),
+        encode::artifact,
+    )?;
     let candidate = candidate.map_err(|error| format!("returned_candidate_decode:{error}"))?;
     if candidate.digest() != receipt.candidate_digest
-        || candidate.input_dimension() != 8 || candidate.hidden_width() != 1
-        || candidate.output_bits() != 4 || candidate.output_width() != 5
+        || candidate.input_dimension() != 8
+        || candidate.hidden_width() != 1
+        || candidate.output_bits() != 4
+        || candidate.output_width() != 5
     {
         return Err("actual_candidate_receipt_binding".to_owned());
     }
-    let generation = request.source.selected.generation.checked_add(1)
+    let generation = request
+        .source
+        .selected
+        .generation
+        .checked_add(1)
         .ok_or("candidate_generation_overflow")?;
     let manifest = json!({"schema": "hepta.memory.native-model.v1",
         "model_id": request.source.selected.model_id, "generation": generation,
