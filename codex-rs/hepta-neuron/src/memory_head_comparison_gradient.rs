@@ -74,7 +74,7 @@ fn solve_inner(
         || head.groups.is_empty()
         || head.groups.len() > 16
         || head.parameters.is_empty()
-        || head.parameters.len() % width != 0
+        || !head.parameters.len().is_multiple_of(width)
         || head.parameters.len() / width > 16
     {
         return Err(E::Shape.into());
@@ -100,9 +100,7 @@ fn solve_inner(
     {
         return Err(E::Binding.into());
     }
-    if !maximum_delta_l2.is_finite()
-        || !head.parameters.iter().all(|value| value.is_finite())
-    {
+    if !maximum_delta_l2.is_finite() || !head.parameters.iter().all(|value| value.is_finite()) {
         return Err(E::NonFinite.into());
     }
     if maximum_delta_l2 < 0.0 {
@@ -135,7 +133,11 @@ fn solve_inner(
         if target.len() != outputs {
             return Err(E::Shape.into());
         }
-        if !original.iter().chain(&target).all(|value| value.is_finite()) {
+        if !original
+            .iter()
+            .chain(&target)
+            .all(|value| value.is_finite())
+        {
             return Err(E::NonFinite.into());
         }
         let key: Vec<_> = row

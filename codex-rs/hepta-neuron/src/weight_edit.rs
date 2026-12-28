@@ -315,11 +315,11 @@ pub(crate) fn validate_affine_parameters(
     let width = head.feature_width.checked_add(1).ok_or(E::Shape)?;
     if parameters.len() != head.parameters.len()
         || parameters.is_empty()
-        || parameters.len() % width != 0
+        || !parameters.len().is_multiple_of(width)
         || rows.is_empty()
-        || rows.iter().any(|(row, target)| {
-            row.len() != width || target.len() != parameters.len() / width
-        })
+        || rows
+            .iter()
+            .any(|(row, target)| row.len() != width || target.len() != parameters.len() / width)
     {
         return Err(E::Shape);
     }

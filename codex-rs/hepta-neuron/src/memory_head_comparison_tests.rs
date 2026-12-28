@@ -155,7 +155,8 @@ fn execute(
     phases: &mut Vec<Value>,
     report: &mut Value,
 ) -> Result<(), TrialFailure> {
-    let (source_bytes, request) = timed("fixture_materialization", phases, || fixture(case, common))?;
+    let (source_bytes, request) =
+        timed("fixture_materialization", phases, || fixture(case, common))?;
     report["source_artifact_hex"] = json!(hex(&source_bytes));
     let source = timed("source_decode", phases, || {
         MemoryCellArtifactV1::from_bytes(&source_bytes).map_err(|error| error.to_string())
@@ -223,12 +224,8 @@ fn execute(
     report["represented_float_parameters"] = json!(&parameters);
     let mut partial = Vec::new();
     let finalization = timed("integer_finalize_composite", phases, || {
-        head_edit::finalize_memory_cell_edit(
-            &source,
-            &request,
-            prepared,
-            &parameters,
-            |event| match event {
+        head_edit::finalize_memory_cell_edit(&source, &request, prepared, &parameters, |event| {
+            match event {
                 head_edit::FinalizationEvent::CandidateBytes(bytes) => {
                     partial.push(json!({"candidate_artifact_hex": hex(bytes)}));
                 }
@@ -247,8 +244,8 @@ fn execute(
                         "residual_q24": row.maximum_absolute_residual_q24,
                     }));
                 }
-            },
-        )
+            }
+        })
         .map_err(|error| error.to_string())
     });
     report["actual_finalization_prefix"] = json!(partial);
@@ -268,7 +265,11 @@ fn execute(
         if request.constraints.len() != finished.integer_constraints.len() {
             return Err("complete integer row count mismatch".into());
         }
-        for (input, expected) in request.constraints.iter().zip(&finished.integer_constraints) {
+        for (input, expected) in request
+            .constraints
+            .iter()
+            .zip(&finished.integer_constraints)
+        {
             source_calls += 1;
             let original = source
                 .predict_q12(&input.input_q12)
@@ -355,7 +356,8 @@ fn selected_trial() -> Result<(), String> {
         "G" => Arm::G,
         _ => return Err("unknown declared arm".into()),
     };
-    let case_file: CaseFile = serde_json::from_str(cases::JSON).map_err(|error| error.to_string())?;
+    let case_file: CaseFile =
+        serde_json::from_str(cases::JSON).map_err(|error| error.to_string())?;
     let common = &case_file.common;
     if common.maximum_delta_l2.to_bits() != 0.015625_f64.to_bits()
         || common.maximum_constraint_residual_q24 != 0

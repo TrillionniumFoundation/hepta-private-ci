@@ -368,10 +368,7 @@ pub(super) fn finalize_memory_cell_edit(
         ..
     } = prepared;
     let mut words = artifact.weights.clone();
-    for (bit, row) in parameters
-        .chunks_exact(hidden + 1)
-        .enumerate()
-    {
+    for (bit, row) in parameters.chunks_exact(hidden + 1).enumerate() {
         for (column, value) in row.iter().enumerate() {
             words[second + column * bits + bit] = quantize_head_word(*value)?;
         }
