@@ -729,8 +729,8 @@ fn validate_journal_contents(
             let source = sources[index];
             // An uncertainty marker is stored out-of-band from the ACK
             // sequence.  Treat a status-sourced ACK as following that marker
-            // so the accepted -> completed operation-id rebinding used by
-            // reconciliation remains valid during replay validation.
+            // so replay enforces the same status-only recovery boundary.
+            // Uncertainty never releases an already observed operation ID.
             if uncertainty_present && source == ProviderEffectAckSource::StatusLookup {
                 quarantined_before = true;
             }
@@ -917,6 +917,15 @@ impl ProviderEffectJournal {
             .ack_sources
             .get(key.as_str())
             .map_or(&[][..], Vec::as_slice);
+        // A status lookup is the only authoritative observation after the
+        // provider boundary becomes uncertain.  Do not let a delayed raw
+        // dispatch response advance an Accepted status to Completed after
+        // that lookup has already been recorded.
+        if source == ProviderEffectAckSource::DispatchResponse
+            && sources.last() == Some(&ProviderEffectAckSource::StatusLookup)
+        {
+            return Err(ProviderEffectBindingError::AckConflict);
+        }
         if let Some(index) = observations.iter().position(|existing| existing == &ack) {
             let Some(existing_source) = sources.get(index).copied() else {
                 // A journal serialized before provenance was introduced has
@@ -931,21 +940,15 @@ impl ProviderEffectJournal {
                 // the first status provenance and reject the late path.
                 return Err(ProviderEffectBindingError::AckConflict);
             }
-            // A duplicate observation is idempotent even when a later status
-            // lookup confirms an ACK first seen in a dispatch response.  The
-            // first stored source remains authoritative; quarantine rules
-            // above still reject a late raw dispatch ACK.
-            let _ = (existing_source, source);
-            return Ok(ProviderEffectAppendDisposition::AlreadyPresent);
-        }
-        // A status lookup is the only authoritative observation after the
-        // provider boundary becomes uncertain.  Do not let a delayed raw
-        // dispatch response advance an Accepted status to Completed after
-        // that lookup has already been recorded.
-        if source == ProviderEffectAckSource::DispatchResponse
-            && sources.last() == Some(&ProviderEffectAckSource::StatusLookup)
-        {
-            return Err(ProviderEffectBindingError::AckConflict);
+            // Without a new quarantine, confirming the same ACK remains
+            // idempotent and does not rewrite its original provenance.
+            if !was_quarantined {
+                return Ok(ProviderEffectAppendDisposition::AlreadyPresent);
+            }
+            // After quarantine, even an identical status ACK is a new
+            // reconciliation observation. Validate and append it below so
+            // the earlier source is preserved and reopening can verify why
+            // the quarantine was cleared.
         }
         validate_ack_transition(observations, &ack, was_quarantined, source)?;
         self.acknowledgements
@@ -1133,12 +1136,13 @@ fn validate_ack_transition(
     let Some(previous) = observations.last() else {
         return Ok(());
     };
-    if previous.state().is_terminal() {
+    if previous.state().is_terminal()
+        || previous.provider_operation_id_sha256 != next.provider_operation_id_sha256
+    {
         return Err(ProviderEffectBindingError::AckConflict);
     }
-    // A status lookup after an explicit unknown observation is allowed to
-    // bind the provider's authoritative operation identity.  It does not,
-    // however, relax the state machine: an already accepted operation may
+    // A status lookup after an explicit unknown observation must preserve
+    // the provider operation identity already observed. An accepted operation may
     // only remain accepted or advance to completed.  In particular,
     // accepted -> rejected must stay fail-closed because the earlier
     // admission proves that the provider may already have applied it.
@@ -1151,9 +1155,6 @@ fn validate_ack_transition(
             | (ProviderEffectAckStatus::Accepted, ProviderEffectAckStatus::Completed) => Ok(()),
             _ => Err(ProviderEffectBindingError::AckConflict),
         };
-    }
-    if previous.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
-        return Err(ProviderEffectBindingError::AckConflict);
     }
     match (previous.status, next.status) {
         (ProviderEffectAckStatus::Accepted, ProviderEffectAckStatus::Completed) => Ok(()),
@@ -1605,8 +1606,16 @@ fn digest_parts<'a>(parts: impl IntoIterator<Item = &'a str>) -> String {
 }
 
 #[cfg(test)]
+#[path = "provider_effect_operation_binding_tests.rs"]
+mod operation_binding_tests;
+
+#[cfg(test)]
 #[path = "provider_effect_reconciliation_tests.rs"]
 mod reconciliation_tests;
+
+#[cfg(test)]
+#[path = "provider_effect_quarantine_replay_tests.rs"]
+mod quarantine_replay_tests;
 
 #[cfg(test)]
 mod tests {
@@ -1925,7 +1934,7 @@ mod tests {
         let completed = ProviderEffectAck::new(
             key.clone(),
             intent.payload_sha256.clone(),
-            Sha256Digest::for_bytes(b"operation-2"),
+            Sha256Digest::for_bytes(b"operation-1"),
             ProviderEffectAckStatus::Completed,
         );
         let mut journal = ProviderEffectJournal::default();
@@ -1965,7 +1974,7 @@ mod tests {
         let accepted_after_unknown = ProviderEffectStatusObservation::new(
             key.clone(),
             intent.payload_sha256.clone(),
-            Sha256Digest::for_bytes(b"operation-after-unknown"),
+            Sha256Digest::for_bytes(b"operation-before-unknown"),
             ProviderEffectAckStatus::Accepted,
         );
         let mut journal = ProviderEffectJournal::default();
