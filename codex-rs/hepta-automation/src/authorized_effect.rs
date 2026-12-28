@@ -1622,8 +1622,11 @@ impl AutomationStore {
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         time.validate_request(&intent.run_id, fence)?;
         let mut provider_intent = if exact_recovery {
-            let provider_intent =
-                original_provider_effect_intent(self.taskflow_owner_agent_id(), intent, wire_payload)?;
+            let provider_intent = original_provider_effect_intent(
+                self.taskflow_owner_agent_id(),
+                intent,
+                wire_payload,
+            )?;
             crate::effect_dispatch_wire::validate_retained_wire(
                 &intent.payload_digest,
                 wire_payload,
