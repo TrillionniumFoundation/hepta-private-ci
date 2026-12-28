@@ -1,0 +1,17 @@
+hia-asm.v1 hepta.hia.program.v8 regmass
+exports(regmass)
+fn regmass(delta:u64) -> (u64) effects(trap) entry(entry)
+block entry(delta:u64)
+  bound:u64 = const() {"value":28991029248}
+  legal:bool = compare.le(delta,bound)
+  branch legal weight(delta) reject()
+block weight(debt:u64)
+  one:u64 = const() {"value":37748736}
+  scale:u64 = const() {"value":39582418599936}
+  total:u64 = int.add.checked(debt,one)
+  mass:u64 = int.div.checked(scale,total)
+  ret(mass)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

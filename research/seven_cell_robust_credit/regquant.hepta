@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v8 regquant
+exports(regquant)
+fn regquant(n:u64,d:u64) -> (u64) effects(trap) entry(entry)
+block entry(n:u64,d:u64)
+  one:u64 = const() {"value":1}
+  bound:u64 = const() {"value":484442112}
+  lo:bool = compare.le(one,d)
+  hi:bool = compare.le(d,bound)
+  supported:bool = bool.and(lo,hi)
+  branch supported size(n,d) reject()
+block size(a:u64,b:u64)
+  cap:u64 = const() {"value":6144}
+  upper:u64 = int.mul.checked(cap,b)
+  valid:bool = compare.le(a,upper)
+  branch valid convert(a,b) reject()
+block convert(x:u64,y:u64)
+  two:u64 = const() {"value":2}
+  half:u64 = int.div.checked(y,two)
+  num:u64 = int.add.checked(x,half)
+  score:u64 = int.div.checked(num,y)
+  ret(score)
+block reject()
+  failure:u64 = const() {"value":18446744073709551615}
+  ret(failure)
+end
