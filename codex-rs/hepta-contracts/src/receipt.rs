@@ -36,7 +36,18 @@ impl Sha256Digest {
             pair[0] = HEX[usize::from(byte >> 4)];
             pair[1] = HEX[usize::from(byte & 0x0f)];
         }
-        Self(String::from_utf8(encoded).expect("hexadecimal digest output is ASCII"))
+        // The table emits ASCII. Retain the standard formatter's exact digest
+        // if UTF-8 conversion ever fails, without introducing a panic path.
+        match String::from_utf8(encoded) {
+            Ok(encoded) => Self(encoded),
+            Err(_) => Self::format_output_fallback(&output),
+        }
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn format_output_fallback(output: &sha2::digest::Output<Sha256>) -> Self {
+        Self(format!("{output:x}"))
     }
 
     pub fn parse(value: impl Into<String>) -> Result<Self, String> {
@@ -205,15 +216,16 @@ mod digest_output_tests {
     use sha2::Sha256;
 
     #[test]
-    fn canonical_output_encoding_matches_the_original_for_every_byte() {
+    fn canonical_output_encoding_matches_the_original_for_every_byte() -> Result<(), String> {
         for first in 0..=u8::MAX {
             let bytes = std::array::from_fn::<_, 32, _>(|index| first.wrapping_add(index as u8));
             let output: sha2::digest::Output<Sha256> = bytes.into();
             let expected = format!("{output:x}");
             let actual = Sha256Digest::from_sha256_output(output);
             assert_eq!(actual.as_str(), expected);
-            assert_eq!(Sha256Digest::parse(expected).unwrap(), actual);
+            assert_eq!(Sha256Digest::parse(expected)?, actual);
         }
+        Ok(())
     }
 
     #[test]

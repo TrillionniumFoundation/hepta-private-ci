@@ -1,15 +1,15 @@
+use crate::cognitive_test_support::sqlite_connection_for_testing;
 use pretty_assertions::assert_eq;
 use sqlx::Connection;
 use sqlx::Executor;
 use sqlx::Row;
-use sqlx::SqliteConnection;
 use std::sync::Arc;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
 #[tokio::test]
 async fn sqlite_fetch_all_retains_owned_typed_rows_from_the_transaction() {
-    let mut connection = SqliteConnection::connect("sqlite::memory:")
+    let mut connection = sqlite_connection_for_testing()
         .await
         .expect("SQLite connection");
     connection
@@ -70,7 +70,7 @@ async fn sqlite_fetch_all_retains_owned_typed_rows_from_the_transaction() {
 
 #[tokio::test]
 async fn sqlite_fetch_all_preserves_statement_order_and_stops_on_the_first_error() {
-    let mut connection = SqliteConnection::connect("sqlite::memory:")
+    let mut connection = sqlite_connection_for_testing()
         .await
         .expect("SQLite connection");
     connection
@@ -105,7 +105,7 @@ async fn sqlite_fetch_all_preserves_statement_order_and_stops_on_the_first_error
 
 #[tokio::test]
 async fn sqlite_fetch_all_cancellation_releases_the_iterator_before_rollback_ack() {
-    let mut connection = SqliteConnection::connect("sqlite::memory:")
+    let mut connection = sqlite_connection_for_testing()
         .await
         .expect("SQLite connection");
     connection
@@ -157,7 +157,7 @@ async fn sqlite_fetch_all_cancellation_releases_the_iterator_before_rollback_ack
 
 #[tokio::test]
 async fn sqlite_fetch_all_does_not_bypass_the_actual_commit_interlock() {
-    let mut connection = SqliteConnection::connect("sqlite::memory:")
+    let mut connection = sqlite_connection_for_testing()
         .await
         .expect("SQLite connection");
     connection
