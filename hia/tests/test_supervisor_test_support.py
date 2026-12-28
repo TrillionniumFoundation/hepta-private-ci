@@ -17,13 +17,16 @@ import supervisor_test_support as support
 
 class SupervisorSupportTests(unittest.TestCase):
     def setUp(self):
-        # The helper explicitly needs a short private path. This directory is
-        # test-owned, and is removed only after the synchronous probes finish.
-        temporary = tempfile.TemporaryDirectory(
-            prefix="sci-", dir=os.environ.get("HIA_VALIDATION_TMP_ROOT", "/tmp")
-        )
+        # Keep this unit fixture beside the inherited private validation root:
+        # nesting another random directory exceeds the real CI socket geometry.
+        # Only the test-owned root moves; the production probe stays unchanged.
+        configured_root = os.environ.get("HIA_VALIDATION_TMP_ROOT")
+        filesystem = Path(configured_root or "/tmp").resolve(strict=True)
+        parent = filesystem.parent if configured_root else filesystem
+        temporary = tempfile.TemporaryDirectory(prefix="", dir=parent)
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
+        self.assertEqual(self.root.stat().st_dev, filesystem.stat().st_dev)
         self.repo = self.root / "repo"
         self.target = self.root / "target"
         self.target.mkdir()
@@ -254,8 +257,12 @@ class SupervisorSupportTests(unittest.TestCase):
         temporary = base / "t"
         temporary.mkdir(mode=0o700)
         environment = {**os.environ, "TMPDIR": str(temporary)}
+        # Agentd preparation may already export this key in the outer CI job.
+        environment.pop("HEPTA_TEST_SOCKET_TMPDIR", None)
+        original = dict(environment)
         with self.assertRaises(OSError):
             support.prepare_environment(self.repo, environment, self.root)
+        self.assertEqual(environment, original)
         self.assertNotIn("HEPTA_TEST_SOCKET_TMPDIR", environment)
 
 
