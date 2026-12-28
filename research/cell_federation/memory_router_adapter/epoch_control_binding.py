@@ -48,6 +48,16 @@ def load_manifest(path, sha256):
             and len(previous["sources"]) == 57, "query_original_source_scope")
     require(all(sources.get(item["path"]) == item for item in previous["sources"]),
             "query_no_original_57_source_change")
+    deferred_path = "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py"
+    require(value["deferred_functions_not_executed"] == [dict(
+        path=deferred_path, function="compare_upstream", line=549,
+        source_sha256=sources[deferred_path]["sha256"], imports=[
+            "import torch",
+            "from tools.hcsn.direct_stem_20261227.upstream.model import affine_coefficients, renewal_scan"])],
+        "query_explicit_unused_upstream_comparison")
+    require(value["forbidden_runtime_import_roots"] == [
+        "torch", "tools.hcsn.direct_stem_20261227.upstream"],
+        "query_archived_comparison_is_not_runtime_dependency")
     return value
 
 
@@ -89,6 +99,9 @@ def frozen(repository, manifest, compiled_build, risk_source):
 
 
 def loaded_sources(repository, manifest, risk_source):
+    require(not any(name == root or name.startswith(root+".")
+        for name in tuple(sys.modules) for root in manifest["forbidden_runtime_import_roots"]),
+        "query_unused_upstream_comparison_was_imported")
     expected = {item["path"]:item for item in manifest["sources"]}
     risk_paths = {Path(item["path"]).stem:Path(risk_source)/Path(item["path"]).name
                   for item in manifest["risk_sources"]}
