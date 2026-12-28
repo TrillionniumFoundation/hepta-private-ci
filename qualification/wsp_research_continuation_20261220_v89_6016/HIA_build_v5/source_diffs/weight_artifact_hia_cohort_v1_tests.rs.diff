@@ -1,0 +1,11 @@
+--- compatibility_v4/weight_artifact_hia_cohort_v1_tests.rs
++++ canonical_core_v5/weight_artifact_hia_cohort_v1_tests.rs
+@@ -31,7 +31,7 @@
+         "order":"tensor_name_then_flat_index","words":targets(params)});
+     json!({"schema":"hepta.weight.hia-word-admission.v1","kind":"authenticated_retained_hia_forward",
+         "profile":"fixed_f32_word_payload_v1","function":"wsp_f32_word_payload_v1",
+-        "core_sha256":"54c2d8e8d0d84e98e46b0a1ca93c6943fd6d67e8f82d2cadeb690882e1dd447d",
++        "core_sha256":"31afe1d55126f2d73348332b9592449cc01e994e70e9b83ea413c0fe23ee9f9d",
+         "owner":{"schema":"hepta.weight.retained-hia-owner.v1",
+             "owner_key":mutation_owner_key("hia_evaluate",&params.hia_origin.evaluation_arguments).unwrap().unwrap(),
+             "owner_sha256":hash,"native_request_digest":hash,"worker_request_sha256":hash,

@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.observed_action.executed_projection_mapping.v1",
+  "executed_tested_file": "projection.executed.rs.txt",
+  "executed_identity": {
+    "bytes": 9375,
+    "sha256": "eb3fc908e98486e8d57ba559a635a7fcc32490c3a91af733c5da553d69d05205"
+  },
+  "source_in_original_commit": "679f1942ba1c83167aa670125761246d07d9f657",
+  "execution_record": "NATIVE_EXECUTION.jsonl",
+  "executed_edition": 2021,
+  "standalone_preparation": "rustfmt --edition 2021 projection.rs",
+  "review_source": "projection.rs",
+  "review_identity": {
+    "bytes": 9395,
+    "sha256": "b9f129aeb611f603d68a4a29ef2362eeb6e89049624f49fc0a17d92421492db0"
+  },
+  "formatter_rule": "imports_granularity=Item,skip_children=true",
+  "only_edit": {
+    "original": "use std::collections::{BTreeMap, BTreeSet};",
+    "formatted": "use std::collections::BTreeMap;\nuse std::collections::BTreeSet;",
+    "verified_exhaustive_byte_replacement": true
+  },
+  "observations_unchanged": true,
+  "tests_repeated_after_format": false,
+  "scope": "The recorded Rust test run binds the executed bytes preserved as .rs.txt, not the reformatted presentation. To reproduce that exact source, copy the preserved file to projection.rs beside observations.inc in a fresh directory."
+}

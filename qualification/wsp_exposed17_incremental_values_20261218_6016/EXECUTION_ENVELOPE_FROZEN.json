@@ -1,0 +1,54 @@
+{
+  "bootstrap": {
+    "bytes": 1504,
+    "path": "source/limit_bootstrap.py",
+    "sha256": "e59d7411e8919c0641de90068e2305df7e765050542ed5db8c699b1939493376"
+  },
+  "isolation": [
+    "Pinned absolute Python -I -S",
+    "child sets affinity and hard limits before executing pinned worker bytes",
+    "parent hard CPU/AS lowered only after Popen returns",
+    "separate process group with wall deadline and bounded post-kill collection"
+  ],
+  "launch_identity": "LAUNCH_INTENT.json created exclusively once; unknown launch must be reconciled, never replaced by a new key or automatic rerun",
+  "launcher": {
+    "bytes": 7400,
+    "path": "launch_once.py",
+    "sha256": "3eff3f90954c7732f54178fb61ce5c23bb04db8efe16a7c827163a1f4d702828"
+  },
+  "limits": {
+    "parent_AS_bytes": 134217728,
+    "parent_CPU_soft_hard_seconds": [
+      2,
+      2
+    ],
+    "post_kill_collection_seconds": 2,
+    "wall_seconds_from_launcher_entry": 60,
+    "worker_AS_bytes": 268435456,
+    "worker_CPU_cores": 1,
+    "worker_CPU_soft_hard_seconds": [
+      30,
+      30
+    ],
+    "worker_FSIZE_bytes": 16777216,
+    "worker_NOFILE": 64
+  },
+  "protocol": {
+    "bytes": 3851,
+    "path": "PROTOCOL_FROZEN.json",
+    "sha256": "0849d852faca5839a59091b3436bbbd6f3c6348e6a44b83f459e82ade9594954"
+  },
+  "python": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "root_static_review_sha256": "a7202902b1912c4c6fb02afed350958295269f0eb48ecd5de0e2495118c594bf",
+  "schema": "hepta.incremental17.envelope.v1",
+  "status": "FROZEN_READY_FOR_SINGLE_EXECUTION",
+  "worker": {
+    "bytes": 21212,
+    "path": "source/incremental_worker.py",
+    "sha256": "9a373ea10f96f46a91983bdc875b40cf87d3325dff44911555461a0b39a32eee"
+  }
+}

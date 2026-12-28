@@ -1,0 +1,28 @@
+--- v1/analyze_saved.py
++++ v2/analyze_saved.py
+@@ -97,13 +97,12 @@
+ 
+ def analyze(p):
+     raw = {k:read(v) for k,v in p['inputs'].items()}
+-    r = json.loads(raw['forward_result']); meta = json.loads(raw['calibration_projection'])
++    r = json.loads(raw['forward_result']); meta = json.loads(raw['calibration_manifest'])
+     need(r['passed'] is True and r['status']=='PASSED_HISTORICAL_RECONSTRUCTION','FORWARD_QUALIFICATION')
+     need(r['counts']['full_forward_completed']==r['counts']['encoder_calls']==6,'FROZEN_COUNTS')
+     need(r['activation_file']['sha256']==p['inputs']['activations']['sha256'],'CAPTURE_BINDING')
+-    need(meta['sha256']==p['current_manifest_sha256'] and meta['bytes']==219353,'PROFILE_MANIFEST_BINDING')
+-    matches = {x['key']:x['value'] for x in meta['matches']}
+-    current = matches['/price_calibration']; parent = matches['/parent_calibration_comparator/calibration']
++    need(sha(raw['calibration_manifest'])==p['current_manifest_sha256'] and len(raw['calibration_manifest'])==219353,'PROFILE_MANIFEST_BINDING')
++    current = meta['price_calibration']; parent = meta['parent_calibration_comparator']['calibration']
+     need(current['adapter_sha256']==p['current_adapter_sha256'] and parent['adapter_sha256']==p['parent_adapter_sha256'],'PROFILE_ENDPOINTS')
+     calibration = dict(current=calibration_bounds(current),same_rows_parent=calibration_bounds(parent))
+     reconstructed=[]
+@@ -160,7 +159,7 @@
+             ACT_adapter_effect_at_current_hidden_ideal=ratio(adapter),difference_of_numerical_residuals=ratio(rounding),
+             actual_total_margin_change=ratio(oc-op)))
+         COUNTS['exact_representation_decompositions']+=1
+-    return dict(schema='hepta.saved-pocket4-output-geometry.v1',passed=True,
++    return dict(schema='hepta.saved-pocket4-output-geometry.v2',passed=True,
+         scope='Post-exposure mathematical analysis of retained six full forwards. No new model, candidate or quality evaluation.',
+         calibration=calibration,ACT_rows=rows,ACT_current_parent_decomposition=decompositions,
+         saved_current_calibration_reconstruction=reconstructed,

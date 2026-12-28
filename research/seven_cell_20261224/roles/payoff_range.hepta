@@ -1,0 +1,53 @@
+hia-asm.v1 hepta.hia.program.v8 payoff_range
+exports(payoff_range)
+fn payoff_range(state:u64,count:u64,a:u64,b:u64,diff:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,count:u64,a:u64,b:u64,diff:u64)
+  capacity:u64 = const() {"value":2304}
+  twenty:u64 = const() {"value":20}
+  one:u64 = const() {"value":1}
+  small:bool = compare.lt(count,capacity)
+  left:bool = compare.le(a,twenty)
+  right:bool = compare.le(b,twenty)
+  bit:bool = compare.le(diff,one)
+  lr:bool = bool.and(left,right)
+  cn:bool = bool.and(small,bit)
+  valid:bool = bool.and(lr,cn)
+  branch valid check(state,count,a,b,diff) reject()
+block check(record:u64,n:u64,paid:u64,alt:u64,flag:u64)
+  mask:u64 = const() {"value":2097151}
+  bits:u64 = const() {"value":21}
+  price:u64 = const() {"value":340}
+  origin:u64 = const() {"value":1048576}
+  span:u64 = int.mul.checked(n,price)
+  minimum:u64 = int.sub.checked(origin,span)
+  maximum:u64 = int.add.checked(origin,span)
+  low:u64 = bit.and(record,mask)
+  high:u64 = int.shr.checked(record,bits)
+  ordered:bool = compare.le(low,high)
+  floor:bool = compare.le(minimum,low)
+  ceiling:bool = compare.le(high,maximum)
+  range:bool = bool.and(floor,ceiling)
+  good:bool = bool.and(ordered,range)
+  branch good add(low,high,paid,alt,flag) reject()
+block add(lo:u64,hi:u64,x:u64,y:u64,delta:u64)
+  weight:u64 = const() {"value":16}
+  shift:u64 = const() {"value":21}
+  more:bool = compare.ge(x,y)
+  max:u64 = select(more,x,y)
+  min:u64 = select(more,y,x)
+  gap:u64 = int.sub.checked(max,min)
+  change:u64 = int.mul.checked(gap,delta)
+  radius:u64 = int.mul.checked(change,weight)
+  lplus:u64 = int.add.checked(lo,y)
+  hplus:u64 = int.add.checked(hi,y)
+  centerl:u64 = int.sub.checked(lplus,x)
+  centerh:u64 = int.sub.checked(hplus,x)
+  lower:u64 = int.sub.checked(centerl,radius)
+  upper:u64 = int.add.checked(centerh,radius)
+  leftword:u64 = int.shl.checked(upper,shift)
+  combined:u64 = bit.or(leftword,lower)
+  ret(combined)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

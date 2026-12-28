@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn.two-regime.raw-review.protocol.v1",
+  "original_root": "/dev/shm/hcsn-b963-two-regime-v1",
+  "original_archive": "/dev/shm/hcsn-b963-root-stage-v1/two_regime_original_results_v1.tar.gz",
+  "original_source_commit": "8f1d1ff6c0d6dab17a9ef1bf4395cf0f158ddf1e",
+  "original_source_manifest_sha256": "017332d0e3559291112a1a9d42e686f55809d9ddacdfafcc3abda44c9149e89e",
+  "original_execution_freeze_sha256": "faf89add074b4aa760dd32f47562280290ed16ad1896836b98cdf2fd03b386f7",
+  "original_archive_bytes": 751725,
+  "original_archive_sha256": "4a8f701b6d6f10234c680c54661c4f692d68d2c1ca3e035840a83bc0ac35886f",
+  "original_files": 1766,
+  "original_NPZ_files": 790,
+  "original_gates": 1187,
+  "declared_prior_knowledge": "Root reported original 1187/1187 success, 64 FD pairs, 6 MP references and 9 derivative rejections before this independent audit. The auditor was statically prepared from the frozen source/schema; no saved scientific arrays or MP result strings were inspected during audit-source preparation.",
+  "working_decimal_precision": 120,
+  "reference_method": "Lift each saved binary64 parameter/state with mp.mpf(float). At saved native or 100-digit reference y, evaluate the elementary defining residual and its strict-monotonicity error bound |r|/epsilon; never update a root. Independently verify all output formulas and eight-parameter derivatives with linear-intercept base value. Check stored W0 via branch and equation, never evaluate W.",
+  "original_MP_digit_check_tolerance": "1e-85*(1+abs(expected)); original reference used 100 working digits and 100 serialized digits.",
+  "native_math_tolerances": {
+    "atol": 2e-10,
+    "rtol": 2e-9,
+    "native_physical_root_error_bound": "4*(2e-13+2e-13*abs(y))",
+    "diagnostic_atol": 2e-9,
+    "diagnostic_rtol": 2e-9
+  },
+  "original_gate_policy": "Reconstruct every ordered original gate from saved operands at its original frozen tolerance; compare names, pass/fail and numeric metrics (comparison atol5e-13,rtol5e-12). No tolerance changes after result reading.",
+  "FD_policy": "64 saved pairs, original actual binary64 denominator, fixed saved states. Reconstruct full comparison arrays. C1 gates do not require second-order convergence.",
+  "branch_policy": "Retain native computed delta and physical high-precision delta separately. No forced branch match in declared native uncertainty band. Event J rejects regime first, then state band; strictly inactive away-seam event derivatives remain admissible.",
+  "cost_policy": "Verify original source/manifest/archive identities, full artifact inventory and original controller/stdout/phase bookkeeping. Controller wall contains driver wall. Audit costs separate; thread environment is a request, not affinity verification.",
+  "output_policy": "Create-only isolated outputs. All failed checks and exceptions are retained; nonzero exit on any failure. Original file bytes and archive SHA rechecked after audit. No retries.",
+  "prohibited": [
+    "producer/reference-module import",
+    "producer driver or qualification rerun",
+    "new root/W computation",
+    "linear solve/SVD",
+    "training",
+    "original file modification",
+    "Git tree/commit/ref mutation"
+  ],
+  "resources": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds_ceiling": 90,
+    "wall_timeout_seconds": 120,
+    "thread_environment_requested": 1
+  },
+  "scope": "Four fixed main cases and two seam neighbors; raw C1 values/J, QVI, event values and declared away-seam event J. No all-domain certificate, long-run-rate API, log/inverse API, training/generalization or GPU claim."
+}
+

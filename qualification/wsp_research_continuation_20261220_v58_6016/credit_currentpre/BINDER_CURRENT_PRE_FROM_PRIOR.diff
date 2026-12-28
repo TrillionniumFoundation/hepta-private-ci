@@ -1,0 +1,76 @@
+--- original_recovery_binder.py
++++ current_pre_binder.py
+@@ -99,12 +99,48 @@
+     prior = proposal["cases"][ordinal]
+     need(prior["scientific_key"] == protocol["original_scientific_key"],
+          "original unique scientific key retained separately")
+-    need(protocol["recovery_reproduction"] is True and ordinal in (0, 2),
+-         "only the two explicitly admitted recovery reproductions")
+-    observed = parse(raw["recovery/" + protocol["case_id"] + "/ORIGINAL_BYTE_REVIEW.json"])
++    need(protocol["current_pre_supplementary_question"] is True and ordinal == 1
++         and protocol["key"] == "wsp601614-corewsp-currentpre-credit-20261221-v1",
++         "only the explicit new Credit current-pre question")
++    observed = parse(raw["history/ORIGINAL_CREDIT_BYTE_REVIEW.json"])
+     need(observed["key"] == protocol["original_scientific_key"]
+-         and observed["scientific_completed_from_joint_receipts"] is True,
+-         "original observed successful result; raw archive remains lost")
++         and observed["scientific_completed_from_joint_receipts"] is False
++         and observed["saved_named_counts"]["run_build_completed"] == 2
++         and observed["saved_named_counts"].get("fits_completed", 0) == 0,
++         "original failed two-build request is preserved")
++    captured = {name: parse(raw["capture/"+name]) for name in (
++        "RESULT.json", "ENTRY_RESULT.json", "PROCESS_RECEIPT.json", "PROTOCOL_FROZEN.json")}
++    capresult, capentry, capparent = [captured[n] for n in (
++        "RESULT.json", "ENTRY_RESULT.json", "PROCESS_RECEIPT.json")]
++    capkey = "wsp601614-credit-fold1-capture-first-20261221-v1"
++    need(capentry["key"] == capparent["key"] == captured["PROTOCOL_FROZEN.json"]["key"] == capkey
++         and capparent["success"] is True and capparent["scientific_completed"] is True
++         and capparent["child_wait4_returned"] is True and capparent["child_exit_code"] == 0
++         and capparent["collection_complete"] is True and not capparent["timeout"]
++         and not capparent["errors"] and capparent["archive"]["all_originals_roundtrip"] is True,
++         "separate completed capture-first diagnostic")
++    need(same(pin(raw["capture/ENTRY_RESULT.json"]), capparent["entry_receipt"])
++         and capentry["entry_completed"] is True and capentry["scientific_completed"] is True
++         and not capentry["errors"] and capentry["denied"]["count"] == 0
++         and capentry["source_and_provenance_unchanged"] is True
++         and capentry["closeout"]["all_evidence_closed_and_readback"] is True,
++         "capture entry and all closed original bytes")
++    caprecords = {q["name"]: q for q in capentry["closeout"]["records"]}
++    need(caprecords["RESULT.json"]["status"] == "COMPLETE"
++         and caprecords["RESULT.json"]["readback_verified"] is True
++         and same(pin(raw["capture/RESULT.json"]), caprecords["RESULT.json"])
++         and capresult["science_body_completed"] is True and not capresult["errors"]
++         and capresult["capture_completed_before_reference_load"] is True
++         and capresult["counts"]["run_build_completed"] == 1
++         and capresult["training_forward_auc_calls"] == 0
++         and capresult["original_pre_gate_equal"] is False,
++         "actual distinct historical-pre observation; no metric selects this design")
++    old_runtime = parse(raw["history/ORIGINAL_RUNTIME_FILES_FROZEN.json"])
++    mapped = {p["path"].replace(old_runtime["private_site"], metadata["private_site"]):
++              (p["bytes"],p["sha256"]) for p in old_runtime["file_pins"]}
++    current = {p["path"]:(p["bytes"],p["sha256"]) for p in metadata["file_pins"]}
++    need(mapped == current and len(current) == len(metadata["file_pins"]),
++         "same complete runtime bytes after explicit private-site mapping")
+     case = prior["binding_template"]["case_id"]
+     need(case == protocol["case_id"], "original case order")
+     for item in prior["data_and_program"] + prior["reference_models"]:
+@@ -125,13 +161,18 @@
+     for name, current in protocol["official_pins"].items():
+         need(same(current, old_pins["official_runtime/corewsp/" + name + ".py"]),
+              "unchanged official runtime source")
+-    binding = {"schema": "corewsp-paired-control-bound-case-v1",
++    binding = {"schema": "corewsp-credit-currentpre-bound-case-v1",
+                "ready_for_science": True, "synthetic_qualification_passed": True,
+                "case_ordinal": ordinal, "case_id": case,
+                "task_dir": str(preparation / "inputs" / case),
+                "program_path": str(preparation / "inputs" / case / "program.py"),
+                "reference_fold_models": references}
+     relation = {"original_synthetic_qualification_reused_not_rerun": True,
++                "original_failed_credit_request_not_reclassified": True,
++                "one_capture_first_diagnostic_reused_not_rerun": True,
++                "same_current_fold_pre_shared_by_W_and_G": True,
++                "historical_pre_and_weight_differences_are_observations": True,
++                "original_pre_equality_not_claimed": True,
+                 "selected_qualified_runtime_image_count": len(old_images),
+                 "all_selected_qualified_image_bytes_match": True,
+                 "whole_OS_or_old_Colab_image_parity": False,

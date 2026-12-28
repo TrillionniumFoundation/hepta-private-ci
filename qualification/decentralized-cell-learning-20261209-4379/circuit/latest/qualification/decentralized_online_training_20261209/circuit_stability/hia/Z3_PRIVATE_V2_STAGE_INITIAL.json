@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import sys,hashlib,json,os\\nfrom pathlib import Path\\nraw=sys.stdin.buffer.read(65537)\\nassert len(raw)==10007 and hashlib.sha256(raw).hexdigest()=='9d553d78da0126dc56a06260d8cd5dc30cfece8b4bca1fa8a438f35a633e2d46'\\np=Path('/home/qian/hepta-circuit-stability-0910-20261209-v1/z3-private-preparation-002/prepare_z3_private_v2.py')\\np.parent.mkdir(parents=True,exist_ok=False)\\nwith p.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\\nassert p.read_bytes()==raw\\nprint(json.dumps({'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'downloads':0,'solver_calls':0,'model_calls':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1796821272740,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"x230\",\n    \"id\": \"1a25ae4c8a4-e37d-23067\",\n    \"idempotency_key\": \"hepta-row-gain-z3-private-stage-0910-002\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25ae4c8a4-e37d-23067\",\n    \"request_digest\": \"7f58b7320d8a7a8ad586b9ca93b19b2a7bf909aacc2eab3d3431df130a8a4ba1\",\n    \"request_fingerprint\": 9176285666370812554,\n    \"ssh_target\": \"x230-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25ae4c8a4-e37d-23067\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25ae4c8a4-e37d-23067\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "existing_target_refused": true,
+    "existing_target_unchanged": true,
+    "gap_rejected": {
+      "exception": "parts contain a gap, overlap, or duplicate offset",
+      "rejected": true
+    },
+    "no_partial_outputs_after_rejection": true,
+    "python_hashlib_verified_git_blob_ids": true,
+    "real_file_reconstruction_equal_original": true,
+    "wrong_hash_rejected": {
+      "exception": "part bytes/SHA256 mismatch: FIT_INPUTS.npz.part-000",
+      "rejected": true
+    }
+  },
+  "git_objects": {
+    "COEFFICIENTS.npz": {
+      "bytes": 7357562,
+      "git_blob_sha": "c656d6b216128cfc5305329a361c516577d1cdb4",
+      "sha256": "fccc1d0e147c6c1e86436705d3bcf10b175c004fa49fa3b2561e8949e743b39a"
+    },
+    "FIT_INPUTS.npz": [
+      {
+        "bytes": 8912896,
+        "git_blob_sha": "186d55142c51ce6953a55b93f2e980ec479cb2fc",
+        "path": "FIT_INPUTS.npz.part-000",
+        "sha256": "3e1b3fdc499788d88e1059e2be48df017e257f3646a9baa5833167f1b1569511"
+      },
+      {
+        "bytes": 8897129,
+        "git_blob_sha": "84eb50425f6a8ef600be99f2e14b37364d5c6a7b",
+        "path": "FIT_INPUTS.npz.part-001",
+        "sha256": "dc7da5ad66868cc983aae021a9f3c4363ca7b5d3dc0464874482c62303319fd2"
+      }
+    ]
+  },
+  "rebuild": {
+    "bytes": 17810025,
+    "cpu_seconds": 0.023487766999999993,
+    "output": "/home/qian-qi/HeptaRuntimeTasks/pft-lm70d5-git-archive-v1/FIT_INPUTS.npz",
+    "parts_verified": [
+      {
+        "bytes": 8912896,
+        "offset": 0,
+        "path": "FIT_INPUTS.npz.part-000",
+        "sha256": "3e1b3fdc499788d88e1059e2be48df017e257f3646a9baa5833167f1b1569511"
+      },
+      {
+        "bytes": 8897129,
+        "offset": 8912896,
+        "path": "FIT_INPUTS.npz.part-001",
+        "sha256": "dc7da5ad66868cc983aae021a9f3c4363ca7b5d3dc0464874482c62303319fd2"
+      }
+    ],
+    "publication": "atomic hard link; existing target refused",
+    "schema": "raw-byte-parts-v1",
+    "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916",
+    "wall_seconds": 0.04447704600170255
+  },
+  "rebuild_source_sha256": "0e7c6e8e6a32a2ada550a11212d2343bef5fa9d9b89d6e4f3997e3fdd0999464",
+  "schema": "raw-byte-parts-verification-v1",
+  "scientific_computation_executed": false,
+  "source_versions_unchanged": {
+    "COEFFICIENTS.npz": "66306:41968544:7357562:1797989690450529196:1797989690461110824",
+    "FIT_INPUTS.npz": "66306:41968546:17810025:1797989692211372389:1797989692236136174"
+  },
+  "whole_archive_verification_cpu_seconds": 0.13868197999999998,
+  "whole_archive_verification_wall_seconds": 0.20437758089974523
+}

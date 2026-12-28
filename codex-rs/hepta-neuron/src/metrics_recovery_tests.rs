@@ -99,10 +99,9 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
-    // Windows exclusive locks deny `fs::read` from a second handle.
+    let bytes = crate::journal_lock::snapshot_bytes(&mut writer.file).expect("bytes");
     drop(writer);
-    let bytes = std::fs::read(&fixture.0).expect("bytes");
-    let writer = fixture.open();
+    let mut writer = fixture.open();
     assert_eq!(
         writer
             .recorded_execution(legacy.plan_digest)
@@ -116,8 +115,10 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
-    drop(writer);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    assert_eq!(
+        crate::journal_lock::snapshot_bytes(&mut writer.file).expect("bytes"),
+        bytes
+    );
 }
 
 #[test]

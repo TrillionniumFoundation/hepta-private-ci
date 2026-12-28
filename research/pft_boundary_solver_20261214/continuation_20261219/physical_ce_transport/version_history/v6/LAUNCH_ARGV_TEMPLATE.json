@@ -1,0 +1,29 @@
+{
+  "schema": "pft.physical-ce.transport-launch-template.v1",
+  "execution_performed": false,
+  "argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "-X",
+    "pycache_prefix=/dev/null",
+    "-c",
+    "import hashlib,pathlib,sys;p=sys.argv[1];b=pathlib.Path(p).read_bytes();h=sys.argv[2];\nif hashlib.sha256(b).hexdigest()!=h: raise SystemExit('entry_source_changed')\nsys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})",
+    "__TRANSPORT_DIRECTORY__/supervise.py",
+    "a33419b56fb773b97e6b4990a6f4de8295af5089beaf155aa3c238ce5bfddbde",
+    "--science-root",
+    "__SCIENTIFIC_SOURCE_DIRECTORY__",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v6",
+    "--run-id",
+    "pft-phys-twoowners-53fa-v6",
+    "--transport-freeze-sha256",
+    "12ab48d936c1083e4c3c618a41b3a9e53d2ab85c355d8aec32b25ce7222ab702"
+  ],
+  "shell": false,
+  "replace_markers_only_after_confirming_real_deployment_and_output_absence": true,
+  "transport_revision": "v6",
+  "science_revision": "v3",
+  "registered_run_id": "pft-phys-twoowners-53fa-v6",
+  "registered_output": "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_ce_transport_run_v6"
+}

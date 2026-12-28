@@ -1,0 +1,975 @@
+{
+  "index": 0,
+  "intervals": 32,
+  "metric": "forward",
+  "host_before": {
+    "utc": "2026-12-18T11:05:57.861993+00:00",
+    "logical_cpu_count": 9,
+    "affinity_count": 9,
+    "load_average": [
+      2.9814453125,
+      2.5712890625,
+      2.58154296875
+    ],
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "user_api": "blas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      },
+      {
+        "internal_api": "openblas",
+        "user_api": "blas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "single_thread_verified": true
+  },
+  "warmups": [
+    {
+      "order": [
+        "old"
+      ],
+      "duration_ns": {
+        "old": 245334860
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": null,
+      "memory": {
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "new"
+      ],
+      "duration_ns": {
+        "new": 193120839
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": null,
+      "memory": {
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "new"
+      ],
+      "duration_ns": {
+        "new": 106804481
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": null,
+      "memory": {
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "old"
+      ],
+      "duration_ns": {
+        "old": 109140350
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": null,
+      "memory": {
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    }
+  ],
+  "pairs": [
+    {
+      "order": [
+        "old",
+        "new"
+      ],
+      "duration_ns": {
+        "old": 138116821,
+        "new": 81637919
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "new",
+        "old"
+      ],
+      "duration_ns": {
+        "new": 84941815,
+        "old": 99391319
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "new",
+        "old"
+      ],
+      "duration_ns": {
+        "new": 97424111,
+        "old": 101120688
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "old",
+        "new"
+      ],
+      "duration_ns": {
+        "old": 88814715,
+        "new": 105078276
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "old",
+        "new"
+      ],
+      "duration_ns": {
+        "old": 109397131,
+        "new": 85999211
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "old",
+        "new"
+      ],
+      "duration_ns": {
+        "old": 249844041,
+        "new": 93953239
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "new",
+        "old"
+      ],
+      "duration_ns": {
+        "new": 80295772,
+        "old": 92655199
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    },
+    {
+      "order": [
+        "new",
+        "old"
+      ],
+      "duration_ns": {
+        "new": 72631051,
+        "old": 111057081
+      },
+      "failures": {},
+      "comparisons_to_preflight": {
+        "new": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 4.440892098500626e-16,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        },
+        "old": {
+          "checks": {
+            "intensity": true,
+            "count": true,
+            "objective": true
+          },
+          "maximum_absolute_errors": {
+            "intensity": 0.0,
+            "count": 0.0,
+            "objective": 0.0
+          },
+          "passed": true
+        }
+      },
+      "cross_arm_comparison": {
+        "checks": {
+          "intensity": true,
+          "count": true,
+          "objective": true
+        },
+        "maximum_absolute_errors": {
+          "intensity": 4.440892098500626e-16,
+          "count": 0.0,
+          "objective": 0.0
+        },
+        "passed": true
+      },
+      "memory": {
+        "new": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "density": 67584
+          },
+          "unique_retained_array_bytes": 72472,
+          "estimated_array_bytes": 8525952,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        },
+        "old": {
+          "named_array_bytes": {
+            "times": 264,
+            "grid": 2048,
+            "weights": 2048,
+            "boundary": 264,
+            "intensity": 264,
+            "reset_flux": 8712
+          },
+          "unique_retained_array_bytes": 13600,
+          "estimated_array_bytes": 10067120,
+          "old_saved_mass_bytes_during_replay": null,
+          "new_saved_density_bytes_from_forward": null,
+          "peak_rss": null,
+          "interpretation": "Named arrays with different lifetimes; not peak RSS."
+        }
+      },
+      "passed": true
+    }
+  ],
+  "complete": true,
+  "passed": true,
+  "statistics": {
+    "median_old_ns": 105258909.5,
+    "median_new_ns": 85470513.0,
+    "paired_old_over_new": [
+      1.6918219216244352,
+      1.1701106104219694,
+      1.0379431432533164,
+      0.8452243259110951,
+      1.2720713333056044,
+      2.6592381876265065,
+      1.1539237582770858,
+      1.5290578818692848
+    ],
+    "median_paired_old_over_new": 1.221090971863787,
+    "paired_ratio_range": [
+      0.8452243259110951,
+      2.6592381876265065
+    ],
+    "paired_ratio_quartiles": [
+      1.1249286045211435,
+      1.5697488918080724
+    ],
+    "paired_ratio_iqr": 0.4448202872869289,
+    "arm_order_strata": {
+      "old_first": {
+        "pairs": 4,
+        "median_old_ns": 123756976.0,
+        "median_new_ns": 89976225.0,
+        "median_paired_old_over_new": 1.4819466274650197
+      },
+      "new_first": {
+        "pairs": 4,
+        "median_old_ns": 100256003.5,
+        "median_new_ns": 82618793.5,
+        "median_paired_old_over_new": 1.1620171843495277
+      }
+    }
+  },
+  "host_after": {
+    "utc": "2026-12-18T11:06:00.548534+00:00",
+    "logical_cpu_count": 9,
+    "affinity_count": 9,
+    "load_average": [
+      3.0634765625,
+      2.59521484375,
+      2.58935546875
+    ],
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "user_api": "blas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      },
+      {
+        "internal_api": "openblas",
+        "user_api": "blas",
+        "prefix": "libscipy_openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "single_thread_verified": true
+  }
+}

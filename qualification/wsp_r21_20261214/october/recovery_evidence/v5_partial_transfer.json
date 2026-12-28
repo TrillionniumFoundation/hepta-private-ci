@@ -1,0 +1,96 @@
+{
+  "archive_complete": false,
+  "authoritative_terminal_status": null,
+  "control_transport_failure": "h.binary_read: MCP request timed out; independent process_status also unavailable",
+  "final_archive_sha256_verified": false,
+  "helper_stdout_result": {
+    "bundle_bytes": 470853,
+    "bundle_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/stage0_verified_32ace5b7aabd7a38.tar.gz",
+    "bundle_sha256": "19a42f11fd52b59a51300b716941961a0d12fab0e4b7fb9d8bce80fcd499bae5",
+    "complete": false,
+    "failure": {
+      "message": "HTTP Error 503: Service Unavailable",
+      "observed": "2026-12-15T05:38:54.250996+00:00",
+      "path": "2026/09/06/13h_ticks.bi5",
+      "redirects": [
+        {
+          "followed": true,
+          "from": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "https_upgrade": true,
+          "location": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "provided_url": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "status": 301,
+          "to": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5"
+        }
+      ],
+      "retry_after": null,
+      "status": 503,
+      "type": "HTTPError"
+    },
+    "receipt_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/recovery_32ace5b7aabd7a38.json",
+    "receipt_sha256": "32ace5b7aabd7a38c7f8ad4a9583c835bf20004fc116c87f445e33c9950c6333",
+    "verified_hours": 19
+  },
+  "job_id": "1a278328d4f-10ced-1c91f",
+  "local_archive": "/workspace/scratch/ef7f2d66edc9/pocket4_stage0_recovery_20261214/stage0_verified_32ace5b7aabd7a38.tar.gz",
+  "local_part": "/workspace/scratch/ef7f2d66edc9/pocket4_stage0_recovery_20261214/stage0_verified_32ace5b7aabd7a38.tar.gz.part",
+  "next_action": "Reconcile the original v5 status. Continue h_binary_read at next_offset with exactly remote_version. Verify complete archive and receipt, then ingest only public-stage0-matching hours.",
+  "next_offset": 327680,
+  "remote_version": "66306:40908572:470853:1797313134267570967:1797313134268132760",
+  "request_digest": "cba003350fab73df0692188f4fe077cbb9414f9edecceb0f22e1b4c7343b00ed",
+  "saved_chunks": [
+    {
+      "chunk_sha256": "d665649cb52a423f44632b04eb1b673e458cb719b4976b765e55aea29a3b1c2b",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0
+    },
+    {
+      "chunk_sha256": "3ef4e02788bc98c072fb738fa2ba213825fef1445115643725da56e4ee00b68d",
+      "eof": false,
+      "next_offset": 131072,
+      "offset": 65536
+    },
+    {
+      "chunk_sha256": "262e8d548dfabd2dcbdba6332b8d15e4c36d17f1580c98cde860402ee9c71080",
+      "eof": false,
+      "next_offset": 196608,
+      "offset": 131072
+    },
+    {
+      "chunk_sha256": "46b2ffeeb77784979aeaed9d58cfcfa45b21de6d886d9c60732d429ef9644ac7",
+      "eof": false,
+      "next_offset": 262144,
+      "offset": 196608
+    },
+    {
+      "chunk_sha256": "086f1ba042edd34783741caf4b538b48c81447154dcdc264a3fac03de8ce2604",
+      "eof": false,
+      "next_offset": 327680,
+      "offset": 262144
+    }
+  ],
+  "schema": "hepta.wsp.r21.stage0.pending-transfer.v1",
+  "source_service_failure": {
+    "message": "HTTP Error 503: Service Unavailable",
+    "observed": "2026-12-15T05:38:54.250996+00:00",
+    "path": "2026/09/06/13h_ticks.bi5",
+    "redirects": [
+      {
+        "followed": true,
+        "from": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+        "https_upgrade": true,
+        "location": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+        "provided_url": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+        "status": 301,
+        "to": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5"
+      }
+    ],
+    "retry_after": null,
+    "status": 503,
+    "type": "HTTPError"
+  },
+  "tag": "v5",
+  "terminal_status_note": "The helper emitted its final failure/bundle JSON; the subsequent authoritative status read failed with SSH Connection closed, then control reads timed out. Do not start a successor until authoritative terminal status is obtained.",
+  "total_bytes": 470853
+}

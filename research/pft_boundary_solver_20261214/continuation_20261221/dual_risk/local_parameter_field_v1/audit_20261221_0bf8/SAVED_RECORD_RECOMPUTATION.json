@@ -1,0 +1,119 @@
+{
+  "schema": "pft.decentralized-hia.saved-record-audit.v1",
+  "source_commit": "5a2bee2f68a8856541198d034a680ea313cf9aad",
+  "completed": true,
+  "scope": "New read-only recomputation of previously published bytes; no new model, distributed worker, ledger crash test or native execution.",
+  "sources": [
+    {
+      "path": "decentral_v1/INPUTS.json",
+      "bytes": 4098,
+      "sha256": "4143311add2d7c0fe5d2edc9bcb9421f1fb6853fb971b4ad51924c299e0189d8"
+    },
+    {
+      "path": "decentral_v1/run_v1/central/RESULTS.json",
+      "bytes": 32227,
+      "sha256": "491aaf8ff22833abfe2b093a923e70f787d7c2d97dd840a406a26f3e811065d1"
+    },
+    {
+      "path": "decentral_v1/run_v1/round_08.json",
+      "bytes": 14243,
+      "sha256": "30820a2a8f4c02a0e5f8caf58b0e0986dc596a1630c592e98bc5aa62e807cc21"
+    },
+    {
+      "path": "decentral_v1/run_v1/CONTROLLER_ACCOUNTING.json",
+      "bytes": 20101,
+      "sha256": "5c359d141b593404ec959b8ecadbf343b328023d5f8bc336c73d50c4bd26fcd8"
+    },
+    {
+      "path": "decentral_v1/run_v1/EXECUTION_RECEIPT.json",
+      "bytes": 6639,
+      "sha256": "150d9b8bef5cf45d8a5c663856996e245c595c9f3ab5a7c79006262c5ce83600"
+    },
+    {
+      "path": "online_commit_v1/run_v1/RESULTS.json",
+      "bytes": 47567,
+      "sha256": "503541b2835181888acbb9a5d70b566a4ff7aace6c51024c12716d3073839ca4"
+    },
+    {
+      "path": "native/prefilter_batch_v1/run_v1/RESULTS.json",
+      "bytes": 17904,
+      "sha256": "9dd077e2bc4c09cf81de8db7dd51afbd3e6e678d3afe773bc66413464276eaba"
+    }
+  ],
+  "decentralized_final": {
+    "coordinates": 33,
+    "coefficient_bits_equal_to_central": true,
+    "lambda": 0.5182627665376849,
+    "loss": 0.050241206436746594,
+    "alpha": 0.05024120643674679,
+    "energy": 0.14124691277532248,
+    "max_stationarity_abs": 1.951563910473908e-18,
+    "ordinary_float_dual_lower": 0.14124691277532236,
+    "ordinary_float_gap": 1.1102230246251565e-16,
+    "interval_enclosure": false
+  },
+  "controller_accounting": {
+    "rounds": 9,
+    "h_calls": 72,
+    "h_call_wall_sum_ms": 290565,
+    "h_request_serialized_bytes": 1400545,
+    "h_response_serialized_bytes": 716974,
+    "round_wall_sum_ms": 207106,
+    "distributed_window_ms_from_original_receipt": 257150,
+    "owner_cpu_seconds_from_original_receipt": 0.323551232,
+    "central_cpu_seconds_from_original_record": 0.150659494
+  },
+  "online_record_consistency": {
+    "checks_recorded_passed": 300,
+    "groups": 8,
+    "unique_pids": 19,
+    "exit71_markers": 8,
+    "processes_reexecuted": 0
+  },
+  "native_record_consistency": {
+    "functional_recorded_passed": 32,
+    "new_native_calls": 0,
+    "benchmark_recomputed": [
+      {
+        "mode": "all_outside",
+        "rows": 1,
+        "batch_over_numpy": 4.245998954706081,
+        "batch_over_single_pair": 0.7574001977772599
+      },
+      {
+        "mode": "first_cell_requires_f64",
+        "rows": 1,
+        "batch_over_numpy": 2.3799005283995234,
+        "batch_over_single_pair": 1.0083467884886324
+      },
+      {
+        "mode": "all_outside",
+        "rows": 8,
+        "batch_over_numpy": 8.609699569962956,
+        "batch_over_single_pair": 0.6674109563168894
+      },
+      {
+        "mode": "first_cell_requires_f64",
+        "rows": 8,
+        "batch_over_numpy": 1.6472784291100608,
+        "batch_over_single_pair": 1.0079433197973735
+      },
+      {
+        "mode": "all_outside",
+        "rows": 64,
+        "batch_over_numpy": 3.8619669076955825,
+        "batch_over_single_pair": 0.6599874019303203
+      },
+      {
+        "mode": "first_cell_requires_f64",
+        "rows": 64,
+        "batch_over_numpy": 1.1479725630566886,
+        "batch_over_single_pair": 1.0051509909326608
+      }
+    ]
+  },
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "new_distributed_worker_calls": 0,
+  "public_evidence_limit": "Public receipts and saved bytes are audited; private original H job identities are not independently authenticated by this script."
+}

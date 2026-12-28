@@ -5,6 +5,8 @@ use super::super::owner_current_store;
 use super::super::owner_observation;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use super::super::read_checkpoint_entries;
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+use super::super::revocation_records;
 use super::*;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::collections::BTreeSet;
@@ -64,6 +66,12 @@ impl ArtifactOwnerCurrentReaderV1 {
             verifier: &self.verifier,
             required_current_head: Some(&self.required_current_head),
         };
+        // Both record families share this physical observation fence. An
+        // interrupted dataset Revoke must not expose either its old registry
+        // or a visible successor before its actual ACK has become durable.
+        for checkpoint in revocation_records::latest(&self.root)? {
+            checkpoint.sync_existing_ack(&self.root)?;
+        }
         let mut operations = BTreeSet::new();
         for checkpoint in read_checkpoint_entries(&self.root)? {
             operations.insert(checkpoint.operation_id);

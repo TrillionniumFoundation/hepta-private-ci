@@ -1,0 +1,167 @@
+{
+  "checks": {
+    "actual_normalized_domain_supported": true,
+    "rho_strictly_between_zero_and_one": true,
+    "b_strictly_increasing_in_liquidity": true,
+    "P_strictly_positive_on_positive_rectangle": true,
+    "A_nonnegative_on_admitted_domain": true
+  },
+  "all_sufficient_conditions_pass": true,
+  "actual_domain": {
+    "t_min": {
+      "numerator": "-1",
+      "denominator": "1",
+      "approximate_display_only": -1.0
+    },
+    "t_max": {
+      "numerator": "72057594037927",
+      "denominator": "72057594037928",
+      "approximate_display_only": 0.9999999999999861
+    },
+    "u_min": {
+      "numerator": "0",
+      "denominator": "1",
+      "approximate_display_only": 0.0
+    },
+    "u_max": {
+      "numerator": "1",
+      "denominator": "1",
+      "approximate_display_only": 1.0
+    },
+    "x_min": {
+      "numerator": "-1",
+      "denominator": "1",
+      "approximate_display_only": -1.0
+    },
+    "x_max": {
+      "numerator": "5404319552844595",
+      "denominator": "18014398509481984",
+      "approximate_display_only": 0.3
+    }
+  },
+  "bounds": {
+    "rho_lower": {
+      "numerator": "17964474915822431543899619485175",
+      "denominator": "20282409603651670423947251286016",
+      "approximate_display_only": 0.8857169964947402
+    },
+    "rho_upper": {
+      "numerator": "17966300627634637552619445918217",
+      "denominator": "20282409603651670423947251286016",
+      "approximate_display_only": 0.8858070110367933
+    },
+    "b_lower": {
+      "numerator": "-700354117778152733189197887613",
+      "denominator": "162259276829213363391578010288128",
+      "approximate_display_only": -0.004316265494732318
+    },
+    "b_upper": {
+      "numerator": "698673237702834287133471373437",
+      "denominator": "162259276829213363391578010288128",
+      "approximate_display_only": 0.0043059062714683825
+    },
+    "b_ell_lower": {
+      "numerator": "173824663456766248879162366235",
+      "denominator": "20282409603651688438345760768",
+      "approximate_display_only": 8.570217585265139
+    },
+    "b_ell_upper": {
+      "numerator": "175511314429774957227137591013",
+      "denominator": "20282409603651688438345760768",
+      "approximate_display_only": 8.653375898600112
+    },
+    "rho_ell_lower": {
+      "numerator": "-14612635161053098983394366411",
+      "denominator": "162259276829213507506766086144",
+      "approximate_display_only": -0.09005731719384939
+    },
+    "rho_ell_upper": {
+      "numerator": "-14594127444759897879669386293",
+      "denominator": "162259276829213507506766086144",
+      "approximate_display_only": -0.08994325458581325
+    },
+    "P_chebyshev_power_lower": {
+      "numerator": "383862891229334322373243376207014788875407922465",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": 2.1011971874646505
+    },
+    "P_chebyshev_power_upper": {
+      "numerator": "712226531044207952890903304499290510049529752287",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": 3.8986013445454697
+    },
+    "P_bernstein_mean_minus_variation_lower": {
+      "numerator": "442784124201308692509971723859955136107568239905",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": 2.4237215362136832
+    },
+    "P_bernstein_mean_plus_variation_upper": {
+      "numerator": "653305298072233582754174956846350162817369434847",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": 3.576076995796437
+    },
+    "P_lower": {
+      "numerator": "442784124201308692509971723859955136107568239905",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": 2.4237215362136832
+    },
+    "P_upper": {
+      "numerator": "653305298072233582754174956846350162817369434847",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": 3.576076995796437
+    },
+    "A_lower": {
+      "numerator": "0",
+      "denominator": "1",
+      "approximate_display_only": 0.0
+    },
+    "A_upper": {
+      "numerator": "19080872138500972655518452731294527819513604340826113706284315302748209056629175",
+      "denominator": "59285549689505892056868344324448208820874232148807968788202283012051522375647232",
+      "approximate_display_only": 0.32184692962167927
+    }
+  },
+  "proof_scope": {
+    "exact_operator_defined_by_stored_binary64_coefficients": true,
+    "uniform_true_financial_approximation_error": false,
+    "floating_point_execution_error": false,
+    "trajectory_or_cycle_certificate": false,
+    "GPU_execution_or_speed_claim": false
+  },
+  "inconclusive_is_not_a_counterexample": true,
+  "schema": "hcsn-chebyshev-exact-structure-certificate-v1",
+  "status": "pass",
+  "source_sha256": {
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "CHEBYSHEV_OPERATOR_CONTRACT_ZH.md": "1730bd51ae9fec9084981b0360143cc992130e037d2d28f3d721333106e6e2f8",
+    "chebyshev_structure_certificate.py": "c1e40f354517589393dd14e2e2a1e3eeaa799db5385cf5c135d9cfc51705aab2"
+  },
+  "fixed_center_binary64_hex": [
+    "0x1.47ae147ae147bp-4",
+    "0x1.47ae147ae147bp-6",
+    "0x1.147ae147ae148p-2",
+    "0x1.98f5c28f5c290p+2",
+    "0x1.ed70a3d70a3d7p+5",
+    "0x1.d70a3d70a3d71p-3",
+    "0x1.1eb851eb851ecp-5",
+    "0x1.0000000000000p+0"
+  ],
+  "symbolic_contact": {
+    "interpretation": "A=x_positive^2*P; R_positive=1-rho-rho*x+x^2*Q; R_negative=1-rho*exp(x)",
+    "shared_rho_in_frozen_source_read_only_review": true,
+    "joint_C1_in_exact_arithmetic": true,
+    "C2_claim": false
+  },
+  "arithmetic": {
+    "bounds": "Python arbitrary-precision integers and Fraction only",
+    "transcendental_calls_in_bounds": 0,
+    "Bernstein_exact_degree_elevation_identity": true,
+    "float_approximate_display_values_are_not_proof_endpoints": true,
+    "trusted_base": "Python JSON binary64 decoding, integers, Fraction and standard combinatorial identities; not a proof-assistant formalization"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "seconds": 0.0044929890009370865
+  }
+}

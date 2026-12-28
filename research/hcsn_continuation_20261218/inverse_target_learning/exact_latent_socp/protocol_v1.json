@@ -1,0 +1,715 @@
+{
+  "schema": "hcsn.exact-latent-socp.mathematical-qualification.v1",
+  "scope": "Algebraic and conic-solver qualification only; no empirical data, heldout, fitting loop, or V3 replay.",
+  "parent_source_commit": "79af262537970ff3c26a420b2960033e640f34e8",
+  "geometry": {
+    "half_slack_fraction": 0.5,
+    "relative_rank_threshold": 1e-12,
+    "vectorization": "column-major",
+    "metric": "M=L L^T supplied explicitly"
+  },
+  "checks": {
+    "absolute_tolerance": 1e-8,
+    "relative_tolerance": 1e-8,
+    "solver_relative_tolerance": 1e-7,
+    "half_slack_tolerance": 1e-12,
+    "positive_direction_floor": 1e-9,
+    "ce_roundoff_multiplier": 64,
+    "analytical_solution_tolerance": 0.000001,
+    "jacobian_step": 0.000001,
+    "jacobian_absolute_tolerance": 0.000002
+  },
+  "solver": {
+    "backend": "clarabel",
+    "version": "0.11.1",
+    "accepted_status": "Solved",
+    "infeasible_status": "PrimalInfeasible",
+    "settings": {
+      "verbose": false,
+      "max_iter": 200,
+      "time_limit": 30,
+      "max_threads": 1,
+      "direct_solve_method": "qdldl",
+      "tol_gap_abs": 1e-10,
+      "tol_gap_rel": 1e-10,
+      "tol_feas": 1e-10,
+      "tol_infeas_abs": 1e-10,
+      "tol_infeas_rel": 1e-10,
+      "tol_ktratio": 1e-10
+    }
+  },
+  "backtracking": {
+    "maximum_exponent": 30,
+    "armijo_fraction": 0.25,
+    "grid": "alpha=2^(-k), k=0,...,30; accept first passing all gates"
+  },
+  "physics": {
+    "horizon": 0.5,
+    "reset_margin": 0.17,
+    "drift": 0,
+    "feature_order": [
+      "call",
+      "C1_risk",
+      "mean_count",
+      "terminal_rate"
+    ]
+  },
+  "physical_box": {
+    "parameter_order": [
+      "x",
+      "sigma",
+      "refractory",
+      "kappa"
+    ],
+    "lower": [
+      0.08,
+      0.45,
+      0.26,
+      0.3
+    ],
+    "upper": [
+      0.35,
+      0.75,
+      0.35,
+      1.5
+    ],
+    "mapping": "coordinatewise logistic with strict open-box checks, without clipping"
+  },
+  "qualification": {
+    "expected_cases": 12,
+    "expected_positive_cases": 6,
+    "expected_infeasible_cases": 4,
+    "expected_input_rejections": 2,
+    "no_parameter_selection": true,
+    "no_result_based_rerun": true,
+    "no_backend_fallback": true,
+    "qualification_pass": "All 12 frozen cases meet their own expected status and numerical checks. Dependency failure is unexecuted, never scientific pass."
+  },
+  "cases": [
+    {
+      "id": "scalar_budget_optimum",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "accepted",
+        "solver_R": [
+          [
+            0.2
+          ]
+        ],
+        "solver_gamma": 0.4
+      }
+    },
+    {
+      "id": "scalar_half_slack_optimum",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "accepted",
+        "solver_R": [
+          [
+            1.0986122886681098
+          ]
+        ],
+        "solver_gamma": 2.1972245773362196,
+        "minimum_endpoint_slack_ratio": 0.5
+      }
+    },
+    {
+      "id": "protected_positive",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0,
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0,
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "Q": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "L": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "accepted",
+        "solver_R": [
+          [
+            0.2
+          ]
+        ],
+        "solver_gamma": 0.4
+      }
+    },
+    {
+      "id": "budget_boundary_inward",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0.2
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        1
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "accepted",
+        "solver_R": [
+          [
+            -0.4
+          ]
+        ],
+        "solver_gamma": 0.8
+      }
+    },
+    {
+      "id": "weighted_budget",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          2
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "accepted",
+        "solver_R": [
+          [
+            0.1
+          ]
+        ],
+        "solver_gamma": 0.2
+      }
+    },
+    {
+      "id": "one_population_hcsn",
+      "chart": "hcsn_two_event",
+      "fixture": "basis_4_in_5",
+      "readout_scale": 20,
+      "rho": 0.25,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "accepted",
+        "jacobian_check": true
+      }
+    },
+    {
+      "id": "duplicate_conflict",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0,
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0,
+          0
+        ]
+      ],
+      "X": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "Q": [
+        [],
+        []
+      ],
+      "L": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0.05,
+      "expected": {
+        "status": "primal_infeasible"
+      }
+    },
+    {
+      "id": "protected_collision",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0,
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0,
+          0
+        ]
+      ],
+      "X": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "Q": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "L": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0.05,
+      "expected": {
+        "status": "primal_infeasible"
+      }
+    },
+    {
+      "id": "budget_boundary_outward",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0.2
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0.05,
+      "expected": {
+        "status": "primal_infeasible"
+      }
+    },
+    {
+      "id": "non_exposed_readout",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          1
+        ]
+      ],
+      "B": [
+        [
+          -1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "bias": [
+        0,
+        0,
+        0
+      ],
+      "labels": [
+        1
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0.05,
+      "expected": {
+        "status": "primal_infeasible"
+      }
+    },
+    {
+      "id": "current_outside_budget",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0.3
+        ]
+      ],
+      "reference": [
+        [
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ]
+      ],
+      "Q": [
+        []
+      ],
+      "L": [
+        [
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "input_rejected",
+        "reason": "current_outside_budget"
+      }
+    },
+    {
+      "id": "nonorthogonal_Q",
+      "chart": "linear_qualification",
+      "A": [
+        [
+          0,
+          0
+        ]
+      ],
+      "reference": [
+        [
+          0,
+          0
+        ]
+      ],
+      "X": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "Q": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "L": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ],
+      "bias": [
+        0,
+        0
+      ],
+      "labels": [
+        0
+      ],
+      "rho": 0.2,
+      "gamma_floor": 0,
+      "expected": {
+        "status": "input_rejected",
+        "reason": "nonorthonormal_Q"
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 linear_add
+exports(linear_add)
+fn linear_add(acc:u64,coef:u64,x:u64) -> (u64) effects(trap) entry(entry)
+block entry(acc:u64,coef:u64,x:u64)
+  cap:u64 = const() {"value":72057594037927936}
+  wmax:u64 = const() {"value":134217728}
+  xmax:u64 = const() {"value":33554432}
+  a:bool = compare.le(acc,cap)
+  b:bool = compare.le(coef,wmax)
+  c:bool = compare.le(x,xmax)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok compute(acc,coef,x,cap) reject()
+block compute(old:u64,w:u64,z:u64,limit:u64)
+  middle:u64 = const() {"value":67108864}
+  center:u64 = const() {"value":16777216}
+  shift:u64 = int.mul.checked(middle,center)
+  main:u64 = int.mul.checked(w,z)
+  cross1:u64 = int.mul.checked(w,center)
+  cross2:u64 = int.mul.checked(middle,z)
+  carry:u64 = int.add.checked(old,shift)
+  high:u64 = int.add.checked(carry,main)
+  low:u64 = int.add.checked(cross1,cross2)
+  good:bool = compare.le(low,high)
+  branch good reduce(high,low,limit) reject()
+block reduce(pos:u64,neg:u64,maximum:u64)
+  out:u64 = int.sub.checked(pos,neg)
+  inside:bool = compare.le(out,maximum)
+  branch inside done(out) reject()
+block done(result:u64)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

@@ -1,0 +1,48 @@
+{
+  "budget": {
+    "cpu_quota_percent": 100,
+    "maximum_activation_output_bytes": 8388608,
+    "memory_limit_kind": "systemd MemoryMax; no claim that RLIMIT_AS caps RSS",
+    "minimum_host_available_memory_bytes": 10737418240,
+    "nice": 10,
+    "outer_timeout_seconds": 330,
+    "supervisor_cpu_seconds_soft_hard": [
+      10,
+      15
+    ],
+    "systemd_memory_max_bytes": 8589934592,
+    "torch_interop_threads": 1,
+    "torch_threads": 1,
+    "worker_cpu_affinity_count": 1,
+    "worker_cpu_seconds_soft_hard": [
+      240,
+      245
+    ],
+    "worker_wall_seconds": 300
+  },
+  "bundle_sha256": "4a4b9685bb9bfe300594f442446e0c50c5e67aea0bbdf6f57cfc1dd3448972e4",
+  "elapsed_wall_seconds": 31.35570308403112,
+  "launch_count": 1,
+  "launch_failure": null,
+  "new_key_retry_allowed": false,
+  "protocol_sha256": "9105520c29c0378d6d3931e1b2ab4257f9ea463816e114e65b815e0d6134b9ed",
+  "run_root": "/tmp/wsp601614-pocket4-real-forward-20261218-v1",
+  "schema": "hepta.pocket4.six-forward-launch.v1",
+  "status": "COMPLETED",
+  "systemd_observed_sha256": "8e0bb02da3af879cabd507099a4bd40f794fe582c79bd8dd70134cf6eaf0b02a",
+  "systemd_unit": "hepta-wsp-pocket4-six-forward-20261218-6016-v1.service",
+  "timed_out": false,
+  "worker_counts": {
+    "cached_parent_scorer_replays": 2,
+    "encoder_calls": 6,
+    "full_forward_attempts": 6,
+    "full_forward_completed": 6,
+    "last_act_layer_replays": 6,
+    "last_price_layer_replays": 6
+  },
+  "worker_exit_code": 0,
+  "worker_passed": true,
+  "worker_result_present": true,
+  "worker_result_sha256": "3d5791c5edbbe465b772639a14ddc4d8681a650fdb55dbb90cef35bddbaae435",
+  "worker_sha256": "938782a712094ae666985e5b1247b81392b7dda027095ebefb260170f5777547"
+}

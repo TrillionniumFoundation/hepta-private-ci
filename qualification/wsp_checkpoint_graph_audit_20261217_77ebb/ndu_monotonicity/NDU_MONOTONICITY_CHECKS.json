@@ -1,0 +1,79 @@
+{
+  "check_result": "PASS",
+  "ci_comparison_commit": "07c9e395975298ac25d63885cd376c6a5548d489",
+  "ci_source_commit": "78fdb0cf8537e3a84fc6e0a849707559c80881e8",
+  "corner_order_pairs": 2310,
+  "deterministic_random_order_pairs": 50000,
+  "full_domain_claim_basis": "ANALYTIC_MONOTONICITY_PROOF_NOT_FINITE_TEST_COVERAGE",
+  "mean_brier_not_sufficient": {
+    "baseline_brier": [
+      0.0,
+      2.0
+    ],
+    "baseline_mean_brier": 1.0,
+    "baseline_utility": -0.3678794412408024,
+    "baseline_utility_q32": -1580030169,
+    "candidate_brier": [
+      0.75,
+      0.0
+    ],
+    "candidate_mean_brier": 0.375,
+    "candidate_utility": -0.375,
+    "candidate_utility_q32": -1610612736,
+    "discount_q32": 1580030169,
+    "n": 2,
+    "synthetic_not_checkpoint_result": true,
+    "time_gap_ms": 3600000
+  },
+  "native_rust_function_reexecuted": false,
+  "non_strict_monotonicity_witnesses_q32": {
+    "clip": [
+      34359738368,
+      34359738368
+    ],
+    "ties_even_one_raw_unit": [
+      0,
+      0
+    ],
+    "zero_discount": [
+      0,
+      0
+    ]
+  },
+  "nonmonotone_aggregator_counterexample": {
+    "all_one_step_conditions_hold": true,
+    "current_q32_profile_rejects_negative_discount": true,
+    "new_child_value": 1,
+    "new_root_value": -1,
+    "old_child_value": 0,
+    "old_root_value": 0,
+    "root_aggregator": "G_root(v)=-v",
+    "root_one_step_value_on_old_children": 0,
+    "synthetic_not_current_ndu_profile": true
+  },
+  "production_model_or_native_binary_reexecuted": false,
+  "schema": "hepta.wsp.ndu-monotonicity-witnesses.v1",
+  "scope": "SOURCE_PINNED_PROOF_AND_INDEPENDENT_INTEGER_RATIONAL_CHECKS",
+  "source_pins": {
+    "bridge": {
+      "git_blob": "11b0e6611ad20e775f74f5ea7c2a32d50584ec63",
+      "sha256": "6f483a62ec5e0e2e859a57ec6ab19196accde67a45b483e4b793e858e818c5c1"
+    },
+    "fixed": {
+      "git_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2"
+    },
+    "price_native": {
+      "git_blob": "cda71ffc685bdbb08d7fe0e6be59a54d16d955fd",
+      "sha256": "3d9457539ae4023e4c6d3bb76094277d981be220bdc6207a6a4da3aef53a58a4"
+    },
+    "recursive": {
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    }
+  },
+  "trade_requests_or_model_edits": 0,
+  "trader_source_commit": "ffec655e69c610e0c4af41c00e3565e84edeb940"
+}

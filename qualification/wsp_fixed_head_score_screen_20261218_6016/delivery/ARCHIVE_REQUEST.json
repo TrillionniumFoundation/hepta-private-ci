@@ -1,0 +1,15 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import hashlib,json,os,resource,signal,stat,time,zipfile\nfrom pathlib import Path\nstarted=time.monotonic();cpu=time.process_time()\nos.sched_setaffinity(0,{0});resource.setrlimit(resource.RLIMIT_CPU,(10,10));resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))\nsignal.alarm(30)\nroots={v:Path('/tmp/wsp601614-fixed-head-score-screen-20261218-'+v) for v in ('v1','v2')}\none=json.loads((roots['v1']/'output/RESULT.json').read_bytes())\ntwo=json.loads((roots['v2']/'output/RESULT.json').read_bytes())\nassert one['status']=='FAILED_PRESERVED' and one['counts']['states']==0\nassert hashlib.sha256((roots['v1']/'output/RESULT.json').read_bytes()).hexdigest()=='16ec29e8bd04ca4b431488b434e4fd1cc3dd086084165c77ba122d859687307f'\nassert two['status']=='COMPLETE_SAVED_ONLY_SCREEN' and two['counts']['states']==71433 and two['counts']['worlds']==161\nassert two['protocol_sha256']=='d2cd8537bbe49fed3385dbf00905fa7bdc3782840f54d64d923c083117acd5fe'\npath=Path('/tmp/wsp601614-fixed-head-score-screen-v1-v2-evidence-20261218.private.zip')\nrecords=[];total=0\nwith zipfile.ZipFile(path,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as z:\n for version,root in roots.items():\n  for p in sorted(root.rglob('*')):\n   if p.is_file():\n    s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=4<<20\n    raw=p.read_bytes();total+=len(raw);assert total<=8<<20\n    name=version+'/'+str(p.relative_to(root))\n    z.writestr(name,raw);records.append({'path':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})\n z.writestr('BOTH_VERSIONS_MANIFEST.json',json.dumps({'files':records,'content_bytes':total,'new_scientific_computation':0},sort_keys=True,indent=2)+'\\n')\nbounds=json.loads((roots['v2']/'output/BOUND_CONSTANTS.json').read_bytes())\nsummary={'v1_result_sha256':hashlib.sha256((roots['v1']/'output/RESULT.json').read_bytes()).hexdigest(),'v2_result_sha256':hashlib.sha256((roots['v2']/'output/RESULT.json').read_bytes()).hexdigest(),\n 'arms':{k:{a:b for a,b in v.items() if a not in ('worlds','saved_action_changes_detail')} for k,v in two['arms'].items()},\n 'error_bound_display':{k:[x['display_float'] for x in v['E_by_action']] for k,v in bounds['arms'].items()},\n 'archive':{'path':str(path),'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'content_files':len(records),'content_bytes':total},\n 'archive_CPU_seconds':time.process_time()-cpu,'archive_wall_seconds':time.monotonic()-started,'new_Actor_DP_optimizer_native_or_screen':0}\nprint(json.dumps(summary,sort_keys=True),flush=True)\n"
+  ],
+  "cwd": "/tmp",
+  "idempotency_key": "wsp601614-fixed-head-score-screen-archive-20261218-v1",
+  "rows": 40,
+  "cols": 160
+}

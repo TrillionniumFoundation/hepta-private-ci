@@ -1,0 +1,169 @@
+{
+  "accelerator_requested": "cpu",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "artifacts": [
+    {
+      "bytes": 304914,
+      "name": "CANDIDATES.npz",
+      "sha256": "4159f81ce5fbcbf1960f00e2dd755d37d2d8b1c9075d82bcfc4ffbe0877a6550"
+    },
+    {
+      "bytes": 56069,
+      "name": "RESULTS.json",
+      "sha256": "1f2f10e6e78529e9cf401b774d0b67cec9da247ddda7f21ce3bf739cfa2447f9"
+    },
+    {
+      "bytes": 0,
+      "name": "SCIENCE_STDERR.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 697,
+      "name": "SCIENCE_STDOUT.txt",
+      "sha256": "d9dfd6ca54baeddec246dfe265d33b8f3f2eb8859b1e920b6633d44d3dca8ae1"
+    },
+    {
+      "bytes": 1848,
+      "name": "TASK_RECEIPT.json",
+      "sha256": "00c1dbf8163e2b3d9b50ed5c67ad700c87629fc4469c4ca432b72dbe2fc4fbb5"
+    }
+  ],
+  "client_date": "2026-12-21",
+  "cloud_execution_stopped": true,
+  "compute_succeeded": true,
+  "cost_intervals_are_nested_do_not_sum": true,
+  "costs_seconds": {
+    "plan_to_collected": 134.734028,
+    "preallocation_plan_evaluation": 16.497,
+    "run_transport_and_observation": 26.198539,
+    "runtime_ready_to_release": 108.452138,
+    "science_after_imports": 0.2119732290000229,
+    "task_materialize_imports_and_science": 0.8698028710000472
+  },
+  "events": [
+    {
+      "at": "2026-12-21T06:38:09.630710+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-21T06:38:17.596687+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-21T06:38:22.119763+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-21T06:38:35.914325+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-21T06:38:35.918406+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-21T06:38:48.026270+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-21T06:38:48.029713+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-21T06:38:49.102359+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-21T06:38:49.106108+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-21T06:38:49.108366+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-21T06:39:15.306905+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-21T06:39:22.127406+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-21T06:40:08.973729+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-21T06:40:14.786354+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-21T06:40:14.790521+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-21T06:40:24.360858+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-21T06:40:24.364716+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "kernel_submit_attempts": 1,
+  "local_download_full_hashes_verified": true,
+  "logs": {
+    "stderr": {
+      "bytes": 0,
+      "complete": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1590,
+      "complete": true,
+      "sha256": "006eb1c522bf5b7ae49518214fcee3a87efd6bc0f55f215ba11e322a2130bf8b"
+    }
+  },
+  "missing_expected_artifacts": [],
+  "monetary_cost_measured": false,
+  "privacy": "Account, credential-store paths, provider endpoint/kernel/session and private profile identities omitted; original receipt retained privately.",
+  "provider": "colab",
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "released_at": "2026-12-21T06:40:24.281784+00:00",
+  "request_id": "pft-dual-risk-95e8-492e-v1",
+  "router_version": "0.1.7-colab-private-inputs-v1-process-limits+adoption-v1",
+  "runtime_ready_at": "2026-12-21T06:38:35.829646+00:00",
+  "runtime_submit_attempts": 1,
+  "schema": "hepta.pft.colab-owned-execution-receipt.v1",
+  "science_submit_attempts": 1,
+  "scope": {
+    "archived_exposed_feature_arrays": true,
+    "backprop_calls": 0,
+    "gpu_training": false,
+    "model_calls": 0,
+    "native_hia_executed_in_this_cloud_task": false,
+    "new_model_forward": false,
+    "physical_distributed_training": false,
+    "training_speedup_established": false
+  },
+  "source_commit": "492e60cd3dc549c70eea94e503880962d247aa55",
+  "source_sha256": "b1e51e0fc5326269785a8cb935273140c3b671fcc8d8c7dfee37967e51bf2459",
+  "state": "COLLECTED",
+  "task_owned_kernel": true,
+  "task_owned_runtime": true
+}

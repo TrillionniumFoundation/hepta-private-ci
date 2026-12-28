@@ -238,6 +238,31 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
 }
 
 #[test]
+fn completed_message_without_streamed_deltas_retains_donor_regression() {
+    use codex_app_server_protocol::ItemCompletedNotification;
+    use codex_app_server_protocol::ThreadItem;
+
+    let mut output = output();
+    let message = ServerNotification::ItemCompleted(ItemCompletedNotification {
+        item: ThreadItem::AgentMessage {
+            id: "item-1".to_string(),
+            text: "Completed response".to_string(),
+            phase: None,
+            memory_citation: None,
+            delivery: None,
+        },
+        thread_id: "thread-a".to_string(),
+        turn_id: "turn-a".to_string(),
+        completed_at_ms: 2,
+    });
+
+    let mut agent_output = AgentOutput::default();
+    assert!(!observe_for_test(&mut output, &mut agent_output, message).unwrap());
+    assert!(!output.terminal_observed);
+    assert_eq!(output.output, "Completed response");
+}
+
+#[test]
 fn in_progress_is_not_a_terminal_observation() {
     let mut output = output();
     let mut output_agent_output = AgentOutput::default();

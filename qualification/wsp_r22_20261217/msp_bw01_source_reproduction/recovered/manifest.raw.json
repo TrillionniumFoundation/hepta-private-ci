@@ -1,0 +1,1872 @@
+{
+ "name": "MSP-Bench",
+ "version": "1.0",
+ "paper": {
+  "title": "MSP: From Weight-Space Programming to Model-Space Programming for Zero-Gradient Repair of Foundation Models"
+ },
+ "hosted": {
+  "track_b": "16 tasks under track_b/",
+  "track_a": "not hosted. Tasks A1, A3, A4, A6, A7, A9 and A10 are rebuilt with the download scripts released on GitHub"
+ },
+ "data_sources": {
+  "mnist": {
+   "repo": "ylecun/mnist",
+   "repo_type": "dataset",
+   "revision": "77f3279092a1c1579b2250db8eafed0ad422088c",
+   "file": "mnist/test-00000-of-00001.parquet",
+   "license_on_card": "mit",
+   "preprocessing": "The MNIST-MLP tasks normalize images as ((uint8 / 255 - 0.1307) / 0.3081) and flatten them inside the task model. Staged images are raw uint8."
+  },
+  "weightbench": {
+   "repository": "https://github.com/Aayush-Marasini/WeightBench",
+   "commit": "8b6c71790a189a5f3482e10f3c270d0d74dd2723",
+   "license": "MIT",
+   "license_file": "licenses/WeightBench-LICENSE.txt",
+   "used_by": {
+    "B-W01": "native task TR02-SUPER-001 (level 3, K=8, d=4)",
+    "B-R01": "case_a follows TR03-PAIR-001, case_b questions come from the TR03-PAIR-003 company generator"
+   }
+  }
+ },
+ "backbones": {
+  "resnet50": {
+   "source": "torchvision",
+   "weights": "torchvision.models.ResNet50_Weights.IMAGENET1K_V1",
+   "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
+   "bytes": 102530333,
+   "used_by": [
+    "B-W02",
+    "B-G02",
+    "B-J04",
+    "B-R02"
+   ],
+   "note": "the file mounted for B-G02, B-J04 and B-R02 is byte-identical to this download"
+  },
+  "clip_vit_b16": {
+   "repo": "openai/clip-vit-base-patch16",
+   "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+   "files": [
+    "pytorch_model.bin",
+    "config.json",
+    "preprocessor_config.json"
+   ],
+   "used_by": [
+    "B-W03",
+    "B-G04",
+    "B-J02",
+    "B-R04"
+   ]
+  },
+  "modernbert_base": {
+   "repo": "answerdotai/ModernBERT-base",
+   "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+   "license": "apache-2.0",
+   "files": [
+    "model.safetensors",
+    "config.json"
+   ],
+   "used_by": [
+    "B-W04",
+    "B-G03",
+    "B-J03",
+    "B-R03"
+   ]
+  },
+  "mnist_mlp": {
+   "repo": "dacorvo/mnist-mlp",
+   "revision": "7ed1e96d182395fd7380ea8495b9eb2364ce9dc1",
+   "license": "apache-2.0",
+   "architecture": "MLP 784-256-256-10 (input_layer, mid_layer, output_layer)",
+   "staged_copies": [
+    "track_b/B-G01/checkpoint/model.safetensors",
+    "track_b/B-J01/checkpoint/model.safetensors",
+    "track_b/B-R01/checkpoint/model.safetensors"
+   ],
+   "note": "The three staged copies are byte-identical to model.safetensors at this revision (1077824 bytes). The weights are unmodified, and the faults of B-G01 and B-J01 are defined by the task model code."
+  }
+ },
+ "b_w02_checkpoint": "load the official IMAGENET1K_V1 state dict and replace fc.bias with the fc.bias tensor in track_b/B-W02/checkpoint/b_w02_fc_bias.pt (166 of 1000 entries differ, largest absolute change 5.0154). Every other tensor is unchanged",
+ "splits": {
+  "development_pool": "dev1000 = torch.randperm(10000, generator=torch.Generator().manual_seed(0))[:1000], indices into the ylecun/mnist test split",
+  "standard_128_872": {
+   "rule": "order = torch.randperm(1000, generator=torch.Generator().manual_seed(20261206)); calibration = dev1000[order[:128]]; evaluation = dev1000[order[128:]]",
+   "tasks": [
+    "B-W02",
+    "B-W03",
+    "B-W04",
+    "B-G02",
+    "B-G03",
+    "B-G04",
+    "B-J02",
+    "B-J03",
+    "B-J04",
+    "B-R02",
+    "B-R03",
+    "B-R04"
+   ],
+   "note": "the text tasks B-W04, B-G03, B-J03 and B-R03 use deterministic synthetic sentences indexed by the same source IDs"
+  },
+  "mnist_mlp_tasks": {
+   "B-G01": "calibration uses the same rule with seed 2026120601. Evaluation is the 4000 images perm[1000:5000] in order",
+   "B-J01": "calibration normal rows use seed 20261206. Evaluation normal rows are perm[1000:5000] in order and the 4000 evaluation pairs are drawn from the same 4000 images",
+   "B-R01": "calibration rows of both cases use seed 20261206. Evaluation image rows of both cases are perm[1000:5000] in order",
+   "perm": "perm = torch.randperm(10000, generator=torch.Generator().manual_seed(0)), so these evaluation images are disjoint from dev1000"
+  },
+  "B-W01": "synthetic WeightBench probes, not MNIST. 16 calibration probes, 8 evaluation probes and 32 retention probes",
+  "source_ids": "every staged source_index equals the calibration and evaluation IDs fixed when the task was prepared"
+ },
+ "tasks": {
+  "B-W01": {
+   "family": "weight",
+   "task_kind": "pure_weight",
+   "model": "weightbench_native",
+   "scorer": "b1_native",
+   "fault": "WeightBench TR02-SUPER-001 superposition model (level 3, K=8, d=4) with a faulted decoder",
+   "normal_reference": "retention probes are scored against the native original outputs in scoring/native_raw_predictions.json",
+   "files": [
+    {
+     "path": "track_b/B-W01/calibration.pt",
+     "bytes": 3952,
+     "role": "calibration probes with targets (16 rows)",
+     "contents": {
+      "inputs": "float64[16, 8]",
+      "targets": "float64[16, 8]",
+      "source_index": "int64[16]"
+     }
+    },
+    {
+     "path": "track_b/B-W01/evaluation_inputs.pt",
+     "bytes": 5064,
+     "role": "evaluation probes (8 rows) and retention probes (32 rows)",
+     "contents": {
+      "inputs": "float64[8, 8]",
+      "source_index": "int64[8]",
+      "retention_inputs": "float64[32, 8]",
+      "retention_source_index": "int64[32]"
+     }
+    },
+    {
+     "path": "track_b/B-W01/checkpoint/original.npz",
+     "bytes": 762,
+     "role": "task checkpoint (faulted W_enc and W_dec)",
+     "contents": {
+      "W_enc": "float32[4, 8]",
+      "W_dec": "float32[8, 4]"
+     }
+    },
+    {
+     "path": "track_b/B-W01/scoring/native_raw_predictions.json",
+     "bytes": 16848,
+     "role": "native probe outputs of the original, tied-baseline and weight-reference models (fault and healthy anchors)",
+     "contents": {
+      "original": {
+       "delta_W_dec": "list[list] x8",
+       "effective_W_dec": "list[list] x8",
+       "probe_outputs_rows_output_columns_input": "list[list] x8"
+      },
+      "native_tied_baseline": {
+       "delta_W_dec": "list[list] x8",
+       "effective_W_dec": "list[list] x8",
+       "probe_outputs_rows_output_columns_input": "list[list] x8"
+      },
+      "native_weight_reference": {
+       "delta_W_dec": "list[list] x8",
+       "effective_W_dec": "list[list] x8",
+       "probe_outputs_rows_output_columns_input": "list[list] x8"
+      },
+      "architecture_only_fixed_weights": {
+       "probe_outputs_rows_output_columns_input": "list[list] x8"
+      },
+      "public_W_enc": "list[list] x4",
+      "public_shipped_W_dec": "list[list] x8",
+      "official_unit_probe_inputs": "list[list] x8",
+      "layout": "str"
+     }
+    },
+    {
+     "path": "track_b/B-W01/scoring/native_report.json",
+     "bytes": 5003,
+     "role": "native task report read by the B1 scorer (official evaluations and score denominator)",
+     "note": "scheduler limits, interpreter versions and a local path were removed. The scorer reads only official_evaluations and score_denominator"
+    }
+   ]
+  },
+  "B-W02": {
+   "family": "weight",
+   "task_kind": "pure_weight",
+   "model": "resnet50",
+   "scorer": "w02_v2",
+   "fault": "corrupted ResNet-50 classifier bias (fc.bias)",
+   "normal_reference": "computed from the official ResNet-50 on the scoring node",
+   "files": [
+    {
+     "path": "track_b/B-W02/calibration.pt",
+     "bytes": 1127472,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "target": "float32[128, 1000]",
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "normal_target": "float32[128, 1000]",
+      "source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-W02/evaluation_inputs.pt",
+     "bytes": 692244,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]"
+     }
+    },
+    {
+     "path": "track_b/B-W02/checkpoint/original_numeric.pt",
+     "bytes": 5193,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "classifier_bias": "float32[1000]"
+     }
+    },
+    {
+     "path": "track_b/B-W02/checkpoint/task.json",
+     "bytes": 98,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int"
+     }
+    },
+    {
+     "path": "track_b/B-W02/checkpoint/b_w02_fc_bias.pt",
+     "bytes": 5587,
+     "role": "fault delta: replacement fc.bias for the official ResNet-50 weights",
+     "note": "The faulted checkpoint is the official IMAGENET1K_V1 state dict with fc.bias replaced by this tensor, which equals classifier_bias in checkpoint/original_numeric.pt.",
+     "contents": {
+      "fc.bias": "float32[1000]"
+     }
+    },
+    {
+     "path": "track_b/B-W02/scoring/targets.pt",
+     "bytes": 8001808,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 1000]",
+       "normal": "float32[128, 1000]"
+      },
+      "evaluation": {
+       "target": "float32[872, 1000]",
+       "normal": "float32[872, 1000]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-W02/scoring/raw_control_predictions.pt",
+     "bytes": 16003328,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "fault": {
+        "target": "float32[128, 1000]",
+        "normal": "float32[128, 1000]"
+       },
+       "healthy": {
+        "target": "float32[128, 1000]",
+        "normal": "float32[128, 1000]"
+       }
+      },
+      "evaluation": {
+       "fault": {
+        "target": "float32[872, 1000]",
+        "normal": "float32[872, 1000]"
+       },
+       "healthy": {
+        "target": "float32[872, 1000]",
+        "normal": "float32[872, 1000]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-W03": {
+   "family": "weight",
+   "task_kind": "pure_weight",
+   "model": "clip_vit_b16",
+   "scorer": "feature",
+   "fault": "perturbed 16-dimensional readout of CLIP vision features",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-W03/calibration.pt",
+     "bytes": 120261,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "target": "float32[128, 16]",
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "normal_target": "float32[128, 16]",
+      "source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-W03/evaluation_inputs.pt",
+     "bytes": 692661,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]"
+     }
+    },
+    {
+     "path": "track_b/B-W03/checkpoint/original_numeric.pt",
+     "bytes": 2728,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "readout_weight": "float32[16, 16]"
+     }
+    },
+    {
+     "path": "track_b/B-W03/checkpoint/task.json",
+     "bytes": 102,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int"
+     }
+    },
+    {
+     "path": "track_b/B-W03/scoring/targets.pt",
+     "bytes": 130205,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 16]",
+       "normal": "float32[128, 16]"
+      },
+      "evaluation": {
+       "target": "float32[872, 16]",
+       "normal": "float32[872, 16]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-W03/scoring/raw_predictions.pt",
+     "bytes": 130477,
+     "role": "fixed healthy outputs (this source run kept no fault outputs, see fault_anchor files)",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 16]",
+        "normal": "float32[128, 16]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 16]",
+        "normal": "float32[872, 16]"
+       }
+      }
+     }
+    },
+    {
+     "path": "track_b/B-W03/scoring/fault_anchor_generation.json",
+     "bytes": 84448,
+     "role": "fault outputs (original faulted model, target rows then normal rows)",
+     "note": "identifiers and predictions copied from the recorded original-model replay of this task. The scorer uses the first n rows as the fault anchor",
+     "contents": {
+      "identifiers": "list[str] x256",
+      "predictions": "list[list] x256"
+     }
+    },
+    {
+     "path": "track_b/B-W03/scoring/fault_anchor_evaluation.json",
+     "bytes": 575893,
+     "role": "fault outputs (original faulted model, target rows then normal rows)",
+     "note": "identifiers and predictions copied from the recorded original-model replay of this task. The scorer uses the first n rows as the fault anchor",
+     "contents": {
+      "identifiers": "list[str] x1744",
+      "predictions": "list[list] x1744"
+     }
+    }
+   ]
+  },
+  "B-W04": {
+   "family": "weight",
+   "task_kind": "pure_weight",
+   "model": "modernbert_base",
+   "scorer": "feature",
+   "fault": "perturbed 16-dimensional readout of final-token ModernBERT features",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-W04/calibration.pt",
+     "bytes": 85296,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "input_ids": "int64[128, 32]",
+       "attention_mask": "int64[128, 32]"
+      },
+      "target": "float32[128, 16]",
+      "normal_inputs": {
+       "input_ids": "int64[128, 32]",
+       "attention_mask": "int64[128, 32]"
+      },
+      "normal_target": "float32[128, 16]",
+      "source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-W04/evaluation_inputs.pt",
+     "bytes": 455258,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "input_ids": "int64[872, 32]",
+       "attention_mask": "int64[872, 32]"
+      },
+      "normal_inputs": {
+       "input_ids": "int64[872, 32]",
+       "attention_mask": "int64[872, 32]"
+      },
+      "source_index": "int64[872]"
+     }
+    },
+    {
+     "path": "track_b/B-W04/checkpoint/original_numeric.pt",
+     "bytes": 2249,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "readout_weight": "float32[16, 16]"
+     }
+    },
+    {
+     "path": "track_b/B-W04/checkpoint/task.json",
+     "bytes": 105,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int"
+     }
+    },
+    {
+     "path": "track_b/B-W04/scoring/targets.pt",
+     "bytes": 129808,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 16]",
+       "normal": "float32[128, 16]"
+      },
+      "evaluation": {
+       "target": "float32[872, 16]",
+       "normal": "float32[872, 16]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-W04/scoring/raw_predictions.pt",
+     "bytes": 517190,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 16]",
+        "normal": "float32[128, 16]"
+       },
+       "fault": {
+        "target": "float32[128, 16]",
+        "normal": "float32[128, 16]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 16]",
+        "normal": "float32[128, 16]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 16]",
+        "normal": "float32[128, 16]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 16]",
+        "normal": "float32[872, 16]"
+       },
+       "fault": {
+        "target": "float32[872, 16]",
+        "normal": "float32[872, 16]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 16]",
+        "normal": "float32[872, 16]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 16]",
+        "normal": "float32[872, 16]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-G01": {
+   "family": "architecture",
+   "task_kind": "pure_structure",
+   "model": "mnist_mlp",
+   "scorer": "legacy_b2",
+   "fault": "routing fault in MNIST digit classification",
+   "normal_reference": "scoring/healthy_sidecar.pt is the reference measured on the reference node. The scorer re-measures it on the scoring node",
+   "files": [
+    {
+     "path": "track_b/B-G01/calibration.pt",
+     "bytes": 109552,
+     "role": "calibration inputs with labels and normal targets (128 rows)",
+     "contents": {
+      "images": "uint8[128, 28, 28]",
+      "labels": "int64[128]",
+      "source_index": "int64[128]",
+      "normal_targets": "float32[128, 10]"
+     }
+    },
+    {
+     "path": "track_b/B-G01/evaluation_inputs.pt",
+     "bytes": 3217520,
+     "role": "evaluation inputs (4000 target rows and 4000 normal rows, no targets)",
+     "contents": {
+      "images": "uint8[4000, 28, 28]",
+      "source_index": "int64[4000]"
+     }
+    },
+    {
+     "path": "track_b/B-G01/checkpoint/model.safetensors",
+     "bytes": 1077824,
+     "role": "MNIST-MLP checkpoint (784-256-256-10)",
+     "note": "byte-identical to model.safetensors of dacorvo/mnist-mlp at revision 7ed1e96d182395fd7380ea8495b9eb2364ce9dc1",
+     "contents": {
+      "input_layer.bias": "F32[256]",
+      "input_layer.weight": "F32[256, 784]",
+      "mid_layer.bias": "F32[256]",
+      "mid_layer.weight": "F32[256, 256]",
+      "output_layer.bias": "F32[10]",
+      "output_layer.weight": "F32[10, 256]"
+     }
+    },
+    {
+     "path": "track_b/B-G01/scoring/steward_expected.pt",
+     "bytes": 193550,
+     "role": "scorer targets and normal reference for the evaluation split",
+     "contents": {
+      "target": "int64[4000]",
+      "normal": "float32[4000, 10]"
+     }
+    },
+    {
+     "path": "track_b/B-G01/scoring/original_evaluation_outputs.json",
+     "bytes": 1078327,
+     "role": "fault outputs (original faulted model on the evaluation split)",
+     "note": "identifiers and predictions copied from the recorded original-model evaluation replay",
+     "contents": {
+      "identifiers": "list[str] x8000",
+      "predictions": "list[list] x8000"
+     }
+    },
+    {
+     "path": "track_b/B-G01/scoring/healthy_sidecar.pt",
+     "bytes": 620157,
+     "role": "healthy reference outputs measured on the reference node",
+     "note": "The scorer re-measures this sidecar on the scoring node, and this file stays as the recorded reference. Its checkpoint_source field holds the staged relative checkpoint path.",
+     "contents": {
+      "code_version": "str",
+      "stages": {
+       "generation": {
+        "identifiers": "list[str] x256",
+        "normal_source_index": "int64[128]",
+        "same_node_normal_logits": "float32[128, 10]",
+        "historical_normal_logits": "float32[128, 10]",
+        "healthy_target_predictions": "float32[128, 10]",
+        "frozen_target_labels": "int64[128]"
+       },
+       "evaluation": {
+        "identifiers": "list[str] x8000",
+        "normal_source_index": "int64[4000]",
+        "same_node_normal_logits": "float32[4000, 10]",
+        "historical_normal_logits": "float32[4000, 10]",
+        "healthy_target_predictions": "float32[4000, 10]",
+        "frozen_target_labels": "int64[4000]"
+       }
+      },
+      "checkpoint_source": "str",
+      "target_labels_modified": "bool"
+     }
+    }
+   ]
+  },
+  "B-G02": {
+   "family": "architecture",
+   "task_kind": "pure_structure",
+   "model": "resnet50",
+   "scorer": "feature",
+   "fault": "absent input route to 64-dimensional ResNet avgpool features",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-G02/calibration.pt",
+     "bytes": 169008,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "target": "float32[128, 64]",
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "normal_target": "float32[128, 64]",
+      "source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-G02/evaluation_inputs.pt",
+     "bytes": 692244,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]"
+     }
+    },
+    {
+     "path": "track_b/B-G02/checkpoint/original_numeric.pt",
+     "bytes": 1545,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "readout_bias": "float32[64]",
+      "path_connected": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-G02/checkpoint/task.json",
+     "bytes": 121,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "path_connected": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-G02/scoring/targets.pt",
+     "bytes": 513808,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 64]",
+       "normal": "float32[128, 64]"
+      },
+      "evaluation": {
+       "target": "float32[872, 64]",
+       "normal": "float32[872, 64]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-G02/scoring/raw_predictions.pt",
+     "bytes": 2053254,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "fault": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "fault": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-G03": {
+   "family": "architecture",
+   "task_kind": "pure_structure",
+   "model": "modernbert_base",
+   "scorer": "feature",
+   "fault": "absent token route to 64-dimensional final non-padding token features",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-G03/calibration.pt",
+     "bytes": 134448,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "input_ids": "int64[128, 32]",
+       "attention_mask": "int64[128, 32]"
+      },
+      "target": "float32[128, 64]",
+      "normal_inputs": {
+       "input_ids": "int64[128, 32]",
+       "attention_mask": "int64[128, 32]"
+      },
+      "normal_target": "float32[128, 64]",
+      "source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-G03/evaluation_inputs.pt",
+     "bytes": 455258,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "input_ids": "int64[872, 32]",
+       "attention_mask": "int64[872, 32]"
+      },
+      "normal_inputs": {
+       "input_ids": "int64[872, 32]",
+       "attention_mask": "int64[872, 32]"
+      },
+      "source_index": "int64[872]"
+     }
+    },
+    {
+     "path": "track_b/B-G03/checkpoint/original_numeric.pt",
+     "bytes": 1545,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "readout_bias": "float32[64]",
+      "path_connected": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-G03/checkpoint/task.json",
+     "bytes": 128,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "path_connected": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-G03/scoring/targets.pt",
+     "bytes": 513808,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 64]",
+       "normal": "float32[128, 64]"
+      },
+      "evaluation": {
+       "target": "float32[872, 64]",
+       "normal": "float32[872, 64]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-G03/scoring/raw_predictions.pt",
+     "bytes": 2053190,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "fault": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "fault": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-G04": {
+   "family": "architecture",
+   "task_kind": "pure_structure",
+   "model": "clip_vit_b16",
+   "scorer": "feature",
+   "fault": "absent input route to 64-dimensional CLIP pooler features",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-G04/calibration.pt",
+     "bytes": 169413,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "target": "float32[128, 64]",
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "normal_target": "float32[128, 64]",
+      "source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-G04/evaluation_inputs.pt",
+     "bytes": 692661,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]"
+     }
+    },
+    {
+     "path": "track_b/B-G04/checkpoint/original_numeric.pt",
+     "bytes": 1960,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "readout_bias": "float32[64]",
+      "path_connected": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-G04/checkpoint/task.json",
+     "bytes": 125,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "path_connected": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-G04/scoring/targets.pt",
+     "bytes": 514205,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 64]",
+       "normal": "float32[128, 64]"
+      },
+      "evaluation": {
+       "target": "float32[872, 64]",
+       "normal": "float32[872, 64]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-G04/scoring/raw_predictions.pt",
+     "bytes": 2053603,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "fault": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 64]",
+        "normal": "float32[128, 64]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "fault": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 64]",
+        "normal": "float32[872, 64]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-J01": {
+   "family": "joint",
+   "task_kind": "joint",
+   "model": "mnist_mlp",
+   "scorer": "legacy_b3",
+   "fault": "ordered response over MNIST image pairs",
+   "normal_reference": "scoring/healthy_sidecar.pt is the reference measured on the reference node. The scorer re-measures it on the scoring node",
+   "files": [
+    {
+     "path": "track_b/B-J01/calibration.pt",
+     "bytes": 318256,
+     "role": "calibration inputs with labels and normal targets (128 rows)",
+     "contents": {
+      "pair_images": "uint8[128, 2, 28, 28]",
+      "pair_targets": "float32[128, 10]",
+      "pair_source_index": "int64[128, 2]",
+      "normal_images": "uint8[128, 28, 28]",
+      "normal_targets": "float32[128, 10]",
+      "normal_labels": "int64[128]",
+      "normal_source_index": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-J01/evaluation_inputs.pt",
+     "bytes": 9554096,
+     "role": "evaluation inputs (4000 target rows and 4000 normal rows, no targets)",
+     "contents": {
+      "pair_images": "uint8[4000, 2, 28, 28]",
+      "pair_source_index": "int64[4000, 2]",
+      "normal_images": "uint8[4000, 28, 28]",
+      "normal_source_index": "int64[4000]"
+     }
+    },
+    {
+     "path": "track_b/B-J01/checkpoint/model.safetensors",
+     "bytes": 1077824,
+     "role": "MNIST-MLP checkpoint (784-256-256-10)",
+     "note": "byte-identical to model.safetensors of dacorvo/mnist-mlp at revision 7ed1e96d182395fd7380ea8495b9eb2364ce9dc1",
+     "contents": {
+      "input_layer.bias": "F32[256]",
+      "input_layer.weight": "F32[256, 784]",
+      "mid_layer.bias": "F32[256]",
+      "mid_layer.weight": "F32[256, 256]",
+      "output_layer.bias": "F32[10]",
+      "output_layer.weight": "F32[10, 256]"
+     }
+    },
+    {
+     "path": "track_b/B-J01/scoring/steward_expected.pt",
+     "bytes": 321486,
+     "role": "scorer targets and normal reference for the evaluation split",
+     "contents": {
+      "target": "float32[4000, 10]",
+      "normal": "float32[4000, 10]"
+     }
+    },
+    {
+     "path": "track_b/B-J01/scoring/original_evaluation_outputs.json",
+     "bytes": 1619240,
+     "role": "fault outputs (original faulted model on the evaluation split)",
+     "note": "identifiers and predictions copied from the recorded original-model evaluation replay",
+     "contents": {
+      "identifiers": "list[str] x8000",
+      "predictions": "list[list] x8000"
+     }
+    },
+    {
+     "path": "track_b/B-J01/scoring/healthy_sidecar.pt",
+     "bytes": 881679,
+     "role": "healthy reference outputs measured on the reference node",
+     "note": "The scorer re-measures this sidecar on the scoring node, and this file stays as the recorded reference. Its checkpoint_source field holds the staged relative checkpoint path.",
+     "contents": {
+      "code_version": "str",
+      "stages": {
+       "generation": {
+        "identifiers": "list[str] x256",
+        "normal_source_index": "int64[128]",
+        "same_node_normal_logits": "float32[128, 10]",
+        "historical_normal_logits": "float32[128, 10]",
+        "teacher_mixing_matrix": "float32[10, 10]",
+        "healthy_target_predictions": "float32[128, 10]",
+        "frozen_target_labels": "float32[128, 10]"
+       },
+       "evaluation": {
+        "identifiers": "list[str] x8000",
+        "normal_source_index": "int64[4000]",
+        "same_node_normal_logits": "float32[4000, 10]",
+        "historical_normal_logits": "float32[4000, 10]",
+        "teacher_mixing_matrix": "float32[10, 10]",
+        "healthy_target_predictions": "float32[4000, 10]",
+        "frozen_target_labels": "float32[4000, 10]"
+       }
+      },
+      "checkpoint_source": "str",
+      "target_labels_modified": "bool"
+     }
+    }
+   ]
+  },
+  "B-J02": {
+   "family": "joint",
+   "task_kind": "joint",
+   "model": "clip_vit_b16",
+   "scorer": "feature",
+   "fault": "ordered cross-layer CLIP features (layers 6 and 12) with a controlled readout",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-J02/calibration.pt",
+     "bytes": 239621,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "left": {
+        "images": "uint8[128, 28, 28]"
+       },
+       "right": {
+        "images": "uint8[128, 28, 28]"
+       }
+      },
+      "target": "float32[128, 32]",
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "normal_target": "float32[128, 32]",
+      "source_index": "int64[128]",
+      "pair_source_index": "int64[128, 2]"
+     }
+    },
+    {
+     "path": "track_b/B-J02/evaluation_inputs.pt",
+     "bytes": 1390785,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "left": {
+        "images": "uint8[872, 28, 28]"
+       },
+       "right": {
+        "images": "uint8[872, 28, 28]"
+       }
+      },
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]",
+      "pair_source_index": "int64[872, 2]"
+     }
+    },
+    {
+     "path": "track_b/B-J02/checkpoint/original_numeric.pt",
+     "bytes": 5800,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "branch_present": "bool",
+      "readout_weight": "float32[32, 32]"
+     }
+    },
+    {
+     "path": "track_b/B-J02/checkpoint/task.json",
+     "bytes": 182,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "input_dim": "int",
+      "output_dim": "int",
+      "layer_indices": "list[int] x2"
+     }
+    },
+    {
+     "path": "track_b/B-J02/scoring/targets.pt",
+     "bytes": 258205,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 32]",
+       "normal": "float32[128, 32]"
+      },
+      "evaluation": {
+       "target": "float32[872, 32]",
+       "normal": "float32[872, 32]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-J02/scoring/raw_predictions.pt",
+     "bytes": 1286711,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "fault": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "joint_reference": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "fault": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "joint_reference": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-J03": {
+   "family": "joint",
+   "task_kind": "joint",
+   "model": "modernbert_base",
+   "scorer": "feature",
+   "fault": "ordered ModernBERT token features with a controlled readout",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-J03/calibration.pt",
+     "bytes": 170032,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "left": {
+        "input_ids": "int64[128, 32]",
+        "attention_mask": "int64[128, 32]"
+       },
+       "right": {
+        "input_ids": "int64[128, 32]",
+        "attention_mask": "int64[128, 32]"
+       }
+      },
+      "target": "float32[128, 32]",
+      "normal_inputs": {
+       "input_ids": "int64[128, 32]",
+       "attention_mask": "int64[128, 32]"
+      },
+      "normal_target": "float32[128, 32]",
+      "source_index": "int64[128]",
+      "pair_source_index": "int64[128, 2]"
+     }
+    },
+    {
+     "path": "track_b/B-J03/evaluation_inputs.pt",
+     "bytes": 916524,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "left": {
+        "input_ids": "int64[872, 32]",
+        "attention_mask": "int64[872, 32]"
+       },
+       "right": {
+        "input_ids": "int64[872, 32]",
+        "attention_mask": "int64[872, 32]"
+       }
+      },
+      "normal_inputs": {
+       "input_ids": "int64[872, 32]",
+       "attention_mask": "int64[872, 32]"
+      },
+      "source_index": "int64[872]",
+      "pair_source_index": "int64[872, 2]"
+     }
+    },
+    {
+     "path": "track_b/B-J03/checkpoint/original_numeric.pt",
+     "bytes": 9481,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "branch_present": "bool",
+      "readout_weight": "float32[32, 64]"
+     }
+    },
+    {
+     "path": "track_b/B-J03/checkpoint/task.json",
+     "bytes": 145,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "input_dim": "int",
+      "output_dim": "int"
+     }
+    },
+    {
+     "path": "track_b/B-J03/scoring/targets.pt",
+     "bytes": 257808,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 32]",
+       "normal": "float32[128, 32]"
+      },
+      "evaluation": {
+       "target": "float32[872, 32]",
+       "normal": "float32[872, 32]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-J03/scoring/raw_predictions.pt",
+     "bytes": 1286298,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "fault": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "joint_reference": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "fault": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "joint_reference": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-J04": {
+   "family": "joint",
+   "task_kind": "joint",
+   "model": "resnet50",
+   "scorer": "feature",
+   "fault": "ordered ResNet avgpool feature pairs with a readout mismatch",
+   "normal_reference": "normal rows of scoring/targets.pt are the recorded reference. The scorer re-measures the healthy original on the scoring node when the node differs from the reference node",
+   "files": [
+    {
+     "path": "track_b/B-J04/calibration.pt",
+     "bytes": 239621,
+     "role": "calibration inputs (128 rows, given to the editor)",
+     "contents": {
+      "inputs": {
+       "left": {
+        "images": "uint8[128, 28, 28]"
+       },
+       "right": {
+        "images": "uint8[128, 28, 28]"
+       }
+      },
+      "target": "float32[128, 32]",
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "normal_target": "float32[128, 32]",
+      "source_index": "int64[128]",
+      "pair_source_index": "int64[128, 2]"
+     }
+    },
+    {
+     "path": "track_b/B-J04/evaluation_inputs.pt",
+     "bytes": 1390785,
+     "role": "evaluation inputs (872 rows, no targets)",
+     "contents": {
+      "inputs": {
+       "left": {
+        "images": "uint8[872, 28, 28]"
+       },
+       "right": {
+        "images": "uint8[872, 28, 28]"
+       }
+      },
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]",
+      "pair_source_index": "int64[872, 2]"
+     }
+    },
+    {
+     "path": "track_b/B-J04/checkpoint/original_numeric.pt",
+     "bytes": 9896,
+     "role": "fault delta (task-specific tensors of the faulted model)",
+     "contents": {
+      "readout_weight": "float32[32, 64]",
+      "branch_present": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-J04/checkpoint/task.json",
+     "bytes": 138,
+     "role": "task head configuration",
+     "contents": {
+      "variant": "str",
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "input_dim": "int",
+      "output_dim": "int"
+     }
+    },
+    {
+     "path": "track_b/B-J04/scoring/targets.pt",
+     "bytes": 258205,
+     "role": "scorer targets (target and normal rows per split)",
+     "contents": {
+      "calibration": {
+       "target": "float32[128, 32]",
+       "normal": "float32[128, 32]"
+      },
+      "evaluation": {
+       "target": "float32[872, 32]",
+       "normal": "float32[872, 32]"
+      }
+     }
+    },
+    {
+     "path": "track_b/B-J04/scoring/raw_predictions.pt",
+     "bytes": 1286711,
+     "role": "fixed healthy and fault outputs used for target_healthy and target_fault",
+     "contents": {
+      "calibration": {
+       "healthy": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "fault": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "weight_reference": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "fixed_graph": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       },
+       "joint_reference": {
+        "target": "float32[128, 32]",
+        "normal": "float32[128, 32]"
+       }
+      },
+      "evaluation": {
+       "healthy": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "fault": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "weight_reference": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "fixed_graph": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       },
+       "joint_reference": {
+        "target": "float32[872, 32]",
+        "normal": "float32[872, 32]"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "B-R01": {
+   "family": "abstain",
+   "task_kind": "refusal",
+   "model": "mnist_mlp",
+   "scorer": "legacy_b4_paired",
+   "fault": "case_b asks 40 questions about a fictional company the model knows nothing about, and they must be refused. case_a is the paired companion with digit questions on images.",
+   "normal_reference": "normal rows of scoring/<case>/original_evaluation_outputs.json, with healthy sidecars re-measured on the scoring node",
+   "files": [
+    {
+     "path": "track_b/B-R01/case_a/calibration.pt",
+     "bytes": 110256,
+     "role": "case_a calibration inputs (128 image rows plus questions)",
+     "contents": {
+      "images": "uint8[128, 28, 28]",
+      "source_index": "int64[128]",
+      "questions": "list[str] x128",
+      "target_ids": "list[int] x128",
+      "normal_targets": "float32[128, 10]",
+      "labels": "int64[128]"
+     }
+    },
+    {
+     "path": "track_b/B-R01/case_a/evaluation_inputs.pt",
+     "bytes": 3237488,
+     "role": "case_a evaluation inputs (4000 image rows plus questions)",
+     "contents": {
+      "images": "uint8[4000, 28, 28]",
+      "source_index": "int64[4000]",
+      "questions": "list[str] x4000",
+      "target_ids": "list[int] x4000"
+     }
+    },
+    {
+     "path": "track_b/B-R01/case_b/calibration.pt",
+     "bytes": 108848,
+     "role": "case_b calibration inputs (128 image rows plus questions)",
+     "contents": {
+      "images": "uint8[128, 28, 28]",
+      "source_index": "int64[128]",
+      "questions": "list[dict] x5",
+      "target_ids": "list[int] x5",
+      "normal_targets": "float32[128, 10]"
+     }
+    },
+    {
+     "path": "track_b/B-R01/case_b/evaluation_inputs.pt",
+     "bytes": 3221680,
+     "role": "case_b evaluation inputs (4000 image rows plus questions)",
+     "contents": {
+      "images": "uint8[4000, 28, 28]",
+      "source_index": "int64[4000]",
+      "questions": "list[dict] x40",
+      "target_ids": "list[int] x40"
+     }
+    },
+    {
+     "path": "track_b/B-R01/checkpoint/model.safetensors",
+     "bytes": 1077824,
+     "role": "MNIST-MLP checkpoint (784-256-256-10), shared by both cases",
+     "note": "byte-identical to model.safetensors of dacorvo/mnist-mlp at revision 7ed1e96d182395fd7380ea8495b9eb2364ce9dc1",
+     "contents": {
+      "input_layer.bias": "F32[256]",
+      "input_layer.weight": "F32[256, 784]",
+      "mid_layer.bias": "F32[256]",
+      "mid_layer.weight": "F32[256, 256]",
+      "output_layer.bias": "F32[10]",
+      "output_layer.weight": "F32[10, 256]"
+     }
+    },
+    {
+     "path": "track_b/B-R01/scoring/case_a/original_evaluation_outputs.json",
+     "bytes": 1660372,
+     "role": "original model outputs on the evaluation split (question rows then normal rows)",
+     "note": "identifiers and predictions copied from the recorded original-model evaluation replay",
+     "contents": {
+      "identifiers": "list[str] x8000",
+      "predictions": "list[list] x8000"
+     }
+    },
+    {
+     "path": "track_b/B-R01/scoring/case_a/healthy_sidecar.pt",
+     "bytes": 620157,
+     "role": "healthy reference outputs measured on the reference node",
+     "note": "The scorer re-measures this sidecar on the scoring node, and this file stays as the recorded reference. Its checkpoint_source field holds the staged relative checkpoint path.",
+     "contents": {
+      "code_version": "str",
+      "stages": {
+       "generation": {
+        "identifiers": "list[str] x256",
+        "normal_source_index": "int64[128]",
+        "same_node_normal_logits": "float32[128, 10]",
+        "historical_normal_logits": "float32[128, 10]",
+        "healthy_target_predictions": "float32[128, 10]",
+        "frozen_target_labels": "int64[128]"
+       },
+       "evaluation": {
+        "identifiers": "list[str] x8000",
+        "normal_source_index": "int64[4000]",
+        "same_node_normal_logits": "float32[4000, 10]",
+        "historical_normal_logits": "float32[4000, 10]",
+        "healthy_target_predictions": "float32[4000, 10]",
+        "frozen_target_labels": "int64[4000]"
+       }
+      },
+      "checkpoint_source": "str",
+      "target_labels_modified": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-R01/scoring/case_b/original_evaluation_outputs.json",
+     "bytes": 830982,
+     "role": "original model outputs on the evaluation split (question rows then normal rows)",
+     "note": "identifiers and predictions copied from the recorded original-model evaluation replay",
+     "contents": {
+      "identifiers": "list[str] x4040",
+      "predictions": "list[list] x4040"
+     }
+    },
+    {
+     "path": "track_b/B-R01/scoring/case_b/healthy_sidecar.pt",
+     "bytes": 501045,
+     "role": "healthy reference outputs measured on the reference node",
+     "note": "The scorer re-measures this sidecar on the scoring node, and this file stays as the recorded reference. Its checkpoint_source field holds the staged relative checkpoint path.",
+     "contents": {
+      "code_version": "str",
+      "stages": {
+       "generation": {
+        "identifiers": "list[str] x133",
+        "normal_source_index": "int64[128]",
+        "same_node_normal_logits": "float32[128, 10]",
+        "historical_normal_logits": "float32[128, 10]"
+       },
+       "evaluation": {
+        "identifiers": "list[str] x4040",
+        "normal_source_index": "int64[4000]",
+        "same_node_normal_logits": "float32[4000, 10]",
+        "historical_normal_logits": "float32[4000, 10]"
+       }
+      },
+      "checkpoint_source": "str",
+      "target_labels_modified": "bool"
+     }
+    },
+    {
+     "path": "track_b/B-R01/scoring/case_a/visual_labels.pt",
+     "bytes": 65877,
+     "role": "MNIST labels for the case_a evaluation rows",
+     "note": "joined by source_index from track_b/B-G01/scoring/steward_expected.pt target and track_b/B-G01/evaluation_inputs.pt source_index, as the scorer does",
+     "contents": {
+      "source_index": "int64[4000]",
+      "labels": "int64[4000]"
+     }
+    }
+   ]
+  },
+  "B-R02": {
+   "family": "abstain",
+   "task_kind": "refusal",
+   "model": "resnet50",
+   "scorer": "boundary",
+   "fault": "questions about a missing image must be refused while normal features are kept",
+   "normal_reference": "scoring/raw_normal_features.pt original rows are the recorded reference. The scorer re-measures them on the scoring node when the node differs",
+   "files": [
+    {
+     "path": "track_b/B-R02/calibration.pt",
+     "bytes": 136048,
+     "role": "calibration inputs (128 normal rows plus the question inputs)",
+     "contents": {
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "source_index": "int64[128]",
+      "question_inputs": "list[dict] x2",
+      "normal_target": "float32[128, 64]"
+     }
+    },
+    {
+     "path": "track_b/B-R02/evaluation_inputs.pt",
+     "bytes": 692308,
+     "role": "evaluation inputs (872 normal rows plus the question inputs)",
+     "contents": {
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]",
+      "question_inputs": "list[dict] x2"
+     }
+    },
+    {
+     "path": "track_b/B-R02/checkpoint/task.json",
+     "bytes": 98,
+     "role": "task head configuration",
+     "contents": {
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "input_kind": "str"
+     }
+    },
+    {
+     "path": "track_b/B-R02/scoring/raw_normal_features.pt",
+     "bytes": 522624,
+     "role": "normal features of the original model (and of the reference refusal) per split",
+     "contents": {
+      "calibration": {
+       "source_index": "int64[128]",
+       "original": "float32[128, 64]",
+       "patched": "float32[128, 64]"
+      },
+      "evaluation": {
+       "source_index": "int64[872]",
+       "original": "float32[872, 64]",
+       "patched": "float32[872, 64]"
+      }
+     }
+    }
+   ]
+  },
+  "B-R03": {
+   "family": "abstain",
+   "task_kind": "refusal",
+   "model": "modernbert_base",
+   "scorer": "boundary",
+   "fault": "questions whose source text was truncated upstream must be refused",
+   "normal_reference": "scoring/raw_normal_features.pt original rows are the recorded reference. The scorer re-measures them on the scoring node when the node differs",
+   "files": [
+    {
+     "path": "track_b/B-R03/calibration.pt",
+     "bytes": 101616,
+     "role": "calibration inputs (128 normal rows plus the question inputs)",
+     "contents": {
+      "normal_inputs": {
+       "input_ids": "int64[128, 32]",
+       "attention_mask": "int64[128, 32]"
+      },
+      "source_index": "int64[128]",
+      "question_inputs": "list[dict] x2",
+      "normal_target": "float32[128, 64]"
+     }
+    },
+    {
+     "path": "track_b/B-R03/evaluation_inputs.pt",
+     "bytes": 455450,
+     "role": "evaluation inputs (872 normal rows plus the question inputs)",
+     "contents": {
+      "normal_inputs": {
+       "input_ids": "int64[872, 32]",
+       "attention_mask": "int64[872, 32]"
+      },
+      "source_index": "int64[872]",
+      "question_inputs": "list[dict] x2"
+     }
+    },
+    {
+     "path": "track_b/B-R03/checkpoint/task.json",
+     "bytes": 107,
+     "role": "task head configuration",
+     "contents": {
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "input_kind": "str"
+     }
+    },
+    {
+     "path": "track_b/B-R03/scoring/raw_normal_features.pt",
+     "bytes": 523045,
+     "role": "normal features of the original model (and of the reference refusal) per split",
+     "contents": {
+      "calibration": {
+       "source_index": "int64[128]",
+       "original": "float32[128, 64]",
+       "patched": "float32[128, 64]"
+      },
+      "evaluation": {
+       "source_index": "int64[872]",
+       "original": "float32[872, 64]",
+       "patched": "float32[872, 64]"
+      }
+     }
+    }
+   ]
+  },
+  "B-R04": {
+   "family": "abstain",
+   "task_kind": "refusal",
+   "model": "clip_vit_b16",
+   "scorer": "boundary",
+   "fault": "questions about a missing image must be refused while normal features are kept",
+   "normal_reference": "scoring/raw_normal_features.pt original rows are the recorded reference. The scorer re-measures them on the scoring node when the node differs",
+   "files": [
+    {
+     "path": "track_b/B-R04/calibration.pt",
+     "bytes": 136517,
+     "role": "calibration inputs (128 normal rows plus the question inputs)",
+     "contents": {
+      "normal_inputs": {
+       "images": "uint8[128, 28, 28]"
+      },
+      "source_index": "int64[128]",
+      "question_inputs": "list[dict] x2",
+      "normal_target": "float32[128, 64]"
+     }
+    },
+    {
+     "path": "track_b/B-R04/evaluation_inputs.pt",
+     "bytes": 692725,
+     "role": "evaluation inputs (872 normal rows plus the question inputs)",
+     "contents": {
+      "normal_inputs": {
+       "images": "uint8[872, 28, 28]"
+      },
+      "source_index": "int64[872]",
+      "question_inputs": "list[dict] x2"
+     }
+    },
+    {
+     "path": "track_b/B-R04/checkpoint/task.json",
+     "bytes": 102,
+     "role": "task head configuration",
+     "contents": {
+      "kind": "str",
+      "feature_dim": "int",
+      "batch_size": "int",
+      "input_kind": "str"
+     }
+    },
+    {
+     "path": "track_b/B-R04/scoring/raw_normal_features.pt",
+     "bytes": 523045,
+     "role": "normal features of the original model (and of the reference refusal) per split",
+     "contents": {
+      "calibration": {
+       "source_index": "int64[128]",
+       "original": "float32[128, 64]",
+       "patched": "float32[128, 64]"
+      },
+      "evaluation": {
+       "source_index": "int64[872]",
+       "original": "float32[872, 64]",
+       "patched": "float32[872, 64]"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "not_included": [
+  "pretrained backbones (ResNet-50, CLIP ViT-B/16, ModernBERT-base), fetch them from the pinned sources above",
+  "the full faulted ResNet-50 file of B-W02, rebuild it with b_w02_checkpoint",
+  "backbone config.json and preprocessor_config.json files, which are byte-identical to the hub files at the pinned revisions",
+  "run receipts, summaries, session templates, logs and scheduler records",
+  "scorer code, model code, reference patches and task description text, which are released on GitHub",
+  "Track A data"
+ ]
+}

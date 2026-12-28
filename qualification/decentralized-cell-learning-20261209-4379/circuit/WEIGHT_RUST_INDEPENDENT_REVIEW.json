@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.research.weight-rust-independent-review.v1",
+  "reviewer": "cells_hia_audit",
+  "result": "no_correctness_or_input_boundary_defect_found_in_reviewed_sources",
+  "sources": [
+    {"path": "/workspace/scratch/4379076ac21a/weight_work/edit_admissibility.rs", "sha256": "27a3fd20f4b40746813d7e47090e80958b15bb187198ee28ed268ac8be713a75"},
+    {"path": "/workspace/scratch/4379076ac21a/weight_work/edit_cli.rs", "sha256": "e1e4c5f82b0147eff657fc129976e72a3e21338142ece8f4efde7ef3976e6932"}
+  ],
+  "method": "Independent source and exact-algebra review. Read existing eight Rust controls and 153-case cross-language harness without rerunning or inflating their execution count.",
+  "checked": [
+    {"area": "rational invariants", "finding": "Rat::new rejects zero denominators and checked-neg/abs overflow, normalizes sign/gcd, and cannot create i128::MIN numerators. solve_edit validates every supplied public Rat representation before private arithmetic. Thus unchecked abs inside mul is unreachable with i128::MIN through the reviewed public solver path."},
+    {"area": "checked arithmetic", "finding": "add and mul return NumericalRange on checked intermediate overflow; division by zero is explicit. Conservative overflow rejection is inconclusive, never an incompatible witness. Inputs like i128::MIN/2 may reject before reducible normalization, which narrows completeness but does not produce a false algebraic decision."},
+    {"area": "shapes and allocation", "finding": "features<=32, total rows<=96, outputs<=16 are checked before concatenation/elimination; features=0, empty edit set, target-count mismatch, zero outputs, ragged matrices and forged rationals reject. rref is called only on nonempty positive-width matrices. Internal dot zip has same-width rows from these invariants."},
+    {"area": "CLI malformed tokens", "finding": "stdin is byte-bounded at 1MiB plus detection byte; invalid UTF-8 rejects. Four usize shapes are mandatory, g+k uses checked_add. Missing scalar, slash-free scalar, extra slash, malformed signed integer, zero denominator and trailing tokens reject. Plus signs, leading zeroes and reducible rational tokens are normalized, not claimed to be canonical wire serialization."},
+    {"area": "incompatibility witness", "finding": "RREF applies identical swaps, divisions and eliminations to A, B and identity transform. A zero bottom row with nonzero B therefore yields c^T A=0 and c^T B!=0 with exact full row/output dimensions. Rank-zero zero-target data yields the zero edit; nonzero target yields a direct contradiction."},
+    {"area": "minimum norm", "finding": "Independent reduced rows H span row(A), constraints are H Delta^T=C. Gram H H^T is positive definite over exact rationals. Successful solve gives Delta^T=H^T(H H^T)^-1 C, satisfies all constraints, and lies in row(A). Any other feasible solution differs in ker(A), orthogonal to this solution, so its squared Frobenius norm adds a nonnegative term. The code's pivoted Gram RREF is full rank on successful arithmetic and returns the multiplier in column order."},
+    {"area": "reported dimensions and norm", "finding": "joint_rank<=features by construction; free_dimensions_per_output=features-joint_rank is the homogeneous solution dimension in fixed coordinates. guard_rank is independently reduced. squared_norm sums exact entries; overflow here is still an error, not a positive admission."},
+    {"area": "transport classification", "finding": "Solver Error prints an explicit 'error <kind>' record and the CLI exits zero. This is intentional structured result transport; downstream must parse the status and cannot use process exit zero as algebraic success. The existing native parser rejects unknown/error result heads."},
+    {"area": "scope", "finding": "Finite guard span, fixed feature coordinates and rational linear readout only. The proof does not establish neural-task retention, encoder compatibility, floating deployment, provenance, authority or useful-work payment."}
+  ],
+  "changes_requested": [],
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "existing_test_counts_reexecuted": false,
+  "formal_machine_checked_proof": false
+}

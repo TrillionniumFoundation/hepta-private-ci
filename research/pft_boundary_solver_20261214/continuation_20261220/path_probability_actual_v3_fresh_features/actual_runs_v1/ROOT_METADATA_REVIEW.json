@@ -1,0 +1,508 @@
+{
+  "schema": "pft.actual-v3.root-metadata-review.v1",
+  "source_commit": "e398b3b60d008d7ec281a48577fdc805ed896707",
+  "source_freeze_sha256": "9ce711d8cd7f2f2a43486d9767d23c9cb8709c5112846bd753e276cfcc3b2ccb",
+  "artifact_index_blob": "f27d83e8cc98a476351f0df285882460cb0ec033",
+  "scope": "Root read all three complete RESULTS, FLOOR_SOLVER and EXECUTION_RECEIPT objects. These are metadata, scalar aggregation and consistency checks, not an independent NPZ reconstruction or new model run.",
+  "raw_npz_members_read_by_this_review": 0,
+  "new_model_runs": 0,
+  "checks": [
+    {
+      "case_id": "case_01",
+      "name": "source_and_freeze_binding",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "result_identity_matches_wrapper",
+      "passed": true,
+      "detail": {
+        "sha256": "7365d23dee0ef3eb551d3e95d017b9aa09ff47db7e078b70c5e5f14dd030ff93",
+        "bytes": 46149
+      }
+    },
+    {
+      "case_id": "case_01",
+      "name": "wrapper_terminal_success",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "no_retry_or_timeout",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "result_complete_integrity",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "fresh_design_acquired_before_solve",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "design_and_independent_parent_features_identical",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "candidate_features_unchanged",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "strict_actual_probability",
+      "passed": true,
+      "detail": {
+        "probability": 0.9500005878882184,
+        "log_probability": -0.05129267555803844
+      }
+    },
+    {
+      "case_id": "case_01",
+      "name": "reported_probability_aggregation",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "greedy_full_sequence_and_eos",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "original_protection_thresholds",
+      "passed": true,
+      "detail": {
+        "max_logit_drift": 0.00000667572021484375,
+        "max_abs_nll_change": 6.981144835549458e-7
+      }
+    },
+    {
+      "case_id": "case_01",
+      "name": "numerical_solver_strict_floor",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "numerical_solver_protection_stationarity_gap",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "same_energy_report",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "full_head_unchanged_during_observation",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "parent_state_and_head_binding",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "complete_state_restoration",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "sources_inputs_model_unchanged",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "observation_not_fit_or_selection",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "observed_nll_worsening_retained",
+      "passed": true,
+      "detail": {
+        "nll_change": 0.39007486106768563,
+        "forward_kl": 0.35979651096175047
+      }
+    },
+    {
+      "case_id": "case_01",
+      "name": "phase_model_counts_match_totals",
+      "passed": true,
+      "detail": {
+        "backbone_calls": 47,
+        "head_calls": 47,
+        "prompts": 212,
+        "input_tokens": 27280
+      }
+    },
+    {
+      "case_id": "case_01",
+      "name": "scope_counters",
+      "passed": true
+    },
+    {
+      "case_id": "case_01",
+      "name": "whole_run_resource_gates",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "source_and_freeze_binding",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "result_identity_matches_wrapper",
+      "passed": true,
+      "detail": {
+        "sha256": "634e43b91b49f21d2a03f1d2575fd6ef90f3e83a7490821e95e6727303ff86df",
+        "bytes": 60746
+      }
+    },
+    {
+      "case_id": "case_02",
+      "name": "wrapper_terminal_success",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "no_retry_or_timeout",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "result_complete_integrity",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "fresh_design_acquired_before_solve",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "design_and_independent_parent_features_identical",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "candidate_features_unchanged",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "strict_actual_probability",
+      "passed": true,
+      "detail": {
+        "probability": 0.9500006131984158,
+        "log_probability": -0.0512926489157422
+      }
+    },
+    {
+      "case_id": "case_02",
+      "name": "reported_probability_aggregation",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "greedy_full_sequence_and_eos",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "original_protection_thresholds",
+      "passed": true,
+      "detail": {
+        "max_logit_drift": 0.000008106231689453125,
+        "max_abs_nll_change": 0.000001091771048455925
+      }
+    },
+    {
+      "case_id": "case_02",
+      "name": "numerical_solver_strict_floor",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "numerical_solver_protection_stationarity_gap",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "same_energy_report",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "full_head_unchanged_during_observation",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "parent_state_and_head_binding",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "complete_state_restoration",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "sources_inputs_model_unchanged",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "observation_not_fit_or_selection",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "observed_nll_worsening_retained",
+      "passed": true,
+      "detail": {
+        "nll_change": 0.7893146475963325,
+        "forward_kl": 0.592587297629189
+      }
+    },
+    {
+      "case_id": "case_02",
+      "name": "phase_model_counts_match_totals",
+      "passed": true,
+      "detail": {
+        "backbone_calls": 79,
+        "head_calls": 79,
+        "prompts": 244,
+        "input_tokens": 31776
+      }
+    },
+    {
+      "case_id": "case_02",
+      "name": "scope_counters",
+      "passed": true
+    },
+    {
+      "case_id": "case_02",
+      "name": "whole_run_resource_gates",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "source_and_freeze_binding",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "result_identity_matches_wrapper",
+      "passed": true,
+      "detail": {
+        "sha256": "6ed19743f9627a80248245ab5897e1a21ad6c216fc70110c54bf74dfbfe081ca",
+        "bytes": 96128
+      }
+    },
+    {
+      "case_id": "case_03",
+      "name": "wrapper_terminal_success",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "no_retry_or_timeout",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "result_complete_integrity",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "fresh_design_acquired_before_solve",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "design_and_independent_parent_features_identical",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "candidate_features_unchanged",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "strict_actual_probability",
+      "passed": true,
+      "detail": {
+        "probability": 0.9500000275039752,
+        "log_probability": -0.051293265435998193
+      }
+    },
+    {
+      "case_id": "case_03",
+      "name": "reported_probability_aggregation",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "greedy_full_sequence_and_eos",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "original_protection_thresholds",
+      "passed": true,
+      "detail": {
+        "max_logit_drift": 0.00000858306884765625,
+        "max_abs_nll_change": 0.0000015200399845483048
+      }
+    },
+    {
+      "case_id": "case_03",
+      "name": "numerical_solver_strict_floor",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "numerical_solver_protection_stationarity_gap",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "same_energy_report",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "full_head_unchanged_during_observation",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "parent_state_and_head_binding",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "complete_state_restoration",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "sources_inputs_model_unchanged",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "observation_not_fit_or_selection",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "observed_nll_worsening_retained",
+      "passed": true,
+      "detail": {
+        "nll_change": 1.030235383547219,
+        "forward_kl": 0.950261594883454
+      }
+    },
+    {
+      "case_id": "case_03",
+      "name": "phase_model_counts_match_totals",
+      "passed": true,
+      "detail": {
+        "backbone_calls": 143,
+        "head_calls": 143,
+        "prompts": 308,
+        "input_tokens": 41536
+      }
+    },
+    {
+      "case_id": "case_03",
+      "name": "scope_counters",
+      "passed": true
+    },
+    {
+      "case_id": "case_03",
+      "name": "whole_run_resource_gates",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "check_count": 72,
+  "rows": [
+    {
+      "case_id": "case_01",
+      "probability": 0.9500005878882184,
+      "logit_drift": 0.00000667572021484375,
+      "protection_nll": 6.981144835549458e-7,
+      "observation_nll_change": 0.39007486106768563,
+      "observation_kl": 0.35979651096175047,
+      "energy": 0.11654764612766008,
+      "installed_energy": 0.11654764646997531,
+      "model_counts": {
+        "backbone_calls": 47,
+        "head_calls": 47,
+        "prompts": 212,
+        "input_tokens": 27280
+      },
+      "design_calls": 10,
+      "process_wall_seconds": 4.629993652924895,
+      "wrapper_wall_seconds": 5.270015093963593,
+      "solver_seconds": 0.07274631806649268,
+      "stationarity": 1.1191840594418216e-11,
+      "relative_gap": 3.149125035878386e-7
+    },
+    {
+      "case_id": "case_02",
+      "probability": 0.9500006131984158,
+      "logit_drift": 0.000008106231689453125,
+      "protection_nll": 0.000001091771048455925,
+      "observation_nll_change": 0.7893146475963325,
+      "observation_kl": 0.592587297629189,
+      "energy": 0.24083329893076866,
+      "installed_energy": 0.24083329933436942,
+      "model_counts": {
+        "backbone_calls": 79,
+        "head_calls": 79,
+        "prompts": 244,
+        "input_tokens": 31776
+      },
+      "design_calls": 18,
+      "process_wall_seconds": 4.4964125629048795,
+      "wrapper_wall_seconds": 5.167595701990649,
+      "solver_seconds": 0.09301566705107689,
+      "stationarity": 2.1006610427349672e-11,
+      "relative_gap": 6.607465498909004e-7
+    },
+    {
+      "case_id": "case_03",
+      "probability": 0.9500000275039752,
+      "logit_drift": 0.00000858306884765625,
+      "protection_nll": 0.0000015200399845483048,
+      "observation_nll_change": 1.030235383547219,
+      "observation_kl": 0.950261594883454,
+      "energy": 0.6415529874704349,
+      "installed_energy": 0.6415529886746539,
+      "model_counts": {
+        "backbone_calls": 143,
+        "head_calls": 143,
+        "prompts": 308,
+        "input_tokens": 41536
+      },
+      "design_calls": 34,
+      "process_wall_seconds": 5.507584679871798,
+      "wrapper_wall_seconds": 6.317072669044137,
+      "solver_seconds": 0.3587228360120207,
+      "stationarity": 5.682738323124e-11,
+      "relative_gap": 1.0300005881536123e-7
+    }
+  ],
+  "pending_candidate_count": 3
+}

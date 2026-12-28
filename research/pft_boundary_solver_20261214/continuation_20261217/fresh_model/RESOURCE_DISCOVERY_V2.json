@@ -1,0 +1,1158 @@
+{
+  "schema": "pft66c.existing-model-data-and-compute-resource-audit.v2",
+  "original_cloud_observation_blob": "3781e2df585309531f9f84dde41862d9880876c9",
+  "fresh_colab_readiness": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-colab-readiness-observation-v2/execution_result.json",
+      "sha256": "159baced7db92e27693aff1408f9826bc22f952b0c6414295063d2b96ad9d7f3",
+      "size": 602,
+      "text": "{\n  \"argv\": [\n    \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"evaluate\",\n    \"--provider\",\n    \"colab\",\n    \"--account\",\n    \"sunfo\",\n    \"--accelerator\",\n    \"cpu\",\n    \"--timeout\",\n    \"30\",\n    \"--json\"\n  ],\n  \"credentials_unchanged\": true,\n  \"elapsed_seconds\": 1.1618831169325858,\n  \"exit_code\": 0,\n  \"kaggle_request_not_retried\": true,\n  \"no_plan_or_execute\": true,\n  \"schema\": \"pft66c.colab-readiness-observation.v2\",\n  \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stdout_sha256\": \"4e2f06374c39473337cf7e29f9201322773fb822791391c3c0bb4fe72d473da7\"\n}\n",
+      "version": "66306:49288831:602:1797568963998908076:1797568963998908076"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-colab-readiness-observation-v2/stdout.json",
+      "sha256": "4e2f06374c39473337cf7e29f9201322773fb822791391c3c0bb4fe72d473da7",
+      "size": 465,
+      "text": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"sunfo\",\"authenticated\":false,\"blockers\":[\"AUTH_KEYRING_LOCKED\"],\"completed_at\":\"2026-12-18T04:42:43.986505+00:00\",\"observed_at\":\"2026-12-18T04:42:42.968888+00:00\",\"provider\":\"colab\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}}],\"elapsed_seconds\":1.018,\"observed_at\":\"2026-12-18T04:42:43.986725+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n",
+      "version": "66306:49288791:465:1797568963998742626:1797568963998742626"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "rog",
+      "original_path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-fresh-forward-inventory-rog-v1/inventory.json",
+      "original_sha256": "8500e0a826a7a5a91bc1ee1283801802be84d9978b9345269429d24ca9d5c369",
+      "original_size": 27434,
+      "interpreters": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.058132922975346446,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/usr/bin/python3\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": false, \"version\": null}, \"numpy\": {\"origin\": \"/usr/lib/python3/dist-packages/numpy/__init__.py\", \"present\": true, \"version\": \"2.3.5\"}, \"safetensors\": {\"origin\": null, \"present\": false, \"version\": null}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": null, \"present\": false, \"version\": null}, \"torch\": {\"origin\": null, \"present\": false, \"version\": null}, \"transformers\": {\"origin\": null, \"present\": false, \"version\": null}}, \"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\"}\n"
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.venvs/rocm10/bin/python",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.06171306222677231,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/home/qian-qi/.venvs/rocm10/bin/python\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": false, \"version\": null}, \"numpy\": {\"origin\": \"/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages/numpy/__init__.py\", \"present\": true, \"version\": \"2.5.2\"}, \"safetensors\": {\"origin\": null, \"present\": false, \"version\": null}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": null, \"present\": false, \"version\": null}, \"torch\": {\"origin\": \"/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages/torch/__init__.py\", \"present\": true, \"version\": \"2.13.0+rocm10.0.0\"}, \"transformers\": {\"origin\": null, \"present\": false, \"version\": null}}, \"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\"}\n"
+        }
+      ],
+      "resources": {
+        "compute_process_name_counts": {
+          "ollama": 1,
+          "python3": 14
+        },
+        "cpu_count": 32,
+        "disk": {
+          "free": 122856947712,
+          "total": 1005867986944,
+          "used": 877874262016
+        },
+        "loadavg": [
+          1.2158203125,
+          37.46484375,
+          74.20361328125
+        ],
+        "memory": {
+          "MemAvailable": "9244548 kB",
+          "MemTotal": "128651320 kB",
+          "SwapFree": "80 kB",
+          "SwapTotal": "8388604 kB"
+        },
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+        "rocm-smi": {
+          "argv": [
+            "/usr/bin/rocm-smi",
+            "--showuse",
+            "--showmeminfo",
+            "vram",
+            "--json"
+          ],
+          "exit_code": 0,
+          "seconds": 0.09720283700153232,
+          "stderr": "",
+          "stdout": "{\"card0\": {\"GPU use (%)\": \"1\", \"VRAM Total Memory (B)\": \"536870912\", \"VRAM Total Used Memory (B)\": \"433590272\"}}\n"
+        }
+      },
+      "task_matches": [
+        {
+          "matches": [
+            {
+              "bytes": 567,
+              "path": "/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1/inputs/config.json",
+              "resolved": "/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1/inputs/config.json"
+            }
+          ],
+          "observed_lines": 1,
+          "root": "/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1",
+          "search": {
+            "argv": [
+              "/usr/bin/rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "-g",
+              "!target/**",
+              "-g",
+              "!.git/**",
+              "-g",
+              "!node_modules/**",
+              "-g",
+              "!vendor/**",
+              "-g",
+              "config.json",
+              "-g",
+              "*.safetensors",
+              "-g",
+              "pytorch_model*.bin",
+              "-g",
+              "*heldout*.json*",
+              "-g",
+              "*held_out*.json*",
+              "-g",
+              "*wikitext*",
+              "-g",
+              "*lambada*",
+              "-g",
+              "*.parquet",
+              "-g",
+              "*.arrow",
+              "/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1"
+            ],
+            "exit_code": 0,
+            "seconds": 0.002409137785434723,
+            "stderr": ""
+          }
+        },
+        {
+          "matches": [
+            {
+              "bytes": 28143920,
+              "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/model.safetensors",
+              "resolved": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/model.safetensors"
+            }
+          ],
+          "observed_lines": 1,
+          "root": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624",
+          "search": {
+            "argv": [
+              "/usr/bin/rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "-g",
+              "!target/**",
+              "-g",
+              "!.git/**",
+              "-g",
+              "!node_modules/**",
+              "-g",
+              "!vendor/**",
+              "-g",
+              "config.json",
+              "-g",
+              "*.safetensors",
+              "-g",
+              "pytorch_model*.bin",
+              "-g",
+              "*heldout*.json*",
+              "-g",
+              "*held_out*.json*",
+              "-g",
+              "*wikitext*",
+              "-g",
+              "*lambada*",
+              "-g",
+              "*.parquet",
+              "-g",
+              "*.arrow",
+              "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624"
+            ],
+            "exit_code": 0,
+            "seconds": 0.0065833579283207655,
+            "stderr": ""
+          }
+        },
+        {
+          "matches": [
+            {
+              "bytes": 698,
+              "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+              "resolved": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json"
+            }
+          ],
+          "observed_lines": 1,
+          "root": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624",
+          "search": {
+            "argv": [
+              "/usr/bin/rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "-g",
+              "!target/**",
+              "-g",
+              "!.git/**",
+              "-g",
+              "!node_modules/**",
+              "-g",
+              "!vendor/**",
+              "-g",
+              "config.json",
+              "-g",
+              "*.safetensors",
+              "-g",
+              "pytorch_model*.bin",
+              "-g",
+              "*heldout*.json*",
+              "-g",
+              "*held_out*.json*",
+              "-g",
+              "*wikitext*",
+              "-g",
+              "*lambada*",
+              "-g",
+              "*.parquet",
+              "-g",
+              "*.arrow",
+              "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624"
+            ],
+            "exit_code": 0,
+            "seconds": 0.005519196856766939,
+            "stderr": ""
+          }
+        }
+      ],
+      "cache_roots": [
+        {
+          "exists": true,
+          "is_dir": true,
+          "match_limit": 200,
+          "matched_lines_observed": 0,
+          "matches": [],
+          "root": "/home/qian-qi/.cache/huggingface/hub",
+          "search": {
+            "argv": [
+              "/usr/bin/rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "-g",
+              "config.json",
+              "-g",
+              "tokenizer.json",
+              "-g",
+              "tokenizer_config.json",
+              "-g",
+              "*.safetensors",
+              "-g",
+              "pytorch_model*.bin",
+              "-g",
+              "*test*.json*",
+              "-g",
+              "*valid*.json*",
+              "-g",
+              "*held*.json*",
+              "-g",
+              "*wiki*.txt",
+              "-g",
+              "*lambada*",
+              "-g",
+              "*.arrow",
+              "-g",
+              "*.parquet",
+              "/home/qian-qi/.cache/huggingface/hub"
+            ],
+            "exit_code": 1,
+            "seconds": 0.01533434190787375,
+            "stderr": ""
+          },
+          "top_level": [
+            ".locks",
+            "datasets--Salesforce--wikitext",
+            "datasets--stanfordnlp--sst2",
+            "version.txt",
+            "version_diffusers_cache.txt"
+          ]
+        },
+        {
+          "exists": true,
+          "is_dir": true,
+          "match_limit": 200,
+          "matched_lines_observed": 6,
+          "matches": [
+            {
+              "bytes": 4700272,
+              "path": "/home/qian-qi/.cache/huggingface/datasets/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/sst2-train.arrow",
+              "resolved": "/home/qian-qi/.cache/huggingface/datasets/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/sst2-train.arrow",
+              "symlink": false
+            },
+            {
+              "bytes": 107008,
+              "path": "/home/qian-qi/.cache/huggingface/datasets/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/sst2-validation.arrow",
+              "resolved": "/home/qian-qi/.cache/huggingface/datasets/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/sst2-validation.arrow",
+              "symlink": false
+            },
+            {
+              "bytes": 217664,
+              "path": "/home/qian-qi/.cache/huggingface/datasets/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/sst2-test.arrow",
+              "resolved": "/home/qian-qi/.cache/huggingface/datasets/stanfordnlp___sst2/default/0.0.0/8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb/sst2-test.arrow",
+              "symlink": false
+            },
+            {
+              "bytes": 11068328,
+              "path": "/home/qian-qi/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+              "resolved": "/home/qian-qi/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-train.arrow",
+              "symlink": false
+            },
+            {
+              "bytes": 1160224,
+              "path": "/home/qian-qi/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-validation.arrow",
+              "resolved": "/home/qian-qi/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-validation.arrow",
+              "symlink": false
+            },
+            {
+              "bytes": 1306200,
+              "path": "/home/qian-qi/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow",
+              "resolved": "/home/qian-qi/.cache/huggingface/datasets/Salesforce___wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-test.arrow",
+              "symlink": false
+            }
+          ],
+          "root": "/home/qian-qi/.cache/huggingface/datasets",
+          "search": {
+            "argv": [
+              "/usr/bin/rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "-g",
+              "config.json",
+              "-g",
+              "tokenizer.json",
+              "-g",
+              "tokenizer_config.json",
+              "-g",
+              "*.safetensors",
+              "-g",
+              "pytorch_model*.bin",
+              "-g",
+              "*test*.json*",
+              "-g",
+              "*valid*.json*",
+              "-g",
+              "*held*.json*",
+              "-g",
+              "*wiki*.txt",
+              "-g",
+              "*lambada*",
+              "-g",
+              "*.arrow",
+              "-g",
+              "*.parquet",
+              "/home/qian-qi/.cache/huggingface/datasets"
+            ],
+            "exit_code": 0,
+            "seconds": 0.0038552628830075264,
+            "stderr": ""
+          },
+          "top_level": [
+            "Salesforce___wikitext",
+            "_home_qian-qi_.cache_huggingface_datasets_Salesforce___wikitext_wikitext-2-raw-v1_0.0.0_b08601e04326c79dfdd32d625aee71d232d685c3.lock",
+            "_home_qian-qi_.cache_huggingface_datasets_stanfordnlp___sst2_default_0.0.0_8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb.lock",
+            "stanfordnlp___sst2"
+          ]
+        },
+        {
+          "exists": true,
+          "is_dir": true,
+          "match_limit": 200,
+          "matched_lines_observed": 0,
+          "matches": [],
+          "root": "/home/qian-qi/models",
+          "search": {
+            "argv": [
+              "/usr/bin/rg",
+              "--files",
+              "--hidden",
+              "--no-ignore",
+              "-g",
+              "config.json",
+              "-g",
+              "tokenizer.json",
+              "-g",
+              "tokenizer_config.json",
+              "-g",
+              "*.safetensors",
+              "-g",
+              "pytorch_model*.bin",
+              "-g",
+              "*test*.json*",
+              "-g",
+              "*valid*.json*",
+              "-g",
+              "*held*.json*",
+              "-g",
+              "*wiki*.txt",
+              "-g",
+              "*lambada*",
+              "-g",
+              "*.arrow",
+              "-g",
+              "*.parquet",
+              "/home/qian-qi/models"
+            ],
+            "exit_code": 1,
+            "seconds": 0.0023734918795526028,
+            "stderr": ""
+          },
+          "top_level": []
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/home/qian-qi/Models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/home/qian-qi/huggingface"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/data/huggingface"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/data/models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/mnt/data/models"
+        }
+      ],
+      "scope": "bounded existing local cache/task-path metadata and module discovery; no whole-machine absence inference; separate fresh resource observation, not replay of any previous unknown job"
+    },
+    {
+      "host": "mac",
+      "original_path": "/Users/qianqi/HeptaRuntimeTasks/pft66c-fresh-forward-inventory-mac-v1/inventory.json",
+      "original_sha256": "a7ecb9a9d8f93a70b57c61618ef1f49e57c5d81ff3b801898dff1d0574cf0033",
+      "original_size": 12503,
+      "interpreters": [
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.047054249997017905,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/opt/homebrew/opt/python@3.14/bin/python3.14\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": true, \"version\": \"0.31.1\"}, \"numpy\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/numpy/__init__.py\", \"present\": true, \"version\": \"2.4.2\"}, \"safetensors\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/safetensors/__init__.py\", \"present\": true, \"version\": \"0.7.0\"}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/tokenizers/__init__.py\", \"present\": true, \"version\": \"0.22.2\"}, \"torch\": {\"origin\": null, \"present\": false, \"version\": null}, \"transformers\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/transformers/__init__.py\", \"present\": true, \"version\": \"5.5.4\"}}, \"python\": \"3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]\"}\n"
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.0449126249877736,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": false, \"version\": null}, \"numpy\": {\"origin\": \"/Users/qianqi/Library/Python/3.9/lib/python/site-packages/numpy/__init__.py\", \"present\": true, \"version\": \"2.0.2\"}, \"safetensors\": {\"origin\": null, \"present\": false, \"version\": null}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": null, \"present\": false, \"version\": null}, \"torch\": {\"origin\": null, \"present\": false, \"version\": null}, \"transformers\": {\"origin\": null, \"present\": false, \"version\": null}}, \"python\": \"3.9.6 (default, Nov 10 2026, 20:15:48) \\n[Clang 21.0.0 (clang-2100.5.3.3)]\"}\n"
+        },
+        {
+          "argv": [
+            "/opt/homebrew/bin/python3",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.0427978340012487,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/opt/homebrew/opt/python@3.14/bin/python3.14\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": true, \"version\": \"0.31.1\"}, \"numpy\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/numpy/__init__.py\", \"present\": true, \"version\": \"2.4.2\"}, \"safetensors\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/safetensors/__init__.py\", \"present\": true, \"version\": \"0.7.0\"}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/tokenizers/__init__.py\", \"present\": true, \"version\": \"0.22.2\"}, \"torch\": {\"origin\": null, \"present\": false, \"version\": null}, \"transformers\": {\"origin\": \"/opt/homebrew/lib/python3.14/site-packages/transformers/__init__.py\", \"present\": true, \"version\": \"5.5.4\"}}, \"python\": \"3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]\"}\n"
+        }
+      ],
+      "resources": {
+        "compute_process_name_counts": {
+          "Ollama": 1,
+          "Python": 21,
+          "cargo": 2,
+          "cargo-nextest": 1,
+          "ollama": 1,
+          "python": 1
+        },
+        "cpu_count": 10,
+        "disk": {
+          "free": 296597069824,
+          "total": 994610155520,
+          "used": 698013085696
+        },
+        "loadavg": [
+          5.90869140625,
+          8.64404296875,
+          12.21728515625
+        ],
+        "memory_total": {
+          "argv": [
+            "/usr/sbin/sysctl",
+            "-n",
+            "hw.memsize"
+          ],
+          "exit_code": 0,
+          "seconds": 0.002038791004451923,
+          "stderr": "",
+          "stdout": "34359738368\n"
+        },
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "vm_stat": {
+          "argv": [
+            "/usr/bin/vm_stat"
+          ],
+          "exit_code": 0,
+          "seconds": 0.002057499994407408,
+          "stderr": "",
+          "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    38472.\nPages active:                                 508339.\nPages inactive:                               620979.\nPages speculative:                            132048.\nPages throttled:                                   0.\nPages wired down:                             259175.\nPages purgeable:                                5278.\n\"Translation faults\":                     4915979591.\nPages copy-on-write:                       383571547.\nPages zero filled:                        2229064650.\nPages reactivated:                          34324413.\nPages purged:                                3212088.\nFile-backed pages:                            673910.\nAnonymous pages:                              587456.\nPages stored in compressor:                  1565606.\nPages occupied by compressor:                 482171.\nDecompressions:                             32382259.\nCompressions:                               35161167.\nPageins:                                   143690111.\nPageouts:                                     504745.\nSwapins:                                        4457.\nSwapouts:                                     109128.\nPages tagged:                                 271281.\nPages tagged resident:                        150062.\nPages tagged compressed:                      121219.\nPages tag-storage:                             65536.\nPages tag-storage holding tags:                 9559.\nPages tag-storage free:                          167.\nPages tag-storage non-tag pageable:            55654.\nPages tag-storage non-tag wired:                 156.\nBytes of compressed tags:                   18115328.\nTagged compressions:                         2191689.\nTagged decompressions:                       1951510.\n"
+        }
+      },
+      "task_matches": [],
+      "cache_roots": [
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/Users/qianqi/.cache/huggingface/hub"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/Users/qianqi/.cache/huggingface/datasets"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/Users/qianqi/models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/Users/qianqi/Models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/Users/qianqi/huggingface"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/data/huggingface"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/data/models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/mnt/data/models"
+        }
+      ],
+      "scope": "bounded existing local cache/task-path metadata and module discovery; no whole-machine absence inference; separate fresh resource observation, not replay of any previous unknown job"
+    },
+    {
+      "host": "ai395",
+      "original_path": "/home/qq/HeptaRuntimeTasks/pft66c-fresh-forward-inventory-ai395-v1/inventory.json",
+      "original_sha256": "ec42073877366905eda3aeb6a0e91bbe1d5ac80538e92965998d440ca7aaea2f",
+      "original_size": 10893,
+      "interpreters": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.042145355604588985,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/usr/bin/python3\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": false, \"version\": null}, \"numpy\": {\"origin\": null, \"present\": false, \"version\": null}, \"safetensors\": {\"origin\": null, \"present\": false, \"version\": null}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": null, \"present\": false, \"version\": null}, \"torch\": {\"origin\": null, \"present\": false, \"version\": null}, \"transformers\": {\"origin\": null, \"present\": false, \"version\": null}}, \"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\"}\n"
+        },
+        {
+          "argv": [
+            "/home/qq/.venvs/rocm10/bin/python",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.05020012240856886,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/home/qq/.venvs/rocm10/bin/python\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": false, \"version\": null}, \"numpy\": {\"origin\": \"/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/__init__.py\", \"present\": true, \"version\": \"2.5.2\"}, \"safetensors\": {\"origin\": null, \"present\": false, \"version\": null}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": null, \"present\": false, \"version\": null}, \"torch\": {\"origin\": \"/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/__init__.py\", \"present\": true, \"version\": \"2.13.0+rocm10.0.0\"}, \"transformers\": {\"origin\": null, \"present\": false, \"version\": null}}, \"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\"}\n"
+        },
+        {
+          "argv": [
+            "/home/qq/venvs/rocm10-pytorch/bin/python",
+            "-c",
+            "import importlib.util,importlib.metadata,json,sys; names=['numpy','torch','transformers','safetensors','tokenizers','datasets','mlx','tensorflow']; result={};\nfor name in names:\n try:\n  spec=importlib.util.find_spec(name); version=importlib.metadata.version(name) if spec else None; result[name]={'present':spec is not None,'origin':spec.origin if spec else None,'version':version}\n except Exception as e: result[name]={'error':type(e).__name__+': '+str(e)}\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'modules':result},sort_keys=True))"
+          ],
+          "exit_code": 0,
+          "seconds": 0.030792451463639736,
+          "stderr": "",
+          "stdout": "{\"executable\": \"/home/qq/venvs/rocm10-pytorch/bin/python\", \"modules\": {\"datasets\": {\"origin\": null, \"present\": false, \"version\": null}, \"mlx\": {\"origin\": null, \"present\": false, \"version\": null}, \"numpy\": {\"origin\": null, \"present\": false, \"version\": null}, \"safetensors\": {\"origin\": null, \"present\": false, \"version\": null}, \"tensorflow\": {\"origin\": null, \"present\": false, \"version\": null}, \"tokenizers\": {\"origin\": null, \"present\": false, \"version\": null}, \"torch\": {\"origin\": null, \"present\": false, \"version\": null}, \"transformers\": {\"origin\": null, \"present\": false, \"version\": null}}, \"python\": \"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\"}\n"
+        }
+      ],
+      "resources": {
+        "compute_process_name_counts": {
+          "ollama": 1,
+          "python3": 9
+        },
+        "cpu_count": 32,
+        "disk": {
+          "free": 38181253120,
+          "total": 1966736678912,
+          "used": 1913538650112
+        },
+        "loadavg": [
+          0.123046875,
+          0.38427734375,
+          1.33203125
+        ],
+        "memory": {
+          "MemAvailable": "33841372 kB",
+          "MemTotal": "128650956 kB",
+          "SwapFree": "70293556 kB",
+          "SwapTotal": "75497464 kB"
+        },
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "rocm-smi": {
+          "argv": [
+            "/usr/bin/rocm-smi",
+            "--showuse",
+            "--showmeminfo",
+            "vram",
+            "--json"
+          ],
+          "exit_code": 0,
+          "seconds": 0.09091537818312645,
+          "stderr": "",
+          "stdout": "{\"card0\": {\"GPU use (%)\": \"0\", \"VRAM Total Memory (B)\": \"536870912\", \"VRAM Total Used Memory (B)\": \"168366080\"}}\n"
+        }
+      },
+      "task_matches": [],
+      "cache_roots": [
+        {
+          "exists": true,
+          "is_dir": true,
+          "root": "/home/qq/.cache/huggingface/hub",
+          "top_level": [
+            "version.txt",
+            "version_diffusers_cache.txt"
+          ]
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/home/qq/.cache/huggingface/datasets"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/home/qq/models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/home/qq/Models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/home/qq/huggingface"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/data/huggingface"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/data/models"
+        },
+        {
+          "exists": false,
+          "is_dir": false,
+          "root": "/mnt/data/models"
+        }
+      ],
+      "scope": "bounded existing local cache/task-path metadata and module discovery; no whole-machine absence inference; separate fresh resource observation, not replay of any previous unknown job"
+    }
+  ],
+  "model_14m": {
+    "repository": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/model.safetensors",
+    "bytes": 28143920,
+    "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "tensor_count": 76,
+    "tensor_dtype": "F16",
+    "current_import_probe": "{\"files\": 833, \"model_sha256\": \"116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1\", \"output\": \"/home/qian-qi/HeptaRuntimeTasks/pft66c-existing-model-detail-rog-v1/model_detail.json\", \"probe\": {\"argv\": [\"/home/qian-qi/.venvs/rocm10/bin/python\", \"-c\", \"import importlib.util,json,sys,torch; names=['pyarrow','pandas','transformers','safetensors','tokenizers']; print(json.dumps({'python':sys.version,'torch':torch.__version__,'hip':torch.version.hip,'cuda_available':torch.cuda.is_available(),'modules':{x:bool(importlib.util.find_spec(x)) for x in names}},sort_keys=True))\"], \"exit_code\": 0, \"stderr\": \"\", \"stdout\": \"{\\\"cuda_available\\\": true, \\\"hip\\\": \\\"7.15.26333\\\", \\\"modules\\\": {\\\"pandas\\\": false, \\\"pyarrow\\\": false, \\\"safetensors\\\": false, \\\"tokenizers\\\": false, \\\"transformers\\\": false}, \\\"python\\\": \\\"3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]\\\", \\\"torch\\\": \\\"2.13.0+rocm10.0.0\\\"}\\n\"}}\n"
+  },
+  "raw_text_pins": [
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/frankenstein.txt",
+      "sha256": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "size": 448885,
+      "version": "66306:47465013:448885:1797243736946954870:1797243736946954870"
+    },
+    {
+      "metadata": {
+        "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gid": 1000,
+        "link_count": 1,
+        "metadata_platform": "linux",
+        "mode": 384,
+        "uid": 1000,
+        "xattr_names": [],
+        "xattr_sha256": {}
+      },
+      "mode": 384,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/time_machine.txt",
+      "sha256": "2892e919000e17c83e1dac51b30f4675db50536b644d7579fe8a89bb399a9bdc",
+      "size": 204384,
+      "version": "66306:47465019:204384:1797243738001990491:1797243738001990491"
+    }
+  ],
+  "model_metadata_originals": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/FROZEN_MANIFEST.json",
+      "sha256": "6879a97fecbf75f2e81ef761aa50667584fca37dce4acc699c70614d0aac9be2",
+      "size": 993,
+      "text": "{\n  \"schema\": \"pft-native-transfer-offline-v2-frozen\",\n  \"frozen_at_utc\": \"2026-12-14T10:25:25.990500+00:00\",\n  \"first_freeze_unchanged\": \"FROZEN_MANIFEST.json\",\n  \"source_files\": {\n    \"run_native_transfer.py\": \"f45312fb9b6f7a6a83df955587bbd96ebd2c14518622baa3a48d89e4380d0e05\",\n    \"native_engine.py\": \"0761e6c75713376060203fadaa9e10862c22c9a331abca190d27530077650823\",\n    \"protocol.json\": \"33c9f5e19917cf2f12dc7347a368dcb8b8f6a7309451fcf1dee6996e0884748d\",\n    \"frozen_selection.json\": \"dd619c6c6b013ece5b453f07c461ed29ef104dcc38ba8e0af1a60053bf6e86a0\",\n    \"prepare_offline_panels.py\": \"7a3f811ebb494660deb501eac2f83d363a19083988af0aa8e4901a21f85dd49d\",\n    \"prepared_data.json\": \"940b229f1c2d84cb607bceeb13ec46ec78c43be6a573cf8aca2074473ded32b0\"\n  },\n  \"request_id\": \"pftnativetransfer14m20261214k065v2\",\n  \"model_evaluations_before_freeze\": 0,\n  \"all_scientific_parameters_unchanged\": true,\n  \"offline_input_sha256\": \"264a00d43c2cb413d2797e9a5dc055fe1c5d19c6a69042c08af762ae0bc4b743\"\n}\n",
+      "version": "66306:47467504:993:1797243967330605503:1797243967330605503"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/downloads.json",
+      "sha256": "d77823b9cbe3366c401f76c89063e5a4d98fee5a57bd8bce9d2fe30854402eca",
+      "size": 952,
+      "text": "[\n  {\n    \"name\": \"model.safetensors\",\n    \"url\": \"https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/model.safetensors\",\n    \"bytes\": 28143920,\n    \"sha256\": \"116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1\"\n  },\n  {\n    \"name\": \"tokenizer.json\",\n    \"url\": \"https://huggingface.co/EleutherAI/pythia-70m/resolve/a39f36b100fe8a5377810d56c3f4789b9c53ac42/tokenizer.json\",\n    \"bytes\": 2113710,\n    \"sha256\": \"c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624\"\n  },\n  {\n    \"name\": \"frankenstein.txt\",\n    \"url\": \"https://www.gutenberg.org/cache/epub/84/pg84.txt\",\n    \"bytes\": 448885,\n    \"sha256\": \"2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42\"\n  },\n  {\n    \"name\": \"time_machine.txt\",\n    \"url\": \"https://www.gutenberg.org/cache/epub/35/pg35.txt\",\n    \"bytes\": 204384,\n    \"sha256\": \"2892e919000e17c83e1dac51b30f4675db50536b644d7579fe8a89bb399a9bdc\"\n  }\n]\n",
+      "version": "66306:47465071:952:1797243743446660928:1797243743446660928"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/models/pythia-14m/config.json",
+      "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "size": 698,
+      "text": "{\n  \"architectures\": [\n    \"GPTNeoXForCausalLM\"\n  ],\n  \"attention_bias\": true,\n  \"attention_dropout\": 0.0,\n  \"bos_token_id\": 0,\n  \"classifier_dropout\": 0.1,\n  \"eos_token_id\": 0,\n  \"hidden_act\": \"gelu\",\n  \"hidden_dropout\": 0.0,\n  \"hidden_size\": 128,\n  \"initializer_range\": 0.02,\n  \"intermediate_size\": 512,\n  \"layer_norm_eps\": 1e-05,\n  \"max_position_embeddings\": 2048,\n  \"model_type\": \"gpt_neox\",\n  \"num_attention_heads\": 4,\n  \"num_hidden_layers\": 6,\n  \"rope_scaling\": null,\n  \"rotary_emb_base\": 10000,\n  \"rotary_pct\": 0.25,\n  \"tie_word_embeddings\": false,\n  \"torch_dtype\": \"float16\",\n  \"transformers_version\": \"4.40.0\",\n  \"use_cache\": true,\n  \"use_parallel_residual\": true,\n  \"vocab_size\": 50304\n}\n",
+      "version": "66306:47989704:698:1797251189909592884:1797251189909592884"
+    }
+  ],
+  "forward_runtime": {
+    "bytes": 13193,
+    "output": "/home/qian-qi/HeptaRuntimeTasks/pft66c-forward-runtime-readonly-v1/compact_inventory.json",
+    "sha256": "3c041e1e1ca54326a1c52130d3948c17f01c91ba2def3dde0647f6558736936e",
+    "summary": {
+      "core_source_and_parity_files": [
+        {
+          "bytes": 9878,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/environment/gpu_preflight.py",
+          "sha256": "c2266e233844ce3fe51149f0e6fbb05c3810c5ebce9d3f80d6eef064f5dd7deb"
+        },
+        {
+          "bytes": 364,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/records/FIRST_REFERENCE_MEMORY.json",
+          "sha256": "fd7ade5c5ada42438f197af9b23abbb66c0e2b73f2b766134baba8f726f91443"
+        },
+        {
+          "bytes": 366,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/records/FIRST_REFERENCE_DERIVATIVE_MEMORY.json",
+          "sha256": "bc33dfda8b53fd30c8589cc32e2aa079dd1ed6d9ec41f4a85c32a38184c8bd7d"
+        },
+        {
+          "bytes": 13921,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/action_algebra_v2.py",
+          "sha256": "f90e1a323f0a97804410cae49d278383329c7a6caa38111b94baea76ed5ad2a9"
+        },
+        {
+          "bytes": 6177,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/evidence/native_tool_contract.py",
+          "sha256": "5b6a7fe714fdd32506707651ee3a98d9e81846e3eaaab4db83bda13d5895f309"
+        },
+        {
+          "bytes": 2034,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/finite_difference_v3.py",
+          "sha256": "e4616c763f62553908e0c506343d7c925f96ec475bc8973ce6c21999e31953af"
+        },
+        {
+          "bytes": 8161,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/test_small_oracles.py",
+          "sha256": "00c668c440b24bd01c57fafe793b887dd076ea092ed899e722552a029b5e350e"
+        },
+        {
+          "bytes": 28014,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/engine_cuda.py",
+          "sha256": "feef3bacf497e9836ca5fe33ed48cc0f54e263f9ad002d0627ac32d57592010a"
+        },
+        {
+          "bytes": 12506,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/selection_and_statistics.py",
+          "sha256": "21563f8fdda4e800692fe984f9d7dcd6d4df16cf5c337f802d3bd216f1f4ab9d"
+        },
+        {
+          "bytes": 12151,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/actions_and_fd.py",
+          "sha256": "49c49849c3c81d455596c010c38a403aa112fac2bb031fab3a290980601376f3"
+        },
+        {
+          "bytes": 19278,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/test_interfaces.py",
+          "sha256": "dd6415153470a10ef9c332933d620622ede243eaed124a85bda278ce41dd7bd2"
+        },
+        {
+          "bytes": 1799,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/attention_precision.py",
+          "sha256": "874ba14fa03fa15813602fc7b2e480f9ca615d6734c99dbe92dbf34e24b5d943"
+        },
+        {
+          "bytes": 16226,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/native_controller.py",
+          "sha256": "65186a44e725f94c67bf3f90fba239a7a0e2c219173fdbadfa7dc57c2391f53a"
+        },
+        {
+          "bytes": 17673,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/native_gradient_engine.py",
+          "sha256": "a0f40a9b874015b69e925ad557ff3d6aeeac9690d22cd7a909de3e670b818b42"
+        },
+        {
+          "bytes": 9998,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/study_common.py",
+          "sha256": "c7b068e330b2d62c9bf1dc86269ea85e3a4f7463ff6723ed8a407b0f2e2bf63c"
+        },
+        {
+          "bytes": 8025,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/build_runtime.py",
+          "sha256": "9f0aaa886ac6bc531bb721812cb9d383127a4e62b7e9c141ba52ec572edfe75c"
+        },
+        {
+          "bytes": 30504,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/verify_native_results.py",
+          "sha256": "89df46b649207539ab9f9baf9edb0c04333878e9fca319e434e47c74b3ec1ca1"
+        },
+        {
+          "bytes": 18427,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/geometry_actions.py",
+          "sha256": "8ee3031b9eee6cf0891c0f8e4216dd75965bcdb0c8042e37be4a95736aa33258"
+        },
+        {
+          "bytes": 11333,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/test_runtime_control.py",
+          "sha256": "3501f7dc030ba76055fda5dd0816d54cda0a71f08248d645cf61c29c2c9ca223"
+        },
+        {
+          "bytes": 23625,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/independent_native_components.py",
+          "sha256": "020a929f608c38d8d623c0a0ed80cfbd960396b2d5ab01d5b07f3d6ab2fcace0"
+        },
+        {
+          "bytes": 1203,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/environment/network_preflight.py",
+          "sha256": "e0436c5f87ede004316cc33f220d69e568489e2c5a56c2eb67875a46e0698d23"
+        },
+        {
+          "bytes": 9878,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/environment/gpu_preflight.py",
+          "sha256": "c2266e233844ce3fe51149f0e6fbb05c3810c5ebce9d3f80d6eef064f5dd7deb"
+        },
+        {
+          "bytes": 7740,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/prepare_inputs.py",
+          "sha256": "f507733b0b68a3e6753482c5463396b7ff22517560dd21f86a67e726b09d72fa"
+        },
+        {
+          "bytes": 14396,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/verify_native_vectors.py",
+          "sha256": "5e8f5c88be6a9925f692f94816e6a52505a5f6d6ca3e98903e76736c8daefd72"
+        },
+        {
+          "bytes": 10180,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/native_rollout.py",
+          "sha256": "ce676d42f4dd58310b34e5ae9953fb485944f9620d9f4f99487a488ea5362520"
+        },
+        {
+          "bytes": 2157,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/generate_tapes.py",
+          "sha256": "486d2434ac3ecd437f84d3477b7cd03c296d7ea1e79224390f04ea9a73a0cc9e"
+        },
+        {
+          "bytes": 23447,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/run_native_gradient_study.py",
+          "sha256": "01fd417080ee7c59cda763b8c8791b5c4f8efdc2b13d11609588070c5813eff6"
+        },
+        {
+          "bytes": 25998,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/core_extracted/source/bootstrap.py",
+          "sha256": "85fa06279d314a57dba1e8b41d81a7a6a08a625c4c939a14e84e6fc46bcd81e0"
+        }
+      ],
+      "dependency_installation": false,
+      "downloads": false,
+      "entrypoint_assignments": [
+        {
+          "dict_keys": null,
+          "length": 116702,
+          "names": [
+            "PAYLOAD"
+          ],
+          "type": "str"
+        },
+        {
+          "dict_keys": null,
+          "length": 64,
+          "names": [
+            "ARCHIVE_SHA256"
+          ],
+          "type": "str"
+        }
+      ],
+      "model_forward_executed": false,
+      "module_probe": {
+        "exit": 0,
+        "stderr": "",
+        "stdout": "{\"filelock\": true, \"fsspec\": true, \"huggingface_hub\": false, \"packaging\": true, \"regex\": false, \"requests\": false, \"safetensors\": false, \"tqdm\": false, \"yaml\": false}\n"
+      },
+      "raw_inventory_sha256": "d4e7275987bd64fa7ad5488e9d76808b4cf09162b58c6f51006aefedd5aa49b8",
+      "schema": "pft66c.existing-forward-runtime-readonly.v1",
+      "selected_core_file_count": 28,
+      "tokenizer_pins": {
+        "tokenizer.json": {
+          "bytes": 2113710,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/tokenizer.json",
+          "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+        },
+        "tokenizer_compatibility/pythia14m_tokenizer.json": {
+          "bytes": 2114042,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/tokenizer_compatibility/pythia14m_tokenizer.json",
+          "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+        }
+      },
+      "wheel_search_error": "rg: /home/qian-qi/HeptaRuntimeTasks/public-process-748da-20261204/list-registry-bridge-controls-v2/008-unreadable-directory/jobs/unreadable: Permission denied (os error 13)\nrg: /home/qian-qi/HeptaRuntimeTasks/public-process-748da-20261204/list-registry-controls-v1/008-unreadable-directory/jobs/unreadable: Permission denied (os error 13)\n",
+      "wheel_search_exit": 2,
+      "wheels": [
+        {
+          "bytes": 3396193,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/granite-e0-521d/hepta-granite-e0-dependencies-rog-521d-20261211-v2/wheels/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "requirements": [
+            "Name: tokenizers",
+            "Version: 0.23.3",
+            "Requires-Dist: huggingface-hub>=0.16.4,<3.0",
+            "Requires-Python: >=3.10"
+          ],
+          "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"
+        },
+        {
+          "bytes": 3396193,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/granite-e0-521d/hepta-granite-e0-dependencies-rog-521d-20261211-v3/wheels/tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "requirements": [
+            "Name: tokenizers",
+            "Version: 0.23.3",
+            "Requires-Dist: huggingface-hub>=0.16.4,<3.0",
+            "Requires-Python: >=3.10"
+          ],
+          "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"
+        },
+        {
+          "bytes": 11993463,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/transformers-4.57.3-py3-none-any.whl",
+          "requirements": [
+            "Name: transformers",
+            "Version: 4.57.3",
+            "Requires-Python: >=3.9.0",
+            "Requires-Dist: filelock",
+            "Requires-Dist: huggingface-hub<1.0,>=0.34.0",
+            "Requires-Dist: numpy>=1.17",
+            "Requires-Dist: packaging>=20.0",
+            "Requires-Dist: pyyaml>=5.1",
+            "Requires-Dist: regex!=2019.12.17",
+            "Requires-Dist: requests",
+            "Requires-Dist: tokenizers<=0.23.0,>=0.22.0",
+            "Requires-Dist: safetensors>=0.4.3",
+            "Requires-Dist: tqdm>=4.27"
+          ],
+          "sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4"
+        },
+        {
+          "bytes": 566094,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/huggingface_hub-0.36.0-py3-none-any.whl",
+          "requirements": [
+            "Name: huggingface-hub",
+            "Version: 0.36.0",
+            "Requires-Python: >=3.8.0",
+            "Requires-Dist: filelock",
+            "Requires-Dist: fsspec>=2023.5.0",
+            "Requires-Dist: packaging>=20.9",
+            "Requires-Dist: pyyaml>=5.1",
+            "Requires-Dist: requests",
+            "Requires-Dist: tqdm>=4.42.1",
+            "Requires-Dist: typing-extensions>=3.7.4.3",
+            "Requires-Dist: hf-xet<2.0.0,>=1.1.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\""
+          ],
+          "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d"
+        },
+        {
+          "bytes": 3274982,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "requirements": [
+            "Name: tokenizers",
+            "Version: 0.22.2",
+            "Requires-Dist: huggingface-hub>=0.16.4,<2.0",
+            "Requires-Python: >=3.9"
+          ],
+          "sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+        },
+        {
+          "bytes": 221738,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/temporal-stem-521d/dependency-cache/fsspec-2026.9.0-py3-none-any.whl",
+          "requirements": [
+            "Name: fsspec",
+            "Version: 2026.9.0",
+            "Requires-Python: >=3.10"
+          ],
+          "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+        },
+        {
+          "bytes": 162475,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/temporal-stem-521d/dependency-cache/filelock-4.2.4-py3-none-any.whl",
+          "requirements": [
+            "Name: filelock",
+            "Version: 4.2.4",
+            "Requires-Python: >=3.11"
+          ],
+          "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e"
+        }
+      ]
+    }
+  },
+  "pythia70m_reconstruction": {
+    "map_sha256": "4ba519505a112b1572059718959cbec7799eee14e50d1fcb537c8fa5f108d70c",
+    "source_sha256": "47f78fdeab79f94742512f55e5553e9baed9edb05923e6b1eb3e9028f9d686df",
+    "required_h5_sha256": "0dd911c96ec03d53d233bbfd3948a54f04cf0dffd2406290e7bae09430d0e47f",
+    "hf_revision": "2ab25ed47af79376eed2baaf8bbb7a192a0c73ff",
+    "model_asset_sha256": "ebfa4e2f18696ebd83716a0d39fe2c025f2ff8483f72a83ca59c475692fc9d15",
+    "caveat": "The stored lossless delta is insufficient without its exact pinned public H5. No reconstruction was executed."
+  },
+  "narrow_pft_index_original": {
+    "eof": true,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/pft66c-narrow-pft-assets-v1/index.json",
+    "sha256": "7a70cc457882a73b97e73e1f45bb1818887da8704c8139f17deacd5783f1d219",
+    "size": 9451,
+    "text": "{\n  \"downloads\": false,\n  \"entrypoint\": {\n    \"embedded\": [],\n    \"imports\": [\n      \"import base64, hashlib, io, json, os, subprocess, sys, zipfile\",\n      \"from pathlib import Path\"\n    ],\n    \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/kaggle_entrypoint_minimal_v3.py\",\n    \"sha256\": \"4e4b762fc57bd2b96ec7e22fdda9685ca9abf6e72d163eecdaffa00a76ebb506\"\n  },\n  \"files\": [\n    {\n      \"bytes\": 15836278,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheelhouse.zip\"\n    },\n    {\n      \"bytes\": 11993463,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/transformers-4.57.3-py3-none-any.whl\"\n    },\n    {\n      \"bytes\": 566094,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/huggingface_hub-0.36.0-py3-none-any.whl\"\n    },\n    {\n      \"bytes\": 3274982,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\"\n    },\n    {\n      \"bytes\": 884450,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1/analytical_stage.zip\"\n    },\n    {\n      \"bytes\": 20428262,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-boundary-tangent-3uikv66z/boundary_qualification_complete_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 105160,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-private-peers-125821d/local.bin\"\n    },\n    {\n      \"bytes\": 2587690,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-minimal-inverse-hz8nm594/stage1_public_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 4078915,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-6d866d-0m3rajcj/endpoint_diagnostic_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 2753586,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-inverse-fz5tet_w/stage1_public_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 108955,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-cell-permutation-nnt0sa3o/permutation_symmetry_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 35213312,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1/inputs/fp16-delta.u4\"\n    },\n    {\n      \"bytes\": 76224,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f/front.bin\"\n    },\n    {\n      \"bytes\": 163584,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f/part.bin\"\n    },\n    {\n      \"bytes\": 163584,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f/received/part_0.bin\"\n    },\n    {\n      \"bytes\": 163584,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f/received/part_1.bin\"\n    },\n    {\n      \"bytes\": 163584,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f/received/part_2.bin\"\n    },\n    {\n      \"bytes\": 105160,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f/local.bin\"\n    },\n    {\n      \"bytes\": 17014647,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624/run02/objects/NATIVE_GRADIENT_CORE.zip\"\n    },\n    {\n      \"bytes\": 86764,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-minimum-samples-dy5j9zvj/minimum_sample_design_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 2783018,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-inverse-fz5tet_w/post_freeze_complete_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 2616629,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-minimal-inverse-hz8nm594/post_freeze_complete_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 4280574,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/native_v4_selected_recovery/run02/objects/native_transfer_results.zip\"\n    },\n    {\n      \"bytes\": 169604,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-tangent-return-2u5yba1p/algebra_and_cost_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 207314,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-cdf-calibration-20261214-065e51657624/inline_training/cdf_training_official_records.zip\"\n    },\n    {\n      \"bytes\": 288469,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-cdf-calibration-20261214-065e51657624/linux_reconstruction/panel_06/pft_calibrated_forecast_06.zip\"\n    },\n    {\n      \"bytes\": 1576700,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/native_v4_selected_recovery/run01/objects/native_transfer_results.zip\"\n    },\n    {\n      \"bytes\": 224869,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-cdf-calibration-20261214-065e51657624/linux_training_reconstruction/panel_07/pft_calibrated_training_07.zip\"\n    },\n    {\n      \"bytes\": 938208,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/native_offline_inputs.zip\"\n    },\n    {\n      \"bytes\": 289169,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-cdf-calibration-20261214-065e51657624/linux_reconstruction/panel_03/pft_calibrated_forecast_03.zip\"\n    },\n    {\n      \"bytes\": 3364102,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-cdf-calibration-20261214-065e51657624/inputs.zip\"\n    },\n    {\n      \"bytes\": 8708965,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-hcsn-noise-5qutx5dm/native_complete_artifacts.tar.gz\"\n    },\n    {\n      \"bytes\": 28143920,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624/offline_v2/model.safetensors\"\n    },\n    {\n      \"bytes\": 33823104,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-native-tangent-7f8_e7qk/qualification_complete_bundle.tar.gz\"\n    },\n    {\n      \"bytes\": 43697853,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-native-tangent-7f8_e7qk/tangent_and_fd_comparison_complete_bundle.tar.gz\"\n    }\n  ],\n  \"limit\": 4000,\n  \"model_forward_executed\": false,\n  \"observed_paths\": 35,\n  \"roots\": [\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-7faa-observe-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-F-7faa-a12\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-envprobe-v1-20261211\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-offline-grams-20261211-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-kaggle-wrapper-source-audit-20261211-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-multilayer-kaggle-v2-20261211\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-multilayer-v2-20261211\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-dependencies-20261211-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-public-source-candidates-20261211-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-terminal-potential-kaggle-qiqian-v1-20261211\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-c152-terminal-potential-kaggle-v1-20261211\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-cdf-calibration-20261214-065e51657624\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-dispatch-diagnostics-20261214-91d79\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-native-peers-f52-ad96f\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-native-transfer-20261214-065e51657624\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-original-core-recovery-20261214-065e51657624\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-private-peers-125821d\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-boundary-tangent-3uikv66z\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-cell-permutation-nnt0sa3o\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-6d866d-0m3rajcj\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-inverse-fz5tet_w\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-endpoint-minimal-inverse-hz8nm594\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-final-synthetic-guards-a320e492cbb21603\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-hcsn-noise-5qutx5dm\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-hcsn-replay-bf5b-kgim0h0n\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-minimum-samples-dy5j9zvj\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-native-tangent-7f8_e7qk\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-reverse-synthetic-lbfu511x\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-synthetic-guards-d7826c09765971e3\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r7-tangent-return-2u5yba1p\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r8-codec-whdnb0sl\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-r8-precision-epc9hc8l\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-single-input-20261213-91d79-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-static-head-20261213-91d79-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft-token-field-20261213-91d79-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-colab-readiness-observation-v2\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-exact-psd-core-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-existing-70m-runtime-index-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-existing-model-detail-rog-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-fresh-forward-inventory-rog-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-narrow-pft-assets-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-native-integration-0a64-v1\",\n    \"/home/qian-qi/HeptaRuntimeTasks/pft66c-original-cloud-ledger-readback-v1\",\n    \"/home/qian-qi/.cache/huggingface/hub\"\n  ],\n  \"roots_count\": 45,\n  \"schema\": \"pft66c.narrow-pft-existing-asset-index.v1\",\n  \"search_exit\": 0,\n  \"search_stderr\": \"\"\n}\n",
+    "version": "66306:49289260:9451:1797569400193070660:1797569400193070660"
+  },
+  "unresolved_readonly_cache_job": {
+    "job_id": "1a2878a8d05-774e-4475",
+    "idempotency_key": "pft66c-readonly-local-dependency-cache-20261217-v1",
+    "request_digest": "2a51bc9bbf0ec487d1c3e182fbf5862a75a7ac22eb58ef46342895ae4534c6df",
+    "observation": "The original readonly cache reply already reported launch_unknown / Remote launch outcome unavailable. Later absent job/output directories do not establish migration, deletion, or nonexecution."
+  },
+  "claims": {
+    "new_model_forward_executed": false,
+    "new_training_executed": false,
+    "model_or_data_downloaded": false,
+    "global_dependencies_modified": false,
+    "heldout_model_outputs_read": false,
+    "standard_current_cpu_loader_qualified": false,
+    "old_cuda_source_is_current_parity": false
+  },
+  "correction": {
+    "prior_blob": "4f21b87161ee4040a8042f07eaf1b95023cd5afd",
+    "incorrect_prior_statement": "Launch returned confirmed",
+    "corrected_statement": "The original readonly cache reply already reported launch_unknown / Remote launch outcome unavailable. Later absent job/output directories do not establish migration, deletion, or nonexecution.",
+    "reason": "The intermediate printed summary omitted launch_state; the complete original reply was subsequently inspected."
+  },
+  "original_unknown_launch_receipts": {
+    "local_dependency_cache_launch": {
+      "job": {
+        "created_unix_ms": 1797570333957,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a2878a8d05-774e-4475",
+        "idempotency_key": "pft66c-readonly-local-dependency-cache-20261217-v1",
+        "launch_error": "Remote launch outcome unavailable",
+        "launch_state": "launch_unknown",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2878a8d05-774e-4475",
+        "request_digest": "2a51bc9bbf0ec487d1c3e182fbf5862a75a7ac22eb58ef46342895ae4534c6df",
+        "request_fingerprint": 3049425799817905000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2878a8d05-774e-4475"
+      },
+      "launch": {
+        "automatic_retry": false,
+        "job_id": "1a2878a8d05-774e-4475",
+        "outcome": "unknown",
+        "reconcile_via": "process_status",
+        "state": "launch_unknown",
+        "status_authoritative": false
+      },
+      "audit_recorded": true
+    },
+    "pypi_metadata_launch": {
+      "job": {
+        "created_unix_ms": 1797570818317,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/bin/sh",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a28791f10d-774e-44c1",
+        "idempotency_key": "pft66c-pythia14m-official-dependency-metadata-20261217-v1",
+        "launch_error": "Remote launch outcome unavailable",
+        "launch_state": "launch_unknown",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a28791f10d-774e-44c1",
+        "request_digest": "b34e77c7a8ccaf638b8e8777557a67eaa9e58ca01406d0cd4d6344db14d17cd4",
+        "request_fingerprint": 12920396080386716000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a28791f10d-774e-44c1"
+      },
+      "launch": {
+        "automatic_retry": false,
+        "job_id": "1a28791f10d-774e-44c1",
+        "outcome": "unknown",
+        "reconcile_via": "process_status",
+        "state": "launch_unknown",
+        "status_authoritative": false
+      },
+      "audit_recorded": true
+    }
+  }
+}

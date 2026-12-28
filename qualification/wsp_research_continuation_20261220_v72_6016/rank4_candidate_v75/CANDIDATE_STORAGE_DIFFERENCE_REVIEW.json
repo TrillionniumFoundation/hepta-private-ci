@@ -1,0 +1,81 @@
+{
+  "all_non_A_tensor_bytes_unchanged": true,
+  "baseline_sha256": "4b519b1bd8c4939810ddf75eab341f0b9c61fcd990d5723762143db22599b306",
+  "candidate_sha256": "d439ed975b4f114675cc7d206ea80abf697ec631e6f1550525008a8159a547d3",
+  "changed_bytes": 12246,
+  "changed_words": 3072,
+  "comparison": "four-byte F32 storage words only, no floating point operations",
+  "header_bytes": 672,
+  "header_unchanged": true,
+  "new_model_or_scientific_computation": 0,
+  "schema": "wsp-fixed-rank4-whole-byte-difference-review-v1",
+  "tensor_rows": [
+    {
+      "changed_F32_words": 0,
+      "elements": 64,
+      "first_changed_index": null,
+      "last_changed_index": null,
+      "shape": [
+        1,
+        64
+      ],
+      "tensor": "model.act_head.2.A"
+    },
+    {
+      "changed_F32_words": 0,
+      "elements": 2,
+      "first_changed_index": null,
+      "last_changed_index": null,
+      "shape": [
+        2,
+        1
+      ],
+      "tensor": "model.act_head.2.B"
+    },
+    {
+      "changed_F32_words": 3072,
+      "elements": 3072,
+      "first_changed_index": 0,
+      "last_changed_index": 3071,
+      "shape": [
+        4,
+        768
+      ],
+      "tensor": "model.scorer.1.A"
+    },
+    {
+      "changed_F32_words": 0,
+      "elements": 16,
+      "first_changed_index": null,
+      "last_changed_index": null,
+      "shape": [
+        4,
+        4
+      ],
+      "tensor": "model.scorer.1.B"
+    },
+    {
+      "changed_F32_words": 0,
+      "elements": 768,
+      "first_changed_index": null,
+      "last_changed_index": null,
+      "shape": [
+        1,
+        768
+      ],
+      "tensor": "model.scorer.3.A"
+    },
+    {
+      "changed_F32_words": 0,
+      "elements": 1,
+      "first_changed_index": null,
+      "last_changed_index": null,
+      "shape": [
+        1,
+        1
+      ],
+      "tensor": "model.scorer.3.B"
+    }
+  ],
+  "whole_size_bytes": 16364
+}

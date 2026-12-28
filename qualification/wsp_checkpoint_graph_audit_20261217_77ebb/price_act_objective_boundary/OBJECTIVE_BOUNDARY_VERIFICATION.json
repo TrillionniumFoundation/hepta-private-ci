@@ -1,0 +1,62 @@
+{
+  "adapter_factor_scalar_count": 2379,
+  "adapter_tensor_shapes": {
+    "model.act_head.2.A": [
+      1,
+      64
+    ],
+    "model.act_head.2.B": [
+      2,
+      1
+    ],
+    "model.scorer.1.A": [
+      2,
+      768
+    ],
+    "model.scorer.1.B": [
+      4,
+      2
+    ],
+    "model.scorer.3.A": [
+      1,
+      768
+    ],
+    "model.scorer.3.B": [
+      1,
+      1
+    ]
+  },
+  "bindings_sha256": "10fde9128c965242ce8a5e91ae3714ced5e04f8c406eba2443ba169b60464d03",
+  "checker_sha256": "3e6920d3354537a5b3e01adee02dd31f2eae9d22ffdb516019986e2bae8da34f",
+  "graph_checks": {
+    "ACT_A_B_only_final_masked_64_columns": true,
+    "ACT_input_pooled_H_plus_four_PRICE_features": true,
+    "ACT_reads_PRICE_confidence_values_through_detach": true,
+    "PRICE_Brier_expression_reads_PRICE_output_only": true,
+    "PRICE_logits_computed_before_ACT": true,
+    "PRICE_unchanged_guard_and_separate_ACT_optimizer_present": true,
+    "new_contract_scope": "PRICE_PREDICTION_ONLY",
+    "removing_only_new_v1_method_recovers_installed_legacy_native_bytes": true,
+    "temperature_unused_in_pinned_raw_forward": true
+  },
+  "installed_source_byte_matches": 6,
+  "limitations": [
+    "Source-specific syntax checks support a manual functional-dependency proof.",
+    "No general hook/side-effect or arbitrary Python alias analysis.",
+    "Original NPZ/adapter bytes were not newly reread in this checker; lineage uses the preserved prior readback.",
+    "No finite-edit numerical experiment was executed; its attempted local checker write was interrupted by executor offline."
+  ],
+  "prior_live_comparison_sha256": "403e2f0329ac98aaa2875da21346695d6286c4308dd39dec603fa614d7ab38f2",
+  "prior_live_evidence_rebound_not_recollected": true,
+  "schema": "heptatrader.price-act.objective-boundary.source-verification.v1",
+  "scope": {
+    "new_market_or_broker_data": false,
+    "new_model_forward": false,
+    "new_native_utility_call": false,
+    "new_quality_result": false,
+    "production_mutations": false,
+    "weights_written": false
+  },
+  "source_files_verified": 8,
+  "status": "PASS"
+}

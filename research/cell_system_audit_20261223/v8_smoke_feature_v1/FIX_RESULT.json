@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.v8-workflow-smoke-feature-fix.v1",
+  "status": "COMMAND_SUCCEEDED_NEEDS_RAW_REVIEW",
+  "returncode": 0,
+  "timed_out": false,
+  "error": null,
+  "original_elapsed_ns": 10435667093,
+  "children_cpu_seconds": 10.377548,
+  "children_peak_rss_kib_not_additive": 274724,
+  "source_before": {
+    "official_artifacts_unchanged": true,
+    "all_prepared_pins_unchanged": true,
+    "files": 11,
+    "head": "d4ea41d2a699c53ae3bae08c78a309ea083b944b"
+  },
+  "source_after": {
+    "official_artifacts_unchanged": true,
+    "all_prepared_pins_unchanged": true,
+    "files": 11,
+    "head": "d4ea41d2a699c53ae3bae08c78a309ea083b944b"
+  },
+  "command": [
+    "/home/alex/.cargo/bin/just",
+    "fix",
+    "--locked",
+    "-p",
+    "codex-v8-poc"
+  ],
+  "prior_attempt": "SMOKE_RESULT.json: exact patched workflow run block passed6 release and6 sandbox cases; published artifact pairs, no new native source build",
+  "test_cases_added": 0,
+  "assertions_disabled": false,
+  "sandbox_disabled": false,
+  "default_features_used": true
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "pft.physical-path-floor.corrected-phase2-costs.v1",
+  "coordinator": {
+    "launch_tool_wall_seconds": 24.215,
+    "controller_wall_seconds": 20.689611239125952,
+    "nonlinear_solver_internal_wall_seconds": 1.1802394271362573,
+    "exec_marker_to_terminal_same_host_clock_seconds": 21.473315954208374,
+    "resource_observation": {
+      "cpu_max": "100000 100000",
+      "memory_max": "1073741824",
+      "nice": 15
+    },
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "MALLOC_ARENA_MAX": "2"
+    }
+  },
+  "download": {
+    "successful_binary_read_tool_wall_sum_seconds": 41.237,
+    "successful_small_file_read_tool_wall_seconds": 3.009,
+    "failed_read_roundtrips": 6,
+    "failed_read_durations_measured": false
+  },
+  "phase2_owners_already_archived_in_original_failure_index": "dda440d1fa2372d99dd58d5be732da01f3d2eafd",
+  "timing_scope": {
+    "solver": "Internal solver wall is a subset of controller wall.",
+    "controller": "run_stage timer starts after module imports; includes registered checks, mathematical stage, final checks and files.",
+    "exec": "Same-target exec marker to authoritative terminal includes module imports but excludes wrapper prechecks and operator dispatch.",
+    "tool": "Client/tool round trips may overlap each other and process execution; do not sum them into a claimed critical path."
+  },
+  "operator_launch_failures": 1,
+  "corrected_launches": 1,
+  "scientific_phase2_executions": 1,
+  "no_end_to_end_training_speedup_claim": true,
+  "wire_framing_bytes_measured": false
+}

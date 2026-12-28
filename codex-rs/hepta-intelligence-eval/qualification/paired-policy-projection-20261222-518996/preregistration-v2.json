@@ -1,0 +1,128 @@
+{
+  "schema": "paired-policy-projection-finite-preregistration-v2",
+  "status": "FROZEN_BEFORE_FIRST_EXECUTION",
+  "source_files": [
+    {
+      "path": "paired_policy_projection.py",
+      "bytes": 2902,
+      "sha256": "f4c5da352bd879075529a6d9ea253157cea9ac78c14dc04c6d7206854311e9f9"
+    },
+    {
+      "path": "finite_projection_experiment.py",
+      "bytes": 18774,
+      "sha256": "2893e2663ff21f94692ce23b9cc32fead38bd96a81f3152a1750961c52a41ef6"
+    },
+    {
+      "path": "GLOBAL_PAIRED_POLICY_CONSTRUCTION_V1_ZH.md",
+      "bytes": 12121,
+      "sha256": "c8fe196d0d760c6d463969548f9e809618b300f6556c71286e0e37f440d35df3"
+    }
+  ],
+  "exhaustive_matrix": [
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "expected_exhaustive_cases": 528163,
+  "q32_stress": {
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      16,
+      128
+    ],
+    "seeds_per_action_count": 32,
+    "bounds_raw": [
+      0,
+      1,
+      33554432,
+      1073741824,
+      2147483648,
+      4294967295,
+      4294967296
+    ],
+    "expected_generated_cases": 1344,
+    "expected_explicit_edges": 6,
+    "generator": "fixed nonrandom LCG plus exact largest-remainder input normalization; not a behavior sampler"
+  },
+  "expected_invalid_inputs": 13,
+  "oracle": "all integer probability compositions checked against exact cross-product constraints, then all feasible L1 distances",
+  "sources_held_unchanged_during_execution": true,
+  "execute_at_most_once_per_actual_admitted_job": true,
+  "on_unknown": "inspect original job; no replacement execution",
+  "cloud_priority": "existing HeptaRuntime Colab qiqian private-input profile first; definite admission failure may use already-authorized bounded ROG fallback",
+  "fixed_profile": {
+    "wall_seconds": 60,
+    "cpu_soft_seconds": 45,
+    "cpu_hard_seconds": 46,
+    "address_space_bytes": 1073741824,
+    "file_bytes": 4194304,
+    "nofile": 64,
+    "core_bytes": 0,
+    "nice": 15,
+    "affinity_count": 1
+  },
+  "native_product_integration": false,
+  "model_or_reward_data": false,
+  "empirical_power_or_throughput_measurement": false,
+  "failure_retention": {
+    "enabled_assertions_required": true,
+    "full_first_caught_exception_context": true,
+    "intentional_recording_fixture_separate_from_math_cases": true,
+    "exact_failure_exported_as": "projection_outcome.json",
+    "second_path": "complete original failure JSON to captured stderr before artifact export",
+    "nonzero_on_failure": true,
+    "forced_termination_or_artifact_io_failure_not_claimed_capturable": true,
+    "total_registered_artifact_bytes_limit": 65536
+  },
+  "prior_v1": {
+    "execute_submitted": false,
+    "request_id": "paired-projection-v1-20261221-518996-ca0fa55e",
+    "old_lease_until_utc": "2026-12-22T07:25:55.845734Z",
+    "old_plan_not_modified": true,
+    "reason_for_revision": "complete first-exception retention and output envelope; mathematical module, oracle inputs and all numeric thresholds unchanged"
+  }
+}

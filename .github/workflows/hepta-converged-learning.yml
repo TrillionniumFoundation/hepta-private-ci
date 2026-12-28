@@ -5,6 +5,15 @@ on:
   # aggregate checks. Deep qualifications remain reusable and manually runnable.
   workflow_call:
   workflow_dispatch:
+    inputs:
+      pft_exact_psd_fixtures:
+        description: Run frozen PFT exact-PSD ingress qualification and retain post-test fixes
+        type: boolean
+        default: false
+      pft_charpoly_psd_fixtures:
+        description: Run original exact-PSD fixtures and proofless characteristic-polynomial fixtures
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -193,6 +202,31 @@ jobs:
         if: steps.execution.outputs.run_native == 'true'
         working-directory: codex-rs
         run: cargo clippy --locked -p codex-hepta-learning-ledger -p codex-hepta-learning-artifacts -p codex-hepta-intelligence-eval -p codex-hepta-neuron -p codex-hepta-ndu -p codex-hepta-shadow-qualification --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+      - name: PFT PSD archived-activation qualification
+        id: pft_exact_psd
+        if: github.event_name == 'workflow_dispatch' && (inputs.pft_exact_psd_fixtures || inputs.pft_charpoly_psd_fixtures) && steps.execution.outputs.run_native == 'true'
+        shell: bash
+        env:
+          PFT_CHARPOLY_REQUESTED: ${{ inputs.pft_charpoly_psd_fixtures }}
+        run: |
+          set -euo pipefail
+          pft_profile_args=()
+          if [ "$PFT_CHARPOLY_REQUESTED" = true ]; then
+            pft_profile_args+=(--charpoly)
+          fi
+          python3 .github/scripts/run_pft_exact_psd_qualification.py \
+            --repository "$GITHUB_WORKSPACE" \
+            --source-sha "$SOURCE_SHA" \
+            --output "$RUNNER_TEMP/pft-exact-psd-native" \
+            "${pft_profile_args[@]}"
+      - name: Retain PFT inputs, native receipts, and post-test source changes
+        if: always() && github.event_name == 'workflow_dispatch' && (inputs.pft_exact_psd_fixtures || inputs.pft_charpoly_psd_fixtures) && steps.pft_exact_psd.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pft-exact-psd-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          path: ${{ runner.temp }}/pft-exact-psd-native/
+          if-no-files-found: error
+          retention-days: 7
       - name: Unmodified source
         if: always()
         shell: bash

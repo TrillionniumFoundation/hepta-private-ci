@@ -1,0 +1,101 @@
+{
+  "schema": "pft.functional-kl-actual-author-static-review.v1",
+  "scope": "Implementation-time static review and AST/hash checks only; coordinator independent review and the unique mock execution remain pending.",
+  "actual_model_runs": 0,
+  "actual_solver_runs": 0,
+  "mock_group_executions": 0,
+  "AST_parsed": [
+    "actual_support.py",
+    "actual_arm.py",
+    "run_actual_model.py",
+    "execute_registered_actual.py",
+    "run_mock_review.py",
+    "prepare_transfer_inputs.py"
+  ],
+  "source_sha256": {
+    "actual_support.py": "e548db864558d0855a2e6c744a0064e2f0c3bbc791e3bd275414b241f4d57307",
+    "actual_arm.py": "618a4647c4015f35deed7548867fb89c56550677bd264739075c5f361deab911",
+    "run_actual_model.py": "5259b0c1e4e4debacc622f06159eb93bd0c0f3d0c5f28c8fc0ad0301fe6bbdef",
+    "execute_registered_actual.py": "d773dc7a4069c38b1a653ceb05dd806bb5f8dd086dc911534093247e3a3f498e",
+    "run_mock_review.py": "8f0e19a2eeb37a12eccc1480ad4612cf0a5e72b8b76c3b3d172d41a42a91de1b",
+    "prepare_transfer_inputs.py": "92bf8152cd8be84426875c4f740dc4365665a02d322f6604b7b35eb21163b000",
+    "PROTOCOL.json": "638fb1b06cc291cd250a2e2362d673c20dd8d1fcb774e43afe312973a6a70e69",
+    "MOCK_PROTOCOL.json": "db83609406cee8ae79cd77333d66754c52e9001adbc1125901bc0b1e5061d14c",
+    "README.md": "bcf31d84e55892f64f4b9554c425c1716ab8b4a9eab75405642513d18ec362d7",
+    "DATA_PROTOCOL.json": "1a65a243836ca825f3de1db35a23081c89c089e50d4911891d9c9e75fd227746",
+    "DATA_SOURCE_FREEZE.json": "eb11e526a5f6b42b38d415b3d47aa509a4305cc04cd59c85c52a4c4a6e507e9f",
+    "SOURCE_ASSEMBLY_LOG.json": "53d2c38dd853e72c1b16a158cfe6eff86769208b91b3ee275fa02a73434c3ebb"
+  },
+  "confirmed_contracts": [
+    "Fixed kappa=[0,0.1,1,10]; primary index3 kappa10; rho0.95 unchanged.",
+    "Fresh current-parent H/P/R and full sealed head form both F64 proxy logits.",
+    "Calibration labels are never arguments to solve_functional_kl_floor.",
+    "Four independent solves from zero; no cross-arm warm-start interface.",
+    "Disk seal binds caller records and every report/proposal before transfer-member access.",
+    "All-four numerical rejection emits four results, no installation and no transfer read.",
+    "Independent parent F32 feature and logit words must equal design before first transfer read.",
+    "One shared complete parent transfer baseline; every accepted arm reports all four panels.",
+    "Complete parent snapshot restoration and head/non-head byte checks on every path.",
+    "Exact reconstruction hash and uint32-word comparisons; failed compact encoding preserves full candidate.",
+    "TimeoutError, KeyboardInterrupt and SystemExit propagate after restoration/evidence; failed restoration/evidence aborts later arms.",
+    "Matching solver traceback frames preserve already-created partial reports for timeout and unexpected exceptions.",
+    "Every phase retains wall/CPU/model-count deltas even on failure.",
+    "Scientific success is separate from process completion and from all-arm observation completion.",
+    "Source/input/model hashes are checked before and after; missing self-freeze at end becomes a retained integrity error.",
+    "Torch/BLAS2, interop1 were clarified before any model or mock run; no precision flag changes."
+  ],
+  "coordinator_prefreeze_review_correction": {
+    "issue": "Planned installed_rows alone did not establish actual bytes after a partial write.",
+    "resolution": "Added independent bounded observed_writable_rows_before_restore before rollback. Existing partial-install group writes one of two nonzero planned coordinates, compares actual against plan and parent, verifies full rollback, and injects readback failure without blocking restoration.",
+    "mock_group_count_unchanged": 20,
+    "mock_executions_before_correction": 0
+  },
+  "material_helper_corrections": [
+    "TimeoutError no longer becomes a recoverable ordinary arm failure.",
+    "Seal verification compares in-memory records as well as disk hashes.",
+    "Encoding includes explicit reconstructed full SHA256.",
+    "Partially completed encoding/feature identity receipts survive a later metric failure.",
+    "Planned row values are identified explicitly; actual writable head rows are independently read before full restoration even after a partial installation.",
+    "Readback failure is recorded and never prevents restoration; interrupted readback propagates after restoration.",
+    "Evidence/restoration failure forbids later arms."
+  ],
+  "mock_groups": [
+    "ordering_success",
+    "all_numeric_rejected",
+    "mixed_numeric_rejections",
+    "interruptions_after_install",
+    "partial_installation",
+    "nonhead_and_buffer_mutation",
+    "candidate_feature_mismatch",
+    "frozen_word_mismatch",
+    "partial_metrics_evidence",
+    "restoration_failure_stops",
+    "in_memory_seal_mutation",
+    "sealed_file_mutations",
+    "compact_roundtrip_signed_zero",
+    "phase_failure_cost",
+    "independent_parent_mismatch",
+    "interrupted_numerical_trace",
+    "ordinary_numeric_exception",
+    "evidence_failure_stops",
+    "incomplete_snapshot_rejection",
+    "transfer_bytes_changed"
+  ],
+  "old_input_archive_restored_from": {
+    "commit": "c1a2aeec7be66c5726191df978905799face5cf8",
+    "git_blob_sha": "f8ceafca12b46f618e47ff536256a70e57f4699b",
+    "sha256": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+    "bytes": 25058,
+    "npz_member_reads_during_restoration": 0
+  },
+  "remaining_gates": [
+    "Coordinator independent source review and publication.",
+    "One frozen mock run with all first-attempt failures retained.",
+    "Selected ROG complete source/input/model preflight before coordinator-authorized actual launch."
+  ],
+  "limitations": [
+    "Mock success would not establish actual model results or scientific solver quality.",
+    "Old64 is exposed development calibration; new32 is deterministic transfer observation without iid/pretraining-unseen claim.",
+    "No whole-model recovery, physical owner/decentralization, HIA-native execution, or general-quality claim."
+  ]
+}

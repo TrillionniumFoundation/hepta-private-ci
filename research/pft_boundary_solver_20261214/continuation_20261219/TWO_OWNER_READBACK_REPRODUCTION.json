@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.pft.two-owner-independent-readback-reproduction.v1",
+  "passed": true,
+  "checks": {
+    "RESULTS_SUMMARY.json": {
+      "all_semantic_fields_equal": true,
+      "excluded_generated_fields": [
+        "completed_record_at_utc"
+      ],
+      "retained_sha256": "e1dc6289e77a3055903ee4478e3f7c1405918b81f2311d657db0074cdbf9419d"
+    },
+    "TRANSFER_ACCOUNTING.json": {
+      "all_semantic_fields_equal": true,
+      "excluded_generated_fields": [],
+      "retained_sha256": "91da56404181b3f2a270acf5e0b7891315fe9266dd2916ee82f1eb9360c36e3a"
+    }
+  },
+  "source_sha256": "194cb95cc3f5b550a7ecb319a9b57248a80bf33f23dbc11b209bcf55a27fa419",
+  "scope": "Local reconstruction from retained request/response bytes into a fresh temporary output directory; no remote requests, model calls, NPZ loading or numeric owner/SPD rerun. Private retained inputs are required.",
+  "remote_jobs_started": 0,
+  "original_public_files_modified": false
+}

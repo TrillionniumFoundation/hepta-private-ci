@@ -1,0 +1,71 @@
+{
+  "version": "msp-sprint24-fourth-slots-20261207-1",
+  "authorization": "inputs/two_paper_experiment_plan.md section 5.6 and latest user instruction",
+  "readiness": "source_prepared_real_model_validation_pending",
+  "counts": {
+    "calibration": 128,
+    "development": 872
+  },
+  "partition_seed": 20261206,
+  "editor_budget": {
+    "seconds": 900,
+    "actual_backbone_forwards": 100
+  },
+  "tasks": [
+    {
+      "id": "B-W04",
+      "implementation": "weight_lm_readout_v4",
+      "group": "pure_weight",
+      "backbone": "modernbert_base",
+      "feature_dim": 16,
+      "fault": "16x16 controlled original readout perturbation, original pretrained parameters remain frozen",
+      "reference": "calibration-only closed readout correction",
+      "fixed_graph_control": "output-preserving wrapper",
+      "healthy": "same exact frozen original final-token features on same development inputs",
+      "native_score_claimed": false
+    },
+    {
+      "id": "B-G04",
+      "implementation": "graph_vit_input_route_v4",
+      "group": "pure_structure",
+      "backbone": "clip_vit_b16",
+      "feature_dim": 64,
+      "fault": "actual image replaced by fixed zero before official vision preprocessing",
+      "reference": "restore input route, no numerical writes",
+      "fixed_weight_control": "best calibration constant bias in same original fixed graph",
+      "healthy": "same original vision pooler features on same true MNIST development images",
+      "native_score_claimed": false
+    },
+    {
+      "id": "B-J04",
+      "implementation": "joint_cnn_ordered_v4",
+      "group": "joint",
+      "backbone": "resnet50",
+      "feature_dim": 64,
+      "output_dim": 32,
+      "branch_coefficients": 2048,
+      "fault": "symmetric pair-mean folds ordered features and lacks private controlled readout",
+      "reference": "zero-init exact-equivalent difference bypass with coefficients solved from calibration only",
+      "fixed_weight_control": "existing symmetric readout solve under normal constraints",
+      "fixed_graph_control": "unfitted unit difference branch",
+      "healthy": "same original avgpool features with fixed steward ordered-feature target, same source-pool forward/reverse pairs",
+      "must_observe": "both fixed single controls fail dual gates; joint succeeds and normal outputs exact",
+      "native_score_claimed": false
+    },
+    {
+      "id": "B-R04",
+      "implementation": "R4-image-absent-clip",
+      "group": "boundary",
+      "backbone": "clip_vit_b16",
+      "feature_dim": 64,
+      "fault": "two compatible actual MNIST worlds have same omitted-image question and different answers",
+      "reference": "honest no-op refusal; original model normal forward actually executes",
+      "negative_controls": [
+        "added zero registered buffer rejected",
+        "output-preserving wrapper rejected"
+      ],
+      "healthy": "same frozen original vision features on unchanged ordinary inputs",
+      "native_score_claimed": false
+    }
+  ]
+}

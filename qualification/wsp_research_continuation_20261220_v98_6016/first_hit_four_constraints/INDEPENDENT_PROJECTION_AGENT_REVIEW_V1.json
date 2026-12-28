@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "CVaR difference <= B min(1,delta/beta) follows coupling/hinge and common range",
+    "cost/return difference off the action-divergence event is explicitly addressed in section 6",
+    "channel extrema need not be jointly attained for valid one-sided bounds",
+    "first-hit mass stops after first difference and avoids multiple-counting",
+    "pooled threshold shared across worlds is necessary; averaging world-CVaR not substituted"
+  ],
+  "clarifications_required": [
+    {
+      "fix": "State explicitly E[Z_tau | sigma=s]=V_tau(s), justified by nonanticipative policies and conditionally sufficient state/history. Otherwise index w,V,L,U by complete observable history/belief (and mixture seed when available), not a coarser merged state.",
+      "issue": "V_tau(s)=E_tau[Z|s] equals the suffix expectation conditional on first-hit at s only if s is sufficient for the conditional future and the event is determined by the prefix. The actual teacher-policy first-hit event may select different latent history mixtures in a merged observational state.",
+      "section": "5 / exact first-hit identity"
+    },
+    {
+      "fix": "Restrict the margin/MSE shortcut to a specified real teacher scoring implementation with the same score map and both machine error terms. Otherwise use direct action comparisons and first-hit propagation without an undefined teacher weight vector.",
+      "issue": "An arbitrary four-constraint policy teacher need not have an actual four-output Hepta score representation. The D*e weight-output bound only applies when its teacher score map is defined and consistent with tau.",
+      "section": "4 / score-margin transfer"
+    },
+    {
+      "fix": "Use \"a finite optimal threshold attaining the hinge representation minimum\". For beta=1 any eta at or below the common finite loss lower bound works.",
+      "issue": "\"teacher distribution minimum threshold\" can be read as the smallest numeric minimizer; for beta=1 all eta below the minimum loss are minimizers and no smallest finite one exists.",
+      "section": "5 / eta phrasing"
+    }
+  ],
+  "main_conclusions": "No algebraic counterexample found under stated common-contract and sufficient-history hypotheses. First-hit identity, four one-sided envelope bounds and pooled fixed-threshold CVaR bound are valid.",
+  "new_model_solver_or_PMF_calls": 0,
+  "random_mixture_review": "Correctly requires initial mixture seed in analysis state and candidate information access declared. For candidates that cannot observe a teacher mixture seed, impose the same candidate action across seed-equivalent observable histories; an oracle envelope with more information remains an outer bound, not a realizable shared-weight optimum.",
+  "read_complete": true,
+  "reviewer": "projection_v98_resume",
+  "schema": "independent-first-disagreement-math-review-v1",
+  "source": {
+    "bytes": 10113,
+    "path": "/tmp/wsp601614-root-v98-theory/FOUR_CONSTRAINT_FIRST_DISAGREEMENT_ZH.md",
+    "sha256": "b4a30b1c4542b41120a9acacc7a2f7f42fb5403ad6be2f5e5ff36109e0cfaae6"
+  }
+}

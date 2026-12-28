@@ -1,0 +1,40 @@
+{
+  "schema": "wsp.scan.external.observations.v1",
+  "observed_clock": "America/New_York",
+  "official_plan": {
+    "5": {
+      "at_utc": "2026-12-15T02:44:50.647Z",
+      "lines": [
+        "original_lookup 5 2 None REQUEST_NOT_FOUND",
+        "free_resource_candidates 1 [['EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING'], ['ACCOUNT_OR_REQUEST_BUSY'], []]",
+        "free_tier True zero_paid_and_rate True idle True",
+        "plan 0 PLANNED None",
+        "execute 0 RECONCILIATION_REQUIRED None None",
+        "collect 0 COLLECTED None True"
+      ]
+    },
+    "6": {
+      "at_utc": "2026-12-15T02:45:22.613Z",
+      "lines": [
+        "original_lookup 6 2 None REQUEST_NOT_FOUND",
+        "free_resource_candidates 2 [['EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING'], [], []]",
+        "free_tier True zero_paid_and_rate True idle True",
+        "plan 0 PLANNED None",
+        "execute 0 RECONCILIATION_REQUIRED None None",
+        "collect 2 None COLAB_ADAPTER_OPERATION_FAILED None",
+        "pending_or_error"
+      ]
+    }
+  },
+  "official_inspect_before_collect": [
+    "d174d20f REMOTE_TERMINAL 2026-12-15T02:46:12.553910+00:00",
+    "d3975eea COLLECTED 2026-12-15T02:44:50.628786+00:00",
+    "f9b56c50 REQUEST_NOT_FOUND None"
+  ],
+  "cpu_initial_progress_only": [
+    "3 training:experience65:program_mask_257:0.1 7 108.9 [(0.1, 30, 0, 997, 2.8), (0.1, 100, 0, 997, 8.6)]",
+    "5 training:rules1024_plus_experience65:full:0.01 1 46.1 [(0.01, 10, 0, 0, 23.4)]",
+    "6 training:rules1024_plus_experience65:program_mask_257:0.0001 2 76.7 [(0.0001, 10, 0, 997, 13.0), (0.0001, 30, 0, 997, 49.0)]",
+    "7 training:rules1024_plus_experience65:program_mask_257:0.01 2 84.2 [(0.01, 10, 1781, 993, 17.5), (0.01, 30, 2254, 997, 56.1)]"
+  ]
+}

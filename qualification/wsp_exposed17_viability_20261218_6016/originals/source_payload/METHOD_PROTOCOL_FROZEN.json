@@ -1,0 +1,174 @@
+{
+  "execution_root_proposed": "/tmp/wsp601614-exposed17-viability-20261218-v1",
+  "implementation_gate": "An implementation source/launcher manifest implementing this exact method and all fixed input pins must be separately reviewed and pinned before a single launch.",
+  "input_manifest": {
+    "bytes": 28788,
+    "path": "INPUTS_FROZEN.json",
+    "sha256": "c450e493d19c511ce5672828c7534ad112c6382850ea52c0978620fd092228e7"
+  },
+  "laws": [
+    "independent",
+    "learned"
+  ],
+  "max_world_states": 752,
+  "method": {
+    "allowed_masks": {
+      "S": "saved joint_safe_mask",
+      "SQ": "saved joint_Q_safe_mask = joint_safe_mask AND saved fixed-B pointwise Q mask"
+    },
+    "boolean_worlds_expected": {
+      "S": [],
+      "SQ": [
+        "iid_25",
+        "iid_26",
+        "iid_28"
+      ]
+    },
+    "branch_order": [
+      "GLOBAL_NONEMPTY: if every state allowed mask is nonzero, reuse finite-DAG induction K=all states; eligible masks are the original allowed masks. This branch always precedes root terminal choice.",
+      "ROOT_TERMINAL: only when GLOBAL_NONEMPTY is false and root allows at least one of0/4/5, assert both original law successor rows empty, choose smallest allowed fixed action. New policy differs from BP4 only at root; closure={root}; no full-state viability/value claim.",
+      "BOOLEAN_RECURRENCE: otherwise compute K in reverse original state order, with eligible actions a in allowed(s) whose entire positive-support union is in K. Empty successor condition is true. If root outside K, emit complete rejection witnesses and no policy or value DP."
+    ],
+    "deduplication": "Within the same world only, when two modes produce byte-identical full policy vectors, evaluate once for each original law and bind the other mode to the exact same result files. Require raw byte equality as well as SHA equality. No cross-world reuse.",
+    "freeze_before_value": "Freeze all produced full policy byte vectors, method branch, input bindings, closures and SHA256 identities in one ALL_POLICIES_FROZEN manifest before any new value DP. No candidate changes after any new value result.",
+    "frozen_failure_behavior": "Any hash/schema/budget/proof violation fails closed; preserve partial results. No alternative root action, policy rule, data subset, retry or changed budget after observing values.",
+    "global_nonempty_proof_reuse_expected": {
+      "S": [
+        "iid_00",
+        "iid_07",
+        "iid_25",
+        "iid_26",
+        "iid_28",
+        "iid_32",
+        "iid_37",
+        "iid_41",
+        "iid_43",
+        "iid_49",
+        "iid_63",
+        "ood_17",
+        "ood_39",
+        "ood_52"
+      ],
+      "SQ": [
+        "iid_00",
+        "iid_07",
+        "iid_32",
+        "iid_37",
+        "iid_41",
+        "iid_63",
+        "ood_17",
+        "ood_39",
+        "ood_52"
+      ]
+    },
+    "law_specific_closures": "Compute supports separately under each original law for each unique complete policy. Confirm each is a subset of the union closure; report exact equality or enlargement. The union is a support object, not a probability law.",
+    "policy_selection": "For GLOBAL_NONEMPTY/BOOLEAN, initialize full uint8 vector to frozen BP4 actions. Start at root, and at each newly reachable state retain BP4 if it belongs to the eligible mask; otherwise choose the smallest eligible action index. Expand all strictly positive successors from both laws. Closure is finite and deterministic; off-closure policy stays BP4. No Hamming/norm/value optimality claim. ROOT_TERMINAL uses its separately predeclared rule.",
+    "root_terminal_expected": {
+      "S": {
+        "iid_17": 4,
+        "iid_60": 5,
+        "ood_51": 0
+      },
+      "SQ": {
+        "iid_17": 4,
+        "iid_43": 5,
+        "iid_49": 5,
+        "iid_60": 5,
+        "ood_51": 5
+      }
+    },
+    "support_audit": "For every legal state/action compare the sets of strictly positive-probability successor indices under the two original laws. Terminal actions0/4/5 must have no successors. Record complete difference cases and global equality. Never combine probabilities or fees across laws.",
+    "value_evaluator": "Reuse original fixed_value_core.prepare_law/evaluate unchanged, source SHA pinned. Exact binary64-word Fractions, exact normalized masses and edge-specific fees. At most68 fixed-policy value passes and29780 state updates, counted as NEW DP.",
+    "value_gate": "For each original law and every state in the candidate union closure, require new exact value>=saved L_l and saved e_l(s,pi(s))>=0. Require root value>=L_l(root). Publish all exact suffix values, closure witnesses, root differences versus L and original BP4, even on failure. No guarantee asserted for off-closure states."
+  },
+  "modes": [
+    "S",
+    "SQ"
+  ],
+  "new_cost_caps": {
+    "Boolean_DAG_passes": 3,
+    "Boolean_state_updates": 1161,
+    "fixed_law_value_DP_passes": 68,
+    "fixed_law_value_state_updates": 29780,
+    "full_policy_words": 14890,
+    "global_domain_existence_proof_reuses": 23,
+    "mode_policy_records": 34,
+    "new_Actor": 0,
+    "new_backward": 0,
+    "new_entropy": 0,
+    "new_head": 0,
+    "new_native": 0,
+    "new_optimizer": 0,
+    "new_weight_edit": 0,
+    "new_worlds": 0,
+    "raw_all_action_edge_records": 16104,
+    "raw_law_graph_preparations": 34,
+    "root_terminal_existence_witnesses": 8,
+    "separate_fixed_law_support_traversals": 68,
+    "state_action_two_law_support_comparisons": 27891,
+    "union_support_closure_traversals": 34,
+    "unique_policy_vectors": 34
+  },
+  "numeric_profile": {
+    "byteorder": "little",
+    "flags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "float_mant_dig": 53,
+    "new_BLAS_NumPy_Torch_Actor_execution": false,
+    "python_executable": {
+      "bytes": 8014048,
+      "path": "/usr/bin/python3.12",
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    }
+  },
+  "objective": "Produce deterministic finite-graph policy witnesses for two original fixed-law envelopes, plus full reachable closures and exact fixed-law values. No neural checkpoint or shared-Q feasibility claim.",
+  "parent_diagnostic_protocol_sha256": "189db196d416d87d93543533011683e28ee954718335705ba1d6ebe1cf367940",
+  "parent_diagnostic_result_sha256": "0967d463462058c98e310d6a61c0e3ffcc133c04afb4078bd37c845f323638da",
+  "preparation_execution_counts": {
+    "new_Actor": 0,
+    "new_Boolean_DP": 0,
+    "new_graph_parse": 0,
+    "new_launch": 0,
+    "new_policy_selection": 0,
+    "new_value_DP": 0
+  },
+  "resource_proposal": {
+    "AS_bytes": 536870912,
+    "CPU_affinity": [
+      0
+    ],
+    "CPU_hard_seconds": 30,
+    "all_outputs_max_bytes": 67108864,
+    "automatic_retry": false,
+    "platform": "desktop isolated original saved-data directory; no new cloud runtime allocated",
+    "platform_reason": "Original immutable3MB inputs already present. Current cloud route qualification has not supplied a complete matching independent-input contract; this bounded exact arithmetic task preserves originals. No current ready=true claim.",
+    "single_output_max_bytes": 16777216,
+    "single_process": true,
+    "thread_env_all_one": true,
+    "wall_hard_seconds": 60
+  },
+  "reuse_source": {
+    "bytes": 4912,
+    "changed": false,
+    "path": "source_reuse/fixed_value_core.py",
+    "sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314"
+  },
+  "schema": "hepta.exposed17.robust-viability-method.v1",
+  "scope": {
+    "alpha": 0,
+    "exposure_set_size": 4080,
+    "fixed_law_value_guarantee_only": true,
+    "neural_shared_Q_feasibility_claim": false,
+    "new_worlds": false,
+    "production_adoption": false,
+    "root_not_viable_implies_global_root_objective_impossible": false,
+    "switching_payoff_guarantee": false,
+    "switching_support_closure_guarantee": true
+  },
+  "states": 7445,
+  "status": "FROZEN_METHOD_FOR_REVIEW_NOT_AUTHORIZED_TO_RUN",
+  "worlds": 17
+}

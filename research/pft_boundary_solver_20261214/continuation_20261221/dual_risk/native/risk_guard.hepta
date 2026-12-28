@@ -1,0 +1,57 @@
+hia-asm.v1 hepta.hia.program.v8 pft_risk_guard_v1
+exports(pft_risk_guard)
+fn pft_risk_guard(u0:i64,u1:i64,c00:i64,c01:i64,c11:i64,budget:i64) -> (u64) effects(trap) entry(entry)
+block entry(u0:i64,u1:i64,c00:i64,c01:i64,c11:i64,budget:i64)
+  zero:i64 = const() {"value":0}
+  lower:i64 = const() {"value":-1048576}
+  upper:i64 = const() {"value":1048576}
+  budget_upper:i64 = const() {"value":4611686018427387904}
+  a0:bool = compare.lt(u0,lower)
+  a1:bool = compare.gt(u0,upper)
+  a2:bool = compare.lt(u1,lower)
+  a3:bool = compare.gt(u1,upper)
+  a4:bool = compare.lt(c00,zero)
+  a5:bool = compare.gt(c00,upper)
+  a6:bool = compare.lt(c01,lower)
+  a7:bool = compare.gt(c01,upper)
+  a8:bool = compare.lt(c11,zero)
+  a9:bool = compare.gt(c11,upper)
+  a10:bool = compare.lt(budget,zero)
+  a11:bool = compare.gt(budget,budget_upper)
+  b0:bool = bool.or(a0,a1)
+  b1:bool = bool.or(a2,a3)
+  b2:bool = bool.or(a4,a5)
+  b3:bool = bool.or(a6,a7)
+  b4:bool = bool.or(a8,a9)
+  b5:bool = bool.or(a10,a11)
+  d0:bool = bool.or(b0,b1)
+  d1:bool = bool.or(b2,b3)
+  d2:bool = bool.or(b4,b5)
+  e0:bool = bool.or(d0,d1)
+  bad_input:bool = bool.or(e0,d2)
+  branch bad_input invalid() psd(u0,u1,c00,c01,c11,budget)
+block psd(pu0:i64,pu1:i64,p00:i64,p01:i64,p11:i64,pbudget:i64)
+  diagonal:i64 = int.mul.checked(p00,p11)
+  offdiag:i64 = int.mul.checked(p01,p01)
+  not_psd:bool = compare.lt(diagonal,offdiag)
+  branch not_psd invalid() evaluate(pu0,pu1,p00,p01,p11,pbudget)
+block evaluate(vu0:i64,vu1:i64,v00:i64,v01:i64,v11:i64,vbudget:i64)
+  two:i64 = const() {"value":2}
+  square0:i64 = int.mul.checked(vu0,vu0)
+  square1:i64 = int.mul.checked(vu1,vu1)
+  product01:i64 = int.mul.checked(vu0,vu1)
+  term0:i64 = int.mul.checked(v00,square0)
+  term1:i64 = int.mul.checked(v11,square1)
+  term01:i64 = int.mul.checked(v01,product01)
+  cross:i64 = int.mul.checked(two,term01)
+  diagonal_sum:i64 = int.add.checked(term0,term1)
+  risk:i64 = int.add.checked(diagonal_sum,cross)
+  accepted:bool = compare.le(risk,vbudget)
+  accept_code:u64 = const() {"value":1}
+  reject_code:u64 = const() {"value":0}
+  code:u64 = select(accepted,accept_code,reject_code)
+  ret(code)
+block invalid()
+  invalid_code:u64 = const() {"value":2}
+  ret(invalid_code)
+end

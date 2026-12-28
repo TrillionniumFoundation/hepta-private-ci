@@ -1,0 +1,24 @@
+{
+  "study": "independent_stage_identity_regressions",
+  "status": "passed",
+  "tests": 4,
+  "seconds": 59.845,
+  "self_consistent_wrong_attempt_fields": 7,
+  "same_path_module_cache_cases": 2,
+  "changed_runtime_file_cases": 3,
+  "real_fresh_native_worker_fit_verifications": 1,
+  "baseline_verified_earlier_days": 12,
+  "synthetic_bi5_hours": 132,
+  "final_dates_created": false,
+  "real_market_data_read": false,
+  "frozen_runtime_changed": false,
+  "source_sha256": {
+    "collect.py": "075498d194ccb1c6f4a9663e8e52bf85e8be1c7313ac6f3bbc73553b9cac43a5",
+    "stage_gate.py": "f052c29e8f29e572436664d0b1d593b20c5f7873b7d93dcb1be17edcc18388b6",
+    "test_gate_identity.py": "f4b15edb038192d8b07ffa88cac3b150e74303bbbc0db15d4279abf5ba5233c6"
+  },
+  "runtime_lock_sha256": "86edc10becb946d9c20bd5a2a6793b5c208ee5813815b61cbef8ce13b6ad432c",
+  "log_sha256": "5cf1c52fc8d6fdc9596c748ff14ac23f5945317dfbbfac5b2cbfeeaa6c23b704",
+  "fixture": "private copy of shared manufactured BI5; only synthetic collector/gate metadata rebased to frozen code",
+  "reproduce": "WSP_TERNARY_ROOT=<qualified ternary directory> WSP_GATE_FIXTURE_ROOT=<manufactured fixture directory> python3 -B -m unittest -v test_gate_identity"
+}

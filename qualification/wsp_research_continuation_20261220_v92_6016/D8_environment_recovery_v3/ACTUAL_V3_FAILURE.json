@@ -1,0 +1,144 @@
+{
+  "READY_produced": false,
+  "authority": {
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 5308,
+        "stored": 5308
+      }
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "cache_sources_copied_bytes": 1061883,
+  "cache_sources_verified": 3,
+  "complete": false,
+  "complete_wheels": 24,
+  "complete_wheels_bytes": 621974930,
+  "driver_kernel_or_service_changes": false,
+  "fixed_all_objects_bytes": 4106515645,
+  "fixed_total_wheels": 46,
+  "four_partial_bytes": 539717183,
+  "framework_imports": 0,
+  "global_installs": false,
+  "model_loads": 0,
+  "objects": [
+    {
+      "assembled_or_complete_bytes": 59544258,
+      "attempts": 2,
+      "completed": true,
+      "error": null,
+      "error_type": null,
+      "expected": {
+        "bytes": 59544258,
+        "sha256": "1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc"
+      },
+      "new_network_bytes": 12358337,
+      "object_key": "nvidia-curand",
+      "remaining_bytes": 0,
+      "retained_sha256": "1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc",
+      "wall_seconds": 446.8426571567543
+    },
+    {
+      "assembled_or_complete_bytes": 87574976,
+      "attempts": 3,
+      "completed": false,
+      "error": "IncompleteRead(0 bytes read, 113367004 more expected)",
+      "error_type": "IncompleteRead",
+      "expected": {
+        "bytes": 200941980,
+        "sha256": "0a759da5dea5c0ea10fd307de75cdeb59e7ea4fcb8add0924859b944babf1112"
+      },
+      "new_network_bytes": 62409151,
+      "object_key": "nvidia-cusolver",
+      "remaining_bytes": 113367004,
+      "retained_sha256": "0f9104407b34aaf63efb3732d628f7f80bb891cbf1fa357f9dd091eb545eb5de",
+      "wall_seconds": 2965.6808143118396
+    },
+    {
+      "assembled_or_complete_bytes": 158187302,
+      "attempts": 2,
+      "completed": false,
+      "error": "peer_download_failed",
+      "error_type": "RuntimeError",
+      "expected": {
+        "bytes": 214085489,
+        "sha256": "6c44f692dce8fd5ffd3e3df134b6cdb9c2f72d99cf40b62c32dde45eea9ddad3"
+      },
+      "new_network_bytes": 108904229,
+      "object_key": "nvidia-cufft",
+      "remaining_bytes": 55898187,
+      "retained_sha256": "c57d3012431388882c62bf59b1886dab891aa01d5e2e69f5b6674b47f317a0a6",
+      "wall_seconds": 2965.822114583105
+    },
+    {
+      "assembled_or_complete_bytes": 210103296,
+      "attempts": 3,
+      "completed": false,
+      "error": "peer_download_failed",
+      "error_type": "RuntimeError",
+      "expected": {
+        "bytes": 553099438,
+        "sha256": "71f181cd810e90f9b6023b01186fe82d13d65f0ec098581ee201d39fad769e4b"
+      },
+      "new_network_bytes": 57011198,
+      "object_key": "nvidia-cudnn-cu13",
+      "remaining_bytes": 342996142,
+      "retained_sha256": "47ae0e177651be03b4175917bf1c713368f728867fc2b962be0467021cf8a56c",
+      "wall_seconds": 2966.5139709007926
+    },
+    {
+      "assembled_or_complete_bytes": 83851609,
+      "attempts": 2,
+      "completed": false,
+      "error": "The read operation timed out",
+      "error_type": "TimeoutError",
+      "expected": {
+        "bytes": 145942937,
+        "sha256": "2b3c89c88d01ee0e477cb7f82ef60a11a4bcd57b6b87c33f789350b59759360b"
+      },
+      "new_network_bytes": 83851609,
+      "object_key": "nvidia-cusparse",
+      "remaining_bytes": 62091328,
+      "retained_sha256": "5133cba56fe3b4fc1810252c48977a7dae03245af8dd1d6a0c2158b1128ec038",
+      "wall_seconds": 2524.6653082170524
+    }
+  ],
+  "original_B_candidate_revised": false,
+  "pip_installs": 0,
+  "primary_error": {
+    "attempt": 3,
+    "message": "IncompleteRead(0 bytes read, 113367004 more expected)",
+    "object_key": "nvidia-cusolver",
+    "type": "IncompleteRead"
+  },
+  "prior_files_verified": 42,
+  "prior_originals_preserved": true,
+  "remaining_missing_payload_bytes": 2944823532,
+  "remaining_network_objects": 32,
+  "remaining_public_model_or_data": 10,
+  "remaining_wheels": 22,
+  "schema": "wsp-D8L1-actual-v3-setup-failure-public-v1",
+  "scientific_arms_completed": 0,
+  "scientific_source_or_budget_changed": false,
+  "target_calls": 0,
+  "venv_creations": 0
+}

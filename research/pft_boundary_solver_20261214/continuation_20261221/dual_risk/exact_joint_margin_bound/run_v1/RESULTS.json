@@ -1,0 +1,247 @@
+{
+  "schema": "hepta.pft.exact-joint-margin-result.v1",
+  "verified": true,
+  "parent_sha256": "cf5231e13ba4278741b7c5550474f36a302eaf1730f5a8f2084aa1b46450d3bc",
+  "sealed_manifest_sha256": "06a2484e613d533c1e82ea7d3dd4f96993f42e58ea70fe30a2e634387e5971eb",
+  "witness_sha256": "9efb78272a35be5a2df05ec581ebc0b5e3ccd272cdb306103e3cfb7a0860eecd",
+  "verifier_sha256": "d65ae8a4d076062d4c9fc1b4a5ea062aa05d49cc5f2d45144b0344ac7c6ff659",
+  "array_identities": {
+    "protection_hidden": {
+      "shape": [
+        16,
+        128
+      ],
+      "dtype": "<f4",
+      "raw_c_order_sha256": "87354753203129142ec6b945e262b6a61837abaf2d864098c0519c2bbbe8858c",
+      "interpretation": "exact stored IEEE binary32 rational"
+    },
+    "calibration_hidden": {
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "<f4",
+      "raw_c_order_sha256": "da8544d972293da884b15dec029f0e79ffd37acfd2b476081ef38fcf71dae37f",
+      "interpretation": "exact stored IEEE binary32 rational"
+    },
+    "transfer_hidden": {
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "<f4",
+      "raw_c_order_sha256": "9850248aa0aeba61bee5da73dda574362d2cf424d3d1e51c4e89c4842d741123",
+      "interpretation": "exact stored IEEE binary32 rational"
+    },
+    "fresh64_hidden": {
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "<f4",
+      "raw_c_order_sha256": "d528a8b6f0ce12066c93d3df9a6a1082dd535baa76407cf934e92d10e88b3e81",
+      "interpretation": "exact stored IEEE binary32 rational"
+    },
+    "teacher_hidden": {
+      "shape": [
+        33,
+        128
+      ],
+      "dtype": "<f4",
+      "raw_c_order_sha256": "1d35d480ac6bdf9f067f8d842aecb8465f95b7e904ec461701df570673339f36",
+      "interpretation": "exact stored IEEE binary32 rational"
+    },
+    "teacher_selected_logits": {
+      "shape": [
+        33,
+        28
+      ],
+      "dtype": "<f4",
+      "raw_c_order_sha256": "ee62ecaef0deb83481e5732d3cb450854b2b34db2757c701d984f2ae7578edea",
+      "interpretation": "exact stored IEEE binary32 rational"
+    },
+    "targets": {
+      "shape": [
+        33
+      ],
+      "dtype": "<i8",
+      "raw_c_order_sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd",
+      "interpretation": "signed integer"
+    },
+    "writable": {
+      "shape": [
+        28
+      ],
+      "dtype": "<i8",
+      "raw_c_order_sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67",
+      "interpretation": "signed integer"
+    }
+  },
+  "teacher_row": 0,
+  "target_token": 281,
+  "competitor_token": 253,
+  "parent_target_minus_competitor": {
+    "numerator": "345913",
+    "denominator": "1048576",
+    "decimal_floor": "0.329888343811035156",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "necessary_update_margin": {
+    "numerator": "1751239",
+    "denominator": "1048576",
+    "decimal_floor": "1.670111656188964843",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "probability_argument": "product>=rho>9/10 implies each p_y>9/10; p_y/p_j>9>e^2 since e<3; hence margin>2",
+  "protocol_binary64_exact_values": {
+    "rho": {
+      "numerator": "4278419646001971",
+      "denominator": "4503599627370496",
+      "decimal_floor": "0.949999999999999955",
+      "decimal_digits": 18,
+      "decimal_is_exact_downward_truncation": true
+    },
+    "tolerance": {
+      "numerator": "5902958103587057",
+      "denominator": "590295810358705651712",
+      "decimal_floor": "0.000010000000000000",
+      "decimal_digits": 18,
+      "decimal_is_exact_downward_truncation": true
+    },
+    "individual_budget": {
+      "numerator": "7378697629483821",
+      "denominator": "295147905179352825856",
+      "decimal_floor": "0.000025000000000000",
+      "decimal_digits": 18,
+      "decimal_is_exact_downward_truncation": true
+    }
+  },
+  "common_data_binary_exponent": 33,
+  "inverse_residual_operator_infinity": {
+    "numerator": "58368365455555",
+    "denominator": "9444732965739290427392",
+    "decimal_floor": "0.000000006179991077",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "coefficient_residual_infinity": {
+    "numerator": "1762785339",
+    "denominator": "9223372036854775808",
+    "decimal_floor": "0.000000000191121569",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "selected_coefficient_correction_upper": {
+    "numerator": "158536077596698690515313",
+    "denominator": "10384593652892958744399266826944512",
+    "decimal_floor": "0.000000000015266469",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "protection_coefficient_l1_upper": {
+    "numerator": "24859341913887465260185934965692889",
+    "denominator": "10384593652892958744399266826944512",
+    "decimal_floor": "2.393867564279908550",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "weighted_risk_coefficient_square_upper": {
+    "numerator": "152464970643044297263756551341734807040380576713572486446583426951193",
+    "denominator": "842498322935193160327893820377214366309793246761907772606327554048",
+    "decimal_floor": "180.967684436295597201",
+    "decimal_digits": 18,
+    "decimal_is_exact_downward_truncation": true
+  },
+  "cases": {
+    "exact_protection_decimal_budget": {
+      "protection_tolerance": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_floor": "0.000000000000000000",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "joint_budget": {
+        "numerator": "1",
+        "denominator": "20000",
+        "decimal_floor": "0.000050000000000000",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "joint_risk_lower": {
+        "numerator": "587489444411245476940302117367076384246715738408748695530768433152",
+        "denominator": "152464970643044297263756551341734807040380576713572486446583426951193",
+        "decimal_floor": "0.003853274899364877",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "strictly_exceeds_joint_budget": true,
+      "strictly_exceeds_19_over_5000": true,
+      "cross_multiplication_positive_integer": "11597323917581865241542285795999792877893934191461401424168785236088807"
+    },
+    "decimal_tolerance_and_budget": {
+      "protection_tolerance": {
+        "numerator": "1",
+        "denominator": "100000",
+        "decimal_floor": "0.000010000000000000",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "joint_budget": {
+        "numerator": "1",
+        "denominator": "20000",
+        "decimal_floor": "0.000050000000000000",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "joint_risk_lower": {
+        "numerator": "751943374836499649645234402315032262648961866032786495769846579124152389966321",
+        "denominator": "195155162423096700497608385717420553011687138193372782651626786497527040000000000",
+        "decimal_floor": "0.003853053977666679",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "strictly_exceeds_joint_budget": true,
+      "strictly_exceeds_19_over_5000": true,
+      "cross_multiplication_positive_integer": "14843712334306896292407079660583224699967550182462357132745304795985520759326420000"
+    },
+    "binary64_tolerance_and_budget": {
+      "protection_tolerance": {
+        "numerator": "5902958103587057",
+        "denominator": "590295810358705651712",
+        "decimal_floor": "0.000010000000000000",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "joint_budget": {
+        "numerator": "7378697629483821",
+        "denominator": "147573952589676412928",
+        "decimal_floor": "0.000050000000000000",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "joint_risk_lower": {
+        "numerator": "26201402509299972113576104196003006955022473855004765616414047561577524386383907266611437702796485594678550225",
+        "denominator": "6800164924023965052005533354607479999104961857731017707274637881601739224609177503771314315953285184286491672576",
+        "decimal_floor": "0.003853053977666679",
+        "decimal_digits": 18,
+        "decimal_is_exact_downward_truncation": true
+      },
+      "strictly_exceeds_joint_budget": true,
+      "strictly_exceeds_19_over_5000": true,
+      "cross_multiplication_positive_integer": "3816468170885468024994805975777985074823755042176794199864417570703425334102253490112567059913514353752037607656300171691665915904"
+    }
+  },
+  "all_acceptance_arithmetic": "Python integers and Fraction only",
+  "large_exact_matrix_inverse_computed": false,
+  "exp_or_log_evaluations": 0,
+  "model_calls": 0,
+  "candidate_fits": 0,
+  "new_candidates": 0,
+  "input_bytes_unchanged": true,
+  "elapsed_nanoseconds": 245667892,
+  "scope": "Exact real affine model z(U)=stored_F32_parent_logits+stored_F32_hidden@U; not the full F32 GEMM reachable-output set",
+  "actual_NLL_quality_feasibility_decided": false
+}

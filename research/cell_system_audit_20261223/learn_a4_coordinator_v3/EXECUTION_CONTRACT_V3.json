@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.learn.har.a4-controller-execution-contract.v3",
+  "status": "SOURCE_FROZEN_INPUT_ADMISSION_PENDING_NO_FORMAL_EXECUTION",
+  "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+  "protocol_sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b",
+  "actual_entry": "source/study_entry.py",
+  "topology": {
+    "original_h_supervisors": 1,
+    "controllers": 1,
+    "unit_controller_subprocesses": 0,
+    "fixed_units": 56,
+    "generations": [
+      1,
+      2
+    ],
+    "E_release": "exactly once after all112 original closures; three independently executed head slots per unit",
+    "child_dispatch": "only original session.a2 and session.native single-attempt paths"
+  },
+  "proposed_local_host": "rog",
+  "host_reason": "Original admitted NumPy/SciPy/Autograd paths and original curated data already belong to ROG; A2 binary/source and original qualification inputs must first be materialized with exact byte identity. This is not yet a dispatched plan.",
+  "original_h_limits": {
+    "timeout_seconds": 67260,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "limits_scope": "67200s is a mathematical aggregate ceiling, not a runtime estimate or a request to keep an experiment running that long. Original per-unit gross plus fixed56 shared charge is 1200s; final measurement tail is at most60s.",
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "environment": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "argv_template": [
+    "-I",
+    "-B",
+    "SOURCE_ROOT/source/study_entry.py",
+    "--inputs",
+    "ORIGINAL_INPUT_JSON",
+    "--inputs-sha256",
+    "ACTUAL_INPUT_SHA256",
+    "--go",
+    "ROOT_GO_JSON",
+    "--go-sha256",
+    "ACTUAL_ROOT_GO_SHA256"
+  ],
+  "required_actual_config_fields": [
+    "schema",
+    "protocol_sha256",
+    "source_root",
+    "source_manifest",
+    "unit_order",
+    "learning_generations",
+    "normalizer_shared_across_all_units",
+    "output_directory",
+    "transport_root",
+    "python",
+    "a2_binary",
+    "a2_source_manifest",
+    "a2_qualification",
+    "runtime_owner_contract",
+    "prior_shared_cost_projection",
+    "prior_shared_science_receipts",
+    "prior_engineering_receipts",
+    "baseline_dependencies",
+    "curator_result",
+    "curator_catalog",
+    "encoding_files",
+    "study_id",
+    "logical_cell_id",
+    "owner_valid_from_ms",
+    "owner_expires_ms",
+    "libraries"
+  ],
+  "source_preservation": {
+    "full_head_bytes_across_scopes": true,
+    "gen2_reads_real_accepted_owner": true,
+    "globally_shared_normalizer": true,
+    "globally_shared_six_encoding_artifacts": true,
+    "source_generation_not_learning_generation": true
+  },
+  "current_admission_blockers": [
+    "Concrete prior shared duration projection still requires per-receipt field/scope verification, no unknown=0.",
+    "Independent curator catalog needs its own source-reviewed authorization; no learner E read is allowed by this contract.",
+    "Final chosen-host original binary/dependency/runtime identity and complete input pins must be frozen before the exact study GO."
+  ],
+  "execution_allowed_now": false,
+  "qualification_scopes": {
+    "original20": "one separate PASS; zero models or official data",
+    "gross2": "one separate PASS; zero models or official data",
+    "A2": "original V9 real133Reader qualification only; no HAR execution inherited",
+    "whole_methods": "static reviewed, not yet a formal scientific observation"
+  },
+  "all_first_failures_retained": true,
+  "automatic_retries": 0,
+  "original_pending_replacement_forbidden": true
+}

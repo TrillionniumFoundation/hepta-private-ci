@@ -1,0 +1,41 @@
+{
+  "start": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path\\nimport sys,hashlib,json\\nroot=Path('/home/qian-qi/HeptaRuntimeTasks/objective-qwen-managed-profile-cpu-4379-v5')\\nraw=sys.stdin.buffer.read()\\nassert len(raw)==35075 and hashlib.sha256(raw).hexdigest()=='cf726f8acef79131c9663d1c940bb06255a5dc51077088953fdfcf7dfab0bb6b'\\ncompile(raw,'qwen_profile_restore_v5.py','exec')\\nroot.mkdir(exist_ok=False)\\np=root/'qwen_profile_restore_v5.py'\\nwith p.open('xb') as f: f.write(raw)\\nprint(json.dumps({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'model_calls':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1796890225053,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25f00e99d-10ced-210e\",\n    \"idempotency_key\": \"episode-qwen-managed-cpu-v5-source-freeze-4379\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f00e99d-10ced-210e\",\n    \"request_digest\": \"13650e5411befbc9685fcb8503402b9669a2d20bb399a1aed7c7f24b174f028d\",\n    \"request_fingerprint\": 1397539013606177737,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25f00e99d-10ced-210e\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25f00e99d-10ced-210e\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796890228775,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a25f00e99d-10ced-210e\",\n  \"launch_nonce\": \"0ea22d3883c6519a67111916e6afc07b\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 226,\n      \"stored\": 226\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25f00e99d-10ced-210e\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6f626a6563746976652d7177656e2d6d616e616765642d70726f66696c652d6370752d343337392d76352f7177656e5f70726f66696c655f726573746f72655f76352e7079222c2022736861323536223a202263663732366638616365663739313331633936363364316339343062623036323535613564633531303737303838393533666466636637646661623062623662222c20226279746573223a2033353037352c20226d6f64656c5f63616c6c73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 226,\n    \"offset\": 0,\n    \"size\": 226,\n    \"text\": \"{\\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/objective-qwen-managed-profile-cpu-4379-v5/qwen_profile_restore_v5.py\\\", \\\"sha256\\\": \\\"cf726f8acef79131c9663d1c940bb06255a5dc51077088953fdfcf7dfab0bb6b\\\", \\\"bytes\\\": 35075, \\\"model_calls\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.wsp.actual-row-convex-ce-protocol.v1",
+  "status": "frozen_before_execution",
+  "purpose": "A strong conventional gradient training control using the actual model classification loss, with the same trainable effective last row and the same data as the direct quadratic edit.",
+  "radii": [0.129, 0.4128, 2, 8, 32, 128],
+  "B_only_setup": "200 valid B labels; 1400 by 768 contrast design and orthogonal SVD; whitening changes optimizer coordinates only.",
+  "solver": "Monotone accelerated gradient, global softmax Hessian Lipschitz bound, 90-bisection ellipsoid projection.",
+  "stopping": "Convex Frank-Wolfe suboptimality upper bound <= 1e-7, or 10000 steps. This continuous bound uses the retained SVD subspace and budget radius*(1-1e-5), not the entire nominal ball or the machine-rounded candidate.",
+  "C_candidates": "The step-300 checkpoint if reached, plus the final converged/capped checkpoint per radius. If convergence occurs before step 300 only that final checkpoint is retained; duplicate checkpoints kept once; original included.",
+  "selection": "C day-mean NLL, then lower radius and fewer steps.",
+  "F_use": "Only C winner, final radius 2, final radius 128 and original after selection. Historical F has already been used in related experiments and is not a new holdout.",
+  "physical_validation": "Actual F32 factors and eight-lane forward, isolated save/read/restore, original full SHA unchanged, actual rounded effective norm <= radius.",
+  "limits": "Classification control only; no economics selection, no source checkpoint update, no claim of whole-network gradient training or independent prospective confirmation. Shared SVD and all optimization costs disclosed.",
+  "wording_clarification": "Clarified early convergence and the continuous-gap domain after launch and before result readout; executable source, grid, stopping rule and selection were unchanged."
+}

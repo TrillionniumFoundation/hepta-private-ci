@@ -1,0 +1,18 @@
+{
+  "run_update_calls": 1,
+  "cli_args": [
+    "--threads",
+    "4",
+    "reproduce",
+    "scan",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910",
+    "--sandbox-python",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "--bwrap",
+    "/usr/bin/bwrap"
+  ],
+  "monkeypatch_points": [
+    "weightcode.examples.replay.run_update"
+  ]
+}

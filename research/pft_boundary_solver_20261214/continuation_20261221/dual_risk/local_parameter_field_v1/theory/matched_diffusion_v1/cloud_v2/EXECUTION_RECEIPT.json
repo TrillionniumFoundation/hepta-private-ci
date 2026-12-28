@@ -1,0 +1,52 @@
+{
+  "schema": "pft.matched-diffusion.cloud-completed.v1",
+  "request_id": "pft-matched-diffusion-0bf8-v2",
+  "provider": "colab",
+  "accelerator_requested": "cpu",
+  "actual_provider_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "router_version": "0.1.8-public-ml-workfile-v1+adoption-v1",
+  "router_state": "COLLECTED",
+  "adapter_job_id": "5ca6ad66-ee84-4ff6-bc94-38c5995321e9",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "entry_sha256": "718d432e9c6938ac7a858d9912befba3937a9601b7d346c90ef231493d0a8028",
+  "science_sha256": "1a18389744d75d20c390ad710e127f68a84f3f383d8a8bb6ee323ff244a2fec3",
+  "source_submit_attempts": 1,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "owned_resources_released": true,
+  "artifacts": [
+    {
+      "name": "ENTRY_RECEIPT.json",
+      "bytes": 534,
+      "sha256": "6697b501a98f13a4e8a5bdd25c37b2e37b4b3bc86a2b7c5b18b56647fe47178c"
+    },
+    {
+      "name": "RESULTS.json",
+      "bytes": 32241,
+      "sha256": "6383550eee492f7a7f0dfb9db8eb2336b799dc586061b9208dd519266765b0ec"
+    }
+  ],
+  "missing_expected_artifacts": [],
+  "entry_args_adapter": "Identical scientific source; wrapper handles exactly the observed duplicate script-path argument.",
+  "management_jobs": {
+    "stage": "1a29b46b07b-d253-6de3",
+    "plan": "1a29b4943cd-d253-6e15",
+    "execute": "1a29b4a02d3-d253-6e26",
+    "collect": "1a29b4bfaae-d253-6e64"
+  },
+  "execution_times_utc": {
+    "created": "2026-12-22T01:06:53.415160+00:00",
+    "completed_and_collected": "2026-12-22T01:09:52.472769+00:00"
+  },
+  "scientific_scope": "Deterministic one-/two-cell quadrature checks; no model load, optimization of a model, data draw or installation. No runtime or training speed claim.",
+  "first_failed_attempt_retained": "../cloud_v1/FAILED_EXECUTION.json"
+}

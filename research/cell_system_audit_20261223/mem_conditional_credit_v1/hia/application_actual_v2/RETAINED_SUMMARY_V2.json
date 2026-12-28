@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.mem.direct-quarter.retained-receipt-summary.v2",
+  "status": "PASS_ORIGINAL_33_NATIVE_6_HOST_METADATA_LINKAGE",
+  "recorded_BEGIN": 33,
+  "verified_RETURN": 33,
+  "observed_unpaired_BEGIN": 0,
+  "conservative_call_interval": [
+    33,
+    33
+  ],
+  "original_reported_interval": [
+    33,
+    33
+  ],
+  "isolation_handoff_review": {
+    "status": "PASS_RETAINED_V2_HANDOFF_METADATA",
+    "present": [
+      "CHILD_ENVIRONMENT_HANDOFF.json",
+      "DERIVED_APPLICATION_GO.json",
+      "ISOLATION_AFTER.json",
+      "ISOLATION_BEGIN.txt",
+      "QUALIFICATION.BEGIN.json",
+      "QUALIFICATION.RETURN.json",
+      "TOOL_OBSERVATION.json",
+      "original_inputs/ROOT_APPLICATION_SCOPE_GO_V2.json",
+      "qualification/EXECUTION_INPUT.json",
+      "qualification/EXECUTION_RESULT.json"
+    ],
+    "missing": [],
+    "checked_stages": [
+      "isolation_originals",
+      "same_pid_group",
+      "flags",
+      "original_deadline",
+      "root_scope_and_private_inputs",
+      "single_key_child_environment",
+      "fixed_child_command",
+      "original_child_input",
+      "nested_timing"
+    ],
+    "scope": "Metadata of original fixed producers; no environment values or code execution.",
+    "original_flags": {
+      "isolated": 0,
+      "ignore_environment": 0,
+      "no_user_site": 0,
+      "no_site": 0,
+      "dont_write_bytecode": 0,
+      "optimize": 0,
+      "safe_path": 0
+    },
+    "actual_flags": {
+      "isolated": 1,
+      "ignore_environment": 1,
+      "no_user_site": 1,
+      "no_site": 1,
+      "dont_write_bytecode": 1,
+      "optimize": 0,
+      "safe_path": 1
+    },
+    "original_started_monotonic_ns": 305142060321,
+    "original_deadline_ns": 605142060321,
+    "original_terminal_observed_ns": 309260889429,
+    "pid": 1044,
+    "process_group": 1044,
+    "provider_bootstrap_scope": "Trusted stage before first wrapper sample; not retrospectively timed here.",
+    "root_scope_sha256": "8013a0592fe129f3ebd116910b382c461964a543bd251418a6e57a587e3515af",
+    "derived_child_go_sha256": "bebfc13a4e19ea7173c46b867c04f38a99be6a41e8b16dd09c66fdc3de97392d",
+    "parent_environment_unchanged_reported": true,
+    "removed_keys": [
+      "PYTHONPATH"
+    ],
+    "added_keys": [],
+    "changed_surviving_keys": [],
+    "omitted_value_bytes": 11,
+    "omitted_value_sha256": "eec0f7509b2c0592543aca4c1c3e88539663161acb42ddba24eebafa0103227a",
+    "parent_environment_sha256": "3d4f44192cc54873fec34596a37cf6ccc868dd8c357846ffc456601629aac29d",
+    "child_environment_sha256": "fe363dc02d23b1d5425dff52937a2d459dc27aa1d6ac808395c17e6e5ff4bef0",
+    "child_forbidden_override_keys_present": [],
+    "original_child_wall_ns": 2989116465,
+    "original_inner_wall_ns": 2665977961,
+    "original_pins": {
+      "CHILD_ENVIRONMENT_HANDOFF.json": {
+        "bytes": 4044,
+        "sha256": "587d96fd201fba8a3c26e2ef609aa848a7adfea5f1dc67b01ea7006d42af4694"
+      },
+      "DERIVED_APPLICATION_GO.json": {
+        "bytes": 1006,
+        "sha256": "bebfc13a4e19ea7173c46b867c04f38a99be6a41e8b16dd09c66fdc3de97392d"
+      },
+      "ISOLATION_AFTER.json": {
+        "bytes": 604,
+        "sha256": "7e03c5eed656021edafb4d71562769a4b1a283d7713b57b5beb165332d492a29"
+      },
+      "ISOLATION_BEGIN.txt": {
+        "bytes": 413,
+        "sha256": "bbb31f00c08a4d82ca12bcef7c8b343738bc007828330c06a9908bd21a7c5762"
+      },
+      "QUALIFICATION.BEGIN.json": {
+        "bytes": 2109,
+        "sha256": "12b63054967ef96b253ff45ff4f9f134b9a8f1f612cd44738aea26d99a55333b"
+      },
+      "QUALIFICATION.RETURN.json": {
+        "bytes": 383,
+        "sha256": "cb0ed8f56611da6c2001c2eb1cbdb776503277901f2a247824dc59d8fc96c3b2"
+      },
+      "TOOL_OBSERVATION.json": {
+        "bytes": 986,
+        "sha256": "4c254fc2884bb919c650d083e893e7d98f1fc42c008d1b63bc1c8df3d7cf2d39"
+      },
+      "original_inputs/ROOT_APPLICATION_SCOPE_GO_V2.json": {
+        "bytes": 2063,
+        "sha256": "8013a0592fe129f3ebd116910b382c461964a543bd251418a6e57a587e3515af"
+      },
+      "qualification/EXECUTION_INPUT.json": {
+        "bytes": 9070,
+        "sha256": "0e6e6331b7d14e2e651ff3812d941fb1014b36665b9ff05cf1692a3c18590aea"
+      },
+      "qualification/EXECUTION_RESULT.json": {
+        "bytes": 1296,
+        "sha256": "74b46b37a773c37379c7249e5453ccd9832f0f68a940ba79adec1c2a8d27e34c"
+      }
+    },
+    "limits": "Fixed-source producer assertions plus retained key sets, flags and child input. Values were deliberately not retained; nonempty omitted-value/full-environment hashes cannot be independently recomputed. No arbitrary environment provenance or crash-atomicity claim. Final receipt/print/exit tails require the original authoritative provider/h terminal."
+  },
+  "retained_source_bytes_intact": true,
+  "complete_return_statuses": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967295,
+    4294967293,
+    4294967293,
+    4294967293,
+    4294967293,
+    4294967293,
+    4294967293,
+    4294967293,
+    4294967293,
+    4294967295,
+    4294967295,
+    4294967294,
+    4294967294,
+    4294967295,
+    4294967295
+  ],
+  "retained_f0_wall_ns": 820503,
+  "retained_f0_process_cpu_ns": 0,
+  "cost_scope": "Sum of complete retained f0 intervals only; not full scientific/provider cost.",
+  "original_checker_reexecuted": false,
+  "new_native_calls": 0,
+  "new_oracle_evaluations": 0,
+  "scope": "Fixed artificial ABI qualification only; no task learning, owner integration or RSI claim.",
+  "native_success": 10,
+  "native_refusal": 23,
+  "host_refusal": 6,
+  "original_artifact_check_sha256": "2860174caad5bef917a7e95032a050b7f4938f2bf833f3f1c5257ee40deb92a4",
+  "original_execution_sha256": "74b46b37a773c37379c7249e5453ccd9832f0f68a940ba79adec1c2a8d27e34c",
+  "native_unknown_intervals": 0,
+  "original_checker_files": 343,
+  "original_runner_wall_ns": 2665977961,
+  "original_runner_cpu_ns": 92632789,
+  "original_waited_children_cpu_seconds": 0.407237,
+  "original_runner_peak_rss_bytes": 33443840,
+  "original_max_individual_child_peak_rss_bytes": 29069312,
+  "cost_tail": "Original report/terminal write and process exit need the external provider/h termination; peaks are not simultaneous tree RSS."
+}

@@ -9,6 +9,10 @@
 
 #![forbid(unsafe_code)]
 
+// Unit tests and the modality-portfolio binary both include the same test
+// module; alias the library so those tests can import crate items by name.
+extern crate self as codex_hepta_ndu;
+
 mod coefficient_profile;
 mod conditional_moments;
 mod covariance;
@@ -34,6 +38,7 @@ mod modality_portfolio;
 mod modality_portfolio_f32;
 mod modality_portfolio_protocol;
 mod model;
+mod output_bellman;
 mod output_portfolio;
 mod output_portfolio_digest;
 mod output_portfolio_types;
@@ -235,6 +240,15 @@ pub use information_action::InformationPreSpendV1;
 pub use information_action::gross_common_keep_choice_v1;
 pub use information_action::information_backup_v1;
 pub use information_action::information_pre_spend_v1;
+pub use modality_portfolio::ActionV1 as ModalityPortfolioActionV1;
+pub use modality_portfolio::ActionValueV1 as ModalityPortfolioActionValueV1;
+pub use modality_portfolio::ConfigV1 as ModalityPortfolioConfigV1;
+pub use modality_portfolio::ModalityV1 as PortfolioModalityV1;
+pub use modality_portfolio::PhaseV1 as ModalityPortfolioPhaseV1;
+pub use modality_portfolio::PolicyV1 as ModalityPortfolioPolicyV1;
+pub use modality_portfolio::PortfolioError as ModalityPortfolioErrorV1;
+pub use modality_portfolio::SessionV1 as ModalityPortfolioSessionV1;
+pub use modality_portfolio::SnapshotV1 as ModalityPortfolioSnapshotV1;
 pub use model::AggregationOperator;
 pub use model::AxisAggregationRule;
 pub use model::AxisDirection;
@@ -281,6 +295,15 @@ pub use output_portfolio_v2::select_objective_bound_portfolio_v2;
 pub use output_portfolio_v2::select_output_portfolio_v2;
 pub use output_portfolio_v2::verify_objective_bound_portfolio_receipt_v2;
 pub use output_portfolio_v2::verify_output_portfolio_receipt_v2;
+pub use output_bellman::OutputActionV1;
+pub use output_bellman::OutputBranchV1;
+pub use output_bellman::OutputDecisionV1;
+pub use output_bellman::OutputOfferV1;
+pub use output_bellman::OutputPlanError;
+pub use output_bellman::OutputPlanV1;
+pub use output_bellman::OutputProblemV1;
+pub use output_bellman::OutputStateV1;
+pub use output_bellman::solve_output_portfolio_v1;
 pub use owner::NduAuthenticatedOwnerV1;
 pub use owner::NduCurrentProjectionV1;
 pub use owner::NduOwnerContextV1;

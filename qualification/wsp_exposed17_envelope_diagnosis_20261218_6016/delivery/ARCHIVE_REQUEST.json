@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-c",
+    "import time\nSTART=time.monotonic();CPU=time.process_time()\nimport hashlib,json,os,resource,signal,sys,zipfile\nfrom pathlib import Path\nresource.setrlimit(resource.RLIMIT_CPU,(30,30));resource.setrlimit(resource.RLIMIT_AS,(268435456,268435456));resource.setrlimit(resource.RLIMIT_FSIZE,(8388608,8388608));os.sched_setaffinity(0,{0})\ndef expire(signum,frame):raise TimeoutError(\"archive wall60\")\nsignal.signal(signal.SIGALRM,expire);signal.setitimer(signal.ITIMER_REAL,60)\nr=Path(\"/tmp/wsp601614-exposed17-envelope-diagnostic-20261218-v1\")\nzpath=Path(\"/tmp/wsp601614-exposed17-envelope-ALL_EVIDENCE-20261218-v1.private.zip\")\nfiles=sorted(p for p in r.rglob(\"*\") if p.is_file());assert 0<len(files)<=128 and not any(p.is_symlink() for p in files)\nassert not zpath.exists() and not (r/\"FULL_EVIDENCE_MANIFEST.json\").exists()\nrows=[];contents=[];total=0\nfor p in files:\n    before=p.stat();raw=p.read_bytes();after=p.stat()\n    stamp=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)\n    assert stamp(before)==stamp(after)\n    total+=len(raw);assert total<=8388608\n    rows.append({\"path\":str(p.relative_to(r)),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()});contents.append(raw)\nmanifest={\"schema\":\"exposed17-complete-original-evidence-manifest.v1\",\"protocol_sha256\":\"189db196d416d87d93543533011683e28ee954718335705ba1d6ebe1cf367940\",\"files\":rows,\"archive_only_Actor_DP_native_optimizer_entropy\":0}\nm=(json.dumps(manifest,sort_keys=True,indent=2)+\"\\n\").encode()\nwith (r/\"FULL_EVIDENCE_MANIFEST.json\").open(\"xb\") as f:f.write(m);f.flush();os.fsync(f.fileno())\nwith zpath.open(\"xb\") as dest:\n    with zipfile.ZipFile(dest,\"w\",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:\n        for row,raw in list(zip(rows,contents))+[({\"path\":\"FULL_EVIDENCE_MANIFEST.json\"},m)]:\n            info=zipfile.ZipInfo(row[\"path\"],(2026,12,18,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o600<<16;z.writestr(info,raw)\n    dest.flush();os.fsync(dest.fileno())\nb=zpath.read_bytes();s=zpath.stat()\nreceipt={\"schema\":\"exposed17-original-archive-receipt.v1\",\"path\":str(zpath),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"version\":f\"{s.st_dev}:{s.st_ino}:{s.st_size}:{s.st_mtime_ns}:{s.st_ctime_ns}\",\"manifest_sha256\":hashlib.sha256(m).hexdigest(),\"files\":len(rows)+1,\"content_bytes\":total,\"CPU_seconds\":time.process_time()-CPU,\"wall_seconds\":time.monotonic()-START,\"Actor_DP_native_optimizer_entropy\":0}\nwith Path(str(zpath)+\".receipt.json\").open(\"x\") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write(\"\\n\");f.flush();os.fsync(f.fileno())\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+  ],
+  "cols": 120,
+  "cwd": "/tmp",
+  "executable": "/usr/bin/python3.12",
+  "host": "desktop",
+  "idempotency_key": "wsp601614-exposed17-envelope-archive-20261218-v1",
+  "rows": 30
+}

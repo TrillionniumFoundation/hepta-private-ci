@@ -1,0 +1,258 @@
+{
+  "schema": "hepta.hcsn-partition-cloud-original-observations.v1",
+  "projection": {
+    "omitted_authoritative_status_fields": [
+      "launch_nonce"
+    ],
+    "original_private_receipts_preserved": true
+  },
+  "colab": {
+    "request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "cwd": "/home/qian-qi/hepta-hcsn-partition-20261221-518996-colab-v2-idfix",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "args": [
+        "plan",
+        "--request-id",
+        "hcsn-part-v2-20261221-518996-350bab82",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "60",
+        "--source",
+        "/home/qian-qi/hepta-hcsn-partition-20261221-518996-colab-v2-idfix/entrypoint.py",
+        "--private-input-manifest",
+        "/home/qian-qi/hepta-hcsn-partition-20261221-518996-colab-v2-idfix/private-input-manifest-v2.json",
+        "--colab-private-inputs-v1",
+        "--artifact",
+        "hcsn_partition_outcome.json",
+        "--artifact",
+        "hcsn_partition_progress.jsonl",
+        "--artifact",
+        "hcsn_partition_execution.json",
+        "--json"
+      ],
+      "idempotency_key": "hcsn-fixed-partition-colab-plan-518996-v2-idfix",
+      "timeout_seconds": 300
+    },
+    "authoritative_status": {
+      "at_unix_ms": 1797932036538,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a29d1993de-d253-9393",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 519,
+          "stored": 519
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "original_response": {
+      "error": {
+        "code": "NO_READY_ACCOUNT",
+        "details": {
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "qiqian",
+                "authenticated": false,
+                "blockers": [
+                  "AUTH_KEYRING_LOCKED"
+                ],
+                "completed_at": "2026-12-22T09:33:56.519362+00:00",
+                "observed_at": "2026-12-22T09:33:55.711636+00:00",
+                "provider": "colab",
+                "ready": false,
+                "resource": {
+                  "accelerator": "cpu"
+                }
+              }
+            ],
+            "elapsed_seconds": 0.809,
+            "observed_at": "2026-12-22T09:33:56.519584+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          }
+        }
+      },
+      "ok": false
+    },
+    "admission_obtained": false,
+    "science_execute_called": false
+  },
+  "kaggle": {
+    "argv": [
+      "/home/qian-qi/.local/bin/hepta-kaggle-account",
+      "qiqian",
+      "batch",
+      "readiness",
+      "--request-id",
+      "hcsn-part-v2-readiness-20261222-518996"
+    ],
+    "authoritative_status": {
+      "at_unix_ms": 1797932738025,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 4,
+      "job_id": "1a29d2459db-d253-946e",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1565,
+          "stored": 1565
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "original_response": {
+      "ok": true,
+      "result": {
+        "schema": "hepta-kaggle-readiness-v1",
+        "provider": "kaggle",
+        "observed_at": "2026-12-22T09:45:36.448260+00:00",
+        "ready": false,
+        "request_id": "hcsn-part-v2-readiness-20261222-518996",
+        "request_id_is_correlation_only": true,
+        "authorization_verified": false,
+        "readiness_scope": "authentication_and_targetless_creation_protocol",
+        "creation_protocol": "SaveKernel.targetless-new-title.v1",
+        "inventory_verified": false,
+        "quota_checked": false,
+        "cloud_mutation_performed": false,
+        "allocation_guaranteed": false,
+        "submission_must_recheck": true,
+        "new_notebook_only": true,
+        "existing_notebook_update_supported": false,
+        "error": {
+          "code": "HTTP_ERROR",
+          "message": "Kaggle HTTP request failed.",
+          "details": {
+            "rpc_action": "refresh",
+            "api_error_code": 401,
+            "api_error_status": "UNAUTHENTICATED",
+            "http_status": 401,
+            "remote_effect_unknown": true
+          }
+        }
+      }
+    },
+    "original_stdout": {
+      "bytes": 862,
+      "sha256": "89fe6cf50b1f15723e473e91a06f1df645ac2287d5a69e3e5334edb38bf750ac"
+    },
+    "account_rotation": false,
+    "notebook_plan_allocate_execute_called": false
+  },
+  "earlier_request_format_error": {
+    "authoritative_status": {
+      "at_unix_ms": 1797931231917,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a29d0d52c9-d253-927d",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 64,
+          "stored": 64
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "original_response": {
+      "error": {
+        "code": "INVALID_REQUEST_ID",
+        "details": {}
+      },
+      "ok": false
+    },
+    "request_id_characters": 65,
+    "classification": "input format error, not provider capacity"
+  },
+  "original_source_packaging_unknown": {
+    "job_id": "1a29cfa704c-d253-90d1",
+    "historical_execution": "unknown",
+    "formal_retirement": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "current_process_quiescence_verified": false,
+    "business_effects_reverted": false,
+    "fence_sha256": "1266c5c59d47022d2c53f70230b980f064f61a7295bcd87c52dec3acbda1fea0"
+  },
+  "authentication_or_control_policy_modified": false
+}

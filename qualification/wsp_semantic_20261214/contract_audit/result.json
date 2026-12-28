@@ -1,0 +1,3481 @@
+{
+  "schema": "hepta.wsp.frozen-v8-contract-replay.v1",
+  "complete": true,
+  "rows": 935,
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "model_source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+  "reader_source_sha256": "d6bcc8b7b3ac30553b6487899aac2131d03b3a3f9302fc6ac1e024800d35c928",
+  "settlement_sha256": "0f24be9610e2a9d1874c5edccb56dfae4341274d631a7d6566885c47d9773f25",
+  "cache_block_sha256": [
+    "639272ed3933a6ffcb8b470e4c2de2796622385398969fc56fead73fbfdad834",
+    "822ad9c165b0906ba2d8d35c404932c4b47afac7e18a10b7d3dbcb9923c3577f",
+    "8f556b08edb3046c13ca10ea48a37c3369cd238bfa819b15e0ca81c84c076219",
+    "d49be5f24316bbce248da9a4c340406924f7b14032b80676a13b8e6b2f4a6e58",
+    "3a444b0d087954f4dd348c211c455e51100af63ce3c492eaee42f69a558cfb3c",
+    "3ce06bdc078150c405061e32be00996d5bbb6c7735aeaa59e4228824243e033a",
+    "f9268ab752d851c4a1341d672221c177d1ca35670f1f94005b15a218106967f2",
+    "97a015a00cb76599756ff5ea9c9035a887669883f61cb045e3ccfe0add6d8848",
+    "fa2bfa93f72418dfa2ce014d4bd2aeffa2f56b347812986cc61147c3161b784b",
+    "3f7936f325ae1dccf3b3aac6ab3c8a3bc078879351747936d656c3f5f39695fc",
+    "99ce755b3ddd7bb4e46e6f127835ccf06d7ac9882e6fad99fb4561cbf69fbefc",
+    "68571d394287570f4c89e2de1d322e84a3218d1d319ce7277bc081dcd4d3dd9c",
+    "2f489ddcd5689f42ea9a93c142b0b55f0db1822eb1debab808d7a087e9f229f9",
+    "f2e7da2cfe2192183b3b631b3d81a103a4de82602e63c459ac5c52106673be52",
+    "8e0056e6fd7652b7f4b2d78298807294ccee819e51ab7912ba795ec518a17aea",
+    "2b3c406eb381cd2b93759a8c91de882ec3a7d3245f5e4707c8346b13ba7bfac6",
+    "b23ee73438fcfe44f897e145a40404ec90e576c7cc13edd71737adc933bd899d",
+    "b17af2e4bc2e0f64d09e0f053b4a18631dcc7bea5fad2d3d8e158b17c08892b8",
+    "0771aa3dbaf49739eee7d08a650ed939f9e44417fd48e97fb336ba485d752719",
+    "f6f45bc889ab4743009ee8d913c1d3449daa2775d9eaa17ef0140b489f03680f",
+    "8bae8611044db029c60940a06ffd1624a0e8c9ac4fb4f38550520bb27cb12b8c",
+    "db6c0e97ce0b1ba26c09203ed8c3ed5e8bb3f8b7187b9a760fa11b004cb4f6e5",
+    "14f4db7949efd436c6da33c6bfb964ca8a4848e41f6d727236a3ad54c395b616",
+    "a279bde293094fd64657de68e059bd4899c8e145a1953ddd3de9613cdf3a51f4",
+    "80f8093b6e035d6c8c51abeb9576665f5dc80021bb045bf4866d6f3186451207",
+    "5aae09db1cead77b2f029dcf4d6a28be7739af36ac835dad5b626f7b24943240",
+    "0f1e866d532635b969e3ee79936e319ff71f16510f993f1574ebca46d4bc05df",
+    "f4eadb375886d24a28896ecdfce8120aa7c8e9ace5e55b5293f4819e32e62102",
+    "e1987817da1285a77e142a26a0f1455066d0b97f4ab2f5b1c1d70359975605c1"
+  ],
+  "source_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "fixed_fullprice_sha256": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7",
+  "candidate_metadata_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "calibration_profile_id": "8090d993d55edf69e86639f053f02c78325e3f0e01f4351a76ba85ea89a9ec3c",
+  "calibration_object_canonical_sha256": "3564934514cf804e67e3dcdc709ff88724cf7fb5a8e7f083103488d0f0aeed39",
+  "calibration_source_sha256": {
+    "dataset.py": "bdc75bbfbe2b6d6ff674d36b86ddc5502f263cb5cca7ba3f01fb9cb878fea22b",
+    "integrity.py": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694",
+    "resident_row_accounting.py": "4cc0bd78fcc8990e1ba61be7eb1b206fe0e7dcc2283ffa84a444c3199005cea5",
+    "resident_price_baselines.py": "e6b3938326db59804fe794034c6e632c823c91788c16c51710538c8bb687d06e",
+    "resident_price_calibration_v3.py": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+    "resident_price_calibration.py": "e4a83db996d36c5079691c6dc273de8097f58264f8b1b6c7f1361f49fa421bf1",
+    "resident_predict.py": "5aeaf0649edc3e9064b94e250c52962a6b19cc36518365230ac58135e5bf88c7"
+  },
+  "training_dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+  "training_dataset_id": "9ae0f8597c56dff220d8f4e8fdfc36222a8eaa02a9e4dfcbfc979eb213d9581d",
+  "job_payload_sha256": "22f165d29acf615af26acf361d8b1dbaaa26e6644db443cb1a17ebf04648a1d7",
+  "training_row_ids_digest": "398b2d713ea821356bdf58948a8cb40eac9e3a698241c1e604b5e4c4d749c844",
+  "raw_probability_receipt_digest": "dc65e94b7af6e9089215e97f2150d463bf2d901a5211180109db3dde05adf864",
+  "training_source_prefixes": [
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "f1599a4d6ed77fdab018a8cac4adb73c23f45428fe35bf6f93fae8dfe8070e95",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "2c4b683f3785683f9f865c8c2f6fe88caedbfaade03bdf99ba17b5d4389766af",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "1593f9e2be3e1f7505a35d60b51e1d85255e1144757295d808e2b3d2ca8598a7",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "4d1c68ece6711959ccfc320bb8337b47ed70990150c491fe4ce04e8b68c195fe",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "2095f6d06fe97ca3c8c04af72824a140daf15e813b56bc1320446e9bd0a428b2",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "2a1351dc840c0fd17613428e3a2a5bf6ba8f2b8f77fa3a874fe567fabc1d5e06",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "14cd82f41557909db7bad23ece516dd68ce7ad09618cc9495a04037d6dcea89b",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "19589fc74a12d97349ee2cdc01d013fe14743c60d128120eda4444b9526f5c28",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "3363a05f2b0483943bb375ca66e15bd1f5b0443425e42ec40493e1ed46fcff40",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "e1cc2b23edd8082a062347e3edbff88add3b1ad0fa2565ca1ba33659dc196198",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "ada3888369f3c7f99eb925001a3a1d7bbdd6acdc408aa113d3ef99958b62cc28",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "2c5b3163df775d36a9b74958f4c171c4da4c15b5e5a38b06ce359cdd70b3f4f9",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "37324cd2dc099c7a989426b261e53ce20f5736e24cd928d1d710f60ef114cd2e",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "a128be90e007b39641e74efb662dde1c49b38fb772af0ea48a5d9065147a5583",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "addc15b6899f4f766e871a65110db130e1d6f6bb8f2cbf41b157e9d61c8c7f67",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "feefb35fa2de3159e451568e2a036c951c7e3989ef6058292fb1f2e3e9422e97",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "c55ae888730a67a6ba3d3ff4a061a54dc7bf727a3f89aca224a44bf47223a6ea",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "1eccc1ab848b6c593b67197763cef05896a6c39a3e0a403c636a621f48c67b58",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "88f88d730e76248702bac5caa7fa5bba852b97ae4e217368607c00e40ec5582b",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "aa7fad72665f217b5b04ab582790e99efb0442e84c31e0917662ea6445481f24",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "967f9263442ac1d248e1049cf58b5997911d158c75144382d51449f0551386e2",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "4cf32ad5c897539a76c1b9659fe7c7fc62e7e4dff846686b74b5cefff5d862c7",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "a92e058855a69842fe83399845c75fddf292450861f6c748446439e1d974074d",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "bb11741b0060394a3e3d0a515351212ca7fb3155a563bf930d8b1cc6ddb78d27",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "1752f4b49e94f3a8805b4177b3355d6d3f933d6e92869653b74e41b636592501",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "d49bdb0332eda844406b49fc2fe1b5df6a95a9e560b84363b4686f3bc2eda8b7",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "70bbc722a0ff0328a871eb951f2efc0605415e975cbcf144d594ddc5083211b7",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "c3d7729f828c420b16f0fd92b1564c7840d7c6144604ceed1a80cd11a077e57d",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "5ae1c09549acced49b042d6fc176528c349980683f0e5ddc4d9283a91d70ca99",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "0dca34c5466ae7eae83c9bd4caa128402afa873428404fedfa718610098e9f2d",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "f9e08d13038c3633dd247ad47924acd13afe4adeacd8739b14da4943ff5e276a",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "7840d35cd26e4f8ebd55c89d361c1d08b48b63383f4ed19c28d1cd307596ed8f",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "a3e544a5f8719de2916e282626b731eddb6ccd11db6552012b4f0843e2284b4b",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "bb2dafa7ead0b24f0ea10fa7d915d684dd6b1db706496da9e256a868b9cbf5f4",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "fbe4cac61a8df1b280e740b7d7b897a107e8416b6c8200dd2c84accbdd2631f3",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "948aef80f5c86b4d7ee540a93f9ac5bb8485a6ab83e46c2409673813e4a59fa8",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "06d38e17e4b080ad341cdada0e061dc62b0bee4a6a91dc8a031f81358f0e3efa",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "ded7c328452c10349a247d420ee1d36bf43c6575cfe126c8046ccbf710a9ccf1",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "ba07b80c733ee679c65a67210af7b575535547cc591336b825115d7e6ac6ce37",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "b41760b6e3c32233e8d6831457d980656fd8de5bb9f01b3dcadd424769df7140",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "aa4352372d09e178bf29d5080d5058eed714c4e45a0a848b9493561bde39c8ed",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "heptatrader.laya-source-archive-pin.v1",
+      "commitment_sha256": "0e6544bd300d895dd1b2254f3c6f9fc52777012ea730bc316da4c00cc6a072be",
+      "keys": [
+        "bytes",
+        "index",
+        "path",
+        "period_sha256",
+        "previous_sha256",
+        "schema",
+        "sha256"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "26e5408c0bd6c6f4b4f33997d68ec12f38a9e6bbfc7155912e7540157339d5f3",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "f1df99a3aa4188d6a4157854666a201308f0f46ec1f6d477384b7b83b2c99f48",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "85cd04b7cd8e11cc9478e4969c717fdb0648f377e3895cff161565c15b4629cc",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "e9e7d7052dd088a7ca00f83f4d6d8d93bd0e8e6a71be092bc501f181c23beea6",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "b145049fe5a93a2dcd67cafcb6701ec1b8f777d525c9fbd36fabbebfb000ac1a",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "1868be86bfba116d8875528e5a6a79c57d1dfdc0e105de7741f695de49d7a9af",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "7858674f01d8deac217d7cd1ed4c86fb379f90fd398cc7885a8ec7435896dea6",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "4558fd4bece696d648933b361bb3795a2584ab65fa362bb9358696ac85960ef6",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "e4f21a20bbde3e846c9a3243fc786606edcbf4f6d75def2d5658a62cec332c25",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "a5ceeb853686e1653615d0dc692896f096782d54165501d970926854b2535201",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "deb4020a68ce0dc779c14972481b508931b26d71d7fdb5ac57bd3005643bd76d",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "b2b8193099353cf3a971a506188f9f4b59496bc49e242780d43cfa831c337d57",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "a51ca97180693a03a7fee9f3c098b53757e7f2106353dbfbd5dd1384c8bbb684",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "57e9fa71c8a627509ba1a059d95735516cdaeea762ba7d1baa78fbef2c709a08",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "bb3c1894c4ca9ee3056123e62de55000c85ade795d3bc088af60ddb584419268",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "1c7b37a0c7013db6044ff49c8e5707c2d13e2947b0ce555ee40b819902f88b55",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "1e182d54ce432771f849ab520b9716695b85cc3ca96d7c5d7182079b313fa771",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "fe6597f50a50cc193dc7aba56cee5f4f78963e128a41f1ed093627028a067721",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "0ec2a424288a086709f8b5c25ed9628f71c8b512dd97705d329bb50ba80329c8",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "07cef9638ca8f8d68066a9c3a324e25f70398e46f46dee546e7f41359304a710",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "a40cfcb963b57cb2fc5e82f2f7c4465657ad46b50f19fea55b532f93c3c18d44",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "0b8021b5e03eaf501b8f560efec62bf2aeaa2486ace2a45927bcea5319d98d53",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "5e7bfcfa662ef5605eddc20425a036d82b34b5412af031bed0a005f539c07284",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "3d026401f205facebed0b5e5d2581d09fa03b05db12ebbde5c1f25e31766a0d2",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "e6cfad557616fcf2d81abe0503c755ee4482e74c0ad655c8f3c8bd20f0a9fd26",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "0d385cdc3c901833aec3c5b5ffa79c06981ddd2a75a117560cadbc9570646c94",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "946f31a19daf4849e2d1607588a4898c922c5a2eac23a5cb5ae478f122532ddd",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "e8afb223cfb5b2e558b42332c70c9b1b99fac8f82408b2445c4f79f47f704974",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "a6773959de2f54b842b5b9fe3bddf6fef686b9a0f724fd7ad58f3c7adfb4e41f",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "34ff1ae01ad1e739a5760457d81b6427e679336105253babe96eba1eb91946ce",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    },
+    {
+      "schema": "raw-prefix",
+      "commitment_sha256": "f53e8e902127cb25a8c69181565808be0a67f034555c01f439fecb7ebdd04ea8",
+      "keys": [
+        "bytes",
+        "chain_head",
+        "ended",
+        "path",
+        "sha256",
+        "uncommitted_tail_bytes"
+      ]
+    }
+  ],
+  "source_prefix_contents_reverified": false,
+  "recorded_job_runtime_directory": "/home/alex/.local/share/heptatrader/laya-resident/releases/08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+  "recorded_runtime_source_matches": {
+    "dataset.py": {
+      "job_keys": [
+        "learn/laya_cell/dataset.py"
+      ],
+      "matching": [
+        "learn/laya_cell/dataset.py"
+      ]
+    },
+    "integrity.py": {
+      "job_keys": [
+        "learn/laya_cell/integrity.py"
+      ],
+      "matching": [
+        "learn/laya_cell/integrity.py"
+      ]
+    },
+    "resident_row_accounting.py": {
+      "job_keys": [
+        "learn/laya_cell/resident_row_accounting.py"
+      ],
+      "matching": [
+        "learn/laya_cell/resident_row_accounting.py"
+      ]
+    },
+    "resident_price_baselines.py": {
+      "job_keys": [
+        "learn/laya_cell/resident_price_baselines.py"
+      ],
+      "matching": [
+        "learn/laya_cell/resident_price_baselines.py"
+      ]
+    },
+    "resident_price_calibration_v3.py": {
+      "job_keys": [
+        "learn/laya_cell/resident_price_calibration_v3.py"
+      ],
+      "matching": [
+        "learn/laya_cell/resident_price_calibration_v3.py"
+      ]
+    },
+    "resident_price_calibration.py": {
+      "job_keys": [
+        "learn/laya_cell/resident_price_calibration.py"
+      ],
+      "matching": [
+        "learn/laya_cell/resident_price_calibration.py"
+      ]
+    },
+    "resident_predict.py": {
+      "job_keys": [
+        "learn/laya_cell/resident_predict.py"
+      ],
+      "matching": [
+        "learn/laya_cell/resident_predict.py"
+      ]
+    }
+  },
+  "original_training_rows": 32,
+  "original_training_class_counts": [
+    0,
+    5,
+    8,
+    9,
+    5,
+    4,
+    1
+  ],
+  "original_training_anchor_range_ms": [
+    1793744159683,
+    1793768052663
+  ],
+  "training_cutoff_ms": 1793830500959,
+  "original_dataset_label_replay_matches": true,
+  "original_training_raw_mean_replay_exact": true,
+  "original_raw_receipt_digest_matches": true,
+  "frozen_model_weight": 0.0397510467570488,
+  "frozen_model_weight_max": 0.09029649466914888,
+  "formula": "Normalize(prior - weight * original_training_raw_mean + weight * Normalize(raw_softmax))",
+  "prior_pseudocount": 1,
+  "clipping": false,
+  "refit_performed": false,
+  "new_F_selection": false,
+  "original_artifact_calibration_binding_valid": true,
+  "fixed_fullprice_calibration_binding_valid": false,
+  "fixed_fullprice_interpretation": "Requested unchanged-calibrator counterfactual. New adapter is not bound by the old calibration profile and is not deployment-admitted.",
+  "checkpoint_forward_scope": "Actual pinned full price scorer from bound post-LN Z; no encoder rerun or ACT-output recomputation.",
+  "full935_encoder_fresh": false,
+  "prior_raw_chain_rows": 32,
+  "baseline_cached_max_abs": 2.86102294921875e-06,
+  "baseline_cached_argmax_disagreements": 0,
+  "baseline_B_class0_predictions": 119,
+  "models": {
+    "original_raw": {
+      "C": {
+        "input_rows": 229,
+        "valid_labels": 208,
+        "missing_labels": 21,
+        "hits": 5,
+        "nll_row": 2.3044373207601527,
+        "nll_day": 2.3055899783657408,
+        "brier": 0.9816515422666511,
+        "true_counts": [
+          2,
+          16,
+          51,
+          88,
+          39,
+          12,
+          0
+        ],
+        "prediction_counts_valid": [
+          139,
+          0,
+          14,
+          0,
+          25,
+          26,
+          4
+        ],
+        "prediction_counts_all_inputs": [
+          152,
+          0,
+          14,
+          0,
+          31,
+          28,
+          4
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            12,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            37,
+            0,
+            1,
+            0,
+            8,
+            5,
+            0
+          ],
+          [
+            56,
+            0,
+            7,
+            0,
+            10,
+            12,
+            3
+          ],
+          [
+            25,
+            0,
+            3,
+            0,
+            2,
+            8,
+            1
+          ],
+          [
+            8,
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-10",
+            "n": 29,
+            "hits": 2,
+            "nll_sum": 69.11764694865975,
+            "nll_mean": 2.383367136160681,
+            "brier_mean": 1.003782950914858
+          },
+          {
+            "date": "2026-11-11",
+            "n": 28,
+            "hits": 1,
+            "nll_sum": 63.417428151329354,
+            "nll_mean": 2.2649081482617626,
+            "brier_mean": 0.9743054521414943
+          },
+          {
+            "date": "2026-11-12",
+            "n": 31,
+            "hits": 0,
+            "nll_sum": 73.92499839643787,
+            "nll_mean": 2.3846773676270283,
+            "brier_mean": 0.9991476967173374
+          },
+          {
+            "date": "2026-11-13",
+            "n": 27,
+            "hits": 0,
+            "nll_sum": 59.16923444882061,
+            "nll_mean": 2.1914531277340967,
+            "brier_mean": 0.9627403264227574
+          },
+          {
+            "date": "2026-11-16",
+            "n": 30,
+            "hits": 0,
+            "nll_sum": 68.64894837462407,
+            "nll_mean": 2.2882982791541355,
+            "brier_mean": 0.9721161026833788
+          },
+          {
+            "date": "2026-11-17",
+            "n": 22,
+            "hits": 1,
+            "nll_sum": 48.77755761132118,
+            "nll_mean": 2.217161709605508,
+            "brier_mean": 0.9576546578657563
+          },
+          {
+            "date": "2026-11-18",
+            "n": 23,
+            "hits": 1,
+            "nll_sum": 52.43896838573797,
+            "nll_mean": 2.2799551472059987,
+            "brier_mean": 0.9787545560781722
+          },
+          {
+            "date": "2026-11-19",
+            "n": 18,
+            "hits": 0,
+            "nll_sum": 43.82818040118087,
+            "nll_mean": 2.434898911176715,
+            "brier_mean": 1.0045808222207133
+          }
+        ]
+      },
+      "F": {
+        "input_rows": 482,
+        "valid_labels": 426,
+        "missing_labels": 56,
+        "hits": 17,
+        "nll_row": 2.2894401990002664,
+        "nll_day": 2.284818226845325,
+        "brier": 0.9783611127404152,
+        "true_counts": [
+          1,
+          11,
+          105,
+          228,
+          67,
+          11,
+          3
+        ],
+        "prediction_counts_valid": [
+          314,
+          0,
+          21,
+          3,
+          42,
+          36,
+          10
+        ],
+        "prediction_counts_all_inputs": [
+          351,
+          0,
+          22,
+          4,
+          47,
+          47,
+          11
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            79,
+            0,
+            4,
+            1,
+            12,
+            8,
+            1
+          ],
+          [
+            170,
+            0,
+            15,
+            1,
+            19,
+            18,
+            5
+          ],
+          [
+            45,
+            0,
+            1,
+            1,
+            11,
+            6,
+            3
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-19",
+            "n": 2,
+            "hits": 0,
+            "nll_sum": 5.065904294866849,
+            "nll_mean": 2.5329521474334245,
+            "brier_mean": 0.9985588828651125
+          },
+          {
+            "date": "2026-11-20",
+            "n": 23,
+            "hits": 1,
+            "nll_sum": 49.94200143212617,
+            "nll_mean": 2.171391366614181,
+            "brier_mean": 0.9699719249134645
+          },
+          {
+            "date": "2026-11-23",
+            "n": 20,
+            "hits": 2,
+            "nll_sum": 45.5093989479439,
+            "nll_mean": 2.275469947397195,
+            "brier_mean": 0.9698092829431768
+          },
+          {
+            "date": "2026-11-24",
+            "n": 27,
+            "hits": 2,
+            "nll_sum": 60.7322499960513,
+            "nll_mean": 2.2493425924463444,
+            "brier_mean": 0.9588256157174344
+          },
+          {
+            "date": "2026-11-25",
+            "n": 44,
+            "hits": 0,
+            "nll_sum": 105.4526108293311,
+            "nll_mean": 2.3966502461211614,
+            "brier_mean": 1.0024863741395806
+          },
+          {
+            "date": "2026-11-27",
+            "n": 7,
+            "hits": 1,
+            "nll_sum": 14.472089317362606,
+            "nll_mean": 2.0674413310518007,
+            "brier_mean": 0.8986178910306505
+          },
+          {
+            "date": "2026-11-30",
+            "n": 13,
+            "hits": 1,
+            "nll_sum": 29.20648842506051,
+            "nll_mean": 2.2466529557738855,
+            "brier_mean": 0.9869932262518039
+          },
+          {
+            "date": "2026-12-01",
+            "n": 33,
+            "hits": 1,
+            "nll_sum": 72.53678232449887,
+            "nll_mean": 2.1980843128636023,
+            "brier_mean": 0.9498495491185519
+          },
+          {
+            "date": "2026-12-02",
+            "n": 31,
+            "hits": 1,
+            "nll_sum": 72.10809144516378,
+            "nll_mean": 2.326067465973025,
+            "brier_mean": 0.99139212665679
+          },
+          {
+            "date": "2026-12-03",
+            "n": 35,
+            "hits": 1,
+            "nll_sum": 81.72653144228798,
+            "nll_mean": 2.3350437554939423,
+            "brier_mean": 0.9862647879077471
+          },
+          {
+            "date": "2026-12-04",
+            "n": 36,
+            "hits": 0,
+            "nll_sum": 86.59110574494487,
+            "nll_mean": 2.405308492915135,
+            "brier_mean": 1.0032135828962625
+          },
+          {
+            "date": "2026-12-07",
+            "n": 34,
+            "hits": 1,
+            "nll_sum": 80.33243360895082,
+            "nll_mean": 2.362718635557377,
+            "brier_mean": 1.0101444580666457
+          },
+          {
+            "date": "2026-12-08",
+            "n": 32,
+            "hits": 1,
+            "nll_sum": 70.19668297743067,
+            "nll_mean": 2.1936463430447084,
+            "brier_mean": 0.9480731652707214
+          },
+          {
+            "date": "2026-12-09",
+            "n": 32,
+            "hits": 2,
+            "nll_sum": 70.70030009110187,
+            "nll_mean": 2.2093843778469333,
+            "brier_mean": 0.9414162704645954
+          },
+          {
+            "date": "2026-12-10",
+            "n": 27,
+            "hits": 2,
+            "nll_sum": 61.913482855040854,
+            "nll_mean": 2.293091957594106,
+            "brier_mean": 0.980339766832559
+          },
+          {
+            "date": "2026-12-11",
+            "n": 30,
+            "hits": 1,
+            "nll_sum": 68.81537104195141,
+            "nll_mean": 2.2938457013983804,
+            "brier_mean": 0.9989784078076208
+          }
+        ]
+      }
+    },
+    "original_frozen_v8": {
+      "C": {
+        "input_rows": 229,
+        "valid_labels": 208,
+        "missing_labels": 21,
+        "hits": 88,
+        "nll_row": 1.5849372580436638,
+        "nll_day": 1.5786754223884905,
+        "brier": 0.7594554417912853,
+        "true_counts": [
+          2,
+          16,
+          51,
+          88,
+          39,
+          12,
+          0
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          208,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          229,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            88,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-10",
+            "n": 29,
+            "hits": 10,
+            "nll_sum": 47.553985897490364,
+            "nll_mean": 1.63979261715484,
+            "brier_mean": 0.7707717198471132
+          },
+          {
+            "date": "2026-11-11",
+            "n": 28,
+            "hits": 12,
+            "nll_sum": 43.399555390203574,
+            "nll_mean": 1.549984121078699,
+            "brier_mean": 0.7504743458152988
+          },
+          {
+            "date": "2026-11-12",
+            "n": 31,
+            "hits": 13,
+            "nll_sum": 51.107910305518466,
+            "nll_mean": 1.6486422679199506,
+            "brier_mean": 0.7729106238060375
+          },
+          {
+            "date": "2026-11-13",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 43.563638591226145,
+            "nll_mean": 1.6134680959713388,
+            "brier_mean": 0.774049364746574
+          },
+          {
+            "date": "2026-11-16",
+            "n": 30,
+            "hits": 11,
+            "nll_sum": 48.03926184028055,
+            "nll_mean": 1.6013087280093516,
+            "brier_mean": 0.7703170326436218
+          },
+          {
+            "date": "2026-11-17",
+            "n": 22,
+            "hits": 9,
+            "nll_sum": 33.29204831525484,
+            "nll_mean": 1.5132749234206744,
+            "brier_mean": 0.73821113167034
+          },
+          {
+            "date": "2026-11-18",
+            "n": 23,
+            "hits": 12,
+            "nll_sum": 34.8577055365031,
+            "nll_mean": 1.5155524146305694,
+            "brier_mean": 0.7360991019346312
+          },
+          {
+            "date": "2026-11-19",
+            "n": 18,
+            "hits": 11,
+            "nll_sum": 27.85284379660498,
+            "nll_mean": 1.5473802109224988,
+            "brier_mean": 0.7478373848608535
+          }
+        ]
+      },
+      "F": {
+        "input_rows": 482,
+        "valid_labels": 426,
+        "missing_labels": 56,
+        "hits": 228,
+        "nll_row": 1.5134169074076542,
+        "nll_day": 1.5239535262926796,
+        "brier": 0.7338109671057497,
+        "true_counts": [
+          1,
+          11,
+          105,
+          228,
+          67,
+          11,
+          3
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          426,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          482,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            105,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            228,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-19",
+            "n": 2,
+            "hits": 0,
+            "nll_sum": 3.3373439947044417,
+            "nll_mean": 1.6686719973522208,
+            "brier_mean": 0.8023076493593078
+          },
+          {
+            "date": "2026-11-20",
+            "n": 23,
+            "hits": 11,
+            "nll_sum": 35.33478269474146,
+            "nll_mean": 1.536294899771368,
+            "brier_mean": 0.745690448659499
+          },
+          {
+            "date": "2026-11-23",
+            "n": 20,
+            "hits": 12,
+            "nll_sum": 30.04891404222082,
+            "nll_mean": 1.502445702111041,
+            "brier_mean": 0.7318796795152676
+          },
+          {
+            "date": "2026-11-24",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 41.93802687843077,
+            "nll_mean": 1.5532602547566952,
+            "brier_mean": 0.7529328239267925
+          },
+          {
+            "date": "2026-11-25",
+            "n": 44,
+            "hits": 23,
+            "nll_sum": 67.66835492865333,
+            "nll_mean": 1.537917157469394,
+            "brier_mean": 0.7402094244916394
+          },
+          {
+            "date": "2026-11-27",
+            "n": 7,
+            "hits": 3,
+            "nll_sum": 11.110005964677477,
+            "nll_mean": 1.5871437092396394,
+            "brier_mean": 0.7667936698048885
+          },
+          {
+            "date": "2026-11-30",
+            "n": 13,
+            "hits": 7,
+            "nll_sum": 18.303360675945232,
+            "nll_mean": 1.4079508212265563,
+            "brier_mean": 0.6961272584088495
+          },
+          {
+            "date": "2026-12-01",
+            "n": 33,
+            "hits": 17,
+            "nll_sum": 49.35090980405019,
+            "nll_mean": 1.4954821152742481,
+            "brier_mean": 0.7286579012884291
+          },
+          {
+            "date": "2026-12-02",
+            "n": 31,
+            "hits": 17,
+            "nll_sum": 48.11669374428333,
+            "nll_mean": 1.5521514111059138,
+            "brier_mean": 0.7511345195823933
+          },
+          {
+            "date": "2026-12-03",
+            "n": 35,
+            "hits": 21,
+            "nll_sum": 50.67318544161906,
+            "nll_mean": 1.4478052983319731,
+            "brier_mean": 0.7110036263106302
+          },
+          {
+            "date": "2026-12-04",
+            "n": 36,
+            "hits": 24,
+            "nll_sum": 51.478356055312545,
+            "nll_mean": 1.429954334869793,
+            "brier_mean": 0.7035308978903796
+          },
+          {
+            "date": "2026-12-07",
+            "n": 34,
+            "hits": 20,
+            "nll_sum": 50.207888005749695,
+            "nll_mean": 1.4767025884044027,
+            "brier_mean": 0.7214860409440034
+          },
+          {
+            "date": "2026-12-08",
+            "n": 32,
+            "hits": 20,
+            "nll_sum": 45.94883044307035,
+            "nll_mean": 1.4359009513459484,
+            "brier_mean": 0.706226314154311
+          },
+          {
+            "date": "2026-12-09",
+            "n": 32,
+            "hits": 15,
+            "nll_sum": 53.31946123099962,
+            "nll_mean": 1.6662331634687382,
+            "brier_mean": 0.7702052768628321
+          },
+          {
+            "date": "2026-12-10",
+            "n": 27,
+            "hits": 12,
+            "nll_sum": 42.12694644701388,
+            "nll_mean": 1.5602572758153288,
+            "brier_mean": 0.7546152046812352
+          },
+          {
+            "date": "2026-12-11",
+            "n": 30,
+            "hits": 16,
+            "nll_sum": 45.75254220418836,
+            "nll_mean": 1.525084740139612,
+            "brier_mean": 0.7400234960571994
+          }
+        ]
+      }
+    },
+    "fixed_fullprice_raw": {
+      "C": {
+        "input_rows": 229,
+        "valid_labels": 208,
+        "missing_labels": 21,
+        "hits": 84,
+        "nll_row": 1.5146646655110738,
+        "nll_day": 1.494713407717243,
+        "brier": 0.7446564713547255,
+        "true_counts": [
+          2,
+          16,
+          51,
+          88,
+          39,
+          12,
+          0
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          16,
+          191,
+          1,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          16,
+          212,
+          1,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            14,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            47,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            80,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-10",
+            "n": 29,
+            "hits": 8,
+            "nll_sum": 48.95822359253222,
+            "nll_mean": 1.688214606639042,
+            "brier_mean": 0.8177094272905232
+          },
+          {
+            "date": "2026-11-11",
+            "n": 28,
+            "hits": 13,
+            "nll_sum": 39.71448468747023,
+            "nll_mean": 1.4183744531239368,
+            "brier_mean": 0.7213294510684153
+          },
+          {
+            "date": "2026-11-12",
+            "n": 31,
+            "hits": 13,
+            "nll_sum": 49.576977355787086,
+            "nll_mean": 1.599257334057648,
+            "brier_mean": 0.7528348953479485
+          },
+          {
+            "date": "2026-11-13",
+            "n": 27,
+            "hits": 8,
+            "nll_sum": 44.29395309428116,
+            "nll_mean": 1.6405167812696726,
+            "brier_mean": 0.7943912180039908
+          },
+          {
+            "date": "2026-11-16",
+            "n": 30,
+            "hits": 10,
+            "nll_sum": 48.77753726179254,
+            "nll_mean": 1.625917908726418,
+            "brier_mean": 0.7860543012287564
+          },
+          {
+            "date": "2026-11-17",
+            "n": 22,
+            "hits": 9,
+            "nll_sum": 31.221719498829845,
+            "nll_mean": 1.4191690681286293,
+            "brier_mean": 0.7227294177813067
+          },
+          {
+            "date": "2026-11-18",
+            "n": 23,
+            "hits": 12,
+            "nll_sum": 29.047744012980395,
+            "nll_mean": 1.2629453918687128,
+            "brier_mean": 0.653982060568427
+          },
+          {
+            "date": "2026-11-19",
+            "n": 18,
+            "hits": 11,
+            "nll_sum": 23.45961092262991,
+            "nll_mean": 1.3033117179238838,
+            "brier_mean": 0.6482244309679269
+          }
+        ]
+      },
+      "F": {
+        "input_rows": 482,
+        "valid_labels": 426,
+        "missing_labels": 56,
+        "hits": 215,
+        "nll_row": 1.392849598378582,
+        "nll_day": 1.4478462071345044,
+        "brier": 0.679748591776694,
+        "true_counts": [
+          1,
+          11,
+          105,
+          228,
+          67,
+          11,
+          3
+        ],
+        "prediction_counts_valid": [
+          0,
+          1,
+          44,
+          377,
+          4,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          1,
+          47,
+          430,
+          4,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            95,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            20,
+            205,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            57,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-19",
+            "n": 2,
+            "hits": 0,
+            "nll_sum": 4.109999938792381,
+            "nll_mean": 2.0549999693961905,
+            "brier_mean": 1.0277093727427415
+          },
+          {
+            "date": "2026-11-20",
+            "n": 23,
+            "hits": 11,
+            "nll_sum": 32.047688892201606,
+            "nll_mean": 1.393377777921809,
+            "brier_mean": 0.6895495011872349
+          },
+          {
+            "date": "2026-11-23",
+            "n": 20,
+            "hits": 11,
+            "nll_sum": 27.492828432036625,
+            "nll_mean": 1.3746414216018312,
+            "brier_mean": 0.661759769738818
+          },
+          {
+            "date": "2026-11-24",
+            "n": 27,
+            "hits": 11,
+            "nll_sum": 42.46797727001215,
+            "nll_mean": 1.572888047037487,
+            "brier_mean": 0.7535435876529989
+          },
+          {
+            "date": "2026-11-25",
+            "n": 44,
+            "hits": 24,
+            "nll_sum": 60.958390278694466,
+            "nll_mean": 1.3854179608794197,
+            "brier_mean": 0.6785419531022618
+          },
+          {
+            "date": "2026-11-27",
+            "n": 7,
+            "hits": 3,
+            "nll_sum": 11.566259776363372,
+            "nll_mean": 1.6523228251947675,
+            "brier_mean": 0.7811077359852389
+          },
+          {
+            "date": "2026-11-30",
+            "n": 13,
+            "hits": 7,
+            "nll_sum": 17.548267145888328,
+            "nll_mean": 1.3498667035298715,
+            "brier_mean": 0.7319689142693437
+          },
+          {
+            "date": "2026-12-01",
+            "n": 33,
+            "hits": 12,
+            "nll_sum": 48.89008982518142,
+            "nll_mean": 1.481517873490346,
+            "brier_mean": 0.7371392028727413
+          },
+          {
+            "date": "2026-12-02",
+            "n": 31,
+            "hits": 15,
+            "nll_sum": 45.90125800103734,
+            "nll_mean": 1.4806857419689465,
+            "brier_mean": 0.7101334918292489
+          },
+          {
+            "date": "2026-12-03",
+            "n": 35,
+            "hits": 20,
+            "nll_sum": 40.824201948994244,
+            "nll_mean": 1.166405769971264,
+            "brier_mean": 0.5932913711212751
+          },
+          {
+            "date": "2026-12-04",
+            "n": 36,
+            "hits": 22,
+            "nll_sum": 43.243939635304145,
+            "nll_mean": 1.201220545425115,
+            "brier_mean": 0.6072442133637558
+          },
+          {
+            "date": "2026-12-07",
+            "n": 34,
+            "hits": 19,
+            "nll_sum": 44.02719064590987,
+            "nll_mean": 1.2949173719385256,
+            "brier_mean": 0.656853318077752
+          },
+          {
+            "date": "2026-12-08",
+            "n": 32,
+            "hits": 19,
+            "nll_sum": 36.17401630321514,
+            "nll_mean": 1.1304380094754731,
+            "brier_mean": 0.5765359198678082
+          },
+          {
+            "date": "2026-12-09",
+            "n": 32,
+            "hits": 12,
+            "nll_sum": 57.37421245181709,
+            "nll_mean": 1.792944139119284,
+            "brier_mean": 0.7563943414568105
+          },
+          {
+            "date": "2026-12-10",
+            "n": 27,
+            "hits": 14,
+            "nll_sum": 38.60321717001803,
+            "nll_mean": 1.4297487840747418,
+            "brier_mean": 0.702322802508371
+          },
+          {
+            "date": "2026-12-11",
+            "n": 30,
+            "hits": 15,
+            "nll_sum": 42.12439119380984,
+            "nll_mean": 1.4041463731269948,
+            "brier_mean": 0.6774185377390124
+          }
+        ]
+      }
+    },
+    "fixed_fullprice_frozen_v8": {
+      "C": {
+        "input_rows": 229,
+        "valid_labels": 208,
+        "missing_labels": 21,
+        "hits": 88,
+        "nll_row": 1.5639944153080025,
+        "nll_day": 1.5565449971116962,
+        "brier": 0.7536847715184009,
+        "true_counts": [
+          2,
+          16,
+          51,
+          88,
+          39,
+          12,
+          0
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          208,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          229,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            88,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-10",
+            "n": 29,
+            "hits": 10,
+            "nll_sum": 47.46920509432901,
+            "nll_mean": 1.636869141183759,
+            "brier_mean": 0.7684039929816564
+          },
+          {
+            "date": "2026-11-11",
+            "n": 28,
+            "hits": 12,
+            "nll_sum": 42.617184882067285,
+            "nll_mean": 1.5220423172166888,
+            "brier_mean": 0.7432899610416152
+          },
+          {
+            "date": "2026-11-12",
+            "n": 31,
+            "hits": 13,
+            "nll_sum": 50.6340799392913,
+            "nll_mean": 1.6333574173964935,
+            "brier_mean": 0.7667983538625268
+          },
+          {
+            "date": "2026-11-13",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 43.075015566900326,
+            "nll_mean": 1.5953709469222344,
+            "brier_mean": 0.7713133076934677
+          },
+          {
+            "date": "2026-11-16",
+            "n": 30,
+            "hits": 11,
+            "nll_sum": 47.45492372627069,
+            "nll_mean": 1.5818307908756897,
+            "brier_mean": 0.7671300679283228
+          },
+          {
+            "date": "2026-11-17",
+            "n": 22,
+            "hits": 9,
+            "nll_sum": 32.76166680005526,
+            "nll_mean": 1.4891666727297845,
+            "brier_mean": 0.7323081069799123
+          },
+          {
+            "date": "2026-11-18",
+            "n": 23,
+            "hits": 12,
+            "nll_sum": 34.0940681465866,
+            "nll_mean": 1.4823507889820262,
+            "brier_mean": 0.7260229867141123
+          },
+          {
+            "date": "2026-11-19",
+            "n": 18,
+            "hits": 11,
+            "nll_sum": 27.20469422856407,
+            "nll_mean": 1.5113719015868927,
+            "brier_mean": 0.7361766892722126
+          }
+        ]
+      },
+      "F": {
+        "input_rows": 482,
+        "valid_labels": 426,
+        "missing_labels": 56,
+        "hits": 228,
+        "nll_row": 1.4863050131322175,
+        "nll_day": 1.4988970103886636,
+        "brier": 0.725450133948873,
+        "true_counts": [
+          1,
+          11,
+          105,
+          228,
+          67,
+          11,
+          3
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          426,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          482,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            105,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            228,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-19",
+            "n": 2,
+            "hits": 0,
+            "nll_sum": 3.3176894608541714,
+            "nll_mean": 1.6588447304270857,
+            "brier_mean": 0.8056408324087141
+          },
+          {
+            "date": "2026-11-20",
+            "n": 23,
+            "hits": 11,
+            "nll_sum": 34.74337898817642,
+            "nll_mean": 1.510581695138105,
+            "brier_mean": 0.7390787667167278
+          },
+          {
+            "date": "2026-11-23",
+            "n": 20,
+            "hits": 12,
+            "nll_sum": 29.44756726519938,
+            "nll_mean": 1.472378363259969,
+            "brier_mean": 0.7220787689912073
+          },
+          {
+            "date": "2026-11-24",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 41.31684643267995,
+            "nll_mean": 1.530253571580739,
+            "brier_mean": 0.7477620094435368
+          },
+          {
+            "date": "2026-11-25",
+            "n": 44,
+            "hits": 23,
+            "nll_sum": 66.27068028389701,
+            "nll_mean": 1.5061518246340229,
+            "brier_mean": 0.7308286939879558
+          },
+          {
+            "date": "2026-11-27",
+            "n": 7,
+            "hits": 3,
+            "nll_sum": 11.030270141522244,
+            "nll_mean": 1.5757528773603207,
+            "brier_mean": 0.7646506628830119
+          },
+          {
+            "date": "2026-11-30",
+            "n": 13,
+            "hits": 7,
+            "nll_sum": 17.957604239548452,
+            "nll_mean": 1.3813541722729579,
+            "brier_mean": 0.6902802731460103
+          },
+          {
+            "date": "2026-12-01",
+            "n": 33,
+            "hits": 17,
+            "nll_sum": 48.5724019154238,
+            "nll_mean": 1.4718909671340545,
+            "brier_mean": 0.7233747237561516
+          },
+          {
+            "date": "2026-12-02",
+            "n": 31,
+            "hits": 17,
+            "nll_sum": 47.26290494889538,
+            "nll_mean": 1.5246098370611414,
+            "brier_mean": 0.7434889114811468
+          },
+          {
+            "date": "2026-12-03",
+            "n": 35,
+            "hits": 21,
+            "nll_sum": 49.33791210473254,
+            "nll_mean": 1.4096546315637868,
+            "brier_mean": 0.6984755618825459
+          },
+          {
+            "date": "2026-12-04",
+            "n": 36,
+            "hits": 24,
+            "nll_sum": 50.13123805456662,
+            "nll_mean": 1.3925343904046283,
+            "brier_mean": 0.6911828393276095
+          },
+          {
+            "date": "2026-12-07",
+            "n": 34,
+            "hits": 20,
+            "nll_sum": 49.06948667673437,
+            "nll_mean": 1.4432201963745404,
+            "brier_mean": 0.7119570328695124
+          },
+          {
+            "date": "2026-12-08",
+            "n": 32,
+            "hits": 20,
+            "nll_sum": 44.77860765277602,
+            "nll_mean": 1.3993314891492505,
+            "brier_mean": 0.6939944032433102
+          },
+          {
+            "date": "2026-12-09",
+            "n": 32,
+            "hits": 15,
+            "nll_sum": 53.68306695483233,
+            "nll_mean": 1.6775958423385102,
+            "brier_mean": 0.7662059274933801
+          },
+          {
+            "date": "2026-12-10",
+            "n": 27,
+            "hits": 12,
+            "nll_sum": 41.39682165989181,
+            "nll_mean": 1.5332156170330302,
+            "brier_mean": 0.747720897282724
+          },
+          {
+            "date": "2026-12-11",
+            "n": 30,
+            "hits": 16,
+            "nll_sum": 44.849458814594215,
+            "nll_mean": 1.4949819604864738,
+            "brier_mean": 0.7315896817415404
+          }
+        ]
+      }
+    },
+    "original_training_prior": {
+      "C": {
+        "input_rows": 229,
+        "valid_labels": 208,
+        "missing_labels": 21,
+        "hits": 88,
+        "nll_row": 1.5840137260124567,
+        "nll_day": 1.577940857413433,
+        "brier": 0.7592866535174229,
+        "true_counts": [
+          2,
+          16,
+          51,
+          88,
+          39,
+          12,
+          0
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          208,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          229,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            88,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-10",
+            "n": 29,
+            "hits": 10,
+            "nll_sum": 47.49890194553477,
+            "nll_mean": 1.6378931705356816,
+            "brier_mean": 0.7705003514022082
+          },
+          {
+            "date": "2026-11-11",
+            "n": 28,
+            "hits": 12,
+            "nll_sum": 43.401475716775266,
+            "nll_mean": 1.5500527041705452,
+            "brier_mean": 0.7501643655489811
+          },
+          {
+            "date": "2026-11-12",
+            "n": 31,
+            "hits": 13,
+            "nll_sum": 50.926424752364476,
+            "nll_mean": 1.6427878952375636,
+            "brier_mean": 0.7724968717524551
+          },
+          {
+            "date": "2026-11-13",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 43.54457656041594,
+            "nll_mean": 1.61276209483022,
+            "brier_mean": 0.7739060559573381
+          },
+          {
+            "date": "2026-11-16",
+            "n": 30,
+            "hits": 11,
+            "nll_sum": 48.0613708024526,
+            "nll_mean": 1.6020456934150866,
+            "brier_mean": 0.7706771860618016
+          },
+          {
+            "date": "2026-11-17",
+            "n": 22,
+            "hits": 9,
+            "nll_sum": 33.338496413075774,
+            "nll_mean": 1.5153862005943532,
+            "brier_mean": 0.7385093538939693
+          },
+          {
+            "date": "2026-11-18",
+            "n": 23,
+            "hits": 12,
+            "nll_sum": 34.853395048483634,
+            "nll_mean": 1.515365002107984,
+            "brier_mean": 0.7356716119257926
+          },
+          {
+            "date": "2026-11-19",
+            "n": 18,
+            "hits": 11,
+            "nll_sum": 27.85021377148854,
+            "nll_mean": 1.54723409841603,
+            "brier_mean": 0.7473153626999782
+          }
+        ]
+      },
+      "F": {
+        "input_rows": 482,
+        "valid_labels": 426,
+        "missing_labels": 56,
+        "hits": 228,
+        "nll_row": 1.5151145123240393,
+        "nll_day": 1.5259722909120836,
+        "brier": 0.7340333916715285,
+        "true_counts": [
+          1,
+          11,
+          105,
+          228,
+          67,
+          11,
+          3
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          426,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          482,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            105,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            228,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-19",
+            "n": 2,
+            "hits": 0,
+            "nll_sum": 3.338139245695018,
+            "nll_mean": 1.669069622847509,
+            "brier_mean": 0.8014464168310323
+          },
+          {
+            "date": "2026-11-20",
+            "n": 23,
+            "hits": 11,
+            "nll_sum": 35.40504266676988,
+            "nll_mean": 1.5393496811639078,
+            "brier_mean": 0.7468198839436301
+          },
+          {
+            "date": "2026-11-23",
+            "n": 20,
+            "hits": 12,
+            "nll_sum": 30.089740728515444,
+            "nll_mean": 1.5044870364257723,
+            "brier_mean": 0.7322156476002631
+          },
+          {
+            "date": "2026-11-24",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 41.96353812250353,
+            "nll_mean": 1.5542051156482788,
+            "brier_mean": 0.753013368397984
+          },
+          {
+            "date": "2026-11-25",
+            "n": 44,
+            "hits": 23,
+            "nll_sum": 67.61344565011844,
+            "nll_mean": 1.5366692193208735,
+            "brier_mean": 0.7396748550594704
+          },
+          {
+            "date": "2026-11-27",
+            "n": 7,
+            "hits": 3,
+            "nll_sum": 11.164673258905001,
+            "nll_mean": 1.5949533227007144,
+            "brier_mean": 0.7684793838639993
+          },
+          {
+            "date": "2026-11-30",
+            "n": 13,
+            "hits": 7,
+            "nll_sum": 18.324858284709766,
+            "nll_mean": 1.4096044834392127,
+            "brier_mean": 0.6969099276791587
+          },
+          {
+            "date": "2026-12-01",
+            "n": 33,
+            "hits": 17,
+            "nll_sum": 49.395428266236934,
+            "nll_mean": 1.4968311595829373,
+            "brier_mean": 0.7291853445699602
+          },
+          {
+            "date": "2026-12-02",
+            "n": 31,
+            "hits": 17,
+            "nll_sum": 48.125436555602995,
+            "nll_mean": 1.552433437277516,
+            "brier_mean": 0.750991495408369
+          },
+          {
+            "date": "2026-12-03",
+            "n": 35,
+            "hits": 21,
+            "nll_sum": 50.73108701138825,
+            "nll_mean": 1.4494596288968071,
+            "brier_mean": 0.7113365267211421
+          },
+          {
+            "date": "2026-12-04",
+            "n": 36,
+            "hits": 24,
+            "nll_sum": 51.47587742510004,
+            "nll_mean": 1.4298854840305566,
+            "brier_mean": 0.7031558185404339
+          },
+          {
+            "date": "2026-12-07",
+            "n": 34,
+            "hits": 20,
+            "nll_sum": 50.18104067446898,
+            "nll_mean": 1.4759129610137935,
+            "brier_mean": 0.7215067486560699
+          },
+          {
+            "date": "2026-12-08",
+            "n": 32,
+            "hits": 20,
+            "nll_sum": 46.031971212557636,
+            "nll_mean": 1.4384991003924261,
+            "brier_mean": 0.7068951347797503
+          },
+          {
+            "date": "2026-12-09",
+            "n": 32,
+            "hits": 15,
+            "nll_sum": 53.70983471323584,
+            "nll_mean": 1.67843233478862,
+            "brier_mean": 0.7709976988823144
+          },
+          {
+            "date": "2026-12-10",
+            "n": 27,
+            "hits": 12,
+            "nll_sum": 42.15828219929604,
+            "nll_mean": 1.5614178592331867,
+            "brier_mean": 0.7549127036306525
+          },
+          {
+            "date": "2026-12-11",
+            "n": 30,
+            "hits": 16,
+            "nll_sum": 45.73038623493686,
+            "nll_mean": 1.5243462078312287,
+            "brier_mean": 0.7399079552925706
+          }
+        ]
+      }
+    },
+    "fixed_B_Jeffreys_prior": {
+      "C": {
+        "input_rows": 229,
+        "valid_labels": 208,
+        "missing_labels": 21,
+        "hits": 88,
+        "nll_row": 1.4453044903477443,
+        "nll_day": 1.4298564085036936,
+        "brier": 0.7187176824768962,
+        "true_counts": [
+          2,
+          16,
+          51,
+          88,
+          39,
+          12,
+          0
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          208,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          229,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            51,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            88,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            39,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-10",
+            "n": 29,
+            "hits": 10,
+            "nll_sum": 46.146105573050995,
+            "nll_mean": 1.5912450197603791,
+            "brier_mean": 0.7508102404315232
+          },
+          {
+            "date": "2026-11-11",
+            "n": 28,
+            "hits": 12,
+            "nll_sum": 38.916124210366775,
+            "nll_mean": 1.3898615789416706,
+            "brier_mean": 0.7077219214811353
+          },
+          {
+            "date": "2026-11-12",
+            "n": 31,
+            "hits": 13,
+            "nll_sum": 49.80820426476923,
+            "nll_mean": 1.606716266605459,
+            "brier_mean": 0.7471698318967877
+          },
+          {
+            "date": "2026-11-13",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 39.56500049855575,
+            "nll_mean": 1.465370388835398,
+            "brier_mean": 0.744433958193172
+          },
+          {
+            "date": "2026-11-16",
+            "n": 30,
+            "hits": 11,
+            "nll_sum": 44.31322744101636,
+            "nll_mean": 1.4771075813672119,
+            "brier_mean": 0.747455161214375
+          },
+          {
+            "date": "2026-11-17",
+            "n": 22,
+            "hits": 9,
+            "nll_sum": 28.028670073288243,
+            "nll_mean": 1.2740304578767383,
+            "brier_mean": 0.6778549825232871
+          },
+          {
+            "date": "2026-11-18",
+            "n": 23,
+            "hits": 12,
+            "nll_sum": 29.55335498348899,
+            "nll_mean": 1.2849284775429997,
+            "brier_mean": 0.6616950928456109
+          },
+          {
+            "date": "2026-11-19",
+            "n": 18,
+            "hits": 11,
+            "nll_sum": 24.292646947794452,
+            "nll_mean": 1.3495914970996918,
+            "brier_mean": 0.6714518852110989
+          }
+        ]
+      },
+      "F": {
+        "input_rows": 482,
+        "valid_labels": 426,
+        "missing_labels": 56,
+        "hits": 228,
+        "nll_row": 1.294744631481825,
+        "nll_day": 1.3257917869644977,
+        "brier": 0.6552564323959278,
+        "true_counts": [
+          1,
+          11,
+          105,
+          228,
+          67,
+          11,
+          3
+        ],
+        "prediction_counts_valid": [
+          0,
+          0,
+          0,
+          426,
+          0,
+          0,
+          0
+        ],
+        "prediction_counts_all_inputs": [
+          0,
+          0,
+          0,
+          482,
+          0,
+          0,
+          0
+        ],
+        "confusion_true_rows_predicted_columns": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            105,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            228,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            67,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        "daily": [
+          {
+            "date": "2026-11-19",
+            "n": 2,
+            "hits": 0,
+            "nll_sum": 3.8083179592382526,
+            "nll_mean": 1.9041589796191263,
+            "brier_mean": 0.9204281341873479
+          },
+          {
+            "date": "2026-11-20",
+            "n": 23,
+            "hits": 11,
+            "nll_sum": 29.336196150680315,
+            "nll_mean": 1.2754867891600137,
+            "brier_mean": 0.6723777122238824
+          },
+          {
+            "date": "2026-11-23",
+            "n": 20,
+            "hits": 12,
+            "nll_sum": 24.074132846529977,
+            "nll_mean": 1.2037066423264988,
+            "brier_mean": 0.6309932447524584
+          },
+          {
+            "date": "2026-11-24",
+            "n": 27,
+            "hits": 10,
+            "nll_sum": 36.976495448103314,
+            "nll_mean": 1.3694998314112339,
+            "brier_mean": 0.7127659265251403
+          },
+          {
+            "date": "2026-11-25",
+            "n": 44,
+            "hits": 23,
+            "nll_sum": 61.78195984106377,
+            "nll_mean": 1.4041354509332675,
+            "brier_mean": 0.6756213439260121
+          },
+          {
+            "date": "2026-11-27",
+            "n": 7,
+            "hits": 3,
+            "nll_sum": 9.412979710156002,
+            "nll_mean": 1.344711387165143,
+            "brier_mean": 0.7063179200771338
+          },
+          {
+            "date": "2026-11-30",
+            "n": 13,
+            "hits": 7,
+            "nll_sum": 14.708479894266972,
+            "nll_mean": 1.1314215303282287,
+            "brier_mean": 0.6055538193130331
+          },
+          {
+            "date": "2026-12-01",
+            "n": 33,
+            "hits": 17,
+            "nll_sum": 41.41844454914238,
+            "nll_mean": 1.2551043802770419,
+            "brier_mean": 0.6528382302338076
+          },
+          {
+            "date": "2026-12-02",
+            "n": 31,
+            "hits": 17,
+            "nll_sum": 40.665141244153276,
+            "nll_mean": 1.311778749811396,
+            "brier_mean": 0.6736182744742623
+          },
+          {
+            "date": "2026-12-03",
+            "n": 35,
+            "hits": 21,
+            "nll_sum": 40.978482049677375,
+            "nll_mean": 1.170813772847925,
+            "brier_mean": 0.6133730271322407
+          },
+          {
+            "date": "2026-12-04",
+            "n": 36,
+            "hits": 24,
+            "nll_sum": 40.69722285565812,
+            "nll_mean": 1.1304784126571699,
+            "brier_mean": 0.5903708041300177
+          },
+          {
+            "date": "2026-12-07",
+            "n": 34,
+            "hits": 20,
+            "nll_sum": 40.11380219713553,
+            "nll_mean": 1.1798177116804567,
+            "brier_mean": 0.6218300708834021
+          },
+          {
+            "date": "2026-12-08",
+            "n": 32,
+            "hits": 20,
+            "nll_sum": 36.23025510721675,
+            "nll_mean": 1.1321954721005234,
+            "brier_mean": 0.5982536870129007
+          },
+          {
+            "date": "2026-12-09",
+            "n": 32,
+            "hits": 15,
+            "nll_sum": 56.27002409955909,
+            "nll_mean": 1.7584382531112215,
+            "brier_mean": 0.725403564162778
+          },
+          {
+            "date": "2026-12-10",
+            "n": 27,
+            "hits": 12,
+            "nll_sum": 37.24522003264601,
+            "nll_mean": 1.3794525938017042,
+            "brier_mean": 0.7058499196091333
+          },
+          {
+            "date": "2026-12-11",
+            "n": 30,
+            "hits": 16,
+            "nll_sum": 37.844059026030386,
+            "nll_mean": 1.2614686342010129,
+            "brier_mean": 0.6573650711242846
+          }
+        ]
+      }
+    }
+  },
+  "source_unchanged": true,
+  "in_memory_original_scorer_restore_exact": true,
+  "production_eligible": false,
+  "seconds": 4.065951767144725,
+  "python_peak_rss_bytes": 776384512
+}

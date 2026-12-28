@@ -1,0 +1,431 @@
+{
+  "schema": "hcsn.multilayer.independent-raw-audit.v1",
+  "passed": true,
+  "checks_total": 13113,
+  "checks_failed": 0,
+  "failed_checks": [],
+  "exceptions": [],
+  "source_commit": "9f6b39f23341ff44ccf19bbea621586f0fdecd11",
+  "source_manifest": "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+  "audit_source_manifest": "3ee37266802677294ee121e2ca83de2be1f3c713fc26095db2a3ac0147d208d9",
+  "original_files": 283,
+  "original_result_npz": 228,
+  "producer_gate_count": 1706,
+  "reconstructed_gate_failures": 0,
+  "maximum_errors": {
+    "mp_full_forward": 1.7763568394002505e-15,
+    "mp_local_forward": 8.881784197001252e-16,
+    "guarded_call_formula": 1.186550857568136e-15,
+    "guarded_risk_change": 0.0,
+    "protected_channels_change": 0.0,
+    "protected_head_change": 0.0
+  },
+  "cases": [
+    {
+      "case": "guarded_nontrivial",
+      "guard_rank": 3,
+      "nullity": 1,
+      "fitted_norm_fro": 0.8314794192830981,
+      "applied_norm_fro": 0.8314794192830981,
+      "fitted_objective": 1.3506944444444446,
+      "left_target_constant": 0.65625,
+      "target_residual_max": 0.5,
+      "applied_guard_residual_max": 0.0,
+      "applied_Q_residual_max": 0.0,
+      "endpoint": {
+        "train": {
+          "input_set": "train",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.6666666666666666,
+            1.0000000000000002,
+            1.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            1.1102230246251565e-16,
+            5.551115123125783e-16,
+            6.106226635438361e-16
+          ],
+          "max_old_head_change": 0.0
+        },
+        "probe": {
+          "input_set": "probe",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.5555555555555556,
+            0.833333333333333,
+            0.833333333333333
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            1.1102230246251565e-16,
+            2.7755575615628914e-16,
+            5.551115123125783e-16
+          ],
+          "max_old_head_change": 0.0
+        },
+        "protected": {
+          "input_set": "protected",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_old_head_change": 0.0
+        }
+      },
+      "interpretation": "Finite algebraic edit; not a task-learning result."
+    },
+    {
+      "case": "risk_only_old_head_changes",
+      "guard_rank": 2,
+      "nullity": 2,
+      "fitted_norm_fro": 0.9749960430435691,
+      "applied_norm_fro": 0.9749960430435691,
+      "fitted_objective": 0.7673611111111112,
+      "left_target_constant": 0.0,
+      "target_residual_max": 0.5,
+      "applied_guard_residual_max": 0.0,
+      "applied_Q_residual_max": 0.0,
+      "endpoint": {
+        "train": {
+          "input_set": "train",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.6666666666666666,
+            1.0000000000000002,
+            1.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            1.1102230246251565e-16,
+            5.551115123125783e-16,
+            6.106226635438361e-16
+          ],
+          "max_old_head_change": 0.22222222222222232
+        },
+        "probe": {
+          "input_set": "probe",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.7500000000000001,
+            0.833333333333333,
+            0.833333333333333
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            1.1102230246251565e-16,
+            2.7755575615628914e-16,
+            5.551115123125783e-16
+          ],
+          "max_old_head_change": 0.3750000000000002
+        },
+        "protected": {
+          "input_set": "protected",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_old_head_change": 0.0
+        }
+      },
+      "interpretation": "Finite algebraic edit; not a task-learning result."
+    },
+    {
+      "case": "full_rank_guard_forces_zero",
+      "guard_rank": 4,
+      "nullity": 0,
+      "fitted_norm_fro": 0.0,
+      "applied_norm_fro": 0.0,
+      "fitted_objective": 2.90625,
+      "left_target_constant": 2.90625,
+      "target_residual_max": 0.75,
+      "applied_guard_residual_max": 0.0,
+      "applied_Q_residual_max": 0.0,
+      "endpoint": {
+        "train": {
+          "input_set": "train",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_old_head_change": 0.0
+        },
+        "probe": {
+          "input_set": "probe",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_old_head_change": 0.0
+        },
+        "protected": {
+          "input_set": "protected",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_old_head_change": 0.0
+        }
+      },
+      "interpretation": "Correctly forced zero edit, not a nontrivial success."
+    },
+    {
+      "case": "out_of_guard_risk_drift",
+      "guard_rank": 3,
+      "nullity": 1,
+      "fitted_norm_fro": 0.8314794192830981,
+      "applied_norm_fro": 0.9702360664762767,
+      "fitted_objective": 1.3506944444444446,
+      "left_target_constant": 0.65625,
+      "target_residual_max": 0.5,
+      "applied_guard_residual_max": 0.125,
+      "applied_Q_residual_max": 0.0,
+      "endpoint": {
+        "train": {
+          "input_set": "train",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.6666666666666666,
+            1.1090337682342826,
+            1.2405927006633979
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.2365324173139246,
+            0.05290204774930496
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.125,
+            0.0282520934119512
+          ],
+          "max_call_prediction_error_by_layer": [
+            1.1102230246251565e-16,
+            0.22054029780108486,
+            0.24059270066339788
+          ],
+          "max_old_head_change": 0.03609773815523565
+        },
+        "probe": {
+          "input_set": "probe",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.625,
+            0.8934515368027681,
+            1.2491830437851448
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.2957563281299438,
+            0.06602639981651715
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.15625,
+            0.03524661504627205
+          ],
+          "max_call_prediction_error_by_layer": [
+            1.1102230246251565e-16,
+            0.2684515368027681,
+            0.2908497104518115
+          ],
+          "max_old_head_change": 0.04395765659437756
+        },
+        "protected": {
+          "input_set": "protected",
+          "path_scale": 1.0,
+          "max_call_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_risk_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_q_change_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_call_prediction_error_by_layer": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max_old_head_change": 0.0
+        }
+      },
+      "interpretation": "Outside the algebraic guard subspace; not numerical-domain overflow."
+    }
+  ],
+  "costs": {
+    "original_phase_seconds_before_summary": {
+      "artifact_io": 0.3030240039770433,
+      "guard_construction": 0.000989286996627925,
+      "ridge_solve": 0.004111881004064344,
+      "network_forward": 0.05053091100489837,
+      "prediction_compute": 0.0044336750033835415,
+      "algebra_checks": 0.028915991009853315
+    },
+    "original_phase_seconds_after_summary": {
+      "artifact_io": 0.3129955569784215,
+      "guard_construction": 0.000989286996627925,
+      "ridge_solve": 0.004111881004064344,
+      "network_forward": 0.05053091100489837,
+      "prediction_compute": 0.0044336750033835415,
+      "algebra_checks": 0.028915991009853315
+    },
+    "original_unclassified_before_summary_seconds": 0.026912133002042538,
+    "original_wall_before_summary_seconds": 0.41891788199791336,
+    "original_wall_after_summary_seconds": 0.4289247130000149,
+    "original_controller_wall_seconds": 0.6168569520013989,
+    "original_child_peak_rss_bytes": 29097984,
+    "cost_scope": "Nested times; do not add audit, child, phase and controller wall durations."
+  },
+  "independent_reference_counts": {
+    "full_mp_network_states": 72,
+    "local_mp_layers": 216,
+    "elementary_cell_evaluations": 10944
+  },
+  "producer_imports": 0,
+  "producer_driver_replays": 0,
+  "new_svd_calls": 0,
+  "new_pseudoinverse_calls": 0,
+  "new_edit_solves": 0,
+  "new_root_calls": 0,
+  "new_training_runs": 0,
+  "limitations": [
+    "Four fixed cases, positive primal ridge, fixed network and preset inputs/scales.",
+    "80 working decimal digits are not certified intervals.",
+    "Finite residuals support this panel; all-input real-matrix preservation is a separate theorem.",
+    "Forced zero edit is a negative control, not nontrivial learning success.",
+    "Out-of-guard downstream risk drift and propagation mismatch are retained.",
+    "No exact target fit; left and protected-input conflicts stay in the objective.",
+    "No classification, generalization, BP replacement, full spike statistics or training-time advantage."
+  ],
+  "audit_wall_before_summary_seconds": 4.7999234609997075
+}

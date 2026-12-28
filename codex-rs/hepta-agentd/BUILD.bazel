@@ -81,6 +81,14 @@ codex_rust_crate(
         "src/dev_memory_owner_state.rs",
         "src/native_terminal_owners_test_support.rs",
         "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
+        "src/intelligence_authority_test_support.rs",
+        "src/intelligence_product_test_fixture.rs",
+        "src/intelligence_objective_test_fixture.rs",
+        "src/intelligence_cell_scoring_test_fixture.rs",
+        "src/intelligence_evaluation_test_fixture.rs",
+        "src/intelligence_signed_test_fixture.rs",
+        "//codex-rs/hepta-infer-worker-host:tests/sequence_agentd/support.rs",
+        "//codex-rs/hepta-infer-worker-host:tests/sequence_agentd/issuer.rs",
     ],
     integration_test_runfile_env = {
         "hepta-agentd-cell_head_typed_successor-test": {
@@ -430,4 +438,17 @@ rust_binary(
     deps = [
         ":hepta-agentd-cognitive-write-qualification-lib",
     ] + rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
+)
+
+# Shared test fixtures used by the real worker-host/Agentd consumer integration.
+exports_files(
+    [
+        "src/intelligence_authority_test_support.rs",
+        "src/intelligence_product_test_fixture.rs",
+        "src/intelligence_objective_test_fixture.rs",
+        "src/intelligence_cell_scoring_test_fixture.rs",
+        "src/intelligence_evaluation_test_fixture.rs",
+        "src/intelligence_signed_test_fixture.rs",
+    ],
+    visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
 )

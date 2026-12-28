@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.hia-current-delta.audit-completion-delivery.v3",
+  "identity": {
+    "old_commit": "2855028ae10a302f6a0a193601bb501bdbdbd4ef",
+    "old_tree": "fc388ca4395b8d14f375023fb3a8a6b2af58374f",
+    "head_commit": "8c1456bad6b6169c68591fece26f2da111d82b06",
+    "head_tree": "0eee3be764888bb671106e596637bb9e5044f2e7",
+    "comparison_main_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+    "comparison_main_tree": "eb4064795eddcdb421f1ead52548a6c0a87cdc96",
+    "comparison_main_is_not_current_main": true
+  },
+  "artifact_count": 7,
+  "artifact_bytes": 139928,
+  "artifacts": [
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/BASELINE_133_V3.json",
+      "bytes": 26562,
+      "sha256": "871dbe9e27cb34c271eebf07344684892729cba39db292fb4092f80ce710245c"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/FOLLOWUP_86_V3.json",
+      "bytes": 44907,
+      "sha256": "c962d0d709f11fdbeb30610ac1ba91b84acdd0bf6f0a7847242f9fbf74a317c8"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/INDEPENDENT_27_V3.json",
+      "bytes": 36456,
+      "sha256": "1144a2d87e42e6e296e4d24ccccd98a0e03d2a5492482a7910c4e2ac9a8027a8"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/EXCLUDED_15_V3.json",
+      "bytes": 3948,
+      "sha256": "fcf273329e0aa26bfe2f1d3e6c590ac54aeb82ae1f0e2f2aaef339960876518d"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/IDENTITY_READBACK_SIDECAR_V3.json",
+      "bytes": 6146,
+      "sha256": "e96fe5716b822a887c1115b517779a0f6ab8e573a174395514ae699497da8908"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/COVERAGE_INDEX_V3.json",
+      "bytes": 4509,
+      "sha256": "4c96350b52220da85bb715d6f1cd616fc57c0402cd6b68c84567ff253306b79e"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/audit-completion-v3/FINAL_DELTA_AND_SEVEN_LINEAGE_REVIEW_V3_ZH.md",
+      "bytes": 17400,
+      "sha256": "0d720dbbc259d8e6b264ca64cb9bd3c7b780bfcde67f02d7569b57ac6d34f1d5"
+    }
+  ],
+  "coverage": {
+    "focus": 261,
+    "actually_reviewed": 246,
+    "privacy_excluded": 15,
+    "remaining_nonexcluded": 0,
+    "baseline": 133,
+    "primary_followup": 86,
+    "independent_followup": 27,
+    "whole_new_body_explicitly_read": 117,
+    "diff_only_without_whole_new_body_claim": 129
+  },
+  "checks": {
+    "partition_disjoint_and_complete": true,
+    "all_seven_created_files_read_back_exactly": true,
+    "original_assignment_and_prior_reports_unchanged": true,
+    "configuration_payload_copies_omitted": true,
+    "withdrawn_payloads_not_restored": true
+  },
+  "limits": {
+    "source_review_not_execution": true,
+    "new_cargo": 0,
+    "new_testcase": 0,
+    "new_hia_f0_or_model": 0,
+    "formal_E_reads": 0,
+    "git_ref_writes": 0,
+    "standalone_rust_repair_gates_remain_root_dispatched": true
+  },
+  "publication_note": "Publish these audit reports/path ledgers and their fixed source identities. Do not bundle the original GitHub comparison pages, withdrawn archives, configuration embedded excerpts, or source-export payloads merely because this manifest references their prior existence."
+}

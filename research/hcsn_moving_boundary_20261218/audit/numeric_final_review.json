@@ -1,0 +1,105 @@
+{
+  "rows": 69,
+  "check_counts": {
+    "final_two_accepted": 69,
+    "value_refinement": 69,
+    "gradient_refinement": 69,
+    "independent_implementation": 69,
+    "mass_balance": 69,
+    "historical_bracket": 5,
+    "historical_bridge": 5,
+    "fresh_bridge": 8,
+    "finite_difference": 8
+  },
+  "rejections": [
+    {
+      "case": "fresh_12",
+      "nodes": 64,
+      "error": "inconsistent probability mass; refine grid or numerical regime",
+      "numpy_retained": false,
+      "torch_retained": false
+    },
+    {
+      "case": "fresh_15",
+      "nodes": 64,
+      "error": "inconsistent probability mass; refine grid or numerical regime",
+      "numpy_retained": false,
+      "torch_retained": false
+    },
+    {
+      "case": "fresh_26",
+      "nodes": 64,
+      "error": "inconsistent probability mass; refine grid or numerical regime",
+      "numpy_retained": false,
+      "torch_retained": false
+    },
+    {
+      "case": "fresh_32",
+      "nodes": 64,
+      "error": "inconsistent probability mass; refine grid or numerical regime",
+      "numpy_retained": false,
+      "torch_retained": false
+    },
+    {
+      "case": "fresh_53",
+      "nodes": 64,
+      "error": "inconsistent probability mass; refine grid or numerical regime",
+      "numpy_retained": false,
+      "torch_retained": false
+    }
+  ],
+  "errors": [],
+  "maxima": {
+    "value_refinement": 3.5704772471945034e-13,
+    "gradient_refinement": 1.0134115768778429e-12,
+    "numpy_torch_value_difference": 2.220446049250313e-16,
+    "mass_residual": 3.998244513248039e-08,
+    "tail_bound": 5.406128302616081e-08,
+    "finite_difference": 1.531077487015864e-10,
+    "bridge_difference": 0.001815933070116127,
+    "translation_gradient_residual": 5.551115123125783e-17
+  },
+  "fd_coordinate_count": 68,
+  "bridge_names": [
+    "flat",
+    "rise",
+    "fall",
+    "cell0",
+    "cell1",
+    "fresh_00",
+    "fresh_01",
+    "fresh_02"
+  ],
+  "source_hashes_match": true,
+  "source_hashes": {
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "torch_boundary.py": "5334117d7060237751c0ad49aa0e6c05eeff8a174f377b16d2a2c26de1ede044",
+    "qualify.py": "a23a538998737889df4c32cef2206f198442e9bb77cf0105e3616ca6a874084d",
+    "protocol.json": "05abb4db36444fd4fd5f7f27c8af17b79fd8e5cfba1733e870d6e96b08e0a9a1",
+    "historical_cases.json": "ee65f06bb6cae9d564e968846ce581e3e62d54a1cc572cf50acdffc548562119"
+  },
+  "frozen_stage1_protocol_hash": "05abb4db36444fd4fd5f7f27c8af17b79fd8e5cfba1733e870d6e96b08e0a9a1",
+  "result_sha256": "694005d09b6b8ebd492e51813a981c2c2e4aef1269e0669d9e0bc9e035e36fde",
+  "schema": "hepta.hcsn.numeric-final-readonly-review.v1",
+  "scope": "Read-only recomputation of stored summaries and regeneration of input covariates only; no passage, autograd or Monte Carlo run.",
+  "random_input_seed": 181218,
+  "random_inputs_reconstructed": 64,
+  "random_input_mismatches": [],
+  "random_segment_counts": {
+    "2": 25,
+    "8": 14,
+    "4": 12,
+    "16": 13
+  },
+  "historical_inputs_exact": true,
+  "names_and_order_exact": true,
+  "total_resolution_attempts": 276,
+  "accepted_attempts": 271,
+  "rejected_attempts": 5,
+  "fresh_bridge_total_samples": 1048576,
+  "hoeffding_half_width": 0.0060768068746481175,
+  "protocol_matches_published_stage1": true,
+  "numeric_v1_failure_receipt_preserved": true,
+  "numeric_v1_failure_sha256": "e3e249cbcf8f6da69fc87ff2f077a41728090eb064892ec701dccbc368b3c290",
+  "passed": true
+}

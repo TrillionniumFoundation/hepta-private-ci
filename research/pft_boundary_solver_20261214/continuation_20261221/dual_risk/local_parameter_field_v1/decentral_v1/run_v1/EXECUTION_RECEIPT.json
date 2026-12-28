@@ -1,0 +1,253 @@
+{
+  "schema": "pft.local-field.two-owner-execution-receipt.v1",
+  "published_source_commit": "95c02f973e2b946a76e7e58134faecfc36b56afd",
+  "source_manifest_sha256": "25ddf4dc06d92c6e6e8acff006d7af4a283acda38fd79457ecb82ef3dfaab792",
+  "completed": true,
+  "independent_analysis_all_checks_passed": true,
+  "independent_analysis_checks": 3879,
+  "independent_analysis_sha256": "b9ed47f5813e06d3062ae9f57cead709aa21a80b8f10ca6370726a37ae5b2d2f",
+  "central_result_sha256": "491aaf8ff22833abfe2b093a923e70f787d7c2d97dd840a406a26f3e811065d1",
+  "owner_processes": 18,
+  "owner_unique_job_ids": 18,
+  "logical_rounds": 9,
+  "central_reference_processes": 1,
+  "read_only_analyzer_processes": 1,
+  "compute_retries": 0,
+  "uncertain_computations_relaunched": 0,
+  "terminal_states": [
+    {
+      "round": 0,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "owners": [
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        },
+        {
+          "state": "succeeded",
+          "exit_code": 0,
+          "timed_out": false,
+          "output_complete": true
+        }
+      ]
+    }
+  ],
+  "central_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "output_complete": true
+  },
+  "analysis_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "output_complete": true
+  },
+  "resources": {
+    "executable": "/usr/bin/python3",
+    "minimum_python": "3.10",
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 134217728,
+    "nice": 15,
+    "owner_timeout_seconds": 30,
+    "controller_budget_seconds": 1800,
+    "maximum_status_wait_calls_per_job": 3,
+    "status_wait_seconds": 30,
+    "automatic_compute_retries": 0
+  },
+  "costs": {
+    "owner_cpu_seconds": 0.323551232,
+    "owner_wall_sum_seconds": 0.7452639003749937,
+    "per_owner": [
+      {
+        "owner": 0,
+        "python": [
+          "3.14.4"
+        ],
+        "cpu": 0.16357920400000003,
+        "wall_sum": 0.3519625950139016
+      },
+      {
+        "owner": 1,
+        "python": [
+          "3.14.4"
+        ],
+        "cpu": 0.159972028,
+        "wall_sum": 0.3933013053610921
+      }
+    ],
+    "scalar_request_bytes": 51302,
+    "scalar_response_bytes": 144810,
+    "repeated_source_argument_bytes": 172368,
+    "round_wall_sum_ms": 207106,
+    "distributed_window_ms": 257150,
+    "review_collection_clock_ms": 299461
+  },
+  "central_costs": {
+    "worker_wall_seconds": 0.3109495211392641,
+    "worker_cpu_seconds": 0.150659494,
+    "input_payload_bytes": 2722,
+    "result_payload_bytes": 32227,
+    "worker_source_bytes": 9576
+  },
+  "distributed_H_costs": {
+    "calls": 72,
+    "call_wall_sum_ms": 290565,
+    "request_serialized_bytes": 1400545,
+    "response_serialized_bytes": 716974
+  },
+  "cost_scope": [
+    "distributed_window_ms reconstructed from final observed controller timestamps; includes gaps between orchestration calls.",
+    "round_wall_sum_ms sums the nine measured round durations including both receipt publications.",
+    "H call wall sum includes parallel calls and must not be treated as elapsed wall.",
+    "H serialized bytes are tool API payloads, not encrypted network transport bytes.",
+    "Central worker duration excludes H launch/wait/read orchestration; timings do not support a speedup claim.",
+    "Preparation, artifact collection, independent analysis and final publication costs are outside the measured nine-round window.",
+    "The measured controller launches new owner processes via H every round; overhead does not characterize persistent dedicated RPC workers or general network training."
+  ],
+  "original_candidate_unchanged": true,
+  "model_calls": 0,
+  "third_panel_reads": 0,
+  "candidate_installations": 0,
+  "raw_original_jobs_retained_privately": true,
+  "privacy_or_secure_aggregation_claim": false,
+  "foundation_model_decentralized_training_claim": false
+}

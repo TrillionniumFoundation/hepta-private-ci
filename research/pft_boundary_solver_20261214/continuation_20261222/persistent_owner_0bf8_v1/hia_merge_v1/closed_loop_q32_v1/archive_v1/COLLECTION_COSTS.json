@@ -1,0 +1,96 @@
+{
+  "schema": "pft.hia.closed-loop-q32.collection-costs.v1",
+  "packaging": {
+    "job_id": "1a2a122af3e-d253-f78b",
+    "status": {
+      "at_unix_ms": 1797999735181,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a122af3e-d253-f78b",
+      "launch_nonce": "769573d09100237b57548ff25df8bda8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1335,
+          "stored": 1335
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "receipt": {
+      "archive": {
+        "bytes": 443324,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1/CLOSED_LOOP_FULL_ARCHIVE.tar.gz",
+        "payload_entries": 56,
+        "raw_payload_bytes": 1282365,
+        "sha256": "5f88b683a0d8cb8b32632551f7d8981bb184d1d5b48c0299efd7ce1e6bde5dd7",
+        "tar_entries": 57
+      },
+      "archive_member_bytes_verified": true,
+      "cpu_seconds_through_verification": 0.048173658999999994,
+      "directory": "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1",
+      "gradient_evaluations": 0,
+      "manifest": {
+        "bytes": 19453,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1/ARCHIVE_MANIFEST.json",
+        "sha256": "2182c231187383f74e5dfbea9b6110792371c265b574035f6b33a193820139a2"
+      },
+      "model_execution_calls": 0,
+      "native_execution_calls": 0,
+      "original_files_unchanged": true,
+      "original_results_exact_file_set": 17,
+      "recovery_results_exact_file_set": 2,
+      "schema": "pft.hia.closed-loop-q32.packaging-receipt.v1",
+      "scope": "Read-only exact-byte collection, hashing, deterministic tar/gzip and member verification. Timer begins after interpreter startup and excludes final receipt write, supervisor and later transfer. No scientific or saved-verifier re-execution.",
+      "source_files_checked_before_and_after": 40,
+      "status": "succeeded",
+      "wall_seconds_through_verification": 0.052673282101750374
+    }
+  },
+  "archive_transfer": {
+    "verified": {
+      "task": "closedloop_archive_transfer",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/archive_v1/CLOSED_LOOP_FULL_ARCHIVE.tar.gz",
+      "size": 443324,
+      "sha256": "5f88b683a0d8cb8b32632551f7d8981bb184d1d5b48c0299efd7ce1e6bde5dd7",
+      "pages": 7,
+      "all_chunk_sha256_checked": true,
+      "version": "66306:45616953:443324:1797999735149070871:1797999735149070871"
+    },
+    "pages": 7,
+    "attempts": 7,
+    "failed_attempts": 0,
+    "caller_wall_ms_sum": 14314
+  },
+  "control_plane": {
+    "calls": 47,
+    "failed_tool_calls": 0,
+    "caller_wall_ms_sum": 104923,
+    "first_start_unix_ms": 1797998621370,
+    "last_end_unix_ms": 1797999785965
+  },
+  "interpretation": "RPC sums include research freeze/readback/start/status/data reads, recovery prep/start/reads, blob writes and packaging through explicit snapshot. They overlap during parallel calls, exclude human/agent reasoning intervals and cannot be reported as elapsed workflow wall or CPU. H page calls are separate from helper RPC index; no double counting of those two groups. Provider CPU/SSH network overhead/interpreter pre-timer setup not instrumented: unknown. All numerical costs and prior failure remain in ACTUAL_COSTS.json.",
+  "snapshot_excludes": "Own receipt uploads/persistence and final handoff; later handoff records these calls separately. No new scientific computation occurred in collection."
+}

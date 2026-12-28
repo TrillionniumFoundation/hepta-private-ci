@@ -12,11 +12,15 @@
 //! returns an observation of the original operation when waiting expires.
 //! Durable ledger uncertainty remains explicit; observing a late receipt never
 //! authorizes another append or physical dispatch.
+//! A Cell worker may finish a journal write after waiting expires; only readback
+//! of that original operation may recover it. Timeout never proves unchanged state.
 
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
+use evaluation::AgentdEvaluationSourceV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
+pub use evaluation::AgentdSelectedEvaluationPortV1;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
@@ -260,6 +264,8 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     InvalidWorkerPolicy,
+    MissingCellPolicy,
+    CellRunBindingMismatch,
     Run(crate::AgentRunError),
 }
 
@@ -309,6 +315,13 @@ mod qualification_legacy;
 mod worker;
 pub use learning_io::AgentdIntelligenceIoErrorV1;
 pub use learning_io::AgentdIntelligenceIoObservationV1;
+pub use runner::AgentdPreparedCellRunV1;
+pub(crate) use runner::CellPreparationV1;
+#[path = "intelligence_cell_predecision.rs"]
+mod cell_predecision;
+pub(crate) use cell_predecision::CellPredecisionV1;
+use cell_predecision::CellDecisionObservationV1;
+use cell_predecision::CapturedCellPolicyV1;
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

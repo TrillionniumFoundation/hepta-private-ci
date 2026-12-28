@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "[OWNED_COLAB_JOB]/code.py", line 210, in main
+    command("install_cpu_torch", pip+["torch=="+PINS["torch"], "--index-url", "https://download.pytorch.org/whl/cpu"], 180)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[OWNED_COLAB_JOB]/code.py", line 115, in command
+    raise RuntimeError(label+" failed; retained setup logs contain details")
+RuntimeError: install_cpu_torch failed; retained setup logs contain details

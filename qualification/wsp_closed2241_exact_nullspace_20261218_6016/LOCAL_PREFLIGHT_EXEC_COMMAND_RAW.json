@@ -1,0 +1,16 @@
+{
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S /workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/launch_local_once.py /workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/LOCAL_EXECUTION_ENVELOPE_FROZEN.json 2f6201078798d7a0299435dfc2548652a4599219656f3462b4fee9b60c9b6c6f",
+    "workdir": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 5000
+  },
+  "response": {
+    "chunk_id": "7f6628",
+    "wall_time_seconds": 0.000047492,
+    "exit_code": 1,
+    "original_token_count": 199,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/launch_local_once.py\", line 88, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ^^^^^^\n  File \"/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/launch_local_once.py\", line 21, in main\n    need(shutil.disk_usage(ROOT).free>=E['minimum_free_bytes'],'frozen small-job disk reserve before launch intent')\n  File \"/workspace/scratch/601614ff46a5/research_tmp/closed2241_exact_nullspace_20261218_v1/launch_local_once.py\", line 7, in need\n    if not ok:raise ValueError(text)\n              ^^^^^^^^^^^^^^^^^^^^^^\nValueError: frozen small-job disk reserve before launch intent\n"
+  },
+  "root_approval_sha256": "b5a52340a525fc6988a9ee923e5bc35e301925288be4dbc4ce21d5afe1758fc1"
+}

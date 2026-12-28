@@ -1,0 +1,327 @@
+{
+  "schema": "pft.physical-path-floor.operator-receipts.v1",
+  "phase": 3,
+  "owner_jobs": [
+    {
+      "owner_id": "owner_0",
+      "host_alias": "ai395",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-S",
+            "-B",
+            "-c",
+            "from pathlib import Path\nimport hashlib,json,os,sys,time\nroot=Path(sys.argv[1]);phase=int(sys.argv[2]);expected=json.loads(sys.argv[3])\ndef digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()\nfor name,sha in expected['files'].items():\n    if digest(root/name)!=sha:raise RuntimeError('immediate pre-exec file binding differs: '+name)\nif (root/f'phase_{phase}_started.json').exists() or (root/f'phase_{phase}_result.json').exists():\n    raise RuntimeError('owner phase already started or ended; no replay')\nrel=next(x.split(':',2)[2] for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))\ncg=Path('/sys/fs/cgroup')/rel.lstrip('/')\nresource={'cpu_max':(cg/'cpu.max').read_text().strip(),'memory_max':(cg/'memory.max').read_text().strip(),'nice':os.getpriority(os.PRIO_PROCESS,0)}\nif resource!={'cpu_max':'100000 100000','memory_max':'268435456','nice':15}:\n    raise RuntimeError('owner external admission differs')\nargv=['/usr/bin/python3','-I','-S','-B',str(root/'owner_worker.py'),'--input',str(root/'INPUT.json'),\n      '--request',str(root/f'phase_{phase}_request.json'),'--state',str(root),'--phase',str(phase)]\nrecord={'schema':'pft.physical-path-floor.owner-exec-start.v1','host_alias':expected['host'],\n        'owner_id':expected['owner_id'],'phase':phase,'argv':argv,'expected_files':expected['files'],\n        'source_commit':expected['source_commit'],'run_manifest_sha256':expected['run_manifest_sha256'],\n        'resource_observation':resource,'outer_timeout_seconds':60,'exec_unix_seconds':time.time(),\n        'pid_before_exec':os.getpid(),'automatic_retries':0}\nwith (root/f'phase_{phase}_EXEC_STARTED.json').open('x') as f:\n    json.dump(record,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\nout=os.open(root/f'phase_{phase}.stdout.log',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nerr=os.open(root/f'phase_{phase}.stderr.log',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nos.dup2(out,1);os.dup2(err,2);os.close(out);os.close(err)\nos.execv(argv[0],argv)\n",
+            "/home/qq/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_0",
+            "3",
+            "{\"host\":\"ai395\",\"owner_id\":\"owner_0\",\"files\":{\"owner_worker.py\":\"1c78348d5c803e37243445537a9359f6c24c4e0f929e6f436cf273c4345fffaa\",\"INPUT.json\":\"d7eb0d32c6510c38f164802e896af9e6a56816c0678427c1dd4fca2c8126ff94\",\"phase_3_request.json\":\"0f5bc4ced0cc022d50eed0655428b2e634f76e722847a5ba355ed88ffd8e74a1\",\"phase_2_result.json\":\"d7c0a2595c464e405b45779e628ff53aed30a9fef20bbb3fe9fca765c0771bc4\",\"phase_2_residual.json\":\"245e07fca5b9e6988b599a9ebe35bd29b592c7ec75ab0300a7fdf6711b1af123\"},\"source_commit\":\"4e434a54af16801763835e65979decbad6fe69e0\",\"run_manifest_sha256\":\"7e8ab14685844515f63c0f1037822397043933ef0e71a8c0df1e59fc398fb15a\"}"
+          ],
+          "created_unix_ms": 1797827801055,
+          "cwd": "/home/qq/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_0",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a296e32fdf-d253-2474",
+          "idempotency_key": "pft-aa90530a-physical-floor-v1-owner_0-phase3-science-once",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a296e32fdf-d253-2474",
+          "request_digest": "38e7577fb585e95937ff84a9cb23da47b9c1f180a41286c6b4f98a778e61bd1c",
+          "request_fingerprint": 4100342191762041300,
+          "ssh_target": "ai395-lan",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a296e32fdf-d253-2474"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a296e32fdf-d253-2474"
+        },
+        "local_record_pending": false,
+        "reused": false,
+        "tool_wall_seconds": 37.129
+      },
+      "terminal": {
+        "at_unix_ms": 1797827801724,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a296e32fdf-d253-2474",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "owner_id": "owner_1",
+      "host_alias": "pocket4",
+      "launch": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-S",
+            "-B",
+            "-c",
+            "from pathlib import Path\nimport hashlib,json,os,sys,time\nroot=Path(sys.argv[1]);phase=int(sys.argv[2]);expected=json.loads(sys.argv[3])\ndef digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()\nfor name,sha in expected['files'].items():\n    if digest(root/name)!=sha:raise RuntimeError('immediate pre-exec file binding differs: '+name)\nif (root/f'phase_{phase}_started.json').exists() or (root/f'phase_{phase}_result.json').exists():\n    raise RuntimeError('owner phase already started or ended; no replay')\nrel=next(x.split(':',2)[2] for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))\ncg=Path('/sys/fs/cgroup')/rel.lstrip('/')\nresource={'cpu_max':(cg/'cpu.max').read_text().strip(),'memory_max':(cg/'memory.max').read_text().strip(),'nice':os.getpriority(os.PRIO_PROCESS,0)}\nif resource!={'cpu_max':'100000 100000','memory_max':'268435456','nice':15}:\n    raise RuntimeError('owner external admission differs')\nargv=['/usr/bin/python3','-I','-S','-B',str(root/'owner_worker.py'),'--input',str(root/'INPUT.json'),\n      '--request',str(root/f'phase_{phase}_request.json'),'--state',str(root),'--phase',str(phase)]\nrecord={'schema':'pft.physical-path-floor.owner-exec-start.v1','host_alias':expected['host'],\n        'owner_id':expected['owner_id'],'phase':phase,'argv':argv,'expected_files':expected['files'],\n        'source_commit':expected['source_commit'],'run_manifest_sha256':expected['run_manifest_sha256'],\n        'resource_observation':resource,'outer_timeout_seconds':60,'exec_unix_seconds':time.time(),\n        'pid_before_exec':os.getpid(),'automatic_retries':0}\nwith (root/f'phase_{phase}_EXEC_STARTED.json').open('x') as f:\n    json.dump(record,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\nout=os.open(root/f'phase_{phase}.stdout.log',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nerr=os.open(root/f'phase_{phase}.stderr.log',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nos.dup2(out,1);os.dup2(err,2);os.close(out);os.close(err)\nos.execv(argv[0],argv)\n",
+            "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1",
+            "3",
+            "{\"host\":\"pocket4\",\"owner_id\":\"owner_1\",\"files\":{\"owner_worker.py\":\"1c78348d5c803e37243445537a9359f6c24c4e0f929e6f436cf273c4345fffaa\",\"INPUT.json\":\"aa98c5a15c59b4609df115907417603d27326ed623fbb778bc4fef4f26cd0574\",\"phase_3_request.json\":\"c17ff420fe2bf2886baef685a10c18171e7e6fba8bfd098f14edf86a81bc0867\",\"phase_2_result.json\":\"e7b71cbf328084774a8af768372d8e9ae1555c4debac33cc34ebfce9f7f5236b\",\"phase_2_residual.json\":\"ef1f1abfe77848ced2ab0015d23eb60f4b8892efa6a7ab704b6ea75ddf85eddf\"},\"source_commit\":\"4e434a54af16801763835e65979decbad6fe69e0\",\"run_manifest_sha256\":\"7e8ab14685844515f63c0f1037822397043933ef0e71a8c0df1e59fc398fb15a\"}"
+          ],
+          "created_unix_ms": 1797827782969,
+          "cwd": "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1",
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "pocket4",
+          "id": "1a296e2e939-d253-2471",
+          "idempotency_key": "pft-aa90530a-physical-floor-v1-owner_1-phase3-science-once",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a296e2e939-d253-2471",
+          "request_digest": "5fc69eedeaad96144d98c90ab0db5ae8b3c54c2031b9d2475756dddd9b3f9102",
+          "request_fingerprint": 6901378223673547000,
+          "ssh_target": "hepta-pocket4",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a296e2e939-d253-2471"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a296e2e939-d253-2471"
+        },
+        "local_record_pending": false,
+        "reused": false,
+        "tool_wall_seconds": 27.142
+      },
+      "terminal": {
+        "at_unix_ms": 1797827783599,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a296e2e939-d253-2471",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "delivery": {
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "-c",
+          "from pathlib import Path\nimport hashlib,json,os,sys,time,traceback\ndata=json.load(sys.stdin);started=time.monotonic()\nroot=Path(data['prepared_root']);phase=data['phase']\nreport={'schema':'pft.physical-path-floor.owner-transport-delivery.v1','phase':phase,'complete':False,\n        'copied_files':[],'source_or_scientific_parameter_changes':0,'owner_jobs_launched':0}\ntry:\n    for item in data['files']:\n        relative=Path(item['name'])\n        if relative.is_absolute() or '..' in relative.parts:raise ValueError('invalid bound destination')\n        path=root/relative\n        raw=item['text'].encode()\n        if hashlib.sha256(raw).hexdigest()!=item['sha256']:raise ValueError('received bytes changed')\n        with path.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\n        if hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:raise ValueError('readback differs')\n        report['copied_files'].append({'path':item['name'],'bytes':len(raw),'sha256':item['sha256']})\n    ledger=root/f'phase_{phase}_transport.json'\n    with ledger.open('xb') as f:f.write(data['ledger'].encode());f.flush();os.fsync(f.fileno())\n    report.update(complete=True,ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest(),\n                  ledger_bytes=ledger.stat().st_size)\nexcept BaseException as error:report.update(error=repr(error),traceback=traceback.format_exc())\nfinally:\n    report['wall_seconds']=time.monotonic()-started\n    with (Path(data['task_root'])/f'PHASE{phase}_TRANSPORT_DELIVERY.json').open('x') as f:\n        json.dump(report,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\n    print(json.dumps({'complete':report['complete'],'phase':phase,'files':len(report['copied_files']),'error':report.get('error')}),flush=True)\nif not report['complete']:raise SystemExit(1)\n"
+        ],
+        "created_unix_ms": 1797827956918,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a296e590b6-d253-2497",
+        "idempotency_key": "pft-aa90530a-physical-floor-v1-phase3-results-delivery-once",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a296e590b6-d253-2497",
+        "request_digest": "a96baa1e2779bf5a54e8247497340d12f8243132fe4370c7c9dac7a62bb02c2a",
+        "request_fingerprint": 12208038261405893000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a296e590b6-d253-2497"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a296e590b6-d253-2497"
+      },
+      "local_record_pending": false,
+      "reused": false,
+      "tool_wall_seconds": 22.923
+    },
+    "terminal": {
+      "at_unix_ms": 1797827969066,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a296e590b6-d253-2497",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 59,
+          "stored": 59
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "coordinator": {
+    "launch": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-u",
+          "-B",
+          "-c",
+          "from pathlib import Path\nimport hashlib,json,os,sys,time\nexpected_python=\"/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python\"\nif sys.executable!=expected_python or sys.prefix!=str(Path(expected_python).parent.parent):\n    raise RuntimeError('registered absolute coordinator virtualenv differs')\nroot=Path(sys.argv[1]);source=Path(sys.argv[2]);stage=sys.argv[3];model=sys.argv[4]\nphase=int(stage[-1]);timeout=1200 if phase==2 else 60\nfreeze_sha=hashlib.sha256((source/'SOURCE_FREEZE.json').read_bytes()).hexdigest()\nregistration=root/'prepared_v1'/'DISPATCH_REGISTRATION.json'\nif freeze_sha!='2b8a4f34406dc8dd622189da1a4d12ab8ba9e66031739a8c63b7c90729b413bc':\n    raise RuntimeError('authoritative source freeze differs')\nif hashlib.sha256(registration.read_bytes()).hexdigest()!='1f0f82eab9fc14b4b9a8ec1274ff26a8a404e353ef5d03731b3e3df5924fd531':\n    raise RuntimeError('published input dispatch registration differs')\nrel=next(x.split(':',2)[2] for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))\ncg=Path('/sys/fs/cgroup')/rel.lstrip('/')\nresource={'cpu_max':(cg/'cpu.max').read_text().strip(),'memory_max':(cg/'memory.max').read_text().strip(),'nice':os.getpriority(os.PRIO_PROCESS,0)}\nif resource!={'cpu_max':'100000 100000','memory_max':'1073741824','nice':15}:\n    raise RuntimeError('coordinator actual resource admission differs')\nenvironment={key:os.environ.get(key) for key in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS','MALLOC_ARENA_MAX']}\nif any(v!='2' for v in environment.values()):raise RuntimeError('coordinator frozen environment differs')\nargv=[expected_python,'-u','-B',str(source/'run_local_stage.py'),stage,'--model',model,\n      '--output',str(root/'prepared_v1'),'--source-commit','4e434a54af16801763835e65979decbad6fe69e0']\nrecord={'schema':'pft.physical-path-floor.coordinator-exec-start.v1','phase':phase,'argv':argv,\n        'source_freeze_sha256':freeze_sha,'published_input_manifest_commit':'aad17b032561d5a5eeac15e7b164dbdf8ab6621c',\n        'resource_observation':resource,'environment':environment,'outer_timeout_seconds':timeout,\n        'exec_unix_seconds':time.time(),'pid_before_exec':os.getpid(),'automatic_retries':0}\nwith (root/f'PHASE{phase}_COORDINATOR_EXEC_STARTED.json').open('x') as f:\n    json.dump(record,f,indent=2);f.write('\\n');f.flush();os.fsync(f.fileno())\nout=os.open(root/f'PHASE{phase}_COORDINATOR.stdout.log',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nerr=os.open(root/f'PHASE{phase}_COORDINATOR.stderr.log',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\nos.dup2(out,1);os.dup2(err,2);os.close(out);os.close(err)\nos.execv(argv[0],argv)\n",
+          "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1",
+          "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/repo/research/pft_boundary_solver_20261214/continuation_20261220/physical_path_floor_v1",
+          "phase3",
+          "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/model/pythia-14m"
+        ],
+        "created_unix_ms": 1797828057023,
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1",
+        "env_keys": [
+          "MALLOC_ARENA_MAX",
+          "MKL_NUM_THREADS",
+          "NUMEXPR_NUM_THREADS",
+          "OMP_NUM_THREADS",
+          "OPENBLAS_NUM_THREADS"
+        ],
+        "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a296e717bf-d253-24aa",
+        "idempotency_key": "pft-aa90530a-physical-floor-v1-phase3-coordinator-science-once",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a296e717bf-d253-24aa",
+        "request_digest": "f7bf02d5a22bcbcaaa103bf99b3af6f4d6c304d4785818154baa0b1bef09c6f4",
+        "request_fingerprint": 17851990564492003000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a296e717bf-d253-24aa"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a296e717bf-d253-24aa"
+      },
+      "local_record_pending": false,
+      "reused": false,
+      "tool_wall_seconds": 43.609
+    },
+    "terminal": {
+      "at_unix_ms": 1797828093169,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a296e717bf-d253-24aa",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "private_launch_nonce_omitted": true,
+  "source_parameters_changed": false
+}

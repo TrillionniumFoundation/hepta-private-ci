@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.saved-step2048-pure-serialization-recovery.v1",
+  "status": "FROZEN_BEFORE_CODEC_EXECUTION",
+  "execution_root": "/tmp/wsp601614-autograd-serialization-20261218-v1",
+  "source": {
+    "bytes": 9031,
+    "sha256": "dbb3ccb316523b9228ddea2a8aa03646b03646f6a74efd5bfce7626bddfcfdab"
+  },
+  "source_archive": {
+    "path": "/tmp/wsp601614-serialization-rescue-source-20261218-v1.private.zip",
+    "bytes": 62818,
+    "sha256": "3a1ccf269efea3c335cb0a333d41f533c7c449f084703fbdac57c6307521f60c"
+  },
+  "endpoint_archive": {
+    "path": "/tmp/wsp601614-serialization-trained-endpoint-20261218-v1.private.zip",
+    "bytes": 13347,
+    "sha256": "c0a4984da14d4f370da7d9c7c8fd09d1566cf1d254bd8bb07436e8955f5b7be1"
+  },
+  "original_planning_protocol_sha256": "fd3521ee4672185f28e936fe5730de69ac5fd0ecb09e81f502fda36803644430",
+  "BP4": {
+    "path": "/tmp/wsp2a7-matched161-recovery-v2/output/candidate_04/CANDIDATE_FROZEN.safetensors",
+    "bytes": 17592,
+    "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+  },
+  "parent_template": {
+    "path": "/tmp/wsp2a7-matched161-recovery-v2/inputs/parent_template.private.json.gz",
+    "bytes": 162370,
+    "sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd"
+  },
+  "python_executable": "/tmp/wsp2a7-matched161-environment-v1/venv/bin/python",
+  "expected_checkpoint": {
+    "bytes": 17592,
+    "sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe"
+  },
+  "counts_allowed": {
+    "solver": 0,
+    "backward": 0,
+    "Actor": 0,
+    "DP": 0,
+    "codec_endpoints": 1
+  },
+  "limits": {
+    "CPU_soft_hard_seconds": [
+      30,
+      30
+    ],
+    "AS_bytes": 536870912,
+    "supervisor_wall_seconds": 60,
+    "threads": 1
+  },
+  "scope": "Artifact conversion only. Saved step2048 Q147 is immutable and not optimized. This restores no lost original trajectory and makes no new empirical quality claim. Only the original full checkpoint SHA may be accepted.",
+  "planning_gate": "Original observed autograd planning_gate=true is retained, not recomputed by serialization. Original Actor quality remains PENDING; no adoption.",
+  "failure_policy": "Create-only root; no automatic retry, replacement endpoint, hyperparameter change or old desktop planning launch.",
+  "cause": "Local replay completed2048 real updates and persisted TRAINING_ENDPOINT/TRAINING_RESULT, then exited SIGKILL before safetensors encoding; source/output provenance is pinned by complete ZIP hashes."
+}

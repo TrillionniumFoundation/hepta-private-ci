@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v6 teacher_cell_dispatch
+exports(cell_slot)
+fn cell_slot(d:u8,t:u8) -> (u8) effects() entry(entry)
+block entry(d:u8,t:u8)
+  c0:u8 = const() {"value":0}
+  c1:u8 = const() {"value":1}
+  c2:u8 = const() {"value":2}
+  c3:u8 = const() {"value":3}
+  c4:u8 = const() {"value":4}
+  c5:u8 = const() {"value":5}
+  c6:u8 = const() {"value":6}
+  c7:u8 = const() {"value":7}
+  c8:u8 = const() {"value":8}
+  c9:u8 = const() {"value":9}
+  d0:bool = compare.eq(d,c0)
+  d1:bool = compare.eq(d,c1)
+  t0:bool = compare.eq(t,c0)
+  t1:bool = compare.eq(t,c1)
+  t2:bool = compare.eq(t,c2)
+  t3:bool = compare.eq(t,c3)
+  t4:bool = compare.eq(t,c4)
+  pick0:u8 = select(d0,c1,c6)
+  out0:u8 = select(t0,pick0,c0)
+  pick1:u8 = select(d0,c2,c7)
+  out1:u8 = select(t1,pick1,out0)
+  pick2:u8 = select(d0,c3,c7)
+  out2:u8 = select(t2,pick2,out1)
+  pick3:u8 = select(d0,c4,c8)
+  out3:u8 = select(t3,pick3,out2)
+  pick4:u8 = select(d0,c5,c9)
+  out4:u8 = select(t4,pick4,out3)
+  ok:bool = compare.le(d,c1)
+  checked:u8 = select(ok,out4,c0)
+  ret(checked)
+end

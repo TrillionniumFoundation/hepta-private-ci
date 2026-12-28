@@ -6,6 +6,8 @@ use super::*;
 use crate::AgentdPredecisionInputOwnerV1;
 use crate::PredecisionInputErrorV1 as E;
 use crate::PredecisionInputScopeV1;
+use crate::intelligence_product::CellPredecisionV1;
+use crate::predecision_input::PreparedCanonicalPredecisionCaptureV1;
 use codex_hepta_intelligence::*;
 use codex_hepta_intuition::*;
 use codex_hepta_neuron::AnchorWitnessStore;
@@ -647,3 +649,132 @@ async fn capture_timeout_keeps_same_writer_and_original_acknowledgement() {
 
 #[path = "cell_learning_runtime_tests.rs"]
 mod cell_learning;
+
+#[tokio::test]
+async fn cell_boundary_holds_original_owner_and_records_only_the_consumed_request() {
+    let fixture = Fixture::with_profile(ServingProfile::Development).await;
+    let identity = fixture.state.identity().clone();
+    let objectives = Arc::new(
+        AgentdObjectiveInputOwnerV1::new(
+            identity.agent_id.clone(),
+            identity.spawn_generation,
+            ObjectiveInputCapacityV1 {
+                maximum_records: 4,
+                maximum_objective_bytes: 1_048_576,
+            },
+        )
+        .unwrap(),
+    );
+    let (client, cancellation, task) = attach(&fixture, Arc::clone(&objectives)).await;
+    client
+        .objective_start(request(&fixture, /*sequence*/ 1, &["read"]))
+        .await
+        .unwrap();
+    let source = objectives.get(&id("run.capture.1")).unwrap().unwrap();
+    let temp = tempfile::tempdir().unwrap();
+    let owner = Arc::new(open(temp.path(), &scope(&source)).unwrap());
+    assert!(
+        fixture
+            .state
+            .predecision_input_owner
+            .set(Arc::clone(&owner))
+            .is_ok()
+    );
+    let (run, template) = policy_inputs(&source);
+    let original_bytes = std::fs::read(temp.path().join("capture")).unwrap();
+    let mut wrong_run = run.clone();
+    wrong_run.run_id = id("different-run");
+    assert!(matches!(
+        PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &wrong_run),
+        Err(crate::AgentdError::Invalid(message)) if message == E::ContextMismatch.to_string()
+    ));
+    let prepared =
+        PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run)
+            .unwrap()
+            .unwrap();
+    assert!(owner.readback(&source).unwrap().is_none());
+    assert_eq!(std::fs::read(temp.path().join("capture")).unwrap(), original_bytes);
+    assert!(matches!(
+        PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run),
+        Err(crate::AgentdError::Invalid(message)) if message == "predecision original owner busy"
+    ));
+    let mut oversized = template.clone();
+    oversized.candidates = vec![template.candidates[0].clone(); 129];
+    assert!(matches!(
+        prepared.capture(&oversized),
+        Err(crate::AgentdError::Invalid(message)) if message == E::Capacity.to_string()
+    ));
+    assert_eq!(std::fs::read(temp.path().join("capture")).unwrap(), original_bytes);
+    assert!(owner.readback(&source).unwrap().is_none());
+
+    let prepared =
+        PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run)
+            .unwrap()
+            .unwrap();
+    let entered = crate::intelligence_run_start::wall_clock_micros().unwrap();
+    let original = crate::intelligence_run_start::RunStartProvenance::from_record(source.record())
+        .unwrap();
+    let remaining = original
+        .remaining_budget_at(entered, /*requested_micros*/ 30_000_000)
+        .unwrap();
+    let deadline = Instant::now() + Duration::from_micros(remaining);
+    let context = crate::AgentdIntelligenceInvocationContextV1::from_window(
+        source.record().clone(),
+        original,
+        entered,
+        deadline,
+        /*writer*/ None,
+    )
+    .unwrap();
+    assert!(matches!(
+        CellPredecisionV1 {
+            capture: Some(prepared),
+            prediction: None,
+            context: context.clone(),
+            deadline: Instant::now(),
+        }
+        .capture(&template),
+        Err(error) if error.class == CanonicalPortFailureClassV1::TimedOut
+    ));
+    assert_eq!(std::fs::read(temp.path().join("capture")).unwrap(), original_bytes);
+    assert!(owner.readback(&source).unwrap().is_none());
+    let prepared =
+        PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run)
+            .unwrap()
+            .unwrap();
+    let mut actual = template.clone();
+    actual.state_digest = digest("actual committed Cell state");
+    actual.candidates[0].calibrated_confidence = ProbabilityQ32::ZERO;
+    actual.completeness.candidate_set_digest =
+        canonical_candidate_set_digest_v1(&actual.candidates).unwrap();
+    let observation = CellPredecisionV1 {
+        capture: Some(prepared),
+        prediction: None,
+        context,
+        deadline,
+    }
+    .capture(&actual)
+    .unwrap();
+    assert!(observation.semantic.is_none());
+    let observed = observation.input.unwrap();
+    observed.require_invocation(&run, &actual).unwrap();
+    assert!(matches!(
+        observed.require_invocation(&run, &template),
+        Err(E::ContextMismatch)
+    ));
+    assert_eq!(
+        crate::descriptive_calibrated_request_from_bytes_v1(observed.request_bytes()).unwrap(),
+        actual
+    );
+    assert_eq!(owner.readback(&source).unwrap(), Some(observed.clone()));
+    assert_eq!(
+        PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run)
+            .unwrap()
+            .unwrap()
+            .capture(&actual)
+            .unwrap(),
+        observed
+    );
+    cancellation.cancel();
+    task.await.unwrap().unwrap();
+}

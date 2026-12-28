@@ -1,0 +1,388 @@
+{
+  "actual_audit_counts": {
+    "Actor": 142866,
+    "exact_DP_passes": 644,
+    "exact_DP_updates": 285732,
+    "new_backward": 0,
+    "new_solver": 0,
+    "new_worlds": 0
+  },
+  "additional_disaster_regeneration_counts": {
+    "analytic_projection": 1,
+    "autograd_backward": 2048,
+    "autograd_updates": 2048,
+    "new_unique_checkpoints": 0,
+    "numerical_solver": 1
+  },
+  "arms": {
+    "autograd2048": {
+      "all_state_action_changes": 62,
+      "audit_result": {
+        "adopted_offline": true,
+        "automatic_fallback_to_BP4": false,
+        "candidate_sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe",
+        "counts": {
+          "additional_head_forward": 0,
+          "all_action_edges_validated": 155240,
+          "baseline_residual_rows": 142866,
+          "candidate_actor_calls": 71433,
+          "fresh_value_passes": 322,
+          "fresh_value_updates": 142866,
+          "law_graphs_validated": 322,
+          "new_backward": 0,
+          "new_solver": 0,
+          "new_worlds": 0
+        },
+        "live_model_mutated": false,
+        "maxrss_linux_KiB": 114824,
+        "planning_gate": true,
+        "protocol_sha256": "ec7647623362ec9ad3a7fef11c9204c8b2aa23ba0e38e12c084c5572242784bc",
+        "quality_gate": true,
+        "selected_sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe",
+        "status": "COMPLETE_ONE_FROZEN_ENDPOINT_FULL161",
+        "wall_seconds": 51.37576592806727
+      },
+      "changed_Q_words": 98,
+      "full_report_identity": {
+        "bytes": 190948,
+        "sha256": "1e2625b1518667d02e32b7ce146c25e31299b4059c3421dc0d4cc5e6d25c3921"
+      },
+      "laws": {
+        "independent": {
+          "better": 1,
+          "equal": 160,
+          "mean_delta": {
+            "exact": [
+              "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+              "0x507fffffffff47bb0000000068f5b480000000000000"
+            ],
+            "value": 0.002873602041465766
+          },
+          "sum_delta": {
+            "exact": [
+              "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+              "0x7ffffffffffedb0000000000a6e480000000000000"
+            ],
+            "value": 0.46264992867598836
+          },
+          "worse": 0
+        },
+        "learned": {
+          "better": 1,
+          "equal": 160,
+          "mean_delta": {
+            "exact": [
+              "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+              "0x508000000003c55f00000009fcf50880000000000000"
+            ],
+            "value": 0.0029526184319915525
+          },
+          "sum_delta": {
+            "exact": [
+              "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+              "0x800000000005ff000000000fe1b880000000000000"
+            ],
+            "value": 0.4753715675506399
+          },
+          "worse": 0
+        }
+      },
+      "original_Actor_AST_sha256": "4b566585d4e79cc0c703497efde568d9ab456f50a7494e0c1cab620470d1a0ac",
+      "protected_states": 1387,
+      "states": 71433,
+      "states_below_BP4": {
+        "independent": 31,
+        "learned": 28
+      },
+      "stored_Q147_L2_distance": 0.006404201525956016,
+      "stored_half_squared_BP4_distance": 2.0506898592528677e-05,
+      "target_world": {
+        "all_state_action_changes_from_BP4": 1,
+        "laws": {
+          "independent": {
+            "BP4_root_value": {
+              "exact": [
+                "0x5133444760d64ec3fd7688d0e11",
+                "0x3fffffffffffbbc0000000000000"
+              ],
+              "value": 0.0792971294942705
+            },
+            "expected_pi_star_root_delta": {
+              "exact": [
+                "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+                "0x7ffffffffffedb0000000000a6e480000000000000"
+              ],
+              "value": 0.46264992867598836
+            },
+            "matches_exact_expected_root": true,
+            "original_floor_delta": {
+              "exact": [
+                "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+                "0x7ffffffffffedb0000000000a6e480000000000000"
+              ],
+              "value": 0.46264992867598836
+            },
+            "root_delta_BP4": {
+              "exact": [
+                "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+                "0x7ffffffffffedb0000000000a6e480000000000000"
+              ],
+              "value": 0.46264992867598836
+            },
+            "root_value": {
+              "exact": [
+                "0x455e856d8098bd28a0557d8750d7",
+                "0x7fffffffffff6380000000000000"
+              ],
+              "value": 0.5419470581702588
+            },
+            "states_below_BP4": 0
+          },
+          "learned": {
+            "BP4_root_value": {
+              "exact": [
+                "0x430eaa7031f9517440934022377",
+                "0x400000000000fcc0000000000000"
+              ],
+              "value": 0.06548563298974155
+            },
+            "expected_pi_star_root_delta": {
+              "exact": [
+                "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+                "0x800000000005ff000000000fe1b880000000000000"
+              ],
+              "value": 0.4753715675506399
+            },
+            "matches_exact_expected_root": true,
+            "original_floor_delta": {
+              "exact": [
+                "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+                "0x800000000005ff000000000fe1b880000000000000"
+              ],
+              "value": 0.4753715675506399
+            },
+            "root_delta_BP4": {
+              "exact": [
+                "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+                "0x800000000005ff000000000fe1b880000000000000"
+              ],
+              "value": 0.4753715675506399
+            },
+            "root_value": {
+              "exact": [
+                "0x453acf0a10456a19e11294413553",
+                "0x8000000000040580000000000000"
+              ],
+              "value": 0.5408572005403814
+            },
+            "states_below_BP4": 0
+          }
+        },
+        "protected_policy_mismatches": [],
+        "protected_states": 9,
+        "states": 206,
+        "stratum": "new128",
+        "world": "iid_45"
+      },
+      "worlds": 161,
+      "worlds_with_action_changes": 35
+    },
+    "direct": {
+      "all_state_action_changes": 9,
+      "audit_result": {
+        "adopted_offline": false,
+        "automatic_fallback_to_BP4": true,
+        "candidate_sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95",
+        "counts": {
+          "additional_head_forward": 0,
+          "all_action_edges_validated": 155240,
+          "baseline_residual_rows": 142866,
+          "candidate_actor_calls": 71433,
+          "fresh_value_passes": 322,
+          "fresh_value_updates": 142866,
+          "law_graphs_validated": 322,
+          "new_backward": 0,
+          "new_solver": 0,
+          "new_worlds": 0
+        },
+        "live_model_mutated": false,
+        "maxrss_linux_KiB": 110244,
+        "planning_gate": false,
+        "protocol_sha256": "c37156eeb96aed1dd4279d8ca64c3b97e5472a6547be29a8dea42a2171aac0c4",
+        "quality_gate": true,
+        "selected_sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+        "status": "COMPLETE_ONE_FROZEN_ENDPOINT_FULL161",
+        "wall_seconds": 51.913579657208174
+      },
+      "changed_Q_words": 98,
+      "full_report_identity": {
+        "bytes": 190949,
+        "sha256": "bfe021108810320a38763b5f988bbfd9b4498f49874aa10c1b688dc9436486cb"
+      },
+      "laws": {
+        "independent": {
+          "better": 1,
+          "equal": 160,
+          "mean_delta": {
+            "exact": [
+              "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+              "0x507fffffffff47bb0000000068f5b480000000000000"
+            ],
+            "value": 0.002873602041465766
+          },
+          "sum_delta": {
+            "exact": [
+              "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+              "0x7ffffffffffedb0000000000a6e480000000000000"
+            ],
+            "value": 0.46264992867598836
+          },
+          "worse": 0
+        },
+        "learned": {
+          "better": 1,
+          "equal": 160,
+          "mean_delta": {
+            "exact": [
+              "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+              "0x508000000003c55f00000009fcf50880000000000000"
+            ],
+            "value": 0.0029526184319915525
+          },
+          "sum_delta": {
+            "exact": [
+              "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+              "0x800000000005ff000000000fe1b880000000000000"
+            ],
+            "value": 0.4753715675506399
+          },
+          "worse": 0
+        }
+      },
+      "original_Actor_AST_sha256": "4b566585d4e79cc0c703497efde568d9ab456f50a7494e0c1cab620470d1a0ac",
+      "protected_states": 1387,
+      "states": 71433,
+      "states_below_BP4": {
+        "independent": 13,
+        "learned": 13
+      },
+      "stored_Q147_L2_distance": 0.0003464301996646807,
+      "stored_half_squared_BP4_distance": 6.000694161985526e-08,
+      "target_world": {
+        "all_state_action_changes_from_BP4": 1,
+        "laws": {
+          "independent": {
+            "BP4_root_value": {
+              "exact": [
+                "0x5133444760d64ec3fd7688d0e11",
+                "0x3fffffffffffbbc0000000000000"
+              ],
+              "value": 0.0792971294942705
+            },
+            "expected_pi_star_root_delta": {
+              "exact": [
+                "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+                "0x7ffffffffffedb0000000000a6e480000000000000"
+              ],
+              "value": 0.46264992867598836
+            },
+            "matches_exact_expected_root": true,
+            "original_floor_delta": {
+              "exact": [
+                "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+                "0x7ffffffffffedb0000000000a6e480000000000000"
+              ],
+              "value": 0.46264992867598836
+            },
+            "root_delta_BP4": {
+              "exact": [
+                "0x3b381ce4947db5bf4a2c4ef713c6612192cb9f304b",
+                "0x7ffffffffffedb0000000000a6e480000000000000"
+              ],
+              "value": 0.46264992867598836
+            },
+            "root_value": {
+              "exact": [
+                "0x455e856d8098bd28a0557d8750d7",
+                "0x7fffffffffff6380000000000000"
+              ],
+              "value": 0.5419470581702588
+            },
+            "states_below_BP4": 0
+          },
+          "learned": {
+            "BP4_root_value": {
+              "exact": [
+                "0x430eaa7031f9517440934022377",
+                "0x400000000000fcc0000000000000"
+              ],
+              "value": 0.06548563298974155
+            },
+            "expected_pi_star_root_delta": {
+              "exact": [
+                "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+                "0x800000000005ff000000000fe1b880000000000000"
+              ],
+              "value": 0.4753715675506399
+            },
+            "matches_exact_expected_root": true,
+            "original_floor_delta": {
+              "exact": [
+                "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+                "0x800000000005ff000000000fe1b880000000000000"
+              ],
+              "value": 0.4753715675506399
+            },
+            "root_delta_BP4": {
+              "exact": [
+                "0x3cd8f9bc0a070de7ba0a5e410824f37054e31f1a8f",
+                "0x800000000005ff000000000fe1b880000000000000"
+              ],
+              "value": 0.4753715675506399
+            },
+            "root_value": {
+              "exact": [
+                "0x453acf0a10456a19e11294413553",
+                "0x8000000000040580000000000000"
+              ],
+              "value": 0.5408572005403814
+            },
+            "states_below_BP4": 0
+          }
+        },
+        "protected_policy_mismatches": [],
+        "protected_states": 9,
+        "states": 206,
+        "stratum": "new128",
+        "world": "iid_45"
+      },
+      "worlds": 161,
+      "worlds_with_action_changes": 6
+    }
+  },
+  "full_archive": {
+    "bytes": 7466777,
+    "desktop_path": "/tmp/wsp601614-original-actor-audit-all-evidence-20261218-v1.private.zip",
+    "files": 728,
+    "sha256": "ed93abae4d6bd4bb725c6463daad95a712616b9c5e074798587fe685fe9374c0"
+  },
+  "live_mutation": false,
+  "new_alpha": 0,
+  "original_direct_planning_gate_permanently_false": true,
+  "pure_endpoint_serialization_counts": {
+    "Actor": 0,
+    "DP": 0,
+    "backward": 0,
+    "solver": 0
+  },
+  "schema": "hepta.matched-BP4-Q147-full161-summary.v1",
+  "scientific_original_counts": {
+    "analytic_projection": 1,
+    "autograd_backward": 2048,
+    "autograd_updates": 2048,
+    "numerical_solver": 1,
+    "unique_checkpoints": 2
+  },
+  "scope": "Exposed design161 only; two laws paired within world. No live trading result.",
+  "training_constraint_matrix_evaluations_per_run": 2088
+}

@@ -61,6 +61,15 @@ pub mod smollm_cognitive_host;
 pub mod smollm_cognitive_process;
 #[cfg(target_os = "linux")]
 pub mod smollm_neural_read;
+mod mem_direct_arithmetic_v1;
+mod mem_direct_loss_v1;
+pub use mem_direct_loss_v1::MemDirectLossErrorV1;
+pub use mem_direct_loss_v1::MemDirectLossInputV1;
+pub use mem_direct_loss_v1::MemDirectLossReceiptV1;
+mod mem_direct_parameter_v1;
+pub use mem_direct_parameter_v1::MemDirectCandidateEncoderV1;
+pub use mem_direct_parameter_v1::MemDirectParameterErrorV1;
+pub use mem_direct_parameter_v1::MemDirectParameterV1;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
@@ -70,11 +79,18 @@ mod sequence_reader_runtime_v1;
 pub use sequence_reader_runtime_v1::SequenceReaderRuntimeV1;
 pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
 
+mod agentd_sequence_cell_v1;
+pub use agentd_sequence_cell_v1::AgentdSequenceCellOwnersV1;
+pub use agentd_sequence_cell_v1::AgentdSequenceCellStageV1;
+
 mod sequence_reader_provider_v1;
+pub use sequence_reader_provider_v1::AgentdSequenceParameterStageOwnersV1;
 pub use sequence_reader_provider_v1::CellSequenceReaderV1;
 pub use sequence_reader_provider_v1::CellSequenceReadoutV1;
 pub use sequence_reader_provider_v1::GenerationCellErrorV1;
 pub use sequence_reader_provider_v1::GenerationCellObservationV1;
+pub use sequence_reader_provider_v1::PreparedSequenceParameterCellV1;
+pub use sequence_reader_provider_v1::SequenceParameterErrorV1;
 pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
 pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
 pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;

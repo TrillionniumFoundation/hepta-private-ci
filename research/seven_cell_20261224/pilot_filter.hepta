@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v8 pilot_filter
+exports(pilot_filter)
+fn pilot_filter(support:u64,reading:u64) -> (u64) effects(trap) entry(entry)
+block entry(support:u64,reading:u64)
+  last:u64 = const() {"value":30}
+  maxmask:u64 = const() {"value":131071}
+  zero:u64 = const() {"value":0}
+  origin:u64 = const() {"value":256}
+  hit:u64 = bit.and(support,origin)
+  a:bool = compare.le(reading,last)
+  b:bool = compare.le(support,maxmask)
+  c:bool = compare.eq(hit,zero)
+  d:bool = compare.gt(support,zero)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok update(support,reading) failure()
+block update(mask:u64,index:u64)
+  span:u64 = const() {"value":14}
+  one:u64 = const() {"value":1}
+  right:bool = compare.gt(index,span)
+  clipped:u64 = select(right,index,span)
+  low:u64 = int.sub.checked(clipped,span)
+  upper:u64 = int.add.checked(index,one)
+  endbit:u64 = int.shl.checked(one,upper)
+  firstbit:u64 = int.shl.checked(one,low)
+  allowed:u64 = int.sub.checked(endbit,firstbit)
+  next:u64 = bit.and(mask,allowed)
+  ret(next)
+block failure()
+  invalid:u64 = const() {"value":131072}
+  ret(invalid)
+end

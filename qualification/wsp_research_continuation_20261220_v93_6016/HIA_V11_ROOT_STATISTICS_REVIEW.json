@@ -1,0 +1,234 @@
+{
+  "all_exact_equal": true,
+  "all_quality_decisions_match": true,
+  "checks": [
+    {
+      "arm": "candidate",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "calls"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "mean"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "calls"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "mean"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "calls"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "mean"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "calls"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "mean"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "guard_rn32_v92",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "calls"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "mean"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "calls"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "mean"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "independent",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "calls"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "mean"
+    },
+    {
+      "arm": "candidate",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "pooled_CVaR95_loss"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "calls"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "mean"
+    },
+    {
+      "arm": "e6",
+      "endpoint": "naive_rn32_v91",
+      "exact_equal": true,
+      "law": "learned",
+      "metric": "pooled_CVaR95_loss"
+    }
+  ],
+  "fresh_result": {
+    "bytes": 70249,
+    "sha256": "51da33214cf1bc8717291fd04c50e63c018dcae1f762a744e2aedd8e5da6f090"
+  },
+  "interpretation": "Fresh runtime results reproduce the retained fixed177 statistics; neither is an unseen-world confirmation.",
+  "new_model_calls_in_this_check": 0,
+  "prior_checker_failure": {
+    "cause": "prior checker assumed retained metric was a string; actual structure contains display and exact",
+    "correction": "parse only original exact field; no change to any experiment/result",
+    "error": "TypeError: argument should be a string or a Rational instance",
+    "exit_code": 1,
+    "tool_chunk": "3d1f7f"
+  },
+  "quality_checks": [
+    {
+      "endpoint": "guard_rn32_v92",
+      "exact_checks": {
+        "calls": true,
+        "mean": true,
+        "risk": true
+      },
+      "law": "independent",
+      "matches_quality_decision": true
+    },
+    {
+      "endpoint": "guard_rn32_v92",
+      "exact_checks": {
+        "calls": true,
+        "mean": true,
+        "risk": true
+      },
+      "law": "learned",
+      "matches_quality_decision": true
+    },
+    {
+      "endpoint": "naive_rn32_v91",
+      "exact_checks": {
+        "calls": true,
+        "mean": false,
+        "risk": false
+      },
+      "law": "independent",
+      "matches_quality_decision": true
+    },
+    {
+      "endpoint": "naive_rn32_v91",
+      "exact_checks": {
+        "calls": true,
+        "mean": false,
+        "risk": false
+      },
+      "law": "learned",
+      "matches_quality_decision": true
+    }
+  ],
+  "retained_V92_statistics": {
+    "bytes": 68656,
+    "sha256": "4c689c1b791449cfc9ff98e810bb8ba4c63b57d7a9792665c023ea343d453063"
+  },
+  "schema": "wsp.hia-v11.root-fresh-statistics-comparison.v1"
+}

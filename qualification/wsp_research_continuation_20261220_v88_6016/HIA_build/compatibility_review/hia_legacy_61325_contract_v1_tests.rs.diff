@@ -1,0 +1,80 @@
+--- /dev/null
++++ v4/hia_legacy_61325_contract_v1_tests.rs
+@@ -0,0 +1,77 @@
++// Copyright 2026 TrillionniumFoundation
++// SPDX-License-Identifier: Apache-2.0
++//! Closed installed-catalogue and profile checks. No worker execution.
++use super::*;
++
++#[test]
++fn legacy61325_exact_installed_catalogue_and_capability_scope() {
++    assert!(hia_contract::LEGACY_61325_CONTRACT_SELECTED);
++    assert!(!hia_contract::C703_CONTRACT_SELECTED);
++    assert_eq!(hia_contract::CATALOG_BYTES.len(), 226542);
++    assert_eq!(hia_contract::catalog_sha256(),
++        "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8");
++    assert_eq!(hia_contract::TOOLS.len(), 11);
++    assert!(!hia_contract::TOOLS.contains(&"hia_slot_status"));
++    assert!(!hia_contract::TOOLS.contains(&"hia_evaluate_owned"));
++    assert!(!ContractView::current().permits_typed_workspace_profiles());
++    assert!(!ContractView::current().permits_complete_pipeline_profiles());
++    assert!(!ContractView::current().permits_scalar_call_profiles());
++    assert!(ContractView::for_retained_owner(&hia_contract::catalog_sha256()).unwrap().is_current());
++    for digest in [
++        "6b6800f9033d8f1e54438b241be86f747f9cb2597258a14fbc478f0eec5b5e18",
++        hia_contract::RETAINED_EF881_SHA256, hia_contract::RETAINED_ECBA_SHA256,
++        hia_contract::RETAINED_967184_SHA256, hia_contract::RETAINED_4A5_SHA256,
++        hia_contract::RETAINED_EBE_SHA256,
++    ] {
++        assert!(ContractView::for_retained_owner(digest).is_err());
++    }
++}
++
++#[test]
++fn legacy61325_six_original_completed_domain_pairs_validate() {
++    let bytes = include_bytes!("hia_legacy_61325_actual_domain_pairs_v1.json");
++    assert_eq!(sha256(bytes), "0c3410fecc4df4149fa7945959a836488391c5b4907eb98989654704909d22b0");
++    let fixture: Value = serde_json::from_slice(bytes).unwrap();
++    assert_eq!(fixture["catalog_sha256"], hia_contract::catalog_sha256());
++    let pairs = fixture["pairs"].as_array().unwrap();
++    assert_eq!(pairs.len(), 6);
++    let mut seen = std::collections::BTreeSet::new();
++    for pair in pairs {
++        let name = pair["tool"].as_str().unwrap();
++        assert!(seen.insert(pair["stage"].as_str().unwrap()));
++        assert_eq!(pair["arguments"]["catalog_sha256"], hia_contract::catalog_sha256());
++        assert_eq!(pair["response"]["status"], "completed");
++        hia_contract::validate_input(name, &pair["arguments"]).unwrap();
++        hia_contract::validate_output(name, &pair["response"]).unwrap();
++    }
++    assert_eq!(seen, std::collections::BTreeSet::from([
++        "context", "candidate", "admission", "emit", "encoding", "evaluate"
++    ]));
++}
++
++#[test]
++fn legacy61325_future_profile_fields_refuse_without_normalizing_them() {
++    let base = json!({
++        "state_dir":"/fixture/controller","controller_workspace_roots":["/fixture"],
++        "hosts":{"fixture":{"ssh_target":"fixture.invalid","execution_mode":"operator",
++            "remote_state_dir":"/fixture/native","allow_execute":true,"allow_write":true,
++            "allowed_read_path_prefixes":["/"],"allowed_write_path_prefixes":["/"]}},
++        "hia_worker":{"host":"fixture","python_executable":"/fixture/python",
++            "working_directory":"/fixture/installation","state_root":"/fixture/worker",
++            "artifact_roots":[],"worker_sha256":"11".repeat(32),"backend_sha256":"22".repeat(32),
++            "catalog_sha256":hia_contract::catalog_sha256(),"timeout_seconds":120,
++            "memory_max_bytes":1073741824}
++    });
++    let config: RuntimeConfig = serde_json::from_value(base.clone()).unwrap();
++    validate_legacy_61325_profile(&config).unwrap();
++    validate_profile(&config).unwrap();
++    for field in ["native_helpers_manifest", "worker_release_manifest",
++                  "typed_scalar_workspace_graph_manifest", "selfhost_compiler_manifest",
++                  "complete_pipeline_source_root", "hosted_scalar_object_lowering_manifest",
++                  "hosted_scalar_object_json_decode_manifest"] {
++        let mut changed = base.clone();
++        changed["hia_worker"][field] = json!("/fixture/not-selected");
++        let changed: RuntimeConfig = serde_json::from_value(changed).unwrap();
++        assert!(validate_legacy_61325_profile(&changed).is_err(), "{field}");
++    }
++}

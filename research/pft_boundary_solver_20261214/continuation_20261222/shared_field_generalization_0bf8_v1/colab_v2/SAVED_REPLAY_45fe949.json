@@ -1,0 +1,1660 @@
+{
+  "absolute_comparison_tolerance": 5e-09,
+  "all_checks_passed": true,
+  "artifact_directory": "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2",
+  "artifact_identities": {
+    "COEFFICIENTS.npz": {
+      "bytes": 7357562,
+      "sha256": "fccc1d0e147c6c1e86436705d3bcf10b175c004fa49fa3b2561e8949e743b39a"
+    },
+    "COMPLETION.json": {
+      "bytes": 1246,
+      "sha256": "6242a17185ce25b52f4dfe7f2671eb850d6a7be2ffe6ce589a337b78f7b5c5ef"
+    },
+    "FIT_INPUTS.npz": {
+      "bytes": 17810025,
+      "sha256": "3808619e95c586d1cd87ec1df14016e6928f4245cdb5083f0881d64e81b4b916"
+    },
+    "INDEPENDENT.json": {
+      "bytes": 193037,
+      "sha256": "0bb272c38c5d67a4d275aa3364850da371769449bcae89d3a47b329f2a1ca062"
+    },
+    "OBSERVATIONS.npz": {
+      "bytes": 135503,
+      "sha256": "0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed"
+    },
+    "RESULTS.json": {
+      "bytes": 206406,
+      "sha256": "00b63c0d7287791910ae597f0410a4c35a7c70662cf87a2df5843aee76a8e8fc"
+    },
+    "SELECTION.json": {
+      "bytes": 128445,
+      "sha256": "65db7ccd8bb43e0918c3264ffd7cd50aa6728d53e3bcdeb2018dd6f9d40ca362"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 759,
+      "sha256": "91f032e9aca1fcacabef2d90598b3660117a8e01e0424e69da56a45a816cf66a"
+    }
+  },
+  "check_count": 1803,
+  "checks_by_group": {
+    "aggregate_float_metric": 40,
+    "aggregate_integer_metric": 24,
+    "artifact_budget": 1,
+    "artifact_byte_count": 1,
+    "artifact_identity": 7,
+    "basis_shape": 1,
+    "candidate_set": 1,
+    "closed_artifacts_unchanged": 8,
+    "coefficient_archive_coverage": 1,
+    "coefficient_archive_keys": 1,
+    "coefficient_identity": 4,
+    "coefficient_shape_finite": 4,
+    "comparison_residual": 4,
+    "completion_contract": 1,
+    "completion_file_set": 1,
+    "early_artifact_identity": 6,
+    "execution_delivery_status": 2,
+    "finite_input_contract": 2,
+    "finite_selection_inputs": 6,
+    "fit_archive_keys": 1,
+    "fit_contract": 6,
+    "fit_observation_equal": 6,
+    "fit_shape_dtype": 2,
+    "gradient_finite": 2,
+    "gradient_l2_residual": 2,
+    "gradient_objective": 2,
+    "independent_source_identity": 1,
+    "observation_identity": 12,
+    "original_array_identity": 8,
+    "original_coefficient_identity": 4,
+    "original_independent_gradient": 14,
+    "original_independent_metric": 48,
+    "original_independent_status": 1,
+    "original_tolerances": 1,
+    "pretest_flags": 1,
+    "pretest_metric_snapshot": 8,
+    "pretest_selector": 2,
+    "protocol_identity": 1,
+    "recorded_event_order": 1,
+    "recorded_fit_timing": 2,
+    "reference_coefficient_difference": 1,
+    "reference_comparison_key": 2,
+    "reference_fit_contract": 2,
+    "residual_qualification": 1,
+    "row_kl_rounding_envelope": 384,
+    "row_nll_rounding_envelope": 384,
+    "selected_coefficient_identity": 2,
+    "selection_identity": 1,
+    "selection_records": 1,
+    "source_identity": 1,
+    "task_coverage": 8,
+    "task_metric": 768,
+    "task_weight_contract": 2,
+    "test_delta_arithmetic": 1,
+    "test_gate_arithmetic": 5
+  },
+  "completed": true,
+  "cpu_through_report_preparation_seconds": 0.557649543,
+  "failed_check_count": 0,
+  "failed_check_examples": [],
+  "fitting_calls": 0,
+  "frozen_study_commit": "ae7387d5e6c811cf54493c712963b6f3dcb35213",
+  "limits": [
+    "Separate process reuses the frozen independent row-wise implementation; no third gradient algorithm.",
+    "Only archived train/protection logits are used to recompute probabilities and gradients.",
+    "Development/test probabilities and original model inference are not rerun; their gates use saved numbers.",
+    "Source identities match the predeclared study manifest; source execution and timing are not re-observed.",
+    "Ordinary F64 comparisons are numerical diagnostics, not outward-rounded interval proofs.",
+    "Negative empirical gates are retained and do not cause replay failure."
+  ],
+  "model_calls": 0,
+  "numpy": "2.3.5",
+  "recomputed_both_residual_qualified": true,
+  "recomputed_reference_gradients": {
+    "autodiff_mu_0.1": {
+      "data_cross_entropy": 4.3620288160656635,
+      "formal_objective_gap_bound": 3.1475858248522635e-14,
+      "formal_parameter_error_bound": 7.934211775409405e-07,
+      "gamma": 1.0,
+      "gradient_array_sha256": "7e4b11fbbfd2bc48434e4b3fbf7430fa72f9fcf2da0f90ced6f5c9f7775289a7",
+      "gradient_elements": 452736,
+      "gradient_l2": 7.934211775409405e-08,
+      "meaning": "Full gradient independently reconstructed; compared supplied objective and residual scalar, not an unavailable original gradient array.",
+      "mu": 0.1,
+      "objective": 4.421341686183292,
+      "parent_protection_kl": 0.0011645437818494607,
+      "regularization": 0.05814832633577974,
+      "reported_gradient_array_available": false
+    },
+    "shared_mu_0.1": {
+      "data_cross_entropy": 4.362028830648715,
+      "formal_objective_gap_bound": 8.505667163667172e-16,
+      "formal_parameter_error_bound": 1.3042750602282612e-07,
+      "gamma": 1.0,
+      "gradient_array_sha256": "0bfbea31a6cc745256c7efe1bddbd1fda50c765f9b5cdb9b319d022aeee4cb9b",
+      "gradient_elements": 452736,
+      "gradient_l2": 1.3042750602282613e-08,
+      "meaning": "Full gradient independently reconstructed; compared supplied objective and residual scalar, not an unavailable original gradient array.",
+      "mu": 0.1,
+      "objective": 4.421341686183269,
+      "parent_protection_kl": 0.0011645434951178411,
+      "regularization": 0.05814831203943741,
+      "reported_gradient_array_available": false
+    }
+  },
+  "recomputed_train_protection_metrics": {
+    "autodiff_mu_0.1": {
+      "protection": {
+        "argmax_changes": 1,
+        "delta_nll": -0.02407006995659178,
+        "formal_max_rounding_bound": 1.9032541445085371e-06,
+        "formal_mean_rounding_bound": 1.3103918704571171e-06,
+        "ideal_f64_kl": 0.001164543781849461,
+        "ideal_f64_nll": 4.490541236309422,
+        "kl": 0.0011645438651630036,
+        "maximum_logit_store_error": 9.516270722542686e-07,
+        "nll": 4.490541229666971,
+        "parent_nll": 4.514611299623563,
+        "rows": 32,
+        "task_rows": [
+          {
+            "delta_nll": 0.013424353903076613,
+            "kl": 0.0014823917650671839,
+            "nll": 3.6586624011635704,
+            "parent_nll": 3.6452380472604937,
+            "task": 32
+          },
+          {
+            "delta_nll": 0.0021585886873758398,
+            "kl": 0.0011680880642042746,
+            "nll": 6.200353825952105,
+            "parent_nll": 6.198195237264729,
+            "task": 33
+          },
+          {
+            "delta_nll": 0.010613042812181561,
+            "kl": 0.0005331824271845764,
+            "nll": 7.179160855737571,
+            "parent_nll": 7.1685478129253895,
+            "task": 34
+          },
+          {
+            "delta_nll": -0.061531310290738495,
+            "kl": 0.002340586847301045,
+            "nll": 2.4246679949657395,
+            "parent_nll": 2.486199305256478,
+            "task": 35
+          },
+          {
+            "delta_nll": 0.03827146005577853,
+            "kl": 0.0025554986534560746,
+            "nll": 2.2610706225128996,
+            "parent_nll": 2.2227991624571213,
+            "task": 36
+          },
+          {
+            "delta_nll": -0.030922052131793665,
+            "kl": 0.0010054958228416437,
+            "nll": 2.6172231047259884,
+            "parent_nll": 2.6481451568577823,
+            "task": 37
+          },
+          {
+            "delta_nll": 0.020514738942079447,
+            "kl": 0.0010722430635281357,
+            "nll": 7.6148293182421805,
+            "parent_nll": 7.594314579300101,
+            "task": 38
+          },
+          {
+            "delta_nll": -0.05350606171183703,
+            "kl": 0.0007998722027127892,
+            "nll": 10.64896044255656,
+            "parent_nll": 10.702466504268397,
+            "task": 39
+          },
+          {
+            "delta_nll": -0.015588553148546236,
+            "kl": 0.0001666119351241083,
+            "nll": 7.103676831319326,
+            "parent_nll": 7.119265384467872,
+            "task": 40
+          },
+          {
+            "delta_nll": -0.035358504541113556,
+            "kl": 0.00046135378605904713,
+            "nll": 1.9163128033147023,
+            "parent_nll": 1.9516713078558159,
+            "task": 41
+          },
+          {
+            "delta_nll": -0.12285581159160208,
+            "kl": 0.0007265036828594144,
+            "nll": 3.472840308185188,
+            "parent_nll": 3.5956961197767905,
+            "task": 42
+          },
+          {
+            "delta_nll": -0.0011880288818675554,
+            "kl": 0.00016194794934307191,
+            "nll": 0.12861809693448017,
+            "parent_nll": 0.12980612581634773,
+            "task": 43
+          },
+          {
+            "delta_nll": 0.037703259566491454,
+            "kl": 0.002048207573829333,
+            "nll": 3.4481630445992524,
+            "parent_nll": 3.410459785032761,
+            "task": 44
+          },
+          {
+            "delta_nll": -0.16125708070716138,
+            "kl": 0.0017514433405798524,
+            "nll": 6.3623963560884675,
+            "parent_nll": 6.523653436795629,
+            "task": 45
+          },
+          {
+            "delta_nll": -0.03553274128422579,
+            "kl": 0.001001302212170848,
+            "nll": 2.3648853660642164,
+            "parent_nll": 2.4004181073484423,
+            "task": 46
+          },
+          {
+            "delta_nll": 0.009933581016433823,
+            "kl": 0.0013579725163466595,
+            "nll": 4.4468383023092946,
+            "parent_nll": 4.43690472129286,
+            "task": 47
+          }
+        ],
+        "task_weighted_kl_rounding_difference": 8.331354269999677e-11,
+        "task_weighted_nll_rounding_difference": -6.642450918296905e-09,
+        "tasks": 16
+      },
+      "train": {
+        "argmax_changes": 4,
+        "delta_nll": -0.12059977999818502,
+        "formal_max_rounding_bound": 1.9062698584093596e-06,
+        "formal_mean_rounding_bound": 1.3930854527721692e-06,
+        "ideal_f64_kl": 0.0019183134352545141,
+        "ideal_f64_nll": 4.362028816065665,
+        "kl": 0.0019183123495850431,
+        "maximum_logit_store_error": 9.531349292046798e-07,
+        "nll": 4.362028876002075,
+        "parent_nll": 4.4826286560002595,
+        "rows": 64,
+        "task_rows": [
+          {
+            "delta_nll": -0.15410625028568092,
+            "kl": 0.0011364347753662085,
+            "nll": 6.898040006022723,
+            "parent_nll": 7.052146256308404,
+            "task": 0
+          },
+          {
+            "delta_nll": -0.08182821861822852,
+            "kl": 9.426325676508459e-05,
+            "nll": 4.681690889364986,
+            "parent_nll": 4.763519107983214,
+            "task": 1
+          },
+          {
+            "delta_nll": -0.2012259245827268,
+            "kl": 0.0013060854323511972,
+            "nll": 12.200105950263538,
+            "parent_nll": 12.401331874846264,
+            "task": 2
+          },
+          {
+            "delta_nll": -0.1782794532808636,
+            "kl": 0.0015589988012254374,
+            "nll": 6.272749586027484,
+            "parent_nll": 6.451029039308347,
+            "task": 3
+          },
+          {
+            "delta_nll": -0.14419548471072496,
+            "kl": 0.0009460824102453543,
+            "nll": 5.672944920123584,
+            "parent_nll": 5.8171404048343085,
+            "task": 4
+          },
+          {
+            "delta_nll": -0.3139658135162211,
+            "kl": 0.001936569186019665,
+            "nll": 9.55835224157897,
+            "parent_nll": 9.87231805509519,
+            "task": 5
+          },
+          {
+            "delta_nll": -0.06592787418943585,
+            "kl": 0.0028140929058374656,
+            "nll": 2.7768307334202724,
+            "parent_nll": 2.842758607609708,
+            "task": 6
+          },
+          {
+            "delta_nll": -0.1643880074532783,
+            "kl": 0.0038684306314704414,
+            "nll": 4.256160124646278,
+            "parent_nll": 4.420548132099555,
+            "task": 7
+          },
+          {
+            "delta_nll": -0.11098814847023714,
+            "kl": 0.003923266259864088,
+            "nll": 4.044771476768973,
+            "parent_nll": 4.15575962523921,
+            "task": 8
+          },
+          {
+            "delta_nll": -0.13948163115511347,
+            "kl": 0.0010969729159829612,
+            "nll": 7.090854005713246,
+            "parent_nll": 7.230335636868359,
+            "task": 9
+          },
+          {
+            "delta_nll": -0.3276287063686504,
+            "kl": 0.01045965000377619,
+            "nll": 2.8717314615776397,
+            "parent_nll": 3.1993601679462897,
+            "task": 10
+          },
+          {
+            "delta_nll": -0.05367772137250916,
+            "kl": 0.001225565807416658,
+            "nll": 0.6841753079676615,
+            "parent_nll": 0.7378530293401706,
+            "task": 11
+          },
+          {
+            "delta_nll": -0.09763450203504043,
+            "kl": 0.0005790237410633047,
+            "nll": 4.519283525815434,
+            "parent_nll": 4.616918027850474,
+            "task": 12
+          },
+          {
+            "delta_nll": -0.14362957918837416,
+            "kl": 0.004513318939334581,
+            "nll": 3.9153743449375358,
+            "parent_nll": 4.05900392412591,
+            "task": 13
+          },
+          {
+            "delta_nll": -0.07740290652481309,
+            "kl": 0.00019630293989136193,
+            "nll": 2.5825851402051034,
+            "parent_nll": 2.659988046729916,
+            "task": 14
+          },
+          {
+            "delta_nll": -0.08760226928665374,
+            "kl": 0.0019194974582622025,
+            "nll": 2.9972038145389504,
+            "parent_nll": 3.084806083825604,
+            "task": 15
+          },
+          {
+            "delta_nll": -0.12293727102827856,
+            "kl": 0.001760386107704063,
+            "nll": 4.683493016991783,
+            "parent_nll": 4.806430288020062,
+            "task": 16
+          },
+          {
+            "delta_nll": -0.050560251679411305,
+            "kl": 0.0008004301442817461,
+            "nll": 0.9566677538922098,
+            "parent_nll": 1.0072280055716212,
+            "task": 17
+          },
+          {
+            "delta_nll": -0.10027036949403384,
+            "kl": 0.003392117517825698,
+            "nll": 4.4747034777520245,
+            "parent_nll": 4.574973847246058,
+            "task": 18
+          },
+          {
+            "delta_nll": -0.07811452275707076,
+            "kl": 0.0019090847538866863,
+            "nll": 2.8336057371055117,
+            "parent_nll": 2.9117202598625824,
+            "task": 19
+          },
+          {
+            "delta_nll": 0.00283501218792101,
+            "kl": 0.0003510980816865801,
+            "nll": 0.18493427681623806,
+            "parent_nll": 0.18209926462831705,
+            "task": 20
+          },
+          {
+            "delta_nll": -0.14499423724089977,
+            "kl": 0.003806696534304505,
+            "nll": 3.398173467355459,
+            "parent_nll": 3.543167704596359,
+            "task": 21
+          },
+          {
+            "delta_nll": -0.001045666437117107,
+            "kl": 0.0010988236731916167,
+            "nll": 0.19808973002297087,
+            "parent_nll": 0.199135396460088,
+            "task": 22
+          },
+          {
+            "delta_nll": -0.12281720325833845,
+            "kl": 0.0004656233496891521,
+            "nll": 5.232132703977595,
+            "parent_nll": 5.354949907235934,
+            "task": 23
+          },
+          {
+            "delta_nll": -0.04820782350111103,
+            "kl": 9.423806504965123e-05,
+            "nll": 1.8426465505513556,
+            "parent_nll": 1.8908543740524668,
+            "task": 24
+          },
+          {
+            "delta_nll": -0.0778486750026985,
+            "kl": 0.00035582628073729783,
+            "nll": 2.1376191045576802,
+            "parent_nll": 2.2154677795603788,
+            "task": 25
+          },
+          {
+            "delta_nll": -0.2636988779853242,
+            "kl": 0.0004066093425263878,
+            "nll": 7.632491256355948,
+            "parent_nll": 7.896190134341273,
+            "task": 26
+          },
+          {
+            "delta_nll": -0.14573750104610594,
+            "kl": 0.0008421577487397835,
+            "nll": 5.285716773867925,
+            "parent_nll": 5.431454274914031,
+            "task": 27
+          },
+          {
+            "delta_nll": -0.07890499793534336,
+            "kl": 5.475876512412576e-05,
+            "nll": 3.225701953344943,
+            "parent_nll": 3.3046069512802863,
+            "task": 28
+          },
+          {
+            "delta_nll": -0.15255323689812084,
+            "kl": 0.0006474889065044086,
+            "nll": 7.858857710279098,
+            "parent_nll": 8.01141094717722,
+            "task": 29
+          },
+          {
+            "delta_nll": -0.06151309063620461,
+            "kl": 0.0010877136683504324,
+            "nll": 3.261247628516574,
+            "parent_nll": 3.3227607191527784,
+            "task": 30
+          },
+          {
+            "delta_nll": -0.0708617561912317,
+            "kl": 0.006738386782247041,
+            "nll": 5.3559893617066905,
+            "parent_nll": 5.426851117897922,
+            "task": 31
+          }
+        ],
+        "task_weighted_kl_rounding_difference": -1.085669471039976e-09,
+        "task_weighted_nll_rounding_difference": 5.993640905384789e-08,
+        "tasks": 32
+      }
+    },
+    "bias_mu_0.1": {
+      "protection": {
+        "argmax_changes": 1,
+        "delta_nll": -0.016198020400301185,
+        "formal_max_rounding_bound": 1.9061601221892488e-06,
+        "formal_mean_rounding_bound": 1.2453063789052976e-06,
+        "ideal_f64_kl": 0.0006274435908429701,
+        "ideal_f64_nll": 4.498413280167882,
+        "kl": 0.0006274448601937227,
+        "maximum_logit_store_error": 9.530800610946244e-07,
+        "nll": 4.498413279223262,
+        "parent_nll": 4.514611299623563,
+        "rows": 32,
+        "task_rows": [
+          {
+            "delta_nll": 0.010442199276485709,
+            "kl": 0.0007035004562367522,
+            "nll": 3.6556802465369795,
+            "parent_nll": 3.6452380472604937,
+            "task": 32
+          },
+          {
+            "delta_nll": 0.0005045417443785283,
+            "kl": 0.0005736853197898941,
+            "nll": 6.198699779009107,
+            "parent_nll": 6.198195237264729,
+            "task": 33
+          },
+          {
+            "delta_nll": 0.009917378022027634,
+            "kl": 0.0004904949419773033,
+            "nll": 7.178465190947417,
+            "parent_nll": 7.1685478129253895,
+            "task": 34
+          },
+          {
+            "delta_nll": -0.043234085941535105,
+            "kl": 0.0012617991053077626,
+            "nll": 2.442965219314943,
+            "parent_nll": 2.486199305256478,
+            "task": 35
+          },
+          {
+            "delta_nll": 0.022813110751745524,
+            "kl": 0.0011944150581649539,
+            "nll": 2.2456122732088666,
+            "parent_nll": 2.2227991624571213,
+            "task": 36
+          },
+          {
+            "delta_nll": -0.021249475825127484,
+            "kl": 0.0006575563429854637,
+            "nll": 2.6268956810326545,
+            "parent_nll": 2.6481451568577823,
+            "task": 37
+          },
+          {
+            "delta_nll": 0.014831424967328921,
+            "kl": 0.0005479266923979617,
+            "nll": 7.60914600426743,
+            "parent_nll": 7.594314579300101,
+            "task": 38
+          },
+          {
+            "delta_nll": -0.03222451782402036,
+            "kl": 0.000284599541889101,
+            "nll": 10.670241986444376,
+            "parent_nll": 10.702466504268397,
+            "task": 39
+          },
+          {
+            "delta_nll": -0.01395910701791081,
+            "kl": 0.00010355212597556185,
+            "nll": 7.105306277449961,
+            "parent_nll": 7.119265384467872,
+            "task": 40
+          },
+          {
+            "delta_nll": -0.028638691753117618,
+            "kl": 0.0002291492556012404,
+            "nll": 1.9230326161026983,
+            "parent_nll": 1.9516713078558159,
+            "task": 41
+          },
+          {
+            "delta_nll": -0.08675130002963272,
+            "kl": 0.0005054794297325766,
+            "nll": 3.5089448197471578,
+            "parent_nll": 3.5956961197767905,
+            "task": 42
+          },
+          {
+            "delta_nll": -0.001260638711713516,
+            "kl": 0.00012561691845855457,
+            "nll": 0.12854548710463423,
+            "parent_nll": 0.12980612581634773,
+            "task": 43
+          },
+          {
+            "delta_nll": 0.027968078523987527,
+            "kl": 0.0010523913776284617,
+            "nll": 3.4384278635567487,
+            "parent_nll": 3.410459785032761,
+            "task": 44
+          },
+          {
+            "delta_nll": -0.09575086870688176,
+            "kl": 0.0010462971157619442,
+            "nll": 6.427902568088747,
+            "parent_nll": 6.523653436795629,
+            "task": 45
+          },
+          {
+            "delta_nll": -0.02955403993716843,
+            "kl": 0.0006784582461237307,
+            "nll": 2.370864067411274,
+            "parent_nll": 2.4004181073484423,
+            "task": 46
+          },
+          {
+            "delta_nll": 0.006977666056334986,
+            "kl": 0.0005841958350683008,
+            "nll": 4.443882387349196,
+            "parent_nll": 4.43690472129286,
+            "task": 47
+          }
+        ],
+        "task_weighted_kl_rounding_difference": 1.2693507525485813e-09,
+        "task_weighted_nll_rounding_difference": -9.446197153477331e-10,
+        "tasks": 16
+      },
+      "train": {
+        "argmax_changes": 3,
+        "delta_nll": -0.05960271694068224,
+        "formal_max_rounding_bound": 1.9068328853677485e-06,
+        "formal_mean_rounding_bound": 1.4006709182501353e-06,
+        "ideal_f64_kl": 0.0008435484569226662,
+        "ideal_f64_nll": 4.423025934433351,
+        "kl": 0.0008435497215664553,
+        "maximum_logit_store_error": 9.534164426838743e-07,
+        "nll": 4.423025939059578,
+        "parent_nll": 4.4826286560002595,
+        "rows": 64,
+        "task_rows": [
+          {
+            "delta_nll": -0.07778842883269155,
+            "kl": 0.00041888877651490334,
+            "nll": 6.974357827475712,
+            "parent_nll": 7.052146256308404,
+            "task": 0
+          },
+          {
+            "delta_nll": -0.04096243949882483,
+            "kl": 4.1022487886298434e-05,
+            "nll": 4.72255666848439,
+            "parent_nll": 4.763519107983214,
+            "task": 1
+          },
+          {
+            "delta_nll": -0.1045598859994552,
+            "kl": 0.00045680687606790114,
+            "nll": 12.296771988846809,
+            "parent_nll": 12.401331874846264,
+            "task": 2
+          },
+          {
+            "delta_nll": -0.08689227286449674,
+            "kl": 0.0005880329281145099,
+            "nll": 6.36413676644385,
+            "parent_nll": 6.451029039308347,
+            "task": 3
+          },
+          {
+            "delta_nll": -0.07076789279065343,
+            "kl": 0.0004322845865455767,
+            "nll": 5.7463725120436555,
+            "parent_nll": 5.8171404048343085,
+            "task": 4
+          },
+          {
+            "delta_nll": -0.15963565749630249,
+            "kl": 0.000776667428750712,
+            "nll": 9.712682397598888,
+            "parent_nll": 9.87231805509519,
+            "task": 5
+          },
+          {
+            "delta_nll": -0.02048412822504038,
+            "kl": 0.002694876235670825,
+            "nll": 2.8222744793846677,
+            "parent_nll": 2.842758607609708,
+            "task": 6
+          },
+          {
+            "delta_nll": -0.0877627858020158,
+            "kl": 0.001534058044726334,
+            "nll": 4.332785346297539,
+            "parent_nll": 4.420548132099555,
+            "task": 7
+          },
+          {
+            "delta_nll": -0.06287978495832441,
+            "kl": 0.0014121365969776108,
+            "nll": 4.092879840280886,
+            "parent_nll": 4.15575962523921,
+            "task": 8
+          },
+          {
+            "delta_nll": -0.06492949821210603,
+            "kl": 0.0007039613561937501,
+            "nll": 7.1654061386562535,
+            "parent_nll": 7.230335636868359,
+            "task": 9
+          },
+          {
+            "delta_nll": -0.1725391912456179,
+            "kl": 0.003407175093896015,
+            "nll": 3.026820976700672,
+            "parent_nll": 3.1993601679462897,
+            "task": 10
+          },
+          {
+            "delta_nll": -0.027074015165815327,
+            "kl": 0.0003802317978460427,
+            "nll": 0.7107790141743553,
+            "parent_nll": 0.7378530293401706,
+            "task": 11
+          },
+          {
+            "delta_nll": -0.03151228930958849,
+            "kl": 0.00024229266834445803,
+            "nll": 4.585405738540885,
+            "parent_nll": 4.616918027850474,
+            "task": 12
+          },
+          {
+            "delta_nll": -0.06738268245758783,
+            "kl": 0.0029305276585288855,
+            "nll": 3.991621241668322,
+            "parent_nll": 4.05900392412591,
+            "task": 13
+          },
+          {
+            "delta_nll": -0.03511768241033009,
+            "kl": 0.0003113818351241224,
+            "nll": 2.624870364319586,
+            "parent_nll": 2.659988046729916,
+            "task": 14
+          },
+          {
+            "delta_nll": -0.0413731705670648,
+            "kl": 0.0009034919756856993,
+            "nll": 3.043432913258539,
+            "parent_nll": 3.084806083825604,
+            "task": 15
+          },
+          {
+            "delta_nll": -0.06413389455386675,
+            "kl": 0.0008785971714314333,
+            "nll": 4.742296393466195,
+            "parent_nll": 4.806430288020062,
+            "task": 16
+          },
+          {
+            "delta_nll": -0.024137321079787444,
+            "kl": 0.0002177548074861953,
+            "nll": 0.9830906844918337,
+            "parent_nll": 1.0072280055716212,
+            "task": 17
+          },
+          {
+            "delta_nll": -0.05185864946397939,
+            "kl": 0.0011306926649745418,
+            "nll": 4.523115197782079,
+            "parent_nll": 4.574973847246058,
+            "task": 18
+          },
+          {
+            "delta_nll": -0.031091605010687084,
+            "kl": 0.0005804463740971098,
+            "nll": 2.880628654851895,
+            "parent_nll": 2.9117202598625824,
+            "task": 19
+          },
+          {
+            "delta_nll": 0.001857076412379248,
+            "kl": 0.0001604009039175106,
+            "nll": 0.1839563410406963,
+            "parent_nll": 0.18209926462831705,
+            "task": 20
+          },
+          {
+            "delta_nll": -0.07699616844061408,
+            "kl": 0.0013165780428793412,
+            "nll": 3.466171536155745,
+            "parent_nll": 3.543167704596359,
+            "task": 21
+          },
+          {
+            "delta_nll": -0.0018209290773330555,
+            "kl": 0.0005767857845467508,
+            "nll": 0.19731446738275493,
+            "parent_nll": 0.199135396460088,
+            "task": 22
+          },
+          {
+            "delta_nll": -0.0568260433671699,
+            "kl": 0.00014665481261013692,
+            "nll": 5.2981238638687636,
+            "parent_nll": 5.354949907235934,
+            "task": 23
+          },
+          {
+            "delta_nll": -0.033268433645270545,
+            "kl": 4.920824382713901e-05,
+            "nll": 1.8575859404071962,
+            "parent_nll": 1.8908543740524668,
+            "task": 24
+          },
+          {
+            "delta_nll": -0.03935716663139692,
+            "kl": 0.0001666663200546853,
+            "nll": 2.176110612928982,
+            "parent_nll": 2.2154677795603788,
+            "task": 25
+          },
+          {
+            "delta_nll": -0.1360236246639137,
+            "kl": 0.00021165405120713101,
+            "nll": 7.760166509677359,
+            "parent_nll": 7.896190134341273,
+            "task": 26
+          },
+          {
+            "delta_nll": -0.07092864465863569,
+            "kl": 0.0003576830950579523,
+            "nll": 5.360525630255395,
+            "parent_nll": 5.431454274914031,
+            "task": 27
+          },
+          {
+            "delta_nll": -0.03950823393249483,
+            "kl": 2.6600481259778884e-05,
+            "nll": 3.2650987173477914,
+            "parent_nll": 3.3046069512802863,
+            "task": 28
+          },
+          {
+            "delta_nll": -0.07557640221032846,
+            "kl": 0.0002551105627450786,
+            "nll": 7.935834544966891,
+            "parent_nll": 8.01141094717722,
+            "task": 29
+          },
+          {
+            "delta_nll": -0.024141647486715545,
+            "kl": 0.0007167287653849253,
+            "nll": 3.298619071666063,
+            "parent_nll": 3.3227607191527784,
+            "task": 30
+          },
+          {
+            "delta_nll": -0.031813448456102345,
+            "kl": 0.0029681926617732145,
+            "nll": 5.39503766944182,
+            "parent_nll": 5.426851117897922,
+            "task": 31
+          }
+        ],
+        "task_weighted_kl_rounding_difference": 1.2646437890783033e-09,
+        "task_weighted_nll_rounding_difference": 4.626225771279906e-09,
+        "tasks": 32
+      }
+    },
+    "parent": {
+      "protection": {
+        "argmax_changes": 0,
+        "delta_nll": 0.0,
+        "formal_max_rounding_bound": 0.0,
+        "formal_mean_rounding_bound": 0.0,
+        "ideal_f64_kl": 0.0,
+        "ideal_f64_nll": 4.514611299623563,
+        "kl": 0.0,
+        "maximum_logit_store_error": 0.0,
+        "nll": 4.514611299623563,
+        "parent_nll": 4.514611299623563,
+        "rows": 32,
+        "task_rows": [
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.6452380472604937,
+            "parent_nll": 3.6452380472604937,
+            "task": 32
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 6.198195237264729,
+            "parent_nll": 6.198195237264729,
+            "task": 33
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 7.1685478129253895,
+            "parent_nll": 7.1685478129253895,
+            "task": 34
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.486199305256478,
+            "parent_nll": 2.486199305256478,
+            "task": 35
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.2227991624571213,
+            "parent_nll": 2.2227991624571213,
+            "task": 36
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.6481451568577823,
+            "parent_nll": 2.6481451568577823,
+            "task": 37
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 7.594314579300101,
+            "parent_nll": 7.594314579300101,
+            "task": 38
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 10.702466504268397,
+            "parent_nll": 10.702466504268397,
+            "task": 39
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 7.119265384467872,
+            "parent_nll": 7.119265384467872,
+            "task": 40
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 1.9516713078558159,
+            "parent_nll": 1.9516713078558159,
+            "task": 41
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.5956961197767905,
+            "parent_nll": 3.5956961197767905,
+            "task": 42
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 0.12980612581634773,
+            "parent_nll": 0.12980612581634773,
+            "task": 43
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.410459785032761,
+            "parent_nll": 3.410459785032761,
+            "task": 44
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 6.523653436795629,
+            "parent_nll": 6.523653436795629,
+            "task": 45
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.4004181073484423,
+            "parent_nll": 2.4004181073484423,
+            "task": 46
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.43690472129286,
+            "parent_nll": 4.43690472129286,
+            "task": 47
+          }
+        ],
+        "task_weighted_kl_rounding_difference": 0.0,
+        "task_weighted_nll_rounding_difference": 0.0,
+        "tasks": 16
+      },
+      "train": {
+        "argmax_changes": 0,
+        "delta_nll": 0.0,
+        "formal_max_rounding_bound": 0.0,
+        "formal_mean_rounding_bound": 0.0,
+        "ideal_f64_kl": 0.0,
+        "ideal_f64_nll": 4.4826286560002595,
+        "kl": 0.0,
+        "maximum_logit_store_error": 0.0,
+        "nll": 4.4826286560002595,
+        "parent_nll": 4.4826286560002595,
+        "rows": 64,
+        "task_rows": [
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 7.052146256308404,
+            "parent_nll": 7.052146256308404,
+            "task": 0
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.763519107983214,
+            "parent_nll": 4.763519107983214,
+            "task": 1
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 12.401331874846264,
+            "parent_nll": 12.401331874846264,
+            "task": 2
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 6.451029039308347,
+            "parent_nll": 6.451029039308347,
+            "task": 3
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 5.8171404048343085,
+            "parent_nll": 5.8171404048343085,
+            "task": 4
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 9.87231805509519,
+            "parent_nll": 9.87231805509519,
+            "task": 5
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.842758607609708,
+            "parent_nll": 2.842758607609708,
+            "task": 6
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.420548132099555,
+            "parent_nll": 4.420548132099555,
+            "task": 7
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.15575962523921,
+            "parent_nll": 4.15575962523921,
+            "task": 8
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 7.230335636868359,
+            "parent_nll": 7.230335636868359,
+            "task": 9
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.1993601679462897,
+            "parent_nll": 3.1993601679462897,
+            "task": 10
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 0.7378530293401706,
+            "parent_nll": 0.7378530293401706,
+            "task": 11
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.616918027850474,
+            "parent_nll": 4.616918027850474,
+            "task": 12
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.05900392412591,
+            "parent_nll": 4.05900392412591,
+            "task": 13
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.659988046729916,
+            "parent_nll": 2.659988046729916,
+            "task": 14
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.084806083825604,
+            "parent_nll": 3.084806083825604,
+            "task": 15
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.806430288020062,
+            "parent_nll": 4.806430288020062,
+            "task": 16
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 1.0072280055716212,
+            "parent_nll": 1.0072280055716212,
+            "task": 17
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 4.574973847246058,
+            "parent_nll": 4.574973847246058,
+            "task": 18
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.9117202598625824,
+            "parent_nll": 2.9117202598625824,
+            "task": 19
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 0.18209926462831705,
+            "parent_nll": 0.18209926462831705,
+            "task": 20
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.543167704596359,
+            "parent_nll": 3.543167704596359,
+            "task": 21
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 0.199135396460088,
+            "parent_nll": 0.199135396460088,
+            "task": 22
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 5.354949907235934,
+            "parent_nll": 5.354949907235934,
+            "task": 23
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 1.8908543740524668,
+            "parent_nll": 1.8908543740524668,
+            "task": 24
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 2.2154677795603788,
+            "parent_nll": 2.2154677795603788,
+            "task": 25
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 7.896190134341273,
+            "parent_nll": 7.896190134341273,
+            "task": 26
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 5.431454274914031,
+            "parent_nll": 5.431454274914031,
+            "task": 27
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.3046069512802863,
+            "parent_nll": 3.3046069512802863,
+            "task": 28
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 8.01141094717722,
+            "parent_nll": 8.01141094717722,
+            "task": 29
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 3.3227607191527784,
+            "parent_nll": 3.3227607191527784,
+            "task": 30
+          },
+          {
+            "delta_nll": 0.0,
+            "kl": 0.0,
+            "nll": 5.426851117897922,
+            "parent_nll": 5.426851117897922,
+            "task": 31
+          }
+        ],
+        "task_weighted_kl_rounding_difference": 0.0,
+        "task_weighted_nll_rounding_difference": 0.0,
+        "tasks": 32
+      }
+    },
+    "shared_mu_0.1": {
+      "protection": {
+        "argmax_changes": 1,
+        "delta_nll": -0.024070057463277093,
+        "formal_max_rounding_bound": 1.9025043513920536e-06,
+        "formal_mean_rounding_bound": 1.3100448839065137e-06,
+        "ideal_f64_kl": 0.0011645434951178413,
+        "ideal_f64_nll": 4.490541239519013,
+        "kl": 0.0011645435037961845,
+        "maximum_logit_store_error": 9.512521756960268e-07,
+        "nll": 4.490541242160286,
+        "parent_nll": 4.514611299623563,
+        "rows": 32,
+        "task_rows": [
+          {
+            "delta_nll": 0.01342430900681324,
+            "kl": 0.001482390502140678,
+            "nll": 3.658662356267307,
+            "parent_nll": 3.6452380472604937,
+            "task": 32
+          },
+          {
+            "delta_nll": 0.002158588419156171,
+            "kl": 0.0011680879632743105,
+            "nll": 6.2003538256838855,
+            "parent_nll": 6.198195237264729,
+            "task": 33
+          },
+          {
+            "delta_nll": 0.010613042781554505,
+            "kl": 0.0005331824142340937,
+            "nll": 7.179160855706944,
+            "parent_nll": 7.1685478129253895,
+            "task": 34
+          },
+          {
+            "delta_nll": -0.061531504610685184,
+            "kl": 0.002340596883879766,
+            "nll": 2.424667800645793,
+            "parent_nll": 2.486199305256478,
+            "task": 35
+          },
+          {
+            "delta_nll": 0.038271402733201176,
+            "kl": 0.002555494793803961,
+            "nll": 2.2610705651903222,
+            "parent_nll": 2.2227991624571213,
+            "task": 36
+          },
+          {
+            "delta_nll": -0.030921995210082764,
+            "kl": 0.001005492922417226,
+            "nll": 2.6172231616476993,
+            "parent_nll": 2.6481451568577823,
+            "task": 37
+          },
+          {
+            "delta_nll": 0.02051474569621803,
+            "kl": 0.0010722429396305504,
+            "nll": 7.614829324996319,
+            "parent_nll": 7.594314579300101,
+            "task": 38
+          },
+          {
+            "delta_nll": -0.053505693831700896,
+            "kl": 0.0007998615460576978,
+            "nll": 10.648960810436694,
+            "parent_nll": 10.702466504268397,
+            "task": 39
+          },
+          {
+            "delta_nll": -0.015588553256321802,
+            "kl": 0.00016661192842612726,
+            "nll": 7.10367683121155,
+            "parent_nll": 7.119265384467872,
+            "task": 40
+          },
+          {
+            "delta_nll": -0.03535849590851303,
+            "kl": 0.00046135359821230734,
+            "nll": 1.9163128119473027,
+            "parent_nll": 1.9516713078558159,
+            "task": 41
+          },
+          {
+            "delta_nll": -0.1228558090710512,
+            "kl": 0.0007265038846965129,
+            "nll": 3.472840310705739,
+            "parent_nll": 3.5956961197767905,
+            "task": 42
+          },
+          {
+            "delta_nll": -0.0011880288828054301,
+            "kl": 0.00016194794925224247,
+            "nll": 0.12861809693354231,
+            "parent_nll": 0.12980612581634773,
+            "task": 43
+          },
+          {
+            "delta_nll": 0.03770332731360937,
+            "kl": 0.0020482122314386527,
+            "nll": 3.4481631123463705,
+            "parent_nll": 3.410459785032761,
+            "task": 44
+          },
+          {
+            "delta_nll": -0.16125709557962553,
+            "kl": 0.001751441147520653,
+            "nll": 6.362396341216003,
+            "parent_nll": 6.523653436795629,
+            "task": 45
+          },
+          {
+            "delta_nll": -0.03553274484644475,
+            "kl": 0.0010013021651848846,
+            "nll": 2.3648853625019974,
+            "parent_nll": 2.4004181073484423,
+            "task": 46
+          },
+          {
+            "delta_nll": 0.00993358583424464,
+            "kl": 0.001357973190569287,
+            "nll": 4.446838307127106,
+            "parent_nll": 4.43690472129286,
+            "task": 47
+          }
+        ],
+        "task_weighted_kl_rounding_difference": 8.678343006766437e-12,
+        "task_weighted_nll_rounding_difference": 2.6412729050347833e-09,
+        "tasks": 16
+      },
+      "train": {
+        "argmax_changes": 4,
+        "delta_nll": -0.12059979660995218,
+        "formal_max_rounding_bound": 1.9062695244542738e-06,
+        "formal_mean_rounding_bound": 1.3890881821465584e-06,
+        "ideal_f64_kl": 0.0019183138679337312,
+        "ideal_f64_nll": 4.362028830648716,
+        "kl": 0.0019183130099241366,
+        "maximum_logit_store_error": 9.531347622271369e-07,
+        "nll": 4.362028859390307,
+        "parent_nll": 4.4826286560002595,
+        "rows": 64,
+        "task_rows": [
+          {
+            "delta_nll": -0.1541062641422819,
+            "kl": 0.0011364338346223563,
+            "nll": 6.898039992166122,
+            "parent_nll": 7.052146256308404,
+            "task": 0
+          },
+          {
+            "delta_nll": -0.08182821886530992,
+            "kl": 9.426323934487133e-05,
+            "nll": 4.681690889117904,
+            "parent_nll": 4.763519107983214,
+            "task": 1
+          },
+          {
+            "delta_nll": -0.20122583597827592,
+            "kl": 0.00130608384099724,
+            "nll": 12.200106038867988,
+            "parent_nll": 12.401331874846264,
+            "task": 2
+          },
+          {
+            "delta_nll": -0.17827942860675128,
+            "kl": 0.001558998525378185,
+            "nll": 6.272749610701595,
+            "parent_nll": 6.451029039308347,
+            "task": 3
+          },
+          {
+            "delta_nll": -0.1441954824006122,
+            "kl": 0.0009460823404696825,
+            "nll": 5.672944922433697,
+            "parent_nll": 5.8171404048343085,
+            "task": 4
+          },
+          {
+            "delta_nll": -0.31396628625502654,
+            "kl": 0.001936570321485107,
+            "nll": 9.558351768840165,
+            "parent_nll": 9.87231805509519,
+            "task": 5
+          },
+          {
+            "delta_nll": -0.06592797274624518,
+            "kl": 0.0028140889563457445,
+            "nll": 2.776830634863463,
+            "parent_nll": 2.842758607609708,
+            "task": 6
+          },
+          {
+            "delta_nll": -0.1643880473075955,
+            "kl": 0.003868427402984456,
+            "nll": 4.2561600847919605,
+            "parent_nll": 4.420548132099555,
+            "task": 7
+          },
+          {
+            "delta_nll": -0.1109880355439316,
+            "kl": 0.003923281868029777,
+            "nll": 4.044771589695278,
+            "parent_nll": 4.15575962523921,
+            "task": 8
+          },
+          {
+            "delta_nll": -0.1394813928462324,
+            "kl": 0.00109697288819347,
+            "nll": 7.090854244022127,
+            "parent_nll": 7.230335636868359,
+            "task": 9
+          },
+          {
+            "delta_nll": -0.32762868046597415,
+            "kl": 0.010459653979133045,
+            "nll": 2.8717314874803157,
+            "parent_nll": 3.1993601679462897,
+            "task": 10
+          },
+          {
+            "delta_nll": -0.053677722775374574,
+            "kl": 0.0012255657453071988,
+            "nll": 0.684175306564796,
+            "parent_nll": 0.7378530293401706,
+            "task": 11
+          },
+          {
+            "delta_nll": -0.09763450238466787,
+            "kl": 0.0005790237409065961,
+            "nll": 4.519283525465806,
+            "parent_nll": 4.616918027850474,
+            "task": 12
+          },
+          {
+            "delta_nll": -0.14363006915638388,
+            "kl": 0.004513320018483563,
+            "nll": 3.915373854969526,
+            "parent_nll": 4.05900392412591,
+            "task": 13
+          },
+          {
+            "delta_nll": -0.077402906537616,
+            "kl": 0.00019630293865079834,
+            "nll": 2.5825851401923003,
+            "parent_nll": 2.659988046729916,
+            "task": 14
+          },
+          {
+            "delta_nll": -0.0876022731420662,
+            "kl": 0.0019194974053859497,
+            "nll": 2.997203810683538,
+            "parent_nll": 3.084806083825604,
+            "task": 15
+          },
+          {
+            "delta_nll": -0.12293727025573564,
+            "kl": 0.001760385961219273,
+            "nll": 4.683493017764326,
+            "parent_nll": 4.806430288020062,
+            "task": 16
+          },
+          {
+            "delta_nll": -0.050560251660418554,
+            "kl": 0.0008004301456361314,
+            "nll": 0.9566677539112025,
+            "parent_nll": 1.0072280055716212,
+            "task": 17
+          },
+          {
+            "delta_nll": -0.10027036510599785,
+            "kl": 0.003392115296968273,
+            "nll": 4.474703482140061,
+            "parent_nll": 4.574973847246058,
+            "task": 18
+          },
+          {
+            "delta_nll": -0.07811450612418636,
+            "kl": 0.0019090862602901483,
+            "nll": 2.833605753738396,
+            "parent_nll": 2.9117202598625824,
+            "task": 19
+          },
+          {
+            "delta_nll": 0.002835011632499839,
+            "kl": 0.00035109811699101756,
+            "nll": 0.1849342762608169,
+            "parent_nll": 0.18209926462831705,
+            "task": 20
+          },
+          {
+            "delta_nll": -0.14499463098046883,
+            "kl": 0.0038067088789223596,
+            "nll": 3.39817307361589,
+            "parent_nll": 3.543167704596359,
+            "task": 21
+          },
+          {
+            "delta_nll": -0.0010456741955672255,
+            "kl": 0.0010988239261174814,
+            "nll": 0.19808972226452076,
+            "parent_nll": 0.199135396460088,
+            "task": 22
+          },
+          {
+            "delta_nll": -0.12281717903408063,
+            "kl": 0.00046562386767190353,
+            "nll": 5.2321327282018535,
+            "parent_nll": 5.354949907235934,
+            "task": 23
+          },
+          {
+            "delta_nll": -0.0482078236027922,
+            "kl": 9.42380870825566e-05,
+            "nll": 1.8426465504496745,
+            "parent_nll": 1.8908543740524668,
+            "task": 24
+          },
+          {
+            "delta_nll": -0.07784867752187637,
+            "kl": 0.0003558261766396606,
+            "nll": 2.1376191020385025,
+            "parent_nll": 2.2154677795603788,
+            "task": 25
+          },
+          {
+            "delta_nll": -0.263698881197064,
+            "kl": 0.0004066091040454376,
+            "nll": 7.632491253144209,
+            "parent_nll": 7.896190134341273,
+            "task": 26
+          },
+          {
+            "delta_nll": -0.14573703403012495,
+            "kl": 0.0008421559133954962,
+            "nll": 5.285717240883906,
+            "parent_nll": 5.431454274914031,
+            "task": 27
+          },
+          {
+            "delta_nll": -0.07890499783898855,
+            "kl": 5.475876966425799e-05,
+            "nll": 3.225701953441298,
+            "parent_nll": 3.3046069512802863,
+            "task": 28
+          },
+          {
+            "delta_nll": -0.15255324348176424,
+            "kl": 0.000647488527026687,
+            "nll": 7.858857703695455,
+            "parent_nll": 8.01141094717722,
+            "task": 29
+          },
+          {
+            "delta_nll": -0.06151309366820412,
+            "kl": 0.0010877134576108092,
+            "nll": 3.2612476254845744,
+            "parent_nll": 3.3227607191527784,
+            "task": 30
+          },
+          {
+            "delta_nll": -0.07086175529935512,
+            "kl": 0.006738386782572837,
+            "nll": 5.355989362598567,
+            "parent_nll": 5.426851117897922,
+            "task": 31
+          }
+        ],
+        "task_weighted_kl_rounding_difference": -8.580095946328385e-10,
+        "task_weighted_nll_rounding_difference": 2.8741591654574388e-08,
+        "tasks": 32
+      }
+    }
+  },
+  "reconstructed_selection": {
+    "bias": "bias_mu_0.1",
+    "shared": "shared_mu_0.1"
+  },
+  "record_arithmetic_only_test_gates": {
+    "feature_gain_over_selected_bias": 0.0039463982471215076,
+    "feature_gain_pass": false,
+    "shared_test_delta_nll": -0.01031564094163151,
+    "shared_test_kl": 0.0015914430711948212,
+    "shared_test_primary_pass": true
+  },
+  "relative_comparison_tolerance": 5e-10,
+  "sample_draws": 0,
+  "schema": "pft.shared-field.saved-replay.20261222.v1",
+  "verifier_sha256": "0f5f68ea0e763a78bb2a054bba8faec4a431388eb62e92cc81f74e9bd80515a3",
+  "wall_through_report_preparation_seconds": 0.46333208587020636
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "pft.workspace-recovery-completed.v1",
+  "date": "2026-12-20",
+  "scope": "Read-only retrieval after workspace execution service returned; no model execution, no re-created experimental output.",
+  "prior_recovery_note": "The earlier offline recovery manifest correctly reported the full original independent_review_results.json unavailable at that time. Its exact original bytes are now recovered.",
+  "recovered_files": [
+    {
+      "name": "test_path_probability_floor.py",
+      "blob_sha": "cbf32160196ea507319169a927abc39feb23fac2",
+      "sha256": "e21f7178b39d90877e2082882324972d71eab55d4e2715aaa0dde3c6ed76924c",
+      "bytes": 11184,
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/test_path_probability_floor.py",
+      "target_path": "research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/test_path_probability_floor.py"
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "blob_sha": "3e5af2831fd60ab00d4caef183105da3d3c951dc",
+      "sha256": "57f8e38cfdf3d4718a7825d13dcdc92d7c184d8610888346bc54e809940d4a1f",
+      "bytes": 8321,
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/THEORY_ZH.md",
+      "target_path": "research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/THEORY_ZH.md"
+    },
+    {
+      "name": "README_ZH.md",
+      "blob_sha": "93e8277ed2a623342b714639c880fd538eab924a",
+      "sha256": "7b464d53f89b52507c1b421673710edf15edf883c5068a3a9a914e99be59734e",
+      "bytes": 3536,
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/README_ZH.md",
+      "target_path": "research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/README_ZH.md"
+    },
+    {
+      "name": "independent_review_results.json",
+      "blob_sha": "942867865e3b0abac4b4e22b932b1187c2007cb3",
+      "sha256": "b936609702d5dcc8dec9555b71fbb9df14b98ebcfae24cf90616f50786417dc6",
+      "bytes": 7286,
+      "source_path": "/workspace/scratch/aa90530a2def/path_probability/independent_review_results.json",
+      "target_path": "research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/independent_review_results.json"
+    }
+  ],
+  "original_result_digest_matches_pre_outage": true,
+  "original_source_readback_checks": [
+    {
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual/PROTOCOL.json",
+      "name": "PROTOCOL.json",
+      "bytes": 9818,
+      "sha256": "ed0ca07899b8a14b832534f48ff66efa864519b2315b66eb3cfa80f9fae58055"
+    },
+    {
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual/registration.py",
+      "name": "registration.py",
+      "bytes": 3822,
+      "sha256": "74b1a86376c8cb1783df270c9a46185beec024a9c2ed7757af2bc001e335c523"
+    },
+    {
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_actual/runner_helpers.py",
+      "name": "runner_helpers.py",
+      "bytes": 9825,
+      "sha256": "f832ce157226aa94de111f2ca0a5cd6941bc787ecfacbb666456ddef4f6fbc7e"
+    },
+    {
+      "source_path": "/workspace/scratch/4864fb75520e/repo/research/pft_boundary_solver_20261214/continuation_20261220/path_probability_floor/path_probability_floor.py",
+      "name": "path_probability_floor.py",
+      "bytes": 23767,
+      "sha256": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57"
+    },
+    {
+      "source_path": "/workspace/scratch/aa90530a2def/path_probability/original_space_dual.py",
+      "name": "original_space_dual.py",
+      "bytes": 6396,
+      "sha256": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da"
+    },
+    {
+      "source_path": "/workspace/scratch/aa90530a2def/path_probability/independent_review.py",
+      "name": "independent_review.py",
+      "bytes": 6845,
+      "sha256": "b33371b6d8b87eb9e06137217903c1093fd53ab5355dcfa10c7c7342bb1f3feb"
+    }
+  ],
+  "actual_protocol_three_files_now_matched_to_original_workspace_bytes": true,
+  "repository_refs_updated": false
+}

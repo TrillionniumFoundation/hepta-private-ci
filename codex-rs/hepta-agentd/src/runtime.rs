@@ -105,6 +105,7 @@ async fn run_with_admitted_evidence_store(
     recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
     borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
 ) -> Result<(), AgentdError> {
+    config.require_intelligence_composition()?;
     config.require_dev_memory_owner_compatibility(memory_bootstrap.is_some())?;
     #[cfg(unix)]
     config.require_checkpointed_objective_compatibility()?;

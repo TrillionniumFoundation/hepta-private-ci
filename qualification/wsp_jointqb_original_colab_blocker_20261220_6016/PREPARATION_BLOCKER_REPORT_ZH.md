@@ -1,0 +1,25 @@
+# Joint Q+B：标准 Colab 准备阶段阻塞的完整证据
+
+科学 key：wsp601614-jointqb-inner-colab-20261220-v1。原计划15输入共1,301,399字节，科学协议8d5eca2894f7166c4ac20080f1f575ac0d37b4e74d4aedba44ebd20ce82b324d、原1LP上限不变。本档只保全已发生的控制器、原ledger与IOPub证据，没有发起新计划、重投、solver或模型计算。
+
+## 已观察事实
+
+正常 plan 返回 PLANNED、digest 5af5f5082ca879d19599ea54a0102f8535f83c68cdd68fc1a065b8f64a3e650b，普通readiness选择qiqian。第一次 execute 控制器误带 --json，被argparse在Router前拒绝，exit2、stderr259字节、stdout0。该失误完整保留；root只批准移除 --json，原科学key/计划/15输入/预算不变。
+
+唯一实际标准 execute V2 分配、绑定和 submit_local 确认，adapter job为 bd6d1cf0-e854-4614-867c-ff2dfbd52335，submit_attempts=1；正常run结果为unknown / RECONCILIATION_REQUIRED。随后原key的inspect保持unknown，collect返回REMOTE_COMPLETION_UNCONFIRMED、artifact_manifest为空；正常manage reconcile返回FIXED_RUNTIME_NOT_FOUND。没有直接unassign或私有ledger修改。
+
+只读原ledger依次保留 queued、dispatch_claimed、private_stage_dispatch_intent、ConnectionError及后续FileNotFoundError。没有private_archive_whole_bytes_verified事件。原IOPub完整178字节，SHA 93fc68a1d22794279198adb2c09586fcd8e755e68d74d548d4425d229a62982d，只报告private_inputs_claimed=true和scientific_child_started=false。
+
+## 与固定源码对应
+
+完整保全的 v14 hepta_colab.py 为56,671字节，SHA 906eb5d98e44274c1f2638aa90203293cb11ffc63c919eee7be942ace716f594。run先调用_stage_private，再调用科学wrapper的provider.execute；两者在同一try内，前者异常会直接进入problem记录及_refresh。_stage_private要求prepare_remote、claim身份核对、完整archive上传，最后写private_archive_whole_bytes_verified事件才返回。
+
+所见ledger/IOPub与这一固定顺序共同把本次失败定位到科学wrapper前的private preparation路径，不是模型、LP或候选质量失败。正常监管状态仍保持unknown，不能把来源分析改写为监管终态，也不构成自动重投许可。
+
+最后一次仅查询原六个控制器的终态，六项均返回direct SSH original deadline expired。该技术失败也完整保留，没有重复轮询；除V1的exit2外，不伪造其他控制器的退出码。已收到的完整stdout仍分别保留原字。
+
+## 完整性与研究边界
+
+归档包含所有原始控制器请求/回执、六份完整stdout、原IOPub、完整固定adapter源码、结论和manifest。15个科学输入与原科学源码已在原完整准备Library包、普通运输Library包保全，本档的upstream字段给出其身份；本档不重复包装并冒充新的科学输入。
+
+没有已取得的科学输出、LP端点、candidate checkpoint或NDU结果。保留原key、原预算、失败和unknown，不因这次基础设施阻塞声称方法成功或数学不可行。

@@ -1,0 +1,79 @@
+{
+  "schema": "pft66c.hia-original-artifact-partial-recovery.v1",
+  "scope": "Read-only original retained HIA artifacts; no evaluation replay",
+  "complete_artifact_verified": false,
+  "measurements": {
+    "artifact_sha256": "89eaa58e85159c40f3854b89ad22c8267911479bd9ceadb0575ad142362edd82",
+    "prefix_bytes": 260608,
+    "page_blobs": [
+      {
+        "offset": 129536,
+        "blob": "690ba43f715259db409cafe12feead5a14367d40"
+      },
+      {
+        "offset": 195072,
+        "blob": "da8fc97389bfe0fde4c11d57c00f2a649a1e0350"
+      }
+    ],
+    "pending_original": {
+      "host": "x230",
+      "job_id": "1a287c0a9d9-774e-46bc",
+      "request_sha256": "0b28ce4c8a69429cc9a4700ebe9ca2c0699797da3c75c3e4963ec8059c1eff5a",
+      "cursor": "page-a4dbfe269e513f2cbfea79da2dda63b5ace7a99ee7be2898f217ba6badb1979e",
+      "max_bytes": 65536
+    },
+    "last_observation": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a287c0a9d9-774e-46bc'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "prefix_sha256": "bd8d1ea24529ab82c7a30572fd08b3b36c5673c918b329f78afa3d117fc259e8"
+  },
+  "cost": {
+    "artifact_sha256": "ff921f9f64459e5456d621643a121e30e3d60210a5847ddc76e8a834f435d5b9",
+    "prefix_bytes": 163072,
+    "page_blobs": [
+      {
+        "offset": 32000,
+        "blob": "eddd90d2a40373322ab7fddebca77a72114cda23"
+      },
+      {
+        "offset": 97536,
+        "blob": "b4c17fd9051b8f170c70c17399aed1f69dd87a05"
+      }
+    ],
+    "pending_original": {
+      "host": "x230",
+      "job_id": "1a287c4b7bf-774e-46ea",
+      "request_sha256": "ce6d5fa9c15f6e734a4d72e6aa9e65439bbcc55ce6f61ec27adb3016104ac473",
+      "cursor": "page-ecc2d239b4f034da554ac0268e96ba071ee53fc72305a883f4747ade3e590b5f",
+      "max_bytes": 65536
+    },
+    "last_observation": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a287c4b7bf-774e-46ea'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "prefix_sha256": "4acd2ff53da13466af0bd20fce0b2d8ac0a6b7262d9ea2d43e7e944957a96a66"
+  },
+  "limitations": [
+    "Neither EOF nor complete artifact SHA256 was observed.",
+    "Original pending identities retained; no replacement request was allocated for those unknown pages.",
+    "FileNotFoundError for original job directory does not establish historical nonexecution.",
+    "Existing native-run summary verification from the initial prefix is separate from full artifact integrity."
+  ]
+}

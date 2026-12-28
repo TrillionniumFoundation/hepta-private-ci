@@ -1,0 +1,15 @@
+{
+  "scope": "Architecture-controlled training diagnostic after completion of primary frozen author replay. Not a bitwise reproduction of the upstream PyTorch finetuning experiment.",
+  "frozen_before_execution": true,
+  "reason": "The upstream broad sklearn MLP uses 64 hidden units whereas each WSP program chooses a smaller architecture. Hold each released architecture fixed to isolate effects of parameter initialization and subsequent training.",
+  "tasks": ["fx_control", "river_tomorrow"],
+  "splits": [0, 1, 2, 3, 4],
+  "conditions": ["named", "blind"],
+  "n_train": 32,
+  "optimizer": "Full-batch NumPy float64 Adam, cross-entropy, lr=0.003, beta1=0.9, beta2=0.999, epsilon=1e-8, no weight decay, 200 steps. With 32 training examples the original batch_size=64 also yields one update per epoch.",
+  "initializations": ["Released WSP checkpoint", "Exact upstream random_like initializer with seeds 17+1000*split, 29+1000*split, 43+1000*split"],
+  "report_steps": [0, 10, 50, 200],
+  "selection": "Report every predefined step and every run. No test-selected learning rate, stopping epoch, architecture or seed. Random-start seeds averaged within each split; splits are correlated and not used as independent confidence intervals.",
+  "implementation_verification": "Check forward equality against exact upstream MLP and directional central finite differences on relu/tanh/sigmoid networks. Verify float64 checkpoint reload preserves predictions exactly.",
+  "limitations": ["This optimizer implementation is our diagnostic, not the author's PyTorch float32 execution", "The author-selected WSP architecture itself encodes LLM prior knowledge available to both training arms", "One fixed Adam budget and learning rate cannot establish superiority over all possible traditional training", "Random-row original data splits do not establish time-forward financial or environmental forecast utility"]
+}

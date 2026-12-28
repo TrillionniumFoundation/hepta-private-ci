@@ -1,0 +1,58 @@
+{
+  "schema": "wsp-v89-format-authoritative-tool-receipt",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-",
+      "681970",
+      "c68292f02798777d95cf81dbd419a164b2201615e87a9c3db5e03c6ae4236704"
+    ],
+    "idempotency_key": "wsp601614-v89-actual-just-fmt-20261220-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 60
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-\",\n      \"681970\",\n      \"c68292f02798777d95cf81dbd419a164b2201615e87a9c3db5e03c6ae4236704\"\n    ],\n    \"created_unix_ms\": 1797936821199,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a29d62b3cf-d253-9a29\",\n    \"idempotency_key\": \"wsp601614-v89-actual-just-fmt-20261220-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29d62b3cf-d253-9a29\",\n    \"request_digest\": \"ad819f2f9bfb435ab4126d4465ffb5ccb0f77cbfbe700d33c93a4b1145b68862\",\n    \"request_fingerprint\": 12502449067386422106,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29d62b3cf-d253-9a29\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29d62b3cf-d253-9a29\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1797936823395,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29d62b3cf-d253-9a29\",\n  \"launch_nonce\": \"dffbf2a943eb1e3bc8b9b2d05a8a9e0d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 241,\n      \"stored\": 241\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29d62b3cf-d253-9a29\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d706c65746564223a20747275652c2022726573756c745f6279746573223a2034363635302c2022726573756c745f736861323536223a202239636231346636313966666635396434326364313961376566633639303764633532356366333666353935336532636665653966383433663236626330623762222c2022636f6d6d616e6473223a20362c2022666f726d61747465725f6f7574707574223a20224e6f206368616e6765642066696c6573206e65656420666f726d617474696e672e20557365202d2d616c6c20666f7220612066756c6c207265706f7369746f727920636865636b2e5c6e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 241,\n    \"offset\": 0,\n    \"size\": 241,\n    \"text\": \"{\\\"completed\\\": true, \\\"result_bytes\\\": 46650, \\\"result_sha256\\\": \\\"9cb14f619fff59d42cd19a7efc6907dc525cf36f5953e2cfee9f843f26bc0b7b\\\", \\\"commands\\\": 6, \\\"formatter_output\\\": \\\"No changed files need formatting. Use --all for a full repository check.\\\\n\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "result_read": {
+    "path": "/home/qian-qi/.local/wsp601614-v89-publication-format-20261220/actual/RESULT.json",
+    "size": 46650,
+    "version": "2050:51531480:46650:1797936823333820258:1797936823333820258",
+    "offset": 0,
+    "next_offset": 46650,
+    "eof": true,
+    "chunk_sha256": "9cb14f619fff59d42cd19a7efc6907dc525cf36f5953e2cfee9f843f26bc0b7b"
+  }
+}

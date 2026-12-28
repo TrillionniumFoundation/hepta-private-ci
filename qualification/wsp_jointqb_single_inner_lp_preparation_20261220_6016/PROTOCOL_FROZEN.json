@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.jointqb.single-inner-lp-proposal.v1",
+  "scientific_key": "wsp601614-jointqb-inner-colab-20261220-v1",
+  "preparation_status": "REVIEW_ONLY_NO_SOLVER_OR_CANDIDATE_EXECUTED",
+  "created_client_date": "2026-12-20",
+  "inputs": {
+    "BP4": {
+      "name": "BP4.safetensors",
+      "bytes": 17592,
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "H_current": {
+      "name": "CURRENT_H48.f64le",
+      "bytes": 878592,
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    "masks": {
+      "name": "MASKS.uint8",
+      "bytes": 13728,
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    "labels": {
+      "name": "LABELS.uint8",
+      "bytes": 2288,
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    "row_identities": {
+      "name": "ROW_IDENTITIES.json",
+      "bytes": 199502,
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    "current_H_result": {
+      "name": "CURRENT_H_RESULT.json",
+      "bytes": 7212,
+      "sha256": "82886290b951f5a30e91729e36b06ea69df89c03b47f6f1582efbd17a4524c58"
+    },
+    "current_H_profile_reference": {
+      "name": "CURRENT_H_PROFILE_REFERENCE.json",
+      "bytes": 2557,
+      "sha256": "931003c20719c30d846a76580abfa6954404ba663f5e3d25d27013a6f9dd1bb9"
+    },
+    "Q_original": {
+      "name": "LP_BASELINE_Q6.f64le",
+      "bytes": 109824,
+      "sha256": "eb3a9d46c4ee1a0b5f610b4f57d0c00d271c3fa6a6da884ee0a98a5cd2656708"
+    },
+    "R": {
+      "name": "R.safetensors",
+      "bytes": 17592,
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "original_actor_source": {
+      "name": "joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    }
+  },
+  "sources": {
+    "worker": {
+      "name": "worker.py",
+      "bytes": 23298,
+      "sha256": "9a3956a3a5f3f43327ff88d85d7c8964797eed8df02e8ff3f2f2cef773e1a778"
+    },
+    "rigorous_tanh": {
+      "name": "rigorous_tanh.py",
+      "bytes": 4222,
+      "sha256": "8124fd99f8cb1c1a4116c99ab55b65cf7c37bdb0021b1c05e6d7a0cd99863ea1"
+    },
+    "round_f32": {
+      "name": "round_f32.py",
+      "bytes": 2985,
+      "sha256": "5ec878111ec6974f5556a0c331ecf018f1d8eb432cc58a11b03abe4db565c939"
+    }
+  },
+  "method": {
+    "name": "METHOD_FOR_REVIEW.md",
+    "bytes": 10902,
+    "sha256": "22bda222969d76d81a579ac70362574e512c8d3ba276c86062cbcf65aece186c"
+  },
+  "target_rows": [
+    703,
+    1390,
+    1469,
+    1672,
+    1679,
+    1698,
+    1739,
+    1780,
+    1819,
+    1820,
+    2065,
+    2116,
+    2117,
+    2176,
+    2203,
+    2242,
+    2253,
+    2260,
+    2263,
+    2277,
+    2283
+  ],
+  "configuration": {
+    "tau": "1/20",
+    "eta": "1/4",
+    "strict_mu": "1/1073741824"
+  },
+  "solver_options": {
+    "time_limit": 20,
+    "maxiter": 20000,
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-9,
+    "dual_feasibility_tolerance": 1e-9,
+    "simplex_dual_edge_weight_strategy": "steepest-devex"
+  },
+  "solver_method": "highs-ds",
+  "solver_calls_maximum": 1,
+  "finite_endpoints_maximum": 1,
+  "stored_checkpoint_files_maximum": 1,
+  "objective": "min sum_i u_i; approximate L1 edit proposal for fixed full2288 labels, no exact optimality claim",
+  "geometry": {
+    "head_coordinates": 196,
+    "auxiliary_absolute_coordinates": 196,
+    "radius_reference": "complete original R, exact stored F32; identical W1/b1 required",
+    "radius": 4,
+    "inner_polytope": "2*d0.dot(delta)+(1/4)*sum(u) <= (4-E)^2-||d0||^2; |delta_i|<=u_i<=1/4",
+    "round_error_each": "2^-24*(|R_i|+4)+2^-150",
+    "Euclidean_round_upper": "E=14*max_i(round_error_i)",
+    "stored_F32_exact_norm_recheck": true
+  },
+  "structural_zero_contract": {
+    "scope": "ideal tanh head only",
+    "STOP_with_both_terminals": "LP exact z=0 equality, no contradictory positive storage reserves; stored endpoint requires exact posterior zero",
+    "actual_FP_necessity_claimed": false
+  },
+  "counts": {
+    "rows": 2288,
+    "design161_rows": 1387,
+    "fresh128_rows": 901,
+    "old_saved_score_argmax": 2288,
+    "initial_exact_forms": 9152,
+    "rigorous_tangent_centers": 2288,
+    "RN32_literal_functional_checks": 15,
+    "RN32_endpoint_coordinates_maximum": 196,
+    "posterior_exact_forms_maximum": 9152,
+    "posterior_comparisons_maximum": 11440,
+    "variables": 392,
+    "linear_rows_maximum": 16409,
+    "sparse_nonzeros_maximum": 1346520
+  },
+  "zero_counts": {
+    "actual_H": 0,
+    "actual_float_head": 0,
+    "Actor": 0,
+    "represent": 0,
+    "DP": 0,
+    "backward": 0,
+    "gradient_optimizer": 0,
+    "new_world": 0,
+    "new_label": 0
+  },
+  "route": {
+    "name": "v14-colab-private-inputs-process-v1",
+    "normal_option": "--colab-private-inputs-v1",
+    "input_root_env": "HEPTA_PRIVATE_INPUT_ROOT",
+    "root_only_submission": true,
+    "planned_files": 15,
+    "max_files": 16,
+    "max_file_bytes": 4194304,
+    "max_total_bytes": 8388608
+  },
+  "resources": {
+    "CPU_soft_seconds": 45,
+    "CPU_hard_seconds": 46,
+    "external_wall_seconds": 60,
+    "AS_bytes": 1073741824,
+    "FSIZE_bytes": 4194304,
+    "nofile": 64,
+    "single_affinity": true,
+    "nice_min": 15,
+    "scope": "single process, not cgroup or aggregate",
+    "setup_CPU_allocation_seconds": 12,
+    "solver_wall_limit_seconds": 20,
+    "target_total_CPU_allocation_seconds": 40,
+    "internal_CPU_guard_seconds": 39,
+    "internal_wall_guard_seconds": 49,
+    "actual_finish_time_pretested": false,
+    "changes_external_limits": false
+  },
+  "outputs": {
+    "names": [
+      "JOINT_EXECUTION_CLAIM.json",
+      "JOINT_BUILD_SPEC.json",
+      "JOINT_BASELINE_RATIONAL_TANGENTS.json.gz",
+      "JOINT_SOLVER_RESULT.json",
+      "JOINT_SOLVER_ENDPOINT_F64LE.bin",
+      "JOINT_EXACT_POSTERIOR.json.gz",
+      "PROPOSAL_F32.safetensors",
+      "JOINT_RESULT.json"
+    ],
+    "max_file_bytes": 4194304,
+    "total_bytes_maximum": 8388608,
+    "create_only": true
+  },
+  "qualification": {
+    "actual_FP_certified": false,
+    "NDU_certified": false,
+    "old147_native_KKT_inherited": false,
+    "automatic_deployment": false,
+    "original_checkpoint_overwrite": false,
+    "current_H_rerun": false,
+    "LP_infeasible_implies_global_joint_infeasible": false,
+    "radius_valid_but_ideal_failed_endpoint": "retain only as explicitly UNQUALIFIED single proposal for separate review"
+  },
+  "automatic_retry": false,
+  "automatic_tau_eta_margin_grid": false,
+  "package_install_allowed": false,
+  "local_scientific_fallback": false
+}

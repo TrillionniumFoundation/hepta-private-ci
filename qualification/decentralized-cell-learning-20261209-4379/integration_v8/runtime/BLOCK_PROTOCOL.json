@@ -1,0 +1,12 @@
+{
+  "identity": "dd2541e7cb2efc3c506012dd212d8d2f5845a0558649c256228f0a5dc4d06455",
+  "design": "After inspecting fixed 24/24 primary readout and before computing influence. Use six artificial, nonindependent template groups as indivisible units, never imply real user independence. No new model call, no task selection.",
+  "changes": "At most b of six labels groups may change arbitrarily (4^4 choices per group), labels may instead be restricted to permutations preserving one per action (4!). Fixed features, no sample changes, no key changes, fixed labels of unaffected groups. For source deletion refit on all surviving rows at original full reg, plus marked variant with trace regularization recalibrated on retained rows.",
+  "methods": [
+    "joint affine ridge from original trace/n",
+    "vote across six equally weighted four-row ridge experts with own trace/4, strict maximum or abstain, adversarial expert votes for bad groups",
+    "sum scores with exact worst-case label changes for equally weighted affine ridge experts"
+  ],
+  "endpoints": "Scores computed on integer Q24 inputs with exact rational intercept and Gram trace using common-denominator elimination. Evaluate all 24 test rows and proper blocks. Strict survival of original correct decision for all perturbations per row. No inference of real attacks, user prevalence or confidence intervals.",
+  "verification": "Independent floating-point replay on 6*256 whole-group label choices and all 63 non-empty retained subsets. Tie tolerance 1e-12 for float audit. Exact arithmetic determines report. Integer range tracked explicitly."
+}

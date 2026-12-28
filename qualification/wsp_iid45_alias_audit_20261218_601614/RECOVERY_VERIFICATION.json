@@ -1,0 +1,93 @@
+{
+  "exact_file_pins": {
+    "STATE_CONSTRAINTS.private.json.gz": {
+      "bytes": 89484,
+      "sha256": "1e72b37d710f9e73631d7b05473ecfadd8d74e0476a8dd4521a9f857d16cfd2c"
+    },
+    "v1/ALIAS_PROTOCOL_FROZEN.json": {
+      "bytes": 1954,
+      "sha256": "060e62a8085f0e06fa92228486dabcdd3c42d9003ce5cfaa0a39656a6033bbbb"
+    },
+    "v1/ALIAS_STAGING.private.zip": {
+      "bytes": 13966,
+      "sha256": "a29a31ce754820dd57c56ba8ecb4049bd0edc2136bae2a6790821bfe47509935"
+    },
+    "v1/remote_results/EXECUTION_RECEIPT.json": {
+      "bytes": 936,
+      "sha256": "794dfabf1c293291c3d4bee2681c3f8ebac32dee59772146e270eb82817ac6d6"
+    },
+    "v1/remote_results/READ_LEDGER.json": {
+      "bytes": 1629,
+      "sha256": "c3c680f7e5b29943f165d8e717a63b0e7653b9a22ceb2685b1417dd3a201a3b0"
+    },
+    "v1/remote_results/RESULT.json": {
+      "bytes": 1680,
+      "sha256": "8a7df4628ebf2e9e7ce5dd8796711cd7d0f40a67a7a4ad49ae7e34573ea46dd6"
+    },
+    "v2/ALIAS_PROTOCOL_FROZEN.json": {
+      "bytes": 2668,
+      "sha256": "78453171341a97bd2206227468ec1a1388cdbe2b26e7fa287b8bbd40d93240fe"
+    },
+    "v2/ALIAS_STAGING.private.zip": {
+      "bytes": 14227,
+      "sha256": "e8c309bf473f1bde59270ee68334920f73edb3ae21d4f6425c7267b607451b89"
+    }
+  },
+  "limited_alias_inference": {
+    "byte_hidden_and_mask_aliases": [
+      {
+        "state": 23,
+        "world": "iid_45"
+      }
+    ],
+    "root_floor_infeasibility": "not established",
+    "shared_Q147_isolated_edit_feasibility": "not established",
+    "source": "v1 frozen control flow and failure counters; not a v2 RESULT",
+    "target_selected": false
+  },
+  "new_Actor": 0,
+  "new_head_forward": 0,
+  "new_optimizer": 0,
+  "new_policy_value_DP": 0,
+  "new_solver": 0,
+  "new_worlds": 0,
+  "original_constraint_counts": {
+    "alias_groups": 272,
+    "belief_trust": 544,
+    "radius": 1,
+    "score_comparisons": 981,
+    "selected_states": 272,
+    "total": 1526
+  },
+  "scope": "Hash verification, fixed schema metadata and already executed failure-path inference only; no experiment restart",
+  "selected_iid45_states": [
+    {
+      "global_state": 23854,
+      "safe": [
+        2
+      ],
+      "state": 53
+    }
+  ],
+  "source_pins_verified": 8,
+  "status": "PASS_BYTE_RECOVERY_AND_LIMITED_FAILURE_PATH_REVIEW",
+  "v1_actual_counts": {
+    "current_hidden_alias_rows_compared": 1,
+    "entropy": 0,
+    "fixed_hidden_rows_scanned": 71433,
+    "fixed_hidden_word_comparisons": 3500217,
+    "new_Actor": 0,
+    "new_head_forward": 0,
+    "new_optimizer": 0,
+    "new_policy_value_DP": 0,
+    "new_solver": 0,
+    "new_worlds": 0,
+    "saved_argmax_checks": 412,
+    "saved_worlds_loaded": 1
+  },
+  "v1_status": "FAILED_PRESERVED",
+  "v2_idempotency_key": "wsp-601614-iid45-alias-v2",
+  "v2_session_id": "dpty-313a13abebcd2648c74c75fdd35f9d0953f7ab802524c9dbb08feaaf3cfa9ad7",
+  "v2_session_read": "remote helper ValueError unknown terminal identity",
+  "v2_status": "REMOTE_LAUNCH_ACKNOWLEDGMENT_AND_COMPLETION_UNKNOWN"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "pft.local-field.rog-actual-public-process.v1",
+  "provenance": "Derived from actual H shell dispatch and terminal API records; the private original dispatch is retained.",
+  "request_id": "pft-local-field-actual-rog-95e8-v1",
+  "job_id": "1a2994f718e-d253-4491",
+  "source_commit": "5126a34485228b69a817f1d0bdf54dc993bc9b84",
+  "source_manifest_sha256": "865affd936c91bc73af8ee5a6fd3c18ed6a1c7b31b21ccd2d816f4d14366c815",
+  "request_digest": "76567a16c5891bbf5579e37480de972276f1e5bc66685a96e19b4be6a56d5c66",
+  "launch": {
+    "backend": "systemd",
+    "ok": true,
+    "reused": false,
+    "created_unix_ms": 1797868450190,
+    "execution_mode": "operator"
+  },
+  "configured_outer_h_timeout_seconds": 600,
+  "command_template": "[EXISTING_PINNED_VENV]/bin/python -I -B [STUDY]/local_parameter_field_v1/rog_actual_v1/launcher.py --study-root [STUDY] --candidate-dir [STUDY]/local_parameter_field_v1/cloud_fit_v1/run_v1 --model-path [EXISTING_PINNED_MODEL] --output [STUDY]/local_parameter_field_v1/rog_actual_v1/run_v1 --frozen-commit 5126a34485228b69a817f1d0bdf54dc993bc9b84 --expected-source-manifest-sha256 865affd936c91bc73af8ee5a6fd3c18ed6a1c7b31b21ccd2d816f4d14366c815",
+  "terminal": {
+    "at_unix_ms": 1797868464001,
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 195,
+        "stored": 195
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "stdout": "{\"actual_process_launches\": 1, \"all_scientific_checks\": true, \"completed\": true, \"error\": null, \"error_type\": null, \"third_blob_download_attempts\": 1, \"wrapper_wall_seconds\": 13.305196763016284}\n",
+  "stderr": "",
+  "redactions": [
+    "Owner home directories and SSH endpoint omitted; stable task/job identities and scientific source identity retained."
+  ],
+  "monetary_cost": null,
+  "monetary_cost_reason": "H API did not supply verified billing units or monetary charges."
+}

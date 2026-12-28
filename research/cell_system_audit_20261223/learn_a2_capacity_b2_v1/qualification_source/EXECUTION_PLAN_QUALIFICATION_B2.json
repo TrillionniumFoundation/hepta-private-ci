@@ -1,0 +1,54 @@
+{
+  "actual_a2_cli_roster": 6,
+  "actual_cgroup_and_inherited_fsize_check": true,
+  "args": [
+    "-B",
+    "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/wrapper_capacity.py",
+    "--go-sha256",
+    "<ACTUAL_ROOT_GO_SHA256>"
+  ],
+  "automatic_retries": 0,
+  "builds_by_this_runner": 0,
+  "cpu_quota_percent": 100,
+  "cwd": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "executable": "/usr/bin/python3",
+  "execution_authorized": false,
+  "final_observation_receipt_write_measured": false,
+  "fsize_changed": false,
+  "full_historical_active_ns": null,
+  "host": "pocket4",
+  "idempotency_key": "cell-fcf2-a2-b2-capacity-six-cli-20261223-v1",
+  "input_generation": "wrapper derives exact new binary/build/tool pins after actual successful build and exact root GO; retained INPUT before child.",
+  "logical_output_limit_bytes": 4294967296,
+  "memory_max_bytes": 2147483648,
+  "native_calls": 0,
+  "new_python_cases": 6,
+  "nice": 15,
+  "official_data_rows": 0,
+  "old_20_gross2_30_133_reexecuted": false,
+  "output": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/capacity-qualification-b2",
+  "qualification_manifest": {
+    "bytes": 3634,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1/QUALIFICATION_MANIFEST_B2.json",
+    "sha256": "69b32b8c2afe9fb99c8636ebb6b81ba4e549fe2de2e752dc7fc3a4f9572cf144"
+  },
+  "required_terminal_gates": [
+    "original h authoritative exit0/no cancel/no timeout",
+    "wrapper PASS",
+    "child RESULT PASS",
+    "child TERMINAL_DEADLINE_GATE PASS",
+    "CAPACITY_OBSERVED_INTERVAL_B2 statusPASS"
+  ],
+  "schema": "hepta.research.har.a2-capacity-execution-plan.b2",
+  "source_checks_before_after": true,
+  "source_lineage": "exact18 Rust/58 product; only one literal128->512 line",
+  "sparse_padding_logical_bytes": 3623878659,
+  "successful_reader_calls": 17,
+  "timeout_seconds": 240,
+  "whole_wrapper_original_budget_ns": 180000000000,
+  "wrapper_result": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1/CAPACITY_QUALIFICATION_WRAPPER_RESULT_B2.json"
+}

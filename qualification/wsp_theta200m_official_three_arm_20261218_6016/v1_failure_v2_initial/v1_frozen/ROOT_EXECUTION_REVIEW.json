@@ -1,0 +1,31 @@
+{
+  "actual_assets_qualified_sha256": "7fc00d490e05910e00e2b09414981955c5e218ec1dcaf48bdb284a62f1dc7fb8",
+  "approval_not_outcome": "Approval does not establish GPU compatibility, task accuracy or execution success. Science remains zero until actual launch/counters.",
+  "approved": true,
+  "assembler_sha256": "7fc31a4f6027ebe2468b61f997f7f302d5fda48784f406bacb30eb061a40af82",
+  "bootstrap_sha256": "fcd5285b8b8179b8f5e7d4a309ce5569f78d1eb2fb617a445a6daae76d4bc2db",
+  "checked_existing_input_files_unchanged_before_after": 30,
+  "checked_official_source_files": 16,
+  "checked_prelaunch_files": 15,
+  "exact_expected_counts": {
+    "latent_adam_step_started_and_returned_each": 500,
+    "latent_backward_started_and_returned_each": 500,
+    "latent_optimizers": 50,
+    "task_examples": 30000,
+    "task_forward_started_and_returned_each": 120,
+    "theta_decoder_forward_started_and_returned_each": 600,
+    "theta_encoder_forward_started_and_returned_each": 50
+  },
+  "launcher_sha256": "51d9f06d6201a16aec7f225dc413a841d3b17589941576505b3edcb363a930dd",
+  "method_review": "Entire worker and launcher previously read; both byte-identical to reviewed draft. Final protocol, full bootstrap and assembler read. Three fixed arms; 10000 CIFAR10 test examples each; fixed step10, no test-driven selection; CPU differentiable loss, frozen Theta, latent-only Adam. Published F16 LAPE cast to F32 by official _stack_signals/_conditions. This is gradient-based latent refinement, not gradient-free target editing or a matched ordinary-training comparison.",
+  "new_science_in_review": 0,
+  "peer_review_sha256": "402e2b7dacfc44d156ddcd8658084bc608ee85e0b2ecd7120ed701245bb26cad",
+  "prelaunch_pins_sha256": "824152823868c06b5384cc0507a48a2d37a033b7c65a3cf74ca85e7d93661ee1",
+  "protocol_sha256": "d257ba3fab5b0c451f95052d12c128a00a46df99319b9945b706a82fd6a5a5ff",
+  "qualification_actual_passed": true,
+  "request_gate": "Use only assembler output with this review SHA, verify all ZIP members and final exact request; ai395, /usr/bin/python3 bootstrap, existing isolated task venv, one idempotency key wsp601614-theta200m-ai395-three-arm-science-20261218-v1. Preserve partial/failed outcome; no source changes or repeated launch after unknown.",
+  "resource_review": "20 GiB cgroup, swap0, <=2 CPU, tasks64, 2400s unit wall +5s stop; outer2420s+bounded whole-unit cleanup; per-process CPU1800/1810s; host MemAvailable >=24GiB; PyTorch allocator12GiB. UMA address budget is not free RAM; driver allocations not separately capped.",
+  "schema": "hepta.theta200m.root-scientific-execution-review.v1",
+  "scope": "One official-source three-arm reproduction under the frozen protocol and deterministic packaging request; no automatic retry or adaptive schedule",
+  "worker_sha256": "e578ef3169268f8f52bfdcc35943807cf946618bf70b63a11e8e0717b2fe45f8"
+}

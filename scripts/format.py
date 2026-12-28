@@ -504,7 +504,7 @@ def is_starlark_path(path: str | Path) -> bool:
     # Retain Starlark fixtures while keeping documentation and records intact.
     if path.suffix.lower() == ".json":
         return False
-    if path.suffix in {".md", ".txt", ".lock", ".stdout", ".stderr"}:
+    if path.suffix.lower() in {".md", ".txt", ".lock", ".stdout", ".stderr"}:
         return False
     return (
         name in {"BUILD", "BUILD.bazel", "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"}

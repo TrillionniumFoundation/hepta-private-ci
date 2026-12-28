@@ -1,0 +1,45 @@
+id,label_zh,value,unit,kind,source,pointer_or_formula,contained_in,note_zh
+old_B_search,原 B 九候选搜索,701.2246339134872,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/method_search_seconds/B,old_worker,
+old_B_with_shared,原 B 含共享归属视图,720.8288614333142,seconds,overlapping_attribution,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/method_total_with_shared_features_seconds/B,,B、D 均含同一共享成本，不得直接相加。
+old_B_fit_seconds,原 B 拟合合计,674.0823709422257,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=B] / fit_seconds,old_B_search,
+old_B_diagnostic_seconds,原 B 诊断合计,1.021174031542614,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=B] / diagnostic_seconds,old_B_search,
+old_B_calibration_seconds,原 B 校准合计,23.96595812123269,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=B] / calibration_seconds,old_B_search,
+old_B_other_candidate_seconds,原 B 其余合计,2.1551308184862137,seconds,derived_remainder,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=B] / other_candidate_seconds,old_B_search,
+old_D_search,原 D 九候选搜索,27.204157505882904,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/method_search_seconds/D,old_worker,
+old_D_with_shared,原 D 含共享归属视图,46.80838502570987,seconds,overlapping_attribution,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/method_total_with_shared_features_seconds/D,,B、D 均含同一共享成本，不得直接相加。
+old_D_fit_seconds,原 D 拟合合计,0.02449505589902401,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=D] / fit_seconds,old_D_search,
+old_D_diagnostic_seconds,原 D 诊断合计,0.3396519301459193,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=D] / diagnostic_seconds,old_D_search,
+old_D_calibration_seconds,原 D 校准合计,24.772469430230558,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=D] / calibration_seconds,old_D_search,
+old_D_other_candidate_seconds,原 D 其余合计,2.0675410896074027,seconds,derived_remainder,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,sum records[method=D] / other_candidate_seconds,old_D_search,
+old_common_feature_seconds,共享特征,14.735726951854303,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/common_feature_seconds,old_shared,
+old_common_statistics_seconds,共享统计,0.4687094329856336,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/common_statistics_seconds,old_shared,
+old_shared_observation_serialization_seconds,共享序列化,4.3997911349870265,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/shared_observation_serialization_seconds,old_shared,
+old_shared,原共享成本（仅计一次）,19.604227519826964,seconds,derived_sum,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,feature + statistics + serialization,old_worker,
+old_load,原载入与内部资格计时,0.2201340610627085,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/model/load_hash_qualification_seconds,old_worker,模型/config文件哈希在此计时开始前，不能将此值作为全部哈希成本。
+old_control,原数值控制实验,2.53709315485321,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/control/total_control_seconds,old_worker,
+old_worker_remainder,原 worker 未单列余量,3.615119921742007,seconds,derived_remainder,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,worker - B - D - shared - load - control,old_worker,
+old_worker,原 fit 内部 worker,754.405366076855,seconds,measured,pft-original-fit-recovery/original_fit/SELECTION_FROZEN.json,/total_fit_worker_seconds,old_child,
+old_child,原 fit 外层墙钟,756.572633423144,seconds,measured,pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl,JSONL[20]/receipt/wall_seconds,,已含 fit worker 及所有子项。
+old_child_remainder,原外层减内部余量,2.167267346289009,seconds,derived_remainder,pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl,receipt.wall_seconds - selection.total_fit_worker_seconds,old_child,
+old_audit_internal,原 selection 审计内部,4.68134108511731,seconds,measured,pft-original-fit-recovery/audit/SELECTION_INDEPENDENT_AUDIT.json,/audit_seconds_separate_from_fit,old_audit_wrapper,
+old_audit_wrapper,原 selection 审计包装计时,4.8339702459052205,seconds,measured,pft-cost-baselines/original_fit_recovery/AUDIT_EXECUTION_RECEIPT.json,/wall_seconds,,fit 之后独立工作；内部审计时间已包含。不可自行扩展为含归档传输。
+N_candidates,N 九候选训练,3.754110587295145,seconds,measured,pft-newton-target/NEWTON_TRAINING_FROZEN.json,/supplement_training_candidate_seconds,N_worker,
+N_shared,N 缓存重构与 parent oracle,0.9222331589553505,seconds,measured,pft-newton-target/NEWTON_TRAINING_FROZEN.json,/shared_reconstruction_and_parent_oracle_seconds,N_worker,
+N_fit_seconds,N 求解器 fit合计,3.233116898452863,seconds,derived_sum,pft-newton-target/NEWTON_TRAINING_FROZEN.json,sum records / fit_seconds,N_candidates,
+N_preconditioner_seconds,N 预条件构建合计,0.0024475203827023506,seconds,derived_sum,pft-newton-target/NEWTON_TRAINING_FROZEN.json,sum records / preconditioner_seconds,N_candidates,
+N_other_candidate_seconds,N 其他候选成本合计,0.5185461684595793,seconds,derived_remainder,pft-newton-target/NEWTON_TRAINING_FROZEN.json,sum records / other_candidate_seconds,N_candidates,
+N_worker_remainder,N worker 未单列余量,2.1678118486888707,seconds,derived_remainder,pft-newton-target/NEWTON_TRAINING_FROZEN.json,worker - candidates - shared,N_worker,
+N_worker,N 训练内部 worker,6.844155594939366,seconds,measured,pft-newton-target/NEWTON_TRAINING_FROZEN.json,/total_training_supplement_seconds,N_child,
+N_child,N 训练子进程墙钟,7.655841812957078,seconds,measured,pft-newton-target/EXECUTION_RECEIPT.json,/wall_seconds,,Child process wall includes startup/import/training/grid reports/final seal; wrapper prerequisite checks and remote deployment are separate.
+N_child_remainder,N 子进程减内部余量,0.8116862180177122,seconds,derived_remainder,pft-newton-target/EXECUTION_RECEIPT.json,receipt.wall_seconds - training.total_training_supplement_seconds,N_child,
+N_audit,N 独立训练审计窗口,0.708315356168896,seconds,measured,pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json,/audit_wall_seconds_separate_from_training,,From before NumPy import through all reads/recomputations/final pin checks; output serialization and process startup are additional.
+N_qualification,N 16 项资格内部套件,0.3828279781155288,seconds,measured,pft-newton-target/QUALIFICATION.json,/seconds,,资格开销单列；不是整个进程 wall。
+old_fit_cpu_user_seconds,old_fit cpu_user_seconds,2349.482318,seconds,separate_resource_metric,pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl,cpu_user_seconds,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+old_fit_cpu_system_seconds,old_fit cpu_system_seconds,500.33876,seconds,separate_resource_metric,pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl,cpu_system_seconds,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+old_fit_maximum_child_rss_kib,old_fit maximum_child_rss_kib,1909052,KiB,separate_resource_metric,pft-cost-baselines/ORIGINAL_FIT_STDOUT_COMPLETE.jsonl,maximum_child_rss_kib,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+N_training_cpu_user_seconds,N_training cpu_user_seconds,14.3185,seconds,separate_resource_metric,pft-newton-target/EXECUTION_RECEIPT.json,cpu_user_seconds,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+N_training_cpu_system_seconds,N_training cpu_system_seconds,2.6882159999999997,seconds,separate_resource_metric,pft-newton-target/EXECUTION_RECEIPT.json,cpu_system_seconds,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+N_training_maximum_child_rss_kib,N_training maximum_child_rss_kib,1024216,KiB,separate_resource_metric,pft-newton-target/EXECUTION_RECEIPT.json,maximum_child_rss_kib,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+N_audit_audit_process_cpu_user_seconds,N_audit audit_process_cpu_user_seconds,2.077182,seconds,separate_resource_metric,pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json,audit_process_cpu_user_seconds,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+N_audit_audit_process_cpu_system_seconds,N_audit audit_process_cpu_system_seconds,0.399842,seconds,separate_resource_metric,pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json,audit_process_cpu_system_seconds,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。
+N_audit_audit_process_maximum_rss_kib,N_audit audit_process_maximum_rss_kib,148916,KiB,separate_resource_metric,pft-newton-target/NEWTON_TRAINING_INDEPENDENT_AUDIT.json,audit_process_maximum_rss_kib,,CPU 秒不与 wall 相加；阶段 RSS 峰值不逐项相加。

@@ -15,6 +15,8 @@ use codex_hepta_types::StableId;
 /// Public fields can be copied or fabricated; consumers must authenticate the
 /// producing owner and independently establish freshness when consuming them.
 /// This is Cell V1 evidence, never a Neuron V2 checkpoint or witness.
+/// In a CJ04 owner this remains a Sparse-only partition view; its shared anchor
+/// covers both state kinds, validated by full recovery/history replay.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellWitnessedCheckpointV1 {
     /// Hash of the frozen encoded admission header used to seed the frame chain.

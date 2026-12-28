@@ -1,0 +1,23 @@
+{
+  "errors": 0,
+  "f16_storage_test": "Independent literal IEEE F32 bit patterns for signed zero, F16 subnormal extrema, max finite, min normal; malformed offsets and truncation rejected",
+  "failures": 0,
+  "numpy": "2.3.5",
+  "passed": true,
+  "python": "3.12.16",
+  "real_cache_executed": false,
+  "scope": "synthetic integration only; F16 storage fix; no real-cache execution",
+  "source_sha256": {
+    "PROTOCOL.json": "9ad23bb3273ddac7d1cb3e8cb4fe89069c1f0a679cbaef53c1cf913e8b1544ce",
+    "README.md": "ba2daf2ff5d8448d296b55a17e218327cfcfcdf93cab68a7bc85e217a74a8517",
+    "ce_ray.py": "7b3e1add59ba2c88106da8586b6564cd080934ae13fbd81b7e07a9d9e2cc9a32",
+    "curvature_gap.py": "49b6ae47a1bf2bfe968248229df930f256aea327ab0f8d8ba1c5323832cdc7d0",
+    "preservation_interval.py": "30e5032e9d27e6a3e069a1a78557a459560fa45c50554721cdc4af35d7967d5a",
+    "run_cache_ray.py": "ef738ec8afe9aaff7ad4639a7ff1397889af0771ff2bd7bb6e80287a7a5d186d",
+    "test_cache_ray.py": "22638a2ae62769c58f224310746708695bf0755e3b538e7b25435ef71e3dca0f"
+  },
+  "test_log": "test_active_constraint_and_uneven_empty_owner_shards (test_cache_ray.CacheRayTest.test_active_constraint_and_uneven_empty_owner_shards) ... ok\ntest_actual_writer_rounding_is_float64_add_then_float32 (test_cache_ray.CacheRayTest.test_actual_writer_rounding_is_float64_add_then_float32) ... ok\ntest_direct_q_proposal_and_ray_vs_writable_gap (test_cache_ray.CacheRayTest.test_direct_q_proposal_and_ray_vs_writable_gap) ... ok\ntest_f16_storage_lifts_exactly_to_f32_and_rejects_bad_offsets (test_cache_ray.CacheRayTest.test_f16_storage_lifts_exactly_to_f32_and_rejects_bad_offsets) ... ok\ntest_full_vocabulary_kl_matches_independent_softmax (test_cache_ray.CacheRayTest.test_full_vocabulary_kl_matches_independent_softmax) ... ok\ntest_infeasible_interval_keeps_failure_without_relaxation (test_cache_ray.CacheRayTest.test_infeasible_interval_keeps_failure_without_relaxation) ... ok\ntest_parent_head_reader_bounds_and_symlink_rejection (test_cache_ray.CacheRayTest.test_parent_head_reader_bounds_and_symlink_rejection) ... ok\ntest_per_example_nll_errors_cannot_cancel_in_the_mean (test_cache_ray.CacheRayTest.test_per_example_nll_errors_cannot_cancel_in_the_mean) ... ok\ntest_schema_class_order_and_gradient_oracle_rejections (test_cache_ray.CacheRayTest.test_schema_class_order_and_gradient_oracle_rejections) ... ok\ntest_sha_rejection_persists_started_and_failed_only (test_cache_ray.CacheRayTest.test_sha_rejection_persists_started_and_failed_only) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.110s\n\nOK\n",
+  "tests_run": 10,
+  "verification_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B -m unittest -v test_cache_ray.py",
+  "wall_seconds": 0.11012762500104145
+}

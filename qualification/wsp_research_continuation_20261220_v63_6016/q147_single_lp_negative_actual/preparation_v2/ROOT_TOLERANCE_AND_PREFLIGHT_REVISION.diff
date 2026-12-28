@@ -1,0 +1,21 @@
+--- v1/source/single_lp.py
++++ current/source/single_lp.py
+@@ -6,7 +6,7 @@
+ 
+ METHOD="highs-ds"
+ OPTIONS={"presolve":True,"time_limit":20.0,"maxiter":1000,
+-         "primal_feasibility_tolerance":1e-7,"dual_feasibility_tolerance":1e-7,
++         "primal_feasibility_tolerance":1e-9,"dual_feasibility_tolerance":1e-9,
+          "threads":1,"random_seed":0}
+ MAX_ROWS=7845
+ DIM=148
+--- v1/METHOD_SOURCE_ONLY_ZH.md
++++ current/METHOD_SOURCE_ONLY_ZH.md
+@@ -80,3 +80,7 @@
+ 分别记字节恢复/来源核验、H解码、公共编译结果继承、294端点、≤7845行、唯一LP、≤147候选RN32、模型读回、新逐行后验、旧46686、封包和父进程成本。历史COMMON/E6 Actor/DP/rootreach/六点门成本不能称免费。准备期错误额外F32检查单列，不改旧结果。
+ 
+ 拟child45/46CPU、60wall、1GiB、一核单线程；实际venue/runtime仍待绑定。内部coop、HiGHS限时/迭代、输出分页须受硬预算约束；完整失败前缀保留，UNKNOWN不重投。完整请求由根节点读源及原字审阅后唯一派发。
++
++## 首次求解前根审修订
++
++仅将 HiGHS primal／dual feasibility tolerance 预先固定为 `1e-9`；保留原 `1e-7` 草稿及完整差异。原目标、20 秒内部时限、1000 次迭代上限与唯一求解调用不变。完整 E6 与 COMMON R3 的 canonical 非 Q 字段及 49 个原 F64 B 字的相等门必须在矩阵／求解前完成，唯一候选写后再复核。该提前门不新增参数选择。

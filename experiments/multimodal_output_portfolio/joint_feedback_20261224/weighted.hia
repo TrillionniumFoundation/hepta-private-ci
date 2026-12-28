@@ -1,0 +1,20 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_weighted
+fn weighted(prior:u64,capital:u32,amount:u32) -> (u64) effects() entry(entry)
+block entry(prior:u64,capital:u32,amount:u32)
+  unit:u32 = const() {"value":16777216}
+  limit:u64 = const() {"value":281474976710656}
+  refuse:u64 = const() {"value":281474976710657}
+  a:u64 = int.cast(capital) {"mode":"wrap"}
+  b:u64 = int.cast(amount) {"mode":"wrap"}
+  term:u64 = int.mul.wrap(a,b)
+  total:u64 = int.add.wrap(prior,term)
+  badprior:bool = compare.gt(prior,limit)
+  badcapital:bool = compare.gt(capital,unit)
+  badamount:bool = compare.gt(amount,unit)
+  excess:bool = compare.gt(total,limit)
+  r0:u64 = select(excess,refuse,total)
+  r1:u64 = select(badamount,refuse,r0)
+  r2:u64 = select(badcapital,refuse,r1)
+  result:u64 = select(badprior,refuse,r2)
+  ret(result)
+end

@@ -1,0 +1,12 @@
+{"event":"CASE_STARTED","index":0,"name":"cold_pinned_dependency_bundle_and_module_metadata"}
+{"event":"CASE_COMPLETED","index":0,"name":"cold_pinned_dependency_bundle_and_module_metadata","observed":{"cache_reads":0,"exact_dependency_identity":true,"names":["wsp_loader_a","wsp_loader_b","wsp_loader_c"],"target_algorithm_calls":0},"passed":true}
+{"event":"CASE_STARTED","index":1,"name":"bad_whole_source_pin_refused_before_compile"}
+{"event":"CASE_COMPLETED","index":1,"name":"bad_whole_source_pin_refused_before_compile","observed":{"all_owned_names_cleaned":true,"error":"complete source byte SHA","error_type":"ValueError"},"passed":true}
+{"event":"CASE_STARTED","index":2,"name":"duplicate_module_name_refused_before_compile"}
+{"event":"CASE_COMPLETED","index":2,"name":"duplicate_module_name_refused_before_compile","observed":{"all_owned_names_cleaned":true,"error":"closed distinct module name","error_type":"ValueError"},"passed":true}
+{"event":"CASE_STARTED","index":3,"name":"preexisting_module_identity_preserved"}
+{"event":"CASE_COMPLETED","index":3,"name":"preexisting_module_identity_preserved","observed":{"all_owned_names_cleaned":true,"error":"preexisting module collision","error_type":"ValueError"},"passed":true}
+{"event":"CASE_STARTED","index":4,"name":"syntax_failure_before_any_install"}
+{"event":"CASE_COMPLETED","index":4,"name":"syntax_failure_before_any_install","observed":{"all_owned_names_cleaned":true,"error":"invalid syntax (wsp_loader_syntax_bad.py, line 1)","error_type":"SyntaxError"},"passed":true}
+{"event":"CASE_STARTED","index":5,"name":"execution_failure_removes_only_new_bundle_names"}
+{"event":"CASE_COMPLETED","index":5,"name":"execution_failure_removes_only_new_bundle_names","observed":{"all_owned_names_cleaned":true,"error":"literal loader failure","error_type":"RuntimeError"},"passed":true}

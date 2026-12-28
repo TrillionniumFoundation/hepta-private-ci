@@ -1,0 +1,42 @@
+{
+  "schema": "pft.tail-math-static-review.v1",
+  "date": "2026-12-22",
+  "reviewed_by": "theory_continuation",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_blobs": {
+    "tail_field.py": "4289db476f0f8c9fce26a09300c59498f80c838e",
+    "independent_checks.py": "8f07bae0d12fec36e589ef8e19c37ba02544a632",
+    "legacy objective.py": "4ffb7f88b374d1ecd04c7f5db9597501aa08b0b8"
+  },
+  "scope": "Static source and algebra review only. No fitting, model calls, numerical checker execution, or new held-out data.",
+  "fixed_contract": {
+    "tasks": 32,
+    "tail_tasks": 8,
+    "mu": 0.1,
+    "gamma": 1,
+    "eta": 0.01,
+    "columns": [
+      9,
+      1
+    ],
+    "gradient_l2_qualification": 0.000001
+  },
+  "conclusions": [
+    "Envelope row weights are q_task/count_task with no extra 1/n.",
+    "One mu*B term and task-weighted fixed-parent KL gradients match the declared objective.",
+    "Uniform q0 and parent task-loss subtraction match the relative-damage tail objective.",
+    "Projection KKT signs, inner linearization gap E_q, zeta, and original gap zeta+r^2/(2mu) are algebraically correct for feasible q.",
+    "Bisection and independent breakpoint projection handle free coordinates and flat vertex intervals in the fixed n=32,k=8 domain.",
+    "The frozen legacy constructor's columns attribute controls its shape and feature slice, so the shared immutable-parent shallow copy with columns=1 implements the intended bias-only objective.",
+    "Preparation costs, per-evaluation row accounting, scalar reference work, and legacy checks are visibly recorded; complete runner budget and qualification chain remain outside this review."
+  ],
+  "limitations": [
+    "Projection helpers intentionally contain literal 32 and 8; runner must reject protocol values outside the fixed contract.",
+    "Two fixed directional finite differences do not reconstruct or independently certify every full-gradient coordinate.",
+    "Computed gaps and residuals are floating-point diagnostics, not outward-rounded interval certificates.",
+    "Parent fallback and original-F strict improvement with parent-first ties must be enforced by runner.",
+    "No claim is made that the as-yet-unexecuted numerical study passed."
+  ],
+  "blocking_findings": [],
+  "static_math_review_passed": true
+}

@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v8 cohort_rate
+exports(cohort_rate)
+fn cohort_rate(aggregate:u64,local:u64) -> (u64) effects(trap) entry(entry)
+block entry(aggregate:u64,local:u64)
+  field:u64 = const() {"value":4294967295}
+  bits:u64 = const() {"value":32}
+  small:u64 = const() {"value":65535}
+  half:u64 = const() {"value":16}
+  bound:u64 = const() {"value":786420}
+  n:u64 = bit.and(aggregate,field)
+  y:u64 = int.shr.checked(aggregate,bits)
+  m:u64 = bit.and(local,small)
+  s:u64 = int.shr.checked(local,half)
+  a:bool = compare.le(n,bound)
+  b:bool = compare.le(y,n)
+  c:bool = compare.le(s,m)
+  d:bool = compare.le(m,n)
+  e:bool = compare.le(s,y)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abc:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abc,e)
+  branch valid remove(n,y,m,s) reject()
+block remove(all:u64,yes:u64,own:u64,pos:u64)
+  left:u64 = int.sub.checked(all,own)
+  wins:u64 = int.sub.checked(yes,pos)
+  ok:bool = compare.le(wins,left)
+  branch ok read(left,wins) reject()
+block read(total:u64,hits:u64)
+  unit:u64 = const() {"value":1048576}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  base:u64 = int.add.checked(total,one)
+  den:u64 = int.mul.checked(base,two)
+  twice:u64 = int.mul.checked(hits,two)
+  top:u64 = int.add.checked(twice,one)
+  weighted:u64 = int.mul.checked(top,unit)
+  rounded:u64 = int.add.checked(weighted,base)
+  rate:u64 = int.div.checked(rounded,den)
+  ret(rate)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

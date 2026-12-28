@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.v8-smoke-feature.root-review.v1",
+  "product_commit": {
+    "sha": "ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862",
+    "tree_sha": "14e6cd2552920118cd1033df291c09dcd2c53cf9",
+    "parent": "d4ea41d2a699c53ae3bae08c78a309ea083b944b"
+  },
+  "change": {
+    "path": ".github/workflows/v8-canary.yml",
+    "git_blob": "6c260df159fb11a077bb4e8f7b6f7d24d03e4624",
+    "before": "cargo_args=(test -p codex-v8-poc)",
+    "after": "cargo_args=(test -p codex-v8-poc --no-default-features)",
+    "existing_sandbox_branch_unchanged": true
+  },
+  "observed": {
+    "exact_workflow_block_executed": true,
+    "release_passed": 6,
+    "sandbox_passed": 6,
+    "failed": 0,
+    "ignored": 0,
+    "automatic_retries": 0,
+    "whole_smoke_elapsed_ns": 71634694271,
+    "scoped_fix_exit": 0,
+    "scoped_fix_elapsed_ns": 10435667093,
+    "fmt_exit": 0,
+    "fmt_elapsed_ns": 464670241,
+    "tests_after_fix_fmt": 0,
+    "original_prepared_files_unchanged": 11,
+    "extra_toolchain_pin_unchanged": true
+  },
+  "source_build_scope": "Two actual Cargo compilations/tests linked published official V8 150.4.0 archives. The original SMOKE_RESULT new_source_builds=0 field refers to native V8/Bazel source builds, not to Cargo compilation.",
+  "remote_ci_scope": "Current d4 eight source-build jobs failed before compilation at BuildBuddy RBE capabilities/main-repository mapping with exit37. Local smoke success does not supersede those outcomes.",
+  "original_files": [
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/SMOKE_RESULT.json",
+      "bytes": 2159,
+      "sha256": "a835d94e97ee9c6c2445a01d01c471e2288acc2e09fb79b2a5650e49c0590d3d"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/release_RESULT.json",
+      "bytes": 711,
+      "sha256": "94352425660da15d3515e8418cb20265a9c179309576972c6b70c303ae0253d5"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/sandbox_RESULT.json",
+      "bytes": 709,
+      "sha256": "e7c77f66373afcf2c62f7c041b8aec920e03abeb9c6d9f1c5c47513af079ae75"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/release.stdout.log",
+      "bytes": 412,
+      "sha256": "63f619d5fc3f7294b4ae8b92de98cddfc0a507ba26b98dd16b0da4e39ecfe300"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/release.stderr.log",
+      "bytes": 2845,
+      "sha256": "71ce6129cacfd90d19af8d5836fdd9eba319d42351a7fa9c7d1a19fb87ef06a0"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/sandbox.stdout.log",
+      "bytes": 412,
+      "sha256": "617d6ae9cf4f821dce547ba43c729b1c4dd96ba7f10164e35c0a0ca8846b7386"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/sandbox.stderr.log",
+      "bytes": 2844,
+      "sha256": "a895f74864c7c51e7577522c0280696f84d5590f7ab951f37ae5a232ceddb4b4"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FIX_RESULT.json",
+      "bytes": 1041,
+      "sha256": "3e95dc292eefcd6f98786e6e391d5a419330446307fb1b848f7b9222ae18b857"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FIX.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FIX.stderr.log",
+      "bytes": 1400,
+      "sha256": "8bd1f17992a6839dbc75b916427c3892dd74c72697e2d2a32aa265e3a369c260"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FMT_RESULT.json",
+      "bytes": 1002,
+      "sha256": "3b4dd50b52e0f9bdc8f3a6c690d39ed44679e51eebdfa0a3db2e14f83b4730da"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FMT.stdout.log",
+      "bytes": 73,
+      "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FMT.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/PREPARED.json",
+      "bytes": 2654,
+      "sha256": "4f90c3db9330b6763b25c85392730e748e31b77395118a97cd7dfbacd07ea268"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/RESULT.json",
+      "bytes": 2159,
+      "sha256": "27aaf7ccd9d1f80d76bf210e0383858a92710b1db40c00ee66f8a0d18153ba13"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/SOURCE.diff",
+      "bytes": 470,
+      "sha256": "3563bc3788d3ed03ef17c0864b2c114ea618399f2a4b35a113c9d25c1a0050f4"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/ACTUAL_WORKFLOW_SMOKE.sh",
+      "bytes": 1188,
+      "sha256": "7beb472e20dcd4baa3e89679c9dfe1a4d3d44056fee986a0c40ca582ca5aff49"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/BASH_SYNTAX.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/BASH_SYNTAX.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FIX_BEGIN.json",
+      "bytes": 1293,
+      "sha256": "b08a482e2df5a80f947b66dbb8893a0de5b5e3b4f1880b5f351609eabfc45ae5"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/FMT_BEGIN.json",
+      "bytes": 1247,
+      "sha256": "84e956ac06c8bc9dd6f1e82e2d47f7e93d421061fe22e954953b54ab10b6292b"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/PREPARE_COMMANDS.json",
+      "bytes": 3433,
+      "sha256": "1622f1a2adfd8ac9787495399d52e8188e4903a5d1c928c4536e01a489282fe2"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/SMOKE_BEGIN.json",
+      "bytes": 1860,
+      "sha256": "400db21b1cdac0c9d8711bb0830e0744990ad1870de0b61090206bd6696cc25f"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/EXPECTED_OFFICIAL_ASSETS.json",
+      "bytes": 918,
+      "sha256": "c60cd838cc57fa19047202a078c82d7eb37ba879bc106b31eab17cd7a173ab96"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/RECEIVED_1.json",
+      "bytes": 558,
+      "sha256": "9fc620cbfed84accb65adda53b48af2c74659b7e20e923918b3146ffc4bb0a6d"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/RECEIVED_2.json",
+      "bytes": 545,
+      "sha256": "c65b246999c6b53dff21fe78c32422284bac22ed9902f758ae215cf25e62a10b"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/RECEIVED_3.json",
+      "bytes": 546,
+      "sha256": "d85026c059b349e6f93478ead7e87793a843cf052a45b173fd92c397ced82181"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/release_BEGIN.json",
+      "bytes": 1604,
+      "sha256": "b335a13a573d38f538fd7dbfe401f1231179f3fd8e52fb4d10e804c7a607d645"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/sandbox_BEGIN.json",
+      "bytes": 1635,
+      "sha256": "eca0c8f6ee38679cb4c9a282e7d41d7f675145694507ff829a7b587b34bbd4c0"
+    }
+  ],
+  "excluded_large_artifacts": [
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/librusty_v8_release_x86_64-unknown-linux-gnu.a.gz",
+      "bytes": 28834415,
+      "sha256": "70ea96d34e2e9655bd34d3ec8415ff80d047bc5d7f37f01b53d8ce49be4c5eb3"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/src_binding_release_x86_64-unknown-linux-gnu.rs",
+      "bytes": 39884,
+      "sha256": "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506"
+    }
+  ],
+  "sandbox_pair_reference": "../v8_default_sandbox_v1/official-artifacts-v2/RESULT.json",
+  "task_source_snapshot_preserved": true,
+  "assertions_or_test_source_changed": false
+}

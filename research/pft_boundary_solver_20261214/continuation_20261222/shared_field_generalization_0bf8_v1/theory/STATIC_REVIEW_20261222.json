@@ -1,0 +1,57 @@
+{
+  "schema": "pft.theory.static-review.20261222.v2",
+  "reviewer": "theory_continuation",
+  "review_kind": "Static mathematics and implementation review; no scientific execution",
+  "reviewed_boundary_commit": "32877576a8668ae05707b631dd6c2804777cfb28",
+  "boundary_source_blobs": {
+    "run_boundary.py": "a4f6410088ef89a5ff040c804e17e3618a45aeca",
+    "boundary_core.py": "3ef2e8e7997d6296aeb8b47405ee3e4d5a6fef04",
+    "PROTOCOL.json": "324e3764cf7bf7daf5105a39f2adbfff899d1b29"
+  },
+  "boundary_status": "No unresolved blocking defect identified in the reviewed frozen sources",
+  "corrected_findings": [
+    "Hook-count observed dictionary no longer shadowed by score arrays",
+    "PREPATCH_INPUTS saved before rank/equality numerical guards",
+    "Article content and first64-token-prefix identity guards fail closed without resampling",
+    "Shared row_metrics implementation scope and NumPy score reconstruction costs are explicit",
+    "Delivery requires computation success, required files, and declared size limit"
+  ],
+  "boundary_algebra": [
+    "Water-filling is the minimum Euclidean logit change for a fixed target margin",
+    "Projected SVD pseudoinverse gives minimum Frobenius equality patch for chosen D",
+    "Independent D columns do not prove global minimum under joint margin inequalities",
+    "Actual F32 head writes and full greedy rollout are required to assess deployment",
+    "Teacher-forced sequence probability is distinct from deterministic greedy success"
+  ],
+  "expected_torch_counts_when_complete": {
+    "backbone_calls": 26,
+    "full_model_calls": 17,
+    "head_module_calls": 28,
+    "extra_parent_functional_head_calls": 1,
+    "head_module_rows": 1320,
+    "extra_parent_functional_head_rows": 32,
+    "input_tokens": 5432
+  },
+  "extra_arithmetic": {
+    "numpy_full_vocabulary_row_matvecs": 128,
+    "construction_parent_f64_matmul_calls": 1,
+    "construction_parent_f64_score_rows": 8
+  },
+  "tail_sources": {
+    "TASK_TAIL_OBJECTIVE_ZH.md": {
+      "sha256": "d259a8e5b528473a36e8b94304730a84be977a436879abf3e78808d0cc419baa"
+    },
+    "check_tail_math.py": {
+      "sha256": "0a5fe436f9583cf0ed0c2b40ff7830e4aad8feb236ac839400369176f02bb91e"
+    }
+  },
+  "tail_status": "Capped-simplex/epigraph equivalence, parent condition, zeta+residual gap, and nonsmooth terminal condition are correct under stated assumptions",
+  "tail_checker_note": "Exclusive output open follows run(); this prevents overwrite but not computation if mistakenly invoked with an existing path. No review-requested rerun.",
+  "science_runs_by_reviewer": 0,
+  "model_calls_by_reviewer": 0,
+  "new_test_reads_by_reviewer": 0,
+  "limits": [
+    "This is static review, not a claim the direct boundary experiment has succeeded.",
+    "F64 diagnostics are not interval certificates."
+  ]
+}

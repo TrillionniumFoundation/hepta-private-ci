@@ -1,0 +1,50 @@
+{
+  "schema": "hcsn.scalar-boundary.analytic-illustration.v1",
+  "training_runs": 0,
+  "time_integrations": 0,
+  "controller": "b=beta+g*P(V-b), P(s)=(1+lambda*s)*exp(-lambda*s) for s>0; P=1 otherwise",
+  "fixed_dimensionless_gains": [
+    2.0,
+    2.718281828459045,
+    4.5
+  ],
+  "plot_points": 1801,
+  "fold_z": [
+    0.2999551794476695,
+    2.3647494886480778
+  ],
+  "fold_input": [
+    4.63378659333216,
+    3.7876272627211773
+  ],
+  "fold_dimensionless_boundary": [
+    4.33383141388449,
+    1.4228777740730996
+  ],
+  "source_sha256": "81385893f8356aa177d5a3ce017604fc473097690eeb1e3a6dadf0495a240e47",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "files": [
+    {
+      "file": "HCSN_Boundary_Feedback.pdf",
+      "bytes": 35136,
+      "sha256": "fed0d4b333a3b32eed3e90d45948184a654532e4b6a75ffdebb38f7f3b3d047b"
+    },
+    {
+      "file": "HCSN_Boundary_Feedback.png",
+      "bytes": 190568,
+      "sha256": "89ecaca40666362bc564d23ed6378876f8777f930aa9f1ba81ae5872ff8cdac9"
+    },
+    {
+      "file": "HCSN_Boundary_Feedback.svg",
+      "bytes": 42208,
+      "sha256": "849db9dfc179737c9fd5acd3fa62816c56b417b16180dc488bae1ad064004556"
+    },
+    {
+      "file": "boundary_feedback_plot_data.npz",
+      "bytes": 100192,
+      "sha256": "c128ca9840bac07e3dbc5255dc8a6c73bc44709fc02de32479cff75685fc5f9b"
+    }
+  ],
+  "scope": "Analytic controller illustration, separate from the optimal reset-QVI family and numerical qualifications."
+}

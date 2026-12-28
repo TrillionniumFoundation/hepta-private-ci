@@ -1,0 +1,276 @@
+{
+  "schema": "hcsn.adjoint.local-saved-fd-diagnostic.result.v1",
+  "passed_diagnostic_consistency_checks": true,
+  "check_count": 235,
+  "failed_checks": [],
+  "stage_maxima": {
+    "frozen_producer_local": {
+      "residual_plus": 0.0,
+      "residual_minus": 0.0,
+      "fd_from_local_producer": 0.0,
+      "fd_from_original_saved": 2.7755575615628914e-11,
+      "original_jvp_error": 1.7463461143840675e-07,
+      "strict_identity_pass_count_current_environment": 8,
+      "original_jvp_pass_count": 8
+    },
+    "independent_original": {
+      "residual_plus": 3.0753177782116836e-13,
+      "residual_minus": 2.8910207561239076e-13,
+      "fd_from_local_producer": 2.169375790117556e-07,
+      "fd_from_original_saved": 2.169375790117556e-07,
+      "original_jvp_error": 1.1697474444627431e-07,
+      "strict_identity_pass_count_current_environment": 0,
+      "original_jvp_pass_count": 8
+    },
+    "shared_parent_boundary": {
+      "residual_plus": 4.440892098500626e-16,
+      "residual_minus": 6.661338147750939e-16,
+      "fd_from_local_producer": 3.3306690738754696e-10,
+      "fd_from_original_saved": 3.3306690738754696e-10,
+      "original_jvp_error": 1.745791002871755e-07,
+      "strict_identity_pass_count_current_environment": 8,
+      "original_jvp_pass_count": 8
+    },
+    "shared_parent_rule_only": {
+      "residual_plus": 3.0753177782116836e-13,
+      "residual_minus": 2.8910207561239076e-13,
+      "fd_from_local_producer": 2.169375790117556e-07,
+      "fd_from_original_saved": 2.169375790117556e-07,
+      "original_jvp_error": 1.1697474444627431e-07,
+      "strict_identity_pass_count_current_environment": 0,
+      "original_jvp_pass_count": 8
+    },
+    "shared_parent_boundary_and_rule": {
+      "residual_plus": 4.440892098500626e-16,
+      "residual_minus": 6.661338147750939e-16,
+      "fd_from_local_producer": 3.3306690738754696e-10,
+      "fd_from_original_saved": 3.3306690738754696e-10,
+      "original_jvp_error": 1.745791002871755e-07,
+      "strict_identity_pass_count_current_environment": 8,
+      "original_jvp_pass_count": 8
+    },
+    "shared_parent_history_and_boundary": {
+      "residual_plus": 5.551115123125783e-17,
+      "residual_minus": 2.7755575615628914e-17,
+      "fd_from_local_producer": 2.7755575615628914e-11,
+      "fd_from_original_saved": 2.7755575615628914e-11,
+      "original_jvp_error": 1.7463461143840675e-07,
+      "strict_identity_pass_count_current_environment": 8,
+      "original_jvp_pass_count": 8
+    },
+    "frozen_scalar_residual_path": {
+      "residual_plus": 0.0,
+      "residual_minus": 0.0,
+      "fd_from_local_producer": 0.0,
+      "fd_from_original_saved": 2.7755575615628914e-11,
+      "original_jvp_error": 1.7463461143840675e-07,
+      "strict_identity_pass_count_current_environment": 8,
+      "original_jvp_pass_count": 8
+    }
+  },
+  "observations": [
+    "Frozen producer FD does not exactly match original saved FD in the current runtime; runtime/build arithmetic remains an additional difference.",
+    "The scalar frozen residual path exactly matches the local original producer residual, including the initial node.",
+    "For every stage and case, the observed FD difference agrees with the signed residual-difference divided by 2h within the preregistered floating arithmetic allowance.",
+    "Every saved-state residual arithmetic stage satisfies the unchanged original directional-JVP gate."
+  ],
+  "residual_evaluations": {
+    "frozen_producer_local": 16,
+    "independent_original": 16,
+    "shared_parent_boundary": 16,
+    "shared_parent_rule_only": 16,
+    "shared_parent_boundary_and_rule": 16,
+    "shared_parent_history_and_boundary": 16,
+    "frozen_scalar_residual_path": 16
+  },
+  "primal_or_linear_solve_attempts": [],
+  "original_environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "local_environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "x86_64"
+  },
+  "original_gate_thresholds_modified": false,
+  "original_source_or_arrays_modified": false,
+  "qualification_panel_repeated": false,
+  "automatic_retries": 0,
+  "compute_seconds": 2.3531849699975282,
+  "elapsed_before_summary_seconds": 3.0529611189995194,
+  "source_identity": {
+    "bytes": 19152,
+    "sha256": "55e8ee0e1c119e83b8ce92246bf9de8812241919989c31ae433b0e817b3bf068",
+    "git_blob": "c7de25e1a8ef80f41019f28c729aeb241d588477"
+  },
+  "limitations": [
+    "This is a new local arithmetic diagnosis; it is not a replay of the historical remote launch_unknown request.",
+    "Current Python/SciPy environment differs from the original run. Local staged attribution does not identify which runtime component explains cross-environment differences.",
+    "The eight original strict cross-arithmetic audit failures remain failures in the original report.",
+    "Only one frozen state direction and its two saved perturbations per case are examined.",
+    "These data do not prove a tighter true derivative error or continuous-gradient convergence."
+  ],
+  "rows": [
+    {
+      "case": "positive_flux_feedback",
+      "N": 16,
+      "original_strict_failure": {
+        "name": "positive_flux_feedback_n16:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 9.331424521974441e-08,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 9.331424521974441e-08,
+      "boundary_to_producer": 2.220446049250313e-10,
+      "history_to_producer": 0.0,
+      "residual_to_fd_bound": 1.5620837956475953e-07,
+      "jvp_gate_limit": 1.6847204199856382e-06
+    },
+    {
+      "case": "positive_flux_feedback",
+      "N": 32,
+      "original_strict_failure": {
+        "name": "positive_flux_feedback_n32:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 2.169375790117556e-07,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 2.169375790117556e-07,
+      "boundary_to_producer": 1.6653345369377348e-10,
+      "history_to_producer": 1.3877787807814457e-11,
+      "residual_to_fd_bound": 2.2803980925800715e-07,
+      "jvp_gate_limit": 1.3581026788755514e-06
+    },
+    {
+      "case": "negative_flux_feedback",
+      "N": 16,
+      "original_strict_failure": {
+        "name": "negative_flux_feedback_n16:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 5.77871084317394e-08,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 5.77871084317394e-08,
+      "boundary_to_producer": 1.1102230246251565e-10,
+      "history_to_producer": 6.938893903907228e-12,
+      "residual_to_fd_bound": 5.77871084317394e-08,
+      "jvp_gate_limit": 1.7149425576175065e-06
+    },
+    {
+      "case": "negative_flux_feedback",
+      "N": 32,
+      "original_strict_failure": {
+        "name": "negative_flux_feedback_n32:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 5.2458037913538647e-08,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 5.2458037913538647e-08,
+      "boundary_to_producer": 3.3306690738754696e-10,
+      "history_to_producer": 2.0816681711721685e-11,
+      "residual_to_fd_bound": 8.79296635503124e-08,
+      "jvp_gate_limit": 1.378666319322022e-06
+    },
+    {
+      "case": "positive_feedback_offset",
+      "N": 16,
+      "original_strict_failure": {
+        "name": "positive_feedback_offset_n16:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 1.546540673302843e-07,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 1.546540673302843e-07,
+      "boundary_to_producer": 1.6653345369377348e-10,
+      "history_to_producer": 0.0,
+      "residual_to_fd_bound": 2.9831692671677956e-07,
+      "jvp_gate_limit": 1.68498620728107e-06
+    },
+    {
+      "case": "positive_feedback_offset",
+      "N": 32,
+      "original_strict_failure": {
+        "name": "positive_feedback_offset_n32:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 1.6803225477701744e-07,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 1.6803225477701744e-07,
+      "boundary_to_producer": 3.3306690738754696e-10,
+      "history_to_producer": 2.7755575615628914e-11,
+      "residual_to_fd_bound": 2.2315482794965646e-07,
+      "jvp_gate_limit": 1.3583658050592088e-06
+    },
+    {
+      "case": "negative_feedback_offset",
+      "N": 16,
+      "original_strict_failure": {
+        "name": "negative_feedback_offset_n16:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 3.4139358007223564e-08,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 0.0,
+      "independent_to_producer": 3.4139358007223564e-08,
+      "boundary_to_producer": 2.220446049250313e-10,
+      "history_to_producer": 1.3877787807814457e-11,
+      "residual_to_fd_bound": 5.639932965095795e-08,
+      "jvp_gate_limit": 1.7150917276078368e-06
+    },
+    {
+      "case": "negative_feedback_offset",
+      "N": 32,
+      "original_strict_failure": {
+        "name": "negative_feedback_offset_n32:finite_state_direction",
+        "passed": false,
+        "details": {
+          "maximum_absolute_error": 9.961476088449217e-08,
+          "atol": 1e-09,
+          "rtol": 1e-08
+        }
+      },
+      "producer_to_saved": 2.7755575615628914e-11,
+      "independent_to_producer": 9.961476088449217e-08,
+      "boundary_to_producer": 3.3306690738754696e-10,
+      "history_to_producer": 1.3877787807814457e-11,
+      "residual_to_fd_bound": 1.3339329640871256e-07,
+      "jvp_gate_limit": 1.378792154876619e-06
+    }
+  ],
+  "original_archive": {
+    "bytes": 347983,
+    "sha256": "b9f382800df0ea218446cefaf0930da93153a4050dbda11d3d290358233cb743",
+    "git_blob_sha1": "de4778ec74cfdff624a986c68a3e8b96d4fbb72e"
+  },
+  "retained_original_strict_failure_count": 8
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "pft.focused-stream-equivalence-review.v1",
+  "passed": true,
+  "record_count": 2,
+  "records": [
+    {
+      "name": "covariance_panel_128x50304",
+      "passed": true,
+      "maximum_absolute_field_difference": 0.0,
+      "all_fields_exact": true,
+      "field_count": 13
+    },
+    {
+      "name": "covariance_large_common_gauge",
+      "passed": true,
+      "maximum_absolute_field_difference": 0.0,
+      "all_fields_exact": true,
+      "field_count": 13
+    }
+  ],
+  "source_sha256": {
+    "probability_resume_v2/bounded_metrics.py": "79dd1af85d312fb7d7ff0b56107d097a3d156883ed467357dbd69fe8fe271493",
+    "probability_resume_v2/run_model_experiment.py": "f046c17796d2ac665434d728392bf20da56dd7b91e5b8a37b7b6e1229877f61a",
+    "probability_resume_v2/execute_registered.py": "f7071482385ad3af57aec3eb4f8793d2486138eaabded108fafe7e91b5281b21",
+    "probability_resume_v2/probability_boundary.py": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a",
+    "probability_resume_v2/PROTOCOL.json": "1ab673db76386014b2b09add0a6cc761a5017b9558d794fc05251ecf11e10163",
+    "probability_resume_v2/INPUT_SELECTION.json": "dfe97649db208a6bb1f91f214c620a1d311808b7a7facbf89031e4b929920b31",
+    "probability_resume_v2/check_stream_equivalence_independent.py": "7a3e7894e208089e695ed21f4a319e938b9330a60a61b893bb1a2e25fc96986b",
+    "covariance_margin/run_covariance_experiment.py": "e5f6f7d67f29b4f0b0ecc9d37cdf1ea756d12720112331d686bd445eae4a4b0e",
+    "covariance_margin/execute_registered.py": "a9c42dcec36eba7311a29e87f78d97d5ce61796b90d797c7ccbe520de0384e82",
+    "covariance_margin/compare_vectorized_reference.py": "fa316ff7a8c01bf58bb552941266d52e79c747fd22f1620ffc8eec10df7af4a3",
+    "probability_boundary/run_model_experiment.py": "71105c0029687c4802afd2b0bf172a6a41fb9f10be482977f9fc791bf52a853b",
+    "probability_boundary/SOURCE_FREEZE.json": "ae89b714f4c3354b00f3341829fef298ab86e9dab35fe26aa1c251b2792c307b"
+  },
+  "torch_imported": false,
+  "real_model_forwards": 0,
+  "max_rss_kib": 608316,
+  "scope": "Finite full-vocabulary array comparisons and frozen-evidence checks; no model resume, no claim about SIGKILL cause.",
+  "paired_probability_record": "../probability_resume_v2/STREAM_EQUIVALENCE_INDEPENDENT.json"
+}

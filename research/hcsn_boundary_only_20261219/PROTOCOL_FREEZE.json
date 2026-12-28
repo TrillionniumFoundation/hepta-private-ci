@@ -1,0 +1,114 @@
+{
+  "schema": "hcsn.boundary-only.protocol-freeze.v1",
+  "status": "frozen",
+  "date": "2026-12-19",
+  "source_manifest": "SOURCE_FREEZE.json",
+  "protocol": {
+    "schema": "hcsn.boundary-only.experiment.v1",
+    "qualification_seeds": [
+      1301,
+      1302,
+      1303
+    ],
+    "development_seed": 344,
+    "joint_development_seed": 345,
+    "identification": {
+      "train_trajectories": 8,
+      "train_steps": 12,
+      "heldout_trajectories": 3,
+      "heldout_steps": 32,
+      "max_parameter_error": 1e-08,
+      "max_prediction_error": 1e-10
+    },
+    "event_learning": {
+      "train_trajectories": 4,
+      "train_steps": 24,
+      "heldout_trajectories": 3,
+      "heldout_steps": 40,
+      "initial_parameters": [
+        -0.5,
+        1.2,
+        0.2
+      ],
+      "teacher_parameters": [
+        1.4,
+        0.4,
+        0.7
+      ],
+      "bounds": [
+        [
+          -2.0,
+          3.0
+        ],
+        [
+          0.01,
+          2.0
+        ],
+        [
+          0.01,
+          2.0
+        ]
+      ],
+      "loss_scale": 0.02,
+      "maximum_iterations": 35,
+      "minimum_train_loss_reduction": 1000.0,
+      "minimum_heldout_loss_reduction": 1000.0,
+      "gradient_absolute_tolerance": 2e-08
+    },
+    "scope": "Two finite cells; designed boundary filter; no optimal QVI boundary or continuum claim.",
+    "timing_scope": "Separate generation, solving, checking and persistence clocks; no cross-supervision speed ratio.",
+    "event_learning_joint": {
+      "train_trajectories": 4,
+      "train_steps": 24,
+      "heldout_trajectories": 3,
+      "heldout_steps": 40,
+      "initial_parameters": [
+        -0.5,
+        1.2,
+        0.2,
+        0.25,
+        -0.05
+      ],
+      "teacher_parameters": [
+        1.4,
+        0.4,
+        0.7,
+        0.65,
+        -0.2
+      ],
+      "bounds": [
+        [
+          -2.0,
+          3.0
+        ],
+        [
+          0.01,
+          2.0
+        ],
+        [
+          0.01,
+          2.0
+        ],
+        [
+          0.05,
+          0.8
+        ],
+        [
+          -0.4,
+          0.2
+        ]
+      ],
+      "loss_scale": 0.02,
+      "maximum_iterations": 80,
+      "minimum_train_loss_reduction": 1000.0,
+      "minimum_heldout_loss_reduction": 1000.0,
+      "gradient_absolute_tolerance": 2e-08
+    }
+  },
+  "qualifications_executed": false,
+  "development_seeds_already_exercised": [
+    344,
+    345
+  ],
+  "qualification_tuning_forbidden": true
+}

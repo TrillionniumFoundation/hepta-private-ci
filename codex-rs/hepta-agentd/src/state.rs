@@ -1017,9 +1017,29 @@ impl AgentdState {
     /// compatibility is possible only under an explicit development profile.
     pub(crate) async fn start_canonical_intelligence(
         &self,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
     {
+        if published.identity() != self.identity() {
+            return Err(AgentdError::Invalid(
+                "published RunStart belongs to another Agentd host".to_string(),
+            ));
+        }
+        self.start_canonical_intelligence_record(published.record()).await
+    }
+
+    #[cfg(test)]
+    pub(crate) async fn start_canonical_intelligence_for_fixture(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
+        self.start_canonical_intelligence_record(record).await
+    }
+
+    async fn start_canonical_intelligence_record(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
         // This check precedes every early return, including an entirely absent
         // canonical composition. The inner serving gate alone cannot guard it.
         self.require_intuition_host_configuration()?;
@@ -1091,6 +1111,7 @@ impl AgentdState {
             qualified,
             prediction,
         } = contextual;
+        let prediction = prediction.map(Arc::new);
         let crate::AgentdProductQualifiedInvocationV1 {
             invocation,
             evaluation,
@@ -1104,6 +1125,26 @@ impl AgentdState {
             intuition_product,
         } = invocation;
         let episode_id = request.run_id.clone();
+        let mut cell = runner.build_host_cell_preparation(
+            Arc::clone(provider), self.identity.clone(), record.clone(),
+            invocation_context.clone(),
+        ).await?;
+        self.require_current_run_start(record)
+            .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
+        if let Some(cell) = &cell {
+            if !cell.expected_scopes.compatible()
+                || cell.expected_scopes.members().any(|scope| {
+                    scope.agent_id.as_str() != self.identity.agent_id.as_str()
+                        || scope.run_id != record.snapshot.run_id
+                        || scope.principal_digest != inputs.objective_profile.principal_scope_digest
+                })
+            {
+                return Err(AgentdError::Invalid(
+                    "agentd.intelligence.cell_scope_mismatch".to_string(),
+                ));
+            }
+        }
+
         let run_snapshot_digest = crate::agentd_intelligence_decision_snapshot_digest_v1(
             record,
             request.snapshot.digest(),
@@ -1112,8 +1153,9 @@ impl AgentdState {
             AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
         })?;
         let intuition_request = inputs.intuition_request.clone();
-        let semantic = prediction
+        let mut semantic = prediction
             .as_ref()
+            .filter(|_| cell.is_none())
             .map(|prediction| {
                 prediction.bind_source(&intuition_request).map_err(|error| {
                     AgentdError::Invalid(format!("actual semantic policy input: {error}"))
@@ -1121,12 +1163,12 @@ impl AgentdState {
             })
             .transpose()?;
         #[cfg(unix)]
-        if self.registered_software.get().is_some() && semantic.is_none() {
+        if self.registered_software.get().is_some() && prediction.is_none() {
             return Err(AgentdError::Invalid(
                 "registered software requires the actual live semantic prediction".into(),
             ));
         }
-        if semantic.is_some() {
+        if prediction.is_some() {
             invocation_context.require_record(record)?;
             invocation_context.require_writer()?;
             if self.predecision_input_owner.get().is_none()
@@ -1139,7 +1181,7 @@ impl AgentdState {
         }
         // Freeze the I/O wait cutoff before canonical preparation. Never mint a
         // fresh policy or physical time window after an owner wait.
-        let physical_deadline = if physical_custody.is_some() {
+        let preparation_deadline = if physical_custody.is_some() || cell.is_some() {
             let now = crate::intelligence_run_start::wall_clock_micros()
                 .map_err(|e| AgentdError::Protocol(format!("original physical clock: {e}")))?;
             let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)
@@ -1158,18 +1200,36 @@ impl AgentdState {
             None
         };
 
-        let physical_deadline = physical_deadline.map(|deadline| {
-            if semantic.is_some() {
+        let preparation_deadline = preparation_deadline.map(|deadline| {
+            if prediction.is_some() || cell.is_some() {
                 deadline.min(invocation_context.deadline())
             } else {
                 deadline
             }
         });
 
-        let observed_input = if self.predecision_input_owner.get().is_some() {
+        let physical_deadline = if physical_custody.is_some() {
+            preparation_deadline
+        } else {
+            None
+        };
+        if let Some(cell) = &mut cell {
+            cell.predecision = Some(crate::intelligence_product::CellPredecisionV1 {
+                capture: crate::predecision_input::PreparedCanonicalPredecisionCaptureV1::prepare(
+                    self, record, &request,
+                )?,
+                prediction: prediction.as_ref().map(Arc::clone),
+                context: invocation_context.clone(),
+                deadline: preparation_deadline.ok_or_else(|| {
+                    AgentdError::Protocol("Cell preparation has no original cutoff".into())
+                })?,
+            });
+        }
+
+        let mut observed_input = if cell.is_none() && self.predecision_input_owner.get().is_some() {
             // Retain the same physical cutoff and File. Nonphysical capture is
             // likewise bounded by this RunStart, never by a new request window.
-            let deadline = match physical_deadline {
+            let deadline = match preparation_deadline {
                 Some(deadline) => deadline,
                 None => {
                     let started = std::time::Instant::now();
@@ -1226,6 +1286,21 @@ impl AgentdState {
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
+        let (outcome, intuition_product, intuition_request) = if let Some(cell) = cell {
+            let completed = runner.prepare_product_qualified_cell_for_run_start(
+                record, request, inputs, evaluation, prompt, &invocation_context,
+                preparation_deadline.ok_or_else(|| {
+                    AgentdError::Protocol("Cell preparation has no original cutoff".into())
+                })?,
+                cell,
+            ).await?;
+            let observation = completed.observation.ok_or_else(|| {
+                AgentdError::Protocol("Cell preparation has no actual predecision boundary".into())
+            })?;
+            observed_input = observation.input;
+            semantic = observation.semantic;
+            (completed.outcome, Some(completed.policy.product), completed.policy.request)
+        } else {
         let outcome = if semantic.is_some() {
             runner
                 .prepare_contextual_product_qualified_for_run_start(
@@ -1277,6 +1352,8 @@ impl AgentdState {
                 ))
             })?
         };
+            (outcome, intuition_product, intuition_request)
+        };
 
         if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
             prepared.require_run_start(record).map_err(|error| {
@@ -1296,7 +1373,7 @@ impl AgentdState {
             let custody = physical_custody.or(invocation_custody).ok_or_else(|| {
                 AgentdError::Invalid("semantic provider has no original runtime custody".into())
             })?;
-            let deadline = physical_deadline.map_or(invocation_context.deadline(), |deadline| {
+            let deadline = preparation_deadline.map_or(invocation_context.deadline(), |deadline| {
                 deadline.min(invocation_context.deadline())
             });
             #[cfg(unix)]
@@ -1317,7 +1394,7 @@ impl AgentdState {
                     let result = result.and_then(|admission| {
                         custody.state.finish_registered_software_owner_work(
                             &registered_record,
-                            prediction.as_ref(),
+                            prediction.as_deref(),
                             admission,
                             &registered_context,
                             &registered_runtime,

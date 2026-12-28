@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.wsp.r21.scan.original-job-recovery.v1",
+  "client_date": "2026-12-14",
+  "status": "blocked_before_original_request_inspection",
+  "missing_shards": [6, 7],
+  "expected_source_sha256": {
+    "6": "d174d20fbf22b3d938c403669cdf3ba6c0ba5bdbd61d88f00199850fc5edba5b",
+    "7": "f9b56c509145e395a6368f57ffbabc0d1f7530172673197892cfb6f065384423"
+  },
+  "original_scan_request_ids_obtained": false,
+  "read_only_discovery": {
+    "interface": "official HeptaRuntime host/process/filesystem tools",
+    "main_default_router_ledger": {"opened_read_only": true, "total_jobs": 0, "matching_jobs": 0},
+    "pocket4_default_router_ledger": {"opened_read_only": true, "total_jobs": 0, "matching_jobs": 0},
+    "main_archived_route_intent": {
+      "path": "/Users/qianqi/.local/state/hepta-runtime-cloud-route-20261207-6651/mcp-launch-intent.json",
+      "sha256": "928a441999299a107a70ac29b456d83d8c5dc6f7db6c654958d365fb3949258c",
+      "date_in_path": "2026-12-07",
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "meaning": "historical configured CLI route; not proof that the current SCAN ledger is there"
+    },
+    "rog_ledger_helper": {
+      "helper_job_id": "1a278019640-10ced-1c63c",
+      "helper_is_not_a_scan_request": true,
+      "idempotency_key": "wsp-r21-scan-original-source-ledger-rog-20261214-v1",
+      "launch_state": "launch_unknown",
+      "status_lookup": "no eligible reachable authenticated endpoint"
+    },
+    "rog_host_health": {
+      "schema": "hepta-host-health-v1",
+      "host": "rog",
+      "reachable": false,
+      "authenticated": false,
+      "status": "ssh_failed",
+      "timeout_ms": 10000,
+      "ssh_roundtrip_ms": 2192.702667,
+      "diagnostics_redacted": true
+    },
+    "ai395_ledger_helper": {
+      "helper_job_id": "1a278007fc8-10ced-1c623",
+      "helper_is_not_a_scan_request": true,
+      "launch_state": "launch_unknown",
+      "status_lookup": "remote helper directory not found",
+      "automatically_resubmitted": false
+    }
+  },
+  "cloud_jobs_submitted": 0,
+  "duplicate_scan_jobs_started": 0,
+  "original_scan_jobs_inspected_or_collected": 0,
+  "final_samples_opened": false,
+  "transport_permissions_bypassed": false,
+  "last_pending_process_list_wait_cancelled_locally": true,
+  "remote_operation_termination_claimed": false,
+  "resume_requirement": "Recover the full request IDs from the original official router ledger; then inspect and collect those same original jobs. Do not submit from the short source-hash labels."
+}

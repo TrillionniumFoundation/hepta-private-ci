@@ -85,6 +85,9 @@ impl LearningArtifactOwnerHost {
         withdrawal_head_digest: Digest32,
     ) -> Result<(ArtifactOwnerPublicationCheckpointV1, ArtifactRegistry), ArtifactOwnerHostError>
     {
+        // The other protocol has a separate journal. Equal operation IDs do
+        // not authorize a named Revoke while its dataset transaction is open.
+        self.require_no_pending_dataset_revocation()?;
         let writer = self.require_current_writer(request.now)?;
         let signed = &request.signed_current_head;
         let prior = self.recover_publication(&request.operation_id)?;

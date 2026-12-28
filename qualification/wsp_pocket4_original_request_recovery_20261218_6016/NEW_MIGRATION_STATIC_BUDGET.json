@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.design161.new-migration-static-budget.v1",
+  "execution": false,
+  "worlds": 161,
+  "states": 71433,
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "c265a7b7df0ddc2a1b7ed45772d67ee973e8303d",
+    "path": "qualification/wsp_fit53_matched161_autograd_20261217_2a7_v2/source/replay.py"
+  },
+  "original_source_faithful_migration": {
+    "parent_predict": 71433,
+    "robust_predict": 71433,
+    "total_Actor_predict": 142866,
+    "additional_explicit_robust_represent": 71433,
+    "additional_explicit_target_hidden_extractions": 71433,
+    "saved_q_argmax_rows": 142866,
+    "new_baseline_value_DP_inside_migration": 0,
+    "qualification": "The original loader separately verifies saved P/R Bellman identities; zero new DP here does not mean zero exact arithmetic validation.",
+    "field_tolerance": "Each numeric field absolute difference <= 2^-40; all complete P/R actions must match.",
+    "train_H49": "Source-platform original H49 remains the fixed training H.",
+    "target_H49": "New profile's independently captured/extracted H must not be silently substituted for original train H or relabeled as old output.",
+    "fresh_output_identity": "Newly executed outputs would be new evidence, not recovered old manifest files."
+  },
+  "additional_fresh_BP4_reference_if_authorized": {
+    "Actor_predict": 71433,
+    "three_baseline_total_predict": 214299,
+    "full_value_DP_if_missing_BP4_values_are_recomputed": 322,
+    "full_value_DP_explanation": "161 worlds × 2 fixed laws. These would be explicitly new baseline computations.",
+    "two_frozen_candidate_endpoint_predict_additional": 142866,
+    "two_endpoint_value_DP_additional": 644,
+    "three_baselines_plus_two_endpoints_total_predict": 357165,
+    "BP4_plus_two_endpoints_new_DP_total": 966
+  },
+  "memory_known_lower_bound": {
+    "target_H49_uncompressed_bytes": 28001736,
+    "original_migration_stored_numeric_array_bytes_excluding_mass_bank": 36145098,
+    "qualification": "Storage lower bound only, excluding Python objects, laws, values, source H, model, runtime, mass/bank, compression buffers. Not a process-memory budget."
+  },
+  "possible_separate_optimization": {
+    "passive_capture": "The separately reviewed passive tanh capture could avoid an additional body/represent pass if reused under a newly frozen verification protocol; that is not execution of the original migration routine and must not retain its literal call-count label.",
+    "not_executed": true
+  },
+  "wall_and_cpu_budget": "No numeric time guarantee inferred from call counts. Freeze with actual original profile/dependency availability and prior measured receipt; no Actor launch authorized or performed by this analysis.",
+  "scientific_calls_performed": {
+    "Actor": 0,
+    "represent": 0,
+    "solver": 0,
+    "value_DP": 0,
+    "backprop": 0,
+    "new_world": 0,
+    "candidate": 0
+  }
+}
+

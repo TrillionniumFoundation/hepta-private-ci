@@ -1,0 +1,76 @@
+{
+  "cost_scope": "Child process wall includes startup/import/training/grid reports/final seal; wrapper prerequisite checks and remote deployment are separate.",
+  "cpu_system_seconds": 2.6882159999999997,
+  "cpu_user_seconds": 14.3185,
+  "exit_code": 0,
+  "finished_utc": "2026-12-18T06:49:52.366730+00:00",
+  "maximum_child_rss_kib": 1024216,
+  "plan": {
+    "command": [
+      "/home/qian-qi/.venvs/rocm10/bin/python",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/natural_newton_training.py",
+      "--selection",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/SELECTION_FROZEN.json",
+      "--selection-sha256",
+      "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8",
+      "--original-selection-audit",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-sealed-audit-b903770e-v1/SELECTION_INDEPENDENT_AUDIT.json",
+      "--original-selection-audit-sha256",
+      "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007",
+      "--original-source-freeze",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5/SOURCE_FREEZE.json",
+      "--worker-source",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5",
+      "--supplement-manifest",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/NEWTON_SOURCE_FREEZE.json",
+      "--supplement-manifest-sha256",
+      "36cd0fee8c9191e7e7335d54159bc8c7744a8de7c009c8db525fbfc1e2388cba",
+      "--out",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/training_v2_01"
+    ],
+    "environment": {
+      "MKL_NUM_THREADS": "4",
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "PYTHONPATH": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps"
+    },
+    "execution_wrapper_sha256": "bea9eed59b7ece1af36bc1e94d428abf9bbf8f303fce3849e4f00613debf2c4d",
+    "prerequisite_sha256": {
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/NEWTON_SOURCE_FREEZE.json": "36cd0fee8c9191e7e7335d54159bc8c7744a8de7c009c8db525fbfc1e2388cba",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/qualification_v2_01/QUALIFICATION.json": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/SELECTION_FROZEN.json": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-sealed-audit-b903770e-v1/SELECTION_INDEPENDENT_AUDIT.json": "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5/SOURCE_FREEZE.json": "ce7543fa51df8ec93caa5b76aaedd9d88370eae8eec3d71e5aed8e1b7aad1c91"
+    },
+    "schema": "pft.newton-v2.training-execution-plan.v1",
+    "scope": "Frozen nine-candidate training-only supplement; no model or calibration/test tensors.",
+    "source_before": {
+      "ce_newton_reference.py": "963d02e398b44c7e8eb1a615950fbbd3b6997b26ed122044c6cc739141eb8265",
+      "natural_newton_training.py": "b2e2c38b406ce6b7294303a4c4a4ff15c4bd8e93efcf9f7c2e686e20c208d88e",
+      "qualify_newton_against_v5.py": "a9af57e770d6759179cd00a8c3607afab1aba984de49d64ae1106c42c94358ca",
+      "test_ce_newton_reference.py": "2464f2bcb7ff45df63016bec5192ca25d8663bcc6cb88fb6ccafa74884167362"
+    },
+    "started_utc": "2026-12-18T06:49:44.709190+00:00"
+  },
+  "prerequisite_after_sha256": {
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/NEWTON_SOURCE_FREEZE.json": "36cd0fee8c9191e7e7335d54159bc8c7744a8de7c009c8db525fbfc1e2388cba",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/qualification_v2_01/QUALIFICATION.json": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-scientific-fit-v1/fit/SELECTION_FROZEN.json": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-sealed-audit-b903770e-v1/SELECTION_INDEPENDENT_AUDIT.json": "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007",
+    "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5/SOURCE_FREEZE.json": "ce7543fa51df8ec93caa5b76aaedd9d88370eae8eec3d71e5aed8e1b7aad1c91"
+  },
+  "prerequisites_unchanged": true,
+  "schema": "pft.newton-v2.training-execution.v1",
+  "source_after": {
+    "ce_newton_reference.py": "963d02e398b44c7e8eb1a615950fbbd3b6997b26ed122044c6cc739141eb8265",
+    "natural_newton_training.py": "b2e2c38b406ce6b7294303a4c4a4ff15c4bd8e93efcf9f7c2e686e20c208d88e",
+    "qualify_newton_against_v5.py": "a9af57e770d6759179cd00a8c3607afab1aba984de49d64ae1106c42c94358ca",
+    "test_ce_newton_reference.py": "2464f2bcb7ff45df63016bec5192ca25d8663bcc6cb88fb6ccafa74884167362"
+  },
+  "sources_unchanged": true,
+  "training_seal_sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774",
+  "wall_seconds": 7.655841812957078,
+  "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "worker_stdout_sha256": "98c5eb02b9b8f926e1477259948a2588f134028f08f10a37105010e6a2b549b1"
+}

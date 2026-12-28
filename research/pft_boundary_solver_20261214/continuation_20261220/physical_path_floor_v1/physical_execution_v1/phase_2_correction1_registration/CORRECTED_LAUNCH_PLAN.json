@@ -1,0 +1,22 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+  "args": [
+    "-u",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/launch_phase2_correction1.py"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1",
+  "env": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "NUMEXPR_NUM_THREADS": "2",
+    "MALLOC_ARENA_MAX": "2"
+  },
+  "timeout_seconds": 1200,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 15,
+  "idempotency_key": "pft-aa90530a-physical-floor-v1-phase2-interpreter-correction1-science-once"
+}

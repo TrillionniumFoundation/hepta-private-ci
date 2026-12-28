@@ -1,0 +1,92 @@
+{
+  "schema": "hcsn.exact-latent-socp.remote-jobs.v1",
+  "resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 600
+  },
+  "preparation": {
+    "job_id": "1a28cf83c6a-774e-7902",
+    "terminal": {
+      "at_unix_ms": 1797661477022,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a28cf83c6a-774e-7902",
+      "launch_nonce": "eed61db2f5a8e79c4dc8e194bbb25c54",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 302,
+          "stored": 302
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"status\": \"prepared\", \"root\": \"/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9\", \"source_commit\": \"032e6bc920dbe1d3811bfc7d98e325ec35ebd568\", \"manifest_sha256\": \"28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c\", \"solver_calls\": 0, \"wall_seconds_after_receipt\": 67.24195542791858}\n",
+    "stderr": ""
+  },
+  "qualification": {
+    "job_id": "1a28cf98e3c-774e-790d",
+    "terminal": {
+      "at_unix_ms": 1797661499248,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a28cf98e3c-774e-790d",
+      "launch_nonce": "ed23a6dd5a547ff76b38368d6062298f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 3809,
+          "stored": 3809
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"schema\": \"hcsn.exact-latent-socp.execution.v1\", \"declared_source_commit\": \"032e6bc920dbe1d3811bfc7d98e325ec35ebd568\", \"declared_manifest_sha256\": \"28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c\", \"empirical_training_executed\": false, \"heldout_loaded\": false, \"scientific_V3_replay_executed\": false, \"status\": \"preflight_failed\", \"qualification_passed\": false, \"source_identity\": {\"manifest_sha256\": \"28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c\", \"files\": [{\"path\": \"__init__.py\", \"bytes\": 84, \"sha256\": \"9da775f255ab5a5b9821890e4830620f9887e3e1787289796fed456073f0ab8d\"}, {\"path\": \"CAPABILITY_PROBE.json\", \"bytes\": 1480, \"sha256\": \"99453c623dbeee76373d6b6db3459ae8ad89e265d26ed7807be2bbef2613df1a\"}, {\"path\": \"chart.py\", \"bytes\": 3895, \"sha256\": \"6809a4732301d325a87cbff58056d00bfd99575e1d2971c5e053aba6165f50a0\"}, {\"path\": \"cone.py\", \"bytes\": 6758, \"sha256\": \"186f37ca9eb44cc053b6f7fe4894486850a9a27a37fcfd1fca4616ee7f689ef5\"}, {\"path\": \"DEPENDENCIES.json\", \"bytes\": 2415, \"sha256\": \"43af21a94a46f7a123c696eab38047d2e0d6ed28174e2ae53b8c1af2ad1a555b\"}, {\"path\": \"protocol_v1.json\", \"bytes\": 10865, \"sha256\": \"a68e80a898e9d3a83e86bf784c0a8ffaec5851f950082b78f2c7255fb6dd0b5b\"}, {\"path\": \"qualification.py\", \"bytes\": 4632, \"sha256\": \"d6d405c308a87fe0ee4dd528bc1742ca1c3343eb80f570001b57483ed35fa932\"}, {\"path\": \"README.md\", \"bytes\": 4916, \"sha256\": \"a87ef98000d309e71f8f926fd9e32379b210e73e1855903cc9e87e1d19e1cb99\"}, {\"path\": \"run_qualification.py\", \"bytes\": 7043, \"sha256\": \"b647288ea05668c082b5b6dfbca806d70d40634d13c50dee7f5f2f57a65edbe8\"}, {\"path\": \"runtime.py\", \"bytes\": 6306, \"sha256\": \"97455b01045d99323b6179e70981e78d99aaabe26522600ddfa2d952ab982bcf\"}, {\"path\": \"solver.py\", \"bytes\": 5419, \"sha256\": \"43038acbc9ec6e4b1f3c691c29cea441507a1e132b6750f6c94f0abc5771e167\"}, {\"path\": \"step.py\", \"bytes\": 12783, \"sha256\": \"308cc8f0618e4890ee30b288d63ef29fc8ac9d750ac1c395054b5a2ef0922b42\"}, {\"path\": \"THEORY_ZH.md\", \"bytes\": 9189, \"sha256\": \"ae073b9db992467e6af49309e01f83fee3446f5dd165a0119d475080311d9252\"}, {\"path\": \"../physical_target_v3/__init__.py\", \"bytes\": 79, \"sha256\": \"27be0c41e229908c55b895c70441f645bcb58b2692b9e0440038e24e9d456199\"}, {\"path\": \"../physical_target_v3/operators.py\", \"bytes\": 2557, \"sha256\": \"db62c32f1276d5d44d592794b3680ab2830cd539300f57ae85da4e4b0e5fe45c\"}, {\"path\": \"../physical_target_v3/persistence.py\", \"bytes\": 2605, \"sha256\": \"7e460f985518e0d7511b192182bd5acbf8669c40b60cab2fabecb044cf0f2454\"}, {\"path\": \"../__init__.py\", \"bytes\": 81, \"sha256\": \"f861b5ec8bd2c306b41560feec8b59e3a6cc1578a370dea6134517c7e504e85a\"}, {\"path\": \"../support.py\", \"bytes\": 2480, \"sha256\": \"b7e0d862c22e095a028491ec11ebec5ef5b0fcd36ad63ad4d3c9b25b1f9dbbb2\"}], \"parent_source_commit\": \"79af262537970ff3c26a420b2960033e640f34e8\"}, \"exception_type\": \"ModuleNotFoundError\", \"reason\": \"No module named 'cffi'\", \"solver_calls\": 0, \"executed_cases\": 0, \"unexecuted_case_ids\": [\"scalar_budget_optimum\", \"scalar_half_slack_optimum\", \"protected_positive\", \"budget_boundary_inward\", \"weighted_budget\", \"one_population_hcsn\", \"duplicate_conflict\", \"protected_collision\", \"budget_boundary_outward\", \"non_exposed_readout\", \"current_outside_budget\", \"nonorthogonal_Q\"], \"ledger_before_failure_manifest\": {\"counts\": {}, \"phase_seconds\": {\"source_validation\": 0.0003498638980090618, \"dependency_staging_and_identity\": 0.014409614028409123}, \"elapsed_seconds\": 0.014900619862601161, \"unclassified_seconds\": 0.00014114193618297577}, \"ledger_after_manifest\": {\"counts\": {}, \"phase_seconds\": {\"source_validation\": 0.0003498638980090618, \"dependency_staging_and_identity\": 0.014409614028409123, \"artifact_io\": 0.00013041403144598007}, \"elapsed_seconds\": 0.015047996072098613, \"unclassified_seconds\": 0.00015810411423444748}, \"wall_seconds_after_manifest\": 0.015051791910082102}\n",
+    "stderr": ""
+  }
+}

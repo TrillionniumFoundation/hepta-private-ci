@@ -1,0 +1,54 @@
+{
+  "schema": "wsp-v90-saved-qp-storage-audit-protocol-v1",
+  "upstream_commit": "781e41f8f1dcfaf425004649ea9c114b1a8fdeca",
+  "files": [
+    {
+      "relative_path": "audit_checkpoint_storage_v90.py",
+      "bytes": 11313,
+      "sha256": "fd532d96d267dd97232f8894a57c8c8ee1622364b9d71227eac3916b144fe44c"
+    },
+    {
+      "relative_path": "QP_V2_V3_COMPLETE.private.tar.xz",
+      "bytes": 2546836,
+      "sha256": "17af112b612cc4f844330a4ba87a827ecc462bc84b264912821531cfc2c171f8"
+    },
+    {
+      "relative_path": "SELECTED_TARGET012.json.gz",
+      "bytes": 162026,
+      "sha256": "979cd9504a2a403534e9262c1bfb0c105a71fa9a801a7203d488a8b6745f4b93"
+    },
+    {
+      "relative_path": "../qp_primary/qp_results_v2_v3/PARAMETER_PATCH_AND_ROLLBACK.json",
+      "bytes": 41053,
+      "sha256": "90ce4062034b085749927542644190d1ffdb875e1a74026682b304e36b2751b8"
+    },
+    {
+      "relative_path": "../qp_primary/QP_PROTOCOL_V3.json",
+      "bytes": 8291,
+      "sha256": "0a89f908bb809a3ddf77e00e4389ce689ec4da902ef3d6b80332aae296d8357a"
+    }
+  ],
+  "manifest_sha256": "5d5e49bbccddae82fc6b2c58cea58740f0e6753ca0a62a5e4483ea38effc4b9f",
+  "parent_member": "materials/confirmation_models/e6.json.gz",
+  "parent_checkpoint_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+  "plan": [
+    "Byte-integrity-only verify all1138 original files, no extraction or semantic data use",
+    "Check exact selected147 coordinate forward/inverse and full-body protected identity",
+    "Check original rational radius and diagnostic RN32 storage representation/error bound",
+    "Do not create or evaluate quantized candidate; universal bound failure is not actual model failure"
+  ],
+  "budget": {
+    "CPU_soft_hard_seconds": [
+      20,
+      21
+    ],
+    "wall_alarm_seconds": 30,
+    "AS_bytes": 268435456,
+    "output_bytes": 131072,
+    "new_model_calls": 0,
+    "new_solver_calls": 0,
+    "new_gradient_steps": 0
+  },
+  "compression_mismatch": "Retain exact mismatch and mark full-original-verification false; separate pinned nontranscoded parent and public selected checkpoint analysis may continue",
+  "single_execution": true
+}

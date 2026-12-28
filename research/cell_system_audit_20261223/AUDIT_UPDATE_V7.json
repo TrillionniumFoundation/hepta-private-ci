@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.cell-audit.update.v7",
+  "user_date": "2026-12-23",
+  "timezone": "America/New_York",
+  "status": "ROOT_RECONCILED_WITH_FIXED_SOURCE_AND_ORIGINAL_RESULTS",
+  "report_git_blob": "53c82e5a03daa44ede29454f66077be33f1a62b0",
+  "readme_git_blob": "9fc49465195ca3c1ff0b664319225446d13bb3cd",
+  "previous_report_git_blob": "40fa975385422f65c9a433dccc6cbf89189e86c6",
+  "historical_independent_review": {
+    "path": "AUDIT_REVIEW.json",
+    "applies_to_original_sha256": "ea9bc9c1ced624e88cc8009973c17eb32a4acd9c33e2b8c707bf7e0350364dac",
+    "not_relabelled_as_current_review": true
+  },
+  "main_last_observed": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+  "product_candidate": "d4ea41d2a699c53ae3bae08c78a309ea083b944b",
+  "published_evidence_parent": "2c6c41727fdaf1b0bfb68df12a2af1be2b5ea3d1",
+  "new_primary_sections": [
+    "current execution boundary",
+    "seven functional lineages",
+    "composite/CJ05/H12",
+    "R1/A1/A2",
+    "official HAR preparation/A4",
+    "Windows/V8 CI",
+    "P0-P5 acceptance order"
+  ],
+  "separate_scopes": [
+    "main vs candidate",
+    "historical tested source vs latest head",
+    "functional qualification vs task effect",
+    "A1 label1 improvement and label0 worsening",
+    "curator physical E preparation vs model E evaluation",
+    "1243 unique windows vs statistical subject clusters",
+    "A2 V7 confirmed32 plus unknown1 vs V8 in-progress",
+    "CJ04 V5 prepared vs ordinary/native not yet complete"
+  ],
+  "experiments_or_tests_added_by_document_edit": 0,
+  "claims_full_rsi": false,
+  "claims_all_branches_line_by_line": false,
+  "claims_all_ci_green": false,
+  "correction": {
+    "prior_report_commit": "88f7f0ed7eb44f80e324e0361eeec48b0a567bcd",
+    "field": "10.21 Windows test snapshot mechanism",
+    "reason": "Actual b862 patch uses snapshot timing and original held handles with cursor restoration, not a general release-before-consumption change.",
+    "source_commit": "b86253c338c667d1af2eb07abaa58a70be4b9da7",
+    "product_sources_changed": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "hcsn.meanfield.all-coordinate-qualification.v1",
+  "classification": "new deterministic cases, frozen before any solve",
+  "intervals": 24,
+  "quadrature_order": 12,
+  "difference_steps": [0.00002, 0.00001],
+  "parameter_step_scale": "max(1,abs(theta_k))",
+  "absolute_gradient_tolerance": 5e-8,
+  "relative_gradient_tolerance": 1e-5,
+  "mass_tolerance": 0.001,
+  "probability_tolerance": 1e-9,
+  "source_control": "Seven exact published files, five unchanged model dependencies pinned; verify every git show byte before executing any model evaluation. Load scientific model dependencies from saved source snapshots. The qualification runner itself executes its already Git-verified source bytes.",
+  "observation_keys": ["flux", "velocity", "boundaries", "moments"],
+  "derivative_keys": ["flux_jacobian", "velocity_jacobian", "boundary_jacobian", "moment_jacobian"],
+  "derivative_scope": "All beta, Call weights, Risk weights and row-major W entries at fixed physical parameters, inputs and initial centers. No derivatives with respect to drift, diffusion, reset, refractory delay or moving initial state are tested.",
+  "cost_scope": "Retain all positive/negative perturbation requests, returned arrays and Newton traces, failures, numerical-work and persistence wall times, and source setup. There are 90 planned meanfield solve calls: 17 for the single-cell case and 73 for the three-cell case. Initial centers additionally require 4 analytic inverse-boundary calls, each containing one scalar forward-root roundtrip; these 4 setup roots are outside the 90 meanfield solves. Their complete setup wall time is retained, but the frozen inverse API does not expose their internal root-iteration counts, which remain unknown. No optimization, selection, resampling or tolerance adjustment.",
+  "failure_policy": "Continue all predeclared coordinate pairs and retain failures. Missing/failed reference or perturbation invalidates the case. Never clip probability arrays or hide a failed step size.",
+  "cases": [
+    {
+      "name": "single_negative_full_controller",
+      "horizon": 0.78,
+      "physics": [{"drift": -0.19, "diffusion": 0.64, "discount": 0.86, "refractory": 0.23, "reset_level": 0.57, "reward_slope": 1.08, "event_cost": 0.054}],
+      "initial_boundaries": [-0.02],
+      "initial_positions": [0.64],
+      "speed_limits": [0.085],
+      "bias": [0.12],
+      "call_weights": [0.39],
+      "risk_weights": [0.34],
+      "W": [[-0.13]],
+      "input_amplitudes": [0.075],
+      "input_frequencies": [2.6],
+      "input_phases": [0.23]
+    },
+    {
+      "name": "three_cell_signed_boundary_coupling",
+      "horizon": 0.84,
+      "physics": [
+        {"drift": -0.14, "diffusion": 0.62, "discount": 0.83, "refractory": 0.19, "reset_level": 0.55, "reward_slope": 1.04, "event_cost": 0.051},
+        {"drift": 0.12, "diffusion": 0.69, "discount": 0.94, "refractory": 0.27, "reset_level": 0.66, "reward_slope": 0.95, "event_cost": 0.063},
+        {"drift": -0.08, "diffusion": 0.58, "discount": 0.79, "refractory": 0.22, "reset_level": 0.51, "reward_slope": 1.13, "event_cost": 0.057}
+      ],
+      "initial_boundaries": [-0.04, 0.07, -0.01],
+      "initial_positions": [0.63, 0.78, 0.59],
+      "speed_limits": [0.075, 0.09, 0.08],
+      "bias": [-0.1, 0.15, -0.07],
+      "call_weights": [0.41, 0.33, 0.45],
+      "risk_weights": [0.32, 0.29, 0.37],
+      "W": [[-0.08, 0.17, -0.06], [-0.12, 0.04, 0.13], [0.1, -0.09, -0.03]],
+      "input_amplitudes": [0.07, 0.065, 0.08],
+      "input_frequencies": [2.2, 3.1, 2.7],
+      "input_phases": [0.19, -0.24, 0.31]
+    }
+  ]
+}

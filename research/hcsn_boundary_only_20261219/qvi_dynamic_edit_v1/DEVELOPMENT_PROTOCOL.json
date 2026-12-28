@@ -1,0 +1,53 @@
+{
+  "schema": "hcsn.dynamic-event-edit.development.v1",
+  "classification": "development, not fresh qualification",
+  "seeds": [2026121907],
+  "model": "frozen qvi_dynamic_v1/qvi_dynamic.py",
+  "edited_parameters": "W only, all non-W parameters fixed",
+  "observation": "all-cell continuous event mass at every step plus known u,x0,b0",
+  "case_names": ["affine_minimum_change", "active_l1_budget", "genuine_noop", "all_weights_frozen", "inconsistent_retained_events", "impossible_zero_event", "missing_cell_events", "fullrank_retention_leaves_no_edit", "insufficient_l1_budget", "dynamic_sender_boundary_edit"],
+  "expected_acceptance": [true, true, true, false, false, false, false, false, false, true],
+  "development_revision_provenance": "First run preserved nine original cases. Before run two, add an actively varying sender-boundary trajectory case to close constant-message coverage; retain all original thresholds and cases.",
+  "expected_rejection_codes": {
+    "all_weights_frozen": "no_editable_coordinates",
+    "inconsistent_retained_events": "inconsistent_retained_events",
+    "impossible_zero_event": "event_outside_logit_domain",
+    "missing_cell_events": "input_or_numeric_failure",
+    "fullrank_retention_leaves_no_edit": "numerical_equality_conflict",
+    "insufficient_l1_budget": "numerical_minimum_l1_exceeds_budget"
+  },
+  "limits": {
+    "occupancy_floor": 1e-8,
+    "sigmoid_margin": 1e-7,
+    "constraint_tolerance": 1e-9,
+    "replay_tolerance": 1e-9,
+    "objective_tolerance": 1e-9,
+    "rank_relative_tolerance": 1e-12,
+    "rank_absolute_tolerance": 1e-12,
+    "qp_max_iterations": 300
+  },
+  "gates": {
+    "all_expected_outcomes": true,
+    "source_unchanged": true,
+    "input_not_mutated": true,
+    "exact_frozen_W_bits": true,
+    "canonical_non_W_unchanged": true,
+    "hard_row_l1_budget": true,
+    "each_candidate_segment_forward_calls": 1,
+    "bp_steps": 0,
+    "old_vs_new_full_trajectory_max_error": 1e-9,
+    "target_full_trajectory_max_error": 1e-9,
+    "affine_projection_delta_max_error": 1e-9,
+    "genuine_noop_all_W_bits": true,
+    "active_l1_calls_lp_qp_and_dual": true,
+    "minimum_teacher_target_effect_on_events": 1e-6,
+    "W_erasure_reconstruction_exact_bits": true,
+    "hidden_target_state_rejected": true,
+    "dynamic_sender_boundary_minimum_span": 1e-5,
+    "causal_first_two_event_tolerance": 1e-13,
+    "dynamic_target_minimum_event_effect": 1e-8
+  },
+  "preservation": "write source snapshot and protocol before generation; write every request before execution; retain all successes, rejections, unexpected exceptions, partial traces and timings",
+  "count_scope": "observation generation and setup costs separate from editing; failed frozen forward internal counts may be unavailable and are explicitly marked incomplete",
+  "not_claimed": ["all-roundoff certification", "machine formal proof", "arbitrary label training", "unique teacher recovery", "generalization", "BP speedup", "continuous-model convergence"]
+}

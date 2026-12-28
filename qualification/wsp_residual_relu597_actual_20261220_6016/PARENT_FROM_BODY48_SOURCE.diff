@@ -1,0 +1,93 @@
+--- original-qualified-body48-run_once.py
++++ source-only-residual597-run_once.py
+@@ -1,7 +1,7 @@
+-"""Bounded one-child supervisor for a new fixed-ray body geometry diagnostic."""
++"""Bounded one-child supervisor for a new saved-input residual597 capacity diagnostic."""
+ import hashlib,json,os,resource,signal,stat,subprocess,sys,time,traceback,zipfile
+ from pathlib import Path
+-KEY="wsp601614-gate4-fixed-ray-body-geometry-20261221-v1"
++KEY="wsp601614-saved597-residual-relu-capacity-20261221-v1"
+ MIB=1048576
+ def need(ok,why):
+     if not ok:raise ValueError(why)
+@@ -72,7 +72,7 @@
+              "owned unique output file")
+         need(st.st_size<=MIB,"one-MiB scientific/stream file cap")
+         raw=p.read_bytes();need(len(raw)==st.st_size,"stable output extent")
+-        total+=len(raw);need(total<=4*MIB and len(result)<64,"raw prefix envelope")
++        total+=len(raw);need(total<=10*MIB and len(result)<96,"raw prefix envelope")
+         result.append({"relative_path":str(p.relative_to(root)),**pin(raw)})
+     return result,total
+ def main():
+@@ -80,14 +80,14 @@
+     envelope_path=Path(sys.argv[1]);env_raw=envelope_path.read_bytes()
+     need(len(env_raw)<=MIB and pin(env_raw)["sha256"]==sys.argv[2],"frozen envelope")
+     env=json.loads(env_raw)
+-    need(env["scientific_key"]==KEY and env["schema"]=="gate4-body-geometry-envelope-v1",
++    need(env["scientific_key"]==KEY and env["schema"]=="residual597-envelope-v1",
+          "fixed scientific problem and supervisor schema")
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed Python")
+     need(env["limits"]=={"parent_cpu_soft":8,"parent_cpu_hard":10,
+         "parent_wall_seconds":60,"parent_AS_bytes":536870912,
+         "child_cpu_soft":7,"child_cpu_hard":8,"child_wall_seconds":15,
+         "child_AS_bytes":268435456,"child_FSIZE_bytes":1048576,"child_NOFILE":64,
+-        "worker_alarm_seconds":10,"raw_bytes":4194304,"archive_bytes":8388608,
++        "worker_alarm_seconds":10,"raw_bytes":10485760,"archive_bytes":16777216,
+         "affinity":[0],"nice":15},"literal non-escalating resource envelope")
+     need(0 in os.sched_getaffinity(0),"required available CPU0")
+     start_wall,start_cpu=time.monotonic_ns(),time.process_time_ns()
+@@ -95,7 +95,7 @@
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+     resource.setrlimit(resource.RLIMIT_CPU,(8,10))
+     resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
+-    resource.setrlimit(resource.RLIMIT_FSIZE,(8*MIB,8*MIB))
++    resource.setrlimit(resource.RLIMIT_FSIZE,(16*MIB,16*MIB))
+     resource.setrlimit(resource.RLIMIT_NOFILE,(96,96))
+     signal.signal(signal.SIGALRM,interrupt);signal.signal(signal.SIGXCPU,interrupt)
+     signal.alarm(60)
+@@ -112,10 +112,10 @@
+         "claim_semantics":"one launch maximum; failed or unknown claim is never reused",
+         "attempt_id":env["attempt_id"],"target_policy_sha256":env["target_policy_sha256"],
+         "source_only_until_this_claim":True}
+-    need(env["attempt_id"]=="body-geometry-v1" and env["target_policy_sha256"]=="c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b",
++    need(env["attempt_id"]=="residual-relu597-v1" and env["target_policy_sha256"]=="c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b",
+          "new fixed diagnostic and saved target identity")
+     space=os.statvfs(root.parent)
+-    need(space.f_bavail*space.f_frsize>=16*MIB,"complete raw/frozen/archive disk reserve")
++    need(space.f_bavail*space.f_frsize>=40*MIB,"complete raw/frozen/archive disk reserve")
+     create(claim,encoded(claim_payload),MIB)
+     root.mkdir(mode=0o700);work=root/"work";work.mkdir(mode=0o700)
+     scientific=work/"scientific";scientific.mkdir(mode=0o700)
+@@ -216,9 +216,11 @@
+     scientifically_complete=(returncode==0 and not timeout and not unknown
+         and type(result) is dict and result.get("key")==KEY
+         and result.get("science_completed") is True and result.get("passed") is True
+-        and result.get("status")=="BODY_RAY_GEOMETRY_REPORTED_NO_BODY_BUDGET_ADOPTED"
+-        and result.get("body_radius_squared") is None and result.get("budget_acceptance") is None)
+-    receipt={"schema":"gate4-body-geometry-process-v1","scientific_key":KEY,
++        and result.get("status")=="SAVED597_RESIDUAL_RELU_AND_ZERO_CONTROL_PASSED"
++        and result.get("counts",{}).get("gate_calls")==1198
++        and result.get("scientific_result",{}).get("candidate_rows")==597
++        and result.get("scientific_result",{}).get("control_rows")==597)
++    receipt={"schema":"residual597-process-v1","scientific_key":KEY,
+         "attempt_id":env["attempt_id"],"target_policy_sha256":env["target_policy_sha256"],
+         "physical_venue":"current-session normal local executor",
+         "provider_attestation":False,"child_launch_attempts":launch_attempts,
+@@ -240,7 +242,7 @@
+             need(not p.is_symlink(),"archive regular sources only")
+             if p.is_file():
+                 b=p.read_bytes();manifest.append({"name":str(p.relative_to(root)),**pin(b)})
+-        need(len(manifest)<=128 and sum(x["bytes"] for x in manifest)<=7*MIB,
++        need(len(manifest)<=192 and sum(x["bytes"] for x in manifest)<=15*MIB,
+              "complete raw+frozen archive input bound")
+         create(root/"OUTPUT_MANIFEST.json",encoded({"files":manifest,
+             "self_excluded":True,"archive_excluded":True}),MIB)
+@@ -251,7 +253,7 @@
+                     "unchanged archive input")
+                 z.writestr(item["name"],raw)
+             z.writestr("OUTPUT_MANIFEST.json",(root/"OUTPUT_MANIFEST.json").read_bytes())
+-        raw=target.read_bytes();need(len(raw)<=8*MIB,"archive size cap")
++        raw=target.read_bytes();need(len(raw)<=16*MIB,"archive size cap")
+         archive=pin(raw)
+         with zipfile.ZipFile(target,"r") as z:
+             expected={x["name"]:x for x in manifest}

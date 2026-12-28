@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.shared-head-exact-enumeration.protocol.v1",
+  "status": "FROZEN_NOT_EXECUTED",
+  "execution": "functions.exec JavaScript with exact BigInt integer arithmetic",
+  "source_sha256": "ac3801d3870e3bb090cc28cde455c384ac1f353da732a3d28e54c034d74dd41b",
+  "proof_commit": "ce044260eb2b8ae5c8d314943b2551a32e530017",
+  "proof_sha256": "8ce0fab0365aacffb56a7995f5fa765e2106b5ee87b1f33541ab743d1ad9fbe3",
+  "cases": [
+    {
+      "name": "separable",
+      "features": [
+        0,
+        -1,
+        1
+      ]
+    },
+    {
+      "name": "aliased",
+      "features": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "parameter_scale": 40,
+  "w_numerators": [
+    -20,
+    20
+  ],
+  "b_numerators": [
+    -28,
+    12
+  ],
+  "all_states_minimum_margin": "1/20",
+  "exact_grid_points": 3362,
+  "expected_hand_derived_results": [
+    {
+      "name": "separable",
+      "root_value": "7/10",
+      "minimum_l1": "7/20"
+    },
+    {
+      "name": "aliased",
+      "root_value": "1/10",
+      "minimum_l1": "0/1"
+    }
+  ],
+  "maximum_execution_attempts": 1,
+  "scientific_scope": "Two fixed mathematical controls; no actual checkpoint or Hepta world; no model capability claim.",
+  "reason_for_separate_execution": "Primary workspace offline; preserve original Python/SciPy protocol unchanged and unexecuted. This portable run checks exact algebra only, and does not claim the planned four MILP calls.",
+  "milp_calls": 0,
+  "neural_backward": 0,
+  "actual_model_forward": 0,
+  "randomness": 0,
+  "output": "Exact policy, occupancy, value and minimum-edit witnesses from complete grid."
+}

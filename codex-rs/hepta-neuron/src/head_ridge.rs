@@ -16,7 +16,9 @@ use codex_hepta_types::StableId;
 
 use crate::CellHeadError;
 use crate::CellHeadV1;
+use crate::HeadCharpolyPsdMomentsV1;
 use crate::HeadCongruenceMomentsV1;
+use crate::HeadExactPsdMomentsV1;
 use crate::HeadLearningContractV1;
 use crate::HeadLearningErrorV1;
 use crate::HeadPsdMomentSumV1;
@@ -207,7 +209,45 @@ pub fn compile_head_psd_sum_ridge_v1(
     )
 }
 
-// Only the four checked concrete types above can reach this private view.
+/// Solve the unchanged original objective after deterministic exact PSD admission.
+pub fn compile_head_exact_psd_ridge_v1(
+    moments: &HeadExactPsdMomentsV1,
+    prior: &CellHeadV1,
+    config: &HeadRidgeConfigV1,
+) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+    compile_ridge_moments(
+        RidgeMoments {
+            contract: moments.contract(),
+            sample_count: moments.sample_count(),
+            gram_q48: moments.gram_q48(),
+            rhs_q48: moments.rhs_q48(),
+            digest: moments.digest(),
+        },
+        prior,
+        config,
+    )
+}
+
+/// Solve the original objective after exact PSD verification without a witness.
+pub fn compile_head_charpoly_psd_ridge_v1(
+    moments: &HeadCharpolyPsdMomentsV1,
+    prior: &CellHeadV1,
+    config: &HeadRidgeConfigV1,
+) -> Result<HeadRidgeSolutionV1, HeadRidgeErrorV1> {
+    compile_ridge_moments(
+        RidgeMoments {
+            contract: moments.contract(),
+            sample_count: moments.sample_count(),
+            gram_q48: moments.gram_q48(),
+            rhs_q48: moments.rhs_q48(),
+            digest: moments.digest(),
+        },
+        prior,
+        config,
+    )
+}
+
+// Only the checked concrete types above can reach this private view.
 struct RidgeMoments<'a> {
     contract: &'a HeadLearningContractV1,
     sample_count: usize,

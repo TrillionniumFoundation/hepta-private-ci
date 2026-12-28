@@ -1,0 +1,39 @@
+{
+  "approval_sha256": "d9c275af27f893dc8396cf3548693b65b2faeab8a344524daabb323d6cd5a892",
+  "attempt": 1,
+  "automatic_retries": 0,
+  "budgets": {
+    "affinity_cores": 1,
+    "cleanup_wall_seconds": 2,
+    "parent_cpu_hard_seconds": 7,
+    "parent_cpu_soft_seconds": 5,
+    "subprocess_wall_seconds": 15,
+    "worker_address_space_bytes": 268435456,
+    "worker_cpu_hard_seconds": 6,
+    "worker_cpu_soft_seconds": 5
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/bootstrap.py",
+    "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/saved_output_reader.py",
+    "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+    "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587",
+    "/tmp/wsp601614-theta-paired-saved-output-execution-20261218-v1/RESULT.json",
+    "0"
+  ],
+  "envelope_sha256": "655c015242cd028ca1248a83c449c959be73299d96115974ef17f2b5c3f134a3",
+  "launch_error": null,
+  "limit_scope": "CPU and address-space limits are per process; parent separately bounded.",
+  "new_model_forward": 0,
+  "new_optimizer": 0,
+  "pid": 5,
+  "protocol_sha256": "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587",
+  "returncode": 0,
+  "schema": "theta.saved-output.audit.execution-receipt.v1",
+  "timed_out": false,
+  "wall_seconds_from_popen_stage": 0.8853491240006406,
+  "worker_result_exists": true,
+  "worker_sha256": "4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3"
+}

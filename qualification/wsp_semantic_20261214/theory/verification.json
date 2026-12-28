@@ -1,0 +1,132 @@
+{
+  "prefix_identity_count": 2736,
+  "same_sum_example": {
+    "objective": "bounded_instant",
+    "rewards": [
+      [
+        "-4",
+        "4",
+        "4"
+      ],
+      [
+        "209/64",
+        "0",
+        "0"
+      ]
+    ],
+    "sum": "209/64",
+    "utilities": [
+      "-1/4",
+      "209/64"
+    ]
+  },
+  "model": {
+    "root_exact": "481/640",
+    "root_float": 0.7515625,
+    "history_states": 4044,
+    "continuation_panels": 18,
+    "points": 463,
+    "max_hidden_units": 7,
+    "credit_examples": [
+      {
+        "a": -5,
+        "q": [
+          "-4",
+          "-4",
+          "-149/40"
+        ],
+        "action": -1
+      },
+      {
+        "a": 0,
+        "q": [
+          "0",
+          "3/10",
+          "-51/80"
+        ],
+        "action": 1
+      },
+      {
+        "a": 4,
+        "q": [
+          "4",
+          "29/8",
+          "239/80"
+        ],
+        "action": 0
+      }
+    ],
+    "fp32_observed_max": 9.5367431640625e-07,
+    "fp32_uniform_bound_max": 1.6421049445007846e-05,
+    "fp32_distinct_decisions": 16,
+    "fp32_max_value_regret": 0.0
+  },
+  "native_binary64_to_binary32_midpoint_checks": 4,
+  "legal_credit_aliasing": {
+    "objective": "bounded_instant",
+    "credits": [
+      {
+        "a": -2,
+        "q": [
+          "-2",
+          "-15751/8000",
+          "-15279/8000"
+        ],
+        "action": -1
+      },
+      {
+        "a": 0,
+        "q": [
+          "0",
+          "249/8000",
+          "-399/8000"
+        ],
+        "action": 1
+      },
+      {
+        "a": 4,
+        "q": [
+          "4",
+          "29861/8000",
+          "37/10"
+        ],
+        "action": 0
+      }
+    ],
+    "optimal_value": "1697/2400",
+    "credit_blind_value": "2/3",
+    "unavoidable_regret": "97/2400"
+  },
+  "legal_global_representation_gap": {
+    "full_state_optimum": "1697/2400",
+    "credit_blind_optimum": "2/3",
+    "regret": "97/2400",
+    "fixed_action_matrix": [
+      [
+        "0",
+        "249/8000",
+        "-399/8000"
+      ],
+      [
+        "2/3",
+        "14359/24000",
+        "6961/12000"
+      ],
+      [
+        "-2/3",
+        "-7111/12000",
+        "-14797/24000"
+      ]
+    ],
+    "action_order": [
+      0,
+      1,
+      -1
+    ]
+  },
+  "preclipped_model": {
+    "root_exact": "99/128",
+    "root_float": 0.7734375,
+    "history_states": 282
+  }
+}

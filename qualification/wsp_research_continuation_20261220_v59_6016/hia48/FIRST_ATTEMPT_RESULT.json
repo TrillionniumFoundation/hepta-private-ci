@@ -1,0 +1,93 @@
+{
+  "all_domain_machine_refinement_proved": false,
+  "bounded_inverse_add64_finite_cases_qualified": false,
+  "bounded_inverse_add64_source_implemented": true,
+  "counts": {
+    "assembly_intents": 1,
+    "assembly_returns": 1,
+    "compile_intents": 1,
+    "compile_returns": 1,
+    "emit_intents": 2,
+    "emit_returns": 2,
+    "fixture_factory_intents": 1,
+    "fixture_factory_returns": 0,
+    "linker_process_intents": 2,
+    "private_helper_calls": 0,
+    "reference_bisection_comparisons": 0,
+    "reference_intents": 0,
+    "reference_returns": 0,
+    "reference_workspace_bookkeeping_divmod": 0,
+    "target_intents": 0,
+    "target_libraries_loaded": 0,
+    "target_returns": 0,
+    "verify_intents": 3,
+    "verify_returns": 3
+  },
+  "error": {
+    "message": "pack expected 8 items for packing (got 7)",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/601614ff46a5/hia_v57_recovery/inverse_add_execution_preparation_v1/source/qualify_inverse_add64.py\", line 255, in main\n    cases = factory.make_cases(literals.ACCEPTED, literals.REJECTED)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/601614ff46a5/hia_v57_recovery/inverse_add_execution_preparation_v1/source/case_factory.py\", line 14, in make_cases\n    seed=struct.pack('<8Q',0x0031563436414948,1,64,0x3ff0000000000000,0,0,0)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nstruct.error: pack expected 8 items for packing (got 7)\n",
+    "type": "error"
+  },
+  "evidence_before_result": {
+    "BUILD_RESULT.json": {
+      "bytes": 5524,
+      "sha256": "26a17f4efed90232191a66fa4a4615592f5888579853fe425920f9be4dfe0dea"
+    },
+    "EVENTS.jsonl": {
+      "bytes": 2080,
+      "sha256": "35c4df3495b9186b69f5dac12363002319ee8d1e9cf345a97d4d9af535395ddf"
+    },
+    "INVERSE_ADD64.so": {
+      "bytes": 46952,
+      "sha256": "ec92e22245338bfbed1837743bebb6ea8ab7b412e11458a252d9bdfcf20d4fa4"
+    },
+    "LINK_COMMANDS.json": {
+      "bytes": 3295,
+      "sha256": "b97fc23861a30a63893d8c82d72c26f003e2e5b2bbd22ab2c9b6fbc53f86189a"
+    },
+    "MACHINE_OBJECT.o": {
+      "bytes": 34904,
+      "sha256": "01cb77e6c5edc78bd8fe49799aa4caef0b64849fd4f9106899f785cf8ecad6c3"
+    },
+    "MACHINE_TEXT.bin": {
+      "bytes": 33047,
+      "sha256": "f2d3d1f3643274f046c038a5ba7ee0acc991b23c746534a41c572fc0b4d7bbcb"
+    },
+    "PREFLIGHT.json": {
+      "bytes": 39915,
+      "sha256": "64e33e8459dc3c3e2727c3e4263330e7cd7a6a0d8e472a60a179d1b1fb3c6f44"
+    },
+    "PROGRAM_CORE.json": {
+      "bytes": 80745,
+      "sha256": "f168dfe3d4c7d70753ba0d6238700848ec10fa6edbcb447058212603070415e3"
+    }
+  },
+  "finite_cases_only": true,
+  "host_buffer_counts": null,
+  "input_preflight_completed": 165,
+  "intent_without_return_is_unknown_not_a_completed_call": true,
+  "live_provider_activated": false,
+  "model_or_dp_calls": 0,
+  "passed": false,
+  "poisoned_outputs": [],
+  "schema": "hepta.wsp.inverse-add64-48.functional.v1",
+  "scientific_key": "wsp601614-hia-inverse-add64-48-20261221-v1",
+  "timing": {
+    "assembly_cpu_ns": 35138828,
+    "assembly_wall_ns": 37603016,
+    "compile_including_internal_emit_cpu_ns": 59775988,
+    "compile_including_internal_emit_wall_ns": 143597358,
+    "explicit_emit_cpu_ns": 73558694,
+    "explicit_emit_wall_ns": 77474075,
+    "fixture_factory_cpu_ns": 0,
+    "fixture_factory_wall_ns": 0,
+    "reference_cpu_ns": 0,
+    "reference_wall_ns": 0,
+    "target_cpu_ns": 0,
+    "target_wall_ns": 0,
+    "worker_cpu_ns": 422480240,
+    "worker_wall_ns": 527043353
+  },
+  "timing_scope": "instrumented synchronous calls overlap worker phase; worker phase starts after bootstrap; supervisor wait4 retains whole child lifetime",
+  "universal_machine_refinement_proved": false
+}

@@ -1,0 +1,55 @@
+14077: 2026-12-23T22:56:02.4395549Z         PASS [   0.004s] codex-utils-yaml tests::scalar_resolution_keeps_yaml12_and_number_rendering
+14078: 2026-12-23T22:56:02.4442885Z         PASS [   0.229s] codex-tui::manager_dependency_regression tui_runtime_source_does_not_depend_on_manager_escape_hatches
+14079: 2026-12-23T22:56:02.4476929Z   TRY 1 FAIL [   0.008s] codex-v8-poc tests::sandbox_feature_matches_linked_v8
+14080: 2026-12-23T22:56:02.4477672Z   stdout ───
+14081: 2026-12-23T22:56:02.4477792Z 
+14082: 2026-12-23T22:56:02.4477869Z     running 1 test
+14083: 2026-12-23T22:56:02.4478110Z     test tests::sandbox_feature_matches_linked_v8 ... FAILED
+14084: 2026-12-23T22:56:02.4478352Z 
+14085: 2026-12-23T22:56:02.4478422Z     failures:
+14086: 2026-12-23T22:56:02.4478524Z 
+14087: 2026-12-23T22:56:02.4478592Z     failures:
+14088: 2026-12-23T22:56:02.4478795Z         tests::sandbox_feature_matches_linked_v8
+14089: 2026-12-23T22:56:02.4479178Z 
+14090: 2026-12-23T22:56:02.4479333Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+14091: 2026-12-23T22:56:02.4479528Z 
+14092: 2026-12-23T22:56:02.4479594Z   stderr ───
+14093: 2026-12-23T22:56:02.4479658Z 
+14094: 2026-12-23T22:56:02.4479819Z     thread 'tests::sandbox_feature_matches_linked_v8' (207152) panicked at v8-poc/src/lib.rs:71:9:
+14095: 2026-12-23T22:56:02.4480076Z     assertion failed: `(left == right)`
+14096: 2026-12-23T22:56:02.4480181Z 
+14097: 2026-12-23T22:56:02.4480237Z     Diff < left / right > :
+14098: 2026-12-23T22:56:02.4480368Z     <true
+14099: 2026-12-23T22:56:02.4480471Z     >false
+14102: 2026-12-23T22:56:02.4480662Z     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+14103: 2026-12-23T22:56:02.4480904Z 
+14104: 2026-12-23T22:56:02.4485507Z    RETRY 2/2 [         ] codex-v8-poc tests::sandbox_feature_matches_linked_v8
+14105: 2026-12-23T22:56:02.4528091Z   TRY 2 FAIL [   0.004s] codex-v8-poc tests::sandbox_feature_matches_linked_v8
+14106: 2026-12-23T22:56:02.4528969Z   stdout ───
+14107: 2026-12-23T22:56:02.4529195Z 
+14108: 2026-12-23T22:56:02.4529381Z     running 1 test
+14109: 2026-12-23T22:56:02.4529770Z     test tests::sandbox_feature_matches_linked_v8 ... FAILED
+14110: 2026-12-23T22:56:02.4530139Z 
+14111: 2026-12-23T22:56:02.4530315Z     failures:
+14112: 2026-12-23T22:56:02.4530544Z 
+14113: 2026-12-23T22:56:02.4530741Z     failures:
+14114: 2026-12-23T22:56:02.4531052Z         tests::sandbox_feature_matches_linked_v8
+14115: 2026-12-23T22:56:02.4531338Z 
+14116: 2026-12-23T22:56:02.4531819Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+14117: 2026-12-23T22:56:02.4532248Z 
+14118: 2026-12-23T22:56:02.4532492Z   stderr ───
+14119: 2026-12-23T22:56:02.4532702Z 
+14120: 2026-12-23T22:56:02.4533056Z     thread 'tests::sandbox_feature_matches_linked_v8' (207155) panicked at v8-poc/src/lib.rs:71:9:
+14121: 2026-12-23T22:56:02.4533886Z     assertion failed: `(left == right)`
+14122: 2026-12-23T22:56:02.4534152Z 
+14123: 2026-12-23T22:56:02.4534345Z     Diff < left / right > :
+14124: 2026-12-23T22:56:02.4534657Z     <true
+14125: 2026-12-23T22:56:02.4534923Z     >false
+14152: 2026-12-23T22:56:03.3749986Z      Summary [ 285.164s] 5280 tests run: 5279 passed (1 slow, 1 flaky), 1 failed, 15901 skipped
+14153: 2026-12-23T22:56:03.3750361Z    FLAKY 2/2 [   0.211s] codex-core unified_exec::tests::terminating_initial_exec_command_rechecks_initial_response_state
+14154: 2026-12-23T22:56:03.3750848Z   TRY 2 FAIL [   0.004s] codex-v8-poc tests::sandbox_feature_matches_linked_v8
+14155: 2026-12-23T22:56:03.5012166Z error: test run failed
+14156: 2026-12-23T22:56:03.6399506Z error: recipe `test` failed on line 89 with exit code 100
+14157: 2026-12-23T22:56:04.1349008Z {"after": {"commit": "b86253c338c667d1af2eb07abaa58a70be4b9da7", "dirty": false, "parents": ["555b6055d7ff17abf1e503821dd95f9839213511"], "tree": "09f4ebf1346b712343c913781b888913d0ecf890"}, "base_sha": "8ff72549f6972c29fa4466e1b77be918ad353b83", "before": {"commit": "b86253c338c667d1af2eb07abaa58a70be4b9da7", "dirty": false, "parents": ["555b6055d7ff17abf1e503821dd95f9839213511"], "tree": "09f4ebf1346b712343c913781b888913d0ecf890"}, "command": ["python3", "scripts/hepta_ci_dependencies.py", "--base", "8ff72549f6972c29fa4466e1b77be918ad353b83", "--tested", "b86253c338c667d1af2eb07abaa58a70be4b9da7", "--shard-count", "4", "--shard-index", "2", "--output", "/home/runner/work/_temp/cargo-impact.json", "--run"], "command_exit_code": 100, "elapsed_seconds": 1974.5727848790002, "error": "required tests were not observed passing", "exit_code": 100, "finished_at": "2026-12-23T22:56:04.094977+00:00", "job": "hepta-scoped", "lane": "source-head", "log_bytes": 3361198, "log_file": "impact-test.json.8250f2bc5b214d138d669ec8f385a073.log", "log_sha256": "213cea0bbc654b91f9007fcdabe25dd77644e8ae34ee23a551ddbadfda5a4789", "minimum_tests": 0, "observed_failed_tests": 1, "observed_passed_tests": 5279, "output_limit_exceeded": false, "returncode": 100, "run_attempt": "1", "run_id": "51451863731", "schema_version": 1, "source_sha": "b86253c338c667d1af2eb07abaa58a70be4b9da7", "started_at": "2026-12-23T22:23:09.522383+00:00", "status": "failed", "tested_sha": "b86253c338c667d1af2eb07abaa58a70be4b9da7", "timed_out": false, "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"}
+14158: 2026-12-23T22:56:04.2125738Z ##[error]Process completed with exit code 100.
+14159: 2026-12-23T22:56:04.2448068Z ##[group]Run python3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$RUNNER_TEMP/scoped-disk-after-tests.json"

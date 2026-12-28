@@ -188,3 +188,37 @@ impl AgentdIntelligenceProductRunnerV1 {
         Ok((result?, context))
     }
 }
+
+impl AgentdIntelligenceProductRunnerV1 {
+    pub(crate) async fn build_host_cell_preparation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        identity: AgentdIdentity,
+        record: RunStartRecordV1,
+        context: crate::AgentdIntelligenceInvocationContextV1,
+    ) -> Result<Option<super::CellPreparationV1>, AgentdError> {
+        context.require_record(&record)?;
+        let deadline = context.deadline();
+        let worker_context = context.clone();
+        let worker_record = record.clone();
+        let result = self.run_owner_work_until(deadline, move || {
+            let build = || {
+                worker_context.require_record(&worker_record)?;
+                let cell = match provider.canonical_neural_profile() {
+                    crate::AgentdCanonicalNeuralProfileV1::SuppliedSparse => None,
+                    crate::AgentdCanonicalNeuralProfileV1::CommittedCell => {
+                        let stage = provider.canonical_cell_stage_v3(&identity, &worker_record)?;
+                        let expected_scopes = stage.scopes();
+                        let selected_evaluation = provider.selected_evaluation(&identity, &worker_record)?;
+                        Some(super::CellPreparationV1 { stage, expected_scopes, selected_evaluation, predecision: None })
+                    }
+                };
+                worker_context.require_record(&worker_record)?;
+                Ok::<_, AgentdError>(cell)
+            };
+            Ok(build())
+        }).await.map_err(invocation_error)?;
+        context.require_record(&record)?;
+        result
+    }
+}

@@ -1,0 +1,13 @@
+--- original/ENTRY
++++ continuation/ENTRY
+@@ -3,8 +3,8 @@
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ KEY="wsp601614-belief49-protected2271-qp-20261220-v1"
+-PROTOCOL_SHA="d767e0ab94de7a0e06bc4bcdc0456f8daa336d7c6bf0165ab42e343691de58cb"
+-WORKER_SHA="bea5ce74f93b5bc0d3950c70aaa20565bfe6d89d36e7dab65c434623a9643161"
++PROTOCOL_SHA="f494642dd9a177954056719f3dafd9eab91c9fa7fc02c5a57da48b8c2741ab31"
++WORKER_SHA="97aac9f13845a1ea6b991469c027dc7eca2ba69e6c2953311ea42f7e9b78f73d"
+ def need(v,m):
+  if not v:raise ValueError(m)
+ def sha(b):return hashlib.sha256(b).hexdigest()

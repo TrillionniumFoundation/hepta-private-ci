@@ -1,0 +1,121 @@
+{
+  "parts": {
+    "assess": {
+      "correct": 469,
+      "dialogues": 977,
+      "nonempty": 2963,
+      "proposals": 2166
+    },
+    "calibrate": {
+      "correct": 241,
+      "dialogues": 488,
+      "nonempty": 1472,
+      "proposals": 1116
+    },
+    "train": {
+      "correct": 539,
+      "dialogues": 1017,
+      "nonempty": 3027,
+      "proposals": 2236
+    }
+  },
+  "passed": false,
+  "policies": {
+    "linear": {
+      "assessment": {
+        "actual_nonempty": 2963,
+        "correct": 204,
+        "empty_truth": 0,
+        "extra": 1,
+        "lower": [
+          0.8617511520737328,
+          0.06010016694490818
+        ],
+        "net": 116,
+        "nonempty": 204,
+        "passed": false,
+        "point": false,
+        "precision": 0.9026548672566371,
+        "proposals": 226,
+        "random_net": -659.3231763619575,
+        "recall": 0.06884913938575768,
+        "unknown_truth": 3,
+        "withheld": 1940,
+        "wrong": 22
+      },
+      "calibration": {
+        "max_recall": 0.06385869565217392,
+        "proposals": 110
+      },
+      "oracle_threshold": {
+        "max_recall": 0.08774890313871077,
+        "proposals": 325
+      },
+      "width": 56
+    },
+    "products": {
+      "assessment": {
+        "actual_nonempty": 2963,
+        "correct": 240,
+        "empty_truth": 2,
+        "extra": 0,
+        "lower": [
+          0.8603769335373109,
+          0.0705603290709915
+        ],
+        "net": 132,
+        "nonempty": 238,
+        "passed": false,
+        "point": false,
+        "precision": 0.898876404494382,
+        "proposals": 267,
+        "random_net": -778.9349030470914,
+        "recall": 0.08032399595005063,
+        "unknown_truth": 0,
+        "withheld": 1899,
+        "wrong": 27
+      },
+      "calibration": {
+        "max_recall": 0.08355978260869565,
+        "proposals": 147
+      },
+      "oracle_threshold": {
+        "max_recall": 0.09854876814039824,
+        "proposals": 376
+      },
+      "width": 1596
+    },
+    "simple": {
+      "assessment": {
+        "actual_nonempty": 2963,
+        "correct": 0,
+        "empty_truth": 0,
+        "extra": 0,
+        "lower": [
+          0.0,
+          0.0
+        ],
+        "net": 0,
+        "nonempty": 0,
+        "passed": false,
+        "point": false,
+        "precision": 0.0,
+        "proposals": 0,
+        "random_net": -0.0,
+        "recall": 0.0,
+        "unknown_truth": 0,
+        "withheld": 2166,
+        "wrong": 0
+      },
+      "calibration": {
+        "max_recall": 0.0,
+        "proposals": 0
+      },
+      "oracle_threshold": {
+        "max_recall": 0.01349983125210935,
+        "proposals": 50
+      },
+      "width": 3
+    }
+  }
+}

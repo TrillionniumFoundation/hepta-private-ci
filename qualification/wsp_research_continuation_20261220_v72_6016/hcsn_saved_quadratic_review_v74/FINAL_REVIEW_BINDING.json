@@ -1,0 +1,44 @@
+{
+  "schema": "independent-saved-quadratic-source-review-v74",
+  "verdict": "PASS_AFTER_SOURCE_IDENTITY_AND_AGGREGATE_CLOSURE",
+  "sources": [
+    {
+      "name": "analyze_saved_quadratics.py",
+      "initial_bytes": 7182,
+      "initial_sha256": "5beebe6b01f8dfb3b98fcd4168e497873e67ce18ac91e4bf5ca6897294032a56",
+      "revised_bytes": 8438,
+      "revised_sha256": "b2a509e4f45c14d1d429074cc11f68a90a5b6bb3166d275eb7c3498141878fd0"
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "initial_bytes": 2158,
+      "initial_sha256": "4d62a61f6365847f98db8366871efa0105edc3f635e7a787d9e952ab4c299700",
+      "revised_bytes": 2293,
+      "revised_sha256": "5d4129481253440a100b97149c5c23c372334aa2ea4f19f69818fc581f14b1b3"
+    }
+  ],
+  "archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+  "source_ast_parse": "passed_without_execution",
+  "reviewed_changes": [
+    "ZipFile consumes BytesIO of hash-checked raw",
+    "exact per-scale four-cell averages",
+    "exact anchor-to-ridge and ridge-to-floor differences",
+    "unconstrained coefficients retained",
+    "positive gain constraint excess and anchor fractions",
+    "anchor and fitted dimension assertions",
+    "SIGXCPU catchable handler",
+    "hard-failure-prefix guarantee qualified"
+  ],
+  "mathematics": {
+    "objective": "(c^T G c - 2 h^T c + y_square)/n",
+    "active_lower_bound_stationarity_sign": "G c - h >= 0",
+    "free_stationarity": "G c - h = 0",
+    "strict_convexity": "exact symmetric positive definite G via LDL and reconstruction",
+    "scope": "stored binary64 quadratic only; no exact-row or free-rollout guarantee"
+  },
+  "new_linear_solves": 0,
+  "actual_floor_computations": 0,
+  "model_executions": 0,
+  "parameter_writes": 0,
+  "nonblocking_note": "SIGXCPU currently uses same 60-second wall budget exception text as SIGALRM; distinguish signal if any timeout is actually observed."
+}

@@ -1,0 +1,106 @@
+--- published_v2/run_realize.py
++++ scalar_center/run_realize.py
+@@ -1,4 +1,4 @@
+-"""One frozen, bounded actual terminal-row realization attempt.
++"""One frozen, bounded posthoc scalar-center realization attempt.
+ 
+ Only retained development data, fixed CB-v2 targets, and a private parameter
+ image are used. No encoder, first-layer call, gradient, new law, live write,
+@@ -25,7 +25,7 @@
+                "qualify.py","PROTOCOL.json","policy_core.py","retained_io.py",
+                "resume_ir.py","CB_V2_PROTOCOL.json","CB_V2_SOURCE_LOCK.json",
+                "qual_projection.py","qual_route_t6.py","qual_terminal_substitution.py",
+-               "qual_objective.py")
++               "qual_objective.py", "scalar_center.py", "SCALAR_PROTOCOL.json", "qualify_scalar.py")
+ 
+ def need(ok,message):
+     if not ok:raise ValueError(message)
+@@ -100,6 +100,7 @@
+     core=module("realize_core",files["realize_core.py"],HERE/"realize_core.py")
+     adapter=module("realize_io",files["realize_io.py"],HERE/"realize_io.py")
+     shadow=module("owned_shadow",files["owned_shadow.py"],HERE/"owned_shadow.py")
++    center=module("scalar_center",files["scalar_center.py"],HERE/"scalar_center.py")
+     protocol=io.parse(files["PROTOCOL.json"]);cb=io.parse(files["CB_V2_PROTOCOL.json"])
+     need(identity(files["CB_V2_PROTOCOL.json"])==protocol["target"]["protocol"]
+          and identity(files["CB_V2_SOURCE_LOCK.json"])==protocol["target"]["source_lock"],
+@@ -113,11 +114,15 @@
+          {n:identity(files[n])["sha256"] for n in CODE_BINDINGS}
+          and q["scientific_input_files_read"]==0 and q["actual_model_calls"]==0,
+          "actual source-bound constructed qualification")
++    scalar_protocol=io.parse(files["SCALAR_PROTOCOL.json"])
+     need(F(protocol["method"]["real_margin_exact"])==core.MARGIN
+-         and F(protocol["method"]["proposal_margin_exact"])==core.PROPOSAL_MARGIN
+-         and tuple(protocol["method"]["checkpoints"])==core.CHECKPOINTS
+-         and protocol["method"]["sweeps"]==core.CHECKPOINTS[-1],
+-         "exact frozen solver parameters")
++         and F(scalar_protocol["required_exact_margin"])==core.MARGIN
++         and scalar_protocol["candidate_limit"]==1
++         and scalar_protocol["mutable_F64_word"]==4323
++         and scalar_protocol["protected_words"]==4323
++         and scalar_protocol["source_core_sha256"]==identity(files["realize_core.py"])["sha256"]
++         and scalar_protocol["frozen_target_complete"]==protocol["target"]["complete"],
++         "exact frozen single-bias center contract")
+     exe=protocol["execution"]
+     need(sys.version_info[:3]==(3,12,16) and sys.byteorder=="little","fixed ROG Python")
+     original=io.source_bundle(cb["original_source"]["directory"],cb)
+@@ -202,7 +207,7 @@
+             "source_head":identity(original_head),"active_classes":len(ids),
+             "hidden48_identity":identity(common.canonical(hidden_document["active_classes"])),
+             "inactive_T6_actions_free":True,"independent_original_law_admission":64})
+-        arms=[];success=False;row_result=None
++        arms=[];success=False
+         def execute(name,coordinates,bias_only,primal):
+             check()
+             raw=core.serialize(original_head,coordinates,bias_only=bias_only)
+@@ -238,21 +243,13 @@
+                      "production_adoption":False}
+             arms.append(summary)
+             return result["status"]=="ACTUAL_F64_WEIGHT_WITNESS_OF_EXACT_COMMON_POLICY_OPTIMUM"
+-        phase="original scalar-bias real interval"
+-        scalar=core.bias_interval(problem)
+-        e.save("private/SCALAR_REAL_INTERVAL.json",scalar)
++        phase="one exact posthoc scalar Chebyshev proposal"
++        scalar=center.propose(core,problem)
++        e.save("private/SCALAR_CENTER_PROPOSAL.json",scalar)
++        cost["scalar_center_closed_form_proposals"]=1
+         if scalar["candidate"] is not None:
+-            phase="actual scalar candidate apply/forward/root/inverse"
+-            success=execute("ORIGINAL_BIAS_ONLY",scalar["candidate"],True,scalar["admission"])
+-        if not success:
+-            phase="finite49-dimensional convex proposal"
+-            def emit(record):e.save("private/qp/checkpoint_"+str(record["sweep"]).zfill(4)+".json",record)
+-            row_result=core.solve(np,problem,emit,check)
+-            e.save("private/ROW_PROPOSAL.json",row_result)
+-            cost["closed_form_dual_coordinate_updates"]=row_result["coordinate_updates"]
+-            if row_result["candidate"] is not None:
+-                phase="actual49-word candidate apply/forward/root/inverse"
+-                success=execute("NEW49_ROW_BALL",row_result["candidate"],False,row_result["admission"])
++            phase="one scalar candidate apply/full4x48/root/inverse"
++            success=execute("CHEBYSHEV_SINGLE_BIAS",scalar["candidate"],True,scalar["exact_admission"])
+         modules["projection"].verify_prepared(prepared)
+         need(identity(common.canonical(parent))==modules["projection"].PARENT,
+              "complete original parent object unmodified")
+@@ -264,17 +261,19 @@
+         need(before==after,"exact original numerical runtime unchanged")
+         e.save("NUMERIC_PROFILE_AFTER.json",after)
+         check()
+-        result={"schema":"hepta.wsp.r22.terminal-weight-realization.result.v1",
+-                "status":"ACTUAL_F64_TERMINAL_OPTIMUM_WITNESS" if success else "WEIGHT_REALIZATION_UNRESOLVED",
++        result={"schema":"hepta.wsp.r22.terminal-scalar-center.result.v1",
++                "status":"ACTUAL_F64_SCALAR_TERMINAL_OPTIMUM_WITNESS" if success else "SCALAR_CENTER_UNRESOLVED",
+                 "source_lock":package_pin,"protocol":identity(files["PROTOCOL.json"]),
+                 "source_head":identity(original_head),"target_v2_complete":protocol["target"]["complete"],
+                 "target_active_assignment":target["active_assignment_identity"],
+                 "scalar_interval_status":scalar["status"],
+-                "expanded_row_status":"SKIPPED_NARROWER_SCALAR_ALREADY_REALIZES_OPTIMUM" if row_result is None else row_result["status"],
++                "expanded_row_status":"NOT_PART_OF_THIS_FROZEN_SINGLE_BIAS_EXPERIMENT",
+                 "serialized_actual_arms":arms,
+                 "actual_shared_weight_witness":success,
+                 "minimum_norm_global_optimality_claimed":False,
+-                "new_family_distinct_from_original_bias_profile":True,
++                "new_family_distinct_from_original_bias_profile":False,
++                "posthoc_after_original_boundary_failure_and_NEW49_success":True,
++                "single_bias_candidate_limit":1,
+                 "all_physical_F64_parameter_infeasibility_claimed":False,
+                 "original_encoder_or_first_layer_calls":0,"backprop_calls":0,
+                 "gradient_training_steps":0,"new_graph_or_DP_or_occupancy_calls":0,

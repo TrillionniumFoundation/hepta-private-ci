@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.wsp.alter-aggregate-independent-review.v1",
+  "source_sha256": "6e8fbf40846ccbfdd5c35149daa32e795aa50fd4eb0cd437165fb42dc70c118b",
+  "audited_result_sha256": "6f96feb2f3f83798b5a4f6e25da93bbf7e7623b4acdd7126b2405d7f411a1f03",
+  "selection_sha256": "61d57a6ccc69380ad5924b1dfac7f7c7fbbd829eaa3ee269e908bec3f059a788",
+  "scope": "Public raw-scorer aggregate consistency; not an independent rerun of private logits or matrices, and not the full deployed post-calibrated pipeline.",
+  "reported_output_scope": "Raw price scorer before deployed posterior calibration.",
+  "deployed_post_calibrator_evaluated": false,
+  "candidates": 72,
+  "B_C_selection_reconstructions": 14,
+  "physical_teacher_KL_formula_checks": 144,
+  "selection_snapshot_serialization_reproduced": true,
+  "all_candidate_source_restore_hashes_match": true,
+  "maximum_teacher_KL_to_bound_ratio": 0.2843165389862193,
+  "maximum_rank_floor_float_discrepancy": 6.402842700481415e-09,
+  "maximum_scalar_fixed_free_row_difference": 1.2221335055073723e-12,
+  "first_layer_subspace_proxy_gaps": [
+    {
+      "strength": 0.1,
+      "fixed_minus_free": 2.707048452066374e-07,
+      "naive_minus_free": 1.430968188742554e-05,
+      "rank_tail": 1.2653360856089814e-07
+    },
+    {
+      "strength": 0.3,
+      "fixed_minus_free": 1.954088702404988e-06,
+      "naive_minus_free": 3.93784946481901e-05,
+      "rank_tail": 9.76804191600743e-07
+    },
+    {
+      "strength": 1.0,
+      "fixed_minus_free": 1.246634792551049e-05,
+      "naive_minus_free": 7.71112381698913e-05,
+      "rank_tail": 8.164751201816258e-06
+    },
+    {
+      "strength": 3.0,
+      "fixed_minus_free": 4.58447993878508e-05,
+      "naive_minus_free": 0.00012595297266670968,
+      "rank_tail": 4.589452355134653e-05
+    },
+    {
+      "strength": 10.0,
+      "fixed_minus_free": 0.00012849322774854954,
+      "naive_minus_free": 0.0002206312665293808,
+      "rank_tail": 0.00024222466473936309
+    }
+  ],
+  "best_of_60_common_proxy_arms": {
+    "id": "old_free_rank_first_s0.1",
+    "C": {
+      "n": 208,
+      "hits": 42,
+      "nll_day": 2.988910231624282,
+      "nll_row": 3.0035218090339026,
+      "brier": 1.0965224888664706
+    }
+  },
+  "all_60_common_proxy_arms_have_worse_C_NLL_than_new": true,
+  "max_conditional_normal_residual_estimate": 1.3849985587887587e-12,
+  "max_conditional_parameter_quantization_proxy_gap": 3.030553585858797e-11,
+  "max_quantization_identity_difference": 1.8472747596551305e-14,
+  "max_machine_vs_real_proxy_MSE_difference": 1.3342665556415056e-05,
+  "MSE_difference_is_not_a_pointwise_machine_logit_error_bound": true,
+  "selected_readouts": [
+    {
+      "id": "original",
+      "candidate_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "B_guard_hits": 8,
+      "B": {
+        "n": 200,
+        "hits": 8,
+        "nll_day": 2.3311896601795725,
+        "nll_row": 2.33627193968885,
+        "brier": 0.994317346911718
+      },
+      "C": {
+        "n": 208,
+        "hits": 5,
+        "nll_day": 2.305589995091519,
+        "nll_row": 2.3044373339332584,
+        "brier": 0.9816515421189833
+      },
+      "F": {
+        "n": 426,
+        "hits": 17,
+        "nll_day": 2.284818222098913,
+        "nll_row": 2.2894401937603583,
+        "brier": 0.9783611108793994
+      }
+    },
+    {
+      "id": "new",
+      "candidate_sha256": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7",
+      "B_guard_hits": 1,
+      "B": {
+        "n": 200,
+        "hits": 84,
+        "nll_day": 1.4693297395002844,
+        "nll_row": 1.4653894532936038,
+        "brier": 0.7312149722414348
+      },
+      "C": {
+        "n": 208,
+        "hits": 84,
+        "nll_day": 1.4947141739540692,
+        "nll_row": 1.514665409598006,
+        "brier": 0.7446569391190896
+      },
+      "F": {
+        "n": 426,
+        "hits": 215,
+        "nll_day": 1.447847081350362,
+        "nll_row": 1.3928506406005303,
+        "brier": 0.6797489093471194
+      }
+    },
+    {
+      "id": "conditional_new_first_s0.1",
+      "candidate_sha256": "d43abe09e8782754da389cba07e2291af2034f530b02ecb72e476ba8effb7e79",
+      "B_guard_hits": 1,
+      "B": {
+        "n": 200,
+        "hits": 84,
+        "nll_day": 1.4634002469735334,
+        "nll_row": 1.4596805318844852,
+        "brier": 0.725492125274305
+      },
+      "C": {
+        "n": 208,
+        "hits": 85,
+        "nll_day": 1.480749497635347,
+        "nll_row": 1.4979720993854377,
+        "brier": 0.7351859197908097
+      },
+      "F": {
+        "n": 426,
+        "hits": 205,
+        "nll_day": 1.4495741899549046,
+        "nll_row": 1.3985311079912752,
+        "brier": 0.6852648019493845
+      }
+    },
+    {
+      "id": "conditional_rank_first_s10",
+      "candidate_sha256": "193555d854039ac87e60e9f3776f25cb9ae27ff0f0987ced1aee89bf03ac6d33",
+      "B_guard_hits": 8,
+      "B": {
+        "n": 200,
+        "hits": 46,
+        "nll_day": 1.891387700783298,
+        "nll_row": 1.8931671195017503,
+        "brier": 0.8443705055344585
+      },
+      "C": {
+        "n": 208,
+        "hits": 38,
+        "nll_day": 1.9463286875335815,
+        "nll_row": 1.940389688223153,
+        "brier": 0.8554465550422928
+      },
+      "F": {
+        "n": 426,
+        "hits": 70,
+        "nll_day": 1.9778216639464685,
+        "nll_row": 1.9808135057794964,
+        "brier": 0.8625308041796508
+      }
+    }
+  ],
+  "fixed_B_prior": {
+    "B": {
+      "n": 200,
+      "hits": 79,
+      "nll_day": 1.4419769666780524,
+      "nll_row": 1.4461881855892174,
+      "brier": 0.7313372250964388
+    },
+    "C": {
+      "n": 208,
+      "hits": 88,
+      "nll_day": 1.429856408503694,
+      "nll_row": 1.4453044903477443,
+      "brier": 0.7187176824768962
+    },
+    "F": {
+      "n": 426,
+      "hits": 228,
+      "nll_day": 1.3257917869644982,
+      "nll_row": 1.2947446314818252,
+      "brier": 0.655256432395928
+    }
+  },
+  "conclusions": [
+    "The rank-constrained quadratic was solved to numerical consistency; all common-proxy edits still lose on C.",
+    "The conditional final edit changes actual inputs, targets, centering, and ridge together; this does not isolate the causal contribution of centering.",
+    "The C-selected edit does not improve the reported historical F NLL or hits over the trained target; the fixed prior remains better.",
+    "Protecting the selected eight B rows does not certify population performance.",
+    "No fresh holdout, trading benefit, or universal impossibility theorem follows from these aggregate results."
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "artifact_sha256": "d94a6db2762e6df3a8724117aa4250e4f093376b09ec54b9cf258bf06c167d27",
+  "case_stream_sha256": "b0246eed5c767ec7a9d6af3dbfa2ce767ed074100fe667f0f30ad0c2a60cd18e",
+  "claims": {
+    "actual_native_execution": true,
+    "compiler_self_hosted": false,
+    "conservative_coefficient_rounding": true,
+    "floating_point_hia_solver": false,
+    "full_model_quality_measured": false,
+    "only_returned_quantized_coordinates_admitted": true,
+    "training_speedup_measured": false,
+    "two_dimensional_declared_quadratic_model_only": true
+  },
+  "compiler_loaded_source_sha256": {
+    "hepta/__init__.py": "43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec",
+    "hepta/artifact_publication.py": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d",
+    "hepta/clang_capture.py": "9e57d955ec8456ebee4b78148c8542faaf3142f9521b17e171749ca7349733a7",
+    "hepta/elf_shared_abi.py": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02",
+    "hepta/hia_agent_assembly.py": "843c27ab70f0359c77a2d97ccf6a0403c87024fde9010c6fece82d0d8b28a8f6",
+    "hepta/hia_byte_wrapper_native.py": "a090a59b49296aa5ab94cc90a2e61f01e91d452350c3cb6a08c66480d1dc3368",
+    "hepta/hia_byte_wrapper_selection.py": "b126f85c0d8ffd05fd10754c502efdf341a2f4235754fdc6f1536bd98bdcd29f",
+    "hepta/hia_capability_flow.py": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+    "hepta/hia_core_admission_native.py": "e0d795bda755a5b4895ccfb37eec1de19a6db9b5077432c04660bb8162e71f82",
+    "hepta/hia_core_emitter_native.py": "7823b44924666a31ddc60fc8fa67da10ac98bc5ea575863dc9b8c53f63bd0a1a",
+    "hepta/hia_core_emitter_selection.py": "de87f0103c4d8f462cb1053e3f2fddfca0c65b787b918549f2e692ab46081644",
+    "hepta/hia_core_lowering_native.py": "1318348b9c435dd8481281f7616ca5f33b498ddcd59f864e8beea1c07d9712d6",
+    "hepta/hia_core_lowering_selection.py": "8684ba2008a44efadf20ec0736b98a0f8848a509bfe5854c7a072de645834c8d",
+    "hepta/hia_function_shape_native.py": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed",
+    "hepta/hia_host_import.py": "f58b477c044929b8228fc7dc30f66ba33c377654c521098c2f2bdbfe9a93af93",
+    "hepta/hia_instruction_policy_native.py": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23",
+    "hepta/hia_json_canonical_native.py": "002480a3af657bc6d28668d742a2f94425686db294b724ccbd9fe283b503357d",
+    "hepta/hia_json_decode.py": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e",
+    "hepta/hia_json_decode_native.py": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca",
+    "hepta/hia_json_preflight.py": "f5bf0be4745de22d4aff15918d3a4fc72a4f419b2171899ad9ebba0e0919252b",
+    "hepta/hia_json_preflight_native.py": "d5c3cefcaf95d90369bb77f1b96bf0cfde2579831ee9c1224e0d695768e50dff",
+    "hepta/hia_loaded_source.py": "5a87d223045d7d1f0042b0ccccbd1e38bb5f5619c5fa15115246a01406cc6781",
+    "hepta/hia_machine_elf.py": "c577ec1ef6cb1fb1e0bf58db2df66ae1b29c0685d40477c7d6d1a0ff37b09e31",
+    "hepta/hia_machine_object_native.py": "3dbde86e89e1fd3202d209cca9cb0e3c07b9fd0e55c43cf0bfc2178e5d742d59",
+    "hepta/hia_machine_object_selection.py": "25672cb6ea4ca6ecb5615888abf89ee2eb75c729e9e2a0139d6c53cade9497fe",
+    "hepta/hia_machine_plan.py": "663c05402e25e5e2f114b32001240f31d12dd0893f8e3f8e901b2f4adc9cf794",
+    "hepta/hia_machine_x64.py": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121",
+    "hepta/hia_native_admission_io.py": "0fd10458b236c0732a5ff797bf1d1696b81ff5e45900c7006a38c244192d7f67",
+    "hepta/hia_native_byte_abi.py": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+    "hepta/hia_native_helpers.py": "a1b47e412c05969824f1688fdc6711515225195a064128b863685286e1064824",
+    "hepta/hia_opcodes.py": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+    "hepta/hia_program.py": "45a0ede7d466d1459b38e40d7dd6366a70021f83b68bce16ec8e2afb48d2e13d",
+    "hepta/hia_program_native.py": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066",
+    "hepta/hia_program_shape_native.py": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a",
+    "hepta/hia_program_tools.py": "273106e522628b1218b928a641d86400936c8a11bf98317f5ffc9577671e8b5d",
+    "hepta/hia_schema.py": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+    "hepta/hia_sha256_native.py": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013",
+    "hepta/native_tool_identity.py": "0a67117d44d32154c0743a7111fd96170891386d0bd0164ae2955cc793846810",
+    "hepta/object_structure.py": "4fb0b3d962e4b7f6ba508257bf605f4403d402e4f3d7e05cffa084b91651f5a8",
+    "hepta/object_symbols.py": "aff81d724d08ed4a8c3189e3370f75e234daa010ec9e9855aedc1019d55a693f"
+  },
+  "conservative_examples": [
+    {
+      "actual_risk_fraction": "29/128",
+      "arguments": [
+        24576,
+        -16384,
+        131072,
+        40960,
+        65536,
+        64739244643450
+      ],
+      "budget_fraction": "8286623314361713/36028797018963968",
+      "code": 1,
+      "coefficient_scale": 65536,
+      "coordinate_scale": 65536,
+      "coordinates": [
+        0.375,
+        -0.25
+      ],
+      "diagonal_inflation": 0,
+      "name": "independent_risk_metric",
+      "upper_risk_fraction": "29/128"
+    },
+    {
+      "actual_risk_fraction": "0",
+      "arguments": [
+        65536,
+        -65536,
+        65536,
+        65536,
+        65536,
+        0
+      ],
+      "budget_fraction": "0",
+      "code": 1,
+      "coefficient_scale": 65536,
+      "coordinate_scale": 65536,
+      "coordinates": [
+        1.0,
+        -1.0
+      ],
+      "diagonal_inflation": 0,
+      "name": "zero_budget_null_direction",
+      "upper_risk_fraction": "0"
+    },
+    {
+      "actual_risk_fraction": "4503600528090421/9007199254740992",
+      "arguments": [
+        65536,
+        0,
+        2,
+        0,
+        2,
+        4294967296
+      ],
+      "budget_fraction": "1/2",
+      "code": 0,
+      "coefficient_scale": 2,
+      "coordinate_scale": 65536,
+      "coordinates": [
+        1.0,
+        0.0
+      ],
+      "diagonal_inflation": 1,
+      "name": "rounding_false_accept_control",
+      "upper_risk_fraction": "1"
+    },
+    {
+      "actual_risk_fraction": "0",
+      "arguments": [
+        81920,
+        -49152,
+        0,
+        0,
+        0,
+        0
+      ],
+      "budget_fraction": "0",
+      "code": 1,
+      "coefficient_scale": 65536,
+      "coordinate_scale": 65536,
+      "coordinates": [
+        1.25,
+        -0.75
+      ],
+      "diagonal_inflation": 0,
+      "name": "zero_metric",
+      "upper_risk_fraction": "0"
+    }
+  ],
+  "core_sha256": "3c21522cfa037b8ec4fb45c76b7b7a69f9d499662ae9a92e94122d2ad350af95",
+  "counts": {
+    "conservative_examples": 4,
+    "invalid_and_boundaries": 54,
+    "maximum_intermediates": 40,
+    "random_integer": 10000,
+    "result_0": 5645,
+    "result_1": 6996,
+    "result_2": 15241,
+    "small_exhaustive": 17784
+  },
+  "elapsed_seconds": 0.37965329500002554,
+  "invalid_quantization_rejected": 5,
+  "ok": true,
+  "schema": "hepta.pft.two-dimensional-risk-native.v1",
+  "source_sha256": "73d12bbbb1a644d68a47503743990ce5b5667e37806b1c79019187886f372cd0",
+  "wrapper_invalid_rejected": 3
+}

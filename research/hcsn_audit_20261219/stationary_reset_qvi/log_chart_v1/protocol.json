@@ -1,0 +1,204 @@
+{
+  "schema": "hcsn.qvi-log-chart.qualification-protocol.v1",
+  "library": {
+    "file": "log_chart.py",
+    "sha256": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a",
+    "replaces_unexecuted_draft_sha256": "6cf3e8756370bd79e9a1ab4ad592d017cffc295c6ca52350396daea4337a1fad",
+    "bisection_iterations": 64,
+    "series_degree": 18,
+    "series_cutoff_z": 0.1,
+    "replay_atol": 1e-10,
+    "replay_rtol": 1e-12
+  },
+  "grid": {
+    "xi": [
+      -1000,
+      -40,
+      -4,
+      0,
+      4,
+      40,
+      1000
+    ],
+    "eta": [
+      -1000,
+      -40,
+      -4,
+      0,
+      4,
+      40,
+      1000
+    ],
+    "order": "xi outer, eta inner",
+    "points": 49
+  },
+  "reference": {
+    "mpmath_version": "1.3.0",
+    "decimal_precision": 600,
+    "serialized_significant_digits": 600,
+    "lambert_branch": -1,
+    "unique_eta_lambert_calls": 7,
+    "probability_formula": "P=1/(1+exp(-eta)) at 600 decimal digits",
+    "inverse_formula": "z=-1-W_-1(-P/e); v=log(F(z))-xi; u=log(z)-v",
+    "forward_input": "float64 rounding of the high-precision inverse coordinates",
+    "forward_oracle": "Direct 600-dps evaluation at exactly the rounded float64 forward input; no extra Lambert-W evaluation",
+    "working_precision_is_not_claim_of_600_correct_digits": true
+  },
+  "finite_differences": {
+    "absolute_steps": [
+      0.0001,
+      0.00005
+    ],
+    "columns": [
+      0,
+      1
+    ],
+    "forward_comparisons": 196,
+    "inverse_comparisons": 196,
+    "scheme": "central difference using the fixed nominal denominator 2*h; save the actual perturbed inputs"
+  },
+  "tolerances": {
+    "coordinate_atol": 1e-9,
+    "jacobian_atol": 1e-10,
+    "fd_atol": 2e-7,
+    "fd_rtol": 0.000002,
+    "lipschitz_limit": 3.00000000001,
+    "root_bracket_eps_multiplier": 32,
+    "root_residual_eps_multiplier": 64
+  },
+  "pairs": {
+    "count": 1176,
+    "norms": [
+      "1",
+      "2",
+      "inf"
+    ],
+    "source": "all unordered pairs of the 49 frozen log-output targets and the returned inverse coordinates",
+    "claims": "Finite-grid support for a separately proved global bound"
+  },
+  "switch_points": {
+    "z_base": 0.1,
+    "relative_offsets": [
+      -1e-8,
+      0,
+      1e-8
+    ],
+    "log_lambda": 0,
+    "reference": "Direct 600-dps forward values and Jacobians at exact float64 (log(z),0), with inverse checked using the rounded reference log outputs",
+    "no_additional_lambert_calls": true
+  },
+  "controls": [
+    {
+      "id": "inverse_nonfinite_eta",
+      "function": "inverse",
+      "value": [
+        0,
+        "nan"
+      ]
+    },
+    {
+      "id": "forward_nonfinite_u",
+      "function": "forward",
+      "value": [
+        "inf",
+        0
+      ]
+    },
+    {
+      "id": "inverse_invalid_shape",
+      "function": "inverse",
+      "value": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "forward_invalid_shape",
+      "function": "forward",
+      "value": [
+        0
+      ]
+    },
+    {
+      "id": "forward_coordinate_sum_overflow",
+      "function": "forward",
+      "value": [
+        1e+308,
+        1e+308
+      ]
+    },
+    {
+      "id": "forward_primitive_overflow",
+      "function": "forward",
+      "value": [
+        800,
+        0
+      ]
+    },
+    {
+      "id": "inverse_returned_coordinate_cancellation",
+      "function": "inverse",
+      "value": [
+        10000000000000000,
+        0
+      ]
+    }
+  ],
+  "raw_probability_control": {
+    "source": "float64 conversion of the high-precision P at the same frozen eta values",
+    "required_extremes": {
+      "negative_eta": -1000,
+      "positive_eta": 1000
+    },
+    "expected_raw_values": {
+      "negative": 0,
+      "positive": 1
+    },
+    "old_raw_chart_artificial_z_domain_is_not_used": true,
+    "scope": "Raw saturation and finite log-coordinate recovery; no probability clipping or raw API substitution"
+  },
+  "required_saved_inverse_fields": [
+    "log_channels",
+    "log_coordinates",
+    "log_z",
+    "jacobian",
+    "log_ell",
+    "log_root_residual",
+    "initial_lower",
+    "initial_upper",
+    "final_lower",
+    "final_upper",
+    "replayed_log_channels",
+    "replay_error",
+    "replay_tolerance",
+    "coordinate_sum_error",
+    "bisection_iterations",
+    "log_f",
+    "log_g",
+    "alpha",
+    "beta",
+    "omega",
+    "risk_logit"
+  ],
+  "execution": {
+    "prepublication_scientific_calls": 0,
+    "prepublication_mpmath_reference_calls": 0,
+    "empirical_training": false,
+    "heldout": false,
+    "old_qualification_replay": false,
+    "structured_risk_preserving_encoder_in_scope": false,
+    "unexpected_call_failures_saved_and_counted": true,
+    "failed_checks_exit_code": 1,
+    "source_hashes_before_and_after": true
+  },
+  "scope": [
+    "New implementation qualification of the existing analytic log-output chart; original raw chart and previous runs stay unchanged.",
+    "Finite forward replay and returned-coordinate-sum checks are consistency gates, not exact interval arithmetic or a full error bound.",
+    "All 600-digit strings are serialized working-precision values. Near the Lambert branch point, conditioning reduces trustworthy digits; no 600-correct-digit claim.",
+    "All original inputs, each successful call's full output, numerical comparisons and unexpected exceptions are saved immediately.",
+    "Batch calls preserve complete attempted input arrays; a failed batch is not retried pointwise or with different parameters.",
+    "No tolerance, branch, step, grid or oracle precision tuning after execution."
+  ]
+}
+

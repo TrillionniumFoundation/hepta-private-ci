@@ -1,0 +1,14 @@
+family,ref,competitor,min_gap,max_gap,negative_cells,positive_cells,min_leave_seed,max_leave_seed,strict_order
+transfer,tune_hx,tune_small,-0.006555544,0.010159562,4,4,-0.009095700,0.014459947,variable
+transfer,tune_hx,tune_leak,-0.006290700,0.003819893,5,3,-0.012223359,0.007466151,variable
+transfer,tune_hx,tune_nocall,-0.008978665,0.003501586,6,2,-0.014379701,0.012264752,variable
+transfer,tune_hx,tune_norisk,-0.006814038,0.021304895,2,6,-0.009958792,0.025214006,variable
+transfer,tune_hx,tune_tanh,-0.009376973,0.001957568,7,1,-0.016805065,0.009202252,variable
+transfer,tune_hx,attention,-0.021668491,0.001981096,7,1,-0.025100924,0.008965619,variable
+transfer,tune_hx,lif,-0.190831226,-0.173978523,8,0,-0.193333822,-0.171998092,reference
+quote,quote,log_quote,-0.014735884,-0.002268020,8,0,-0.020978424,0.000136662,reference
+quote,quote,leak_quote,-0.006645384,0.008002013,3,5,-0.010049422,0.012834740,variable
+quote,quote,no_call_quote,-0.006640775,0.003526260,3,5,-0.009226599,0.007307032,variable
+quote,quote,no_risk_quote,-0.012026577,-0.002536479,8,0,-0.014864600,-0.000842432,reference
+quote,quote,residual_quote,0.000626336,0.009465187,0,8,-0.002236713,0.013662961,competitor
+root,implicit,explicit,-0.014115160,-0.003865788,8,0,-0.017503955,0.003238951,reference

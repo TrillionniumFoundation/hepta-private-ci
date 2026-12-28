@@ -1,0 +1,61 @@
+{
+  "benchmarks": 0,
+  "cases": [
+    {
+      "N": 8,
+      "all_prefix_dual_append": 6937,
+      "all_prefix_dual_recomputed_helmert": 12684,
+      "all_prefix_explicit_primal": 24304,
+      "dual_append_core_less_if_prior_contrasts_below": 18,
+      "effective_centered_rows": 7,
+      "features": 31,
+      "one_last_dual_helmert": 3859,
+      "one_last_dual_ordinary_centered": 4780,
+      "optional_centered_targets_for_dual_revalidation_bytes": 224,
+      "outputs": 4,
+      "packed_dual_continuation_bytes": 3232,
+      "packed_dual_state_smaller_if_contrasts_below": 14,
+      "packed_primal_continuation_bytes": 5240,
+      "requested_extra_bias_reductions_for_all_h_prefixes": 1736
+    },
+    {
+      "N": 8,
+      "all_prefix_dual_append": 666834,
+      "all_prefix_dual_recomputed_helmert": 1119608,
+      "all_prefix_explicit_primal": 198589440,
+      "dual_append_core_less_if_prior_contrasts_below": 1786,
+      "effective_centered_rows": 7,
+      "features": 3072,
+      "one_last_dual_helmert": 332287,
+      "one_last_dual_ordinary_centered": 406192,
+      "optional_centered_targets_for_dual_revalidation_bytes": 224,
+      "outputs": 4,
+      "packed_dual_continuation_bytes": 295168,
+      "packed_dual_state_smaller_if_contrasts_below": 1273,
+      "packed_primal_continuation_bytes": 37883936,
+      "requested_extra_bias_reductions_for_all_h_prefixes": 172032
+    },
+    {
+      "N": 128,
+      "all_prefix_dual_append": 2424557,
+      "all_prefix_dual_recomputed_helmert": 51223164,
+      "all_prefix_explicit_primal": 440944,
+      "dual_append_core_less_if_prior_contrasts_below": 18,
+      "effective_centered_rows": 127,
+      "features": 31,
+      "one_last_dual_helmert": 1347219,
+      "one_last_dual_ordinary_centered": 1373700,
+      "optional_centered_targets_for_dual_revalidation_bytes": 4064,
+      "outputs": 4,
+      "packed_dual_continuation_bytes": 97792,
+      "packed_dual_state_smaller_if_contrasts_below": 14,
+      "packed_primal_continuation_bytes": 5240,
+      "requested_extra_bias_reductions_for_all_h_prefixes": 31496
+    }
+  ],
+  "model_calls": 0,
+  "schema": "hepta.ridge-dense-core-operations.v1",
+  "solver_calls": 0,
+  "source_sha256": "3b35fb6423735acd67eb71ebb85bb96a71a0dcf769dbfb6d86ba555698c59c55",
+  "units": "one scalar +,-,*,/,sqrt counted equally; packed state excludes audit logs, buffers, code, constants and count"
+}

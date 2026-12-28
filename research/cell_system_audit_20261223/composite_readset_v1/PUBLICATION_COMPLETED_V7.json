@@ -1,0 +1,151 @@
+{
+  "status": "PUBLISHED_AND_REF_READBACK_CONFIRMED",
+  "head": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
+  "commits": [
+    {
+      "sha": "66932182c8cd9d73725983c9065a9a2047426457",
+      "tree": "5ee3d6a8052200eb1e1c725236e6a46d5d3cdc58",
+      "message": "Define complete bounded Sparse and MEM readset identities",
+      "paths": [
+        "codex-rs/hepta-neuron/src/cell_composite_types.rs",
+        "codex-rs/hepta-neuron/src/cell_composite_binding.rs",
+        "codex-rs/hepta-neuron/src/cell_composite_measure.rs"
+      ],
+      "changed_lines": 402
+    },
+    {
+      "sha": "d78a3a7508bab4b338beb9d4e082910e83e9155f",
+      "tree": "d88d4514c9363b8033b39bfdd7d3eec14ee56388",
+      "message": "Capture and recheck both cell owners at the original journal anchor",
+      "paths": [
+        "codex-rs/hepta-neuron/src/cell_journal_composite.rs",
+        "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/sparse.rs",
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/cell_mem_journal_tests.rs"
+      ],
+      "changed_lines": 267
+    },
+    {
+      "sha": "bef424b40e0a0e62154d887b9c4a1ebb298b1cc1",
+      "tree": "f0a8762f346be6ad53dc91ecb6e7b6d55a63178d",
+      "message": "Cover mixed owner query substitution and original commit reuse",
+      "paths": [
+        "codex-rs/hepta-neuron/src/cell_sparse_mem_tests.rs"
+      ],
+      "changed_lines": 503
+    },
+    {
+      "sha": "b8d039bd4a8502fa0b008442a5c4aa54388697cb",
+      "tree": "72d6abb386fb495253f4bbe42b6b8c81b39a3115",
+      "message": "Bound composite query and material before capture",
+      "paths": [
+        "codex-rs/hepta-neuron/src/cell_sparse_mem_bounds_tests.rs"
+      ],
+      "changed_lines": 192
+    },
+    {
+      "sha": "a1e09bdb60b502216ae464cb3c9ddcb8819b74ca",
+      "tree": "7c7145b82e88277d300e6488593c8a135fd874ea",
+      "message": "Carry original composite read-use and expiry into Agentd",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem.rs",
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_use.rs"
+      ],
+      "changed_lines": 344
+    },
+    {
+      "sha": "a05092d09c02a161ee51b7723ae46187930939e8",
+      "tree": "5f0bbbbd7b79a5e873eddaff7557dd53254c56a7",
+      "message": "Complete a canonical Sparse and MEM stage without renewing its read-use",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_stage.rs",
+        "codex-rs/hepta-agentd/src/intelligence_canonical_cell_v3.rs"
+      ],
+      "changed_lines": 245
+    },
+    {
+      "sha": "6b1edbf2aeadb9127b7674ae143f541808e6b0d6",
+      "tree": "1f00ea05d0f86a8045fce91b1a41b88e02dda18b",
+      "message": "Wire composite cell scopes through Agentd ingress and scoring",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+        "codex-rs/hepta-agentd/src/intelligence_ingress.rs",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/state.rs",
+        "codex-rs/hepta-agentd/Cargo.toml"
+      ],
+      "changed_lines": 136
+    },
+    {
+      "sha": "9b8403f66fc542dc37c40010c924229690bd9366",
+      "tree": "a12156c12fd139e11580a4c9aa131bbc7d5d332d",
+      "message": "Build ordinary owner fixtures for mixed cell regressions",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_test_support.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_test_support.rs",
+        "codex-rs/hepta-agentd/src/intelligence_mem_test_support.rs",
+        "codex-rs/hepta-agentd/src/intelligence_cell_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_mem_selected_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_selected_evaluation_tests.rs"
+      ],
+      "changed_lines": 296
+    },
+    {
+      "sha": "96cafb74bf3d3a1638a97db0b0bbfb60d9e30fd8",
+      "tree": "9cccac1de65c0ae122c14c76838bf83eb0d49ad1",
+      "message": "Check that either committed cell can change actual selection",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_selected_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_scoring_fixture.rs"
+      ],
+      "changed_lines": 435
+    },
+    {
+      "sha": "363ae821563300f4bd80883191b38fabfd477a5e",
+      "tree": "f47059c76f00f9a9108a0355b5badabb5a74cc8e",
+      "message": "Reject substituted composite materials and expired work contexts",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_boundary_tests.rs"
+      ],
+      "changed_lines": 389
+    },
+    {
+      "sha": "c35bdf52b2257bd1a177f1f5fc2185409c8b503e",
+      "tree": "8a996738debd8aa485bbe97ca8701b18b0c09f98",
+      "message": "Keep source deadlines across worker windows and serialize fleet fixtures",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_window_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_clock_fixture.rs",
+        "codex-rs/.config/nextest.toml"
+      ],
+      "changed_lines": 450
+    },
+    {
+      "sha": "eb14025d427663a1a80e6f1b429d10e8742d5375",
+      "tree": "760446cb0de86e342ac5078858750b7c78f1405e",
+      "message": "Record original composite native frames and cold consumer inputs",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_native_records.rs"
+      ],
+      "changed_lines": 155
+    },
+    {
+      "sha": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+      "tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
+      "message": "Qualify actual dual-cell native production and zero-call cold consumers",
+      "paths": [
+        "codex-rs/hepta-agentd/src/intelligence_sparse_mem_native_qualification.rs"
+      ],
+      "changed_lines": 365
+    }
+  ],
+  "qualified_source_base": "ef28ec33229ae57aeae60a04e986197756711277",
+  "prior_code_parent": "231234fac8869abf7f0dfbfc781faf0a6b7539d8",
+  "new_Rust_native_science_executions": 0,
+  "post_format_tests": 0
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.hcsn.affine-risk-calibration.protocol.v1",
+  "frozen_before_execution": true,
+  "task": "One scalar deterministic affine boundary slope, with known initial margin, drift, diffusion and horizon",
+  "ordinary_physical_cases": [
+    {"name": "nominal", "distance": 0.32, "drift": 0.03, "sigma": 0.25, "horizon": 1.0},
+    {"name": "short_near", "distance": 0.05, "drift": -0.02, "sigma": 0.4, "horizon": 0.25},
+    {"name": "long_far", "distance": 1.0, "drift": 0.1, "sigma": 0.7, "horizon": 4.0},
+    {"name": "low_diffusion", "distance": 0.2, "drift": 0.0, "sigma": 0.1, "horizon": 2.0}
+  ],
+  "ordinary_targets": [1e-12, 0.01, 0.1, 0.5, 0.9, 0.99, 0.999999999999],
+  "stress_physical_cases": [
+    {"name": "near_initial_contact", "distance": 0.00001, "drift": 0.03, "sigma": 0.25, "horizon": 1.0},
+    {"name": "initial_float64_underflow", "distance": 0.5, "drift": 0.0, "sigma": 0.02, "horizon": 0.25}
+  ],
+  "stress_targets": [0.01, 0.5, 0.99],
+  "methods": ["bisect", "brent", "newton", "adam"],
+  "repetitions": 2,
+  "order_seed": 1801218,
+  "acceptance_absolute_logit_residual": 1e-8,
+  "independent_reference_dps": 100,
+  "independent_acceptance_absolute_logit_residual": 2e-8,
+  "root_max_iterations": 256,
+  "bracket_max_expansions": 32,
+  "adam_max_updates": 4000,
+  "adam_learning_rate": 0.1,
+  "all_start_velocity": "mu (zero relative drift), same natural scale x/T+sigma/sqrt(T)",
+  "cost_accounting": "Each method includes setup, all objective calls, final candidate acceptance and sensitivity diagnostic. Adam includes tensor and optimizer construction. Shared imports, warmup, independent reference checking and full process wall time are reported separately. Failure costs remain in aggregate totals. CPU wall times are descriptive and not a claim about GPU or large models.",
+  "restrictions": [
+    "No dataset, encoder, hidden-state inference, general language-model editing, or training-from-scratch claim",
+    "The target probability is supplied, not inferred from noisy labels",
+    "No hyperparameter selection from benchmark outcomes",
+    "Preserve failed methods, budget exhaustion and infeasible bounded edits",
+    "Root calibration may require a slope outside an application trust region",
+    "Benchmark code and dependencies must retain identical hashes throughout a run"
+  ]
+}

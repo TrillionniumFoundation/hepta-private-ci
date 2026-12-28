@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.wsp.alter-checkpoint-protocol.v1",
+  "status": "frozen_before_execution",
+  "question": "Can covariance-based post-training editing protect source responses and improve the C-selected full price-LoRA checkpoint under its original total rank budget?",
+  "old_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "new_adapter_sha256": "f586be7740388b7a4f793a7d2ec030ec9afbadc7bbee3c996961fa7704651cd7",
+  "data": "Same source-bound B200, C208 and historically reused F426 classification labels. This is an exploratory extension of an already observed benchmark.",
+  "groups": "B rows on which the original source argmax is correct are guard; the remaining B rows are new. Expected 8/192 rows, each with seven options. Uncentered E[xx^T] is normalized separately within each group; s=1 gives equal group means, hence a guard row receives 24 times the weight of a new row.",
+  "shared_statistics": "First layer uses source-bound Z. Final layer uses source H. Those statistics remain identical across the common-proxy arms. Source H is a frozen proxy input, not the actual input after changing the first layer.",
+  "methods": ["zero_guard", "old_fixed_B", "old_free_rank", "old_naive_svd"],
+  "strengths": [0.1, 0.3, 1.0, 3.0, 10.0],
+  "scopes": ["both", "first", "final"],
+  "scope_definition": "Every arm starts at the fixed new trained checkpoint. The layer outside the chosen scope remains new. Both layers have unchanged bases and effective LoRA scale one. Total ranks remain first=2 and final=1.",
+  "ridge": "mu=0.001*trace(C_guard)/768, fixed across strengths for each frozen layer input. Guard target and ridge center are zero for zero_guard, source update for the other three. All arms also report the same old-target objective for an interpretable comparison.",
+  "conditional_final": "Ten additional arms: first layer equals old_free_rank(s) or unchanged new, five strengths each. Recompute candidate hidden states on B. Center the seven option features and old/new teacher logits within each state. Fit the final effective row to the corresponding teacher residual after subtracting the frozen final base row. The same group means, strengths and 0.001 trace rule apply. This is the exact conditional quadratic optimum at fixed first-layer weights, not a joint global optimum or a cross-entropy optimum.",
+  "candidates": "60 common-proxy arms + 10 conditional-final arms + original and unedited new. The fixed Jeffreys-0.5 B prior is a separate common evaluation control.",
+  "selection": "For each method family and overall, minimize C day-mean NLL including original/new. Ties use effective displacement from old then deterministic id. A second predeclared selection requires all original-correct B guard rows to remain correct. Finite/4096-logit and ABI gates inspect B/C only. Report any F domain failure after selection without reselection.",
+  "F_readout": "Only frozen per-family and overall C selections, guard-constrained selections, fixed s=1 both/conditional controls, original, new and B prior. F_later after the last C calendar date is an additional historical sensitivity check, not a fresh holdout.",
+  "physical_checks": "Decode actual F32 factors from isolated checkpoint bytes; full first base linear, LoRA, exact GELU, full final base and LoRA forward from pinned Z; original and new parity; unchanged ACT bytes; every trial restored exactly to source bytes. Final m=1 fixed-B and free-rank continuous effective rows must agree. Source hashes remain unchanged.",
+  "resource": "Two existing CPU threads on pocket4, memory limit 2GiB; moment matrices and private weights stay on source host. No encoder retraining or live model adoption.",
+  "limits": "Official ALTER synthetic tests are separately reproduced. These Hepta conditional groups are not the paper's robotics task split. Layer-proxy optimality does not imply end-to-end quality, economic utility, causal internal interpretation or global market optimality. New target was produced by conventional training; this is not a training-free acquisition of that target."
+}

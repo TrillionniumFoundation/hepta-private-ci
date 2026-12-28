@@ -16,6 +16,10 @@ impl ObservedAgentdOwnerPortsV1 {
         Self { inner, telemetry }
     }
 
+    pub(super) fn take_cell_policy(&mut self) -> Option<super::CapturedCellPolicyV1> {
+        self.inner.take_cell_policy()
+    }
+
     fn observe(
         &self,
         stage: CanonicalStageV1,

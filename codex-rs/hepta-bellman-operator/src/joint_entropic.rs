@@ -36,6 +36,12 @@ pub struct FrozenJointEntropicTargetV1 {
 }
 
 impl FrozenJointEntropicTargetV1 {
+    /// Inspect one immutable continuation without changing its bound target.
+    #[must_use]
+    pub fn continuation_value(&self, state: &StableId) -> Option<f64> {
+        self.values.get(state).copied()
+    }
+
     /// Freeze finite continuation values and a strictly positive risk coefficient.
     /// Zero risk is outside V1; unused entries remain bound into the target digest.
     pub fn new(
@@ -266,8 +272,7 @@ fn evaluate(
     for tilted_weight in &tilted_weights {
         bytes.extend_from_slice(&tilted_weight.to_bits().to_be_bytes());
     }
-    checkpoint(control, 3 * atom_count)?;
-    Ok(JointEntropicEstimateV1 {
+    finish_estimate(control, 3 * atom_count, || JointEntropicEstimateV1 {
         scheme: SCHEME,
         source: prediction,
         target_id: target.id.clone(),
@@ -284,7 +289,19 @@ fn evaluate(
     })
 }
 
-fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
+fn finish_estimate(
+    control: Option<&WorkControlV1>,
+    completed: usize,
+    finish: impl FnOnce() -> JointEntropicEstimateV1,
+) -> Result<JointEntropicEstimateV1, JointEntropicError> {
+    // Include output allocation and digest construction in the final host check.
+    // This remains cooperative: it does not preempt a blocking operation.
+    let estimate = finish();
+    checkpoint(control, completed)?;
+    Ok(estimate)
+}
+
+pub(super) fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
     if value.is_finite() {
         Ok(value)
     } else {
@@ -292,7 +309,7 @@ fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
     }
 }
 
-fn sum_finite(values: impl IntoIterator<Item = f64>) -> Result<f64, JointEntropicError> {
+pub(super) fn sum_finite(values: impl IntoIterator<Item = f64>) -> Result<f64, JointEntropicError> {
     let (mut sum, mut correction) = (0.0_f64, 0.0_f64);
     for value in values {
         let next_value = finite(sum + value, "sum")?;

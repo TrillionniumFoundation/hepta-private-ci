@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.kernel-client-lifecycle-review.v1",
+  "conclusion": "remaining_connection_not_attributable_to_this_task_from_available_evidence",
+  "last_confirmed_kernel_observation": {
+    "execution_state": "idle",
+    "connections": 1,
+    "observation_completed_utc": "2026-12-20T00:16:34.366000+00:00"
+  },
+  "cleanup_inspection_path": {
+    "uses_backend_http_requests_only": true,
+    "constructs_ColabRuntime": false,
+    "opens_kernel_websocket": false,
+    "backend_http_session_closed_in_finally": true,
+    "new_websocket_created_for_attribution": false
+  },
+  "inspected_adapter_close_path": {
+    "run_calls_provider_close_in_finally": true,
+    "provider_close_calls_runtime_stop": true,
+    "shutdown_kernel_argument": false,
+    "separate_successful_socket_close_receipt": false,
+    "adapter_source_sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+    "same_base_module_hash_required_by_verified_control_dispatcher": true
+  },
+  "pinned_sdk_close_path": {
+    "source_commit": "d2d97794941723ab806c0f3642416691a951ec7d",
+    "source_url": "https://github.com/googlecolab/google-colab-cli/blob/d2d97794941723ab806c0f3642416691a951ec7d/src/colab_cli/runtime.py",
+    "stop_calls_stop_channels": true,
+    "stop_calls_kernel_socket_close": true,
+    "stop_suppresses_exception": true,
+    "successful_return_proves_remote_disconnect": false
+  },
+  "identity_scope": {
+    "server_session_id_proves_dedicated_notebook_session": true,
+    "client_session_id_identifies_message_origin_and_survives_reconnect": true,
+    "kernel_inventory_exposes_per_connection_identity": false,
+    "session_match_proves_remaining_connection_owner": false,
+    "source_url": "https://jupyter-client.readthedocs.io/en/stable/messaging.html#message-header"
+  },
+  "prior_original_adapter_process_evidence": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "fresh_pid_or_socket_check": "unverified"
+  },
+  "fresh_read_only_lifecycle_probe": {
+    "launch_state": "launch_unknown",
+    "original_identity_retained": true,
+    "new_key_replay": false,
+    "subsequent_read_error": "direct SSH original deadline expired; no automatic retry",
+    "fresh_original_job_status_error": "direct SSH original deadline expired; no automatic retry"
+  },
+  "actions": {
+    "unknown_client_disconnected": false,
+    "new_kernel_client_created": false,
+    "kernel_delete_submitted": false,
+    "kernel_cleanup_mutation_attempts": 0,
+    "shared_runtime_unassigned": false,
+    "owner_flags_changed": false,
+    "backend_changed": false
+  },
+  "remaining_requirement": "A provider-supported connection-level identity or a verified original-client lifecycle handle is needed to close that connection safely; otherwise wait for a naturally observed zero count and recheck the full original cleanup protocol."
+}

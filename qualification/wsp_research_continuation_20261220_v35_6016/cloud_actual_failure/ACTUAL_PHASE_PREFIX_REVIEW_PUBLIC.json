@@ -1,0 +1,311 @@
+{
+  "all_raises": [
+    {
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      },
+      "phase": "archive_put",
+      "sequence": 20,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      },
+      "phase": "archive_upload",
+      "sequence": 21,
+      "transition": "RAISE"
+    }
+  ],
+  "complete_canonical_hash_chain_verified": true,
+  "first_raise": {
+    "details": {
+      "error": {
+        "class": "ConnectionError",
+        "module": "requests.exceptions"
+      }
+    },
+    "phase": "archive_put",
+    "sequence": 20,
+    "transition": "RAISE"
+  },
+  "full_binding_matches_actual_record_and_registered_sources": true,
+  "histogram": {
+    "archive_absence_check:ENTER": 1,
+    "archive_absence_check:RETURN": 1,
+    "archive_put:ENTER": 1,
+    "archive_put:RAISE": 1,
+    "archive_upload:ENTER": 1,
+    "archive_upload:RAISE": 1,
+    "claim_absence_check:ENTER": 1,
+    "claim_absence_check:RETURN": 1,
+    "claim_verify:ENTER": 1,
+    "claim_verify:RETURN": 1,
+    "local_archive_verify:ENTER": 1,
+    "local_archive_verify:RETURN": 1,
+    "local_dispatch_claimed:OBSERVED": 1,
+    "prepare_disconnect:ENTER": 1,
+    "prepare_disconnect:RETURN": 1,
+    "prepare_execute:ENTER": 1,
+    "prepare_execute:RETURN": 1,
+    "provider_disconnect:ENTER": 3,
+    "provider_disconnect:RETURN": 3,
+    "provider_open:ENTER": 3,
+    "provider_open:RETURN": 3,
+    "refresh_error_observed:OBSERVED": 1,
+    "upload_claim_verify:ENTER": 1,
+    "upload_claim_verify:RETURN": 1
+  },
+  "live_multichunk_success": false,
+  "model_or_child_completion_inferred": false,
+  "native_read_original_pin": {
+    "bytes": 59949,
+    "sha256": "8998809c77028587762db16ec6a4de65eaaf815396d59848354c89e3a513e634"
+  },
+  "observations": [
+    {
+      "details": {
+        "submit_attempts": 1
+      },
+      "phase": "local_dispatch_claimed",
+      "sequence": 3,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      },
+      "phase": "refresh_error_observed",
+      "sequence": 22,
+      "transition": "OBSERVED"
+    }
+  ],
+  "open_enter_count": 0,
+  "original_phase_pin": {
+    "bytes": 44594,
+    "sha256": "f2a1ee1e7e846c78aa805df3c4a5cab9547f222196f304e1ef6c76391f72a044"
+  },
+  "root_network_cause_proven": false,
+  "rows": 32,
+  "schema": "wsp-twochunk-original-phase-prefix-review-v1",
+  "timeline": [
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 1,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 2,
+      "transition": "RETURN"
+    },
+    {
+      "details": {
+        "submit_attempts": 1
+      },
+      "phase": "local_dispatch_claimed",
+      "sequence": 3,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {},
+      "phase": "claim_absence_check",
+      "sequence": 4,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "claim_absence_check",
+      "sequence": 5,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "prepare_execute",
+      "sequence": 6,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "prepare_execute",
+      "sequence": 7,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "prepare_disconnect",
+      "sequence": 8,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "prepare_disconnect",
+      "sequence": 9,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "claim_verify",
+      "sequence": 10,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "claim_verify",
+      "sequence": 11,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "local_archive_verify",
+      "sequence": 12,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "local_archive_verify",
+      "sequence": 13,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "archive_upload",
+      "sequence": 14,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "upload_claim_verify",
+      "sequence": 15,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "upload_claim_verify",
+      "sequence": 16,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "archive_absence_check",
+      "sequence": 17,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "archive_absence_check",
+      "sequence": 18,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "archive_put",
+      "sequence": 19,
+      "transition": "ENTER"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      },
+      "phase": "archive_put",
+      "sequence": 20,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "ConnectionError",
+          "module": "requests.exceptions"
+        }
+      },
+      "phase": "archive_upload",
+      "sequence": 21,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      },
+      "phase": "refresh_error_observed",
+      "sequence": 22,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 23,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 24,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 25,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 26,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 27,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 28,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 29,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_open",
+      "sequence": 30,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 31,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "phase": "provider_disconnect",
+      "sequence": 32,
+      "transition": "RETURN"
+    }
+  ]
+}

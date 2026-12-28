@@ -1,0 +1,15 @@
+The first trial used the same source as matched.py with the import sys omitted.
+Output reported to the terminal is preserved below. The serialization step failed.
+The 31 individual timings were in memory and not saved in this failed trial.
+Rerun after an import-only fix. Ratios computed from the completed run.
+final chol 132.66 [1] 1.6991749099540402e-15 0 [24]
+final solve 125.86 [1] 1.287448733965965e-15 0 [24]
+final gd 2532.83 [36] 3.706736335208844e-09 0 [24]
+final cg 935.19 [15] 1.0121241336564801e-09 0 [24]
+six_prefixes chol 582.13 [1, 1, 1, 1, 1, 1] 2.691688259295439e-15 0 [22, 24, 24, 24, 24, 24]
+six_prefixes solve 494.8 [1, 1, 1, 1, 1, 1] 2.0204600325957757e-15 0 [22, 24, 24, 24, 24, 24]
+six_prefixes gd 15310.73 [17, 30, 34, 39, 54, 59] 4.450088081603594e-09 0 [22, 24, 24, 24, 24, 24]
+six_prefixes cg 5259.31 [3, 7, 11, 14, 16, 17] 1.3065645492094146e-09 0 [22, 24, 24, 24, 24, 24]
+six_prefixes warm_cg 5355.91 [3, 7, 11, 14, 15, 17] 4.268650855190295e-09 0 [22, 24, 24, 24, 24, 24]
+six_prefixes schur_append 649.06 [1, 1, 1, 1, 1, 1] 2.885832947752444e-15 0 [22, 24, 24, 24, 24, 24]
+NameError: name 'sys' is not defined at line 168.

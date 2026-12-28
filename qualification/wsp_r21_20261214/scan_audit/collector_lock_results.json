@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.wsp.r21.collector.independent-lock.v1",
+  "passed": true,
+  "sources": {
+    "collect.py": "075498d194ccb1c6f4a9663e8e52bf85e8be1c7313ac6f3bbc73553b9cac43a5",
+    "stage_gate.py": "f052c29e8f29e572436664d0b1d593b20c5f7873b7d93dcb1be17edcc18388b6"
+  },
+  "checks": {
+    "normal": {
+      "owner_exit": "normal",
+      "owner_returncode": 0,
+      "blocked": {
+        "error_type": "RuntimeError",
+        "error": "another collector owns this study; no work dispatched",
+        "calls": {
+          "evidence": 0,
+          "body": 0,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 0.00013141300041752402
+      },
+      "released_then_entered": {
+        "returned": {
+          "entered_after_acquiring_lock": true
+        },
+        "calls": {
+          "evidence": 1,
+          "body": 1,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 0.00016056300046329852
+      },
+      "study_files_unchanged": true,
+      "lock_inode_preserved": true
+    },
+    "exception": {
+      "owner_exit": "exception",
+      "owner_returncode": 17,
+      "blocked": {
+        "error_type": "RuntimeError",
+        "error": "another collector owns this study; no work dispatched",
+        "calls": {
+          "evidence": 0,
+          "body": 0,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 0.00012469900138967205
+      },
+      "released_then_entered": {
+        "returned": {
+          "entered_after_acquiring_lock": true
+        },
+        "calls": {
+          "evidence": 1,
+          "body": 1,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 9.666200094216038e-05
+      },
+      "study_files_unchanged": true,
+      "lock_inode_preserved": true
+    },
+    "abrupt": {
+      "owner_exit": "abrupt",
+      "owner_returncode": 23,
+      "blocked": {
+        "error_type": "RuntimeError",
+        "error": "another collector owns this study; no work dispatched",
+        "calls": {
+          "evidence": 0,
+          "body": 0,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 0.0002615080011310056
+      },
+      "released_then_entered": {
+        "returned": {
+          "entered_after_acquiring_lock": true
+        },
+        "calls": {
+          "evidence": 1,
+          "body": 1,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 0.0001265539995074505
+      },
+      "study_files_unchanged": true,
+      "lock_inode_preserved": true
+    },
+    "current_receipt": {
+      "early_receipt_rejection": {
+        "error_type": "ValueError",
+        "error": "stage receipt already exists; inspect instead of overwrite",
+        "calls": {
+          "evidence": 1,
+          "body": 1,
+          "decoder": 0,
+          "fetch": 0,
+          "freeze": 0,
+          "attempt": 0,
+          "failure": 0,
+          "http": 0
+        },
+        "call_seconds": 0.000213774999792804
+      },
+      "lock_released_after_rejection": true,
+      "attempt_receipt_and_failure_inventory_unchanged": true
+    }
+  },
+  "wall_seconds": 3.037664315001166,
+  "temporary_parent": "/workspace/scratch/ef7f2d66edc9/hepta-wsp/qualification/wsp_r21_20261214/scan_audit",
+  "filesystem_device": 65040,
+  "actual_independent_processes": true,
+  "real_http_requests": 0,
+  "quotes_weights_or_final_read": false,
+  "scope": "outer real collect.run flock only; inner work replaced by sentinel except actual current-receipt rejection"
+}

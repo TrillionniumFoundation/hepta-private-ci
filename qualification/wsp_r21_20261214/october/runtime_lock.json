@@ -1,0 +1,61 @@
+{
+  "commit": "1709dee22860b6f79de7fd03931922ccaeab6bca",
+  "files": {
+    "LOCK.md": "1ea4aa0f43f6fe5466cdfde5991354c4c962efbef2c98b878493b118001b9aed",
+    "PROTOCOL.json": "312820356b07c794ac6f0998259a3a2a1cf640c53267ce8bedfb54273726d92c",
+    "author.py": "06317fb511b335e805580c86bb136ae0c4700d10ea74415e69a37f58701e47b1",
+    "build.py": "7e0af528865b21a322fc525a16b8965314410cb15465e6379b2688fdea760e52",
+    "kernel.author": "d30d2436e49765ad3efc56330361907c7b40fdc8c175ee6780f17b2c9d38561d",
+    "native.py": "6130a348f727d652621d2e880e70f7f76c337e8a247d7d0506225a52c590ba9a",
+    "oracle.py": "972d8fabe0ddfe992de873aa7f92bfc79ce07c144825b4bccb2d1a759d5b838c",
+    "phase-qualification.json": "96e2b09ca496caaf26439e86145c3dada72e67b8e32ac4b110bf4a357f3fc83c",
+    "qualification.json": "4351c3730f83e31e65f6edeb2ecc2c97057cc434900bf4a8707307ed1df325a6",
+    "target/build.json": "a118f83c76a2f4efa8db89b191588247394fcfae0ce0136cc9094101fb31ca50",
+    "target/ternary.o": "394b9cd7cb18ce85638b2703e300ee0a715f430536ff2160134190f66c087be2",
+    "target/ternary.so": "985bb54d2b950ada7f95db21a911f7139a018c40c74245351eb049cc54458708",
+    "trial.py": "3f9840ee7f5d8f13c129caa06e207f316362b159422633c54ffd100c6c69023e",
+    "w20_ternary.hepta": "26429033f6506fb12ccd3838e4821577bc3e7950a2c2b02084ba3d71cf1da986"
+  },
+  "native_build": {
+    "author_sha256": "06317fb511b335e805580c86bb136ae0c4700d10ea74415e69a37f58701e47b1",
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": false,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": true,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "compiler_commit": "4eb5d1242f49745f5bceb2134e2db5f189952478",
+    "exports": [
+      "w20_ternary_eval",
+      "w20_ternary_select",
+      "w20_ternary_path",
+      "w20_ternary_swap"
+    ],
+    "kernel_author_sha256": "d30d2436e49765ad3efc56330361907c7b40fdc8c175ee6780f17b2c9d38561d",
+    "machine_text_sha256": "445e28e0920df4d2b9ee0840d7c97762cee87848382ed674a377c4ddd162cd5a",
+    "object_sha256": "394b9cd7cb18ce85638b2703e300ee0a715f430536ff2160134190f66c087be2",
+    "protocol_sha256": "312820356b07c794ac6f0998259a3a2a1cf640c53267ce8bedfb54273726d92c",
+    "schema": "hepta.wsp20.ternary.build.v1",
+    "shared_link": {
+      "command": "cc -shared -Wl,-z,relro,-z,now -o ternary.so ternary.o",
+      "external_linker_used": true
+    },
+    "shared_sha256": "985bb54d2b950ada7f95db21a911f7139a018c40c74245351eb049cc54458708",
+    "source_sha256": "26429033f6506fb12ccd3838e4821577bc3e7950a2c2b02084ba3d71cf1da986"
+  },
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "schema": "hepta.wsp.r21.runtime-source-lock.v1",
+  "scope": "x86_64 qualified build; no real October data read"
+}

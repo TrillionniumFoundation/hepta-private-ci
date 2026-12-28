@@ -1331,6 +1331,24 @@ impl AgentdConfig {
         self.intelligence_physical_host.clone()
     }
 
+    /// Check an explicitly selected canonical runner/provider pair before
+    /// runtime owners, sockets or background tasks are composed. Policy hosts
+    /// may also serve independent capabilities; product admission remains at use.
+    pub(crate) fn require_intelligence_composition(&self) -> Result<(), AgentdError> {
+        match (
+            self.intelligence_product_runner.is_some(),
+            self.intelligence_invocation_provider.is_some(),
+        ) {
+            (true, false) => Err(AgentdError::Invalid(
+                "agentd.intelligence.startup.invocation_provider_required".to_string(),
+            )),
+            (false, true) => Err(AgentdError::Invalid(
+                "agentd.intelligence.startup.product_runner_required".to_string(),
+            )),
+            (false, false) | (true, true) => Ok(()),
+        }
+    }
+
     /// Opt in to bounded observation of authenticated objective publications.
     /// This attaches no encoder, Replay grant or model use authority.
     pub fn with_objective_input_owner(
@@ -1615,3 +1633,7 @@ impl AgentdConfig {
         Ok((self, preparation))
     }
 }
+
+#[cfg(test)]
+#[path = "intelligence_startup_tests.rs"]
+mod intelligence_startup_tests;

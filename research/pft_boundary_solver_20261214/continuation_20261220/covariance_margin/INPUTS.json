@@ -1,0 +1,315 @@
+{
+  "schema": "pft.covariance-inputs.v1",
+  "cases": [
+    {
+      "id": "case_01",
+      "role": "same_fixed_Alice_target_new_reference_and_observation",
+      "target_length": 9
+    },
+    {
+      "id": "case_02",
+      "role": "same_fixed_Alice_target_new_reference_and_observation",
+      "target_length": 17
+    },
+    {
+      "id": "case_03",
+      "role": "same_fixed_Alice_target_new_reference_and_observation",
+      "target_length": 33
+    }
+  ],
+  "reference_starts": [
+    10000,
+    10128,
+    10256,
+    10384,
+    10512,
+    10640,
+    10768,
+    10896,
+    11024,
+    11152,
+    11280,
+    11408,
+    11536,
+    11664,
+    11792,
+    11920,
+    12048,
+    12176,
+    12304,
+    12432,
+    12560,
+    12688,
+    12816,
+    12944,
+    13072,
+    13200,
+    13328,
+    13456,
+    13584,
+    13712,
+    13840,
+    13968,
+    14096,
+    14224,
+    14352,
+    14480,
+    14608,
+    14736,
+    14864,
+    14992,
+    15120,
+    15248,
+    15376,
+    15504,
+    15632,
+    15760,
+    15888,
+    16016,
+    16144,
+    16272,
+    16400,
+    16528,
+    16656,
+    16784,
+    16912,
+    17040,
+    17168,
+    17296,
+    17424,
+    17552,
+    17680,
+    17808,
+    17936,
+    18064,
+    18192,
+    18320,
+    18448,
+    18576,
+    18704,
+    18832,
+    18960,
+    19088,
+    19216,
+    19344,
+    19472,
+    19600,
+    19728,
+    19856,
+    19984,
+    20112,
+    20240,
+    20368,
+    20496,
+    20624,
+    20752,
+    20880,
+    21008,
+    21136,
+    21264,
+    21392,
+    21520,
+    21648,
+    21776,
+    21904,
+    22032,
+    22160,
+    22288,
+    22416,
+    22544,
+    22672,
+    22800,
+    22928,
+    23056,
+    23184,
+    23312,
+    23440,
+    23568,
+    23696,
+    23824,
+    23952,
+    24080,
+    24208,
+    24336,
+    24464,
+    24592,
+    24720,
+    24848,
+    24976,
+    25104,
+    25232,
+    25360,
+    25488,
+    25616,
+    25744,
+    25872,
+    26000,
+    26128,
+    26256
+  ],
+  "retention_starts": [
+    30000,
+    30160,
+    30320,
+    30480,
+    30640,
+    30800,
+    30960,
+    31120,
+    31280,
+    31440,
+    31600,
+    31760,
+    31920,
+    32080,
+    32240,
+    32400,
+    32560,
+    32720,
+    32880,
+    33040,
+    33200,
+    33360,
+    33520,
+    33680,
+    33840,
+    34000,
+    34160,
+    34320,
+    34480,
+    34640,
+    34800,
+    34960,
+    35120,
+    35280,
+    35440,
+    35600,
+    35760,
+    35920,
+    36080,
+    36240,
+    36400,
+    36560,
+    36720,
+    36880,
+    37040,
+    37200,
+    37360,
+    37520,
+    37680,
+    37840,
+    38000,
+    38160,
+    38320,
+    38480,
+    38640,
+    38800,
+    38960,
+    39120,
+    39280,
+    39440,
+    39600,
+    39760,
+    39920,
+    40080
+  ],
+  "previous_observation_panel_reused_for_final_evaluation": false,
+  "reference_windows_are_deterministic_not_iid": true,
+  "pretraining_holdout_claim": false,
+  "real_model_calls": 0,
+  "source_sha256": {
+    "INPUTS.npz": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6",
+    "alice.txt": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754",
+    "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+  },
+  "arrays": {
+    "protection_contexts": {
+      "shape": [
+        16,
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "255f577661a28b217b429b68b6495388037c31ca3cecaa7467bab79871942bf1"
+    },
+    "protection_labels": {
+      "shape": [
+        16
+      ],
+      "dtype": "int64",
+      "sha256": "0f60d82d7fbdb6bd30f4f8bea915606d543bdf17654f3751318ce45bf9f86e7e"
+    },
+    "case_01_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "case_01_target": {
+      "shape": [
+        9
+      ],
+      "dtype": "int64",
+      "sha256": "f649db549ffcde2fde78e89588820ae5cbafbe0bf9b334921028bbc34abe504d"
+    },
+    "case_02_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "case_02_target": {
+      "shape": [
+        17
+      ],
+      "dtype": "int64",
+      "sha256": "f6edf8ab763a01728ab8f7ca79e31373ef32e4e52e4ada26f37d2b2a879f051d"
+    },
+    "case_03_prompt": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+    },
+    "case_03_target": {
+      "shape": [
+        33
+      ],
+      "dtype": "int64",
+      "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+    },
+    "reference_contexts": {
+      "shape": [
+        128,
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "a9f0c7687b1949561b894fd128dea1699d9973590c439e28272af49d28b54915"
+    },
+    "reference_labels": {
+      "shape": [
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "027dd75b1885f97de405531ff6c140b90dea9675b042c5562ae13d77da5cd5e8"
+    },
+    "holdout_contexts": {
+      "shape": [
+        64,
+        128
+      ],
+      "dtype": "int64",
+      "sha256": "3d85dd5c6d8bfb6bf3cc00d7f748c212b7426522d1483b5f4f2625c89daaa613"
+    },
+    "holdout_labels": {
+      "shape": [
+        64
+      ],
+      "dtype": "int64",
+      "sha256": "d9cb5fbe50d1fb7ff03fb2d5ae74ffde7c8798d70fb35379294e5ff3711906e9"
+    }
+  },
+  "archive_sha256": "500998bda86a6e0691cf3506df0346f88fce0ac06201b11be7823488f112adc9"
+}

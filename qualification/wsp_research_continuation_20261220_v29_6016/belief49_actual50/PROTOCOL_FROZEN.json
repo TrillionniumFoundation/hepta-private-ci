@@ -1,0 +1,233 @@
+{
+  "actual_current_profile_observation_required": true,
+  "actual_whole_candidate_FP_domain_verified": false,
+  "all_non_B_checkpoint_bytes_must_match_BP4": true,
+  "allowed_checkpoint_byte_ranges_half_open": [
+    [
+      17384,
+      17576
+    ],
+    [
+      17588,
+      17592
+    ]
+  ],
+  "argmax_internal_comparisons": 190,
+  "automatic_retry": false,
+  "baseline_original_Library": "libfile_fde3_f-036db8e55460819195e9a0b47d34fb1c_8da960a3c0b48191a74898256d846263",
+  "candidate_non_B_Q0_to_Q3_word_comparisons": 200,
+  "candidate_origin_complete_Library": "libfile_fde3_f-661d1abb19048191b4360cd0c2475b83_8da960a3c0b48191a74898256d846263",
+  "candidate_sha256": "b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb",
+  "combined_revision_maximum_scientific_executions": 1,
+  "controller_timeout_for_IO_only_seconds": 600,
+  "data_input_bytes": 323063,
+  "dependency_installation_in_scientific_process": false,
+  "failure_policy": "preserve all generated outputs and original key; no candidate edits, alternate profiles, installation, or automatic rerun",
+  "files": {
+    "ACTOR_SOURCE": {
+      "bytes": 4445,
+      "name": "joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "B49_PROTOCOL": {
+      "bytes": 5855,
+      "name": "B49_ORIGIN_PROTOCOL.json",
+      "sha256": "addc1c3d9dd91a14821a139e57b0deae354cdf5f2ba32f6501c8bdeab5f424d9"
+    },
+    "B49_RESULT": {
+      "bytes": 181221,
+      "name": "B49_ORIGIN_RESULT.json",
+      "sha256": "bf2407a0e3c776d1c17ea366e6ca32397be7caf2489d4c27d8819fe429d74e81"
+    },
+    "BP4": {
+      "bytes": 17592,
+      "name": "BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "CANDIDATE": {
+      "bytes": 17592,
+      "name": "CANDIDATE_B49.safetensors",
+      "sha256": "b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb"
+    },
+    "H50": {
+      "bytes": 19200,
+      "name": "CURRENT_H_SELECTED50.f64le",
+      "sha256": "6bf7523b9154bd2e5805aad54f4e240b473891a1fb459a0a46760c55ba7c2ba5"
+    },
+    "HEAD_RESULT": {
+      "bytes": 4085,
+      "name": "BASELINE_HEAD_RESULT.json",
+      "sha256": "d3d5da4a793b9806b1865c50362a8164b3570c89af02781397e8923a056ddfab"
+    },
+    "HEAD_ROWS": {
+      "bytes": 50962,
+      "name": "HEAD_ROWS.jsonl",
+      "sha256": "ffec84ee8c2f86df0200e11f4b4fe84d390a2353190b6dd7eed002cde3266827"
+    },
+    "OLD_PROFILE": {
+      "bytes": 2119,
+      "name": "BASELINE_PROFILE_REFERENCE.json",
+      "sha256": "aa8ccce358b92d99a721a8ba2626ca82a3ba35c234696864c929df3ed68fe96a"
+    },
+    "Q6": {
+      "bytes": 2400,
+      "name": "BASELINE_ACTUAL_Q6.f64le",
+      "sha256": "54b699a7df4430d842e47b4682b3c163cff24aa90a907e5cd4ebc88de88f0d98"
+    },
+    "R": {
+      "bytes": 17592,
+      "name": "R.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    }
+  },
+  "frozen_state_positions": [
+    77,
+    121,
+    154,
+    310,
+    357,
+    420,
+    434,
+    448,
+    493,
+    506,
+    646,
+    761,
+    796,
+    876,
+    879,
+    909,
+    922,
+    963,
+    1003,
+    1014,
+    1033,
+    1138,
+    1141,
+    1190,
+    1192,
+    1240,
+    1262,
+    1384,
+    1401,
+    1560,
+    1637,
+    1652,
+    1747,
+    2067,
+    2080,
+    2103,
+    2117,
+    2131,
+    2138,
+    2189,
+    2191,
+    2192,
+    2197,
+    2203,
+    2219,
+    2222,
+    2246,
+    2263,
+    2275,
+    2277
+  ],
+  "full2288_NDU_OOS_deployment_eligible": false,
+  "head_expression_source": "joint_deploy.py and prior frozen actual50 row-head source; same row GEMV / NumPy scalar sigmoid / Python float terminals",
+  "internal_CPU_seconds": 39,
+  "internal_checks_not_additional_kernel_total_limits": true,
+  "internal_wall_seconds": 49,
+  "limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "affinity_count": 1,
+    "nice": 15,
+    "wall_seconds": 60
+  },
+  "maximum_actual_sigmoid_calls": 50,
+  "maximum_actual_terminal_expressions": 100,
+  "maximum_argmax_rows": 50,
+  "maximum_baseline_head_calls": 0,
+  "maximum_candidate_head_calls": 50,
+  "maximum_exact_full196_radius_checks": 1,
+  "maximum_new_LP_calls": 0,
+  "maximum_new_candidates": 0,
+  "maximum_np_clip_calls": 50,
+  "maximum_np_exp_calls": 50,
+  "maximum_output_file_bytes": 4194304,
+  "maximum_scientific_children": 1,
+  "maximum_scientific_executions": 1,
+  "maximum_total_output_bytes": 8388608,
+  "method": {
+    "bytes": 10255,
+    "name": "METHOD_FOR_REVIEW.md",
+    "sha256": "6f8bfc32c3ce4dd7e2795d3f59cc7e9f91b79984da2d107dfd84d9e04b65a0d1"
+  },
+  "native_extra_process_thread_network_denials": true,
+  "new_H_Actor_DP_labels_world_training_or_logit_enclosure_calls": 0,
+  "normal_inline_maximum_source_bytes": 262144,
+  "normal_runner_wall_seconds": 90,
+  "numeric_helper": {
+    "bytes": 4749,
+    "name": "exact_numeric.py",
+    "sha256": "ca39b9bc013a0e3b219627843b01eb56527c04e7905f45ba4c7e2897f69554cd"
+  },
+  "old_profile_is_reference_only": true,
+  "original_radius_squared": {
+    "denominator": "1",
+    "numerator": "16"
+  },
+  "original_score_words_verified": 300,
+  "preparation_revision": 2,
+  "previous_unexecuted_v1_protocol_sha256": "4cb20824a6cb0fcb406ada41af0b2acd432765adfa3fae9029226dda466f8910",
+  "profile_helper": {
+    "bytes": 3055,
+    "name": "head_numeric_profile.py",
+    "sha256": "881df5dc9c13cac5dc50812a796dfc31ec24cf48ebb30058418815222a67f11d"
+  },
+  "radius_scope": "all original196 head parameters including four biases",
+  "required_exact_F32_to_F64_storage_words": 196,
+  "runtime_existing_dependencies": [
+    "numpy",
+    "threadpoolctl",
+    "libm.so.6",
+    "libc.so.6",
+    "libseccomp.so.2"
+  ],
+  "same_platform_causal_quality_gain_claimed": false,
+  "schema": "hepta.belief49-candidate-actual50.v1",
+  "scientific_key": "wsp601614-belief49-head50-colab-20261220-v1",
+  "scipy_SDK_imports_denied": true,
+  "target_comparisons": 190,
+  "threadpool_libc_inventory": "RTLD_NOLOAD already loaded libc handle; original threadpool_info and native thread-count queries unchanged",
+  "v1_scientific_executions": 0,
+  "v1_static_literal_discrepancy": {
+    "literal_count": 49,
+    "omitted_original_state": 2131,
+    "protocol_count": 50,
+    "v1_not_executed": true
+  },
+  "worker": {
+    "bytes": 23329,
+    "name": "head50_candidate.py",
+    "sha256": "c3866a7194f7a7bbf80eca936cd4e0243980aceed088eda76c0cd1d061fd4ae3"
+  }
+}

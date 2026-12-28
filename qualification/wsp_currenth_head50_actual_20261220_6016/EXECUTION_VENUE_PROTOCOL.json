@@ -1,0 +1,225 @@
+{
+  "dependencies": [
+    {
+      "bytes": 50722,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/threadpoolctl.py",
+      "role": "threadpoolctl_source",
+      "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
+    },
+    {
+      "bytes": 1995216,
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "role": "loaded_libc",
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde"
+    },
+    {
+      "bytes": 182560,
+      "path": "/usr/lib/x86_64-linux-gnu/libseccomp.so.2.6.0",
+      "role": "libseccomp",
+      "sha256": "c851a2378b4ef3a42ada5f8ff1604ad38f6bbcafa2aeea3f6680160d628c2f27"
+    }
+  ],
+  "envelope_request_key": "wsp601614-currenth-head50-executor-local-20261220-v1",
+  "excluded_new_work": [
+    "H",
+    "tanh",
+    "represent",
+    "fullActor",
+    "DP",
+    "backward",
+    "optimizer",
+    "world",
+    "labels",
+    "weights",
+    "LP",
+    "rank",
+    "lambda_arithmetic",
+    "certificate_replay"
+  ],
+  "execution_root": "/tmp/wsp601614-currenth-head50-executor-local-execution-20261220-v1",
+  "extra_children_threads_SDK_and_network": "denied before scientific worker import by seccomp and Python audit hook",
+  "failure_policy": "preserve all partial outputs and terminal status; no automatic retry, budget increase, or changed science identity",
+  "input_root": "/tmp/wsp601614-currenth-head50-preparation-20261220-v1/inputs14",
+  "inventory_cache_initialization": {
+    "numpy_preimport_prohibited": true,
+    "purpose": "avoid ctypes.util.find_library spawning ldconfig under no-extra-child contract",
+    "strategy": "seed threadpoolctl normal libc cache with actual already-loaded libc via RTLD_NOLOAD",
+    "threadpool_info_and_num_threads_functions_unchanged": true
+  },
+  "maximum_output_file_bytes": 4194304,
+  "maximum_scientific_children": 1,
+  "maximum_total_output_bytes": 8388608,
+  "method": {
+    "bytes": 6218,
+    "path": "/tmp/wsp601614-currenth-head50-executor-local-preparation-20261220-v1/EXECUTION_VENUE_AMENDMENT.md",
+    "sha256": "68f89db8505435063a4fa0f1ff95c079e22f329c218a79c9b3cd0b925ab7f547"
+  },
+  "original_input_bytes": 1373051,
+  "original_input_count": 14,
+  "original_inputs": [
+    {
+      "bytes": 17592,
+      "name": "BP4.safetensors",
+      "role": "complete_unchanged_checkpoint",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    {
+      "bytes": 878592,
+      "name": "CURRENT_H48.f64le",
+      "role": "complete2288_saved_current_H",
+      "sha256": "09503668f821fa85c051c132f5f508fdaf5c999c57f40fedc3c0e1d39f634c0f"
+    },
+    {
+      "bytes": 109824,
+      "name": "LP_BASELINE_Q6.f64le",
+      "role": "complete2288_original_saved_Q",
+      "sha256": "eb3a9d46c4ee1a0b5f610b4f57d0c00d271c3fa6a6da884ee0a98a5cd2656708"
+    },
+    {
+      "bytes": 13728,
+      "name": "MASKS.uint8",
+      "role": "complete2288_original_legal_masks",
+      "sha256": "b54ee6d1adec130f281fde9e57e68eae3b51150191ffa247b53b71bb927655b1"
+    },
+    {
+      "bytes": 2288,
+      "name": "LABELS.uint8",
+      "role": "complete2288_original_requested_labels",
+      "sha256": "99651de4c5bfee28a944a669ff9048cbef7ac222a52db196f4401d8caf93e9c2"
+    },
+    {
+      "bytes": 199502,
+      "name": "ROW_IDENTITIES.json",
+      "role": "complete2288_original_row_identities",
+      "sha256": "532c35ffc953b190090b15266cda62008c927a29b4ce04ea2cfd5e6e21c7e5f6"
+    },
+    {
+      "bytes": 7212,
+      "name": "CURRENT_H_RESULT.json",
+      "role": "saved_H_readback_provenance",
+      "sha256": "82886290b951f5a30e91729e36b06ea69df89c03b47f6f1582efbd17a4524c58"
+    },
+    {
+      "bytes": 2557,
+      "name": "CURRENT_H_PROFILE_REFERENCE.json",
+      "role": "historical_saved_H_profile_reference_only",
+      "sha256": "931003c20719c30d846a76580abfa6954404ba663f5e3d25d27013a6f9dd1bb9"
+    },
+    {
+      "bytes": 102012,
+      "name": "TERMINAL_COEFFICIENT_RESULT.json",
+      "role": "original_stored99_to98_terminal_aggregation",
+      "sha256": "e50991845c24e52de9376bc9d2870cde2da2c3acdc03ca01961d6ac894da1f20"
+    },
+    {
+      "bytes": 4445,
+      "name": "joint_deploy.py",
+      "role": "original_operation_order_source_reference_only",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    {
+      "bytes": 19592,
+      "name": "worker.py",
+      "role": "frozen_source",
+      "sha256": "df66813541a256461c1ae57ba7ada00038ca735460750ef5eab75e6bc1941ddf"
+    },
+    {
+      "bytes": 3055,
+      "name": "head_numeric_profile.py",
+      "role": "frozen_source",
+      "sha256": "881df5dc9c13cac5dc50812a796dfc31ec24cf48ebb30058418815222a67f11d"
+    },
+    {
+      "bytes": 6582,
+      "name": "METHOD_FOR_REVIEW.md",
+      "role": "frozen_method",
+      "sha256": "678dfab8256f8971ffb6150ba0b8464b5f119d36ffadb8e2faf5182e2f6edbf9"
+    },
+    {
+      "bytes": 6070,
+      "name": "PROTOCOL_FROZEN.json",
+      "role": "frozen_protocol",
+      "sha256": "f94051d2d85b0fa5e847c2f473653e6f24367e58e3f3c9bbeb9fd33438abf8cd"
+    }
+  ],
+  "original_scientific_key": "wsp601614-currenth-head50-colab-20261220-v1",
+  "original_scientific_protocol_sha256": "f94051d2d85b0fa5e847c2f473653e6f24367e58e3f3c9bbeb9fd33438abf8cd",
+  "original_worker_internal_budget": {
+    "CPU_seconds": 39,
+    "wall_seconds": 49
+  },
+  "preparation_only_until_explicit_root_review": true,
+  "preparation_root": "/tmp/wsp601614-currenth-head50-executor-local-preparation-20261220-v1",
+  "process_limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ],
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "wall_seconds": 60
+  },
+  "python_executable": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "byteorder": "little",
+    "bytes": 13363368,
+    "execution_root_exists": false,
+    "input_directory_exists": true,
+    "machine": "x86_64",
+    "numpy_imported": false,
+    "python_version": "3.12.16",
+    "requested_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "resolved_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+    "system": "Linux"
+  },
+  "requested_new_call_counts": {
+    "actual_legal_action_readbacks": 50,
+    "row_heads": 50,
+    "sigmoid": 50,
+    "stored_score_word_comparisons": 300,
+    "terminal_expressions": 100
+  },
+  "schema": "hepta.head50.executor-local-envelope.v1",
+  "supervisor_source": {
+    "bytes": 13850,
+    "path": "/tmp/wsp601614-currenth-head50-executor-local-preparation-20261220-v1/executor_supervisor.py",
+    "sha256": "b8b047aaf85c24fd15f0711d2e4c0bfef228a7240ca6d60dc9a93b9e8c44d4ca"
+  },
+  "venue": "current_executor_local_not_ROG_not_Colab",
+  "venue_reason": {
+    "colab": "original singleunit and independent joint reached private_stage_dispatch_intent and ConnectionError before scientific dispatch; normal unknown jobs remain isolated and are not retried",
+    "kaggle": "2026-12-20 15:00:48 UTC evaluation: all three accounts ready=false/HTTP_ERROR; credentials not inferred invalid",
+    "new_head50_previously_scientifically_dispatched": false,
+    "physical_platform_equivalence_claimed": false,
+    "priority_providers": "Colab and Kaggle were evaluated through normal routes first"
+  }
+}

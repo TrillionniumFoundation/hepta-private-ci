@@ -1,0 +1,40 @@
+{
+  "schema": "fresh128-posthoc-mechanism-independent-source-review.v1",
+  "source_sha256": "9c45d30cd78b42a8154ca61a7b2b830e362d3e172ec4efe29bcf0041fb18d70c",
+  "protocol_sha256": "84a36ce0ccaeaebf852ad7b737208b2275b3935eced7838c2626fd58e2a2bedb",
+  "law_parser_sha256": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314",
+  "joint_task_sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5",
+  "source_path": "/workspace/scratch/77ebb15844ef/fresh128_mechanism/analyze_saved_values.py",
+  "review_method": "Read-only source and algebra review. No post-hoc diagnostic execution, no new Actor/world/seed/fit/value evaluation.",
+  "disposition": "PASS for the exact saved finite-DAG objective and stated post-hoc scope; no blocking mathematical or source issue found.",
+  "proof": [
+    "prepare_law verifies strict child>parent indices and tick increase by exactly one, as well as nonnegative probabilities and positive row mass; normalized edge probabilities are exact Fractions. Forward index iteration is therefore a valid topological occupancy propagation.",
+    "For continuation action a, backup=r_a+P_a V with r_a=-sum(p*fee); terminal backup is stored terminal reward and P row is zero. Define A=T_new(V_parent)-V_parent and Delta=V_new-V_parent. Substitution gives Delta=A+P_new Delta. The code verifies parent Bellman equality and this identity at every state, so it also checks the saved candidate Bellman equality implicitly.",
+    "Starting occupancy at the saved root and propagating along the acyclic candidate policy gives d=e_root^T(I-P_new)^(-1). Summing d*A telescopes to Delta(root). The code checks the exact Fraction equality, including terminal zero continuation.",
+    "For Delta<0, the three categories A<0; A>=0 and unchanged action; A>=0 and changed action are exhaustive/disjoint. Unchanged actions separately require A=0, so the second category is downstream-only harm. Terminal negative Delta must have local negative A."
+  ],
+  "action_map": {
+    "0": "STOP",
+    "1": "WAIT",
+    "2": "READ",
+    "3": "REPAIR",
+    "4": "SUBMIT_0",
+    "5": "SUBMIT_1"
+  },
+  "labels_note": "Source uses SUBMIT_0/SUBMIT_1; analyzer SUBMIT0/SUBMIT1 is an equivalent display alias, not a different action.",
+  "required_scope": [
+    "Only the retained synthetic finite DAGs under the two fixed laws; not an arbitrary nonlinear recursive NDU aggregator or production trading causal guarantee.",
+    "negative_root_contributions_by_* includes negative terms from every world, including roots whose positive terms outweigh them. Only negative_contributions_in_harmed_roots restricts to negative roots.",
+    "An occupancy forward dynamic program is performed. Correct claim: no recomputation of policy values; avoid claiming no dynamic programming of any kind.",
+    "180 seconds is checked cooperatively between work blocks; an actual hard wall requires an external supervisor. An exception is not a successful diagnostic receipt.",
+    "Module score separability and exact/gradient action equality are checked on saved binary64 words/actions; they do not generalize beyond these frozen inputs."
+  ],
+  "reviewer_execution_counts": {
+    "posthoc_runner": 0,
+    "Actor": 0,
+    "new_world": 0,
+    "entropy": 0,
+    "optimizer": 0,
+    "value_DP": 0
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "actual_process_launches": 0,
+  "all_scientific_checks": false,
+  "automatic_retries": 0,
+  "completed": false,
+  "cost": {
+    "actual_model_calls": 0,
+    "actual_model_wall_seconds": 0.0,
+    "billed_compute_units": null,
+    "collect_cli_wall_seconds": 18.922266820911318,
+    "downloaded_bytes": 318051,
+    "downloaded_files": 16,
+    "execute_cli_wall_seconds": 73.41191092692316,
+    "plan_cli_wall_seconds": 27.333372290013358,
+    "provider_wall_limit_seconds": 600,
+    "wrapper_wall_seconds": 5.38650129399997
+  },
+  "failure": "create_isolated_venv failed; retained setup logs contain details",
+  "failure_stage": "create_isolated_venv",
+  "fit_calls": 0,
+  "missing_expected_artifacts": [],
+  "observed_setup_error": "Error: Command '['[OWNED_COLAB_JOB]/work/local_field_actual_work/venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n",
+  "platform_outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "private_raw_artifacts": [
+    {
+      "bytes": 0,
+      "name": "ACTUAL_STDERR.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "name": "ACTUAL_STDOUT.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3023,
+      "name": "BUNDLE.zip",
+      "sha256": "e31190c63bf554065fcdc16200971d58f301dd72b960abe647f4c81ab1dbdf95"
+    },
+    {
+      "bytes": 206,
+      "name": "SETUP_STDERR.txt",
+      "sha256": "1ca4e04df105a86bdaf6a6a7bcf0eebed2cb3d3ad63ced1ceb771a1ef3d152eb"
+    },
+    {
+      "bytes": 0,
+      "name": "SETUP_STDOUT.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12726,
+      "name": "TASK_RECEIPT.json",
+      "sha256": "e31713bd53b015cb99df968667bcfb5117f980829b7677ab28080e7541dc355c"
+    }
+  ],
+  "public_redaction": "Only owned Colab absolute job path replaced with [OWNED_COLAB_JOB] in textual logs; TASK_RECEIPT is original. Raw bundle and all original logs retained privately.",
+  "release": {
+    "kernel_submit_attempts": 1,
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "phase": "released",
+    "release_submit_attempts": 1,
+    "runtime_submit_attempts": 1,
+    "updated_at": "2026-12-21T15:17:46.577832+00:00"
+  },
+  "request_id": "pft-local-field-actual-95e8-v1",
+  "router_state": "COLLECTED",
+  "schema": "pft.local-field.colab-actual-platform-review.v1",
+  "science_commit": "fb041a61b1796128090b1babcad745d95bdfdc00",
+  "science_manifest_sha256": "a1568e825cadb79e7324d4094e5864a430d26d24a6a25b55266cab365ca70dba",
+  "source_and_candidate_files_verified": true,
+  "third_blob_decoded": false,
+  "third_blob_download_attempts": 0,
+  "underlying_ensurepip_stderr_available": false,
+  "wrapper_commit": "c58be276c7a46fa2ec7762694a1e63567addde2a",
+  "wrapper_sha256": "f01264133c5c38e7d3b24bc987202190876c89907b995798852d2252d9851f83"
+}

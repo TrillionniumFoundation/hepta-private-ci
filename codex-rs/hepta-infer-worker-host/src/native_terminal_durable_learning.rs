@@ -1,4 +1,4 @@
-//! Durable optional capture and read-only cold reconciliation.
+//! Durable optional capture and cold reconciliation.
 //!
 //! A journal request is synced before Observer submission; complete returned
 //! signature bytes are synced before the original owner receives Commit.

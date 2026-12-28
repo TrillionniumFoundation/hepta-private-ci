@@ -1,0 +1,11 @@
+--- run_qualification.py
++++ run_qualification_v2.py
+@@ -83,7 +83,7 @@
+                        "checks": {"case_completed_without_unhandled_error": False},
+                        "exception_type": type(error).__name__, "reason": str(error)}
+             arrays = {}
+-        checks_store.write(specification["id"], checked, arrays)
++        checks_store.write(specification["id"].lower(), checked, arrays)
+         results.append(checked)
+     checks_store.finish({"status": "finished", "case_count": len(results),
+                          "passed_cases": sum(result["passed"] for result in results)})

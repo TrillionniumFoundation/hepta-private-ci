@@ -1,0 +1,310 @@
+{
+  "absence_checked": [
+    "full-three-crates.COMMAND.json",
+    "full-three-crates.junit.xml",
+    "full-three-crates.NEXTEST_GATE.json",
+    "full-three-crates.NEXTEST_OBSERVED.json",
+    "AFTER.SOURCE.json",
+    "RESULT.json",
+    "SHARED_DEADLINE_EXPIRED.json"
+  ],
+  "actual_junit": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/target/nextest/local/junit.xml",
+    "present": false
+  },
+  "automatic_retry": false,
+  "cache_fingerprint_count": 5164,
+  "cache_fingerprints": {
+    "bytes": 944895,
+    "sha256": "beea6b090bacc5a703c26da5082c7c53d0384b441961c91c7d7bdd79207db118"
+  },
+  "cancellation_control": {
+    "cancel_request_fields": [
+      "at_unix_ms",
+      "job_id",
+      "launch_nonce"
+    ],
+    "cancel_request_unix_ms": 1798076917107,
+    "initiator_or_reason": "not recorded in retained cancel request; no attribution inferred",
+    "requested_timeout_seconds": 6166,
+    "supervisor_observation": "cancel_requested is set by SIGTERM/SIGINT handler; timeout uses a separate timed_out flag",
+    "supervisor_source": {
+      "bytes": 40463,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/runner.py",
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "terminal_unix_ms": 1798076917192,
+    "timed_out": false
+  },
+  "cancellation_initiator": "not present in retained cancel request",
+  "clock_budget": {
+    "clock_epoch": {
+      "boot_id": "bbdfab8d-1977-47aa-825b-bd46958f1f60",
+      "clock": "CLOCK_MONOTONIC",
+      "time_namespace": "time:[4026531834]"
+    },
+    "deadline_monotonic_ns": 1606249480746203,
+    "deadline_renewed": false,
+    "includes_all_v7_stages_and_waiting": true,
+    "observed_monotonic_ns": 1604034964039549,
+    "observed_unix_ns": 1798077313750905425,
+    "remaining_ns": 2214516706654,
+    "session_pin": {
+      "bytes": 709,
+      "sha256": "f9e83e89b9f21d5daf0b48c8bc7aa95c3046e16490800c5964f180430edd44b4"
+    },
+    "total_charged_ns": 4985483293346
+  },
+  "compilation_cache_is_not_qualification": true,
+  "entries_sha256": "e1b4166b4cadcf665b43c5f61303c02f493ed1582419c4c65e491cd02cd51a51",
+  "exact_unit_cgroup_pids": null,
+  "exact_unit_journal": {
+    "argv": [
+      "/usr/bin/journalctl",
+      "--user",
+      "--unit",
+      "hepta-runtime-job-1a2a5b2bd90-d253-173ab",
+      "--since",
+      "@1798076284",
+      "--until",
+      "@1798076978",
+      "--lines",
+      "80",
+      "--no-pager",
+      "--output",
+      "short-iso"
+    ],
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 765,
+      "sha256": "7b9540bb3ba7683ea9c20747ac1d188cb36b1111cd29437f1af4711ca8c6396d"
+    }
+  },
+  "exact_unit_mechanism_observation": {
+    "absence_of_matching_lines_does_not_exclude_unobserved_events": true,
+    "attributable_actor_or_resource_mechanism": "UNKNOWN",
+    "matched_lines": [],
+    "scope": "only this exact unit and its bounded retained journal"
+  },
+  "fixed_tool_and_external_configuration_guard": "PASS",
+  "full_command_confirmed_completion": false,
+  "full_command_started": true,
+  "full_raw_stderr_tail": [
+    "   Compiling codex-queue-extension v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/ext/queue)",
+    "   Compiling codex-web-search-extension v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/ext/web-search)",
+    "   Compiling codex-hepta-prompt-extension v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/ext/hepta-prompt)",
+    "   Compiling codex-hepta-ndu v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-ndu)",
+    "   Compiling codex-hepta-wire v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-wire)",
+    "   Compiling codex-utils-json-to-toml v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/utils/json-to-toml)",
+    "   Compiling codex-app-server v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/app-server)",
+    "   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-intelligence-eval)",
+    "   Compiling codex-hepta-automation v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-automation)",
+    "   Compiling codex-hepta-fleet v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-fleet)",
+    "   Compiling codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-agent-protocol)",
+    "   Compiling codex-app-server-client v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/app-server-client)",
+    "   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-context-compiler)",
+    "   Compiling codex-hepta-control-plane v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-control-plane)",
+    "   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-prompt-optimizer)",
+    "   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-learning-artifacts)",
+    "   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-objective)",
+    "   Compiling codex-hepta-plasticity v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-plasticity)",
+    "   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-intelligence)",
+    "   Compiling codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-codex-adapter)",
+    "   Compiling codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-bellman-operator)",
+    "   Compiling codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-cognitive-store)",
+    "   Compiling codex-hepta-compact-engine v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-compact-engine)",
+    "   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/execution-checkout-v5/codex-rs/hepta-agentd)"
+  ],
+  "full_stage_new_nextest_runs_observed": 0,
+  "full_stage_new_tests_observed": 0,
+  "identities": [
+    {
+      "pid": 1506636,
+      "present": false
+    },
+    {
+      "pid": 1506637,
+      "present": false
+    }
+  ],
+  "inherited_targeted_passed": 12,
+  "job_id": "1a2a5b2bd90-d253-173ab",
+  "job_originals": {
+    "cancel-request.json": {
+      "bytes": 118,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/cancel-request.json",
+      "sha256": "aee76f755edebb5c8fe1b1749a5c9f33b480eab8bf6eada78088519ca5fbdb62"
+    },
+    "child.json": {
+      "bytes": 118,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/child.json",
+      "sha256": "c689de9c372a3869fb93e201255b8228e044599efebecef1640b2e695c716309"
+    },
+    "exit.json": {
+      "bytes": 496,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/exit.json",
+      "sha256": "6b7f0993101b5b72ace3b02bc077dd4732dfd67ad8a5f3f34f5b4f55e96af57b"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/exit.witness.json",
+      "sha256": "c1ca34bc54ff748d8d486d64297672b68277597dcebc8dc433d7ab78a1a2f6f3"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/launch.json",
+      "sha256": "3b60b782e960d8685df189999f30542d9d534f1d6470d44389a0f2fe5de27703"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/owner-intent.json",
+      "sha256": "3d80ff027c859412c169effb3d171375f65d4055ba6c7f6f9c5e20e77ce9dfea"
+    },
+    "request.json": {
+      "bytes": 1285,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/request.json",
+      "sha256": "3552117e0b75d765552f06cf8537617ed051a47e91e95f65f13dc4cbc0dd4d59"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/runner.py",
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/started.json",
+      "sha256": "3d80ff027c859412c169effb3d171375f65d4055ba6c7f6f9c5e20e77ce9dfea"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5b2bd90-d253-173ab/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "materialized_files": 11137,
+  "new_cargo": 0,
+  "new_native": 0,
+  "no_observed_residual": true,
+  "observed_unix_ns": 1798077312476516535,
+  "occupied_outer_interval_ms": 632888,
+  "original_stage_files": [
+    {
+      "bytes": 3121881,
+      "name": "BEFORE.SOURCE.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/BEFORE.SOURCE.json",
+      "sha256": "cffd7e25c6113ee1d2fdf53e1a9e06e72f52404199a51f03bf5908e063b13f6d"
+    },
+    {
+      "bytes": 701,
+      "name": "CANCELLED_FULL_INHERITANCE.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/CANCELLED_FULL_INHERITANCE.json",
+      "sha256": "01afcc95966e60dadc06432d207d5bbf4652459c39523320af284e82ed484813"
+    },
+    {
+      "bytes": 608,
+      "name": "CLI_PREREQUISITE.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/CLI_PREREQUISITE.json",
+      "sha256": "576b833a191a22b553e63bc223fb75d16be1199a8f62a3c41a33aeeb82547c26"
+    },
+    {
+      "bytes": 101918,
+      "name": "EXECUTION_REQUEST.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/EXECUTION_REQUEST.json",
+      "sha256": "6f706716df9649d86f0f4e9434ad00b612ba951095a4682ac687d14d2962e6a5"
+    },
+    {
+      "bytes": 2773,
+      "name": "PREFIX_INHERITANCE.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/PREFIX_INHERITANCE.json",
+      "sha256": "fdc403d8c532de0a53691d6c6da699b9aa083a54bb5f41eefc355df57391f835"
+    },
+    {
+      "bytes": 3881,
+      "name": "ROOT_GO.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/ROOT_GO.json",
+      "sha256": "57813d0deca0aa8386ab0a0ff1662c0ef030fd316d804740aad8b81d3d6ab28f"
+    },
+    {
+      "bytes": 961,
+      "name": "SESSION_BINDING.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/SESSION_BINDING.json",
+      "sha256": "b76b2b64a02302e7188a150e0f51d98ed5f743bf1a763a87762763efa3c74893"
+    },
+    {
+      "bytes": 988,
+      "name": "STAGE_INTENT.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/STAGE_INTENT.json",
+      "sha256": "de7d1754b92873046e8bf4edc5989c163aa9028d0764410ab09b1213315e4cd7"
+    },
+    {
+      "bytes": 1387,
+      "name": "full-three-crates.INTENT.json",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/full-three-crates.INTENT.json",
+      "sha256": "502a48f82057d39066c2cf24fdd0dc5f7275f9e5407ae83625b81929e5be7ab8"
+    },
+    {
+      "bytes": 76450,
+      "name": "full-three-crates.stderr",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/full-three-crates.stderr",
+      "sha256": "f280fec8df143eeecb40089ee04b1099776a5fe2270de8118b1a740d2ef70bbf"
+    },
+    {
+      "bytes": 0,
+      "name": "full-three-crates.stdout",
+      "original_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v9-full/full-three-crates.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "prior_junit": null,
+  "process_group": {
+    "exists": false,
+    "pgid": 1506637
+  },
+  "protected_source_count": 95,
+  "recorded_recipe_signal15_line": false,
+  "retained_prior_report_is_old_agentd": false,
+  "source_file_count": 36,
+  "source_snapshot": {
+    "bytes": 3121881,
+    "sha256": "cffd7e25c6113ee1d2fdf53e1a9e06e72f52404199a51f03bf5908e063b13f6d"
+  },
+  "status": "PASS_READ_ONLY",
+  "unit": {
+    "ActiveState": "inactive",
+    "ControlGroup": "",
+    "ExecMainStatus": "0",
+    "KillMode": "control-group",
+    "LoadState": "not-found",
+    "MainPID": "0",
+    "Result": "success",
+    "RuntimeMaxUSec": "infinity",
+    "SubState": "dead"
+  },
+  "unit_command": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a5b2bd90-d253-173ab",
+      "--property=LoadState,ActiveState,SubState,MainPID,ControlGroup,Result,ExecMainStatus,KillMode,RuntimeMaxUSec"
+    ],
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 158,
+      "sha256": "730a42874a944db9700cea1f574d0292902e627e61d23e1af5133e29d75e48f6"
+    }
+  }
+}

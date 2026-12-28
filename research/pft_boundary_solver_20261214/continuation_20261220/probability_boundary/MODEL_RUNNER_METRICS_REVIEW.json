@@ -1,0 +1,133 @@
+{
+  "schema": "pft.probability-model-runner-independent-array-review.v1",
+  "passed": true,
+  "record_count": 21,
+  "source_sha256": "71105c0029687c4802afd2b0bf172a6a41fb9f10be482977f9fc791bf52a853b",
+  "check_script_sha256": "2bd1a34a6ac53ecd5b88585d8b6f3df59a32af3ac92d6ce66e2bd50992b2ff9f",
+  "related_source_sha256": {
+    "PROTOCOL.json": "1f4c9896cb8966f80878c38d2262cac61ef01303655dbd2be191e300f14dea4f",
+    "INPUT_SELECTION.json": "d70e322422892cf91ec6b42a9262c68bfe9a9f5fdfa2cfb393bf7df5c4f3c7ed",
+    "probability_boundary.py": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a",
+    "../output_margin/run_model_experiment.py": "505e5fea45dab4aeb7254e980489a5777929148396f11017cc6eabeb0140dbb8",
+    "../output_margin/INPUTS.npz": "012631f1a37f171431ae43dfaab762442f7b61552b0e3a255baa19e063360ff6"
+  },
+  "model_loaded": false,
+  "actual_model_forward_calls": 0,
+  "remote_probes": 0,
+  "scope": "Array metrics, synthetic observation scheduling and injected cleanup failures. No real model or tensor restoration is executed.",
+  "records": [
+    {
+      "name": "import_has_no_torch_or_model_side_effect",
+      "passed": true
+    },
+    {
+      "name": "centered_full_log_probabilities_0.0",
+      "passed": true
+    },
+    {
+      "name": "centered_full_log_probabilities_1e+16",
+      "passed": true
+    },
+    {
+      "name": "centered_full_log_probabilities_-1e+16",
+      "passed": true
+    },
+    {
+      "name": "exact_two_row_distribution_and_path",
+      "passed": true,
+      "path_probability": 0.6
+    },
+    {
+      "name": "full_vocabulary_KL_and_path_decimal_oracle",
+      "passed": true,
+      "max_kl_difference": 4.163336342344337e-17
+    },
+    {
+      "name": "nonwritable_change_enters_full_error_bound",
+      "passed": true
+    },
+    {
+      "name": "panel_full_vocabulary_decimal_oracle",
+      "passed": true
+    },
+    {
+      "name": "registered_path_rho_for_length_2",
+      "passed": true,
+      "per_token_probability": 0.9746794344808963,
+      "path_probability": 0.9499999999999998
+    },
+    {
+      "name": "registered_path_rho_for_length_9",
+      "passed": true,
+      "per_token_probability": 0.9943169550119519,
+      "path_probability": 0.95
+    },
+    {
+      "name": "registered_path_rho_for_length_17",
+      "passed": true,
+      "per_token_probability": 0.9969872947209941,
+      "path_probability": 0.9499999999999996
+    },
+    {
+      "name": "registered_path_rho_for_length_33",
+      "passed": true,
+      "per_token_probability": 0.9984468651101199,
+      "path_probability": 0.9500000000000014
+    },
+    {
+      "name": "teacher_uses_every_true_prefix_including_final_EOS",
+      "passed": true,
+      "synthetic_contexts": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          2
+        ],
+        [
+          4,
+          5,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "greedy_appends_only_actual_argmax_and_stops_on_mismatch",
+      "passed": true
+    },
+    {
+      "name": "greedy_final_EOS_is_part_of_exact_sequence",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_and_empty_full_logit_inputs_rejected",
+      "passed": true,
+      "cases": 4
+    },
+    {
+      "name": "registered_input_selection_matches_bytes_and_protocol",
+      "passed": true,
+      "selected_case_count": 4
+    },
+    {
+      "name": "cleanup_failures_remain_explicit_in_failed_receipt",
+      "passed": true
+    },
+    {
+      "name": "thread_limits_restored_if_receipt_write_fails",
+      "passed": true
+    },
+    {
+      "name": "source_unchanged_during_check",
+      "passed": true
+    },
+    {
+      "name": "no_torch_import_or_real_model_forward",
+      "passed": true
+    }
+  ]
+}

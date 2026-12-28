@@ -1,0 +1,93 @@
+{
+  "schema": "wsp.r22.fixed-A-scalar-B-ACT40-experiment.v1",
+  "status": "FROZEN_BEFORE_CAPTURE",
+  "capture_protocol_sha256": "55e6d5ea1171c9c031168b3de2cff0781f02ec868af412c5946287759f27e5b5",
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "rows": 40,
+  "ordered_rows_digest": "b2622dc57a8a6c692d00ed9c54f42e7571fd0e0962d4a7578722512cb5f4fdd0",
+  "labels": "Original parent_correct;20positive20negative;all previously trained",
+  "temperature": 2688.9150390625,
+  "editable_family": {
+    "A": "Source94 model.act_head.2.A fixed bytewise",
+    "B": "B0=t, B1=-t; one real scalar; two F32 serialized words",
+    "all_other_source_words": "Unchanged",
+    "budget_center": "Full configured-parent merged F32 matrices as exact real numbers",
+    "global_limit": "1/400",
+    "per_layer_limit": "1/200",
+    "global_fixed_cost": "Both scorer source-parent squared norms retained",
+    "numeric_gauge": "A fixed, B antisymmetric and finite; no arbitrary factor rescaling"
+  },
+  "continuous_problem": {
+    "features": "q_i = F32 original inner F.linear(h64,A) on cached hidden, each1row CPU; base_z = actual captured base-linear outputs",
+    "margin": "(base_z0-base_z1+2*t*q_i)/T",
+    "objective": "0.1 mean binary CE for original parent_correct",
+    "weights": "1/40",
+    "surrogate_scope": "Continuous affine relaxation of cached rounded operands; not identical to every F32 B multiply/add"
+  },
+  "radius": {
+    "nominal": "R²=min(q_ACT/40000, Q/160000 - fixed_scorer_delta²)",
+    "work": "tmax=(1-1e-4)*sqrt(R²/(2||A||²))",
+    "inset": "1e-4 fixed before capture",
+    "negative_global_slack": "Stop infeasible",
+    "initial": "Project actual source t into work interval, report projection separately"
+  },
+  "direct": {
+    "method": "Monotone scalar CE derivative; endpoints then fixed78 bisections if bracketed",
+    "maximum_derivative_evaluations": 80,
+    "endpoint_optimum": "Report boundary result, no unnecessary bisection",
+    "flat": "Keep projected source t",
+    "no_autograd_or_encoder": true
+  },
+  "gradient": {
+    "method": "Projected gradient descent",
+    "updates": 80,
+    "step": "1/L with globalL=(0.1/4)*mean((2q/T)^2), fixed from same inputs",
+    "initial": "Same projected source t",
+    "flat": "No updates",
+    "no_tuning": true,
+    "no_network_backprop": true
+  },
+  "serialization": {
+    "t": "Single nearest F32 conversion",
+    "B": "[t,-t] in original8byte B payload",
+    "header_and_other2377words": "Exact original source bytes",
+    "post_round_failure": "Preserve rejected candidate metadata; no shrink/retry or newthreshold",
+    "guards": "Original trainer F64 norm_report AND full three-layer exact integer budget AND finite/shape/header/allowed8bytes"
+  },
+  "validation": {
+    "baseline": "Original MaskedActionLinear1row CPU output must equal captured source logits bitwise for all40 before fitting",
+    "comparisons": [
+      "Source",
+      "direct",
+      "projected_GD80"
+    ],
+    "candidate_head_replays": "Only accepted candidates,40original1row final-linear calls each;0encoder",
+    "metrics": [
+      "Frozen-T meanCE",
+      "binaryBrier",
+      "ACT5/6 counts",
+      "rawargmax",
+      "difference from source",
+      "target identity PRICE source-vs-parent diagnostic"
+    ],
+    "no_selection_by_metrics": true,
+    "continuous_KKT": "Numerical display only; no outward floating proof",
+    "scope": "Old selected40 training diagnosis, not natural394 calibration, future holdout, production or NDU"
+  },
+  "resources": {
+    "memory_max_bytes": 1610612736,
+    "memavailable_min_bytes": 2147483648,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "timeout_seconds": 120,
+    "cooperative_seconds": 100,
+    "torch": "2.13.0+rocm7.14.0",
+    "numpy": "2.4.1",
+    "threads": 2,
+    "interop_threads": 1
+  },
+  "public_parameter_values": false,
+  "private_candidates": true,
+  "production_write": false
+}

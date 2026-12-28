@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.consumer-test-counter-clarification.v1",
+  "raw_archive_sha256": "e42182b26e12982864bbe092faa81ae024ea781c98cfd3f72425069e1c5016fa",
+  "raw_result_field": "model_calls: 0",
+  "intended_meaning": "zero new cloud or pretrained encoder calls, not zero readout arithmetic",
+  "actual_readout_calls_in_contract_tests": "performed, including original 48-row frozen prediction test; aggregate count not instrumented",
+  "scoped_test_binaries": [
+    "hcsn_shadow_readout",
+    "hcsn_ordered_rankone_readout_v2"
+  ],
+  "tests_passed": 13,
+  "skipped_in_selected_binaries": 0,
+  "unselected_crate_tests": "not run or counted",
+  "new_cold_forward_count": "independently recorded by sibling native driver"
+}

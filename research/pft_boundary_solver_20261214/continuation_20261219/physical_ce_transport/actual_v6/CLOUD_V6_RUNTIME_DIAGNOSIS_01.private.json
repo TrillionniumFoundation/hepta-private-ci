@@ -1,0 +1,43 @@
+{
+  "schema": "pft_runtime_readonly_diagnosis_v1",
+  "provider_mutations_requested": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "manage",
+        "inventory"
+      ],
+      "returncode": 0,
+      "wall_seconds": 11.13264579209499,
+      "stdout": "{\"account\":{\"account_email\":\"qiqianpkugsm@gmail.com\",\"authenticated_at\":\"2026-12-20T08:19:29.503324+00:00\",\"credential_storage\":\"os_keyring\",\"expires_in_seconds\":2382,\"refresh_token_persistence_verified\":true,\"scopes\":[\"email\",\"https://www.googleapis.com/auth/cloud-platform\",\"https://www.googleapis.com/auth/colaboratory\",\"https://www.googleapis.com/auth/drive.file\",\"https://www.googleapis.com/auth/userinfo.email\",\"https://www.googleapis.com/auth/userinfo.profile\",\"openid\",\"profile\"],\"sdk_version\":\"0.1.dev1+gd2d977949\",\"status\":\"authorized\"},\"assignments\":{\"runtimes\":[],\"status\":\"available\"},\"consumption\":{\"assignments_count\":0,\"consumption_rate_hourly\":0.0,\"paid_compute_units_balance\":0.0,\"status\":\"available\"},\"eligibility\":{\"runtime_specs\":[{\"accelerator\":\"NONE\",\"eligible\":false,\"shape\":\"HIGH_RAM\",\"variant\":\"DEFAULT\"},{\"accelerator\":\"NONE\",\"eligible\":true,\"shape\":\"STANDARD\",\"variant\":\"DEFAULT\"},{\"accelerator\":\"A100\",\"eligible\":false,\"shape\":\"HIGH_RAM\",\"variant\":\"GPU\"},{\"accelerator\":\"T4\",\"eligible\":false,\"shape\":\"HIGH_RAM\",\"variant\":\"GPU\"},{\"accelerator\":\"A100\",\"eligible\":false,\"shape\":\"STANDARD\",\"variant\":\"GPU\"},{\"accelerator\":\"G4\",\"eligible\":false,\"shape\":\"STANDARD\",\"variant\":\"GPU\"},{\"accelerator\":\"H100\",\"eligible\":false,\"shape\":\"STANDARD\",\"variant\":\"GPU\"},{\"accelerator\":\"L4\",\"eligible\":false,\"shape\":\"STANDARD\",\"variant\":\"GPU\"},{\"accelerator\":\"T4\",\"eligible\":true,\"shape\":\"STANDARD\",\"variant\":\"GPU\"},{\"accelerator\":\"V5E1\",\"eligible\":true,\"shape\":\"STANDARD\",\"variant\":\"TPU\"},{\"accelerator\":\"V6E1\",\"eligible\":false,\"shape\":\"STANDARD\",\"variant\":\"TPU\"}],\"status\":\"available\"},\"observed_at\":\"2026-12-20T08:19:34.298107+00:00\",\"status\":\"observed\",\"subscription\":{\"status\":\"available\",\"tier\":\"SUBSCRIPTION_TIER_FREE\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "manage",
+        "readiness"
+      ],
+      "returncode": 0,
+      "wall_seconds": 4.815083228982985,
+      "stdout": "{\"allocation_blockers\":[],\"authorized\":true,\"can_create\":true,\"job_profile_supported\":true,\"resource_profiles\":[\"legacy-600s-32m-v1\",\"research-3600s-128m-v1\"],\"status\":\"ready\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.util,json; s=importlib.util.find_spec(\"colab_cli\"); print(json.dumps({\"origin\":s.origin,\"package_paths\":list(s.submodule_search_locations or [])}))"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.01589692709967494,
+      "stdout": "{\"origin\": null, \"package_paths\": [\"/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/lib/python3.14/site-packages/colab_cli\"]}\n",
+      "stderr": ""
+    }
+  ]
+}

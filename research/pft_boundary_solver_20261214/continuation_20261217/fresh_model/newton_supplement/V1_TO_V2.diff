@@ -1,0 +1,198 @@
+--- v1/ce_newton_reference.py
++++ v2/ce_newton_reference.py
+@@ -158,7 +158,7 @@
+             if rznew < 0 or not math.isfinite(rznew):
+                 raise ValueError("invalid PCG residual norm")
+             if math.sqrt(rznew) <= target:
+-                # A fresh true residual, not the recurrence, certifies inexact solve quality.
++                # A fresh true residual, not the recurrence, checks inexact solve quality.
+                 residual = right - self.hvp(state, solution, ledger)
+                 znew = self.precondition(residual)
+                 rznew = float(np.sum(residual * znew))
+@@ -187,11 +187,52 @@
+         delta = np.zeros((self.d, self.k), dtype=np.float64)
+         trace = []
+         failure = None
+-        initial = self.state(delta, ledger)
++        initial = None
++        initial_norm = None
++        phase = "initial_objective_gradient"
++        try:
++            initial = self.state(delta, ledger)
++            initial_norm = float(np.linalg.norm(initial["gradient"]))
++            if not math.isfinite(initial_norm):
++                initial_norm = None
++                raise ValueError("initial gradient norm is outside finite FP64 range")
++            denominator = max(1.0, initial_norm)
++            phase = "initial_preconditioned_gradient"
++            preconditioned_squared = float(np.sum(
++                initial["gradient"] * self.precondition(initial["gradient"])))
++            if not math.isfinite(preconditioned_squared) or preconditioned_squared < 0:
++                raise ValueError("invalid initial preconditioned gradient norm")
++            initial_preconditioned_norm = math.sqrt(preconditioned_squared)
++        except (RuntimeError, ValueError, np.linalg.LinAlgError) as error:
++            available_value = None if initial is None else initial["objective"]
++            report = {
++                "method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
++                "converged": False, "failure": type(error).__name__ + ": " + str(error),
++                "failure_stage": phase, "terminal_evaluation_failure": None,
++                "stop_reason": "initialization_failure_parameters_unchanged",
++                "iterations_attempted": 0, "accepted_steps": 0,
++                "initial_objective": available_value, "final_objective": available_value,
++                "initial_gradient_frobenius": initial_norm, "gradient_frobenius": initial_norm,
++                "relative_gradient": None if initial_norm is None else initial_norm / max(1.0, initial_norm),
++                "strong_convexity_suboptimality_bound": None,
++                "regularizer": self.regularizer, "beta": self.beta,
++                "external_gradient_tolerance": tolerance,
++                "maximum_iterations": maximum_iterations, "maximum_cg_iterations": maximum_cg_iterations,
++                "maximum_backtracks": maximum_backtracks, "armijo_c1": 1e-4,
++                "oracle_counts": dict(ledger.counts), "core_oracle_calls": sum(ledger.counts.values()),
++                "maximum_total_oracle_calls": maximum_oracles,
++                "reserved_postfit_objective_checks": 2,
++                "initial_state_evaluated": initial is not None,
++                "initial_preconditioner_succeeded": False,
++                "terminal_evaluation_attempted": False,
++                "terminal_point_recomputed": False,
++                "last_accepted_state_preserved": True, "trace": [],
++                "preconditioner_seconds": self.preconditioner_seconds,
++                "fit_seconds_excluding_preconditioner": time.perf_counter() - start,
++                "budget_scope": "Consumed oracle attempts are retained even when initialization fails; no terminal re-evaluation is claimed.",
++                "scope": "Structured failed initialization only; unchanged parent parameters are not a qualified candidate."}
++            return delta, report
+         state = initial
+-        initial_norm = float(np.linalg.norm(initial["gradient"]))
+-        denominator = max(1.0, initial_norm)
+-        initial_preconditioned_norm = math.sqrt(float(np.sum(initial["gradient"] * self.precondition(initial["gradient"]))))
+         stopped = "maximum_newton_iterations"
+         try:
+             for iteration in range(maximum_iterations):
+@@ -199,17 +240,21 @@
+                 if norm / denominator <= tolerance:
+                     stopped = "original_external_gradient_gate"
+                     break
++                phase = "iteration_preconditioned_gradient"
+                 gradient_preconditioned_norm = math.sqrt(float(np.sum(state["gradient"] * self.precondition(state["gradient"]))))
+                 forcing = min(0.25, max(1e-10,
+                     math.sqrt(gradient_preconditioned_norm / max(1.0, initial_preconditioned_norm))))
+                 record = {"iteration": iteration + 1, "before_objective": state["objective"],
+                           "before_relative_gradient": norm / denominator}
+                 trace.append(record)
++                phase = "pcg_direction"
+                 direction, cg = self.pcg_direction(state, forcing, maximum_cg_iterations, ledger)
+                 record["cg"] = cg
++                phase = "descent_direction_check"
+                 slope = float(np.sum(state["gradient"] * direction))
+                 if slope >= 0 or not math.isfinite(slope):
+                     raise ValueError("inexact Newton direction is not a descent direction")
++                phase = "line_search"
+                 projected, qdirection = self.direction_data(direction, ledger)
+                 accepted = False
+                 for backtrack in range(maximum_backtracks):
+@@ -219,6 +264,7 @@
+                         candidate = delta + alpha * direction
+                         if np.array_equal(candidate, delta):
+                             raise ValueError("accepted step rounds to the unchanged parameter array")
++                        phase = "candidate_objective_gradient"
+                         candidate_state = self.state(candidate, ledger)
+                         # Commit only after all computations of the candidate state succeed.
+                         delta = candidate
+@@ -251,6 +297,9 @@
+                          and final_norm / denominator <= tolerance)
+         report = {"method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
+             "converged": converged, "failure": failure, "terminal_evaluation_failure": terminal_failure,
++            "failure_stage": phase if failure is not None else None,
++            "initial_state_evaluated": True, "initial_preconditioner_succeeded": True,
++            "terminal_evaluation_attempted": True, "terminal_point_recomputed": terminal_failure is None,
+             "stop_reason": stopped, "iterations_attempted": len(trace),
+             "accepted_steps": sum(bool(row.get("accepted")) for row in trace),
+             "initial_objective": initial["objective"], "final_objective": final_value,
+--- v1/test_ce_newton_reference.py
++++ v2/test_ce_newton_reference.py
+@@ -187,6 +187,42 @@
+             self.assertLessEqual(row["cg"]["true_preconditioned_residual"],
+                                  row["cg"]["forcing"]*row["cg"]["initial_preconditioned_residual"])
+ 
++    def test_initial_state_exception_retains_consumed_oracle(self):
++        solver,_=make()
++        def fail_initial(delta,ledger=None,final=False):
++            ledger.take("objective_gradient",final=final)
++            raise ValueError("injected initial state failure after charged oracle")
++        with mock.patch.object(solver,"state",side_effect=fail_initial) as called:
++            delta,report=solver.fit()
++        self.assertFalse(report["converged"])
++        self.assertEqual(report["failure_stage"],"initial_objective_gradient")
++        self.assertEqual(report["core_oracle_calls"],1)
++        self.assertEqual(report["oracle_counts"]["objective_gradient"],1)
++        self.assertEqual(called.call_count,1)
++        self.assertFalse(report["terminal_evaluation_attempted"])
++        self.assertFalse(report["initial_state_evaluated"])
++        self.assertEqual(report["accepted_steps"],0)
++        np.testing.assert_array_equal(delta,np.zeros_like(delta))
++        import json
++        json.dumps(report,allow_nan=False)
++
++    def test_initial_preconditioner_exception_retains_initial_gradient_count(self):
++        solver,_=make()
++        with mock.patch.object(solver,"precondition",side_effect=np.linalg.LinAlgError("injected initial preconditioner failure")):
++            delta,report=solver.fit()
++        self.assertFalse(report["converged"])
++        self.assertEqual(report["failure_stage"],"initial_preconditioned_gradient")
++        self.assertEqual(report["core_oracle_calls"],1)
++        self.assertEqual(report["oracle_counts"]["objective_gradient"],1)
++        self.assertTrue(report["initial_state_evaluated"])
++        self.assertFalse(report["initial_preconditioner_succeeded"])
++        self.assertFalse(report["terminal_evaluation_attempted"])
++        self.assertEqual(report["accepted_steps"],0)
++        self.assertIsNotNone(report["initial_objective"])
++        np.testing.assert_array_equal(delta,np.zeros_like(delta))
++        import json
++        json.dumps(report,allow_nan=False)
++
+     def test_zero_initial_gradient_returns_parent_without_newton_step(self):
+         solver=FullVocabularyNewton(np.zeros((3,2)),np.zeros((3,2)),np.zeros(3),
+                                     np.zeros(3,dtype=int),np.zeros((2,2)),.2,0)
+--- v1/natural_newton_training.py
++++ v2/natural_newton_training.py
+@@ -82,7 +82,10 @@
+         "grid": {"rho": [1e-6,1e-3,.1], "beta": [1,16,256]},
+         "initialization": "zero for each independent candidate",
+         "threads": 4, "device": "CPU FP64", "training_cache_reused": True,
+-        "calibration_loaded": False, "final_test_loaded": False, "new_model_forwards": 0}
++        "calibration_tensor_cache_loaded": False,
++        "old_selection_calibration_metadata_read": True,
++        "old_calibration_metadata_used_to_tune_new_solver": False,
++        "final_test_loaded": False, "new_model_forwards": 0}
+     json_new(out / "TRAINING_SUPPLEMENT_STARTED.json", start_record)
+     shared_start = time.perf_counter()
+     with np.load(observations, allow_pickle=False) as data:
+@@ -106,11 +109,16 @@
+         candidate_start = time.perf_counter()
+         record = {"id": key, "rho": rho, "beta": beta, "converged": False,
+                   "original_objective_postchecks_consumed": 0,
+-                  "remaining_reserved_installed_objective_postchecks": 1}
++                  "remaining_reserved_installed_objective_postchecks": 1,
++                  "constructor_completed": False, "fit_invoked": False,
++                  "all_actual_oracle_calls_so_far": 0}
+         try:
+             regularizer = rho * stats["variance_scale"]
+             solver = FullVocabularyNewton(stats["h"], z, rest, stats["columns"],
+                                           stats["protected_gram"], regularizer, beta)
++            record["constructor_completed"] = True
++            record["fit_invoked"] = True
++            record["all_actual_oracle_calls_so_far"] = None
+             delta,fit = solver.fit(maximum_iterations=2000, maximum_oracles=10000,
+                 maximum_cg_iterations=4096, maximum_backtracks=60, tolerance=1e-7)
+             record["fit"] = fit
+@@ -163,6 +171,12 @@
+         if "fit" in record:
+             record["all_actual_oracle_calls_so_far"] = (
+                 record["fit"]["core_oracle_calls"] + record["original_objective_postchecks_consumed"])
++        elif not record["fit_invoked"]:
++            record["all_actual_oracle_calls_so_far"] = 0
++            record["oracle_accounting_note"] = "constructor/setup failed before any optimizer oracle"
++        else:
++            record["all_actual_oracle_calls_so_far"] = None
++            record["oracle_accounting_note"] = "unexpected escaped fit exception; oracle count unavailable, not represented as zero"
+         record["training_candidate_seconds"] = time.perf_counter() - candidate_start
+         json_new(out / (key + ".json"), record)
+         record["report_sha256"] = sha(out / (key + ".json"))

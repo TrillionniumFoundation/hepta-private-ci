@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.observed-riccati-mathematical-functional-review.v1",
+  "conclusion": "accepted_for_declared_finite_real_lq_domain_after_input_validation_fix",
+  "mathematical_findings": {
+    "feedback_signs_correct": true,
+    "observed_terminal_conditions_correct": true,
+    "time_varying_stage_weighting_correct": true,
+    "drift_cross_terms_correct": true,
+    "noise_trace_constant_retained": true,
+    "effort_cross_term_sign_correct": true,
+    "equivalent_to_pinned_dense_riccati": true
+  },
+  "corrected_issue": {
+    "id": "OR-001",
+    "status": "fixed",
+    "description": "Complex NumPy inputs were accepted after silently discarding imaginary parts with ComplexWarning. The real LQ adapter now rejects complex arrays and complex step/effort inputs before float conversion.",
+    "affected_categories": [
+      "transition",
+      "owner_block",
+      "noise_covariance",
+      "step",
+      "effort_weight",
+      "observation",
+      "target",
+      "drift"
+    ],
+    "pre_fix_adapter_sha256": "62b6e92e1861e48bc98b81237b4551198ac6f87b2b93f510f171ff425fc483b3",
+    "pre_fix_tests_sha256": "03372b89d8d9adfb0cb221bfccc15b66a48bac4ff7bb8d805eabc0843c2d45b8",
+    "frozen_field_solver_modified": false,
+    "canonical_momentum_source_modified": false
+  },
+  "source_sha256": {
+    "runner": "c747b81c67ccec98455a6b4190be5a8da7883bd4b2cb2d0fb164397bdc113f65",
+    "adapter": "f768204d52f8d552100dce23a00014313d0c901ce63b8c8c1bd8646c0ffaa058",
+    "tests": "dcd750ab56ea8c1a9bee5817b042c57e0e2cdcec3adb70756f3fdbd7939b9311",
+    "immutable_field_solver": "8560bc632667061bf0fcd309a0179568d7c5809496a7f33def31f46a1c8a7bcc",
+    "momentum_core": "26dac8ded0d6eeacd187dca4844b374a703d83319667ca83250625da393ff2f2",
+    "arrays": "88cea33b215e46b736486b2270e7f4b3adb21241e72ef22f7ccea55e892fffa8",
+    "original_protocol": "f0160ec4ba4ead00b68bebe41ee2f044db1aadb872125ec5782151c425bdd451"
+  },
+  "source_repository": "TrillionniumFoundation/hepta-papers",
+  "source_commit": "9c214f2933d48e2bddb15534040437ea9d6b1990",
+  "protocol": {
+    "file": "OBSERVED_RICCATI_CHECK_PROTOCOL.json",
+    "sha256": "afe82a39e758c3fbecf1eb5c06fa66162ab1a5aa39e18fba63b1aaa21aaf7925",
+    "atol": 1e-10,
+    "rtol": 1e-09,
+    "frozen_before_computation_utc": "2026-12-20T00:30:44.709186+00:00"
+  },
+  "verification": {
+    "unit_tests": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0
+    },
+    "synthetic_global_kkt_cases": 5,
+    "synthetic_tail_component_comparisons": 80,
+    "synthetic_maximum_absolute_error": 6.394884621840902e-14,
+    "synthetic_maximum_tolerance_fraction": 3.246862231718615e-05,
+    "correlated_noise_complete_tree_leaves": 216,
+    "original_unit_noise_complete_tree_leaves": 512,
+    "constructed_archive_configurations": 16,
+    "constructed_archive_spd_stage_solves": 80,
+    "constructed_archive_spd_rhs": 400,
+    "canonical_dense_stage_solves": 20,
+    "maximum_relative_gradient": 5.070786257154129e-16,
+    "maximum_relative_action_error_bound": 5.106144766470506e-16,
+    "maximum_reduced_dimension": 2,
+    "maximum_absolute_error_by_component": {
+      "P": 5.329070518200751e-15,
+      "ell": 1.1102230246251565e-16,
+      "constant": 3.469446951953614e-18,
+      "K": 7.105427357601002e-15,
+      "v": 6.661338147750939e-16
+    },
+    "all_checks_passed": true,
+    "original_array_bytehashes_verified": 20,
+    "source_and_input_hashes_unchanged": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "driver_elapsed_seconds": 4.607533893999971,
+  "result_artifact": {
+    "file": "OBSERVED_RICCATI_CHECK_RESULT.json",
+    "bytes": 56018,
+    "sha256": "38d170a93fa5394d4e8475f183e42ffbeddeed46921eb2254e8011fee27afc78"
+  },
+  "scope": {
+    "constructed_linear_models_from_existing_archived_arrays": true,
+    "replay_of_original_field4_training": false,
+    "new_model_training": false,
+    "new_quality_test": false,
+    "native_hia": false,
+    "physical_multi_peer_run": false,
+    "private_raw_input_arrays_published": false,
+    "precomputation_freeze_after_original_archive_availability": true,
+    "population_inference": false
+  },
+  "remaining_scope_limits": [
+    "Additive noise has zero conditional mean and fixed conditional covariance independent of state/action.",
+    "Accepted floating-point residual and PSD checks are not interval certificates.",
+    "Observed dimension and total action dimension remain fixed across a horizon.",
+    "Constructed four-state linear comparisons do not replay historical nonlinear field4 training.",
+    "No language-model quality, full-parameter identifiability or physical decentralized efficiency conclusion follows from these matrix checks."
+  ]
+}

@@ -117,6 +117,8 @@ mod original_read_view;
 
 #[cfg(target_os = "linux")]
 pub(crate) use durable_withdrawals::DurableWithdrawalFloor;
+#[path = "owner_service_revocation.rs"]
+mod dataset_revocation_service;
 
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
@@ -278,6 +280,7 @@ impl LearningArtifactOwnerService {
         // Reestablish readable ACK durability under the original observation
         // fence before startup exposes this owner to any reader or writer.
         host.reconcile_readable_acknowledgements()?;
+        host.reconcile_readable_dataset_acknowledgements()?;
         let registry = host.recover_current_registry(config.now)?;
         if complete_provenance {
             if let Some(current) = host.discover_current_head(config.now)?
@@ -305,12 +308,15 @@ impl LearningArtifactOwnerService {
             config.storage_binding,
             config.now,
         )?;
+        let mut recovery: Vec<_> = recovery
+            .into_iter()
+            .map(|checkpoint| checkpoint.operation_id)
+            .collect();
+        recovery.extend(host.pending_dataset_revocations()?);
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
-        let recovery_required = recovery
-            .first()
-            .map(|checkpoint| checkpoint.operation_id.clone());
+        let recovery_required = recovery.first().cloned();
         let controls = controls::OwnerDurableControls::open(
             &host,
             &config.root,
@@ -672,6 +678,7 @@ impl LearningArtifactOwnerService {
         state_changes: Option<&[ArtifactEvent]>,
         clock: &mut PublicationClock<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.host.require_no_pending_dataset_revocation()?;
         self.validate_request(request)?;
         self.host.require_settled_revocations()?;
         payload.validate_bytes(request)?;

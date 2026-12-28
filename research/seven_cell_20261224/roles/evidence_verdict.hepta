@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 evidence_verdict
+exports(evidence_verdict)
+fn evidence_verdict(a:u64,b:u64,c:u64,d:u64,e:u64,left:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,c:u64,d:u64,e:u64,left:u64)
+  cap:u64 = const() {"value":858993459200}
+  max:u64 = const() {"value":4096}
+  aa:bool = compare.le(a,cap)
+  bb:bool = compare.le(b,cap)
+  cc:bool = compare.le(c,cap)
+  dd:bool = compare.le(d,cap)
+  ee:bool = compare.le(e,cap)
+  ff:bool = compare.le(left,max)
+  x:bool = bool.and(aa,bb)
+  y:bool = bool.and(cc,dd)
+  z:bool = bool.and(ee,ff)
+  xy:bool = bool.and(x,y)
+  ok:bool = bool.and(xy,z)
+  branch ok total(a,b,c,d,e,left,cap) reject()
+block total(i:u64,j:u64,k:u64,l:u64,m:u64,budget:u64,limit:u64)
+  ij:u64 = int.add.checked(i,j)
+  kl:u64 = int.add.checked(k,l)
+  ijkl:u64 = int.add.checked(ij,kl)
+  sum:u64 = int.add.checked(ijkl,m)
+  zero:u64 = const() {"value":0}
+  yes:u64 = const() {"value":1}
+  hold:u64 = const() {"value":2}
+  accept:bool = compare.ge(sum,limit)
+  done:bool = compare.eq(budget,zero)
+  fallback:u64 = select(done,hold,zero)
+  outcome:u64 = select(accept,yes,fallback)
+  ret(outcome)
+block reject()
+  error:u64 = const() {"value":3}
+  ret(error)
+end

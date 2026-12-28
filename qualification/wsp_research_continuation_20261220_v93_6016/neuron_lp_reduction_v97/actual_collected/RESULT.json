@@ -1,0 +1,163 @@
+{
+  "candidate_calls": 0,
+  "completed": true,
+  "completion_scope": "40 CPU / 55 owner wall checked after index and packet readback; final RESULT uses 44/58 reserve, owner checks actual exit and 45/60 whole-child bounds",
+  "counts": {
+    "canonicalizations": 24958,
+    "exact_vector_comparisons": 6707,
+    "original_rows": 18251,
+    "physical_words_decoded": 3868490,
+    "zero_false": 0,
+    "zero_true": 1336
+  },
+  "cpu_seconds_before_small_result": 2.775405021,
+  "entropy_calls": 0,
+  "execution_id": "wsp601614-v97-saved-array-exact-row-reduction-once",
+  "failure": null,
+  "feature_or_target_dots": 0,
+  "independent_replay": {
+    "all_epigraph_rows_preserved": true,
+    "all_original_comparisons_replayed": true,
+    "counts": {
+      "byte_equal_unit_multiplier_rows": 16915,
+      "false_constants": 0,
+      "fraction_coordinate_products": 0,
+      "independent_coordinate_equalities": 2621825,
+      "original_rows_checked": 18251,
+      "physical_values_checked": 2828905,
+      "removed_nonzero_rows": 6707,
+      "true_constants": 1336
+    },
+    "exact_fixed_tau_slice": "1/1048576",
+    "no_hash_equality_assumed": true,
+    "no_maximal_reduction_or_condition_number_claim": true,
+    "passed": true,
+    "raw_model_infeasibility_proved": false,
+    "schema": "v97-independent-original-word-row-replay-v1"
+  },
+  "index": {
+    "bytes": 176624,
+    "name": "EVIDENCE_INDEX.json",
+    "sha256": "31a1ae59e88cd21b8c11ca98c1e63d863e337f27c0b200d7b471707996993909"
+  },
+  "input_after": [
+    {
+      "bytes": 3582716,
+      "name": "SAVED_GZIP_ARRAY_PAGES.packet",
+      "sha256": "53850cdc848d90e1b3aef866b486d329083da89de38283a5cd224d8dd1fce33f"
+    },
+    {
+      "bytes": 293441,
+      "name": "JOINT_ACTUAL_PROBLEM.original.json",
+      "sha256": "b9591169552f85493866f35b3c687de52c9234612ec31efdb99140eaf922d694"
+    },
+    {
+      "bytes": 91032,
+      "name": "ORIGINAL_INPUT_CONTEXT.json",
+      "sha256": "430ac92c190ecbd7764507818f0d7ae40bd38549665cd2c5ac753eaf511da045"
+    }
+  ],
+  "input_before": [
+    {
+      "bytes": 3582716,
+      "name": "SAVED_GZIP_ARRAY_PAGES.packet",
+      "sha256": "53850cdc848d90e1b3aef866b486d329083da89de38283a5cd224d8dd1fce33f"
+    },
+    {
+      "bytes": 293441,
+      "name": "JOINT_ACTUAL_PROBLEM.original.json",
+      "sha256": "b9591169552f85493866f35b3c687de52c9234612ec31efdb99140eaf922d694"
+    },
+    {
+      "bytes": 91032,
+      "name": "ORIGINAL_INPUT_CONTEXT.json",
+      "sha256": "430ac92c190ecbd7764507818f0d7ae40bd38549665cd2c5ac753eaf511da045"
+    }
+  ],
+  "kept_rows": 10518,
+  "manifest": {
+    "bytes": 4037,
+    "sha256": "a542fff29cb07ebf2261a4bcb6e05a28a576b33533d3f2380b20d8e0a2df97e0"
+  },
+  "model_calls": 0,
+  "original_archive": {
+    "bytes": 9603105,
+    "sha256": "72778fd948d05d81345954d8428b1580b4b48bf56ba567bb639d63e1c62cdac8"
+  },
+  "original_numeric_contract": {
+    "P196_origin_inherited_from_original_V95_source_binding": true,
+    "all_epigraph_rows_verified": 310,
+    "endpoint_or_norm_admission_attempts": 0,
+    "fixed_tau_exact": "1/1048576",
+    "new_P196_or_B49_cost_computations": 0,
+    "objective": {
+      "bytes": 2488,
+      "sha256": "9e22cf67135c31af8b3b3184b25b8e61fa56b0ca02840a1956cd967f612f94c7"
+    },
+    "ordered_Q_boxes": 147,
+    "original_epigraph_centers": {
+      "bytes": 1240,
+      "sha256": "f01792630f4948f5312e2f97f298de001d5906f7220ade6dc24f67a2e4bd878b"
+    },
+    "same_input_problem_and_all_bound_bytes": true,
+    "unit_sidecar_boxes": 8
+  },
+  "owner_child_wall_before_small_result": 3.2118455599993467,
+  "peak_rss_kib": 173828,
+  "process": {
+    "pid": 3290502,
+    "start_ticks": "147914903"
+  },
+  "raw_model_or_full_original_goal_infeasibility_proved": false,
+  "reduction_success_does_not_promise_compression_or_LP_convergence": true,
+  "schema": "after-only-exact-row-result-v97",
+  "solver_calls": 0,
+  "source": {
+    "evidence_packets.py": {
+      "bytes": 12998,
+      "sha256": "c8c388f6b5135627b6fb6cabd069e9a764dfc17f43353796a08038ab80a94334"
+    },
+    "independent_row_verify.py": {
+      "bytes": 5567,
+      "sha256": "d8235cd665f2a2eef9347cb9a9b1102401d909578b6d78a01b89834de14fc174"
+    },
+    "reduction_common.py": {
+      "bytes": 3969,
+      "sha256": "0365ee1abbafccbb6f85b98cf974eb2243a962843555ff923043f125974e2196"
+    },
+    "reduction_entry.py": {
+      "bytes": 11236,
+      "sha256": "a280433f6d2f93204b9a5bf3cc4d63767975cd24ee3c74021896c56778a46f5b"
+    },
+    "reduction_owner.py": {
+      "bytes": 9586,
+      "sha256": "d82399278ed4495f2ab6bfabf354d0e29b40a9b872a49c166ebb6eb828e2f89d"
+    },
+    "reduction_reference.py": {
+      "bytes": 10113,
+      "sha256": "e1b174aeee1d26583cebccd9d28102a222567946d72c030d01a921aeb3080a20"
+    },
+    "saved_array_inputs.py": {
+      "bytes": 8989,
+      "sha256": "e04042c3aaaed2e49e1f16226abadc5011b59dcd17b43099a0b6c4232a752373"
+    }
+  },
+  "state": {
+    "latest_observed_prefix": {
+      "completed_original_rows": 18251,
+      "counts": {
+        "byte_equal_unit_multiplier_rows": 16915,
+        "false_constants": 0,
+        "fraction_coordinate_products": 0,
+        "independent_coordinate_equalities": 2621825,
+        "original_rows_checked": 18251,
+        "physical_values_checked": 2828905,
+        "removed_nonzero_rows": 6707,
+        "true_constants": 1336
+      },
+      "phase": "REPLAY"
+    },
+    "phase": "packet_closeout"
+  },
+  "status": "exact_reduction_complete"
+}

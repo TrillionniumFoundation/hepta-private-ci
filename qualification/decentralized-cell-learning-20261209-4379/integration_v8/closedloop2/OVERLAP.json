@@ -1,0 +1,155 @@
+{
+  "calls": 2831,
+  "extension_sha256": "6eecdb42019d6bb90de8f8977b6d35a4740d8724b61cefcbbed4921e4754258d",
+  "prior_sha256": "f5697d387211e0c82edcbe7ed792f99d222e5ff3596762198c7dc8d5c95979ba",
+  "repeated_acquisition": {
+    "catalogue": 244,
+    "prefix": 126
+  },
+  "reports": {
+    "dev": {
+      "minimum_two_sided_without_losses": [
+        2,
+        32
+      ],
+      "paired_disjoint_against_static": {
+        "conditional_two_sided": [
+          512,
+          2048
+        ],
+        "leave_one_out_range": [
+          0.05555555555555555,
+          0.15555555555555556
+        ],
+        "mean_saved_per_query": 0.13131313131313133,
+        "percentile_95": [
+          -0.010101010101010102,
+          0.31313131313131315
+        ],
+        "profile_losses": 1,
+        "profile_ties": 7,
+        "profile_wins": 3,
+        "total_saved": 13
+      },
+      "profiles": 11,
+      "remaining_training_profiles": {
+        "max": 14,
+        "mean": 7.909090909090909,
+        "min": 1
+      },
+      "totals": {
+        "distinct": 85,
+        "distinct_disjoint": 123,
+        "distinct_feature_full": 123,
+        "distinct_known": 113,
+        "distinct_lower": 113,
+        "distinct_static": 136,
+        "eligible_queries": 99,
+        "fallback_profiles": 0,
+        "feature_disjoint": 127,
+        "feature_full": 127,
+        "main_product_replays": 511,
+        "prefix_calls": 46,
+        "profiles_with_possible_gain": 5,
+        "static": 140,
+        "total_possible_gain": 23
+      }
+    },
+    "test": {
+      "minimum_two_sided_without_losses": [
+        2,
+        2
+      ],
+      "paired_disjoint_against_static": {
+        "conditional_two_sided": [
+          1536,
+          2048
+        ],
+        "leave_one_out_range": [
+          -0.17777777777777778,
+          0.0
+        ],
+        "mean_saved_per_query": -0.06060606060606061,
+        "percentile_95": [
+          -0.2828282828282828,
+          0.21212121212121213
+        ],
+        "profile_losses": 5,
+        "profile_ties": 5,
+        "profile_wins": 1,
+        "total_saved": -6
+      },
+      "profiles": 11,
+      "remaining_training_profiles": {
+        "max": 31,
+        "mean": 12.272727272727273,
+        "min": 5
+      },
+      "totals": {
+        "distinct": 84,
+        "distinct_disjoint": 97,
+        "distinct_feature_full": 109,
+        "distinct_known": 80,
+        "distinct_lower": 80,
+        "distinct_static": 91,
+        "eligible_queries": 99,
+        "fallback_profiles": 0,
+        "feature_disjoint": 98,
+        "feature_full": 110,
+        "main_product_replays": 381,
+        "prefix_calls": 42,
+        "profiles_with_possible_gain": 1,
+        "static": 92,
+        "total_possible_gain": 11
+      }
+    },
+    "train": {
+      "minimum_two_sided_without_losses": [
+        2,
+        131072
+      ],
+      "paired_disjoint_against_static": {
+        "conditional_two_sided": [
+          1091387392,
+          2147483648
+        ],
+        "leave_one_out_range": [
+          0.011111111111111112,
+          0.07037037037037037
+        ],
+        "mean_saved_per_query": 0.04659498207885305,
+        "percentile_95": [
+          -0.06810035842293907,
+          0.17204301075268816
+        ],
+        "profile_losses": 10,
+        "profile_ties": 12,
+        "profile_wins": 9,
+        "total_saved": 13
+      },
+      "profiles": 31,
+      "remaining_training_profiles": {
+        "max": 29,
+        "mean": 9.548387096774194,
+        "min": 2
+      },
+      "totals": {
+        "distinct": 237,
+        "distinct_disjoint": 328,
+        "distinct_feature_full": 332,
+        "distinct_known": 270,
+        "distinct_lower": 270,
+        "distinct_static": 341,
+        "eligible_queries": 279,
+        "fallback_profiles": 0,
+        "feature_disjoint": 349,
+        "feature_full": 353,
+        "main_product_replays": 1355,
+        "prefix_calls": 126,
+        "profiles_with_possible_gain": 17,
+        "static": 362,
+        "total_possible_gain": 71
+      }
+    }
+  }
+}

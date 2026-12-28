@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.eligibility-q24.protocol.v1",
+  "module": "cell_eligibility_q24",
+  "target": "Linux x86_64, original recovered B3 CPU three-buffer ABI",
+  "source_freeze_before_native_build": true,
+  "wire": {
+    "schema_word": 1,
+    "endian": "little",
+    "word": "u64 offset binary; signed Q24 integer v is encoded as 67108864+v",
+    "input_bytes": 128,
+    "output_bytes": 64,
+    "workspace_bytes": 0,
+    "input_fields": ["schema", "a", "c", "d", "theta0", "theta1", "u0", "u1", "x0", "x1", "e00", "e01", "e10", "e11", "z0", "z1"],
+    "output_fields": ["x0", "x1", "e00", "e01", "e10", "e11", "z0", "z1"],
+    "success_return": 64,
+    "reject_return": 4294967295,
+    "reject_semantics": "zero writes to all three valid disjoint buffers"
+  },
+  "arithmetic": "complete exact integer dot product followed by one floor division by 2^24, including negative values; no saturation",
+  "bounds_q24": [8388608, 4194304, 8388608, 16777216, 16777216, 16777216, 16777216, 67108864, 67108864, 67108864, 67108864, 67108864, 67108864, 67108864, 67108864],
+  "random_seed": 2026122309,
+  "planned_case_counts": {"fixed": 5, "boundary": 105, "corners": 32, "random": 256, "multistep": 864, "omitted-path": 2, "reject": 42},
+  "planned_native_calls": 1306,
+  "planned_rational_parity_cases": 1264,
+  "multi_step": {"dynamics": 27, "input_sequences": 4, "steps": 8, "initial_state": "zero", "parameters_frozen": true, "inputs_exogenous": true},
+  "scope": {"T_D_E_reads": 0, "new_training": 0, "finite_edit_loss_cases": 0, "production_owner_calls": 0, "native_execution_required": true, "ordinary_exact_gradient_of_integer_map_claimed": false},
+  "artifacts": ["BUILD_RESULT.json", "BUILD_INPUT.json", "QUALIFICATION.json", "NATIVE_TRACE.jsonl", "source_snapshot", "B3 ELF object and linked shared library", "build and qualification process receipts and logs"],
+  "limits": "Finite numeric qualification and algebraic bounded-domain proof; not production integration, total RAM benchmarking, loss gain or RSI"
+}

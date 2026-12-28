@@ -1,0 +1,277 @@
+{
+  "name": "case_flat_zero_beta",
+  "result": {
+    "case": {
+      "name": "flat_zero_beta",
+      "theta": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "refractory": 0.2,
+      "required_structure": "Two reachable unit cohorts at j=2,4 are nonzero even though every beta is exactly zero; j=6 has no rho row but remains a count node."
+    },
+    "new_intensity": [
+      0.0,
+      1.2018851233603727,
+      1.0449282964612414,
+      0.7676114355598209,
+      0.8444258760445512,
+      0.8238587346359336,
+      0.7441432343414204,
+      0.7149204493657266,
+      0.6893433315652338
+    ],
+    "old_cusp_intensity": [
+      0.0,
+      1.2018851233603727,
+      1.0449282964612414,
+      0.7676114355598209,
+      0.8444258760445512,
+      0.8238587346359336,
+      0.7441432343414205,
+      0.7149204493657266,
+      0.6893433315652336
+    ],
+    "new_count": 0.6486444815551684,
+    "old_cusp_count": 0.6486444815551684,
+    "maximum_intensity_difference": 1.1102230246251565e-16,
+    "count_difference": 0.0,
+    "macro_repeated_rates": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "old_fine_difference_rates": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "maximum_rate_graph_difference": 0.0,
+    "new_beta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "old_fine_difference_beta": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "count_weights": [
+      0.05,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.05
+    ],
+    "unit_cohorts": [
+      {
+        "macro_index": 2,
+        "release_index": 4,
+        "beta": 0.0,
+        "coefficient_beta_times_J": 0.0,
+        "stored_flux": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.207276682996882,
+          1.1639466238527247,
+          0.7237783654075813,
+          0.5024049943857275
+        ],
+        "independent_flux": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.207276682996882,
+          1.1639466238527247,
+          0.7237783654075813,
+          0.5024049943857276
+        ],
+        "old_reset_table_flux": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.207276682996882,
+          1.1639466238527245,
+          0.7237783654075813,
+          0.5024049943857275
+        ],
+        "stored_grid_mass_by_time": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7995418153457468,
+          0.6387502072746312,
+          0.5471614278524237,
+          0.4869557648744794
+        ],
+        "maximum_density_difference": 1.1102230246251565e-15,
+        "maximum_old_flux_difference": 2.220446049250313e-16,
+        "checks": {
+          "zero_through_release_instant": true,
+          "bare_atom_birth_nonzero": true,
+          "complete_density_matches_independent_recurrence": true,
+          "complete_flux_matches_independent_recurrence": true,
+          "complete_flux_matches_old_reset_table": true,
+          "finite_nonnegative_unit_density": true
+        },
+        "passed": true
+      },
+      {
+        "macro_index": 4,
+        "release_index": 6,
+        "beta": 0.0,
+        "coefficient_beta_times_J": 0.0,
+        "stored_flux": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.207276682996882,
+          1.1639466238527247
+        ],
+        "independent_flux": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.207276682996882,
+          1.1639466238527247
+        ],
+        "old_reset_table_flux": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.207276682996882,
+          1.1639466238527247
+        ],
+        "stored_grid_mass_by_time": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7995418153457468,
+          0.6387502072746313
+        ],
+        "maximum_density_difference": 8.881784197001252e-16,
+        "maximum_old_flux_difference": 0.0,
+        "checks": {
+          "zero_through_release_instant": true,
+          "bare_atom_birth_nonzero": true,
+          "complete_density_matches_independent_recurrence": true,
+          "complete_flux_matches_independent_recurrence": true,
+          "complete_flux_matches_old_reset_table": true,
+          "finite_nonnegative_unit_density": true
+        },
+        "passed": true
+      }
+    ],
+    "named_array_bytes": {
+      "theta": 40,
+      "boundary": 72,
+      "macro_rates": 32,
+      "beta": 72,
+      "E": 72,
+      "count_weights": 72,
+      "base_density": 9216,
+      "rho": 18432,
+      "intensity": 72,
+      "profile_times": 72,
+      "profile_grid": 1024,
+      "profile_weights": 1024,
+      "profile_macro_indices": 40,
+      "profile_macro_durations": 32,
+      "profile_active_macro_indices": 16
+    },
+    "estimated_array_bytes": 2225472,
+    "diagnostics": {
+      "normalized_cohorts": 2,
+      "saved_density_bytes": 27648,
+      "retained_array_bytes": 30288,
+      "estimated_array_bytes": 2225472,
+      "minimum_count_weight": 0.05,
+      "minimum_reinjection_weight": 0.1,
+      "maximum_absolute_signed_flux_correction": 0.0,
+      "maximum_local_partition_error": 2.220446049250313e-16,
+      "minimum_local_quadrature_defect": 0.0,
+      "maximum_local_quadrature_defect": 4.218847493575595e-15,
+      "maximum_local_free_endpoint_tail_bound": 6.388263615080028e-46,
+      "terminal_base_grid_mass": 0.7837202815105831,
+      "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+      "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+      "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+      "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+    },
+    "checks": {
+      "diagnostic_boundary_matches_fixed_macro_interpolation": true,
+      "complete_intensity_matches_old_cusp": true,
+      "corrected_count_matches_old_cusp": true,
+      "active_nodes_are_structural_not_beta_selected": true,
+      "rho_shape_keeps_every_reachable_structural_node": true,
+      "off_structure_beta_exact_zero": true,
+      "initial_state_zero": true,
+      "mean_count_uses_corrected_weights": true,
+      "positive_count_weights": true,
+      "positive_reinjection_gate_reported": true,
+      "all_unit_cohorts_pass": true,
+      "flat_beta_exact_zero": true,
+      "zero_coefficient_does_not_delete_unit_density": true,
+      "tape_arrays_read_only": true,
+      "profile_arrays_read_only": true,
+      "named_tape_arrays_within_declared_budget": true,
+      "macro_rates_from_endpoint_slopes": true
+    },
+    "passed": true
+  }
+}

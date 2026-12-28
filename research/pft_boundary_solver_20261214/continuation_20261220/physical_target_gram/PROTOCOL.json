@@ -1,0 +1,27 @@
+{
+  "id": "pft-physical-target-gram-stdlib-case03-20261220-v1",
+  "schema": "pft.physical-target-gram.stdlib.v1",
+  "status_at_source_creation": "not_dispatched",
+  "purpose": "One fixed-case physical engineering validation of standard target-space Gram reduction; not a new model-quality study or speed benchmark.",
+  "case": "case_03",
+  "parent_candidate": "../output_margin/actual_run_v1/case_03_margin_qp_candidate.npz",
+  "offline_reference": "The case_03 proposal of the separately preregistered target_gram_margin actual matrix comparison; bind exact bytes in the run manifest before dispatch.",
+  "dimensions": {"target_rows": 33, "protection_rows": 16, "hidden_width": 128, "writable_tokens": 28, "vocabulary": 50304},
+  "owners": [{"id": "owner_0", "host_alias": "ai395", "feature_columns": [0, 64]}, {"id": "owner_1", "host_alias": "pocket4", "feature_columns": [64, 128]}],
+  "worker_python": "/usr/bin/python3",
+  "worker_dependencies": "Python standard library only; no NumPy import or environment installation",
+  "arithmetic": "binary64 scalar multiplication and math.fsum accumulation; no bitwise equivalence to BLAS is presumed",
+  "resource_limits_per_phase": {"cpu_affinity_count": 1, "address_space_bytes": 268435456, "cpu_soft_seconds": 50, "cpu_hard_seconds": 55, "wall_alarm_seconds": 55, "controller_timeout_seconds": 60},
+  "phases": [
+    {"number": 1, "owner_outputs": ["P_j P_j.T", "H_j P_j.T", "squared norm H_j"], "coordinator": "Sum statistics; require full retained rank 16 for P Gram; compute B from the symmetric eigendecomposition."},
+    {"number": 2, "owner_input": "B", "owner_outputs": ["Htilde_j Htilde_j.T", "P_j Htilde_j.T"], "coordinator": "Sum residual Grams directly, never subtract a Schur complement; require full retained rank 33; solve one coupled 924-variable margin QP; form C."},
+    {"number": 3, "owner_input": "C", "owner_outputs": ["U_j=Htilde_j.T C", "H_j U_j", "P_j U_j", "half squared norm U_j"], "coordinator": "Assemble returned U_j and independently verify original-coordinate full-vocabulary margins, preservation and energy."}
+  ],
+  "rank_rule": "Both small Grams must retain every eigenvalue strictly above max(1e-12*max(1,maxabs_eigenvalue), 256*eps*n*max(1,maxabs_eigenvalue)). No truncated mode, jitter, retry, or silent fallback. Rank-deficient inputs are rejected by this distinct protocol.",
+  "gates": {"range_and_cross_norm_relative": 1e-10, "minimum_full_vocabulary_margin": 0.9999999, "max_abs_original_P_U": 1e-8, "energy_identity_relative": 1e-7, "range_identity_relative": 1e-8, "owner_vs_central_statistics_relative": 1e-10, "offline_proposal_and_energy_relative": 1e-6, "F32_word_differences": "report every difference; equality is not required"},
+  "normalizations": "Relative gates use max(1, registered reference norm or energy). Exact expressions are frozen in coordinator.py.",
+  "required_registration": ["Publish reviewed source freeze including owner_worker.py, coordinator.py, protocol, tests and frozen margin_qp.py dependency.", "Prepare and publish a separate immutable run manifest binding source commit/freeze, original candidate, checkpoint, offline reference, both owner input packets and initial requests before scientific dispatch.", "Record fresh per-host resource admission and transport job IDs for every phase. A timeout or unknown launch is retained and is not replayed under the same phase ID.", "Retain all phase start markers, success or failure receipts, raw returned bytes and controller exit/status records; independently read back uploaded worker/input/request digests."],
+  "logical_F64_payload_bytes": {"phase1_owner_PP_HP_Hnorm": 12560, "B_broadcast": 8448, "phase2_owner_Gram_Pcross": 25872, "C_broadcast": 14784, "phase3_owner_HU_PU_energy": 21968, "core_total": 83632, "U_collection": 28672, "initial_H_P_distribution": 50176, "parent_logits_at_coordinator": 13280256},
+  "payload_exclusions": ["base64/JSON overhead", "source and receipt transfer", "transport framing", "remote process launch", "model loading or hidden feature extraction"],
+  "claims_excluded": ["Original physical v7 is closed", "Two-host speedup", "Independent quality improvement", "Full-model weight recovery", "Complete decentralized training", "New mathematical algorithm", "Physical execution inferred from local synthetic subprocesses"]
+}

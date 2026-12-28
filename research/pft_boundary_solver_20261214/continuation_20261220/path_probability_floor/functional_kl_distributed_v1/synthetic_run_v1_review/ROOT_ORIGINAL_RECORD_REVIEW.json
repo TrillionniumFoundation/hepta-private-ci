@@ -1,0 +1,1810 @@
+{
+  "schema": "pft.functional-kl-distributed.root-original-record-review.v1",
+  "checks": [
+    {
+      "name": "controller accepted exit zero",
+      "passed": true
+    },
+    {
+      "name": "single launch no retry",
+      "passed": true
+    },
+    {
+      "name": "worker report hash",
+      "passed": true
+    },
+    {
+      "name": "source commit and freeze",
+      "passed": true
+    },
+    {
+      "name": "accepted worker complete",
+      "passed": true
+    },
+    {
+      "name": "two confirmed solver calls",
+      "passed": true
+    },
+    {
+      "name": "owner counts",
+      "passed": true
+    },
+    {
+      "name": "no physical model quality or speed result",
+      "passed": true
+    },
+    {
+      "name": "single CPU and BLAS",
+      "passed": true
+    },
+    {
+      "name": "numerical environment",
+      "passed": true
+    },
+    {
+      "name": "source identity contracts.py",
+      "passed": true
+    },
+    {
+      "name": "source identity owner.py",
+      "passed": true
+    },
+    {
+      "name": "source identity coordinator.py",
+      "passed": true
+    },
+    {
+      "name": "source identity upstream.py",
+      "passed": true
+    },
+    {
+      "name": "source identity fixture.py",
+      "passed": true
+    },
+    {
+      "name": "source identity run_synthetic.py",
+      "passed": true
+    },
+    {
+      "name": "source identity execute_registered.py",
+      "passed": true
+    },
+    {
+      "name": "source identity PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source identity README_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "source identity MATH_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "source identity PEER_STATIC_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "source identity STATIC_REVIEW.json",
+      "passed": true
+    },
+    {
+      "name": "source identity ../functional_kl_solver_v1/functional_kl.py",
+      "passed": true
+    },
+    {
+      "name": "source identity ../functional_kl_solver_v1/newton_cg.py",
+      "passed": true
+    },
+    {
+      "name": "source identity ../functional_kl_solver_v1/joint_solver.py",
+      "passed": true
+    },
+    {
+      "name": "source identity ../functional_kl_solver_v1/PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "name": "source identity ../functional_kl_solver_v1/SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "source identity ../functional_kl/DISTRIBUTED_JOINT_REDUCTION_ZH.md",
+      "passed": true
+    },
+    {
+      "name": "controller and worker source identities agree",
+      "passed": true
+    },
+    {
+      "name": "eighteen invalid controls",
+      "passed": true
+    },
+    {
+      "name": "invalid control negative_kappa",
+      "passed": true
+    },
+    {
+      "name": "invalid control rho_one",
+      "passed": true
+    },
+    {
+      "name": "invalid control nonfinite_logits",
+      "passed": true
+    },
+    {
+      "name": "invalid control overlapping_columns",
+      "passed": true
+    },
+    {
+      "name": "invalid control indefinite_metric",
+      "passed": true
+    },
+    {
+      "name": "invalid control nonsymmetric_metric",
+      "passed": true
+    },
+    {
+      "name": "invalid control missing_owner",
+      "passed": true
+    },
+    {
+      "name": "invalid control duplicate_owner",
+      "passed": true
+    },
+    {
+      "name": "invalid control altered_result_without_new_digest",
+      "passed": true
+    },
+    {
+      "name": "invalid control wrong_parent_identity",
+      "passed": true
+    },
+    {
+      "name": "invalid control wrong_row_identity",
+      "passed": true
+    },
+    {
+      "name": "invalid control wrong_vocabulary_identity",
+      "passed": true
+    },
+    {
+      "name": "invalid control wrong_owner_source_identity",
+      "passed": true
+    },
+    {
+      "name": "invalid control stale_predecessor",
+      "passed": true
+    },
+    {
+      "name": "invalid control different_deterministic_request",
+      "passed": true
+    },
+    {
+      "name": "invalid control indefinite_Gram",
+      "passed": true
+    },
+    {
+      "name": "invalid control ambiguous_Gram_rank",
+      "passed": true
+    },
+    {
+      "name": "invalid control rank_deficient_global_protection",
+      "passed": true
+    },
+    {
+      "name": "raw final record matches worker report",
+      "passed": true
+    },
+    {
+      "name": "raw comparison matches worker report",
+      "passed": true
+    },
+    {
+      "name": "distributed original accepted",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate calibration_range_identity",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate finite_original_diagnostics",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate metric_energy_identity",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate original_Q_inverse_stationarity",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate original_complementarity",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate original_protection",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate selected_original_dual_gap",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate strict_original_loss",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate strict_original_probability",
+      "passed": true
+    },
+    {
+      "name": "distributed original gate target_range_identity",
+      "passed": true
+    },
+    {
+      "name": "independent original accepted",
+      "passed": true
+    },
+    {
+      "name": "independent original gate FQF",
+      "passed": true
+    },
+    {
+      "name": "independent original gate MF",
+      "passed": true
+    },
+    {
+      "name": "independent original gate PF",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_Q_inverse_stationarity",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_complementarity",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_original_gap",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_protection",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_vocabulary_KL",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_vocabulary_loss",
+      "passed": true
+    },
+    {
+      "name": "independent original gate full_vocabulary_objective",
+      "passed": true
+    },
+    {
+      "name": "independent original gate original_energy",
+      "passed": true
+    },
+    {
+      "name": "independent original gate received_MU",
+      "passed": true
+    },
+    {
+      "name": "independent original gate received_PU",
+      "passed": true
+    },
+    {
+      "name": "independent original gate received_U_equals_pullback",
+      "passed": true
+    },
+    {
+      "name": "independent original gate retained_equality_term",
+      "passed": true
+    },
+    {
+      "name": "independent original gate strict_full_loss",
+      "passed": true
+    },
+    {
+      "name": "independent original gate strict_full_probability",
+      "passed": true
+    },
+    {
+      "name": "independent original gate summed_Q_inverse_gradient_squared",
+      "passed": true
+    },
+    {
+      "name": "independent original gate upstream_rank_matches_registered_main",
+      "passed": true
+    },
+    {
+      "name": "comparison accepted",
+      "passed": true
+    },
+    {
+      "name": "comparison gate Q_distance_consistent_with_original_gaps",
+      "passed": true
+    },
+    {
+      "name": "comparison gate central_counter_identities",
+      "passed": true
+    },
+    {
+      "name": "comparison gate central_original_accepted",
+      "passed": true
+    },
+    {
+      "name": "comparison gate common_lower_not_above_either_objective",
+      "passed": true
+    },
+    {
+      "name": "comparison gate distributed_original_audit_accepted",
+      "passed": true
+    },
+    {
+      "name": "comparison gate fixed_relative_objective_agreement",
+      "passed": true
+    },
+    {
+      "name": "unbuffered original probability and loss",
+      "passed": true
+    },
+    {
+      "name": "path exponential",
+      "passed": true
+    },
+    {
+      "name": "objective energy plus KL",
+      "passed": true
+    },
+    {
+      "name": "actual lower bound arithmetic",
+      "passed": true
+    },
+    {
+      "name": "original gap arithmetic",
+      "passed": true
+    },
+    {
+      "name": "owner gradient squares sum",
+      "passed": true
+    },
+    {
+      "name": "weighted stationary norm arithmetic",
+      "passed": true
+    },
+    {
+      "name": "global protection probe",
+      "passed": true
+    },
+    {
+      "name": "central reference after sealed aggregate and original audit",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity CENTRAL_RETURNED_INPUT_UPDATE.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite CENTRAL_RETURNED_INPUT_UPDATE.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity GLOBAL_PROTECTION_PROBE.json/global_PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite GLOBAL_PROTECTION_PROBE.json/global_PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity GLOBAL_PROTECTION_PROBE.json/owner_PU/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite GLOBAL_PROTECTION_PROBE.json/owner_PU/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity GLOBAL_PROTECTION_PROBE.json/owner_PU/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite GLOBAL_PROTECTION_PROBE.json/owner_PU/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity GLOBAL_PROTECTION_PROBE.json/owner_PU/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite GLOBAL_PROTECTION_PROBE.json/owner_PU/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity GLOBAL_PROTECTION_PROBE.json/probe",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite GLOBAL_PROTECTION_PROBE.json/probe",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity INDEPENDENT_ORIGINAL_AUDIT.json/global_lift",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite INDEPENDENT_ORIGINAL_AUDIT.json/global_lift",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity INDEPENDENT_ORIGINAL_AUDIT.json/original_update",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite INDEPENDENT_ORIGINAL_AUDIT.json/original_update",
+      "passed": true
+    },
+    {
+      "name": "packet body hash RESULTS.json/distributed_original/phase4_results/0",
+      "passed": true
+    },
+    {
+      "name": "packet body hash RESULTS.json/distributed_original/phase4_results/1",
+      "passed": true
+    },
+    {
+      "name": "packet body hash RESULTS.json/distributed_original/phase4_results/2",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/PROJECTION.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/PROJECTION.json/body/payload/phase1_results/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/phase1_results/0/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/phase1_results/0/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/phase1_results/0/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/phase1_results/0/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/PROJECTION.json/body/payload/phase1_results/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/phase1_results/1/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/phase1_results/1/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/phase1_results/1/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/phase1_results/1/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/PROJECTION.json/body/payload/phase1_results/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/phase1_results/2/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/phase1_results/2/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/PROJECTION.json/body/payload/phase1_results/2/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/PROJECTION.json/body/payload/phase1_results/2/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/REDUCTION.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/basis",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/basis",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/inverse_sqrt_lift",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/inverse_sqrt_lift",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/REDUCTION.json/body/payload/phase2_results/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/phase2_results/0/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/phase2_results/0/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/phase2_results/0/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/phase2_results/0/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/REDUCTION.json/body/payload/phase2_results/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/phase2_results/1/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/phase2_results/1/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/phase2_results/1/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/phase2_results/1/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/REDUCTION.json/body/payload/phase2_results/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/phase2_results/2/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/phase2_results/2/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/phase2_results/2/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/phase2_results/2/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/REDUCTION.json/body/payload/reduced_joint_features",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/REDUCTION.json/body/payload/reduced_joint_features",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase1/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase1/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase1/owner-0/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase1/owner-0/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase1/owner-0/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase1/owner-0/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase1/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase1/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase1/owner-1/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase1/owner-1/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase1/owner-1/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase1/owner-1/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase1/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase1/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase1/owner-2/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase1/owner-2/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase1/owner-2/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase1/owner-2/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-0/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-0/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase2/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-0/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-0/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase2/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-0/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-0/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-0/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-0/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-1/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-1/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase2/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-1/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-1/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase2/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-1/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-1/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-1/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-1/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-2/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-2/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase2/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-2/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-2/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "packet body hash fullrank_geometry/phase2/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-2/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-2/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity fullrank_geometry/phase2/owner-2/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite fullrank_geometry/phase2/owner-2/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/ACTUAL_SHIFT_AUDIT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/ACTUAL_SHIFT_AUDIT.json/body/payload/evaluation/calibration_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/ACTUAL_SHIFT_AUDIT.json/body/payload/evaluation/calibration_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/ACTUAL_SHIFT_AUDIT.json/body/payload/evaluation/target_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/ACTUAL_SHIFT_AUDIT.json/body/payload/evaluation/target_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/ACTUAL_SHIFT_AUDIT.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/ACTUAL_SHIFT_AUDIT.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/ACTUAL_SHIFT_AUDIT.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/ACTUAL_SHIFT_AUDIT.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/FINAL_ORIGINAL.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/FINAL_ORIGINAL.json/body/payload/phase4_results/0",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/FINAL_ORIGINAL.json/body/payload/phase4_results/1",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/FINAL_ORIGINAL.json/body/payload/phase4_results/2",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/IMMUTABLE_AGGREGATE.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/expected_joint_shift",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/expected_joint_shift",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/owner_update_blocks/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/owner_update_blocks/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/owner_update_blocks/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/owner_update_blocks/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/owner_update_blocks/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/owner_update_blocks/2",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/0/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/1/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/IMMUTABLE_AGGREGATE.json/body/payload/phase3_results/2/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/PROJECTION.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/PROJECTION.json/body/payload/phase1_results/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/phase1_results/0/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/phase1_results/0/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/phase1_results/0/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/phase1_results/0/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/PROJECTION.json/body/payload/phase1_results/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/phase1_results/1/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/phase1_results/1/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/phase1_results/1/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/phase1_results/1/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/PROJECTION.json/body/payload/phase1_results/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/phase1_results/2/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/phase1_results/2/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/PROJECTION.json/body/payload/phase1_results/2/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/PROJECTION.json/body/payload/phase1_results/2/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/REDUCTION.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/basis",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/basis",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/inverse_sqrt_lift",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/inverse_sqrt_lift",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/REDUCTION.json/body/payload/phase2_results/0",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/phase2_results/0/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/phase2_results/0/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/phase2_results/0/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/phase2_results/0/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/REDUCTION.json/body/payload/phase2_results/1",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/phase2_results/1/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/phase2_results/1/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/phase2_results/1/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/phase2_results/1/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/REDUCTION.json/body/payload/phase2_results/2",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/phase2_results/2/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/phase2_results/2/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/phase2_results/2/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/phase2_results/2/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/REDUCTION.json/body/payload/reduced_joint_features",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/REDUCTION.json/body/payload/reduced_joint_features",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/SOLUTION.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/SOLUTION.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/SOLUTION.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/SOLUTION.json/body/payload/returned_input_update",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/SOLUTION.json/body/payload/returned_input_update",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase1/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase1/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase1/owner-0/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase1/owner-0/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase1/owner-0/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase1/owner-0/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase1/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase1/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase1/owner-1/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase1/owner-1/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase1/owner-1/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase1/owner-1/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase1/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase1/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase1/owner-2/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase1/owner-2/RESULT.json/body/payload/A",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase1/owner-2/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase1/owner-2/RESULT.json/body/payload/D",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-0/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-0/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase2/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-0/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-0/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase2/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-0/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-0/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-0/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-0/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-1/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-1/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase2/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-1/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-1/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase2/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-1/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-1/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-1/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-1/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-2/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-2/LOCAL_RESIDUAL.json/C",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase2/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-2/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-2/REQUEST.json/body/payload/B",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase2/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-2/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-2/RESULT.json/body/payload/K",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase2/owner-2/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase2/owner-2/RESULT.json/body/payload/P_cross",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase3/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-0/REQUEST.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-0/REQUEST.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase3/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-0/RESULT.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-0/RESULT.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-0/RESULT.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-0/RESULT.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-0/RESULT.json/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-0/RESULT.json/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase3/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-1/REQUEST.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-1/REQUEST.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase3/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-1/RESULT.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-1/RESULT.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-1/RESULT.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-1/RESULT.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-1/RESULT.json/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-1/RESULT.json/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase3/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-2/REQUEST.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-2/REQUEST.json/body/payload/coefficient",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase3/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-2/RESULT.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-2/RESULT.json/body/payload/MU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-2/RESULT.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-2/RESULT.json/body/payload/PU",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase3/owner-2/RESULT.json/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase3/owner-2/RESULT.json/body/payload/U",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase4/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase4/owner-0/REQUEST.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase4/owner-0/REQUEST.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase4/owner-0/REQUEST.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase4/owner-0/REQUEST.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase4/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase4/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase4/owner-1/REQUEST.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase4/owner-1/REQUEST.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase4/owner-1/REQUEST.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase4/owner-1/REQUEST.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase4/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase4/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase4/owner-2/REQUEST.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase4/owner-2/REQUEST.json/body/payload/joint_shift_gradient",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 identity main/phase4/owner-2/REQUEST.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 finite main/phase4/owner-2/REQUEST.json/body/payload/protection_multiplier",
+      "passed": true
+    },
+    {
+      "name": "packet body hash main/phase4/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase1/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase1/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase1/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase1/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase1/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase1/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase2/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase2/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase2/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase2/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase2/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase2/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase1/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase1/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase1/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase1/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase1/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase1/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase2/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase2/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase2/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase2/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase2/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes fullrank_geometry/phase2/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase3/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase3/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase3/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase3/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase3/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase3/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase4/owner-0/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase4/owner-0/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase4/owner-1/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase4/owner-1/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase4/owner-2/REQUEST.json",
+      "passed": true
+    },
+    {
+      "name": "packet file bytes main/phase4/owner-2/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "packet JSON total",
+      "passed": true
+    },
+    {
+      "name": "encoded F64 count",
+      "passed": true
+    },
+    {
+      "name": "result count and bytes",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "check_count": 447,
+  "original_files": 89,
+  "original_bytes": 516142,
+  "decoded_JSON_array_records": 123,
+  "NPZ_arrays_opened": 0,
+  "new_solver_or_model_calls": 0,
+  "source_imports": 0,
+  "scope": "Byte, structured-record, original-gate and scalar-arithmetic review of the one previously registered run; not an independent optimizer rerun or interval proof.",
+  "retained_results": {
+    "objective_error": 4.973799150320701e-14,
+    "Q_distance": 1.3889291629059502e-14,
+    "path_probability": 0.8000002008519446,
+    "original_protection_max": 3.1086244689504383e-15,
+    "stationarity_norm": 3.5365489736384815e-13,
+    "ordinary_F64_gap": 2.2484222448326818e-05
+  }
+}

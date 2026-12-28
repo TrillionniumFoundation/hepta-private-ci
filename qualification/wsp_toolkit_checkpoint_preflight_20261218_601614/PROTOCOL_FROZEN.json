@@ -1,0 +1,128 @@
+{
+  "adapter_sha256": "b92a7b0a60d6d452a13d76856449094cde6b2d713a9b76f367fd85158a3059fd",
+  "counts": {
+    "DP_calls": 0,
+    "backward_calls": 0,
+    "forward_calls": 0,
+    "new_candidates": 0,
+    "optimizer_calls": 0,
+    "upstream_cli_calls": 2
+  },
+  "diagnostic_budget_semantics": "Budget choice is fixed for interface qualification, not a revised candidate selection rule or new research-quality gate. All declared budgets required by this consumer. Upstream diagnostic ok may have narrower meaning.",
+  "does_not_claim": [
+    "222-run paper reproduction",
+    "GPT repair discovery",
+    "new NDU quality",
+    "production admission"
+  ],
+  "inputs": {
+    "BP4": {
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/q147_evidence_verified/v2/output/FALLBACK_BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "candidate": {
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/q147_evidence_verified/v2/output/CANDIDATE_FROZEN.safetensors",
+      "sha256": "a9324c360dba72b18e30fd30175176ed5b7b85b1d3937fcec6e28005b44b8e9f"
+    }
+  },
+  "limits": {
+    "address_space_bytes_per_process": 1073741824,
+    "cpu_affinity_count": 1,
+    "cpu_seconds_per_process": 20,
+    "file_bytes_per_output": 1048576,
+    "supervisor_wall_seconds": 60
+  },
+  "operations": [
+    "inspect BP4 converted bit-exact NPZ",
+    "check-patch existing Q147 delta with max_l0=0.01 and max_rank=1"
+  ],
+  "purpose": "Reproduce actual upstream diagnostic CLI on the existing rejected Q147 edit and bind diagnostic fields to explicit consumer admission semantics",
+  "schema": "hepta.wsp_toolkit.preflight-protocol.v1",
+  "source_files": [
+    {
+      "bytes": 2668,
+      "path": "src/wsp_toolkit/__init__.py",
+      "sha256": "3ef1274f62960f14d8fe5ca8d22d27f73bd00692bb12c656fec13356f4119ee5"
+    },
+    {
+      "bytes": 13356,
+      "path": "src/wsp_toolkit/cli.py",
+      "sha256": "f963a326db32740f1eb1b0781a115027dae9c5bc9e9b9f6adf760e870f4996a3"
+    },
+    {
+      "bytes": 9280,
+      "path": "src/wsp_toolkit/forensics.py",
+      "sha256": "2e1ff42f9076b71c317544a55124e925187619de47e4b2bacc41307459cd79c6"
+    },
+    {
+      "bytes": 20702,
+      "path": "src/wsp_toolkit/hardware_ops.py",
+      "sha256": "c7063c6b265fef92dc91bb8735ce8ffaf362e7d00efdb809a7f856773d89ab5d"
+    },
+    {
+      "bytes": 18001,
+      "path": "src/wsp_toolkit/io_ops.py",
+      "sha256": "d61f775e71c94c5827de88880e1e8b2bcdf7bd04a4abb84fa2073fc8b629816e"
+    },
+    {
+      "bytes": 4905,
+      "path": "src/wsp_toolkit/linear_patch.py",
+      "sha256": "ca539f5996a9178e2b9dcadfe06fc0506427c4000a601cfecbd0e27508ed5716"
+    },
+    {
+      "bytes": 13048,
+      "path": "src/wsp_toolkit/mcp_server.py",
+      "sha256": "43473607279d764453cb49e323881e1b12e9f5c92f6bc65b0528ed3204c74ff1"
+    },
+    {
+      "bytes": 13392,
+      "path": "src/wsp_toolkit/prompts.py",
+      "sha256": "567144de470bc051622a7c69d103dd60eb86717bf663762e97f61d250356caf3"
+    },
+    {
+      "bytes": 9286,
+      "path": "src/wsp_toolkit/rank1_steer.py",
+      "sha256": "ee654c733f0da6b2b0677657ef6e0a86ce731ca80ebbf10fde0bf1d372167153"
+    },
+    {
+      "bytes": 5628,
+      "path": "src/wsp_toolkit/saliency.py",
+      "sha256": "2847ce5e7cbd6cf2399a8fb030537680ab3e039f9ea1ec841ec61fb7ed3261ee"
+    },
+    {
+      "bytes": 7986,
+      "path": "src/wsp_toolkit/swiglu_compiler.py",
+      "sha256": "eab4ca800b9b196546d048362b932b7981585a2350cf403fb312259d01b7b705"
+    },
+    {
+      "bytes": 29686,
+      "path": "src/wsp_toolkit/tool_ops.py",
+      "sha256": "4d19da880114e60aeea7fd0e9b7b104ea1ab0cafefde4bc2f6653180fc318ed3"
+    },
+    {
+      "bytes": 5721,
+      "path": "src/wsp_toolkit/verify_ops.py",
+      "sha256": "c0cd4cb6540bacbc73961747ccc2670cdf2371fd733809f5f27510199c36ec08"
+    },
+    {
+      "bytes": 1096,
+      "path": "pyproject.toml",
+      "sha256": "fd323b3ef256e6e56be38d9118cf64955c9c9ffb247ae83b26cd7cd6001bf2c7"
+    },
+    {
+      "bytes": 1091,
+      "path": "LICENSE",
+      "sha256": "7b6752becd95c862def1daa32d828b3fb01198ebe8fad1ff65f994836a37fb40"
+    },
+    {
+      "bytes": 3853,
+      "path": "AGENTS.md",
+      "sha256": "2a5c3dc5a3a5e80f75ba6a9c4090df74436afc8c07ba370e3933b1e041c16a06"
+    }
+  ],
+  "status": "FROZEN_BEFORE_NUMERICAL_EXECUTION",
+  "storage": "converted checkpoint and delta NPZ stay in private Library evidence; do not push to Git",
+  "upstream_checkout": "/workspace/scratch/601614ff46a5/repos/wsp_toolkit_reference",
+  "upstream_commit": "ca2afba7a241038b22952af3921e6131fb4e285f",
+  "upstream_url": "https://github.com/Exorust/wsp-toolkit"
+}

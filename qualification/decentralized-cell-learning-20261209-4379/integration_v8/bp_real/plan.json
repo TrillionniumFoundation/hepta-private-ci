@@ -1,0 +1,8 @@
+{
+  "when": "2026-12-10 11:31:54 UTC",
+  "study": "same architecture hidden training control",
+  "split": "same public simulated tau-bench V8 training and validation cohorts; teacher ID excluded. Repeated exploratory holdout, not official score.",
+  "models": "for each domain d -> 4*num_actions tanh -> num_actions. No extra biases, same fixed 768-vector. Random ridge head versus supervised analytic hidden bank plus ridge readout, AdamW on both layers with square loss and cross entropy. Also analytic hidden warm start for BP. Comparator V8 linear logistic and linear ridge.",
+  "method": "fit four linear auxiliary heads using ridge at 0.3,3,30,300. Concatenate the scaled (x4) matrices as hidden projection, then fit the nonlinear readout on the same training states. No leave-out training. Each matrix trained on training labels only. Random width matched, normal hidden and output initialization. BP balanced weights, minibatch 128, lr 0.003 and 0.01, AdamW 0.005 decoupled, epochs 1/2/4/8/12/20. Use 3 seeds 4401-4403 and unweighted mean development scores to choose shared hyperparameters by method and domain. Direct readout ridge grid 0.03,0.3,3,30,300.",
+  "timing": "Single-thread BLAS. Training only. Report selected training cost through chosen epoch, initial feature construction excluded; validation search separately logged, no compiler/backend equivalence claim. Report action accuracy at equal user/teacher/episode weight and raw paired differences. Numerical gradient finite difference checks mandatory."
+}

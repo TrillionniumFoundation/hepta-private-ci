@@ -1,0 +1,23 @@
+{
+  "schema": "pft.physical-path-floor.root-preparation-review.v1",
+  "source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+  "manifest_sha256": "7e8ab14685844515f63c0f1037822397043933ef0e71a8c0df1e59fc398fb15a",
+  "observed_preparation_executions": 1,
+  "owner_dispatches_at_publication": 0,
+  "checks": {
+    "controller_complete": true,
+    "controller_integrity_empty": true,
+    "readback35passed": true,
+    "terminal_all_success": true,
+    "source_and_manifest_match": true
+  },
+  "complete_offline_package": false,
+  "retained_large_archive": {
+    "path": "COORDINATOR_INPUTS.npz",
+    "remote_path": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1/prepared_v1/COORDINATOR_INPUTS.npz",
+    "bytes": 12340029,
+    "sha256": "728399eb1bdd0ebf8546680a73c4fdebdd8bde00cfa3b89501b3ff76849484f5",
+    "reason": "Root explicitly prioritizes all small original packets/manifest and preserves exact large original on ROG for later evidence archiving."
+  },
+  "scope": "Root inspected complete original manifest, controller, independent readback report and sanitized authoritative terminal receipts. No additional solver, NPZ member read or physical job was run by this review."
+}

@@ -1,0 +1,279 @@
+{
+  "Fresh6_read": false,
+  "actual_negative_members": [
+    [
+      "old33_08_train_07",
+      "independent"
+    ],
+    [
+      "old33_08_train_07",
+      "learned"
+    ],
+    [
+      "old33_10_train_09",
+      "independent"
+    ],
+    [
+      "old33_10_train_09",
+      "learned"
+    ],
+    [
+      "exposed128_iid_46",
+      "independent"
+    ],
+    [
+      "exposed128_iid_46",
+      "learned"
+    ]
+  ],
+  "actual_parent_wait4_required": true,
+  "all_177_prior_outcomes_and_46686_rejections_unchanged": true,
+  "all_residual_gates_passed": true,
+  "child_launch_attempts": 1,
+  "child_observed_wall_seconds": 23.267961777746677,
+  "child_wait4": {
+    "pid": 3838594,
+    "raw_status": 0,
+    "rusage": {
+      "ru_idrss": 0,
+      "ru_inblock": 132184,
+      "ru_isrss": 0,
+      "ru_ixrss": 0,
+      "ru_majflt": 1,
+      "ru_maxrss": 50956,
+      "ru_minflt": 11275,
+      "ru_msgrcv": 0,
+      "ru_msgsnd": 0,
+      "ru_nivcsw": 79,
+      "ru_nsignals": 0,
+      "ru_nswap": 0,
+      "ru_nvcsw": 4541,
+      "ru_oublock": 12096,
+      "ru_stime": 0.140287,
+      "ru_utime": 4.355926
+    }
+  },
+  "chosen_path_summary": [
+    {
+      "case_id": "old33_08_train_07",
+      "last_action_change": [
+        1,
+        2
+      ],
+      "law": "independent",
+      "negative_advantage_state": 23,
+      "not_full_occupancy_attribution": true,
+      "state_indices": [
+        0,
+        2,
+        9,
+        23
+      ]
+    },
+    {
+      "case_id": "old33_08_train_07",
+      "last_action_change": [
+        1,
+        2
+      ],
+      "law": "learned",
+      "negative_advantage_state": 23,
+      "not_full_occupancy_attribution": true,
+      "state_indices": [
+        0,
+        2,
+        9,
+        23
+      ]
+    },
+    {
+      "case_id": "old33_10_train_09",
+      "last_action_change": [
+        2,
+        1
+      ],
+      "law": "independent",
+      "negative_advantage_state": 4,
+      "not_full_occupancy_attribution": true,
+      "state_indices": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "case_id": "old33_10_train_09",
+      "last_action_change": [
+        2,
+        1
+      ],
+      "law": "learned",
+      "negative_advantage_state": 4,
+      "not_full_occupancy_attribution": true,
+      "state_indices": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "case_id": "exposed128_iid_46",
+      "last_action_change": [
+        2,
+        1
+      ],
+      "law": "independent",
+      "negative_advantage_state": 62,
+      "not_full_occupancy_attribution": true,
+      "state_indices": [
+        0,
+        4,
+        17,
+        62
+      ]
+    },
+    {
+      "case_id": "exposed128_iid_46",
+      "last_action_change": [
+        2,
+        1
+      ],
+      "law": "learned",
+      "negative_advantage_state": 62,
+      "not_full_occupancy_attribution": true,
+      "state_indices": [
+        0,
+        4,
+        17,
+        62
+      ]
+    }
+  ],
+  "completed_negative_root_witnesses": 6,
+  "cost": {
+    "Actor_calls": 0,
+    "DP_calls": 0,
+    "all_action_edges_validated": 166956,
+    "argmax_calls": 0,
+    "cases_completed": 177,
+    "changed_action_advantage_rows": 394,
+    "changed_action_rows": 197,
+    "changed_advantage_rows_started": 394,
+    "fixed_law_root_sensitivity_rows": 177,
+    "law_graphs_parsed": 354,
+    "law_graphs_started": 354,
+    "max_world_states": 1035,
+    "model_parameter_decodes": 0,
+    "negative_root_witnesses": 6,
+    "new_candidates": 0,
+    "new_labels": 0,
+    "new_laws": 0,
+    "new_worlds": 0,
+    "occupancy_DP_calls": 0,
+    "old_H_rows_read": 0,
+    "saved_Bellman_residual_rows": 307936,
+    "saved_Bellman_rows_started": 307936,
+    "saved_action_rows": 76984,
+    "saved_score_F64_words_decoded": 788,
+    "saved_value_fraction_parses": 307936,
+    "score_pair_margin_rows": 197,
+    "solver_calls": 0,
+    "training_steps": 0,
+    "value_difference_rows": 153968,
+    "witness_Pdelta_edge_products": 20,
+    "witness_Pdelta_rows": 16,
+    "witness_nodes": 22
+  },
+  "fixed_checkpoints": {
+    "native_final": "fcfcab250494f24bdbf63d086aa6b8246ac35e13f4978cfb432eb033feb29348",
+    "reference_r3": "90bfccc4a25c7facf56fa960f6cd613ee994602a7ed7cc97b3e9ec8ea80b1aff"
+  },
+  "negative_local_advantage_declared_universally_bad_action": false,
+  "new_deployment_admission": false,
+  "normalized_rational_capacity": {
+    "F64_PAIR_qualification_reused_as_Fraction_qualification": false,
+    "general_domain_capacity_proof": false,
+    "internal_unreduced_integer_temporaries_measured": false,
+    "max_degree_where": [
+      "old33_00_old_00",
+      "independent",
+      1,
+      "law_parse"
+    ],
+    "max_denominator_bits": 806,
+    "max_denominator_where": [
+      [
+        "old33_10_train_09",
+        "fixed_law_root_sensitivity"
+      ],
+      "sub"
+    ],
+    "max_numerator_bits": 794,
+    "max_numerator_where": [
+      [
+        "old33_10_train_09",
+        "fixed_law_root_sensitivity"
+      ],
+      "sub"
+    ],
+    "max_row_degree": 3,
+    "operation_counts": {
+      "add": 269824,
+      "div": 166956,
+      "input": 1905856,
+      "mul": 102852,
+      "neg": 153574,
+      "sub": 567261
+    },
+    "scope": "normalized Fraction inputs and actual operator results in this finite diagnostic",
+    "second_scan_for_capacity": false
+  },
+  "outer_exit_code": 0,
+  "output_complete": true,
+  "output_durable": true,
+  "own_law_E_terms_computed": false,
+  "own_law_mismatch_computed": false,
+  "parent_cpu_increment_from_START_seconds": 0.065885,
+  "parent_cpu_total_seconds": 0.125794,
+  "parent_final_rusage": {
+    "ru_idrss": 0,
+    "ru_inblock": 68056,
+    "ru_isrss": 0,
+    "ru_ixrss": 0,
+    "ru_majflt": 59,
+    "ru_maxrss": 32836,
+    "ru_minflt": 11183,
+    "ru_msgrcv": 0,
+    "ru_msgsnd": 0,
+    "ru_nivcsw": 10,
+    "ru_nsignals": 0,
+    "ru_nswap": 0,
+    "ru_nvcsw": 911,
+    "ru_oublock": 1112,
+    "ru_stime": 0.030104,
+    "ru_utime": 0.09569
+  },
+  "parent_receipt": {
+    "bytes": 195618,
+    "sha256": "71aeb477656f38d33ea5d744d7712529af542a402e2ab9a2f5065bc45c190826"
+  },
+  "parent_wall_total_seconds": 23.49140491709113,
+  "private_raw_result": {
+    "bytes": 89710,
+    "sha256": "59da61b1e126749ae73be2b2f5a6b83b9dd1ccf32a5dfd3cab5de0bac204c2f8"
+  },
+  "residual_failed_laws": [],
+  "residual_gate_scope": "all states of each case/law; all354 passed",
+  "runtime_denials_observed": [],
+  "schema": "wsp.fixed177.saved-causal.public-summary.v1",
+  "scientific_completed": true,
+  "scientific_key": "wsp601614-fixed177-saved-negative-witness-20261220-v1",
+  "single_path_used_as_complete_attribution_or_optimal_repair": false,
+  "status": "COMPLETE_SAVED_DIAGNOSTIC_RESIDUALS_VERIFIED",
+  "support_cases": 177,
+  "support_states": 76984,
+  "unique_outer_job": "1a2969edd24-d253-203f",
+  "worker_cpu_increment_seconds": 4.450561120000001,
+  "worker_process_cpu_snapshot_seconds": 4.48186932,
+  "worker_wall_seconds": 23.116737467236817
+}

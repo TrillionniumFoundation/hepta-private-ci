@@ -1,0 +1,89 @@
+{
+  "error": "RuntimeError: isolated_offline_install failed: 1",
+  "model_loaded": false,
+  "original_environment_modified": false,
+  "passed": false,
+  "plan_sha256": "7e4f8bce1ef99f819f428d05cdb337e4faf26922f6f9d6ec1fecedbf7d373366",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1",
+  "schema": "pft66c.pinned-official-linux-wheels.v1",
+  "steps": [
+    {
+      "exit": 0,
+      "name": "download_safetensors",
+      "seconds": 24.594886383973062,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_regex",
+      "seconds": 20.125388824148104,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_requests",
+      "seconds": 6.276245653862134,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_tqdm",
+      "seconds": 3.2261783911380917,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_PyYAML",
+      "seconds": 26.055205173091963,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_hf-xet",
+      "seconds": 26.53877231804654,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_charset-normalizer",
+      "seconds": 4.64519330393523,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_idna",
+      "seconds": 6.224679422099143,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_urllib3",
+      "seconds": 2.6080216409172863,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "name": "download_certifi",
+      "seconds": 7.044379596132785,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 1,
+      "name": "isolated_offline_install",
+      "seconds": 0.5975172128528357,
+      "stderr": "ERROR: Could not install packages due to an OSError: [Errno 122] Disk quota exceeded\n\n",
+      "stdout": "Processing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/regex-2025.11.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/requests-2.32.5-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/tqdm-4.67.1-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/hf_xet-1.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/charset_normalizer-3.4.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/idna-3.11-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/urllib3-2.6.0-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft66c-natural14m-pinned-wheels-v1/wheels/certifi-2025.11.12-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/transformers-4.57.3-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/huggingface_hub-0.36.0-py3-none-any.whl\nProcessing ./HeptaRuntimeTasks/pft-c152-offline-three-wheels-20261211-v2/wheels/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\nInstalling collected packages: urllib3, transformers, tqdm, tokenizers, safetensors, requests, regex, pyyaml, idna, huggingface-hub, hf-xet, charset-normalizer, certifi\n\n"
+    }
+  ],
+  "uncertain_other_job_reconciled": false
+}

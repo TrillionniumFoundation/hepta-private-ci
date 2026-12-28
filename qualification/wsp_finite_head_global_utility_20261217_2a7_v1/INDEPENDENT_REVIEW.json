@@ -1,0 +1,23 @@
+{
+  "findings": [
+    "Bidirectional finite-DAG occupancy/shared-head formulation correct on the stated domain.",
+    "Big-M sign, box extrema and absolute-edit auxiliary bounds match source.",
+    "Exact 1/40-grid completeness proof and independently hand-derived optima agree.",
+    "Numeric-oracle agreement must not be reported as exact-word model admission."
+  ],
+  "launch_directory_absent_at_review": true,
+  "output_directory_absent_at_review": true,
+  "preexecution_completion_by_root": [
+    "launch_once.py now verifies the already-frozen formulation SHA before running.",
+    "launch_once.py invokes the exact existing OS timeout 45s plus 2s kill-after and captures authoritative local process returncode."
+  ],
+  "recorded_by": "/root",
+  "reviewed_formulation_sha256": "8ce0fab0365aacffb56a7995f5fa765e2106b5ee87b1f33541ab743d1ad9fbe3",
+  "reviewed_protocol_sha256": "9c2dcb20fc21cdf1fac3c7889abe66adc18bbc3535e2f24843e0e12cd51bbf70",
+  "reviewed_source_sha256": "9343b1bdc32e0b442b5662fdc7d5c22cb66268eaf0137eb9596b80153184ea12",
+  "reviewer": "/root/neuron_math_experiments",
+  "root_launch_review": "Full stdlib-only launcher reviewed; one create-only execution directory; no retry; no real model inputs.",
+  "scientific_execution_in_review": 0,
+  "source_unchanged_since_independent_review": true,
+  "status": "PASS_CONDITIONAL_STATIC_REVIEW"
+}

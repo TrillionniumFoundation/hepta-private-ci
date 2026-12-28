@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.pft.charpoly-fixture-independent-rebuild-review.v1",
+  "builder_git_blob": "b60350655eb7cdf014bf7b7911427138fc5f4407",
+  "runner_git_blob": "be894e479da5817f299e5fcb59e7f6ea82327c84",
+  "manifest_git_blob": "618e0831dfbea1914038ca63cd6234d92f88be4b",
+  "original_checker_git_blob": "df20240e3319de4e388280f6cb5013b056258ecd",
+  "execution_observation": "Builder was actually run once in an isolated directory before executor offline; no native binary was executed by this review.",
+  "new_manifest_sha256": "3219153d3d943cf874c36109950007470c72bd3c59cc6f1abfc119d608e51bf9",
+  "manifest_byte_equal_to_root_pin": true,
+  "positive_original_constraints_and_candidates_byte_preserved": 5,
+  "only_positive_changes": [
+    "profile",
+    "remove shards[0].exact_psd",
+    "rebind provenance.packet_sha256"
+  ],
+  "negative_cases": 8,
+  "original_explicit_stderr_stage_cases": 6,
+  "proposed_runner_stage_pin": "396c9d968a5a4dc4bf7a6c43e0eab1a1991de270",
+  "proposed_runner_executed": false,
+  "native_execution_observed": false,
+  "rebuilt_bundle_bytes": 292902,
+  "rebuilt_bundle_sha256": "223a56dcd72d2411fa19b1b2daf9844e303801f5c4d95a8b634963c7c685dae5",
+  "rebuilt_bundle_git_blob_identity": "d09de16ef4f9833e2e4b69be1c0c81e7c274b8ed",
+  "note": "This JSON is an authored review of observed outputs, not a claim that bytes of the unavailable local review file were recovered."
+}

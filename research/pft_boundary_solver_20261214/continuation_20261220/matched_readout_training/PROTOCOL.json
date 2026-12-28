@@ -1,0 +1,191 @@
+{
+  "schema": "pft.matched-readout-protocol.v1",
+  "registration_date": "2026-12-20",
+  "status": "source_and_synthetic_validation_only_pending_parent_freeze_publication",
+  "primary_question": "Can SVD and deterministic strong autograd L-BFGS reach the same frozen-feature probability log-odds boundary, protection, and minimum-norm quality within fixed finite limits?",
+  "scope": "Conditional readout optimization; no whole-model BP, representation learning, decentralized training or end-to-end training speed claim.",
+  "prior_work": {
+    "is_first_matched_comparison": false,
+    "repository": "TrillionniumFoundation/NDU",
+    "commit": "39099751efc4e050fede90886a26097509090eab",
+    "path": "research/ndu_weight_rl_20261214/continuation_20261216/FRAMEWORK_INTEGRATION_20261217_ZH.md",
+    "lesson": "Both methods may share identical feature/factorization/precondition caches; full validation cost must be counted."
+  },
+  "cases": [
+    {
+      "case_id": "case_01",
+      "source": "Alice_offset1024",
+      "target_count_including_eos": 9
+    },
+    {
+      "case_id": "case_02",
+      "source": "Alice_offset1024",
+      "target_count_including_eos": 17
+    },
+    {
+      "case_id": "case_03",
+      "source": "Alice_offset1024",
+      "target_count_including_eos": 33
+    }
+  ],
+  "data_rule": {
+    "actual_arrays_read_before_registration": false,
+    "actual_checkpoint_or_model_reads_in_this_deliverable": 0,
+    "parent_must_freeze_commit_and_publish_before_actual_input_use": true,
+    "same_parent_and_same_input_archive_for_every_arm_and_repetition": true,
+    "H": "Float64 copy of identical parent teacher-forced hidden rows for every full target prefix, including EOS.",
+    "P": "Float64 copy of the same 16 protected parent hidden rows, not retention rows.",
+    "R": "Identical probability_boundary grouped log-odds target increment for rho=0.95, writable unique target tokens and frozen non-writable logits.",
+    "feature_dimension": 128,
+    "protection_rows": 16,
+    "writable": "Sorted unique target IDs including EOS token ID 0.",
+    "rho": 0.95,
+    "eos_token_id": 0,
+    "metric": "Identity in original U coordinates.",
+    "no_parameter_or_stop_rule_selection_from_actual_arrays": true,
+    "retention_feedback": "None; existing64 retention rows are future observation only."
+  },
+  "common_problem": {
+    "objective": "min_U 0.5 * ||H U - R||_F^2 subject to P U = 0",
+    "initial_increment": "Zero; no prior candidate or target solution as warm start.",
+    "objective_normalization": "Unnormalized sum of squares with factor0.5, identical for all arms.",
+    "nullspace": "Identical float64 SVD of P: N=trailing right singular vectors and A=H N.",
+    "rank_rtol": 1e-12,
+    "cutoff_interpretation": "Numerical subproblem only; original P U and H U - R are measured. Main comparison additionally requires full row rank P and A under cutoff.",
+    "original_equation_validation_dtype": "numpy.float64"
+  },
+  "arms": {
+    "svd": {
+      "method": "A=Q Sigma V^T; U=N V Sigma^-1 Q^T R on retained directions.",
+      "target_SVD_cost_charged": true,
+      "closure_calls": 0,
+      "backward_calls": 0
+    },
+    "lbfgs_shared_svd": {
+      "role": "Primary strong baseline. Full target-SVD cache shared and charged to both this arm and SVD.",
+      "parameterization": "B=V Sigma^-1, X=B Z, U=N X, Z starts at zero.",
+      "closure": "Original A @ (B @ Z) - R, torch.float64 autograd; do not substitute ideal Q for floating A B.",
+      "optimizer": "Unmodified installed torch.optim.LBFGS"
+    },
+    "lbfgs_native": {
+      "role": "Secondary conditioning control; never the sole baseline for a speed advantage.",
+      "parameterization": "U=N X; X starts at zero.",
+      "closure": "Original A @ X - R, torch.float64 autograd.",
+      "target_SVD_use": "No target factorization in optimizer; SVD reference after optimization is separately counted validation."
+    }
+  },
+  "optimizer": {
+    "torch_version": "2.10.0+cpu",
+    "torch_lbfgs_source_sha256": "dcc45934c2407d4b186db383ba8d329961fb8237c30cb1ec56ffff6d96c24651",
+    "numpy_version": "2.3.5",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "deterministic_algorithms": true,
+    "lr": 1,
+    "max_iter": 1000,
+    "max_eval_and_hard_closure_budget": 5000,
+    "history_size": 100,
+    "tolerance_grad": 1e-12,
+    "tolerance_change": 0,
+    "line_search_fn": "strong_wolfe",
+    "installed_implementation_details": {
+      "strong_wolfe_interval_tolerance": 1e-9,
+      "history_curvature_threshold_y_dot_s": 1e-10,
+      "public_tolerance_does_not_override_internal_interval_tolerance": true,
+      "closure_exception_rule": "Discard candidate and reset parameter to zero; no retrospective trial/best-iterate selection."
+    },
+    "all_trial_closures_and_backward_calls_logged": true,
+    "closure_count_semantics": "closure_calls counts objective evaluations started; closure_invocations also counts callbacks refused at the hard budget gate. closure_budget_refusals consumes no objective/backward work. Both invocation and objective totals include the fixed warmup in separate all_* fields.",
+    "no_restarts_no_hyperparameter_search_no_best_iterate_selection": true
+  },
+  "common_quality_gates": {
+    "boundary_max_abs": 0.000001,
+    "boundary_relative_frobenius": 1e-8,
+    "protection_max_abs": 1e-8,
+    "update_relative_difference_from_svd": 0.000001,
+    "energy_relative_difference_from_svd": 0.000001,
+    "objective_gap_relative_to_max_one_initial_objective": 1e-12,
+    "normalization_for_update_and_energy": "max(1, corresponding SVD reference norm/energy)",
+    "both_reference_and_candidate_must_pass_boundary_and_protection": true,
+    "finite_accepted_candidate_without_algorithm_failure": true,
+    "full_row_rank_P_and_A_under_cutoff": true,
+    "optimizer_gradient_tolerance_is_reported_separately": true,
+    "limits_without_gradient_convergence": "Report termination and quality separately. An accepted finite candidate can meet external quality at a fixed limit; failed/discarded arms cannot.",
+    "rank_or_feasibility_failure": "Preserve result; no matched-boundary timing ratio."
+  },
+  "execution_plan": {
+    "real_execution_in_current_deliverable": false,
+    "fresh_process_per_case_arm_repetition": true,
+    "repetitions": 3,
+    "total_registered_worker_runs": 27,
+    "order_by_repetition": [
+      [
+        "svd",
+        "lbfgs_native",
+        "lbfgs_shared_svd"
+      ],
+      [
+        "lbfgs_native",
+        "lbfgs_shared_svd",
+        "svd"
+      ],
+      [
+        "lbfgs_shared_svd",
+        "svd",
+        "lbfgs_native"
+      ]
+    ],
+    "case_order": [
+      "case_01",
+      "case_02",
+      "case_03"
+    ],
+    "sequential_scientific_jobs": true,
+    "worker_wall_limit_seconds": 120,
+    "failed_runs": "Preserve every run; no silent retry/replacement. No aggregate matched timing ratio unless every fixed repetition in that pair passes.",
+    "summary": "All observations and fixed per-case median of3 times; no general speed inference from3 cases."
+  },
+  "costs": {
+    "fixed_backend_warmup": {
+      "uses_actual_H_P_R": false,
+      "all_arms_numpy": "One float64 SVD of fixed 2x2 identity.",
+      "lbfgs_arms_torch": "One fixed scalar problem 0.5*(x-1)^2 from x=0, one L-BFGS iteration, exactly two closures and two backward calls. Captures lazy optimizer/autograd initialization without target information.",
+      "warmup_calls_counted_separately_and_in_totals": true,
+      "warmup_cost": "Measured as backend initialization; included in fresh worker wall/CPU and full array computation cost.",
+      "conditional_timing_starts_after_warmup": true,
+      "actual_optimizer": "A fresh optimizer and zero actual-case parameters are still constructed inside the conditional solve timing. Warmup state is discarded."
+    },
+    "measured_separately": [
+      "backend initialization",
+      "common P-nullspace setup",
+      "target SVD used by optimizer",
+      "optimizer and reconstruction",
+      "target SVD used only for comparison reference",
+      "common numerical validation",
+      "fresh worker wall and CPU",
+      "fresh worker peak RSS",
+      "live optimizer tensor storage",
+      "all closure/backward and diagnostic-gradient calls"
+    ],
+    "primary_conditional_cost": "P-nullspace setup + target SVD + optimizer/reconstruction, charged in full to SVD and shared-SVD L-BFGS.",
+    "kernel_only_ratio_is_not_primary": true,
+    "native_control_conditional_cost": "P-nullspace setup + native optimizer/reconstruction; later reference factorization is comparison validation.",
+    "feature_and_model_cost": "Missing costs remain null/unknown. Before full-pipeline comparison add measured feature/cache construction, actual installation, full teacher path probability/full-V KL, greedy, protection, retention, restoration and synchronization.",
+    "full_pipeline_speedup_in_this_deliverable": null,
+    "memory": "Fresh process peak includes imports/runtime. Live tensor storage is not allocator peak or whole-model memory.",
+    "cache_reuse": "Allowed identically; identity and preparation costs exposed, not free."
+  },
+  "future_model_validation": {
+    "performed_here": false,
+    "reuse_existing_probability_runtime": true,
+    "needed_before_installed_success": [
+      "same parent identity and writable installation precision",
+      "actual full-prefix teacher path probability includingEOS",
+      "actual greedy target and full vocabulary KL",
+      "same16 protection and64 retention",
+      "all parameter/buffer restoration",
+      "separate float64 proposal and installed float32 behavior"
+    ]
+  }
+}

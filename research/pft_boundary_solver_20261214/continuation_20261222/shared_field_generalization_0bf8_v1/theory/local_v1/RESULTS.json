@@ -1,0 +1,196 @@
+{
+  "schema": "pft.shared-field.mathematical-diagnostics.20261222.v1",
+  "source_sha256": "ab5a30d0426bdf735084680d7ee20fe222fb244c9d722ce31c37a02ed4edb7ad",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "model_calls": 0,
+  "stochastic_draws": 0,
+  "finite_tasks": [
+    {
+      "tasks": 2,
+      "distinct_training_compositions": 10,
+      "ordered_dataset_count": 16,
+      "adjacent_pairs_checked": 48,
+      "max_parameter_change": 0.46951315983070113,
+      "max_finite_population_loss_change": 0.3730323139628857,
+      "exact_expectation_float_evaluation": 0.16046214300734513,
+      "stability_bound": 1.5384615384615383,
+      "max_solver_residual": 1.077693583289476e-12
+    },
+    {
+      "tasks": 4,
+      "distinct_training_compositions": 35,
+      "ordered_dataset_count": 256,
+      "adjacent_pairs_checked": 240,
+      "max_parameter_change": 0.24901451652443246,
+      "max_finite_population_loss_change": 0.20167493252355517,
+      "exact_expectation_float_evaluation": 0.08294866122496325,
+      "stability_bound": 0.7692307692307692,
+      "max_solver_residual": 1.077693583289476e-12
+    },
+    {
+      "tasks": 8,
+      "distinct_training_compositions": 165,
+      "ordered_dataset_count": 65536,
+      "adjacent_pairs_checked": 1440,
+      "max_parameter_change": 0.12833846857325357,
+      "max_finite_population_loss_change": 0.10488504270686705,
+      "exact_expectation_float_evaluation": 0.04213330139856834,
+      "stability_bound": 0.3846153846153846,
+      "max_solver_residual": 1.077693583289476e-12
+    }
+  ],
+  "perturbations": {
+    "observed_residual": 0.08012510187185819,
+    "objective_gap": 0.0021662585973516446,
+    "objective_gap_upper": 0.0024692430576829434,
+    "gradient_drift": 0.008852273157124368,
+    "gradient_drift_upper": 0.034782060269931865,
+    "refit_parameter_difference": 0.05906612609184962,
+    "refit_parameter_upper": 0.08839012472445389,
+    "representation_flip": {
+      "parent_loss": 0.6931471805599453,
+      "correct_version_loss": 0.411607645681203,
+      "stale_version_loss": 1.0864392600230464,
+      "refit_loss": 0.411607645681203
+    }
+  },
+  "optimizer_residual": {
+    "cases": [
+      {
+        "initial_hidden_momentum": 0.0,
+        "actual_noise_variance": 0.0,
+        "feedback_gain_factor": 0.8,
+        "actual_expected_cost": 0.018042476487948773,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0005671475405805534,
+        "hidden_drift_term": 0.0,
+        "covariance_term": -0.16677862731284246,
+        "identity_residual": 1.2273515537231106e-13,
+        "terminal_mean": 0.10271671974936941
+      },
+      {
+        "initial_hidden_momentum": 0.0,
+        "actual_noise_variance": 0.0,
+        "feedback_gain_factor": 1.0,
+        "actual_expected_cost": 0.01747532894736841,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0,
+        "hidden_drift_term": 0.0,
+        "covariance_term": -0.16677862731284235,
+        "identity_residual": 1.2281842209915794e-13,
+        "terminal_mean": 0.0822368421052631
+      },
+      {
+        "initial_hidden_momentum": 0.0,
+        "actual_noise_variance": 0.3,
+        "feedback_gain_factor": 0.8,
+        "actual_expected_cost": 0.18782613296258946,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0035721767024612023,
+        "hidden_drift_term": 0.0,
+        "covariance_term": 0.0,
+        "identity_residual": 4.030933573040407e-14,
+        "terminal_mean": 0.10271671974937578
+      },
+      {
+        "initial_hidden_momentum": 0.0,
+        "actual_noise_variance": 0.3,
+        "feedback_gain_factor": 1.0,
+        "actual_expected_cost": 0.18425395626017566,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0,
+        "hidden_drift_term": 0.0,
+        "covariance_term": 0.0,
+        "identity_residual": 8.770761894538737e-14,
+        "terminal_mean": 0.08223684210526311
+      },
+      {
+        "initial_hidden_momentum": 0.6,
+        "actual_noise_variance": 0.0,
+        "feedback_gain_factor": 0.8,
+        "actual_expected_cost": 0.17113787187700102,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0035633111052423665,
+        "hidden_drift_term": 0.15009923182440235,
+        "covariance_term": -0.16677862731281917,
+        "identity_residual": 8.754108549169359e-14,
+        "terminal_mean": 0.3664213167975824
+      },
+      {
+        "initial_hidden_momentum": 0.6,
+        "actual_noise_variance": 0.0,
+        "feedback_gain_factor": 1.0,
+        "actual_expected_cost": 0.15742901787668084,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0,
+        "hidden_drift_term": 0.1399536889293149,
+        "covariance_term": -0.16677862731284276,
+        "identity_residual": 1.207645095036014e-13,
+        "terminal_mean": 0.3135659541925884
+      },
+      {
+        "initial_hidden_momentum": 0.6,
+        "actual_noise_variance": 0.3,
+        "feedback_gain_factor": 0.8,
+        "actual_expected_cost": 0.34092152835164363,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.006568340267121992,
+        "hidden_drift_term": 0.15009923182439464,
+        "covariance_term": 0.0,
+        "identity_residual": 3.905209489118988e-14,
+        "terminal_mean": 0.3664213167976149
+      },
+      {
+        "initial_hidden_momentum": 0.6,
+        "actual_noise_variance": 0.3,
+        "feedback_gain_factor": 1.0,
+        "actual_expected_cost": 0.32420764518951106,
+        "nominal_value": 0.18425395626008795,
+        "feedback_square_term": 0.0,
+        "hidden_drift_term": 0.13995368892931273,
+        "covariance_term": 0.0,
+        "identity_residual": 1.1038392422335619e-13,
+        "terminal_mean": 0.3135659541925998
+      }
+    ],
+    "closure_counterexample": {
+      "same_observation": 0.0,
+      "hidden_states": [
+        -0.6,
+        0.6
+      ],
+      "instantaneous_conditional_drifts_at_zero_action": [
+        -0.6,
+        0.6
+      ]
+    }
+  },
+  "completed": true,
+  "checks_by_group": {
+    "solver_residual": 210,
+    "optimizer_norm": 210,
+    "hessian_lower": 210,
+    "hessian_upper": 210,
+    "replace_task_parameter": 1728,
+    "replace_task_loss": 1728,
+    "exact_dataset_mass": 3,
+    "expected_generalization": 3,
+    "residual_parameter": 1,
+    "residual_objective": 1,
+    "drift_gradient": 1,
+    "drift_refit_parameter": 1,
+    "drift_fixed_parameter_loss": 6,
+    "stale_feature_counterexample": 1,
+    "reflected_optimum": 1,
+    "ode_success": 8,
+    "actual_law_cost_identity": 8,
+    "nominal_value_not_universal_lower_bound": 1
+  },
+  "check_count": 4331,
+  "failed_checks": [],
+  "all_checks_passed": true,
+  "wall_seconds": 0.962397835000047,
+  "cpu_seconds": 0.961413124,
+  "scope": "Deterministic low-dimensional numerical diagnostics, ordinary F64; not rigorous interval bounds or LLM transfer evidence."
+}

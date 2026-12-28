@@ -1,0 +1,89 @@
+{
+  "schema": "pft.task-tail-stage-b-static-review-final.v1",
+  "date": "2026-12-22",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_sources": {
+    "tail_evaluate.py": {
+      "git_blob": "9925215b9d7841f6ae19840ab83f17435effc839"
+    },
+    "PROTOCOL.json": {
+      "git_blob": "1e47ee0ab9c737a5ff04516c335a4e2683b71a4c"
+    },
+    "data_model.py": {
+      "git_blob": "cab7de70b1cdaf0e6407012731d3eedbf4c02e78"
+    },
+    "objective.py": {
+      "git_blob": "4ffb7f88b374d1ecd04c7f5db9597501aa08b0b8"
+    }
+  },
+  "scope": "Independent static source and algebra review. No fitting, model calls, cohort read, numerical checker execution, or Stage B scientific run.",
+  "previous_review_blob": "7b0383ffe2f9564d52828fc9a31afec9473b72c8",
+  "resolved_findings": [
+    {
+      "id": "B1",
+      "status": "closed",
+      "evidence": "--binding-sha256 is required;64 lowercase hexadecimal syntax and the raw-byte hash are checked before JSON parsing and before model or validation work."
+    },
+    {
+      "id": "B2",
+      "status": "closed",
+      "evidence": "The observed module-count dictionary is attached before observations; observation/evaluation finally blocks retain partial wall/CPU and completion flags; per-field work is attached before regular scoring."
+    },
+    {
+      "id": "B3",
+      "status": "closed",
+      "evidence": "Per completed unique field counts include regular2 GEMM/32 rows, reference1 GEMM/32 rows,32 independent row matvecs, and128 full-vocabulary normalizer rows. Native Torch head rows and one feature projection are separate. Unreturned work is explicitly marked unknown."
+    },
+    {
+      "id": "B4",
+      "status": "closed",
+      "evidence": "The original protocol raw bytes and hash-verified binding raw bytes are saved without JSON reserialization; record also includes their SHA256 identities."
+    }
+  ],
+  "retained_correctness": [
+    "The fixed validation16 cohort uses seed2026122213 and excludes old development16 seed2026122202; duplicate selected articles/prefixes cause failure without redraw.",
+    "Actual Boolean flags, archive SHA identities, matrix dimensions/finite values, and raw-versus-selected/zero consistency are checked before validation reads.",
+    "Exact zero fields are behaviorally identical across9 and1 columns; nonzero aliases include shape/dtype/byte identity.",
+    "Scalar math.fsum NLL/KL and task means, all-coordinate score tolerances, and aggregate/task metric tolerances are enforced.",
+    "Primary success requires a nonzero selected full field, both Stage A family qualifications, and every frozen mean/tail/KL/old-mean/bias gate. Parent fallback cannot pass as learning.",
+    "Source performs no fitting or parent weight update and checks parent state digest and gradient flags.",
+    "Caught compute failures retain records, mark delivery incomplete, and list missing required artifacts; artifact budget participates in the delivery gate."
+  ],
+  "stage_a_binding_contract": {
+    "source_commit": "a77dcc089d426bff2b5d1be235835d80cecc446b",
+    "successful_selection_paths": {
+      "full_solver_qualified": [
+        "families",
+        "full",
+        "solver_qualified"
+      ],
+      "bias_solver_qualified": [
+        "families",
+        "bias",
+        "solver_qualified"
+      ],
+      "full_candidate_selected": [
+        "families",
+        "full",
+        "primary_success"
+      ],
+      "bias_candidate_selected": [
+        "families",
+        "bias",
+        "primary_success"
+      ]
+    },
+    "ordering": "Actual Stage A outputs and results must be committed first. Exact BINDING bytes, archive/selection identities and the expected binding SHA must then be frozen before Stage B validation access.",
+    "limitation": "Actual post-result BINDING bytes do not yet form part of this static source review; failed Stage A selection schema must not be relabeled as successful."
+  },
+  "numerical_scope": [
+    "Ordinary F64 diagnostic comparisons are not interval bounds.",
+    "Independent argmax-count reconstruction is outside this checker; primary NLL/KL/task-tail metrics are covered.",
+    "Module hooks count completed forward returns. Exceptions retain partial timing; unfinished underlying operation work must not be interpreted as fully counted.",
+    "One fixed16-article cohort supplies descriptive paired evidence, not an IID population guarantee or training speedup."
+  ],
+  "source_ready_for_freeze": true,
+  "blocking_source_findings": [],
+  "scientific_run_performed": false,
+  "numerical_outcomes": "not_observed"
+}

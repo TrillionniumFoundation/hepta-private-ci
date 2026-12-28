@@ -1,0 +1,19 @@
+{
+  "study": "Qwen service state alignment and compressed exact histograms",
+  "time": "2026-12-10 11:17:22 UTC",
+  "predecessor": "0ab9d5387090ded24c1852412765f333b967bbb6",
+  "population": "same group-split τ-bench, 4+4 pooled teachers train, 51 profiles, untouched by fitting 18 validation/18 test; test reused from V8 exploratory, not new external data",
+  "projection": "project pre-action state to (domain,previous role,previous agent action,result type,clipped consecutive tool count at two,clipped total visible history length at five). 168 sorted states including heldout distribution support. No raw text or future action in input.",
+  "weight": "equal archival profile weight 100; equal teacher, episode and event mass within profile. Assign exact Fraction mass to class by state. nearest-even Q30 once per positive cell per owner. Iteration order independent.",
+  "representations": [
+    "identity",
+    "one_hot_fields",
+    "char3_5_body",
+    "qwen3_0_6b_q24",
+    "qwen_plus_fields",
+    "qwen_plus_full_v8",
+    "teacher_v8"
+  ],
+  "primary_comparison": "Qwen3 Q24 vs field one-hot, equal generator U1 action. Additional full-feature Qwen mixed compared with teacher linear gs. Per domain equal width grid [.0003,.003,.03,.3,3,30,300,3000] choose highest dev profile score smaller on ties. L2 normalize field, char, qwen separately, concat features without extra scaling, V8 unnormalized. No label scoring until dev choices frozen. Announce novelty support and per-teacher retention, exact-sequence, macro tool and balanced metrics. Placement of 168 observed states is transductive; no prompt tuning.",
+  "transport": "Use shared versioned dictionaries indexed by canonical projection. Also compare to raw code rows compressed including per-row weights. Include vocabulary/encoder table and share count separately from ongoing uplink. User shard metadata optional context 32B epoch, uint16 count, no ID on wire, external ownership required. Quantization in signed i64 under bounds. Compare stationary packet-only retraining, cold deletion and merge order."
+}
