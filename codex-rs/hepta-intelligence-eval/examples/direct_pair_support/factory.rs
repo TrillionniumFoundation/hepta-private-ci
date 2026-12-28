@@ -4,16 +4,49 @@ use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_types::Digest32;
 use serde_json::json;
 
-use super::fixture::{self, Loaded, sid};
-use super::wire::{self, Result, bytes, canonical, check, digest, integer, rows, text};
+use super::fixture::Loaded;
+use super::fixture::sid;
+use super::fixture::{self};
+use super::wire::Result;
+use super::wire::bytes;
+use super::wire::canonical;
+use super::wire::check;
+use super::wire::digest;
+use super::wire::integer;
+use super::wire::rows;
+use super::wire::text;
+use super::wire::{self};
 
 pub fn make_request(loaded: &Loaded, input: &[u8]) -> Result<Vec<u8>> {
     let seed = wire::parse(input, 1024 * 1024)?;
-    wire::closed(&seed, &["registration_b64", "attempt_id", "arm_wall_budget_ns", "maximum_output_bytes", "failure_rule", "task_ids"])?;
+    wire::closed(
+        &seed,
+        &[
+            "registration_b64",
+            "attempt_id",
+            "arm_wall_budget_ns",
+            "maximum_output_bytes",
+            "failure_rule",
+            "task_ids",
+        ],
+    )?;
     let registration = wire::parse(&bytes(&seed["registration_b64"], 1024 * 1024)?, 1024 * 1024)?;
-    check(registration["mode"] == "direct-paired-v1", "actual direct registration profile")?;
-    check(seed["task_ids"] == json!(loaded.host.task_sources().iter().map(|row| row.0.as_str().to_owned()).collect::<Vec<_>>()),
-          "same predeclared task selection")?;
+    check(
+        registration["mode"] == "direct-paired-v1",
+        "actual direct registration profile",
+    )?;
+    check(
+        seed["task_ids"]
+            == json!(
+                loaded
+                    .host
+                    .task_sources()
+                    .iter()
+                    .map(|row| row.0.as_str().to_owned())
+                    .collect::<Vec<_>>()
+            ),
+        "same predeclared task selection",
+    )?;
     let trial = text(&registration["contract"]["trial_id"])?;
     let attempt = text(&seed["attempt_id"])?;
     let mut tasks = Vec::new();
@@ -22,39 +55,51 @@ pub fn make_request(loaded: &Loaded, input: &[u8]) -> Result<Vec<u8>> {
             parent_call_id: sid(&format!("{attempt}:{}:parent", task_id.as_str()))?,
             candidate_call_id: sid(&format!("{attempt}:{}:candidate", task_id.as_str()))?,
             component_id: Digest32::of_bytes(format!("test-component:{token}").as_bytes()),
-            input_digest, environment_digest: digest(&loaded.config["environment_sha256"])?,
-            source_tokens: vec![token], task_id,
+            input_digest,
+            environment_digest: digest(&loaded.config["environment_sha256"])?,
+            source_tokens: vec![token],
+            task_id,
         });
     }
     let mut axes = Vec::new();
     for declared in rows(&registration["contract"]["costs"], 2)? {
         let maximum = rows(&declared["maximum"], 2)?;
-        check(maximum.len() == 2 && maximum[1] == "1", "native finite measurement bound must be an integer")?;
+        check(
+            maximum.len() == 2 && maximum[1] == "1",
+            "native finite measurement bound must be an integer",
+        )?;
         let name = text(&declared["name"])?;
         axes.push(DirectPairCostAxisV1 {
-            axis_id: sid(name)?, unit_id: wire::id(&declared["unit"])?,
+            axis_id: sid(name)?,
+            unit_id: wire::id(&declared["unit"])?,
             measurement_scope_digest: fixture::scope(name),
             maximum_batch_amount: wire::amount(&maximum[0])?,
         });
     }
     let request = DirectPairPlanRequestV1 {
-        plan_id: sid(&format!("{attempt}:plan"))?, trial_id: sid(trial)?,
+        plan_id: sid(&format!("{attempt}:plan"))?,
+        trial_id: sid(trial)?,
         parent_batch_call_id: sid(&format!("{attempt}:parent-batch"))?,
         candidate_batch_call_id: sid(&format!("{attempt}:candidate-batch"))?,
         contract_digest: digest(&registration["allocation"]["contract_sha256"])?,
         risk_reservation_digest: Digest32::of_bytes(&canonical(&registration["allocation"])?),
-        source_use_receipt_digest: loaded.host.source_use_binding(), rubric_digest: loaded.rubric()?,
-        generator_id: sid("direct-generator")?, evaluator_id: sid("direct-evaluator")?,
+        source_use_receipt_digest: loaded.host.source_use_binding(),
+        rubric_digest: loaded.rubric()?,
+        generator_id: sid("direct-generator")?,
+        evaluator_id: sid("direct-evaluator")?,
         observer_id: sid("direct-observer")?,
         failure_rule: match text(&seed["failure_rule"])? {
             "NoNumericFailure" => DirectPairFailureRuleV1::NoNumericFailure,
-            "ObservedDeadlineFailureIsZero" => DirectPairFailureRuleV1::ObservedDeadlineFailureIsZero,
+            "ObservedDeadlineFailureIsZero" => {
+                DirectPairFailureRuleV1::ObservedDeadlineFailureIsZero
+            }
             _ => return Err("unknown frozen failure rule".into()),
         },
         arm_order: [DirectPairRoleV1::Parent, DirectPairRoleV1::Candidate],
         arm_wall_budget_ns: integer(&seed["arm_wall_budget_ns"])?,
         maximum_output_bytes: u32::try_from(integer(&seed["maximum_output_bytes"])?)?,
-        tasks, cost_axes: axes,
+        tasks,
+        cost_axes: axes,
     };
     let plan = freeze_direct_pair_plan_v1(request, loaded.artifacts()?)?;
     let row = plan.request();
@@ -80,10 +125,26 @@ pub fn make_request(loaded: &Loaded, input: &[u8]) -> Result<Vec<u8>> {
     });
     let payload = direct_pair_plan_signing_payload_v1(&plan)?;
     let trust = loaded.trust.read().map_err(|_| "fixture trust poisoned")?;
-    let generator = fixture::sign(&loaded.config, &trust, LearningEvidenceRoleV1::Generator, &payload)?;
-    let evaluator = fixture::sign(&loaded.config, &trust, LearningEvidenceRoleV1::Evaluator, &payload)?;
-    let mut calls = vec![row.parent_batch_call_id.as_str(), row.candidate_batch_call_id.as_str()];
-    for task in &row.tasks { calls.push(task.parent_call_id.as_str()); calls.push(task.candidate_call_id.as_str()); }
+    let generator = fixture::sign(
+        &loaded.config,
+        &trust,
+        LearningEvidenceRoleV1::Generator,
+        &payload,
+    )?;
+    let evaluator = fixture::sign(
+        &loaded.config,
+        &trust,
+        LearningEvidenceRoleV1::Evaluator,
+        &payload,
+    )?;
+    let mut calls = vec![
+        row.parent_batch_call_id.as_str(),
+        row.candidate_batch_call_id.as_str(),
+    ];
+    for task in &row.tasks {
+        calls.push(task.parent_call_id.as_str());
+        calls.push(task.candidate_call_id.as_str());
+    }
     calls.sort();
     let value = json!({
         "schema": "hepta-direct-pair-request-v1", "plan": plan_wire, "plan_sha256": plan.digest().to_string(),
