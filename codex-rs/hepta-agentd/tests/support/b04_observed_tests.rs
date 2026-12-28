@@ -57,6 +57,7 @@ pub(super) struct Probe {
 }
 
 struct Pin {
+    selection: Digest32,
     physical: Digest32,
     live: Digest32,
     witness: String,
@@ -93,6 +94,7 @@ impl Probe {
         control: &DurableInferenceControl,
         id: &str,
         value: FixedQ32,
+        selected: &super::SelectedInput<'_>,
     ) -> TestResult<()> {
         let owner = self.owner.as_ref().ok_or("missing live owner")?;
         let captured = owner.take(id)?.ok_or("missing live observation")?;
@@ -148,7 +150,18 @@ impl Probe {
             .codex_authority_witness_sha256
             .as_ref()
             .ok_or("missing FinalUse witness")?;
+        // The ticket was checked by submit against CURRENT before the real
+        // call. Correlate its exact signed bytes and loaded payload in memory.
+        let ticket = selected.ticket;
+        let manifest = &selected.selected.spec().manifest;
+        assert!(ticket.artifact_id == manifest.artifact_id);
+        assert_eq!(ticket.artifact_kind, manifest.kind);
+        assert_eq!(ticket.artifact_generation, manifest.generation);
+        assert!(ticket.content_digest == manifest.content_digest);
+        assert!(ticket.content_digest == selected.pin.payload_digest);
+        let selection = Digest32::of_parts(&[&ticket.signing_bytes(), &ticket.signature]);
         self.pins.push(Pin {
+            selection,
             physical: native_capture_record_digest_v1(row)?,
             live: captured.digest(),
             witness: witness.clone(),
@@ -156,7 +169,12 @@ impl Probe {
         Ok(())
     }
 
-    pub(super) fn verify_reopened(&mut self, control: &DurableInferenceControl) -> TestResult<()> {
+    pub(super) fn verify_reopened(
+        &mut self,
+        control: &DurableInferenceControl,
+        reloaded: &super::art::SignedArtifactSelectionV1,
+        expected: Digest32,
+    ) -> TestResult<()> {
         let [first, next] = self.pins.as_slice() else {
             return Err("expected two live observations".into());
         };
@@ -175,6 +193,33 @@ impl Probe {
                 .ok_or("missing reopened dispatch")?;
             assert_eq!(native_capture_record_digest_v1(reopened)?, pin.physical);
         }
+        // Reopened records are linked to the live inputs by the physical pins
+        // above. The dispatch journal itself contains no iteration receipt.
+        let source = control.native_record(FIRST).ok_or("missing first turn")?;
+        let successor = control.native_record(NEXT).ok_or("missing next turn")?;
+        assert!(source.request.principal_id == successor.request.principal_id);
+        assert!(source.request.worker_generation < successor.request.worker_generation);
+        assert!(source.request.payload_digest != successor.request.payload_digest);
+        assert!(first.selection == expected && next.selection == expected);
+        assert!(Digest32::of_parts(&[&reloaded.signing_bytes(), &reloaded.signature]) == expected);
+
+        // Describe the representations as supplied. Do not turn the AgentId
+        // into another principal or describe a policy ticket as a model.
+        let digest_form = source
+            .request
+            .principal_id
+            .parse::<Digest32>()
+            .is_ok_and(|value| !value.is_zero());
+        let kind = reloaded.artifact_kind;
+        let retained_kind = matches!(
+            kind,
+            super::art::ArtifactKind::Model | super::art::ArtifactKind::Parameters
+        );
+        assert_eq!(kind, super::art::ArtifactKind::Policy);
+        assert!(!digest_form && !retained_kind);
+        eprintln!(
+            "B04_POLICY_LINK reopened=2 same_principal=true principal_digest_form={digest_form} same_selection=true pinned_payloads=2 artifact_kind={kind:?} retained_kind={retained_kind} stop_absent=true"
+        );
         self.verified = true;
         Ok(())
     }

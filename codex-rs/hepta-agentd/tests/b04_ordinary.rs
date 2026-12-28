@@ -1089,7 +1089,7 @@ async fn run_case(
     assert_eq!(first.value, FixedQ32::ONE);
     let saved = control.native_record(FIRST).ok_or("first missing")?.clone();
     if let Some(probe) = live.as_deref_mut() {
-        probe.read_once(&control, FIRST, first.value)?;
+        probe.read_once(&control, FIRST, first.value, &input)?;
     }
     assert_eq!(observed.requests().len(), 1);
     drop(first_driver);
@@ -1297,7 +1297,7 @@ async fn run_case(
     assert_eq!(control.native_record(FIRST), Some(&saved));
     let second = control.native_record(NEXT).ok_or("next missing")?.clone();
     if let Some(probe) = live.as_deref_mut() {
-        probe.read_once(&control, NEXT, next.value)?;
+        probe.read_once(&control, NEXT, next.value, &input)?;
     }
     let capture_state = |id: &str| -> TestResult<&'static str> {
         Ok(match control.native_capture_record(id)? {
@@ -1515,7 +1515,7 @@ async fn run_case(
         .count();
     assert_eq!(sends, 2);
     if let Some(probe) = live {
-        probe.verify_reopened(&control)?;
+        probe.verify_reopened(&control, &reloaded, selection_digest)?;
     }
     if let Some(stage) = &stage {
         stage.check().await?;
