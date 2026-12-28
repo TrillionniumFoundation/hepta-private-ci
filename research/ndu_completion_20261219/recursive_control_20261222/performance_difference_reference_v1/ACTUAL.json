@@ -798,3 +798,403 @@
                 "id": "stop",
                 "mean": null,
                 "Q": "-4"
+              },
+              {
+                "id": "go",
+                "mean": "-7/4",
+                "Q": "-112/37"
+              }
+            ],
+            [],
+            []
+          ],
+          "root": "-112/37"
+        },
+        "difference": {
+          "mu": [
+            "1",
+            "384/629",
+            "128/629"
+          ],
+          "nu": [
+            "1",
+            "3/4",
+            "1/4"
+          ],
+          "residual": [
+            "-8/51",
+            "0",
+            "0"
+          ],
+          "terminal": [
+            "0",
+            "-1/4",
+            "-1/4"
+          ],
+          "advantage": [
+            "0",
+            "0",
+            "0"
+          ],
+          "chis": [
+            [
+              null,
+              "512/629"
+            ],
+            [],
+            []
+          ],
+          "identities": [
+            {
+              "node": "d0",
+              "lhs": "-40/111",
+              "rhs": "-40/111"
+            },
+            {
+              "node": "d1",
+              "lhs": "-1/4",
+              "rhs": "-1/4"
+            },
+            {
+              "node": "d2",
+              "lhs": "-1/4",
+              "rhs": "-1/4"
+            }
+          ],
+          "running": "-8/51",
+          "end": "-128/629",
+          "sum": "-40/111",
+          "gain": "-40/111"
+        },
+        "critic": [
+          "-8/3",
+          "-1",
+          "-3"
+        ],
+        "xi": [
+          "0",
+          "0",
+          "0"
+        ],
+        "admission": {
+          "status": "NotCertified",
+          "completed": true,
+          "critic_error_source": "fixed declared bound; independently checked by harness",
+          "physical_occupancy_source": "new true finite model; no value-of-new-policy input",
+          "estimates": [
+            "-8/51",
+            "-1/4",
+            "-1/4"
+          ],
+          "errors": [
+            "0",
+            "0",
+            "0"
+          ],
+          "modelErrors": [
+            "0",
+            "0",
+            "0"
+          ],
+          "ell": [
+            "-8/51",
+            "-1/4",
+            "-1/4"
+          ],
+          "detail": [
+            [
+              {
+                "action": "stop",
+                "critic_error": "0"
+              },
+              {
+                "action": "go",
+                "actor_error": "0",
+                "mixed_error": "0",
+                "mixed_coefficient": "12",
+                "true_law_TV": "1/4",
+                "clock_log_bound": {
+                  "upper": "1",
+                  "exact": false,
+                  "reason": "E ratio 2; abs(delta log E)=integral_1^2 dt/t <= 1"
+                },
+                "approximate_law_TV": "0",
+                "model_error": "0"
+              }
+            ],
+            [],
+            []
+          ],
+          "nu": [
+            "1",
+            "3/4",
+            "1/4"
+          ],
+          "lower": "-59/51",
+          "running": "-8/51",
+          "terminal": "-1",
+          "contributions": [
+            "-8/51",
+            "-3/4",
+            "-1/4"
+          ],
+          "bounds": [
+            "1",
+            "4"
+          ],
+          "local_nonnegative_gate": false,
+          "local_strict_gate": false
+        },
+        "extra": {
+          "old_clock_cost_proxy_gain": "16/33",
+          "simulator_gain": "8/93",
+          "simulation_admission": {
+            "status": "NotCertified",
+            "completed": true,
+            "critic_error_source": "fixed declared bound; independently checked by harness",
+            "physical_occupancy_source": "new true finite model; no value-of-new-policy input",
+            "estimates": [
+              "8/21",
+              "-1/4",
+              "-1/4"
+            ],
+            "errors": [
+              "0",
+              "0",
+              "0"
+            ],
+            "modelErrors": [
+              "4",
+              "0",
+              "0"
+            ],
+            "ell": [
+              "-76/21",
+              "-1/4",
+              "-1/4"
+            ],
+            "detail": [
+              [
+                {
+                  "action": "stop",
+                  "critic_error": "0"
+                },
+                {
+                  "action": "go",
+                  "actor_error": "0",
+                  "mixed_error": "0",
+                  "mixed_coefficient": "12",
+                  "true_law_TV": "1/4",
+                  "clock_log_bound": {
+                    "upper": "1",
+                    "exact": false,
+                    "reason": "E ratio 2; abs(delta log E)=integral_1^2 dt/t <= 1"
+                  },
+                  "approximate_law_TV": "1/4",
+                  "model_error": "4"
+                }
+              ],
+              [],
+              []
+            ],
+            "nu": [
+              "1",
+              "3/4",
+              "1/4"
+            ],
+            "lower": "-97/21",
+            "running": "-76/21",
+            "terminal": "-1",
+            "contributions": [
+              "-76/21",
+              "-3/4",
+              "-1/4"
+            ],
+            "bounds": [
+              "1",
+              "4"
+            ],
+            "local_nonnegative_gate": false,
+            "local_strict_gate": false
+          },
+          "rejections": [
+            {
+              "valid": false,
+              "status": "InvalidComparison",
+              "reason": "binding:public_space"
+            },
+            {
+              "valid": false,
+              "status": "InvalidComparison",
+              "reason": "binding:task"
+            },
+            {
+              "valid": false,
+              "status": "InvalidComparison",
+              "reason": "binding:cost_rule"
+            },
+            {
+              "valid": false,
+              "status": "InvalidComparison",
+              "reason": "menu-or-public-node"
+            }
+          ]
+        }
+      }
+    ],
+    "checks": [
+      {
+        "label": "A:same-public-model",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:old",
+        "passed": true,
+        "observed": "-8/5",
+        "expected": "-8/5"
+      },
+      {
+        "label": "A:new",
+        "passed": true,
+        "observed": "-8/9",
+        "expected": "-8/9"
+      },
+      {
+        "label": "A:gain",
+        "passed": true,
+        "observed": "32/45",
+        "expected": "32/45"
+      },
+      {
+        "label": "A:exact-expansion",
+        "passed": true,
+        "observed": "32/45",
+        "expected": "32/45"
+      },
+      {
+        "label": "A:node-identity:a0",
+        "passed": true,
+        "observed": "32/45",
+        "expected": "32/45"
+      },
+      {
+        "label": "A:node-identity:a1",
+        "passed": true,
+        "observed": "1/2",
+        "expected": "1/2"
+      },
+      {
+        "label": "A:node-identity:a2",
+        "passed": true,
+        "observed": "0",
+        "expected": "0"
+      },
+      {
+        "label": "A:occupancy-lower:a0",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:occupancy-upper:a0",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:actor-residual:a0",
+        "passed": true,
+        "observed": "0",
+        "expected": "0"
+      },
+      {
+        "label": "A:secant-lower:a0",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:secant-upper:a0",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:occupancy-lower:a1",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:occupancy-upper:a1",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:actor-residual:a1",
+        "passed": true,
+        "observed": "1/2",
+        "expected": "1/2"
+      },
+      {
+        "label": "A:secant-lower:a1",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:secant-upper:a1",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:occupancy-lower:a2",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:occupancy-upper:a2",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:actor-residual:a2",
+        "passed": true,
+        "observed": "0",
+        "expected": "0"
+      },
+      {
+        "label": "A:critic-bound:0",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:critic-bound:1",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:critic-bound:2",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:complete-admission",
+        "passed": true,
+        "observed": null,
+        "expected": null
+      },
+      {
+        "label": "A:lower-valid",
+        "passed": true,
+        "observed": "1/4",
+        "expected": "<= 32/45"
