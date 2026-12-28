@@ -45,6 +45,25 @@ def fetch_environment(repository):
     return environment
 
 
+def _local_commit_objects(repository):
+    # Probing a missing object with cat-file -e/-t can trigger an unauthenticated
+    # promisor fetch before prepare() reaches its explicit depth-limited fetch.
+    # --batch-all-objects lists only objects already stored locally, including
+    # on Git versions predating the GIT_NO_LAZY_FETCH environment switch.
+    present = set()
+    objects = git(
+        repository,
+        "cat-file",
+        "--batch-all-objects",
+        "--batch-check=%(objecttype) %(objectname)",
+    )
+    for line in objects.splitlines():
+        kind, object_id = line.split()
+        if kind == "commit":
+            present.add(object_id)
+    return present
+
+
 def snapshot_lacks_objects(repository, commit):
     objects = git(
         repository,
@@ -64,6 +83,7 @@ def prepare(repository, commits, *, full_history=False, with_blobs=False):
         re.fullmatch(r"[0-9a-f]{40}", commit) is None for commit in commits
     ):
         raise ValueError("comparison inputs must be exact SHA-1 commits")
+    present = _local_commit_objects(repository)
     refetch = False
     if full_history:
         selected = commits
@@ -79,9 +99,7 @@ def prepare(repository, commits, *, full_history=False, with_blobs=False):
     else:
         selected = []
         for commit in commits:
-            try:
-                git(repository, "cat-file", "-e", f"{commit}^{{commit}}")
-            except subprocess.CalledProcessError:
+            if commit not in present:
                 selected.append(commit)
                 continue
             if with_blobs and snapshot_lacks_objects(repository, commit):
@@ -106,8 +124,9 @@ def prepare(repository, commits, *, full_history=False, with_blobs=False):
             *selected,
             environment=fetch_environment(repository),
         )
+        present = _local_commit_objects(repository)
     for commit in commits:
-        if git(repository, "cat-file", "-t", commit) != "commit":
+        if commit not in present:
             raise ValueError("comparison input is not a commit object")
 
 

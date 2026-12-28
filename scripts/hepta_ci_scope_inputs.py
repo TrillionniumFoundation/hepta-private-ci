@@ -43,6 +43,8 @@ def _fetch_blobs(root: Path, object_ids: set[str]) -> None:
         for value in object_ids
     ):
         raise ValueError("scope fetch requires exact blob object identities")
+    # Missing blobs must be sent even when shallow/promisor commit negotiation
+    # would otherwise assume their contents are already available locally.
     result = subprocess.run(
         [
             "git",
@@ -50,6 +52,7 @@ def _fetch_blobs(root: Path, object_ids: set[str]) -> None:
             "-C",
             str(root),
             "fetch",
+            "--refetch",
             "--filter=blob:none",
             "--no-tags",
             "--no-write-fetch-head",
