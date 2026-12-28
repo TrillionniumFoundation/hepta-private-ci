@@ -747,3 +747,6 @@ async fn dataset_withdrawal_reopens_and_only_clean_reselection_restores_read() -
     source.revalidate_shared_experience(&new_replay).await?;
     Ok(())
 }
+
+#[path = "support/b04_adoption.rs"]
+mod adoption;
