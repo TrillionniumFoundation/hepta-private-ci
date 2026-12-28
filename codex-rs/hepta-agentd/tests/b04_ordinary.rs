@@ -40,6 +40,8 @@ mod cell;
 mod effect;
 #[path = "support/fleet.rs"]
 mod fleet;
+#[path = "support/b04_local_task_tests.rs"]
+mod local_task;
 #[allow(
     dead_code,
     reason = "the shared test issuer uses the clock from this module"
@@ -155,6 +157,7 @@ impl SelectedInput<'_> {
     async fn submit(
         &mut self,
         request_id: &str,
+        local_observation: Option<&local_task::Observation>,
         driver: &AppServerModelDriver,
         control: &mut DurableInferenceControl,
     ) -> TestResult<Option<TabularOperatorPredictionV1>> {
@@ -200,7 +203,11 @@ impl SelectedInput<'_> {
         assert!(prediction.learned && prediction.synthetic);
         let action = prediction.action_id.as_str();
         let value = prediction.value.raw();
-        let prompt = format!("Report the fixture observation {request_id} {action} {value}.");
+        let mut prompt = format!("Report the fixture observation {request_id} {action} {value}.");
+        if let Some(observation) = local_observation {
+            assert_eq!(request_id, NEXT);
+            prompt.push_str(&observation.suffix);
+        }
         let output = driver
             .run(
                 control,
@@ -233,15 +240,25 @@ impl SelectedInput<'_> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use() -> TestResult<()> {
-    run_selected_turns(false).await
+    run_selected_turns(false, None).await
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn ordinary_turn_stages_one_authorized_local_reference_after_restart() -> TestResult<()> {
-    run_selected_turns(true).await
+    run_selected_turns(true, None).await
 }
 
-async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires an explicit, local, disposable NPQ6 receiver harness"]
+async fn ordinary_turn_binds_verified_local_packet_to_next_and_stop() -> TestResult<()> {
+    let exchange = local_task::Exchange::open()?;
+    run_selected_turns(true, Some(exchange)).await
+}
+
+async fn run_selected_turns(
+    stage_reference: bool,
+    exchange: Option<local_task::Exchange>,
+) -> TestResult<()> {
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -502,7 +519,7 @@ async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
     let journal = root.path().join("ordinary.journal");
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     let first = input
-        .submit(FIRST, &first_driver, &mut control)
+        .submit(FIRST, None, &first_driver, &mut control)
         .await?
         .ok_or("first denied")?;
     assert_eq!(first.value, FixedQ32::ONE);
@@ -580,6 +597,9 @@ async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
             .ok_or("first absent after restart")?;
         let client = fleet.control_client(&agent, generation)?;
         stage.deliver(&client, delivery, reopened).await?;
+        if let Some(ex) = &exchange {
+            ex.publish(stage).await?;
+        }
     }
     // Request an independent read after the supervised Agentd restart.
     // This private pipe conveys public caller pins only. The child must
@@ -689,8 +709,13 @@ async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
         selected,
     };
 
+    let observation = if let Some(ex) = &exchange {
+        Some(ex.before_next().await?)
+    } else {
+        None
+    };
     let next = input
-        .submit(NEXT, &driver, &mut control)
+        .submit(NEXT, observation.as_ref(), &driver, &mut control)
         .await?
         .ok_or("next denied")?;
     assert_eq!(next, first);
@@ -716,9 +741,29 @@ async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
         );
     }
 
+    if let Some(status) = &observation {
+        let expected = format!(
+            "Report the fixture observation {NEXT} read {}.{}",
+            first.value.raw(),
+            status.suffix
+        );
+        assert!(
+            requests[1]
+                .message_input_texts("user")
+                .iter()
+                .any(|part| part.contains(&expected))
+        );
+        assert!(
+            requests[0]
+                .message_input_texts("user")
+                .iter()
+                .all(|part| !part.contains(&status.suffix))
+        );
+        eprintln!("B04_CHAIN next_bound=true first_unbound=true");
+    }
     // The signed selection and original ACK still verify. Only Replay changes.
     source.revoke_shared_experience(&access, &replay).await?;
-    assert_eq!(input.submit(STOP, &driver, &mut control).await?, None);
+    assert_eq!(input.submit(STOP, None, &driver, &mut control).await?, None);
     assert!(control.native_record(STOP).is_none());
     assert_eq!(control.native_record(FIRST), Some(&saved));
     assert_eq!(control.native_record(NEXT), Some(&second));
@@ -780,6 +825,11 @@ async fn run_selected_turns(stage_reference: bool) -> TestResult<()> {
     if let Some(stage) = &stage {
         stage.check().await?;
         eprintln!("B04_LOCAL_REFERENCE next=true stop_denied=true deliveries=1");
+    }
+    if let Some(ex) = &exchange {
+        let obs = observation.as_ref().ok_or("missing local observation")?;
+        let delivery = stage.as_ref().ok_or("missing local delivery")?;
+        ex.after_stop(obs, delivery).await?;
     }
     Ok(())
 }

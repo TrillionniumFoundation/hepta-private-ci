@@ -343,6 +343,13 @@ impl Stage {
         Ok(())
     }
 
+    pub(super) async fn read_staged_reference(&self) -> Result<Vec<u8>> {
+        self.check().await?;
+        let wire = std::fs::read(&self.spool)?;
+        ensure!(wire == WIRE);
+        Ok(wire)
+    }
+
     pub(super) async fn check(&self) -> Result<()> {
         ensure!(
             self.server
