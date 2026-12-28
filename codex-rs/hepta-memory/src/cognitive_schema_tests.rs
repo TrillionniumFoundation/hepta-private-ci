@@ -2,6 +2,8 @@
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 #[tokio::test]
@@ -147,4 +149,43 @@ async fn batched_schema_lookup_preserves_extra_same_name_missing_and_wrong_class
             if message == "required cognitive schema object `kg_projection_generation_semantics_digest_lookup` has the wrong definition class"
     ));
     pool.close().await;
+}
+
+#[tokio::test]
+async fn verification_returns_the_only_connection_on_success_and_owner_mismatch() {
+    let temp = tempfile::tempdir().expect("single-connection directory");
+    let home = AbsolutePathBuf::try_from(temp.path().canonicalize().expect("fixture path"))
+        .expect("absolute fixture path");
+    let path = temp.path().join("single-connection.sqlite");
+    let config = SqliteConfig::new_for_testing(home);
+    let pool = SqliteConfig::with_serial_evidence_pools(config.open_durable_evidence_pool(&path))
+        .await
+        .expect("single connection pool");
+    assert_eq!(pool.options().get_max_connections(), 1);
+    MIGRATOR.run(&pool).await.expect("compiled migration chain");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").expect("owner");
+    let other = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c14").expect("other owner");
+    sqlx::query(
+        "INSERT INTO cognitive_meta (singleton, schema_version, owner_agent_id) VALUES (1, ?, ?)",
+    )
+    .bind(i64::from(COGNITIVE_SCHEMA_VERSION))
+    .bind(owner.as_str())
+    .execute(&pool)
+    .await
+    .expect("owner metadata");
+    tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        verify_store(&pool, &owner)
+            .await
+            .expect("initial verification");
+        assert!(matches!(
+            verify_store(&pool, &other).await,
+            Err(CognitiveStoreError::AccessDenied(_))
+        ));
+        verify_store(&pool, &owner)
+            .await
+            .expect("reacquire after error");
+        pool.close().await;
+    })
+    .await
+    .expect("verification must release the single checkout before downstream validators");
 }

@@ -562,8 +562,10 @@ fn now_unix_seconds() -> Result<i64, CognitiveStoreError> {
 }
 
 async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), CognitiveStoreError> {
+    // Reuse one connection for sequential reads, preserving autocommit.
+    let mut connection = pool.acquire().await.map_err(unavailable)?;
     let quick_check = sqlx::query_scalar::<_, String>("PRAGMA quick_check(1)")
-        .fetch_all(pool)
+        .fetch_all(&mut *connection)
         .await
         .map_err(unavailable)?;
     if quick_check != ["ok"] {
@@ -572,7 +574,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
         ));
     }
     let foreign_key_errors = sqlx::query("PRAGMA foreign_key_check")
-        .fetch_all(pool)
+        .fetch_all(&mut *connection)
         .await
         .map_err(unavailable)?;
     if !foreign_key_errors.is_empty() {
@@ -580,7 +582,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
             "SQLite foreign_key_check rejected the cognitive store".to_string(),
         ));
     }
-    verify_migration_ledger(pool).await?;
+    verify_migration_ledger(&mut connection).await?;
     let dispatch_claim_objects: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_schema
          WHERE name IN (
@@ -591,7 +593,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
              'cognitive_operation_dispatch_claims_expiry_lookup'
          )",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if dispatch_claim_objects != 5 {
@@ -600,7 +602,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
         ));
     }
     let mut schema_oracle_parts = Vec::with_capacity(REQUIRED_SCHEMA_OBJECTS.len());
-    let schema_objects = read_required_schema_objects(pool).await?;
+    let schema_objects = read_required_schema_objects(&mut *connection).await?;
     for ((name, expected_type), object) in REQUIRED_SCHEMA_OBJECTS.iter().zip(schema_objects) {
         if object
             .try_get::<Option<i64>, _>("schema_rowid")
@@ -652,7 +654,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
     let row = sqlx::query(
         "SELECT schema_version, owner_agent_id FROM cognitive_meta WHERE singleton = 1",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     let schema_version: i64 = row.try_get("schema_version").map_err(unavailable)?;
@@ -676,7 +678,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
     )
     .bind(owner.as_str())
     .bind(owner.as_str())
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if foreign_owned_rows != 0 {
@@ -685,7 +687,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
         ));
     }
     let projection_scope_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM kg_projection")
-        .fetch_one(pool)
+        .fetch_one(&mut *connection)
         .await
         .map_err(unavailable)?;
     if projection_scope_count >= bounded_limit(MAX_PROJECTION_SCOPES)? {
@@ -706,7 +708,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
                AND r.memory_revision = s.memory_revision
          )",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if incomplete_fact_sets != 0 {
@@ -720,7 +722,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
            ON s.memory_id = h.memory_id AND s.memory_revision = h.revision
          WHERE s.memory_id IS NULL",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if unbound_heads != 0 {
@@ -747,7 +749,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
                      r.valid_to_unix_seconds > m.valid_to_unix_seconds))
          )",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if invalid_fact_validity != 0 {
@@ -765,7 +767,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
             OR m.scope_kind != s.scope_kind
             OR m.workspace_sha256 IS NOT s.workspace_sha256",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if mismatched_citation_scope != 0 {
@@ -798,7 +800,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
                AND f.generation = r.generation
          ))",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if incomplete_projection_receipts != 0 {
@@ -814,7 +816,7 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
           AND r.generation = p.generation
          WHERE p.generation <= 0 OR r.projection_scope IS NULL",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if invalid_current_pointers != 0 {
@@ -822,6 +824,8 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
             "KG current projection pointer has no complete immutable receipt".to_string(),
         ));
     }
+    // Subsequent validators acquire from the same pool, which may have just one slot.
+    drop(connection);
     verify_revision_fact_digests(pool, owner).await?;
     verify_current_projection_contents(pool, owner).await?;
     crate::logical_turn_registry::verify_logical_turn_registry(pool, owner).await?;
@@ -834,8 +838,8 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
 /// lookup intentionally retains the original unordered first-match predicate:
 /// a trigger can have the same name as a table. The outer order preserves the
 /// original required-object validation order; it does not order schema matches.
-async fn read_required_schema_objects(
-    pool: &SqlitePool,
+async fn read_required_schema_objects<'c>(
+    db: impl sqlx::Executor<'c, Database = Sqlite>,
 ) -> Result<Vec<sqlx::sqlite::SqliteRow>, CognitiveStoreError> {
     let mut query =
         sqlx::QueryBuilder::<Sqlite>::new("WITH required_names(name, ordinal) AS (VALUES ");
@@ -858,7 +862,7 @@ async fn read_required_schema_objects(
          )
          ORDER BY r.ordinal",
     );
-    let rows = query.build().fetch_all(pool).await.map_err(unavailable)?;
+    let rows = query.build().fetch_all(db).await.map_err(unavailable)?;
     // One requested name always yields one row, including an absent object.
     // No unrelated definition or duplicate-name tail is materialized.
     if rows.len() != REQUIRED_SCHEMA_OBJECTS.len() {
@@ -869,12 +873,14 @@ async fn read_required_schema_objects(
     Ok(rows)
 }
 
-async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStoreError> {
+async fn verify_migration_ledger(
+    connection: &mut sqlx::SqliteConnection,
+) -> Result<(), CognitiveStoreError> {
     let ledger_count: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_schema
          WHERE type = 'table' AND name = '_sqlx_migrations'",
     )
-    .fetch_one(pool)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if ledger_count != 1 {
@@ -887,7 +893,7 @@ async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStore
         "SELECT version, description, success, checksum
          FROM _sqlx_migrations ORDER BY version",
     )
-    .fetch_all(pool)
+    .fetch_all(connection)
     .await
     .map_err(unavailable)?;
     if rows.len() != MIGRATOR.migrations.len() {
