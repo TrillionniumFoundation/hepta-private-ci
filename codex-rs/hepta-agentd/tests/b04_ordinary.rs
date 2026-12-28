@@ -48,6 +48,8 @@ mod fleet;
 mod owners;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication;
+#[path = "support/b04_probe.rs"]
+mod reopen;
 
 use cell::digest;
 use cell::id;
@@ -59,6 +61,81 @@ const SCOPE: &str = "b04.terminal";
 const FIRST: &str = "b04-first";
 const NEXT: &str = "b04-next";
 const STOP: &str = "b04-stopped";
+
+// This is a single, fixed fixture profile. Reconstruct the signing fields
+// from authenticated CURRENT and external policy, never from a payload.
+fn selection_fields(
+    head: &art::VerifiedCurrentRegistryViewV1,
+    trust: &art::ArtifactOwnerTrustV1,
+    trusted: &art::TrustedArtifactSelectorV1,
+) -> TestResult<art::SignedArtifactSelectionV1> {
+    let manifest = head
+        .registry()
+        .manifest(&id("b04.cell"))
+        .ok_or("missing fixture manifest")?;
+    Ok(art::SignedArtifactSelectionV1 {
+        selection_id: id("b04.selection"),
+        artifact_id: manifest.artifact_id.clone(),
+        registry_id: trust.registry_id.clone(),
+        withdrawal_scope_digest: trust.withdrawal_scope_digest,
+        registry_head_digest: head.receipt().head_digest,
+        current_witness_digest: head.witness_digest(),
+        current_trust_digest: head.trust_digest(),
+        artifact_kind: manifest.kind,
+        artifact_generation: manifest.generation,
+        predecessor_id: manifest.predecessor_id.clone(),
+        content_digest: manifest.content_digest,
+        objective_digest: manifest.objective_digest,
+        support_digest: manifest.support_digest,
+        compatibility_digest: manifest.compatibility_digest,
+        encoded_size_bytes: manifest.encoded_size_bytes,
+        selector_id: trusted.selector_id.clone(),
+        selector_credential_digest: digest("b04.selector-credential"),
+        signing_key_digest: Digest32::of_bytes(&trusted.verifying_key),
+        authority_epoch: 1,
+        issued_at: OWNER_TIME,
+        expires_at: 80,
+        signature: [0; 64],
+    })
+}
+
+// Keep only the already signed public record. The test's private TempDir
+// starts empty and the file is synced before stopping the supervised child.
+fn persist_ticket(
+    directory: &std::path::Path,
+    ticket: &art::SignedArtifactSelectionV1,
+) -> TestResult<()> {
+    use std::io::Write;
+    let mut file = std::fs::File::create_new(directory.join("selection.v1"))?;
+    file.write_all(&ticket.signing_bytes())?;
+    file.write_all(&ticket.signature)?;
+    file.sync_all()?;
+    std::fs::File::open(directory)?.sync_all()?;
+    Ok(())
+}
+
+fn reload_ticket(
+    directory: &std::path::Path,
+    head: &art::VerifiedCurrentRegistryViewV1,
+    trust: &art::ArtifactOwnerTrustV1,
+    trusted: &art::TrustedArtifactSelectorV1,
+    policy: &art::ArtifactSelectionVerifierV1,
+    expected: Digest32,
+) -> TestResult<art::SignedArtifactSelectionV1> {
+    use std::io::Read;
+    let mut ticket = selection_fields(head, trust, trusted)?;
+    let expected_body = ticket.signing_bytes();
+    let mut body = vec![0; expected_body.len()];
+    let mut file = std::fs::File::open(directory.join("selection.v1"))?;
+    file.read_exact(&mut body)?;
+    assert_eq!(body, expected_body);
+    file.read_exact(&mut ticket.signature)?;
+    assert_eq!(file.read(&mut [0_u8; 1])?, 0);
+    let verified = policy.verify(&ticket, head, OWNER_TIME)?;
+    assert_eq!(verified.selection_digest(), expected);
+    assert_eq!(verified.authority(), AuthorityPosture::DENY_ALL);
+    Ok(ticket)
+}
 
 struct SelectedInput<'a> {
     policy: &'a art::ArtifactSelectionVerifierV1,
@@ -210,7 +287,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         memory::workspace_binding_digest(&agent.workspace),
     );
     let grant = memory::SharedExperienceGrantV1 {
-        memory_id: fact.id.memory_id,
+        memory_id: fact.id.memory_id.clone(),
         memory_revision: fact.id.revision,
         consumer: consumer.clone(),
         purpose: memory::SharedExperiencePurposeV1::Replay {
@@ -269,7 +346,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         log::LearningEvidenceRoleV1::Evaluator,
         &log::dataset_freeze_signing_payload_v2(&ledger.snapshot()?, &plan)?,
     );
-    let data = ledger.freeze_dataset(plan, &evaluation, OWNER_TIME)?;
+    let data = ledger.freeze_dataset(plan.clone(), &evaluation, OWNER_TIME)?;
     let profile = TerminalCellProfileV1 {
         artifact_id: id("b04.cell"),
         producer_id: id("b04.producer"),
@@ -288,12 +365,18 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         agent.agent_id.clone(),
     )?;
     let candidate = host
-        .train(replay.policy_id(), &ledger, &data, profile, OWNER_TIME)
+        .train(
+            replay.policy_id(),
+            &ledger,
+            &data,
+            profile.clone(),
+            OWNER_TIME,
+        )
         .await?;
     let artifact = candidate.artifact();
     let files = publication::PublicationFixture::new(artifact.producer_id.clone());
     let mut owner = art::LearningArtifactOwnerService::open(files.config.clone())?;
-    let publish = files.request(&owner, artifact, candidate.source_use_digest());
+    let mut publish = files.request(&owner, artifact, candidate.source_use_digest());
     let publication = host
         .publish(candidate.clone(), &ledger, &mut owner, publish.clone())
         .await?;
@@ -324,42 +407,21 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         revoked_at: None,
     };
     let trust = &files.config.trust;
-    let mut ticket = art::SignedArtifactSelectionV1 {
-        selection_id: id("b04.selection"),
-        artifact_id: manifest.artifact_id.clone(),
-        registry_id: trust.registry_id.clone(),
-        withdrawal_scope_digest: trust.withdrawal_scope_digest,
-        registry_head_digest: head.receipt().head_digest,
-        current_witness_digest: head.witness_digest(),
-        current_trust_digest: head.trust_digest(),
-        artifact_kind: manifest.kind,
-        artifact_generation: manifest.generation,
-        predecessor_id: manifest.predecessor_id.clone(),
-        content_digest: manifest.content_digest,
-        objective_digest: manifest.objective_digest,
-        support_digest: manifest.support_digest,
-        compatibility_digest: manifest.compatibility_digest,
-        encoded_size_bytes: manifest.encoded_size_bytes,
-        selector_id: trusted.selector_id.clone(),
-        selector_credential_digest: digest("b04.selector-credential"),
-        signing_key_digest: Digest32::of_bytes(&trusted.verifying_key),
-        authority_epoch: 1,
-        issued_at: OWNER_TIME,
-        expires_at: 80,
-        signature: [0; 64],
-    };
+    let mut ticket = selection_fields(&head, trust, &trusted)?;
     ticket.signature = test_key.sign(&ticket.signing_bytes()).to_bytes();
     let policy = art::ArtifactSelectionVerifierV1::new(
         art::ArtifactSelectionTrustV1 {
             registry_id: trust.registry_id.clone(),
             withdrawal_scope_digest: trust.withdrawal_scope_digest,
             minimum_authority_epoch: 1,
-            selectors: vec![trusted],
+            selectors: vec![trusted.clone()],
         },
         trust,
     )?;
     let verified = policy.verify(&ticket, &head, OWNER_TIME)?;
     let selection_digest = verified.selection_digest();
+    persist_ticket(root.path(), &ticket)?;
+    drop(test_key);
     let (snapshot, payload) = files.files(&owner, artifact);
     let selected = art::load_selected_candidate(snapshot, payload, verified)?;
     let (snapshot, payload) = files.files(&owner, artifact);
@@ -416,8 +478,21 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let frontier = ledger.witness_frontier()?;
     drop(ledger);
 
-    // Restart the actual supervised child. The test executor, fixture keys,
-    // original candidate and signed ticket survive as caller-held inputs.
+    // A fresh call to train must recover the exact previously published
+    // artifact. No candidate, dataset receipt, selection ticket or encoded
+    // model survives this boundary as an input to the second request.
+    drop(candidate);
+    drop(data);
+    drop(ticket);
+    drop(head);
+    drop(std::mem::take(&mut publish.payload));
+    let policy_id = replay.policy_id().clone();
+    let policy_revision = replay.policy_revision();
+    drop(replay);
+    drop(fact);
+
+    // Restart the real supervised Agentd child. The caller retains the
+    // independent policy/trust, original publication context and ledger pins.
     fleet.supervisor.stop(&agent.agent_id, Instant::now())?;
     tokio::time::timeout(Duration::from_secs(20), async {
         loop {
@@ -454,7 +529,45 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let driver = make_driver(generation)?;
     let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
     assert_eq!(control.native_record(FIRST), Some(&saved));
+    // Request an independent read after the supervised Agentd restart.
+    // This private pipe conveys public caller pins only. The child must
+    // fetch its own signed ticket, verified CURRENT, Replay and model bytes.
+    let floor = &publish.signed_current_head;
+    let probe = reopen::Probe {
+        root: root.path().to_path_buf(),
+        owner: files.config.root.clone(),
+        workspace: agent.workspace.clone(),
+        consumer: agent.agent_id.to_string(),
+        policy: policy_id.clone(),
+        revision: policy_revision,
+        support: support.into_array(),
+        selection: selection_digest.into_array(),
+        selector_key: trusted.verifying_key,
+        owner_key: trust
+            .head_signers
+            .first()
+            .ok_or("no head key")?
+            .verifying_key,
+        scope: trust.withdrawal_scope_digest.into_array(),
+        binding: files.config.storage_binding.into_array(),
+        floor: floor.witness.head_digest.into_array(),
+        predecessor: floor.witness.predecessor_head_digest.into_array(),
+        floor_signature: floor.signature.to_vec(),
+        payload: pin.payload_digest.into_array(),
+        artifact: pin.artifact_digest.into_array(),
+        objective: pin.objective_digest.into_array(),
+        dataset: pin.dataset_digest.into_array(),
+        sensor: pin.sensor_core_digest.into_array(),
+        profile: pin.training_profile_digest.into_array(),
+    };
+    let independent = probe.launch()?;
+    assert_eq!(independent.value, Some(first.value.raw()));
     let source = Arc::new(memory::CognitiveStore::open(&layout).await?);
+    let replay = source
+        .read_shared_experience(&consumer, &policy_id, &grant.purpose)
+        .await?;
+    assert_eq!(replay.policy_revision(), policy_revision);
+    assert_eq!(replay.source_support_digest().as_str(), support.to_string());
     source.revalidate_shared_experience(&replay).await?;
     let host = AgentdSharedReplayHostV1::new(
         Arc::clone(&source),
@@ -465,6 +578,33 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     let ledger = fixture.recover_writer(/*limit*/ 64, frontier);
     let mut config = files.config.clone();
     config.required_current_head = Some(publish.signed_current_head.clone());
+    // The independently retained owner floor, not the ticket, establishes CURRENT.
+    let reader = art::ArtifactOwnerCurrentReaderV1::open_existing(
+        &config.root,
+        config.trust.clone(),
+        publish.signed_current_head.clone(),
+        OWNER_TIME,
+    )?;
+    let ticket = reload_ticket(
+        root.path(),
+        &reader.current_registry_view(OWNER_TIME)?,
+        trust,
+        &trusted,
+        &policy,
+        selection_digest,
+    )?;
+    drop(reader);
+    // Verify the original evaluator evidence against the reopened ledger.
+    // This does not append a second event or issue new evaluator credentials.
+    let data = ledger.freeze_dataset(plan, &evaluation, OWNER_TIME)?;
+    let candidate = host
+        .train(replay.policy_id(), &ledger, &data, profile, OWNER_TIME)
+        .await?;
+    let artifact = candidate.artifact();
+    assert_eq!(artifact.artifact_digest, pin.artifact_digest);
+    assert_eq!(artifact.dataset_digest, pin.dataset_digest);
+    publish.payload = codex_hepta_bellman_operator::encode_tabular_payload_v1(artifact)?;
+    assert_eq!(Digest32::of_bytes(&publish.payload), pin.payload_digest);
     let mut owner = art::LearningArtifactOwnerService::open(config.clone())?;
     assert_eq!(
         owner.acknowledged_publication_receipt(&publish)?.as_ref(),
@@ -502,6 +642,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         .await?
         .ok_or("next denied")?;
     assert_eq!(next, first);
+    assert_eq!(independent.value, Some(next.value.raw()));
     assert_eq!(control.native_record(FIRST), Some(&saved));
     let second = control.native_record(NEXT).ok_or("next missing")?.clone();
     assert_eq!(second.request.worker_generation, generation);
@@ -534,11 +675,37 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
     drop(source);
     drop(owner);
     drop(control);
+    // Repeat with identical input, in a new process, after revocation.
+    let stopped = probe.launch()?;
+    assert_ne!(independent.pid, stopped.pid);
+    assert_eq!(stopped.value, None);
     let source = memory::CognitiveStore::open(&layout).await?;
     assert!(matches!(
         source.revalidate_shared_experience(&replay).await,
         Err(memory::CognitiveStoreError::AccessDenied(_))
     ));
+    drop(ticket);
+    drop(candidate);
+    drop(data);
+    drop(ledger);
+    // Replay denial survives reopening even though the original selection
+    // remains valid. A valid ticket alone must not cause inference or dispatch.
+    let reader = art::ArtifactOwnerCurrentReaderV1::open_existing(
+        &config.root,
+        config.trust.clone(),
+        publish.signed_current_head.clone(),
+        OWNER_TIME,
+    )?;
+    let reloaded = reload_ticket(
+        root.path(),
+        &reader.current_registry_view(OWNER_TIME)?,
+        trust,
+        &trusted,
+        &policy,
+        selection_digest,
+    )?;
+    assert_eq!(reloaded.content_digest, pin.payload_digest);
+    drop(reader);
     let restored = art::LearningArtifactOwnerService::open(config)?;
     assert_eq!(
         restored
