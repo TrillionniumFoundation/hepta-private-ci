@@ -12,6 +12,7 @@ use std::fs::File;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::FromRawHandle;
 use std::os::windows::io::OwnedHandle;
+use std::ptr::NonNull;
 use windows_sys::Win32::Foundation::ERROR_INSUFFICIENT_BUFFER;
 use windows_sys::Win32::Foundation::ERROR_NO_TOKEN;
 use windows_sys::Win32::Foundation::ERROR_SUCCESS;
@@ -21,6 +22,10 @@ use windows_sys::Win32::Security::ACCESS_ALLOWED_ACE;
 use windows_sys::Win32::Security::ACE_HEADER;
 use windows_sys::Win32::Security::ACL;
 use windows_sys::Win32::Security::ACL_REVISION;
+use windows_sys::Win32::Security::ACL_REVISION_INFORMATION;
+use windows_sys::Win32::Security::ACL_SIZE_INFORMATION;
+use windows_sys::Win32::Security::AclRevisionInformation;
+use windows_sys::Win32::Security::AclSizeInformation;
 use windows_sys::Win32::Security::AddAccessAllowedAceEx;
 use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
 use windows_sys::Win32::Security::Authorization::SE_FILE_OBJECT;
@@ -29,6 +34,7 @@ use windows_sys::Win32::Security::CreateWellKnownSid;
 use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::GROUP_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::GetAce;
+use windows_sys::Win32::Security::GetAclInformation;
 use windows_sys::Win32::Security::GetLengthSid;
 use windows_sys::Win32::Security::GetSecurityDescriptorControl;
 use windows_sys::Win32::Security::GetTokenInformation;
@@ -72,6 +78,107 @@ impl Drop for LocalDescriptor {
             unsafe { LocalFree(self.0) };
         }
     }
+}
+
+struct RetainedAcl<'a> {
+    _descriptor: &'a LocalDescriptor,
+    pointer: NonNull<ACL>,
+    bytes: &'a [u8],
+    ace_count: u32,
+    revision: u8,
+}
+
+impl<'a> RetainedAcl<'a> {
+    // SAFETY: pointer is the non-null, IsValidAcl-checked DACL output from the
+    // successful GetSecurityInfo call that allocated descriptor. No caller may
+    // modify that allocation while this view is alive.
+    unsafe fn from_descriptor(
+        descriptor: &'a LocalDescriptor,
+        pointer: NonNull<ACL>,
+    ) -> Result<Self, SqliteRecoveryError> {
+        let mut size = ACL_SIZE_INFORMATION::default();
+        let mut revision = ACL_REVISION_INFORMATION::default();
+        // SAFETY: the descriptor owns this validated ACL, and both outputs are
+        // initialized structures with their exact SDK-prescribed buffer sizes.
+        if unsafe {
+            GetAclInformation(
+                pointer.as_ptr(),
+                (&mut size as *mut ACL_SIZE_INFORMATION).cast(),
+                std::mem::size_of::<ACL_SIZE_INFORMATION>() as u32,
+                AclSizeInformation,
+            )
+        } == 0
+            || unsafe {
+                GetAclInformation(
+                    pointer.as_ptr(),
+                    (&mut revision as *mut ACL_REVISION_INFORMATION).cast(),
+                    std::mem::size_of::<ACL_REVISION_INFORMATION>() as u32,
+                    AclRevisionInformation,
+                )
+            } == 0
+        {
+            return failure();
+        }
+        let allocated = size
+            .AclBytesInUse
+            .checked_add(size.AclBytesFree)
+            .ok_or(SqliteRecoveryError::Indeterminate)?;
+        if size.AclBytesInUse < std::mem::size_of::<ACL>() as u32 || allocated > u32::from(u16::MAX)
+        {
+            return failure();
+        }
+        let revision =
+            u8::try_from(revision.AclRevision).map_err(|_| SqliteRecoveryError::Indeterminate)?;
+        // SAFETY: GetSecurityInfo owns a complete ACL in descriptor; the SDK
+        // reports its initialized header and ACE bytes separately from unused
+        // allocation space. The descriptor borrow retains that storage.
+        let bytes = unsafe {
+            std::slice::from_raw_parts(pointer.as_ptr().cast::<u8>(), size.AclBytesInUse as usize)
+        };
+        Ok(Self {
+            _descriptor: descriptor,
+            pointer,
+            bytes,
+            ace_count: size.AceCount,
+            revision,
+        })
+    }
+
+    fn ace(&self, index: u32) -> Result<&[u8], SqliteRecoveryError> {
+        let mut pointer = std::ptr::null_mut();
+        // SAFETY: this view retains the validated ACL and index comes from its
+        // SDK-reported entry count. No returned pointer is dereferenced here.
+        if unsafe { GetAce(self.pointer.as_ptr(), index, &mut pointer) } == 0 {
+            return failure();
+        }
+        let pointer = NonNull::new(pointer).ok_or(SqliteRecoveryError::Indeterminate)?;
+        let offset = (pointer.as_ptr() as usize)
+            .checked_sub(self.bytes.as_ptr() as usize)
+            .ok_or(SqliteRecoveryError::Indeterminate)?;
+        bounded_ace(self.bytes, offset)
+    }
+}
+
+// GetAce's address is converted to an offset before this pure bounds parser.
+// Only returned ACE bytes are interpreted; the ACL header remains opaque.
+fn bounded_ace(acl: &[u8], offset: usize) -> Result<&[u8], SqliteRecoveryError> {
+    if offset < std::mem::size_of::<ACL>() || offset % 4 != 0 {
+        return failure();
+    }
+    let remaining = acl
+        .get(offset..)
+        .ok_or(SqliteRecoveryError::Indeterminate)?;
+    let header = remaining
+        .get(..std::mem::size_of::<ACE_HEADER>())
+        .ok_or(SqliteRecoveryError::Indeterminate)?;
+    let size = usize::from(u16::from_ne_bytes([header[2], header[3]]));
+    // Unknown/callback/object ACE types are rejected, never ignored.
+    if !matches!(header[0], 0 | 1) || size < 16 {
+        return failure();
+    }
+    remaining
+        .get(..size)
+        .ok_or(SqliteRecoveryError::Indeterminate)
 }
 
 fn current_user() -> Result<Vec<u32>, SqliteRecoveryError> {
@@ -220,69 +327,38 @@ pub(super) fn snapshot(file: &File) -> Result<SecuritySnapshot, SqliteRecoveryEr
         return failure();
     }
     let mut aces = Vec::new();
-    // SAFETY: IsValidAcl established the full ACL and every GetAce result is
-    // checked. Unknown/callback/object ACE types are rejected, never ignored.
-    let acl = unsafe { &*dacl };
-    let acl_start = dacl as usize;
-    let acl_end = acl_start
-        .checked_add(usize::from(acl.AclSize))
-        .ok_or(SqliteRecoveryError::Indeterminate)?;
-    if usize::from(acl.AclSize) < std::mem::size_of::<ACL>() {
-        return failure();
-    }
-    for index in 0..u32::from(acl.AceCount) {
-        let mut ace = std::ptr::null_mut();
-        if unsafe { GetAce(dacl, index, &mut ace) } == 0 || ace.is_null() {
-            return failure();
-        }
-        let ace_start = ace as usize;
-        if ace_start < acl_start + std::mem::size_of::<ACL>()
-            || ace_start
-                .checked_add(std::mem::size_of::<ACE_HEADER>())
-                .is_none_or(|end| end > acl_end)
-            || (ace_start - acl_start) % 4 != 0
-        {
-            return failure();
-        }
-        // SAFETY: the entire fixed header is inside this retained valid ACL.
-        let header = unsafe { std::ptr::read_unaligned(ace.cast::<ACE_HEADER>()) };
-        if !matches!(header.AceType, 0 | 1)
-            || usize::from(header.AceSize) < 16
-            || ace_start
-                .checked_add(usize::from(header.AceSize))
-                .is_none_or(|end| end > acl_end)
-        {
-            return failure();
-        }
-        let sid = unsafe { ace.cast::<u8>().add(8) }.cast::<c_void>();
+    let dacl = NonNull::new(dacl).ok_or(SqliteRecoveryError::Indeterminate)?;
+    // SAFETY: the preceding successful GetSecurityInfo and validity checks
+    // establish that this DACL belongs to the retained descriptor.
+    let acl = unsafe { RetainedAcl::from_descriptor(&descriptor, dacl) }?;
+    for index in 0..acl.ace_count {
+        let ace = acl.ace(index)?;
         // Check the SID's own length against this ACE before asking SID APIs
         // to inspect it. A malformed final ACE must never cause an overread.
-        let sid_header = unsafe { std::slice::from_raw_parts(sid.cast::<u8>(), 8) };
+        let sid_header = &ace[8..16];
         let sid_length = 8 + usize::from(sid_header[1]) * 4;
-        if sid_length > usize::from(header.AceSize) - 8 || sid_length > MAX_SID_BYTES {
+        if sid_length > ace.len() - 8 || sid_length > MAX_SID_BYTES {
             return failure();
         }
+        let sid = ace[8..].as_ptr().cast_mut().cast::<c_void>();
         let words = sid_words(sid)?;
-        if 8 + words.len() * 4 > usize::from(header.AceSize) {
+        if 8 + words.len() * 4 > ace.len() {
             return failure();
         }
         // SYSTEM/Administrators are the privileged local principals analogous
         // to the Unix root override. No ordinary other user/group is admitted,
         // including inherit-only grants that would expose later sidecars.
-        if header.AceType == 0 && words != current && words != system && words != administrators {
+        if ace[0] == 0 && words != current && words != system && words != administrators {
             return failure();
         }
-        aces.push(
-            unsafe { std::slice::from_raw_parts(ace.cast::<u8>(), usize::from(header.AceSize)) }
-                .to_vec(),
-        );
+        aces.push(ace.to_vec());
     }
     Ok(SecuritySnapshot {
         owner,
         group,
         control,
         revision,
-        acl_revision: acl.AclRevision,
+        acl_revision: acl.revision,
         aces,
     })
 }
@@ -350,3 +426,7 @@ impl PrivateSecurity {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "sqlite_windows_security_tests.rs"]
+mod tests;
