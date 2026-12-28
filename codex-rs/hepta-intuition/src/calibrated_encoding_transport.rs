@@ -47,7 +47,8 @@ impl Frame {
             .unwrap_or_else(|_| panic!("bounded Intuition identifier length"));
         self.words(&[length]);
         self.bytes.extend_from_slice(raw);
-        self.bytes.resize(self.bytes.len() + ID_BYTES - raw.len(), 0);
+        self.bytes
+            .resize(self.bytes.len() + ID_BYTES - raw.len(), 0);
     }
 
     pub(super) fn encode(self) -> Vec<u8> {
@@ -58,12 +59,8 @@ impl Frame {
             .and_then(|value| value.checked_add(1024))
             .unwrap_or_else(|| panic!("bounded Intuition reply capacity"));
         let mut reply = vec![SENTINEL; capacity];
-        let written = codex_utils_hia_native::intuition_encoding(
-            &self.bytes,
-            &mut reply,
-            &mut [],
-        )
-        .unwrap_or_else(|error| panic!("HIA Intuition encoding ABI failed: {error}"));
+        let written = codex_utils_hia_native::intuition_encoding(&self.bytes, &mut reply, &mut [])
+            .unwrap_or_else(|error| panic!("HIA Intuition encoding ABI failed: {error}"));
         admit_reply(&self.bytes, written, &reply)
             .unwrap_or_else(|| panic!("HIA Intuition encoding reply differs"))
             .to_vec()
@@ -76,7 +73,9 @@ pub(super) fn count(value: usize) -> Result<u32, CalibratedError> {
 
 fn word(source: &[u8], offset: usize) -> Option<u64> {
     let end = offset.checked_add(8)?;
-    Some(u64::from_le_bytes(source.get(offset..end)?.try_into().ok()?))
+    Some(u64::from_le_bytes(
+        source.get(offset..end)?.try_into().ok()?,
+    ))
 }
 
 fn admit_reply<'a>(source: &[u8], written: u32, reply: &'a [u8]) -> Option<&'a [u8]> {
@@ -93,11 +92,7 @@ fn admit_reply<'a>(source: &[u8], written: u32, reply: &'a [u8]) -> Option<&'a [
     let operation = word(source, 8)?;
     let total = word(source, 16)?;
     let cursor = word(source, 24)?;
-    if word(source, 0)? != 1
-        || operation > 8
-        || total > u64::from(u32::MAX)
-        || cursor > total
-    {
+    if word(source, 0)? != 1 || operation > 8 || total > u64::from(u32::MAX) || cursor > total {
         return None;
     }
     let coordinates_match = match operation {

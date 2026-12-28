@@ -54,8 +54,11 @@ pub(super) fn native_profile_decision(
         historical_risk,
     )?;
     let historical_request = canonical_request_digest_with_risk(&request, historical_risk)?;
+    let original_request = canonical_calibrated_request_digest_v1(&request)?;
+    let profile_digest = canonical_policy_profile_digest_v1(profile)?;
     #[cfg(feature = "hia-native")]
-    let historical_v2 = crate::calibrated::encoding_native::receipt_v2(historical_request, historical_v1);
+    let historical_v2 =
+        crate::calibrated::encoding_native::receipt_v2(historical_request, historical_v1);
     #[cfg(not(feature = "hia-native"))]
     let historical_v2 = {
         let mut v2 = b"hepta.intuition.calibrated-decision.v2".to_vec();
@@ -63,12 +66,15 @@ pub(super) fn native_profile_decision(
         v2.extend_from_slice(historical_v1.as_array());
         Digest32::of_bytes(&v2)
     };
-    let original_request = canonical_calibrated_request_digest_v1(&request)?;
-    let profile_digest = canonical_policy_profile_digest_v1(profile)?;
     receipt.receipt_digest = {
         #[cfg(feature = "hia-native")]
         {
-            crate::calibrated::encoding_native::receipt_v3(original_request, profile_digest, historical_v2, force)
+            crate::calibrated::encoding_native::receipt_v3(
+                original_request,
+                profile_digest,
+                historical_v2,
+                force,
+            )
         }
         #[cfg(not(feature = "hia-native"))]
         {

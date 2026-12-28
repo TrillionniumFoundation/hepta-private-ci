@@ -50,7 +50,13 @@ pub(crate) fn receipt(
         request.calibration.artifact_digest,
         request.ood.artifact_digest,
     ]);
-    stream(prefix, propensities, total, abstain_probability, slow_path_probability)
+    stream(
+        prefix,
+        propensities,
+        total,
+        abstain_probability,
+        slow_path_probability,
+    )
 }
 
 pub(crate) fn production_receipt(
@@ -61,8 +67,8 @@ pub(crate) fn production_receipt(
     rule: CanonicalRiskRuleV1,
     disposition: &ProductionDispositionV1,
 ) -> Result<Digest32, ProductionPolicyError> {
-    let total = u32::try_from(legacy.propensities.len())
-        .map_err(|_| ProductionPolicyError::Arithmetic)?;
+    let total =
+        u32::try_from(legacy.propensities.len()).map_err(|_| ProductionPolicyError::Arithmetic)?;
     let mut prefix = Frame::new(8, total, 0);
     prefix.digests(&[request_digest, profile_digest, legacy.receipt_digest]);
     prefix.words(&[
@@ -101,7 +107,9 @@ fn stream(
             frame.words(&[propensity.probability.raw()]);
         }
         digest.update(&frame.encode());
-        cursor = cursor.checked_add(count(chunk.len())?).ok_or(CalibratedError::Arithmetic)?;
+        cursor = cursor
+            .checked_add(count(chunk.len())?)
+            .ok_or(CalibratedError::Arithmetic)?;
     }
     assert_eq!(cursor, total, "HIA Intuition receipt stream ended early");
     let mut tail = Frame::new(5, total, cursor);

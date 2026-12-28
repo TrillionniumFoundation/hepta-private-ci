@@ -1,8 +1,8 @@
 {
   "schema": "codex.hia.intuition-encoding-buffer-contract.v1",
   "module": "intuition_encoding",
-  "source_bytes": 63790,
-  "source_sha256": "06fe5fa58455114d4ef7558ea86a23285464c4f140737be1c1f9f18d538e3d06",
+  "source_bytes": 65970,
+  "source_sha256": "baa930e73f61f14aaab5f3fdaa095e79c93081d5a3ade03e575a6570085ea730",
   "semantic_reference": "f7134ce85523c2b7839941c9b14e3e6b90d2640f:codex-rs/hepta-intuition/src/{calibrated,calibrated_binding,qualified,production_native,production}.rs",
   "original_manifest": "hia/tests/fixtures/intuition_encoding/manifest.json",
   "request": {
@@ -14,7 +14,7 @@
     ],
     "endian": "little",
     "header_bytes": 32,
-    "id_slot": "u64 byte length, 128 exact zero-padded bytes; StableId original 1..128-byte bound",
+    "id_slot": "u64 byte length; 128 zero-padded bytes; original StableId 1..128-byte ASCII alphanumeric or . _ - : grammar",
     "operations": {
       "0": {
         "name": "candidate-set",

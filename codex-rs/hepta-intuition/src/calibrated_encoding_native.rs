@@ -11,15 +11,15 @@ use super::CalibratedError;
 use super::RiskClass;
 use super::validate_candidate_count;
 
-#[path = "calibrated_encoding_transport.rs"]
-mod transport;
-#[path = "calibrated_encoding_request.rs"]
-mod request;
 #[path = "calibrated_encoding_receipt.rs"]
 mod receipt;
+#[path = "calibrated_encoding_request.rs"]
+mod request;
+#[path = "calibrated_encoding_transport.rs"]
+mod transport;
 
-pub(super) use receipt::receipt;
 pub(crate) use receipt::production_receipt;
+pub(super) use receipt::receipt;
 pub(super) use request::request;
 
 use transport::Frame;

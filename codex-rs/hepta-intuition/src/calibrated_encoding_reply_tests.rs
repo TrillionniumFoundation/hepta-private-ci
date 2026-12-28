@@ -17,7 +17,29 @@ fn frames() -> Vec<Frame> {
     order.identifier(Some(&id));
     let mut request = Frame::new(2, 1, 0);
     request.identifier(Some(&id));
-    request.words(&[0, u64::MAX, 0, u64::from(u32::MAX), 0, 1001, 0, 0, 0, u64::MAX, 0, 0, 0, 0, 0, 0, 0, 2001, 0, 0, 0]);
+    request.words(&[
+        0,
+        u64::MAX,
+        0,
+        u64::from(u32::MAX),
+        0,
+        1001,
+        0,
+        0,
+        0,
+        u64::MAX,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2001,
+        0,
+        0,
+        0,
+    ]);
     request.digests(&[Digest32::ZERO; 21]);
     let mut prefix = Frame::new(3, 0, 0);
     prefix.identifier(Some(&id));
@@ -56,7 +78,10 @@ fn typed_reply_rejects_every_changed_header_echo_and_payload_byte() {
         for index in 0..written_size {
             let mut corrupt = reply.clone();
             corrupt[index] ^= 1;
-            assert!(admit_reply(&source, written, &corrupt).is_none(), "accepted corrupt byte {index}");
+            assert!(
+                admit_reply(&source, written, &corrupt).is_none(),
+                "accepted corrupt byte {index}"
+            );
         }
         assert!(admit_reply(&source, written - 1, &reply).is_none());
         assert!(admit_reply(&source, written + 1, &reply).is_none());

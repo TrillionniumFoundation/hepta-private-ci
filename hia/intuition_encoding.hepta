@@ -539,7 +539,60 @@ block padding(p_source:readbuf,p_offset:usize,p_length:u64)
   start:usize = int.add.checked(bytes,length_size)
   remaining:usize = int.sub.checked(bound,length_size)
   zeros:bool = call(p_source,start,remaining) {"function":"zero_range"}
-  ret(zeros)
+  characters:bool = call(p_source,bytes,length_size) {"function":"check_id_characters"}
+  good:bool = bool.and(zeros,characters)
+  ret(good)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn check_id_characters(source:readbuf,offset:usize,length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,offset:usize,length:usize)
+  jump scan(source,offset,length)
+block scan(s_source:readbuf,s_offset:usize,s_left:usize)
+  zero:usize = const() {"value":0}
+  more:bool = compare.gt(s_left,zero)
+  branch more octet(s_source,s_offset,s_left) done()
+block octet(o_source:readbuf,o_offset:usize,o_left:usize)
+  byte:u8 = buffer.load(o_source,o_offset)
+  n0:u8 = const() {"value":48}
+  n9:u8 = const() {"value":57}
+  upper_a:u8 = const() {"value":65}
+  upper_z:u8 = const() {"value":90}
+  lower_a:u8 = const() {"value":97}
+  lower_z:u8 = const() {"value":122}
+  dot:u8 = const() {"value":46}
+  underscore:u8 = const() {"value":95}
+  hyphen:u8 = const() {"value":45}
+  colon:u8 = const() {"value":58}
+  n_low:bool = compare.ge(byte,n0)
+  n_high:bool = compare.le(byte,n9)
+  numeric:bool = bool.and(n_low,n_high)
+  u_low:bool = compare.ge(byte,upper_a)
+  u_high:bool = compare.le(byte,upper_z)
+  upper:bool = bool.and(u_low,u_high)
+  l_low:bool = compare.ge(byte,lower_a)
+  l_high:bool = compare.le(byte,lower_z)
+  lower:bool = bool.and(l_low,l_high)
+  is_dot:bool = compare.eq(byte,dot)
+  is_underscore:bool = compare.eq(byte,underscore)
+  is_hyphen:bool = compare.eq(byte,hyphen)
+  is_colon:bool = compare.eq(byte,colon)
+  alpha:bool = bool.or(upper,lower)
+  alphanumeric:bool = bool.or(alpha,numeric)
+  punctuation_a:bool = bool.or(is_dot,is_underscore)
+  punctuation_b:bool = bool.or(is_hyphen,is_colon)
+  punctuation:bool = bool.or(punctuation_a,punctuation_b)
+  allowed:bool = bool.or(alphanumeric,punctuation)
+  branch allowed advance(o_source,o_offset,o_left) invalid()
+block advance(a_source:readbuf,a_offset:usize,a_left:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(a_offset,one)
+  remaining:usize = int.sub.checked(a_left,one)
+  jump scan(a_source,next,remaining)
+block done()
+  yes:bool = const() {"value":true}
+  ret(yes)
 block invalid()
   no:bool = const() {"value":false}
   ret(no)

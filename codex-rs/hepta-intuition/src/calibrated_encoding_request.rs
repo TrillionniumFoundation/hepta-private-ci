@@ -22,7 +22,12 @@ pub(crate) fn request(
             random_stream_digest,
             draw,
             abstain_probability,
-        } => (2002, random_stream_digest, draw.raw(), abstain_probability.raw()),
+        } => (
+            2002,
+            random_stream_digest,
+            draw.raw(),
+            abstain_probability.raw(),
+        ),
     };
     let mut frame = Frame::new(2, count(request.candidates.len())?, 0);
     frame.identifier(Some(&request.decision_id));

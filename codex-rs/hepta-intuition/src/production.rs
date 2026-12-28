@@ -267,7 +267,12 @@ pub fn decide_calibrated_v4(
         #[cfg(feature = "hia-native")]
         {
             crate::calibrated::encoding_native::production_receipt(
-                request_digest, profile_digest, &legacy, original_risk_class, matched_risk_rule, &disposition,
+                request_digest,
+                profile_digest,
+                &legacy,
+                original_risk_class,
+                matched_risk_rule,
+                &disposition,
             )?
         }
         #[cfg(not(feature = "hia-native"))]

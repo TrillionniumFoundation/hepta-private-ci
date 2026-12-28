@@ -15,6 +15,10 @@ MANIFEST = FIXTURE / "manifest.json"
 REVISION = "f7134ce85523c2b7839941c9b14e3e6b90d2640f"
 TREE = "561ae488f54ecaa2bbb91cb9f324cd6b37eabecf"
 MANIFEST_SHA = "0ab6e6551c3a599fac02b6297399127b7686d58d407c2a1128f8b8d7d74c3561"
+CORPUS_CASES = 962
+CORPUS_BYTES = 29_080_632
+CORPUS_SHA = "9afb16ad7f4de8fefcbba3ce78b5e65e85c3cddc9eac357d76ff888903f107ab"
+LABELS_SHA = "c22921fa6961737f19772de16ec7883ccde3e72d5a8e98f2dab76a60ef1658d1"
 
 
 def sha(raw):
@@ -82,7 +86,7 @@ def admit_originals(report):
 
 
 def compose_driver(work, manifest, report):
-    template = HERE / "intuition_encoding_oracle_driver.rs"
+    template = HERE / "intuition_encoding_oracle_driver.rs.txt"
     track(report, template)
     text = template.read_text()
     replacements = {
@@ -145,6 +149,11 @@ def run_admitted(work, rustc, host, manifest, report):
     if inputs.stat().st_size > LIMIT:
         raise ValueError("original corpus exceeds the unchanged byte limit")
     report["original_unbound_input"] = track(report, inputs)
+    labels_sha = sha(json.dumps(labels, sort_keys=True, separators=(",", ":")).encode())
+    if (len(labels) != CORPUS_CASES or labels_sha != LABELS_SHA
+            or report["original_unbound_input"]["bytes"] != CORPUS_BYTES
+            or report["original_unbound_input"]["sha256"] != CORPUS_SHA):
+        raise ValueError("complete fixed canonical-encoding corpus differs")
     write_json(work / "case-inventory.json", {"labels": labels, "count": len(labels)})
     track(report, work / "case-inventory.json")
     observed = []

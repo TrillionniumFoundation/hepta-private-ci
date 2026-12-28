@@ -20,6 +20,28 @@ HERE = Path(__file__).resolve().parent
 INVALID, SHORT = U32, U32 - 1
 
 
+class CompactTranscript:
+    """Retain each call identity without exceeding the original file limit.
+
+    Probe still executes all original byte/canary/immutability assertions.
+    Full request and expected bytes remain in the admitted binary corpus.
+    """
+
+    def __init__(self, stream):
+        self.stream = stream
+
+    def write(self, text):
+        row = json.loads(text)
+        for field in ("request_hex", "workspace_hex", "output_hex"):
+            raw = bytes.fromhex(row.pop(field))
+            row[field.removesuffix("_hex")] = {
+                "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        self.stream.write(json.dumps(row, sort_keys=True) + "\n")
+
+    def flush(self):
+        self.stream.flush()
+
+
 def id_size(source, offset):
     return 4 + word(source, offset)
 
@@ -123,7 +145,7 @@ def native_worker(args):
     try:
         representatives, concurrent_cases, kinds = {}, [], Counter()
         with transcript.open("x") as stream:
-            probe = Probe(args.library, args.symbol, stream)
+            probe = Probe(args.library, args.symbol, CompactTranscript(stream))
             count, frames_seen = 0, 0
             for case, original in zip(records(args.bound_input), records(args.expected_output), strict=True):
                 frames, _ = unpack_case(case)
@@ -226,7 +248,7 @@ def run(args, report):
         raise ValueError("current HIA source or buffer contract differs")
     paths = [Path(__file__), contract_path, HERE / "intuition_encoding_cases.py",
              HERE / "intuition_encoding_oracle.py", HERE / "intuition_encoding_dependencies.py",
-             HERE / "intuition_encoding_oracle_driver.rs", HERE / "intuition_request_admission_oracle.py",
+             HERE / "intuition_encoding_oracle_driver.rs.txt", HERE / "intuition_request_admission_oracle.py",
              HERE / "intuition_request_admission_dependencies.py", HERE / "intuition_request_admission_cases.py",
              HERE / "test_automation_interval_math_abi.py", HERE / "automation_interval_math_oracle.py",
              HERE / "automation_interval_math_cases.py", HERE / "test_network_host_abi.py"]

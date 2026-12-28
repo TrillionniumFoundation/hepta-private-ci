@@ -652,7 +652,14 @@ pub(crate) fn digest_receipt_with_risk(
 ) -> Result<Digest32, CalibratedError> {
     #[cfg(feature = "hia-native")]
     {
-        encoding_native::receipt(request, disposition, propensities, abstain_probability, slow_path_probability, encoded_risk)
+        encoding_native::receipt(
+            request,
+            disposition,
+            propensities,
+            abstain_probability,
+            slow_path_probability,
+            encoded_risk,
+        )
     }
     #[cfg(not(feature = "hia-native"))]
     {

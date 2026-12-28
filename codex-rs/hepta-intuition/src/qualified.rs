@@ -214,7 +214,10 @@ pub fn decide_calibrated_v3(
         #[cfg(feature = "hia-native")]
         {
             crate::calibrated::encoding_native::receipt_v3(
-                original_request_digest, profile_digest, receipt.receipt_digest, force_slow_path,
+                original_request_digest,
+                profile_digest,
+                receipt.receipt_digest,
+                force_slow_path,
             )
         }
         #[cfg(not(feature = "hia-native"))]

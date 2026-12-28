@@ -11,11 +11,16 @@ use crate::calibrated::CalibratedCandidatePropensityV1;
 use crate::calibrated::CalibratedDecisionRequestV1;
 use crate::calibrated::CalibratedDispositionV1;
 use crate::calibrated::CalibratedError;
+use crate::calibrated::CalibratedIntuitionReceiptV1;
 use crate::calibrated::CalibrationArtifactV1;
 use crate::calibrated::CandidateSetCompletenessBindingV1;
 use crate::calibrated::OodArtifactV1;
 use crate::calibrated::RiskClass;
 use crate::calibrated::SlowPathReasonV1;
+use crate::production::ProductionDispositionV1;
+use crate::production::ProductionPolicyError;
+use crate::production::ProductionSlowPathReasonV1;
+use crate::qualified::CanonicalRiskRuleV1;
 
 mod original {
     use super::AbstentionReasonV1;
@@ -32,21 +37,52 @@ mod original {
     use super::StableId;
     use crate::MAX_CANDIDATES;
 
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/canonical_candidate_set_digest_v1.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/canonical_candidate_order_digest_v1.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/canonical_request_digest_with_risk.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/digest_receipt_with_risk.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/validate_candidate_count.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/push_id.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/push_len.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/risk_code.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/slow_path_code.rs.txt"));
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../hia/tests/fixtures/intuition_encoding/abstention_code.rs.txt"));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/canonical_candidate_set_digest_v1.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/canonical_candidate_order_digest_v1.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/canonical_request_digest_with_risk.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/digest_receipt_with_risk.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/validate_candidate_count.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/push_id.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/push_len.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/risk_code.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/slow_path_code.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/abstention_code.rs.txt"
+    ));
 }
 
 fn id(length: usize, suffix: usize) -> StableId {
     let text = if length == 1 {
-        char::from(b'a' + u8::try_from(suffix % 26).unwrap_or_else(|_| panic!("letter"))).to_string()
+        char::from(b'a' + u8::try_from(suffix % 26).unwrap_or_else(|_| panic!("letter")))
+            .to_string()
     } else {
         let suffix = format!("{suffix:x}");
         let prefix = "a".repeat(length.saturating_sub(suffix.len()));
@@ -70,7 +106,9 @@ fn candidate(index: usize, length: usize) -> CalibratedActionCandidateV1 {
         calibrated_confidence: probability(probabilities[index % probabilities.len()]),
         ood_score: probability(probabilities[(index + 1) % probabilities.len()]),
         assignment_probability: probability(probabilities[(index + 2) % probabilities.len()]),
-        support_digest: Digest32::from_array([u8::try_from(index % 256).unwrap_or_else(|_| panic!("byte")); 32]),
+        support_digest: Digest32::from_array(
+            [u8::try_from(index % 256).unwrap_or_else(|_| panic!("byte")); 32],
+        ),
     }
 }
 
@@ -135,19 +173,37 @@ fn canonical_candidate_encodings_match_frozen_original_full_typed_domain() {
         for length in [1, 2, 127, 128] {
             let mut values = request(count, length).candidates;
             for _ in 0..2 {
-                assert_eq!(super::candidates(&values, true), original::canonical_candidate_set_digest_v1(&values));
-                assert_eq!(super::candidates(&values, false), original::canonical_candidate_order_digest_v1(&values));
+                assert_eq!(
+                    super::candidates(&values, true),
+                    original::canonical_candidate_set_digest_v1(&values)
+                );
+                assert_eq!(
+                    super::candidates(&values, false),
+                    original::canonical_candidate_order_digest_v1(&values)
+                );
                 values.reverse();
             }
         }
     }
     let duplicates = vec![candidate(0, 128); 128];
-    assert_eq!(super::candidates(&duplicates, true), original::canonical_candidate_set_digest_v1(&duplicates));
-    assert_eq!(super::candidates(&duplicates, false), original::canonical_candidate_order_digest_v1(&duplicates));
+    assert_eq!(
+        super::candidates(&duplicates, true),
+        original::canonical_candidate_set_digest_v1(&duplicates)
+    );
+    assert_eq!(
+        super::candidates(&duplicates, false),
+        original::canonical_candidate_order_digest_v1(&duplicates)
+    );
     for count in [0, 129] {
         let values = request(count, 2).candidates;
-        assert_eq!(super::candidates(&values, true), Err(CalibratedError::CandidateCountOutOfRange));
-        assert_eq!(super::candidates(&values, false), original::canonical_candidate_order_digest_v1(&values));
+        assert_eq!(
+            super::candidates(&values, true),
+            Err(CalibratedError::CandidateCountOutOfRange)
+        );
+        assert_eq!(
+            super::candidates(&values, false),
+            original::canonical_candidate_order_digest_v1(&values)
+        );
     }
 }
 
@@ -162,7 +218,10 @@ fn request_encoding_preserves_legacy_wide_values_and_historical_risk_view() {
                 }
                 for risk in [RiskClass::Low, RiskClass::Elevated, RiskClass::High] {
                     let before = value.clone();
-                    assert_eq!(super::request(&value, risk), original::canonical_request_digest_with_risk(&value, risk));
+                    assert_eq!(
+                        super::request(&value, risk),
+                        original::canonical_request_digest_with_risk(&value, risk)
+                    );
                     assert_eq!(value, before);
                 }
             }
@@ -170,7 +229,10 @@ fn request_encoding_preserves_legacy_wide_values_and_historical_risk_view() {
     }
     for count in [0, 129] {
         let value = request(count, 2);
-        assert_eq!(super::request(&value, RiskClass::High), original::canonical_request_digest_with_risk(&value, RiskClass::High));
+        assert_eq!(
+            super::request(&value, RiskClass::High),
+            original::canonical_request_digest_with_risk(&value, RiskClass::High)
+        );
     }
 }
 
@@ -185,8 +247,22 @@ fn receipt_stream_preserves_empty_duplicate_and_multi_chunk_lists() {
     for count in [0, 1, 128, 129, 1023, 1024, 1025, 2049, 65_536] {
         let items = vec![item.clone(); count];
         assert_eq!(
-            super::receipt(&value, &disposition, &items, ProbabilityQ32::ONE, ProbabilityQ32::ONE, RiskClass::High),
-            original::digest_receipt_with_risk(&value, &disposition, &items, ProbabilityQ32::ONE, ProbabilityQ32::ONE, RiskClass::High),
+            super::receipt(
+                &value,
+                &disposition,
+                &items,
+                ProbabilityQ32::ONE,
+                ProbabilityQ32::ONE,
+                RiskClass::High
+            ),
+            original::digest_receipt_with_risk(
+                &value,
+                &disposition,
+                &items,
+                ProbabilityQ32::ONE,
+                ProbabilityQ32::ONE,
+                RiskClass::High
+            ),
         );
     }
 }
@@ -207,8 +283,22 @@ fn receipt_encoding_covers_each_original_disposition_and_risk_variant() {
     for disposition in &dispositions {
         for risk in [RiskClass::Low, RiskClass::Elevated, RiskClass::High] {
             assert_eq!(
-                super::receipt(&value, disposition, &[], ProbabilityQ32::ZERO, ProbabilityQ32::ONE, risk),
-                original::digest_receipt_with_risk(&value, disposition, &[], ProbabilityQ32::ZERO, ProbabilityQ32::ONE, risk),
+                super::receipt(
+                    &value,
+                    disposition,
+                    &[],
+                    ProbabilityQ32::ZERO,
+                    ProbabilityQ32::ONE,
+                    risk
+                ),
+                original::digest_receipt_with_risk(
+                    &value,
+                    disposition,
+                    &[],
+                    ProbabilityQ32::ZERO,
+                    ProbabilityQ32::ONE,
+                    risk
+                ),
             );
         }
     }
@@ -221,12 +311,166 @@ fn nested_receipt_wrappers_preserve_original_domains_and_terminal_nul() {
     let historical = Digest32::from_array([3; 32]);
     assert_eq!(
         super::receipt_v2(request, historical),
-        Digest32::of_parts(&[b"hepta.intuition.calibrated-decision.v2", request.as_array(), historical.as_array()]),
+        Digest32::of_parts(&[
+            b"hepta.intuition.calibrated-decision.v2",
+            request.as_array(),
+            historical.as_array()
+        ]),
     );
     for forced in [false, true] {
         assert_eq!(
             super::receipt_v3(request, profile, historical, forced),
-            Digest32::of_parts(&[b"hepta.intuition.calibrated-decision.v3\0", request.as_array(), profile.as_array(), historical.as_array(), &[u8::from(forced)]]),
+            Digest32::of_parts(&[
+                b"hepta.intuition.calibrated-decision.v3\0",
+                request.as_array(),
+                profile.as_array(),
+                historical.as_array(),
+                &[u8::from(forced)]
+            ]),
+        );
+    }
+}
+
+mod original_production {
+    use super::AbstentionReasonV1;
+    use super::CalibratedIntuitionReceiptV1;
+    use super::CanonicalRiskRuleV1;
+    use super::Digest32;
+    use super::ProductionDispositionV1;
+    use super::ProductionPolicyError;
+    use super::ProductionSlowPathReasonV1;
+    use super::RiskClass;
+    use super::StableId;
+
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/production_push_production_disposition.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/production_push_id.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/production_risk_code.rs.txt"
+    ));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/production_risk_rule_code.rs.txt"
+    ));
+
+    pub(super) fn encode(
+        request_digest: Digest32,
+        profile_digest: Digest32,
+        legacy: &CalibratedIntuitionReceiptV1,
+        original_risk_class: RiskClass,
+        matched_risk_rule: CanonicalRiskRuleV1,
+        disposition: ProductionDispositionV1,
+    ) -> Result<Digest32, ProductionPolicyError> {
+        Ok(include!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../hia/tests/fixtures/intuition_encoding/original_production_expression.rs.txt"
+        )))
+    }
+}
+
+fn legacy_receipt(count: usize, length: usize) -> CalibratedIntuitionReceiptV1 {
+    CalibratedIntuitionReceiptV1 {
+        decision_id: id(length, 1),
+        disposition: CalibratedDispositionV1::Abstained(AbstentionReasonV1::NoLegalCandidate),
+        propensities: (0..count)
+            .map(|index| CalibratedCandidatePropensityV1 {
+                candidate_id: id(length, index),
+                probability: probability([0, 1, 1_u64 << 32][index % 3]),
+            })
+            .collect(),
+        abstain_probability: ProbabilityQ32::ONE,
+        slow_path_probability: ProbabilityQ32::ONE,
+        completeness_receipt_digest: Digest32::ZERO,
+        calibration_artifact_digest: Digest32::ZERO,
+        ood_artifact_digest: Digest32::ZERO,
+        receipt_digest: Digest32::from_array([3; 32]),
+        authority: codex_hepta_types::AuthorityPosture::DENY_ALL,
+    }
+}
+
+#[test]
+fn production_receipt_encoding_matches_exact_frozen_statement_block() {
+    let request_digest = Digest32::from_array([1; 32]);
+    let profile_digest = Digest32::from_array([2; 32]);
+    let dispositions = [
+        ProductionDispositionV1::Selected(id(1, 0)),
+        ProductionDispositionV1::Selected(id(128, 1)),
+        ProductionDispositionV1::SlowPath(ProductionSlowPathReasonV1::RequestHighRisk),
+        ProductionDispositionV1::SlowPath(ProductionSlowPathReasonV1::ProfileRiskRule),
+        ProductionDispositionV1::SlowPath(ProductionSlowPathReasonV1::OutOfDistribution),
+        ProductionDispositionV1::SlowPath(ProductionSlowPathReasonV1::LowConfidence),
+        ProductionDispositionV1::SlowPath(ProductionSlowPathReasonV1::Unsupported),
+        ProductionDispositionV1::Abstained(AbstentionReasonV1::NoLegalCandidate),
+        ProductionDispositionV1::Abstained(AbstentionReasonV1::RandomizedAbstain),
+    ];
+    for length in [1, 128] {
+        let legacy = legacy_receipt(128, length);
+        for risk in [RiskClass::Low, RiskClass::Elevated, RiskClass::High] {
+            for rule in [
+                CanonicalRiskRuleV1::HighOnlySlowPath,
+                CanonicalRiskRuleV1::ElevatedAndHighSlowPath,
+                CanonicalRiskRuleV1::AlwaysSlowPath,
+            ] {
+                for disposition in &dispositions {
+                    assert_eq!(
+                        super::production_receipt(
+                            request_digest,
+                            profile_digest,
+                            &legacy,
+                            risk,
+                            rule,
+                            disposition
+                        ),
+                        original_production::encode(
+                            request_digest,
+                            profile_digest,
+                            &legacy,
+                            risk,
+                            rule,
+                            disposition.clone()
+                        ),
+                    );
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn v2_v3_wrappers_match_exact_frozen_statement_blocks() {
+    let request_digest = Digest32::from_array([1; 32]);
+    let original_request_digest = request_digest;
+    let profile_digest = Digest32::from_array([2; 32]);
+    let legacy = legacy_receipt(0, 1);
+    let mut receipt = legacy.clone();
+    let expected = include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../hia/tests/fixtures/intuition_encoding/original_v2_expression.rs.txt"
+    ));
+    assert_eq!(
+        super::receipt_v2(request_digest, legacy.receipt_digest),
+        expected
+    );
+    for force_slow_path in [false, true] {
+        let mut receipt = legacy.clone();
+        let expected = include!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../hia/tests/fixtures/intuition_encoding/original_v3_expression.rs.txt"
+        ));
+        assert_eq!(
+            super::receipt_v3(
+                original_request_digest,
+                profile_digest,
+                legacy.receipt_digest,
+                force_slow_path
+            ),
+            expected
         );
     }
 }

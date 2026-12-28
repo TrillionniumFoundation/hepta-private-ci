@@ -45,7 +45,11 @@ impl Reader<'_> {
             return None;
         }
         self.number(length, 4)?;
-        self.range(source, offset.checked_add(8)?, usize::try_from(length).ok()?)
+        self.range(
+            source,
+            offset.checked_add(8)?,
+            usize::try_from(length).ok()?,
+        )
     }
 
     fn disposition(
