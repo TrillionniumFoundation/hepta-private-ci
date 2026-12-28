@@ -287,6 +287,7 @@ class FormatterScopeTests(unittest.TestCase):
             ),
             (),
         )
+
     def test_buildifier_inventory_keeps_experiment_records_out_of_starlark(self):
         sources = [
             "BUILD",
@@ -1260,7 +1261,6 @@ class FormatterScopeTests(unittest.TestCase):
                 bazel = [group for group in scoped if group.name == "Bazel/Starlark"]
                 self.assertEqual(len(bazel), 1)
                 self.assertEqual(list(bazel[0].commands[0].args[4:]), expected)
-
 
 
 if __name__ == "__main__":

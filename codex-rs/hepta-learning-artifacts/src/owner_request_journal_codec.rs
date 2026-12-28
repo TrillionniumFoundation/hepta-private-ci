@@ -162,7 +162,7 @@ impl ResultRecordV2 {
             return Err(OwnerJournalError::Corrupt);
         }
         let mut response = Vec::with_capacity(length);
-        for pair in fields[4].as_bytes().chunks_exact(2) {
+        for pair in fields[4].as_bytes().as_chunks::<2>().0 {
             response.push((nibble(pair[0])? << 4) | nibble(pair[1])?);
         }
         let record = Self {

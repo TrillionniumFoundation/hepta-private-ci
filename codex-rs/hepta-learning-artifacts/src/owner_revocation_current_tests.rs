@@ -305,7 +305,7 @@ fn revoke_publishes_real_current_propagates_ancestry_and_late_retry_never_rewind
     );
     let after = service.registry().snapshot();
     let before_retry = files(&directory.root);
-    let mut retry = request.clone();
+    let mut retry = request;
     retry.now = 31;
     assert_eq!(
         service

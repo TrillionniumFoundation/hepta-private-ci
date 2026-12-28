@@ -371,10 +371,13 @@ impl Fixture<'_> {
             .host
             .predict_published(&mut model, ledger, owner, &sensor, &action, OWNER_TIME)
             .await?;
-        let independent =
-            selected.with_current(owner.current_registry_view(OWNER_TIME)?, OWNER_TIME, |bytes| {
+        let independent = selected.with_current(
+            owner.current_registry_view(OWNER_TIME)?,
+            OWNER_TIME,
+            |bytes| {
                 LoadedTabularOperatorV1::from_pinned_payload(bytes, &pin)?.predict(&sensor, &action)
-            })??;
+            },
+        )??;
         assert_eq!(prediction, independent);
         assert!(prediction.learned && prediction.synthetic);
         assert_eq!(prediction.authority, AuthorityPosture::DENY_ALL);
@@ -606,7 +609,9 @@ async fn dataset_withdrawal_reopens_and_only_clean_reselection_restores_read() -
     );
     source.revalidate_shared_experience(&replay).await?;
     let mut consumed = false;
-    let refused = live.selected.with_current(revoked, OWNER_TIME, |_| consumed = true);
+    let refused = live
+        .selected
+        .with_current(revoked, OWNER_TIME, |_| consumed = true);
     assert!(matches!(
         refused,
         Err(art::PinnedCandidateLoadError::Ineligible)
@@ -672,7 +677,9 @@ async fn dataset_withdrawal_reopens_and_only_clean_reselection_restores_read() -
             art::ArtifactClosureError::WithdrawnDataset
         ))
     ));
-    let blocked = live.selected.with_current(reopened, OWNER_TIME, |_| consumed = true);
+    let blocked = live
+        .selected
+        .with_current(reopened, OWNER_TIME, |_| consumed = true);
     assert!(matches!(
         blocked,
         Err(art::PinnedCandidateLoadError::Unavailable)

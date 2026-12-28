@@ -357,7 +357,7 @@ fn decode_hex(value: &str) -> Result<Vec<u8>, ArtifactOwnerCapabilityError> {
         return Err(ArtifactOwnerCapabilityError::InvalidEncoding);
     }
     let mut output = Vec::with_capacity(value.len() / 2);
-    for pair in value.as_bytes().chunks_exact(2) {
+    for pair in value.as_bytes().as_chunks::<2>().0 {
         let high = decode_nibble(pair[0]).ok_or(ArtifactOwnerCapabilityError::InvalidEncoding)?;
         let low = decode_nibble(pair[1]).ok_or(ArtifactOwnerCapabilityError::InvalidEncoding)?;
         output.push((high << 4) | low);

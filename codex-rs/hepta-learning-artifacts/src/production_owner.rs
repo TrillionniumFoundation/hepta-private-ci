@@ -254,10 +254,10 @@ impl ArtifactWriteReceiptV1 {
                 self.path_digest.as_array(),
                 self.owner_id.as_str().as_bytes(),
                 self.host_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
                 self.observer_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
             ],
         )
@@ -324,10 +324,10 @@ impl ArtifactLoadReceiptV1 {
                 self.path_digest.as_array(),
                 self.owner_id.as_str().as_bytes(),
                 self.host_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
                 self.observer_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
             ],
         )
@@ -589,10 +589,10 @@ impl StateCommitReceiptV1 {
                 &self.sequence.get().to_be_bytes(),
                 self.owner_id.as_str().as_bytes(),
                 self.host_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
                 self.observer_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
             ],
         )
@@ -653,10 +653,10 @@ impl StateTombstoneReceiptV1 {
                 self.reason_digest.as_array(),
                 self.owner_id.as_str().as_bytes(),
                 self.host_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
                 self.observer_evidence_digest
-                    .map_or(Digest32::ZERO, |value| value)
+                    .unwrap_or(Digest32::ZERO)
                     .as_array(),
             ],
         )
