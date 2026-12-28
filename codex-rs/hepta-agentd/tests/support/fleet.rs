@@ -451,6 +451,7 @@ impl FleetHarness {
         previous_generation: u64,
     ) -> Result<(AgentdClient, HealthSnapshot)> {
         let deadline = Instant::now() + READY_TIMEOUT;
+        let mut next_diagnostic = Instant::now() + Duration::from_secs(/*secs*/ 5);
         loop {
             let report = self.supervisor.tick(Instant::now());
             ensure!(
@@ -459,6 +460,17 @@ impl FleetHarness {
                 report.faults
             );
             let snapshot = self.supervisor.snapshot(&agent.agent_id);
+            if Instant::now() >= next_diagnostic {
+                let diagnostics = readiness_diagnostics(
+                    snapshot.as_ref(),
+                    /*last_health*/ "not sampled before successor spawn",
+                );
+                eprintln!(
+                    "waiting for successor spawn for {}; {diagnostics}",
+                    agent.agent_id
+                );
+                next_diagnostic = Instant::now() + Duration::from_secs(/*secs*/ 5);
+            }
             if let Some(generation) = snapshot.as_ref().and_then(|value| value.spawn_generation)
                 && generation > previous_generation
             {
@@ -491,6 +503,7 @@ impl FleetHarness {
         control: &AgentdClient,
         deadline: Instant,
     ) -> Result<HealthSnapshot> {
+        let mut next_diagnostic = Instant::now() + Duration::from_secs(/*secs*/ 5);
         loop {
             let report = self.supervisor.tick(Instant::now());
             ensure!(
@@ -504,6 +517,11 @@ impl FleetHarness {
                 Ok(health) => format!("{health:?}"),
                 Err(error) => format!("{error:#}"),
             };
+            if Instant::now() >= next_diagnostic {
+                let diagnostics = readiness_diagnostics(snapshot.as_ref(), &last_health);
+                eprintln!("waiting for agent {agent_id} readiness; {diagnostics}");
+                next_diagnostic = Instant::now() + Duration::from_secs(/*secs*/ 5);
+            }
             // Inspect the completed tick: queued restarts may replace an exited
             // process in that same tick, and pending rollouts can still recover.
             if let Some(snapshot) = snapshot.as_ref()
