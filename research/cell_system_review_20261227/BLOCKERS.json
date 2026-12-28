@@ -92,11 +92,11 @@
       "status": "open"
     },
     {
-      "evidence": "continuation_r3_f8053/interval_endpoint_review_v1/RESULT_REVIEW.md",
+      "evidence": "continuation_r3_f8053/temporal_full_credit_v1/RESULT_REVIEW.md",
       "id": "full_HIA_training",
-      "result_or_exit": "Full 37212-parameter, two-layer 64-channel, seven-head forward is native; 8320 last-layer drive/time credit and full native matrix update are implemented. Update v1: 55 records, 22 update calls, 17 credit diagnostics, 2611141 bit comparisons. Independent interval execution proves 10 frozen positive-step objective decreases plus two zero identities.",
-      "scope": "Finite synthetic 16-event episodes and last-layer drive/time update. Full-parameter credit is next; production adoption, continuous all-parameter training, future-task gains and RSI remain open.",
-      "status": "partial_full_forward_last_layer_credit_and_bounded_native_update",
+      "result_or_exit": "All 37212-parameter finite-window native credit qualified: 13 valid and nine expected refusals; 1048801 exact integer words; 912 frozen finite-difference rows; 32/32 nontrivial blocks pass on both ordinary 16-event cases. Earlier last-layer update and 12-pair interval validation remain separately recorded.",
+      "scope": "Full finite-window credit on frozen synthetic inputs, not continuous training. Full active-coordinate update, actual worker adoption, future-task gains and RSI remain open.",
+      "status": "partial_full_forward_and_full_credit_qualified_full_active_update_pending",
       "previous_record": {
         "evidence": "review/ARCHITECTURE.md",
         "id": "full_HIA_training",
@@ -248,9 +248,9 @@
     {
       "evidence": "continuation_r3_f8053/rust_currentness_r3/DELIVERY_MANIFEST_R3.json",
       "id": "ordinary_learning_single_owner_and_typed_adoption",
-      "result_or_exit": "Real canonical Cell writer reached in R3; subsequent R6/R7 candidates bind authenticated NDU selection and held original Cell/NDU views. Scoped signed-learning validation through proposal append/anchor, ordinary outcome producer, typed adoption and cold next-use are still being connected.",
-      "scope": "R4–R7 source candidates are not counted as executed passes before their actual gate results. Old static descriptors and reopened journals do not close same-owner continuity.",
-      "status": "partial_original_cell_and_ndu_views_reviewed_full_queue_open",
+      "result_or_exit": "Real canonical Cell writer reached in R3; subsequent R6/R7 candidates bind authenticated NDU selection and held original Cell/NDU views. Scoped signed-learning validation through proposal append/anchor, ordinary outcome producer, typed adoption and cold next-use are still being connected. R8 V2 original-owner signed validation through proposal append/anchor has root source approval; 14 authored cases are pending actual integration gate. R9 real Parameter dequeue integration is being authored, with default process owner installation still open.",
+      "scope": "R4-R8 candidates are source reviewed, not counted as executed passes before actual gates. Existing R3 passes retain their original scope. No full ordinary-learning or production-deployment closure.",
+      "status": "partial_r8v2_source_approved_combined_gate_pending_real_queue_under_development",
       "previous_record": {
         "evidence": "review/ordinary_learning_slice/ORDINARY_LEARNING_SLICE_DESIGN.md",
         "id": "ordinary_learning_single_owner_and_typed_adoption",
@@ -282,9 +282,9 @@
     },
     {
       "id": "r4_temporary_storage_gate",
-      "status": "r4_v2_failed_fixture_temp_path_and_other_failures_under_diagnosis",
+      "status": "r4_v2_failed_preserved_v3_actual_agentd_gate_running",
       "evidence": "continuation_r3_f8053/credit_geometry_v1/R4_FAILED_GATE_ROOT_REVIEW.json",
-      "result_or_exit": "R4 v2 original Agentd JUnit independently parsed: 370 executed, 362 passed, four failures and four timeouts; six default skips are outside JUnit pass count. Three failures explicitly report OS122 QuotaExceeded. Dedicated socket fixture override approved; other failures remain under diagnosis.",
+      "result_or_exit": "R4 v2 original Agentd JUnit independently parsed: 370 executed, 362 passed, four failures and four timeouts; six default skips are outside JUnit pass count. Three failures explicitly report OS122 QuotaExceeded. Dedicated socket fixture override approved; other failures remain under diagnosis. R4 v3 uses both original fixture temp overrides and nextest test-threads 1 with all original per-test timeouts/assertions; Intelligence 107 actual passes and locked CLI build exit0 in 640.990s, version exit0. Agentd gate started 2026-12-28T03:34:02Z; final result pending.",
       "scope": "Actual failed run retained. Source/lock unchanged reported by builder. No new source gate pass or all-blockers closure.",
       "previous_record": {
         "id": "r4_temporary_storage_gate",
@@ -300,6 +300,13 @@
       "evidence": "continuation_r3_f8053/credit_geometry_v1/NDU_CREDIT_GEOMETRY.md",
       "result_or_exit": "Derived fixed-observation update subspace, conditional descent and quantization bound; exact 2D counterexample shows genuine scalar utility alone need not improve a frozen broadcast subspace. Full/native and local/NDU credit need semantic binding and matched-cost empirical calibration.",
       "scope": "Theorems hold under stated smoothness, linear mapping and error assumptions. No new learning experiment, seven trained cognitive modules, universal convergence or RSI result."
+    },
+    {
+      "id": "full_parameter_native_credit_qualification",
+      "status": "closed_for_two_frozen_native_profiles",
+      "evidence": "continuation_r3_f8053/temporal_full_credit_v1/RESULT_REVIEW.md",
+      "result_or_exit": "Original heads/all jobs exit0 with zero failed records. Per profile 22 calls, 13 valid, nine refusals and 1048801 exact words. Full profile 912 FD rows; both ordinary cases 32/32 nontrivial blocks pass. Root raw audit 2851176 assertions, 578721 common output words; full 246-file archive delivered.",
+      "scope": "Premeasurement design commit 2231448. Both runs are ROG after official Colab/Kaggle plan/readiness failures; no new Colab execution. Root audit replays 26 frozen integer references, adds zero scientific samples/native calls; not a third AD implementation or training/generalization/RSI proof."
     }
   ],
   "date": "2026-12-27",
@@ -330,5 +337,19 @@
     "r4_failed_junit_sha256": "532b72f8afa4ba617066192df05358be25b771f27d4240894beeeb4c024c4d46",
     "r4_read_only_review_job": "1a2baa3474b-49c7-32c0",
     "full_credit_science_result_received": false
+  },
+  "continuation_full_credit_v1": {
+    "premeasurement_commit": "22314480f689a5a986ea2bcd7c6f73f85e4c487c",
+    "implementation_commit": "7a51abb985f2051d79d1036647e51ef1192da6c7",
+    "heads_job": "1a2baaa5ad3-49c7-33cc",
+    "full_job": "1a2baabd143-49c7-3417",
+    "root_review_job": "1a2bab57108-49c7-355a",
+    "raw_archive_sha256": "031002b5e8d672367a4b7a74d8730c650299a76760f918f8fed4b49c4c58d7b7",
+    "raw_files": 246,
+    "new_native_calls": 44,
+    "root_review_new_native_calls": 0,
+    "root_review_new_scientific_samples": 0,
+    "actual_provider": "rog",
+    "full_active_update_executed": false
   }
 }
