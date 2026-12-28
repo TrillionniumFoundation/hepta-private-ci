@@ -66,6 +66,7 @@ impl Error for NativeAbiError {}
     feature = "tabular-grid-lookup",
     feature = "memory-candidate-admission",
     feature = "memory-engram-resource-budget",
+    feature = "memory-engram-expansion",
     feature = "memory-engram-confidence",
     feature = "memory-engram-sparse-select",
     feature = "memory-engram-active-confidence",
@@ -77,11 +78,13 @@ impl Error for NativeAbiError {}
     feature = "prompt-portfolio-selection",
     feature = "prompt-request-admission",
     feature = "prompt-local-shadow",
+    feature = "prompt-local-shadow-encoding",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
     feature = "inference-journal-budget",
     feature = "compact-capacity",
+    feature = "compact-retention",
     feature = "native-reserve-admission",
     feature = "native-dispatch-admission",
     feature = "native-event-admission",
@@ -135,6 +138,7 @@ impl Error for NativeAbiError {}
     feature = "binary64-affine",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
+    feature = "supervisor-lifecycle",
     feature = "app-thread-status",
     feature = "exec-noise-framing",
     feature = "automation-interval-math",
@@ -470,6 +474,11 @@ pub use learned_order::cognitive_learned_order;
 mod prompt_request_admission;
 #[cfg(feature = "prompt-request-admission")]
 pub use prompt_request_admission::prompt_request_admission;
+
+#[cfg(feature = "prompt-local-shadow-encoding")]
+mod prompt_local_shadow_encoding;
+#[cfg(feature = "prompt-local-shadow-encoding")]
+pub use prompt_local_shadow_encoding::prompt_local_shadow_encoding;
 
 #[cfg(feature = "prompt-portfolio-selection")]
 mod prompt_portfolio_selection;

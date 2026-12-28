@@ -5,6 +5,7 @@ does not build HIA or provide a host fallback for validation or selection.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -22,6 +23,8 @@ FIXTURE = HERE / "fixtures/prompt_local_shadow"
 REVISION = "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4"
 TREE = "17bea794b8fe9e3c3551036877563f9312558910"
 MODULE = "prompt_local_shadow"
+ENCODING_MODULE = "prompt_local_shadow_encoding"
+SHA2_CUSTODY = "HIA_PROMPT_LOCAL_SHADOW_SHA2_CUSTODY"
 
 
 def git(kind, spelling):
@@ -98,12 +101,66 @@ def frozen_sources(work, report):
     return oracle, files["lock"]
 
 
+def standard_dependencies(work, rustc, env, original_lock, report):
+    if SHA2_CUSTODY not in os.environ:
+        # Preserve the existing current-candidate, offline source producer.
+        return dependencies(work, rustc, env, original_lock, report,
+                            track=track, command=command)
+    if not os.environ[SHA2_CUSTODY]:
+        raise ValueError("an explicitly selected dependency custody directory is empty")
+    from intuition_request_admission_oracle import original_toolchain_snapshot
+    from prompt_local_shadow_encoding_dependency_custody import admit_sha2_custody
+    from prompt_local_shadow_encoding_oracle import FIXTURE as encoding_fixture, admit_originals
+
+    for name in (
+        "intuition_request_admission_cases.py", "intuition_request_admission_dependencies.py",
+        "intuition_request_admission_oracle.py", "prompt_local_shadow_encoding_cases.py",
+        "prompt_local_shadow_encoding_dependencies.py",
+        "prompt_local_shadow_encoding_dependency_custody.py", "prompt_local_shadow_encoding_oracle.py",
+    ):
+        track(report, HERE / name)
+    manifest = admit_originals(report)
+    if (encoding_fixture / "original_Cargo.lock").read_bytes() != original_lock:
+        raise ValueError("encoding and selection original dependency locks differ")
+    host = "x86_64-unknown-linux-gnu"
+    before = original_toolchain_snapshot(rustc, host, report, record_inputs=True)
+    before_path = work / "original-toolchain-before.json"
+    before_path.write_text(json.dumps(before, indent=2, sort_keys=True) + "\n")
+    report["original_toolchain"] = {"before": track(report, before_path), "unchanged": False}
+    # An explicit rejected custody input cannot enter the source-build branch.
+    sha2, directory = admit_sha2_custody(
+        Path(os.environ[SHA2_CUSTODY]), work, rustc, host, encoding_fixture, manifest, report,
+    )
+    rows = [track(report, path) for path in sorted(directory.iterdir())]
+    report["original_dependency_inputs"] = rows
+    return directory, sha2, rows
+
+
+def recheck_standard_toolchain(work, report):
+    if "original_toolchain" not in report:
+        return
+    from intuition_request_admission_oracle import original_toolchain_snapshot
+
+    before_row = report["original_toolchain"]["before"]
+    before = json.loads(Path(before_row["path"]).read_bytes())
+    after = original_toolchain_snapshot(
+        Path(before["compiler"]["path"]), before["host"], report, record_inputs=False,
+    )
+    after_path = work / "original-toolchain-after.json"
+    after_path.write_text(json.dumps(after, indent=2, sort_keys=True) + "\n")
+    report["original_toolchain"].update(
+        after=track(report, after_path), unchanged=before == after,
+    )
+    if before != after:
+        raise ValueError("the original compiler or complete standard library changed")
+
+
 def prepare(args, work, report):
     native = args.library_dir.resolve(strict=True)
     native_inputs(native / "network_host.so", ROOT / "hia/network_host.hepta",
                   args.build_profile, report)
     build = json.loads((native / "build.json").read_bytes())
-    assert MODULE in build["modules"]
+    assert {MODULE, ENCODING_MODULE} <= set(build["modules"])
     contract_path = ROOT / "hia/prompt_local_shadow.buffer_contract.json"
     track(report, contract_path)
     contract = json.loads(contract_path.read_bytes())
@@ -128,8 +185,7 @@ def prepare(args, work, report):
         track(report, HERE / name)
     rustc, env = compiler(args.rustc, work, report)
     oracle, original_lock = frozen_sources(work, report)
-    deps, sha2, dependency_inputs = dependencies(work, rustc, env, original_lock, report,
-                                                track=track, command=command)
+    deps, sha2, dependency_inputs = standard_dependencies(work, rustc, env, original_lock, report)
     libraries = []
     for filename, symbol in (("prompt_local_shadow.so", "f0"),
                              ("libcodex_hia_prompt_local_shadow.so", "codex_hia_prompt_local_shadow")):
@@ -180,8 +236,10 @@ def callers(spec, work, report, expected):
         copied.append(track(report, destination))
     bridge_source = ROOT / "codex-rs/utils/hia-native/src/lib.rs"
     archive = spec["native"] / "libcodex_hia_prompt_local_shadow.a"
+    encoding_archive = spec["native"] / "libcodex_hia_prompt_local_shadow_encoding.a"
     for path in (bridge_source, archive, ROOT / "codex-rs/utils/hia-native/src/borrowed.rs",
-                 ROOT / "codex-rs/utils/hia-native/src/prompt_local_shadow.rs"):
+                 ROOT / "codex-rs/utils/hia-native/src/prompt_local_shadow.rs", encoding_archive,
+                 ROOT / "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs"):
         track(report, path)
     results = {}
     for name, row in report["original_profiles"].items():
@@ -194,8 +252,10 @@ def callers(spec, work, report, expected):
                   "-L", "dependency=" + str(spec["deps"])]
         command(common + ["--crate-name", "codex_utils_hia_native", "--crate-type", "rlib",
                           "--cfg", 'feature="hia-native"', "--cfg", 'feature="prompt-local-shadow"',
+                          "--cfg", 'feature="prompt-local-shadow-encoding"',
                           bridge_source, "-L", "native=" + str(spec["native"]),
-                          "-l", "static=codex_hia_prompt_local_shadow", "-o", bridge],
+                          "-l", "static=codex_hia_prompt_local_shadow",
+                          "-l", "static=codex_hia_prompt_local_shadow_encoding", "-o", bridge],
                 work, "actual-bridge-" + name, report, spec["env"], 300)
         track(report, bridge)
         command(common + ["--crate-name", "prompt_local_shadow_actual_caller",
@@ -212,9 +272,11 @@ def callers(spec, work, report, expected):
                              complete_stream_bytes=len(expected),
                              complete_stream_sha256=hashlib.sha256(expected).hexdigest())
     report["actual_current_source"] = copied
+    report["actual_safe_caller_native_modules"] = [MODULE, ENCODING_MODULE]
     report["actual_safe_caller_profiles"] = results
     report["caller_scope"] = (
         "Complete current LocalShadow public entry and native adapter through the actual safe FFI bridge; "
+        "the selection and canonical-encoding features and their real static archives are both linked. "
         "two Rust profiles compare every full proposal including four original digests, authority and exact errors. "
         "Existing crate suites and added coordinated-reply corruption tests remain separate required owner gates.")
 
@@ -246,6 +308,7 @@ def run(args, execute):
                       traceback=traceback.format_exc())
     finally:
         try:
+            recheck_standard_toolchain(work, report)
             assert recheck_inputs(report) is True, "source or native input changed"
         except BaseException as error:
             report["input_recheck_failure"] = dict(error_type=type(error).__name__, error=str(error),

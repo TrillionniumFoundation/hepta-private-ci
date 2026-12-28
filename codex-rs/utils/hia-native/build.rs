@@ -116,6 +116,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_PROMPT_LOCAL_SHADOW").is_some() {
         link_native("prompt_local_shadow");
     }
+    if std::env::var_os("CARGO_FEATURE_PROMPT_LOCAL_SHADOW_ENCODING").is_some() {
+        link_native("prompt_local_shadow_encoding");
+    }
     if std::env::var_os("CARGO_FEATURE_KNOWLEDGE_QUERY_RULES").is_some() {
         link_native("knowledge_query_rules");
     }

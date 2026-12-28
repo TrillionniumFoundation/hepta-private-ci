@@ -40,6 +40,18 @@ OBJECTIVE_MEMORY_TURN_TESTS = (
 )
 
 
+# Exact post-f46 regressions reviewed in the current App source. These join the
+# complete original baseline; no test-name pattern is admitted.
+REVIEWED_RUNTIME_TESTS = (
+    "effective_plugin_change::tests::plugin_worker_shutdown_joins_pending_owner_before_returning",
+    "tests::objective_memory_runtime_binding_is_explicit_and_weak",
+    "thread_state::listener_shutdown_tests::shutdown_cancellation_keeps_the_drain_and_later_waiters_join_it",
+    "thread_state::listener_shutdown_tests::shutdown_joins_a_listener_waiting_with_thread_state_locked",
+    "thread_state::listener_shutdown_tests::shutdown_joins_listener_tasks_after_their_thread_entry_is_removed",
+    "thread_state::listener_shutdown_tests::shutdown_rejects_late_listener_registration_without_polling_it",
+)
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -61,7 +73,8 @@ def command_arguments():
 def new_ids(native):
     names = COMMON_KERNEL_TESTS + (NATIVE_KERNEL_TESTS if native else ())
     return sorted([[PACKAGE, "thread_status::kernel::tests::" + name] for name in names]
-                  + [[PACKAGE, name] for name in OBJECTIVE_MEMORY_TURN_TESTS])
+                  + [[PACKAGE, name]
+                     for name in OBJECTIVE_MEMORY_TURN_TESTS + REVIEWED_RUNTIME_TESTS])
 
 
 def identities_sha256(identities):

@@ -1,11 +1,13 @@
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
+#[cfg(not(feature = "hia-native"))]
 use codex_hepta_types::StableId;
 
 use super::LocalHardConstraint;
 use super::LocalPairInteraction;
 use super::LocalShadowInput;
 use super::LocalShadowSelection;
+#[cfg(not(feature = "hia-native"))]
 use crate::PromptCandidate;
 
 pub(super) struct ProposalDigestInput<'a> {
@@ -20,6 +22,7 @@ pub(super) struct ProposalDigestInput<'a> {
     pub(super) total_caller_supplied_gain: FixedQ32,
 }
 
+#[cfg(not(feature = "hia-native"))]
 pub(super) fn digest_candidate_input(
     input: &LocalShadowInput,
     total_candidate_count: u32,
@@ -43,6 +46,7 @@ pub(super) fn digest_candidate_input(
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(not(feature = "hia-native"))]
 pub(super) fn digest_interactions(interactions: &[LocalPairInteraction]) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.prompt-optimizer.local-shadow-interactions.v2");
@@ -60,6 +64,7 @@ pub(super) fn digest_interactions(interactions: &[LocalPairInteraction]) -> Dige
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(not(feature = "hia-native"))]
 pub(super) fn digest_hard_constraints(constraints: &[LocalHardConstraint]) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.prompt-optimizer.local-shadow-hard-constraints.v2");
@@ -95,6 +100,7 @@ pub(super) fn digest_hard_constraints(constraints: &[LocalHardConstraint]) -> Di
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(not(feature = "hia-native"))]
 pub(super) fn digest_proposal(parts: ProposalDigestInput<'_>) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.prompt-optimizer.local-shadow-proposal.v2");
@@ -132,6 +138,7 @@ pub(super) fn digest_proposal(parts: ProposalDigestInput<'_>) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn push_candidate(bytes: &mut Vec<u8>, candidate: &PromptCandidate) {
     push_id(bytes, &candidate.candidate_id);
     push_id(bytes, &candidate.factor_id);
@@ -144,8 +151,36 @@ fn push_candidate(bytes: &mut Vec<u8>, candidate: &PromptCandidate) {
     bytes.extend_from_slice(candidate.support_digest.as_array());
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
     let raw = value.as_str().as_bytes();
     bytes.extend_from_slice(&u32::try_from(raw.len()).unwrap_or(u32::MAX).to_be_bytes());
     bytes.extend_from_slice(raw);
+}
+
+#[cfg(feature = "hia-native")]
+#[path = "local_shadow_encoding.rs"]
+mod native;
+
+#[cfg(feature = "hia-native")]
+pub(super) fn digest_candidate_input(
+    input: &LocalShadowInput,
+    total_candidate_count: u32,
+) -> Digest32 {
+    native::digest_candidate_input(input, total_candidate_count)
+}
+
+#[cfg(feature = "hia-native")]
+pub(super) fn digest_interactions(interactions: &[LocalPairInteraction]) -> Digest32 {
+    native::digest_interactions(interactions)
+}
+
+#[cfg(feature = "hia-native")]
+pub(super) fn digest_hard_constraints(constraints: &[LocalHardConstraint]) -> Digest32 {
+    native::digest_hard_constraints(constraints)
+}
+
+#[cfg(feature = "hia-native")]
+pub(super) fn digest_proposal(parts: ProposalDigestInput<'_>) -> Digest32 {
+    native::digest_proposal(parts)
 }
