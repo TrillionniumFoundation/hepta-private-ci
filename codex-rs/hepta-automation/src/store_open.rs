@@ -93,7 +93,10 @@ pub(super) async fn validate_owner_metadata_before_migration(
         // Exact retained current SQL also emits 24/26/28; lineage::reconcile
         // requires their real successful SQL identities before accepting them.
         if singleton != 1
-            || !matches!(schema, 1..=16 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 30 | 31 | 33 | 39)
+            || !matches!(
+                schema,
+                1..=16 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 30 | 31 | 33 | 39
+            )
             || AgentId::parse(&owner).is_err()
         {
             return Err(AutomationError::Corrupt);

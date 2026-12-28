@@ -26,10 +26,10 @@ use crate::taskflow::verify_taskflow_store;
 
 #[path = "store_migration_lineage.rs"]
 mod lineage;
-#[path = "store_migration_profiles.rs"]
-mod migration_profiles;
 #[path = "store_listing.rs"]
 mod listing;
+#[path = "store_migration_profiles.rs"]
+mod migration_profiles;
 
 const AUTOMATION_DB_FILENAME: &str = "automation_1.sqlite3";
 const MAX_TASK_PAGE: usize = 1_024;
@@ -56,7 +56,8 @@ impl AutomationStore {
         .open_durable_evidence_pool(&path)
         .await
         .expect("original v25 database");
-        migration_profiles::original_effect_migrator().expect("original effect catalog")
+        migration_profiles::original_effect_migrator()
+            .expect("original effect catalog")
             .run_to(/*version*/ 25, &pool)
             .await
             .expect("actual current v25 catalog");
@@ -1303,9 +1304,12 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     verify_taskflow_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
-    crate::effect_dispatch_provider_receipt::verify_provider_receipts(pool, owner_agent_id.as_str())
-        .await
-        .map_err(map_taskflow_verify_error)?;
+    crate::effect_dispatch_provider_receipt::verify_provider_receipts(
+        pool,
+        owner_agent_id.as_str(),
+    )
+    .await
+    .map_err(map_taskflow_verify_error)?;
     crate::circuit_v2::verify_circuit_v2_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;

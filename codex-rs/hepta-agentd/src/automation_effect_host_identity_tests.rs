@@ -195,11 +195,11 @@ async fn host_provider_identity_legacy_http_queries_original_occurrence_and_reta
     let binding = intent.final_use_binding()?;
     let mut legacy = LegacyHttpDriver(AgentdAuthorizedEffectDriver {
         adapter: match &host.adapter {
-                EffectProvider::Adapter(adapter) => adapter.clone(),
-                EffectProvider::Hcsn(_) => panic!("HTTP fixture adapter"),
-            },
-            #[cfg(target_os = "linux")]
-            pq_lease: None,
+            EffectProvider::Adapter(adapter) => adapter.clone(),
+            EffectProvider::Hcsn(_) => panic!("HTTP fixture adapter"),
+        },
+        #[cfg(target_os = "linux")]
+        pq_lease: None,
         provider_scope: host.provider_scope.clone(),
         destination_id: host.destination_id.clone(),
         // Explicit legacy qualification uses no ordinary PQ owner boundary.

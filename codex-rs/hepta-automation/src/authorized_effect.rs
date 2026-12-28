@@ -1030,16 +1030,35 @@ impl AutomationStore {
         input: AuthorizedEffectExecutionInput<'_>,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         let AuthorizedEffectExecutionInput {
-            intent, wire_payload, fence, signed_grant, expected_binding, command_id, now_ms,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            now_ms,
         } = input;
         self.execute_original_authorized_taskflow_effect_with_time(
-            authority, driver, intent, wire_payload, fence, signed_grant, expected_binding,
-            command_id, crate::taskflow_clock_effect::EffectDispatchTime::Caller(now_ms),
-        ).await
+            authority,
+            driver,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            crate::taskflow_clock_effect::EffectDispatchTime::Caller(now_ms),
+        )
+        .await
     }
 
-    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
-    pub(crate) async fn execute_original_authorized_taskflow_effect_with_time<D: AuthorizedEffectDriver>(
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect and owner bindings stay explicit"
+    )]
+    pub(crate) async fn execute_original_authorized_taskflow_effect_with_time<
+        D: AuthorizedEffectDriver,
+    >(
         &self,
         authority: &FinalUseAuthority,
         driver: &mut D,
@@ -1052,9 +1071,19 @@ impl AutomationStore {
         time: crate::taskflow_clock_effect::EffectDispatchTime<'_>,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         self.execute_authorized_taskflow_effect_with_time_and_retention(
-            authority, driver, intent, wire_payload, fence, signed_grant, expected_binding,
-            command_id, time, EffectWireRetention::RetainExact, true,
-        ).await
+            authority,
+            driver,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            time,
+            EffectWireRetention::RetainExact,
+            true,
+        )
+        .await
     }
 
     pub(crate) async fn execute_authorized_taskflow_effect_with_retention<
@@ -1194,8 +1223,10 @@ impl AutomationStore {
             .effect_dispatch_attempt(&intent.run_id, &intent.step_id, intent.attempt)
             .await?
         {
-            if exact_recovery && (existing.recovery_material_profile != 1
-                || existing.wire_payload.as_deref() != Some(wire_payload)) {
+            if exact_recovery
+                && (existing.recovery_material_profile != 1
+                    || existing.wire_payload.as_deref() != Some(wire_payload))
+            {
                 return Err(AuthorizedEffectError::BindingMismatch);
             }
             ensure_attempt_binding(
@@ -1219,7 +1250,10 @@ impl AutomationStore {
 
         let provider_effect_key = if exact_recovery {
             let proposed = driver.recovery_key(self.taskflow_owner_agent_id(), intent)?;
-            Some(self.select_effect_dispatch_key(intent, wire_payload, proposed).await?)
+            Some(
+                self.select_effect_dispatch_key(intent, wire_payload, proposed)
+                    .await?,
+            )
         } else {
             driver.provider_effect_key(intent)?
         };
@@ -1239,14 +1273,27 @@ impl AutomationStore {
         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
         let start = if exact_recovery {
             self.begin_original_effect_dispatch_attempt_with_time(
-                &intent.run_id, &intent.step_id, intent.attempt, fence, &intent_digest,
-                payload_digest, provider_effect_key.as_ref().ok_or(AuthorizedEffectError::BindingMismatch)?, wire_payload, &binding_digest,
-                &expected_binding.destination_id, signed_grant.grant.authority_epoch,
-                &signed_grant.grant.grant_id, &nonce_digest, command_id, time,
-            ).await?
+                &intent.run_id,
+                &intent.step_id,
+                intent.attempt,
+                fence,
+                &intent_digest,
+                payload_digest,
+                provider_effect_key
+                    .as_ref()
+                    .ok_or(AuthorizedEffectError::BindingMismatch)?,
+                wire_payload,
+                &binding_digest,
+                &expected_binding.destination_id,
+                signed_grant.grant.authority_epoch,
+                &signed_grant.grant.grant_id,
+                &nonce_digest,
+                command_id,
+                time,
+            )
+            .await?
         } else {
-            self
-            .begin_effect_dispatch_attempt_with_time(
+            self.begin_effect_dispatch_attempt_with_time(
                 &intent.run_id,
                 &intent.step_id,
                 intent.attempt,
@@ -1366,7 +1413,10 @@ impl AutomationStore {
                 provider.outcome.ledger_kind(),
                 &provider.receipt_digest,
                 time.observe_after(durable.started_at_ms)?,
-                provider.provider_ack.as_ref().map(|ack| (ack, ProviderEffectAckSource::DispatchResponse)),
+                provider
+                    .provider_ack
+                    .as_ref()
+                    .map(|ack| (ack, ProviderEffectAckSource::DispatchResponse)),
             )
             .await?;
         match self.settle_effect_dispatch_attempt(&durable, fence).await? {
@@ -1472,29 +1522,59 @@ impl AutomationStore {
         time: crate::taskflow_clock_effect::EffectDispatchTime<'_>,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         self.execute_authorized_taskflow_effect_async_with_time_and_profile(
-            authority, driver, intent, wire_payload, fence, signed_grant, expected_binding,
-            command_id, time, false,
-        ).await
+            authority,
+            driver,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            time,
+            false,
+        )
+        .await
     }
 
     /// Async exact-recovery entry with the same run-wide admission and final-use fence.
-    pub async fn execute_original_authorized_taskflow_effect_async<D: AsyncAuthorizedEffectDriver>(
+    pub async fn execute_original_authorized_taskflow_effect_async<
+        D: AsyncAuthorizedEffectDriver,
+    >(
         &self,
         authority: &FinalUseAuthority,
         driver: &mut D,
         input: AuthorizedEffectExecutionInput<'_>,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         let AuthorizedEffectExecutionInput {
-            intent, wire_payload, fence, signed_grant, expected_binding, command_id, now_ms,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            now_ms,
         } = input;
         self.execute_original_authorized_taskflow_effect_async_with_time(
-            authority, driver, intent, wire_payload, fence, signed_grant, expected_binding,
-            command_id, crate::taskflow_clock_effect::EffectDispatchTime::Caller(now_ms),
-        ).await
+            authority,
+            driver,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            crate::taskflow_clock_effect::EffectDispatchTime::Caller(now_ms),
+        )
+        .await
     }
 
-    #[allow(clippy::too_many_arguments, reason = "original signed effect and owner bindings stay explicit")]
-    pub(crate) async fn execute_original_authorized_taskflow_effect_async_with_time<D: AsyncAuthorizedEffectDriver>(
+    #[allow(
+        clippy::too_many_arguments,
+        reason = "original signed effect and owner bindings stay explicit"
+    )]
+    pub(crate) async fn execute_original_authorized_taskflow_effect_async_with_time<
+        D: AsyncAuthorizedEffectDriver,
+    >(
         &self,
         authority: &FinalUseAuthority,
         driver: &mut D,
@@ -1507,9 +1587,18 @@ impl AutomationStore {
         time: crate::taskflow_clock_effect::EffectDispatchTime<'_>,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         self.execute_authorized_taskflow_effect_async_with_time_and_profile(
-            authority, driver, intent, wire_payload, fence, signed_grant, expected_binding,
-            command_id, time, true,
-        ).await
+            authority,
+            driver,
+            intent,
+            wire_payload,
+            fence,
+            signed_grant,
+            expected_binding,
+            command_id,
+            time,
+            true,
+        )
+        .await
     }
 
     #[allow(
@@ -1533,10 +1622,14 @@ impl AutomationStore {
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
         time.validate_request(&intent.run_id, fence)?;
         let mut provider_intent = if exact_recovery {
-            crate::effect_dispatch_wire::validate_retained_wire(&intent.payload_digest, wire_payload)?;
+            crate::effect_dispatch_wire::validate_retained_wire(
+                &intent.payload_digest,
+                wire_payload,
+            )?;
             original_provider_effect_intent(self.taskflow_owner_agent_id(), intent, wire_payload)?
         } else {
-            self.taskflow_provider_effect_intent(intent, wire_payload).await?
+            self.taskflow_provider_effect_intent(intent, wire_payload)
+                .await?
         };
         let operation_intent = intent.operation_intent_v1()?;
         let intent_digest = intent.digest()?;
@@ -1572,8 +1665,10 @@ impl AutomationStore {
             .effect_dispatch_attempt(&intent.run_id, &intent.step_id, intent.attempt)
             .await?
         {
-            if exact_recovery && (existing.recovery_material_profile != 1
-                || existing.wire_payload.as_deref() != Some(wire_payload)) {
+            if exact_recovery
+                && (existing.recovery_material_profile != 1
+                    || existing.wire_payload.as_deref() != Some(wire_payload))
+            {
                 return Err(AuthorizedEffectError::BindingMismatch);
             }
             ensure_attempt_binding(
@@ -1596,7 +1691,9 @@ impl AutomationStore {
         }
 
         if exact_recovery {
-            provider_intent.key = self.select_effect_dispatch_key(intent, wire_payload, provider_intent.key).await?;
+            provider_intent.key = self
+                .select_effect_dispatch_key(intent, wire_payload, provider_intent.key)
+                .await?;
         }
         // Historical reads and recovery stay available after lease expiry.
         // Fresh contact requires a live run before consuming its final-use grant.
@@ -1614,14 +1711,25 @@ impl AutomationStore {
         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
         let start = if exact_recovery {
             self.begin_original_effect_dispatch_attempt_with_time(
-                &intent.run_id, &intent.step_id, intent.attempt, fence, &intent_digest,
-                payload_digest, &provider_intent.key, wire_payload, &binding_digest,
-                &expected_binding.destination_id, signed_grant.grant.authority_epoch,
-                &signed_grant.grant.grant_id, &nonce_digest, command_id, time,
-            ).await?
+                &intent.run_id,
+                &intent.step_id,
+                intent.attempt,
+                fence,
+                &intent_digest,
+                payload_digest,
+                &provider_intent.key,
+                wire_payload,
+                &binding_digest,
+                &expected_binding.destination_id,
+                signed_grant.grant.authority_epoch,
+                &signed_grant.grant.grant_id,
+                &nonce_digest,
+                command_id,
+                time,
+            )
+            .await?
         } else {
-            self
-            .begin_effect_dispatch_attempt_with_time(
+            self.begin_effect_dispatch_attempt_with_time(
                 &intent.run_id,
                 &intent.step_id,
                 intent.attempt,
@@ -1740,7 +1848,10 @@ impl AutomationStore {
                 provider.outcome.ledger_kind(),
                 &provider.receipt_digest,
                 time.observe_after(durable.started_at_ms)?,
-                provider.provider_ack.as_ref().map(|ack| (ack, ProviderEffectAckSource::DispatchResponse)),
+                provider
+                    .provider_ack
+                    .as_ref()
+                    .map(|ack| (ack, ProviderEffectAckSource::DispatchResponse)),
             )
             .await?;
         match self.settle_effect_dispatch_attempt(&durable, fence).await? {

@@ -835,7 +835,8 @@ impl AutomationStore {
 
         if current.recovery_material_profile != 0 {
             return Err(TaskFlowError::Conflict(
-                "exact-recovery evidence requires its immutable fence and typed provider receipt".to_string(),
+                "exact-recovery evidence requires its immutable fence and typed provider receipt"
+                    .to_string(),
             ));
         }
         if let Some(observation) = &current.observation {
