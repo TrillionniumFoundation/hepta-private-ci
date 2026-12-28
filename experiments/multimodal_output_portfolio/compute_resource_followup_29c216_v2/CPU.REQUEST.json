@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import json,os,time,resource,signal\nresource.setrlimit(resource.RLIMIT_CPU,(5,7))\nresource.setrlimit(resource.RLIMIT_AS,(134217728,134217728))\nsignal.alarm(15)\ndef read():\n with open('/proc/stat') as f: lines=f.read().splitlines()\n return {x[0]:[int(n) for n in x[1:]] for line in lines if (x:=line.split()) and x[0].startswith('cpu')}\na=read();start=time.monotonic();time.sleep(0.5);b=read();elapsed=time.monotonic()-start\nrows=[]\nfor name in sorted(set(a)&set(b)):\n d=[y-x for x,y in zip(a[name],b[name])];total=sum(d[:8]);idle=d[3]+d[4]\n rows.append({'cpu':name,'delta_ticks':d,'total_ticks':total,'idle_plus_iowait_ticks':idle,'busy_fraction':None if not total else (total-idle)/total})\nprint(json.dumps({'scope':'read-only aggregate scheduling observation; no process arguments or credentials','affinity':sorted(os.sched_getaffinity(0)),'elapsed_seconds':elapsed,'load_average':os.getloadavg(),'rows':rows}),flush=True)\n"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "idempotency_key": "ndu-rogscheduler-observation-29c21622-v1",
+  "timeout_seconds": 30,
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}
