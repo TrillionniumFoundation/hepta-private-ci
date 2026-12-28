@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.hcsn.latest-main-result-crosscheck.v1",
+  "source_commit": "a09f6a410113eea200c5d4651d1c61d8dc7e0fea",
+  "source_files": [
+    {
+      "path": "BUDGET_CONTROLLER_RESULTS.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/research/hcsn_foundation_20261227/BUDGET_CONTROLLER_RESULTS.md",
+      "git_blob_sha": "12bfcd68f6e21f668e769394b0ab20aa663f4d5a"
+    },
+    {
+      "path": "budget_controller_result.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/research/hcsn_foundation_20261227/results/budget_controller_result.json",
+      "git_blob_sha": "ac8e7d7df5c1214249dad8a98fed753f717be4b1"
+    },
+    {
+      "path": "INDEPENDENT_ARCHITECTURE_VERDICT.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a09f6a410113eea200c5d4651d1c61d8dc7e0fea/research/hcsn_foundation_20261227/INDEPENDENT_ARCHITECTURE_VERDICT.md",
+      "git_blob_sha": "0ca8415165478977130bb33276e1eef1b5457218"
+    }
+  ],
+  "all_source_git_blobs_verified": true,
+  "local_action": "Arithmetic and source consistency review; no rerun of original scientific experiment",
+  "paired_zero_comparison": {
+    "available": true,
+    "candidate": "budget_constant_horizon",
+    "cost_difference_by_seed": {
+      "62027101": -0.03470942972233373,
+      "62027102": 0.06899110708608519,
+      "62027103": 0.057673574984503456,
+      "62027104": 0.03133274197973107,
+      "62027105": -0.13502748913892618,
+      "62027106": 0.008815721790755376,
+      "62027107": 0.03384398830248268,
+      "62027108": 0.016852955815818804,
+      "62027109": -0.09088549870848413,
+      "62027110": 0.029890949224243152,
+      "62027111": 0.038224598214544395,
+      "62027112": 0.022079066866720606,
+      "62027113": -0.20267608986193106,
+      "62027114": 0.0476918636782791,
+      "62027115": 0.0601936890439215,
+      "62027116": 0.033538383414442485
+    },
+    "interpretation": "descriptive paired finite-population comparison; no tuned winner or significance claim",
+    "losses": 12,
+    "mean_cost_difference": -0.0008856166893842065,
+    "median_cost_difference": 0.03061184560198711,
+    "reference": "zero",
+    "ties": 0,
+    "wins": 4
+  },
+  "arm_means": {
+    "budget_constant_horizon": 0.168090669640927,
+    "observed_pd": 0.254935950792767,
+    "paced_pd": 0.21247154954294195,
+    "parent_compact": 0.1971743126788611,
+    "zero": 0.1689762863303112
+  },
+  "quality_gate": "none; all fixed-population costs and paired positive/negative differences are retained",
+  "unchanged_external_hcsn_refs": [
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Hepta/git/ref/heads/research/hcsn-projection-v154-5177",
+      "response": {
+        "ref": "refs/heads/research/hcsn-projection-v154-5177",
+        "node_id": "REF_kwDOVVyclNoALXJlZnMvaGVhZHMvcmVzZWFyY2gvaGNzbi1wcm9qZWN0aW9uLXYxNTQtNTE3Nw",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Hepta/git/refs/heads/research/hcsn-projection-v154-5177",
+        "object": {
+          "sha": "da1756d9ee9a7b60e6418c8b63ab43edc07a093d",
+          "type": "commit",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/Hepta/git/commits/da1756d9ee9a7b60e6418c8b63ab43edc07a093d"
+        }
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/ref/heads/codex/wsp-smallhcsn-standalone-context-20261205-30796",
+      "response": {
+        "ref": "refs/heads/codex/wsp-smallhcsn-standalone-context-20261205-30796",
+        "node_id": "REF_kwDOU4ANVdoAQHJlZnMvaGVhZHMvY29kZXgvd3NwLXNtYWxsaGNzbi1zdGFuZGFsb25lLWNvbnRleHQtMjAyNjEyMDUtMzA3OTY",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/refs/heads/codex/wsp-smallhcsn-standalone-context-20261205-30796",
+        "object": {
+          "sha": "9a799f27f0a0880edba0ed117d3bfb7e07c2ec3e",
+          "type": "commit",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/git/commits/9a799f27f0a0880edba0ed117d3bfb7e07c2ec3e"
+        }
+      }
+    }
+  ],
+  "conclusion": "The small mean gain versus zero action does not close robust utility across target families. The R2 declared two-state task is a different experiment and does not repair this result."
+}
