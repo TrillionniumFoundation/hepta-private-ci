@@ -1,0 +1,16 @@
+--- V1/source/gain_columns.py
++++ V1R1/source/gain_columns.py
+@@ -44,9 +44,11 @@
+             "parent_raw_bar": owned(raw_previous[m]), "parent_output_bar": owned(out_previous[m]),
+             "dot_terms": tuple(terms), "gain_bar": float(gain_bar[m]),
+             "duration_term": duration_terms[-1]})
++        def reverse_candidate(base, packet, source, candidate, bar):
++            return h2_raw.candidate_raw_pullback(base, packet, source, candidate, bar, retain=retain)
+         result = call(retain, label + ".candidate.%d" % m,
+-            h2_raw.candidate_raw_pullback, live["base"], live["packet"],
+-            parent["composed"], live["candidates"][m], owned(candidate_bar), retain=retain)
++            reverse_candidate, live["base"], live["packet"],
++            parent["composed"], live["candidates"][m], owned(candidate_bar))
+         locals_.append(result)
+         features += result["features"]
+     rp = call(retain, label + ".once_readout", readout.pullback,
