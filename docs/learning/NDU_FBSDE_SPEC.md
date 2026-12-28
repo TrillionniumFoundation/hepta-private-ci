@@ -524,6 +524,184 @@ These are exact reference identities and failure-semantics checks; the condition
 sampler assumptions, real costs, real encoder data, learned critic error and full
 multimodal training results remain separate implementation obligations.
 
+#### Clock credit and the complete fixed-policy gradient
+
+The mean sensitivity above holds the clock and the conditional law fixed.
+A shared encoder or control parameter can also change the complete transition
+kernel, the clock, and terminal task utility. The following construction includes
+all three derivatives in the same finite public-state DAG.
+
+Fix differentiable normalized kernels \(P_{vw}(\theta)\), terminal utilities
+\(g_w(\theta)\in[-4,0]\), and \(E_v(\theta)=e^{\kappa_v(\theta)}\ge1\).
+The graph and positive support are fixed in a neighborhood of the parameter.
+Write \(m_v=\sum_wP_{vw}J_w\) and \(J_v=\Phi_{E_v}(m_v)\).
+These derivatives refer to the declared continuous model. The original
+terminal net cost is included once in \(g\); its location is not changed.
+
+**Bounded clock credit.** Put \(p=-m/4\), \(s=p+(1-p)/E\), and
+\(q=p/s=-\Phi_E(m)/4\). Direct differentiation yields
+
+$$
+\partial_\kappa\Phi_E(m)=E\partial_E\Phi_E(m)=-4q(1-q).
+$$
+
+Generate two independent complete value factories with final outcomes
+\(Y_1,Y_2\sim\operatorname{Bern}(q)\), and set
+\(D=-2\,\mathbf1_{\{Y_1\ne Y_2\}}\). With \(h=q(1-q)\),
+
+$$
+\mathbb ED=-4h,\qquad \mathbb ED^2=8h\le2,\qquad
+\operatorname{Var}(D)=8h-16h^2\le1.
+$$
+
+The output is bounded; the total sampling work remains random. At \(E=1\)
+the clock derivative is the right derivative within the admitted domain.
+The first factory's stopping time \(T_1\) is independent of its final \(Y_1\).
+Independence of the second factory therefore gives
+
+$$
+C=\frac{T_1(T_1+1)}{2E}\ \perp\ D,\qquad
+\mathbb EC=\chi,\qquad \mathbb EC^2\le6\chi^2\le6E^2.
+$$
+
+Here \(T_1\) counts top-level factory trials. It is not the recursive leaf-work
+count, which can be correlated with the final outcome.
+
+**Recursive gradient.** Let
+\(\ell_{vw}=\nabla_\theta\log P_{vw}\) and \(k_v=\nabla_\theta\kappa_v\).
+At a terminal use \(G_w=\nabla g_w\), or an integrable unbiased derivative oracle.
+At a nonterminal, independently of both complete factories, draw \(W\sim P_v\).
+Obtain a child gradient \(G_W\) and a fresh child value coin \(Z_W=-4Y_W\).
+Then return
+
+$$
+S_v=G_W+Z_W\ell_{vW},\qquad
+G_v=C_vS_v+D_vk_v.
+$$
+
+The seed \(S_v\) is independent of \((C_v,D_v)\). Conditional independence of
+\(G_W\) and \(Z_W\) is required for the exact second-moment formula below;
+linearity makes it unnecessary for the first-moment identity. Reverse induction
+and \(\sum_w\nabla P_{vw}=0\) give
+
+$$
+\mathbb EG_v
+=\chi_v\left[\sum_wP_{vw}\nabla J_w+
+             \sum_w(\nabla P_{vw})J_w\right]
+ -4q_v(1-q_v)\nabla\kappa_v
+=\nabla J_v.
+$$
+
+This vector identity accumulates every use of a shared parameter, including a
+shared terminal. Computing deterministic moments once per DAG node is valid;
+reusing a sampled result as a fresh independent draw is a different algorithm.
+The kernel must be the complete normalized conditional law. An actor score or a
+task-head posterior does not supply a missing physical-law derivative.
+Changing support needs a separate derivative representation.
+
+**Integrability and variance.** In Euclidean norm, sufficient bounds for
+\(M_v\ge\mathbb E\|G_v\|\) and \(V_v\ge\mathbb E\|G_v\|^2\) are
+
+$$
+\begin{aligned}
+M_v&=E_v\sum_wP_{vw}M_w+
+     4E_v\sum_wP_{vw}\|\ell_{vw}\|+\|k_v\|,\\
+V_v&=24E_v^2\sum_wP_{vw}V_w+
+     384E_v^2\sum_wP_{vw}\|\ell_{vw}\|^2+4\|k_v\|^2.
+\end{aligned}
+$$
+
+For deterministic terminal derivatives use \(M_w=\|\nabla g_w\|\) and
+\(V_w=\|\nabla g_w\|^2\). The first bound uses
+\(\mathbb EC\le E\), \(|Z|\le4\), and \(\mathbb E|D|\le1\).
+For the second, apply \(\|a+b\|^2\le2\|a\|^2+2\|b\|^2\) twice and use the
+independence of \(C\) and \(S\), \(\mathbb EC^2\le6E^2\), and
+\(\mathbb ED^2\le2\). A finite DAG with finite admitted scores and derivatives
+then gives finite first and second moments by reverse induction.
+
+For scalar parameters and conditionally independent child gradient/value calls,
+
+$$
+\begin{aligned}
+\mathbb ES_v^2
+ &=\sum_wP_{vw}\left[
+     \mathbb EG_w^2+2\ell_{vw}(\mathbb EG_w)J_w+
+     \ell_{vw}^2(-4J_w)\right],\\
+\mathbb EG_v^2
+ &=\mathbb EC_v^2\,\mathbb ES_v^2+
+   2\chi_v(\mathbb ES_v)(\mathbb ED_v)\kappa'_v+
+   (\mathbb ED_v^2)(\kappa'_v)^2.
+\end{aligned}
+$$
+
+The cross term is present because both terms estimate derivatives of the same
+utility. The formula uses \(Z_w^2=-4Z_w\), independence of \(S_v\) from the
+two factories, and independence of \(C_v\) and \(D_v\).
+
+**Explicit work and a biased finite-budget alternative.** Count each terminal
+value or derivative oracle request as one. Expected value-factory work \(L\)
+and gradient work \(H\) satisfy
+
+$$
+L_{\rm leaf}=H_{\rm leaf}=1,\qquad
+L_v=\frac{\sum_wP_{vw}L_w}{s_v},\qquad
+H_v=2L_v+\sum_wP_{vw}(H_w+L_w).
+$$
+
+Two complete value factories provide \(C,D\); the independent seed requires
+one child derivative and one child value call. Kernel draws, gate draws,
+arithmetic, storage, physical fees and elapsed time need additional accounting.
+This \(H\) is a terminal-request expectation, not a total compute bound.
+
+Let \(N\) be the uncapped algorithm's integer terminal-request count. Couple
+an attempt stopped before request \(B+1\) to the same original draws.
+For a separately declared zero-imputed approximation
+\(G_B=G\,\mathbf1_{\{N\le B\}}\), Cauchy-Schwarz and Markov give
+
+$$
+\|\mathbb EG_B-\nabla J_{\rm root}\|^2
+\le V_{\rm root}\Pr(N>B)
+\le V_{\rm root}\min\!\left(1,\frac{H_{\rm root}}{B+1}\right).
+$$
+
+No independence of \(G\) and \(N\) is assumed. This approximation is biased;
+conditioning on completed attempts would define another estimator.
+The exact factory retains its existing CENSORED result with no numeric estimate.
+This bound alone does not establish that a proposed finite step improves utility.
+
+**Executed reference.** The immutable new source was independently reviewed
+and evaluated once in V8:
+[clock and DAG reference](../../experiments/multimodal_output_portfolio/riccati_clock_dag_reference.cjs)
+and its [complete actual result](../../experiments/multimodal_output_portfolio/riccati_clock_dag_reference.actual.json).
+
+The run passed 167 exact rational assertions across twelve clock profiles and
+three six-node DAG parameter settings. It checked the clock mean and moments,
+the mixed \(CD\) moment using a finite stopping-time prefix plus its analytic
+tail, the complete gradient against independent forward-dual differentiation,
+and scalar second moments against the sufficient bounds. Each parameter setting
+detected omission of law, clock and terminal credit separately. Fifteen budget
+rows are analytic censoring/bias bounds; no capped sampler was executed.
+
+At the middle setting, the exact root gradient was
+\(-131893928/272395805\). Omitting law credit gave
+\(-63991964/272395805\); omitting clock credit gave
+\(-36161596/272395805\); omitting terminal credit gave
+\(-163634296/272395805\). These are counterexamples to dropping any of the
+three terms, not estimates from repeated stochastic training.
+
+The actual accounting retained 4,741 completed rational constructions,
+49,135 integer operations, 88,500 integer comparisons, 27,421 GCD iterations,
+and a maximum observed integer width of 381 bits. The single 125 ms V8
+observation is provenance, not a performance comparison. No prior reference,
+RNG, model, native program, optimizer or cloud job was invoked.
+
+The theorem assumes fresh repeatable conditional draws and an exact known
+\(\operatorname{Bern}(1/E)\) gate. It supplies a fixed feasible-policy gradient.
+Real encoder learning additionally needs the corresponding parameter/tape
+interface, complete-law and clock derivatives, data lineage, and a measured
+finite update. Quantized deployment and unresolved maximum-policy ties retain
+their separate analysis and acceptance requirements.
+
 #### Conditioning order and deployment can change the sign
 
 Keep conditional averaging at the original node. With $E=2$ and $F=-4,0$ with equal probabilities,
