@@ -86,14 +86,14 @@ mod attempt_tests;
 #[path = "client_tests/mod.rs"]
 mod client_tests;
 #[cfg(test)]
-#[path = "host_tests.rs"]
-mod host_tests;
-#[cfg(test)]
 #[path = "host_atomicity_tests.rs"]
 mod host_atomicity_tests;
 #[cfg(test)]
 #[path = "host_terminal_tests.rs"]
 mod host_terminal_tests;
+#[cfg(test)]
+#[path = "host_tests.rs"]
+mod host_tests;
 #[cfg(test)]
 mod tests;
 

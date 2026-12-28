@@ -10,7 +10,10 @@ use codex_hepta_types::Generation;
 
 #[path = "support/qualified_owner.rs"]
 mod support;
-use support::{Fixture, hash, id, wall_micros};
+use support::Fixture;
+use support::hash;
+use support::id;
+use support::wall_micros;
 
 fn request(
     receipt: &DatasetSnapshotReceiptV3,
@@ -102,7 +105,10 @@ fn default_public_request_reaches_qualified_fit_publication_and_selected_predict
     let candidate = qualified::fit_tabular_final_use_v1(capability, &witness, &witness)
         .expect("single-use public capability consumed by the real fitter");
     let publication = candidate.publication_view();
-    assert_eq!(publication.dataset_digest(), receipt.snapshot.dataset_digest);
+    assert_eq!(
+        publication.dataset_digest(),
+        receipt.snapshot.dataset_digest
+    );
     assert!(publication.published_at_unix_micros() >= observed);
     assert!(!publication.payload().is_empty());
     let selected_at = wall_micros().max(publication.published_at_unix_micros());
@@ -121,8 +127,12 @@ fn default_public_request_reaches_qualified_fit_publication_and_selected_predict
         /*stop_requested*/ false,
     )
     .expect("explicit independent host fixture");
-    let selected = candidate.pin_for_selection(selection).expect("same fitted candidate");
-    let loaded = selected.load(wall_micros()).expect("original selected window");
+    let selected = candidate
+        .pin_for_selection(selection)
+        .expect("same fitted candidate");
+    let loaded = selected
+        .load(wall_micros())
+        .expect("original selected window");
     let prediction = loaded
         .predict(&id("sensor"), &id("action"), wall_micros())
         .expect("actual selected model prediction");
@@ -139,11 +149,16 @@ fn default_public_api_rejects_substituted_rows_and_cancelled_original_work() {
     let fixture = Fixture::new();
     let (receipt, freeze) = fixture.dataset();
     let original = request(&receipt, FixedQ32::from_raw(/*raw*/ 20));
-    let bytes = original.signing_payload(&receipt, &fixture.owner).expect("original bytes");
+    let bytes = original
+        .signing_payload(&receipt, &fixture.owner)
+        .expect("original bytes");
     let rows = fixture.observe(&bytes);
     let (fence, witness) = window(&receipt, wall_micros());
     let changed = request(&receipt, FixedQ32::from_raw(/*raw*/ 21));
-    assert_ne!(changed.signing_payload(&receipt, &fixture.owner).unwrap(), bytes);
+    assert_ne!(
+        changed.signing_payload(&receipt, &fixture.owner).unwrap(),
+        bytes
+    );
     assert!(matches!(
         qualified::issue_tabular_final_use_capability_v1(
             &fixture.owner,
@@ -163,9 +178,18 @@ fn default_public_api_rejects_substituted_rows_and_cancelled_original_work() {
     control.cancel();
     assert!(matches!(
         qualified::issue_tabular_final_use_capability_v1(
-            &fixture.owner, &receipt, &freeze, &rows, original, fence, control, &witness,
+            &fixture.owner,
+            &receipt,
+            &freeze,
+            &rows,
+            original,
+            fence,
+            control,
+            &witness,
         ),
-        Err(qualified::FinalUseErrorV1::Work(qualified::OperatorWorkErrorV1::Cancelled)),
+        Err(qualified::FinalUseErrorV1::Work(
+            qualified::OperatorWorkErrorV1::Cancelled
+        )),
     ));
 }
 

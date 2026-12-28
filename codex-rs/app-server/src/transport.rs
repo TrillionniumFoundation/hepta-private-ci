@@ -1,8 +1,8 @@
 use crate::message_processor::ConnectionSessionState;
 use crate::outgoing_message::OutgoingEnvelope;
-use codex_app_server_transport::OutgoingWriteTracker;
 use codex_app_server_protocol::ExperimentalApi;
 use codex_app_server_protocol::ServerRequest;
+use codex_app_server_transport::OutgoingWriteTracker;
 use std::collections::HashMap;
 use std::collections::HashSet;
 use std::sync::Arc;
@@ -218,8 +218,7 @@ pub(crate) async fn route_outgoing_envelope(
             message,
             write_complete_tx,
         } => {
-            send_message_to_connection(connections, connection_id, message, write_complete_tx)
-                .await
+            send_message_to_connection(connections, connection_id, message, write_complete_tx).await
         }
         OutgoingEnvelope::Broadcast { message } => {
             let target_connections: Vec<ConnectionId> = connections

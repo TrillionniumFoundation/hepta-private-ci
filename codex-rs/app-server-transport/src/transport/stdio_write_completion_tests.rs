@@ -93,7 +93,9 @@ async fn stdio_write_loop_acknowledges_only_after_the_original_flush_completes()
         Err(oneshot::error::TryRecvError::Empty)
     );
     assert_eq!(futures::poll!(drain.as_mut()), Poll::Pending);
-    flush_tx.send(Ok(())).expect("release original writer flush");
+    flush_tx
+        .send(Ok(()))
+        .expect("release original writer flush");
     assert!(matches!(
         futures::poll!(writer.as_mut()),
         Poll::Ready(Ok(()))

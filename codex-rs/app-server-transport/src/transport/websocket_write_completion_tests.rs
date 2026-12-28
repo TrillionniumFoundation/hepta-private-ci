@@ -39,22 +39,20 @@ async fn websocket_transport_carries_original_ack_and_drain_through_the_actual_s
     .await
     .expect("client upgrade deadline")
     .expect("real client websocket");
-    let (connection_id, writer, disconnect) = match timeout(
-        Duration::from_secs(/*secs*/ 5),
-        events_rx.recv(),
-    )
-    .await
-    .expect("opened deadline")
-    .expect("opened event")
-    {
-        TransportEvent::ConnectionOpened {
-            connection_id,
-            writer,
-            disconnect_sender: Some(disconnect),
-            ..
-        } => (connection_id, writer, disconnect),
-        other => panic!("expected actual connection open, got {other:?}"),
-    };
+    let (connection_id, writer, disconnect) =
+        match timeout(Duration::from_secs(/*secs*/ 5), events_rx.recv())
+            .await
+            .expect("opened deadline")
+            .expect("opened event")
+        {
+            TransportEvent::ConnectionOpened {
+                connection_id,
+                writer,
+                disconnect_sender: Some(disconnect),
+                ..
+            } => (connection_id, writer, disconnect),
+            other => panic!("expected actual connection open, got {other:?}"),
+        };
     let tracker = OutgoingWriteTracker::default();
     let (requested_tx, requested_rx) = oneshot::channel();
     writer

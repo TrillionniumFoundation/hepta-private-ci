@@ -178,9 +178,11 @@ fn terminal_elapsed_clock_overflow_stops_the_consumer() {
     let started = Instant::now()
         .checked_sub(std::time::Duration::from_micros(2))
         .unwrap();
-    let error =
-        crate::authoritative::legacy::owner_terminal::terminal_effective_now(u64::MAX, started.elapsed())
-            .unwrap_err();
+    let error = crate::authoritative::legacy::owner_terminal::terminal_effective_now(
+        u64::MAX,
+        started.elapsed(),
+    )
+    .unwrap_err();
     assert!(error.disposition().stops_consumer());
     assert!(matches!(
         error,

@@ -124,8 +124,7 @@ impl ReplayCacheV1 {
             return Err(ReplayError::CapacityExhausted);
         }
         let scope = credential_scope(sender_peer_id, receiver_peer_id, key_id, generation);
-        if self.credential_counts.get(&scope).copied().unwrap_or(0)
-            >= self.per_credential_capacity
+        if self.credential_counts.get(&scope).copied().unwrap_or(0) >= self.per_credential_capacity
         {
             return Err(ReplayError::CredentialCapacityExhausted);
         }

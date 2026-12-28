@@ -184,10 +184,15 @@ fn legacy_constructor_keeps_full_expiry_cleanup_and_global_capacity() {
 
 #[test]
 fn partition_limit_never_evicts_a_live_peer_and_leaves_other_capacity_usable() {
-    let mut cache = ReplayCacheV1::with_limits(/*capacity*/ 4, /*per_credential_capacity*/ 2)
-        .expect("partitioned host cache");
-    admit(&mut cache, "first", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10);
-    admit(&mut cache, "first", /*slot*/ 1, /*expiry*/ 100, /*now*/ 10);
+    let mut cache =
+        ReplayCacheV1::with_limits(/*capacity*/ 4, /*per_credential_capacity*/ 2)
+            .expect("partitioned host cache");
+    admit(
+        &mut cache, "first", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10,
+    );
+    admit(
+        &mut cache, "first", /*slot*/ 1, /*expiry*/ 100, /*now*/ 10,
+    );
     let extra = nonce("first", /*slot*/ 2);
     assert_eq!(
         cache.admit(ReplayAdmissionV1 {
@@ -202,8 +207,12 @@ fn partition_limit_never_evicts_a_live_peer_and_leaves_other_capacity_usable() {
         Err(ReplayError::CredentialCapacityExhausted),
     );
     assert_eq!(cache.len(), 2);
-    admit(&mut cache, "second", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10);
-    admit(&mut cache, "second", /*slot*/ 1, /*expiry*/ 100, /*now*/ 10);
+    admit(
+        &mut cache, "second", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10,
+    );
+    admit(
+        &mut cache, "second", /*slot*/ 1, /*expiry*/ 100, /*now*/ 10,
+    );
     assert_eq!(cache.len(), 4);
     check_indexes(&cache);
 }
