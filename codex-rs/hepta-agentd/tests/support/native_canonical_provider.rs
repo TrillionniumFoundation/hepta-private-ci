@@ -29,6 +29,8 @@ use std::sync::atomic::Ordering;
 mod evaluation;
 #[path = "native_canonical_inputs.rs"]
 mod inputs;
+#[path = "native_canonical_learning.rs"]
+pub(super) mod learning;
 #[path = "native_canonical_objective.rs"]
 pub(super) mod objective;
 
@@ -40,6 +42,7 @@ pub(super) struct Provider {
     predecessor: Digest32,
     expected: Mutex<Option<NativeTerminalDecisionV1>>,
     pub calls: AtomicUsize,
+    pub learning: Option<learning::LearningProvider>,
 }
 
 impl Provider {
@@ -50,6 +53,7 @@ impl Provider {
         signing: Arc<Signing>,
         host: Arc<AgentdIntuitionPolicyHostV1>,
         predecessor: Digest32,
+        learning: Option<learning::LearningProvider>,
     ) -> TestResult<(AgentdConfig, Arc<Self>)> {
         if objective.objective_digest != signing.verifier.objective_digest() {
             return Err("canonical fixture objective does not match learning trust".into());
@@ -128,6 +132,7 @@ impl Provider {
             predecessor,
             expected: Mutex::new(/*t*/ None),
             calls: AtomicUsize::new(/*v*/ 0),
+            learning,
         });
         let config = config
             .with_intelligence_product_runner(Arc::new(runner))?
@@ -139,11 +144,23 @@ impl Provider {
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
+        selection: Option<&learning::InvocationSelection>,
     ) -> TestResult<AgentdIntelligenceInvocationV1> {
         if record.snapshot.objective_digest != self.objective.objective_digest {
             return Err("actual durable objective changed from the fixture source".into());
         }
-        let (intuition, profile) = policy::request_and_profile(record.snapshot.objective_digest)?;
+        let (intuition, profile) = if let Some(selection) = selection {
+            policy::request_for_version(
+                record.snapshot.objective_digest,
+                selection.selected.revision().generation().get(),
+                selection.selected.revision().model_artifact_digest(),
+                selection.value,
+            )?
+        } else {
+            policy::request_and_profile(record.snapshot.objective_digest)?
+        };
+        let host = selection.map_or(&self.host, |selection| selection.selected.host());
+        let predecessor = selection.map_or(self.predecessor, |selection| selection.predecessor);
         let (request, mut inputs) =
             inputs::build(&self.objective, record, intuition, self.owners.clone())?;
         let binding = AgentdEvaluationBindingV1 {
@@ -175,7 +192,7 @@ impl Provider {
                 &assignment,
             )?,
         )?;
-        let prepared = self.host.prepare_v3(
+        let prepared = host.prepare_v3(
             &identity.agent_id,
             identity.spawn_generation,
             inputs.intuition_request.clone(),
@@ -198,7 +215,7 @@ impl Provider {
                 .ok_or("canonical fixture did not select")?,
         )?;
         let original = NativeTerminalDecisionV1 {
-            predecessor: self.predecessor,
+            predecessor,
             decision: prepared
                 .production_decision()
                 .ok_or("canonical fixture has no Decision")?
@@ -216,7 +233,7 @@ impl Provider {
                 completeness_evidence,
                 profile_qualification_evidence,
                 runtime_evidence,
-                expected_ledger_head: self.predecessor,
+                expected_ledger_head: predecessor,
                 decision_evidence: Some(evidence),
             }),
         })
@@ -231,13 +248,34 @@ impl Provider {
         NativeIntelligenceRunBinding,
         codex_hepta_agent_protocol::ObjectiveRunAdmission,
     )> {
+        self.admit_run(
+            identity,
+            handle,
+            "canonical.native.run",
+            /*sequence*/ 1,
+        )
+        .await
+    }
+
+    pub async fn admit_run(
+        &self,
+        identity: &AgentdIdentity,
+        handle: &SharedTerminalRuntimeHandleV1,
+        run_id: &str,
+        sequence: u64,
+    ) -> TestResult<(
+        NativeTerminalDecisionV1,
+        NativeIntelligenceRunBinding,
+        codex_hepta_agent_protocol::ObjectiveRunAdmission,
+    )> {
         let client = AgentdClient::new(
             identity.control_socket.clone(),
             identity.agent_id.clone(),
             identity.spawn_generation,
         )?;
+        let expected_calls = self.calls.load(Ordering::SeqCst) + 1;
         let ObjectiveStartOutcome::Admitted { receipt } = client
-            .objective_start(self.objective.request(identity)?)
+            .objective_start(self.objective.request_for_run(identity, run_id, sequence)?)
             .await?
         else {
             return Err("actual signed canonical objective conflicted".into());
@@ -261,7 +299,7 @@ impl Provider {
                 .map_err(|_| "fixture original lock")?
                 .as_ref()
         );
-        assert_eq!(self.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(self.calls.load(Ordering::SeqCst), expected_calls);
         assert_eq!(run.phase, AgentRunPhase::ContextAttached);
         Ok((
             *original,
@@ -279,13 +317,39 @@ impl Provider {
 }
 
 impl AgentdIntelligenceInvocationProviderV1 for Provider {
+    fn build_async<'a>(
+        &'a self,
+        identity: &'a AgentdIdentity,
+        record: &'a RunStartRecordV1,
+    ) -> std::pin::Pin<
+        Box<
+            dyn std::future::Future<Output = Result<AgentdIntelligenceInvocationV1, AgentdError>>
+                + Send
+                + 'a,
+        >,
+    > {
+        Box::pin(async move {
+            let Some(learning) = &self.learning else {
+                return self.build(identity, record);
+            };
+            self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            let selection = learning.prepare().await.map_err(|error| {
+                AgentdError::Invalid(format!("canonical selected model: {error}"))
+            })?;
+            self.invocation(identity, record, Some(&selection))
+                .map_err(|error| {
+                    AgentdError::Invalid(format!("canonical selected invocation: {error}"))
+                })
+        })
+    }
+
     fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
-        self.invocation(identity, record)
+        self.invocation(identity, record, /*selection*/ None)
             .map_err(|error| AgentdError::Invalid(format!("canonical fixture provider: {error}")))
     }
 }

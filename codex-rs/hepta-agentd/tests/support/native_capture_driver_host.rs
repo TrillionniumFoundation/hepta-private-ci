@@ -30,12 +30,16 @@ use crate::owners::{self};
 
 #[path = "native_canonical_provider.rs"]
 mod canonical;
+#[path = "native_policy_handoff.rs"]
+pub(super) mod handoff;
 #[path = "native_capture_policy.rs"]
 mod policy;
 
+#[derive(Clone, Copy)]
 enum AdmissionMode {
     Compatibility,
     Canonical,
+    CanonicalLearning,
 }
 
 pub(super) struct DriverHost {
@@ -43,6 +47,10 @@ pub(super) struct DriverHost {
     pub identity: AgentdIdentity,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub signing: Arc<Signing>,
+    pub learning: Arc<IntuitionPolicyLearningSink>,
+    pub source: Arc<CognitiveStore>,
+    pub policy_owner: Option<Arc<AgentdIntuitionPolicyOwnerV1>>,
+    canonical_provider: Option<Arc<canonical::Provider>>,
     pub policy: Sha256Digest,
     pub original: NativeTerminalDecisionV1,
     pub objective_admission: Option<codex_hepta_agent_protocol::ObjectiveRunAdmission>,
@@ -61,6 +69,10 @@ impl DriverHost {
 
     pub async fn start_canonical(base_url: &str) -> TestResult<Self> {
         Self::start_with_admission(base_url, AdmissionMode::Canonical).await
+    }
+
+    pub async fn start_canonical_learning(base_url: &str) -> TestResult<Self> {
+        Self::start_with_admission(base_url, AdmissionMode::CanonicalLearning).await
     }
 
     async fn start_with_admission(base_url: &str, admission: AdmissionMode) -> TestResult<Self> {
@@ -148,7 +160,9 @@ impl DriverHost {
         let identity = config.identity().clone();
         let objective = match admission {
             AdmissionMode::Compatibility => None,
-            AdmissionMode::Canonical => Some(canonical::objective::ObjectiveFixture::new()?),
+            AdmissionMode::Canonical | AdmissionMode::CanonicalLearning => {
+                Some(canonical::objective::ObjectiveFixture::new()?)
+            }
         };
         let now = owners::now_ms()?;
         let (writer, signing) = owners::learning_for_objective(
@@ -190,13 +204,23 @@ impl DriverHost {
             agent.clone(),
             1,
             replay,
-            learning,
+            Arc::clone(&learning),
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
             4,
         )?;
-        let config = config
-            .with_intuition_policy_host(Arc::clone(&policy_host))?
-            .with_shared_terminal_runtime(bootstrap)?;
+        let policy_owner = if matches!(admission, AdmissionMode::CanonicalLearning) {
+            Some(Arc::new(AgentdIntuitionPolicyOwnerV1::new(Arc::clone(
+                &policy_host,
+            ))?))
+        } else {
+            None
+        };
+        let config = if let Some(owner) = &policy_owner {
+            config.with_intuition_policy_owner(Arc::clone(owner))?
+        } else {
+            config.with_intuition_policy_host(Arc::clone(&policy_host))?
+        }
+        .with_shared_terminal_runtime(bootstrap)?;
         let (config, canonical_provider) = if let Some(objective) = objective {
             let (config, provider) = canonical::Provider::configure(
                 config,
@@ -205,6 +229,9 @@ impl DriverHost {
                 Arc::clone(&signing),
                 Arc::clone(&policy_host),
                 predecessor,
+                policy_owner.as_ref().map(|owner| {
+                    canonical::learning::LearningProvider::new(Arc::clone(owner), handle.clone())
+                }),
             )
             .await?;
             (config, Some(provider))
@@ -278,7 +305,7 @@ impl DriverHost {
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
         let (original, intelligence, objective_admission) =
-            if let Some(provider) = canonical_provider {
+            if let Some(provider) = &canonical_provider {
                 let (original, intelligence, receipt) = provider.admit(&identity, &handle).await?;
                 (original, intelligence, Some(receipt))
             } else {
@@ -302,6 +329,10 @@ impl DriverHost {
             identity,
             handle,
             signing,
+            learning,
+            source,
+            policy_owner,
+            canonical_provider,
             policy,
             original,
             objective_admission,
@@ -312,6 +343,33 @@ impl DriverHost {
             runtime,
             issuer,
         })
+    }
+
+    pub async fn admit_next_canonical(&mut self) -> TestResult<()> {
+        let provider = self
+            .canonical_provider
+            .as_ref()
+            .ok_or("canonical provider absent")?;
+        let (original, intelligence, receipt) = provider
+            .admit_run(
+                &self.identity,
+                &self.handle,
+                "canonical.native.next",
+                /*sequence*/ 2,
+            )
+            .await?;
+        self.original = original;
+        self.intelligence = intelligence;
+        self.objective_admission = Some(receipt);
+        Ok(())
+    }
+
+    pub fn prediction_trace(&self) -> TestResult<Vec<canonical::learning::PredictionTrace>> {
+        self.canonical_provider
+            .as_ref()
+            .and_then(|provider| provider.learning.as_ref())
+            .ok_or_else(|| "learning provider absent".into())
+            .and_then(canonical::learning::LearningProvider::trace)
     }
 
     pub async fn admit_next(&mut self) -> TestResult<()> {

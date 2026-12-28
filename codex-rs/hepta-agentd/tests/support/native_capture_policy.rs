@@ -51,12 +51,21 @@ pub(super) fn new_host(
     signing: &Signing,
 ) -> TestResult<Arc<AgentdIntuitionPolicyHostV1>> {
     let (_, profile) = request_and_profile(signing.verifier.objective_digest())?;
+    new_host_for_profile(identity, learning, signing, &profile)
+}
+
+pub(super) fn new_host_for_profile(
+    identity: &AgentdIdentity,
+    learning: Arc<IntuitionPolicyLearningSink>,
+    signing: &Signing,
+    profile: &CanonicalPolicyProfileV1,
+) -> TestResult<Arc<AgentdIntuitionPolicyHostV1>> {
     Ok(Arc::new(AgentdIntuitionPolicyHostV1::new_product(
         identity.agent_id.clone(),
         identity.spawn_generation,
         Arc::clone(&signing.verifier),
         AgentdIntuitionPolicyPinsV2 {
-            policy_profile_digest: canonical_policy_profile_digest_v1(&profile)?,
+            policy_profile_digest: canonical_policy_profile_digest_v1(profile)?,
             policy_digest: profile.policy_digest,
             policy_generation: PolicyGeneration::new(profile.generation)?,
             objective_class_digest: profile.objective_class_digest,
@@ -233,4 +242,30 @@ pub(super) fn commitments(
         distribution_digest: canonical_assignment_distribution_digest_v2(request)?,
     };
     Ok((scoring, assignment))
+}
+
+pub(super) fn request_for_version(
+    objective_digest: Digest32,
+    generation: u64,
+    model: Digest32,
+    value: FixedQ32,
+) -> TestResult<(CalibratedDecisionRequestV1, CanonicalPolicyProfileV1)> {
+    let (mut request, mut profile) = request_and_profile(objective_digest)?;
+    if generation != profile.generation || model != profile.scorer.model_digest {
+        request.calibration.artifact_digest =
+            digest(&format!("calibration:native-model:{generation}:{model}"));
+        request.ood.artifact_digest = digest(&format!("ood:native-model:{generation}:{model}"));
+        profile.calibration_artifact_digest = request.calibration.artifact_digest;
+        profile.ood_artifact_digest = request.ood.artifact_digest;
+    }
+    request.policy_generation = generation;
+    request.calibration.generation = generation;
+    request.ood.generation = generation;
+    request.candidates[0].utility = value;
+    // Construct fresh commitments before any evidence is signed for this request.
+    request.completeness.candidate_set_digest =
+        canonical_candidate_set_digest_v1(&request.candidates)?;
+    profile.generation = generation;
+    profile.scorer.model_digest = model;
+    Ok((request, profile))
 }

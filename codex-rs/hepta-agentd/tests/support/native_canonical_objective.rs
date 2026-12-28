@@ -114,10 +114,19 @@ impl ObjectiveFixture {
     }
 
     pub fn request(&self, identity: &AgentdIdentity) -> TestResult<AuthBusObjectiveIngress> {
+        self.request_for_run(identity, RUN, /*sequence*/ 1)
+    }
+
+    pub fn request_for_run(
+        &self,
+        identity: &AgentdIdentity,
+        run_id: &str,
+        sequence: u64,
+    ) -> TestResult<AuthBusObjectiveIngress> {
         let body = AuthBusObjectiveBody {
             frozen_credit_v1: None,
             spawn_generation: identity.spawn_generation,
-            run_id: RUN.into(),
+            run_id: run_id.into(),
             objective_revision: 1,
             source_envelope_json: self.source_json.clone(),
             runtime_body_digest: digest("runtime").to_string(),
@@ -132,11 +141,11 @@ impl ObjectiveFixture {
         let claims = SignedMessageClaims {
             issuer_id: id(ISSUER)?,
             key_epoch: Generation::new(/*value*/ 1)?,
-            message_id: id("message.native.canonical")?,
+            message_id: id(&format!("message.native.canonical.{sequence}"))?,
             subject_id: id(identity.agent_id.as_str())?,
             scope_digest: Digest32::of_bytes(&scope),
             payload_digest: Digest32::of_bytes(&serde_json::to_vec(&body)?),
-            sequence: 1,
+            sequence,
             expires_at_ms: owners::now_ms()? + 30_000,
         };
         let key = SigningKey::from_bytes(&[93; 32]);
@@ -144,7 +153,7 @@ impl ObjectiveFixture {
             issuer_id: ISSUER.into(),
             key_epoch: 1,
             message_id: claims.message_id.to_string(),
-            sequence: 1,
+            sequence,
             expires_at_ms: claims.expires_at_ms,
             signature_hex: hex(&key.sign(&claims.signing_bytes()).to_bytes()),
             body,
