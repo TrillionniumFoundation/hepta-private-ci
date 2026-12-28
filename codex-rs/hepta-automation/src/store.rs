@@ -56,35 +56,44 @@ impl AutomationStore {
             .open_durable_evidence_pool(&path)
             .await
             .map_err(unavailable)?;
-        if let Err(error) = reconcile_legacy_migration_ids(&pool).await {
-            pool.close().await;
-            return Err(error);
-        }
-        if MIGRATOR.run(&pool).await.is_err() {
-            pool.close().await;
-            return Err(AutomationError::Unavailable);
-        }
-        protect_database_file(&path)?;
-        sqlx::query(
-            "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
+        let initialization: Result<i64, AutomationError> = async {
+            reconcile_legacy_migration_ids(&pool).await?;
+            MIGRATOR
+                .run(&pool)
+                .await
+                .map_err(|_| AutomationError::Unavailable)?;
+            protect_database_file(&path)?;
+            sqlx::query(
+                "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
              VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
-        )
-        .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
-        .bind(owner_agent_id.as_str())
-        .execute(&pool)
-        .await
-        .map_err(unavailable)?;
-        verify_store(&pool, &owner_agent_id).await?;
-        let timer_epoch: i64 = sqlx::query_scalar(
-            "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
-        )
-        .fetch_one(&pool)
-        .await
-        .map_err(unavailable)?;
-        if timer_epoch <= 0 {
-            pool.close().await;
-            return Err(AutomationError::Corrupt);
+            )
+            .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
+            .bind(owner_agent_id.as_str())
+            .execute(&pool)
+            .await
+            .map_err(unavailable)?;
+            verify_store(&pool, &owner_agent_id).await?;
+            let timer_epoch: i64 = sqlx::query_scalar(
+                "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
+            )
+            .fetch_one(&pool)
+            .await
+            .map_err(unavailable)?;
+            if timer_epoch <= 0 {
+                return Err(AutomationError::Corrupt);
+            }
+            Ok(timer_epoch)
         }
+        .await;
+        let timer_epoch = match initialization {
+            Ok(timer_epoch) => timer_epoch,
+            Err(error) => {
+                // Await connection shutdown before returning a failed owner open.
+                // Dropping a pool alone can leave SQLite handles closing in the background.
+                pool.close().await;
+                return Err(error);
+            }
+        };
         Ok(Self {
             pool,
             owner_agent_id,

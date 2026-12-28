@@ -281,6 +281,10 @@ fn original_publication_readback_bounds_all_head_directory_entries() {
 #[test]
 fn legacy_writer_fences_after_uncertain_checkpoint_read() {
     let mut fixture = OriginalPublicationReadbackFixture::fresh();
+    // Build the unrelated valid request before damaging the original journal.
+    // Its real registration preview must also validate the physical checkpoints.
+    let (another, _) = fixture.pending_request();
+    let replay_now = another.now;
     let checkpoint = fixture.checkpoint_file(&fixture.baseline.operation_id, "0");
     let original = fs::read(&checkpoint).fixture("retained original checkpoint");
     fs::write(&checkpoint, b"malformed checkpoint fixture").fixture("damage owned fixture");
@@ -289,8 +293,6 @@ fn legacy_writer_fences_after_uncertain_checkpoint_read() {
         fixture.service.recovery_required(),
         Some(&fixture.baseline.operation_id)
     );
-    let (another, _) = fixture.pending_request();
-    let replay_now = another.now;
     assert!(matches!(
         fixture.service.publish(another),
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(_))

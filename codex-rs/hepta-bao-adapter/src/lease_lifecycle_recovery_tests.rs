@@ -51,7 +51,7 @@ fn every_durable_lifecycle_state_round_trips_without_becoming_active() {
         SecretLeaseStateV1::Expired,
     ] {
         let root = tempfile::tempdir().unwrap();
-        let path = root.path().join("registry.json");
+        let path = root.path().join("owner").join("registry.json");
         let mut registry = issued(&path);
         match expected {
             SecretLeaseStateV1::Active => {}
@@ -96,7 +96,7 @@ fn every_durable_lifecycle_state_round_trips_without_becoming_active() {
 #[test]
 fn nonactive_new_issue_observations_are_rejected_without_partial_publication() {
     let root = tempfile::tempdir().unwrap();
-    let path = root.path().join("registry.json");
+    let path = root.path().join("owner").join("registry.json");
     let mut registry = DurableLeaseRegistryV1::open(&path).unwrap();
     let before = registry.prepare_issue("issue:1".into(), [3; 32]).unwrap();
     let bytes = std::fs::read(&path).unwrap();
@@ -125,7 +125,7 @@ fn nonactive_new_issue_observations_are_rejected_without_partial_publication() {
 fn stale_renewal_cannot_resurrect_terminal_lease() {
     for revoked in [false, true] {
         let root = tempfile::tempdir().unwrap();
-        let path = root.path().join("registry.json");
+        let path = root.path().join("owner").join("registry.json");
         let mut registry = issued(&path);
         registry
             .prepare_renew("renew:stale".into(), "lease:recovery".into(), [4; 32])
@@ -165,7 +165,7 @@ fn stale_renewal_cannot_resurrect_terminal_lease() {
 #[test]
 fn reconciling_one_operation_does_not_clear_another_unknown_operation() {
     let root = tempfile::tempdir().unwrap();
-    let path = root.path().join("registry.json");
+    let path = root.path().join("owner").join("registry.json");
     let mut registry = issued(&path);
     registry
         .prepare_renew("renew:1".into(), "lease:recovery".into(), [4; 32])
@@ -208,7 +208,7 @@ fn reconciling_one_operation_does_not_clear_another_unknown_operation() {
 #[test]
 fn malformed_retained_metadata_and_missing_operation_target_fail_closed() {
     let root = tempfile::tempdir().unwrap();
-    let path = root.path().join("registry.json");
+    let path = root.path().join("owner").join("registry.json");
     let mut registry = issued(&path);
     registry
         .prepare_renew("renew:1".into(), "lease:recovery".into(), [4; 32])

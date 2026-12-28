@@ -54,11 +54,10 @@ async fn reports_refresh_failure_after_setup_completed() {
         ),
     ] {
         if path == codex_windows_sandbox::sandbox_users_path(home.path()) {
-            // These environment values only name a candidate owner. Preparation
-            // verifies that its native SID equals this process's primary TokenUser.
-            let domain = std::env::var("USERDOMAIN").expect("fixture owner domain");
-            let username = std::env::var("USERNAME").expect("fixture owner username");
-            let real_user = format!("{domain}\\{username}");
+            // Bazel need not pass account environment variables to the test.
+            // Resolve the fixture owner from the original primary TokenUser.
+            let real_user = codex_windows_sandbox::primary_token_user_name()
+                .expect("resolve native fixture owner");
             let store = match codex_windows_sandbox::prepare_protected_sandbox_credentials(
                 home.path(),
                 &real_user,

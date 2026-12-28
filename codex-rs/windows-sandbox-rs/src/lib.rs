@@ -269,6 +269,13 @@ pub use credential_store::require_private_accounts_absent;
 pub use credential_store::verify_protected_sandbox_credentials;
 #[cfg(target_os = "windows")]
 pub use credential_store::verify_sandbox_credential_owner;
+/// Read the fully qualified account name bound to the primary process token.
+/// Credential operations verify the native SID again at their own boundary.
+#[cfg(target_os = "windows")]
+pub fn primary_token_user_name() -> anyhow::Result<String> {
+    credential_store::native_primary_user_name()
+}
+
 #[cfg(target_os = "windows")]
 pub use deny_read_acl::apply_deny_read_acls;
 #[cfg(target_os = "windows")]

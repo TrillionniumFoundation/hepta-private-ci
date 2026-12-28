@@ -24,6 +24,10 @@ fn recovery_candidate_sync_uses_private_writable_file_and_directory_handles()
     let root = temporary.path().join("private-memory");
     let directory = create_private_state_directory(&root)?;
     let root = root.canonicalize()?;
+    assert_eq!(
+        resolve_active_database_path(&root)?,
+        root.join(COGNITIVE_DB_FILENAME)
+    );
     let name = format!("{COGNITIVE_RECOVERED_DB_PREFIX}{}.sqlite3", "a".repeat(64));
     let candidate = root.join(&name);
     let mut file = create_private_state_child(&directory, &name)?;
@@ -39,10 +43,12 @@ fn recovery_candidate_sync_uses_private_writable_file_and_directory_handles()
         &directory,
         COGNITIVE_ACTIVE_DB_POINTER
     )?);
-    assert_eq!(
-        resolve_active_database_path(&root)?,
-        root.join(COGNITIVE_DB_FILENAME)
-    );
+    // Syncing an unselected generation must not authorize legacy fallback.
+    assert!(matches!(
+        resolve_active_database_path(&root),
+        Err(super::super::CognitiveStoreError::Corrupt(message))
+            if message == "cognitive active database pointer is missing while recovered generations exist"
+    ));
     Ok(())
 }
 

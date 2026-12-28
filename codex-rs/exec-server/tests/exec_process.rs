@@ -15,6 +15,7 @@ use codex_exec_server::ExecOutputStream;
 use codex_exec_server::ExecParams;
 use codex_exec_server::ExecProcess;
 use codex_exec_server::ExecProcessEvent;
+use codex_exec_server::ExecServerError;
 #[cfg(any(unix, windows))]
 use codex_exec_server::FileSystemSandboxContext;
 use codex_exec_server::ProcessId;
@@ -1280,7 +1281,7 @@ async fn assert_exec_process_write_then_read_without_tty(use_remote: bool) -> Re
     Ok(())
 }
 
-async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
+async fn assert_remote_windows_sandbox_refuses_before_process_write() -> Result<()> {
     // Share the account lock with the Windows filesystem, core, and sandbox tests.
     #[cfg(windows)]
     let _account_lock = {
@@ -1307,7 +1308,7 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
     sandbox.windows_sandbox_level = WindowsSandboxLevel::Elevated;
     sandbox.windows_sandbox_private_desktop = true;
 
-    let session = match context
+    match context
         .backend
         .start(ExecParams {
             process_id: ProcessId::from("proc-windows-sandbox-stdin"),
@@ -1336,22 +1337,19 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
         })
         .await
     {
-        Ok(session) => session,
+        Ok(session) => {
+            session.process.terminate().await?;
+            anyhow::bail!("unqualified Windows sandbox unexpectedly started a process");
+        }
+        Err(ExecServerError::Server { code, message }) => {
+            assert_eq!(code, -32603);
+            assert_eq!(
+                message,
+                "Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"
+            );
+        }
         Err(err) => return Err(err.into()),
     };
-
-    let write_response = session.process.write(b"hello\n".to_vec()).await?;
-    assert_eq!(write_response.status, WriteStatus::Accepted);
-    let StartedExecProcess { process, .. } = session;
-    let wake_rx = process.subscribe_wake();
-    let (output, exit_code, closed) = collect_process_output_from_reads(process, wake_rx).await?;
-
-    assert!(
-        output.contains("from-stdin:hello"),
-        "unexpected output: {output:?}"
-    );
-    assert_eq!(exit_code, Some(0));
-    assert!(closed);
     assert!(!blocked_file.exists());
     Ok(())
 }
@@ -1758,8 +1756,8 @@ async fn exec_process_write_then_read_without_tty(use_remote: bool) -> Result<()
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[cfg_attr(not(windows), ignore = "Windows-only exec-server sandbox process test")]
 #[serial_test::serial(remote_exec_server)]
-async fn remote_windows_sandbox_process_accepts_process_write() -> Result<()> {
-    assert_remote_windows_sandbox_process_write().await
+async fn remote_windows_sandbox_refuses_before_process_write() -> Result<()> {
+    assert_remote_windows_sandbox_refuses_before_process_write().await
 }
 
 #[test_case(false ; "local")]

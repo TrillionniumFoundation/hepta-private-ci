@@ -4384,7 +4384,7 @@ config_file = "./custom-role.toml"
 }
 
 #[tokio::test]
-async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Result<()> {
+async fn turn_start_file_change_session_approval_respects_filesystem_boundary_v2() -> Result<()> {
     // TODO(anp): Materialize apply-patch workspaces in the selected remote environment.
     skip_if_remote!(
         Ok(()),
@@ -4560,6 +4560,83 @@ async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Res
             },
         })
         .await?;
+
+    if cfg!(windows) {
+        // Session approval does not qualify the Windows filesystem read backend.
+        // Updating the existing file must report the read refusal before applying it.
+        timeout(DEFAULT_READ_TIMEOUT, async {
+            loop {
+                match mcp.read_next_message().await? {
+                    JSONRPCMessage::Request(request) => {
+                        anyhow::bail!(
+                            "unexpected approval request after read refusal: {request:?}"
+                        );
+                    }
+                    JSONRPCMessage::Notification(notification) => {
+                        match notification.method.as_str() {
+                            "item/started" | "item/completed" => {
+                                let params =
+                                    notification.params.context("item notification params")?;
+                                assert_ne!(
+                                    params.pointer("/item/type").and_then(Value::as_str),
+                                    Some("fileChange"),
+                                    "refused verification must not publish a file change item"
+                                );
+                            }
+                            "turn/completed" => {
+                                let completed: TurnCompletedNotification = serde_json::from_value(
+                                    notification.params.context("turn completion params")?,
+                                )?;
+                                if completed.turn.id != turn_2.id {
+                                    continue;
+                                }
+                                assert_eq!(completed.thread_id, thread.id);
+                                assert_eq!(completed.turn.status, TurnStatus::Completed);
+                                assert!(completed.turn.error.is_none());
+                                return Ok::<(), anyhow::Error>(());
+                            }
+                            _ => {}
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        })
+        .await??;
+        assert_eq!(std::fs::read_to_string(&readme_path)?, "new line\n");
+        let response_requests: Vec<_> = server
+            .received_requests()
+            .await
+            .context("failed to fetch recorded model requests")?
+            .into_iter()
+            .filter(|request| {
+                request.method == "POST" && request.url.path().ends_with("/responses")
+            })
+            .collect();
+        assert_eq!(response_requests.len(), 4);
+        let body = response_requests[3].body_json::<Value>()?;
+        let output = body["input"]
+            .as_array()
+            .context("model request input must be an array")?
+            .iter()
+            .find(|item| {
+                item["call_id"] == "patch-call-2"
+                    && matches!(
+                        item["type"].as_str(),
+                        Some("custom_tool_call_output" | "function_call_output")
+                    )
+            })
+            .and_then(|item| item["output"].as_str())
+            .context("second patch refusal must be returned to the model")?;
+        assert!(output.contains("apply_patch verification failed"));
+        assert!(output.contains("Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"));
+        let status = timeout(DEFAULT_READ_TIMEOUT, mcp.shutdown_gracefully()).await??;
+        anyhow::ensure!(
+            status.success(),
+            "app-server exited unsuccessfully: {status}"
+        );
+        return Ok(());
+    }
 
     let started_file_change_2 = timeout(DEFAULT_READ_TIMEOUT, async {
         loop {

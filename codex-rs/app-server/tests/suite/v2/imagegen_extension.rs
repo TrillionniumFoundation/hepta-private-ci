@@ -578,13 +578,13 @@ async fn image_generation_usage_limit_preserves_correlated_failure_metadata() ->
 }
 
 #[tokio::test]
-async fn standalone_image_edit_uses_attached_model_visible_image() -> Result<()> {
+async fn standalone_image_edit_enforces_attached_image_read_boundary() -> Result<()> {
     skip_if_remote!(
         Ok(()),
         "remote executors use different imagegen storage approaches, so host-local image paths are unavailable"
     );
 
-    let (edit_request, _) = run_image_edit_test(|codex_home| {
+    let outcome = run_image_edit_test(|codex_home| {
         let image_path = codex_home.join("attached.png");
         std::fs::write(&image_path, TINY_PNG_BYTES)?;
         Ok((
@@ -605,8 +605,16 @@ async fn standalone_image_edit_uses_attached_model_visible_image() -> Result<()>
         ))
     })
     .await?;
-    assert_eq!(edit_request["prompt"], "add a red hat");
-    assert_eq!(edit_request["images"][0]["image_url"], TINY_PNG_DATA_URL);
+    if cfg!(windows) {
+        assert!(
+            outcome.is_none(),
+            "unqualified Windows image reads must be refused"
+        );
+    } else {
+        let (edit_request, _) = outcome.context("attached image edit should complete")?;
+        assert_eq!(edit_request["prompt"], "add a red hat");
+        assert_eq!(edit_request["images"][0]["image_url"], TINY_PNG_DATA_URL);
+    }
 
     Ok(())
 }
@@ -632,7 +640,8 @@ async fn transparent_image_edit_preserves_metadata_and_recent_pathless_image() -
             ],
         ))
     })
-    .await?;
+    .await?
+    .context("pathless image edit should complete")?;
     assert_eq!(edit_request["prompt"], "add a red hat");
     assert_eq!(edit_request["images"][0]["image_url"], image_url);
     assert_eq!(completed_image.transparent_background, Some(true));
@@ -826,13 +835,22 @@ async fn start_image_generation_turn(
 
 async fn run_image_edit_test(
     input: impl FnOnce(&Path) -> Result<(serde_json::Value, Vec<V2UserInput>)>,
-) -> Result<(serde_json::Value, ImageGenerationItem)> {
+) -> Result<Option<(serde_json::Value, ImageGenerationItem)>> {
     let call_id = "image-edit-1";
     let server = responses::start_mock_server().await;
-    mount_image_edit_response(&server).await;
 
     let codex_home = TempDir::new()?;
     let (arguments, input) = input(codex_home.path())?;
+    let local_images = input
+        .iter()
+        .filter_map(|item| match item {
+            V2UserInput::LocalImage { path, .. } => Some(path),
+            _ => None,
+        })
+        .map(|path| std::fs::read(path).map(|bytes| (path.clone(), bytes)))
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let expects_read_refusal = cfg!(windows) && !local_images.is_empty();
+    mount_image_edit_response(&server, u64::from(!expects_read_refusal)).await;
     #[cfg(windows)]
     let windows_sandbox = if input
         .iter()
@@ -908,7 +926,44 @@ async fn run_image_edit_test(
         DEFAULT_READ_TIMEOUT,
         wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
-    .await??;
+    .await?;
+    if expects_read_refusal {
+        let error = match completed {
+            Ok(_) => anyhow::bail!("unqualified Windows image read unexpectedly completed"),
+            Err(error) => error,
+        };
+        assert_eq!(
+            error.to_string(),
+            format!(
+                "turn {turn_id} completed without an image-generation item (status: Completed, error: None)"
+            )
+        );
+        let requests = response_mock.requests();
+        assert_eq!(requests.len(), 2);
+        let output = requests[1].function_call_output(call_id).to_string();
+        assert!(output.contains("unable to read referenced image"));
+        assert!(output.contains("Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"));
+        for (path, bytes) in local_images {
+            assert_eq!(std::fs::read(path)?, bytes);
+        }
+        let received = server
+            .received_requests()
+            .await
+            .context("failed to fetch received requests")?;
+        assert!(
+            received
+                .iter()
+                .all(|request| request.url.path() != "/api/codex/images/edits")
+        );
+        server.verify().await;
+        let status = timeout(DEFAULT_READ_TIMEOUT, mcp.shutdown_gracefully()).await??;
+        anyhow::ensure!(
+            status.success(),
+            "app-server exited unsuccessfully: {status}"
+        );
+        return Ok(None);
+    }
+    let completed = completed?;
     let ThreadItem::ImageGeneration(completed_image) = completed.item else {
         panic!("expected completed image-generation item");
     };
@@ -937,10 +992,10 @@ async fn run_image_edit_test(
         "chatgpt_cca"
     );
     assert_image_turn_id_header(image_request, &turn_id)?;
-    Ok((
+    Ok(Some((
         image_request.body_json::<serde_json::Value>()?,
         completed_image,
-    ))
+    )))
 }
 
 fn assert_image_turn_id_header(request: &wiremock::Request, expected_turn_id: &str) -> Result<()> {
@@ -1049,7 +1104,7 @@ async fn mount_image_response_with_background(server: &MockServer, background: &
         .await;
 }
 
-async fn mount_image_edit_response(server: &MockServer) {
+async fn mount_image_edit_response(server: &MockServer, expected_requests: u64) {
     Mock::given(method("POST"))
         .and(path("/api/codex/images/edits"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
@@ -1057,7 +1112,7 @@ async fn mount_image_edit_response(server: &MockServer) {
             "background": "transparent",
             "data": [{"b64_json": RESULT}],
         })))
-        .expect(1)
+        .expect(expected_requests)
         .mount(server)
         .await;
 }

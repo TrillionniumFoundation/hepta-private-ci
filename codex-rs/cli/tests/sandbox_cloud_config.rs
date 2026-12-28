@@ -145,18 +145,30 @@ async fn sandbox_fetches_and_enforces_cloud_managed_permission_profile() -> Resu
         && output.status.code() == Some(71)
         && stderr.contains("sandbox-exec: sandbox_apply: Operation not permitted");
 
-    assert!(
-        output.status.success() || nested_macos_sandbox_unavailable,
-        "cloud-managed sandbox profile was not enforced: status={:?}; stdout={}; stderr={}; cloud bundle requests={cloud_bundle_request_paths:?}",
-        output.status.code(),
-        String::from_utf8_lossy(&output.stdout),
-        stderr,
-    );
-    if !nested_macos_sandbox_unavailable {
+    if cfg!(windows) {
+        assert_eq!(output.status.code(), Some(1));
         assert!(
-            String::from_utf8(output.stdout)?.starts_with("codex"),
-            "expected the sandboxed Codex version command to run",
+            output.stdout.is_empty(),
+            "refused child must not emit output"
         );
+        assert!(
+            stderr.contains("windows sandbox failed: Windows filesystem isolation is unavailable: neither the direct token nor the account broker is qualified"),
+            "expected the managed Windows isolation refusal: {stderr}",
+        );
+    } else {
+        assert!(
+            output.status.success() || nested_macos_sandbox_unavailable,
+            "cloud-managed sandbox profile was not enforced: status={:?}; stdout={}; stderr={}; cloud bundle requests={cloud_bundle_request_paths:?}",
+            output.status.code(),
+            String::from_utf8_lossy(&output.stdout),
+            stderr,
+        );
+        if !nested_macos_sandbox_unavailable {
+            assert!(
+                String::from_utf8(output.stdout)?.starts_with("codex"),
+                "expected the sandboxed Codex version command to run",
+            );
+        }
     }
 
     let cache: Value = serde_json::from_slice(&std::fs::read(
