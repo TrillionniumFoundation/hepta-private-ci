@@ -362,3 +362,6 @@ fn wrapped_client_can_reclaim_expired_attempts_without_any_exchange() {
     assert_eq!(adapter.maintain_expired().expect("owner maintenance"), 1);
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
+
+#[path = "engine_tests.rs"]
+mod engine_tests;

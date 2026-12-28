@@ -107,3 +107,33 @@ just test -p codex-hepta-memory-federation-wire
 just fix -p codex-hepta-memory-federation-wire
 just fmt
 ```
+
+## Stage two implementation
+
+The 12 original product source/test paths are now explicitly registered. Their
+25 public exports preserve the donor's typed packet, channel context verifier,
+host/client bridge and `FederationWireTransportV2` APIs. The only new dependency
+is the existing `codex-hepta-memory-federation` crate; its manifest depends only
+on types, so this introduces no dependency on hepta-memory or a cycle. Cargo.lock
+records that existing package edge, with native lock validation still pending.
+
+The transport implements the current `FederationTransportV2` interface without
+changing the canonical execution engine. All original product body, atomicity,
+clock-horizon, packet-corruption and contention tests remain in place. Two added
+tests pass the actual client/host packet bridge through the existing
+`execute_once` engine: current post-I/O authority yields deny-all evidence,
+post-I/O revocation clears the items, and a changed lease epoch is rejected
+after the completed exchange. The engine still performs its original preflight
+and post-I/O authority checks; the wire adapter does not replace them.
+
+These tests use explicit fixture channel keys, authority observations and stop
+source. They demonstrate the production interfaces' composition, not an
+installed secure channel or live authority service. Target-host/TLS deployment
+qualification remains outside this source-test claim.
+
+Local static checks now cover 48 literal Rust paths, including 37 introduced
+paths and the new engine tests. All referenced memory-federation imports resolve
+to current public exports; the manifests, lock package edge and audit JSON
+parse. Native execution, Clippy, formatting and Bazel remain pending. Compact
+credential semantics and the rescue executable remain separate unfinished
+stages; neither is concealed by this module registration.

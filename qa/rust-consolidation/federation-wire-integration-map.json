@@ -1536,5 +1536,53 @@
       "serde_json"
     ],
     "native_status": "pending"
+  },
+  "phase_two": {
+    "literal_reachable_introduced_paths": [
+      "codex-rs/hepta-memory-federation-wire/src/client/admission.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/error.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/lifecycle.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/mod.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/persistence.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/snapshot.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/snapshot_validation_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/duplex.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/frontier.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/mod.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/recovery.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/support.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/validation.rs",
+      "codex-rs/hepta-memory-federation-wire/src/file_store.rs",
+      "codex-rs/hepta-memory-federation-wire/src/file_store_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host_atomicity_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host_terminal_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/body.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/bridge.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/context.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/error.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/mod.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/packet.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/transport.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product/transport_contention_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product_tests/adapter.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product_tests/atomicity.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product_tests/horizon.rs",
+      "codex-rs/hepta-memory-federation-wire/src/product_tests/mod.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_client.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_index.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_index_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_validation_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/replay_index_tests.rs"
+    ],
+    "total_literal_paths": 48,
+    "production_interface": "codex_hepta_memory_federation::FederationTransportV2 used by its existing execute_once engine",
+    "new_regressions": [
+      "existing_engine_consumes_wire_evidence_only_after_current_post_io_authority",
+      "completed_wire_exchange_cannot_override_changed_lease_epoch"
+    ],
+    "native_and_network_qualification": "pending; test fixtures are not deployment authority"
   }
 }

@@ -17,6 +17,7 @@ mod credential;
 #[cfg(unix)]
 mod file_store;
 mod host;
+mod product;
 mod protocol;
 mod recovery;
 mod replay;
@@ -50,6 +51,31 @@ pub use host::FederationHostQueryResultV1;
 pub use host::FederationOutboundCredentialV1;
 pub use host::FederationWireHostV1;
 pub use host::MAX_FEDERATION_HOST_PEERS;
+pub use product::decode_query_v2;
+pub use product::decode_response_v2;
+pub use product::encode_query_v2;
+pub use product::encode_response_v2;
+pub use product::AdmittedFederationProductQueryV1;
+pub use product::FederationProductClientV1;
+pub use product::FederationProductHostAdmissionV1;
+pub use product::FederationProductHostV1;
+pub use product::FEDERATION_TRANSPORT_CONTEXT_KEY_BYTES;
+pub use product::FederationAuthenticatedTransportV1;
+pub use product::FederationProductProfileV1;
+pub use product::FederationTransportContextIssuerV1;
+pub use product::FederationTransportContextVerifierV1;
+pub use product::FederationProductErrorV1;
+pub use product::FederationProductPacketV1;
+pub use product::MAX_FEDERATION_PRODUCT_BODY_BYTES;
+pub use product::MAX_FEDERATION_PRODUCT_FRAME_BYTES;
+pub use product::MAX_FEDERATION_PRODUCT_PACKET_BYTES;
+pub use product::FederationProductClockV1;
+pub use product::FederationProductExchangeErrorV1;
+pub use product::FederationProductExchangeFutureV1;
+pub use product::FederationProductExchangeResponseV1;
+pub use product::FederationProductExchangeV1;
+pub use product::FederationWireTransportV2;
+pub use product::SystemFederationProductClockV1;
 pub use protocol::AuthenticatedFederationFrameV1;
 pub use protocol::AuthenticatedFrontierV1;
 pub use protocol::FEDERATION_MAC_BYTES;
@@ -100,3 +126,7 @@ mod tests;
 #[cfg(test)]
 #[path = "validation_tests.rs"]
 mod validation_tests;
+
+#[cfg(test)]
+#[path = "product_tests/mod.rs"]
+mod product_tests;
