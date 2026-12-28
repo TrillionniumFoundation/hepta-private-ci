@@ -67,8 +67,7 @@ pub struct InferenceControlModelPort<
     _kernel: std::marker::PhantomData<K>,
 }
 
-impl<'a, P: NeuronInferenceControlPort<K>, K: CellKernelV1> InferenceControlModelPort<'a, P, K>
-{
+impl<'a, P: NeuronInferenceControlPort<K>, K: CellKernelV1> InferenceControlModelPort<'a, P, K> {
     pub fn new(control: &'a mut P) -> Self {
         Self {
             control,

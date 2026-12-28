@@ -109,7 +109,10 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalReadbackV1<W, K> {
         Ok(readback)
     }
 
-    pub fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
+    pub fn snapshot(
+        &self,
+        scope: &CellScopeV1,
+    ) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         let snapshot = self.owner.snapshot(scope)?;
         self.require_current()?;
         Ok(snapshot)
