@@ -1,12 +1,36 @@
 {
   "schema": 1,
-  "review_state": "owner-approved",
-  "review_date_utc": "2026-12-25",
-  "basis_commit": "0fd03018f85a876326489229fdd8ca2db675a8b3",
+  "review_state": "task-authorized-review",
+  "review_date": "2026-12-27",
+  "review_timezone": "America/New_York",
+  "basis_commit": "1a3f08758e176e15349e05c8a3e200342ac6b6be",
+  "prior_owner_review": {
+    "review_state": "owner-approved",
+    "review_date_utc": "2026-12-25",
+    "basis_commit": "0fd03018f85a876326489229fdd8ca2db675a8b3",
+    "reviewed_readable_ledger_sha256": "bf096089dcff61ac7a1dab46b3f67915e8824af4490ab664692246769c9c8eba",
+    "supplemental_basis_commit": "004de136f1af6ca8d30814505eff5fdfad1fdbe3",
+    "previous_reviewed_readable_ledger_sha256": "147679f3212d5ea6c358f9439164e052c7fb90704ba71e551cbd7b65767a693e",
+    "ledger_sha256": "47d65ceb0e1a0c9011e5cf605d0fe68a2765a07694eb05d24f60c08b801e33de",
+    "diagnostic_paths": 36,
+    "diagnostic_occurrences": 144,
+    "encoding_warning_paths": 14
+  },
+  "task_authorized_supplement": {
+    "authority": "Current maintenance-task authorization to audit the repository, repair merge blockers and merge Rust branches.",
+    "review_method": "Source context, identical upstream blobs, payload SHA256 checks and complete Codespell job output reviewed for the exact supplemental paths.",
+    "approval_statement": "Prior owner approval applies only to the retained prior scope. Supplemental entries were reviewed under current maintenance-task authorization; individual owner approval of these entries is not asserted.",
+    "reviewed_source_commit": "9cc44853515e1c56a00206f91be9fe02039bb979",
+    "workflow_run_id": 52138655950,
+    "workflow_job_id": 161222153111,
+    "readable_review_sha256": "5e58959c51712e3c43a5bfba2a727e0ea697131283a842c4437c3bbd53cb9b37",
+    "diagnostic_paths": 8,
+    "diagnostic_occurrences": 25,
+    "encoding_warning_paths": 1
+  },
   "scanner_version": "2.4.3",
   "config_blob": "510b9863630350f77710863a0255f5d49923b142",
   "ignore_blob": "0da447f000de188776a33e770c2d2d77b37f97ee",
-  "reviewed_readable_ledger_sha256": "bf096089dcff61ac7a1dab46b3f67915e8824af4490ab664692246769c9c8eba",
   "entries": [
     {
       "path": "research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py",
@@ -838,6 +862,206 @@
           "count": 1
         }
       ]
+    },
+    {
+      "path": "research/hcsn_audit_20261227/runtime/cloud_v1/qualification_source.py",
+      "blob": "3fa7ca3139aa440d4bf10bb9b20ba9e25b35147a",
+      "diagnostics": [
+        {
+          "line": 19,
+          "diagnostic_sha256": "18218e1c0148bfb7f1ef100946ce67d5b853cb5a5ca1b48f867405d5ad79c3aa",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/hcsn_audit_20261227/runtime/cloud_v3/qualification_source.py",
+      "blob": "6bc7cd0456fcdd23096d660c46b5299acbeb9723",
+      "diagnostics": [
+        {
+          "line": 17,
+          "diagnostic_sha256": "26eb0a6bd204bc2c81b26b0974fe2b9c6b178d07903f7a00fc96ccd1dc6574a0",
+          "count": 1
+        },
+        {
+          "line": 17,
+          "diagnostic_sha256": "a6b448df3e83fa74d8c441c8064f7f37abddb9acebb58585f8afb877ffc08af9",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/e6_fresh_holdout_prepare_v1/reference/threadpoolctl.py",
+      "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+      "diagnostics": [
+        {
+          "line": 110,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 136,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 157,
+          "diagnostic_sha256": "617effff4e5a792fd07d92404559e12897e18413a7203905d8e3345603f60868",
+          "count": 1
+        },
+        {
+          "line": 1176,
+          "diagnostic_sha256": "e83da19341ebcf80484991ef857a388d435c48e29966569627a947a72f85ddc7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_equivalence_v1/reference/threadpoolctl.py",
+      "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+      "diagnostics": [
+        {
+          "line": 110,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 136,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 157,
+          "diagnostic_sha256": "617effff4e5a792fd07d92404559e12897e18413a7203905d8e3345603f60868",
+          "count": 1
+        },
+        {
+          "line": 1176,
+          "diagnostic_sha256": "e83da19341ebcf80484991ef857a388d435c48e29966569627a947a72f85ddc7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/e6_full_actor_bias_local_event_v2/reference/threadpoolctl.py",
+      "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+      "diagnostics": [
+        {
+          "line": 110,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 136,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 157,
+          "diagnostic_sha256": "617effff4e5a792fd07d92404559e12897e18413a7203905d8e3345603f60868",
+          "count": 1
+        },
+        {
+          "line": 1176,
+          "diagnostic_sha256": "e83da19341ebcf80484991ef857a388d435c48e29966569627a947a72f85ddc7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py",
+      "blob": "174b64e04acbc2059432a5aa4a318651b808e41f",
+      "diagnostics": [
+        {
+          "line": 131,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        },
+        {
+          "line": 135,
+          "diagnostic_sha256": "7326718551f25de06cb36ccdb66b2dd73de03fe18dbf7f461dba9698d2f7409e",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_eta_upper_envelope.py",
+      "blob": "414301dd5c62c640f6fdbef581f23f614a4e52e3",
+      "diagnostics": [
+        {
+          "line": 7,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 20,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 21,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        },
+        {
+          "line": 43,
+          "diagnostic_sha256": "cdd236f18279bfc466bf1cbfad3c5a76e45436e9bec6e669ba8ae943cab7509d",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_dependency/threadpoolctl.py",
+      "blob": "aea33509dc5512c0e845d387e01577c22f027676",
+      "diagnostics": [
+        {
+          "line": 110,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 136,
+          "diagnostic_sha256": "1ce1dc4c93dfd59480370f83cb80aa458e0ed53125127f31692cafb56235ad7b",
+          "count": 1
+        },
+        {
+          "line": 157,
+          "diagnostic_sha256": "617effff4e5a792fd07d92404559e12897e18413a7203905d8e3345603f60868",
+          "count": 1
+        },
+        {
+          "line": 1176,
+          "diagnostic_sha256": "e83da19341ebcf80484991ef857a388d435c48e29966569627a947a72f85ddc7",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "research/hcsn_foundation_20261227/WEIGHT_PROGRAMMING_RESEARCH.md",
+      "blob": "78e92c0fa40e24e12d9af9365ebe69d60e8417af",
+      "diagnostics": [
+        {
+          "line": 124,
+          "diagnostic_sha256": "686c4deddbbcf948011b940364d6b0729a489c558558166465a0684b4c5128a9",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "tools/hcsn/foundation_20261227/hia_phase/build_source.py",
+      "blob": "a2bf76b5fee999769ead328e4a5cba1706064ce6",
+      "diagnostics": [
+        {
+          "line": 167,
+          "diagnostic_sha256": "4fdbc1e5886022c5c47faae49eddb2102e03b0e3e20967fcd516516c26b89f28",
+          "count": 1
+        },
+        {
+          "line": 168,
+          "diagnostic_sha256": "4fdbc1e5886022c5c47faae49eddb2102e03b0e3e20967fcd516516c26b89f28",
+          "count": 1
+        }
+      ]
     }
   ],
   "existing_encoding_warnings": [
@@ -938,8 +1162,28 @@
       "from_encoding": "utf-8",
       "to_encoding": "iso-8859-1",
       "count": 1
+    },
+    {
+      "path": "research/wsp_continuation_20261225_3b67/e6_saved_train_multitick_v1/figures/E6_TRAIN_POLICY_COMPOSITION.pdf",
+      "blob": "698616da1a8418a2f58ab518d935a53e2e04b06e",
+      "from_encoding": "utf-8",
+      "to_encoding": "iso-8859-1",
+      "count": 1
     }
   ],
-  "supplemental_basis_commit": "004de136f1af6ca8d30814505eff5fdfad1fdbe3",
-  "previous_reviewed_readable_ledger_sha256": "147679f3212d5ea6c358f9439164e052c7fb90704ba71e551cbd7b65767a693e"
+  "additional_task_authorized_supplements": [
+    {
+      "reviewed_source_commit": "1a3f08758e176e15349e05c8a3e200342ac6b6be",
+      "same_source_blobs_at_commit": "3b45f83559e508a0b90ea1614031e3424d7e682f",
+      "previous_ledger_sha256": "c30873fc729701cab6bb4be314a9756b2b43b32d87195443dbe58a142cb20ce8",
+      "native_scan_job_id": "1a2ba454c8c-49c7-258e",
+      "scanner_stdout_sha256": "e64dc0463ea96580af369706b3c60e8fda69f0c061c6fcb780f2cabce08d67db",
+      "scanner_stderr_sha256": "9dd249ba9a03437f19b4aff9b8cde90e848c48fa7f8437edcb461b6d00d7be10",
+      "readable_review_sha256": "e7aaa92e3e1e6226eb1af65bbd395af3360fb88ae4fc034c8ca083cbfb9e84f5",
+      "diagnostic_paths": 2,
+      "diagnostic_occurrences": 3,
+      "encoding_warning_paths": 0,
+      "review_method": "Reviewed a mathematical product and a Python local identifier in the exact source blobs under current maintenance-task authorization; both source files remain unchanged."
+    }
+  ]
 }

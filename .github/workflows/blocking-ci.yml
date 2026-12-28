@@ -210,8 +210,8 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # Shard 0 can run the complete feature-unified workspace suite. Other shards
-    # need enough time for cold builds without changing any per-test limits.
+    # Shard 0 retains one feature-unified workspace run, including cold helpers.
+    # Keep bounded time for cold compilation and unchanged per-test limits.
     timeout-minutes: ${{ matrix.shard == 0 && 120 || 75 }}
     env:
       CARGO_BUILD_JOBS: "2"

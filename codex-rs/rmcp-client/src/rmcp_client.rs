@@ -1685,6 +1685,28 @@ mod tests {
 
         assert_eq!(Ok("done"), result);
     }
+
+    #[tokio::test(start_paused = true)]
+    async fn active_time_timeout_remains_pending_until_paused_operation_is_released() {
+        let pause_state = ElicitationPauseState::new();
+        let pause = pause_state.enter();
+        let (complete, completed) = tokio::sync::oneshot::channel();
+        let operation =
+            active_time_timeout(Duration::from_millis(50), pause_state.subscribe(), async {
+                completed.await.expect("operation should be completed")
+            });
+        tokio::pin!(operation);
+
+        assert!(futures::poll!(&mut operation).is_pending());
+        time::sleep(Duration::from_millis(75)).await;
+        assert!(futures::poll!(&mut operation).is_pending());
+
+        // Only release the operation once the pause has ended. Neither the
+        // operation nor the active timer is polled between these two actions.
+        drop(pause);
+        complete.send("done").expect("operation should be pending");
+        assert_eq!(Ok("done"), operation.await);
+    }
 }
 
 #[cfg(test)]
