@@ -17,13 +17,14 @@ use crate::JointCountedErrorV1;
 use crate::JointCountedReceiptV1;
 use crate::JointCountedRequestV1;
 use crate::counted_riccati_profile_digest_v1;
-use crate::evaluate_joint_counted_riccati_v1;
+use crate::episode_work_meter::WorkMeter;
 use crate::modality_portfolio::ActionV1;
 use crate::modality_portfolio::ActionValueV1;
 use crate::modality_portfolio::PolicyV1;
 use crate::modality_portfolio::PortfolioError;
 use crate::modality_portfolio::SessionV1;
 use crate::modality_portfolio::SnapshotV1;
+use crate::riccati_common_clock::evaluate_joint_counted_riccati_metered_v1;
 
 /// Fixed order: Emit, Refine(text), Refine(audio), Refine(image), Refine(video).
 /// The caller authenticates the semantic assignment when constructing the map.
@@ -143,6 +144,7 @@ pub enum CountedPortfolioErrorV1 {
     Owner(PortfolioError),
     Joint(JointCountedErrorV1),
     Control(WorkControlError),
+    Episode(crate::episode_work::EpisodeWorkFailureV1),
     Binding,
     CompleteMenu,
     ReusedAttempt,
@@ -175,6 +177,19 @@ pub(crate) fn choose_counted_portfolio_v1(
     control: &WorkControlV1,
     work: &mut CountedPortfolioWorkV1,
 ) -> Result<CountedPortfolioChoiceV1, CountedPortfolioErrorV1> {
+    let mut meter = crate::episode_work_meter::LocalWorkMeter::new(control);
+    choose_counted_portfolio_metered_v1(owner, expected, model, action_map, table, &mut meter, work)
+}
+
+pub(crate) fn choose_counted_portfolio_metered_v1(
+    owner: &mut SessionV1,
+    expected: SnapshotV1,
+    model: &JointWorldModelV1,
+    action_map: &CountedPortfolioActionMapV1,
+    table: &CountedPortfolioTableV1,
+    meter: &mut dyn WorkMeter,
+    work: &mut CountedPortfolioWorkV1,
+) -> Result<CountedPortfolioChoiceV1, CountedPortfolioErrorV1> {
     if table.snapshot != expected {
         return Err(PortfolioError::SnapshotMismatch.into());
     }
@@ -182,9 +197,9 @@ pub(crate) fn choose_counted_portfolio_v1(
     {
         return Err(CountedPortfolioErrorV1::ReusedAttempt);
     }
-    control
+    meter
         .checkpoint(work.cumulative_units)
-        .map_err(CountedPortfolioErrorV1::Control)?;
+        .map_err(meter_error)?;
     let initial_work = work.cumulative_units;
     let mut trial = owner.clone();
     let mut winner = None;
@@ -209,10 +224,10 @@ pub(crate) fn choose_counted_portfolio_v1(
             for (i, row) in table.rows.iter().enumerate() {
                 if let Some(row) = row {
                     work.attempted_mask |= 1 << i;
-                    let receipt = evaluate_joint_counted_riccati_v1(
+                    let receipt = evaluate_joint_counted_riccati_metered_v1(
                         model,
                         row,
-                        control,
+                        meter,
                         &mut work.cumulative_units,
                     )
                     .map_err(CountedPortfolioErrorV1::Joint)?;
@@ -296,6 +311,17 @@ pub(crate) fn choose_counted_portfolio_v1(
     };
     *owner = trial;
     Ok(receipt)
+}
+
+fn meter_error(error: crate::episode_work_meter::WorkMeterError) -> CountedPortfolioErrorV1 {
+    use crate::episode_work_meter::WorkMeterError;
+    match error {
+        WorkMeterError::Control(error) => CountedPortfolioErrorV1::Control(error),
+        WorkMeterError::Arithmetic => {
+            CountedPortfolioErrorV1::Joint(JointCountedErrorV1::Arithmetic)
+        }
+        WorkMeterError::Episode(error) => CountedPortfolioErrorV1::Episode(error),
+    }
 }
 
 #[cfg(test)]

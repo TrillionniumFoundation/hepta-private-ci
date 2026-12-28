@@ -23,8 +23,14 @@ use codex_hepta_types::Digest32;
 use std::error::Error;
 use std::fmt;
 
+#[path = "modality_portfolio_episode.rs"]
+mod episode;
 #[path = "modality_portfolio_preference.rs"]
 mod preference_adoption;
+pub use episode::EpisodePortfolioErrorV1;
+pub use episode::EpisodePortfolioLedgerV1;
+pub use episode::EpisodePreferenceUseV1;
+pub use episode::EpisodeRejectedReceiptV1;
 
 #[path = "modality_portfolio_ledger_state.rs"]
 mod state;
@@ -67,6 +73,16 @@ impl RiccatiPortfolioLedgerV1 {
         table: &CountedPortfolioTableV1,
         control: &WorkControlV1,
     ) -> Result<(), RiccatiLedgerErrorV1> {
+        let mut meter = crate::episode_work_meter::LocalWorkMeter::new(control);
+        self.evaluate_metered(model, table, &mut meter)
+    }
+
+    pub(super) fn evaluate_metered(
+        &mut self,
+        model: &JointWorldModelV1,
+        table: &CountedPortfolioTableV1,
+        meter: &mut dyn crate::episode_work_meter::WorkMeter,
+    ) -> Result<(), RiccatiLedgerErrorV1> {
         if self.phase != RiccatiLedgerPhaseV1::EvaluationPaid {
             return Err(RiccatiLedgerErrorV1::Phase);
         }
@@ -81,12 +97,12 @@ impl RiccatiPortfolioLedgerV1 {
         let mut trial = self.session.clone();
         let snapshot = trial.snapshot();
         let p = self.pending.as_mut().ok_or(RiccatiLedgerErrorV1::Phase)?;
-        let result = trial.choose_counted_riccati(
+        let result = trial.choose_counted_riccati_metered(
             snapshot,
             model,
             &self.origin.action_map,
             table,
-            control,
+            meter,
             &mut p.work,
         );
         match result {
