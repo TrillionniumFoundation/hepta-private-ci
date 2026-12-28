@@ -218,6 +218,17 @@ fn save(
     selector: &SigningKey,
     operation: &str,
 ) -> Result<Saved> {
+    save_for_principal(dir, registry, trust, selector, operation, id("principal"))
+}
+
+fn save_for_principal(
+    dir: &Path,
+    registry: &Registry,
+    trust: &ledger::ActivatedLearningTrustV1,
+    selector: &SigningKey,
+    operation: &str,
+    principal_id: StableId,
+) -> Result<Saved> {
     use art::LearningIterationObservationV1 as Event;
     let ticket = &registry.ticket;
     let verified = registry.policy.verify(ticket, &registry.current, NOW)?;
@@ -244,7 +255,7 @@ fn save(
     };
     let request = art::LearningIterationRequestV1 {
         operation_id: id(operation),
-        principal_id: id("principal"),
+        principal_id,
         agent_id: id("agent"),
         cell_id: id("cell"),
         source_run_id: id("run"),
@@ -564,5 +575,68 @@ fn separate_operations_keep_their_own_scope_and_selection_attestation() -> Resul
             art::ArtifactStorageError::ScopeMismatch
         ))
     ));
+    Ok(())
+}
+
+/// A new metadata-only test case. The synthetic principal has the digest form
+/// before the request is frozen. No production data or legacy export is read.
+#[test]
+fn fresh_digest_principal_stops_at_the_original_retained_selection() -> Result<()> {
+    use std::fmt::Write as _;
+
+    let dir = tempfile::tempdir()?;
+    let selector = SigningKey::from_bytes(&[61; 32]);
+    let trust = learning_trust(&selector)?;
+    let registry = registry(dir.path(), &selector)?;
+    let principal = digest("test-only:retained-selection-61:principal");
+    let saved = save_for_principal(
+        dir.path(),
+        &registry,
+        &trust,
+        &selector,
+        "test-only:retained-selection-61",
+        id(&principal.to_string()),
+    )?;
+    let original = std::fs::read(&saved.file)?;
+    let pins = saved.pins(&registry, &trust);
+    let selection = read_retained_selection_v1(
+        File::open(&saved.file)?,
+        &pins,
+        &registry.ticket,
+        &saved.attestation,
+        NOW,
+    )?;
+    assert!(selection.principal_is_digest);
+    assert_eq!(
+        selection.snapshot_sha256,
+        Digest32::of_bytes(&original).to_string()
+    );
+    assert_eq!(selection.learning_head, saved.pin.head_digest.to_string());
+    assert_eq!(selection.scope_binding, saved.scope.binding().to_string());
+    assert_eq!(selection.records, saved.pin.records);
+    assert_eq!(
+        recheck_retained_selection_v1(
+            File::open(&saved.file)?,
+            &pins,
+            &registry.ticket,
+            &saved.attestation,
+            NOW
+        )?,
+        art::RetainedUseWaitV1::NextTask
+    );
+    assert_eq!(std::fs::read(&saved.file)?, original);
+
+    // Only these newly created qualification bytes are exposed to the
+    // offline reader. Keep the native header, scope and every receipt intact.
+    let mut snapshot_hex = String::with_capacity(original.len() * 2);
+    for byte in original {
+        write!(&mut snapshot_hex, "{byte:02x}")?;
+    }
+    let fixture = serde_json::json!({
+        "schema": "hepta.test.retained-selection-file.v1",
+        "selection": selection,
+        "snapshot_hex": snapshot_hex,
+    });
+    eprintln!("B04_FRESH_SELECTION {fixture}");
     Ok(())
 }
