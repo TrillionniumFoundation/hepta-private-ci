@@ -1,0 +1,28 @@
+fn validate_profile_shape(
+    profile: &CanonicalPolicyProfileV1,
+) -> Result<(), QualifiedCalibratedError> {
+    for (name, digest) in [
+        ("policy", profile.policy_digest),
+        ("objective class", profile.objective_class_digest),
+        ("scorer model", profile.scorer.model_digest),
+        ("feature schema", profile.scorer.feature_schema_digest),
+        ("output schema", profile.scorer.output_schema_digest),
+        ("score semantics", profile.scorer.score_semantics_digest),
+        ("scorer contract", profile.scorer.scorer_contract_digest),
+        ("calibration dataset", profile.calibration_dataset_digest),
+        ("ood dataset", profile.ood_dataset_digest),
+        ("calibration artifact", profile.calibration_artifact_digest),
+        ("ood artifact", profile.ood_artifact_digest),
+    ] {
+        if digest.is_zero() {
+            return Err(QualifiedCalibratedError::EmptyProfileDigest(name));
+        }
+    }
+    if profile.generation == 0 {
+        return Err(QualifiedCalibratedError::InvalidProfileGeneration);
+    }
+    if profile.valid_from_sequence > profile.expires_after_sequence {
+        return Err(QualifiedCalibratedError::InvalidProfileWindow);
+    }
+    Ok(())
+}
