@@ -553,3 +553,6 @@ fn memory_head_edit_bit_stability_needs_a_strict_margin() {
         assert_eq!(old.value, new.value);
     }
 }
+
+#[path = "memory_head_edit_tests.rs"]
+mod edit_tests;
