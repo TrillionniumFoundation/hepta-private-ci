@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.hcsn.native-exp-protocol.v1",
+  "profile": "q24-input-q30-inclusive-exp-bounds-v1",
+  "date": "2026-12-28",
+  "input_range": [0, 16],
+  "input_fraction_bits": 24,
+  "output_fraction_bits": 30,
+  "max_width_words": 191,
+  "input_sets": [
+    "4097 equally spaced words from 0 through 16*2^24",
+    "every word from 0 through 512",
+    "valid one-word neighbours of 2^k for k=0..28",
+    "2048 draws using Python random.Random(20261228).randrange(16*2^24+1)"
+  ],
+  "deduplicate_and_sort": true,
+  "native_reference": "independent arbitrary-precision integer specification",
+  "real_reference": "mpmath exp at 80 decimal digits for every valid case; not interval arithmetic",
+  "rational_reference": "P21/P20 on x/64, raised to the 64th power, at 33 equally spaced inputs",
+  "invalid_u64_words": [268435457, 4294967295, 9223372036854775807, 18446744073709551615],
+  "invalid_expected": "loaded native entry invokes the emitter's abort trap (SIGABRT); no return",
+  "qualification_limits": {"cpu_seconds": 90, "wall_seconds": 180, "address_space_bytes": 805306368},
+  "native_return_retention": "request fsync before call and raw return fsync before numerical checks",
+  "no_model_training_or_dataset_reads": true,
+  "timing_claim": "complete qualification cost only; no speed comparison",
+  "scope": "isolated x86-64 native primitive; no production service or frozen HAR profile changes"
+}
