@@ -862,7 +862,7 @@ fn replay_wal(
     let mut previous_checksum = if replay_from_checkpoint {
         snapshot_frontier.clone()
     } else {
-        first.previous_checksum.clone()
+        first.previous_checksum
     };
     let mut snapshot_seen = snapshot_sequence == 0 || replay_from_checkpoint;
     for bytes in frames.frames {
