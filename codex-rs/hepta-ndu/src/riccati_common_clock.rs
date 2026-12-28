@@ -30,6 +30,7 @@ pub use joint_model::JointCountedContinuationV1;
 pub use joint_model::JointCountedErrorV1;
 pub use joint_model::JointCountedReceiptV1;
 pub use joint_model::JointCountedRequestV1;
+pub(crate) use joint_model::evaluate_joint_counted_riccati_metered_v1;
 pub use joint_model::evaluate_joint_counted_riccati_v1;
 
 const Q: i64 = 1_i64 << 32;
