@@ -1,0 +1,80 @@
+--- ndu_joint_raw_gain_v1/source/verify_saved.py
++++ runtime_hia_joint_raw_gain_causal_reader_v1/source/verify_saved.py
+@@ -8,7 +8,8 @@
+ import gain_contract as C
+ from gain_admission import configure
+ 
+-SCHEMA='ndu.joint-raw-gain.saved-readback.v1'
++SCHEMA='ndu.joint-raw-gain.saved-readback-causal.v1'
++PRODUCER_SOURCE='9159d14f07ed49e988f6ae9b8c3a684fe4da53c3e07be16b95aae18858f6d5ff'
+ EXTERNAL='__joint_gain_stencil_reference_v1__'
+ 
+ 
+@@ -45,7 +46,10 @@
+ 
+ 
+ def readback(root,source_sha,binding,writer):
+-    source=io.source_inventory(root,source_sha,C.SOURCE_CAP);configure(root)
++    if source_sha!=PRODUCER_SOURCE: raise ValueError('Unchanged frozen JointStep producer source')
++    source=io.source_inventory(root,source_sha,C.SOURCE_CAP)
++    import gain_saved_causal as causal
++    configure(root)
+     from hl_admission import normal
+     from hl_io import unwrap_tool
+     from hl_retention import RetainedView
+@@ -147,7 +151,8 @@
+         if e['label'] in {'gain.candidate.%d.return'%m for m in range(4)}:
+             candidate_origins[pos]={'identity':value['identity'],'mode':value['modality'],
+                 'owner_identity':value['owner']['identity'],'cache_identity':value['source_composed_identity']}
+-        if e['label'] in selected or e['label'].startswith('gain.fixed_fd.') and e['label'].endswith('.return'):
++        if (e['label'] in selected or e['label'].startswith('gain.fixed_fd.') and e['label'].endswith('.return')
++            or causal.retain_for_join(e['label'],e['phase'])):
+             objects[pos]=value
+         typed.append({'sequence':pos,'typed':validation,'external_instances':len(found)})
+     def values(label): return [(i,objects[i]) for i,r in entries.items() if r['label']==label]
+@@ -213,17 +218,19 @@
+     if (len(idx['entries'])>C.MAX_ENTRIES or len(actual)>C.MAX_FILES+64
+         or receipt['wall_seconds']>C.TOTAL_WALL or receipt['closing_seconds']>C.CLOSE_WALL):
+         raise ValueError('Declared finite actual caps')
++    causal_report=causal.verify(idx,entries,objects,result,writer)
+     complete={'schema':SCHEMA,'passed':True,'normal_job':n['job_id'],'source_manifest_sha256':source_sha,
+         'run_identity':rb['sha256'],'archive':arc,'full_archive_members':len(actual),
+         'complete_typed_graph_readback':typed,'named_labels':dict(labels),'actual_operator_counts':result['actual_operator_counts'],
+-        'scientific_or_numerical_replay_calls':0,'new_target_reads':0,'no_new_gradient_accuracy_claim':True}
++        'scientific_or_numerical_replay_calls':0,'new_target_reads':0,'no_new_gradient_accuracy_claim':True,
++        'independent_causal_join':causal_report}
+     writer.json('READBACK_FULL_RETURN.json',complete)
+     return complete
+ 
+ 
+ def main():
+     p=argparse.ArgumentParser()
+-    for name in ('root','source-sha','binding','binding-sha','output'):p.add_argument('--'+name,required=True)
++    for name in ('root','source-sha','reader-source-sha','binding','binding-sha','output'):p.add_argument('--'+name,required=True)
+     a=p.parse_args();began=time.monotonic();out=io.directory(a.output,exclusive=True)
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_CPU,(240,270))
+     resource.setrlimit(resource.RLIMIT_AS,(C.ADDRESS_SPACE,C.ADDRESS_SPACE))
+@@ -231,14 +238,22 @@
+     signal.signal(signal.SIGALRM,hard_exit);signal.signal(signal.SIGXCPU,hard_exit);signal.alarm(300)
+     writer=io.Writer(out,file_cap=8<<20,count_cap=32,total_cap=16<<20);result=None;error=None
+     try:
++        reader_root=Path(__file__).resolve().parent.parent
++        before=io.source_inventory(reader_root,a.reader_source_sha,C.SOURCE_CAP)
++        writer.json('READER_SOURCE_BEFORE.json',before)
++        writer.raw('READER_SOURCE_MANIFEST.original.json',io.read_file(reader_root/'SOURCE_MANIFEST.json',C.SOURCE_CAP))
+         raw=io.read_file(a.binding,C.META_CAP)
+         if io.sha(raw)!=a.binding_sha:raise ValueError('Actual root reader binding')
+         writer.raw('READER_BINDING.original.json',raw)
+         result=readback(Path(a.root).resolve(strict=True),a.source_sha,json.loads(raw),writer)
++        after=io.source_inventory(reader_root,a.reader_source_sha,C.SOURCE_CAP)
++        writer.json('READER_SOURCE_AFTER.json',after)
++        if before!=after: raise ValueError('Independent consumer source changed during readback')
+     except BaseException as exc:
+         error={'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()}
+     summary={'schema':SCHEMA,'passed':error is None and result is not None,'error':error,
+-        'wall_seconds':time.monotonic()-began,'new_scientific_calls':0,'automatic_retry':False}
++        'wall_seconds':time.monotonic()-began,'new_scientific_calls':0,'automatic_retry':False,
++        'reader_source_manifest_sha256':a.reader_source_sha,'producer_source_manifest_sha256':a.source_sha}
+     writer.json('RESULT.json',summary);print(json.dumps(summary,sort_keys=True),flush=True)
+     os._exit(0 if summary['passed'] else 1)
+ 
