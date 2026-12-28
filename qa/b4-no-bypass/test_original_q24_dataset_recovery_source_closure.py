@@ -158,11 +158,11 @@ class OriginalQ24DatasetRecoverySourceClosureTests(unittest.TestCase):
     def test_codec_checks_bounds_before_allocation_and_rejects_noncanonical_trailing_bytes(self):
         self.rejects_each(CODEC, "fn decode(", (
             "if bytes.len() > LIMIT", "r.take(MAGIC.len())? != MAGIC",
-            "r.take(1)? != [2]", "signature: r.array()?",
+            "r.take(/*n*/ 1)? != [2]", "signature: r.array()?",
             "!r.0.is_empty() || encode(&saved)? != bytes",
         ))
         for occurrence in (0, 1):
-            self.rejects(CODEC, "fn decode(", "r.read_count(64)?", occurrence=occurrence)
+            self.rejects(CODEC, "fn decode(", "r.read_count(/*limit*/ 64)?", occurrence=occurrence)
         self.rejects(CODEC, "fn put(", "bytes.len() > LIMIT - self.0.len()")
         self.rejects(CODEC, "fn take(", "self.0.get(..n).ok_or_else(invalid)?")
         self.rejects(CODEC, "fn read_count(", "if n > limit")

@@ -261,14 +261,13 @@ impl CellSplitAutomationJournalOwnerV1 for CellSplitInMemoryJournalOwnerV1 {
                 "journal replay does not match commit".to_string(),
             ));
         }
-        if let Some(previous) = self.journals.get(&journal.split_id) {
-            if previous.events.len() > journal.events.len()
-                || previous.events != journal.events[..previous.events.len()]
-            {
-                return Err(CellSplitAutomationErrorV1::Store(
-                    "journal append regressed or rewrote history".to_string(),
-                ));
-            }
+        if let Some(previous) = self.journals.get(&journal.split_id)
+            && (previous.events.len() > journal.events.len()
+                || previous.events != journal.events[..previous.events.len()])
+        {
+            return Err(CellSplitAutomationErrorV1::Store(
+                "journal append regressed or rewrote history".to_string(),
+            ));
         }
         self.journals
             .insert(journal.split_id.clone(), journal.clone());

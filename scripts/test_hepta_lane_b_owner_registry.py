@@ -5,15 +5,18 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location(
     "lane_b_owner_guard", Path(__file__).with_name("hepta-lane-b-path-guard.py")
 )
 assert SPEC and SPEC.loader
 lane = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(lane)
+with patch.object(sys, "path", [str(Path(__file__).resolve().parent), *sys.path]):
+    SPEC.loader.exec_module(lane)
 
 
 class CrossLaneOwnerTests(unittest.TestCase):

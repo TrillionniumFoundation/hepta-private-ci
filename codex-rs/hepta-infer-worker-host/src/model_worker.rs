@@ -993,6 +993,18 @@ pub use batch::NeuronFeatureBatchItemObservationV2;
 mod batch_access;
 pub(crate) use batch_access::canonical_neuron_feature_payload_digest_with_slice;
 
+// Pure numerical kernels consume precomputed features and grant no authority.
+#[path = "model_worker_dynamic_gate.rs"]
+mod dynamic_gate;
+pub use dynamic_gate::DynamicGateArtifactV3;
+pub use dynamic_gate::DynamicGateCandidateV3;
+
+// The offline process bridge stays inside qualification tests; production
+// physical dispatch continues through the signed owner and durable effect path.
+#[cfg(test)]
+#[path = "model_worker_stem_shadow.rs"]
+mod stem_shadow;
+
 #[cfg(test)]
 #[path = "model_worker_gated.rs"]
 mod gated_cpu;
@@ -1039,6 +1051,29 @@ pub use frozen_stem_v4::StemPhysicalBatchReceiptV4;
 pub use frozen_stem_v4::StemPhysicalErrorV4;
 pub use frozen_stem_v4::StemSourceSequenceV4;
 pub use frozen_stem_v4::canonical_stem_source_digest_v4;
+
+#[path = "model_worker_granite_v5.rs"]
+mod granite_v5;
+pub use granite_v5::GraniteFeatureExpectationV5;
+pub use granite_v5::GraniteFeatureImportErrorV5;
+pub use granite_v5::ImportedGraniteFeaturesV5;
+pub use granite_v5::granite97_complete_input_digest_v5;
+pub use granite_v5::granite97_encoder_identity_v5;
+pub use granite_v5::import_granite97_token_v5;
+
+#[path = "model_worker_granite_v6.rs"]
+mod reviewed_granite_v6;
+pub use reviewed_granite_v6::GraniteReviewAdmissionV6;
+pub use reviewed_granite_v6::ReviewedGraniteBatchV6;
+pub use reviewed_granite_v6::ReviewedGraniteErrorV6;
+pub use reviewed_granite_v6::read_independently_reviewed_granite_v6;
+
+#[path = "model_worker_granite_v7.rs"]
+mod granite_shadow_v7;
+pub use granite_shadow_v7::GraniteShadowSummaryV7;
+pub use granite_shadow_v7::ShadowAdmissionErrorV7;
+pub use granite_shadow_v7::ShadowCellSummaryV7;
+pub use granite_shadow_v7::read_shadow_granite_v3_v7;
 
 #[path = "model_worker_stem_final_use.rs"]
 mod stem_final_use;

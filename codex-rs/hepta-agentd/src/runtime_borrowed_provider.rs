@@ -43,14 +43,16 @@ pub(super) async fn run_composed_with_provider(
     // Governance uses this lineage even without evidence API or AuthBus flags.
     // Retain the same registered File until the admitted pool has closed.
     let evidence_owner = crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config).await?;
-    let result = super::run_with_admitted_evidence_store(
+    // Keep the composed startup future out of each caller's inline future state.
+    // Its original admission and evidence-close sequence remain on this task.
+    let result = Box::pin(super::run_with_admitted_evidence_store(
         config,
         arg0_paths,
         shutdown,
         memory_bootstrap,
         evidence_owner.store(),
         borrowed_provider_auth_store,
-    )
+    ))
     .await;
     let closed = evidence_owner.close().await;
     match (result, closed) {

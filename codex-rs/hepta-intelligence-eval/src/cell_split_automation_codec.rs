@@ -177,7 +177,7 @@ pub(super) fn hex_encode(bytes: &[u8]) -> String {
 }
 
 pub(super) fn hex_decode(value: &str) -> Result<Vec<u8>, CellSplitAutomationErrorV1> {
-    if value.len() % 2 != 0 {
+    if !value.len().is_multiple_of(2) {
         return Err(CellSplitAutomationErrorV1::TaskFlow(
             "role qualification payload is not even-length hex".to_string(),
         ));

@@ -147,7 +147,7 @@ fn planner_rejects_tampered_policy_and_telemetry_binding() {
         CellSplitGovernedPlannerV1::synthesize(&signal, &policy, &context(), &other),
         Err(CellSplitPlannerErrorV1::Binding("signal policy/telemetry"))
     );
-    let mut tampered_policy = policy.clone();
+    let mut tampered_policy = policy;
     tampered_policy.child_count = 4;
     assert_eq!(
         CellSplitGovernedPlannerV1::synthesize(&signal, &tampered_policy, &context(), &telemetry),
@@ -207,7 +207,7 @@ fn copy_plans_preserve_the_admitted_state_schema() {
         assert_eq!(transform.target_schema_digest, context.state_schema_digest);
         assert_eq!(transform.mapping_digest, Digest32::ZERO);
     }
-    let mut invalid = split.clone();
+    let mut invalid = split;
     invalid.state.recurrent.target_schema_digest = digest(/*seed*/ 240);
     assert!(invalid.validate_plan().is_err());
 }

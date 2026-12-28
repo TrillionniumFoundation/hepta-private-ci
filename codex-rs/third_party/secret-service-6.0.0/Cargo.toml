@@ -11,6 +11,9 @@ edition = "2024"
 version = "6.0.0"
 rust-version = "1.89.0"
 
+[lib]
+name = "secret_service"
+
 # The async runtime features mirror those of `zbus` for compatibility.
 [features]
 crypto-rust = ["dep:aes", "dep:cbc", "dep:sha2", "dep:hkdf"]

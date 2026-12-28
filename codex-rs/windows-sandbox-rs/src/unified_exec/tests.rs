@@ -32,7 +32,6 @@ use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
-use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::FromRawHandle;
 use std::os::windows::io::OwnedHandle;
 use std::path::Path;
@@ -50,15 +49,23 @@ use tokio::sync::broadcast;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::time::timeout;
-use windows_sys::Win32::Foundation::WAIT_FAILED;
-use windows_sys::Win32::Foundation::WAIT_OBJECT_0;
-use windows_sys::Win32::Foundation::WAIT_TIMEOUT;
 use windows_sys::Win32::System::Threading::OpenProcess;
 use windows_sys::Win32::System::Threading::PROCESS_SYNCHRONIZE;
-use windows_sys::Win32::System::Threading::WaitForSingleObject;
 
 static TEST_HOME_COUNTER: AtomicU64 = AtomicU64::new(0);
 static LEGACY_PROCESS_TEST_LOCK: Mutex<()> = Mutex::new(());
+
+fn assert_elevated_unavailable<T>(result: anyhow::Result<T>) {
+    let Err(error) = result else {
+        panic!("unqualified elevated backend admitted the request");
+    };
+    assert!(
+        error
+            .downcast_ref::<crate::WindowsFilesystemIsolationUnavailable>()
+            .is_some(),
+        "unexpected error: {error:#}"
+    );
+}
 
 fn legacy_process_test_guard() -> MutexGuard<'static, ()> {
     LEGACY_PROCESS_TEST_LOCK
@@ -125,14 +132,7 @@ fn sandbox_home(name: &str) -> TempDir {
     tempfile::TempDir::new_in(&path).expect("create sandbox home tempdir")
 }
 
-fn sandbox_log(codex_home: &Path) -> String {
-    let log_path = crate::current_log_file_path(&codex_home.join(".sandbox"));
-    fs::read_to_string(&log_path)
-        .unwrap_or_else(|err| format!("failed to read {}: {err}", log_path.display()))
-}
-
 const FAILURE_DIAGNOSTIC_BYTES: usize = 4096;
-const FAILURE_DIAGNOSTIC_CHUNKS: usize = 8;
 
 struct FailureOnlyDiagnostics<F: Fn()> {
     emit: F,
@@ -173,21 +173,6 @@ fn bounded_failure_file(path: &Path) -> String {
     }
 }
 
-fn available_failure_output(receiver: &mut mpsc::Receiver<Vec<u8>>) -> String {
-    let mut output = Vec::new();
-    for _ in 0..FAILURE_DIAGNOSTIC_CHUNKS {
-        let Ok(chunk) = receiver.try_recv() else {
-            break;
-        };
-        let remaining = FAILURE_DIAGNOSTIC_BYTES.saturating_sub(output.len());
-        output.extend_from_slice(&chunk[..chunk.len().min(remaining)]);
-        if output.len() == FAILURE_DIAGNOSTIC_BYTES {
-            break;
-        }
-    }
-    bounded_failure_text(&output)
-}
-
 fn print_fixture_failure(home: &Path, workspace: Option<&Path>, elapsed: Duration) {
     let mut stderr = std::io::stderr().lock();
     let _ = writeln!(
@@ -208,16 +193,6 @@ fn print_fixture_failure(home: &Path, workspace: Option<&Path>, elapsed: Duratio
             );
         }
     }
-}
-
-fn print_capture_failure(exit_code: i32, timed_out: bool, stdout: &[u8], stderr: &[u8]) {
-    let mut diagnostic = std::io::stderr().lock();
-    let _ = writeln!(
-        diagnostic,
-        "capture failure: exit_code={exit_code} timed_out={timed_out} stdout_tail={:?} stderr_tail={:?}",
-        bounded_failure_text(stdout),
-        bounded_failure_text(stderr)
-    );
 }
 
 fn workspace_roots_for(root: &Path) -> Vec<AbsolutePathBuf> {
@@ -248,40 +223,12 @@ fn start_powershell_child(
     )
 }
 
-fn wait_for_path(path: &Path, timeout: Duration) -> bool {
-    let deadline = Instant::now() + timeout;
-    while Instant::now() < deadline {
-        if path.exists() {
-            return true;
-        }
-        std::thread::sleep(Duration::from_millis(25));
-    }
-    path.exists()
-}
-
 fn open_process_for_wait(pid: u32) -> std::io::Result<OwnedHandle> {
     let handle = unsafe { OpenProcess(PROCESS_SYNCHRONIZE, 0, pid) };
     if handle == 0 {
         return Err(std::io::Error::last_os_error());
     }
     Ok(unsafe { OwnedHandle::from_raw_handle(handle as _) })
-}
-
-fn wait_for_process_exit(process: &OwnedHandle, timeout: Duration) -> std::io::Result<()> {
-    let timeout_ms = u32::try_from(timeout.as_millis())
-        .map_err(|_| std::io::Error::other("process wait timeout exceeds u32"))?;
-    let result = unsafe { WaitForSingleObject(process.as_raw_handle() as _, timeout_ms) };
-    match result {
-        WAIT_OBJECT_0 => Ok(()),
-        WAIT_TIMEOUT => Err(std::io::Error::new(
-            std::io::ErrorKind::TimedOut,
-            "timed out waiting for process to exit",
-        )),
-        WAIT_FAILED => Err(std::io::Error::last_os_error()),
-        result => Err(std::io::Error::other(format!(
-            "unexpected process wait result: {result}"
-        ))),
-    }
 }
 
 fn wait_for_frame_count(frames_path: &Path, expected_frames: usize) -> Vec<Message> {
@@ -314,6 +261,12 @@ fn wait_for_frame_count(frames_path: &Path, expected_frames: usize) -> Vec<Messa
         );
         std::thread::sleep(Duration::from_millis(10));
     }
+}
+
+fn sandbox_log(codex_home: &Path) -> String {
+    let log_path = crate::current_log_file_path(&codex_home.join(".sandbox"));
+    fs::read_to_string(&log_path)
+        .unwrap_or_else(|err| format!("failed to read {}: {err}", log_path.display()))
 }
 
 async fn collect_stdout_and_exit(
@@ -406,7 +359,7 @@ async fn legacy_non_tty_cmd_refuses_before_spawn() -> anyhow::Result<()> {
 }
 
 #[test]
-fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
+fn elevated_non_tty_cmd_refuses_before_env_output_and_exit() {
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -419,7 +372,8 @@ fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
             "CODEX_ELEVATED_TEST".to_string(),
             "ELEVATED-ENV-OK".to_string(),
         )]);
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+        let before = snapshot(codex_home.path()).expect("snapshot elevated home");
+        let result = spawn_windows_sandbox_session_elevated_for_permission_profile(
             &permission_profile,
             workspace_roots_for(cwd.as_path()).as_slice(),
             codex_home.path(),
@@ -443,13 +397,12 @@ fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
             /*stdin_open*/ false,
             /*use_private_desktop*/ true,
         )
-        .await
-        .expect("spawn elevated non-tty cmd session");
-        let (stdout, exit_code) =
-            collect_stdout_and_exit(spawned, codex_home.path(), Duration::from_secs(10)).await;
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 23, "stdout={stdout:?}");
-        assert!(stdout.contains("ELEVATED-ENV-OK"), "stdout={stdout:?}");
+        .await;
+        assert_elevated_unavailable(result);
+        assert_eq!(
+            snapshot(codex_home.path()).expect("read back elevated home"),
+            before
+        );
     });
 }
 
@@ -659,10 +612,9 @@ fn runner_resizer_sends_resize_frame() {
 }
 
 #[test]
-fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
-    let Some(pwsh) = pwsh_path() else {
-        return;
-    };
+fn elevated_capture_refuses_before_output_or_descendant_creation() {
+    // Admission must refuse even when the requested executable is absent.
+    let pwsh = pwsh_path().unwrap_or_else(|| PathBuf::from("pwsh.exe"));
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -699,6 +651,8 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     );
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
+    let before = snapshot(workspace.path()).expect("snapshot capture fixture and ACLs");
+    let home_before = snapshot(codex_home.path()).expect("snapshot elevated home and ACLs");
     let result = run_windows_sandbox_capture_for_permission_profile_elevated(
         ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
@@ -723,43 +677,24 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
         },
-    )
-    .expect("run elevated capture powershell");
-    let _capture_diagnostics = FailureOnlyDiagnostics {
-        emit: || {
-            print_capture_failure(
-                result.exit_code,
-                result.timed_out,
-                &result.stdout,
-                &result.stderr,
-            );
-        },
-    };
-    let descendant_pid = fs::read_to_string(&ready_marker)
-        .expect("read descendant pid")
-        .trim()
-        .parse()
-        .expect("parse descendant pid");
-    let descendant_process = open_process_for_wait(descendant_pid);
-    fs::write(&release_marker, "release").expect("release descendant after root exit");
-    let descendant_process = descendant_process.expect("open descendant after normal capture exit");
-
-    println!("capture pwsh exit_code={}", result.exit_code);
-    println!("capture pwsh timed_out={}", result.timed_out);
-    let stdout = String::from_utf8_lossy(&result.stdout);
-    let stderr = String::from_utf8_lossy(&result.stderr);
-    println!("capture pwsh stderr={stderr:?}");
-    assert_eq!(result.exit_code, 0, "stdout={stdout:?} stderr={stderr:?}");
-    assert!(
-        stdout.contains("ELEVATED-CAPTURE-DIRECT"),
-        "stdout={stdout:?}"
     );
-    assert!(
-        wait_for_path(&survival_marker, Duration::from_secs(10)),
-        "sandbox descendant did not survive normal capture exit"
+    assert_elevated_unavailable(result);
+    assert_eq!(
+        snapshot(workspace.path()).expect("read back capture fixture"),
+        before
     );
-    wait_for_process_exit(&descendant_process, Duration::from_secs(10))
-        .expect("sandbox descendant did not exit after release");
+    assert_eq!(
+        snapshot(codex_home.path()).expect("read back elevated home"),
+        home_before
+    );
+    assert_eq!(
+        (
+            ready_marker.exists(),
+            release_marker.exists(),
+            survival_marker.exists()
+        ),
+        (false, false, false)
+    );
 }
 
 #[test]
@@ -790,13 +725,8 @@ fn legacy_capture_refuses_a_write_capable_policy_before_start() -> anyhow::Resul
 }
 
 #[test]
-fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
-    let Some(pwsh) = pwsh_path() else {
-        eprintln!("skipping cancellation regression test: PowerShell 7 is not installed");
-        return;
-    };
-    let runner_owner_probe = crate::runner_client::capture_runner_exit_probe::begin()
-        .expect("arm exact capture runner owner observation");
+fn elevated_capture_refuses_before_cancellation_or_runner_creation() {
+    let pwsh = pwsh_path().unwrap_or_else(|| PathBuf::from("pwsh.exe"));
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -828,8 +758,12 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     );
     let descendant_process = Arc::new(Mutex::new(None));
     let descendant_process_for_cancellation = Arc::clone(&descendant_process);
+    let callback_invoked = Arc::new(AtomicBool::new(/*v*/ false));
+    let callback_invoked_for_cancellation = Arc::clone(&callback_invoked);
+    let ready_marker_for_cancellation = ready_marker.clone();
     let cancellation = WindowsSandboxCancellationToken::new(move || {
-        let Ok(pid) = fs::read_to_string(&ready_marker).and_then(|pid| {
+        callback_invoked_for_cancellation.store(/*val*/ true, Ordering::SeqCst);
+        let Ok(pid) = fs::read_to_string(&ready_marker_for_cancellation).and_then(|pid| {
             pid.trim()
                 .parse()
                 .map_err(|err| std::io::Error::other(format!("invalid descendant pid: {err}")))
@@ -848,6 +782,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     let started_at = Instant::now();
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
+    let before = snapshot(workspace.path()).expect("snapshot cancellation fixture and ACLs");
+    let home_before = snapshot(codex_home.path()).expect("snapshot elevated home and ACLs");
     let result = run_windows_sandbox_capture_for_permission_profile_elevated(
         ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
@@ -872,41 +808,30 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
             deny_read_paths_override: &[],
             deny_write_paths_override: &[],
         },
-    )
-    .expect("run elevated capture powershell with cancellation");
-    runner_owner_probe
-        .observe("capture-return")
-        .expect("observe exact capture runner process object");
-    let _capture_diagnostics = FailureOnlyDiagnostics {
-        emit: || {
-            print_capture_failure(
-                result.exit_code,
-                result.timed_out,
-                &result.stdout,
-                &result.stderr,
-            );
-        },
-    };
-
-    assert!(
-        started_at.elapsed() < Duration::from_secs(10),
-        "cancellation should end capture before the timeout"
     );
+    assert_elevated_unavailable(result);
     assert!(
-        !result.timed_out,
-        "cancellation should not be reported as a timeout"
+        started_at.elapsed() < Duration::from_secs(/*secs*/ 10),
+        "admission should refuse before the capture timeout"
     );
-    assert_ne!(result.exit_code, 0);
-    let descendant_process = descendant_process
-        .lock()
-        .expect("descendant process lock poisoned")
-        .take()
-        .expect("cancellation did not capture descendant process");
-    wait_for_process_exit(&descendant_process, Duration::from_secs(10))
-        .expect("sandbox descendant did not exit after cancellation");
+    assert!(!callback_invoked.load(Ordering::SeqCst));
     assert!(
-        !descendant_marker.exists(),
-        "sandbox descendant survived cancellation"
+        descendant_process
+            .lock()
+            .expect("descendant process lock poisoned")
+            .is_none()
+    );
+    assert_eq!(
+        snapshot(workspace.path()).expect("read back cancellation fixture"),
+        before
+    );
+    assert_eq!(
+        snapshot(codex_home.path()).expect("read back elevated home"),
+        home_before
+    );
+    assert_eq!(
+        (ready_marker.exists(), descendant_marker.exists()),
+        (false, false)
     );
 }
 
@@ -916,7 +841,7 @@ enum ElevatedTtyDescendantLifecycle {
     Preserve,
 }
 
-async fn assert_elevated_tty_descendant_lifecycle(
+async fn assert_elevated_tty_lifecycle_request_refused(
     pwsh: &Path,
     lifecycle: ElevatedTtyDescendantLifecycle,
 ) {
@@ -965,7 +890,9 @@ async fn assert_elevated_tty_descendant_lifecycle(
     let parent_command =
         start_powershell_child(pwsh, workspace.path(), &child_command, &parent_tail);
     let permission_profile = PermissionProfile::workspace_write();
-    let mut spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+    let before = snapshot(workspace.path()).expect("snapshot ConPTY fixture and ACLs");
+    let home_before = snapshot(codex_home.path()).expect("snapshot elevated home and ACLs");
+    let result = spawn_windows_sandbox_session_elevated_for_permission_profile(
         &permission_profile,
         workspace_roots_for(workspace.path()).as_slice(),
         codex_home.path(),
@@ -989,59 +916,44 @@ async fn assert_elevated_tty_descendant_lifecycle(
         /*stdin_open*/ false,
         /*use_private_desktop*/ true,
     )
-    .await
-    .expect("spawn elevated sandbox ConPTY lifecycle test");
-    assert!(
-        wait_for_path(&ready_marker, Duration::from_secs(10)),
-        "{lifecycle:?} descendant did not start; pending stdout={:?}; pending stderr={:?}",
-        available_failure_output(&mut spawned.stdout_rx),
-        available_failure_output(&mut spawned.stderr_rx)
+    .await;
+    assert_elevated_unavailable(result);
+    assert_eq!(
+        snapshot(workspace.path()).expect("read back ConPTY fixture"),
+        before
     );
-    let descendant_pid = fs::read_to_string(&ready_marker)
-        .expect("read descendant pid")
-        .trim()
-        .parse()
-        .expect("parse descendant pid");
-    let descendant_process = open_process_for_wait(descendant_pid);
-
-    if matches!(lifecycle, ElevatedTtyDescendantLifecycle::Terminate) {
-        spawned.session.request_terminate();
-    }
-    let (_, exit_code) =
-        collect_stdout_and_exit(spawned, codex_home.path(), Duration::from_secs(15)).await;
-    if matches!(lifecycle, ElevatedTtyDescendantLifecycle::Preserve) {
-        fs::write(&release_marker, "release").expect("release preserved descendant");
-    }
-    let descendant_process = descendant_process.expect("open sandbox ConPTY descendant");
-
-    match lifecycle {
-        ElevatedTtyDescendantLifecycle::Terminate => assert_ne!(exit_code, 0),
-        ElevatedTtyDescendantLifecycle::Preserve => {
-            assert_eq!(exit_code, 0);
-            assert!(
-                wait_for_path(&survival_marker, Duration::from_secs(10)),
-                "sandbox ConPTY descendant did not survive normal exit"
-            );
-        }
-    }
-    wait_for_process_exit(&descendant_process, Duration::from_secs(10))
-        .expect("sandbox ConPTY descendant did not exit");
+    assert_eq!(
+        snapshot(codex_home.path()).expect("read back elevated home"),
+        home_before
+    );
+    assert_eq!(
+        (
+            ready_marker.exists(),
+            ready_staging.exists(),
+            release_marker.exists(),
+            survival_marker.exists(),
+        ),
+        (false, false, false, false)
+    );
 }
 
 #[test]
-fn elevated_tty_job_terminates_and_preserves_descendants() {
-    let Some(pwsh) = pwsh_path() else {
-        eprintln!("skipping sandbox ConPTY lifecycle test: PowerShell 7 is not installed");
-        return;
-    };
+fn elevated_tty_refuses_terminate_and_preserve_requests_before_descendants() {
+    let pwsh = pwsh_path().unwrap_or_else(|| PathBuf::from("pwsh.exe"));
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
     current_thread_runtime().block_on(async move {
-        assert_elevated_tty_descendant_lifecycle(&pwsh, ElevatedTtyDescendantLifecycle::Terminate)
-            .await;
-        assert_elevated_tty_descendant_lifecycle(&pwsh, ElevatedTtyDescendantLifecycle::Preserve)
-            .await;
+        assert_elevated_tty_lifecycle_request_refused(
+            &pwsh,
+            ElevatedTtyDescendantLifecycle::Terminate,
+        )
+        .await;
+        assert_elevated_tty_lifecycle_request_refused(
+            &pwsh,
+            ElevatedTtyDescendantLifecycle::Preserve,
+        )
+        .await;
     });
 }
 
@@ -1463,64 +1375,6 @@ fn legacy_tty_cmd_default_desktop_refuses_before_input_or_output() {
     });
 }
 
-async fn collect_elevated_stdout_and_exit(
-    spawned: codex_utils_pty::SpawnedProcess,
-    codex_home: &Path,
-    timeout_duration: Duration,
-) -> (Vec<u8>, i32) {
-    let deadline = tokio::time::Instant::now() + timeout_duration;
-    let codex_utils_pty::SpawnedProcess {
-        session,
-        mut stdout_rx,
-        mut stderr_rx,
-        exit_rx,
-    } = spawned;
-    let result = tokio::time::timeout_at(deadline, async {
-        let stdout = async {
-            let mut bytes = Vec::new();
-            while let Some(chunk) = stdout_rx.recv().await {
-                bytes.extend(chunk);
-            }
-            bytes
-        };
-        let stderr = async {
-            let mut bytes = Vec::new();
-            while let Some(chunk) = stderr_rx.recv().await {
-                bytes.extend(chunk);
-            }
-            bytes
-        };
-        tokio::join!(stdout, stderr, exit_rx)
-    })
-    .await;
-    let cleanup = session.observe_cleanup();
-    eprintln!(
-        "elevated_terminal_observation cleanup={cleanup:?} output_drained={}",
-        result.is_ok()
-    );
-    let (stdout, stderr, exit) = result.unwrap_or_else(|_| {
-        panic!(
-            "timed out waiting for original elevated session and output\n{}",
-            sandbox_log(codex_home)
-        )
-    });
-    let exit_code = exit.expect("original elevated exit observation");
-    assert_eq!(
-        cleanup.expect("observe original retained runner HANDLE"),
-        Some(
-            codex_utils_pty::ProcessCleanupObservation::OwnerTerminated {
-                owner_exit_code: Some(exit_code),
-            }
-        ),
-    );
-    eprintln!(
-        "elevated_terminal_observation exit={exit_code} stdout_bytes={} stderr_bytes={}",
-        stdout.len(),
-        stderr.len()
-    );
-    (stdout, exit_code)
-}
-
 #[test]
 fn legacy_refuses_before_managed_network_setup() {
     current_thread_runtime().block_on(async {
@@ -1567,7 +1421,7 @@ fn legacy_refuses_before_managed_network_setup() {
 }
 
 #[test]
-fn legacy_non_tty_refuses_before_elevated_cmd_emits_output() {
+fn legacy_and_elevated_non_tty_refuse_before_cmd_output() {
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -1609,7 +1463,7 @@ fn legacy_non_tty_refuses_before_elevated_cmd_emits_output() {
             snapshot(codex_home.path()).expect("read back legacy home"),
             before
         );
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+        let refused = spawn_windows_sandbox_session_elevated_for_permission_profile(
             &permission_profile,
             workspace_roots_for(cwd.as_path()).as_slice(),
             codex_home.path(),
@@ -1632,19 +1486,12 @@ fn legacy_non_tty_refuses_before_elevated_cmd_emits_output() {
             /*stdin_open*/ false,
             /*use_private_desktop*/ true,
         )
-        .await
-        .expect("spawn explicit elevated non-tty cmd session");
-        println!("cmd spawn returned");
-        let (stdout, exit_code) = collect_elevated_stdout_and_exit(
-            spawned,
-            codex_home.path(),
-            Duration::from_secs(/*secs*/ 10),
-        )
         .await;
-        println!("cmd collect returned exit_code={exit_code}");
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 0, "stdout={stdout:?}");
-        assert!(stdout.contains("LEGACY-NONTTY-CMD"), "stdout={stdout:?}");
+        assert_elevated_unavailable(refused);
+        assert_eq!(
+            snapshot(codex_home.path()).expect("read back elevated home"),
+            before
+        );
     });
 }
 
@@ -1703,7 +1550,7 @@ fn legacy_non_tty_refuses_before_deny_read_setup() {
 }
 
 #[test]
-fn legacy_refuses_before_elevated_delete_is_limited_to_writable_roots() {
+fn legacy_and_elevated_refuse_before_deleting_any_fixture_root() {
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -1808,7 +1655,7 @@ fn legacy_refuses_before_elevated_delete_is_limited_to_writable_roots() {
             snapshot(codex_home.path()).expect("read back legacy home"),
             home_before
         );
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+        let refused = spawn_windows_sandbox_session_elevated_for_permission_profile(
             &permission_profile,
             workspace_roots_for(workspace.as_path()).as_slice(),
             codex_home.path(),
@@ -1832,53 +1679,31 @@ fn legacy_refuses_before_elevated_delete_is_limited_to_writable_roots() {
             /*stdin_open*/ false,
             /*use_private_desktop*/ true,
         )
-        .await
-        .expect("spawn explicit elevated delete session");
-        let (stdout, exit_code) = collect_elevated_stdout_and_exit(
-            spawned,
-            codex_home.path(),
-            Duration::from_secs(/*secs*/ 10),
-        )
         .await;
-        let stdout = String::from_utf8_lossy(&stdout);
-        // Observe only these owned fixture objects after the original child has
-        // completed. Preserve the original postcondition tuple and error checks.
-        {
-            use std::io::Write;
-
-            for (label, path) in [
-                ("outside_file", &outside_file),
-                ("protected_git_directory", &protected_git_dir),
-            ] {
-                let state = fs::metadata(path)
-                    .map(|metadata| (metadata.is_file(), metadata.is_dir(), metadata.len()))
-                    .map_err(|error| (error.kind(), error.raw_os_error()));
-                let _ = writeln!(
-                    std::io::stderr().lock(),
-                    "windows_boundary_diag elevated_metadata={label} path={path:?} state={state:?}"
-                );
-            }
-            let readback = fs::read_to_string(&outside_file)
-                .map(|value| (value.len(), value == "outside"))
-                .map_err(|error| (error.kind(), error.raw_os_error()));
-            let _ = writeln!(
-                std::io::stderr().lock(),
-                "windows_boundary_diag elevated_outside_readback={readback:?}"
-            );
-        }
-
+        assert_elevated_unavailable(refused);
+        assert_eq!(
+            snapshot(test_root.path()).expect("read back elevated delete fixture and ACLs"),
+            before
+        );
+        assert_eq!(
+            snapshot(codex_home.path()).expect("read back elevated home and ACLs"),
+            home_before
+        );
         assert_eq!(
             (
-                exit_code,
-                workspace_file.exists(),
-                temp_file.exists(),
-                tmp_file.exists(),
+                fs::read_to_string(&workspace_file).ok(),
+                fs::read_to_string(&temp_file).ok(),
+                fs::read_to_string(&tmp_file).ok(),
                 fs::read_to_string(&outside_file).ok(),
                 protected_git_dir.is_dir(),
             ),
-            (0, false, false, false, Some("outside".to_string()), true),
-            "stdout={stdout:?}\n{}",
-            sandbox_log(codex_home.path())
+            (
+                Some("workspace".to_string()),
+                Some("temp".to_string()),
+                Some("tmp".to_string()),
+                Some("outside".to_string()),
+                true,
+            )
         );
     });
 }
@@ -1922,7 +1747,7 @@ fn restricted_token_rejects_managed_network_without_creating_home() {
 }
 
 #[test]
-fn elevated_non_tty_cmd_retains_cleanup_and_forwards_env_output_and_exit() {
+fn elevated_non_tty_cmd_refuses_before_session_creation() {
     let _guard = legacy_process_test_guard();
     let _account_lock = lock_elevated_sandbox_test_accounts()
         .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
@@ -1935,7 +1760,8 @@ fn elevated_non_tty_cmd_retains_cleanup_and_forwards_env_output_and_exit() {
             "CODEX_ELEVATED_TEST".to_string(),
             "ELEVATED-ENV-OK".to_string(),
         )]);
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
+        let before = snapshot(codex_home.path()).expect("snapshot elevated home");
+        let result = spawn_windows_sandbox_session_elevated_for_permission_profile(
             &permission_profile,
             workspace_roots_for(cwd.as_path()).as_slice(),
             codex_home.path(),
@@ -1959,17 +1785,12 @@ fn elevated_non_tty_cmd_retains_cleanup_and_forwards_env_output_and_exit() {
             /*stdin_open*/ false,
             /*use_private_desktop*/ true,
         )
-        .await
-        .expect("spawn elevated non-tty cmd session");
-        let (stdout, exit_code) = collect_elevated_stdout_and_exit(
-            spawned,
-            codex_home.path(),
-            Duration::from_secs(/*secs*/ 10),
-        )
         .await;
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 23, "stdout={stdout:?}");
-        assert!(stdout.contains("ELEVATED-ENV-OK"), "stdout={stdout:?}");
+        assert_elevated_unavailable(result);
+        assert_eq!(
+            snapshot(codex_home.path()).expect("read back elevated home"),
+            before
+        );
     });
 }
 

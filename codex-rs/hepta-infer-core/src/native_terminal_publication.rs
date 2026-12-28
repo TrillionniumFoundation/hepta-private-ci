@@ -423,13 +423,13 @@ fn validate_retired_state_winners(
 ) -> Result<(), Error> {
     let history = &publication.retired_state_winners;
     if history.len() > 2
-        || publication.basis.owner_state_advanced != !history.is_empty()
+        || publication.basis.owner_state_advanced == history.is_empty()
         || publication.basis.owner_state_history_digest != state_history_digest(history)?
         || publication
             .superseded_terminal
             .as_ref()
             .is_some_and(|intent| {
-                intent.basis.owner_state_advanced != !history.is_empty()
+                intent.basis.owner_state_advanced == history.is_empty()
                     || intent.basis.owner_state_history_digest
                         != publication.basis.owner_state_history_digest
             })

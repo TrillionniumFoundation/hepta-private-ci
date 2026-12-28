@@ -70,6 +70,7 @@ CALLERS = {
         "codex-rs/hepta-learning-ledger/src/feedback_projection.rs",
         "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
         "codex-rs/hepta-bellman-operator/src/memory_training.rs",
+        "codex-rs/hepta-learning-ledger/src/reserved_dataset.rs",
     ),
     "circuit_original_source_run_readback": (
         "codex-rs/hepta-agentd/src/circuit_task_source_readback.rs",
@@ -276,8 +277,8 @@ class OriginalQ24DatasetSourceClosureTests(unittest.TestCase):
         self.rejects(
             STAGE,
             "fn readback_from_original_dataset<",
-            "self.in_lane(move |owners, _source| {",
-            "self.in_lane(move |owners, _source| { owners.prepare_profiled_training(&AtomicBool::new(false), 0)?;",
+            "self.in_lane(move |owners, _source| Ok(owners.read_profiled_completion(&source)))",
+            "self.in_lane(move |owners, _source| { owners.prepare_profiled_training(&AtomicBool::new(false), 0)?; Ok(owners.read_profiled_completion(&source)) })",
         )
 
     def test_cold_readback_and_attestation_keep_both_source_checks_and_exact_receipt(
@@ -325,7 +326,7 @@ class OriginalQ24DatasetSourceClosureTests(unittest.TestCase):
                 "profile.cell_id != request.cell_id",
                 "profile.objective_digest != request.envelope.objective_digest",
                 "profile.selected_bundle",
-                "self.ledger.try_lock()",
+                "self\n            .ledger\n            .try_lock()",
                 ".revalidate(&ledger, &self.source, &self.identity)?",
             ),
         )

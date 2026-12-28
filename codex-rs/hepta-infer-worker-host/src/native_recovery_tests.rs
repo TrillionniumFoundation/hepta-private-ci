@@ -18,7 +18,7 @@ fn fixture(directory: &std::path::Path) -> Result<(AppServerModelDriver, Durable
         timeout: Duration::from_secs(/*secs*/ 5),
     })?;
     let mut control =
-        DurableInferenceControl::open(&directory.join("control.journal"), /*capacity*/ 8)?;
+        DurableInferenceControl::open(directory.join("control.journal"), /*capacity*/ 8)?;
     let request = codex_hepta_infer_core::durable_control::native::NativeRequest {
         request_id: "request.1".to_string(),
         principal_id: driver.config.agent_id.to_string(),
@@ -189,7 +189,7 @@ async fn original_deadline_does_not_prevent_exact_completed_recovery_or_allow_pr
     );
     drop(control);
     let reopened = DurableInferenceControl::open(
-        &directory.path().join("control.journal"),
+        directory.path().join("control.journal"),
         /*capacity*/ 8,
     )?;
     assert_eq!(reopened.native_record("request.1").cloned(), settled);
@@ -298,10 +298,8 @@ async fn pure_recovery_refuses_missing_reserved_and_pre_dispatch_stop_without_mu
         .request
         .clone();
     drop(previous);
-    let mut control = DurableInferenceControl::open(
-        &directory.path().join("empty.journal"),
-        /*capacity*/ 8,
-    )?;
+    let mut control =
+        DurableInferenceControl::open(directory.path().join("empty.journal"), /*capacity*/ 8)?;
     assert!(
         driver
             .resolve_indeterminate(&mut control, "missing", "original prompt")
@@ -376,7 +374,7 @@ async fn legacy_missing_exact_recovery_binding_is_rejected_without_inventing_usa
     physical.codex_authority_witness_sha256 = None;
     drop(previous);
     let mut control = DurableInferenceControl::open(
-        &directory.path().join("legacy.journal"),
+        directory.path().join("legacy.journal"),
         /*capacity*/ 8,
     )?;
     control.reserve_native(prior.request, /*maximum_in_flight*/ 1)?;

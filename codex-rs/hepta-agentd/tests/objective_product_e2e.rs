@@ -871,7 +871,7 @@ fn admitted(
     outcome: CheckpointedObjectiveStartOutcome,
 ) -> Result<codex_hepta_agentd::CheckpointedObjectiveRunAdmission> {
     match outcome {
-        CheckpointedObjectiveStartOutcome::Admitted { receipt } => Ok(receipt),
+        CheckpointedObjectiveStartOutcome::Admitted { receipt } => Ok(*receipt),
         CheckpointedObjectiveStartOutcome::Conflict {
             run_id,
             conflict_digest,

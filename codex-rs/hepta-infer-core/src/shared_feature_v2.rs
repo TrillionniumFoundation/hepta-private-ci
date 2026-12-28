@@ -16,6 +16,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+#[path = "shared_feature_batch_v2.rs"]
+mod batch;
+pub use batch::SharedFeatureBatchEntryV2;
+
 const MAX_DIMENSION: usize = 512;
 const Q24_ABSOLUTE_LIMIT: i64 = 8 * (1 << 24);
 

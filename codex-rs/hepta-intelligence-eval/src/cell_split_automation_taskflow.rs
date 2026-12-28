@@ -71,7 +71,7 @@ impl CellSplitTaskFlowJournalOwnerV1 {
     ) -> Result<(), CellSplitAutomationErrorV1> {
         let payload = evidence
             .encode_bounded()
-            .map_err(|message| CellSplitAutomationErrorV1::Binding(message))?;
+            .map_err(CellSplitAutomationErrorV1::Binding)?;
         self.commit_async_with_role_qualification_payload(journal, &payload, now_ms)
             .await
     }

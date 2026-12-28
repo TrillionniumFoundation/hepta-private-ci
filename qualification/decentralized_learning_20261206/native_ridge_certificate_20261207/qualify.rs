@@ -13,8 +13,8 @@ mod interval;
 mod moments;
 mod native_baseline;
 use moments::Moments;
-use moments::Row;
 use moments::Q;
+use moments::Row;
 use std::hint::black_box;
 use std::time::Instant;
 const LAMBDAS: [f64; 12] = [

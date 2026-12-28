@@ -2,8 +2,8 @@
 //! B=(exact Q48 data Gram / 2^48 + exact binary64 lambda I)/exact scale is SPD.
 //! A=B+E; K>=||B^-1||inf and K||E||inf<1 bound A^-1 by the Neumann theorem.
 //! This does not silently claim an exact original-data ridge solution.
-use crate::interval::matrix_norm;
 use crate::interval::Interval;
+use crate::interval::matrix_norm;
 use crate::moments::Moments;
 #[derive(Debug)]
 pub struct Certificate {

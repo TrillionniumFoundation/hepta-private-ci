@@ -12,6 +12,10 @@ on:
       - codex-rs/windows-sandbox-rs/src/token_integrity_probe_tests.rs
       - codex-rs/windows-sandbox-rs/src/token_integrity_probe_support.rs
       - codex-rs/windows-sandbox-rs/src/unified_exec/delete_permission_tests.rs
+      - codex-rs/windows-sandbox-rs/src/unified_exec/tests.rs
+      - codex-rs/windows-sandbox-rs/src/legacy_boundary.rs
+      - codex-rs/windows-sandbox-rs/src/elevated_admission.rs
+      - codex-rs/windows-sandbox-rs/src/elevated_admission_tests.rs
       - .github/workflows/hepta-windows-token-mechanism-probe.yml
       - .github/scripts/run_b11_acl_identity_counterfactual.py
       - codex-rs/windows-sandbox-rs/src/bin/setup_main/win.rs
@@ -60,9 +64,9 @@ jobs:
           cat > "$evidence/required-case-names.txt" <<'CASES'
           token::tests::partial_delete_deny_is_repaired_before_native_workspace_writes
           token::tests::workspace_capabilities_deny_writes_and_deletes_under_broad_identity_aces
-          unified_exec::tests::legacy_refuses_before_elevated_delete_is_limited_to_writable_roots
+          unified_exec::tests::legacy_and_elevated_refuse_before_deleting_any_fixture_root
           token::tests::legacy_workspace_capability_refuses_all_four_native_delete_routes
-          unified_exec::tests::delete_permission_tests::legacy_refuses_before_elevated_four_cell_delete_boundary
+          unified_exec::tests::delete_permission_tests::legacy_and_elevated_refuse_before_four_cell_deletion
           token::integrity_probe::integrity_mechanism_probe_observation_only
           CASES
           printf '%s\n' 'PROBE_OBSERVATION_ONLY: probe success is fixture validity, not isolation qualification.' > "$evidence/interpretation.txt"

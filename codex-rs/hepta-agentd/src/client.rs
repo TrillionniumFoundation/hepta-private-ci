@@ -227,7 +227,9 @@ impl AgentdClient {
             .payload
         {
             AgentdPayload::CheckpointedObjectiveRun(receipt) => {
-                Ok(crate::CheckpointedObjectiveStartOutcome::Admitted { receipt })
+                Ok(crate::CheckpointedObjectiveStartOutcome::Admitted {
+                    receipt: Box::new(receipt),
+                })
             }
             AgentdPayload::ObjectiveConflict {
                 run_id,

@@ -46,6 +46,10 @@ CALLERS = {
         TRAINER,
         TRAINING_OPERATION,
         QUALIFICATION,
+        AGENT + "cell_q24_training_source.rs",
+        AGENT + "circuit_model_selection_receipt_sources.rs",
+        AGENT + "circuit_next_use_receipt_owner.rs",
+        AGENT + "circuit_selection_receipt_owner.rs",
     ),
     "cell_completed_evaluation_readback": (OWNER,),
     "learning_original_evaluation_key": (

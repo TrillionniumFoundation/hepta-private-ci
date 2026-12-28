@@ -33,6 +33,7 @@ mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
+mod observation;
 #[cfg(unix)]
 mod operator_launch;
 #[cfg(unix)]
@@ -161,6 +162,7 @@ pub use module_runtime::RuntimeModuleInitializationWitnessV1;
 pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSupervisorErrorV1;
 pub use module_runtime::RuntimeModuleSupervisorV1;
+pub use observation::SupervisordObservationV1;
 #[cfg(unix)]
 pub use operator_launch::run_isolated_agent_launcher;
 pub use process_deadline::ProcessDeadlineOutcomeV1;
