@@ -58,3 +58,21 @@ The single-writer packer uses private staging and rename on one filesystem.
 It gives no power-loss durability guarantee. Revalidate at load time. This
 research tool does not grant selection, publication, activation, PFT V1
 compatibility, network availability, training or model-quality qualification.
+
+## Delimited transfer
+
+The hcsn_pipe example accepts a local producer that writes exactly one
+concatenation of NPY files in manifest order and closes the stream. Omit the
+manifest, layout, index and environment from the payload. Supply the previously
+validated metadata separately. The reader obtains frame lengths from the index,
+checks each frame with the same verifier and additionally requires final EOF.
+
+```sh
+(cd codex-rs && cargo build -p codex-hepta-learning-artifacts --locked --release --example hcsn_pipe)
+cat "$DEST"/pack_????????.bin | "$CARGO_TARGET_DIR/release/examples/hcsn_pipe" "$WORK/index.bin" "$MANIFEST_PIN" "$INDEX_PIN" "$MAX_BYTES"
+```
+
+This example assumes a verified directory and ascending zero-padded filename
+order. In an application, use a private bounded stream, enforce deadlines and
+check both process exits and the complete readback receipt. Neither completion
+of a write nor an EOF by itself confirms the consumer's verdict.

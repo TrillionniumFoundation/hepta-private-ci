@@ -199,3 +199,42 @@ fn bounded_ranges_in_a_combined_container() -> io::Result<()> {
     assert_eq!(combined, f.run()?);
     Ok(())
 }
+
+#[test]
+fn fragmented_sequence_matches_individual_files() -> io::Result<()> {
+    struct Fragments(Cursor<Vec<u8>>);
+    impl Read for Fragments {
+        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+            let n = 3.min(buf.len());
+            self.0.read(&mut buf[..n])
+        }
+    }
+    let f = fixture();
+    let source = Fragments(Cursor::new(f.files.concat()));
+    let result = verify_hcsn_sequence_v2(&f.index, f.pins(), f.counts.physical_bytes, source)?;
+    assert_eq!(result, f.run()?);
+    Ok(())
+}
+
+#[test]
+fn sequence_requires_all_bytes_and_final_eof() {
+    let f = fixture();
+    let mut bytes = f.files.concat();
+    let read =
+        |src: &[u8]| verify_hcsn_sequence_v2(&f.index, f.pins(), f.counts.physical_bytes, src);
+    for i in 0..bytes.len() {
+        assert!(read(&bytes[..i]).is_err());
+    }
+    bytes.push(0);
+    assert!(read(&bytes).is_err());
+}
+
+#[test]
+fn sequence_budget_precedes_first_read() {
+    let f = fixture();
+    let mut bytes = Cursor::new(f.files.concat());
+    let result =
+        verify_hcsn_sequence_v2(&f.index, f.pins(), f.counts.physical_bytes - 1, &mut bytes);
+    assert!(result.is_err());
+    assert_eq!(bytes.position(), 0);
+}

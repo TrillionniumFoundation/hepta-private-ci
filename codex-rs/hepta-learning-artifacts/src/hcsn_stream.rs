@@ -260,6 +260,48 @@ pub fn verify_hcsn_stream_v2<R: Read>(
     max_physical_bytes: u64,
     mut open: impl FnMut(u32) -> io::Result<R>,
 ) -> io::Result<HcsnStreamReadbackV2> {
+    verify_frames(
+        index,
+        pins,
+        max_physical_bytes,
+        |ordinal, part, buf, tensor, flat| read_frame(open(ordinal)?, part, buf, tensor, flat),
+    )
+}
+
+/// Read complete NPY files in manifest order from one delimited source.
+/// The producer must close the stream at the end of the version.
+/// The caller supplies validated pins and enforces cancellation and deadlines.
+pub fn verify_hcsn_sequence_v2(
+    index: &[u8],
+    pins: HcsnStreamPinsV2,
+    max_physical_bytes: u64,
+    mut reader: impl Read,
+) -> io::Result<HcsnStreamReadbackV2> {
+    let receipt = verify_frames(
+        index,
+        pins,
+        max_physical_bytes,
+        |_, part, buf, tensor, flat| {
+            let source = reader.by_ref().take(u64::from(part.bytes));
+            read_frame(source, part, buf, tensor, flat)
+        },
+    )?;
+    require(reader.read(&mut [0; 1])? == 0, "sequence EOF")?;
+    Ok(receipt)
+}
+
+fn verify_frames(
+    index: &[u8],
+    pins: HcsnStreamPinsV2,
+    max_physical_bytes: u64,
+    mut consume: impl FnMut(
+        u32,
+        &Frame,
+        &mut [u8],
+        &mut Digest32Builder,
+        &mut Digest32Builder,
+    ) -> io::Result<()>,
+) -> io::Result<HcsnStreamReadbackV2> {
     let (counts, inventory) = decode(index, pins, max_physical_bytes)?;
     let mut flat = Digest32Builder::default();
     let mut buffer = vec![0_u8; READ_SIZE];
@@ -267,7 +309,7 @@ pub fn verify_hcsn_stream_v2<R: Read>(
     for t in inventory {
         let mut tensor = Digest32Builder::default();
         for part in t.frames {
-            read_frame(open(ordinal)?, &part, &mut buffer, &mut tensor, &mut flat)?;
+            consume(ordinal, &part, &mut buffer, &mut tensor, &mut flat)?;
             ordinal += 1;
         }
         require(

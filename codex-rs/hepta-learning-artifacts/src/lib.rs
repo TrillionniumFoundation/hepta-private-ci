@@ -120,6 +120,7 @@ pub use hcsn_candidate::prepare_hcsn_publication_v1;
 pub use hcsn_stream::HcsnStreamCountsV2;
 pub use hcsn_stream::HcsnStreamPinsV2;
 pub use hcsn_stream::HcsnStreamReadbackV2;
+pub use hcsn_stream::verify_hcsn_sequence_v2;
 pub use hcsn_stream::verify_hcsn_stream_v2;
 pub use iteration::IterationCandidateStateV1;
 pub use iteration::IterationCandidateV1;
