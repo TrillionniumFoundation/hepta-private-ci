@@ -544,6 +544,7 @@ async fn selected_input_reopens_for_next_turn_then_replay_revocation_stops_use()
         .await??;
         phase("restart Agentd");
         fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
+        phase("Agentd restart queued");
         let (_, after) = fleet
             .wait_new_spawn(&agent, /*previous_generation*/ 1)
             .await?;
