@@ -12,7 +12,13 @@ pub(super) struct Sample {
     pub(super) ticket: Digest32,
     a: bool,
     local: Option<(bool, bool)>,
-    pub(super) replica: Option<FixedQ32>,
+    pub(super) replica: Option<Replica>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Replica {
+    Local(FixedQ32),
+    External,
 }
 
 pub(super) fn value(one: bool) -> FixedQ32 {
@@ -38,8 +44,9 @@ impl Sample {
         parent: u64,
         kept: bool,
     ) -> FixedQ32 {
-        assert!(matches!(stage, "B" | "C"));
+        assert!(matches!(stage, "B" | "B2" | "C"));
         if let Some((b, c)) = self.local {
+            assert_ne!(stage, "B2");
             return value(if stage == "B" { b } else { c });
         }
         account(stage);
@@ -66,11 +73,16 @@ impl Sample {
             ticket: Digest32::of_bytes(&[0xb2, i as u8]),
             a: i & 4 != 0,
             local: Some((i & 2 != 0, i & 4 == 0)),
-            replica: Some(value(i & 1 != 0)),
+            replica: Some(Replica::Local(value(i & 1 != 0))),
         })
     }
 
     pub(super) fn inputs() -> Vec<Self> {
+        let replica = match std::env::var("HEPTA_PUBLISHED_TEST_PAIR") {
+            Ok(flag) if flag == "1" => Some(Replica::External),
+            Err(std::env::VarError::NotPresent) => None,
+            _ => panic!("invalid sample pair option"),
+        };
         match std::env::var("HEPTA_PUBLISHED_TEST_SAMPLE") {
             Ok(s) => {
                 let (ticket, a) = s.split_once(' ').unwrap();
@@ -80,10 +92,10 @@ impl Sample {
                     ticket,
                     a: a == "1",
                     local: None,
-                    replica: None,
+                    replica,
                 }]
             }
-            Err(std::env::VarError::NotPresent) => [
+            Err(std::env::VarError::NotPresent) if replica.is_none() => [
                 (false, false, false),
                 (false, true, true),
                 (true, true, false),
@@ -98,7 +110,7 @@ impl Sample {
                 replica: None,
             })
             .collect(),
-            Err(_) => panic!("invalid sample"),
+            Err(_) => panic!("invalid or missing sample"),
         }
     }
 }

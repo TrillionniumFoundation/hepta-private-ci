@@ -9,6 +9,7 @@ use codex_hepta_learning_ledger::inspect_ledger;
 
 use super::super::Active;
 use super::super::Case;
+use super::super::sample::Replica;
 use super::Captured;
 use super::FixedQ32;
 use super::consumption::persist;
@@ -24,7 +25,7 @@ pub(super) struct Pending {
     active: Active,
     bank: Bank,
     receipt: Digest32,
-    label: FixedQ32,
+    source: Replica,
 }
 
 pub(super) async fn prepare(
@@ -41,7 +42,7 @@ pub(super) async fn prepare(
     let Case::Sample(data) = case else {
         return None;
     };
-    let label = data.replica?;
+    let source = data.replica?;
     let id = crate::selected_forecast_replica_v1(frozen).unwrap();
     assert_ne!(id, crate::selected_forecast_probe_v1(frozen).unwrap());
     assert_ne!(id, frozen.request.source_run_id);
@@ -51,11 +52,22 @@ pub(super) async fn prepare(
     assert!(Bank::open(frozen, profile, fit, second, first).is_err());
     let bank = Bank::open(frozen, profile, fit, first, second).unwrap();
     let receipt = persist(root, "bank-plan", bank.plan());
+    if source == Replica::External {
+        // Bind the two contexts and all three candidate probabilities before
+        // the primary SAMPLE frame. Its flush also flushes this line.
+        let ticket = data.ticket;
+        use std::fmt::Write as _;
+        let mut encoded = String::with_capacity(bank.plan().len() * 2);
+        for byte in bank.plan() {
+            write!(encoded, "{byte:02x}").unwrap();
+        }
+        println!("PLAN {ticket} {receipt} {id} {encoded}");
+    }
     Some(Box::new(Pending {
         active,
         bank,
         receipt,
-        label,
+        source,
     }))
 }
 
@@ -73,8 +85,22 @@ impl Pending {
             active,
             bank,
             receipt,
-            label,
+            source,
         } = self;
+        let Case::Sample(sample) = case else {
+            panic!("missing paired sample");
+        };
+        let label = match source {
+            Replica::Local(v) => v,
+            Replica::External => sample.outcome(
+                "B2",
+                &active.status.run_id,
+                receipt,
+                u64::try_from(case.training_value().raw()).unwrap(),
+                parent,
+                false,
+            ),
+        };
         let other = super::observe(
             &active.fixture.state,
             &active.sink,
@@ -124,6 +150,13 @@ impl Pending {
             observed.extend_from_slice(head.as_array());
         }
         persist(root, "bank-observation", &observed);
+        if source == Replica::External {
+            // Publish the diagnostic answer before the C label can be requested.
+            let ticket = sample.ticket;
+            let q = read.estimate_q32;
+            let proof = read.evidence;
+            println!("ESTIMATE {ticket} {receipt} {q} {proof}");
+        }
         other.cancellation.cancel();
         other.actor.await.unwrap().unwrap();
         active.cancellation.cancel();
