@@ -20,6 +20,9 @@ use crate::durable_local_renewal::LocalRenewalRequestV1;
 use crate::durable_rows::encode_json;
 use crate::durable_rows::operation_id;
 
+#[path = "durable_replay_binding_tests.rs"]
+mod replay_binding;
+
 struct Gate {
     remaining_samples: usize,
     entered: tokio::sync::oneshot::Sender<()>,
