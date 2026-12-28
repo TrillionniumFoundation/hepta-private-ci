@@ -1,11 +1,18 @@
 //! Original durable owner and isolated fixture signers for public API tests.
 //! These keys never represent a production trust root or deployment grant.
 use codex_hepta_learning_ledger::*;
-use codex_hepta_types::{Digest32, FixedQ32, ProbabilityQ32, StableId};
-use ed25519_dalek::{Signer, SigningKey};
-use std::fs::{self, File, OpenOptions};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::ProbabilityQ32;
+use codex_hepta_types::StableId;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::fs::{self};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
 
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
@@ -56,9 +63,21 @@ fn activated_trust_at(expires_at: u64, now: u64) -> ActivatedLearningTrustV1 {
                 objective_digest: hash("objective"),
                 authority_epoch: 7,
                 signers: vec![
-                    signer("generator", /*seed*/ 1, LearningEvidenceRoleV1::Generator),
-                    signer("observer", /*seed*/ 2, LearningEvidenceRoleV1::Observer),
-                    signer("evaluator", /*seed*/ 3, LearningEvidenceRoleV1::Evaluator),
+                    signer(
+                        "generator",
+                        /*seed*/ 1,
+                        LearningEvidenceRoleV1::Generator,
+                    ),
+                    signer(
+                        "observer",
+                        /*seed*/ 2,
+                        LearningEvidenceRoleV1::Observer,
+                    ),
+                    signer(
+                        "evaluator",
+                        /*seed*/ 3,
+                        LearningEvidenceRoleV1::Evaluator,
+                    ),
                 ]
                 .into_iter()
                 .map(|mut signer| {
@@ -159,7 +178,12 @@ fn append_fixture_episode_at(
             now,
         )
         .unwrap();
-    let mut observer = signer("observer", /*seed*/ 2, LearningEvidenceRoleV1::Observer).principal;
+    let mut observer = signer(
+        "observer",
+        /*seed*/ 2,
+        LearningEvidenceRoleV1::Observer,
+    )
+    .principal;
     observer.authenticated_at = now - 40;
     observer.expires_at = expires_at
         .checked_add((expires_at / 10).max(10))
@@ -208,27 +232,51 @@ impl Fixture {
         let now_ms = wall_micros() / 1_000;
         let serial = NEXT.fetch_add(1, Ordering::Relaxed);
         let root = std::env::temp_dir().join(format!(
-            "hepta-qualified-public-owner-{}-{serial}", std::process::id(),
+            "hepta-qualified-public-owner-{}-{serial}",
+            std::process::id(),
         ));
         fs::create_dir(&root).unwrap();
         let file = |name: &str| {
-            OpenOptions::new().read(true).write(true).create_new(true)
-                .open(root.join(name)).unwrap()
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .open(root.join(name))
+                .unwrap()
         };
         let ledger = DurableLedger::create(file("ledger"), hash("binding"), 64).unwrap();
         let witness = LedgerWitnessStore::create(file("witness"), hash("binding")).unwrap();
         let directory = File::open(&root).unwrap();
         let expires_at = now_ms + 90_000;
         let mut owner = LedgerWriter::from_durable(
-            ledger, witness, activated_trust_at(expires_at, now_ms), &directory, &directory,
-        ).unwrap();
+            ledger,
+            witness,
+            activated_trust_at(expires_at, now_ms),
+            &directory,
+            &directory,
+        )
+        .unwrap();
         append_fixture_episode_at(
-            &mut owner, vec![id("action"), id("abstain")], "action", "", expires_at, now_ms,
+            &mut owner,
+            vec![id("action"), id("abstain")],
+            "action",
+            "",
+            expires_at,
+            now_ms,
         );
         append_fixture_episode_at(
-            &mut owner, vec![id("action"), id("abstain")], "abstain", "-abstain", expires_at, now_ms,
+            &mut owner,
+            vec![id("action"), id("abstain")],
+            "abstain",
+            "-abstain",
+            expires_at,
+            now_ms,
         );
-        Self { owner, now_ms, root }
+        Self {
+            owner,
+            now_ms,
+            root,
+        }
     }
 
     pub fn dataset(&self) -> (DatasetSnapshotReceiptV3, SignedLearningEvidenceV1) {
@@ -238,17 +286,31 @@ impl Fixture {
             inclusion_policy_digest: hash("inclusion"),
         };
         let signed = sign_at(
-            &self.owner, "evaluator", 3, LearningEvidenceRoleV1::Evaluator,
+            &self.owner,
+            "evaluator",
+            3,
+            LearningEvidenceRoleV1::Evaluator,
             &dataset_freeze_signing_payload_v2(&self.owner.snapshot().unwrap(), &plan).unwrap(),
-            self.now_ms - 30, self.now_ms + 60_000,
+            self.now_ms - 30,
+            self.now_ms + 60_000,
         );
-        (self.owner.freeze_dataset(plan, &signed, self.now_ms).unwrap(), signed)
+        (
+            self.owner
+                .freeze_dataset(plan, &signed, self.now_ms)
+                .unwrap(),
+            signed,
+        )
     }
 
     pub fn observe(&self, payload: &[u8]) -> SignedLearningEvidenceV1 {
         sign_at(
-            &self.owner, "observer", 2, LearningEvidenceRoleV1::Observer,
-            payload, self.now_ms, self.now_ms + 60_000,
+            &self.owner,
+            "observer",
+            2,
+            LearningEvidenceRoleV1::Observer,
+            payload,
+            self.now_ms,
+            self.now_ms + 60_000,
         )
     }
 }
@@ -260,6 +322,10 @@ impl Drop for Fixture {
 }
 
 pub(super) fn wall_micros() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
-        .unwrap().as_micros().try_into().unwrap()
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_micros()
+        .try_into()
+        .unwrap()
 }

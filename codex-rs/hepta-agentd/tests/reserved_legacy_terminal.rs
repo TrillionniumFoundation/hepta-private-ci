@@ -1,8 +1,8 @@
 //! The legacy constant-state Cell must reject complete or partial V3 sources.
 #![cfg(unix)]
 
-use codex_hepta_bellman_operator::*;
 use codex_hepta_bellman_operator::authoritative as qualified;
+use codex_hepta_bellman_operator::*;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::Generation;
 

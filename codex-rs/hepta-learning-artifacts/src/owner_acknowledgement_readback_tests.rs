@@ -326,10 +326,9 @@ fn ack_readback_rejects_changed_original_chain_binding() {
         &fixture.checkpoint.operation_id,
         ArtifactPublicationPhaseV1::Prepared,
     );
-    let mut prepared = decode_checkpoint(
-        &fs::read(&prepared_path).fixture("read the actual Prepared checkpoint"),
-    )
-    .fixture("decode original Prepared checkpoint");
+    let mut prepared =
+        decode_checkpoint(&fs::read(&prepared_path).fixture("read the actual Prepared checkpoint"))
+            .fixture("decode original Prepared checkpoint");
     prepared.intent_digest = digest("foreign-original-intent");
     fs::write(prepared_path, encode_checkpoint(&prepared))
         .fixture("replace an original binding while leaving ACK unchanged");
@@ -359,7 +358,10 @@ fn original_read_view_keeps_failed_ack_phase_chain_fenced_after_restoration() {
             fs::metadata(&fixture.owner.root)
                 .fixture("original root metadata")
                 .uid(),
-            trust(&signer(), fixture.withdrawals.scope_digest().fixture("scope")),
+            trust(
+                &signer(),
+                fixture.withdrawals.scope_digest().fixture("scope"),
+            ),
             fixture.head.clone(),
             /*now*/ 20,
         )

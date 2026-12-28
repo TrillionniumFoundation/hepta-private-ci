@@ -147,7 +147,9 @@ pub fn fit_terminal_cell_verified_v3(
     now: u64,
 ) -> Result<TabularOperatorArtifactV1, TerminalCellError> {
     let started = Instant::now();
-    fit_terminal_cell_verified_at(verified, now, || terminal_effective_now(now, started.elapsed()))
+    fit_terminal_cell_verified_at(verified, now, || {
+        terminal_effective_now(now, started.elapsed())
+    })
 }
 
 pub(super) fn fit_terminal_cell_verified_at(

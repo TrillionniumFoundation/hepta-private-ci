@@ -80,7 +80,9 @@ impl OutgoingWriteCompletion {
     /// failed drain observation.
     pub fn send(mut self, value: ()) -> Result<(), WriteAcknowledgementClosed> {
         let result = match self.requested.take() {
-            Some(requested) => requested.send(value).map_err(|()| WriteAcknowledgementClosed),
+            Some(requested) => requested
+                .send(value)
+                .map_err(|()| WriteAcknowledgementClosed),
             None => Ok(()),
         };
         self.finish(WriteOutcome::Written);
