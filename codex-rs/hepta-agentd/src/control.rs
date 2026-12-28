@@ -723,6 +723,10 @@ mod peer_auth_tests;
 mod lifecycle_tests;
 
 #[cfg(all(test, unix))]
+#[path = "control_test_directory.rs"]
+pub(crate) mod test_directory;
+
+#[cfg(all(test, unix))]
 #[path = "control_join_tests.rs"]
 mod joined_connections;
 

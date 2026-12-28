@@ -1,6 +1,5 @@
 use std::error::Error;
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -25,11 +24,8 @@ use crate::AgentdState;
 type TestResult = Result<(), Box<dyn Error>>;
 
 fn fixture() -> anyhow::Result<(tempfile::TempDir, Arc<AgentdState>)> {
-    // Darwin sockaddr_un is short and TMPDIR can be deeply nested. Keep the
-    // transport pathname under /tmp; canonicalize only the Fleet state root.
-    let temp = tempfile::Builder::new().prefix("ad").tempdir_in("/tmp")?;
+    let temp = crate::control::test_directory::create("ad")?;
     let root = temp.path().canonicalize()?;
-    fs::set_permissions(&root, fs::Permissions::from_mode(0o700))?;
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;

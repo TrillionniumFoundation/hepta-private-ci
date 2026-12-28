@@ -19,8 +19,6 @@ use codex_hepta_memory::MemoryVerification;
 use codex_hepta_memory::SourceDraft;
 use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
-use std::fs::Permissions;
-use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 use tokio_util::sync::CancellationToken;
 
@@ -38,10 +36,7 @@ struct Fixture {
 impl Fixture {
     async fn new() -> anyhow::Result<Self> {
         // Keep the control socket path short independently of TMPDIR.
-        let temp = tempfile::Builder::new()
-            .prefix("rply")
-            .permissions(Permissions::from_mode(/*mode*/ 0o700))
-            .tempdir_in("/tmp")?;
+        let temp = crate::control::test_directory::create("rply")?;
         let root = temp.path().canonicalize()?;
         let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
         let registry = FleetRegistry::initialize(fleet.clone())?;
