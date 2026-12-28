@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.wsp.metric_tests.v1",
+  "command": "unittest.defaultTestLoader.loadTestsFromName('test_hepta_cohort_metrics')",
+  "tests_run": 16,
+  "failures": 0,
+  "errors": 0,
+  "result": "OK",
+  "observed_duration_seconds": 0.03311503500026447,
+  "python": "3.12.16",
+  "evidence_kind": "functional_unit_tests; no model inference",
+  "upstream_parity_fixture_rows": 317,
+  "independent_review_fixes": [
+    "explicit_input_row_weighting",
+    "full_panel_blocks_retained_for_subcohorts",
+    "zero_mass_bootstrap_draws_withhold_interval",
+    "shared_bootstrap_draws_across_ndu_cohorts"
+  ],
+  "repository_rule_check": "No __future__ import in project-owned modules; upstream copies unchanged"
+}

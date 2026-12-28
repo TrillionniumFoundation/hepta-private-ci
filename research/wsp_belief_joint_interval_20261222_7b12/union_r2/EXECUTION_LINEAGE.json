@@ -1,0 +1,200 @@
+{
+  "schema": "hepta.wsp.union-r2-execution-lineage.v1",
+  "scope": "Development-only. Earlier confirmation results were already known; these jobs read no confirmation records.",
+  "jobs": {
+    "run_001_environment_failure": {
+      "at_unix_ms": 1797992609856,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2a0b5f606-d253-e736",
+      "launch_nonce": "06adfa78b165f2ce8c8b44970d09db4b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 948,
+          "stored": 948
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "arithmetic_qualification_v3": {
+      "at_unix_ms": 1797993076747,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0bd1678-d253-e84c",
+      "launch_nonce": "4fe166fd399e4c5687d69df971e9b1d8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 634,
+          "stored": 634
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "run_002_enumeration": {
+      "at_unix_ms": 1797993099174,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0bd5650-d253-e853",
+      "launch_nonce": "4249bafa234ec3320135949d8afd3be8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2019,
+          "stored": 2019
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "numeric_diagnostic": {
+      "at_unix_ms": 1797993217885,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0bf3a8d-d253-e896",
+      "launch_nonce": "0d4974777bd03bd5988cc8dc915ba0ff",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2364,
+          "stored": 2364
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "original_actor_identity_validation": {
+      "at_unix_ms": 1797993214085,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a0bf2d21-d253-e893",
+      "launch_nonce": "734981749cb42ed94cbb901bfd4b2f4a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 3968,
+          "stored": 3968
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "failed_first_solver": {
+    "job_id": "1a2a0b5f606-d253-e736",
+    "reason": "Missing threadpoolctl import before data access or output creation.",
+    "LP_calls": 0,
+    "model_forwards": 0
+  },
+  "qualification_history": "V1 pure arithmetic failed from an incorrect surjectivity assumption. V2 preserved unattainable singleton intervals. V3 added the independent rounded-decoder identity counterexample. Older artifacts retained.",
+  "automatic_adoption": false,
+  "production_changes": 0
+}
