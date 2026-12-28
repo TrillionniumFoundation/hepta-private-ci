@@ -451,7 +451,8 @@ async fn finite_notes_empty_journal_preserves_frozen_profile_refusal() -> Result
         if wrong_profile {
             assert!(
                 matches!(result, Err(crate::AgentdError::Invalid(ref message))
-                    if message == "finite Notes execution requires its original dedicated owner")
+                    if message == "AuthBus text: finite Notes execution requires its original dedicated owner"),
+                "unexpected frozen profile result: {result:?}"
             );
         } else {
             result?;

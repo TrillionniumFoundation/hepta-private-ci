@@ -293,9 +293,18 @@ impl ColdFixture {
 #[tokio::test]
 async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_and_lease_generations()
 -> Result<(), Box<dyn Error>> {
-    let (directory, config, cut, expiry) = ColdFixture::new(/*lifetime*/ 3).await?.stop().await?;
+    // Sealing the original store is durable work. A short lease could
+    // expire during setup, before we ever exercised a cold handoff.
+    const SETUP_LEASE_SECONDS: u64 = 20;
+    let first = ColdFixture::new(SETUP_LEASE_SECONDS).await?;
+    assert!(
+        now() < first.expiry,
+        "first owner did not finish while live"
+    );
+    let (directory, config, cut, expiry) = first.stop().await?;
     let _directory = directory;
-    let deadline = tokio::time::Instant::now() + Duration::from_secs(/*secs*/ 8);
+    let remaining = expiry.saturating_sub(now()).min(SETUP_LEASE_SECONDS);
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(remaining + 8);
     while now() < expiry {
         assert!(
             tokio::time::Instant::now() < deadline,
@@ -303,6 +312,7 @@ async fn notes_local_handoff_real_clock_preserves_unknown_with_distinct_spawn_an
         );
         tokio::time::sleep(Duration::from_millis(/*millis*/ 20)).await;
     }
+    assert!(now() >= expiry, "original authority must be expired");
     let owner = config.identity().agent_id.clone();
     let grant = authority(&owner, /*local*/ 2, now() + 300);
     let peer = checkpoint(cut.clone(), &grant, /*local*/ 2);
