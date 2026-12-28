@@ -13,8 +13,14 @@ pub(super) const WORK: usize = 4_096;
 
 pub(super) fn word(bytes: &[u8], at: usize) -> u64 {
     u64::from_le_bytes([
-        bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3],
-        bytes[at + 4], bytes[at + 5], bytes[at + 6], bytes[at + 7],
+        bytes[at],
+        bytes[at + 1],
+        bytes[at + 2],
+        bytes[at + 3],
+        bytes[at + 4],
+        bytes[at + 5],
+        bytes[at + 6],
+        bytes[at + 7],
     ])
 }
 fn put(bytes: &mut [u8], at: usize, value: u64) {
@@ -31,10 +37,7 @@ fn frame(operation: usize) -> Vec<u8> {
     put(&mut bytes, 8, operation as u64);
     bytes
 }
-pub(super) fn prefix(
-    snapshot: &GlobalStateSnapshotV1,
-    request: &PlanningRequestV1,
-) -> Vec<u8> {
+pub(super) fn prefix(snapshot: &GlobalStateSnapshotV1, request: &PlanningRequestV1) -> Vec<u8> {
     let mut bytes = frame(0);
     put(&mut bytes, 16, request.now_micros);
     put(&mut bytes, 24, request.deadline_micros);

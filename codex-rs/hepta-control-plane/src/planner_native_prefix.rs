@@ -55,7 +55,9 @@ pub(super) fn decode(
         return Err("prefix expiry or count");
     }
     let order = reply::permutation(result.body, request.candidates.len(), 128, |left, right| {
-        request.candidates[left].candidate_id.cmp(&request.candidates[right].candidate_id)
+        request.candidates[left]
+            .candidate_id
+            .cmp(&request.candidates[right].candidate_id)
     })?;
     Ok(Ok((order, expires)))
 }

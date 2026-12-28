@@ -17,10 +17,5 @@ pub fn control_prepare_plan(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(
-        codex_hia_control_prepare_plan,
-        source,
-        output,
-        workspace,
-    )
+    crate::borrowed::invoke(codex_hia_control_prepare_plan, source, output, workspace)
 }

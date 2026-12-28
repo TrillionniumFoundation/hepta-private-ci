@@ -18,12 +18,17 @@ pub(super) fn open<'a>(source: &[u8], output: &'a [u8]) -> Result<Reply<'a>, &'s
         return Err("reply extent");
     }
     let header = std::array::from_fn(|index| codec::word(output, index * 8));
-    if header[0] != 1 || header[1] != operation as u64 || header[7] != 0
+    if header[0] != 1
+        || header[1] != operation as u64
+        || header[7] != 0
         || output[64..64 + source.len()] != *source
     {
         return Err("reply source binding");
     }
-    Ok(Reply { header, body: &output[64 + source.len()..] })
+    Ok(Reply {
+        header,
+        body: &output[64 + source.len()..],
+    })
 }
 pub(super) fn zero(bytes: &[u8]) -> bool {
     bytes.iter().all(|value| *value == 0)
@@ -41,8 +46,11 @@ pub(super) fn permutation(
     let mut result: Vec<usize> = Vec::with_capacity(count);
     for ordinal in 0..count {
         let encoded = codec::word(bytes, ordinal * 8);
-        let index = encoded.checked_sub(1).and_then(|value| usize::try_from(value).ok())
-            .filter(|value| *value < count).ok_or("permutation index")?;
+        let index = encoded
+            .checked_sub(1)
+            .and_then(|value| usize::try_from(value).ok())
+            .filter(|value| *value < count)
+            .ok_or("permutation index")?;
         if seen[index] {
             return Err("permutation duplicate");
         }
@@ -62,6 +70,13 @@ pub(super) fn move_values<T>(values: Vec<T>, order: &[usize]) -> Result<Vec<T>, 
         return Err("object movement extent");
     }
     let mut source: Vec<Option<T>> = values.into_iter().map(Some).collect();
-    order.iter().map(|&index| source.get_mut(index).and_then(Option::take)
-        .ok_or("object movement index")).collect()
+    order
+        .iter()
+        .map(|&index| {
+            source
+                .get_mut(index)
+                .and_then(Option::take)
+                .ok_or("object movement index")
+        })
+        .collect()
 }

@@ -38,11 +38,17 @@ pub(super) fn prepare(
     for (rank, value) in request.candidates.iter_mut().enumerate() {
         let order = boundary(candidate::run(snapshot, value, rank, previous.as_ref()))?;
         value.required_owner_ids = boundary(reply::move_values(
-            std::mem::take(&mut value.required_owner_ids), &order.owners));
+            std::mem::take(&mut value.required_owner_ids),
+            &order.owners,
+        ));
         value.final_payload_digests = boundary(reply::move_values(
-            std::mem::take(&mut value.final_payload_digests), &order.payloads));
+            std::mem::take(&mut value.final_payload_digests),
+            &order.payloads,
+        ));
         value.resource_costs = boundary(reply::move_values(
-            std::mem::take(&mut value.resource_costs), &order.costs));
+            std::mem::take(&mut value.resource_costs),
+            &order.costs,
+        ));
         previous = Some(value.candidate_id.clone());
     }
     let available = boundary(reservations::run(&request.resource_reservations))?;

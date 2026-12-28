@@ -15,7 +15,10 @@ pub(super) struct CandidateOrder {
     pub(super) costs: Vec<usize>,
 }
 fn first_equal(order: &[usize], same: impl Fn(usize, usize) -> bool) -> Option<usize> {
-    order.windows(2).position(|pair| same(pair[0], pair[1])).map(|index| index + 1)
+    order
+        .windows(2)
+        .position(|pair| same(pair[0], pair[1]))
+        .map(|index| index + 1)
 }
 pub(super) fn decode(
     snapshot: &GlobalStateSnapshotV1,
@@ -26,9 +29,7 @@ pub(super) fn decode(
 ) -> PlanResult<CandidateOrder> {
     let result = reply::open(source, output)?;
     let status = result.header[2];
-    if !(status == 0 || (6..=17).contains(&status))
-        || result.header[4..7] != [0, 0, 0]
-    {
+    if !(status == 0 || (6..=17).contains(&status)) || result.header[4..7] != [0, 0, 0] {
         return Err("candidate header");
     }
     let early = [
@@ -38,7 +39,10 @@ pub(super) fn decode(
         candidate.final_payload_digests.len() > 64,
         candidate.resource_costs.len() > 32,
         candidate.candidate_id.as_str() == "abstain" && !candidate.final_payload_digests.is_empty(),
-        candidate.final_payload_digests.iter().any(|digest| digest.is_zero()),
+        candidate
+            .final_payload_digests
+            .iter()
+            .any(|digest| digest.is_zero()),
     ];
     for (index, &condition) in early.iter().enumerate() {
         let code = index as u64 + 6;
@@ -64,21 +68,43 @@ pub(super) fn decode(
             _ => return Err("candidate early status"),
         }));
     }
-    let owners = reply::permutation(&result.body[..256], candidate.required_owner_ids.len(), 32,
-        |a, b| candidate.required_owner_ids[a].cmp(&candidate.required_owner_ids[b]))?;
-    let payloads = reply::permutation(&result.body[256..768], candidate.final_payload_digests.len(), 64,
-        |a, b| candidate.final_payload_digests[a].cmp(&candidate.final_payload_digests[b]))?;
-    let costs = reply::permutation(&result.body[768..], candidate.resource_costs.len(), 32,
-        |a, b| candidate.resource_costs[a].cmp(&candidate.resource_costs[b]))?;
+    let owners = reply::permutation(
+        &result.body[..256],
+        candidate.required_owner_ids.len(),
+        32,
+        |a, b| candidate.required_owner_ids[a].cmp(&candidate.required_owner_ids[b]),
+    )?;
+    let payloads = reply::permutation(
+        &result.body[256..768],
+        candidate.final_payload_digests.len(),
+        64,
+        |a, b| candidate.final_payload_digests[a].cmp(&candidate.final_payload_digests[b]),
+    )?;
+    let costs = reply::permutation(
+        &result.body[768..],
+        candidate.resource_costs.len(),
+        32,
+        |a, b| candidate.resource_costs[a].cmp(&candidate.resource_costs[b]),
+    )?;
     let witnesses = [
-        first_equal(&owners, |a, b| candidate.required_owner_ids[a] == candidate.required_owner_ids[b]),
-        first_equal(&payloads, |a, b| candidate.final_payload_digests[a] == candidate.final_payload_digests[b]),
-        first_equal(&costs, |a, b| candidate.resource_costs[a].axis == candidate.resource_costs[b].axis),
-        costs.iter().position(|&index| candidate.resource_costs[index].value < FixedQ32::ZERO),
-        owners.iter().position(|&index| !snapshot.owner_summaries.iter().any(|summary| {
-            summary.owner_id == candidate.required_owner_ids[index]
-                && summary.readiness == OwnerReadinessV1::Ready
-        })),
+        first_equal(&owners, |a, b| {
+            candidate.required_owner_ids[a] == candidate.required_owner_ids[b]
+        }),
+        first_equal(&payloads, |a, b| {
+            candidate.final_payload_digests[a] == candidate.final_payload_digests[b]
+        }),
+        first_equal(&costs, |a, b| {
+            candidate.resource_costs[a].axis == candidate.resource_costs[b].axis
+        }),
+        costs
+            .iter()
+            .position(|&index| candidate.resource_costs[index].value < FixedQ32::ZERO),
+        owners.iter().position(|&index| {
+            !snapshot.owner_summaries.iter().any(|summary| {
+                summary.owner_id == candidate.required_owner_ids[index]
+                    && summary.readiness == OwnerReadinessV1::Ready
+            })
+        }),
     ];
     for (index, &witness) in witnesses.iter().enumerate() {
         let code = index as u64 + 13;
@@ -90,12 +116,19 @@ pub(super) fn decode(
         }
     }
     if status != 0 {
-        let ordinal = usize::try_from(result.header[3]).map_err(|_| "candidate witness conversion")?;
+        let ordinal =
+            usize::try_from(result.header[3]).map_err(|_| "candidate witness conversion")?;
         return Ok(Err(match status {
-            13 => PlannerError::DuplicateOwner(candidate.required_owner_ids[owners[ordinal]].to_string()),
+            13 => PlannerError::DuplicateOwner(
+                candidate.required_owner_ids[owners[ordinal]].to_string(),
+            ),
             14 => PlannerError::DuplicateCandidate(format!(
-                "candidate {} contains a duplicate final payload digest", candidate.candidate_id)),
-            15 => PlannerError::DuplicateResourceAxis(candidate.resource_costs[costs[ordinal]].axis.to_string()),
+                "candidate {} contains a duplicate final payload digest",
+                candidate.candidate_id
+            )),
+            15 => PlannerError::DuplicateResourceAxis(
+                candidate.resource_costs[costs[ordinal]].axis.to_string(),
+            ),
             16 => PlannerError::InvalidResourceReservation(candidate.candidate_id.to_string()),
             17 => PlannerError::UnknownCandidateOwner {
                 candidate: candidate.candidate_id.to_string(),
@@ -107,7 +140,11 @@ pub(super) fn decode(
     if result.header[3] != 0 {
         return Err("candidate success witness");
     }
-    Ok(Ok(CandidateOrder { owners, payloads, costs }))
+    Ok(Ok(CandidateOrder {
+        owners,
+        payloads,
+        costs,
+    }))
 }
 
 pub(super) fn run(

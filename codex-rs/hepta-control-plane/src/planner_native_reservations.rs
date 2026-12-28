@@ -18,13 +18,17 @@ pub(super) fn decode(
         // Arithmetic is unreachable after nonnegative floor <= endowment admission.
         return Err("reservation header");
     }
-    let order = reply::permutation(&result.body[..256], values.len(), 32,
-        |a, b| values[a].axis.cmp(&values[b].axis))?;
-    let duplicate = order.windows(2).position(|pair| values[pair[0]].axis == values[pair[1]].axis)
+    let order = reply::permutation(&result.body[..256], values.len(), 32, |a, b| {
+        values[a].axis.cmp(&values[b].axis)
+    })?;
+    let duplicate = order
+        .windows(2)
+        .position(|pair| values[pair[0]].axis == values[pair[1]].axis)
         .map(|index| index + 1);
     let invalid = order.iter().position(|&index| {
         let value = &values[index];
-        value.endowment < FixedQ32::ZERO || value.essential_floor < FixedQ32::ZERO
+        value.endowment < FixedQ32::ZERO
+            || value.essential_floor < FixedQ32::ZERO
             || value.essential_floor > value.endowment
     });
     if status == 18 {
@@ -53,7 +57,8 @@ pub(super) fn decode(
             PlannerError::InvalidResourceReservation(axis)
         }));
     }
-    if result.header[3] != 0 || result.header[5] != values.len() as u64
+    if result.header[3] != 0
+        || result.header[5] != values.len() as u64
         || !reply::zero(&result.body[256 + values.len() * 8..])
     {
         return Err("reservation success layout");

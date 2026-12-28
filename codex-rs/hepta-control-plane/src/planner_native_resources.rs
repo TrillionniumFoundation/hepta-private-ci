@@ -36,8 +36,12 @@ fn mappings(
                 }
                 mapping.push(None);
             } else {
-                let axis = usize::try_from(encoded - 1).map_err(|_| "resource mapping conversion")?;
-                if available.get(axis).is_none_or(|(name, _)| name != &cost.axis) {
+                let axis =
+                    usize::try_from(encoded - 1).map_err(|_| "resource mapping conversion")?;
+                if available
+                    .get(axis)
+                    .is_none_or(|(name, _)| name != &cost.axis)
+                {
                     return Err("resource mapping identity");
                 }
                 mapping.push(Some(axis));
@@ -65,7 +69,8 @@ pub(super) fn decode(
     let mapping = mappings(candidates, available, &result.body[2_048..])?;
     let processed = usize::try_from(result.header[5]).map_err(|_| "processed count")?;
     if processed > count
-        || (matches!(status, 21 | 22) && (processed == count || result.header[3] != processed as u64))
+        || (matches!(status, 21 | 22)
+            && (processed == count || result.header[3] != processed as u64))
         || (matches!(status, 0 | 23) && (processed != count || result.header[3..5] != [0, 0]))
     {
         return Err("resource processed boundary");
@@ -97,7 +102,9 @@ pub(super) fn decode(
             }
             accepted.push(true);
         } else if flag == 2 {
-            let failed = violation.checked_sub(1).and_then(|value| usize::try_from(value).ok())
+            let failed = violation
+                .checked_sub(1)
+                .and_then(|value| usize::try_from(value).ok())
                 .filter(|&value| value < candidate.resource_costs.len())
                 .ok_or("rejected candidate witness extent")?;
             for ordinal in 0..=failed {
@@ -120,7 +127,8 @@ pub(super) fn decode(
         let row = &mapping[processed];
         let candidate = &candidates[processed];
         let error = if status == 21 {
-            if ordinal >= available.len() || row.contains(&Some(ordinal))
+            if ordinal >= available.len()
+                || row.contains(&Some(ordinal))
                 || !(0..ordinal).all(|axis| row.contains(&Some(axis)))
             {
                 return Err("first missing axis witness");
@@ -130,7 +138,8 @@ pub(super) fn decode(
                 axis: available[ordinal].0.to_string(),
             }
         } else {
-            if ordinal >= row.len() || row[ordinal].is_some()
+            if ordinal >= row.len()
+                || row[ordinal].is_some()
                 || row[..ordinal].iter().any(Option::is_none)
                 || !(0..available.len()).all(|axis| row.contains(&Some(axis)))
             {
@@ -143,7 +152,9 @@ pub(super) fn decode(
         };
         return Ok(Err(error));
     }
-    let has_abstain = candidates.iter().zip(&accepted)
+    let has_abstain = candidates
+        .iter()
+        .zip(&accepted)
         .any(|(candidate, feasible)| *feasible && candidate.candidate_id.as_str() == "abstain");
     if (status == 0) != has_abstain {
         return Err("feasible abstain disposition");
