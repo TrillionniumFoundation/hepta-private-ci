@@ -23,18 +23,32 @@ EXPECTED_LOGITS = {
 
 
 def envelope_controls(directory):
-    rows = []
-    for scheduler in ("serial", "atomic_batch"):
-        contract = EpochContract(scheduler, BUILD_SHA256)
-        for blocks in (12, 13):
-            transition = blocks*(contract.math.H+contract.math.D)
-            actual_blocks, bound = cold_envelope(contract, transition)
-            require(actual_blocks == blocks and (bound <= TARGET) is (blocks == 13),
-                    "registered_cold_envelope_boundary")
-            rows.append(dict(scheduler=scheduler, blocks=blocks, transition=transition,
-                             bound=bound, target_pass=bound <= TARGET))
-    publish_json(directory/"COLD_ENVELOPE_CONTROLS.json",
-                 dict(controls=rows, checks=4, memory_or_cell_calls=0))
+    rows, requested, primary = [], 0, None
+    try:
+        for scheduler in ("serial", "atomic_batch"):
+            contract = EpochContract(scheduler, BUILD_SHA256)
+            for blocks in (12, 13):
+                transition = blocks*(contract.math.H+contract.math.D)
+                requested += 1
+                actual_blocks, bound = cold_envelope(contract, transition)
+                rows.append(dict(scheduler=scheduler, blocks=blocks, actual_blocks=actual_blocks,
+                    transition=transition, bound=bound, target_pass=bound <= TARGET))
+                require(actual_blocks == blocks and (bound <= TARGET) is (blocks == 13),
+                        "registered_cold_envelope_boundary")
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        try:
+            publish_json(directory/"COLD_ENVELOPE_CONTROLS.json", dict(controls=rows,
+                requested=requested, returned=len(rows), complete=primary is None,
+                failure=None if primary is None else dict(type=type(primary).__name__, error=str(primary)),
+                unreturned_internal_remainder=None if requested != len(rows) else 0,
+                memory_or_cell_calls=0))
+        except BaseException as error:
+            if primary is None:
+                raise
+            primary.add_note("cold-envelope evidence publication also failed: "+repr(error))
     return rows
 
 
