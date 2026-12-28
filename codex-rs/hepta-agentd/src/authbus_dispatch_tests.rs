@@ -92,22 +92,30 @@ impl Fixture {
             .unwrap();
         let trust_file = identity.home_root.join("text-trust.json");
         let checkpoint_file = root.join("authbus-replay-checkpoint.json");
-        empty_schema::actor(&identity.home_root, identity.layout.cognitive_root());
-        // The external fixture witness is captured from the canonical empty owner,
-        // never invented from a label or recaptured from a suspect backup.
-        let evidence = codex_hepta_evidence::HeptaEvidenceStore::open(
-            &codex_state::SqliteConfig::from_sqlite_home(
-                codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path(&identity.home_root)
-                    .expect("owner home"),
-            ),
-        )
-        .await
-        .expect("evidence owner");
-        let frontier = evidence
-            .authbus_replay_frontier_digest()
-            .await
-            .expect("initial frontier");
-        drop(evidence);
+        // Only a newly installed sample template provides its own initial witness.
+        // TextIngress still opens this owner's store and validates the replay frontier.
+        let frontier =
+            match empty_schema::actor(&identity.home_root, identity.layout.cognitive_root()) {
+                Some(frontier) => frontier,
+                None => {
+                    let evidence = codex_hepta_evidence::HeptaEvidenceStore::open(
+                        &codex_state::SqliteConfig::from_sqlite_home(
+                            codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path(
+                                &identity.home_root,
+                            )
+                            .expect("owner home"),
+                        ),
+                    )
+                    .await
+                    .expect("evidence owner");
+                    let frontier = evidence
+                        .authbus_replay_frontier_digest()
+                        .await
+                        .expect("initial frontier");
+                    drop(evidence);
+                    frontier
+                }
+            };
         let checkpoint = serde_json::json!({
             "schema_version": 1,
             "agent_id": identity.agent_id.to_string(),
