@@ -4,6 +4,14 @@
 
 **建议保留 V8 的宿主和权责边界，把细胞内部的计算、状态与改变自己的方式拆开。** 一个有状态、可追溯后果、可拒绝更新的 DecisionCell 可以作为共同基本单位。先保留七种功能职责，允许同一职责产生多种时间尺度和专业化实例。本次在一个 Rust 候选树中接通了类型化时间状态、持久记忆信用、分裂与学习阶段恢复，在研究程序中跑通了七个 HIA 数值职责。现有证据不支持一般性递归自我改进或全面胜过已有 Agent。
 
+## 12 月 28 日 01:30 UTC
+
+[七类职责、共同干细胞与架构取舍](CELL_STATUS.md) · [全分支清点](DEC27_AUDIT.md) · [研究依据](DECISION.md) · [证据池并发修复](SERIAL_EVIDENCE_RUN.md) · [普通任务的受控实测](SAMPLE_RESULTS.md)
+
+[四代预设方案](LINEAGE_DESIGN.md) · [接收 C 前提交](LINEAGE_LOCK.md) · [6039 项后续预测](LINEAGE_RESULTS.md) · [原生 HIA 算术](lineage_hia.py) · [首轮计时](LINEAGE_COST.md) · [六种实现配对](LINEAGE_SPLIT.md) · [可达性证明](LINEAGE_CAPACITY.md) · [Colab T4 穷举与独立复算](LINEAGE_ORACLE.md)
+
+**新结论。** 本轮预测比较通过，继承比较失败。六头混合比同轨迹 GEPA 低 1.7893% 的后续 Brier 损失。专用调度后的冷进程达到了外部引擎单头的成本门槛，但给对照同样的调度加速后仍更贵。固定前版和已接纳集合，即使事后选择中心也无法通过三次互换。补齐验证后可行组合出现，按原规则继承仍输给重置。这些结果只约束已测试的学习规则。
+
 ## 12 月 28 日 00:43 UTC
 
 [七类职责与重构决定](CELL_STATUS.md) · [全分支核验](DEC27_AUDIT.md) · [HIA V9 两种构建](JOINT_MATH.md) · [原 Rust 接口重放](JOINT_RUST.md)
