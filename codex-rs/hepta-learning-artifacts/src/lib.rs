@@ -15,6 +15,7 @@ mod dataset_revocation;
 mod durable_snapshots;
 mod error;
 mod hcsn_candidate;
+mod hcsn_stream;
 #[cfg(test)]
 mod invariant_tests;
 mod iteration;
@@ -116,6 +117,10 @@ pub use hcsn_candidate::HcsnTrainingOutcomeV1;
 pub use hcsn_candidate::PreparedHcsnPublicationV1;
 pub use hcsn_candidate::decode_hcsn_handoff_v1;
 pub use hcsn_candidate::prepare_hcsn_publication_v1;
+pub use hcsn_stream::HcsnStreamCountsV2;
+pub use hcsn_stream::HcsnStreamPinsV2;
+pub use hcsn_stream::HcsnStreamReadbackV2;
+pub use hcsn_stream::verify_hcsn_stream_v2;
 pub use iteration::IterationCandidateStateV1;
 pub use iteration::IterationCandidateV1;
 pub use iteration::IterationEnvelopeV1;
