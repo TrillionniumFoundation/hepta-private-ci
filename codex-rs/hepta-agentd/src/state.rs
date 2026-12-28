@@ -676,7 +676,12 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build_async(&self.identity, record).await?;
+        let invocation = crate::intelligence_ingress::build_with_original_validity(
+            provider.as_ref(),
+            &self.identity,
+            record,
+        )
+        .await?;
         self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {

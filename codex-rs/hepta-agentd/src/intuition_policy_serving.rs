@@ -315,6 +315,7 @@ const fn agentd_error_class(error: &AgentdError) -> &'static str {
         AgentdError::CognitiveWriteRuntimeUnavailable => "runtime_unavailable",
         AgentdError::Protocol(_) | AgentdError::Compaction(_) => "protocol",
         AgentdError::IntuitionPolicy(_) => "intuition_policy",
+        AgentdError::IntelligenceInvocationExpired => "intelligence_invocation_expired",
         AgentdError::Overloaded { .. } => "overloaded",
         AgentdError::Fleet(_) => "fleet",
         AgentdError::Automation(_) => "automation",

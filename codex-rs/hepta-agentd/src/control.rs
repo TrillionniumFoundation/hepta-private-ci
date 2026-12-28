@@ -130,7 +130,11 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
                 &state,
                 request.request_id,
                 request.spawn_generation,
-                "request_rejected",
+                if matches!(&error, AgentdError::IntelligenceInvocationExpired) {
+                    "intelligence_invocation_expired"
+                } else {
+                    "request_rejected"
+                },
                 &error.to_string(),
             ),
         }

@@ -154,6 +154,9 @@ impl AgentdClient {
                 run_id,
                 conflict_digest,
             }),
+            AgentdPayload::Error { code, .. } if code == "intelligence_invocation_expired" => {
+                Err(AgentdError::IntelligenceInvocationExpired)
+            }
             payload => unexpected(payload),
         }
     }

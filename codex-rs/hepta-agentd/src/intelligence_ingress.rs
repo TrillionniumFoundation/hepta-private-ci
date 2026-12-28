@@ -6,6 +6,8 @@
 //! those inputs from the already-durable RunStart record and the current owner
 //! generation.
 
+use std::time::Duration;
+
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
 use codex_hepta_intuition::AssignmentCommitmentV2;
@@ -119,6 +121,39 @@ impl AgentdIntelligenceInvocationV1 {
     }
 }
 
+/// Bound the host-owned cooperative wait by the original signed RunStart.
+/// The caller validates current trust/Fleet before entry and again after return.
+pub(crate) async fn build_with_original_validity(
+    provider: &dyn AgentdIntelligenceInvocationProviderV1,
+    identity: &AgentdIdentity,
+    record: &RunStartRecordV1,
+) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+    let started = tokio::time::Instant::now();
+    let now_ms = crate::authbus_ingress::now_ms()?;
+    let valid_until_ms = record
+        .authentication
+        .expires_at_ms
+        .min(record.admission.deadline_unix_micros.div_ceil(1_000));
+    let remaining_ms = valid_until_ms
+        .checked_sub(now_ms)
+        .filter(|remaining| *remaining > 0)
+        .ok_or(AgentdError::IntelligenceInvocationExpired)?;
+    let wait_until = started
+        .checked_add(Duration::from_millis(remaining_ms))
+        .ok_or_else(|| {
+            AgentdError::Invalid("canonical invocation validity bound overflow".into())
+        })?;
+    let invocation = tokio::time::timeout_at(wait_until, provider.build_async(identity, record))
+        .await
+        .map_err(|_| AgentdError::IntelligenceInvocationExpired)??;
+    // Synchronous work cannot be preempted by the cooperative timer. Refuse a
+    // late result before any canonical runner or policy-commit call.
+    if crate::authbus_ingress::now_ms()? >= valid_until_ms {
+        return Err(AgentdError::IntelligenceInvocationExpired);
+    }
+    Ok(invocation)
+}
+
 /// Composition seam for the seven canonical intelligence owners.
 ///
 /// Implementations are host-owned and must derive current stage inputs from
@@ -132,8 +167,10 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
 
-    /// Native providers may await the actual shared model owner. Existing
-    /// synchronous providers retain their original behavior.
+    /// Native providers may await the actual shared model owner. Agentd bounds
+    /// cooperative waits by the original authentication and durable run expiry.
+    /// Synchronous implementations remain non-preemptible; late results are
+    /// refused before entering the canonical runner.
     fn build_async<'a>(
         &'a self,
         identity: &'a AgentdIdentity,
