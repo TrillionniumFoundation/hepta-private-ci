@@ -10,6 +10,7 @@ from time import perf_counter_ns
 from lineage_source import check,wire
 
 ORDER=("EPVH","PHEV","HVPE","VEHP")
+SPLIT=("EPKLJD","PLEDKJ","LDPJEK","DJLKPE","JKDELP","KEJPDL")
 
 
 def timed(mode,params):
@@ -32,7 +33,7 @@ def timed(mode,params):
     return x,meter
 
 
-def run(params):
+def run(params,order_set=ORDER):
     env=os.environ
     for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"):
         check(env[k]=="1")
@@ -41,7 +42,7 @@ def run(params):
     os.sched_setaffinity(0,{cpu})
     meta={}
     runs=[]
-    for order in (*ORDER,*reversed(ORDER)):
+    for order in (*order_set,*reversed(order_set)):
         for kind in order:
             result,timing=timed(kind,params)
             check(result==meta.setdefault(kind,result))
@@ -50,4 +51,7 @@ def run(params):
 
 
 if __name__=="__main__":
-    sys.stdout.buffer.write(wire(run(sys.argv[1:])))
+    if sys.argv[1:2]==["--split"]:
+        sys.stdout.buffer.write(wire(run(sys.argv[2:],SPLIT)))
+    else:
+        sys.stdout.buffer.write(wire(run(sys.argv[1:])))

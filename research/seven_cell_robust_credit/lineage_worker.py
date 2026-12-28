@@ -19,16 +19,19 @@ def elapsed(a):
 def setup(kind,folder):
     global blocks,fit,keys,ratio,predict
     from lineage_rule import blocks,fit,keys,ratio,predict
-    if kind=="E":
+    if kind in ("E","D"):
         return None,ratio,None
     from lineage_rule import cost
+    if kind in ("L","K"):
+        from lineage_arithmetic import load
+        return load(folder)
     if kind=="H":
         from lineage_hia import load
         return load(folder)
     if kind=="V":
         from lineage_fast import batch
         return None,ratio,batch()
-    check(kind=="P")
+    check(kind in ("P","J"))
     return None,ratio,cost
 
 
@@ -64,10 +67,14 @@ def serve(model,days,w,rate):
 
 
 def run(mode,ab,c,wheel,native):
-    check(mode in ("E","P","H","V") and len(os.sched_getaffinity(0))==1)
+    check(mode in ("E","P","H","V","L","D","J","K") and len(os.sched_getaffinity(0))==1)
     init=clocks()
     keep,op,reduce=setup(mode,native)
-    module=engine(wheel)
+    if mode in ("D","J","K"):
+        from lineage_schedule import schedule
+        module=None
+    else:
+        module=engine(wheel)
     registry=digest([show(ab,"AB"),show(c,"C")])
     timing={"load":elapsed(init)}
     seals={}
@@ -91,10 +98,13 @@ def run(mode,ab,c,wheel,native):
             def measure(name,i):
                 j=NAMES.index(name)
                 return sum((p[j]-1024*y)**2 for p,y in group[i])
-            chosen,record=optimize(module,2026,NAMES[0],measure,"E")
+            if module is None:
+                chosen,record=schedule(NAMES,measure,2026)
+            else:
+                chosen,record=optimize(module,2026,NAMES[0],measure,"E")
             ge=elapsed(query)
             update=clocks()
-            if mode=="E":
+            if mode in ("E","D"):
                 w=tuple(6*int(chosen==n) for n in NAMES)
                 transfer=None
             else:
