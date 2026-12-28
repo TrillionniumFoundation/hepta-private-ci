@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.hcsn.parameter-field-provider-integration.v1",
+  "passed": true,
+  "field": {
+    "schema": "hepta.hcsn.parameter-field-graph-edit.v1",
+    "accepted": true,
+    "owners": [
+      "resource",
+      "time"
+    ],
+    "total_parameters": 4,
+    "boundary_rows": 2,
+    "boundary_rank": 2,
+    "rank_cutoff": 3.0784352153557273e-14,
+    "residual_limit": 2.16e-11,
+    "endpoint_incompatibility": 2.220446049250313e-16,
+    "construction": "explicit CPU quadratic constraints",
+    "optimizer_steps": 0,
+    "model_gradient_evaluations": 0,
+    "input_identity": "b4966fb0abaa1e85012f59a581655f1215359471312af22b241609d51c6904a3",
+    "metric_norm": 0.09877757511598666,
+    "stationarity_max_error": 6.938893903907228e-18,
+    "endpoint_max_error": 2.220446049250313e-16,
+    "dual": [
+      -0.02056074766355141,
+      0.016822429906542053
+    ],
+    "reason": "accepted_with_declared_fp64_tolerance",
+    "weight_sha256": "92346a61608ff2a322f050d8a84b5efe702c3436baab6c91760633a4b23832f4",
+    "inferred_unseen_semantics": false,
+    "network_protocol_implemented": false
+  },
+  "applied_coefficients": [
+    0.0,
+    0.06495327102803738,
+    0.05414953271028036,
+    0.12859813084112148
+  ],
+  "endpoint": [
+    0.0,
+    0.8
+  ],
+  "generations": [
+    1,
+    2,
+    3
+  ],
+  "model_identities": [
+    "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b",
+    "afdb0755cbb6b2948c7dc9a16d447c428379eec502dda165d397758ab291ec5d",
+    "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b"
+  ],
+  "actions": [
+    "hold",
+    "hold",
+    "hold",
+    "hold"
+  ],
+  "roots_before": {
+    "emit": 1.0092058432889632,
+    "hold": 1.197138983967105,
+    "stop": 0.0
+  },
+  "roots_after": {
+    "emit": null,
+    "hold": 0.7794495595733841,
+    "stop": 0.0
+  },
+  "posterior_preserved_at_adoption": true,
+  "posterior_preserved_at_rollback": true,
+  "protected_dynamics_preserved": true,
+  "past_cost_preserved": true,
+  "first_spent": {
+    "denominator": "72057594037927936",
+    "numerator": "1441151794859213"
+  },
+  "final_spent": {
+    "denominator": "288230376151711744",
+    "numerator": "13253209029359491"
+  },
+  "physical_events": 2,
+  "journal_audit": {
+    "schema": "hepta.hcsn.skill-journal.v1",
+    "committed_events": 6,
+    "revision": 5,
+    "generation": 3,
+    "head_digest": "496232c03741a9ed68072db01f09fb139232bf9df9875727a63274c6ca602872",
+    "complete": true
+  },
+  "read_only_recovery": {
+    "found": true,
+    "executed": false,
+    "original_response": {
+      "schema": "hcsn.shared-encoder.bridge.v2",
+      "request_id": "first-physical-event",
+      "generation": 1,
+      "encoder_digest": "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b",
+      "input_digest": "b5c43e29827d54ce27e9d1040b7137a07efb7db50affdbf7b2bd09977a9d7ace",
+      "feature_vector_q24": [
+        14060212,
+        14043313,
+        8142860,
+        5021165,
+        4232916,
+        5021165,
+        83886,
+        31457,
+        0
+      ],
+      "provider_revision": 1,
+      "model_identity": "92658565bfdbeb6215ca7f8c646ba7e46949d74039b1fb37bde7cf34423dae5b",
+      "provider_scope": "parameter-field-endpoint"
+    },
+    "record_digest": "d5b4af495f53ade240519f83fe8a2bea5e466d7cedc48260077433304c230ee3"
+  },
+  "original_physical_event_reexecuted": false,
+  "provider_source_sha256": "6a876e5e0f3e9e6897ad339b842b40bc3fe2a906fc36029852b1e878272ed177",
+  "field_source_sha256": "0b314e259d08d7b6a659e2e625e890c7c22869fafd589f578697761abfc90585",
+  "qualifier_source_sha256": "d80655f5fb3bda1bed44c16f9ddd715f2495578df38219acad158b47ad1dc208"
+}
