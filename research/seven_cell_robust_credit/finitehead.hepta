@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 finitehead
+exports(finitehead)
+fn finitehead(count:u64,ones:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,ones:u64)
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  small:bool = compare.le(count,three)
+  enough:bool = compare.le(two,count)
+  within:bool = compare.le(ones,count)
+  both:bool = bool.and(small,enough)
+  valid:bool = bool.and(both,within)
+  branch valid run(count,ones) reject()
+block run(m:u64,s:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  pair:u64 = const() {"value":2}
+  lo:u64 = const() {"value":896915159}
+  mid:u64 = const() {"value":2147483648}
+  hi:u64 = const() {"value":3398052137}
+  a:u64 = const() {"value":795127880}
+  b:u64 = const() {"value":1696698392}
+  c:u64 = const() {"value":2598268904}
+  d:u64 = const() {"value":3499839416}
+  none:bool = compare.le(s,zero)
+  low:bool = compare.le(s,one)
+  bounded:bool = compare.le(s,pair)
+  first:bool = compare.le(m,pair)
+  u:u64 = select(low,mid,hi)
+  x:u64 = select(none,lo,u)
+  v:u64 = select(bounded,c,d)
+  w:u64 = select(low,b,v)
+  y:u64 = select(none,a,w)
+  answer:u64 = select(first,x,y)
+  ret(answer)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
