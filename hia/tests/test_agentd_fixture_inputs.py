@@ -204,6 +204,8 @@ class FixtureInputTests(unittest.TestCase):
     def test_unprotected_or_too_long_socket_base_has_no_tmp_fallback(self):
         unprotected = self.root / "unprotected"
         unprotected.mkdir(mode=0o755)
+        unprotected.chmod(0o755)
+        self.assertEqual(unprotected.stat().st_mode & 0o777, 0o755)
         environment = dict(self.env, **{fixture.SOCKET_ENV: str(unprotected)})
         with self.assertRaisesRegex(ValueError, "0700"):
             fixture.prepare_socket(environment)
