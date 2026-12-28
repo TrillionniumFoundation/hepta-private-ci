@@ -1,0 +1,178 @@
+{
+  "actual_f0_calls": 20,
+  "cases": [
+    {
+      "absolute_deadline_micros": 118777745566,
+      "case": "sparse_low",
+      "consumer_evaluation_digest": "c7570f831d95788b9cee197ec2fd70b98ef891b67643f9dbf2e0accf9c8f4142",
+      "consumer_file_sha256": "11318db3c2ae55b70005c12f10f1b4f2f8e66b92d354532786476b274c5f83bd",
+      "duplicate_evaluation_digest": "ee8c2e8c733ffa52bd6590fb844b7cffa917ecab14d1435e2ca9a533547323d7",
+      "duplicate_file_sha256": "a6762ed45cbd0f933958c003c6968ae389dc329383a247356ca0865b3f3b730a",
+      "mem_value_q24": 8388608,
+      "producer_file_sha256": "15b6268d2da26b8178fe42cea0f2b674542583d2d4ca9382e39241dad836de91",
+      "read_use_digest": "cd3cc6667014f15b17fe509dfafd616950b618f5c3a4763bb22d1e2892e14571",
+      "selected": "action.read.alternate",
+      "sparse_observation": 1,
+      "state_digest": "671ad558a709d9d206503d6962b938b763a9b7ea890b2de0bbee22c4d7ebcb50"
+    },
+    {
+      "absolute_deadline_micros": 118779868658,
+      "case": "sparse_high",
+      "consumer_evaluation_digest": "1cfbdc02c2586023c184fb90b2d28dc236b6d104199b541ad9f150a8bfb4468f",
+      "consumer_file_sha256": "73ef65d89823dfde2d377e823a558b738dbb7ba02c6aaac90ec9a59a9afb9fb2",
+      "duplicate_evaluation_digest": "7ea7563143958dbff25bd47696e343f14b9725734036c5591a99264df5ce5ff7",
+      "duplicate_file_sha256": "12a7c2ceb42addd4ee4a07b15aeb81b677b97d304eb4a63479cf525972587318",
+      "mem_value_q24": 8388608,
+      "producer_file_sha256": "fd70b6c0bf2d4e0b12991ae7a57c8764a2973c009bc1e3fee14db0dc06952473",
+      "read_use_digest": "17b9332802bd6e676e07e30f5488a9c73d478536a816976d98e2ea8793610228",
+      "selected": "action.read",
+      "sparse_observation": 3,
+      "state_digest": "1ffdf5f8653d5bb0eb96105009eec6e8148bdea9da377f6678600dbce7c95a38"
+    },
+    {
+      "absolute_deadline_micros": 118781401204,
+      "case": "mem_low",
+      "consumer_evaluation_digest": "385df2b0f54ed0ba4693916000a3f7e8d72237c622dcc8242ee6e7fab03a5607",
+      "consumer_file_sha256": "85cb4c7e1733d24d7f82d01a36fd6e742402a73170ed1212fc5ca8a68e9c29e8",
+      "duplicate_evaluation_digest": "3a7acd86b3bda10ef0095c86e01abfbc3f2d76b4743ebc746a019e660c56e0a6",
+      "duplicate_file_sha256": "a7f90dfb60409c13bbda72285c83616fedd609603d005ddb99d5d05715a5b0fd",
+      "mem_value_q24": 4194304,
+      "producer_file_sha256": "f8a8c52726ad5f94f82c3f7a02c98ca7a0d00fcb6872d175991819577c5eca7a",
+      "read_use_digest": "0eb0bd2dce2d160c825b0dd624f951922c5441cac0d66fd5d23415626b3e4e99",
+      "selected": "action.read.alternate",
+      "sparse_observation": 2,
+      "state_digest": "64bbb541be90ddf2b3aad07885dc5661c6ac93c76d63c22dabe242733cedbc3d"
+    },
+    {
+      "absolute_deadline_micros": 118782650210,
+      "case": "mem_high",
+      "consumer_evaluation_digest": "e2c4563578e6d28a5315766537bfbca877b71fccef71e9e5d4344b9fdd50de13",
+      "consumer_file_sha256": "15d1eb552b68c50d1ff112b6dd3f061aac3c92bfbd01f3f35843bd2876037b86",
+      "duplicate_evaluation_digest": "d3f351972e4f2eb5ecc55b830bbee6feffc87fdc5a254eab8a02fc3ba3f6fb29",
+      "duplicate_file_sha256": "eb08e05de249e88b9b30187acfe64126e03872b34f5f9a8c1bfa30fe7c2682ea",
+      "mem_value_q24": 12582912,
+      "producer_file_sha256": "b1b42565fee6abaebc812eff2997f5a3ff58c5e5de1dbb01a511a8664b274349",
+      "read_use_digest": "aa20d52f5fd4e383e35be7675eed4d0c9e45ffbb1e65d43aad482b45cb86a8a5",
+      "selected": "action.read",
+      "sparse_observation": 2,
+      "state_digest": "9486c981a3618bae72570f4c7ac3ec2b64f475bad0165913e32c8705b49c04b0"
+    }
+  ],
+  "cold_consumer_processes": 8,
+  "consumer_f0_calls": 0,
+  "processes": [
+    {
+      "case": "sparse_low",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904452,
+      "role": "producer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "sparse_low",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904513,
+      "role": "consumer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "sparse_low",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904600,
+      "role": "duplicate",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "sparse_high",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904771,
+      "role": "producer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "sparse_high",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904809,
+      "role": "consumer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "sparse_high",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904840,
+      "role": "duplicate",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "mem_low",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904880,
+      "role": "producer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "mem_low",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904897,
+      "role": "consumer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "mem_low",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904915,
+      "role": "duplicate",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "mem_high",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2904960,
+      "role": "producer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "mem_high",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2905007,
+      "role": "consumer",
+      "signal": null,
+      "success": true
+    },
+    {
+      "case": "mem_high",
+      "exit_code": 0,
+      "parent_pid": 2904441,
+      "pid": 2905165,
+      "role": "duplicate",
+      "signal": null,
+      "success": true
+    }
+  ],
+  "producer_processes": 4,
+  "schema": "hepta.composite-cold.native-qualification.v1",
+  "scope": "two actual current states consumed in one v4 chain; explicit fixtures; no default installation, learned benefit, seven-cell transaction or RSI claim",
+  "sparse_fixture_model_calls": 4,
+  "status": "PASS"
+}
