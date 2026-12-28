@@ -624,6 +624,16 @@ impl ColdPins {
                 );
                 record.clone()
             };
+            if request
+                .worker_pin
+                .as_ref()
+                .is_some_and(WorkerPin::temporary_history)
+            {
+                assert!(!probe.root.join("b04-temporary-history").try_exists()?);
+                eprintln!(
+                    "B04_HISTORY marker_consumed=true dispatch=fixture replay=stock copy=stock"
+                );
+            }
             let state = route.terminal_checkpoint()?;
             eprintln!(
                 "B04_RECOVER dropped=true caller_exit=73 terminal=true client_receipt=false calls=8 frames=3 journal={state}"
@@ -716,6 +726,16 @@ impl ColdPins {
                     assert!(held_without_evidence(result));
                     eprintln!(
                         "B04_SNAPSHOT terminal=false correlated=false reservation_held=true worker_exit=1"
+                    );
+                }
+                if request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(WorkerPin::temporary_history)
+                {
+                    assert!(
+                        result.terminal_observed && result.succeeded(),
+                        "stock worker could not recover the test turn"
                     );
                 }
                 let updated = std::fs::read(&replica)?;
@@ -844,7 +864,18 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
         // Release the writer before the genuine host opens this same journal.
         drop(journal);
         source.revalidate_shared_experience(&replay).await?;
-        pin.run(&request, &probe, &prompt)?;
+        assert!(!pin.disposable);
+        pin.recheck()?;
+        if request.phase == ResponsePhase::DiscardAfterTerminal
+            && let Some(trial) = &pin.trial
+        {
+            assert!(trial.disposable && trial.trial.is_none());
+            trial.run(&request, &probe, &prompt)?;
+            assert!(!probe.root.join("b04-temporary-history").try_exists()?);
+        } else {
+            pin.run(&request, &probe, &prompt)?;
+        }
+        pin.recheck()?;
         source.revalidate_shared_experience(&replay).await?;
         if request.phase == ResponsePhase::ReadDispatchCopy {
             // This check is not an additional consumption.
@@ -906,6 +937,10 @@ async fn deliver(through_cli: bool) -> TestResult<()> {
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct WorkerPin {
+    #[serde(default)]
+    trial: Option<Box<WorkerPin>>,
+    #[serde(default)]
+    disposable: bool,
     device: u64,
     inode: u64,
     bytes: u64,
@@ -915,7 +950,7 @@ pub(super) struct WorkerPin {
 }
 
 impl WorkerPin {
-    fn binary() -> TestResult<PathBuf> {
+    fn binary(disposable: bool) -> TestResult<PathBuf> {
         let resolved = codex_utils_cargo_bin::cargo_bin("hepta-infer-worker")?;
         let mut sibling = std::env::current_exe()?;
         assert!(sibling.pop());
@@ -926,16 +961,43 @@ impl WorkerPin {
         assert_eq!(resolved, sibling);
         assert_eq!(resolved.canonicalize()?, resolved);
         assert!(std::fs::symlink_metadata(&resolved)?.is_file());
+        if disposable {
+            sibling.set_file_name("hepta-infer-worker-b04-retained");
+            assert!(sibling.canonicalize()? == sibling);
+            assert!(std::fs::symlink_metadata(&sibling)?.is_file());
+            return Ok(sibling);
+        }
         Ok(resolved)
     }
 
+    pub fn temporary_history(&self) -> bool {
+        !self.disposable && self.trial.is_some()
+    }
+
+    pub fn with_temporary_history() -> TestResult<Self> {
+        let mut stock = Self::verify_build()?;
+        let trial = Self::verify_binary(true)?;
+        assert!(trial.sha256 != stock.sha256);
+        assert!((trial.device, trial.inode) != (stock.device, stock.inode));
+        stock.trial = Some(Box::new(trial));
+        Ok(stock)
+    }
+
     pub fn verify_build() -> TestResult<Self> {
+        Self::verify_binary(false)
+    }
+
+    fn verify_binary(disposable: bool) -> TestResult<Self> {
         use sha2::Digest;
         use std::os::unix::fs::MetadataExt;
 
-        let expected = std::env::var("HEPTA_B04_WORKER_SHA256")?;
+        let expected = std::env::var(if disposable {
+            "HEPTA_B04_RETAINED_SHA256"
+        } else {
+            "HEPTA_B04_WORKER_SHA256"
+        })?;
         assert_eq!(expected.len(), 64);
-        let path = Self::binary()?;
+        let path = Self::binary(disposable)?;
         let mut file = File::open(path)?;
         let meta = file.metadata()?;
         let mut hasher = sha2::Sha256::new();
@@ -950,6 +1012,8 @@ impl WorkerPin {
         let sha256 = Digest32::from_array(hasher.finalize().into()).to_string();
         assert_eq!(sha256, expected);
         let pin = Self {
+            trial: None,
+            disposable,
             device: meta.dev(),
             inode: meta.ino(),
             bytes: meta.len(),
@@ -958,17 +1022,24 @@ impl WorkerPin {
             sha256,
         };
         pin.recheck()?;
-        eprintln!(
-            "B04_HOST verified_sha256={} bytes={}",
-            pin.sha256, pin.bytes
-        );
+        if disposable {
+            eprintln!(
+                "B04_HISTORY verified_sha256={} bytes={}",
+                pin.sha256, pin.bytes
+            );
+        } else {
+            eprintln!(
+                "B04_HOST verified_sha256={} bytes={}",
+                pin.sha256, pin.bytes
+            );
+        }
         Ok(pin)
     }
 
     fn recheck(&self) -> TestResult<PathBuf> {
         use std::os::unix::fs::MetadataExt;
 
-        let path = Self::binary()?;
+        let path = Self::binary(self.disposable)?;
         let meta = std::fs::metadata(&path)?;
         assert_eq!(meta.dev(), self.device);
         assert_eq!(meta.ino(), self.inode);
@@ -1149,6 +1220,12 @@ async fn read_existing_thread(
                 eprintln!(
                     "B04_THREAD ready=true identity=true status=read turn=false output=false"
                 );
+                assert!(
+                    !request
+                        .worker_pin
+                        .as_ref()
+                        .is_some_and(WorkerPin::temporary_history)
+                );
             }
         }
         Err(RemoteObservedTypedRequestError::Server { observed }) => {
@@ -1159,6 +1236,12 @@ async fn read_existing_thread(
                 .contains("ephemeral");
             eprintln!(
                 "B04_THREAD ready=true identity=true status=server_error mentions_ephemeral={mentions_ephemeral}"
+            );
+            assert!(
+                !request
+                    .worker_pin
+                    .as_ref()
+                    .is_some_and(WorkerPin::temporary_history)
             );
         }
         Err(_) => return Err("thread/read did not receive an observed response".into()),

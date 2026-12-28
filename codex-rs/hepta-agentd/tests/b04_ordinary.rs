@@ -532,6 +532,25 @@ async fn ordinary_turn_checks_reconciliation_from_live_dispatch_copy() -> TestRe
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the separate pinned fixture worker and test-only disposable history"]
+async fn ordinary_turn_recovers_dispatch_copy_with_disposable_history() -> TestResult<()> {
+    let pin = reopen::WorkerPin::with_temporary_history()?;
+    let recovered = route::Recovered::with_snapshot()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
@@ -545,6 +564,9 @@ async fn run_routed(
     const PLAIN: &str = "b04-independent";
     let grouped = recovered.as_ref().filter(|source| source.grouped());
     let successor = grouped.is_some();
+    let temporary = worker_pin
+        .as_ref()
+        .is_some_and(|pin| pin.temporary_history());
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -1420,6 +1442,25 @@ async fn run_routed(
             drop(driver);
             drop(authorizer);
             drop(source);
+            if temporary {
+                use std::io::Write;
+                use std::os::unix::fs::OpenOptionsExt;
+                // Only this fixture can request retention for the synthetic
+                // fourth turn. Never pass a path or a key to the scratch CLI.
+                assert!(grouped.is_some_and(|source| source.recover));
+                let home = agent.layout.home_root();
+                assert!(home.is_dir() && home.canonicalize()? == home);
+                let name = home.to_str().ok_or("non-UTF8 test home")?;
+                let marker = root.path().join("b04-temporary-history");
+                let mut file = std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .open(marker)?;
+                write!(file, "{}", Digest32::of_bytes(name.as_bytes()))?;
+                file.sync_all()?;
+                eprintln!("B04_HISTORY fixture_home=true one_turn=true temporary=true");
+            }
             let through_cli = worker_pin.is_some();
             let result = pins
                 .consume(
@@ -1549,6 +1590,13 @@ async fn run_routed(
             );
             ex.after_response(&renewed_status, stage).await?;
         }
+    }
+    if temporary {
+        let home = agent.layout.home_root().to_path_buf();
+        assert!(home.is_dir());
+        drop(fleet);
+        assert!(!home.try_exists()?);
+        eprintln!("B04_HISTORY fixture_closed=true home_removed=true");
     }
     Ok(())
 }
