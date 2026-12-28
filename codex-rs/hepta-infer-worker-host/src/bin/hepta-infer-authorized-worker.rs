@@ -31,6 +31,8 @@ mod native_cli;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const MAX_DOCUMENT_BYTES: u64 = 1024 * 1024;
+const UNSUPPORTED_CAPTURE_DECISIONS: &str =
+    "signed execution does not support native capture decisions";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -51,6 +53,9 @@ async fn main() -> Result<()> {
         if flag == "--help" {
             print_help();
             return Ok(());
+        }
+        if flag == "capture-decision" {
+            return Err(UNSUPPORTED_CAPTURE_DECISIONS.into());
         }
         let value = arguments.next().ok_or("missing argument value")?;
         match flag.as_str() {
@@ -78,6 +83,9 @@ async fn main() -> Result<()> {
             print_help();
             return Ok(());
         }
+        native_cli::Invocation::Decision(_) => {
+            return Err(UNSUPPORTED_CAPTURE_DECISIONS.into());
+        }
         native_cli::Invocation::Run(options) => *options,
     };
     let trust_path = required_absolute(trust_path, "--execution-trust-store")?;
@@ -99,6 +107,7 @@ async fn main() -> Result<()> {
         context_query,
         context_delivery: _,
         final_use_authority_config,
+        native_capture_config: _,
         observed_turn_output: _,
         capture_record_path: _,
         remember_dev_owner: _,
@@ -247,11 +256,20 @@ fn parse_native_arguments(
     arguments: impl IntoIterator<Item = String>,
 ) -> Result<native_cli::Invocation> {
     let invocation = native_cli::parse(arguments)?;
+    if matches!(&invocation, native_cli::Invocation::Decision(_)) {
+        return Err(UNSUPPORTED_CAPTURE_DECISIONS.into());
+    }
     if let native_cli::Invocation::Run(options) = &invocation
         && options.context_delivery
             != codex_hepta_infer_worker_host::native_app_server::NativeContextDelivery::Attach
     {
         return Err("signed execution does not support explicit context withholding".into());
+    }
+    // This entrypoint does not compose the native capture or decision owner.
+    if let native_cli::Invocation::Run(options) = &invocation
+        && options.native_capture_config.is_some()
+    {
+        return Err("signed execution does not support native capture".into());
     }
     // This entrypoint does not attach an observation owner or export writer.
     if let native_cli::Invocation::Run(options) = &invocation

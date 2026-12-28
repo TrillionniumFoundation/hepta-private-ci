@@ -169,7 +169,6 @@ async fn check_configured_control(
 
     drop(state);
     store.close().await;
-    drop(store);
     drop(writer_lock);
     drop(temp);
 }

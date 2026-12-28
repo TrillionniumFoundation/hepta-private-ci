@@ -646,17 +646,81 @@ async fn main() -> HarnessResult<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use codex_hepta_agentd::AgentdError;
+    use codex_hepta_agentd::AgentdFinalUseGrantProvider;
+    use codex_hepta_contracts::FinalUseAuthority;
+    use codex_hepta_contracts::FinalUseBinding;
+    use codex_hepta_contracts::FinalUseGrant;
+    use codex_hepta_contracts::FinalUseRevocations;
+    use codex_hepta_contracts::SignedFinalUseGrant;
+    use codex_hepta_memory::FinalUseProductionOutboxTarget;
     use codex_hepta_memory::ProductionDispatchFuture;
     use codex_hepta_memory::ProductionDispatchRequest;
     use codex_hepta_memory::ProductionOutboxTarget;
     use codex_hepta_memory::ProductionTargetOutcome;
+    use codex_hepta_operations::OperationIntentV1;
+    use codex_hepta_types::Digest32;
+    use codex_hepta_types::Generation;
+    use codex_hepta_types::StableId;
+    use ed25519_dalek::Signer;
+    use ed25519_dalek::SigningKey;
+    use std::collections::BTreeSet;
     use std::sync::Arc;
+    use std::sync::atomic::AtomicU64;
     use std::sync::atomic::AtomicUsize;
     use std::sync::atomic::Ordering;
     use tempfile::TempDir;
     use tokio::sync::Notify;
     use tokio::time::Duration;
     use tokio::time::timeout;
+
+    const CLAIM_DESTINATION: &str = "h4-claim-qualification";
+    const CLAIM_ISSUER: &str = "h4-claim-test-issuer";
+
+    /// Isolated test issuer for this crash fixture. The real final-use owner
+    /// verifies its signature and consumes its nonce before entering the target.
+    struct QualificationFinalUseIssuer {
+        key: SigningKey,
+        requests: AtomicU64,
+    }
+
+    impl AgentdFinalUseGrantProvider for QualificationFinalUseIssuer {
+        fn signed_grant(
+            &self,
+            binding: &FinalUseBinding,
+        ) -> Result<SignedFinalUseGrant, AgentdError> {
+            let request = self.requests.fetch_add(/*val*/ 1, Ordering::SeqCst) + 1;
+            let now = u64::try_from(
+                SystemTime::now()
+                    .duration_since(UNIX_EPOCH)
+                    .map_err(|error| AgentdError::Protocol(error.to_string()))?
+                    .as_millis(),
+            )
+            .map_err(|error| AgentdError::Protocol(error.to_string()))?;
+            let mut nonce = [0; 32];
+            nonce[..8].copy_from_slice(&request.to_le_bytes());
+            let grant = FinalUseGrant {
+                schema_version: 1,
+                signer_id: CLAIM_ISSUER.to_string(),
+                authority_epoch: 1,
+                grant_id: format!("h4-claim-test-{request}"),
+                nonce,
+                binding: binding.clone(),
+                not_before_unix_ms: now.saturating_sub(/*rhs*/ 1_000),
+                expires_at_unix_ms: now + 60_000,
+            };
+            let signature = self
+                .key
+                .sign(
+                    &grant
+                        .signing_bytes()
+                        .map_err(|error| AgentdError::Protocol(error.to_string()))?,
+                )
+                .to_bytes()
+                .to_vec();
+            Ok(SignedFinalUseGrant { grant, signature })
+        }
+    }
 
     /// Target fixture that is entered only after `claim_dispatch` has
     /// committed.  Aborting the task while this future is pending models a
@@ -681,6 +745,12 @@ mod tests {
         }
     }
 
+    impl FinalUseProductionOutboxTarget for ClaimThenBlockTarget {
+        fn destination_id(&self) -> &str {
+            CLAIM_DESTINATION
+        }
+    }
+
     #[tokio::test]
     async fn claim_before_target_abort_reopens_indeterminate_without_redispatch() {
         let temp = TempDir::new().expect("H4 claim/reopen temp dir");
@@ -700,19 +770,47 @@ mod tests {
         .await
         .expect("H4 claim/reopen writer");
         let writer = host.writer();
+        let operation = OperationIntentV1::new(
+            StableId::new("occurrence:h4:claim-reopen").expect("H4 claim operation"),
+            StableId::new(agent_id.as_str()).expect("H4 claim subject"),
+            StableId::new(CLAIM_DESTINATION).expect("H4 claim destination"),
+            Digest32::of_bytes(b"payload"),
+            Digest32::of_bytes(b"h4-claim-qualification-scope"),
+            Generation::new(/*value*/ 1).expect("H4 claim policy generation"),
+            /*expected_predecessor*/ None,
+        )
+        .expect("H4 claim operation intent");
         let queued = writer
-            .admit("occurrence:h4:claim-reopen", "h4.claim", "payload")
+            .prepare_operation(operation, "h4.claim", "payload")
             .await
             .expect("H4 claim/reopen admission");
         let retry_receipt = queued.clone();
+        let issuer = Arc::new(QualificationFinalUseIssuer {
+            key: SigningKey::from_bytes(&[83; 32]),
+            requests: AtomicU64::default(),
+        });
+        let final_use = FinalUseAuthority::open_state_dir(
+            &temp.path().join("final-use"),
+            CLAIM_ISSUER.to_string(),
+            issuer.key.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 1,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )
+        .expect("H4 claim qualification final-use owner");
         let calls = Arc::new(AtomicUsize::new(0));
         let entered = Arc::new(Notify::new());
         let target = Arc::new(ClaimThenBlockTarget {
             calls: Arc::clone(&calls),
             entered: Arc::clone(&entered),
         });
-        let dispatch_host = host.attach_target(target);
-        let dispatch_task = tokio::spawn(async move { dispatch_host.dispatch(queued).await });
+        let dispatch_host = host
+            .attach_target(final_use.clone(), target, issuer.clone())
+            .expect("H4 claim final-use target");
+        let dispatch_task =
+            tokio::spawn(async move { dispatch_host.dispatch_with_grant_provider(queued).await });
 
         timeout(Duration::from_secs(5), entered.notified())
             .await
@@ -723,11 +821,12 @@ mod tests {
             .expect_err("aborted claim/target task must not return normally");
         assert!(join_error.is_cancelled());
         assert_eq!(calls.load(Ordering::SeqCst), 1);
+        assert_eq!(issuer.requests.load(Ordering::SeqCst), 1);
 
         // Close every handle from the crashed generation before reopening a
         // fresh pool, matching the process boundary of the real harness.
         drop(writer);
-        drop(store);
+        store.close().await;
         let reopened_store = open_store(&root, &agent_id)
             .await
             .expect("H4 claim/reopen fresh store");
@@ -755,8 +854,9 @@ mod tests {
             entered: Arc::new(Notify::new()),
         });
         let retry_result = reopened_host
-            .attach_target(retry_target)
-            .dispatch(retry_receipt)
+            .attach_target(final_use, retry_target, issuer.clone())
+            .expect("H4 claim/reopen final-use target")
+            .dispatch_with_grant_provider(retry_receipt)
             .await;
         assert!(matches!(
             retry_result,
@@ -765,6 +865,7 @@ mod tests {
             ))
         ));
         assert_eq!(retry_calls.load(Ordering::SeqCst), 0);
+        assert_eq!(issuer.requests.load(Ordering::SeqCst), 1);
 
         let recovery = reopened_writer
             .recover("occurrence:h4:claim-reopen")

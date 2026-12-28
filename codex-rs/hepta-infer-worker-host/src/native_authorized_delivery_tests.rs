@@ -164,3 +164,91 @@ fn signed_entry_rejects_generation_before_authority_documents_or_stdin() -> Resu
     );
     Ok(())
 }
+
+#[test]
+fn signed_entry_rejects_native_capture_before_authority_documents_or_stdin() -> Result<()> {
+    let (journal, capture) = if cfg!(windows) {
+        (r"C:\journal", r"C:\never-opened-capture.json")
+    } else {
+        ("/journal", "/never-opened-capture.json")
+    };
+    let arguments: Vec<String> = [
+        "--profile",
+        "native-app-server",
+        "--agentd-socket",
+        "/agent.sock",
+        "--agent-id",
+        "agent-1",
+        "--generation",
+        "7",
+        "--model",
+        "model-1",
+        "--journal",
+        journal,
+        "--request-id",
+        "request-1",
+        "--maximum-in-flight",
+        "2",
+        "--final-use-authority-config",
+        "/never-opened-authority.json",
+        "--intelligence-run-id",
+        "run-1",
+        "--intelligence-revision",
+        "1",
+        "--intelligence-context-digest",
+        "context-digest",
+        "--intelligence-envelope-digest",
+        "envelope-digest",
+        "--native-capture-config",
+        capture,
+        "--native-capture-config-digest",
+        "capture-digest",
+    ]
+    .into_iter()
+    .map(str::to_string)
+    .collect();
+    let native_cli::Invocation::Run(options) = native_cli::parse(arguments.clone())? else {
+        return Err("native parser did not accept the capture owner".into());
+    };
+    assert_eq!(
+        options.native_capture_config,
+        Some((PathBuf::from(capture), "capture-digest".to_string()))
+    );
+    assert_eq!(
+        parse_native_arguments(arguments).unwrap_err().to_string(),
+        "signed execution does not support native capture"
+    );
+    Ok(())
+}
+
+#[test]
+fn signed_entry_rejects_capture_decisions_before_authority_documents_or_stdin() -> Result<()> {
+    let config = if cfg!(windows) {
+        r"C:\never-opened-capture.json"
+    } else {
+        "/never-opened-capture.json"
+    };
+    for operation in ["admit", "history"] {
+        let arguments: Vec<String> = [
+            "capture-decision",
+            "--operation",
+            operation,
+            "--config",
+            config,
+            "--config-digest",
+            "capture-digest",
+        ]
+        .into_iter()
+        .map(str::to_string)
+        .collect();
+        assert!(matches!(
+            native_cli::parse(arguments.clone())?,
+            native_cli::Invocation::Decision(_)
+        ));
+        assert_eq!(
+            parse_native_arguments(arguments).unwrap_err().to_string(),
+            "signed execution does not support native capture decisions"
+        );
+    }
+    Ok(())
+}
