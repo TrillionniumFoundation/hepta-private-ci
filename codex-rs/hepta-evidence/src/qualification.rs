@@ -1164,12 +1164,12 @@ fn decode_row(row: &SqliteRow) -> Result<StoredQualificationEvidence, EvidenceEr
         || row_claim != envelope.claim_class.as_str()
         || row_kind != envelope.receipt_kind.as_str()
         || row_role != envelope.issuer_role.as_str()
-        || row_predecessor.as_deref()
+        || row_predecessor
             != envelope
                 .predecessor_evidence_id
                 .as_ref()
                 .map(EvidenceId::as_str)
-        || row_target.as_deref() != envelope.target_evidence_id.as_ref().map(EvidenceId::as_str)
+        || row_target != envelope.target_evidence_id.as_ref().map(EvidenceId::as_str)
         || row_observed != envelope.observed_unix_ms
         || row_expires != envelope.expires_unix_ms
         || row_asset_count != i64::try_from(envelope.asset_digests.len()).unwrap_or(-1)
