@@ -1,0 +1,22 @@
+hia-asm.v1 hepta.hia.program.v8 linloss
+exports(linloss)
+fn linloss(a:u64,b:u64,d:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,d:u64)
+  maxloss:u64 = const() {"value":76101451776}
+  maxdist:u64 = const() {"value":72}
+  low:bool = compare.le(b,a)
+  high:bool = compare.le(a,maxloss)
+  bounded:bool = bool.and(low,high)
+  close:bool = compare.le(d,maxdist)
+  good:bool = bool.and(bounded,close)
+  branch good score(a,b,d) reject()
+block score(total:u64,spread:u64,radius:u64)
+  scale:u64 = const() {"value":1048576}
+  raw:u64 = int.sub.checked(total,spread)
+  charge:u64 = int.mul.checked(scale,radius)
+  result:u64 = int.add.checked(raw,charge)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end

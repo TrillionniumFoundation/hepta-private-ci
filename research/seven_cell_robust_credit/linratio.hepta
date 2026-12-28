@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 linratio
+exports(linratio)
+fn linratio(a:u64,n:u64,prior:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,n:u64,prior:u64)
+  most:u64 = const() {"value":336}
+  token:u64 = const() {"value":1025}
+  ordered:bool = compare.le(a,n)
+  small:bool = compare.le(n,most)
+  legal:bool = compare.le(prior,token)
+  sample:bool = bool.and(ordered,small)
+  ok:bool = bool.and(sample,legal)
+  branch ok estimate(a,n,prior) reject()
+block estimate(ones:u64,count:u64,base:u64)
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  unit:u64 = const() {"value":1024}
+  half:u64 = const() {"value":512}
+  known:bool = compare.le(base,unit)
+  hint:u64 = int.mul.checked(base,four)
+  mass:u64 = select(known,four,one)
+  old:u64 = select(known,hint,half)
+  pos:u64 = int.mul.checked(ones,unit)
+  num:u64 = int.add.checked(pos,old)
+  den:u64 = int.add.checked(count,mass)
+  result:u64 = int.div.checked(num,den)
+  ret(result)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
