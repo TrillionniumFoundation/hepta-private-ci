@@ -433,3 +433,208 @@ fn two_stage_menu() -> (JointWorldModelV1, RiccatiGraphV1) {
     }
     bind(g, samples)
 }
+
+#[test]
+fn descendant_table_keeps_graph_identity_and_checks_its_own_ambiguity() {
+    let (model, graph) = two_stage_menu();
+    let (solution, progress) = run(&model, &graph);
+    assert!(progress.completed());
+    assert_eq!(
+        (
+            solution.root.selected_catalog_index,
+            solution.root.strict_first_action
+        ),
+        (Some(3), true),
+    );
+    let child = progress.nodes()[1].as_ref().unwrap();
+    assert_eq!(
+        (child.selected_catalog_index, child.strict_first_action),
+        (Some(0), false)
+    );
+    let map = checked(CountedPortfolioActionMapV1::new(
+        ["emit", "text", "audio", "image", "video"].map(id),
+    ));
+    let mut owner = owner();
+    let before = owner.clone();
+    let mut cumulative = solution.cumulative_work_units();
+    let table = checked(riccati_graph_node_table_v1(
+        &solution,
+        &progress,
+        /*node_index*/ 1,
+        owner.snapshot(),
+        &map,
+        &control(),
+        &mut cumulative,
+    ));
+    assert_eq!(table.context.state_id, graph.nodes[1].state_id);
+    assert_eq!(table.context.clock, 1);
+    assert_eq!(
+        table.context.accumulated_cost_q32,
+        FixedQ32::from_raw(3 * Q / 16)
+    );
+    assert_eq!(
+        table.context.preference_digest,
+        graph.nodes[1].preference_digest
+    );
+    assert_eq!(
+        table.context.preference_axes_q32,
+        graph.nodes[1].preference_axes_q32
+    );
+    assert_eq!(table.context.continuation_digest, solution.graph_digest);
+    assert_eq!(table.query_digest, graph.query_digest);
+    for row in progress.rows().iter().filter(|row| row.node_index == 1) {
+        assert_eq!(
+            table.rows[usize::from(row.action_index)].as_ref(),
+            Some(&row.request),
+        );
+    }
+    // The actual P/ledger lifecycle is exercised by the separate combined test.
+    // Here the original owner must reject this descendant's complete tied menu.
+    let mut work = CountedPortfolioWorkV1 {
+        cumulative_units: cumulative,
+        ..Default::default()
+    };
+    assert!(matches!(
+        choose_counted_portfolio_v1(
+            &mut owner,
+            table.snapshot,
+            &model,
+            &map,
+            &table,
+            &control(),
+            &mut work,
+        ),
+        Err(crate::CountedPortfolioErrorV1::AmbiguousIntervals)
+    ));
+    assert_eq!(owner, before);
+    assert_eq!(work.completed_mask, 31);
+    assert!(work.cumulative_units > cumulative);
+
+    // Editable report summaries cannot replace the private execution bindings.
+    let mut report = solution.clone();
+    report.graph_digest = Digest32::ZERO;
+    report.computed_nodes = 0;
+    report.computed_rows = 0;
+    report.charged_work_units = 0;
+    let same = checked(riccati_graph_node_table_v1(
+        &report,
+        &progress,
+        /*node_index*/ 1,
+        owner.snapshot(),
+        &map,
+        &control(),
+        &mut cumulative,
+    ));
+    assert_eq!(same, table);
+}
+
+#[test]
+fn node_handoff_rejects_unfinished_foreign_and_underfunded_progress() {
+    let (model, graph) = two_stage_menu();
+    let (solution, progress) = run(&model, &graph);
+    let snapshot = owner().snapshot();
+    let map = checked(CountedPortfolioActionMapV1::new(
+        ["emit", "text", "audio", "image", "video"].map(id),
+    ));
+    let start = solution.cumulative_work_units();
+    let mut work = start;
+    assert_eq!(
+        riccati_graph_node_table_v1(
+            &solution,
+            &RiccatiGraphProgressV1::default(),
+            /*node_index*/ 1,
+            snapshot,
+            &map,
+            &control(),
+            &mut work,
+        ),
+        Err(RiccatiGraphErrorV1::ProgressBinding)
+    );
+    assert_eq!(work, start);
+
+    let mut failed_graph = graph.clone();
+    row_actions(&mut failed_graph.nodes[0])[4].conditional_law_digest = hash("false-law");
+    let mut failed = RiccatiGraphProgressV1::default();
+    assert!(solve_riccati_graph_v1(&model, &failed_graph, &control(), &mut failed,).is_err());
+    assert!(!failed.completed());
+    assert!(failed.first_error().is_some() && failed.nodes()[1].is_some());
+    assert!(!failed.rows().is_empty());
+    assert_eq!(
+        riccati_graph_node_table_v1(
+            &solution,
+            &failed,
+            /*node_index*/ 1,
+            snapshot,
+            &map,
+            &control(),
+            &mut work,
+        ),
+        Err(RiccatiGraphErrorV1::ProgressBinding)
+    );
+    assert_eq!(work, start);
+
+    let mut foreign = graph.clone();
+    foreign.information_contract_digest = hash("another-public-information-contract");
+    let (_, foreign_progress) = run(&model, &foreign);
+    assert!(foreign_progress.completed());
+    assert_eq!(
+        riccati_graph_node_table_v1(
+            &solution,
+            &foreign_progress,
+            /*node_index*/ 1,
+            snapshot,
+            &map,
+            &control(),
+            &mut work,
+        ),
+        Err(RiccatiGraphErrorV1::ProgressBinding)
+    );
+    assert_eq!(work, start);
+
+    let mut below = start - 1;
+    assert_eq!(
+        riccati_graph_node_table_v1(
+            &solution,
+            &progress,
+            /*node_index*/ 1,
+            snapshot,
+            &map,
+            &control(),
+            &mut below,
+        ),
+        Err(RiccatiGraphErrorV1::ProgressBinding)
+    );
+    assert_eq!(below, start - 1);
+    for node_index in [2, graph.nodes.len(), usize::MAX] {
+        assert_eq!(
+            riccati_graph_node_table_v1(
+                &solution,
+                &progress,
+                node_index,
+                snapshot,
+                &map,
+                &control(),
+                &mut work,
+            ),
+            Err(RiccatiGraphErrorV1::NodeMenu)
+        );
+        assert_eq!(work, start);
+    }
+
+    // A later copy-budget failure must retain the already charged scan.
+    let after_scan = start + 512 + progress.rows().len() as u64;
+    let (limited, _) = checked(WorkControlV1::new(
+        /*max_duration_millis*/ 10_000, /*max_operations*/ after_scan,
+    ));
+    assert_eq!(
+        riccati_graph_node_table_v1(
+            &solution, &progress, /*node_index*/ 1, snapshot, &map, &limited, &mut work,
+        ),
+        Err(RiccatiGraphErrorV1::Work(
+            codex_hepta_bellman_operator::WorkControlError::OperationBudgetExceeded,
+        ))
+    );
+    assert_eq!(work, after_scan);
+    assert_eq!(progress.cumulative_work_units(), start);
+    assert!(progress.completed() && progress.first_error().is_none());
+}
