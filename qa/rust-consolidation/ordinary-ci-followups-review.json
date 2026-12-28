@@ -435,6 +435,139 @@
       },
       "new_test_bodies": 0,
       "source_changes": 0
+    },
+    {
+      "head": "398261fdf2f39ad5aa1d590571cd4e0561febf97",
+      "left": "9657fe88a42ab28ab0225738506a70db167af692",
+      "natural_merge_bases": [
+        "5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0"
+      ],
+      "normal_merge_exit": 0,
+      "conflict_count": 0,
+      "file": "MODULE.bazel.lock",
+      "resolution": "The standard three-way merge was conflict-free and retained the complete current lockfile byte for byte. The donor changes exactly two JSON keys: remove the registry bm25_2.3.2 fact and add the local stable-hash path fact. Both complete values already match the current lock.",
+      "affected_key_equality": {
+        "base": "5d6ea7e1fa4254f9120eb42c83c50aefe5650cc0",
+        "donor": "398261fdf2f39ad5aa1d590571cd4e0561febf97",
+        "current": "1675e86324e4972aac9745c36dc86a18d242966c",
+        "file": "MODULE.bazel.lock",
+        "affected_keys": [
+          {
+            "json_path": [
+              "facts",
+              "@@rules_rs+//rs:extensions.bzl%crate",
+              "bm25_2.3.2"
+            ],
+            "change": "removed",
+            "current_exact_value_equal": true,
+            "current_key_present": false,
+            "donor_value": null,
+            "nested_donor_value": null,
+            "value_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "json_path": [
+              "facts",
+              "@@rules_rs+//rs:extensions.bzl%crate",
+              "path+crates/third_party/bm25-2.3.2-stable-hash_bm25"
+            ],
+            "change": "added",
+            "current_exact_value_equal": true,
+            "current_key_present": true,
+            "donor_value": "{\"dependencies\":[{\"default_features\":true,\"features\":[],\"name\":\"cached\",\"optional\":true,\"req\":\"0.56.0\"},{\"default_features\":true,\"features\":[],\"name\":\"codex-utils-stable-hash\",\"optional\":false},{\"default_features\":true,\"features\":[],\"name\":\"deunicode\",\"optional\":true,\"req\":\"1.6.2\"},{\"default_features\":true,\"features\":[],\"name\":\"rayon\",\"optional\":true,\"req\":\"1.11.0\"},{\"default_features\":true,\"features\":[],\"name\":\"rust-stemmers\",\"optional\":true,\"req\":\"1.2.0\"},{\"default_features\":false,\"features\":[\"nltk\"],\"name\":\"stop-words\",\"optional\":true,\"req\":\"0.9.0\"},{\"default_features\":true,\"features\":[],\"name\":\"unicode-segmentation\",\"optional\":true,\"req\":\"1.12.0\"},{\"default_features\":true,\"features\":[],\"name\":\"whichlang\",\"optional\":true,\"req\":\"0.1.1\"}],\"features\":{\"default\":[\"default_tokenizer\"],\"default_tokenizer\":[\"dep:cached\",\"dep:stop-words\",\"dep:rust-stemmers\",\"dep:deunicode\",\"dep:unicode-segmentation\"],\"language_detection\":[\"dep:whichlang\",\"default_tokenizer\"],\"parallelism\":[\"dep:rayon\"]},\"strip_prefix\":\"\"}",
+            "nested_donor_value": {
+              "dependencies": [
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "cached",
+                  "optional": true,
+                  "req": "0.56.0"
+                },
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "codex-utils-stable-hash",
+                  "optional": false
+                },
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "deunicode",
+                  "optional": true,
+                  "req": "1.6.2"
+                },
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "rayon",
+                  "optional": true,
+                  "req": "1.11.0"
+                },
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "rust-stemmers",
+                  "optional": true,
+                  "req": "1.2.0"
+                },
+                {
+                  "default_features": false,
+                  "features": [
+                    "nltk"
+                  ],
+                  "name": "stop-words",
+                  "optional": true,
+                  "req": "0.9.0"
+                },
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "unicode-segmentation",
+                  "optional": true,
+                  "req": "1.12.0"
+                },
+                {
+                  "default_features": true,
+                  "features": [],
+                  "name": "whichlang",
+                  "optional": true,
+                  "req": "0.1.1"
+                }
+              ],
+              "features": {
+                "default": [
+                  "default_tokenizer"
+                ],
+                "default_tokenizer": [
+                  "dep:cached",
+                  "dep:stop-words",
+                  "dep:rust-stemmers",
+                  "dep:deunicode",
+                  "dep:unicode-segmentation"
+                ],
+                "language_detection": [
+                  "dep:whichlang",
+                  "default_tokenizer"
+                ],
+                "parallelism": [
+                  "dep:rayon"
+                ]
+              },
+              "strip_prefix": ""
+            },
+            "value_sha256": "572639d1e2dbd424d199eaf28e22364b938af4bb795bc4af27046fac913cc014"
+          }
+        ],
+        "complete_outer_and_nested_json_duplicate_key_check": true,
+        "all_affected_key_values_already_equal": true,
+        "current_file_sha256": "f473172eb7adf6083cbdd483b380352d8b087ed8de576d8be88d9a565690e31d",
+        "source_file_edit_required": false
+      },
+      "complete_merged_file_byte_identical": true,
+      "merged_file_sha256": "f473172eb7adf6083cbdd483b380352d8b087ed8de576d8be88d9a565690e31d",
+      "source_changes": 0,
+      "validation_scope": "Full outer JSON and complete nested added value parsed with duplicate-key rejection. No Bazel lock regeneration or Rust build is claimed."
     }
   ],
   "remaining_native_validation": [
