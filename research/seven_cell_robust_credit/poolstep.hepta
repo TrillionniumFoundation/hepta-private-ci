@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 poolstep
+exports(poolstep)
+fn poolstep(weight:u64,mixture:u64,expert:u64,label:u64) -> (u64) effects(trap) entry(entry)
+block entry(weight:u64,mixture:u64,expert:u64,label:u64)
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":536870912}
+  unit:u64 = const() {"value":65536}
+  positive:bool = compare.le(one,weight)
+  small:bool = compare.le(weight,cap)
+  pred:bool = compare.le(mixture,unit)
+  other:bool = compare.le(expert,unit)
+  bit:bool = compare.le(label,one)
+  bounded:bool = bool.and(positive,small)
+  values:bool = bool.and(pred,other)
+  data:bool = bool.and(values,bit)
+  valid:bool = bool.and(bounded,data)
+  branch valid run(weight,mixture,expert,label) reject()
+block run(w:u64,q:u64,p:u64,y:u64)
+  size:u64 = const() {"value":65536}
+  zero:u64 = const() {"value":0}
+  den:u64 = const() {"value":8589934592}
+  offset:u64 = const() {"value":8589934591}
+  no:bool = compare.le(y,zero)
+  rq:u64 = int.sub.checked(size,q)
+  rp:u64 = int.sub.checked(size,p)
+  a:u64 = select(no,q,rq)
+  b:u64 = select(no,p,rp)
+  sq:u64 = int.mul.checked(a,a)
+  cross:u64 = int.mul.checked(a,b)
+  gross:u64 = int.add.checked(den,sq)
+  factor:u64 = int.sub.checked(gross,cross)
+  product:u64 = int.mul.checked(w,factor)
+  scaled:u64 = int.add.checked(product,offset)
+  result:u64 = int.div.checked(scaled,den)
+  ret(result)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end

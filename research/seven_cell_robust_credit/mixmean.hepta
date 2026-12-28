@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v8 mixmean
+exports(mixmean)
+fn mixmean(total:u64,numer:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,numer:u64)
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":536870912}
+  positive:bool = compare.le(one,total)
+  small:bool = compare.le(total,cap)
+  ok:bool = bool.and(positive,small)
+  branch ok range(total,numer) reject()
+block range(w:u64,s:u64)
+  unit:u64 = const() {"value":65536}
+  limit:u64 = int.mul.checked(w,unit)
+  prob:bool = compare.le(s,limit)
+  branch prob nearest(w,s) reject()
+block nearest(den:u64,num:u64)
+  two:u64 = const() {"value":2}
+  half:u64 = int.div.checked(den,two)
+  shifted:u64 = int.add.checked(num,half)
+  answer:u64 = int.div.checked(shifted,den)
+  ret(answer)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
