@@ -1,0 +1,211 @@
+{
+  "schema": "finite-encoder-ndu-static-review-v1",
+  "status": "metadata_and_syntax_only",
+  "checks": [
+    {
+      "label": "all source/input/document members below 512 KiB",
+      "passed": true
+    },
+    {
+      "label": "six syntax constructions only",
+      "passed": true
+    },
+    {
+      "label": "fixed input JSON equals declared literal with order",
+      "passed": true
+    },
+    {
+      "label": "each scientific source below 500 lines",
+      "passed": true
+    },
+    {
+      "label": "no floating transcendental or random calls",
+      "passed": true
+    },
+    {
+      "label": "no network or module import calls",
+      "passed": true
+    },
+    {
+      "label": "independent history literal model present",
+      "passed": true
+    },
+    {
+      "label": "history oracle does not call latent model",
+      "passed": true
+    },
+    {
+      "label": "entry consumes before actual work",
+      "passed": true
+    },
+    {
+      "label": "retained failure snapshot has no run invocation",
+      "passed": true
+    },
+    {
+      "label": "pointwise action-value comparison present",
+      "passed": true
+    },
+    {
+      "label": "full pushed-kernel comparison present",
+      "passed": true
+    },
+    {
+      "label": "independent online update comparison present",
+      "passed": true
+    },
+    {
+      "label": "fixed hand-derived full-history total checked",
+      "passed": true
+    },
+    {
+      "label": "independent nominal population regret checked",
+      "passed": true
+    },
+    {
+      "label": "independent slow-latency regret checked",
+      "passed": true
+    },
+    {
+      "label": "approximate policy loss may be zero and is upper-bounded",
+      "passed": true
+    },
+    {
+      "label": "no approximate actual result prefilled",
+      "passed": true
+    }
+  ],
+  "syntax": [
+    {
+      "name": "source/ARITHMETIC.js",
+      "bytes": 4710,
+      "sha256": "fad9b8c041cebcedbc5438a1882a4484b3dbae837bb254aa81ebf7b3e5911853",
+      "lines": 117,
+      "syntax_constructed": true,
+      "invoked": false
+    },
+    {
+      "name": "source/LATENT_MODEL.js",
+      "bytes": 3474,
+      "sha256": "71c40edc27b2049ddda8d212afc75367c3e495a7c3d98e08ed49b62238fc6747",
+      "lines": 85,
+      "syntax_constructed": true,
+      "invoked": false
+    },
+    {
+      "name": "source/HISTORY_ORACLE.js",
+      "bytes": 3473,
+      "sha256": "c32c4d377d6e7e65db2ed11f166cdfc878ed661cdc7e0597d53071a04e576948",
+      "lines": 79,
+      "syntax_constructed": true,
+      "invoked": false
+    },
+    {
+      "name": "source/LATENT_DP.js",
+      "bytes": 2262,
+      "sha256": "4d2632209b92e10eaa0fc3c510d544bdfc4cbb2ddcb51fb1a138873d16c5bb1a",
+      "lines": 49,
+      "syntax_constructed": true,
+      "invoked": false
+    },
+    {
+      "name": "source/CHECKS.js",
+      "bytes": 10769,
+      "sha256": "3efd3ab4cb0ab2cb198e17650d52b4a44a29da449ad83a1de7d90dfbd79648ed",
+      "lines": 183,
+      "syntax_constructed": true,
+      "invoked": false
+    },
+    {
+      "name": "source/RUN_ONCE.js",
+      "bytes": 3497,
+      "sha256": "23f1c55e115c06aa0e5261fec20bde5e746c36454848b5bc5a6ec46adc9792aa",
+      "lines": 70,
+      "syntax_constructed": true,
+      "invoked": false
+    }
+  ],
+  "input_literal_checked": {
+    "schema": "finite-encoder-ndu-input-v1",
+    "N": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scenes": [
+      "normal",
+      "slow"
+    ],
+    "x": [
+      0,
+      1
+    ],
+    "initial_budget": 3,
+    "initial_clock": 3,
+    "initial_mask": 0,
+    "cost": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "duration": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "slow_video_duration": 3,
+    "weights": [
+      [
+        14,
+        4,
+        6,
+        4
+      ],
+      [
+        4,
+        6,
+        4,
+        14
+      ]
+    ],
+    "success_numerators": [
+      [
+        6,
+        4,
+        4,
+        2
+      ],
+      [
+        2,
+        4,
+        4,
+        6
+      ]
+    ],
+    "probability_denominator": 8,
+    "public_nuisance": [
+      0,
+      1
+    ],
+    "approximate_delta": "1/1024",
+    "tie_order": [
+      "stop",
+      "text",
+      "sound",
+      "image",
+      "video"
+    ]
+  },
+  "prohibited_calls": {
+    "scientific_entry": 0,
+    "model": 0,
+    "H": 0,
+    "Rust": 0,
+    "old_reference": 0
+  },
+  "actual": null,
+  "limitation": "These checks do not establish numerical correctness, actual state counts, runtime adequacy, or a passed scientific entry."
+}

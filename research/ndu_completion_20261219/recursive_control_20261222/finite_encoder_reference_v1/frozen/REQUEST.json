@@ -1,0 +1,69 @@
+{
+  "schema": "finite-encoder-ndu-single-execution-request-v1",
+  "id": "finite-encoder-ndu-reference-v1-once",
+  "authorization": "Root full-source review required before execution; author does not execute",
+  "state": "frozen_source_only",
+  "source_freeze": {
+    "bytes": 2022,
+    "sha256": "3bd8ec35e9f0b67ea27d30ed37f3c2c454f2d9ab7241f2771b23d5f532265d12"
+  },
+  "inputs": [
+    {
+      "name": "FIXED_INPUTS.json",
+      "bytes": 777,
+      "sha256": "148c0ebe447ec2459182fde2751d08f6745cbbe84884b624bc257f69d5081c51"
+    },
+    {
+      "name": "FIXED_TRUTH.json",
+      "bytes": 2410,
+      "sha256": "54913d83c05aaf131e122c514129a7a219e8305ae89e5f7c2923cbc927d5dbcb"
+    }
+  ],
+  "entry": {
+    "path": "source/RUN_ONCE.js",
+    "calls": 1,
+    "factory": "makeRunOnce",
+    "callback": "runOnce"
+  },
+  "steps": [
+    "Verify the complete source/data member bytes and SHA256.",
+    "Construct makeRunOnce from RUN_ONCE.js, then supply the five exact basename source strings and parsed fixed JSON.",
+    "Invoke the resulting runOnce exactly once and preserve its full result or thrown failure.",
+    "If output capture throws, read snapshot without rerunning and retain the original exception.",
+    "Publish actual status separately; never regenerate the closure to evade consumed."
+  ],
+  "limits": {
+    "arithmetic": {
+      "rational": 2000000,
+      "integer": 30000000,
+      "gcd": 10000000,
+      "compare": 2000000,
+      "structure": 10000000,
+      "bits": 4096,
+      "cooperative_millis": 30000
+    },
+    "states": {
+      "history_nodes": 20000,
+      "latent_states": 30000,
+      "evaluated_histories": 120000,
+      "evaluated_latent_states": 60000,
+      "branches": 2000000,
+      "checks": 2000000,
+      "pointwise_histories": 20000,
+      "kernel_checks": 100000,
+      "online_updates": 400000
+    },
+    "output_utf8_bytes": 480000,
+    "member_utf8_bytes_exclusive": 524288
+  },
+  "expected_mathematical_truth": "Only FIXED_TRUTH.json hand derivations; no prefilled runtime status or unknown N2/N3 actual values.",
+  "actual": null,
+  "external_calls": {
+    "H": 0,
+    "Rust": 0,
+    "model": 0,
+    "network": 0,
+    "random": 0
+  },
+  "failure_policy": "Preserve first failure and completed prefix, stop; no retry, parameter change, or cap increase under this identity."
+}
