@@ -54,8 +54,8 @@ use super::FIRST;
 use super::fleet;
 use super::owners;
 
-const WIRE: &[u8] = br#"{"chain_source":"9cd1188d878b12d5c8696265c189149e58e47cbe","configuration_sha256":"3cd2c5ad6f0e00a2d62b4f1bf2ec27eda47482a5821934e9cf1209b9ae9d7947","manifest_sha256":"35fc61bc92c1317f16172663b0ff57f407111004ceced3b94edc29a7dfbee10f","packet_bytes":57412,"packet_sha256":"5de4b54c45366420e3f07ed1e3c4cf0cb3cc8e31305a0560a3ea0a5783a09b00","role":"task","schema":"hepta-pon-local-reference-v1","target_block":"02e976659a93672983ada9714b478364db13573c40eb380be2ca2f0e68a5a28d"}"#;
-const REF_SHA: &str = "24a42d087dc665b8a0969149fea6bf79e66a83644b9385e301c01cf01cfb85bf";
+const WIRE: &[u8] = br#"{"chain_source":"660e56ddb933c9a30740599d86ea932d07dc6f5e","configuration_sha256":"587164e594fbd9e10024e563671529886934c4c227035c72268cbd852327a002","manifest_sha256":"5c1cff9c48852a7f42d7e69a7dc7545f3d31579b4486a53d208a7cca184a1308","packet_bytes":57412,"packet_sha256":"53279b321e4a1db820fec95b59daaadc720f9369a1ef27aee3c6bab34d51ad21","role":"task","schema":"hepta-pon-local-reference-v1","target_block":"1db59e0f4ad4cebbbad427ddad9474b840a112b227d0bc2bb13b041c8dddd1ef"}"#;
+const REF_SHA: &str = "38afba218685f3641feb64c8e50e1819876de1a1971134993514fa2991189422";
 const PROVIDER: &str = "provider/b04-local-v1";
 const DESTINATION: &str = "local:pon-reference";
 const SIGNER: &str = "b04-test-only";
