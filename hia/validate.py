@@ -238,6 +238,51 @@ def git_oracles(repo):
             rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
                          "sha256": authority["sha256"], "bytes": authority["bytes"],
                          "git_blob": authority["git_blob"], "ancestor": True})
+    encoding = repo / "hia/oracles/prompt_local_shadow_encoding/manifest.json"
+    raw_encoding = encoding.with_name("raw_source_manifest.json")
+    require(sha(encoding) == "315c0cd00d5d1c2d282a15266980f09d23b08f95a567a748d84ec461a214ce04"
+            and sha(raw_encoding) == "5b40bf2e5c09fcfe0b47a61c22093704ec95f20ed01fe08d69ad86c7732bba44",
+            "original LocalShadow encoding manifests differ")
+    full, raw = json.loads(encoding.read_text()), json.loads(raw_encoding.read_text())
+    require(full["schema"] == "hia.prompt-local-shadow-encoding.original-oracle.v1"
+            and raw["schema"] == "codex.hia.prompt-local-shadow-encoding.raw-original.v1",
+            "original LocalShadow encoding manifest schemas differ")
+    revision, tree = full["original_commit"], full["original_tree"]
+    require(revision == raw["original_commit"] == "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4"
+            and tree == raw["original_tree"] == "17bea794b8fe9e3c3551036877563f9312558910"
+            and raw["original_manifest"] == "hia/oracles/prompt_local_shadow_encoding/manifest.json"
+            and raw["original_manifest_sha256"] == sha(encoding),
+            "original LocalShadow encoding commit, tree or manifest binding differs")
+    expected_paths = {
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_digest.rs",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_validation.rs",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+        "codex-rs/hepta-types/src/identity.rs",
+        "codex-rs/hepta-types/src/digest.rs",
+        "codex-rs/hepta-types/src/bounded.rs",
+        "codex-rs/hepta-types/src/fixed.rs",
+        "codex-rs/Cargo.lock",
+    }
+    retained = [*full["files"], *raw["files"]]
+    require(len(retained) == 10 and {row["original_path"] for row in retained} == expected_paths,
+            "original LocalShadow encoding source inventory differs")
+    for authority in retained:
+        require(type(authority["bytes"]) is int and authority["bytes"] > 0
+                and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                "original LocalShadow encoding requires exact file identities")
+        relative = Path(authority["retained_path"])
+        require(not relative.is_absolute() and ".." not in relative.parts
+                and relative.parent == Path("hia/oracles/prompt_local_shadow_encoding"),
+                "original LocalShadow encoding retained path differs")
+        path = repo / relative
+        require(path.stat().st_size == authority["bytes"] and sha(path) == authority["sha256"],
+                "original LocalShadow encoding retained bytes differ")
+        rows.append({"revision": revision, "tree": tree, "path": authority["original_path"],
+                     "sha256": authority["sha256"], "bytes": authority["bytes"],
+                     "git_blob": authority["git_blob"], "ancestor": True})
     return rows
 
 
@@ -1174,6 +1219,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_knowledge_query_rules_abi.py",
                           "test_prompt_request_admission_abi.py",
                           "test_prompt_portfolio_selection_abi.py",
+                          "test_prompt_local_shadow_encoding_abi.py",
                           "test_intuition_selection_abi.py",
                           "test_intuition_assignment_abi.py",
                           "test_intuition_distribution_abi.py",

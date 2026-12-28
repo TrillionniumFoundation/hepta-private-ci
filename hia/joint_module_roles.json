@@ -4239,6 +4239,43 @@
       "authored_from_revision": "aa76d309903ba14918963855d06795622dceeb3d",
       "abi_contract": "hia/memory_engram_expansion.buffer_contract.json",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "prompt_local_shadow_encoding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_local_shadow_encoding.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The four original local_shadow_digest helpers called by calculate_local_shadow route canonical byte encoding through HIA under hia-native. The existing Intelligence lane_f_shadow_vertical integration test is the demonstrated public caller. Typed Rust preserves full input order, batches without an added total-row bound, independently admits returned fields and streams admitted bytes into the existing Digest32Builder. The original Rust helper implementations remain unchanged in the default feature configuration. This encoding slice does not add an Agentd runtime route, persistence or authority.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-local-shadow-encoding"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-local-shadow-encoding"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_local_shadow_encoding_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+      "abi_contract": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+      "source_sha256": "e39578c70050bd751ae724d15044a6ab2abc5825db3e64f1864355b81d6b076b",
+      "source_git_blob": "2ee5d6360c1028f3866ad2be5d91c088502043fb",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
