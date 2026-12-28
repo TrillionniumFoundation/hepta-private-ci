@@ -51,7 +51,7 @@
           "offset": 208,
           "bytes": 32
         },
-        "baseline_support_digest": {
+        "baseline_support_reference_digest": {
           "offset": 240,
           "bytes": 32
         }
@@ -88,10 +88,6 @@
           "offset": 424,
           "type": "i64 bits"
         },
-        "token_cost": {
-          "offset": 432,
-          "type": "u64"
-        },
         "registry_digest": {
           "offset": 440,
           "bytes": 32
@@ -99,6 +95,10 @@
         "support_digest": {
           "offset": 472,
           "bytes": 32
+        },
+        "cost": {
+          "offset": 432,
+          "type": "u64"
         }
       }
     },
@@ -106,7 +106,7 @@
       "op": 2,
       "name": "interaction-prefix",
       "source_bytes": 64,
-      "total": "pair_interactions.len",
+      "total": "interaction_edges.len",
       "domain": "hepta.prompt-optimizer.local-shadow-interactions.v2"
     },
     {
@@ -122,11 +122,11 @@
           "offset": 136,
           "type": "StableId"
         },
-        "interaction_gain": {
+        "caller_supplied_marginal_gain": {
           "offset": 272,
           "type": "i64 bits"
         },
-        "support_digest": {
+        "support_reference_digest": {
           "offset": 280,
           "bytes": 32
         }
@@ -156,7 +156,7 @@
           "offset": 144,
           "type": "StableId"
         },
-        "support_digest": {
+        "support_reference_digest": {
           "offset": 280,
           "bytes": 32
         }
@@ -179,10 +179,6 @@
         },
         "state_digest": {
           "offset": 232,
-          "bytes": 32
-        },
-        "registry_digest": {
-          "offset": 264,
           "bytes": 32
         },
         "token_budget": {
@@ -211,6 +207,10 @@
         },
         "hard_constraint_digest": {
           "offset": 520,
+          "bytes": 32
+        },
+        "registry_snapshot_digest": {
+          "offset": 264,
           "bytes": 32
         }
       }
@@ -277,7 +277,7 @@
   },
   "streaming_scope": "At most 1024 rows per call is a transport batch size. It imposes no new total-row limit on the original private digest helpers. The total and cursor retain full u64 width. The original public LocalShadow input validation remains at its caller.",
   "host_scope": "Typed Rust creates bounded transport frames and independently checks every canonical field against original typed values, full header, retained request echo, input immutability, exact payload end and untouched tail before feeding admitted HIA payload to the original Digest32Builder. No Rust canonical encoder fallback.",
-  "caller_scope": "The original four local_shadow_digest helpers used by propose_local_shadow_batch. The existing Intelligence lane_f_shadow_vertical is the demonstrated public caller. This module does not add an Agentd runtime route or grant authority.",
+  "caller_scope": "The original four local_shadow_digest helpers used by calculate_local_shadow. The existing Intelligence lane_f_shadow_vertical is the demonstrated public caller. This module does not add an Agentd runtime route or grant authority.",
   "historical_qualification_transferred": false,
   "whole_owner_migrated": false,
   "whole_product_qualified": false
