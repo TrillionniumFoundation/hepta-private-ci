@@ -410,3 +410,75 @@ async fn final_flush_closed_writer_queue_never_reports_complete() {
             .is_err()
     );
 }
+
+#[tokio::test]
+async fn final_flush_to_a_missing_destination_never_reports_complete() {
+    let (outgoing_tx, mut outgoing_rx) = mpsc::channel(/*buffer*/ 1);
+    let (requested_tx, requested_rx) = oneshot::channel();
+    outgoing_tx
+        .send(final_reply(81, Some(requested_tx)))
+        .await
+        .expect("admit a final reply before destination removal is observed");
+    drop(outgoing_tx);
+    let mut connections = HashMap::new();
+    assert!(
+        !timeout(
+            CASE_TIMEOUT,
+            drain_and_disconnect(&mut outgoing_rx, &mut connections, CASE_TIMEOUT),
+        )
+        .await
+        .expect("missing destination drain deadline")
+    );
+    assert!(
+        timeout(CASE_TIMEOUT, requested_rx)
+            .await
+            .expect("original caller is released")
+            .is_err()
+    );
+    assert!(connections.is_empty());
+}
+
+#[tokio::test]
+async fn final_drain_cannot_hide_an_earlier_dropped_write_behind_later_success() {
+    let (control_tx, control_rx) = mpsc::channel(/*buffer*/ 2);
+    let (outgoing_tx, outgoing_rx) = mpsc::channel(/*buffer*/ 2);
+    let (writer_tx, mut writer_rx) = mpsc::channel(/*buffer*/ 2);
+    let disconnect = CancellationToken::new();
+    let (requested_tx, requested_rx) = oneshot::channel();
+    control_tx
+        .send(opened(writer_tx, &disconnect))
+        .await
+        .expect("register actual writer");
+    outgoing_tx
+        .send(final_reply(91, Some(requested_tx)))
+        .await
+        .expect("queue first actual write");
+    outgoing_tx
+        .send(final_reply(92, None))
+        .await
+        .expect("queue later actual write");
+    drop(control_tx);
+    drop(outgoing_tx);
+    let router = AbortOnDropHandle::new(tokio::spawn(run_outbound_router(control_rx, outgoing_rx)));
+    let first = timeout(CASE_TIMEOUT, writer_rx.recv())
+        .await
+        .expect("first queue deadline")
+        .expect("first writer-owned message");
+    let last = timeout(CASE_TIMEOUT, writer_rx.recv())
+        .await
+        .expect("last queue deadline")
+        .expect("last writer-owned message");
+    drop(first);
+    last.write_complete_tx
+        .expect("actual later completion")
+        .send(())
+        .expect("complete later socket write");
+    assert!(requested_rx.await.is_err());
+    assert!(
+        !timeout(CASE_TIMEOUT, router)
+            .await
+            .expect("failed drain deadline")
+            .expect("router join")
+    );
+    assert!(disconnect.is_cancelled());
+}

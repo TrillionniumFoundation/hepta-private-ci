@@ -121,11 +121,10 @@ async fn drain_and_disconnect(
     let complete = match tokio::time::timeout(deadline, async {
         let mut complete = true;
         while let Some(envelope) = outgoing_rx.recv().await {
-            let connection_count = connections.len();
-            route_outgoing_envelope(connections, envelope).await;
             // Preserve normal slow-client removal, but a rejected writer queue
-            // during final flush cannot count as a successfully drained message.
-            complete &= connections.len() == connection_count;
+            // or missing destination cannot count as a successfully drained
+            // message. Intentional notification filtering remains successful.
+            complete &= route_outgoing_envelope(connections, envelope).await;
         }
         for connection_state in connections.values_mut() {
             complete &= connection_state.wait_for_last_write().await;

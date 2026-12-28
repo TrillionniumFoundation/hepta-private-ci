@@ -1,5 +1,6 @@
 use crate::message_processor::ConnectionSessionState;
 use crate::outgoing_message::OutgoingEnvelope;
+use codex_app_server_transport::OutgoingWriteTracker;
 use codex_app_server_protocol::ExperimentalApi;
 use codex_app_server_protocol::ServerRequest;
 use std::collections::HashMap;
@@ -67,6 +68,7 @@ pub(crate) struct OutboundConnectionState {
     pub(crate) opted_out_notification_methods: Arc<RwLock<HashSet<String>>>,
     pub(crate) writer: mpsc::Sender<QueuedOutgoingMessage>,
     disconnect_sender: Option<CancellationToken>,
+    write_tracker: OutgoingWriteTracker,
 }
 
 impl OutboundConnectionState {
@@ -83,6 +85,7 @@ impl OutboundConnectionState {
             opted_out_notification_methods,
             writer,
             disconnect_sender,
+            write_tracker: OutgoingWriteTracker::default(),
         }
     }
 
@@ -94,6 +97,11 @@ impl OutboundConnectionState {
         if let Some(disconnect_sender) = &self.disconnect_sender {
             disconnect_sender.cancel();
         }
+    }
+
+    pub(crate) async fn wait_for_last_write(&self) -> bool {
+        // A successful last write must not hide any earlier dropped write.
+        self.write_tracker.wait_for_all_writes().await
     }
 }
 
@@ -145,31 +153,34 @@ async fn send_message_to_connection(
     };
     let message = filter_outgoing_message_for_connection(connection_state, message);
     if should_skip_notification_for_connection(connection_state, &message) {
-        return false;
+        return true;
     }
 
     let writer = connection_state.writer.clone();
     let queued_message = QueuedOutgoingMessage {
         message,
-        write_complete_tx: write_complete_tx.map(Into::into),
+        write_complete_tx: Some(connection_state.write_tracker.track(write_complete_tx)),
     };
     if connection_state.can_disconnect() {
         match writer.try_send(queued_message) {
-            Ok(()) => false,
+            Ok(()) => true,
             Err(mpsc::error::TrySendError::Full(_)) => {
                 warn!(
                     "disconnecting slow connection after outbound queue filled: {connection_id:?}"
                 );
-                disconnect_connection(connections, connection_id)
+                disconnect_connection(connections, connection_id);
+                false
             }
             Err(mpsc::error::TrySendError::Closed(_)) => {
-                disconnect_connection(connections, connection_id)
+                disconnect_connection(connections, connection_id);
+                false
             }
         }
     } else if writer.send(queued_message).await.is_err() {
-        disconnect_connection(connections, connection_id)
-    } else {
+        disconnect_connection(connections, connection_id);
         false
+    } else {
+        true
     }
 }
 
@@ -200,16 +211,15 @@ fn filter_outgoing_message_for_connection(
 pub(crate) async fn route_outgoing_envelope(
     connections: &mut HashMap<ConnectionId, OutboundConnectionState>,
     envelope: OutgoingEnvelope,
-) {
+) -> bool {
     match envelope {
         OutgoingEnvelope::ToConnection {
             connection_id,
             message,
             write_complete_tx,
         } => {
-            let _ =
-                send_message_to_connection(connections, connection_id, message, write_complete_tx)
-                    .await;
+            send_message_to_connection(connections, connection_id, message, write_complete_tx)
+                .await
         }
         OutgoingEnvelope::Broadcast { message } => {
             let target_connections: Vec<ConnectionId> = connections
@@ -225,8 +235,9 @@ pub(crate) async fn route_outgoing_envelope(
                 })
                 .collect();
 
+            let mut complete = true;
             for connection_id in target_connections {
-                let _ = send_message_to_connection(
+                complete &= send_message_to_connection(
                     connections,
                     connection_id,
                     message.clone(),
@@ -234,6 +245,7 @@ pub(crate) async fn route_outgoing_envelope(
                 )
                 .await;
             }
+            complete
         }
     }
 }
