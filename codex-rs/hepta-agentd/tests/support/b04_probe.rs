@@ -257,3 +257,249 @@ async fn read_only_reopen() -> TestResult<()> {
     file.sync_all()?;
     Ok(())
 }
+
+// Independent reconstruction test. The parent supplies only public caller
+// pins, a ledger checkpoint and the evaluator's original signed attestation.
+// No model, previously selected candidate or expected result crosses stdin.
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct ColdPins {
+    sequence: u64,
+    chain: [u8; 32],
+    segment: Option<usize>,
+    sealed: bool,
+    ledger: [u8; 32],
+    witness: [u8; 32],
+    evaluation: Vec<u8>,
+    signature: Vec<u8>,
+}
+
+#[derive(Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub(super) enum ColdUse {
+    SourceDenied,
+    Observed { revision: u64, value: i64 },
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct ColdResult {
+    pub pid: u32,
+    pub outcome: ColdUse,
+    selection: [u8; 32],
+}
+
+impl ColdPins {
+    pub fn checkpoint(
+        root: &std::path::Path,
+        fixture: &super::cell::Fixture,
+        frontier: super::log::LedgerWitnessFrontier,
+        evaluation: &super::log::SignedLearningEvidenceV1,
+    ) -> TestResult<Self> {
+        let snapshot = |name: &str| -> TestResult<[u8; 32]> {
+            let raw = std::fs::read(fixture.root.join(name))?;
+            let mut dest = File::create_new(root.join(name))?;
+            dest.write_all(&raw)?;
+            dest.sync_all()?;
+            Ok(Digest32::of_bytes(&raw).into_array())
+        };
+        Ok(Self {
+            sequence: frontier.anchor.sequence,
+            chain: frontier.anchor.chain_digest.into_array(),
+            segment: frontier.segment,
+            sealed: frontier.sealed,
+            ledger: snapshot("ledger")?,
+            witness: snapshot("witness")?,
+            evaluation: evaluation.signing_bytes().to_vec(),
+            signature: evaluation.signature.to_vec(),
+        })
+    }
+
+    pub fn fresh(&self, probe: &Probe) -> TestResult<ColdResult> {
+        let mut child = Command::new(std::env::current_exe()?)
+            .args(["--ignored", "--exact", "reopen::cold_rebuild"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()?;
+        let pid = child.id();
+        assert_ne!(pid, std::process::id());
+        let mut input = child.stdin.take().ok_or("missing cold probe stdin")?;
+        let sent = input.write_all(&serde_json::to_vec(&(probe, self))?);
+        drop(input);
+        let status = child.wait()?;
+        sent?;
+        assert!(status.success(), "cold probe failed");
+        let path = probe.root.join(format!("cold-{pid}.json"));
+        let result: ColdResult = serde_json::from_reader(File::open(path)?.take(4096))?;
+        assert_eq!(result.pid, pid);
+        assert_eq!(result.selection, probe.selection);
+        Ok(result)
+    }
+
+    async fn rebuild(&self, probe: &Probe) -> TestResult<ColdUse> {
+        use super::log;
+        let (reader, trust, selector) = probe.reader()?;
+        let policy = art::ArtifactSelectionVerifierV1::new(
+            art::ArtifactSelectionTrustV1 {
+                registry_id: trust.registry_id.clone(),
+                withdrawal_scope_digest: trust.withdrawal_scope_digest,
+                minimum_authority_epoch: 1,
+                selectors: vec![selector.clone()],
+            },
+            &trust,
+        )?;
+        let current = reader.current_registry_view(OWNER_TIME)?;
+        let ticket = reload_ticket(
+            &probe.root,
+            &current,
+            &trust,
+            &selector,
+            &policy,
+            Digest32::from_array(probe.selection),
+        )?;
+        let receipt = current.receipt();
+        let snapshot = probe.owner.join("registries").join(format!(
+            "{}-{}.snapshot",
+            receipt.head_digest, receipt.file_digest
+        ));
+        let payload = probe.owner.join("payloads").join(format!(
+            "{}-{}.bin",
+            ticket.artifact_id, ticket.content_digest
+        ));
+        let verified = policy.verify(&ticket, &current, OWNER_TIME)?;
+        assert_eq!(verified.authority(), AuthorityPosture::DENY_ALL);
+        let mut selected =
+            art::load_selected_candidate(File::open(snapshot)?, File::open(payload)?, verified)?;
+        assert_eq!(selected.spec().manifest.artifact_id, ticket.artifact_id);
+
+        // A separate disposable copy for recovery. Neither the parent's ledger
+        // nor the fixed checkpoint is opened for writing by this process.
+        let fixture = super::cell::Fixture::new();
+        for (name, expected) in [("ledger", self.ledger), ("witness", self.witness)] {
+            let raw = std::fs::read(probe.root.join(name))?;
+            assert_eq!(Digest32::of_bytes(&raw).into_array(), expected);
+            let mut file = fixture.file(name);
+            file.write_all(&raw)?;
+            file.sync_all()?;
+        }
+        let frontier = log::LedgerWitnessFrontier {
+            anchor: log::LedgerAnchor {
+                sequence: self.sequence,
+                chain_digest: Digest32::from_array(self.chain),
+            },
+            segment: self.segment,
+            sealed: self.sealed,
+        };
+        let ledger = fixture.recover_writer(/*limit*/ 64, frontier);
+        assert_eq!(ledger.witness_frontier()?, frontier);
+        let plan = super::freeze_plan();
+        let signed_payload = log::dataset_freeze_signing_payload_v2(&ledger.snapshot()?, &plan)?;
+        let evidence = log::SignedLearningEvidenceV1 {
+            evidence_id: id("evidence-evaluator"),
+            principal_id: id("evaluator"),
+            role: log::LearningEvidenceRoleV1::Evaluator,
+            trust_digest: ledger.verifier().trust_digest(),
+            scope_digest: super::digest("scope"),
+            objective_digest: super::digest("objective"),
+            authority_epoch: 7,
+            issued_at: 20,
+            expires_at: 90,
+            payload_digest: Digest32::of_bytes(&signed_payload),
+            signature: self.signature.as_slice().try_into()?,
+        };
+        assert_eq!(
+            evidence.signing_bytes().as_slice(),
+            self.evaluation.as_slice()
+        );
+        let data = ledger.freeze_dataset(plan, &evidence, OWNER_TIME)?;
+        let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")
+            .map_err(|error| error.to_string())?;
+        let layout = codex_hepta_paths::HeptaFleetRoot::parse(probe.root.join("source-fleet"))?
+            .layout()
+            .agent(&source_id);
+        let source = std::sync::Arc::new(memory::CognitiveStore::open(&layout).await?);
+        let agent = AgentId::parse(&probe.consumer).map_err(|error| error.to_string())?;
+        let consumer = memory::FederationConsumerAccess::new(
+            agent.clone(),
+            memory::workspace_binding_digest(&probe.workspace),
+        );
+        let host = super::AgentdSharedReplayHostV1::new(
+            std::sync::Arc::clone(&source),
+            consumer.clone(),
+            SCOPE.into(),
+            agent.clone(),
+        )?;
+        let candidate = match host
+            .train(
+                &probe.policy,
+                &ledger,
+                &data,
+                super::cell_profile(),
+                OWNER_TIME,
+            )
+            .await
+        {
+            Ok(candidate) => candidate,
+            Err(super::SharedTerminalCellError::Source(
+                memory::CognitiveStoreError::AccessDenied(_),
+            )) => {
+                return Ok(ColdUse::SourceDenied);
+            }
+            Err(error) => return Err(error.into()),
+        };
+        let purpose = memory::SharedExperiencePurposeV1::Replay {
+            parameter_scope: SCOPE.to_owned(),
+            artifact_consumer: agent,
+        };
+        let replay = source
+            .read_shared_experience(&consumer, &probe.policy, &purpose)
+            .await?;
+        assert_eq!(
+            replay.source_support_digest().as_str(),
+            Digest32::from_array(probe.support).to_string()
+        );
+        let artifact = candidate.artifact();
+        let encoded = codex_hepta_bellman_operator::encode_tabular_payload_v1(artifact)?;
+        assert_eq!(Digest32::of_bytes(&encoded).into_array(), probe.payload);
+        let pin = TabularPayloadPinV1 {
+            payload_digest: Digest32::from_array(probe.payload),
+            artifact_digest: Digest32::from_array(probe.artifact),
+            objective_digest: Digest32::from_array(probe.objective),
+            dataset_digest: Digest32::from_array(probe.dataset),
+            sensor_core_digest: Digest32::from_array(probe.sensor),
+            training_profile_digest: Digest32::from_array(probe.profile),
+            generation: Generation::new(1)?,
+        };
+        let observation =
+            selected.with_current(reader.current_registry_view(OWNER_TIME)?, |bytes| {
+                assert_eq!(bytes, encoded.as_slice());
+                let model = LoadedTabularOperatorV1::from_pinned_payload(bytes, &pin)?;
+                model.predict(&id("b04-state"), &id("read"))
+            })??;
+        assert_eq!(observation.authority, AuthorityPosture::DENY_ALL);
+        assert!(observation.learned && observation.synthetic);
+        assert_eq!(observation.artifact_id, ticket.artifact_id);
+        source.revalidate_shared_experience(&replay).await?;
+        assert_eq!(ledger.witness_frontier()?, frontier);
+        Ok(ColdUse::Observed {
+            revision: replay.policy_revision(),
+            value: observation.value.raw(),
+        })
+    }
+}
+
+#[tokio::test]
+#[ignore = "requires the explicit ordinary cold-rebuild test and private stdin"]
+async fn cold_rebuild() -> TestResult<()> {
+    let (probe, pins): (Probe, ColdPins) =
+        serde_json::from_reader(std::io::stdin().lock().take(16 * 1024))?;
+    let result = ColdResult {
+        pid: std::process::id(),
+        selection: probe.selection,
+        outcome: pins.rebuild(&probe).await?,
+    };
+    let mut file = File::create_new(probe.root.join(format!("cold-{}.json", result.pid)))?;
+    serde_json::to_writer(&mut file, &result)?;
+    file.sync_all()?;
+    Ok(())
+}

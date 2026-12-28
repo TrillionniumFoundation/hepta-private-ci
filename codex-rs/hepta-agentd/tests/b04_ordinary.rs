@@ -294,11 +294,50 @@ async fn stop_worker(
     Ok(())
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires an explicit, local, disposable NPQ6 receiver harness"]
+async fn ordinary_turn_cold_revocation_plain_and_regrant() -> TestResult<()> {
+    let exchange = local_task::Exchange::open()?;
+    run_ordinary(true, Some(exchange), true, true).await
+}
+
+fn freeze_plan() -> log::DatasetFreezePlanV2 {
+    log::DatasetFreezePlanV2 {
+        snapshot_id: id("b04.frozen"),
+        objective_digest: digest("objective"),
+        inclusion_policy_digest: digest("b04.observations"),
+    }
+}
+
+fn cell_profile() -> TerminalCellProfileV1 {
+    TerminalCellProfileV1 {
+        artifact_id: id("b04.cell"),
+        producer_id: id("b04.producer"),
+        generation: Generation::new(1).expect("non-zero fixture generation"),
+        sensor_id: id("b04-state"),
+        objective_digest: digest("objective"),
+        run_snapshot_digest: digest("run-snapshot"),
+        unit_profile_digest: digest("reward-units"),
+        action_ids: vec![id("abstain"), id("read")],
+        minimum_samples_per_action: 1,
+    }
+}
+
 async fn run_selected_turns(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
     restart_after_revoke: bool,
 ) -> TestResult<()> {
+    run_ordinary(stage_reference, exchange, restart_after_revoke, false).await
+}
+
+async fn run_ordinary(
+    stage_reference: bool,
+    exchange: Option<local_task::Exchange>,
+    restart_after_revoke: bool,
+    cold_rebuild: bool,
+) -> TestResult<()> {
+    const PLAIN: &str = "b04-independent";
     use std::os::unix::net::SocketAddr;
 
     let identity = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
@@ -310,13 +349,21 @@ async fn run_selected_turns(
     SocketAddr::from_pathname(agent.layout.matrixd_control_socket())?;
     let provider = responses::start_mock_server().await;
     MockResponsesConfig::new(&provider.uri()).write(agent.layout.home_root())?;
-    let replies = [FIRST, NEXT].map(|label| {
-        responses::sse(vec![
-            responses::ev_assistant_message(label, "observed"),
-            responses::ev_completed(label),
-        ])
-    });
-    let observed = responses::mount_sse_sequence(&provider, replies.into()).await;
+    let mut labels = vec![FIRST, NEXT];
+    if cold_rebuild {
+        labels.push(PLAIN);
+    }
+    let expected_claims = u8::try_from(labels.len())?;
+    let replies: Vec<_> = labels
+        .into_iter()
+        .map(|label| {
+            responses::sse(vec![
+                responses::ev_assistant_message(label, "observed"),
+                responses::ev_completed(label),
+            ])
+        })
+        .collect();
+    let observed = responses::mount_sse_sequence(&provider, replies).await;
 
     let root = tempfile::tempdir()?;
     let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")
@@ -409,11 +456,7 @@ async fn run_selected_turns(
         let result = ledger.append_decision(head, decision, &generator, OWNER_TIME)?;
         ledger.append_outcome(result.chain_digest, outcome, &observer, OWNER_TIME)?;
     }
-    let plan = log::DatasetFreezePlanV2 {
-        snapshot_id: id("b04.frozen"),
-        objective_digest: digest("objective"),
-        inclusion_policy_digest: digest("b04.observations"),
-    };
+    let plan = freeze_plan();
     let evaluation = cell::sign(
         ledger.verifier(),
         "evaluator",
@@ -421,17 +464,7 @@ async fn run_selected_turns(
         &log::dataset_freeze_signing_payload_v2(&ledger.snapshot()?, &plan)?,
     );
     let data = ledger.freeze_dataset(plan.clone(), &evaluation, OWNER_TIME)?;
-    let profile = TerminalCellProfileV1 {
-        artifact_id: id("b04.cell"),
-        producer_id: id("b04.producer"),
-        generation: Generation::new(1).expect("non-zero fixture generation"),
-        sensor_id: id("b04-state"),
-        objective_digest: digest("objective"),
-        run_snapshot_digest: digest("run-snapshot"),
-        unit_profile_digest: digest("reward-units"),
-        action_ids: vec![id("abstain"), id("read")],
-        minimum_samples_per_action: 1,
-    };
+    let profile = cell_profile();
     let host = AgentdSharedReplayHostV1::new(
         Arc::clone(&source),
         consumer.clone(),
@@ -533,16 +566,11 @@ async fn run_selected_turns(
             &effect_root,
             temp.path(),
             agent.agent_id.to_string(),
-            /*expected_claims*/ 2,
+            expected_claims,
         )
         .await?
     } else {
-        effect::start(
-            &effect_root,
-            agent.agent_id.to_string(),
-            /*expected_claims*/ 2,
-        )
-        .await?
+        effect::start(&effect_root, agent.agent_id.to_string(), expected_claims).await?
     };
     let authorizer = Arc::new(authorizer);
     let make_driver = |generation| -> TestResult<AppServerModelDriver> {
@@ -652,6 +680,23 @@ async fn run_selected_turns(
         sensor: pin.sensor_core_digest.into_array(),
         profile: pin.training_profile_digest.into_array(),
     };
+    let cold = if cold_rebuild {
+        let pins = reopen::ColdPins::checkpoint(root.path(), &fixture, frontier, &evaluation)?;
+        let initial = pins.fresh(&probe)?;
+        assert_eq!(
+            initial.outcome,
+            reopen::ColdUse::Observed {
+                revision: 1,
+                value: first.value.raw()
+            }
+        );
+        eprintln!(
+            "B04_COLD fresh=true selected=true ledger_recovered=true rebuilt=true revision=1"
+        );
+        Some((pins, initial.pid))
+    } else {
+        None
+    };
     let independent = probe.launch()?;
     assert_eq!(independent.value, Some(first.value.raw()));
     let mut source = Arc::new(memory::CognitiveStore::open(&layout).await?);
@@ -747,7 +792,12 @@ async fn run_selected_turns(
         saved.request.worker_generation,
         second.request.worker_generation
     );
-    issuer.await??;
+    let plain_issuer = if cold_rebuild {
+        Some(issuer)
+    } else {
+        issuer.await??;
+        None
+    };
     let requests = observed.requests();
     assert_eq!(requests.len(), 2);
     for (request, label) in requests.iter().zip([FIRST, NEXT]) {
@@ -943,6 +993,145 @@ async fn run_selected_turns(
     }
     if restart_after_revoke {
         eprintln!("B04_RESTART independent_denied=true stop_dispatched=false provider_requests=2");
+    }
+    if let Some((pins, initial_pid)) = cold {
+        drop(restored);
+        drop(reloaded);
+        drop(control);
+        drop(source);
+        // No original model or previous selection handle goes to these new processes.
+        let denied = pins.fresh(&probe)?;
+        assert_ne!(denied.pid, initial_pid);
+        assert_ne!(denied.pid, stopped.pid);
+        assert_eq!(denied.outcome, reopen::ColdUse::SourceDenied);
+        eprintln!(
+            "B04_COLD fresh=true selected=true ledger_recovered=true train_source_denied=true"
+        );
+
+        // An independent, ordinary prompt still goes through real admission and
+        // the local FinalUse issuer. Neither Replay nor a selected Cell is input.
+        let mut plain_control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+        assert!(plain_control.native_record(PLAIN).is_none());
+        assert!(plain_control.native_record(STOP).is_none());
+        let plain_prompt = "Respond to this independent plain fixture request.";
+        let output = driver
+            .run(
+                &mut plain_control,
+                NativeAdmission {
+                    request_id: PLAIN.to_owned(),
+                    maximum_in_flight: 1,
+                },
+                plain_prompt.to_owned(),
+                /*context_query*/ None,
+                &CancellationToken::new(),
+            )
+            .await?;
+        assert!(output.succeeded());
+        plain_issuer.ok_or("missing ordinary issuer")?.await??;
+        let record = plain_control
+            .native_record(PLAIN)
+            .ok_or("plain turn absent")?
+            .clone();
+        assert_eq!(record.observation.as_ref(), Some(&output));
+        let plain_generation = fleet
+            .supervisor
+            .snapshot(&agent.agent_id)
+            .and_then(|s| s.spawn_generation)
+            .ok_or("missing plain worker generation")?;
+        assert_eq!(record.request.worker_generation, plain_generation);
+        assert!(plain_generation > generation);
+        let dispatch = record.dispatch.as_ref().ok_or("missing plain dispatch")?;
+        assert!(
+            dispatch
+                .codex_authority_witness_sha256
+                .as_ref()
+                .is_some_and(|s| s.len() == 64)
+        );
+        assert_eq!(dispatch.codex_authority_epoch, Some(9));
+        assert_eq!(dispatch.codex_revocation_revision, Some(1));
+        let seen = observed.requests();
+        assert_eq!(seen.len(), 3);
+        let parts = seen[2].message_input_texts("user");
+        assert!(parts.iter().any(|s| s.contains(plain_prompt)));
+        let status = observation.as_ref().ok_or("missing prior observation")?;
+        assert!(
+            parts
+                .iter()
+                .all(|s| !s.contains("Report the fixture observation")
+                    && !s.contains(&status.suffix))
+        );
+        drop(plain_control);
+        eprintln!("B04_COLD plain_succeeded=true final_use=true selected_input=false");
+
+        // A successful unrelated request cannot restore the revoked dependency.
+        let still_denied = pins.fresh(&probe)?;
+        assert_ne!(still_denied.pid, denied.pid);
+        assert_eq!(still_denied.outcome, reopen::ColdUse::SourceDenied);
+        let source = memory::CognitiveStore::open(&layout).await?;
+        replay.revalidate_time_window(i64::try_from(owners::now_ms()? / 1_000)?)?;
+        assert!(matches!(
+            source.revalidate_shared_experience(&replay).await,
+            Err(memory::CognitiveStoreError::AccessDenied(_))
+        ));
+        assert_eq!(policy_revision, 1);
+        eprintln!("B04_COLD plain_did_not_restore=true source_denied=true");
+
+        // This is the original synthetic source owner, explicitly issuing a
+        // new revision in the same test store. It confers no effect authority.
+        let renewed = source
+            .grant_shared_experience(&access, &grant, /*expected_revision*/ 2)
+            .await?;
+        assert_eq!(renewed.policy_id(), &policy_id);
+        assert_eq!(renewed.policy_revision(), 3);
+        assert_eq!(
+            renewed.source_support_digest(),
+            replay.source_support_digest()
+        );
+        source.revalidate_shared_experience(&renewed).await?;
+        assert!(matches!(
+            source.revalidate_shared_experience(&replay).await,
+            Err(memory::CognitiveStoreError::Conflict(_))
+        ));
+        drop(source);
+        let restored = pins.fresh(&probe)?;
+        assert_ne!(restored.pid, still_denied.pid);
+        assert_eq!(
+            restored.outcome,
+            reopen::ColdUse::Observed {
+                revision: 3,
+                value: first.value.raw()
+            }
+        );
+        let source = memory::CognitiveStore::open(&layout).await?;
+        source.revalidate_shared_experience(&renewed).await?;
+        assert!(matches!(
+            source.revalidate_shared_experience(&replay).await,
+            Err(memory::CognitiveStoreError::Conflict(_))
+        ));
+        eprintln!(
+            "B04_COLD explicit_fixture_regrant=true revision=3 rebuilt=true old_receipt_invalid=true"
+        );
+        let final_control = DurableInferenceControl::open(&journal, /*capacity*/ 32)?;
+        assert_eq!(final_control.native_record(FIRST), Some(&saved));
+        assert_eq!(final_control.native_record(NEXT), Some(&second));
+        assert_eq!(final_control.native_record(PLAIN), Some(&record));
+        assert!(final_control.native_record(STOP).is_none());
+        assert_eq!(
+            provider
+                .received_requests()
+                .await
+                .ok_or("capture disabled")?
+                .into_iter()
+                .filter(|request| request.url.path().ends_with("/responses"))
+                .count(),
+            3
+        );
+        stage
+            .as_ref()
+            .ok_or("missing delivery fixture")?
+            .check()
+            .await?;
+        eprintln!("B04_COLD fresh_processes=4 responses=3 stop_dispatched=false deliveries=1");
     }
     Ok(())
 }
