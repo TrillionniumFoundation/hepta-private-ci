@@ -278,7 +278,7 @@ impl Fixture<'_> {
         let profile = TerminalCellProfileV1 {
             artifact_id: id(if fresh { "b04.clean.cell" } else { "b04.cell" }),
             producer_id: id("b04.producer"),
-            generation: Generation::new(1).expect("non-zero fixture generation"),
+            generation: Generation::new(1)?,
             sensor_id: id("b04-state"),
             objective_digest: digest("objective"),
             run_snapshot_digest: digest("run-snapshot"),

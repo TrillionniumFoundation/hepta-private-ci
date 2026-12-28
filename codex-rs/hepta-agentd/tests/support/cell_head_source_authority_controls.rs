@@ -340,10 +340,10 @@ pub async fn qualify(case: &str, revoked: RevokedDomain) -> TestResult {
         owners(&c, &raced, &c.leases[1]),
         memory::replay_budget(),
         |_| {
-            c.memory
+            let revoked = c.memory
                 .admin
-                .revoke("aggregate-race-a", 1, [8; 32])
-                .expect("actual boundary revocation");
+                .revoke("aggregate-race-a", 1, [8; 32]);
+            assert!(revoked.is_ok(), "actual boundary revocation: {revoked:?}");
             23
         },
     )

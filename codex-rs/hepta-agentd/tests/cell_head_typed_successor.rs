@@ -300,13 +300,11 @@ async fn run_next<W: AnchorWitnessStore>(
                 clock: programmed.native.context.clock.as_ref(),
             },
             |actual| {
-                winner(
-                    &actual
-                        .outcome
-                        .as_ref()
-                        .expect("qualified actual head output")
-                        .action_logits_q24,
-                )
+                let output = match &actual.outcome {
+                    Ok(output) => output,
+                    Err(error) => panic!("qualified actual head output: {error:?}"),
+                };
+                winner(&output.action_logits_q24)
             },
         )
         .await?)
