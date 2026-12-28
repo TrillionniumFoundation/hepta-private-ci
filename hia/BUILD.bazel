@@ -437,3 +437,15 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-intuition:__pkg__"],
 )
+
+filegroup(
+    name = "intuition_profile_encoding_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_profile_encoding/canonical_policy_profile_digest_v1.rs.txt",
+        "tests/fixtures/intuition_profile_encoding/canonical_profile_qualification_payload_v1.rs.txt",
+        "tests/fixtures/intuition_profile_encoding/push_id.rs.txt",
+        "tests/fixtures/intuition_profile_encoding/risk_rule_code.rs.txt",
+        "tests/fixtures/intuition_profile_encoding/validate_profile_shape.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)

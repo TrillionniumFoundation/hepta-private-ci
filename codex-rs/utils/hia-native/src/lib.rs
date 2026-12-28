@@ -53,6 +53,7 @@ impl Error for NativeAbiError {}
 #[cfg(any(
     feature = "intuition-calibrated",
     feature = "intuition-encoding",
+    feature = "intuition-profile-encoding",
     feature = "objective-timestamp",
     feature = "artifact-lifecycle",
     feature = "ledger-validation",
@@ -655,3 +656,8 @@ pub use supervisor_lifecycle::supervisor_lifecycle;
 mod intuition_encoding;
 #[cfg(feature = "intuition-encoding")]
 pub use intuition_encoding::intuition_encoding;
+
+#[cfg(feature = "intuition-profile-encoding")]
+mod intuition_profile_encoding;
+#[cfg(feature = "intuition-profile-encoding")]
+pub use intuition_profile_encoding::intuition_profile_encoding;
