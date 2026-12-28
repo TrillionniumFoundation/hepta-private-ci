@@ -337,6 +337,13 @@ fn dataset_revocation_cannot_reuse_a_live_or_physically_fenced_original_preparat
     };
     let before = files(directory.path());
     assert!(matches!(
+        service.prepare_restore_manifest_provenance_v1(
+            &head, &fixture::id("candidate"), b"not consumed while pending", now,
+        ),
+        Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation))
+            if operation == context.operation_id
+    ));
+    assert!(matches!(
         service.prepare_dataset_revocation(&request, now),
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation))
             if operation == context.operation_id
@@ -357,6 +364,14 @@ fn dataset_revocation_cannot_reuse_a_live_or_physically_fenced_original_preparat
     assert!(service.read_original_registry_durable(&context).is_err());
     assert!(service.original_preparation_fenced.load(Ordering::Acquire));
     let fenced = files(directory.path());
+    assert!(matches!(
+        service.prepare_restore_manifest_provenance_v1(
+            &head, &fixture::id("candidate"), b"not consumed after physical failure", now,
+        ),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::Indeterminate
+        ))
+    ));
     assert!(matches!(
         service.prepare_dataset_revocation(&request, now),
         Err(LearningArtifactOwnerServiceError::Host(

@@ -119,6 +119,8 @@ mod original_read_view;
 pub(crate) use durable_withdrawals::DurableWithdrawalFloor;
 #[path = "owner_service_revocation.rs"]
 mod dataset_revocation_service;
+#[path = "owner_service_provenance_restore.rs"]
+mod provenance_restore;
 
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {

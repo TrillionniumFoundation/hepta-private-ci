@@ -1,0 +1,31 @@
+{
+  "donor": "ed09c45b3ad5c20c489be452b21d6a8b6a81eab0",
+  "base": "503ddefa1722e0e0b4d904b82362c3f7a08a24a7",
+  "resolution": "normal merge, preserve current owner modules and dataset/V2 revocation separation; compose original restore API",
+  "retained_exact_current_files": [
+    "owner_manifest_provenance.rs",
+    "owner_revocation.rs",
+    "owner_revocation_records.rs",
+    "owner_revocation_tests.rs",
+    "owner_service_revocation.rs"
+  ],
+  "original_donor_restore_tests": 7,
+  "current_dataset_test_functions_cover_donor": true,
+  "current_guards": [
+    "settled withdrawals",
+    "durable drain",
+    "fenced original preparation",
+    "pending operation identity",
+    "active original continuation",
+    "monotonic time",
+    "exact storage and registry binding",
+    "exclusive observation guard",
+    "path-aware recovered sync"
+  ],
+  "new_behavior_tests": [
+    "actual competing observation lock blocks preparation and restoration",
+    "uncertain physical withdrawal record blocks preparation and restoration",
+    "existing real original preparation and physical readback-fence test also refuses restoration preparation"
+  ],
+  "native_validation": "pending next exact candidate; no pass claimed"
+}

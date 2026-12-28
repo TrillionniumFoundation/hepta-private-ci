@@ -21,6 +21,21 @@ pub(crate) const MAX_PROVENANCE_BYTES: usize = 64 * 1024;
 const MAGIC: &[u8] = b"HEPTA-ARTIFACT-MANIFEST-PROVENANCE-V1\n";
 const COMMITMENT_DOMAIN: &[u8] = b"hepta.learning-artifacts.manifest.v2";
 
+pub(crate) fn envelope_from_canonical_preimage(
+    original: &[u8],
+    expected: &ArtifactManifest,
+) -> Result<Vec<u8>, ArtifactOwnerHostError> {
+    if original.len() > MAX_PROVENANCE_BYTES - MAGIC.len() {
+        return Err(ArtifactOwnerHostError::Capacity);
+    }
+    let mut bytes = MAGIC.to_vec();
+    bytes.extend_from_slice(original);
+    // Decode checks the commitment, the full V1 projection and canonical bytes.
+    // Neither a digest nor a caller-supplied dataset relation can replace these bytes.
+    decode(&bytes, expected)?;
+    Ok(bytes)
+}
+
 impl ValidatedArtifactManifestV2 {
     pub(crate) fn compatibility_manifest(&self) -> ArtifactManifest {
         let value = &self.manifest;
