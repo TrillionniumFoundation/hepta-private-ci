@@ -619,7 +619,7 @@ async fn settlement_rereads_registration_and_revocation_inside_the_commit_transa
 mod issuer_boundary;
 
 #[tokio::test]
-async fn dispatch_claim_is_exclusive_but_recording_an_existing_attempt_remains_idempotent() {
+async fn dispatch_claim_is_exclusive_but_recording_an_existing_attempt_remains_idempotent_merged_regression() {
     let (_root, store, _, reservation) = configured().await;
     let time = sample(/*revision*/ 5, /*wall_time_ms*/ 1_500);
     let (first, second) = tokio::join!(
