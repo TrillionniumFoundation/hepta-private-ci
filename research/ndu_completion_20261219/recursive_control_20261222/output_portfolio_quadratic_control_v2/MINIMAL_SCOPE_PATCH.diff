@@ -1,0 +1,23 @@
+--- a/DIRECT_OUTPUT_ALLOCATION_ZH.md
++++ b/DIRECT_OUTPUT_ALLOCATION_ZH.md
+@@ -23,7 +23,7 @@
+  dr=-\left(c_0+c_1^\top a+\tfrac12a^\top C_c a\right)dt, \tag{2}
+ \]
+ 
+-其中 \(C_c=C_c^\top\)，系数在当前 \((t,x,m)\) 求值。其他状态的控制项若存在，必须一起展开；(2)没有覆盖的非线性项不能丢掉。有限公开标记强度可为
++其中 \(C_c=C_c^\top\)，系数在当前 \((t,x,m)\) 求值。其他状态的控制项若存在，必须一起展开；(2)没有覆盖的非线性项不能丢掉。式(2)的漂移约定为相邻跳跃之间的漂移，发生标记时整个增广状态由 \(x\) 更新为 \(R_k(x)\)。若原模型采用补偿跳积分，必须先把补偿漂移换成这一口径，或在生成元中使用 \(v(R_k(x))-v(x)-\nabla v(x)^\top(R_k(x)-x)\) 并配套保留原补偿漂移；两种口径不能混用。有限公开标记强度可为
+ 
+ \[
+  \lambda_k(a)=\lambda_{k0}+\ell_k^\top a\ge0
+@@ -138,8 +138,10 @@
+ 
+ ## 7. 传递到整个动态 NDU
+ 
+-沿用已审 stopped/jump verification。真实同类最优值为 \(V\)，候选 \(v\) 在实际停止边界（含 Done/reset 后终端 trace 和期限）误差至多 \(\varepsilon_B\)。其最优 Hamiltonian residual 满足 \(|R_*|\le\varepsilon_H(t)\)，实际公共策略的 Hamiltonian 选择误差至多 \(\delta(t)\)。保留该验证证明的可积性、比较和正乘积条件，记 \(f_y\) 界为 \(L\)。
++沿用已审 stopped/jump verification。真实同类最优值为 \(V\)，候选 \(v\) 在实际停止边界（含 Done/reset 后终端 trace 和期限）误差至多 \(\varepsilon_B\)。其最优 Hamiltonian residual 满足 \(|R_*|\le\varepsilon_H(t)\)，实际公共策略的 Hamiltonian 选择误差至多 \(\delta(t)\)。这些界须统一覆盖同一公共可行策略类的全部可达历史、状态及停止 trace；\(\varepsilon_B,\varepsilon_H(t),\delta(t)\) 取确定的非负统一上界，\(T<\infty\) 是所有停止时刻的确定上界。
+ 
++保留该验证证明的可积性、比较和正乘积条件，并取确定常数 \(L\ge0\) 上界于全部相关的平均 \(y\) 偏导。若手中只有可能为负的上界 \(L_0\)，使用 \(L=\max\{L_0,0\}\)。写 \(\Gamma_t=\exp(\int_0^t\alpha_sds)M_t\) 时，\(M\) 须为从1出发的非负一致可积真鞅；于是随机停止处有 \(E[\Gamma_\tau\mid\mathcal F_0]\le e^{LT}\)，且 \(E[1_{\{t\le\tau\}}\Gamma_{t-}\mid\mathcal F_0]\le e^{Lt}\)。不需要停止时刻与乘子独立。本节的二次特例中 \(f\) 不依赖 \(Z,K\)，故 \(M=1\)；保留更一般 jump verification 时不能仅凭正局部鞅跳过上述可积性前件。非平凡 \(\mathcal F_0\) 下，\(V_0\) 采用同一条件可行类的本质上确界，证明中的期望均为相应条件期望，(14)按几乎处处解释。
++
+ 则在同一公共可行策略类内
+ 
+ \[
