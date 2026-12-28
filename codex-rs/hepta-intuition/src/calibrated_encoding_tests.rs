@@ -100,8 +100,8 @@ fn candidate(index: usize, length: usize) -> CalibratedActionCandidateV1 {
     let probabilities = [0, 1, (1_u64 << 32) - 1, 1_u64 << 32];
     CalibratedActionCandidateV1 {
         candidate_id: id(length, index),
-        legal: index % 2 == 0,
-        hard_veto: index % 3 == 0,
+        legal: index.is_multiple_of(2),
+        hard_veto: index.is_multiple_of(3),
         utility: FixedQ32::from_raw(signed[index % signed.len()]),
         calibrated_confidence: probability(probabilities[index % probabilities.len()]),
         ood_score: probability(probabilities[(index + 1) % probabilities.len()]),
