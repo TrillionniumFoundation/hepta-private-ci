@@ -67,7 +67,6 @@ codex_rust_crate(
     },
     # Keep the existing retained-file InferCore variant and its Agentd/Neuron
     # consumers on one test-only crate identity, as in the owned-file-read graph below.
-    test_data_extra = ["//codex-rs/cli:codex"],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
         "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",

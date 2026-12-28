@@ -13,6 +13,7 @@ LEASE_CLOCK_TEST_DEPENDENCIES = {
     "//codex-rs/app-server": "//codex-rs/app-server:app-server-qualification-clock-lib",
     "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-qualification-clock-lib",
     "//codex-rs/ext/hepta-memory": "//codex-rs/ext/hepta-memory:hepta-memory-qualification-clock-lib",
+    "//codex-rs/hepta-agent-components": "//codex-rs/hepta-agent-components:hepta-agent-components-qualification-clock-lib",
     "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-qualification-clock-lib",
     "//codex-rs/hepta-codex-adapter": "//codex-rs/hepta-codex-adapter:hepta-codex-adapter-qualification-clock-lib",
     "//codex-rs/hepta-cognitive-store": "//codex-rs/hepta-cognitive-store:hepta-cognitive-store-qualification-clock-lib",
