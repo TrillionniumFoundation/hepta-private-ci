@@ -304,3 +304,234 @@ fn complete(
         outcome: FixedQ32::ZERO,
     }));
 }
+
+#[test]
+fn authorized_preference_graph_refinement_and_descendant_emit_use_original_acks() {
+    let mut auth = Auth::new();
+    let mut first = intent(&auth, payload());
+    first.accounting.paid_cost = FixedQ32::from_raw(PREFIX);
+    let next_payload = successor(&first.payload);
+    auth.publish(&first, NduProjectionKindV1::Preference);
+    let mut f = Fixture::new();
+    let (mut encoder, calls, macs) = driver();
+    let session = start(&f, &mut encoder);
+    let initial = session.snapshot();
+    let limits = graph_control();
+    let (model, graph, image_plan, image_node, image_emit) =
+        graph_fixture(&first.payload, &next_payload, &limits);
+    let original_model = model.clone();
+    let original_graph = graph.clone();
+    let mut progress = RiccatiGraphProgressV1::default();
+    let solution = must(solve_riccati_graph_v1(
+        &model,
+        &graph,
+        &limits,
+        &mut progress,
+    ));
+    assert!(progress.completed());
+    assert_eq!((solution.computed_nodes, solution.computed_rows), (62, 61));
+    assert_eq!(solution.root.selected_catalog_index, Some(3));
+    assert!(solution.root.strict_first_action);
+    let map = must(CountedPortfolioActionMapV1::new(ACTIONS.map(id)));
+    let mut cumulative = solution.cumulative_work_units();
+    let root = must(riccati_graph_root_table_v1(
+        &solution,
+        initial,
+        &map,
+        &limits,
+        &mut cumulative,
+    ));
+    let graph_work = solution.cumulative_work_units();
+    // The origin is before the initial declared Plan. No private field is
+    // modified: original record_evaluation_payment advances its C/clock later.
+    let mut origin_context = root.context.clone();
+    origin_context.clock = 0;
+    origin_context.accumulated_cost_q32 = FixedQ32::from_raw(PREFIX);
+    let mut ledger = must(RiccatiPortfolioLedgerV1::new(
+        session,
+        RiccatiLedgerOriginV1 {
+            owner_epoch_digest: hash("epoch"),
+            prefix_receipt_digest: hash("paid-prefix"),
+            accounting_manifest_digest: hash("accounting"),
+            clock_contract_digest: hash("clock-contract"),
+            maximum_new_reservations: FixedQ32::from_raw(4 * UNIT),
+            query_digest: parameters().q_digest,
+            action_map: map.clone(),
+            context: origin_context,
+        },
+    ));
+    bind(&mut auth, &mut ledger, &first);
+    assert!(matches!(
+        ledger.update_preference(
+            ledger.snapshot(),
+            hash("forged"),
+            [FixedQ32::ONE; 2],
+            hash("other-graph")
+        ),
+        Err(RiccatiLedgerErrorV1::RequiresAuthorizedPreference)
+    ));
+    assert!(matches!(
+        ledger.evaluate(&model, &root, &limits),
+        Err(RiccatiLedgerErrorV1::Phase)
+    ));
+    assert_eq!(ledger.snapshot(), initial);
+    let first_choice = choose_paid(
+        &mut ledger,
+        &model,
+        &root,
+        "root-plan",
+        /*selected*/ 3,
+        &limits,
+    );
+    assert_eq!(ledger.snapshot().counts, [0, 0, 1, 0]);
+    assert_eq!(
+        ledger.snapshot().remaining_macs,
+        initial.remaining_macs - 8_704
+    );
+    f.bytes[1] = 0x3fc0_0000_u32.to_le_bytes();
+    let inputs = f.inputs();
+    must(ledger.run_refinement(&mut encoder, f.input(&inputs, "graph-image-refine")));
+    assert_eq!(ledger.phase(), RiccatiLedgerPhaseV1::EffectReturned);
+    assert_eq!(ledger.latents()[1].values_q24(), &[7 * Q / 8]);
+    complete(
+        &mut ledger,
+        first_choice,
+        "refinement-complete",
+        &graph.nodes[image_plan],
+    );
+    assert_eq!(ledger.phase(), RiccatiLedgerPhaseV1::Ready);
+    assert_eq!(ledger.last_committed_clock(), 2);
+    assert_eq!(
+        ledger.known_paid_cost(),
+        Some(FixedQ32::from_raw(PREFIX + PLAN_FEE + SERVICE_FEE))
+    );
+
+    let mut next = intent(&auth, next_payload);
+    next.accounting.clock = ledger.last_committed_clock();
+    next.accounting.paid_cost = ledger.known_paid_cost().unwrap();
+    next.accounting.receipt_digest = hash("prefix-covered-second-preference-read");
+    auth.publish(&next, NduProjectionKindV1::Preference);
+    let before_adoption = ledger.snapshot();
+    let signed = auth.sign(must(
+        ledger.selected_preference_update_binding(&auth.owner, &next),
+    ));
+    let reader = Reader::new(&next, Fault::None);
+    let mut preference_work = NduPreferenceWorkV1::default();
+    let adoption = must(ledger.adopt_selected_preference_v1(
+        &mut auth.owner,
+        NduPreferenceUseV1 {
+            intent: &next,
+            signed: &signed,
+            reader: &reader,
+            control: &control(),
+            work: &mut preference_work,
+        },
+    ));
+    assert_eq!(ledger.snapshot(), before_adoption);
+    assert_eq!(adoption.new_state_digest, next.payload.state.state_digest);
+    assert_eq!(
+        (
+            preference_work.charged_units(),
+            preference_work.consumer_entries()
+        ),
+        (COPY_WORK, 1)
+    );
+    assert_eq!(reader.calls(), (1, 1));
+    let child = must(riccati_graph_node_table_v1(
+        &solution,
+        &progress,
+        image_node,
+        ledger.snapshot(),
+        &map,
+        &limits,
+        &mut cumulative,
+    ));
+    assert_eq!(
+        child.context.continuation_digest,
+        root.context.continuation_digest
+    );
+    assert_eq!(child.context.state_id, graph.nodes[image_plan].state_id);
+    assert_eq!(
+        child.context.preference_digest,
+        next.payload.state.state_digest
+    );
+    let emit = choose_paid(
+        &mut ledger,
+        &model,
+        &child,
+        "descendant-plan",
+        /*selected*/ 0,
+        &limits,
+    );
+    must(ledger.begin_output());
+    let outputs: Vec<Vec<u8>> = ledger
+        .latents()
+        .iter()
+        .map(|latent| {
+            latent
+                .values_q24()
+                .iter()
+                .flat_map(|x| x.to_le_bytes())
+                .collect()
+        })
+        .collect();
+    must(ledger.record_outputs(std::array::from_fn(|i| outputs[i].as_slice())));
+    complete(&mut ledger, emit, "emit-complete", &graph.nodes[image_emit]);
+    assert_eq!(
+        (ledger.phase(), ledger.last_committed_clock()),
+        (RiccatiLedgerPhaseV1::Sealed, 4)
+    );
+    assert_eq!(
+        ledger.known_paid_cost(),
+        Some(FixedQ32::from_raw(PREFIX + 2 * PLAN_FEE + 2 * SERVICE_FEE))
+    );
+    assert_eq!(
+        (ledger.history().len(), ledger.journal().entries().count()),
+        (2, 4)
+    );
+    assert!(ledger.pending().is_none());
+    for attempt in ledger.history() {
+        assert_eq!(
+            attempt.evaluation_payment.unwrap().observation,
+            InformationCostObservationV1::Measured(FixedQ32::from_raw(PLAN_FEE))
+        );
+        assert_eq!(
+            attempt.service_payment.unwrap().observation,
+            InformationCostObservationV1::Measured(FixedQ32::from_raw(SERVICE_FEE))
+        );
+    }
+    assert_eq!(ledger.snapshot().remaining_macs, 8_704);
+    assert_eq!(
+        ledger.output_digests(),
+        Some([0, 2, 1, 3].map(|i| Digest32::of_bytes(&outputs[i])))
+    );
+    assert_eq!(
+        (calls.load(Ordering::SeqCst), macs.load(Ordering::SeqCst)),
+        (2, 64)
+    );
+    assert_eq!(
+        ledger.preference_assurance(),
+        NduPreferenceAssuranceV1::ExternalAuthorized
+    );
+    let attempt_work: Vec<_> = ledger
+        .history()
+        .iter()
+        .map(|a| a.work.cumulative_units)
+        .collect();
+    assert_eq!(attempt_work.len(), 2);
+    assert!(attempt_work.iter().all(|units| *units > 0));
+    assert!(cumulative > graph_work);
+    // Retention only: this post-hoc sum is NOT a global prevention mechanism.
+    let retained = attempt_work
+        .iter()
+        .try_fold(cumulative + 2 * COPY_WORK, |sum, units| {
+            sum.checked_add(*units)
+        })
+        .unwrap();
+    assert!(retained > cumulative);
+    assert_eq!(model, original_model);
+    assert_eq!(graph, original_graph);
+}
+
+#[path = "modality_portfolio_episode_tests.rs"]
+mod episode_account;
