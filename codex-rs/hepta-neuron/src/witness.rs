@@ -262,7 +262,7 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
     }
 
     fn check_append_capacity(&self) -> Result<(), WitnessStoreError> {
-        if self.poisoned {
+        if self.poisoned.load(Ordering::Acquire) {
             Err(WitnessStoreError::Poisoned)
         } else if self.records >= self.max_records {
             Err(WitnessStoreError::Capacity)

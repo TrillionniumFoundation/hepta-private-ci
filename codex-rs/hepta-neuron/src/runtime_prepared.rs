@@ -57,6 +57,10 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
     /// The actual model runs now; dropping the returned token only declines
     /// journal publication and does not refund model work. The host retains
     /// responsibility for model-use and publication authorization.
+    /// The token belongs to this live owner. Before `commit_prepared`, the host
+    /// must recheck current request authority, deadline and RunStart. A pending
+    /// witness must be reconciled through the original tick entry; a new
+    /// preparation cannot repeat its model execution.
     pub fn prepare_with_inference_control(
         &mut self,
         model: &mut crate::InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
