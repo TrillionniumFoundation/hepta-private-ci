@@ -79,6 +79,16 @@ impl Fixture {
             expected,
         )
     }
+    // Windows denies access from a second handle, including in this process.
+    // Never unlock the live writer for an observation. Consume it at a test boundary.
+    pub(super) fn closed_bytes<W: AnchorWitnessStore>(
+        &self,
+        owner: AgentdCellParameterJournalV1<W>,
+    ) -> [Vec<u8>; 2] {
+        drop(owner);
+        self.bytes()
+    }
+
     pub(super) fn bytes(&self) -> [Vec<u8>; 2] {
         ["journal", "witness"]
             .map(|name| std::fs::read(self.root.path().join(name)).expect("original bytes"))

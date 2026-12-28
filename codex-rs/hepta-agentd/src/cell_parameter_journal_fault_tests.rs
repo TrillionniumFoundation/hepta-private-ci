@@ -66,6 +66,18 @@ fn a_first_commit_without_an_actual_witness_is_not_bootstrapped_during_recovery(
 
 #[test]
 fn complete_unwitnessed_successor_is_not_promoted_and_failure_poisons_the_handle() {
+    assert_eq!(
+        uncertain_bytes(UncertainStep::Fault),
+        uncertain_bytes(UncertainStep::RejectedRetry)
+    );
+}
+
+enum UncertainStep {
+    Fault,
+    RejectedRetry,
+}
+
+fn uncertain_bytes(step: UncertainStep) -> [Vec<u8>; 2] {
     let f = Fixture::new();
     let fault = Arc::new(AtomicU8::new(Fault::Clear as u8));
     let witness = FaultWitness {
@@ -84,15 +96,17 @@ fn complete_unwitnessed_successor_is_not_promoted_and_failure_poisons_the_handle
         owner.publish(second.clone()),
         Err(Error::CommitUncertain)
     ));
-    let uncertain = f.bytes();
+    if matches!(step, UncertainStep::Fault) {
+        return f.closed_bytes(owner);
+    }
     fault.store(Fault::Clear as u8, Ordering::SeqCst);
     assert!(matches!(owner.publish(second), Err(Error::Poisoned)));
     assert!(matches!(owner.owner(), Err(Error::Poisoned)));
     assert!(matches!(owner.current_anchor(), Err(Error::Poisoned)));
-    assert_eq!(f.bytes(), uncertain);
-    drop(owner);
+    let uncertain = f.closed_bytes(owner);
     assert!(matches!(f.recover(original), Err(Error::UnwitnessedTail)));
     assert_eq!(f.bytes(), uncertain);
+    uncertain
 }
 
 #[test]
@@ -115,8 +129,7 @@ fn an_acknowledgement_error_after_actual_witness_commit_reopens_only_that_witnes
         Err(Error::CommitUncertain)
     ));
     assert!(matches!(owner.owner(), Err(Error::Poisoned)));
-    let before = f.bytes();
-    drop(owner);
+    let before = f.closed_bytes(owner);
     let actual_witness = f.witness();
     let independently_retained = actual_witness
         .current()
@@ -141,7 +154,7 @@ fn an_acknowledgement_error_after_actual_witness_commit_reopens_only_that_witnes
         reopened.current_anchor().expect("same anchor"),
         Some(independently_retained)
     );
-    assert_eq!(f.bytes(), before);
+    assert_eq!(f.closed_bytes(reopened), before);
 }
 
 #[test]
@@ -150,7 +163,7 @@ fn witness_ahead_of_the_retained_journal_refuses_without_repair() {
     let mut owner = f.bootstrap().expect("new owner");
     let first = request(owner.owner().expect("core"), "first-operation");
     owner.publish(first).expect("first");
-    let first_length = f.bytes()[0].len() as u64;
+    let first_length = owner.file.0.metadata().expect("locked journal size").len();
     let second = request(owner.owner().expect("same core"), "second-operation");
     owner.publish(second).expect("second");
     let anchor = owner.current_anchor().expect("current").expect("published");
@@ -223,8 +236,10 @@ fn missing_original_journal_or_witness_never_bootstraps_old_history() {
     }
     for missing in [Missing::Journal, Missing::Witness] {
         let f = Fixture::new();
+        // Opening an empty witness writes the scope header.
+        drop(f.witness());
+        let [_, empty_witness] = f.bytes();
         let mut owner = f.bootstrap().expect("new owner");
-        let empty_witness = f.bytes()[1].clone();
         let first = request(owner.owner().expect("core"), "original-operation");
         owner.publish(first).expect("acknowledged");
         let anchor = owner.current_anchor().expect("current").expect("published");
