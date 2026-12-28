@@ -27,6 +27,16 @@ use crate::canonical_model_output_digest_v1;
 
 #[path = "memory_head_edit.rs"]
 mod head_edit;
+#[path = "memory_ridge.rs"]
+mod ridge;
+
+pub use ridge::MEMORY_CELL_RIDGE_PROFILE_V1;
+pub use ridge::MemoryCellRidgeEpochV1;
+pub use ridge::MemoryCellRidgeErrorV1;
+pub use ridge::MemoryCellRidgeMutationV1;
+pub use ridge::MemoryCellRidgeObservationV1;
+pub use ridge::MemoryCellRidgeSnapshotV1;
+pub use ridge::MemoryCellRidgeStateV1;
 
 pub use head_edit::CompiledMemoryCellEditV1;
 pub use head_edit::MEMORY_CELL_EDIT_PROFILE_V1;
