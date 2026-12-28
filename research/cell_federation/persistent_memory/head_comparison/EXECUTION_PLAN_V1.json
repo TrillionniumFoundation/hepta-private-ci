@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.memory-head-fixed-feature-comparison.execution-plan.v1",
+  "status_at_freeze": "prospective; no numerical execution",
+  "base_source": "23d4fa4a5917475272c445976a004580cb9823a5",
+  "protocol_commit": "e5e30c8f5cb26ae90c273f427860f8fe72db14b3",
+  "python_executable": "/opt/homebrew/bin/python3",
+  "declared_python_version": "3.14.3",
+  "declared_rustc_version": "1.96.0",
+  "declared_nextest_version": "0.9.146",
+  "declared_just_version": "1.58.0",
+  "build_profile": "release",
+  "conformance_packages": [
+    "codex-hepta-neuron",
+    "codex-hepta-types",
+    "codex-hepta-infer-core"
+  ],
+  "conformance_cargo_arguments": [
+    "--locked",
+    "--offline",
+    "--release",
+    "--lib"
+  ],
+  "conformance_timeout_seconds": 1200,
+  "trial_test_name": "memory_model::head_comparison::fixed_feature_head_comparison_trial_v1",
+  "trial_nextest_arguments": [
+    "--run-ignored",
+    "only",
+    "--retries",
+    "0",
+    "--no-capture",
+    "-E",
+    "test(=memory_model::head_comparison::fixed_feature_head_comparison_trial_v1)"
+  ],
+  "trial_timeout_seconds": 180,
+  "cases": 8,
+  "repetitions": 6,
+  "planned_trial_invocations": 96,
+  "maximum_gradient_updates_per_invocation": 4096,
+  "maximum_gradient_updates_total": 196608,
+  "target_directory": "<owned evidence root>/target-v1",
+  "leaf_directory": "<owned evidence root>/leaf-v1",
+  "fix_command_template": [
+    "just",
+    "--justfile",
+    "<worktree>/justfile",
+    "fix",
+    "--manifest-path",
+    "<leaf>/codex-rs/Cargo.toml",
+    "--locked",
+    "--offline",
+    "--release",
+    "-p",
+    "codex-hepta-neuron",
+    "-p",
+    "codex-hepta-types",
+    "-p",
+    "codex-hepta-infer-core"
+  ],
+  "fmt_command_template": [
+    "just",
+    "--justfile",
+    "<worktree>/justfile",
+    "fmt",
+    "--base",
+    "e5e30c8f5cb26ae90c273f427860f8fe72db14b3"
+  ],
+  "tests_after_fix_fmt": false,
+  "new_production_permissions": false
+}
