@@ -34,7 +34,7 @@ function runOnce() {
   retained = {
     schema: "hepta.riccati-stopping-reuse-reference.actual.v1",
     state: "RUNNING", complete: false, meter, clockProfiles: [], localCovariances: [],
-    dagModels: [], allocations: [], zeroGainControls: [], active: null,
+    dagModels: [], allocations: [], allocationTables: [], zeroGainControls: [], active: null,
     firstError: null, parentActual: PARENT_ACTUAL_BLOB, parentEntryCalls: 0,
     randomCalls: 0, modelCalls: 0, H: 0
   };
@@ -300,7 +300,20 @@ function runOnce() {
           variance: square(a0.f.chi).add(a0.f.vc.div(qi(n))).mul(a0.sigmaNew).div(qi(m))
             .add(a0.f.vc.div(qi(n)).mul(square(a0.S))).add(d.variance.mul(square(a0.k))) };
       }
-      check(allocated(2, 1).variance.eq(a0.baselineVariance), "allocation_baseline");
+      const cached = [], table = { theta: parent.theta, rows: [] };
+      retained.active = { phase: "allocation_moments", theta: parent.theta, table };
+      for (let n = 2; n <= 8; ++n) {
+        const row = [];
+        for (let m = 1; m <= 8; ++m) {
+          tick("structure");
+          const candidate = allocated(n, m); row.push(candidate);
+          append(table.rows, { n, m, expectedCost: candidate.cost.text(),
+            variance: candidate.variance.text() }, 56);
+        }
+        cached.push(row);
+      }
+      append(retained.allocationTables, table, 3);
+      check(cached[0][0].variance.eq(a0.baselineVariance), "allocation_baseline");
       for (const multiplier of [1, 2, 4]) {
         retained.active = { phase: "allocation", theta: parent.theta, multiplier };
         const budget = a0.H.mul(qi(multiplier));
@@ -308,7 +321,7 @@ function runOnce() {
         for (let n = 2; n <= 8; ++n) {
           let maximumM = null, previous = null;
           for (let m = 1; m <= 8; ++m) {
-            tick("structure"); const candidate = allocated(n, m);
+            tick("structure"); const candidate = cached[n - 2][m - 1];
             if (previous) check(candidate.variance.cmp(previous) <= 0, "variance_nonincreasing_m");
             previous = candidate.variance;
             if (candidate.cost.cmp(budget) > 0) continue;
@@ -330,7 +343,7 @@ function runOnce() {
     }
     check(retained.clockProfiles.length === 25 && retained.localCovariances.length === 18
       && retained.dagModels.length === 3 && retained.allocations.length === 9
-      && retained.zeroGainControls.length === 3, "complete_grid");
+      && retained.zeroGainControls.length === 3 && retained.allocationTables.length === 3, "complete_grid");
     check(meter.qRequested === meter.qCompleted, "all_rationals_completed");
     retained.state = "COMPLETED"; retained.complete = true; retained.active = null;
     retained.elapsedMillis = Date.now() - start;
