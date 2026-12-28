@@ -9,6 +9,7 @@ import platform
 import re
 import sys
 import time
+import traceback
 
 from execution_support_v1 import actual_neuron_test_executable
 from execution_support_v1 import checked_file
@@ -16,6 +17,7 @@ from execution_support_v1 import file_record
 from execution_support_v1 import read_freeze
 from execution_support_v1 import read_published_trial
 from execution_support_v1 import retain_fresh_junit
+from execution_support_v1 import retain_prior_junit
 from execution_support_v1 import run_owned
 from execution_support_v1 import sha256
 from execution_support_v1 import verify_leaf
@@ -89,10 +91,11 @@ def required_controls(leaf):
     return selected
 
 
-def conformance(freeze, freeze_sha, leaf, target, output, plan, env):
+def conformance(freeze, freeze_sha, leaf, target, junit_store, output, plan, env):
     destination = output / "conformance-v1"
     destination.mkdir(exist_ok=False)
     argv, _ = commands(Path(freeze["worktree"]), leaf, plan)
+    prior = retain_prior_junit(junit_store, destination, require_absent=True)
     required = required_controls(leaf)
     write_json_new(destination / "REQUIRED_ORIGINAL_CONTROLS.json", required)
     result = run_owned(
@@ -100,7 +103,7 @@ def conformance(freeze, freeze_sha, leaf, target, output, plan, env):
         plan["conformance_timeout_seconds"],
     )
     rows = retain_fresh_junit(
-        target, destination / "command", result["started_unix_ns"]
+        junit_store, destination / "command", result["started_unix_ns"], prior
     )
     names = {row["name"] for row in rows if not row["failed"] and not row["skipped"]}
     failed = [row for row in rows if row["failed"]]
@@ -121,7 +124,9 @@ def conformance(freeze, freeze_sha, leaf, target, output, plan, env):
         "setup_cost_scope": "complete release build and original three-library conformance command",
     }
     write_json_new(destination / "CONFORMANCE_RECEIPT.json", receipt)
-    if result["exit_code"] != 0 or result["timed_out"] or failed or missing:
+    if (result["exit_code"] != 0 or result["timed_out"] or failed or missing
+            or not result["terminal_confirmed"] or not result["terminal_receipt_saved"]
+            or result["infrastructure_errors"]):
         raise ValueError("conformance failed; original results retained, campaign not started")
     verify_leaf(freeze, leaf)
     executable = actual_neuron_test_executable(target)
@@ -130,7 +135,7 @@ def conformance(freeze, freeze_sha, leaf, target, output, plan, env):
     return receipt
 
 
-def campaign(freeze_path, freeze_sha, freeze, leaf, target, output, plan, env):
+def campaign(freeze_path, freeze_sha, freeze, leaf, target, junit_store, output, plan, env):
     conformance_dir = output / "conformance-v1"
     accepted = json.loads((conformance_dir / "CONFORMANCE_ACCEPTED.json").read_bytes())
     if accepted["source_freeze_sha256"] != freeze_sha:
@@ -158,29 +163,29 @@ def campaign(freeze_path, freeze_sha, freeze, leaf, target, output, plan, env):
         raise ValueError("fixed campaign count mismatch")
     destination = output / "campaign-v1"
     destination.mkdir(exist_ok=False)
-    write_json_new(destination / "ORDER_V1.json", order)
     _, argv = commands(Path(freeze["worktree"]), leaf, plan)
     started = time.monotonic_ns()
     controller_started = time.process_time_ns()
-    write_json_new(
-        destination / "CAMPAIGN_START.json",
-        {
-            "source_freeze_sha256": freeze_sha,
-            "source_freeze_file": file_record(freeze_path),
-            "executable": executable,
-            "argv": argv,
-            "platform": platform.platform(),
-            "python": sys.version,
-            "cpu_count": os.cpu_count(),
-            "load_average": os.getloadavg(),
-            "planned_invocations": 96,
-            "same_process_feature_cache_between_trials": False,
-            "automatic_retry": False,
-        },
-    )
     completed = []
     failure = None
     try:
+        write_json_new(destination / "ORDER_V1.json", order)
+        write_json_new(
+            destination / "CAMPAIGN_START.json",
+            {
+                "source_freeze_sha256": freeze_sha,
+                "source_freeze_file": file_record(freeze_path),
+                "executable": executable,
+                "argv": argv,
+                "platform": platform.platform(),
+                "python": sys.version,
+                "cpu_count": os.cpu_count(),
+                "load_average": os.getloadavg(),
+                "planned_invocations": 96,
+                "same_process_feature_cache_between_trials": False,
+                "automatic_retry": False,
+            },
+        )
         for trial in order:
             name = (
                 f"trial-{trial['ordinal']:03}-r{trial['repetition']}-"
@@ -196,15 +201,18 @@ def campaign(freeze_path, freeze_sha, freeze, leaf, target, output, plan, env):
                 "HEPTA_HEAD_COMPARE_REPETITION": str(trial["repetition"]),
                 "HEPTA_HEAD_COMPARE_OUTPUT": str(current / "result.json"),
             }
+            prior = retain_prior_junit(junit_store, current, require_absent=False)
             result = run_owned(
                 argv, Path(freeze["worktree"]), overrides, current / "command",
                 plan["trial_timeout_seconds"],
             )
             rows = retain_fresh_junit(
-                target, current / "command", result["started_unix_ns"]
+                junit_store, current / "command", result["started_unix_ns"], prior
             )
             if (
                 result["exit_code"] != 0 or result["timed_out"]
+                or not result["terminal_confirmed"] or not result["terminal_receipt_saved"]
+                or result["infrastructure_errors"]
                 or len(rows) != 1 or rows[0]["name"] != TEST_NAME
                 or rows[0]["failed"] or rows[0]["skipped"]
             ):
@@ -227,16 +235,18 @@ def campaign(freeze_path, freeze_sha, freeze, leaf, target, output, plan, env):
             }
             write_json_new(current / "OBSERVATION.json", observation)
             completed.append(observation)
-    except Exception as error:
-        failure = {"type": type(error).__name__, "message": str(error)}
+    except BaseException as error:
+        failure = {"type": type(error).__name__, "message": str(error),
+                   "traceback": "".join(traceback.format_exception(error))}
     bindings_unchanged = False
     try:
         read_freeze(freeze_path, freeze_sha)
         verify_leaf(freeze, leaf)
         checked_file(executable["path"], executable)
         bindings_unchanged = True
-    except Exception as error:
-        failure = {"type": type(error).__name__, "message": str(error), "earlier": failure}
+    except BaseException as error:
+        failure = {"type": type(error).__name__, "message": str(error), "earlier": failure,
+                   "traceback": "".join(traceback.format_exception(error))}
     receipt = {
         "source_freeze_sha256": freeze_sha,
         "completed_observations": completed,
@@ -249,7 +259,14 @@ def campaign(freeze_path, freeze_sha, freeze, leaf, target, output, plan, env):
         "controller_scope": "from before CAMPAIGN_START publication through final binding checks; initial preflight and final finish serialization are outside this interval; child CPU separate",
         "all_96_complete": len(completed) == 96 and failure is None and bindings_unchanged,
     }
-    write_json_new(destination / "CAMPAIGN_FINISH.json", receipt)
+    try:
+        write_json_new(destination / "CAMPAIGN_FINISH.json", receipt)
+    except BaseException as error:
+        receipt["all_96_complete"] = False
+        print(json.dumps({"campaign_finish_unpublished": receipt,
+                          "publication_error": "".join(traceback.format_exception(error))}),
+              file=sys.stderr, flush=True)
+        raise
     if not receipt["all_96_complete"]:
         raise ValueError("incomplete campaign retained; no retry or successful-only replacement")
     return receipt
@@ -267,16 +284,18 @@ def main():
     freeze = read_freeze(args.freeze, args.freeze_sha256)
     leaf = args.evidence_root / "leaf-v1"
     target = args.evidence_root / "target-v1"
+    # Nextest default store belongs to its workspace, not CARGO_TARGET_DIR.
+    junit_store = leaf / "codex-rs/target"
     verify_leaf(freeze, leaf)
     plan = json.loads((HERE / "EXECUTION_PLAN_V1.json").read_bytes())
     env = environment(target)
     if args.mode == "conformance":
         value = conformance(
-            freeze, args.freeze_sha256, leaf, target, args.evidence_root, plan, env
+            freeze, args.freeze_sha256, leaf, target, junit_store, args.evidence_root, plan, env
         )
     else:
         value = campaign(
-            args.freeze, args.freeze_sha256, freeze, leaf, target,
+            args.freeze, args.freeze_sha256, freeze, leaf, target, junit_store,
             args.evidence_root, plan, env,
         )
     print(json.dumps(value, sort_keys=True))
