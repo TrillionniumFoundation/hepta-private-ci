@@ -232,6 +232,24 @@ pub(super) async fn recognize(
             && row.5 == expected.checksum.len() as i64
             && row.6 == "blob"
     };
+    // All approved histories retain the same first 17 migrations. A changed
+    // shared checksum cannot identify an original ARM history. Preserve the
+    // existing SQLx corruption classification before selecting any lineage.
+    for expected in MIGRATOR
+        .iter()
+        .take_while(|migration| migration.version <= 17)
+    {
+        if let Some(row) = rows.iter().find(|row| row.0 == expected.version)
+            && row.3 == 1
+            && (row.4.as_slice() != expected.checksum.as_ref()
+                || row.5 != expected.checksum.len() as i64
+                || row.6 != "blob")
+        {
+            return Err(super::classify_migrate_error(
+                sqlx::migrate::MigrateError::VersionMismatch(expected.version),
+            ));
+        }
+    }
     // Original 18..=21 are also canonical 18..=21: those indistinguishable
     // incomplete prefixes require explicit Current admission. Later canonical
     // histories have an exact, different migration 22. Compare whole prefixes

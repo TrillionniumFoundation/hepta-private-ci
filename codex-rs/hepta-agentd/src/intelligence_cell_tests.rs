@@ -4,6 +4,7 @@ use super::*;
 use crate::intelligence_cell::*;
 use codex_hepta_intuition::*;
 use codex_hepta_neuron::*;
+use pretty_assertions::assert_eq;
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicUsize;
@@ -236,16 +237,18 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
             "template" => value.inputs.intuition_request.sequence += 1,
             _ => unreachable!(),
         }
-        let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
-        ports.cell_stage = Some((
-            crate::AgentdCanonicalCellScopesV1::Single(scope.clone()),
-            crate::AgentdCanonicalCellStageV3::Single(crate::AgentdCanonicalCellStageV2::Sparse(
+        let ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
+        let cell = CellPreparationV1 {
+            expected_scopes: crate::AgentdCanonicalCellScopesV1::Single(scope.clone()),
+            stage: crate::AgentdCanonicalCellStageV3::Single(crate::AgentdCanonicalCellStageV2::Sparse(
                 Box::new(PriorCompletion {
                     scope,
                     completion: Some(completion),
                 }),
             )),
-        ));
+            selected_evaluation: None,
+            predecision: None,
+        };
         let runner = fixture_runner(
             directory.path().join("unused-authority"),
             authority_verifier(),
@@ -254,10 +257,12 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
         let expected = AgentdOwnerPortsV1::reject(input.stage, "committed Cell input changed");
         let result = runner
             .spawn_owner_work(move || {
-                ports.cell_execution = Some((
+                let mut ports = ports.with_cell(
+                    Some(cell),
                     tokio::runtime::Handle::current(),
                     Instant::now() + Duration::from_secs(10),
-                ));
+                    /*selected_evaluation*/ None,
+                );
                 ports.collect_neural_signal(&input)
             })
             .expect("permit")

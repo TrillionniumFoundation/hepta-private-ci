@@ -73,7 +73,7 @@ impl<'a, 'b> FinalPlasticityAdmissionV1<'a, 'b> {
             })?;
         let guard = state
             .plasticity_final_admission_guard(generation)
-            .inspect_err(|error| {
+            .inspect_err(|_| {
                 self.recheck
                     .metrics
                     .unavailable
