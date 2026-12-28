@@ -1,0 +1,27 @@
+--- a/RUN.js
++++ b/RUN.js
+@@ -41,7 +41,17 @@
+-  const add=(a,b)=>{const g=gcd(a.d,b.d),ad=iz("/",a.d,g),bd=iz("/",b.d,g);
+-    return R(iz("+",iz("*",a.n,bd),iz("*",b.n,ad)),iz("*",ad,b.d));};
+-  const neg=a=>R(-a.n,a.d),sub=(a,b)=>add(a,neg(b));
+-  const mul=(a,b)=>{const g=gcd(a.n,b.d),j=gcd(b.n,a.d);
+-    return R(iz("*",iz("/",a.n,g),iz("/",b.n,j)),
+-      iz("*",iz("/",a.d,j),iz("/",b.d,g)));};
+-  const div=(a,b)=>{if(b.n===0n)throw Error("zero rational divisor");return mul(a,R(b.d,b.n));};
++  // Private constructor: its two callers prove the rational is already reduced.
++  const fromReduced=(n,d)=>{
++    bump("rational");
++    if(typeof n!=="bigint"||typeof d!=="bigint"||d<=0n)
++      throw Error("invalid reduced rational");
++    return Object.freeze({n:checked(n),d:checked(d)});
++  };
++  const add=(a,b)=>{
++    const g=gcd(a.d,b.d),ad=iz("/",a.d,g),bd=iz("/",b.d,g);
++    const n=iz("+",iz("*",a.n,bd),iz("*",b.n,ad)),cancel=gcd(n,g);
++    return fromReduced(iz("/",n,cancel),iz("*",ad,iz("/",b.d,cancel)));
++  };
++  const neg=a=>R(-a.n,a.d),sub=(a,b)=>add(a,neg(b));
++  const mul=(a,b)=>{const g=gcd(a.n,b.d),j=gcd(b.n,a.d);
++    return fromReduced(iz("*",iz("/",a.n,g),iz("/",b.n,j)),
++      iz("*",iz("/",a.d,j),iz("/",b.d,g)));};
++  const div=(a,b)=>{if(b.n===0n)throw Error("zero rational divisor");return mul(a,R(b.d,b.n));};
