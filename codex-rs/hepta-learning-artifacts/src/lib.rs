@@ -25,6 +25,7 @@ mod learning_iteration_scope;
 #[cfg(test)]
 mod learning_iteration_test_support;
 mod learning_iteration_types;
+mod learning_iteration_wait;
 mod lifecycle_journal;
 mod limits;
 mod manifest_provenance;
@@ -142,6 +143,9 @@ pub use learning_iteration_types::LearningIterationRequestV1;
 pub use learning_iteration_types::LearningIterationSnapshotV1;
 pub use learning_iteration_types::LearningIterationStageV1;
 pub use learning_iteration_types::LearningProposalDispositionV1;
+pub use learning_iteration_wait::RetainedUseInputsV1;
+pub use learning_iteration_wait::RetainedUseProgressV1;
+pub use learning_iteration_wait::RetainedUseWaitV1;
 pub use lifecycle_journal::ArtifactLifecycleJournalError;
 pub use lifecycle_journal::ArtifactLifecycleJournalReceiptV2;
 pub use lifecycle_journal::ArtifactLifecycleJournalRecordV2;
