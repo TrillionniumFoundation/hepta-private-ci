@@ -164,7 +164,7 @@ class SupervisorSupportTests(unittest.TestCase):
 
     def test_missing_native_dependency_closure_and_default_native_leak_are_rejected(self):
         original = self.messages(True)
-        for missing in ("supervisor-restart", "cognitive-revision",
+        for missing in ("supervisor-restart", "supervisor-lifecycle", "cognitive-revision",
                         "operations-claim-transition", "operations-lease-snapshot",
                         "fd-transfer", "fd-sync"):
             with self.subTest(missing=missing):

@@ -639,3 +639,8 @@ mod compact_retention;
 pub use compact_capacity::compact_capacity;
 #[cfg(feature = "compact-retention")]
 pub use compact_retention::compact_retention;
+
+#[cfg(feature = "supervisor-lifecycle")]
+mod supervisor_lifecycle;
+#[cfg(feature = "supervisor-lifecycle")]
+pub use supervisor_lifecycle::supervisor_lifecycle;

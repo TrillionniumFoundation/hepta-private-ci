@@ -4163,6 +4163,32 @@
         }
       ],
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "supervisor_lifecycle",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/supervisor_lifecycle.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Main-Agent tick continuation selection: observed exit, generation fence, process observation, complete runtime-phase action, post-lease-cleanup exit target and pending-restart eligibility. HIA owns the phase decisions; the existing single-writer owner executes ProcessDriver, registry CAS, leases, restart/release journals and events in their original order. Command preflight, Matrix companion, resource ownership and whole supervisor migration remain outside this slice.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor",
+          "link_feature": "supervisor-lifecycle"
+        }
+      ],
+      "raw_abi_gate": "test_supervisor_lifecycle_abi.py",
+      "source_revision": null,
+      "source_git_blob": "7b4e8cee68541e5bd142903305bd734043407de2",
+      "source_sha256": "28f2d356f72dd0ddbe1437096ea0fcc19d1eb5f712dbd6e9df87e383d6c35f01",
+      "authored_from_revision": "8005ef6c0433a18e2977fb4e70a38b16fa60e3c1",
+      "abi_contract": "hia/supervisor_lifecycle.buffer_contract.json",
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [

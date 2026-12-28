@@ -1,0 +1,4 @@
+pub(crate) fn deadline(now: Instant, duration: Duration) -> Result<Instant, SupervisorError> {
+    now.checked_add(duration)
+        .ok_or_else(|| SupervisorError::Invalid("supervisor deadline overflow".to_string()))
+}
