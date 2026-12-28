@@ -199,6 +199,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                                 })
                             }
                             SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
@@ -275,6 +276,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.commit_native_terminal(*prepared, *signed, state, cancellation)
                     .await?,
             )),
+            Request::RetainedPolicyDecision { episode_id } => {
+                let original = learning.retained_decision(&episode_id, || {
+                    Self::require_admission(state, cancellation)
+                })?;
+                Reply::RetainedPolicyDecision(original.map(Box::new))
+            }
             Request::Snapshot => {
                 let snapshot = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {

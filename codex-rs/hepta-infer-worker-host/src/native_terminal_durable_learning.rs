@@ -48,6 +48,21 @@ pub struct NativeDurableTerminalLearningV1 {
 }
 
 impl NativeDurableTerminalLearningV1 {
+    /// Resolve the original from the same product writer before fresh capture.
+    pub async fn from_owner(
+        runtime: SharedTerminalRuntimeHandleV1,
+        policy_id: Sha256Digest,
+        episode_id: codex_hepta_types::StableId,
+        observer: UnixNativeTerminalObserverV1,
+        timeout: Duration,
+        cancellation: &CancellationToken,
+    ) -> Result<Self> {
+        let decision =
+            super::learning::original_from_owner(&runtime, episode_id, timeout, cancellation)
+                .await?;
+        Self::new(runtime, policy_id, decision, observer, timeout)
+    }
+
     /// Consume the exact acknowledged product Decision. The runtime keeps its
     /// existing history, active-Decision and source checks before every capture.
     pub fn from_policy_receipt(
@@ -74,6 +89,50 @@ impl NativeDurableTerminalLearningV1 {
             runtime,
             policy_id,
             decision,
+            observer,
+            timeout,
+        })
+    }
+
+    fn recovery(&self) -> NativeDurableTerminalRecoveryV1<'_> {
+        NativeDurableTerminalRecoveryV1 {
+            runtime: &self.runtime,
+            observer: &self.observer,
+            timeout: self.timeout,
+        }
+    }
+
+    pub async fn reconcile_capture(
+        &self,
+        control: &mut DurableInferenceControl,
+        request_id: &str,
+        cancellation: &CancellationToken,
+    ) -> NativeDurableCaptureV1 {
+        self.recovery()
+            .reconcile_capture(control, request_id, cancellation)
+            .await
+    }
+}
+
+/// Read-only recovery needs the journal's original Outcome, not a resident Decision.
+/// It cannot submit a provider request, create a new Observer intent or append.
+pub struct NativeDurableTerminalRecoveryV1<'a> {
+    runtime: &'a SharedTerminalRuntimeHandleV1,
+    observer: &'a UnixNativeTerminalObserverV1,
+    timeout: Duration,
+}
+
+impl<'a> NativeDurableTerminalRecoveryV1<'a> {
+    pub fn new(
+        runtime: &'a SharedTerminalRuntimeHandleV1,
+        observer: &'a UnixNativeTerminalObserverV1,
+        timeout: Duration,
+    ) -> Result<Self> {
+        if timeout.is_zero() || timeout > Duration::from_secs(/*secs*/ 30) {
+            return Err("durable recovery timeout must be positive and at most 30 seconds".into());
+        }
+        Ok(Self {
+            runtime,
             observer,
             timeout,
         })
@@ -117,7 +176,7 @@ impl NativeDurableTerminalLearningV1 {
         deadline: Instant,
         cancellation: &CancellationToken,
     ) -> Result<NativeDurableCaptureV1> {
-        validate_request(&record.request, &self.observer)?;
+        validate_request(&record.request, self.observer)?;
         if record.response.is_none() {
             let response = self
                 .observer
@@ -148,7 +207,7 @@ impl NativeDurableTerminalLearningV1 {
                 }
             }
         }
-        let signed = signed_response(&record, &self.observer)?;
+        let signed = signed_response(&record, self.observer)?;
         let history = self
             .runtime
             .call(SharedTerminalRuntimeRequestV1::HistoricalOutcome {

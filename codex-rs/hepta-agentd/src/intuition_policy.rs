@@ -84,14 +84,22 @@ pub struct AgentdIntuitionPolicyHostV1 {
 
 /// Sole Agentd-owned durable Decision sink for this module.
 pub struct IntuitionPolicyLearningSink {
-    writer: Mutex<LedgerWriter>,
+    writer: Mutex<IntuitionPolicyLearningOwner>,
+}
+
+struct IntuitionPolicyLearningOwner {
+    writer: LedgerWriter,
+    originals: capture::RetainedPolicyDecisions,
 }
 
 impl IntuitionPolicyLearningSink {
     #[must_use]
     pub fn new(writer: LedgerWriter) -> Self {
         Self {
-            writer: Mutex::new(writer),
+            writer: Mutex::new(IntuitionPolicyLearningOwner {
+                writer,
+                originals: capture::RetainedPolicyDecisions::default(),
+            }),
         }
     }
 
@@ -109,15 +117,25 @@ impl IntuitionPolicyLearningSink {
             .writer
             .lock()
             .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
-        Ok(operation(&mut writer))
+        Ok(operation(&mut writer.writer))
     }
 
     fn with_current_writer<T>(
         &self,
         clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
-        operation: impl FnOnce(&mut LedgerWriter, u64) -> Result<T, AgentdIntuitionPolicyError>,
+        operation: impl FnOnce(
+            &mut LedgerWriter,
+            &mut capture::RetainedPolicyDecisions,
+            u64,
+        ) -> Result<T, AgentdIntuitionPolicyError>,
     ) -> Result<T, AgentdIntuitionPolicyError> {
-        self.with_writer(|writer| operation(writer, clock()?))?
+        let mut owner = self
+            .writer
+            .lock()
+            .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
+        let now = clock()?;
+        let IntuitionPolicyLearningOwner { writer, originals } = &mut *owner;
+        operation(writer, originals, now)
     }
 
     #[cfg(test)]
@@ -591,8 +609,9 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
-        let (production_record_id, learning, original_decision) =
-            product.learning.with_current_writer(clock, |writer, now| {
+        let (production_record_id, learning, original_decision) = product
+            .learning
+            .with_current_writer(clock, |writer, originals, now| {
                 if writer.verifier().trust_digest() != prepared.owner_trust_digest {
                     return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
                 }
@@ -641,6 +660,7 @@ impl AgentdIntuitionPolicyHostV1 {
                             }
                             Err(error) => return Err(error),
                         };
+                        originals.retain((*original).clone());
                         Ok((Some(record_id), Some(receipt), Some(original)))
                     }
                     (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
@@ -1078,7 +1098,7 @@ mod tests {
                     ));
                     Ok(200)
                 },
-                |_, now| Ok(now),
+                |_, _, now| Ok(now),
             )
             .expect("read owner clock");
         assert_eq!(now, 200);
@@ -1087,7 +1107,7 @@ mod tests {
         assert!(matches!(
             learning.with_current_writer(
                 || Err(AgentdIntuitionPolicyError::PreparedClockReversed),
-                |_, _| -> Result<(), AgentdIntuitionPolicyError> {
+                |_, _, _| -> Result<(), AgentdIntuitionPolicyError> {
                     panic!("must not run the operation without a clock")
                 },
             ),

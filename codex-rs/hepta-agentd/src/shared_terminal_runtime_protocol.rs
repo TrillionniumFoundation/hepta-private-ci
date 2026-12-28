@@ -45,6 +45,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
         prepared: Box<super::PreparedNativeTerminalCaptureV1>,
         signed: Box<super::SignedNativeTerminalOutcomeV1>,
     },
+    /// Exact original material retained by the same product owner, if resident.
+    RetainedPolicyDecision {
+        episode_id: StableId,
+    },
     Snapshot,
     Decision {
         predecessor: Digest32,
@@ -120,6 +124,7 @@ pub enum SharedTerminalRuntimeRequestV1 {
 
 pub enum SharedTerminalRuntimeReplyV1 {
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
+    RetainedPolicyDecision(Option<Box<super::NativeTerminalDecisionV1>>),
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),

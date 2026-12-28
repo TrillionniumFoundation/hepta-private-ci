@@ -70,6 +70,20 @@ pub struct NativeTerminalLearningV1 {
 }
 
 impl NativeTerminalLearningV1 {
+    /// Read the acknowledged original from the configured product owner.
+    /// Evicted or restarted owners cannot reconstruct a fresh capture input.
+    pub async fn from_owner(
+        runtime: SharedTerminalRuntimeHandleV1,
+        policy_id: Sha256Digest,
+        episode_id: StableId,
+        observer: Arc<dyn NativeTerminalObserverV1>,
+        timeout: Duration,
+        cancellation: &CancellationToken,
+    ) -> Result<Self> {
+        let decision = original_from_owner(&runtime, episode_id, timeout, cancellation).await?;
+        Self::new(runtime, policy_id, decision, observer, timeout)
+    }
+
     /// Consume the exact acknowledged product Decision. The runtime keeps its
     /// existing history, active-Decision and source checks before every capture.
     pub fn from_policy_receipt(
@@ -99,6 +113,32 @@ impl NativeTerminalLearningV1 {
             observer,
             timeout,
         })
+    }
+}
+
+pub(super) async fn original_from_owner(
+    runtime: &SharedTerminalRuntimeHandleV1,
+    episode_id: StableId,
+    timeout: Duration,
+    cancellation: &CancellationToken,
+) -> Result<NativeTerminalDecisionV1> {
+    if timeout.is_zero() || timeout > Duration::from_secs(/*secs*/ 30) {
+        return Err("native original query timeout must be positive and at most 30 seconds".into());
+    }
+    let lookup =
+        runtime.call(SharedTerminalRuntimeRequestV1::RetainedPolicyDecision { episode_id });
+    let reply = tokio::select! {
+        biased;
+        _ = cancellation.cancelled() => return Err("native original query cancelled".into()),
+        result = timeout_at(Instant::now() + timeout, lookup) => result.map_err(|_| "native original query timed out")??,
+    };
+    match reply {
+        SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(Some(original)) => Ok(*original),
+        SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(None) => Err(
+            "acknowledged policy original unavailable from this owner; no capture was started"
+                .into(),
+        ),
+        _ => Err("unexpected native original reply".into()),
     }
 }
 

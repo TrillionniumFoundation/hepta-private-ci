@@ -132,10 +132,12 @@ impl DriverHost {
         )?;
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
-        let (writer, signing) = owners::learning(
+        let (writer, signing) = owners::learning_for_objective(
             &canonical.join("learning"),
             owners::WitnessMode::Writable,
             now,
+            digest("native-objective"),
+            /*max_records*/ 128,
         )?;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
@@ -293,18 +295,63 @@ impl DriverHost {
         }
     }
 
-    pub fn learning(
+    pub async fn learning(
         &self,
         observer: Arc<Observer>,
         timeout: Duration,
     ) -> TestResult<NativeTerminalLearningV1> {
-        NativeTerminalLearningV1::from_policy_receipt(
+        NativeTerminalLearningV1::from_owner(
             self.handle.clone(),
             self.policy.clone(),
-            &self.policy_receipt,
+            self.original.decision.episode_id.clone(),
             observer,
             timeout,
+            &tokio_util::sync::CancellationToken::new(),
         )
+        .await
+    }
+
+    pub async fn evict_policy_original(&self) -> TestResult<()> {
+        let episode_id = self.original.decision.episode_id.clone();
+        let SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(Some(original)) = self
+            .handle
+            .call(SharedTerminalRuntimeRequestV1::RetainedPolicyDecision {
+                episode_id: episode_id.clone(),
+            })
+            .await?
+        else {
+            return Err("expected retained product original".into());
+        };
+        assert_eq!(*original, self.original);
+        for index in 0..64 {
+            let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = self
+                .handle
+                .call(SharedTerminalRuntimeRequestV1::Snapshot)
+                .await?
+            else {
+                return Err("expected shared snapshot".into());
+            };
+            policy::commit(
+                &self.policy_host,
+                &self.identity,
+                &self.signing,
+                &format!("retention-{index}"),
+                snapshot.head_digest,
+            )?;
+        }
+        let before = self.records().await?;
+        assert!(matches!(
+            self.handle
+                .call(SharedTerminalRuntimeRequestV1::RetainedPolicyDecision { episode_id })
+                .await?,
+            SharedTerminalRuntimeReplyV1::RetainedPolicyDecision(None),
+        ));
+        assert_eq!(
+            self.records().await?,
+            before,
+            "missing original is a read-only fact"
+        );
+        Ok(())
     }
 
     pub async fn records(&self) -> TestResult<Vec<LedgerRecord>> {
