@@ -348,6 +348,65 @@ fn ack_readback_rejects_changed_original_chain_binding() {
 
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 #[test]
+fn observed_reader_requires_the_complete_ack_chain_without_repair() {
+    for complete_provenance in [false, true] {
+        for phase in ordered_phases() {
+            let fixture = AcknowledgedStore::new(complete_provenance);
+            let reader = ArtifactOwnerCurrentReaderV1::open(
+                &fixture.owner.root,
+                trust(&signer(), fixture.withdrawals.scope_digest().fixture("scope")),
+                fixture.head.clone(),
+            )
+            .fixture("open the platform-supported observed reader");
+            assert_eq!(
+                reader
+                    .current_registry_view(/*now*/ 20)
+                    .fixture("read the actual complete ACK chain")
+                    .registry()
+                    .snapshot(),
+                fixture.registry.snapshot()
+            );
+            let path = fixture
+                .owner
+                .checkpoint_path(&fixture.checkpoint.operation_id, phase);
+            let retained = fixture.directory.path().join("retained-observed-phase");
+            fs::rename(&path, &retained).fixture("retain the exact original phase outside its name");
+            let before = fixture.checkpoint_files();
+            let error = reader
+                .current_registry_view(/*now*/ 20)
+                .fixture_error("a read-only observer cannot repair an incomplete ACK chain");
+            match phase {
+                ArtifactPublicationPhaseV1::Acknowledged => assert!(matches!(
+                    error,
+                    ArtifactOwnerHostError::CurrentObservationUnsettled
+                )),
+                ArtifactPublicationPhaseV1::Prepared
+                | ArtifactPublicationPhaseV1::PayloadDurable
+                | ArtifactPublicationPhaseV1::RegistryDurable
+                | ArtifactPublicationPhaseV1::WitnessDurable => {
+                    assert!(matches!(error, ArtifactOwnerHostError::CheckpointGap));
+                }
+            }
+            assert!(!path.try_exists().fixture("observer leaves the original phase missing"));
+            assert_eq!(fixture.checkpoint_files(), before);
+            fs::rename(retained, path).fixture("restore the exact original inode and bytes");
+            let restored = fixture.checkpoint_files();
+            assert_eq!(
+                reader
+                    .current_registry_view(/*now*/ 20)
+                    .fixture("observed reader rereads the restored complete chain")
+                    .registry()
+                    .snapshot(),
+                fixture.registry.snapshot()
+            );
+            assert_eq!(fixture.checkpoint_files(), restored);
+        }
+    }
+}
+
+// Match LearningArtifactReadViewV1's original Linux-only public contract.
+#[cfg(target_os = "linux")]
+#[test]
 fn original_read_view_keeps_failed_ack_phase_chain_fenced_after_restoration() {
     use std::os::unix::fs::MetadataExt;
 
