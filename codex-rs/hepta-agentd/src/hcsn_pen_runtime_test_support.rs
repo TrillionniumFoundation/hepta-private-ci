@@ -37,6 +37,7 @@ pub(super) const ROWS: &[u8] =
 pub(super) struct Publication {
     pub manifest: artifacts::LearningArtifactManifestV2,
     pub source: SharedExperienceUseV1,
+    pub signed_head: artifacts::SignedCurrentArtifactHeadV1,
     pub snapshot: PathBuf,
     pub payload: PathBuf,
 }
@@ -229,7 +230,7 @@ pub(super) async fn publish(
             operation_id,
             admission,
             payload: payload.to_vec(),
-            signed_current_head,
+            signed_current_head: signed_current_head.clone(),
             expected_registry_predecessor_head: predecessor,
             now,
         })
@@ -252,6 +253,7 @@ pub(super) async fn publish(
     Publication {
         manifest,
         source,
+        signed_head: signed_current_head,
         snapshot,
         payload,
     }
