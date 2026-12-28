@@ -217,12 +217,14 @@ def run(args, report):
                         frames_seen += 1
                         if op not in representatives and (op not in ROW_WIDTHS or word(source, 32) == 1):
                             representatives[op] = (source, body)
-                        if op not in maximum_frames or len(source) > len(maximum_frames[op][0]):
+                        if op not in maximum_frames or len(body) > len(maximum_frames[op][1]):
                             maximum_frames[op] = (source, body)
                 assert len(labels) == EXPECTED_CASES and frames_seen == EXPECTED_FRAMES
                 assert corpus.hexdigest() == EXPECTED_CORPUS_SHA
                 assert hashlib.sha256(json.dumps(labels, separators=(",", ":")).encode()).hexdigest() == EXPECTED_LABELS_SHA
                 assert set(representatives) == set(range(9))
+                assert max(len(frame) for frame, _ in maximum_frames.values()) == 516_160
+                assert max(len(reply) for _, reply in maximum_frames.values()) == 1_006_720
                 for op, (source, body) in sorted(representatives.items()):
                     for capacity in range(len(body)):
                         probe.call(source, SHORT, None, f"short/{op}/{capacity}", capacity=capacity)
