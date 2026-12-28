@@ -24,7 +24,7 @@ CAPACITY_TEST = (
     "notes_document_floor_history_cap_refuses_without_ignoring_later_commits"
 )
 SOURCE_PINS = {
-    "codex-rs/.config/nextest.toml": "073cda56fb83e112290978ad1a2a55dace1aa952146d12eb31b2fe01be5ae846",
+    "codex-rs/.config/nextest.toml": "a513a9d55d68f80932a6b2aa2ca45ab544c52bc70928ee8323405fa676cb6f68",
     "codex-rs/hepta-memory/src/production_notes_read_fence_tests.rs": "91f7240adf9244eca0ea6d24b1ff6a8fa10d786ac9ee6743ffd1d5e7a3843bf8",
     "scripts/hepta_ci_runtime_binaries.py": "c15d21abf9229b9af64e580e25fcffcc0345163413f793d639258e9b6faa7e05",
 }
