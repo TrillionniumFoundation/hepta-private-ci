@@ -1307,7 +1307,7 @@ fn either_clock_sample_must_leave_the_original_journal_live_at_every_entry() {
         fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
             if self
                 .remaining
-                .fetch_update(Ordering::AcqRel, Ordering::Acquire, |calls| {
+                .try_update(Ordering::AcqRel, Ordering::Acquire, |calls| {
                     calls.checked_sub(1)
                 })
                 == Ok(1)
@@ -1626,7 +1626,7 @@ fn batch_effect_holds_one_fence_and_releases_it_on_unwind() {
         .unwrap();
     let claims = tokens
         .into_iter()
-        .zip([first.grant.binding.clone(), second.grant.binding.clone()])
+        .zip([first.grant.binding, second.grant.binding])
         .collect();
     let head = FinalUseRevocations {
         authority_epoch: 9,
@@ -1735,7 +1735,7 @@ fn batch_effect_revalidates_the_journal_at_every_clock_callback() {
         fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
             if self
                 .remaining
-                .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+                .try_update(Ordering::AcqRel, Ordering::Acquire, |n| {
                     n.checked_sub(/*rhs*/ 1)
                 })
                 == Ok(1)
