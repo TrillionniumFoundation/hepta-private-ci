@@ -73,3 +73,37 @@ fn native_reply_rejects_duplicates_and_full_width_out_of_range_indices() {
         Vec::<usize>::new()
     );
 }
+
+#[test]
+fn native_reply_admission_rejects_reversed_signed_scores() {
+    for scores in [[i64::MIN, i64::MAX], [-1, 0], [0, i64::MAX]] {
+        let input = scored(&scores);
+        let before = input.clone();
+        let result = order_with(&input, |_, output, _| {
+            output.copy_from_slice(&reply(&[1, 2, 0, 1]));
+            Ok(output.len() as u32)
+        });
+        assert_eq!(
+            result,
+            Err("native learned ordering violated signed score or stable tie order".to_owned()),
+        );
+        assert_eq!(input, before);
+    }
+}
+
+#[test]
+fn native_reply_admission_rejects_reversed_original_ties() {
+    for score in [i64::MIN, -1, 0, i64::MAX] {
+        let input = scored(&[score, score]);
+        let before = input.clone();
+        let result = order_with(&input, |_, output, _| {
+            output.copy_from_slice(&reply(&[1, 2, 1, 0]));
+            Ok(output.len() as u32)
+        });
+        assert_eq!(
+            result,
+            Err("native learned ordering violated signed score or stable tie order".to_owned()),
+        );
+        assert_eq!(input, before);
+    }
+}

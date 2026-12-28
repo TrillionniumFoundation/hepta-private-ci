@@ -10,6 +10,7 @@ use codex_extension_api::HostedModelConfigurationObservationV1;
 use codex_hepta_context_compiler::ContextModelProfileV2;
 use codex_hepta_context_compiler::GenerationTokenizerSelectionV1;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 struct Policy {
     qualification: QualificationAdapters,
@@ -215,11 +216,23 @@ async fn material_issuer_case(fault: &str) {
     );
     let partial = fault == "second-cas";
     if partial {
-        let old = policy
+        let mut old = policy
             .qualification
             .compilation_materials(&memory, &predictions, &request)
             .unwrap();
         assert!(old.admissions.len() >= 2);
+        // Exact repeats are idempotent before the original writer checks CAS.
+        // Preseed a live record from a distinct explicit fixture generation so
+        // this negative case conflicts even when both plans share a clock tick.
+        let current_record = old.admissions[1].admission.clone();
+        let preexisting = &mut old.admissions[1].admission;
+        preexisting.generation_vector_digest =
+            digest("qualification.preexisting-second-cas-generation");
+        preexisting.record_digest = preexisting.compute_digest();
+        preexisting
+            .validate_shape()
+            .expect("valid preexisting admission from another fixture generation");
+        assert_ne!(*preexisting, current_record);
         issue_context_admission_record_v1(
             &registry,
             memory.observation().input.owner_agent_id.clone(),

@@ -702,6 +702,7 @@ mod grid_owner_tests;
 enum MalformedLearnedOrderReply {
     Duplicate,
     OutOfRange,
+    InvalidOrder,
 }
 
 #[cfg(all(test, feature = "hia-native"))]
@@ -710,6 +711,9 @@ impl MalformedLearnedOrderReply {
         match self {
             Self::Duplicate => "native learned ordering returned a duplicate index",
             Self::OutOfRange => "native learned ordering returned an out-of-range index",
+            Self::InvalidOrder => {
+                "native learned ordering violated signed score or stable tie order"
+            }
         }
     }
 }
@@ -737,10 +741,16 @@ fn install_malformed_order_reply(
             output[8..16].copy_from_slice(&2_u64.to_le_bytes());
             // A valid first index would move item two if the caller mutated
             // before the complete permutation had passed the real decoder.
-            output[16..24].copy_from_slice(&1_u64.to_le_bytes());
+            let first = if matches!(malformed, MalformedLearnedOrderReply::InvalidOrder) {
+                0_u64
+            } else {
+                1_u64
+            };
+            output[16..24].copy_from_slice(&first.to_le_bytes());
             let second = match malformed {
                 MalformedLearnedOrderReply::Duplicate => 1_u64,
                 MalformedLearnedOrderReply::OutOfRange => 2_u64,
+                MalformedLearnedOrderReply::InvalidOrder => 1_u64,
             };
             output[24..32].copy_from_slice(&second.to_le_bytes());
             let written = 32;
@@ -771,6 +781,7 @@ fn malformed_native_order_consumes_cache_without_partial_reorder_or_automatic_re
     for malformed in [
         MalformedLearnedOrderReply::Duplicate,
         MalformedLearnedOrderReply::OutOfRange,
+        MalformedLearnedOrderReply::InvalidOrder,
     ] {
         let original = vec![item("one"), item("two")];
         let mut fixture = fixture(&original, &[0, 10]);
@@ -877,6 +888,7 @@ async fn sqlite_context_native_order_failure_closes_ranker_without_registering_l
     for malformed in [
         MalformedLearnedOrderReply::Duplicate,
         MalformedLearnedOrderReply::OutOfRange,
+        MalformedLearnedOrderReply::InvalidOrder,
     ] {
         let directory = tempfile::tempdir().unwrap();
         let fleet = directory.path().join("fleet");

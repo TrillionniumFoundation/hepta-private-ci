@@ -5,6 +5,22 @@ pub(super) fn reduce(
     request: &CalibratedDecisionRequestV1,
     routing: KernelRiskRouting,
 ) -> Result<Reduction, CalibratedError> {
+    reduce_with(
+        request,
+        routing,
+        codex_utils_hia_native::intuition_calibrated,
+    )
+}
+
+pub(super) fn reduce_with(
+    request: &CalibratedDecisionRequestV1,
+    routing: KernelRiskRouting,
+    invoke: impl FnOnce(
+        &[u8],
+        &mut [u8],
+        &mut [u8],
+    ) -> Result<u32, codex_utils_hia_native::NativeAbiError>,
+) -> Result<Reduction, CalibratedError> {
     let count = request.candidates.len();
     let risk = match request.risk_class {
         RiskClass::Low => 0,
@@ -55,7 +71,7 @@ pub(super) fn reduce(
         }
     }
     let mut output = vec![0xa5; 64 + 8 * count];
-    let written = codex_utils_hia_native::intuition_calibrated(&source, &mut output, &mut [])
+    let written = invoke(&source, &mut output, &mut [])
         .unwrap_or_else(|error| panic!("HIA calibrated intuition ABI failed: {error}"));
     assert_eq!(
         written as usize,
@@ -99,9 +115,19 @@ pub(super) fn reduce(
         });
     }
     let disposition = match (words[2], words[3], words[4]) {
-        (0, 0, index) if index < count as u64 => CalibratedDispositionV1::Selected(
-            request.candidates[index as usize].candidate_id.clone(),
-        ),
+        (0, 0, index) if index < count as u64 => {
+            let candidate = &request.candidates[index as usize];
+            assert!(
+                risk != 2
+                    && routing == 0
+                    && candidate.legal
+                    && !candidate.hard_veto
+                    && candidate.ood_score <= request.ood.maximum_in_domain_score
+                    && candidate.calibrated_confidence >= request.minimum_confidence,
+                "HIA intuition selected outside admitted eligibility"
+            );
+            CalibratedDispositionV1::Selected(candidate.candidate_id.clone())
+        }
         (1, 1, u64::MAX) => CalibratedDispositionV1::SlowPath(SlowPathReasonV1::HighRisk),
         (1, 2, u64::MAX) => CalibratedDispositionV1::SlowPath(SlowPathReasonV1::OutOfDistribution),
         (1, 3, u64::MAX) => CalibratedDispositionV1::SlowPath(SlowPathReasonV1::LowConfidence),
@@ -139,5 +165,62 @@ pub(super) fn reduce(
         u128::from(ProbabilityQ32::ONE.raw()),
         "HIA intuition reply mass differs"
     );
+    if let AssignmentModeV1::CounterBased {
+        abstain_probability,
+        ..
+    } = &request.assignment
+        && !matches!(&disposition, CalibratedDispositionV1::SlowPath(_))
+    {
+        assert_eq!(
+            abstain, *abstain_probability,
+            "HIA intuition counter-based abstention probability differs from its request"
+        );
+        for (candidate, propensity) in request.candidates.iter().zip(&propensities) {
+            assert_eq!(
+                propensity.probability, candidate.assignment_probability,
+                "HIA intuition counter-based candidate probability differs from its request"
+            );
+        }
+    }
+    match &disposition {
+        CalibratedDispositionV1::Selected(_) => {
+            let selected_mass = words[8 + words[4] as usize];
+            assert!(
+                slow_path == ProbabilityQ32::ZERO && selected_mass > 0,
+                "HIA intuition selected state has inconsistent probability mass"
+            );
+            if matches!(&request.assignment, AssignmentModeV1::Deterministic) {
+                assert_eq!(
+                    selected_mass,
+                    ProbabilityQ32::ONE.raw(),
+                    "HIA intuition deterministic selection must carry complete probability mass"
+                );
+            }
+        }
+        CalibratedDispositionV1::SlowPath(_) => assert_eq!(
+            slow_path,
+            ProbabilityQ32::ONE,
+            "HIA intuition slow state has inconsistent probability mass"
+        ),
+        CalibratedDispositionV1::Abstained(reason) => {
+            assert_eq!(
+                slow_path,
+                ProbabilityQ32::ZERO,
+                "HIA intuition abstained state has slow-path probability mass"
+            );
+            match reason {
+                AbstentionReasonV1::NoLegalCandidate => assert_eq!(
+                    abstain,
+                    ProbabilityQ32::ONE,
+                    "HIA intuition no-legal-candidate state must carry complete abstention mass"
+                ),
+                AbstentionReasonV1::RandomizedAbstain => assert!(
+                    matches!(&request.assignment, AssignmentModeV1::CounterBased { .. })
+                        && abstain > ProbabilityQ32::ZERO,
+                    "HIA intuition randomized abstention requires positive counter-based mass"
+                ),
+            }
+        }
+    }
     Ok((disposition, propensities, abstain, slow_path))
 }

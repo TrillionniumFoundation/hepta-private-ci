@@ -2454,3 +2454,7 @@ mod path_compare_tests;
 
 #[path = "engram_support_strength_tests.rs"]
 mod support_strength_tests;
+
+#[cfg(feature = "hia-native")]
+#[path = "engram_sparse_selection_admission_tests.rs"]
+mod sparse_selection_admission_tests;

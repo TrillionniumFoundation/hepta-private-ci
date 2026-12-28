@@ -124,6 +124,14 @@ fn issuer_commits_one_exact_record_without_renewing_or_hiding_a_write() -> TestR
         31
     );
     let committed = owner.registry.frontier()?;
+    let repeated = issue_context_admission_record_v1(
+        &owner.registry,
+        "principal".into(),
+        /*authority_epoch*/ 1,
+        &selected,
+    )?;
+    assert_eq!(repeated, issued);
+    assert_eq!(owner.registry.frontier()?, committed);
     let mut replacement = selected.clone();
     replacement.expires_unix_ms += 1;
     replacement.record_digest = replacement.compute_digest();

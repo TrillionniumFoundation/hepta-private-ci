@@ -55,7 +55,15 @@ fn order_with(
     if written as usize != frame_bytes {
         return Err("native learned ordering returned an invalid reply length".to_string());
     }
-    decode_order(&output, count)
+    let order = decode_order(&output, count)?;
+    if order.windows(2).any(|pair| {
+        let left = scored[pair[0]];
+        let right = scored[pair[1]];
+        left.1 < right.1 || (left.1 == right.1 && left.0 >= right.0)
+    }) {
+        return Err("native learned ordering violated signed score or stable tie order".to_owned());
+    }
+    Ok(order)
 }
 
 fn decode_order(output: &[u8], count: usize) -> Result<Vec<usize>, String> {
