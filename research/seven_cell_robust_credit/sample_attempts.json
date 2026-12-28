@@ -1,0 +1,453 @@
+{
+  "Sk32RustTinyA": {
+    "controller": {
+      "channel": "7ee9132686a26f84f11e7685d64b91dd81a025a4dd3c15c77b12bb497618f25c",
+      "complete": false,
+      "failure": "TimeoutError",
+      "ix": 4,
+      "label": "Sk32RustTinyA",
+      "marks": [
+        [
+          "batch",
+          2,
+          4095458
+        ]
+      ],
+      "package": "Sk31TestA",
+      "program": "codex_hepta_agentd-4fea2822e538115e",
+      "startup_ns": 248624292,
+      "status": {
+        "actor": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 20963328,
+              "memory.swap.peak": 0,
+              "nr_periods": 3,
+              "nr_throttled": 2,
+              "pids.peak": 1,
+              "throttled_usec": 111249,
+              "usage_usec": 56124
+            }
+          ]
+        },
+        "scorer": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 14643200,
+              "memory.swap.peak": 0,
+              "nr_periods": 2,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 69448,
+              "usage_usec": 50225
+            }
+          ]
+        }
+      },
+      "streams": {
+        "scorer": [
+          1,
+          823,
+          "2642bfc47e474e5229576bf1c72314ba3e7da0d64d4147e7749551650c971480"
+        ]
+      },
+      "total_ns": 205090661125
+    },
+    "actor": "[245600,\"out\",[\"ready\",\"actor\",4,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":20963328,\"memory.swap.peak\":0,\"nr_periods\":3,\"nr_throttled\":2,\"pids.peak\":1,\"throttled_usec\":111249,\"usage_usec\":56124}]]\n[8942390,\"in\",[\"batch\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",1]]]]\n",
+    "scorer": "[321381,\"out\",[\"ready\",\"scorer\",4,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":14643200,\"memory.swap.peak\":0,\"nr_periods\":2,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":69448,\"usage_usec\":50225}]]\n[41491755,\"in\",[\"start\",4]]\n[42022613,\"out\",[\"batch\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",1]]]]\n"
+  },
+  "Sk32RustTinyB": {
+    "controller": {
+      "channel": "6b142e36356f88ae59e2e086223f2d4899e6e5e7a07934c1519618acda22572f",
+      "complete": true,
+      "elapsed_ns": 1702075584,
+      "ix": 4,
+      "label": "Sk32RustTinyB",
+      "marks": [
+        [
+          "batch",
+          2,
+          6915375
+        ],
+        [
+          "B",
+          2,
+          807871375
+        ],
+        [
+          "B",
+          2,
+          814912750
+        ],
+        [
+          "C",
+          2,
+          1310243750
+        ],
+        [
+          "C",
+          2,
+          1362250209
+        ],
+        [
+          "done",
+          2,
+          1696542334
+        ]
+      ],
+      "package": "Sk32TestB",
+      "program": "codex_hepta_agentd-4fea2822e538115e",
+      "startup_ns": 143902041,
+      "status": {
+        "actor": {
+          "after": {
+            "memory.peak": 113397760,
+            "memory.swap.peak": 0,
+            "nr_periods": 19,
+            "nr_throttled": 18,
+            "pids.peak": 73,
+            "throttled_usec": 1220873,
+            "usage_usec": 457875
+          },
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 12255232,
+              "memory.swap.peak": 0,
+              "nr_periods": 2,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 49329,
+              "usage_usec": 37445
+            }
+          ]
+        },
+        "scorer": {
+          "after": {
+            "memory.peak": 11390976,
+            "memory.swap.peak": 0,
+            "nr_periods": 3,
+            "nr_throttled": 1,
+            "pids.peak": 1,
+            "throttled_usec": 15351,
+            "usage_usec": 42706
+          },
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 11390976,
+              "memory.swap.peak": 0,
+              "nr_periods": 1,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 15351,
+              "usage_usec": 40927
+            }
+          ]
+        }
+      },
+      "streams": {
+        "actor": [
+          0,
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "scorer": [
+          0,
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      "total_ns": 1864775083
+    },
+    "actor": "[126687,\"out\",[\"ready\",\"actor\",4,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":12255232,\"memory.swap.peak\":0,\"nr_periods\":2,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":49329,\"usage_usec\":37445}]]\n[9492812,\"in\",[\"batch\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",1]]]]\n[805637067,\"out\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"forecast.b12ea4735d9c4317dfe5406e4ec9e11b7d3af2ca6ce525d1bb34c23bc9017bcf\",\"984e0c4d94c365046881fba7f954e23436519d3548ec3e876383c1b83240c116\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"forecast.dc497a8868aa5733cb1c463ce93611eb073d0f55dc0ab5f0bc040cae75968469\",\"783005fa8c10be4d8067cc2e6bfe01a729f2141d91337d9a48d8a6430ac493be\",4294967296,3221225472,false]]]]\n[817608670,\"in\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"984e0c4d94c365046881fba7f954e23436519d3548ec3e876383c1b83240c116\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"783005fa8c10be4d8067cc2e6bfe01a729f2141d91337d9a48d8a6430ac493be\",0]]]]\n[1308931145,\"out\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"use.cf5221ca7edac4d5ee3a2a53b81ec495fc246a0b55f6ddf6dcc472ac011cd7d4\",\"ceb8d7a172543ed5ed0beae413b9b533b8b73758df9c2e0973a13b3777dc5825\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"use.198cf8664f08bb35f2d9b21f17f634e6138d39d2b927e7f8c95a35cc137348f1\",\"4077390e9a87c2911ec88640bc495708497f60f2c25db5a9b64e6000dc8c9e02\",3221225472,3221225472,true]]]]\n[1365187415,\"in\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"ceb8d7a172543ed5ed0beae413b9b533b8b73758df9c2e0973a13b3777dc5825\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"4077390e9a87c2911ec88640bc495708497f60f2c25db5a9b64e6000dc8c9e02\",0]]]]\n[1695356829,\"out\",[\"done\",[[[\"sample.157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0,\"use.cf5221ca7edac4d5ee3a2a53b81ec495fc246a0b55f6ddf6dcc472ac011cd7d4\",\"ceb8d7a172543ed5ed0beae413b9b533b8b73758df9c2e0973a13b3777dc5825\",0,3221225472,0,false],\"8df0907f21efa27dbb2ca9a128193ce99655127463de106def0d98675ec2a92c\",\"used\"],[[\"sample.5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",4294967296,\"use.198cf8664f08bb35f2d9b21f17f634e6138d39d2b927e7f8c95a35cc137348f1\",\"4077390e9a87c2911ec88640bc495708497f60f2c25db5a9b64e6000dc8c9e02\",3221225472,3221225472,0,true],\"497d29838301bed21ba89a6942ca469ce4c67f0f6246137a14594d612cae3a51\",\"kept\"]]]]\n[1698965505,\"out\",[\"end\",\"actor\",4,{\"memory.peak\":113397760,\"memory.swap.peak\":0,\"nr_periods\":19,\"nr_throttled\":18,\"pids.peak\":73,\"throttled_usec\":1220873,\"usage_usec\":457875}]]\n",
+    "scorer": "[215780,\"out\",[\"ready\",\"scorer\",4,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":11390976,\"memory.swap.peak\":0,\"nr_periods\":1,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":15351,\"usage_usec\":40927}]]\n[52253902,\"in\",[\"start\",4]]\n[53882496,\"out\",[\"batch\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",1]]]]\n[860131625,\"in\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"forecast.b12ea4735d9c4317dfe5406e4ec9e11b7d3af2ca6ce525d1bb34c23bc9017bcf\",\"984e0c4d94c365046881fba7f954e23436519d3548ec3e876383c1b83240c116\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"forecast.dc497a8868aa5733cb1c463ce93611eb073d0f55dc0ab5f0bc040cae75968469\",\"783005fa8c10be4d8067cc2e6bfe01a729f2141d91337d9a48d8a6430ac493be\",4294967296,3221225472,false]]]]\n[862452624,\"out\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"984e0c4d94c365046881fba7f954e23436519d3548ec3e876383c1b83240c116\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"783005fa8c10be4d8067cc2e6bfe01a729f2141d91337d9a48d8a6430ac493be\",0]]]]\n[1407772097,\"in\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"use.cf5221ca7edac4d5ee3a2a53b81ec495fc246a0b55f6ddf6dcc472ac011cd7d4\",\"ceb8d7a172543ed5ed0beae413b9b533b8b73758df9c2e0973a13b3777dc5825\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"use.198cf8664f08bb35f2d9b21f17f634e6138d39d2b927e7f8c95a35cc137348f1\",\"4077390e9a87c2911ec88640bc495708497f60f2c25db5a9b64e6000dc8c9e02\",3221225472,3221225472,true]]]]\n[1409201753,\"out\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"ceb8d7a172543ed5ed0beae413b9b533b8b73758df9c2e0973a13b3777dc5825\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"4077390e9a87c2911ec88640bc495708497f60f2c25db5a9b64e6000dc8c9e02\",0]]]]\n[1748303281,\"in\",[\"done\",[[[\"sample.157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0,\"use.cf5221ca7edac4d5ee3a2a53b81ec495fc246a0b55f6ddf6dcc472ac011cd7d4\",\"ceb8d7a172543ed5ed0beae413b9b533b8b73758df9c2e0973a13b3777dc5825\",0,3221225472,0,false],\"8df0907f21efa27dbb2ca9a128193ce99655127463de106def0d98675ec2a92c\",\"used\"],[[\"sample.5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",4294967296,\"use.198cf8664f08bb35f2d9b21f17f634e6138d39d2b927e7f8c95a35cc137348f1\",\"4077390e9a87c2911ec88640bc495708497f60f2c25db5a9b64e6000dc8c9e02\",3221225472,3221225472,0,true],\"497d29838301bed21ba89a6942ca469ce4c67f0f6246137a14594d612cae3a51\",\"kept\"]]]]\n[1749213781,\"verified\",\"a58f820605ccce775a5198beab02630fa2cac0a40a5c135b8567ad8c4fef9ab0\"]\n[1750040591,\"out\",[\"end\",\"scorer\",4,{\"memory.peak\":11390976,\"memory.swap.peak\":0,\"nr_periods\":3,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":15351,\"usage_usec\":42706}]]\n"
+  },
+  "Sk32RustBatchB": {
+    "controller": {
+      "channel": "f8f25402dbab99590ee268dbe8e76acc2740190bb8f59aaa4bf8d285319a0711",
+      "complete": false,
+      "failure": "ValueError",
+      "ix": 3,
+      "label": "Sk32RustBatchB",
+      "marks": [
+        [
+          "batch",
+          16,
+          4839416
+        ]
+      ],
+      "package": "Sk32TestB",
+      "program": "codex_hepta_agentd-4fea2822e538115e",
+      "startup_ns": 135892750,
+      "status": {
+        "actor": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 12013568,
+              "memory.swap.peak": 0,
+              "nr_periods": 2,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 58428,
+              "usage_usec": 36064
+            }
+          ]
+        },
+        "scorer": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 10874880,
+              "memory.swap.peak": 0,
+              "nr_periods": 1,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 33441,
+              "usage_usec": 31520
+            }
+          ]
+        }
+      },
+      "streams": {
+        "actor": [
+          1,
+          1113,
+          "fa57c48060ca7efeebb96d954889b9bac5b55ee0b9f34e6e5e984d3bb7051d5d"
+        ],
+        "scorer": [
+          1,
+          823,
+          "4f91aafbc838c5e2dc35b59eda2d721a50f16828d9cb95a096f84e2df0f1e763"
+        ]
+      },
+      "total_ns": 7965783833
+    },
+    "actor": "[136536,\"out\",[\"ready\",\"actor\",3,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":12013568,\"memory.swap.peak\":0,\"nr_periods\":2,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":58428,\"usage_usec\":36064}]]\n[8769749,\"in\",[\"batch\",[[\"3cdcf12e010acd22a907e04098d4b97f6c52ae97c3dcb9ccb7ec4af5c2506149\",1],[\"3dc4da8de40671845292eb3c2c67219980a1d73bb8d9a34c196bb5a0016e7cae\",0],[\"555a8579faf59aab57c9651baecf8e3e104ca5546d626271a9aa364ae1d15898\",0],[\"6cb1d37b34c8c473e5b63c4196572c92a4a8b2a4542a2523cf62bd3f6b4f1b85\",1],[\"87a258a0eb393ca8d6106fda633591d9344c5a1e04fe1ab4cad5551d4d186236\",1],[\"93e555d25e76b64b54aaf62d21df8b89f66198e8b2d280c05bccdb91fe6ac1c0\",1],[\"a2a50710c6dee8d53853643b33931b1ffec4a5bf17b82c8fbbbb351ffbb0e048\",1],[\"a982c1d6dc861622bcdb3834bbb9cb6b9493ea031f99987d14590f9bfaf6474e\",1],[\"b670d86433b7c64a1039f8656173f4178fb8bbe44398f60d8e7b12bf1ecb0ae6\",1],[\"b71e8f9aacc758ccc7e695b1d7e4ee3e8c401204f94eb91008067f7eb76910e8\",0],[\"d6b128031cb6ce2f6876303e0989f474b289ec1ab454e5dea6dbebca6513e26a\",1],[\"df2730ef27e1fc6d1a86fb344d0c83bdba85ea68e45fbd50e1dc782f5553f3ca\",0],[\"e011d6a50e904485a8def759176ba44bf24735188a955a039a334a84dcccabee\",0],[\"e5043bc4f4310c84c248849e6dfd5552aec60ee82602e8ccab1c3fe9052f622c\",0],[\"ea66848b3b63c07ca78a0dd22e2277411c8cf9a1f99009a84569fd4e9bb31bd2\",0],[\"ec49505c21f746b74c798709ea3a1b564c62173e3b23a987553ea4d561a292b6\",0]]]]\n",
+    "scorer": "[179481,\"out\",[\"ready\",\"scorer\",3,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":10874880,\"memory.swap.peak\":0,\"nr_periods\":1,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":33441,\"usage_usec\":31520}]]\n[42493569,\"in\",[\"start\",3]]\n[43223326,\"out\",[\"batch\",[[\"3cdcf12e010acd22a907e04098d4b97f6c52ae97c3dcb9ccb7ec4af5c2506149\",1],[\"3dc4da8de40671845292eb3c2c67219980a1d73bb8d9a34c196bb5a0016e7cae\",0],[\"555a8579faf59aab57c9651baecf8e3e104ca5546d626271a9aa364ae1d15898\",0],[\"6cb1d37b34c8c473e5b63c4196572c92a4a8b2a4542a2523cf62bd3f6b4f1b85\",1],[\"87a258a0eb393ca8d6106fda633591d9344c5a1e04fe1ab4cad5551d4d186236\",1],[\"93e555d25e76b64b54aaf62d21df8b89f66198e8b2d280c05bccdb91fe6ac1c0\",1],[\"a2a50710c6dee8d53853643b33931b1ffec4a5bf17b82c8fbbbb351ffbb0e048\",1],[\"a982c1d6dc861622bcdb3834bbb9cb6b9493ea031f99987d14590f9bfaf6474e\",1],[\"b670d86433b7c64a1039f8656173f4178fb8bbe44398f60d8e7b12bf1ecb0ae6\",1],[\"b71e8f9aacc758ccc7e695b1d7e4ee3e8c401204f94eb91008067f7eb76910e8\",0],[\"d6b128031cb6ce2f6876303e0989f474b289ec1ab454e5dea6dbebca6513e26a\",1],[\"df2730ef27e1fc6d1a86fb344d0c83bdba85ea68e45fbd50e1dc782f5553f3ca\",0],[\"e011d6a50e904485a8def759176ba44bf24735188a955a039a334a84dcccabee\",0],[\"e5043bc4f4310c84c248849e6dfd5552aec60ee82602e8ccab1c3fe9052f622c\",0],[\"ea66848b3b63c07ca78a0dd22e2277411c8cf9a1f99009a84569fd4e9bb31bd2\",0],[\"ec49505c21f746b74c798709ea3a1b564c62173e3b23a987553ea4d561a292b6\",0]]]]\n"
+  },
+  "Sk32CountTwo": {
+    "controller": {
+      "channel": "687555dc9866dd86f28064d30a05e6ff0e39596e513b160152eadcb3f317d225",
+      "complete": true,
+      "elapsed_ns": 1561047500,
+      "ix": 4,
+      "label": "Sk32CountTwo",
+      "marks": [
+        [
+          "batch",
+          2,
+          5560958
+        ],
+        [
+          "B",
+          2,
+          664237875
+        ],
+        [
+          "B",
+          2,
+          670974792
+        ],
+        [
+          "C",
+          2,
+          1165003250
+        ],
+        [
+          "C",
+          2,
+          1169706833
+        ],
+        [
+          "done",
+          2,
+          1554431750
+        ]
+      ],
+      "package": "Sk32Measure",
+      "program": "codex_hepta_agentd-4fea2822e538115e",
+      "startup_ns": 206278292,
+      "status": {
+        "actor": {
+          "after": {
+            "memory.peak": 109170688,
+            "memory.swap.peak": 0,
+            "nr_periods": 18,
+            "nr_throttled": 16,
+            "pids.peak": 73,
+            "throttled_usec": 1109176,
+            "usage_usec": 446002
+          },
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 12075008,
+              "memory.swap.peak": 0,
+              "nr_periods": 1,
+              "nr_throttled": 0,
+              "pids.peak": 1,
+              "throttled_usec": 0,
+              "usage_usec": 33098
+            }
+          ]
+        },
+        "scorer": {
+          "after": {
+            "memory.peak": 14630912,
+            "memory.swap.peak": 0,
+            "nr_periods": 6,
+            "nr_throttled": 2,
+            "pids.peak": 1,
+            "throttled_usec": 92695,
+            "usage_usec": 57878
+          },
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 14417920,
+              "memory.swap.peak": 0,
+              "nr_periods": 2,
+              "nr_throttled": 2,
+              "pids.peak": 1,
+              "throttled_usec": 92695,
+              "usage_usec": 56081
+            }
+          ]
+        }
+      },
+      "streams": {
+        "actor": [
+          0,
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "scorer": [
+          0,
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      "total_ns": 1781221500
+    },
+    "actor": "[116769,\"out\",[\"ready\",\"actor\",4,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":12075008,\"memory.swap.peak\":0,\"nr_periods\":1,\"nr_throttled\":0,\"pids.peak\":1,\"throttled_usec\":0,\"usage_usec\":33098}]]\n[154160576,\"in\",[\"batch\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",1]]]]\n[809087448,\"out\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"forecast.93081f8da6ede9a908c7dc2542a87f287a406d72c376437907b8cd959f75ce22\",\"cd0d475637b0866029b0b19ee0d4a16587bc5006d374b750bb3dd34bd75bf9b2\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"forecast.f78c56f8bfd5ccea3e0f6bd84a0e3405796fc3e5d41f0f95edd872e811bb4a0b\",\"669b283ae22c7a8ff66040a4abe7a2b8a24007e317e84c37409050def1c4e352\",4294967296,3221225472,false]]]]\n[819235767,\"in\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"cd0d475637b0866029b0b19ee0d4a16587bc5006d374b750bb3dd34bd75bf9b2\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"669b283ae22c7a8ff66040a4abe7a2b8a24007e317e84c37409050def1c4e352\",0]]]]\n[1309769766,\"out\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"use.df4da564237c120c241f5f7169616c7cac9ff0b8911f01fc93fcaccbad761e18\",\"b63aaac7e70c52700848ff4652a31a2c077d1b17983fa10494c9863ed74ad1aa\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"use.c078b36e5d7928ec48485b0342fa7d463755326e2a97341f4852801ddacdd1d5\",\"544433412ec0ed27d7e0c08b47d0990b570c90647fbaf3b2d2bfc5185b9e3ac2\",3221225472,3221225472,true]]]]\n[1317994584,\"in\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"b63aaac7e70c52700848ff4652a31a2c077d1b17983fa10494c9863ed74ad1aa\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"544433412ec0ed27d7e0c08b47d0990b570c90647fbaf3b2d2bfc5185b9e3ac2\",0]]]]\n[1699240525,\"out\",[\"done\",[[[\"sample.157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0,\"use.df4da564237c120c241f5f7169616c7cac9ff0b8911f01fc93fcaccbad761e18\",\"b63aaac7e70c52700848ff4652a31a2c077d1b17983fa10494c9863ed74ad1aa\",0,3221225472,0,false],\"bdb0e1e22d62e92d2752f238e2d2bc562262c67fb389076bf96ba526b9ab04f9\",\"used\"],[[\"sample.5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",4294967296,\"use.c078b36e5d7928ec48485b0342fa7d463755326e2a97341f4852801ddacdd1d5\",\"544433412ec0ed27d7e0c08b47d0990b570c90647fbaf3b2d2bfc5185b9e3ac2\",3221225472,3221225472,0,true],\"aadb4ea89e7f14b36125cc2279d69b7d0adfe679393820e7f4b4ebd59b321f4e\",\"kept\"]]]]\n[1702414317,\"out\",[\"end\",\"actor\",4,{\"memory.peak\":109170688,\"memory.swap.peak\":0,\"nr_periods\":18,\"nr_throttled\":16,\"pids.peak\":73,\"throttled_usec\":1109176,\"usage_usec\":446002}]]\n",
+    "scorer": "[237070,\"out\",[\"ready\",\"scorer\",4,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":14417920,\"memory.swap.peak\":0,\"nr_periods\":2,\"nr_throttled\":2,\"pids.peak\":1,\"throttled_usec\":92695,\"usage_usec\":56081}]]\n[5997695,\"in\",[\"start\",4]]\n[6452338,\"out\",[\"batch\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",1]]]]\n[669584681,\"in\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"forecast.93081f8da6ede9a908c7dc2542a87f287a406d72c376437907b8cd959f75ce22\",\"cd0d475637b0866029b0b19ee0d4a16587bc5006d374b750bb3dd34bd75bf9b2\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"forecast.f78c56f8bfd5ccea3e0f6bd84a0e3405796fc3e5d41f0f95edd872e811bb4a0b\",\"669b283ae22c7a8ff66040a4abe7a2b8a24007e317e84c37409050def1c4e352\",4294967296,3221225472,false]]]]\n[670747701,\"out\",[\"B\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"cd0d475637b0866029b0b19ee0d4a16587bc5006d374b750bb3dd34bd75bf9b2\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"669b283ae22c7a8ff66040a4abe7a2b8a24007e317e84c37409050def1c4e352\",0]]]]\n[1170368531,\"in\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"use.df4da564237c120c241f5f7169616c7cac9ff0b8911f01fc93fcaccbad761e18\",\"b63aaac7e70c52700848ff4652a31a2c077d1b17983fa10494c9863ed74ad1aa\",0,3221225472,false],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"use.c078b36e5d7928ec48485b0342fa7d463755326e2a97341f4852801ddacdd1d5\",\"544433412ec0ed27d7e0c08b47d0990b570c90647fbaf3b2d2bfc5185b9e3ac2\",3221225472,3221225472,true]]]]\n[1171013907,\"out\",[\"C\",[[\"157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",\"b63aaac7e70c52700848ff4652a31a2c077d1b17983fa10494c9863ed74ad1aa\",0],[\"5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",\"544433412ec0ed27d7e0c08b47d0990b570c90647fbaf3b2d2bfc5185b9e3ac2\",0]]]]\n[1560535850,\"in\",[\"done\",[[[\"sample.157f2c9509cdf924edb03f6b96bc8ebaafa25e704792e98181d0e1b0d1fce986\",0,\"use.df4da564237c120c241f5f7169616c7cac9ff0b8911f01fc93fcaccbad761e18\",\"b63aaac7e70c52700848ff4652a31a2c077d1b17983fa10494c9863ed74ad1aa\",0,3221225472,0,false],\"bdb0e1e22d62e92d2752f238e2d2bc562262c67fb389076bf96ba526b9ab04f9\",\"used\"],[[\"sample.5229b2e3ef9f9629484e0248b1a30331f24b39b13502ea1a8a3a7131d1f1a778\",4294967296,\"use.c078b36e5d7928ec48485b0342fa7d463755326e2a97341f4852801ddacdd1d5\",\"544433412ec0ed27d7e0c08b47d0990b570c90647fbaf3b2d2bfc5185b9e3ac2\",3221225472,3221225472,0,true],\"aadb4ea89e7f14b36125cc2279d69b7d0adfe679393820e7f4b4ebd59b321f4e\",\"kept\"]]]]\n[1561307576,\"verified\",\"f6b6c2cb037eb86af954ebfd9ad0566d363cab6ec910f0bc7e4edf025ac620e0\"]\n[1562112325,\"out\",[\"end\",\"scorer\",4,{\"memory.peak\":14630912,\"memory.swap.peak\":0,\"nr_periods\":6,\"nr_throttled\":2,\"pids.peak\":1,\"throttled_usec\":92695,\"usage_usec\":57878}]]\n"
+  },
+  "Sk32CountSixteen": {
+    "controller": {
+      "channel": "f8f25402dbab99590ee268dbe8e76acc2740190bb8f59aaa4bf8d285319a0711",
+      "complete": false,
+      "failure": "ValueError",
+      "ix": 3,
+      "label": "Sk32CountSixteen",
+      "marks": [
+        [
+          "batch",
+          16,
+          4644125
+        ]
+      ],
+      "package": "Sk32Measure",
+      "program": "codex_hepta_agentd-4fea2822e538115e",
+      "startup_ns": 152358958,
+      "status": {
+        "actor": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 11661312,
+              "memory.swap.peak": 0,
+              "nr_periods": 1,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 41786,
+              "usage_usec": 36070
+            }
+          ]
+        },
+        "scorer": {
+          "before": [
+            {
+              "cpu.max": "25000 100000",
+              "memory.max": "2147483648",
+              "memory.swap.max": "0",
+              "pids.max": "256"
+            },
+            {
+              "memory.peak": 14979072,
+              "memory.swap.peak": 0,
+              "nr_periods": 2,
+              "nr_throttled": 1,
+              "pids.peak": 1,
+              "throttled_usec": 65924,
+              "usage_usec": 36754
+            }
+          ]
+        }
+      },
+      "streams": {
+        "actor": [
+          1,
+          1125,
+          "c524007421a7fe7ae44eb763c8905f5155002c85dd8b89e20e4d37ec754f7307"
+        ],
+        "scorer": [
+          1,
+          833,
+          "07b6a785fc4fa0d0fb70a2aab22144b644f4e5f163b962b018445d8b3eb6c53b"
+        ]
+      },
+      "total_ns": 8163379666
+    },
+    "actor": "[138680,\"out\",[\"ready\",\"actor\",3,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":11661312,\"memory.swap.peak\":0,\"nr_periods\":1,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":41786,\"usage_usec\":36070}]]\n[45084286,\"in\",[\"batch\",[[\"3cdcf12e010acd22a907e04098d4b97f6c52ae97c3dcb9ccb7ec4af5c2506149\",1],[\"3dc4da8de40671845292eb3c2c67219980a1d73bb8d9a34c196bb5a0016e7cae\",0],[\"555a8579faf59aab57c9651baecf8e3e104ca5546d626271a9aa364ae1d15898\",0],[\"6cb1d37b34c8c473e5b63c4196572c92a4a8b2a4542a2523cf62bd3f6b4f1b85\",1],[\"87a258a0eb393ca8d6106fda633591d9344c5a1e04fe1ab4cad5551d4d186236\",1],[\"93e555d25e76b64b54aaf62d21df8b89f66198e8b2d280c05bccdb91fe6ac1c0\",1],[\"a2a50710c6dee8d53853643b33931b1ffec4a5bf17b82c8fbbbb351ffbb0e048\",1],[\"a982c1d6dc861622bcdb3834bbb9cb6b9493ea031f99987d14590f9bfaf6474e\",1],[\"b670d86433b7c64a1039f8656173f4178fb8bbe44398f60d8e7b12bf1ecb0ae6\",1],[\"b71e8f9aacc758ccc7e695b1d7e4ee3e8c401204f94eb91008067f7eb76910e8\",0],[\"d6b128031cb6ce2f6876303e0989f474b289ec1ab454e5dea6dbebca6513e26a\",1],[\"df2730ef27e1fc6d1a86fb344d0c83bdba85ea68e45fbd50e1dc782f5553f3ca\",0],[\"e011d6a50e904485a8def759176ba44bf24735188a955a039a334a84dcccabee\",0],[\"e5043bc4f4310c84c248849e6dfd5552aec60ee82602e8ccab1c3fe9052f622c\",0],[\"ea66848b3b63c07ca78a0dd22e2277411c8cf9a1f99009a84569fd4e9bb31bd2\",0],[\"ec49505c21f746b74c798709ea3a1b564c62173e3b23a987553ea4d561a292b6\",0]]]]\n",
+    "scorer": "[194559,\"out\",[\"ready\",\"scorer\",3,{\"cpu.max\":\"25000 100000\",\"memory.max\":\"2147483648\",\"memory.swap.max\":\"0\",\"pids.max\":\"256\"},{\"memory.peak\":14979072,\"memory.swap.peak\":0,\"nr_periods\":2,\"nr_throttled\":1,\"pids.peak\":1,\"throttled_usec\":65924,\"usage_usec\":36754}]]\n[4981273,\"in\",[\"start\",3]]\n[5422512,\"out\",[\"batch\",[[\"3cdcf12e010acd22a907e04098d4b97f6c52ae97c3dcb9ccb7ec4af5c2506149\",1],[\"3dc4da8de40671845292eb3c2c67219980a1d73bb8d9a34c196bb5a0016e7cae\",0],[\"555a8579faf59aab57c9651baecf8e3e104ca5546d626271a9aa364ae1d15898\",0],[\"6cb1d37b34c8c473e5b63c4196572c92a4a8b2a4542a2523cf62bd3f6b4f1b85\",1],[\"87a258a0eb393ca8d6106fda633591d9344c5a1e04fe1ab4cad5551d4d186236\",1],[\"93e555d25e76b64b54aaf62d21df8b89f66198e8b2d280c05bccdb91fe6ac1c0\",1],[\"a2a50710c6dee8d53853643b33931b1ffec4a5bf17b82c8fbbbb351ffbb0e048\",1],[\"a982c1d6dc861622bcdb3834bbb9cb6b9493ea031f99987d14590f9bfaf6474e\",1],[\"b670d86433b7c64a1039f8656173f4178fb8bbe44398f60d8e7b12bf1ecb0ae6\",1],[\"b71e8f9aacc758ccc7e695b1d7e4ee3e8c401204f94eb91008067f7eb76910e8\",0],[\"d6b128031cb6ce2f6876303e0989f474b289ec1ab454e5dea6dbebca6513e26a\",1],[\"df2730ef27e1fc6d1a86fb344d0c83bdba85ea68e45fbd50e1dc782f5553f3ca\",0],[\"e011d6a50e904485a8def759176ba44bf24735188a955a039a334a84dcccabee\",0],[\"e5043bc4f4310c84c248849e6dfd5552aec60ee82602e8ccab1c3fe9052f622c\",0],[\"ea66848b3b63c07ca78a0dd22e2277411c8cf9a1f99009a84569fd4e9bb31bd2\",0],[\"ec49505c21f746b74c798709ea3a1b564c62173e3b23a987553ea4d561a292b6\",0]]]]\n"
+  }
+}
