@@ -136,7 +136,7 @@ pub fn freeze_terminal_cell_from_owner_v1(
     mut profile: TerminalCellProfileV1,
     now: u64,
 ) -> Result<FrozenTerminalCellV1, TerminalCellError> {
-    owner.revalidate_trust_at(now)?;
+    owner.ensure_current_trust(now)?;
     // Each supported episode needs a decision and an outcome. Check this
     // necessary support budget before owner materialization or sorting.
     if dataset.snapshot.objective_digest != profile.objective_digest
@@ -300,7 +300,7 @@ pub(super) fn fit_terminal_cell_at(
     now: u64,
     mut effective_now: impl FnMut() -> Result<u64, TerminalCellError>,
 ) -> Result<(TabularOperatorArtifactV1, u64), TerminalCellError> {
-    owner.revalidate_trust_at(now)?;
+    owner.ensure_current_trust(now)?;
     if now < frozen.frozen_at {
         return Err(TerminalCellError::Unsupported(
             "fit predates dataset freeze",
@@ -315,12 +315,12 @@ pub(super) fn fit_terminal_cell_at(
     if finished_at < now {
         return Err(TerminalCellError::ClockRegression);
     }
-    owner.revalidate_trust_at(finished_at)?;
+    owner.ensure_current_trust(finished_at)?;
     owner.revalidate_dataset_snapshot(&frozen.dataset, finished_at)?;
     let final_at = effective_now()?;
     if final_at < finished_at {
         return Err(TerminalCellError::ClockRegression);
     }
-    owner.revalidate_trust_at(final_at)?;
+    owner.ensure_current_trust(final_at)?;
     Ok((artifact, final_at))
 }

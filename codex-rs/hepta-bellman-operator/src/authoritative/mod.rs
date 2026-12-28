@@ -93,6 +93,8 @@ pub use legacy::validate_tabular_artifact_v1;
 // but ordinary dependencies must not be able to call them directly and bypass
 // opaque single-use capabilities.
 #[cfg(not(feature = "qualification-unverified-input"))]
+pub(crate) use legacy::tabular_training_signing_payload_v2;
+#[cfg(not(feature = "qualification-unverified-input"))]
 pub(crate) use legacy::verify_tabular_operator_plan_v3;
 #[cfg(not(feature = "qualification-unverified-input"))]
 pub(crate) use legacy::verify_world_model_dataset_v3;

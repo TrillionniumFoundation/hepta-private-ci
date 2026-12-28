@@ -17,6 +17,11 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+/// Owner-qualified, versioned training and selected-use protocols. Its default
+/// surface requires opaque admitted capabilities; root pure/joint APIs remain
+/// available for their existing advisory and qualification callers.
+pub mod authoritative;
+
 mod authenticated;
 mod dataset_bound;
 mod final_use;

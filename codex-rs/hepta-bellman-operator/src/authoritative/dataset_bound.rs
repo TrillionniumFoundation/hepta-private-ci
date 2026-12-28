@@ -352,7 +352,7 @@ impl OwnerAdmission<'_> {
             return Err(OperatorDatasetBindingError::ClockRegression);
         }
         self.owner
-            .revalidate_trust_at(now)
+            .ensure_current_trust(now)
             .map_err(|error| owner_failure(OwnerDatasetOperationV1::RevalidateTrust, error))?;
         let plan = DatasetFreezePlanV2 {
             snapshot_id: self.receipt.snapshot.snapshot_id.clone(),

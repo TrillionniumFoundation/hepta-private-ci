@@ -75,7 +75,6 @@ pub use dataset_bound::fit_tabular_operator_verified_v3;
 pub use dataset_bound::fit_transition_model_verified_v2;
 #[cfg(feature = "qualification-unverified-input")]
 pub use dataset_bound::fit_transition_model_verified_v3;
-#[cfg(feature = "qualification-unverified-input")]
 pub use dataset_bound::tabular_training_signing_payload_v2;
 #[cfg(feature = "qualification-unverified-input")]
 pub use dataset_bound::verify_tabular_operator_plan_v2;

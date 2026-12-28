@@ -45,8 +45,8 @@ fn terminal_owner_training_revalidates_distribution_at_prepare_verify_and_fit() 
             frozen.clone(),
             90_000_000
         ),
-        Err(crate::authoritative::TerminalCellError::TrustDistribution(
-            LearningTrustDistributionError::DistributionWindow
+        Err(crate::authoritative::TerminalCellError::Ledger(
+            ProductionLedgerError::Binding("learning trust is not current")
         ))
     ));
     assert!(matches!(
@@ -56,8 +56,8 @@ fn terminal_owner_training_revalidates_distribution_at_prepare_verify_and_fit() 
             89_000_000,
             || Ok(90_000_000)
         ),
-        Err(crate::authoritative::TerminalCellError::TrustDistribution(
-            LearningTrustDistributionError::DistributionWindow
+        Err(crate::authoritative::TerminalCellError::Ledger(
+            ProductionLedgerError::Binding("learning trust is not current")
         ))
     ));
     assert!(matches!(
@@ -97,15 +97,15 @@ fn terminal_owner_training_revalidates_distribution_at_prepare_verify_and_fit() 
                     89_000_000,
                     || Ok(90_000_000)
                 ),
-                Err(crate::authoritative::TerminalCellError::TrustDistribution(
-                    LearningTrustDistributionError::DistributionWindow
+                Err(crate::authoritative::TerminalCellError::Ledger(
+                    ProductionLedgerError::Binding("learning trust is not current")
                 ))
             ));
         } else {
             assert!(matches!(
                 verified,
-                Err(crate::authoritative::TerminalCellError::TrustDistribution(
-                    LearningTrustDistributionError::DistributionWindow
+                Err(crate::authoritative::TerminalCellError::Ledger(
+                    ProductionLedgerError::Binding("learning trust is not current")
                 ))
             ));
         }
@@ -118,8 +118,8 @@ fn terminal_owner_training_revalidates_distribution_at_prepare_verify_and_fit() 
             &freeze,
             90_000_000
         ),
-        Err(crate::authoritative::TerminalCellError::TrustDistribution(
-            LearningTrustDistributionError::DistributionWindow
+        Err(crate::authoritative::TerminalCellError::Ledger(
+            ProductionLedgerError::Binding("learning trust is not current")
         ))
     ));
 }

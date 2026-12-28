@@ -68,7 +68,7 @@ fn tabular_issuance_revalidates_root_and_evidence_after_owner_verification() {
                 ))
             )),
             _ => assert!(matches!(result,
-                Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "DistributionWindow")),
+                Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "Binding(\"learning trust is not current\")")),
         }
     }
     let (request, row) = tabular_request(&fixture, &receipt);

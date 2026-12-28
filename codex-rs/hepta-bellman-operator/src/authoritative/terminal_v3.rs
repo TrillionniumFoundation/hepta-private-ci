@@ -169,13 +169,13 @@ pub(super) fn fit_terminal_cell_verified_at(
     if final_at < finished_at {
         return Err(TerminalCellError::ClockRegression);
     }
-    verified.prepared.owner.revalidate_trust_at(final_at)?;
+    verified.prepared.owner.ensure_current_trust(final_at)?;
     let verifier = verified.prepared.owner.verifier();
-    verifier
-        .revalidate(&evaluator, final_at)
+    evaluator
+        .revalidate_current(verifier, final_at)
         .map_err(TerminalCellError::SignedEvidence)?;
-    verifier
-        .revalidate(&observer, final_at)
+    observer
+        .revalidate_current(verifier, final_at)
         .map_err(TerminalCellError::SignedEvidence)?;
     Ok(artifact)
 }
@@ -194,7 +194,7 @@ fn verify_freeze(
     evidence: &SignedLearningEvidenceV1,
     now: u64,
 ) -> Result<(), TerminalCellError> {
-    owner.revalidate_trust_at(now)?;
+    owner.ensure_current_trust(now)?;
     let expected = owner.freeze_dataset(freeze_plan(dataset), evidence, now)?;
     if expected != *dataset {
         return Err(TerminalCellError::Unsupported(

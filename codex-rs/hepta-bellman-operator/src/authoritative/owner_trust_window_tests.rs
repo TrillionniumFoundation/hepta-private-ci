@@ -210,14 +210,14 @@ fn tabular_distribution_expiry_blocks_effective_publication_with_valid_signature
             assert!(result.is_ok());
         } else {
             assert!(
-                matches!(result, Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "DistributionWindow")
+                matches!(result, Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "Binding(\"learning trust is not current\")")
             );
         }
     }
     let (request, row) = tabular_request(&fixture, &receipt);
     let (_, expired) = fence_and_witness(&receipt, /*observed_at*/ 90);
     assert!(
-        matches!(crate::authoritative::issue_tabular_final_use_capability_v1(&fixture.owner, &receipt, &freeze, &row, request, fence, crate::authoritative::WorkControlV1::new(), &expired), Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "DistributionWindow")
+        matches!(crate::authoritative::issue_tabular_final_use_capability_v1(&fixture.owner, &receipt, &freeze, &row, request, fence, crate::authoritative::WorkControlV1::new(), &expired), Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "Binding(\"learning trust is not current\")")
     );
 }
 
@@ -256,7 +256,7 @@ fn world_distribution_expiry_blocks_effective_publication_with_valid_signatures(
             assert!(result.is_ok());
         } else {
             assert!(
-                matches!(result, Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "DistributionWindow")
+                matches!(result, Err(crate::authoritative::FinalUseErrorV1::OwnerState(reason)) if reason == "Binding(\"learning trust is not current\")")
             );
         }
     }

@@ -50,14 +50,16 @@ impl<'a> IssuedEvidenceV1<'a> {
         self.meter.consume(2)?;
         let now = super::learning_millis(now)?;
         self.owner
-            .revalidate_trust_at(now)
+            .ensure_current_trust(now)
             .map_err(|error| FinalUseErrorV1::OwnerState(error.to_string()))?;
         let verifier = self.owner.verifier();
-        verifier
-            .revalidate(&self.evidence.0, now)
+        self.evidence
+            .0
+            .revalidate_current(verifier, now)
             .map_err(OperatorDatasetBindingError::SignedEvidence)?;
-        verifier
-            .revalidate(&self.evidence.1, now)
+        self.evidence
+            .1
+            .revalidate_current(verifier, now)
             .map_err(OperatorDatasetBindingError::SignedEvidence)?;
         verify_signed_independent_roles_v1(&self.evidence.0, &self.evidence.1, now)
             .map_err(OperatorDatasetBindingError::SignedEvidence)?;

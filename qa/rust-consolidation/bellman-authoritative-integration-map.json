@@ -1,0 +1,1952 @@
+{
+  "base": "a4ac4f0028",
+  "source_inventory_snapshot": "01bb2e01a01244166baf5cdd86864d0043061693",
+  "donor_merge": "0fc372b25f383d25154414779d0cb57e5d0159d9",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/admission.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "OperatorAdmissionStageV1",
+        "OperatorFailureScopeV1",
+        "OperatorRecoveryActionV1",
+        "OperatorFailureDispositionV1",
+        "ClassifyOperatorAdmissionFailure"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/authenticated.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "SignedOperatorEvidenceV2",
+        "AuthenticatedApplicabilityAdmissionV2",
+        "AuthenticatedOperatorRegularityAdmissionV2",
+        "validate_applicability_with_signed_evidence_v2",
+        "admit_operator_regularity_with_signed_evidence_v2",
+        "AuthenticatedOperatorError"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/authenticated_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/authenticated_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/authoritative_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/budget.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "OperatorResourceBudgetV1",
+        "WorkControlV1",
+        "FitContextV1",
+        "with_fit_context_v1",
+        "with_work_control_v1",
+        "OperatorResourceKindV1",
+        "OperatorWorkErrorV1",
+        "OperatorWorkSnapshotV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "MAX_SIGNED_OPERATOR_ROWS",
+        "VerifiedTabularOperatorPlanV2",
+        "VerifiedTabularOperatorPlanV3",
+        "VerifiedWorldModelDatasetV2",
+        "VerifiedWorldModelDatasetV3",
+        "verify_tabular_operator_plan_v2",
+        "fit_tabular_operator_verified_v2",
+        "verify_tabular_operator_plan_v3",
+        "fit_tabular_operator_verified_v3",
+        "verify_world_model_dataset_v2",
+        "verify_world_model_dataset_v3",
+        "fit_transition_model_verified_v2",
+        "fit_transition_model_verified_v3",
+        "OwnerDatasetOperationV1",
+        "OwnerDatasetFailureV1",
+        "OperatorDatasetBindingError"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/dataset_bound_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/final_use.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "FinalUseFenceV1",
+        "FinalUseWitnessV1",
+        "SelectionCurrentnessV1",
+        "FinalUseErrorV1",
+        "TabularTrainingRequestV1",
+        "WorldModelTrainingRequestV1",
+        "FinalUseTabularCapabilityV1",
+        "FinalUseWorldModelCapabilityV1",
+        "issue_tabular_final_use_capability_v1",
+        "issue_world_model_final_use_capability_v1",
+        "FinalUseTabularCandidateV1",
+        "OpaquePinnedTabularArtifactV1",
+        "FinalUseWorldModelCandidateV1",
+        "OpaquePinnedWorldModelV1",
+        "fit_tabular_final_use_v1",
+        "fit_world_model_final_use_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_clock.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_hardening.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "FinalUseTabularCapabilityV1",
+        "FinalUseWorldModelCapabilityV1",
+        "issue_tabular_final_use_capability_v1",
+        "issue_world_model_final_use_capability_v1",
+        "fit_tabular_final_use_v1",
+        "fit_world_model_final_use_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_issued.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_publication.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "TabularCandidatePublicationViewV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_request_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_selected.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "SelectedTabularOperatorV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_selected_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/final_use_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/learned.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "TabularOperatorSampleV1",
+        "TabularOperatorPlanV1",
+        "TabularOperatorCellV1",
+        "TabularOperatorArtifactV1",
+        "TabularOperatorPredictionV1",
+        "LearnedOperatorError",
+        "fit_tabular_operator",
+        "predict_tabular_operator"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/learned_strict.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "fit_tabular_operator_strict_v2",
+        "predict_tabular_operator_indexed_v2",
+        "StrictLearnedOperatorError"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/learned_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/learned_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/lib.rs",
+      "prior_literal_reachable": false,
+      "classification": "alternate_entrypoint",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "Transition",
+        "DatasetSnapshot",
+        "TrainingRequest",
+        "BellmanTarget",
+        "RegularityProfile",
+        "BellmanOperatorArtifact",
+        "Error",
+        "build_targets",
+        "train"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/lib_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/lib_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/loaded.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "TABULAR_ARTIFACT_SCHEMA_V1",
+        "TABULAR_PAYLOAD_SCHEMA_V1",
+        "TabularPayloadPinV1",
+        "TabularPayloadPinV2",
+        "TabularPayloadError",
+        "LoadedTabularOperatorV1",
+        "ValidatedTabularOperatorV1",
+        "validate_tabular_artifact_v1",
+        "LoadedTabularOperatorV2",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/loaded_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/mod.rs",
+      "prior_literal_reachable": false,
+      "classification": "alternate_entrypoint",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_capability_issuance_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_dataset_expiry_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_dataset_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_real_clock_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_terminal.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "TerminalCellProfileV1",
+        "FrozenTerminalCellV1",
+        "TerminalCellError",
+        "freeze_terminal_cell_from_owner_v1",
+        "fit_terminal_cell_from_owner_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_terminal_trust_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/owner_trust_window_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/profiles.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/profiles.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "OperatorProfileErrorV1",
+        "TrainingProfileV1",
+        "WorldModelProfileV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/reference.rs",
+      "prior_literal_reachable": false,
+      "classification": "exact_existing_source",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/reference.rs",
+      "exact_equal": true,
+      "public_declarations": [
+        "ApplicabilityDecisionV1",
+        "OperatorApplicabilityCertificateV1",
+        "validate_applicability_certificate",
+        "SensorPointV1",
+        "SensorCoreDesignV1",
+        "OperatorSensorCoreManifestV1",
+        "build_sensor_core",
+        "BellmanReferenceCellV1",
+        "BellmanReferencePlanV1",
+        "BellmanReferenceTargetV1",
+        "GreedyReferenceActionV1",
+        "BellmanReferenceReceiptV1",
+        "evaluate_bellman_reference",
+        "OperatorErrorComponentV1",
+        "OperatorRegularityAssessmentV1",
+        "OperatorRegularityAdmissionV1",
+        "admit_operator_regularity",
+        "OperatorClosureError"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/reference_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/reference_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/row_commitment.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "tabular_training_signing_payload_v2",
+        "world_model_training_signing_payload_v2"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/sensor_core_qualification.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "SensorCoreSelectionModeV1",
+        "QualifiedSensorCoreBuildReceiptV1",
+        "build_sensor_core_qualified_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/sensor_core_v2.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "SensorCoreExecutionProfileV2",
+        "OperatorSensorCoreBuildReceiptV2",
+        "SensorCoreBuildErrorV2",
+        "build_sensor_core_v2"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/tabular_v2.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "TabularFitReceiptV2",
+        "BudgetedTabularFitErrorV2",
+        "fit_tabular_operator_bounded_v2"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/terminal_v3.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "PreparedTerminalCellV3",
+        "VerifiedTerminalCellV3",
+        "prepare_terminal_cell_from_owner_v3",
+        "fit_terminal_cell_verified_v3"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/training_preflight.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "preflight_signed_tabular_v3"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/world_model.rs",
+      "prior_literal_reachable": false,
+      "classification": "divergent_existing_module",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+      "exact_equal": false,
+      "public_declarations": [
+        "WorldModelSampleV1",
+        "TransitionBranchV1",
+        "TransitionEstimateV1",
+        "TabularWorldModelV1",
+        "WorldModelPredictionV1",
+        "WorldModelError",
+        "fit_transition_model",
+        "predict_transition"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/world_model_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": "codex-rs/hepta-bellman-operator/src/world_model_tests.rs",
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/world_model_v2.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": [
+        "WORLD_MODEL_ARTIFACT_SCHEMA_V2",
+        "WorldModelPlanV2",
+        "TransitionBranchV2",
+        "TransitionEstimateV2",
+        "WorldModelArtifactV2",
+        "WorldModelUsePinV2",
+        "WorldModelPredictionV2",
+        "WorldModelV2Error",
+        "fit_world_model_v2",
+        "predict_world_model_v2"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/world_model_v2_integrity.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/world_model_v2_memory.rs",
+      "prior_literal_reachable": false,
+      "classification": "unique_unrooted_module",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/authoritative/world_model_v2_tests.rs",
+      "prior_literal_reachable": false,
+      "classification": "unrooted_regression_suite",
+      "counterpart": null,
+      "exact_equal": false,
+      "public_declarations": []
+    }
+  ],
+  "public_exports": [
+    {
+      "symbol": "ApplicabilityDecisionV1",
+      "source": "legacy::ApplicabilityDecisionV1",
+      "line": 16,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "AuthenticatedApplicabilityAdmissionV2",
+      "source": "legacy::AuthenticatedApplicabilityAdmissionV2",
+      "line": 17,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "AuthenticatedOperatorError",
+      "source": "legacy::AuthenticatedOperatorError",
+      "line": 18,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "AuthenticatedOperatorRegularityAdmissionV2",
+      "source": "legacy::AuthenticatedOperatorRegularityAdmissionV2",
+      "line": 19,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BellmanOperatorArtifact",
+      "source": "legacy::BellmanOperatorArtifact",
+      "line": 20,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BellmanReferenceCellV1",
+      "source": "legacy::BellmanReferenceCellV1",
+      "line": 21,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BellmanReferencePlanV1",
+      "source": "legacy::BellmanReferencePlanV1",
+      "line": 22,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BellmanReferenceReceiptV1",
+      "source": "legacy::BellmanReferenceReceiptV1",
+      "line": 23,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BellmanReferenceTargetV1",
+      "source": "legacy::BellmanReferenceTargetV1",
+      "line": 24,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BellmanTarget",
+      "source": "legacy::BellmanTarget",
+      "line": 25,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "ClassifyOperatorAdmissionFailure",
+      "source": "legacy::ClassifyOperatorAdmissionFailure",
+      "line": 26,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "DatasetSnapshot",
+      "source": "legacy::DatasetSnapshot",
+      "line": 27,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "Error",
+      "source": "legacy::Error",
+      "line": 28,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FrozenTerminalCellV1",
+      "source": "legacy::FrozenTerminalCellV1",
+      "line": 29,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "GreedyReferenceActionV1",
+      "source": "legacy::GreedyReferenceActionV1",
+      "line": 30,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "LearnedOperatorError",
+      "source": "legacy::LearnedOperatorError",
+      "line": 31,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "LoadedTabularOperatorV1",
+      "source": "legacy::LoadedTabularOperatorV1",
+      "line": 32,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "LoadedTabularOperatorV2",
+      "source": "legacy::LoadedTabularOperatorV2",
+      "line": 33,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "MAX_SIGNED_OPERATOR_ROWS",
+      "source": "legacy::MAX_SIGNED_OPERATOR_ROWS",
+      "line": 34,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorAdmissionStageV1",
+      "source": "legacy::OperatorAdmissionStageV1",
+      "line": 35,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorApplicabilityCertificateV1",
+      "source": "legacy::OperatorApplicabilityCertificateV1",
+      "line": 36,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorClosureError",
+      "source": "legacy::OperatorClosureError",
+      "line": 37,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorDatasetBindingError",
+      "source": "legacy::OperatorDatasetBindingError",
+      "line": 38,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorErrorComponentV1",
+      "source": "legacy::OperatorErrorComponentV1",
+      "line": 39,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorFailureDispositionV1",
+      "source": "legacy::OperatorFailureDispositionV1",
+      "line": 40,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorFailureScopeV1",
+      "source": "legacy::OperatorFailureScopeV1",
+      "line": 41,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorRecoveryActionV1",
+      "source": "legacy::OperatorRecoveryActionV1",
+      "line": 42,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorRegularityAdmissionV1",
+      "source": "legacy::OperatorRegularityAdmissionV1",
+      "line": 43,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorRegularityAssessmentV1",
+      "source": "legacy::OperatorRegularityAssessmentV1",
+      "line": 44,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorSensorCoreManifestV1",
+      "source": "legacy::OperatorSensorCoreManifestV1",
+      "line": 45,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OwnerDatasetFailureV1",
+      "source": "legacy::OwnerDatasetFailureV1",
+      "line": 46,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OwnerDatasetOperationV1",
+      "source": "legacy::OwnerDatasetOperationV1",
+      "line": 47,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "PreparedTerminalCellV3",
+      "source": "legacy::PreparedTerminalCellV3",
+      "line": 48,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "RegularityProfile",
+      "source": "legacy::RegularityProfile",
+      "line": 49,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SensorCoreDesignV1",
+      "source": "legacy::SensorCoreDesignV1",
+      "line": 50,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SensorPointV1",
+      "source": "legacy::SensorPointV1",
+      "line": 51,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SignedOperatorEvidenceV2",
+      "source": "legacy::SignedOperatorEvidenceV2",
+      "line": 52,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "StrictLearnedOperatorError",
+      "source": "legacy::StrictLearnedOperatorError",
+      "line": 53,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TABULAR_ARTIFACT_SCHEMA_V1",
+      "source": "legacy::TABULAR_ARTIFACT_SCHEMA_V1",
+      "line": 54,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TABULAR_PAYLOAD_SCHEMA_V1",
+      "source": "legacy::TABULAR_PAYLOAD_SCHEMA_V1",
+      "line": 55,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularOperatorArtifactV1",
+      "source": "legacy::TabularOperatorArtifactV1",
+      "line": 56,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularOperatorCellV1",
+      "source": "legacy::TabularOperatorCellV1",
+      "line": 57,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularOperatorPlanV1",
+      "source": "legacy::TabularOperatorPlanV1",
+      "line": 58,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularOperatorPredictionV1",
+      "source": "legacy::TabularOperatorPredictionV1",
+      "line": 59,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularOperatorSampleV1",
+      "source": "legacy::TabularOperatorSampleV1",
+      "line": 60,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularPayloadError",
+      "source": "legacy::TabularPayloadError",
+      "line": 61,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularPayloadPinV1",
+      "source": "legacy::TabularPayloadPinV1",
+      "line": 62,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularPayloadPinV2",
+      "source": "legacy::TabularPayloadPinV2",
+      "line": 63,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularWorldModelV1",
+      "source": "legacy::TabularWorldModelV1",
+      "line": 64,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TerminalCellError",
+      "source": "legacy::TerminalCellError",
+      "line": 65,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TerminalCellProfileV1",
+      "source": "legacy::TerminalCellProfileV1",
+      "line": 66,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TrainingRequest",
+      "source": "legacy::TrainingRequest",
+      "line": 67,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "Transition",
+      "source": "legacy::Transition",
+      "line": 68,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TransitionBranchV1",
+      "source": "legacy::TransitionBranchV1",
+      "line": 69,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TransitionEstimateV1",
+      "source": "legacy::TransitionEstimateV1",
+      "line": 70,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "ValidatedTabularOperatorV1",
+      "source": "legacy::ValidatedTabularOperatorV1",
+      "line": 71,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "VerifiedTerminalCellV3",
+      "source": "legacy::VerifiedTerminalCellV3",
+      "line": 72,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorldModelError",
+      "source": "legacy::WorldModelError",
+      "line": 73,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorldModelPredictionV1",
+      "source": "legacy::WorldModelPredictionV1",
+      "line": 74,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorldModelSampleV1",
+      "source": "legacy::WorldModelSampleV1",
+      "line": 75,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "admit_operator_regularity",
+      "source": "legacy::admit_operator_regularity",
+      "line": 76,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "admit_operator_regularity_with_signed_evidence_v2",
+      "source": "legacy::admit_operator_regularity_with_signed_evidence_v2",
+      "line": 77,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "build_sensor_core",
+      "source": "legacy::build_sensor_core",
+      "line": 78,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "build_targets",
+      "source": "legacy::build_targets",
+      "line": 79,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "encode_tabular_payload_v1",
+      "source": "legacy::encode_tabular_payload_v1",
+      "line": 80,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "evaluate_bellman_reference",
+      "source": "legacy::evaluate_bellman_reference",
+      "line": 81,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "fit_terminal_cell_from_owner_v1",
+      "source": "legacy::fit_terminal_cell_from_owner_v1",
+      "line": 82,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "fit_terminal_cell_verified_v3",
+      "source": "legacy::fit_terminal_cell_verified_v3",
+      "line": 83,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "freeze_terminal_cell_from_owner_v1",
+      "source": "legacy::freeze_terminal_cell_from_owner_v1",
+      "line": 84,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "preflight_signed_tabular_v3",
+      "source": "legacy::preflight_signed_tabular_v3",
+      "line": 85,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "prepare_terminal_cell_from_owner_v3",
+      "source": "legacy::prepare_terminal_cell_from_owner_v3",
+      "line": 86,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "validate_applicability_certificate",
+      "source": "legacy::validate_applicability_certificate",
+      "line": 87,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "validate_applicability_with_signed_evidence_v2",
+      "source": "legacy::validate_applicability_with_signed_evidence_v2",
+      "line": 88,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "validate_tabular_artifact_v1",
+      "source": "legacy::validate_tabular_artifact_v1",
+      "line": 90,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FitContextV1",
+      "source": "budget::FitContextV1",
+      "line": 105,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorResourceBudgetV1",
+      "source": "budget::OperatorResourceBudgetV1",
+      "line": 106,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorResourceKindV1",
+      "source": "budget::OperatorResourceKindV1",
+      "line": 107,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorWorkErrorV1",
+      "source": "budget::OperatorWorkErrorV1",
+      "line": 108,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorWorkSnapshotV1",
+      "source": "budget::OperatorWorkSnapshotV1",
+      "line": 110,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorkControlV1",
+      "source": "budget::WorkControlV1",
+      "line": 111,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "with_fit_context_v1",
+      "source": "budget::with_fit_context_v1",
+      "line": 116,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "with_work_control_v1",
+      "source": "budget::with_work_control_v1",
+      "line": 117,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorProfileErrorV1",
+      "source": "profiles::OperatorProfileErrorV1",
+      "line": 120,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TrainingProfileV1",
+      "source": "profiles::TrainingProfileV1",
+      "line": 121,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorldModelProfileV1",
+      "source": "profiles::WorldModelProfileV1",
+      "line": 122,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OperatorSensorCoreBuildReceiptV2",
+      "source": "sensor_core_v2::OperatorSensorCoreBuildReceiptV2",
+      "line": 125,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SensorCoreBuildErrorV2",
+      "source": "sensor_core_v2::SensorCoreBuildErrorV2",
+      "line": 126,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SensorCoreExecutionProfileV2",
+      "source": "sensor_core_v2::SensorCoreExecutionProfileV2",
+      "line": 127,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "build_sensor_core_v2",
+      "source": "sensor_core_v2::build_sensor_core_v2",
+      "line": 128,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "QualifiedSensorCoreBuildReceiptV1",
+      "source": "sensor_core_qualification::QualifiedSensorCoreBuildReceiptV1",
+      "line": 131,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SensorCoreSelectionModeV1",
+      "source": "sensor_core_qualification::SensorCoreSelectionModeV1",
+      "line": 132,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "build_sensor_core_qualified_v1",
+      "source": "sensor_core_qualification::build_sensor_core_qualified_v1",
+      "line": 133,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "BudgetedTabularFitErrorV2",
+      "source": "tabular_v2::BudgetedTabularFitErrorV2",
+      "line": 136,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularFitReceiptV2",
+      "source": "tabular_v2::TabularFitReceiptV2",
+      "line": 138,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_tabular_operator_bounded_v2",
+      "source": "tabular_v2::fit_tabular_operator_bounded_v2",
+      "line": 140,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "TransitionBranchV2",
+      "source": "world_model_v2::TransitionBranchV2",
+      "line": 143,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TransitionEstimateV2",
+      "source": "world_model_v2::TransitionEstimateV2",
+      "line": 145,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "WORLD_MODEL_ARTIFACT_SCHEMA_V2",
+      "source": "world_model_v2::WORLD_MODEL_ARTIFACT_SCHEMA_V2",
+      "line": 147,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "WorldModelArtifactV2",
+      "source": "world_model_v2::WorldModelArtifactV2",
+      "line": 149,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "WorldModelPlanV2",
+      "source": "world_model_v2::WorldModelPlanV2",
+      "line": 151,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "WorldModelPredictionV2",
+      "source": "world_model_v2::WorldModelPredictionV2",
+      "line": 152,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorldModelUsePinV2",
+      "source": "world_model_v2::WorldModelUsePinV2",
+      "line": 154,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "WorldModelV2Error",
+      "source": "world_model_v2::WorldModelV2Error",
+      "line": 155,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "fit_world_model_v2",
+      "source": "world_model_v2::fit_world_model_v2",
+      "line": 157,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "predict_world_model_v2",
+      "source": "world_model_v2::predict_world_model_v2",
+      "line": 159,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "VerifiedTabularOperatorPlanV2",
+      "source": "compatibility::VerifiedTabularOperatorPlanV2",
+      "line": 202,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "VerifiedTabularOperatorPlanV3",
+      "source": "compatibility::VerifiedTabularOperatorPlanV3",
+      "line": 204,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "VerifiedWorldModelDatasetV2",
+      "source": "compatibility::VerifiedWorldModelDatasetV2",
+      "line": 206,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "VerifiedWorldModelDatasetV3",
+      "source": "compatibility::VerifiedWorldModelDatasetV3",
+      "line": 208,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_tabular_operator",
+      "source": "compatibility::fit_tabular_operator",
+      "line": 210,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_tabular_operator_strict_v2",
+      "source": "compatibility::fit_tabular_operator_strict_v2",
+      "line": 212,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_tabular_operator_verified_v2",
+      "source": "compatibility::fit_tabular_operator_verified_v2",
+      "line": 214,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_tabular_operator_verified_v3",
+      "source": "compatibility::fit_tabular_operator_verified_v3",
+      "line": 216,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_transition_model",
+      "source": "compatibility::fit_transition_model",
+      "line": 218,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_transition_model_verified_v2",
+      "source": "compatibility::fit_transition_model_verified_v2",
+      "line": 220,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "fit_transition_model_verified_v3",
+      "source": "compatibility::fit_transition_model_verified_v3",
+      "line": 222,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "predict_tabular_operator",
+      "source": "compatibility::predict_tabular_operator",
+      "line": 224,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "predict_tabular_operator_indexed_v2",
+      "source": "compatibility::predict_tabular_operator_indexed_v2",
+      "line": 226,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "predict_transition",
+      "source": "compatibility::predict_transition",
+      "line": 228,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "tabular_training_signing_payload_v2",
+      "source": "compatibility::tabular_training_signing_payload_v2",
+      "line": 230,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "verify_tabular_operator_plan_v2",
+      "source": "compatibility::verify_tabular_operator_plan_v2",
+      "line": 232,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "verify_tabular_operator_plan_v3",
+      "source": "compatibility::verify_tabular_operator_plan_v3",
+      "line": 234,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "verify_world_model_dataset_v2",
+      "source": "compatibility::verify_world_model_dataset_v2",
+      "line": 236,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "verify_world_model_dataset_v3",
+      "source": "compatibility::verify_world_model_dataset_v3",
+      "line": 238,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "world_model_training_signing_payload_v2",
+      "source": "compatibility::world_model_training_signing_payload_v2",
+      "line": 240,
+      "default": false,
+      "conditions": [
+        "#[cfg(feature = \"qualification-unverified-input\")]"
+      ]
+    },
+    {
+      "symbol": "FinalUseErrorV1",
+      "source": "final_use::FinalUseErrorV1",
+      "line": 243,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FinalUseFenceV1",
+      "source": "final_use::FinalUseFenceV1",
+      "line": 244,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FinalUseTabularCandidateV1",
+      "source": "final_use::FinalUseTabularCandidateV1",
+      "line": 245,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FinalUseWitnessV1",
+      "source": "final_use::FinalUseWitnessV1",
+      "line": 246,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FinalUseWorldModelCandidateV1",
+      "source": "final_use::FinalUseWorldModelCandidateV1",
+      "line": 247,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OpaquePinnedTabularArtifactV1",
+      "source": "final_use::OpaquePinnedTabularArtifactV1",
+      "line": 248,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "OpaquePinnedWorldModelV1",
+      "source": "final_use::OpaquePinnedWorldModelV1",
+      "line": 249,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SelectedTabularOperatorV1",
+      "source": "final_use::SelectedTabularOperatorV1",
+      "line": 250,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "SelectionCurrentnessV1",
+      "source": "final_use::SelectionCurrentnessV1",
+      "line": 251,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularCandidatePublicationViewV1",
+      "source": "final_use::TabularCandidatePublicationViewV1",
+      "line": 252,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "TabularTrainingRequestV1",
+      "source": "final_use::TabularTrainingRequestV1",
+      "line": 253,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "WorldModelTrainingRequestV1",
+      "source": "final_use::WorldModelTrainingRequestV1",
+      "line": 254,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FinalUseTabularCapabilityV1",
+      "source": "final_use_hardening::FinalUseTabularCapabilityV1",
+      "line": 257,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "FinalUseWorldModelCapabilityV1",
+      "source": "final_use_hardening::FinalUseWorldModelCapabilityV1",
+      "line": 258,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "fit_tabular_final_use_v1",
+      "source": "final_use_hardening::fit_tabular_final_use_v1",
+      "line": 259,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "fit_world_model_final_use_v1",
+      "source": "final_use_hardening::fit_world_model_final_use_v1",
+      "line": 260,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "issue_tabular_final_use_capability_v1",
+      "source": "final_use_hardening::issue_tabular_final_use_capability_v1",
+      "line": 261,
+      "default": true,
+      "conditions": []
+    },
+    {
+      "symbol": "issue_world_model_final_use_capability_v1",
+      "source": "final_use_hardening::issue_world_model_final_use_capability_v1",
+      "line": 262,
+      "default": true,
+      "conditions": []
+    }
+  ],
+  "active_consumer_imports": [
+    {
+      "path": "codex-rs/hepta-agent-components/src/lib.rs",
+      "kind": "production_source",
+      "imports": [
+        "*"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_bootstrap.rs",
+      "kind": "production_source",
+      "imports": [
+        "TabularPayloadPinV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TabularOperatorPlanV1",
+        "TabularOperatorSampleV1",
+        "TabularPayloadPinV1",
+        "encode_tabular_payload_v1",
+        "fit_tabular_operator_strict_v2"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_neural_bootstrap.rs",
+      "kind": "production_source",
+      "imports": [
+        "TabularPayloadPinV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "kind": "production_source",
+      "imports": [
+        "LoadedTabularOperatorV1",
+        "TabularPayloadError",
+        "TabularPayloadPinV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TabularOperatorPlanV1",
+        "TabularOperatorSampleV1",
+        "encode_tabular_payload_v1",
+        "fit_tabular_operator_strict_v2"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs",
+      "kind": "production_source",
+      "imports": [
+        "LoadedTabularOperatorV1",
+        "TabularOperatorPredictionV1",
+        "TabularPayloadPinV1",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TerminalCellProfileV1",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_owners.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs",
+      "kind": "production_source",
+      "imports": [
+        "TabularOperatorPredictionV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/joint_portfolio.rs",
+      "kind": "production_source",
+      "imports": [
+        "FrozenJointEntropicTargetV1",
+        "JointActionTableError",
+        "JointEntropicActionTableV1",
+        "JointWorldModelPredictionV1",
+        "JointWorldModelV1",
+        "WorkControlError",
+        "WorkControlV1",
+        "evaluate_joint_action_table_controlled_v1",
+        "predict_joint_transition"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/memory_trainer_process.rs",
+      "kind": "production_source",
+      "imports": [
+        "MemoryTrainingObservationV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/paired_terminal_binding.rs",
+      "kind": "production_source",
+      "imports": [
+        "freeze_terminal_cell_from_owner_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_terminal_owner_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TerminalCellProfileV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_memory_training.rs",
+      "kind": "production_source",
+      "imports": [
+        "FrozenMemoryTrainingV1",
+        "MemoryTensorCandidateV1",
+        "MemoryTrainingError",
+        "MemoryTrainingObservationV1",
+        "MemoryTrainingProfileV1",
+        "MemoryTrainingSourceV1",
+        "finish_memory_training_from_owner_v1",
+        "freeze_memory_training_from_owner_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "kind": "production_source",
+      "imports": [
+        "TabularOperatorArtifactV1",
+        "TerminalCellProfileV1",
+        "encode_tabular_payload_v1",
+        "fit_terminal_cell_from_owner_v1",
+        "freeze_terminal_cell_from_owner_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "kind": "production_source",
+      "imports": [
+        "LoadedTabularOperatorV1",
+        "TabularOperatorArtifactV1",
+        "TabularOperatorPredictionV1",
+        "TabularPayloadPinV1",
+        "TerminalCellError",
+        "TerminalCellProfileV1",
+        "encode_tabular_payload_v1",
+        "fit_terminal_cell_from_owner_v1",
+        "freeze_terminal_cell_from_owner_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_chain_transport_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "kind": "production_source",
+      "imports": [
+        "LoadedTabularOperatorV1",
+        "TabularOperatorArtifactV1",
+        "TabularOperatorPredictionV1",
+        "TabularPayloadError",
+        "TabularPayloadPinV1",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "kind": "production_source",
+      "imports": [
+        "TabularOperatorPredictionV1",
+        "TerminalCellProfileV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TerminalCellProfileV1",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/terminal_learning.rs",
+      "kind": "production_source",
+      "imports": [
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/terminal_learning_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "LoadedTabularOperatorV1",
+        "TabularPayloadPinV1",
+        "TerminalCellProfileV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/terminal_learning_types.rs",
+      "kind": "production_source",
+      "imports": [
+        "TerminalCellProfileV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/generation_plasticity_rejection.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "LoadedTabularOperatorV1",
+        "TabularPayloadPinV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/generation_terminal_owner.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "*"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/joint_portfolio_owner.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "FrozenJointEntropicTargetV1",
+        "WorkControlError",
+        "WorkControlV1",
+        "WorldModelSampleV1",
+        "fit_joint_transition_model"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/reserved_legacy_terminal.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "*"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/decision_replay_training.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TerminalCellProfileV1",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TabularOperatorArtifactV1",
+        "encode_tabular_payload_v1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "*"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/terminal_cell_subset.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "*"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/examples/qualification_performance.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "SensorCoreDesignV1",
+        "SensorPointV1",
+        "TabularOperatorPlanV1",
+        "TabularOperatorSampleV1",
+        "WorkControlV1",
+        "build_sensor_core_controlled_v2",
+        "fit_tabular_operator_strict_controlled_v3"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/tests/final_use_v3.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "FinalUseError",
+        "RuntimeLimitsV1",
+        "TabularOperatorSampleV1",
+        "TrainingProfileV1",
+        "UnboundTabularOperatorPlanV3",
+        "UnboundWorldModelDatasetV3",
+        "WorkControlError",
+        "WorldModelProfileV1",
+        "WorldModelSampleV1",
+        "fit_tabular_operator_verified_v3",
+        "fit_transition_model_verified_v3",
+        "revalidate_tabular_candidate_for_publication_v3",
+        "revalidate_world_model_candidate_for_publication_v3",
+        "verify_tabular_operator_plan_v3",
+        "verify_world_model_dataset_v3"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/learned_runtime.rs",
+      "kind": "production_source",
+      "imports": [
+        "WorldModelPredictionV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/learned_runtime_tests.rs",
+      "kind": "test_or_example",
+      "imports": [
+        "TransitionBranchV1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/lib.rs",
+      "kind": "production_source",
+      "imports": [
+        "WorldModelPredictionV1"
+      ]
+    }
+  ],
+  "contract": "Keep root advisory/pure/joint APIs and original tests. Activate explicit authoritative namespace with default opaque owner-bound capability paths; qualification-unverified-input is nondefault. Do not cross-convert qualified artifacts or synthesize authority.",
+  "validation_status": {
+    "native_tests": "pending: no local Rust/just toolchain",
+    "source_graph": "explicit qualified library module added; original root modules retained",
+    "production_consumers": "existing Agentd type paths preserved; new external test consumes default qualified API"
+  }
+}

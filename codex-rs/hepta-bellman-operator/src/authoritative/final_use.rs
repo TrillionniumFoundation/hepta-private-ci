@@ -337,6 +337,21 @@ impl TabularTrainingRequestV1 {
         })
     }
 
+    /// Canonical bytes for the independently provisioned observer. Preparing
+    /// this payload neither authenticates evidence nor issues a fit capability.
+    pub fn signing_payload(
+        &self,
+        receipt: &DatasetSnapshotReceiptV3,
+        owner: &LedgerWriter,
+    ) -> Result<Vec<u8>, FinalUseErrorV1> {
+        crate::authoritative::tabular_training_signing_payload_v2(
+            &self.plan(receipt),
+            receipt,
+            owner,
+        )
+        .map_err(Into::into)
+    }
+
     fn plan(&self, receipt: &DatasetSnapshotReceiptV3) -> TabularOperatorPlanV1 {
         TabularOperatorPlanV1 {
             artifact_id: self.artifact_id.clone(),
@@ -460,6 +475,17 @@ impl WorldModelTrainingRequestV1 {
             expires_at,
             samples: samples.into_boxed_slice().into_vec(),
         })
+    }
+
+    /// Canonical bytes for the independent observer of these exact rows. This
+    /// produces no verified token and does not admit a caller-authored plan.
+    pub fn signing_payload(
+        &self,
+        receipt: &DatasetSnapshotReceiptV3,
+        owner: &LedgerWriter,
+    ) -> Result<Vec<u8>, FinalUseErrorV1> {
+        world_model_training_signing_payload_v2(&self.model_id, &self.samples, receipt, owner)
+            .map_err(Into::into)
     }
 
     fn plan(
@@ -1141,7 +1167,7 @@ fn validate_temporal_current(
         return Err(FinalUseErrorV1::DeadlineExceeded);
     }
     owner
-        .revalidate_trust_at(learning_millis(now)?)
+        .ensure_current_trust(learning_millis(now)?)
         .map_err(|error| FinalUseErrorV1::OwnerState(error.to_string()))?;
     Ok(())
 }
