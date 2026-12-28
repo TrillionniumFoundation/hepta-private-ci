@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.finite-public-mark.jump-verification.symbolic-cases.v1",
+  "status": "design_only_unexecuted",
+  "numerical_entry": null,
+  "parameter_encoding": "Exact integers/rationals in strings; exp terms remain symbolic. No floating computation was run.",
+  "scope": "Declared small mathematical profiles, not production canonical parameters or natural-model measurements.",
+  "cases": [
+    {
+      "id": "A_missing_jump_multiplier",
+      "purpose": "Distinguish the true jump multiplier from a continuous-only multiplier.",
+      "inputs": {
+        "horizon": "1",
+        "marks": 1,
+        "total_hazard": "1",
+        "per_mark_hazards": [
+          "1 until first Done"
+        ],
+        "stop": "min(first Done, T)",
+        "brownian_diffusion": "0",
+        "driver": "f=lambda*K until Done; 0 after Done",
+        "gross_done": "0",
+        "gross_timeout": "-1",
+        "costs": [
+          "0"
+        ],
+        "candidate_value": "-1 in pending and stopped states"
+      },
+      "profile_admission": {
+        "jump_derivative_ratio": "1",
+        "positive_jump_factor": "2",
+        "admissible": true
+      },
+      "independent_derivation": {
+        "value_ODE": "v_t - 2*v = 0, v(1)=-1",
+        "value": "J=-exp(-2)",
+        "residual": "R=0",
+        "boundary": "xi=-1_{Done}",
+        "multiplier": "Gamma_t=exp(-t) while pending; Gamma_D=2*exp(-D) on Done",
+        "exact_boundary_expectation": "-2*integral_0^1 exp(-2*s) ds = -(1-exp(-2))",
+        "difference": "candidate(0)-J=-1+exp(-2)",
+        "incorrectly_continuous_multiplier": "Gamma=1 predicts -(1-exp(-1))",
+        "unit_mean_multiplier": "E[Gamma_tau]=exp(-2)+2*integral_0^1 exp(-2*s) ds=1"
+      },
+      "future_assertions": [
+        "Admit the positive-factor input under the declared sufficient conditions.",
+        "Verify the ODE solution and independent first-Done density expression agree.",
+        "Verify the continuous-only proposed identity is unequal.",
+        "Do not use tilted Gamma law as the physical failure law."
+      ],
+      "actual": null
+    },
+    {
+      "id": "B_negative_jump_factor_order_reversal",
+      "purpose": "Show bounded/Lipschitz driver alone does not imply comparison with jumps.",
+      "inputs": {
+        "horizon": "1",
+        "marks": 1,
+        "total_hazard": "1",
+        "per_mark_hazards": [
+          "1 until first Done"
+        ],
+        "brownian_diffusion": "0",
+        "driver": "f=-2*lambda*K until Done; 0 after Done",
+        "terminal_low": "-1 on every path",
+        "terminal_high": "-1+1_{Done}",
+        "costs": [
+          "0"
+        ]
+      },
+      "profile_admission": {
+        "jump_derivative_ratio": "-2",
+        "jump_factor": "-1",
+        "admissible": false,
+        "expected_rejection": "strict-positive-multiplier condition"
+      },
+      "independent_derivation": {
+        "terminal_order": "G_high >= G_low on every path",
+        "low_value": "J_low=-1",
+        "high_value_ODE": "v_t+v=0, v(1)=-1",
+        "high_value": "J_high=-exp(1)",
+        "order_reversal": "J_high < J_low",
+        "scope": "Compute this only as an external analytic counterexample, never certify it as satisfying the theorem."
+      },
+      "future_assertions": [
+        "The profile checker must reject the negative jump factor.",
+        "The two terminal values are pathwise ordered.",
+        "The analytic values reverse that order."
+      ],
+      "actual": null
+    },
+    {
+      "id": "C_intensity_score_and_deadline_mass",
+      "purpose": "Show frozen sample-path derivative and mean duration both omit real law effects.",
+      "inputs": {
+        "horizon": "1",
+        "marks": 1,
+        "total_hazard": "theta",
+        "base_theta": "2",
+        "theta_neighborhood": "[3/2,5/2]",
+        "brownian_diffusion": "0",
+        "driver": "0",
+        "terminal_done": "0",
+        "terminal_timeout": "-1",
+        "costs": [
+          "0"
+        ],
+        "common_support": true,
+        "common_canonical_stop": "min(first Done, 1)"
+      },
+      "independent_derivation": {
+        "value": "J(theta)=-exp(-theta)",
+        "derivative": "J'(theta)=exp(-theta)",
+        "fixed_path_terminal_derivative": "0",
+        "predictable_jump_value": "K_t=exp(-theta*(1-t)) while pending",
+        "compensator_expectation": "integral_0^1 exp(-theta*t)*exp(-theta*(1-t)) dt=exp(-theta)",
+        "score": "1_{Done}/theta-min(D,1)",
+        "score_expectation": "E[G*score]=exp(-theta)",
+        "mean_duration_at_base": "1/2",
+        "incorrect_deterministic_done_value": "0",
+        "true_base_value": "-exp(-2)"
+      },
+      "future_assertions": [
+        "Fixed-path derivative alone differs from the analytic law derivative.",
+        "Score and compensator expressions equal the analytic derivative.",
+        "Replacing D by its mean changes timeout mass and the value."
+      ],
+      "actual": null
+    },
+    {
+      "id": "D_future_mark_selector_and_fee_once",
+      "purpose": "Separate predictable action selection from clairvoyant selection and detect double-counted mark fees.",
+      "inputs": {
+        "horizon": "1",
+        "marks": 2,
+        "total_hazard": "1",
+        "per_mark_hazards": [
+          "1/2",
+          "1/2"
+        ],
+        "brownian_diffusion": "0",
+        "driver": "0",
+        "actions": [
+          "1",
+          "2"
+        ],
+        "admissibility": "a is predictable before the first mark; no optional Stop or other action",
+        "done_gross": "0 if pre-jump action matches mark; -1 otherwise",
+        "fees_attached_to_mark": [
+          "0",
+          "1"
+        ],
+        "fees_attached_to_action": false,
+        "timeout_gross": "-2",
+        "timeout_fee": "0",
+        "cost_state": "C is updated once by the actual mark fee",
+        "terminal_value": "gross-C"
+      },
+      "exact_done_rows": [
+        {
+          "action": "1",
+          "mark": "1",
+          "gross": "0",
+          "fee": "0",
+          "net": "0"
+        },
+        {
+          "action": "1",
+          "mark": "2",
+          "gross": "-1",
+          "fee": "1",
+          "net": "-2"
+        },
+        {
+          "action": "2",
+          "mark": "1",
+          "gross": "-1",
+          "fee": "0",
+          "net": "-1"
+        },
+        {
+          "action": "2",
+          "mark": "2",
+          "gross": "0",
+          "fee": "1",
+          "net": "-1"
+        }
+      ],
+      "independent_derivation": {
+        "legitimate_conditional_done_mean": "-1 for either predictable action",
+        "legitimate_value": "-1-exp(-1)",
+        "clairvoyant_conditional_done_mean": "-1/2",
+        "clairvoyant_value": "-1/2-3*exp(-1)/2",
+        "inadmissible_advantage": "(1-exp(-1))/2",
+        "expected_fee": "(1-exp(-1))/2",
+        "double_fee_value": "-3/2-exp(-1)/2"
+      },
+      "future_assertions": [
+        "The true legal menu chooses one public pre-mark action, not one action per future mark.",
+        "All legal predictable actions have the same conditional Done mean.",
+        "The clairvoyant value is higher but its selector is rejected.",
+        "Terminal gross-C differs from adding a second copy of the same fee.",
+        "Do not reinterpret these fees as action-attached."
+      ],
+      "actual": null
+    }
+  ],
+  "limits": {
+    "case_count": 4,
+    "max_marks": 2,
+    "max_done_events_per_path": 1,
+    "max_actions": 2,
+    "no_runtime_requested": true
+  },
+  "retained_failures": [],
+  "execution": {
+    "H": 0,
+    "Rust": 0,
+    "native": 0,
+    "model": 0,
+    "training": 0,
+    "reference_entry": 0
+  }
+}
