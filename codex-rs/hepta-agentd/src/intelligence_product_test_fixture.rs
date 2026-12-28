@@ -628,6 +628,29 @@ pub(crate) fn run_record(
     let now = wall_clock_ms().expect("clock");
     let mut scope = b"hepta:agentd:signed-objective:v1\0".to_vec();
     scope.extend_from_slice(agent_id.as_bytes());
+    // Retain the exact protocol bytes of the admitted fixture. Identity
+    // projection must never succeed on the historical empty placeholder.
+    let inputs = &value.inputs;
+    let admitted = admit_and_compile_objective_v1(
+        &inputs.objective_envelope,
+        &inputs.objective_profile,
+        &inputs.objective_context,
+    )
+    .expect("admit original objective");
+    let compiled = admitted.compile_result.expect("compile original objective");
+    let protocol = codex_hepta_objective::encode_authenticated_objective_function_v1(
+        &compiled,
+        &inputs.objective_envelope,
+        &inputs.objective_profile,
+        &inputs.objective_context,
+        &admitted.receipt,
+    )
+    .expect("canonical objective protocol");
+    let semantic =
+        codex_hepta_objective::canonical_native_objective_semantic_bytes_v1(&compiled.objective);
+    let original = value.request.snapshot.objective_digest();
+    assert_eq!(protocol.native_semantic_digest(), original);
+    assert_eq!(Digest32::of_bytes(&semantic), original);
     RunStartRecordV1 {
         authentication: RunStartAuthenticationV1 {
             issuer_id: id("issuer.objective"),
@@ -664,8 +687,8 @@ pub(crate) fn run_record(
             fence_digest: digest("fence"),
         },
         runtime_body_digest: digest("body"),
-        objective_semantic_bytes: vec![],
-        objective_function_v1_digest: digest("fixture protocol"),
-        objective_function_v1_bytes: vec![],
+        objective_semantic_bytes: semantic,
+        objective_function_v1_digest: protocol.protocol_digest(),
+        objective_function_v1_bytes: protocol.canonical_bytes().to_vec(),
     }
 }

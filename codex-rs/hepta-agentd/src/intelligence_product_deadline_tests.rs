@@ -28,6 +28,7 @@ async fn prepared_run_preserves_the_shorter_budget_until_actual_admission() -> a
     record.admission.deadline_unix_micros = observed
         .checked_add(original_window_micros)
         .ok_or_else(|| anyhow::anyhow!("bounded original deadline"))?;
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     let original_record = record.clone();
     let directory = authority_test_directory()?;
     let authority = directory.path().join("authority.json");

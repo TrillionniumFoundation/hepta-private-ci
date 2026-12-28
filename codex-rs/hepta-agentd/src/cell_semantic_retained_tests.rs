@@ -27,6 +27,7 @@ pub(crate) fn fixture() -> SemanticPredictionResultV1<RetainedTestFixture> {
     record.admission.observed_at_unix_micros = now;
     record.admission.deadline_unix_micros =
         now.checked_add(30_000_000).ok_or("fixture deadline")?;
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     let context = AgentdIntelligenceInvocationContextV1::from_window(
         record.clone(),
         crate::intelligence_run_start::RunStartProvenance::from_record(&record)?,

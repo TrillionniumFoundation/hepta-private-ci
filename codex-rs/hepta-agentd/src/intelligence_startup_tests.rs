@@ -28,6 +28,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use ed25519_dalek::SigningKey;
 
+use crate as recovery_api;
+#[path = "../tests/support/recovery.rs"]
+mod recovery;
+
 use super::AgentdConfig;
 use super::AgentdIdentity;
 use crate::AgentdError;
@@ -55,6 +59,15 @@ fn fixture() -> (tempfile::TempDir, AgentdConfig) {
     let manifest = AgentManifest::new(agent.clone(), binding, ResourceBudget::local_default())
         .expect("agent manifest");
     let record = registry.register(manifest).expect("registered agent");
+    // Prepare the real initial evidence image while this generation is
+    // stopped. The ordinary admission gate still runs before composition.
+    let (frontier, trust) = recovery::stage_initial_with_owner(
+        root.clone(),
+        fleet_path.clone(),
+        agent.clone(),
+        record.lifecycle.generation,
+    )
+    .expect("initial stopped evidence owner");
     registry
         .compare_and_transition(&agent, 0, AgentLifecycle::Starting)
         .expect("starting generation");
@@ -67,7 +80,8 @@ fn fixture() -> (tempfile::TempDir, AgentdConfig) {
         record.layout.home_root().to_path_buf(),
         workspace,
     )
-    .expect("original registered config");
+    .expect("original registered config")
+    .with_evidence_recovery_frontier_files(frontier, trust);
     (temp, config)
 }
 
@@ -154,6 +168,15 @@ async fn stopped_before_runtime(
     mut config: AgentdConfig,
     expected: &str,
 ) {
+    // First admission of the stopped image binds its store identity. Use
+    // the same ordinary owner for that step, then snapshot every file.
+    // Reopening this admitted image must not create or change any bytes.
+    crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config)
+        .await
+        .expect("admit original evidence image")
+        .close()
+        .await
+        .expect("finish original evidence admission");
     let identity = config.identity().clone();
     let root = temp.path().canonicalize().expect("canonical root");
     let file = &mut config._writer_lock;

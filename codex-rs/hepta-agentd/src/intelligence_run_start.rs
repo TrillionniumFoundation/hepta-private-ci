@@ -75,7 +75,7 @@ impl RunStartProvenance {
             binding_digest: original_record_digest(record),
             projection,
             observed_at_unix_micros: record.admission.observed_at_unix_micros,
-            deadline_unix_micros: record.admission.deadline_unix_micros,
+            deadline_unix_micros: execution_deadline(record),
             #[cfg(any(unix, test))]
             checkpointed_binding: None,
         })
@@ -145,11 +145,21 @@ pub(crate) fn wall_clock_micros() -> Result<u64, Error> {
     u64::try_from(micros).map_err(|_| Error::Clock)
 }
 
+// Keep the admitted projection and its digest exact. A shorter authentication
+// lifetime can only reduce execution time. An expiry outside the representable
+// microsecond range is later than any valid admission deadline.
+fn execution_deadline(record: &RunStartRecordV1) -> u64 {
+    record
+        .admission
+        .deadline_unix_micros
+        .min(record.authentication.expires_at_ms.saturating_mul(1_000))
+}
+
 pub(crate) fn require_original_run_start_time(record: &RunStartRecordV1) -> Result<u64, Error> {
     let now = wall_clock_micros()?;
     require_live_deadline(
         record.admission.observed_at_unix_micros,
-        record.admission.deadline_unix_micros,
+        execution_deadline(record),
         now,
     )?;
     Ok(now)

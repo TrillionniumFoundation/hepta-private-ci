@@ -246,8 +246,29 @@ fn prepublication_decodes_exact_input_and_rejects_static_cell_input_failures() -
             "abstain" => p.source.candidates.last_mut().unwrap().allowed = false,
             _ => unreachable!(),
         }
+        if field == "capacity" {
+            // The canonical request now rejects oversize observations before
+            // a new digest exists. Exercise the inner guard separately.
+            assert!(matches!(
+                crate::circuit_feature_task_digest_v1(&p.definition, &p.source),
+                Err(crate::AgentdError::Invalid(message)) if message == "CapacityExceeded"
+            ));
+            assert!(p.validate().is_err());
+            assert!(matches!(
+                validation::require_executable_feature(
+                    &p.decision.bundle,
+                    &p.target.config.manifest,
+                    &p.model,
+                    &p.definition,
+                    &p.source,
+                ),
+                Err(Error::Binding("C ordinary input capacity or abstention"))
+            ));
+            assert_eq!(p.bytes()?, bytes);
+            continue;
+        }
         p.rehash()?;
-        let expected = if matches!(field, "capacity" | "abstain") {
+        let expected = if field == "abstain" {
             "C ordinary input capacity or abstention"
         } else {
             "C canonical Q24 input"

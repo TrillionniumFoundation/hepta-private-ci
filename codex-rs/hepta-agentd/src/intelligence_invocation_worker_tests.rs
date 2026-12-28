@@ -94,6 +94,7 @@ fn invocation_fixture(
     let now = crate::intelligence_run_start::wall_clock_micros().expect("clock");
     record.admission.observed_at_unix_micros = now;
     record.admission.deadline_unix_micros = now.checked_add(budget_micros).expect("deadline");
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     let runner = fixture_runner(root.join("authority.json"), authority_verifier()).expect("runner");
     (
         temp,
@@ -170,30 +171,40 @@ async fn blocked_invocation_keeps_event_loop_live_and_permit_until_real_completi
 
 #[tokio::test(flavor = "current_thread")]
 async fn expired_original_invocation_never_calls_provider() {
-    let (_temp, runner, identity, mut record, _) =
-        invocation_fixture(/*budget_micros*/ 2_000_000);
-    let now = crate::intelligence_run_start::wall_clock_micros().expect("clock");
-    record.admission.observed_at_unix_micros = now.checked_sub(2_000).expect("earlier observation");
-    record.admission.deadline_unix_micros = now.checked_sub(1).expect("expired microsecond");
-    let called = Arc::new(AtomicBool::new(false));
-    let worker_called = Arc::clone(&called);
-    let outcome = runner
-        .build_host_invocation(
-            provider(move |_, _| {
-                worker_called.store(true, Ordering::Release);
-                Err(AgentdError::Protocol("expired provider entered".to_owned()))
-            }),
-            identity,
-            record,
-        )
-        .await;
-    assert!(matches!(outcome, Err(AgentdError::Protocol(message))
+    for expired_authentication in [false, true] {
+        let (_temp, runner, identity, mut record, _) =
+            invocation_fixture(/*budget_micros*/ 2_000_000);
+        // The same no-dispatch property must hold independently of which
+        // window is exhausted. A live admission cannot revive authentication.
+        if expired_authentication {
+            record.authentication.expires_at_ms = record.admission.observed_at_unix_micros / 1_000;
+        } else {
+            let now = crate::intelligence_run_start::wall_clock_micros().expect("clock");
+            record.admission.observed_at_unix_micros =
+                now.checked_sub(2_000).expect("earlier observation");
+            record.admission.deadline_unix_micros =
+                now.checked_sub(1).expect("expired microsecond");
+        }
+        let called = Arc::new(AtomicBool::new(false));
+        let worker_called = Arc::clone(&called);
+        let outcome = runner
+            .build_host_invocation(
+                provider(move |_, _| {
+                    worker_called.store(true, Ordering::Release);
+                    Err(AgentdError::Protocol("expired provider entered".to_owned()))
+                }),
+                identity,
+                record,
+            )
+            .await;
+        assert!(matches!(outcome, Err(AgentdError::Protocol(message))
         if message == "canonical intelligence invocation failed: TimedOut"));
-    assert!(!called.load(Ordering::Acquire));
-    assert_eq!(
-        runner.worker_slots.available_permits(),
-        MAX_CANONICAL_OWNER_WORKERS
-    );
+        assert!(!called.load(Ordering::Acquire));
+        assert_eq!(
+            runner.worker_slots.available_permits(),
+            MAX_CANONICAL_OWNER_WORKERS
+        );
+    }
 }
 
 #[tokio::test(flavor = "current_thread")]

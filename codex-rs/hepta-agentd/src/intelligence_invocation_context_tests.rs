@@ -12,6 +12,7 @@ fn live_record() -> RunStartRecordV1 {
     let now = wall_clock_micros().expect("clock");
     record.admission.observed_at_unix_micros = now;
     record.admission.deadline_unix_micros = now.checked_add(30_000_000).expect("deadline");
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     record
 }
 

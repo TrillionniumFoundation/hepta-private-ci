@@ -18,6 +18,7 @@ async fn check_configured_control(
     selected_mode: Option<CognitiveRetrievalMode>,
     mode_before_context: bool,
     requests: &[(u64, bool)],
+    with_provider: bool,
 ) {
     let temp = tempfile::tempdir().expect("temporary registered host");
     let root = temp.path().canonicalize().expect("canonical host root");
@@ -67,36 +68,42 @@ async fn check_configured_control(
         .record_id
         .as_str()
         .to_string();
+    let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let provider: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(SwitchingContext {
         owner: owner.clone(),
         generation: 1,
         first: context.clone(),
         later: context,
         switch_after_first: false,
-        calls: Arc::new(AtomicUsize::new(/*v*/ 0)),
+        calls: Arc::clone(&calls),
     });
     if mode_before_context {
         if let Some(mode) = selected_mode {
             config = config.with_cognitive_retrieval_mode(mode);
         }
     }
-    config = config
-        .with_cognitive_retrieval_context(provider)
-        .expect("authenticated current context");
+    if with_provider {
+        config = config
+            .with_cognitive_retrieval_context(provider)
+            .expect("authenticated current context");
+    }
     if !mode_before_context {
         if let Some(mode) = selected_mode {
             config = config.with_cognitive_retrieval_mode(mode);
         }
     }
+    // Installation authenticates the current owner once. An incompatible
+    // request must not consult it again in either builder order.
+    let install_calls = calls.load(std::sync::atomic::Ordering::SeqCst);
+    assert_eq!(install_calls, usize::from(with_provider));
     let mode = config.cognitive_retrieval_mode();
     assert_eq!(
         mode,
         selected_mode.unwrap_or(CognitiveRetrievalMode::HnmfRequired),
         "an explicit selection wins in either builder order",
     );
-    let provider = config
-        .cognitive_retrieval_context()
-        .expect("attached original provider");
+    let provider = config.cognitive_retrieval_context();
+    assert_eq!(provider.is_some(), with_provider);
     let (identity, registry, writer_lock) = config.into_parts();
     let state = AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)
         .expect("actual state constructor");
@@ -107,7 +114,9 @@ async fn check_configured_control(
         .cognitive_retrieval_mode
         .set(mode)
         .expect("install configured mode");
-    assert!(state.cognitive_retrieval_context.set(provider).is_ok());
+    if let Some(provider) = provider {
+        assert!(state.cognitive_retrieval_context.set(provider).is_ok());
+    }
     state
         .attach_cognitive_store(Arc::new(store.clone()))
         .expect("same registered SQLite owner");
@@ -138,6 +147,19 @@ async fn check_configured_control(
             )
             .await
             .expect("actual cognitive control response");
+        if mode == CognitiveRetrievalMode::Compatibility && with_provider {
+            // Startup rejects this configuration. Even direct state
+            // construction must refuse it before consulting the provider.
+            assert!(matches!(
+                response.payload,
+                AgentdPayload::Error { code, .. } if code == "cognitive_retrieval_context_unavailable"
+            ));
+            assert_eq!(
+                calls.load(std::sync::atomic::Ordering::SeqCst),
+                install_calls
+            );
+            continue;
+        }
         let AgentdPayload::CognitiveContext(snapshot) = response.payload else {
             panic!("expected actual cognitive context");
         };
@@ -180,6 +202,19 @@ async fn implicit_current_context_applies_through_actual_control_request() {
         /*selected_mode*/ None,
         /*mode_before_context*/ false,
         &[(15, true)],
+        /*with_provider*/ true,
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn explicit_compatibility_without_provider_retains_both_candidates() {
+    check_configured_control(
+        /*suffix*/ 156,
+        Some(CognitiveRetrievalMode::Compatibility),
+        /*mode_before_context*/ true,
+        &[(15, false), (16, false)],
+        /*with_provider*/ false,
     )
     .await;
 }
@@ -192,6 +227,7 @@ async fn explicit_compatibility_survives_both_provider_builder_orders() {
             Some(CognitiveRetrievalMode::Compatibility),
             before,
             &[(15, false), (16, false)],
+            /*with_provider*/ true,
         )
         .await;
     }
@@ -205,6 +241,7 @@ async fn explicit_shadow_survives_both_provider_builder_orders() {
             Some(CognitiveRetrievalMode::Shadow),
             before,
             &[(15, false), (16, false)],
+            /*with_provider*/ true,
         )
         .await;
     }
@@ -218,6 +255,7 @@ async fn explicit_canary_preserves_actual_request_partition_in_both_builder_orde
             Some(CognitiveRetrievalMode::Canary),
             before,
             &[(15, false), (16, true)],
+            /*with_provider*/ true,
         )
         .await;
     }
@@ -231,6 +269,7 @@ async fn explicit_required_survives_both_provider_builder_orders() {
             Some(CognitiveRetrievalMode::HnmfRequired),
             before,
             &[(15, true), (16, true)],
+            /*with_provider*/ true,
         )
         .await;
     }

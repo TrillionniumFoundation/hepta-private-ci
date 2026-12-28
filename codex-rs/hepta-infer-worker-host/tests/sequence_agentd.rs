@@ -1,6 +1,7 @@
 //! Actual Reader -> durable Cell -> ordinary Agentd continuation. Sources,
 //! admission, clock, issuer and scorer are explicit fixtures. V3 product
 //! qualification/default provider deployment are not asserted here.
+#![cfg(test)]
 #![cfg(unix)]
 use codex_hepta_agentd::*;
 use codex_hepta_context_compiler::*;

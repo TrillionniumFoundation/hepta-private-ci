@@ -716,6 +716,29 @@ pub(crate) fn run_record(
     let now = wall_clock_ms().expect("clock");
     let mut scope = b"hepta:agentd:signed-objective:v1\0".to_vec();
     scope.extend_from_slice(agent_id.as_bytes());
+    // Retain the exact protocol bytes of the admitted fixture. Identity
+    // projection must never succeed on the historical empty placeholder.
+    let inputs = &value.inputs;
+    let admitted = admit_and_compile_objective_v1(
+        &inputs.objective_envelope,
+        &inputs.objective_profile,
+        &inputs.objective_context,
+    )
+    .expect("admit original objective");
+    let compiled = admitted.compile_result.expect("compile original objective");
+    let protocol = codex_hepta_objective::encode_authenticated_objective_function_v1(
+        &compiled,
+        &inputs.objective_envelope,
+        &inputs.objective_profile,
+        &inputs.objective_context,
+        &admitted.receipt,
+    )
+    .expect("canonical objective protocol");
+    let semantic =
+        codex_hepta_objective::canonical_native_objective_semantic_bytes_v1(&compiled.objective);
+    let original = value.request.snapshot.objective_digest();
+    assert_eq!(protocol.native_semantic_digest(), original);
+    assert_eq!(Digest32::of_bytes(&semantic), original);
     RunStartRecordV1 {
         authentication: RunStartAuthenticationV1 {
             issuer_id: id("issuer.objective"),
@@ -752,10 +775,33 @@ pub(crate) fn run_record(
             fence_digest: digest("fence"),
         },
         runtime_body_digest: digest("body"),
-        objective_semantic_bytes: vec![],
-        objective_function_v1_digest: digest("fixture protocol"),
-        objective_function_v1_bytes: vec![],
+        objective_semantic_bytes: semantic,
+        objective_function_v1_digest: protocol.protocol_digest(),
+        objective_function_v1_bytes: protocol.canonical_bytes().to_vec(),
     }
+}
+
+#[test]
+fn cell_fixture_requires_both_original_protocol_fields() {
+    let f = fixture();
+    let mut record = run_record(&f, "agent.product");
+    let project = crate::lane_b_runtime::revalidated_run_start_snapshot;
+    project(&record).expect("admitted original identity");
+    let encoded = std::mem::take(&mut record.objective_function_v1_bytes);
+    assert!(matches!(
+        project(&record),
+        Err(crate::AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity"
+        ))
+    ));
+    record.objective_function_v1_bytes = encoded;
+    record.objective_function_v1_digest = Digest32::from_array([0; 32]);
+    assert!(matches!(
+        project(&record),
+        Err(crate::AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity"
+        ))
+    ));
 }
 
 #[cfg(feature = "qualification-legacy-learning-write")]
@@ -1402,6 +1448,8 @@ async fn durable_preparation_does_not_restart_an_elapsed_original_budget() -> an
     record.admission.deadline_unix_micros = now
         .checked_sub(1_000)
         .ok_or_else(|| anyhow::anyhow!("fixture deadline"))?;
+    // Isolate admission expiration with authentication still live.
+    record.authentication.expires_at_ms = now.div_ceil(1_000) + 60_000;
     let root = authority_test_directory()?;
     let runner = fixture_runner(
         root.path()
@@ -1481,6 +1529,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence_with_pro
     record.admission.deadline_unix_micros = observed_micros
         .checked_add(fixture.request.budget.total_micros)
         .expect("bounded original deadline");
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     let canonical_snapshot = fixture.request.snapshot.clone();
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
@@ -1666,6 +1715,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     record.admission.deadline_unix_micros = observed_micros
         .checked_add(fixture.request.budget.total_micros)
         .expect("bounded original deadline");
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     let canonical_snapshot = fixture.request.snapshot.clone();
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");

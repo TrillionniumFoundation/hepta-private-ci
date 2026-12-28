@@ -141,6 +141,44 @@ fn raw_microsecond_deadline_never_gains_the_runtime_rounding_interval() -> anyho
 }
 
 #[test]
+fn earlier_authentication_expiry_caps_waits_without_rewriting_admission() -> anyhow::Result<()> {
+    let mut retained = record();
+    retained.admission.observed_at_unix_micros = 1_000;
+    retained.admission.deadline_unix_micros = 10_001;
+    retained.authentication.expires_at_ms = 4;
+    let short = RunStartProvenance::from_record(&retained)?;
+    assert_eq!(short.runtime_snapshot().deadline_ms, 11);
+    assert_eq!(
+        short.remaining_budget_at(/*now_micros*/ 3_999, /*requested_micros*/ 2_000)?,
+        1
+    );
+    assert!(matches!(
+        short.require_live_at(/*now_micros*/ 4_000),
+        Err(Error::TimedOut)
+    ));
+    assert!(matches!(
+        short.require_live_at(/*now_micros*/ 999),
+        Err(Error::Clock)
+    ));
+    for expiry in [11, u64::MAX] {
+        retained.authentication.expires_at_ms = expiry;
+        let longer = RunStartProvenance::from_record(&retained)?;
+        assert_eq!(longer.projection, short.projection);
+        assert_ne!(longer.binding_digest(), short.binding_digest());
+        assert_eq!(
+            longer
+                .remaining_budget_at(/*now_micros*/ 10_000, /*requested_micros*/ 2_000)?,
+            1
+        );
+        assert!(matches!(
+            longer.require_live_at(/*now_micros*/ 10_001),
+            Err(Error::TimedOut)
+        ));
+    }
+    Ok(())
+}
+
+#[test]
 fn waiting_uses_the_same_original_budget_and_projection() -> anyhow::Result<()> {
     let mut retained = record();
     retained.admission.observed_at_unix_micros = 1_000;

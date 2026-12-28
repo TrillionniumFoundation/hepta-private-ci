@@ -1,6 +1,7 @@
 //! Actual CAS owner bytes -> numerical Reader -> committed Cell -> Agentd.
 //! Signing authority, admitted source and scorer are explicit fixtures. This
 //! does not qualify upstream encoder/adapter execution, V3 or default deployment.
+#![cfg(test)]
 #![cfg(target_os = "linux")]
 use codex_hepta_agentd::*;
 use codex_hepta_context_compiler::*;

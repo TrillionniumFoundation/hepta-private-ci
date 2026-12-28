@@ -293,6 +293,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         cell: CellPreparationV1,
     ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
         cell.validate(record, &request, &inputs)?;
+        crate::intelligence_run_start::require_original_run_start_time(record)?;
         let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)
             .inspect_err(|_| self.telemetry.record_run_identity_rejection())?;
         let (outcome, policy) = self

@@ -37,6 +37,7 @@ async fn signed_prepared() -> (
     record.admission.deadline_unix_micros = observed
         .checked_add(value.request.budget.total_micros)
         .expect("original fixture budget");
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros.div_ceil(1_000);
     let result = runner
         .prepare_for_run_start(&record, value.request, value.inputs)
         .await
