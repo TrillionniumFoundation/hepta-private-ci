@@ -471,3 +471,6 @@ fn admitted_layout_macs_and_pending_phase_are_not_bypassed() {
 
 #[path = "modality_portfolio_f32_riccati_tests.rs"]
 mod riccati_tests;
+
+#[path = "modality_portfolio_ledger_tests.rs"]
+mod ledger;

@@ -294,6 +294,28 @@ impl F32PortfolioSessionV1 {
         )
     }
 
+    /// Complete counted-law alternative; errors retain the caller's work prefix.
+    /// This data-only surface does not settle fees or advance a physical clock.
+    pub fn choose_counted_riccati(
+        &mut self,
+        expected: SnapshotV1,
+        model: &codex_hepta_bellman_core::JointWorldModelV1,
+        action_map: &crate::CountedPortfolioActionMapV1,
+        table: &crate::CountedPortfolioTableV1,
+        control: &codex_hepta_bellman_core::WorkControlV1,
+        work: &mut crate::CountedPortfolioWorkV1,
+    ) -> Result<crate::CountedPortfolioChoiceV1, crate::CountedPortfolioErrorV1> {
+        crate::modality_portfolio_counted::choose_counted_portfolio_v1(
+            &mut self.owner,
+            expected,
+            model,
+            action_map,
+            table,
+            control,
+            work,
+        )
+    }
+
     /// Run one admitted forward only while the original owner awaits refinement.
     /// Commit just the selected block; keep the other three values/provenance.
     /// A failed call keeps the paid pending state and requires explicit recovery.
