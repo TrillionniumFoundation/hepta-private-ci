@@ -942,6 +942,15 @@ impl ProviderEffectJournal {
             .ack_sources
             .get(key.as_str())
             .map_or(&[][..], Vec::as_slice);
+        // A status lookup is the only authoritative observation after the
+        // provider boundary becomes uncertain.  Do not let a delayed raw
+        // dispatch response advance an Accepted status to Completed after
+        // that lookup has already been recorded.
+        if source == ProviderEffectAckSource::DispatchResponse
+            && sources.last() == Some(&ProviderEffectAckSource::StatusLookup)
+        {
+            return Err(ProviderEffectBindingError::AckConflict);
+        }
         if let Some(index) = observations.iter().position(|existing| existing == &ack) {
             let Some(existing_source) = sources.get(index).copied() else {
                 // A journal serialized before provenance was introduced has
@@ -956,21 +965,13 @@ impl ProviderEffectJournal {
                 // the first status provenance and reject the late path.
                 return Err(ProviderEffectBindingError::AckConflict);
             }
-            // A duplicate observation is idempotent even when a later status
-            // lookup confirms an ACK first seen in a dispatch response.  The
-            // first stored source remains authoritative; quarantine rules
-            // above still reject a late raw dispatch ACK.
-            let _ = (existing_source, source);
-            return Ok(ProviderEffectAppendDisposition::AlreadyPresent);
-        }
-        // A status lookup is the only authoritative observation after the
-        // provider boundary becomes uncertain.  Do not let a delayed raw
-        // dispatch response advance an Accepted status to Completed after
-        // that lookup has already been recorded.
-        if source == ProviderEffectAckSource::DispatchResponse
-            && sources.last() == Some(&ProviderEffectAckSource::StatusLookup)
-        {
-            return Err(ProviderEffectBindingError::AckConflict);
+            // A new uncertainty requires a new status observation even when
+            // its ACK bytes match an earlier observation. Only a status lookup
+            // can reach this point while quarantined. Otherwise preserve the
+            // existing idempotent replay behavior and its stored provenance.
+            if !was_quarantined {
+                return Ok(ProviderEffectAppendDisposition::AlreadyPresent);
+            }
         }
         validate_ack_transition(observations, &ack, was_quarantined, source)?;
         self.acknowledgements
@@ -2865,3 +2866,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "provider_effect_quarantine_same_ack_tests.rs"]
+mod quarantine_same_ack_tests;

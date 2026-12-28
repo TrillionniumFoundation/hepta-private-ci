@@ -169,6 +169,25 @@ pub(super) fn entry_exists(directory: &Directory, name: &str) -> Result<bool, Fi
     }
 }
 
+#[cfg(windows)]
+impl super::Store {
+    /// Revalidate the same explicit owner, including its sticky refusal state.
+    /// False selects the unchanged ordinary path branch; it grants no authority.
+    pub(in crate::final_use) fn revalidate_explicit_windows_owner(
+        &self,
+    ) -> Result<bool, FinalUseError> {
+        match &self.root {
+            Directory::Path(_) => Ok(false),
+            Directory::Explicit(owner) => {
+                owner
+                    .revalidate_shared()
+                    .map_err(|_| FinalUseError::Unavailable)?;
+                Ok(true)
+            }
+        }
+    }
+}
+
 pub(super) fn sync_directory(directory: &Directory) -> Result<(), FinalUseError> {
     #[cfg(not(windows))]
     {

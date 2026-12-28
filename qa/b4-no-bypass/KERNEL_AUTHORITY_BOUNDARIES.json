@@ -19,6 +19,13 @@
         "dispatch_authority_lease_with_witness": "authority_lease_dispatch_witness"
       },
       "nonPrivilegedFunctions": []
+    },
+    {
+      "sourcePath": "codex-rs/hepta-contracts/src/final_use_owned_effect.rs",
+      "privilegedFunctions": {
+        "claim_streaming_final_use_guard": "final_use_streaming_claim"
+      },
+      "nonPrivilegedFunctions": []
     }
   ],
   "types": [
@@ -27,7 +34,8 @@
       "sourcePath": "codex-rs/hepta-contracts/src/final_use.rs",
       "additionalSourcePaths": [
         "codex-rs/hepta-contracts/src/final_use_claim.rs",
-        "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+        "codex-rs/hepta-contracts/src/final_use_owned_effect.rs"
       ],
       "privilegedMethods": {
         "open_state_dir": "final_use_open_state",
@@ -45,7 +53,8 @@
         "with_verified_use_async": "final_use_async_dispatch_fence",
         "enter_verified_use": "final_use_delivery_raw",
         "claim_batch": "final_use_claim_batch_raw",
-        "with_verified_effect_batch": "final_use_guarded_batch_effect"
+        "with_verified_effect_batch": "final_use_guarded_batch_effect",
+        "enter_verified_effect_guard": "final_use_owned_effect_guard"
       },
       "nonPrivilegedMethods": [
         "issuer_key_ids",
@@ -200,7 +209,8 @@
         "codex-rs/hepta-agentd/src/neuron_generation_current.rs",
         "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs",
         "codex-rs/hepta-memory/src/cognitive_store_publication.rs",
-        "codex-rs/hepta-control-plane/src/authority_bridge.rs"
+        "codex-rs/hepta-control-plane/src/authority_bridge.rs",
+        "codex-rs/hepta-contracts/src/final_use_owned_effect.rs"
       ]
     },
     {
@@ -691,6 +701,25 @@
       "allowedCallers": [
         "codex-rs/hepta-infer-worker-host/src/batched_neuron_execute.rs"
       ]
+    },
+    {
+      "id": "final_use_streaming_claim",
+      "typeMarker": "claim_streaming_final_use_guard",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_owned_effect.rs",
+      "callPatterns": [
+        "\\bclaim_streaming_final_use_guard\\s*\\("
+      ],
+      "allowedCallers": []
+    },
+    {
+      "id": "final_use_owned_effect_guard",
+      "typeMarker": "FinalUseAuthority",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_owned_effect.rs",
+      "callPatterns": [
+        "\\.\\s*enter_verified_effect_guard\\s*\\(",
+        "FinalUseAuthority\\s*::\\s*enter_verified_effect_guard\\s*\\("
+      ],
+      "allowedCallers": []
     }
   ]
 }

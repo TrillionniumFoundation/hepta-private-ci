@@ -246,3 +246,6 @@ fn native_legacy_zero_nonce_preserves_original_staged_and_committed_bytes() -> R
     }
     Ok(())
 }
+
+#[path = "final_use_windows_live_owner_tests.rs"]
+mod live_owner_tests;

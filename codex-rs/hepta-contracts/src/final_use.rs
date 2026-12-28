@@ -29,6 +29,8 @@ mod claim;
 mod controlled;
 #[path = "final_use_live_owner.rs"]
 mod live_owner;
+#[path = "final_use_owned_effect.rs"]
+mod owned_effect;
 #[path = "final_use_pq.rs"]
 mod pq;
 #[path = "final_use_retained.rs"]
@@ -45,6 +47,8 @@ pub use store::RootFinalUseObserverV1;
 pub use controlled::FinalUseControlEnvelopeV1;
 pub use controlled::FinalUseControlProfileV1;
 use controlled::VerifiedControlV1;
+pub use owned_effect::OwnedFinalUseEffectGuard;
+pub use owned_effect::claim_streaming_final_use_guard;
 
 const MAX_CLAIMS: usize = 1_048_576;
 const MAX_BATCH_CLAIMS: usize = 256;

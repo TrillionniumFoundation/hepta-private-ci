@@ -100,6 +100,8 @@ required_boundary_ids = [
   "control_runtime_global_plan_composition",
   "control_runtime_global_host_open",
   "control_runtime_planner_store_commit",
+  "final_use_streaming_claim",
+  "final_use_owned_effect_guard"
 ]
 
 # Exact lexical source call sets; this qualification host has no default
@@ -265,7 +267,8 @@ product_callers = [
   "codex-rs/hepta-agentd/src/neuron_generation_current.rs",
   "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs",
   "codex-rs/hepta-memory/src/cognitive_store_publication.rs",
-  "codex-rs/hepta-control-plane/src/authority_bridge.rs"
+  "codex-rs/hepta-control-plane/src/authority_bridge.rs",
+  "codex-rs/hepta-contracts/src/final_use_owned_effect.rs"
 ]
 caller_markers = ["claim_final_use"]
 
@@ -2768,3 +2771,20 @@ forbidden = ["permit_all", "AllowVerifier"]
 path = "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs"
 required = ["self.activation.verifier.verify_use(", "self.activation.verifier.with_verified_use(", "current_registry_view", "activation_postcheck"]
 forbidden = ["permit_all", "AllowVerifier"]
+
+[[boundary]]
+id = "final_use_streaming_claim"
+symbol = "claim_streaming_final_use_guard"
+definition_path = "codex-rs/hepta-contracts/src/final_use_owned_effect.rs"
+definition_markers = ["pub fn claim_streaming_final_use_guard(", "claim_final_use(authority, signed, expected)?", "authority.enter_verified_effect_guard(token, expected)"]
+product_callers = []
+caller_markers = ["claim_streaming_final_use_guard"]
+
+[[boundary]]
+id = "final_use_owned_effect_guard"
+symbol = "FinalUseAuthority::enter_verified_effect_guard"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use_owned_effect.rs"
+definition_markers = ["pub fn enter_verified_effect_guard(", "self.enter_verified_effect(token, expected)?", "OwnedFinalUseEffectGuard { _guard: guard }"]
+product_callers = []
+caller_markers = ["FinalUseAuthority", "enter_verified_effect_guard"]

@@ -34,7 +34,16 @@ impl Inner {
             }
             Ok(state)
         }
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        {
+            let mut state = state;
+            if self.store.revalidate_explicit_windows_owner().is_err() {
+                state.failed = true;
+                return Err(FinalUseError::Unavailable);
+            }
+            Ok(state)
+        }
+        #[cfg(not(any(unix, windows)))]
         {
             Ok(state)
         }
@@ -105,6 +114,23 @@ impl VerifiedUseToken {
                 head,
                 now_unix_ms,
             )?;
+            now_unix_ms
+        };
+        // The explicit Windows owner may be refused by another capability or
+        // by a blocking callback after the earlier live-owner check. Recheck
+        // after the fresh clock sample; ordinary path owners stay unchanged.
+        #[cfg(windows)]
+        let now_unix_ms = if self.owner.store.revalidate_explicit_windows_owner()? {
+            let now_unix_ms = self.owner.clock.now_unix_ms().map_err(map_trust_error)?;
+            self.owner.store.revalidate_explicit_windows_owner()?;
+            self.owner.validate_grant_live(
+                &self.grant,
+                self.control.as_ref(),
+                head,
+                now_unix_ms,
+            )?;
+            now_unix_ms
+        } else {
             now_unix_ms
         };
         Ok(now_unix_ms)
