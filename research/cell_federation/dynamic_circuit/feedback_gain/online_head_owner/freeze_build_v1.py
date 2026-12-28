@@ -15,7 +15,9 @@ PREFIX = "research/cell_federation/dynamic_circuit/feedback_gain/online_head_own
 HELPER = "research/cell_federation/persistent_memory/head_comparison/execution_support_v1.py"
 HELPER_SHA = "ac2b299de802267b02acdeeba4992e8cc764946d9694ec8879b15955956c3512"
 FILES = ("rust_builder/prepare_leaf_v1.py", "rust_builder/compile_leaf_v1.py",
-         "run_build_v1.py", "freeze_build_v1.py", "COMPILE_PROTOCOL_V1.md")
+         "run_build_v1.py", "freeze_build_v1.py", "COMPILE_PROTOCOL_V1.md",
+         "COMPILE_PROTOCOL_V2.md", "COMPILE_NATURAL_WAIT_AMENDMENT_V1.md",
+         "natural_compile_execution_v1.py", "host_natural_guard_v1.py")
 
 
 def require(ok, reason):
@@ -85,7 +87,7 @@ def main():
     manifest_raw = manifest_path.read_bytes()
     manifest = json.loads(manifest_raw)
     bound = [dict(path=row["path"], bytes=row["bytes"], sha256=row["sha256"]) for row in sources]
-    for path in (manifest_path, prepared/"execution_support_v1.py"):
+    for path in (manifest_path, prepared/"natural_compile_execution_v1.py"):
         bound.append(helper.file_record(path))
     compile_script = str(args.work/(PREFIX+"rust_builder/compile_leaf_v1.py"))
     invocation = ["/opt/homebrew/bin/python3", "-B", compile_script,
@@ -95,19 +97,21 @@ def main():
         prepared=str(prepared), output=str(args.run_output), one_compile_only=True,
         api_commit=API_COMMIT, wrapper_commit=manifest["wrapper_commit"],
         compile_script=compile_script, sources_sha256=sha(manifest_raw),
+        outer_script=str(args.work/(PREFIX+"run_build_v1.py")),
+        host_guard=str(args.work/(PREFIX+"host_natural_guard_v1.py")),
         argv=invocation, cwd=str(prepared/"leaf"/"codex-rs"),
         environment={"PYTHONOPTIMIZE":"0", "PYTHONDONTWRITEBYTECODE":"1"},
         bound_files=bound, model_calls=0, tests_executed=0, binary_invocations=0)
     helper.write_json_new(args.out/"COMPILE_PLAN.json", plan)
     plan_raw = (args.out/"COMPILE_PLAN.json").read_bytes()
-    command = " ".join(["/opt/homebrew/bin/python3", "-B",
+    command = " ".join(["exec", "/opt/homebrew/bin/python3", "-B",
         str(args.work/(PREFIX+"run_build_v1.py")), "--plan",
         str(args.out/"COMPILE_PLAN.json"), "--plan-sha256", sha(plan_raw)])
     require(all(" " not in str(path) for path in (args.work, args.out, args.run_output)),
             "shell_paths_have_no_spaces")
     start = dict(host="mac", cwd=str(args.work), command=command,
         env={"PYTHONOPTIMIZE":"0", "PYTHONDONTWRITEBYTECODE":"1"},
-        idempotency_key="f83-editable-feedback-native-compile-v1", timeout_seconds=700)
+        idempotency_key="f83-editable-feedback-native-compile-v2")
     helper.write_json_new(args.out/"START_COMMAND.json", start)
     for row in sources:
         source_path = Path(row["path"])

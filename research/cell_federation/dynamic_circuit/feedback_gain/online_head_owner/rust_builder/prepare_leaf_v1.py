@@ -17,8 +17,9 @@ WORKSPACE_SHA = "1b057473fda5d0c4ab14e989ab62915ad4fcba603b662fec0e4002021af051e
 LOCK_SHA = "34ab09926ec9727da0d5f93da3ede6e151abe9168c48497d140c34ef4515330d"
 REGISTRATION = ('\n[[bin]]\nname = "hepta-editable-feedback-builder"\n'
                 'path = "../../'+WRAPPER+'main.rs"\n')
-EXECUTION_HELPER = "research/cell_federation/persistent_memory/head_comparison/execution_support_v1.py"
-HELPER_SHA = "ac2b299de802267b02acdeeba4992e8cc764946d9694ec8879b15955956c3512"
+EXECUTION_HELPER = "research/cell_federation/dynamic_circuit/feedback_gain/online_head_owner/natural_compile_execution_v1.py"
+HELPER_COMMIT = "36c67d771996091d5a9f3251a7ed8774c0dc7408"
+HELPER_SHA = "e9fde91a1b129cf45d5f24b7202ef7c8c9f089fc82711bc2e080cb7bec611a75"
 MAX_FILES, MAX_TOTAL = 1024, 134217728
 
 
@@ -136,11 +137,11 @@ def prepare(repo, workspace_path, lock_path, destination):
         os.fsync(directory_fd)
     finally:
         os.close(directory_fd)
-    helper_raw = git(repo, "show", API_COMMIT+":"+EXECUTION_HELPER)
+    helper_raw = git(repo, "show", HELPER_COMMIT+":"+EXECUTION_HELPER)
     require(sha(helper_raw) == HELPER_SHA, "frozen_owned_process_helper")
-    write(destination/"execution_support_v1.py", helper_raw)
-    helper = dict(path=str(destination/"execution_support_v1.py"),
-        source_path=EXECUTION_HELPER, commit=API_COMMIT,
+    write(destination/"natural_compile_execution_v1.py", helper_raw)
+    helper = dict(path=str(destination/"natural_compile_execution_v1.py"),
+        source_path=EXECUTION_HELPER, commit=HELPER_COMMIT,
         bytes=len(helper_raw), sha256=sha(helper_raw))
     compiled_inputs = []
     for row in (*originals, *support, *wrappers, *shared):

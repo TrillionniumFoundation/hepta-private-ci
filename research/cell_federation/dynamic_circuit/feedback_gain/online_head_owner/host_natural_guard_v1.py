@@ -36,8 +36,9 @@ def verify(output, expected_command, expected_environment, helper):
         raise ValueError("actual_supervisor_not_reviewed")
     request_raw = read(folder/"request.json", 65536)
     request = json.loads(request_raw)
-    if type(request.get("timeout_seconds")) is not int or request["timeout_seconds"] != 0:
-        raise ValueError("actual_host_timeout_not_zero")
+    timeout = request.get("timeout_seconds")
+    if timeout is not None and not (type(timeout) is int and timeout == 0):
+        raise ValueError("actual_host_request_has_finite_timeout")
     if request.get("hia_worker_release") is not None or request.get("hia_worker_terminal") is not None:
         raise ValueError("selected_worker_deadline_not_in_compile_scope")
     if (request.get("job_id") != job or request.get("job_dir") != str(folder)
@@ -61,7 +62,8 @@ def verify(output, expected_command, expected_environment, helper):
         helper.write_bytes_new(output/name, raw)
     result = dict(job_id=job, actual_pid=os.getpid(), runner_sha256=RUNNER_SHA,
         request_sha256=hashlib.sha256(request_raw).hexdigest(),
-        child_sha256=hashlib.sha256(child_raw).hexdigest(), actual_timeout_seconds=0,
+        child_sha256=hashlib.sha256(child_raw).hexdigest(), actual_timeout_seconds=timeout,
+        actual_timeout_field_present="timeout_seconds" in request,
         selected_worker_deadline=None, ordinary_deadline_evaluates_to=None,
         explicit_cancellation_or_host_failure_still_possible=True)
     helper.write_json_new(output/"ACTUAL_HOST_TIMEOUT_READBACK.json", result)

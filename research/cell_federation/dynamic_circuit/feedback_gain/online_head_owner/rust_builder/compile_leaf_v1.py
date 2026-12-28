@@ -12,7 +12,8 @@ import traceback
 
 API_COMMIT = "08e013ee3bb077a906c60fa9c4798ada5dadbebc"
 WRAPPER_COMMIT = "02f076b5e348c1974af9ed8ee6f29d9100a7917d"
-HELPER_SHA = "ac2b299de802267b02acdeeba4992e8cc764946d9694ec8879b15955956c3512"
+HELPER_SHA = "e9fde91a1b129cf45d5f24b7202ef7c8c9f089fc82711bc2e080cb7bec611a75"
+HELPER_COMMIT = "36c67d771996091d5a9f3251a7ed8774c0dc7408"
 CARGO = "/Users/qianqi/.cargo/bin/cargo"
 BINARY_NAME = "hepta-editable-feedback-builder"
 MAX_CONTROL, MAX_BINARY = 1048576, 16777216
@@ -42,7 +43,7 @@ def sha(raw):
 
 
 def load_helper(prepared):
-    path = prepared/"execution_support_v1.py"
+    path = prepared/"natural_compile_execution_v1.py"
     raw = read(path, MAX_CONTROL)
     require(sha(raw) == HELPER_SHA, "exact_owned_execution_helper")
     spec = importlib.util.spec_from_file_location("editable_frozen_execution_helper", path)
@@ -69,8 +70,8 @@ def snapshot(manifest, prepared):
             result.append(dict(path=str(leaf/relative), error=type(exc).__name__, message=str(exc)))
             failures.append("compiled_source_unreadable:"+str(relative))
     helper = manifest["execution_helper"]
-    require(helper["path"] == str(prepared/"execution_support_v1.py")
-            and helper["commit"] == API_COMMIT and helper["sha256"] == HELPER_SHA,
+    require(helper["path"] == str(prepared/"natural_compile_execution_v1.py")
+            and helper["commit"] == HELPER_COMMIT and helper["sha256"] == HELPER_SHA,
             "execution_helper_manifest")
     try:
         raw = read(Path(helper["path"]), MAX_CONTROL)

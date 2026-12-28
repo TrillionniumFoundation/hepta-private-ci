@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import time
 
-HELPER_SHA = "ac2b299de802267b02acdeeba4992e8cc764946d9694ec8879b15955956c3512"
+HELPER_SHA = "e9fde91a1b129cf45d5f24b7202ef7c8c9f089fc82711bc2e080cb7bec611a75"
 MAX_CONTROL = 1048576
 
 
@@ -60,13 +60,20 @@ def main():
     bound = plan["bound_files"]
     before = [record(Path(row["path"])) for row in bound]
     require(before == bound, "complete_frozen_build_runner_inputs")
-    helper_path = prepared/"execution_support_v1.py"
+    helper_path = prepared/"natural_compile_execution_v1.py"
     require(record(helper_path)["sha256"] == HELPER_SHA, "frozen_owned_helper")
     spec = importlib.util.spec_from_file_location("editable_compile_execution", helper_path)
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
     output.mkdir()
     helper.write_json_new(output/"SOURCE_BEFORE.json", before)
+    guard_spec = importlib.util.spec_from_file_location(
+        "editable_actual_host_guard", Path(plan["host_guard"]))
+    guard = importlib.util.module_from_spec(guard_spec)
+    guard_spec.loader.exec_module(guard)
+    expected_command = ("exec /opt/homebrew/bin/python3 -B "+plan["outer_script"]
+        +" --plan "+str(args.plan)+" --plan-sha256 "+args.plan_sha256)
+    actual_host = guard.verify(output, expected_command, plan["environment"], helper)
     command = helper.run_owned(plan["argv"], plan["cwd"], plan["environment"],
                                output/"wrapper", 660)
     after, after_errors = [], []
@@ -92,7 +99,7 @@ def main():
         and build_error is None)
     result = dict(schema="hepta.editable-feedback.compile-outer.v1",
         status="passed" if passed else "failed",
-        plan_path=str(args.plan), plan_sha256=args.plan_sha256,
+        plan_path=str(args.plan), plan_sha256=args.plan_sha256, actual_host=actual_host,
         source_before=before, source_after=after, source_after_errors=after_errors,
         source_unchanged=before == after and not after_errors,
         owned_wrapper_command=command, build_error=build_error,
