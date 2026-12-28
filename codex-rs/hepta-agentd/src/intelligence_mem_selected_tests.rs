@@ -1,5 +1,7 @@
 //! Actual canonical runner and independent evaluation with typed MEM features.
 //! Ordinary tests use a literal ABI fixture. Native qualification is explicit.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use codex_hepta_neuron::*;
 use std::path::Path;

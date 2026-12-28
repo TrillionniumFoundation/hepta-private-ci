@@ -1,4 +1,6 @@
 //! Original read-use clocks and physical worker lifetime remain bounded.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use tokio::time::timeout;
 

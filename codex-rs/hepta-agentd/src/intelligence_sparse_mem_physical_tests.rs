@@ -1,4 +1,6 @@
 //! Physical state binding cannot relabel or rewrite the original fixed readset.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdCellPolicyStateBindingV2;
 

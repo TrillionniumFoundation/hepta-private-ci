@@ -1,4 +1,6 @@
 //! Process-local failure cases use private copies of the qualification files.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdForecastBindingV1 as Binding;
 use crate::AgentdForecastOwnerV1 as Owner;

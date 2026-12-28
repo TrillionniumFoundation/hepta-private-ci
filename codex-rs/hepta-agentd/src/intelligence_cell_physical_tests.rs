@@ -1,5 +1,7 @@
 //! Physical prompt composition uses original owners and fresh bound evidence.
 //! The scorer remains a local fixture, not a claim of V3 deployment authority.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdCellPolicyStateBindingV2;
 use crate::intelligence_product::evaluation_tests::product::product_fixture;
