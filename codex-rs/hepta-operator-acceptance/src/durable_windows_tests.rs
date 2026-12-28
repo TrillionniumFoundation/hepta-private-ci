@@ -5,6 +5,7 @@ use crate::durable::secure_hash;
 use crate::durable::secure_read;
 use crate::durable::write_private_atomic_replace;
 use crate::durable::write_private_new;
+use crate::test_support::TestMust;
 
 #[test]
 fn durable_publication_distinguishes_create_from_replace() {
@@ -55,4 +56,18 @@ fn path_replacement_after_open_is_rejected() {
     std::fs::write(&artifact, b"sealed").expect("replace artifact with the same bytes");
 
     assert!(verify_unchanged(&file, &artifact, &before, "artifact").is_err());
+}
+
+#[test]
+fn durable_sidecar_publication_requires_a_real_directory() {
+    let temporary = tempfile::tempdir().must("temporary state directory");
+    let artifact = temporary.path().join("sidecar");
+    let identity = super::directory_identity(temporary.path()).must("capture directory identity");
+    write_private_new(&artifact, b"durable").must("write state fixture");
+    super::verify_directory(temporary.path(), identity).must("preserve directory identity");
+    assert_eq!(std::fs::read(&artifact).must("read state"), b"durable");
+    assert!(super::directory_identity(&artifact).is_err());
+    assert!(super::verify_directory(&artifact, identity).is_err());
+    assert!(write_private_new(&artifact.join("child"), b"invalid").is_err());
+    assert_eq!(std::fs::read(&artifact).must("read state"), b"durable");
 }

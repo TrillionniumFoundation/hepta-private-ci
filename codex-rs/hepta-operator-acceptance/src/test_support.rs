@@ -27,25 +27,25 @@ pub(crate) fn test_ssh_identity(root: &std::path::Path) -> TestSshIdentity {
         .args(["-q", "-t", "ed25519", "-N", "", "-f"])
         .arg(&private_key)
         .status()
-        .expect("start test-only ssh-keygen");
+        .must("start test-only ssh-keygen");
     assert!(generated.success(), "generate test-only Ed25519 key");
     let public_key = private_key.with_extension("pub");
-    let public = std::fs::read_to_string(&public_key).expect("read generated public key");
+    let public = std::fs::read_to_string(&public_key).must("read generated public key");
     let mut fields = public.split_ascii_whitespace();
     assert_eq!(fields.next(), Some("ssh-ed25519"));
-    let public_blob = fields.next().expect("OpenSSH public key blob").to_string();
+    let public_blob = fields.next().must("OpenSSH public key blob").to_string();
 
     let output = Command::new("/usr/bin/ssh-keygen")
         .args(["-E", "sha256", "-lf"])
         .arg(public_key)
         .output()
-        .expect("fingerprint test-only public key");
+        .must("fingerprint test-only public key");
     assert!(output.status.success(), "fingerprint test-only Ed25519 key");
     let fingerprint = std::str::from_utf8(&output.stdout)
-        .expect("UTF-8 fingerprint output")
+        .must("UTF-8 fingerprint output")
         .split_ascii_whitespace()
         .nth(1)
-        .expect("OpenSSH fingerprint field")
+        .must("OpenSSH fingerprint field")
         .to_string();
     TestSshIdentity {
         private_key,
@@ -80,3 +80,34 @@ pub(crate) fn test_ssh_identity(_root: &std::path::Path) -> TestSshIdentity {
 #[cfg(not(unix))]
 pub(crate) const UNSUPPORTED_SSHSIG_TEST_ENVELOPE: &[u8] =
     b"-----BEGIN SSH SIGNATURE-----\nbackend-unavailable-test\n-----END SSH SIGNATURE-----\n";
+
+// Fixture assertions preserve their call-site context while production code
+// continues to reject direct unwrap/expect operations.
+pub(crate) trait TestMust<T> {
+    fn must(self, label: &str) -> T;
+}
+
+impl<T, E: std::fmt::Debug> TestMust<T> for Result<T, E> {
+    fn must(self, label: &str) -> T {
+        self.unwrap_or_else(|error| panic!("{label}: {error:?}"))
+    }
+}
+
+impl<T> TestMust<T> for Option<T> {
+    fn must(self, label: &str) -> T {
+        self.unwrap_or_else(|| panic!("{label}: expected a value"))
+    }
+}
+
+pub(crate) trait TestMustErr<E> {
+    fn must_err(self, label: &str) -> E;
+}
+
+impl<T: std::fmt::Debug, E> TestMustErr<E> for Result<T, E> {
+    fn must_err(self, label: &str) -> E {
+        match self {
+            Ok(value) => panic!("{label}: unexpectedly succeeded: {value:?}"),
+            Err(error) => error,
+        }
+    }
+}
