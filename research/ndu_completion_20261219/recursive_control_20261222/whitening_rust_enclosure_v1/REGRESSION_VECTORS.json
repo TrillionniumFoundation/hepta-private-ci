@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.whitening-enclosure-rust-regression-vectors.v1",
+  "all_status": "planned_source_only",
+  "source_values": "Every f64 source word and matrix coefficient denotes its exact represented real number.",
+  "max_absolute_z": "100",
+  "cases": [
+    {
+      "id": "cancellation",
+      "L_words": [
+        [
+          "0x3d70000000000000",
+          "0x0000000000000000"
+        ],
+        [
+          "0x3ff0000000000000",
+          "0x4008000000000000"
+        ]
+      ],
+      "s_words": [
+        "0x3fd5555555555555",
+        "0x3ff0000000000000"
+      ],
+      "legacy_raw": [
+        0,
+        5592405
+      ],
+      "mathematical_true_raw": [
+        -341,
+        5592405
+      ],
+      "strict_disposition": "UnresolvedRounding",
+      "strict_raw": null
+    },
+    {
+      "id": "non_dyadic_signed_halves",
+      "L": [
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "half_numerators": [
+        1,
+        3,
+        -1,
+        -3
+      ],
+      "half_denominator": 33554432,
+      "source_rule": "[1+half,1]",
+      "strict_disposition": "UnresolvedRounding",
+      "strict_raw": null
+    },
+    {
+      "id": "original_identity",
+      "coordinates": "OriginalIncrement",
+      "source_rule": "[+half,-half,+3half,-3half,+0,-0,+minimum_subnormal,-minimum_subnormal]",
+      "strict_raw": [
+        0,
+        0,
+        2,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "strict_disposition": "UniqueQ24",
+      "endpoint_requests": 0,
+      "floating_operations": 0,
+      "bitwise_singletons": true
+    },
+    {
+      "id": "domain",
+      "source": [
+        100
+      ],
+      "diagonals": [
+        1,
+        0.5
+      ],
+      "dispositions": [
+        "UnresolvedDomain",
+        "ProvenOutOfDomain"
+      ],
+      "strict_raw": null
+    },
+    {
+      "id": "diagonals",
+      "large": {
+        "diagonal": 1000000000000,
+        "source": [
+          1
+        ],
+        "strict_disposition": "UniqueQ24",
+        "strict_raw": [
+          0
+        ]
+      },
+      "zero": {
+        "admission_error": "SingularTransform"
+      },
+      "tiny": {
+        "L_rule": "[[minimum_subnormal,0],[0,1]]",
+        "source": [
+          1,
+          0
+        ],
+        "strict_disposition": "UnresolvedArithmetic",
+        "stopped_at": [
+          0,
+          0
+        ],
+        "completed_last_coordinate": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "overflow_and_underflow",
+      "normal_min_diagonal": {
+        "source": [
+          100
+        ],
+        "strict_disposition": "UnresolvedArithmetic",
+        "stopped_at": [
+          0,
+          0
+        ]
+      },
+      "primitive": {
+        "left": "f64::MIN_POSITIVE",
+        "right": "0.5",
+        "operation": "Multiply",
+        "endpoint": "Lower",
+        "result": null,
+        "requests": 1,
+        "floating_operations": 1,
+        "environment_changes": 0
+      }
+    },
+    {
+      "id": "invalid_inputs",
+      "coordinates": "OriginalIncrement",
+      "dimension": 2,
+      "errors": [
+        "Dimension",
+        "NonFinite",
+        "CoefficientBound",
+        "MissingDigest"
+      ]
+    }
+  ],
+  "no_rust_or_numeric_execution_in_this_bundle": true
+}
