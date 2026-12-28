@@ -726,6 +726,13 @@ impl AutomationStore {
         registered_at_ms: u64,
     ) -> Result<TaskFlowDefinitionReceipt, TaskFlowError> {
         definition.validate()?;
+        // Public fields and deserialization can carry the construction-time
+        // placeholder. Check canonical bytes before reserving the writer.
+        if definition.definition_digest != definition.compute_digest()? {
+            return Err(corrupt(
+                "workflow definition digest does not match its canonical bytes",
+            ));
+        }
         self.validate_taskflow_fence(fence)?;
         let json = definition.canonical_json()?;
         let mut tx = self.begin_taskflow_write().await?;
@@ -2681,3 +2688,7 @@ impl fmt::Display for TaskFlowCommandStatus {
 #[cfg(test)]
 #[path = "taskflow_wait_evidence_tests.rs"]
 mod wait_evidence_tests;
+
+#[cfg(test)]
+#[path = "taskflow_definition_registration_tests.rs"]
+mod definition_registration_tests;
