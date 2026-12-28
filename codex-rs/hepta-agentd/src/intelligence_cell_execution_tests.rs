@@ -1,4 +1,6 @@
 //! Actual canonical permit retention around a blocked backend fixture.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use std::time::Duration;
 use tokio::time::timeout;

@@ -1,4 +1,6 @@
 //! Physical state binding retains the actual MEM checkpoint and cold readback.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdCellPolicyStateBindingV2;
 

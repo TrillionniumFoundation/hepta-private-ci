@@ -1,4 +1,6 @@
 //! The real bounded worker holds its permit until a blocked original read ends.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::AgentdMemResultReadbackPortV1;
 use tokio::time::timeout;

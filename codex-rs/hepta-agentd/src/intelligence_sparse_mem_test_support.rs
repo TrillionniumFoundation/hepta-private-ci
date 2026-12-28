@@ -1,4 +1,6 @@
 //! Explicit producer fixtures for two current states in one original CJ04 owner.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use std::fs::OpenOptions;
 

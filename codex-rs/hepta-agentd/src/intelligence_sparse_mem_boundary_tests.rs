@@ -1,4 +1,6 @@
 //! Read-only boundary faults, both-scope authentication and full policy binding.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
