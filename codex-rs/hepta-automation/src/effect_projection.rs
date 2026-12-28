@@ -6,7 +6,9 @@
 //! distinguish completed historical attempts from another attempt's evidence.
 
 use codex_hepta_contracts::Sha256Digest;
+use sqlx::QueryBuilder;
 use sqlx::Row;
+use sqlx::Sqlite;
 
 use crate::AutomationStore;
 use crate::TaskFlowCommand;
@@ -54,23 +56,26 @@ impl AutomationStore {
         run_id: &str,
         except_step_attempt: Option<(&str, u32)>,
     ) -> Result<bool, TaskFlowError> {
-        let query = format!(
-            "{EFFECT_DISPATCH_SELECT}
-             WHERE a.owner_agent_id = ? AND a.run_id = ?
-               AND (a.step_id, a.attempt) > (?, ?)
-             ORDER BY a.step_id, a.attempt LIMIT 256"
-        );
         let mut after_step = String::new();
         let mut after_attempt = 0_i64;
         loop {
-            let rows = sqlx::query(query.as_str())
-                .bind(self.taskflow_owner_agent_id().as_str())
-                .bind(run_id)
-                .bind(&after_step)
-                .bind(after_attempt)
-                .fetch_all(&mut **transaction)
-                .await
-                .map_err(|_| TaskFlowError::Unavailable)?;
+            let rows = {
+                let mut query = QueryBuilder::<Sqlite>::new(EFFECT_DISPATCH_SELECT);
+                query.push(
+                    " WHERE a.owner_agent_id = ? AND a.run_id = ?
+                      AND (a.step_id, a.attempt) > (?, ?)
+                      ORDER BY a.step_id, a.attempt LIMIT 256",
+                );
+                query
+                    .build()
+                    .bind(self.taskflow_owner_agent_id().as_str())
+                    .bind(run_id)
+                    .bind(&after_step)
+                    .bind(after_attempt)
+                    .fetch_all(&mut **transaction)
+                    .await
+                    .map_err(|_| TaskFlowError::Unavailable)?
+            };
             if rows.is_empty() {
                 return Ok(false);
             }
