@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.ndu.hia-counted.accepted-Rust-gate.v1",
+  "accepted_by_Root": true,
+  "Root_review_pending": false,
+  "exit_code": 0,
+  "source_freeze_sha256": "fda536fb57f6f8104cb4a357e6529377e2389dc0e497c155c938b2c8f40a5f9b",
+  "source_host": "desktop",
+  "artifact": {
+    "bytes": 57547592,
+    "sha256": "b6c9b91b75c2330cc8b7757ea6b0af587e994214755f9607de730b613bd7a3e3"
+  },
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "created_unix_ms": 1798447213050,
+      "cwd": "/home/qian-qi/.cache/ndu-hia-counted-rust-f607-282018-v1/checkout",
+      "env_keys": [
+        "CARGO_BUILD_JOBS",
+        "CARGO_TARGET_DIR",
+        "CARGO_TERM_COLOR",
+        "GIT_OPTIONAL_LOCKS",
+        "GIT_TERMINAL_PROMPT",
+        "HEPTA_RICCATI_NORMAL_CAPTURE",
+        "PATH",
+        "RUSTUP_TOOLCHAIN"
+      ],
+      "executable": "/home/qian-qi/.cargo/bin/just",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2bbcea9fa-49c7-5ddc",
+      "idempotency_key": "ndu-hia-counted-rust-f607-test-282018-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bbcea9fa-49c7-5ddc",
+      "request_digest": "824605786c048a88f67b758e1174172c1d35299d23b16bb057e0bd6f0d42758c",
+      "request_fingerprint": "9387196488066828936",
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2bbcea9fa-49c7-5ddc"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2bbcea9fa-49c7-5ddc"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798447259090,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2bbcea9fa-49c7-5ddc",
+    "launch_nonce": "f59a34e069d2e07497bf2408b5b8d6d8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 59518,
+        "stored": 59518
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "request_digest": "824605786c048a88f67b758e1174172c1d35299d23b16bb057e0bd6f0d42758c",
+  "idempotency_key": "ndu-hia-counted-rust-f607-test-282018-v2",
+  "request_fingerprint": "9387196488066828936",
+  "start_original_json": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"test\",\n      \"--locked\",\n      \"-p\",\n      \"codex-hepta-ndu\"\n    ],\n    \"created_unix_ms\": 1798447213050,\n    \"cwd\": \"/home/qian-qi/.cache/ndu-hia-counted-rust-f607-282018-v1/checkout\",\n    \"env_keys\": [\n      \"CARGO_BUILD_JOBS\",\n      \"CARGO_TARGET_DIR\",\n      \"CARGO_TERM_COLOR\",\n      \"GIT_OPTIONAL_LOCKS\",\n      \"GIT_TERMINAL_PROMPT\",\n      \"HEPTA_RICCATI_NORMAL_CAPTURE\",\n      \"PATH\",\n      \"RUSTUP_TOOLCHAIN\"\n    ],\n    \"executable\": \"/home/qian-qi/.cargo/bin/just\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2bbcea9fa-49c7-5ddc\",\n    \"idempotency_key\": \"ndu-hia-counted-rust-f607-test-282018-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2bbcea9fa-49c7-5ddc\",\n    \"request_digest\": \"824605786c048a88f67b758e1174172c1d35299d23b16bb057e0bd6f0d42758c\",\n    \"request_fingerprint\": 9387196488066828936,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bbcea9fa-49c7-5ddc\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bbcea9fa-49c7-5ddc\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+  "start_original_pin": {
+    "bytes": 1305,
+    "sha256": "09ec54a4eca63ee527baae54c0dc7ec1967cfc1bec1ffa9e19366acb8438d37f"
+  },
+  "status_original_json": "{\n  \"at_unix_ms\": 1798447259090,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bbcea9fa-49c7-5ddc\",\n  \"launch_nonce\": \"f59a34e069d2e07497bf2408b5b8d6d8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 59518,\n      \"stored\": 59518\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+  "status_original_pin": {
+    "bytes": 733,
+    "sha256": "0bd50ea59543604778aefb210cc979480def0e67e064df75624c7c9abeebadbd"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 59518,
+    "sha256": "843fdbac456bd081f294c2cd900976e27d25b806e77d8f8b0e98159fc47e971a"
+  },
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "nextest": {
+    "passed": 343,
+    "run": 343,
+    "skipped": 1
+  },
+  "witness": {
+    "bytes": 502,
+    "sha256": "30ce716e30a8fe5508518d471c0818a538136db27a4dcff3fcc7e03518534574",
+    "original_utf8": "{\"schema\":\"hepta.ndu.hia-counted.normal-test-executable.v1\",\"path\":\"/home/qian-qi/.cache/ndu-hia-counted-rust-f607-282018-v1/target/debug/deps/codex_hepta_ndu-faa093a667ecbba3\",\"bytes\":57547592,\"sha256\":\"b6c9b91b75c2330cc8b7757ea6b0af587e994214755f9607de730b613bd7a3e3\",\"metadata_decimal\":[\"2050\",\"1056026\",\"33216\",\"1000\",\"1000\",\"1\",\"57547592\",\"1798447239222498135\",\"1798447239232498042\"],\"pid\":2567205,\"test\":\"riccati_numeric_port::tests::counted_port_preserves_full_rows_mean_extra_and_shared_work\"}\n"
+  },
+  "native_actual": null,
+  "Root_review": {
+    "actual_bundle": {
+      "blob": "617a61e46f8e1d6b1364189344e5ff23423ed6e4",
+      "bytes": 1442246,
+      "sha256": "f308ef435ee09f5cb06e61bcdb13f5641321d467e6d6bcc91edc58c28fb6d071"
+    },
+    "checks": 211,
+    "passed": 211,
+    "review_bytes": 749267,
+    "review_sha256": "8867549c62c51c917b4260a81d0bc0d778156e0dfbee8c6b29e105faee7cb388",
+    "accepted_scope": "343 normal Rust tests and their actual TEST executable; transport/native6/fix/fmt pending"
+  }
+}
