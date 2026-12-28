@@ -435,7 +435,7 @@ async fn c06_same_origin_changed_observation_conflicts() {
     );
     trace(
         "C06",
-        json!({"first_origin":first.origin_id(),"changed_origin":changed.origin_id(),
+        json!({"first_origin":first.origin_id().to_string(),"changed_origin":changed.origin_id().to_string(),
         "original_query":query,"changed_query":changed_query,"refusal":refusal.to_string(),"unchanged_cut":cut}),
     );
     drop(ingress);
