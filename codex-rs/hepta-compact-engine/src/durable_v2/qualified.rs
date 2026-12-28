@@ -29,6 +29,8 @@ use ed25519_dalek::VerifyingKey;
 
 #[path = "qualified_input_validation.rs"]
 mod input_validation;
+#[path = "retention.rs"]
+mod retention;
 
 pub const MAX_QUALIFIED_COMPACTION_INPUTS: usize = 65_536;
 pub const MAX_PROTECTED_COMPACTION_REFS: usize = 4_096;
@@ -862,35 +864,14 @@ pub fn build_qualified_candidate(
         .iter()
         .filter(|input| protected.contains(&input.record.record_id))
         .count();
-    let maximum_records = usize::try_from(policy.maximum_retained_records).unwrap_or(usize::MAX);
-
-    let mut retained_inputs = Vec::new();
-    let mut omitted_inputs = Vec::new();
-    let mut retained_bytes = 0_u64;
-    let mut retained_tokens = 0_u64;
-    let mut live_source_bytes = 0_u64;
-    let mut live_source_tokens = 0_u64;
-
-    for input in live_heads {
-        live_source_bytes = checked_add(live_source_bytes, input.encoded_bytes)?;
-        live_source_tokens = checked_add(live_source_tokens, input.token_count)?;
-
-        let next_bytes = retained_bytes.checked_add(input.encoded_bytes);
-        let next_tokens = retained_tokens.checked_add(input.token_count);
-        let fits = retained_inputs.len() < maximum_records
-            && next_bytes.is_some_and(|value| value <= policy.maximum_retained_bytes)
-            && next_tokens.is_some_and(|value| value <= policy.maximum_retained_tokens);
-
-        if fits {
-            retained_bytes = next_bytes.ok_or(QualifiedCompactionError::Arithmetic)?;
-            retained_tokens = next_tokens.ok_or(QualifiedCompactionError::Arithmetic)?;
-            retained_inputs.push(input);
-        } else if protected.contains(&input.record.record_id) {
-            return Err(QualifiedCompactionError::ProtectedReferencesExceedCapacity);
-        } else {
-            omitted_inputs.push(input);
-        }
-    }
+    let retention::Selection {
+        retained_inputs,
+        omitted_inputs,
+        retained_bytes,
+        retained_tokens,
+        live_source_bytes,
+        live_source_tokens,
+    } = retention::select(live_heads, policy, &protected)?;
 
     if retained_inputs
         .iter()

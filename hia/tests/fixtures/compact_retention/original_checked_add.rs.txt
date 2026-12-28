@@ -1,0 +1,4 @@
+fn checked_add(left: u64, right: u64) -> Result<u64, QualifiedCompactionError> {
+    left.checked_add(right)
+        .ok_or(QualifiedCompactionError::Arithmetic)
+}

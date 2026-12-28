@@ -1,0 +1,35 @@
+{
+  "schema": "codex.hia.compact-retention-original.v1",
+  "revision": "47663e70cf1763a0d4e6d70abdaf4b3bbcac2637",
+  "tree": "57d81a53d18407b4567e4a28c2564ce8be18eee9",
+  "source_path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+  "source": {
+    "bytes": 48375,
+    "sha256": "672020db8368789b59c1a3b0c070240b9643a9ba22b8bcf8802dc4e40fb15ace",
+    "git_blob": "9b316ad9e10807819544411a41ae54f67d9fc0ac"
+  },
+  "fixture_path": "hia/tests/fixtures/compact_retention/original_qualified.rs.txt",
+  "section_path": "hia/tests/fixtures/compact_retention/original_loop.rs.txt",
+  "section": {
+    "bytes": 1368,
+    "sha256": "6b5766d4aaa10232bc3672262f96ef7f1b49f68b6530246e05e94e38a1de4931",
+    "git_blob": "edf52ead5d7b4b76283783a65130f9cb0e837713"
+  },
+  "expression_path": "hia/tests/fixtures/compact_retention/original_loop_expression.rs.txt",
+  "expression": {
+    "bytes": 1482,
+    "sha256": "967e78271030aea4c82cf4cc7321372ab44f3a01ef0b91a574bac91f678fecbd",
+    "git_blob": "8f429601cb6e1b5bb0f31d185e7b75f079f0bbeb"
+  },
+  "helper_path": "hia/tests/fixtures/compact_retention/original_checked_add.rs.txt",
+  "helper": {
+    "bytes": 164,
+    "sha256": "c191c270c03223d25ab3810c3300ea6c0af6470f63ea0d3aef393a40db4f6e02",
+    "git_blob": "29c4896f604fa9f50e4525e5192bd17988f56091"
+  },
+  "extraction": {
+    "start": "    let maximum_records = usize::try_from(policy.maximum_retained_records).unwrap_or(usize::MAX);",
+    "end": "\n    if retained_inputs\n"
+  },
+  "scaffolding": "The expression adds only braces and a tuple of the six original output variables. The loop and checked_add helper are byte-exact original Rust. Typed consumer tests execute the expression with the actual production input, policy, StableId, and error types."
+}

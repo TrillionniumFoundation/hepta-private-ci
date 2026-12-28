@@ -4126,6 +4126,43 @@
         }
       ],
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "compact_retention",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/compact_retention.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Only the ordered retention allocator inside durable_v2::qualified::build_qualified_candidate, reached by publication admission through durable_v2::trust. HIA owns per-record record/byte/token budget decisions, overflow precedence, protected-capacity rejection and accounting. Rust retains trust validation, canonical sorting, snapshots, digests, publication and all resource ownership. No whole compact-engine ownership migration is claimed.",
+      "raw_abi_gate": "test_compact_retention_abi.py",
+      "source_revision": null,
+      "source_git_blob": "441c15421da0e80ca96d98f3a77df07f5d30bd65",
+      "source_sha256": "aba7f014800950143160bb1f02b6fdd6abdc818df306d5cd2a6a77f5ab94197f",
+      "authored_from_revision": "47663e70cf1763a0d4e6d70abdaf4b3bbcac2637",
+      "abi_contract": "hia/compact_retention.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-compact-engine",
+          "path": "codex-rs/hepta-compact-engine",
+          "link_feature": "compact-retention"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-compact-engine",
+              "path": "codex-rs/hepta-compact-engine"
+            }
+          ],
+          "link_feature": "compact-retention"
+        }
+      ],
+      "historical_qualification_transferred": false
     }
   ],
   "platform_components": [
