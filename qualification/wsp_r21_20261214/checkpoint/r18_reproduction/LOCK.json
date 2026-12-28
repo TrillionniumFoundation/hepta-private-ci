@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.wsp.r18-faithful-reproduction-lock.v1",
+  "status": "frozen_before_numeric_cache_read_for_this_reproduction",
+  "scope": "Repeat existing historical algorithms and parameters; old B/C/F are not fresh holdout; classification raw scorer only. No October data.",
+  "source_commit": "400501833932358d7e0cc523370f11fe6945bd86",
+  "source_directory": "qualification/wsp_semantic_20261214/fullridge",
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "settlement_sha256": "0f24be9610e2a9d1874c5edccb56dfae4341274d631a7d6566885c47d9773f25",
+  "original_main_result_sha256": "6e01d83deff78ce05a6f70535bcaa9ea1210d639641175f94d587fab73f2cf4e",
+  "original_derived_result_sha256": "d899d6e4a1ea6e1ea4125ca3090e9136ae7e8b30bc03fc7ee5175b3f6105e329",
+  "original_ce_result_sha256": "252a12de748aebe3900dede8e3f63cf2932bacde4f760eb7a22abea65312b896",
+  "frozen_files": {
+    "run.py": {
+      "sha256": "d6bcc8b7b3ac30553b6487899aac2131d03b3a3f9302fc6ac1e024800d35c928",
+      "bytes": 9812
+    },
+    "derived_diagnostics.py": {
+      "sha256": "c866d4b537bba766d341eedf51ea9bfaa9cdee5c3aacadcd294ac01f38986150",
+      "bytes": 17156
+    },
+    "ce_training.py": {
+      "sha256": "fd4362a29436ebb8b61c4a8c6fae0f1fcc2f5adf0df90781b8048e6c80f74c27",
+      "bytes": 9011
+    },
+    "protocol.json": {
+      "sha256": "7f31aea7fd23016dcd26addba2fe177ce64e3c243349348bec32affc0cadd4a7",
+      "bytes": 1326
+    },
+    "ce_protocol.json": {
+      "sha256": "35237416a9f6e4737061c66696c5c979d4883f3c451e195b6f1b1788f0f24102",
+      "bytes": 1912
+    }
+  },
+  "editable": "768 actual F32 values in model.scorer.3.A only; B fixed, effective row delta budget",
+  "margins": [
+    1,
+    4
+  ],
+  "radii": [
+    0.129,
+    0.4128,
+    2,
+    8,
+    32,
+    128
+  ],
+  "direct_solver": "original SVD / 90-bisection secular multiplier with radius*(1-1e-5)",
+  "same_objective_gradient": "original full-batch accelerated projected gradient, exactly 4096 steps, no new grid",
+  "same_normal_equation_check": "original zero-initialized Jacobi PCG, rtol=5e-13, maxiter=8192; shares original frozen dual multipliers; not independent hyperparameter selection",
+  "same_capacity_ce": "original full-batch convex CE under same effective row radii; existing B-only SVD, monotone acceleration / 90-bisection ellipsoid projection, 10000 step cap and gap1e-7",
+  "expected_original_choice": "m4_r128",
+  "expected_ce_choice": "r128_s67",
+  "selection": "Rerun the exact old C rule and compare with fixed original choice; no new sample, seed, target, hyperparameter or F selection",
+  "safety_scope": "Isolated source-host output directory only; source adapter/base, training and trading processes unchanged",
+  "resources": {
+    "device": "CPU",
+    "threads": 2,
+    "start_min_available_memory_GiB": 2,
+    "wall_timeout_seconds": 180
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.research.root-cancelled-v3-archive-review.v1",
+  "status": "ARCHIVE_PUBLICATION_RECONCILED_NOT_SCIENTIFIC_COMPLETE",
+  "archive": {
+    "bytes": 20282170,
+    "path": "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/complete-v1/CANCELLED_STUDY_RAW_V1.tar.gz",
+    "sha256": "063c1a4ba93b78549f555150158576c5ab18fd084e09c710eeb61792b65bf194"
+  },
+  "archive_members": 1890,
+  "expanded_bytes": 89087556,
+  "git_parts_confirmed": 43,
+  "actual_original_create_blob_responses": 43,
+  "read_only_part_failure_records": [
+    {
+      "batch": "/home/qian-qi/hepta-cell-fcf2-b2-v3-cancelled-delivery-20261223-v1/immutable-uploads/BATCH_0034_0040.json",
+      "index": 39,
+      "phase": "READ_FAILURE",
+      "next_offset": 0,
+      "error": "Error: {\"content\":[{\"type\":\"text\",\"text\":\"remote helper on rog-ts failed with 255\\nstdout:\\n\\nstderr:\\nmux_client_request_session: session request failed: Session open refused by peer\\r\\nConnection closed by 10.77.0.1 port 22\"}],\"structuredContent\":{\"error_code\":\"INVALID_ARGUMENT\"},\"isError\":true}"
+    }
+  ],
+  "root_previously_observed_source_pins_compared": 89,
+  "root_previously_observed_formal_files_compared": 34,
+  "complete_reader_records": 236,
+  "reader_begin_records": 237,
+  "unmatched_last_begin": true,
+  "known_science_prefix_ns": 66443805861,
+  "final_science_active_ns": null,
+  "original_scientific_exit": -15,
+  "original_scientific_cancelled": true,
+  "collection_exit": 0,
+  "new_scientific_calls": 0,
+  "root_full_archive_reconstruction_executed": false,
+  "scope": "Root checked all43 original Git responses, all1890 manifest entries/count/bytes and89 frozen source pins against root-observed originals; original collector byte-reopened every member. No new model or dataset evaluation."
+}

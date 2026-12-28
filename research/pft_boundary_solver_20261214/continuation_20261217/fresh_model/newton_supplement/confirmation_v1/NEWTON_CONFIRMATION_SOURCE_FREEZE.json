@@ -1,0 +1,107 @@
+{
+  "auxiliary_documents": {
+    "EVALUATION_ENTRY_REVIEW.zh-CN.md": {
+      "bytes": 4605,
+      "git_blob": "2ad118e266b6fe0303aaa91fbb336ca1aa91bceb",
+      "sha256": "de23cc18fa6d62c545473b87ad2f2803f48a8441f3dad55c9308c818dd8c81fa"
+    }
+  },
+  "declared_scope": {
+    "additional_scientific_input_token_maximum": 274560,
+    "cumulative_scientific_input_token_maximum": 1200512,
+    "frozen_backbone": true,
+    "full_ce_vocabulary": 50304,
+    "hidden_dimension": 128,
+    "installed_gradient_is_diagnostic_only": true,
+    "loader_probe_input_tokens_per_successful_load_separate": 32,
+    "parent_repeat_atol": 1e-06,
+    "parent_repeat_rtol": 0.0,
+    "writable_rows": 846
+  },
+  "documents": {
+    "NEWTON_CONFIRMATION_PROTOCOL.zh-CN.md": {
+      "bytes": 10082,
+      "git_blob": "d3a13f6dd172d7edc7b6b6921ace0a549bf69c80",
+      "sha256": "85f8c45398b36c67bbd3828ac7b8b0e51fc9e9a844c68e8672613c19d91708b1"
+    }
+  },
+  "files": {
+    "confirm_newton_calibration.py": {
+      "bytes": 17578,
+      "git_blob": "a6ecc1733cabd3806d3c4843455736dfc2d8f614",
+      "sha256": "a2d09fd7952ee5818867f0f35101b52c4e5fcc9210b20ed5b050567e274b2125"
+    },
+    "confirmation_common.py": {
+      "bytes": 21150,
+      "git_blob": "56a03f4b17bc7fd486166ef21c577fbd47350067",
+      "sha256": "0ab747e84654ac45f2bb79522ba02ef9cf54a2324ce927c8386550e1b2828642"
+    },
+    "evaluate_newton_confirmation.py": {
+      "bytes": 36070,
+      "git_blob": "7b9cff7c71fa7a02807b068f08be22486749cd5b",
+      "sha256": "8863fbd0110b711152bec6b7dbfa9368c1c0dc404a7dac7b61dd6a836810f115"
+    }
+  },
+  "input_manifest_sha256": "793add3cdab303f79082c033ebb512a5d89e3cd78492c9f42db59b79f14e8e74",
+  "newton_qualification_sha256": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21",
+  "newton_source_freeze_sha256": "36cd0fee8c9191e7e7335d54159bc8c7744a8de7c009c8db525fbfc1e2388cba",
+  "newton_training_audit_sha256": "d76227f97755da4fce98d9a3765b5f61f91da284a65066360522977157ffccc3",
+  "newton_training_sha256": "72fd3223a840b26ee5c46737a07a1a0b5f37ec712214cd2f2451eabed9eca774",
+  "original_protocol_git_blob": "83c79896d3411dfa47125d8ae3e2651ee86d9c48",
+  "original_selection_audit_sha256": "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007",
+  "original_selection_sha256": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8",
+  "original_source_freeze_sha256": "ce7543fa51df8ec93caa5b76aaedd9d88370eae8eec3d71e5aed8e1b7aad1c91",
+  "profile": "pft.pythia14m.natural-readout.newton-confirmation.v1",
+  "required_execution_order": [
+    "publish_and_readback_this_freeze",
+    "new_calibration",
+    "seal_new_selection",
+    "original_four_arm_final_evaluation",
+    "supplemental_parent_N_final_evaluation"
+  ],
+  "schema": "pft.newton-confirmation.source-freeze.v1",
+  "status": "Source freeze only. This artifact contains no actual calibration or final-test result.",
+  "verification": {
+    "calibration_failure_ledger_fix": {
+      "bytes": 3143,
+      "file": "independent_review/OWNED_FIX.diff",
+      "git_blob": "a02b829c9db28980ee16d4dbcd2c11db69fa845b",
+      "sha256": "4c1c5b471ddfc06856ee7c7df120096c4e37074a5f9a9a6f53c42505f31517ab"
+    },
+    "log": {
+      "bytes": 3549,
+      "file": "independent_review/INDEPENDENT_RISK_TESTS.log",
+      "git_blob": "d32a39d1c62bf6f63fc7e943caa52d74a30f7eba",
+      "sha256": "7120a0d3012d850a52c8f920c02d5de25f2d7d5fd35cfde72bbf90ce525fd06c"
+    },
+    "original_cache_or_final_test_loaded": false,
+    "real_model_executed": false,
+    "receipt": {
+      "bytes": 2059,
+      "file": "independent_review/INDEPENDENT_RISK_TESTS.json",
+      "git_blob": "26165f84cf18cff90d00136d5c7bec832048953e",
+      "sha256": "8226b9d1a102f28aae530dd32c923643dd450e67a24ded25fb6e7d1787233997"
+    },
+    "scope": "Local synthetic pure logic and extracted exception handlers; not target-environment model qualification.",
+    "source_unchanged": true,
+    "successful": true,
+    "test_files": {
+      "independent_review/test_confirmation_common_risks.py": {
+        "bytes": 10530,
+        "git_blob": "7198b835e4b67516211b64dd8b4a9cc94e22c09a",
+        "sha256": "40fa7708558bc3f042adb7abbb5af26637cef4b1aa94521473562d2b19b260f6"
+      },
+      "independent_review/test_confirmation_evaluation_risks.py": {
+        "bytes": 9897,
+        "git_blob": "7334973af70bcae00ce0735738b1d82bc17210d3",
+        "sha256": "5948196780a47addd09b7165c50fd17fb35ce830e7f63c934ee3509c168d7e86"
+      },
+      "independent_review/test_confirmation_failure_ledger.py": {
+        "bytes": 4552,
+        "git_blob": "7971b72e4c37cff172f865eb0bfd7bb1e0748d44",
+        "sha256": "48eb04316165aa7acea55bc00951956b7a726f243f70db6bd3a28f589f303ebc"
+      }
+    },
+    "tests_run": 19
+  }
+}

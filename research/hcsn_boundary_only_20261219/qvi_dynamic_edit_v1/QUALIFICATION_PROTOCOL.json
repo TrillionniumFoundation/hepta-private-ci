@@ -1,0 +1,18 @@
+{
+  "schema": "hcsn.dynamic-event-edit.qualification.v1",
+  "status_at_authoring": "not run; requires publication receipt and explicit parent authorization",
+  "family": "both fixed-physics four-cell constructions from development, including actively varying sender boundaries; new random inputs and initial probability states",
+  "fresh_seed_count": 16,
+  "excluded_seeds": [2026121907],
+  "seed_source": "secrets.randbits(32) after validating publication receipt, all seeds archived before generation",
+  "development_gates": "DEVELOPMENT_PROTOCOL.json with identical quantitative gates; ten cases per seed",
+  "expected_total_cases": 160,
+  "publication_receipt_required": {
+    "authorization": "root explicitly authorizes this fresh qualification",
+    "published_commit": "40 lowercase hexadecimal characters supplied by parent; runner does not independently verify remote publication",
+    "source_sha256": "every path and SHA from run_development.source_files(), locally matched before seed generation"
+  },
+  "failure_policy": "retain every case and stop no individual family merely because one edit rejects unexpectedly; unexpected generation errors preserve exception and source and invalidate that family",
+  "retry_policy": "no overwritten result directories, no dropped seeds, no protocol or tolerance change inside a run",
+  "scope": "finite synthetic event-edit family, not arbitrary dynamic-model configurations, external task labels, noisy observations or training speed comparison"
+}

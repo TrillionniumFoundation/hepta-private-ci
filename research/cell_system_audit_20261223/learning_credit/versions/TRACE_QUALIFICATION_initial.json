@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.cell-credit.diagonal-trace-qualification.v1",
+  "status": "PASS",
+  "checks": 9916,
+  "dynamics": 108,
+  "prefixes_per_dynamics": 8,
+  "terminal_objectives": 2916,
+  "descent_sufficient_condition_cases": 1200,
+  "zero_estimate_with_nonzero_true_gradient_cases": 384,
+  "max_trace_error_inf": "247/256",
+  "max_trace_bound_inf": "26335/16384",
+  "max_gradient_l1_error": "313443/131072",
+  "counterexample": {
+    "full_gradient": [
+      "-1/4",
+      "0"
+    ],
+    "approximate_gradient": [
+      "0",
+      "0"
+    ],
+    "trace_error_bound": "1/4",
+    "horizon": 2
+  },
+  "persistent_eligibility_elements": {
+    "full": 4,
+    "compressed_diagonal": 2
+  },
+  "scope": {
+    "parameters_frozen_within_sequence": true,
+    "initial_state_parameter_independent": true,
+    "terminal_squared_error_on_second_state": true,
+    "training_updates": 0,
+    "T_D_E_reads": 0,
+    "external_library_runs": 0,
+    "native_calls": 0
+  },
+  "wall_ns": 831966325,
+  "source_sha256": "365b2b892db465497b83df642ae74f8544373a13e14efa14b86c63c8eb17e81f"
+}

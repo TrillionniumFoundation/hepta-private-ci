@@ -1,0 +1,155 @@
+{
+  "all_actual_oracle_calls_so_far": 19,
+  "artifact": {
+    "file": "N_rho1e-06_beta256.npz",
+    "sha256": "43dadb563ec670613321c30fd3316c78f0983dbe1894dbf7309660075f1739b1"
+  },
+  "beta": 256,
+  "constructor_completed": true,
+  "converged": true,
+  "core_vs_original_objective_agreement": true,
+  "fit": {
+    "accepted_steps": 3,
+    "armijo_c1": 0.0001,
+    "beta": 256.0,
+    "budget_scope": "Initial/final gradient, all Hessian-vector products, direction projections, and line differences share one cap; two independent original-objective postchecks are reserved.",
+    "converged": true,
+    "core_oracle_calls": 18,
+    "external_gradient_tolerance": 1e-07,
+    "failure": null,
+    "failure_stage": null,
+    "final_objective": 4.501661817887094,
+    "fit_seconds_excluding_preconditioner": 0.4674806799739599,
+    "gradient_frobenius": 2.1418837109480354e-12,
+    "initial_gradient_frobenius": 4.385263526431557,
+    "initial_objective": 4.501970105934924,
+    "initial_preconditioner_succeeded": true,
+    "initial_state_evaluated": true,
+    "iterations_attempted": 3,
+    "last_accepted_state_preserved": true,
+    "maximum_backtracks": 60,
+    "maximum_cg_iterations": 4096,
+    "maximum_iterations": 2000,
+    "maximum_total_oracle_calls": 10000,
+    "method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
+    "oracle_counts": {
+      "directional_projection": 3,
+      "hessian_vector": 7,
+      "line_difference": 3,
+      "objective_gradient": 5
+    },
+    "preconditioner_seconds": 0.00014396896585822105,
+    "regularizer": 0.00010055364112833125,
+    "relative_gradient": 4.884275934702974e-13,
+    "reserved_postfit_objective_checks": 2,
+    "scope": "NumPy FP64 reference for original full-vocabulary CE plus common quadratic penalties; no model inference, calibration or test selection.",
+    "stop_reason": "original_external_gradient_gate",
+    "strong_convexity_suboptimality_bound": 2.2812032362754194e-20,
+    "terminal_evaluation_attempted": true,
+    "terminal_evaluation_failure": null,
+    "terminal_point_recomputed": true,
+    "trace": [
+      {
+        "accepted": true,
+        "after_objective": 4.501661817953698,
+        "after_relative_gradient": 0.00047007648017261157,
+        "alpha": 1.0,
+        "backtracks": 0,
+        "before_objective": 4.501970105934924,
+        "before_relative_gradient": 1.0,
+        "cg": {
+          "forcing": 0.1575901947665794,
+          "forcing_met": true,
+          "initial_preconditioned_residual": 0.024834669486568428,
+          "iterations": 1,
+          "minimum_observed_positive_curvature": 0.0006169456772908862,
+          "true_preconditioned_residual": 1.1549195311017043e-05,
+          "true_residual_frobenius": 0.0020611118987723894,
+          "true_residual_restarts": 0
+        },
+        "directional_derivative": -0.0006165759951195338,
+        "iteration": 1,
+        "local_objective_difference": -0.00030828798122598894
+      },
+      {
+        "accepted": true,
+        "after_objective": 4.501661817887094,
+        "after_relative_gradient": 4.206400768598075e-07,
+        "alpha": 1.0,
+        "backtracks": 0,
+        "before_objective": 4.501661817953698,
+        "before_relative_gradient": 0.00047007648017261157,
+        "cg": {
+          "forcing": 0.0033984858827357327,
+          "forcing_met": true,
+          "initial_preconditioned_residual": 1.1549706295154072e-05,
+          "iterations": 1,
+          "minimum_observed_positive_curvature": 1.3358470520259136e-10,
+          "true_preconditioned_residual": 1.0744600795412562e-08,
+          "true_residual_frobenius": 1.8446167082106962e-06,
+          "true_residual_restarts": 0
+        },
+        "directional_derivative": -1.332069931802696e-10,
+        "iteration": 2,
+        "local_objective_difference": -6.660349657592813e-11
+      },
+      {
+        "accepted": true,
+        "after_objective": 4.501661817887094,
+        "after_relative_gradient": 4.884275934702974e-13,
+        "alpha": 1.0,
+        "backtracks": 0,
+        "before_objective": 4.501661817887094,
+        "before_relative_gradient": 4.206400768598075e-07,
+        "cg": {
+          "forcing": 0.00010365618653869569,
+          "forcing_met": true,
+          "initial_preconditioned_residual": 1.0744605007744877e-08,
+          "iterations": 2,
+          "minimum_observed_positive_curvature": 1.7271616598528167e-22,
+          "true_preconditioned_residual": 8.882897257815978e-15,
+          "true_residual_frobenius": 2.1410723473564867e-12,
+          "true_residual_restarts": 0
+        },
+        "directional_derivative": -1.1530229925756598e-16,
+        "iteration": 3,
+        "local_objective_difference": -5.76511495994577e-17
+      }
+    ]
+  },
+  "fit_invoked": true,
+  "id": "N_rho1e-06_beta256",
+  "ideal_diagnostics": {
+    "B_suboptimality_bound": 2.2824554896403695e-20,
+    "D_suboptimality_bound": 8918166.223597866,
+    "JB": 4.501661817887094,
+    "JD": 20.180727364454413,
+    "fixed_zero_gradient_denominator": 4.385263526431558,
+    "gradient_B_frobenius": 2.142471517648192e-12,
+    "gradient_D_frobenius": 42.349830837217404,
+    "lambda": 0.00010055364112833125,
+    "relative_original_B_gradient": 4.885616348332881e-13
+  },
+  "original_objective_postchecks_consumed": 1,
+  "remaining_reserved_installed_objective_postchecks": 1,
+  "rho": 1e-06,
+  "training_candidate_seconds": 0.5129215989727527,
+  "training_objective_comparisons": {
+    "B": {
+      "floating_diagnostic_not_interval_certificate": true,
+      "new_minus_original_JB": -1.954372663703907e-09,
+      "new_strong_convexity_bound_residual": -1.9543726637267316e-09,
+      "original_JB": 4.501661819841467,
+      "original_converged": false,
+      "original_id": "B_rho1e-06_beta256"
+    },
+    "D": {
+      "floating_diagnostic_not_interval_certificate": true,
+      "new_minus_original_JB": -0.015420542911426693,
+      "new_strong_convexity_bound_residual": -0.015420542911426693,
+      "original_JB": 4.517082360798521,
+      "original_converged": true,
+      "original_id": "D_rho1e-06_beta256"
+    }
+  }
+}

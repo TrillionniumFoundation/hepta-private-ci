@@ -1,0 +1,242 @@
+{
+  "schema": "icl-v3-actual-host-timing-scope-projection-v1",
+  "inputs": [
+    {
+      "path": "actual_v3/artifacts/COSTS.json",
+      "bytes": 6448,
+      "sha256": "2e444840f0bb3393ffe3e9e40733a59d687c723bbc079d1cdc3edab1434d8515"
+    },
+    {
+      "path": "actual_v3/artifacts/TRAINING.jsonl",
+      "bytes": 157466,
+      "sha256": "9ee8e7775264d80f1e33fb139c49fc671c7d99eb83dcf1ad05533a196911b3f8"
+    },
+    {
+      "path": "actual_v3/artifacts/CLOUD_PROCESS.json",
+      "bytes": 1908,
+      "sha256": "e1c60489197066a8a12166823e05d1cded762ed01c1273ddc0fe499be9d98521"
+    }
+  ],
+  "all_values_are_recorded_host_wall_not_gpu_kernel_time": true,
+  "nested_intervals_must_not_be_added": true,
+  "whole_worker_wall_seconds": 343.32950378199996,
+  "whole_parent_wall_seconds": 345.426726712,
+  "stages": [
+    {
+      "cpu_seconds": 7.707681477,
+      "name": "public_sources_and_dependencies",
+      "wall_seconds": 30.949364672
+    },
+    {
+      "cpu_seconds": 22.029435845000002,
+      "name": "single_model_load",
+      "wall_seconds": 26.632003422999986
+    },
+    {
+      "cpu_seconds": 15.149199054,
+      "name": "frozen_patch_validation",
+      "wall_seconds": 24.665444544999986
+    },
+    {
+      "cpu_seconds": 0.03879230599999772,
+      "name": "small_cpu_sparse_autograd_identity_probe",
+      "wall_seconds": 0.07516784900002449
+    },
+    {
+      "cpu_seconds": 9.778789281000002,
+      "name": "subset_000/from_original",
+      "wall_seconds": 11.29441571000001
+    },
+    {
+      "cpu_seconds": 5.8422587849999985,
+      "name": "subset_000/four_fixed_formats",
+      "wall_seconds": 7.782502339000018
+    },
+    {
+      "cpu_seconds": 3.5867818640000024,
+      "name": "subset_000/wikitext24",
+      "wall_seconds": 3.883108677999985
+    },
+    {
+      "cpu_seconds": 8.128193800999995,
+      "name": "subset_000/restore_original_words",
+      "wall_seconds": 8.854786011999977
+    },
+    {
+      "cpu_seconds": 7.394721177000008,
+      "name": "subset_001/from_original",
+      "wall_seconds": 7.483498800000007
+    },
+    {
+      "cpu_seconds": 5.589185091999994,
+      "name": "subset_001/four_fixed_formats",
+      "wall_seconds": 7.582384112
+    },
+    {
+      "cpu_seconds": 8.061099884,
+      "name": "subset_001/restore_original_words",
+      "wall_seconds": 8.546567491000019
+    },
+    {
+      "cpu_seconds": 7.731743105999996,
+      "name": "subset_010/from_original",
+      "wall_seconds": 7.836169401999996
+    },
+    {
+      "cpu_seconds": 5.680688694000011,
+      "name": "subset_010/four_fixed_formats",
+      "wall_seconds": 8.55221523299997
+    },
+    {
+      "cpu_seconds": 8.015582910999996,
+      "name": "subset_010/restore_original_words",
+      "wall_seconds": 8.531089511000005
+    },
+    {
+      "cpu_seconds": 7.857367260999993,
+      "name": "subset_011/from_original",
+      "wall_seconds": 7.959256351000022
+    },
+    {
+      "cpu_seconds": 5.261399510000018,
+      "name": "subset_011/four_fixed_formats",
+      "wall_seconds": 7.139327335000019
+    },
+    {
+      "cpu_seconds": 8.479691677999995,
+      "name": "subset_011/restore_original_words",
+      "wall_seconds": 9.004128253999966
+    },
+    {
+      "cpu_seconds": 7.594867228999988,
+      "name": "subset_100/from_original",
+      "wall_seconds": 7.693984822000004
+    },
+    {
+      "cpu_seconds": 5.008095948999994,
+      "name": "subset_100/four_fixed_formats",
+      "wall_seconds": 6.764024148000033
+    },
+    {
+      "cpu_seconds": 9.020698477000025,
+      "name": "subset_100/restore_original_words",
+      "wall_seconds": 9.741207274999965
+    },
+    {
+      "cpu_seconds": 7.6624038269999915,
+      "name": "subset_101/from_original",
+      "wall_seconds": 7.765301325999985
+    },
+    {
+      "cpu_seconds": 5.020693953999995,
+      "name": "subset_101/four_fixed_formats",
+      "wall_seconds": 6.702042290999998
+    },
+    {
+      "cpu_seconds": 8.84864444499999,
+      "name": "subset_101/restore_original_words",
+      "wall_seconds": 9.373221572000034
+    },
+    {
+      "cpu_seconds": 6.64937495800001,
+      "name": "subset_110/from_original",
+      "wall_seconds": 6.68727041599999
+    },
+    {
+      "cpu_seconds": 5.283809953999992,
+      "name": "subset_110/four_fixed_formats",
+      "wall_seconds": 7.096530212000005
+    },
+    {
+      "cpu_seconds": 8.842958930999998,
+      "name": "subset_110/restore_original_words",
+      "wall_seconds": 9.825713189999988
+    },
+    {
+      "cpu_seconds": 6.624038624999997,
+      "name": "subset_111/from_original",
+      "wall_seconds": 6.642990852000025
+    },
+    {
+      "cpu_seconds": 5.4055483460000175,
+      "name": "subset_111/four_fixed_formats",
+      "wall_seconds": 7.476145760999998
+    },
+    {
+      "cpu_seconds": 3.8395897529999843,
+      "name": "subset_111/wikitext24",
+      "wall_seconds": 4.037538316999985
+    },
+    {
+      "cpu_seconds": 8.862293219000009,
+      "name": "subset_111/restore_original_words",
+      "wall_seconds": 9.616499260000012
+    },
+    {
+      "cpu_seconds": 0.0014215040000067347,
+      "name": "adam32_lr001/from_original",
+      "wall_seconds": 0.0014216060000080688
+    },
+    {
+      "cpu_seconds": 12.492651488999996,
+      "name": "adam32_from_original_same_2688_support",
+      "wall_seconds": 14.978096857999958
+    },
+    {
+      "cpu_seconds": 5.431454252000009,
+      "name": "adam32_lr001/four_fixed_formats",
+      "wall_seconds": 7.274887033000027
+    },
+    {
+      "cpu_seconds": 3.988250493999999,
+      "name": "adam32_lr001/wikitext24",
+      "wall_seconds": 4.186142019999977
+    },
+    {
+      "cpu_seconds": 9.036984695000001,
+      "name": "adam32_lr001/restore_original_words",
+      "wall_seconds": 9.584412259000032
+    },
+    {
+      "cpu_seconds": 20.327878499000008,
+      "name": "final_original_identity_and_evidence",
+      "wall_seconds": 21.107381847
+    }
+  ],
+  "summed_stages": {
+    "nine_four_format_validation_seconds": 66.37005846400007,
+    "three_ppl_validation_seconds": 12.106789014999947,
+    "nine_restore_identity_generation_rechecks_seconds": 83.077624824
+  },
+  "training_events": {
+    "step_complete": {
+      "events": 32,
+      "source_event": "STEP_COMPLETE",
+      "source_field": "wall_seconds_synchronized_including_state_evidence",
+      "sum_seconds": 6.02007807800004,
+      "is_gpu_kernel_time": false
+    },
+    "backward": {
+      "events": 32,
+      "source_event": "BACKWARD_RETURN",
+      "source_field": "wall_seconds_synchronized",
+      "sum_seconds": 1.3620483180001202,
+      "is_gpu_kernel_time": false
+    },
+    "optimizer": {
+      "events": 32,
+      "source_event": "OPTIMIZER_RETURN",
+      "source_field": "wall_seconds_synchronized",
+      "sum_seconds": 0.038127548000318257,
+      "is_gpu_kernel_time": false
+    },
+    "gradient_teacher_forward": {
+      "events": 32,
+      "source_event": "TEACHER_FORWARD_RETURN",
+      "source_field": "wall_seconds_synchronized",
+      "sum_seconds": 2.1482423080000217,
+      "is_gpu_kernel_time": false
+    }
+  },
+  "new_target_calls": 0
+}

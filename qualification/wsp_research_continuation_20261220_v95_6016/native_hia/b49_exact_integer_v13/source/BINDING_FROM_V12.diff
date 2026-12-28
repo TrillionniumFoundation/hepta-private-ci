@@ -1,0 +1,133 @@
+--- V12/qualification_binding_v12.py
++++ B49-V13/qualification_binding_v13.py
+@@ -2,7 +2,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ """Source-bound qualification inputs, never a production owner or quality test.
+ 
+-Public boundary cases and two already-frozen complete V11 endpoints are packed
++New profile boundary cases and two already-frozen complete B49 endpoints are packed
+ only inside the separately approved live qualification.  The independent oracle
+ uses Python integers; no oracle result is supplied as the native norm input.
+ """
+@@ -60,48 +60,42 @@
+ 
+ 
+ def build_bound_cases(protocol, output):
+-    # These pinned task modules are imported only after the carrier verifies
+-    # their complete bytes and paths.  Constructing cases is part of the
+-    # authorized qualification, not part of source preparation.
+-    import preflight_contract_v12 as contract
+-    from rn32_target012_binding_v11 import PinnedRN32Endpoint
+-    from target012_binding_v1 import model, network_bytes, q_bytes
+-
+-    cases = contract.qualification_cases()
+-    need([item["name"] for item in cases] == protocol["public_case_names"],
+-         "unchanged 23 public qualification cases")
+-    origins = []
+-    for name in protocol["retained_endpoint_order"]:
+-        identities = protocol["retained_inputs"][name]
+-        inputs = {role: checked_file(record["path"], record)
+-                  for role, record in identities.items()}
+-        binder = PinnedRN32Endpoint(name, inputs)
+-        parent_body, candidate_body = model(binder.parent), model(binder.candidate)
+-        parent_network, candidate_network = network_bytes(parent_body), network_bytes(candidate_body)
+-        need(q_bytes(parent_body) == binder.parent_q
+-             and pin(binder.parent_q) == protocol["original_center"]
+-             and pin(binder.parent) == protocol["original_parent"],
+-             "original complete E6 and original-center words, not current candidate center")
+-        image = contract.pack_original_center_image(parent_network, candidate_network, binder.parent_q)
+-        need(image[contract.CENTER_BASE:] == binder.parent_q
+-             and image[contract.PARENT_BASE:contract.CANDIDATE_BASE] == parent_network
+-             and image[contract.CANDIDATE_BASE:contract.CENTER_BASE] == candidate_network,
+-             "complete source-derived input fields")
+-        status, certificate = contract.reference_certificate(image)
+-        need(status == 0, "original radius gate must pass before all HIA effects")
+-        case_name = "retained_original_center_" + name
+-        cases.append({"name": case_name, "image": image, "certificate_bytes": contract.CERT_BYTES,
+-            "work_bytes": contract.WORK_BYTES, "expected_status": status,
+-            "expected_certificate": certificate})
+-        origins.append({"case_name": case_name, "endpoint": name,
+-            "source_roles": {role: pin(raw) for role, raw in inputs.items()},
+-            "archived_producer_provenance": binder.provenance,
+-            "parent_network": pin(parent_network), "candidate_network": pin(candidate_network),
+-            "original_center": pin(binder.parent_q), "complete_input": pin(image),
++    """Pack the two exact existing B49 bodies; no model or quality evaluation."""
++    import b49_contract_v13 as contract
++    need(protocol["retained_endpoint_order"] == ["original_parent", "repaired_b49"],
++         "fixed two existing body endpoints")
++    sources, origins = {}, []
++    for endpoint in protocol["retained_endpoint_order"]:
++        roles = protocol["retained_inputs"][endpoint]
++        need(set(roles) == {"parent_body196", "candidate_body196", "original_center49",
++                           "previous_arithmetic_result", "previous_actual_producer_result"},
++             "complete fixed byte/provenance roles")
++        data = {name: checked_file(item["path"], item) for name, item in roles.items()}
++        parent, candidate, center = data["parent_body196"], data["candidate_body196"], data["original_center49"]
++        need(pin(parent) == protocol["original_parent"]
++             and pin(center) == protocol["original_center"]
++             and contract.center_bytes(parent) == center,
++             "full original body and exact original-center byte extraction")
++        image = contract.pack_actual_image(parent, candidate, endpoint=endpoint)
++        need(image[64:1632] == parent and image[1632:3200] == candidate and image[3200:] == center,
++             "complete new196/49 image offsets")
++        sources[endpoint] = data
++        origins.append({"case_name": "actual_original_parent196" if endpoint == "original_parent"
++                        else "actual_repaired_B49_196",
++            "endpoint": endpoint, "source_roles": {name: pin(raw) for name, raw in data.items()},
++            "parent_body196": pin(parent), "candidate_body196": pin(candidate),
++            "original_center49": pin(center), "complete_input": pin(image),
++            "previous_producer_bytes_are_provenance_only": True,
+             "historical_quality_used": False, "fresh_Actor_calls": 0, "fresh_PMF_calls": 0,
+-            "scope": "authenticated retained inputs and exact norm only; no production owner/adoption"})
+-    need(len(cases) == 25 and [item["name"] for item in cases] == protocol["case_names"],
+-         "complete new 25-case scope")
++            "scope": "fixed body/center and native arithmetic qualification; no parameter owner or adoption"})
++    need(sources["original_parent"]["parent_body196"] == sources["repaired_b49"]["parent_body196"],
++         "same original parent for both endpoints")
++    cases = contract.qualification_cases(sources["original_parent"]["parent_body196"],
++                                         sources["repaired_b49"]["candidate_body196"])
++    need(len(cases) == 13 and [row["name"] for row in cases] == protocol["case_names"]
++         and [row["expected_status"] for row in cases] == protocol["expected_statuses"]
++         and all(row["expected_status"] == 0 for row in cases[-2:]),
++         "fixed13 cases and unchanged original radius before any HIA effects")
+     index = []
+     for number, case in enumerate(cases):
+         stem = f"{number:02d}-{case['name']}"
+@@ -116,6 +110,7 @@
+     return cases, index, origins
+ 
+ 
++
+ def validate_wire_snapshots(cases, workload, protocol):
+     """Only three fresh byte-snapshot values, never caller native pointers.
+ 
+@@ -128,8 +123,8 @@
+          and workload["schema"] == "hepta.hia.agent.workload.v2"
+          and workload["warmup_iterations"] == 0 and workload["repetitions"] == 1,
+          "one fixed ordinary snapshot workload")
+-    need(workload["foreign_buffer_exports"] == [{"function": protocol["entry"], "max_buffer_bytes": 70424}]
+-         and len(workload["cases"]) == len(cases) == 25, "exact frozen public entry and case count")
++    need(workload["foreign_buffer_exports"] == [{"function": protocol["entry"], "max_buffer_bytes": 8192}]
++         and len(workload["cases"]) == len(cases) == 13, "exact frozen public entry and case count")
+     total = 0
+     for case, row in zip(cases, workload["cases"]):
+         need(set(row) == {"function", "arguments", "expected"}
+@@ -141,14 +136,14 @@
+              and args[1] == {"byte_length": case["certificate_bytes"], "fill_byte": 165}
+              and args[2] == {"byte_length": case["work_bytes"], "fill_byte": 90},
+              "complete image and distinct output/work snapshots; no pointer/alias fields")
+-        need(0 < len(case["image"]) <= 70424 and 0 < case["certificate_bytes"] <= 640
++        need(0 < len(case["image"]) <= 3592 and 0 < case["certificate_bytes"] <= 640
+              and 0 < case["work_bytes"] <= 8192, "positive bounded snapshot extents")
+         need(row["expected"] == {"status": "returned", "values": [case["expected_status"]]},
+              "only expected return status is declared; native certificate is independently observed")
+         total += len(case["image"]) + case["certificate_bytes"] + case["work_bytes"]
+-    need(total <= protocol["snapshot_total_upper_bytes"] == 1981400
++    need(total <= protocol["snapshot_total_upper_bytes"] == 161512
+          and total < 33554432, "ordinary aggregate byte-snapshot budget")
+-    return {"snapshot_bytes": total, "snapshot_upper_bytes": 1981400,
+-        "cases": 25, "loans_per_case": 3, "caller_pointer_or_alias_fields": 0,
++    return {"snapshot_bytes": total, "snapshot_upper_bytes": 161512,
++        "cases": 13, "loans_per_case": 3, "caller_pointer_or_alias_fields": 0,
+         "nonoverlap_boundary": "separate live native mmap objects plus actually selected ABI interval checks",
+         "native_addresses_exposed_to_caller": False}

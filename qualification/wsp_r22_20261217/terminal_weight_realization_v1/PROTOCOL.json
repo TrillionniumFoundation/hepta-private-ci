@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.wsp.r22.terminal-weight-realization.protocol.v1",
+  "status": "FROZEN_BEFORE_READING_THE_ACTUAL64_TARGET_ACTIONS_OR_HIDDEN_WORDS",
+  "design_exposure": "After aggregate CB-v2 optimum/gate/count results; same repeatedly used development worlds. No new holdout.",
+  "target": {
+    "directory": "/home/qian-qi/wsp-r22-t6-cb-policy-ef7f2d66edc9-v2/evidence",
+    "job_id": "1a2834f08da-774e-144a",
+    "complete": {
+      "bytes": 1165,
+      "sha256": "57425a8be7b5aea33e33d83a22042eacb738ae331ad5aab5a289fe714c938e41"
+    },
+    "manifest": {
+      "bytes": 21071,
+      "sha256": "b78c6e74f0df9e7c542d666df84e915fcc9aee88d955ef9e7a505062389add53"
+    },
+    "result": {
+      "bytes": 14592,
+      "sha256": "674f2795f0dc313cf27d8e2f5204124af319914c4bb4c77eb13f543c92d2e12b"
+    },
+    "source_lock": {
+      "bytes": 2255,
+      "sha256": "016376d9da181a6cc330dbba3b46daf08deb3890d3c26ca6fdbf0ac95b310614"
+    },
+    "protocol": {
+      "bytes": 9614,
+      "sha256": "c7984d8fb4a98c02a4cae802d2796c46ad539043b4f52289fb502848a89c495a"
+    },
+    "commit": "9f7aaf1bc10294eaa1d3aabadeb4ce80a94c8d25",
+    "required_status": "EXACT_COMMON_POLICY_OPTIMUM",
+    "required_proof": "FEASIBLE_SUM_OF_LOCAL_MAXIMA",
+    "active_classes": 64,
+    "allowed_target_actions": [
+      4,
+      5
+    ],
+    "inactive_T6_actions": "Unconstrained; v2's STOP completion is not imposed. Exactly zero incoming mass under all64 fixed original laws."
+  },
+  "parameter_family": {
+    "network": "Existing separately serialized PROJECTED_BELIEF 85x48x4 F64 branch",
+    "source_payload_sha256": "5488f06d833e77d27792396e221fd374be38e2b990cbdf626e9b28fd2ccd2769",
+    "payload_words": 4324,
+    "payload_bytes": 34592,
+    "original_bias_arm": {
+      "mutable_flat_words": [
+        4323
+      ],
+      "absolute_radius_exact": "4",
+      "same_as_original_bias_profile": true
+    },
+    "new_row_arm": {
+      "mutable_flat_words_start": 4272,
+      "mutable_flat_words_stop": 4320,
+      "additional_bias_word": 4323,
+      "dimensions": 49,
+      "squared_euclidean_radius_exact": "16",
+      "center": "Original projected branch's W2[3,:] and b2[3], exact stored F64 words",
+      "new_family_not_original_bias_profile": true,
+      "immutable_words": 4275
+    },
+    "shared_original_A_writes": 0,
+    "first_layer_and_other3_outputs": "Bytewise frozen; original shared Q/prefix remain A."
+  },
+  "method": {
+    "real_margin_exact": "1/1048576",
+    "proposal_margin_exact": "1025/1073741824",
+    "proposal_buffer": "Fixed2^-30 additional margin only for numerical proposal; exact admission remains2^-20.",
+    "bias_arm": "Intersect exact-real sign constraints in original scalar radius4. Take closest representable in-domain bias, respecting strict endpoints. At most one original-profile scalar candidate. Empty real interval is not a certificate about all physical F64 biases.",
+    "row_arm": "Minimum-Euclidean-norm convex halfspace QP numerical proposal by exact closed-form dual coordinate maximization, no neural derivative/backprop/autograd. Fixed original class order and4096-sweep cap.",
+    "sweeps": 4096,
+    "checkpoints": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096
+    ],
+    "per_sweep_rebuild": "Recompute v=A.T@lambda to avoid accumulated coordinate-update drift.",
+    "selection": "First checkpoint candidate whose serialized finite F64 words satisfy exact49-word squared distance<=16 and exact-real margins>=2^-20. Retain every earlier checkpoint and its exact certificate. No root outcomes participate in fitting.",
+    "dual": "Use original F64-as-real h and theta0, not rounded GEMV prefix. For lambda>=0, c=lambda^T b; lower bound is max(c,0)^2/||A^Tlambda||^2. If denominator zero and c>0, infeasible even without budget. c<=0 gives lower bound0. Recompute separately at margin2^-20 and margin0.",
+    "negative_claim": "Exact rational dual above radius proves only the stated real-affine family/required margin. No exact KKT means no claim of minimum-norm optimum; exhausting numerical sweeps means unresolved.",
+    "if_scalar_achieves_optimum": "Do not run the expanded row arm; the original narrower family already supplies a concrete optimum witness.",
+    "gradient_training_steps": 0,
+    "backprop_calls": 0,
+    "new_encoder_or_first_layer_calls": 0
+  },
+  "validation": {
+    "source": "Exact CB-v2 COMPLETE->manifest->RESULTS->witness, and original v1 sealed IR/hidden; unchanged prior reader and64root coefficient reconstruction.",
+    "original_roles": "Unchanged original302-role admission. One additional pinned parent gzip and32 existing FORWARD roles are read to supply the full retained output words required for direct candidate routing; no new data.",
+    "arithmetic": "Original ROG Python3.12.16, NumPy2.3.5/OpenBLAS numerical profile and full4x48 MatMul; F64, not F32. Original clip[-700,700], sigmoid, first-index tie and mask.",
+    "before_candidate": "All15066 original projected hidden/p/z/route words rechecked under exact original numerical profile.",
+    "after_candidate": "Parse full private serialized branch, verify mask/protected bytes, full4x48 MatMul on all15066 retained hidden rows; other3 outputs match original; all64 active targets must match; all inactive classes may take their actual decoded action.",
+    "root": "Independent unchanged evaluate_T6_root for all64 roots, then original summarize_primary. Exact records/gate must match sealed CB-v2 target; no lowering to projected baseline.",
+    "private_apply_restore": "Only an owned private image. Entire known source/candidate/prefix image recognized before restoration; unknown bytes preserved/refused. Normal return and ordinary exceptions restore source and verify SHA. No SIGKILL/power-loss/cross-process atomicity claim.",
+    "production_adoption": false
+  },
+  "caps": {
+    "active_classes": 64,
+    "hidden_dimensions": 48,
+    "augmented_dimensions": 49,
+    "source_file_bytes": 1048576,
+    "source_total_bytes": 2097152,
+    "input_file_bytes": 16777216,
+    "output_file_bytes": 16777216,
+    "output_total_bytes": 134217728,
+    "max_numeric_checkpoints": 7,
+    "max_selected_candidate_branches": 2,
+    "exact_integer_bits": 16384
+  },
+  "execution": {
+    "host": "rog",
+    "python_path": "/home/qian-qi/wsp28_native_margin_20261214_5177_v1/host_run_v1/python_install/python/bin/python3.12",
+    "python_sha256": "869ff4b1d2d51e48d4b8cbba2decabccf5a4dc1c57c3890079dd486070eb6dff",
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "address_space_bytes": 1610612736,
+    "science_seconds": 650,
+    "alarm_seconds": 700,
+    "H_timeout_seconds": 750,
+    "cpu_soft_seconds": 660,
+    "cpu_hard_seconds": 680,
+    "nice": 15,
+    "minimum_free_output_bytes": 536870912,
+    "thread_environment_all": "1"
+  },
+  "output_directory": "/home/qian-qi/wsp-r22-terminal-weight-realization-ef7f2d66edc9-v1/evidence",
+  "idempotency_key": "wsp-r22-terminal-weight-realization-ef7f2d66edc9-v1",
+  "failure": "Create-only output/STARTED marker; unknown task is reconciled under original key. Retain partial evidence, no automatic scientific retry or alternate target selection.",
+  "scientific_execution_started": false
+}

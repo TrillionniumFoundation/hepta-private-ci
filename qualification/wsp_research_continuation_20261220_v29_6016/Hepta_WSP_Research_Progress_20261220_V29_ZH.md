@@ -1,0 +1,80 @@
+# Hepta WSP：12月20日V29实际研究进展
+
+**V29最新已执行增量（12月20日）：** B49共享权重候选已通过原R4门、实际50状态Belief/Call-Put验证以及真实MCP参数编辑／恢复；量化稳健Q147点已通过原生13,452状态动作全同迁移。Fresh16局部增益未到达根的机制已用精确首次到达计算解释，并补完共同算子的停止敏感度条件。当前待解决的是同平台完整2,288保护集与根收益、完整原生Belief／表示、匹配训练和未见环境，见8.45–8.46、9.8–9.10。Pocket4在13:44纽约观测仍为0训练运行，见2.10。
+
+### 2.10 12月20日13:44纽约时间的设备与权重刷新
+
+控制文件实际时间为13:43:39.641，评估文件为13:44:02.959。仍为114 completed、2 failed、0 running、0 admitted；当前候选未得到新的未来观察。控制为HOLD_NEW_TRAINING_FORWARD_WINDOW，现有阻塞包括HOST_AVAILABLE_MEMORY_BELOW_8GIB、HOST_FULL_MEMORY_PSI_PRESSURE以及TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT。MemAvailable为7,706,398,720字节，manual_hold.present=false；下一日历资格时间仍为17:15，不能把该时间解释为届时必然获准训练。
+
+原9,988字节adapter的文件版本与完整SHA元数据仍为94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0；本次没有重传未变的模型文件。新control与evaluation均取回完整原字节，SHA分别为9ba4a2e02710f33cab321c428590cbde88cf58cf81f99668f1dbc7048c999807、63e8e0356ee141d31c645edfad7ed64f97fa67b40853bea5f79e3744fd3d842f。两文件不是跨文件原子快照。评估历史REJECTED仍为71、automatic_trading=false、broker_orders_sent=0。
+
+完整5成员归档Pocket4_HeptaTrader_Status_20261220_1344_NY.private.zip为20,439字节，SHA04b76b50f1e13dddc7bbe9c725857c9175ee529bbae38da9b1afa632bddf71a7，Library标识libfile_fde3_f-103daf0623648191a69f70fdc1e4fea3_8da960a3c0b48191a74898256d846263。
+
+### 8.45 状态相关B49：唯一F32候选及真实50状态验证
+
+在8.38的50个点态Belief可行区间上，把共享Belief logit写成固定H的49维线性形式，并把区间端点转换为有理数logit包络。使用同一原R4约束和冻结浮点保留余量，一次正常Colab LP返回唯一候选，SHA为b980a64de159f9f6c1b7aaf4881d088c62a5e64599d76549b46f4b0950635feb，17,592字节。全部Q147与其他参数字节保持BP4，实际修改48个B权重和1个B偏置。
+
+LP的196次迭代报告最优，数值目标0.25004681450912625；原未舍入求解向量有10条精确规划slack为负，all_exact_unrounded_planning_inequalities_passed=false保持，未宣称精确最优。唯一实际F32点则独立通过50个原理想区间与全196参数R4门：距R平方为653841012268334516341/295147905179352825856<16；距BP4的B49平方为4952076788925513931/2305843009213693952。它是可行候选的后验验证，不以求解器success替代科学检查。
+
+随后同一冻结候选经正常Colab入口实际完成50次末层、clip、exp和sigmoid、100个Call/Put终值表达式及190项目标比较，50/50目标满足。200个Q0–Q3分数字与保存基线逐字相同。实际数值profile执行前后相同，但与旧基线profile不同，因此保留causal_quality_gain_under_matched_platform_claimed=false；不能把旧46/50与当前50/50写成严格配对因果增益。
+
+LP本体CPU0.022797480秒、wall0.077650751秒；完整worker CPU1.037642107秒、wall1.193676989秒。50状态worker CPU0.667644304秒、wall2.587531491秒。这些是特定子任务成本，未包含研究、基线训练和全部系统成本，也未构成同预算训练速度对照。两项均各提交1次、正常collect并确认release，早期unknown／dispatcher错误通过原任务正常观察恢复，没有重投。
+
+完整LP包Library为libfile_fde3_f-661d1abb19048191b4360cd0c2475b83_8da960a3c0b48191a74898256d846263；完整实际50包为libfile_fde3_f-5ca940d8e1d08191afc7ded18a2af4b5_8da960a3c0b48191a74898256d846263。代码与原标量结果见本次v29目录belief49_lp及belief49_actual50。2,288行同平台全保护集、根价值和独立环境仍待验证；没有以这50条已曝光目标替代它们。
+
+### 8.46 从局部改善到根收益：首次到达与共同算子
+
+对8.44已曝光Fresh16的world09原件进行一次有界机制核验：420个状态中仅状态96的动作由WAIT改为SUBMIT_1，状态37可沿后缀传播正增益，但两条原law下从根0首次到达状态96的概率均严格为0。6次首次到达概率传播、4次保存局部backup解释了局部改进与根值不变并存；没有重算Actor或完整价值DP。CPU0.096995323秒、wall0.100133870秒。完整机制包Library为libfile_fde3_f-3aad8ecf719881918b13974455319b91_8da960a3c0b48191a74898256d846263。
+
+进一步推导共同单调算子下的停止敏感度。令D覆盖算子、law及边界值改变的全部状态，C为其余状态。若共同算子在线段上可由非负Jacobian平均M表示，则差值满足Δ_C=M_CC Δ_C+M_CD Δ_D；当谱半径ρ(M_CC)<1时，Δ_C=(I−M_CC)^{-1}M_CD Δ_D。DAG中的路径表达在首次到达D处停止，避免重复计入下游改善。正局部增益与正首次到达权重给出根严格改善的充分条件。
+
+该条件不能仅靠动作差异集合实现：Belief改变law、Reset改变后继或NDU使用连续值时，动作不变仍可能改变算子。有限连续分段仿射情形需实际路径片段的非负梯度及行和条件；不能任意延拓分面。混合正负增益须分别使用到达权重上下界；初始分布变化另有(ρ′−ρ)^T V项。本文没有把这项条件性推导称为已验证的全局NDU改进。
+
+完整推导为NDU_STOPPED_SENSITIVITY_AND_EDIT_PRIORITY_ZH.md，同行复核后Library版本1，标识libfile_fde3_f-0b43cd759a94819184b89d5ed57a669a_8da960a3c0b48191a74898256d846263。它给下一规划器一个可执行优先级：先筛除对目标根无影响的改动，再求有正影响的共享参数，最后重算受到Belief／Reset／NDU影响的真实算子。
+
+### 9.8 独立F64头与typed patch的27项实际资格
+
+此前9.6的源码已经完成27/27原生调用资格，其中13项head、14项typed patch。独立F64 ABI与现有F32参数传输保持不同身份，原F64参数不经过F32舍入。完整原始资格归档已保留，Library标识libfile_fde3_f-4eeb9b6e535081918202cad2cc628245_8da960a3c0b48191a74898256d846263；根复核为libfile_fde3_f-ec157de3870c8191bf68103ee72fdb33_8da960a3c0b48191a74898256d846263。该结果是原生接口资格，尚未执行F64真实MCP所有者或生产恢复。
+
+### 9.9 量化稳健点的13,452状态原生动作与价值迁移
+
+同一已冻结F32候选57645267cdc92df5504804a9bfde44fe4debc46688fd70a45c58b8c591624156，全部147个存储权重精确提升为F64后，实际执行7次HIA顺序head与7次原生argmax，共13,452状态、33世界。14/14调用完成，动作差异为0；30,254个Q分数字与原BLAS不同，40,356个固定终端分数字全部相同。没有把动作相同写成分数字相同。
+
+完整mask、原保存H、非Q/B49参数、law、世界和DAG合同均绑定，因此可由完整策略相同继承已保存的66条law价值，无需重新求DP。继承的是同一已曝光设计问题：10状态的20个state-law提高、1世界的2个root-law提高及reference全状态保留。完整当前平台body／状态表示、Belief前向以及新环境不在本次资格中。
+
+worker CPU1.845412秒、wall1.686242004秒；wait4子进程CPU1.865972秒、wall1.870138014秒与worker统计重叠，不能相加。完整201成员归档为38,485,472字节、SHA5b3cca8b198536d5688c5f85d619a701c9c4e125147e71bf70e706d527889fe2，Library标识libfile_fde3_f-c23aa39c440881918c622b20e5e703bb_8da960a3c0b48191a74898256d846263。
+
+hepta-runtime已发布提交0e6f0ad6aed79a4751b9790b7b21c6bfe2e64014，51个文件全部远端内容回读通过。代码和实际标量结果位于experiments/weight/hia_quantized13452_policy_transfer_20261220_v1/qualified_v1。
+
+### 9.10 B49真实所有者编辑与恢复
+
+8.45的相同候选已通过一次实际MCP会话：weight_cohort_patch与weight_cohort_restore各1次，每次49个原生F32记录。编辑文件全部17,592字节等于冻结候选，恢复文件全部17,592字节等于BP4；49个参数字共181个实际字节变化。两份原始manifest、intent/outcome、native输入／输出身份及规范逆请求均经收回后独立检查。
+
+所有者传输半径1.5围绕BP4，独立科学R4门围绕R，两者分别验证。实际驱动CPU1.325859648秒、MCP子进程CPU0.333021秒、wall5.692956198秒，cgroup峰值317,698,048字节。未调用模型、优化器、DP或构建。恢复是完整质量尚未准入时预先规定的研究清理，尚未验证根据真实质量失败自动触发的生产采纳／回滚，也未切换在线指针。
+
+完整实际证据包Hepta_Belief49_Actual_HIA_Owner_20261220.private.zip为2,940,693字节，SHAde6adff82033d8f994ef47289491e2a345e4d19f317362b1beef7626bc64bde4，Library标识libfile_fde3_f-4604338a635c8191beaa2267e3b426be_8da960a3c0b48191a74898256d846263。逐项报告Library为libfile_fde3_f-30467bc348a8819186b2f8f1c67af5a1_8da960a3c0b48191a74898256d846263；v29目录belief49_owner含实际代码、原结果和独立保存字节检查。
+
+### 10.5 阶段回执的11项新功能资格及原任务错误归因
+
+阶段receipt sink的11项新本地隔离测试已实际全部通过，保留全部11套fixture原件和逐项started／terminal记录。旧15/7/6项未重复；没有真实SDK、账户或科学调用。完整31成员包为189,602字节、SHAaf0819df8fd53e8c4ec943cae0e5ad91271bb316561eb4981541a8153862e947，Library标识libfile_fde3_f-5b810da1e4f081918160f0a63f2b7c8d_8da960a3c0b48191a74898256d846263。通过隔离功能测试仍不等于安装或真实Colab私有阶段成功。
+
+B49实际50任务曾出现wrapper DISPATCH_LEDGER_INVALID，但同一原任务随后正常inspect、collect并release，submit_attempts始终为1。原execute/inspect/collect的run及observation全对象相等；此结果说明正常观察恢复，不能断言SQLite损坏或锁故障。原固定dispatcher把多种schema／quick_check／行条件和sqlite3.Error映射到同一拒绝码，缺少原SQLite错误码，具体原因保持UNKNOWN。完整只读归因包Library为libfile_fde3_f-a19a21c25ef88191a3ed3546dad3afa6_8da960a3c0b48191a74898256d846263。
+
+跨版本stage-inspect的下一实现只从原job已注册runner选择完整原release，同时保留既有dispatcher、observer及账户／源身份约束。该实现不得回退current runner、改原账本或重投旧科学请求。当前正在完成它的独立7项本地功能资格；真实发布与新的私有输入科学执行另行绑定。
+
+### 本次新增闭合与下一实质条件
+
+| 问题 | 已取得的实质结果 | 当前仍需的结果 |
+| --- | --- | --- |
+| 固定H／Belief的Q-only目标 | 原2,288必要外域严格不可行，合格HIA顺序头排除保持 | 联合Belief、表示或安全动作选择的新共享解 |
+| 状态相关Belief49 | 唯一F32候选通过原R4与理想50；实际50/50通过 | 同平台BP4／B49完整2,288保护集、根价值及原支付NDU |
+| 候选真实参数编辑 | MCP 49字编辑／恢复均全字节一致，原生执行与日志一致 | 质量验证与采纳决定联动、完整原生Belief前向、崩溃／在线恢复 |
+| 独立F64参数ABI | 27/27原生head／typed patch资格通过 | 实际F64 MCP所有者接入及完整恢复 |
+| 量化稳健Q147点 | 原exact／Actor／DAG通过；原生13,452状态动作全部相同 | 完整状态表示数值路径及独立未见环境 |
+| 局部改善不变成根增益 | 已有Fresh16例子的根首次到达权重严格为0；共同算子条件推导完成 | 将可达性优先级落实为新候选并得到独立根质量提升 |
+| 与训练比较 | 既有161设计和新128完整保留正负结果 | B49同修改域、同目标、匹配成本训练对照 |
+| Colab可观测性 | 原只读入口已安装；11项新sink资格通过；same50正常恢复收集 | 跨版本原release绑定资格、实际发布及私有阶段真实成功 |
+| Pocket4当前收益 | 13:44当前状态与原权重元数据已核验，仍0 running | 新鲜数据、完整未来窗口和独立实际质量结果 |
+
+这些条件按各自证据判断。50状态局部成功、完整设计的策略相同与未见环境根收益是不同实验对象，不能相互代替。失败、不可行与未知终态完整保留。
+

@@ -1,0 +1,56 @@
+{
+  "schema": "pft.physical-ce.v6.preregistration-index.v1",
+  "fixed_comparison_base": "f0680c8beb900e3456a586760edafe43c32f1bf4",
+  "science_freeze": "20d94a790c94888dcfd78dd29d7181190499d096ea7f19e5e8f029165d8ae7a6",
+  "transport_freeze": "12ab48d936c1083e4c3c618a41b3a9e53d2ab85c355d8aec32b25ce7222ab702",
+  "groups": [
+    {
+      "id": "01_science_registration",
+      "changed_lines": 123,
+      "mechanical": false
+    },
+    {
+      "id": "02_transport_gates",
+      "changed_lines": 511,
+      "mechanical": false
+    },
+    {
+      "id": "03_mechanical_history_and_v5_evidence",
+      "files": 33,
+      "mechanical": true
+    },
+    {
+      "id": "04_validation_and_review",
+      "changed_lines": 358,
+      "mechanical": false
+    },
+    {
+      "id": "05_generated_byte_indices",
+      "mechanical": true
+    }
+  ],
+  "new_gate_locations": {
+    "supervise.py": {
+      "verify_science_owner_registration": 158,
+      "verify_retired_queued_predecessor": 325,
+      "verify_failed_controller_predecessor": 516,
+      "Supervisor.prepare": 1189
+    },
+    "verified_entry.py": {
+      "SCIENCE_FREEZE": 10
+    }
+  },
+  "real_controller_init_test_locations": {
+    "test_owner_registration.py": [
+      61,
+      75,
+      84
+    ]
+  },
+  "launch_template_zip_member_exact": true,
+  "only_operator_replaced_template_markers": [
+    "__TRANSPORT_DIRECTORY__",
+    "__SCIENTIFIC_SOURCE_DIRECTORY__"
+  ],
+  "no_remote_launch_in_this_preparation": true
+}

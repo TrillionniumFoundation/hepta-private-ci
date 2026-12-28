@@ -1,0 +1,14 @@
+{
+  "schema": "six-gate-preparation-only-bound-failure-v1",
+  "science_started": false,
+  "target_imports": 0,
+  "target_comparisons": 0,
+  "explanation": "Metadata-only preparation rejected conservative frozen-input plus raw-output archive bound before envelope/request creation. Prior 8 MiB draft retained; no resource limit was exceeded by a scientific process.",
+  "original_tool": {
+    "chunk_id": "6feabf",
+    "wall_time_seconds": 0.181548619,
+    "exit_code": 1,
+    "original_token_count": 114,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/wsp601614-six-constant-gate-preparation-v1/freeze_metadata_only.py\", line 131, in <module>\n    need(sum(x['bytes'] for x in closure)+4*MIB<7*MIB,'conservative raw+frozen archive cap')\n  File \"/tmp/wsp601614-six-constant-gate-preparation-v1/freeze_metadata_only.py\", line 20, in need\n    if not ok: raise ValueError(text)\n               ^^^^^^^^^^^^^^^^^^^^^^\nValueError: conservative raw+frozen archive cap\n"
+  }
+}

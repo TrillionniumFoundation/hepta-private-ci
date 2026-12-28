@@ -10,7 +10,9 @@ use std::fmt;
 
 use codex_hepta_types::Digest32;
 
+use crate::HeadCharpolyPsdMomentsV1;
 use crate::HeadCongruenceMomentsV1;
+use crate::HeadExactPsdMomentsV1;
 use crate::HeadLearningContractV1;
 use crate::HeadSddMomentsV1;
 
@@ -21,6 +23,8 @@ const MAX_ROWS: usize = 65_536;
 pub enum HeadPsdMomentSourceV1<'a> {
     Sdd(&'a HeadSddMomentsV1),
     Congruence(&'a HeadCongruenceMomentsV1),
+    Exact(&'a HeadExactPsdMomentsV1),
+    Charpoly(&'a HeadCharpolyPsdMomentsV1),
 }
 
 /// A nonempty sum in one exact coordinate, objective and prior contract.
@@ -64,6 +68,20 @@ impl HeadPsdMomentSumV1 {
                 value.digest(),
             ),
             HeadPsdMomentSourceV1::Congruence(value) => (
+                value.contract(),
+                value.sample_ids(),
+                value.gram_q48(),
+                value.rhs_q48(),
+                value.digest(),
+            ),
+            HeadPsdMomentSourceV1::Exact(value) => (
+                value.contract(),
+                value.sample_ids(),
+                value.gram_q48(),
+                value.rhs_q48(),
+                value.digest(),
+            ),
+            HeadPsdMomentSourceV1::Charpoly(value) => (
                 value.contract(),
                 value.sample_ids(),
                 value.gram_q48(),

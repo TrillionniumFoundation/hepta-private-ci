@@ -1,0 +1,104 @@
+{
+  "schema": "pft.independent-newton-cg-source-review.v1",
+  "passed": true,
+  "scope": "Synthetic original-full-vocabulary curvature and bounded-control checks only",
+  "source_sha256": {
+    "path_probability_floor.py": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+    "newton_cg_refinement.py": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e"
+  },
+  "sources_unchanged": true,
+  "actual_matrix_or_model_inputs_read": 0,
+  "model_forwards": 0,
+  "torch_imported": false,
+  "checks": {
+    "grouped_vs_original_gradient_max_abs": 1.7763568394002505e-15,
+    "p_vs_original_full_vocabulary_max_abs": 1.1102230246251565e-16,
+    "hvp_vs_dense_max_abs": 4.440892098500626e-16,
+    "hvp_vs_gradient_finite_difference_relative": 3.247132327309036e-11,
+    "jacobi_vs_dense_diagonal_max_abs": 1.7763568394002505e-15,
+    "dense_hessian_minimum_eigenvalue": 1.6754637230810396,
+    "pcg_unqualified_one_step_rejected": {
+      "iterations": 1,
+      "completed_iterations": 1,
+      "accepted": false,
+      "forcing_eta": 0.25,
+      "iterations_count_attempted_steps": true,
+      "recursive_residual_is_not_the_admission_gate": true,
+      "phase": "actual_residual_HVP",
+      "actual_unpreconditioned_residual": 12.19571967806468,
+      "actual_relative_residual": 8.623676085809754,
+      "merit_slope_over_gradient_norm_squared": 5.037189084762134,
+      "status": "actual_residual_or_merit_descent_rejected"
+    },
+    "pcg_two_step_accepted": {
+      "iterations": 2,
+      "completed_iterations": 2,
+      "accepted": true,
+      "forcing_eta": 0.25,
+      "iterations_count_attempted_steps": true,
+      "recursive_residual_is_not_the_admission_gate": true,
+      "phase": "actual_residual_HVP",
+      "actual_unpreconditioned_residual": 6.980681218030584e-14,
+      "actual_relative_residual": 4.9360870265709935e-14,
+      "merit_slope_over_gradient_norm_squared": -1.0000000000000226,
+      "status": "accepted"
+    },
+    "tiny_target_probability": 9.024256939227059e-36,
+    "gradient_plus_onehot_loses_probability": true,
+    "zero_step_budget_status": "bounded_newton_step_limit",
+    "finite_extreme_probability_numeric_rejection": {
+      "schema": "pft.bounded-newton-cg-refinement.v1",
+      "converged": false,
+      "ordinary_F64_diagnostics_only": true,
+      "counts": {
+        "grouped_loss_gradient_evaluations": 1,
+        "probability_evaluations": 1,
+        "hvp_evaluations": 0,
+        "jacobi_builds": 0,
+        "cg_iterations": 0,
+        "newton_steps_attempted": 1,
+        "newton_steps_accepted": 0,
+        "backtracking_evaluations": 0
+      },
+      "steps": [
+        {
+          "step": 1,
+          "gradient_norm_before": 1.4142135623730952e+18,
+          "gradient_target_before": 141421356.23730952,
+          "objective_before": 1e+36,
+          "accepted": false
+        }
+      ],
+      "gradient_rtol": 1e-10,
+      "maximum_steps": 1,
+      "maximum_cg_iterations_per_step": 128,
+      "maximum_backtracking_evaluations_per_step": 24,
+      "maximum_hvp_evaluations": 4,
+      "maximum_grouped_loss_gradient_evaluations": 25,
+      "armijo": 0.0001,
+      "backtracking_factor": 0.5,
+      "forcing_rule": "min(0.25,sqrt(||g||_2/max(1,||V||_F)))",
+      "inner_objective_decrease_not_used_as_stopping_gate": true,
+      "probability_rho_or_outer_acceptance_gates_changed": false,
+      "initial_gradient_norm": 1.4142135623730952e+18,
+      "initial_objective": 1e+36,
+      "status": "numerical_refinement_rejection",
+      "error": "FloatingPointError('generated writable probabilities lost full-distribution qualification')",
+      "final_gradient_norm": 1.4142135623730952e+18,
+      "final_objective": 1e+36,
+      "final_gradient_target": 141421356.23730952
+    },
+    "failed_pcg_preserves_progress": {
+      "iterations": 2,
+      "completed_iterations": 1,
+      "accepted": false,
+      "forcing_eta": 0.25,
+      "iterations_count_attempted_steps": true,
+      "recursive_residual_is_not_the_admission_gate": true,
+      "phase": "CG_direction_HVP",
+      "status": "PCG_numerical_rejection",
+      "error": "FloatingPointError('independent synthetic failure after one completed CG step')"
+    },
+    "failed_pcg_hvp_calls_observed": 2
+  }
+}

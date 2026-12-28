@@ -1,0 +1,60 @@
+{
+  "additional_source_review": [
+    "qualify_entry_v11.py",
+    "qualify_fresh_owner_v11.py",
+    "freeze_source_review_v11.py",
+    "README_SOURCE_AND_QUALITY_BOUNDARY_ZH.md"
+  ],
+  "authorized_Actor_calls": 0,
+  "authorized_HIA_native_calls": 0,
+  "authorized_PMF_calls": 0,
+  "authorized_host_tests": 14,
+  "authorized_limits": {
+    "CPU_soft_hard": [
+      15,
+      16
+    ],
+    "memory_bytes": 536870912,
+    "nice": 15,
+    "single_CPU": true,
+    "wall_seconds": 40
+  },
+  "byte_identical_reused_sources": 13,
+  "decision": "AUTHORIZE_ONE_FROZEN_HOST_QUALIFICATION_ONLY",
+  "interpreter_and_timeout_pins_match": true,
+  "live_batch_authorized": false,
+  "manifest_input_and_source_pin_count": 33,
+  "new_modules_read_completely": [
+    "fresh_actor_pmf_v11.py",
+    "fresh_producer_v11.py",
+    "fresh_quality_cost_v11.py",
+    "fresh_quality_owner_v11.py",
+    "quality_contract_v11.py",
+    "rn32_target012_binding_v11.py"
+  ],
+  "production_adoption_authorized": false,
+  "qualification_request": {
+    "bytes": 1091,
+    "sha256": "c1c65b8ad47cd8d3ae5e6f411de584bc25e75df3d9df882e65fbc10497c14b4e"
+  },
+  "ready_manifest": {
+    "bytes": 13434,
+    "sha256": "f86490a81edc76e3c9404415054e5f4fac8129c86a9b8037b0c5b939ec675e3b"
+  },
+  "review_findings": [
+    "Actor and PMF generation is fresh under both laws and frozen parent/candidate files; owner independently reaggregates complete PMFs.",
+    "Exact original-radius gates must admit both endpoints; no relaxation to manufacture a negative example.",
+    "Scientific negative path requires completed fresh quality rejection followed by same-owner inverse; timeout or malformed evidence alone is not that scientific result.",
+    "Passing positive trial restoration is cleanup and remains distinct from quality-failure rollback.",
+    "Unknown child/process effect preserves outstanding reservations and requires reconciliation; it is not counted as a successful rollback.",
+    "Current native HIA layer performs word-level CAS/copy; Fraction norm, Actor, PMF and quality aggregation are host code."
+  ],
+  "reviewed_pin_count": 46,
+  "reviewer": "root",
+  "schema": "hepta.wsp.root-host-source-review.v11",
+  "source_manifest": {
+    "bytes": 5036,
+    "sha256": "6087434d9724925cfc9af1c0b4d7e7c04725d88b3ebabff88ee27c1cf893db52"
+  },
+  "source_metadata_reads_only_in_this_review": true
+}

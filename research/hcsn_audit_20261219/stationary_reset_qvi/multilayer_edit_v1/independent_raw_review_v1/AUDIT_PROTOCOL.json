@@ -1,0 +1,91 @@
+{
+  "schema": "hcsn.multilayer.independent-raw-audit.protocol.v1",
+  "source_commit": "9f6b39f23341ff44ccf19bbea621586f0fdecd11",
+  "source_manifest_sha256": "6a34125b665ce814428ce9a17484d619a1cffe28ec0f69074ec5126ece6f0e45",
+  "source_result_manifest_sha256": "3063f4f5ef1a7b95cdb99d9545b73d7c43081d75768708c3ec5df073b29e23f4",
+  "expected": {
+    "cases": 4,
+    "producer_gates": 1706,
+    "result_files": 269,
+    "result_npz": 228,
+    "original_scoped_files": 283,
+    "actual_states": 72,
+    "mp_full_network_states": 72,
+    "mp_local_layers": 216,
+    "elementary_cell_evaluations": 10944,
+    "original_source_result_controller_files": 280,
+    "static_review_files": 2,
+    "original_member_index_files": 1
+  },
+  "fixed_cases": [
+    "guarded_nontrivial",
+    "risk_only_old_head_changes",
+    "full_rank_guard_forces_zero",
+    "out_of_guard_risk_drift"
+  ],
+  "mp_reference": {
+    "working_decimal_digits": 80,
+    "elementary_formula": "q=B input+b; v=D input+d; z=exp(q); logCall=log(z+expm1(-z))-v; logP=log1p(z)-z; logitP=logP-log(-expm1(logP)). Propagate full MP channel values; separately check each saved incoming state.",
+    "same_binary64_parameters_and_inputs": true,
+    "absolute_tolerance": 5e-12,
+    "relative_tolerance": 5e-12,
+    "certified_intervals": false
+  },
+  "matrix_reference": {
+    "ridge": "R=(8/9)PL M PR",
+    "pseudoinverse": "Sdag=0.5 S.T because S S.T=2 PR",
+    "singular_values": "Guard columns are mutually orthogonal, so sorted sqrt(diag(A.T A)) is the spectrum. No SVD or eigensolver."
+  },
+  "original_gates": {
+    "names_and_order": "Require exact 1706-name coverage and Boolean agreement",
+    "thresholds": "Unchanged original protocol thresholds",
+    "stored_metric_absolute_tolerance": 5e-12,
+    "stored_metric_relative_tolerance": 1e-10
+  },
+  "raw_diagnostics": {
+    "every_solve_field": true,
+    "all_states_predictions_deltas": true,
+    "parameter_hashes": true,
+    "original_before_after_hashes": true,
+    "counts_and_cost_envelope": true
+  },
+  "prohibited": [
+    "producer imports",
+    "producer driver replay",
+    "new SVD/eigen/pseudoinverse calculation",
+    "linear or nonlinear edit solve",
+    "root or Lambert W call",
+    "training or scientific panel repetition",
+    "original file modification",
+    "branch/ref mutation"
+  ],
+  "pre_audit_observation": "Original source/schema/summary and NPZ key/dtype/scalar layout were inspected before freeze; no independent MP forward, SVD or edit solve was executed. Original result already reported 1706/1706. Freeze refers to this independent post-hoc evidence audit, not a blind qualification.",
+  "execution": {
+    "one_invocation": true,
+    "automatic_retry": false,
+    "all_failures_saved": true,
+    "timeout_seconds": 180,
+    "threads": 1,
+    "source_frozen_before_run": true
+  },
+  "scope_limits": [
+    "Fixed positive primal ridge only; no dual/gamma=0/near-cutoff solver qualification",
+    "Full-rank case is forced zero, not nontrivial success",
+    "Out-of-guard downstream drift and formula mismatch must be retained",
+    "No exact target fit, classification, generalization, BP replacement or training-time superiority claim"
+  ],
+  "original_archive": {
+    "commit": "3bb88e6ba17436116d129e95606039edd0c512de",
+    "path": "research/hcsn_audit_20261219/stationary_reset_qvi/multilayer_edit_v1/multilayer_edit_original_results_v1.tar.gz",
+    "git_blob": "b088d66078d643bc26bc08e9eaffda66abb82248",
+    "sha256": "06d4acf914494d46400c58931bb4b68ca1da405f6546f7116559f1fe516fbb9c",
+    "bytes": 443217,
+    "members": 283,
+    "files": 282,
+    "identity_blob": "916e6d74b872574599f6878eaf2e5d7924bf87fc",
+    "controller_receipt_blob": "5315369ea87693de89eef2ff6d787009d10d9850"
+  },
+  "recovery_root": "/workspace/scratch/b9636a0b2dfd/hcsn_recovery_20261219/multilayer_edit_v1",
+  "audit_scope_note": "All 282 archived original files plus the original member identity index are inventoried, including the two static-review files. The earlier 280 count excluded static reviews and the index.",
+  "recovery_history": "The unexecuted /tmp auditor draft and local original files disappeared with the executor reset. This source was reconstructed from retained design before any independent audit run. A remote ai395 environment probe only, no remote audit."
+}

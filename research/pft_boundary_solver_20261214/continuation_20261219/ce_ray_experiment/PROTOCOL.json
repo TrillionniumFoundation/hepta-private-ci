@@ -1,0 +1,72 @@
+{
+  "id": "pft-ce-ray-cache-20261219-recovered-v3-f16",
+  "status": "frozen_before_real_cache_execution",
+  "directions": [
+    "N_rho1e-06_beta16",
+    "Q_parent_gradient"
+  ],
+  "proposal_rule": "Both directions are reported; no winner is selected from calibration. D_Q=-solve(Q,g0) is the Q-preconditioned parent CE gradient, not a Newton step.",
+  "rho": 1e-06,
+  "beta": 16,
+  "epsilon": 0,
+  "tau": 1e-08,
+  "alpha_domain": [
+    0,
+    1
+  ],
+  "x_tolerance": 1e-12,
+  "gap_tolerance": 1e-12,
+  "max_iterations": 100,
+  "owners": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "dimensions": {
+    "training_rows": 2048,
+    "protected_training_rows": 256,
+    "features": 128,
+    "writable_classes": 846,
+    "vocabulary": 50304,
+    "adaptation_calibration_rows": 512,
+    "protection_calibration_rows": 128
+  },
+  "inputs": {
+    "training": {
+      "sha256": "ce7a47f71ab6ff97e147ae10d0ed4d7c53205776b85554256b7eb366b6f37fa4",
+      "file_bytes": 9389444
+    },
+    "calibration": {
+      "sha256": "4fcb56b23ea5ba5f3e489ec245e013d8f7327f64338b92412e6567e18debd5b1",
+      "file_bytes": 119128733
+    },
+    "direction": {
+      "sha256": "9bad8f72896bf27233131eeae5d2a46d15a1d14eab57f5bb838fb19db6fe75a5",
+      "file_bytes": 842837
+    },
+    "parent_model": {
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+    }
+  },
+  "parent_oracle": "Reconstruct every saved parent NLL and require max absolute error <=1e-10, matching the original per-example oracle; also verify the saved parent gradient and the ray directional derivative. The gradient Frobenius error must be <=1e-10*max(1,norm(cached_gradient)), matching the original oracle.",
+  "regularization": "lambda=rho*trace(hidden.T@hidden/training_rows)/features, matching the original writer operation sequence. Q=lambda I+beta protected_hidden.T@protected_hidden/protected_training_rows. Penalty uses the original protected_training rows, not protection_calibration.",
+  "writable_head_gap": "At every point recompute the complete-vocabulary CE gradient G in the 128x846 writable-head parameter space and report 0.5*tr(G.T Q^{-1}G). This upper-bounds the gap to the unconstrained writable-head minimum and is distinct from the constrained-ray gap. All other vocabulary columns remain fixed. Zero constraint multipliers are used. If alpha=1 lies outside the preservation interval, its gap is evaluated only against the unconstrained minimum.",
+  "preservation": "Fixed epsilon=0 ideal arithmetic diagnostic on all 128 protection calibration rows and all 50304 logits, requiring parent argmax margin tau. No constraint relaxation. Floating endpoints are not outward-rounded proof bounds.",
+  "installation": "Optional SHA-pinned parent checkpoint has F16 disk storage; its selected rows are lifted exactly to runtime F32 before updates. These F32 rows support the original writer operation RN64(parent_F32+ideal_delta_F64) followed by RN32 storage. Save and byte-verify candidate NPZ, reconstruct effective delta, and reevaluate cached-feature metrics. This is no actual model install, new forward, uniform-alpha rounding bound, or deployment guarantee.",
+  "calibration_scope": "Previously exposed calibration only; no fresh holdout or label-conditioned calibration NLL/accuracy claim. No FINAL file may be opened.",
+  "partition_scope": "Owners 1/2/4/8 are local sequential simulation with global train/protection normalization. Report timing and current 6-float-plus-2-count per-cell numeric message estimates. No network throughput or distributed speedup claim.",
+  "failures": "Keep infeasible intervals and exceptions. Write STARTED before input admission, FAILED on exception, and RESULT only on completed execution. Never silently adjust epsilon, tau, rho, beta, directions or owner counts.",
+  "source_scope": "Runner source checks occur after Python import; launcher separately freezes source hashes before interpreter start and avoids stale bytecode. Recheck all source/input hashes at completion.",
+  "prior_version": "version_history/recovered_v2 preserves the previous 9-test source. Its F32-only checkpoint reader was incompatible with the real F16 checkpoint and is superseded before any real-cache execution.",
+  "parent_head_storage": {
+    "source_dtype": "F16",
+    "runtime_dtype": "F32",
+    "shape": [
+      50304,
+      128
+    ],
+    "source_tensor_bytes": 12877824,
+    "conversion": "finite F16 values lift exactly to F32, matching original F32 model load_state_dict"
+  }
+}

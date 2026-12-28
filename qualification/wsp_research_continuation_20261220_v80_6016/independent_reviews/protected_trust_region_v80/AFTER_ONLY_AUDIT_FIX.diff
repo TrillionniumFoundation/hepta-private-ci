@@ -1,0 +1,11 @@
+--- attempt01/audit_saved_results.py
++++ corrected/audit_saved_results.py
+@@ -70,7 +70,7 @@
+ a = header['model.scorer.1.A']
+ lo, hi = a['data_offsets']
+ lo, hi = lo + 8 + hn, hi + 8 + hn
+-check('baseline_exact_A_extent', len(baseline) == 16364 and hn == 672 and hi-lo == 12288
++check('baseline_exact_A_extent', len(baseline) == 16364 and 8+hn == 672 and hi-lo == 12288
+       and a['dtype'] == 'F32' and a['shape'] == [4, 768])
+ summaries = {}
+ packets = {}

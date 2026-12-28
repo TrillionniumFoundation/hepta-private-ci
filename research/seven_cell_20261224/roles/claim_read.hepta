@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 claim_read
+exports(claim_read)
+fn claim_read(cursor:u64,index:u64,gate:u64) -> (u64) effects(trap) entry(entry)
+block entry(cursor:u64,index:u64,gate:u64)
+  max:u64 = const() {"value":4096}
+  ok:bool = compare.lt(index,max)
+  bits:u64 = const() {"value":13}
+  mask:u64 = const() {"value":8191}
+  first:u64 = int.shr.checked(cursor,bits)
+  used:u64 = bit.and(cursor,mask)
+  matches:bool = compare.eq(first,index)
+  legal:bool = compare.le(used,index)
+  a:bool = bool.and(ok,matches)
+  b:bool = bool.and(a,legal)
+  branch b check(cursor,gate) bad()
+block check(previous:u64,decision:u64)
+  yes:u64 = const() {"value":59}
+  added:u64 = const() {"value":61}
+  no:u64 = const() {"value":4}
+  ob:bool = compare.eq(decision,yes)
+  extra:bool = compare.eq(decision,added)
+  none:bool = compare.eq(decision,no)
+  buy:bool = bool.or(ob,extra)
+  accept:bool = bool.or(buy,none)
+  branch accept step(previous,buy) bad()
+block step(prior:u64,take:bool)
+  paid:u64 = const() {"value":8193}
+  done:u64 = const() {"value":8192}
+  inc:u64 = select(take,paid,done)
+  next:u64 = int.add.checked(prior,inc)
+  ret(next)
+block bad()
+  error:u64 = const() {"value":67108864}
+  ret(error)
+end

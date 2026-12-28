@@ -1,0 +1,143 @@
+{
+  "status": "STATIC_PACK_CONFIRMED",
+  "launch_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/seal_ordinary_phase_v7.py"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "fcf2-cj04-v5-v6-cancel-v7-static-pack-20261223",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/seal_ordinary_phase_v7.py"
+      ],
+      "created_unix_ms": 1798072965014,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a5801796-d253-16f96",
+      "idempotency_key": "fcf2-cj04-v5-v6-cancel-v7-static-pack-20261223",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5801796-d253-16f96",
+      "request_digest": "0d270622072257870c71ba160c5f7d255f783e62cb50768b861ccdb884b5dc8f",
+      "request_fingerprint": 947732989803124600,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a5801796-d253-16f96"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a5801796-d253-16f96"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1798072968518,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a5801796-d253-16f96",
+    "launch_nonce": "ace2dc087c3c9a87b3dc0a1439f1f65e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 791,
+        "stored": 791
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "streams": {
+    "audit_recorded": true,
+    "job_id": "1a2a5801796-d253-16f96",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2261726368697665223a207b226279746573223a20353631363733382c20226769745f626c6f62223a202235356630383032353963303865316138626132613033636561383234343433306439653239653365222c2022736861323536223a202237386337336163343235653638653237343131333862343165623262663537393861646539393735353562626365393765316565643132613766633335613339227d2c2022617263686976655f6d656d62657273223a203136312c202263616e6469646174655f696d706f727473223a20302c20226d616e6966657374223a207b226279746573223a2033333830382c20226769745f626c6f62223a202232366563643664366536666630656562663034323339643366366434386365376566333333303432222c2022736861323536223a202266313536313435666264376565656339333063613030623536626561373733313535663534636264633033363634616131353365373439636365656338663439227d2c20226d6174657269616c697a65645f66696c6573223a2031313133372c20226e65775f636172676f223a20302c20226e65775f6e6174697665223a20302c20226e65775f7465737473223a20302c20227061727473223a2031312c202270726f7465637465645f66696c6573223a2039352c202272657175657374223a207b226279746573223a2039303938342c20226769745f626c6f62223a202237626438613233656561653433666261323737666631316134636366623836616331643361376238222c2022736861323536223a202239376131343631376237396661636130383566646339373762396238663361653865356164623465643531303835383633316563653537616232646531346664227d2c2022736f757263655f66696c6573223a2033362c2022736f757263655f756e6368616e676564223a20747275652c2022737461727465645f756e69785f6e73223a20313739383037323936353336313637323033372c2022737461747573223a20225354415449435f465245455a455f414e445f41525449464143545f5041434b5f50415353227d0a",
+      "eof": true,
+      "next_offset": 791,
+      "offset": 0,
+      "size": 791,
+      "text": "{\"archive\": {\"bytes\": 5616738, \"git_blob\": \"55f080259c08e1a8ba2a03cea8244430d9e29e3e\", \"sha256\": \"78c73ac425e68e2741138b41eb2bf5798ade997555bbce97e1eed12a7fc35a39\"}, \"archive_members\": 161, \"candidate_imports\": 0, \"manifest\": {\"bytes\": 33808, \"git_blob\": \"26ecd6d6e6ff0eebf04239d3f6d48ce7ef333042\", \"sha256\": \"f156145fbd7eeec930ca00b56bea773155f54cbdc03664aa153e749cceec8f49\"}, \"materialized_files\": 11137, \"new_cargo\": 0, \"new_native\": 0, \"new_tests\": 0, \"parts\": 11, \"protected_files\": 95, \"request\": {\"bytes\": 90984, \"git_blob\": \"7bd8a23eeae43fba277ff11a4ccfb86ac1d3a7b8\", \"sha256\": \"97a14617b79faca085fdc977b9b8f3ae8e5adb4ed510858631ece57ab2de14fd\"}, \"source_files\": 36, \"source_unchanged\": true, \"started_unix_ns\": 1798072965361672037, \"status\": \"STATIC_FREEZE_AND_ARTIFACT_PACK_PASS\"}\n"
+    }
+  },
+  "pack_result": {
+    "archive": {
+      "bytes": 5616738,
+      "git_blob": "55f080259c08e1a8ba2a03cea8244430d9e29e3e",
+      "sha256": "78c73ac425e68e2741138b41eb2bf5798ade997555bbce97e1eed12a7fc35a39"
+    },
+    "archive_members": 161,
+    "candidate_imports": 0,
+    "manifest": {
+      "bytes": 33808,
+      "git_blob": "26ecd6d6e6ff0eebf04239d3f6d48ce7ef333042",
+      "sha256": "f156145fbd7eeec930ca00b56bea773155f54cbdc03664aa153e749cceec8f49"
+    },
+    "materialized_files": 11137,
+    "new_cargo": 0,
+    "new_native": 0,
+    "new_tests": 0,
+    "parts": 11,
+    "protected_files": 95,
+    "request": {
+      "bytes": 90984,
+      "git_blob": "7bd8a23eeae43fba277ff11a4ccfb86ac1d3a7b8",
+      "sha256": "97a14617b79faca085fdc977b9b8f3ae8e5adb4ed510858631ece57ab2de14fd"
+    },
+    "source_files": 36,
+    "source_unchanged": true,
+    "started_unix_ns": 1798072965361672000,
+    "status": "STATIC_FREEZE_AND_ARTIFACT_PACK_PASS"
+  },
+  "new_cargo": 0,
+  "new_test_runs": 0,
+  "new_native": 0,
+  "new_ordinary_attempt_started": false
+}

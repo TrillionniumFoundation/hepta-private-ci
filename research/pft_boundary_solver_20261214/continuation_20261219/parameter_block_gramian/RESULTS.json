@@ -1,0 +1,156 @@
+{
+  "checks": [
+    {
+      "case": "full_rank_parameter_blocks",
+      "delta_vs_independent_svd_error": 1.344861021399343e-16,
+      "energy": 0.006586083026890969,
+      "kernel_vs_central_error": 6.192858905849693e-15,
+      "m": 4,
+      "nullspace_perturbation_energy_increase": 8.372399807625198,
+      "passed": true,
+      "primal_residual": 4.1563916563713656e-16,
+      "rank": 4,
+      "stationarity_residual": 1.6071786017852649e-16,
+      "widths": [
+        5,
+        4,
+        6
+      ]
+    },
+    {
+      "case": "rank_deficiency_and_feasibility",
+      "feasible_residual": 1.5126241626133965e-15,
+      "infeasible_projection_residual": 0.20000000000000018,
+      "interpretation": "Projection only; the inconsistent equality has no solution",
+      "passed": true,
+      "rank": 3,
+      "unreachable_target_component": 0.2
+    },
+    {
+      "case": "data_row_partition_counterexample",
+      "interpretation": "Equal-sized local row kernels do not sum into the original output-space kernel",
+      "jacobian": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ],
+      "passed": true,
+      "target": [
+        1.0,
+        1.0
+      ],
+      "true_delta": [
+        0.9999999999999998
+      ],
+      "true_kernel": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "wrong_block_diagonal_kernel": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "wrong_delta": [
+        2.0
+      ],
+      "wrong_residual": 1.4142135623730951
+    },
+    {
+      "actual_global_operator_error": 0.05,
+      "case": "jacobian_error_aggregation",
+      "incorrect_max_only_bound": 0.04,
+      "local_eps": [
+        0.03,
+        0.04
+      ],
+      "metric_whitened_bound": 0.04272001872658766,
+      "passed": true,
+      "sharpness_ratio": 1.0,
+      "sqrt_sum_square_bound": 0.05
+    },
+    {
+      "case": "small_jacobian_error_is_not_small_solution_error",
+      "computed_linear_residual": 0.0,
+      "epsilon": 1e-06,
+      "interpretation": "Rank/singular-value control or a trust region is needed; small epsilon alone is insufficient",
+      "jacobian_error_times_step": 1.0,
+      "passed": true,
+      "step_norm": 1000000.0,
+      "true_output_residual": 1.0
+    },
+    {
+      "binary32_bytes": 32,
+      "binary32_sha256": "4b5fa61bf23c152ef223018dc63d7cf5612338e023b1f06dc3ee1f7dfdd659ce",
+      "case": "nonlinear_and_installation_residual_composition",
+      "composed_residual_upper": 0.0029081489183675306,
+      "decomposition_identity_error": 1.831847505313899e-16,
+      "dual_linear_solve_residual": 2.641588067826973e-06,
+      "effective_installed_step_norm": 0.20805556926558993,
+      "global_jacobian_eps_upper": 0.00223606797749979,
+      "installation_output_contribution": 2.2335050116649864e-08,
+      "installation_parameter_error": 1.1931240958326633e-08,
+      "installation_scope": "Synthetic IEEE binary32 byte round-trip, not a real model installation",
+      "installed_true_forward_residual": 0.00044500150656470125,
+      "jacobian_error_contribution_upper": 0.00046522639597527515,
+      "jacobian_lipschitz_constant": 0.11224972160321824,
+      "kernel_assembly_error": 1.0000000018053858e-07,
+      "kernel_error_times_dual_norm": 4.868979674334933e-08,
+      "linear_residual_upper": 1.3416608315764543e-05,
+      "local_solve_contribution_upper": 1.0726330451194222e-05,
+      "local_solve_residual_norms": [
+        1.999999999985775e-06,
+        4.000000000026115e-06
+      ],
+      "m": 3,
+      "measured_global_jacobian_error": 0.0020968656817804423,
+      "nonlinear_remainder_actual": 0.00024150855589274406,
+      "nonlinear_remainder_upper": 0.0024294835790263742,
+      "passed": true,
+      "primal_linear_residual": 3.934214145293713e-06,
+      "residual_to_bound_ratio": 0.15301881679927856,
+      "step_norm": 0.208055571158662,
+      "target_norm": 0.147497973682665,
+      "widths": [
+        3,
+        5
+      ]
+    }
+  ],
+  "checks_passed": 6,
+  "claims": {
+    "fresh_holdout": false,
+    "global_pft_theorem": false,
+    "physical_decentralized_training": false,
+    "real_model": false,
+    "speedup": false
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "passed": true,
+  "physical_owner_workers": 0,
+  "remote_calls": 0,
+  "schema": "hepta.parameter-block-gramian-synthetic-result.v1",
+  "seed": 20261219,
+  "source_sha256": {
+    "PROTOCOL.json": "653695805b93c479952381c1ec974110f0c940ed7679c36ddf194d946b2ee4f5",
+    "check_parameter_block_gramian.py": "28c578bf62131377a98e61b2ad3c2dd1d460e0db14388fc365623b67d1acbae5"
+  },
+  "wall_seconds": 0.35233159600102226
+}

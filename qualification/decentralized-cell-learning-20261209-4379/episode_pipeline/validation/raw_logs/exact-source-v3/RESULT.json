@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "head": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "tree": "74d100da675b92997f6fd3fa9871eb2130d586cc",
+  "source_digest": "dce33fa55b33c3562e551b979a615fdffa0c19772fcfe1e72aa480720b3c686b",
+  "verified_source_files": 10398,
+  "staged_files": 12,
+  "commands": [
+    {
+      "name": "index-pack",
+      "args": [
+        "/usr/bin/git",
+        "index-pack",
+        "--stdin"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "sparse-init",
+      "args": [
+        "/usr/bin/git",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.0036947475746273994
+    },
+    {
+      "name": "sparse-scope",
+      "args": [
+        "/usr/bin/git",
+        "sparse-checkout",
+        "set",
+        "codex-rs",
+        "scripts"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.00317211402580142
+    },
+    {
+      "name": "checkout",
+      "args": [
+        "/usr/bin/git",
+        "checkout",
+        "--detach",
+        "3ffe1e370c2759322f6598b1221e11e7521f4c8e"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.309485328849405
+    },
+    {
+      "name": "head",
+      "args": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.0036209519021213055
+    },
+    {
+      "name": "tree",
+      "args": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.004195997025817633
+    },
+    {
+      "name": "source-inventory",
+      "args": [
+        "/usr/bin/git",
+        "ls-tree",
+        "-r",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.03160189604386687
+    }
+  ]
+}

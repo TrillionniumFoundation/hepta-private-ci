@@ -1,0 +1,37 @@
+--- base/stage_control.py
++++ source/stage_control.py
+@@ -7,11 +7,13 @@
+ import hashlib
+ import re
+ import stage_observation
++import stage_registered_runner
+ 
+ KEY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z")
+ 
+ def inspect_account_stage(state_dir, expected_email, key, job_id, *, manager,
+-                          adapter, observer=stage_observation.inspect_original_job):
++                          adapter, observer=stage_observation.inspect_original_job,
++                          registered_resolver=stage_registered_runner.resolve_for_stage):
+     """The existing launcher supplies bootstrap state and expected account."""
+     def need(condition, code):
+         if not condition:
+@@ -58,7 +60,12 @@
+          "PROVISION_PROFILE_IDENTITY_MISMATCH")
+     # Observation remains available for an original profile after unknown run;
+     # this never authorizes execution or changes the provisioning phase.
+-    answer = observer(profile, account_root / "jobs", job_id, adapter=adapter)
++    try:
++        original_adapter, registered_binding = registered_resolver(
++            adapter, account_root / "jobs", expected_email, job_id)
++    except stage_registered_runner.RegisteredStageError as exc:
++        raise manager.BootstrapError(exc.code) from None
++    answer = observer(profile, account_root / "jobs", job_id, adapter=original_adapter)
+     need(isinstance(answer, dict), "STAGE_OBSERVER_RESULT_INVALID")
+     return answer | {
+         "management_observation_schema": "hepta-colab-original-stage-control-v1",
+@@ -67,4 +74,5 @@
+         "account_bootstrap_or_job_state_written": False,
+         "original_profile_reused": True,
+         "scientific_dispatch_authorized": False,
++        "original_registered_release_binding": registered_binding,
+     }

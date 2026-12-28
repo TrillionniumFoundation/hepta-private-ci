@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    sys.argv=[p,*sys.argv[3:]];exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})
+                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_transport_bundle_v5/verified_entry.py", line 71, in <module>
+    main()
+    ~~~~^^
+  File "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_transport_bundle_v5/verified_entry.py", line 66, in main
+    exec(compile(parts[args.script], script, "exec"), namespace)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_owner_bundle_v2/coordinator.py", line 273, in <module>
+    main()
+    ~~~~^^
+  File "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_owner_bundle_v2/coordinator.py", line 243, in main
+    require({args.owner0, args.owner1} in [set(pair) for pair in protocol["owner_pairs"]], "unregistered owner pair")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/pft-ce-ray-53fa14228509-20261219/physical_owner_bundle_v2/wire.py", line 16, in require
+    raise ValueError(message)
+ValueError: unregistered owner pair

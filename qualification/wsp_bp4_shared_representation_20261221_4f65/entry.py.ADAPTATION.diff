@@ -1,0 +1,11 @@
+--- factorial/entry.py
++++ representation/entry.py
+@@ -35,7 +35,7 @@
+   ok=False;terminal=dict(status='ENTRY_FAILURE',worker_invoked=worker_invoked,error=repr(error),
+     traceback=traceback.format_exc(),scientific_completed=False,scientific_calls_known_zero=not worker_invoked,
+     entry_process_cpu_total_seconds=time.process_time(),entry_wall_seconds=time.monotonic()-wall)
+- terminal.update(schema='wsp.bp4-factorial.worker-entry.v1',scientific_key=KEY,protocol=pin)
++ terminal.update(schema='wsp.bp4-representation.worker-entry.v1',scientific_key=KEY,protocol=pin)
+  if type(p) is dict:
+   target=Path(p['execution_root'])/'ENTRY_RESULT.json'
+   with target.open('xb') as f:f.write(canonical(terminal)+b'\n');f.flush();os.fsync(f.fileno())

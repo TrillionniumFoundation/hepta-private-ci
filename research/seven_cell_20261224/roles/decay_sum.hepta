@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v8 decay_sum
+exports(decay_sum)
+fn decay_sum(acc:u64,w:u64,p:u64) -> (u64) effects(trap) entry(entry)
+block entry(acc:u64,w:u64,p:u64)
+  cap:u64 = const() {"value":5188146770730811392}
+  max:u64 = const() {"value":4503599627370496}
+  unit:u64 = const() {"value":4194304}
+  a:bool = compare.le(acc,cap)
+  b:bool = compare.le(w,max)
+  c:bool = compare.le(p,unit)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok compute(acc,w,p,cap) reject()
+block compute(old:u64,weight:u64,value:u64,limit:u64)
+  half:u64 = const() {"value":16384}
+  bits:u64 = const() {"value":15}
+  offset:u64 = int.add.checked(weight,half)
+  short:u64 = int.shr.checked(offset,bits)
+  piece:u64 = int.mul.checked(short,value)
+  updated:u64 = int.add.checked(old,piece)
+  valid:bool = compare.le(updated,limit)
+  branch valid done(updated) reject()
+block done(result:u64)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

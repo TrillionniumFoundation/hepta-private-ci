@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.wsp.fullridge-fresh32.protocol.v1",
+  "selection": "Reuse the already frozen 32-row raw-chain selection f39494807bd4216cb5986de926b3f8d6821c65c0872d77d6dbadb88edce115f2; do not choose examples or adapters from F.",
+  "candidates": {
+    "direct_C_selected": "e877c10853c07dd75aaa77b904c0ea2dc5a820ae6451aafaa29654dfba8c4dc4",
+    "CE_C_selected": "37e42e43330040a590598fff9ce530e1404496fdce584e559561b9ee7a8ce273"
+  },
+  "boundary": "Reuse fresh PyTorch H/Z from the independent raw-chain audit; rerun real PyTorch last-layer operations and complete native scorer. Do not rerun or claim a native encoder.",
+  "native_binary_sha256": "fe3d71645e9b57f53abdc4fa421d3c1bb3d3ae2c4f2fcfb148e8c58e3b3dc672",
+  "metrics": [
+    "raw and centered logit max/mean errors",
+    "common-shift error",
+    "probability max error and L1",
+    "argmax and margin sufficient conditions",
+    "observed absolute logit ranges and original native guard acceptance"
+  ],
+  "tolerance": "No new acceptance threshold chosen from outcomes. Preserve the existing native range guards; report numerical and decision errors explicitly.",
+  "CE_descriptor": "Read the already C-selected physical CE adapter; reproduce all published B/C/F metrics and add confusion, prediction counts, daily aggregates, F_later excluding C dates. No new selection.",
+  "resources": {
+    "threads": 2,
+    "memory_cap_GiB": 2,
+    "nice": 10,
+    "start_available_GiB": 3
+  },
+  "privacy": "Keep weights, per-row outputs and raw activations private on the source host. Publish only protocol, source and aggregate results."
+}

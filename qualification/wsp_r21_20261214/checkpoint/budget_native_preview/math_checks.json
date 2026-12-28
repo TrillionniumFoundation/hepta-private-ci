@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.wsp21.theory-review-checks.v1",
+  "passed": true,
+  "scope": "Synthetic arithmetic and counterexamples only; not actual profile admission or model quality.",
+  "hoeffding": {
+    "range": [
+      -4,
+      4
+    ],
+    "policies": 6561,
+    "scenarios": 12,
+    "alpha": 0.05,
+    "days": 8,
+    "error_bound": 7.736325849716211,
+    "threshold_for_error_below_one": 478.80590122389805,
+    "smallest_integer_days_for_error_below_one": 479
+  },
+  "global_intersection_counterexample": {
+    "synthetic": true,
+    "output_layer_relative": 0.004,
+    "fixed_layer_relative": 0.001,
+    "global_relative": 0.00291547594742265,
+    "remaining_global_radius": 0.003391164991562634,
+    "layer_limits_pass": true,
+    "global_limit_passes": false
+  },
+  "interior_gap_slack_counterexample": {
+    "synthetic": true,
+    "residual": 0.0,
+    "primal_gap": 0.625,
+    "bound_without_slack": 0.0,
+    "correct_bound": 1.125
+  },
+  "rounded_source_realization_counterexample": {
+    "synthetic": true,
+    "rounded_source": 1.0,
+    "uncorrected_real_target_error": 2.9802322387695312e-08,
+    "corrected_real_target_error": 0.0,
+    "corrected_equals_direct_target_formula": true
+  },
+  "protection_example": {
+    "synthetic": true,
+    "protected_residual": 0.0,
+    "target_residual": 0.0,
+    "minimum_solution_frobenius_squared": 6.0
+  },
+  "fixed_b_rank_counterexample": {
+    "synthetic": true,
+    "wanted_rank": 2,
+    "increment_rank": 2,
+    "fixed_b_column_space_residual": 1.0
+  },
+  "script_sha256": "f9c53453b26d4fce2749ec518289fcfffafc8db8d3b491b80fddac2549e0d7ab"
+}

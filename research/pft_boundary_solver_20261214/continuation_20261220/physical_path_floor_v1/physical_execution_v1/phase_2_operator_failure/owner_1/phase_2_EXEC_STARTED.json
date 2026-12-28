@@ -1,0 +1,38 @@
+{
+  "schema": "pft.physical-path-floor.owner-exec-start.v1",
+  "host_alias": "pocket4",
+  "owner_id": "owner_1",
+  "phase": 2,
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1/owner_worker.py",
+    "--input",
+    "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1/INPUT.json",
+    "--request",
+    "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1/phase_2_request.json",
+    "--state",
+    "/home/alex/HeptaRuntimeTasks/pft-aa90530a-physical-floor-v1-owner_1",
+    "--phase",
+    "2"
+  ],
+  "expected_files": {
+    "owner_worker.py": "1c78348d5c803e37243445537a9359f6c24c4e0f929e6f436cf273c4345fffaa",
+    "INPUT.json": "aa98c5a15c59b4609df115907417603d27326ed623fbb778bc4fef4f26cd0574",
+    "phase_2_request.json": "c55a659fb3341023a969ce08d3c400974b7abb6ed90fe04945345e82424fe0a7",
+    "phase_1_result.json": "f4719d91ba8d1bdd842009b25858ac22480d46047c24055dee6c367a6e395894"
+  },
+  "source_commit": "4e434a54af16801763835e65979decbad6fe69e0",
+  "run_manifest_sha256": "7e8ab14685844515f63c0f1037822397043933ef0e71a8c0df1e59fc398fb15a",
+  "resource_observation": {
+    "cpu_max": "100000 100000",
+    "memory_max": "268435456",
+    "nice": 15
+  },
+  "outer_timeout_seconds": 60,
+  "exec_unix_seconds": 1797826223.766288,
+  "pid_before_exec": 1561396,
+  "automatic_retries": 0
+}

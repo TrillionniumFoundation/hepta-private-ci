@@ -1,0 +1,11 @@
+# all177 lazy V2：只修改输出卷
+
+V1只有源码、元数据和准备原件，未获得科学dispatch，未建立claim或execution_root，科学子进程和Γ调用均为0。V1完整准备包13,398,123B/SHA867b008d347d981bf82be10fa23bd232eddd7c4c1755cd36f5cbe79a4a910ee0，Library libfile_fde3_f-6a71f89d839881919bc3a7923f645d6e_8da960a3c0b48191a74898256d846263（v0）。原V1全部文件保留。
+
+workspace现有空间不足原192MiB门，且不能移除活动输入。因此根节点明确要求将尚未启动的本任务输出改为/tmp卷，不降低门限。唯一新输出根为/tmp/wsp601614-all177-lazy-envelope-execution-20261221-v2；claim为/tmp/wsp601614-all177-lazy-envelope-20261221-v2.CLAIM.json；科学输出仍为该新根/work/scientific。
+
+科学KEY不变：wsp601614-all177-two-law-lazy-envelope-20261221-v1。原5科学模块、父源、1262件闭包中的所有科学输入、23critical runtime和全部CPU/内存/操作/文件数量上限不变。V2 protocol仅改scientific_output；envelope仅改三个输出/claim路径、protocol原字pin、闭包中protocol的pin和child argv对应三项；request仅派生新的envelope路径/SHA。逐字段JSON差异保全，不运行worker或binder验证函数。
+
+本稿只覆盖V1方法§5的“输出固定workspace”那一句：实际输出现在位于有足够容量的/tmp卷。parent仍要求输出卷空闲至少201326592B，单子CPU30/31秒、wall45秒、AS512MiB；父预算及归档96MiB上限不变。临时卷更易随环境更换丢失，终态后须立即保存实际ZIP、PROCESS和原工具至Library，不能将旧source包当实际结果。
+
+这不是旧已执行/UNKNOWN任务的重试，不操作旧云owner。V1不可另行dispatch；根节点只会审核并执行V2的唯一request。任何实际失败或UNKNOWN均保留原identity，不自动重投。当前所有数值算法仍SOURCE_ONLY，数据范围仍原177/76984、Γ至多1772，不增加可达性/占用分析或DP。

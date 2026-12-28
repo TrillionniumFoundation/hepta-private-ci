@@ -1,0 +1,146 @@
+{
+  "archive": "pinned tau historical trajectories",
+  "candidate_origin": "owner Q30 aggregate fit",
+  "domains": {
+    "airline": {
+      "actions": 14,
+      "behavior_changes_after_q24": 0,
+      "cold_inputs": 1091,
+      "expected_argmax": "154570be0e78d6cdebd94b632cfd1e290793c2db24afd7f81a14c23726bf507e",
+      "expected_logits": "6d97a2262443a4dbb2bda2a747553f00d352743071bbe6a4777a94b58bf957ac",
+      "head": "f12c98277fd4a06de203a83555ad83eb0d65a5be1edf31fa269e86c9da72b0ef",
+      "input_max_q24": 42781901,
+      "input_range": 2.55,
+      "max_error": 3.366009257987912e-07,
+      "minimum_margin_q24": 10745,
+      "output_max_q24": 20010972,
+      "row_order": "action-major, value, uncertainty",
+      "same_actions_as_prior": true,
+      "same_logits_as_prior": false,
+      "source": {
+        "aggregate": "a55c6625135d33b4d5be7967a0d048db9c0d3e7c0208f48e5900e8226df30321",
+        "lambda_sum": 30.0,
+        "model": "gs-q30",
+        "profile": {
+          "contract": "research-structural192-word576-v1",
+          "domain": "airline",
+          "labels": [
+            "book_reservation",
+            "calculate",
+            "cancel_reservation",
+            "get_reservation_details",
+            "get_user_details",
+            "list_all_airports",
+            "reply",
+            "search_direct_flight",
+            "search_onestop_flight",
+            "send_certificate",
+            "transfer_to_human_agents",
+            "update_reservation_baggages",
+            "update_reservation_flights",
+            "update_reservation_passengers"
+          ],
+          "rounding": "nearest-even",
+          "scale": 16777216,
+          "sklearn": "1.8.0",
+          "source": {
+            "learner.py": "20a65ef9440d0efb6f2115bef2425eefe9378e8f50e5a7db05faef5e62632745",
+            "traces.py": "4441c76f5933a01fc2139bfcc3c362ecee4747e6d52c107498a8adb7dbf5ab32"
+          },
+          "width": 768
+        },
+        "role": "per-owner Q30 aggregation, replay only",
+        "source": {
+          "dev.json": "700d148ad1b86fb623e23b69b049557042a9a575d6844e6cac91a51090c344cf",
+          "federated.py": "c8a14d0b291b2a2749e328e9fdeb7d7507c8a1dc03b8827fb6f8310e403566c3",
+          "learner.py": "20a65ef9440d0efb6f2115bef2425eefe9378e8f50e5a7db05faef5e62632745",
+          "manifest.json": "1630572806c6fb82a803bd24c4a7dad9f830e046aae11e196e8f843133ed7489",
+          "smallio.py": "7e6507c3b6e44490862547042d2906f15f96d09e96ef2d0b00b500afa26953e6",
+          "traces.py": "4441c76f5933a01fc2139bfcc3c362ecee4747e6d52c107498a8adb7dbf5ab32"
+        },
+        "train_rows": 2629,
+        "weight_commitment": "093a4e15ff7beefd6c2aa290d33ca00150b1b7a5e97de776fecea7976f39e59f"
+      },
+      "strictly_stable_by_bound": 1091,
+      "ties": 0,
+      "truncation_changes": 0,
+      "uniform_error_bound": 1.9230056839103237e-06,
+      "weight_max_q24": 4210471,
+      "weight_range": 0.2509636178479753,
+      "width": 768
+    },
+    "retail": {
+      "actions": 16,
+      "behavior_changes_after_q24": 0,
+      "cold_inputs": 3999,
+      "expected_argmax": "54d3a8011c21e4118e24f855741442e2a1235e0ae2d176a7241b28faefc1350c",
+      "expected_logits": "235ff39c66ba0de6a3ecb3c459309775eca6ec0f2b5401f0a5d6445a0a1dddf2",
+      "head": "b0cf358f95be540771763c504367cc8b314c1cc0f12eb994cb50c1750d49a073",
+      "input_max_q24": 43620762,
+      "input_range": 2.6,
+      "max_error": 3.7444600645142323e-07,
+      "minimum_margin_q24": 11,
+      "output_max_q24": 28219070,
+      "row_order": "action-major, value, uncertainty",
+      "same_actions_as_prior": true,
+      "same_logits_as_prior": false,
+      "source": {
+        "aggregate": "fb0c3ddeb724decba1c4452d0d5285971ff0faff646bf42fbc1f7567a8050410",
+        "lambda_sum": 3.0,
+        "model": "gs-q30",
+        "profile": {
+          "contract": "research-structural192-word576-v1",
+          "domain": "retail",
+          "labels": [
+            "calculate",
+            "cancel_pending_order",
+            "exchange_delivered_order_items",
+            "find_user_id_by_email",
+            "find_user_id_by_name_zip",
+            "get_order_details",
+            "get_product_details",
+            "get_user_details",
+            "list_all_product_types",
+            "modify_pending_order_address",
+            "modify_pending_order_items",
+            "modify_pending_order_payment",
+            "modify_user_address",
+            "reply",
+            "return_delivered_order_items",
+            "transfer_to_human_agents"
+          ],
+          "rounding": "nearest-even",
+          "scale": 16777216,
+          "sklearn": "1.8.0",
+          "source": {
+            "learner.py": "20a65ef9440d0efb6f2115bef2425eefe9378e8f50e5a7db05faef5e62632745",
+            "traces.py": "4441c76f5933a01fc2139bfcc3c362ecee4747e6d52c107498a8adb7dbf5ab32"
+          },
+          "width": 768
+        },
+        "role": "per-owner Q30 aggregation, replay only",
+        "source": {
+          "dev.json": "700d148ad1b86fb623e23b69b049557042a9a575d6844e6cac91a51090c344cf",
+          "federated.py": "c8a14d0b291b2a2749e328e9fdeb7d7507c8a1dc03b8827fb6f8310e403566c3",
+          "learner.py": "20a65ef9440d0efb6f2115bef2425eefe9378e8f50e5a7db05faef5e62632745",
+          "manifest.json": "1630572806c6fb82a803bd24c4a7dad9f830e046aae11e196e8f843133ed7489",
+          "smallio.py": "7e6507c3b6e44490862547042d2906f15f96d09e96ef2d0b00b500afa26953e6",
+          "traces.py": "4441c76f5933a01fc2139bfcc3c362ecee4747e6d52c107498a8adb7dbf5ab32"
+        },
+        "train_rows": 7044,
+        "weight_commitment": "671fd3cc7d9cba03043894b1a3ecc38ee288db7749c2f5aa926f98d3117f99b8"
+      },
+      "strictly_stable_by_bound": 3998,
+      "ties": 0,
+      "truncation_changes": 0,
+      "uniform_error_bound": 3.15636203639421e-06,
+      "weight_max_q24": 11957409,
+      "weight_range": 0.7127171093381354,
+      "width": 768
+    }
+  },
+  "encoded_size": 784812,
+  "includes_masked_edits": false,
+  "payload_sha256": "98f179e326c049eb428b6784a9cca77f66bf1e967d1705e8de3c316a0cf48b5c",
+  "payload_uncompressed_sha256": "d0eb49c838a0adb3b30df56a70f62881a12e3d9c2f700e02f4a327f89cdda69a"
+}

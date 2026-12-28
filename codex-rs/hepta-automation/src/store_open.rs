@@ -20,15 +20,39 @@ pub(super) async fn migrate_owner(
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(unavailable)?;
+    validate_owner_metadata_before_migration(&mut transaction, owner_agent_id).await?;
+    let migrator = lineage::reconcile(&mut transaction).await?;
+    migrator
+        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
+        .await
+        .map_err(unavailable)?;
+    sqlx::query(
+        "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
+         VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
+    )
+    .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
+    .bind(owner_agent_id.as_str())
+    .execute(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    transaction.commit().await.map_err(unavailable)
+}
+
+/// Read owner metadata and existing task ownership before remapping or migrating.
+/// The caller retains the same immediate transaction through migration commit.
+pub(super) async fn validate_owner_metadata_before_migration(
+    connection: &mut sqlx::SqliteConnection,
+    owner_agent_id: &AgentId,
+) -> Result<(), AutomationError> {
     let has_meta: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'automation_meta'",
     )
-    .fetch_one(&mut *transaction)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if has_meta == 0 {
         let objects: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM main.sqlite_schema")
-            .fetch_one(&mut *transaction)
+            .fetch_one(&mut *connection)
             .await
             .map_err(unavailable)?;
         if objects != 0 {
@@ -36,15 +60,25 @@ pub(super) async fn migrate_owner(
         }
     } else {
         let rows = sqlx::query(
-            "SELECT singleton, schema_version, owner_agent_id FROM automation_meta LIMIT 2",
+            "SELECT singleton, schema_version, owner_agent_id,
+                    (typeof(singleton) = 'integer'
+                     AND typeof(schema_version) = 'integer'
+                     AND typeof(owner_agent_id) = 'text') AS valid_types
+             FROM automation_meta LIMIT 2",
         )
-        .fetch_all(&mut *transaction)
+        .fetch_all(&mut *connection)
         .await
         .map_err(|_| AutomationError::Corrupt)?;
         if rows.len() != 1 {
             return Err(AutomationError::Corrupt);
         }
         let row = &rows[0];
+        if !row
+            .try_get::<bool, _>("valid_types")
+            .map_err(|_| AutomationError::Corrupt)?
+        {
+            return Err(AutomationError::Corrupt);
+        }
         let singleton: i64 = row
             .try_get("singleton")
             .map_err(|_| AutomationError::Corrupt)?;
@@ -69,12 +103,11 @@ pub(super) async fn migrate_owner(
         }
     }
     // Matching metadata cannot authorize task rows owned by another agent.
-    // Check the retained facts under the same write transaction before any
-    // migration identity is remapped or schema change is attempted.
+    // The caller retains this same immediate transaction through migration.
     let has_tasks: bool = sqlx::query_scalar(
-        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema WHERE type='table' AND name='automation_tasks')",
+        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema WHERE type = 'table' AND name = 'automation_tasks')",
     )
-    .fetch_one(&mut *transaction)
+    .fetch_one(&mut *connection)
     .await
     .map_err(unavailable)?;
     if has_tasks
@@ -82,25 +115,11 @@ pub(super) async fn migrate_owner(
             "SELECT EXISTS(SELECT 1 FROM automation_tasks WHERE owner_agent_id IS NOT ?)",
         )
         .bind(owner_agent_id.as_str())
-        .fetch_one(&mut *transaction)
+        .fetch_one(&mut *connection)
         .await
         .map_err(unavailable)?
     {
         return Err(AutomationError::AccessDenied);
     }
-    let migrator = lineage::reconcile(&mut transaction).await?;
-    migrator
-        .run_direct(/*target*/ None, &mut *transaction, /*skip*/ false)
-        .await
-        .map_err(unavailable)?;
-    sqlx::query(
-        "INSERT INTO automation_meta (singleton, schema_version, owner_agent_id)
-         VALUES (1, ?, ?) ON CONFLICT(singleton) DO NOTHING",
-    )
-    .bind(i64::from(AUTOMATION_SCHEMA_VERSION))
-    .bind(owner_agent_id.as_str())
-    .execute(&mut *transaction)
-    .await
-    .map_err(unavailable)?;
-    transaction.commit().await.map_err(unavailable)
+    Ok(())
 }

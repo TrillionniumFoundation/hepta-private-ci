@@ -1,0 +1,114 @@
+{
+  "AS_inheritance": "parent soft512MiB hard1GiB until Popen; child1GiB; parent after512/512MiB",
+  "caller_audit_revision": {
+    "based_on_observed_N_V2_failure_not_an_extra_probe": true,
+    "declare_current_PID_maps_before_install_audit": true,
+    "proc_directory_opened": false,
+    "unchanged_runtime_source": "9bffa65ae6fcbeaa4fad480681e217fdcc30bc3932d748b4adbee671ead5c522"
+  },
+  "closure_file_bytes": 1752442,
+  "closure_files": 27,
+  "envelope": {
+    "bytes": 11884,
+    "sha256": "a1ff18d8d2f05e7d5fbed2501b63bc7f20a94153e61fd98db8fecd5d7e4de4bc"
+  },
+  "limits": {
+    "cooperative_cpu_seconds": 8,
+    "cooperative_wall_seconds": 18
+  },
+  "new_target_calls_during_preparation": 0,
+  "no_scientific_retry": true,
+  "objective_key": "wsp601614-postcutoff-river-unused-unit-edit-20261220-v1",
+  "original_three_arm_status": "FAILED_EXIT2_RETAINED",
+  "parent": {
+    "bytes": 10249,
+    "sha256": "dc075064f9a17fe9be97ceb7055c3318b77fa1cfb3882a2c1a24ff64a0af0d5f"
+  },
+  "protocol": {
+    "bytes": 19832,
+    "sha256": "5d3f3cad6e3a1a033d6a282ed64620fc4ac35dc1586ed0632f131f7755c0c3bc"
+  },
+  "ready": {
+    "bytes": 13056,
+    "sha256": "e85e93acec4cbce8b97858f9b4070d9ebdce7570f9339ce09e1a1032a5f2b21e"
+  },
+  "request": {
+    "bytes": 753,
+    "sha256": "da8cd156815047c344a0062d44b86d2c37eea8c5418631bfbad602edf80ee300"
+  },
+  "retention": {
+    "events": 96,
+    "file_set_difference_recorded_before_rejection": true,
+    "scientific_bytes": 4194304,
+    "scientific_files": 64,
+    "single_file_bytes": 1048576
+  },
+  "runtime_inventory_bytes": 276764065,
+  "runtime_inventory_files": 4141,
+  "schema": "unused-unit-source-only-public-summary-v1",
+  "scientific_input_bytes": 323769,
+  "scientific_input_count": 16,
+  "scope": {
+    "LLM_calls": 0,
+    "LP_maxiter": 500,
+    "LP_method": "highs-ds",
+    "LP_residual_truth_distinct_from_actual_train_classification_gate": true,
+    "LP_seconds": 2,
+    "Torch_imports": 0,
+    "architecture": [
+      10,
+      18,
+      8,
+      2
+    ],
+    "baseline_ROG_test_predictions": "historical comparison only",
+    "first_training_error_only": true,
+    "forward_order": [
+      "baseline_train32_same_call_H1",
+      "candidate_train32",
+      "local_baseline_test2172",
+      "candidate_test2172"
+    ],
+    "maximum_LP_calls": 1,
+    "maximum_RN32_calls": 1,
+    "maximum_RN32_values": 19,
+    "maximum_candidate_checkpoints": 1,
+    "maximum_edited_words": 21,
+    "maximum_forward_calls": 4,
+    "maximum_forward_rows": 4408,
+    "no_retry": true,
+    "no_test_selection": true,
+    "nonedited_words": 347,
+    "optimizer_training_steps": 0,
+    "parameter_words": 368,
+    "test_condition": "both test forwards only after candidate freeze and actual train32 acceptance"
+  },
+  "source_commit": "e715f507416315e7fb7b8b4b0f06beec2a093b93",
+  "source_pins": {
+    "author_net.py": {
+      "bytes": 4369,
+      "sha256": "4d44e3f27aadea288d1701d65789b10f8330b0ea2c09d1858147091513fa9f99"
+    },
+    "bind_saved_A.py": {
+      "bytes": 4629,
+      "sha256": "a874c7ea2627b33ab702035676b8451bc58a108ef5c5421b5508fb0626586c9a"
+    },
+    "edit_evidence.py": {
+      "bytes": 3694,
+      "sha256": "2a2480b5d51c33c23454f1c48d6f1916f3cba707726581bf8e8492c50d8e525a"
+    },
+    "edit_worker.py": {
+      "bytes": 17324,
+      "sha256": "0cafc29d79e1a3f3a9a4cd3cd949986809d03ecd2f044301757125e9bd6f37b9"
+    },
+    "lp_runtime.py": {
+      "bytes": 7778,
+      "sha256": "9bffa65ae6fcbeaa4fad480681e217fdcc30bc3932d748b4adbee671ead5c522"
+    },
+    "unused_unit_core.py": {
+      "bytes": 19243,
+      "sha256": "d6cec941b396215ff83859acbd4d51eb52a23c7101b7f7e9945ed73c2685567c"
+    }
+  },
+  "status": "SOURCE_ONLY_FROZEN_NOT_AN_EXECUTION_RESULT"
+}

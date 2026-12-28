@@ -1,0 +1,1262 @@
+[
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 1,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the minimum distance, not the number of journeys."
+    },
+    "action": "minimum",
+    "value": 11,
+    "key": "4a92b98f0f121e34cce7d7dc2488cb5520feadad6b9b37fe71fc98169088d532"
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the maximum parcel weight."
+    },
+    "action": "maximum",
+    "value": 34,
+    "key": "6120ae12614251de4e5a4d09ddf86ef5cbdc25949de08fd8bb2e5efa3a798f58"
+  },
+  {
+    "split": "english",
+    "action": "sum",
+    "value": 832,
+    "group": 11,
+    "key": "0db265637677c810b00dcf8c65ccae89499bfa705567327f18ecd9b776df65fb",
+    "body": {
+      "readings": [
+        223,
+        108,
+        250,
+        131,
+        120
+      ],
+      "request": "Durations of individual recordings. Do not give me the duration of the shortest recording. Report the full playlist length."
+    },
+    "pair": 3
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the least yield per field."
+    },
+    "action": "minimum",
+    "value": 12,
+    "key": "0bee2ba60153f5a8ca1423be68588a41e8387887ee5f1f707fed43bb4d927269"
+  },
+  {
+    "split": "chinese",
+    "action": "minimum",
+    "value": 14,
+    "group": 17,
+    "key": "7dcc7673bfbdae6bd852685fd4f7244d53c30fce9355cbc650bd42c86f52ece9",
+    "body": {
+      "readings": [
+        14,
+        32,
+        25,
+        33,
+        26
+      ],
+      "request": "每段旅程的时长。不考虑 总耗时 ，本次需要 耗时最短的时长 。"
+    },
+    "pair": 0
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the number of completed laps."
+    },
+    "action": "count",
+    "value": 5,
+    "key": "3f9c7dc7945f829acfac9ed7b82367b0cab78a1a978b4ecddefb0fcc6ae68bb7"
+  },
+  {
+    "split": "chinese",
+    "action": "count",
+    "value": 5,
+    "group": 17,
+    "key": "bd1d7d00957bf89910cd29fcd874f54bd00ba24ad891047d77ef64dcde961cc9",
+    "body": {
+      "readings": [
+        14,
+        32,
+        25,
+        33,
+        26
+      ],
+      "request": "每段旅程的时长。不考虑 耗时最长的时长 ，本次需要 旅程段数 。"
+    },
+    "pair": 2
+  },
+  {
+    "split": "english",
+    "action": "minimum",
+    "value": 97,
+    "group": 6,
+    "key": "483fbae0a9ff4fd23fd97ac42ff3ada342299db91d3213a2457baada9e5160fd",
+    "body": {
+      "readings": [
+        121,
+        97,
+        118,
+        148
+      ],
+      "request": "Sample packet lengths. I asked for the least length. The dashboard mislabeled that as the greatest length."
+    },
+    "pair": 2
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the greatest yield per field."
+    },
+    "action": "maximum",
+    "value": 33,
+    "key": "79fc614cc99f0427ba971158804382596a92939f4cc155f97e353f7298ee8dfc"
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 2,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the smallest price, not the largest price."
+    },
+    "action": "minimum",
+    "value": 12,
+    "key": "fee52ca353e00a5b4ccffde47fe388773463f4fa9cfdea046008854f177d43bd"
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 1,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the total price, not the number of books."
+    },
+    "action": "sum",
+    "value": 118,
+    "key": "b40f5eeb4d65619ef8a1c8e55393fbed3db673cbd06878437c91f928694cc87b"
+  },
+  {
+    "split": "chinese",
+    "action": "maximum",
+    "value": 100,
+    "group": 13,
+    "key": "c5c1657e91864ec8d21825dedf3959ac60a0d44678453fe85e2d8386262d99cc",
+    "body": {
+      "readings": [
+        82,
+        100,
+        94
+      ],
+      "request": "各次跑步的距离。请跳过 累计里程 ，我只想知道 最长的一次距离 。"
+    },
+    "pair": 0
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 0,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the number of books, not the total price."
+    },
+    "action": "count",
+    "value": 4,
+    "key": "216687c169f1f080599a903b072c1bcc015a0e2c866bffe262aa2efd0cacab22"
+  },
+  {
+    "split": "english",
+    "action": "count",
+    "value": 6,
+    "group": 9,
+    "key": "39365241c3647aaf4307b4fe4c71b0fbda8c67e4f1c209589b8c3d07d4d13d08",
+    "body": {
+      "readings": [
+        16,
+        23,
+        47,
+        27,
+        33,
+        61
+      ],
+      "request": "Wind speeds. Please compute how many readings were made instead of the sum of the readings."
+    },
+    "pair": 0
+  },
+  {
+    "split": "english",
+    "action": "sum",
+    "value": 208,
+    "group": 7,
+    "key": "a968546ddf0a71cb8f6c8d0f36410ecd776f7be1737b687f138cdfdce9f79608",
+    "body": {
+      "readings": [
+        46,
+        63,
+        32,
+        50,
+        17
+      ],
+      "request": "Ferry journey durations. The rejected statistic was the slowest crossing time. The desired statistic is the total duration."
+    },
+    "pair": 2
+  },
+  {
+    "split": "english",
+    "action": "count",
+    "value": 4,
+    "group": 6,
+    "key": "8157e5dbbd14b0fc3bfd7a187a4caa1c2dc7914259080b2683d0b5f6f39b4e02",
+    "body": {
+      "readings": [
+        121,
+        97,
+        118,
+        148
+      ],
+      "request": "Sample packet lengths. I asked for the packet count. The dashboard mislabeled that as the combined length."
+    },
+    "pair": 0
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the highest lap time."
+    },
+    "action": "maximum",
+    "value": 55,
+    "key": "2dbff844d2c0d29ca264ab5aa0812530e46d2f6dbc69b62e79e9b7e2241d5913"
+  },
+  {
+    "split": "chinese",
+    "action": "maximum",
+    "value": 31,
+    "group": 15,
+    "key": "bc1646dbcea19e1bd1ff685a0274f83a5f1f8fd4dfc62dca6009118f668b3a25",
+    "body": {
+      "readings": [
+        13,
+        12,
+        27,
+        31,
+        22,
+        20
+      ],
+      "request": "每小时采集的降水量。此前要求计算 单小时最低降水量 ，现在改成计算 单小时最高降水量 。"
+    },
+    "pair": 3
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the minimum parcel weight."
+    },
+    "action": "minimum",
+    "value": 9,
+    "key": "366add6937b5565d86534ba6f5c96e9aeb1007cb870bf85f7013d98dbdce4612"
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the largest fee among workshops."
+    },
+    "action": "maximum",
+    "value": 81,
+    "key": "459eba976e495f28e2cfc45eb77a4a8a70bb77d409da82fe79ffb9a7a937b89e"
+  },
+  {
+    "split": "english",
+    "action": "maximum",
+    "value": 61,
+    "group": 9,
+    "key": "f3bd5e525b58046c93f9dfecdd602e141e09e95fea93f1f230e7c643ace26aed",
+    "body": {
+      "readings": [
+        16,
+        23,
+        47,
+        27,
+        33,
+        61
+      ],
+      "request": "Wind speeds. Please compute the maximum recorded speed instead of the minimum recorded speed."
+    },
+    "pair": 3
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the number of workshops listed."
+    },
+    "action": "count",
+    "value": 3,
+    "key": "b4e24a2a5394e55b1bb5cf8f73bfe66ff1afabe6ba5b5c6036c8ff5f8ebb6737"
+  },
+  {
+    "split": "english",
+    "action": "sum",
+    "value": 484,
+    "group": 6,
+    "key": "14300a603f845e1f01770a658af3a7ab749873385c258906a42a92e0eaa50987",
+    "body": {
+      "readings": [
+        121,
+        97,
+        118,
+        148
+      ],
+      "request": "Sample packet lengths. I asked for the combined length. The dashboard mislabeled that as the packet count."
+    },
+    "pair": 1
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the lowest lap time."
+    },
+    "action": "minimum",
+    "value": 33,
+    "key": "5bae774c117b5a87aac38499f55e1c63093216ec1c54261e4d64c35a1641e44f"
+  },
+  {
+    "split": "english",
+    "action": "maximum",
+    "value": 250,
+    "group": 11,
+    "key": "57df6b160ef06ccac3f3136b99a45ac2ef4d78d3340358db4c1e8b5bd98e9135",
+    "body": {
+      "readings": [
+        223,
+        108,
+        250,
+        131,
+        120
+      ],
+      "request": "Durations of individual recordings. Do not give me how many recordings there are. Report the duration of the longest recording."
+    },
+    "pair": 1
+  },
+  {
+    "split": "english",
+    "action": "count",
+    "value": 4,
+    "group": 10,
+    "key": "444e7fd6b31910bd2de8433b3bee55801a66ba586b2d5346e2839704e4a6bfeb",
+    "body": {
+      "readings": [
+        125,
+        95,
+        170,
+        82
+      ],
+      "request": "Pages printed during each shift. Use the number of shifts. The earlier request for the fewest pages in any shift is obsolete."
+    },
+    "pair": 3
+  },
+  {
+    "split": "chinese",
+    "action": "maximum",
+    "value": 102,
+    "group": 16,
+    "key": "41dfda65617129522c6a6d969ca14f4e982801670bf1c27cbd50ea7177b13231",
+    "body": {
+      "readings": [
+        88,
+        49,
+        102,
+        64
+      ],
+      "request": "各队获得的分数。请给出 最高分 。无需再计算 全部队伍得分之和 。"
+    },
+    "pair": 0
+  },
+  {
+    "split": "chinese",
+    "action": "count",
+    "value": 3,
+    "group": 13,
+    "key": "0028b9eeadc027d27e088c45712567653002d6856c761359f2411a7cfe2479f9",
+    "body": {
+      "readings": [
+        82,
+        100,
+        94
+      ],
+      "request": "各次跑步的距离。请跳过 最短的一次距离 ，我只想知道 跑步次数 。"
+    },
+    "pair": 3
+  },
+  {
+    "split": "english",
+    "action": "sum",
+    "value": 207,
+    "group": 9,
+    "key": "aec9669eabf0609c1752205245e8b5e9f91fa2f2bb8b34b0747c035e4f3f303b",
+    "body": {
+      "readings": [
+        16,
+        23,
+        47,
+        27,
+        33,
+        61
+      ],
+      "request": "Wind speeds. Please compute the sum of the readings instead of how many readings were made."
+    },
+    "pair": 1
+  },
+  {
+    "split": "chinese",
+    "action": "minimum",
+    "value": 82,
+    "group": 13,
+    "key": "e718787a6ae2f983bf67e7d0235803ca7039f1b70330a83e066b2d9f179afcac",
+    "body": {
+      "readings": [
+        82,
+        100,
+        94
+      ],
+      "request": "各次跑步的距离。请跳过 跑步次数 ，我只想知道 最短的一次距离 。"
+    },
+    "pair": 1
+  },
+  {
+    "split": "english",
+    "action": "minimum",
+    "value": 16,
+    "group": 9,
+    "key": "9692cc09d555f85350ff91c7d3b2b07a70ec7f1fa189024a07550eef88dbb154",
+    "body": {
+      "readings": [
+        16,
+        23,
+        47,
+        27,
+        33,
+        61
+      ],
+      "request": "Wind speeds. Please compute the minimum recorded speed instead of the maximum recorded speed."
+    },
+    "pair": 2
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the sum of the weights."
+    },
+    "action": "sum",
+    "value": 82,
+    "key": "1dd046e51a546228010ce6200549d0bfbf3a7fdf1f60ac9e90145bb326f0e9a5"
+  },
+  {
+    "split": "english",
+    "action": "count",
+    "value": 3,
+    "group": 8,
+    "key": "287ff309feed766b0444b5d42e844ce6ebc105bcc4e2036d587797c0fe95879e",
+    "body": {
+      "readings": [
+        140,
+        227,
+        196
+      ],
+      "request": "Museum visitor totals by day. For checking purposes ignore attendance on the busiest day and provide the number of days."
+    },
+    "pair": 2
+  },
+  {
+    "split": "english",
+    "action": "maximum",
+    "value": 63,
+    "group": 7,
+    "key": "b2ad8bfbe748c1956bf6b2a94ca014658ac52bc3889bbbbda7443d80e40bd05f",
+    "body": {
+      "readings": [
+        46,
+        63,
+        32,
+        50,
+        17
+      ],
+      "request": "Ferry journey durations. The rejected statistic was the total duration. The desired statistic is the slowest crossing time."
+    },
+    "pair": 0
+  },
+  {
+    "split": "english",
+    "action": "maximum",
+    "value": 148,
+    "group": 6,
+    "key": "a7f208fb53fa53631c1c371858dc89183ff31432dff14ba7bf0225e75de5cc29",
+    "body": {
+      "readings": [
+        121,
+        97,
+        118,
+        148
+      ],
+      "request": "Sample packet lengths. I asked for the greatest length. The dashboard mislabeled that as the least length."
+    },
+    "pair": 3
+  },
+  {
+    "split": "english",
+    "action": "count",
+    "value": 5,
+    "group": 11,
+    "key": "8c23eb2c3cc4a582ada4bb1fc467d37b9670dec47a423bebffea824e9c38fac0",
+    "body": {
+      "readings": [
+        223,
+        108,
+        250,
+        131,
+        120
+      ],
+      "request": "Durations of individual recordings. Do not give me the duration of the longest recording. Report how many recordings there are."
+    },
+    "pair": 2
+  },
+  {
+    "split": "english",
+    "action": "maximum",
+    "value": 227,
+    "group": 8,
+    "key": "e0d01359499b62a7436a3a7bdd786586404d60bea94f40e1b8f59aafab05983f",
+    "body": {
+      "readings": [
+        140,
+        227,
+        196
+      ],
+      "request": "Museum visitor totals by day. For checking purposes ignore the number of days and provide attendance on the busiest day."
+    },
+    "pair": 1
+  },
+  {
+    "split": "chinese",
+    "action": "sum",
+    "value": 88,
+    "group": 12,
+    "key": "56811b088a9940ce7af6b86832e011f608fa442c20a5b34c48f810de0db72b65",
+    "body": {
+      "readings": [
+        13,
+        25,
+        14,
+        36
+      ],
+      "request": "每盒糖果的颗数。需要 所有盒子的糖果总数 。请忽略 盒子的数量 。"
+    },
+    "pair": 1
+  },
+  {
+    "split": "chinese",
+    "action": "minimum",
+    "value": 49,
+    "group": 16,
+    "key": "2ee8bb0f1f86344d70c1cdb1bf30ed315267abd6b7c8d02351c4be4ee7a37ba7",
+    "body": {
+      "readings": [
+        88,
+        49,
+        102,
+        64
+      ],
+      "request": "各队获得的分数。请给出 最低分 。无需再计算 队伍数量 。"
+    },
+    "pair": 1
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the total yield across fields."
+    },
+    "action": "sum",
+    "value": 116,
+    "key": "eadedaa13b032b6d43536830dcee19ba6c5945ffc9f18be7b33da19429a8449d"
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 2,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the sum of distances, not the maximum distance."
+    },
+    "action": "sum",
+    "value": 232,
+    "key": "a6d99a830095a407a8f77842af96d76f45336533e79078b22dc92549aed65bd2"
+  },
+  {
+    "group": 0,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        9,
+        17,
+        22,
+        34
+      ],
+      "request": "Here are parcel weights. Give me the count of the parcels."
+    },
+    "action": "count",
+    "value": 4,
+    "key": "5334ae477c2cb3da8de9b8a748ce814ee6c33b1e57f979cffa1ba4d03ffa6bc5"
+  },
+  {
+    "split": "chinese",
+    "action": "sum",
+    "value": 125,
+    "group": 15,
+    "key": "5be394f69d6b1935bddaeb7d1eba6bf5ac71c6606ffbe76918753aa0b730b416",
+    "body": {
+      "readings": [
+        13,
+        12,
+        27,
+        31,
+        22,
+        20
+      ],
+      "request": "每小时采集的降水量。此前要求计算 记录条数 ，现在改成计算 总降水量 。"
+    },
+    "pair": 1
+  },
+  {
+    "split": "chinese",
+    "action": "sum",
+    "value": 276,
+    "group": 13,
+    "key": "3438f2e9a13e9cbb98417c78cded575394b41c136a1b1da5da59dbffad78cc8b",
+    "body": {
+      "readings": [
+        82,
+        100,
+        94
+      ],
+      "request": "各次跑步的距离。请跳过 最长的一次距离 ，我只想知道 累计里程 。"
+    },
+    "pair": 2
+  },
+  {
+    "split": "chinese",
+    "action": "sum",
+    "value": 209,
+    "group": 14,
+    "key": "278c8ca9642f5945dca6e55527c0908f23006789636ec2d542351ae691230435",
+    "body": {
+      "readings": [
+        24,
+        56,
+        19,
+        60,
+        50
+      ],
+      "request": "几本书各自的价格。请返回 合计金额 ，不要返回 最便宜一本的价格 。"
+    },
+    "pair": 3
+  },
+  {
+    "split": "chinese",
+    "action": "maximum",
+    "value": 60,
+    "group": 14,
+    "key": "16a5e71ac2c0f778c27282b33b90a70e0c9ecbe51fdbabe0bd6bd68b6f1c1939",
+    "body": {
+      "readings": [
+        24,
+        56,
+        19,
+        60,
+        50
+      ],
+      "request": "几本书各自的价格。请返回 最贵一本的价格 ，不要返回 书的本数 。"
+    },
+    "pair": 1
+  },
+  {
+    "split": "chinese",
+    "action": "count",
+    "value": 5,
+    "group": 14,
+    "key": "f98ed841731067bbe545cc276bdd493970693c64670c7bd65c9b83a8af42d401",
+    "body": {
+      "readings": [
+        24,
+        56,
+        19,
+        60,
+        50
+      ],
+      "request": "几本书各自的价格。请返回 书的本数 ，不要返回 最贵一本的价格 。"
+    },
+    "pair": 2
+  },
+  {
+    "split": "chinese",
+    "action": "count",
+    "value": 6,
+    "group": 15,
+    "key": "739d57b156074ef4f913af644a0faf60fb804578d586c695352aa27ed75bbafa",
+    "body": {
+      "readings": [
+        13,
+        12,
+        27,
+        31,
+        22,
+        20
+      ],
+      "request": "每小时采集的降水量。此前要求计算 总降水量 ，现在改成计算 记录条数 。"
+    },
+    "pair": 0
+  },
+  {
+    "split": "chinese",
+    "action": "maximum",
+    "value": 36,
+    "group": 12,
+    "key": "a29b09fe2ede6021dae3cc4a6ef1c3de1fdaadc924b85cc775b542caf0dae931",
+    "body": {
+      "readings": [
+        13,
+        25,
+        14,
+        36
+      ],
+      "request": "每盒糖果的颗数。需要 最多一盒的颗数 。请忽略 最少一盒的颗数 。"
+    },
+    "pair": 3
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 3,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the number of journeys, not the minimum distance."
+    },
+    "action": "count",
+    "value": 5,
+    "key": "6f073f6c7e1585baaee5eb713157647fafe3990eea3eea262387df03e3fa67eb"
+  },
+  {
+    "split": "english",
+    "action": "minimum",
+    "value": 108,
+    "group": 11,
+    "key": "b1b7f487cb2ffa13f20d2a4e98d07a5c4e086d5a24a3c9b46fbcf15a8803f1f7",
+    "body": {
+      "readings": [
+        223,
+        108,
+        250,
+        131,
+        120
+      ],
+      "request": "Durations of individual recordings. Do not give me the full playlist length. Report the duration of the shortest recording."
+    },
+    "pair": 0
+  },
+  {
+    "split": "chinese",
+    "action": "minimum",
+    "value": 13,
+    "group": 12,
+    "key": "a4310390ed3d2467b9afae7fe2f260cf014775811a67b906c6e9ccba89610c18",
+    "body": {
+      "readings": [
+        13,
+        25,
+        14,
+        36
+      ],
+      "request": "每盒糖果的颗数。需要 最少一盒的颗数 。请忽略 最多一盒的颗数 。"
+    },
+    "pair": 2
+  },
+  {
+    "split": "chinese",
+    "action": "maximum",
+    "value": 33,
+    "group": 17,
+    "key": "2db98366e8eba51021cc5e2f04fcb6897991d21d06587541364fd4b985322580",
+    "body": {
+      "readings": [
+        14,
+        32,
+        25,
+        33,
+        26
+      ],
+      "request": "每段旅程的时长。不考虑 旅程段数 ，本次需要 耗时最长的时长 。"
+    },
+    "pair": 1
+  },
+  {
+    "split": "english",
+    "action": "minimum",
+    "value": 140,
+    "group": 8,
+    "key": "b3e3e48272fccf7c3c75b316e66c40962184ab687cf909c33c6844159e08a4df",
+    "body": {
+      "readings": [
+        140,
+        227,
+        196
+      ],
+      "request": "Museum visitor totals by day. For checking purposes ignore attendance over the entire period and provide attendance on the quietest day."
+    },
+    "pair": 0
+  },
+  {
+    "group": 4,
+    "split": "train",
+    "pair": 3,
+    "body": {
+      "readings": [
+        12,
+        41,
+        20,
+        45
+      ],
+      "request": "Here are book prices. Return the largest price, not the smallest price."
+    },
+    "action": "maximum",
+    "value": 45,
+    "key": "87ebcac12ee896544b49026f1f2a39441de42230f9c30caa0b2868ea6507c0aa"
+  },
+  {
+    "split": "chinese",
+    "action": "count",
+    "value": 4,
+    "group": 12,
+    "key": "36eb072582d8bd4e70c2885d4c202f7b2d4a64377d05a287c3dd95cb50954197",
+    "body": {
+      "readings": [
+        13,
+        25,
+        14,
+        36
+      ],
+      "request": "每盒糖果的颗数。需要 盒子的数量 。请忽略 所有盒子的糖果总数 。"
+    },
+    "pair": 0
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the smallest fee among workshops."
+    },
+    "action": "minimum",
+    "value": 23,
+    "key": "f537845242aed792175ade786a0cfc97153de46c179993bec9504b9e3984bc80"
+  },
+  {
+    "group": 1,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        45,
+        33,
+        51,
+        39,
+        55
+      ],
+      "request": "Here are lap times. Give me the combined time across laps."
+    },
+    "action": "sum",
+    "value": 223,
+    "key": "33d771b92c9f9ca04f6846a42411bf927ec2ec0a94c2a9ce22e03c0aca774c10"
+  },
+  {
+    "split": "english",
+    "action": "sum",
+    "value": 472,
+    "group": 10,
+    "key": "2ca3d9d7dbf3eb5ab26a70c8a296fba7cb7d954738b01abc4599265e803c88c6",
+    "body": {
+      "readings": [
+        125,
+        95,
+        170,
+        82
+      ],
+      "request": "Pages printed during each shift. Use the total number of pages. The earlier request for the peak pages per shift is obsolete."
+    },
+    "pair": 2
+  },
+  {
+    "split": "english",
+    "action": "sum",
+    "value": 563,
+    "group": 8,
+    "key": "17e820533af2acb81b8c672bf63bc79339149d53fca34ff7ac0fe0bcd931fe77",
+    "body": {
+      "readings": [
+        140,
+        227,
+        196
+      ],
+      "request": "Museum visitor totals by day. For checking purposes ignore attendance on the quietest day and provide attendance over the entire period."
+    },
+    "pair": 3
+  },
+  {
+    "split": "chinese",
+    "action": "minimum",
+    "value": 12,
+    "group": 15,
+    "key": "1030b7b23bbf01767e8d3c42a91fb9a5d11815caafc51a8b7faf5e128e3a4e73",
+    "body": {
+      "readings": [
+        13,
+        12,
+        27,
+        31,
+        22,
+        20
+      ],
+      "request": "每小时采集的降水量。此前要求计算 单小时最高降水量 ，现在改成计算 单小时最低降水量 。"
+    },
+    "pair": 2
+  },
+  {
+    "split": "english",
+    "action": "minimum",
+    "value": 17,
+    "group": 7,
+    "key": "2b57cfb2d0452e05196c4464e9646ff5669dd4ae823eb85b2f59827bbd8263c1",
+    "body": {
+      "readings": [
+        46,
+        63,
+        32,
+        50,
+        17
+      ],
+      "request": "Ferry journey durations. The rejected statistic was the number of crossings. The desired statistic is the quickest crossing time."
+    },
+    "pair": 1
+  },
+  {
+    "split": "chinese",
+    "action": "sum",
+    "value": 303,
+    "group": 16,
+    "key": "908e0e4f848a0ebf2f6d0889273130e815f6ef6d843285f8efba1348a2ce77d0",
+    "body": {
+      "readings": [
+        88,
+        49,
+        102,
+        64
+      ],
+      "request": "各队获得的分数。请给出 全部队伍得分之和 。无需再计算 最高分 。"
+    },
+    "pair": 2
+  },
+  {
+    "group": 5,
+    "split": "train",
+    "pair": 0,
+    "body": {
+      "readings": [
+        23,
+        75,
+        42,
+        11,
+        81
+      ],
+      "request": "Here are journey distances. Return the maximum distance, not the sum of distances."
+    },
+    "action": "maximum",
+    "value": 81,
+    "key": "dd14a26045228001a84a65505dbe4da0ed28c4a46b80718213bb31965ade4cd4"
+  },
+  {
+    "group": 2,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        81,
+        23,
+        76
+      ],
+      "request": "Here are workshop fees. Give me the total cost of all workshops."
+    },
+    "action": "sum",
+    "value": 180,
+    "key": "97a7598b7c9388e9924c93c0d9fc8ac22fcce752134d263a7af4a46b2f37036d"
+  },
+  {
+    "split": "chinese",
+    "action": "minimum",
+    "value": 19,
+    "group": 14,
+    "key": "4d5c7643a8444565fb66527fd990720629145e01ef9ef1f5b751670c1622cc5b",
+    "body": {
+      "readings": [
+        24,
+        56,
+        19,
+        60,
+        50
+      ],
+      "request": "几本书各自的价格。请返回 最便宜一本的价格 ，不要返回 合计金额 。"
+    },
+    "pair": 0
+  },
+  {
+    "split": "english",
+    "action": "count",
+    "value": 5,
+    "group": 7,
+    "key": "839f57c979b80a4e0909003ad017988601e3e3ad75d8470e575af37d87646100",
+    "body": {
+      "readings": [
+        46,
+        63,
+        32,
+        50,
+        17
+      ],
+      "request": "Ferry journey durations. The rejected statistic was the quickest crossing time. The desired statistic is the number of crossings."
+    },
+    "pair": 3
+  },
+  {
+    "split": "chinese",
+    "action": "count",
+    "value": 4,
+    "group": 16,
+    "key": "b07067bf03e86a372a0e6c3810ea5b3faf7f9899dfecbed255e9b850e1daebd7",
+    "body": {
+      "readings": [
+        88,
+        49,
+        102,
+        64
+      ],
+      "request": "各队获得的分数。请给出 队伍数量 。无需再计算 最低分 。"
+    },
+    "pair": 3
+  },
+  {
+    "split": "english",
+    "action": "minimum",
+    "value": 82,
+    "group": 10,
+    "key": "7e379278f5255cc0fa778378f9e5e38dea6e71ce886dc86ae989810d437ce640",
+    "body": {
+      "readings": [
+        125,
+        95,
+        170,
+        82
+      ],
+      "request": "Pages printed during each shift. Use the fewest pages in any shift. The earlier request for the number of shifts is obsolete."
+    },
+    "pair": 1
+  },
+  {
+    "group": 3,
+    "split": "train",
+    "pair": null,
+    "body": {
+      "readings": [
+        23,
+        12,
+        17,
+        33,
+        15,
+        16
+      ],
+      "request": "Here are harvest sizes. Give me the number of fields harvested."
+    },
+    "action": "count",
+    "value": 6,
+    "key": "3364773bdd0bb0042ba7de07e9e6b473e7af8745e27b89e1f4ae081fe223d080"
+  },
+  {
+    "split": "english",
+    "action": "maximum",
+    "value": 170,
+    "group": 10,
+    "key": "41c0389f7e815b3396523fb80499e39554ea539938e2c6eef75d08475f778165",
+    "body": {
+      "readings": [
+        125,
+        95,
+        170,
+        82
+      ],
+      "request": "Pages printed during each shift. Use the peak pages per shift. The earlier request for the total number of pages is obsolete."
+    },
+    "pair": 0
+  },
+  {
+    "split": "chinese",
+    "action": "sum",
+    "value": 130,
+    "group": 17,
+    "key": "52bd75f25bb0725dbd1450473198861ffd845e49c5d905f94a6c010dd8bff8b7",
+    "body": {
+      "readings": [
+        14,
+        32,
+        25,
+        33,
+        26
+      ],
+      "request": "每段旅程的时长。不考虑 耗时最短的时长 ，本次需要 总耗时 。"
+    },
+    "pair": 3
+  }
+]

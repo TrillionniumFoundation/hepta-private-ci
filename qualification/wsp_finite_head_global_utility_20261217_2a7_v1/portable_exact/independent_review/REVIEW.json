@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.finite-head-portable-independent-static-review.v1",
+  "status": "PASS_STATIC_SOURCE_AND_CLOSED_FORM_REVIEW",
+  "reviewed_result_commit": "dc0d895ab9f9392374a99318c880cd0f42e6f235",
+  "frozen_portable_commit": "e8f212c9a19cd6053c426a883490692bf194121c",
+  "proof_commit": "ce044260eb2b8ae5c8d314943b2551a32e530017",
+  "proof_sha256": "8ce0fab0365aacffb56a7995f5fa765e2106b5ee87b1f33541ab743d1ad9fbe3",
+  "source_sha256": "ac3801d3870e3bb090cc28cde455c384ac1f353da732a3d28e54c034d74dd41b",
+  "protocol_sha256": "3ea34a03ae3fa5ffa2f9d7b611055c6574d39f8a3f88d6bb1d19f653960718ce",
+  "result_sha256": "28240063994b542f88e9e0b2ca155e934cef48beea8eb9d03b43b49c4a2ba754",
+  "method": "Complete source/result reading, SHA verification, algebraic occupancy and margin analysis, closed-form integer counts. No invocation of the enumeration function.",
+  "review_calls": {
+    "enumerateControls": 0,
+    "grid_point_visits": 0,
+    "milp": 0,
+    "Actor": 0,
+    "neural_backward": 0,
+    "real_model_or_world_reads": 0,
+    "entropy": 0,
+    "model_writes": 0
+  },
+  "scales": {
+    "parameters": "1/40",
+    "minimum_absolute_score": "2/40 = 1/20",
+    "occupancy": "1/2",
+    "rewards": "1/10",
+    "utility": "1/20",
+    "edit": "1/40"
+  },
+  "count_derivations": [
+    {
+      "case": "separable",
+      "policy": "000",
+      "formula": "41*27 - 2*(20*21/2)",
+      "count": 687
+    },
+    {
+      "case": "separable",
+      "policy": "001",
+      "formula": "17*18/2",
+      "count": 153
+    },
+    {
+      "case": "separable",
+      "policy": "010",
+      "formula": "17*18/2",
+      "count": 153
+    },
+    {
+      "case": "separable",
+      "policy": "101",
+      "formula": "11*19 - (2+12)*11/2",
+      "count": 132
+    },
+    {
+      "case": "separable",
+      "policy": "110",
+      "formula": "11*19 - (2+12)*11/2",
+      "count": 132
+    },
+    {
+      "case": "separable",
+      "policy": "111",
+      "formula": "21*11 - 2*(10*11/2)",
+      "count": 121
+    },
+    {
+      "case": "aliased",
+      "policy": "000",
+      "formula": "7*41 + (21+40)*20/2",
+      "count": 897
+    },
+    {
+      "case": "aliased",
+      "policy": "001",
+      "formula": "17*18/2",
+      "count": 153
+    },
+    {
+      "case": "aliased",
+      "policy": "110",
+      "formula": "11*19 - (2+12)*11/2",
+      "count": 132
+    },
+    {
+      "case": "aliased",
+      "policy": "111",
+      "formula": "11*19 + (2+12)*11/2",
+      "count": 286
+    }
+  ],
+  "independent_totals": {
+    "separable": {
+      "feasible": 1378,
+      "policies": 6,
+      "global_value": "7/10",
+      "secondary_L1": "7/20",
+      "witness": [
+        "1/10",
+        "1/20"
+      ]
+    },
+    "aliased": {
+      "feasible": 1468,
+      "policies": 4,
+      "global_value": "1/10",
+      "secondary_L1": "0/1",
+      "witness": [
+        "0/1",
+        "-1/5"
+      ]
+    }
+  },
+  "verified_reasoning": [
+    "Positive margin excludes grid score numerators -1,0,1 at every declared state.",
+    "A root STOP policy has occupancy (1,0,0) and value 1/10; READ has child occupancy 1/2 each.",
+    "The integer division of root mass by two is exact for these fixed half-probability edges.",
+    "The separable optimum requires b>=1/20 and w>=b+1/20, giving L1>=7/20 with equality at the stored witness.",
+    "The aliased root and first child cannot have different selected actions; root STOP is optimal and the parent realizes zero edit.",
+    "The complete-grid claim follows from the earlier compact-policy-polytope vertex proof, including L1 kink boundaries."
+  ],
+  "limits": [
+    "This review did not rerun the 3362-point enumeration or independently reobserve runtime timing.",
+    "The original Python/SciPy MILP program remains unexecuted; its solver setup is not validated by this portable execution.",
+    "The conclusion applies only to the two fixed mathematical examples and the stated all-state positive-margin readout domain.",
+    "No Hepta model quality, unknown-environment guarantee, general NDU optimality, or production adoption is established."
+  ]
+}

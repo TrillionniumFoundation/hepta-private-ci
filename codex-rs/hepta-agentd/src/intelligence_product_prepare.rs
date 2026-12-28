@@ -6,12 +6,33 @@ impl AgentdIntelligenceProductRunnerV1 {
     pub(super) async fn prepare_with_run_fence(
         &self,
         request: CanonicalIntelligenceRunRequestV1,
-        mut inputs: AgentdIntelligenceOwnerInputsV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
         run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
         mode: AgentdPreparationModeV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_with_run_fence_and_cell(
+            request, inputs, generation, fence_digest, run_start, mode, /*cell*/ None,
+        ).await.map(|(outcome, _)| outcome)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(super) async fn prepare_with_run_fence_and_cell(
+        &self,
+        request: CanonicalIntelligenceRunRequestV1,
+        mut inputs: AgentdIntelligenceOwnerInputsV1,
+        generation: u64,
+        fence_digest: String,
+        run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
+        mode: AgentdPreparationModeV1,
+        mut cell: Option<CellPreparationV1>,
+    ) -> Result<
+        (AgentdIntelligenceProductOutcomeV1, Option<super::CapturedCellPolicyV1>),
+        AgentdIntelligenceProductError,
+    > {
+        let selected_evaluation = cell.as_mut().and_then(|cell| cell.selected_evaluation.take());
+        let cell_execution = tokio::runtime::Handle::current();
         let AgentdPreparationModeV1 {
             evaluation: evaluation_mode,
             prompt_delivery,
@@ -125,7 +146,19 @@ impl AgentdIntelligenceProductRunnerV1 {
         };
         // Reject untrusted or mixed evidence before admitting any blocking work.
         // The current-owner file read remains in the same bounded worker below.
-        let evaluation_input = match (evaluation_mode, inputs.signed_evaluation.take()) {
+        let signed = match inputs.signed_evaluation.take() {
+            Some(AgentdSignedEvaluationInputV2::Action(_))
+                if selected_evaluation.is_some() && matches!(&evaluation_mode, AgentdEvaluationModeV1::Signed) => None,
+            signed => signed,
+        };
+        let selected_evaluation = if let Some(port) = selected_evaluation {
+            let trust = self.evaluation_trust.as_ref()
+                .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+            Some((std::sync::Arc::clone(trust), port))
+        } else {
+            None
+        };
+        let evaluation_input = match (evaluation_mode, signed) {
             (AgentdEvaluationModeV1::Signed, None) => None,
             (AgentdEvaluationModeV1::Product(_), Some(_)) => {
                 return Err(AgentdIntelligenceProductError::Canonical(
@@ -156,7 +189,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 .checked_add(Duration::from_micros(timeout_micros))
                 .ok_or(AgentdIntelligenceProductError::Clock)?,
         };
-        let (outcome, canonical_request_digest) = self
+        let (outcome, canonical_request_digest, cell_policy) = self
             .run_owner_work_until(worker_deadline, move || {
                 let _writer_custody = writer_custody;
                 #[cfg(unix)]
@@ -219,9 +252,27 @@ impl AgentdIntelligenceProductRunnerV1 {
                         })
                     }
                 };
+                let selected_evaluation = if let Some((trust, port)) = selected_evaluation {
+                    let mut oracle = FileBackedFreshnessOracleV1::new(
+                        authority_file.clone(), authority_verifier.clone(),
+                        std::sync::Arc::clone(&authority_rollback),
+                    ).with_telemetry(std::sync::Arc::clone(&worker_telemetry));
+                    let owner_id = StableId::new("learning.eval")
+                        .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+                    let current_owner = oracle.current(&owner_id)
+                        .inspect_err(|error| worker_telemetry.record_canonical_error(error))
+                        .map_err(AgentdIntelligenceProductError::Canonical)?;
+                    Some(AgentdEvaluationSourceV1 {
+                        run_id: request.run_id.clone(), current_owner, trust,
+                        port,
+                    })
+                } else {
+                    None
+                };
                 let commitment_request = request.clone();
                 let owner_ports = AgentdOwnerPortsV1::new(inputs, evaluation_session)
-                    .with_prompt_delivery(worker_prompt_delivery);
+                    .with_prompt_delivery(worker_prompt_delivery)
+                    .with_cell(cell, cell_execution, worker_deadline, selected_evaluation);
                 #[cfg(any(unix, test))]
                 let owner_ports = owner_ports.with_objective_publication(objective_publication);
                 let mut ports = ObservedAgentdOwnerPortsV1::new(
@@ -251,7 +302,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                 if let Some(context) = &worker_checkpointed_custody {
                     context.require_live_for_preparation()?;
                 }
-                result
+                let (outcome, request_digest) = result?;
+                Ok((outcome, request_digest, ports.take_cell_policy()))
             })
             .await?;
         #[cfg(unix)]
@@ -364,15 +416,15 @@ impl AgentdIntelligenceProductRunnerV1 {
                     return Err(AgentdIntelligenceProductError::TimedOut);
                 }
                 self.telemetry.record_ready();
-                Ok(outcome)
+                Ok((outcome, cell_policy))
             }
             CanonicalRunOutcomeV1::Abstained(_) => {
                 self.telemetry.record_abstained();
-                Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
+                Ok((AgentdIntelligenceProductOutcomeV1::Abstained, cell_policy))
             }
             CanonicalRunOutcomeV1::SlowPath(_) => {
                 self.telemetry.record_slow_path();
-                Ok(AgentdIntelligenceProductOutcomeV1::SlowPath)
+                Ok((AgentdIntelligenceProductOutcomeV1::SlowPath, cell_policy))
             }
         }
     }

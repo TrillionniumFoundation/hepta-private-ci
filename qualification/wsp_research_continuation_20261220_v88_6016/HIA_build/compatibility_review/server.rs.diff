@@ -1,0 +1,68 @@
+--- v3/server.rs
++++ v4/server.rs
+@@ -189,6 +189,20 @@
+ /// `--dangerously-load-development-channels server:<name>` for a local server), in
+ /// interactive sessions, on pre-2026-07-28 connections; other clients ignore it.
+ const CLAUDE_CHANNEL_CAPABILITY: &str = "claude/channel";
++
++/// This runtime-local entry is deliberately absent from the worker catalogue.
++/// Only the exact owned name aliases the normal hia_evaluate wire schema.
++fn is_registered_hia_runtime_tool(name: &str) -> bool {
++    hia_contract::TOOLS.contains(&name) || name == "hia_evaluate_owned"
++}
++
++/// Both actual dispatch visibility and advertised metadata use this boundary.
++/// A disabled HIA worker never exposes the owned entry or another HIA tool.
++fn hia_runtime_tool_visible(name: &str, worker_configured: bool) -> bool {
++    !name.starts_with("hia_")
++        || (worker_configured && is_registered_hia_runtime_tool(name))
++}
++
+ const RUNTIME_TOOL_NAMES: &[&str] = &[
+ 	"hia_describe",
+ 	"hia_artifact",
+@@ -4184,10 +4198,9 @@
+ 		let enabled = runtime::config::maybe_runtime_config().is_some();
+ 		let known = router.get(request.name.as_ref());
+ 		let visible = known.is_some()
+-			&& (!request.name.starts_with("hia_")
+-				|| (hia_contract::TOOLS.contains(&request.name.as_ref())
+-					&& runtime::config::maybe_runtime_config()
+-						.is_some_and(|config| config.hia_worker.is_some())))
++			&& hia_runtime_tool_visible(request.name.as_ref(),
++				runtime::config::maybe_runtime_config()
++					.is_some_and(|config| config.hia_worker.is_some()))
+ 			&& if enabled {
+ 				request.name.as_ref() != "shell"
+ 			} else {
+@@ -4373,10 +4386,9 @@
+ 			.list_all()
+ 			.into_iter()
+ 			.filter(|tool| {
+-				if tool.name.starts_with("hia_")
+-					&& (!hia_contract::TOOLS.contains(&tool.name.as_ref())
+-						|| runtime::config::maybe_runtime_config()
+-							.is_none_or(|config| config.hia_worker.is_none()))
++				if !hia_runtime_tool_visible(tool.name.as_ref(),
++					runtime::config::maybe_runtime_config()
++						.is_some_and(|config| config.hia_worker.is_some()))
+ 				{
+ 					return false;
+ 				}
+@@ -4399,7 +4411,7 @@
+ 				}
+ 			})
+ 			.map(|mut tool| {
+-				if hia_contract::TOOLS.contains(&tool.name.as_ref()) {
++				if is_registered_hia_runtime_tool(tool.name.as_ref()) {
+ 					return tool;
+ 				}
+ 				// Frozen producer schemas are contracts, including nullable variants
+@@ -4922,3 +4934,7 @@
+ }
+ 
+ // ── Server implementation ───────────────────────────────────────────────────────
++
++#[cfg(test)]
++#[path = "server_hia_owned_route_v86_tests.rs"]
++mod server_hia_owned_route_v86_tests;

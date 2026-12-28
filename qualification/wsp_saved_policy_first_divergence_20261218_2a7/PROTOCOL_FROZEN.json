@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.saved-policy-first-divergence.fixed-controls.v1",
+  "status": "SOURCE_FROZEN_BEFORE_ANY_CONTROL_EXECUTION",
+  "source_sha256": "e444de19d09d255fcf36df5329de2ac3a2ab166b70a099318eb9801c5f93da94",
+  "proof_sha256": "6e08ac0f7e6ee2bafc9e93a22a3d36c8a2d74f91525b13fa68ea5970db95bbb0",
+  "interpretation": "Two prewritten exact synthetic checks for a mathematical attribution identity; not actual checkpoint evaluation or model-quality evidence.",
+  "input": "Two explicit finite DAGs and both policies are literal constants in source; no file dataset, network access, random seed or entropy.",
+  "fixed_controls": [
+    {
+      "name": "reconvergence_and_cancellation",
+      "expected_root_delta": "0",
+      "frontier_contributions": [
+        {
+          "state": 2,
+          "mass": "1/2",
+          "contribution": "1"
+        },
+        {
+          "state": 3,
+          "mass": "1/2",
+          "contribution": "-1"
+        }
+      ]
+    },
+    {
+      "name": "subprobability_prefix",
+      "expected_root_delta": "7/12",
+      "frontier_contributions": [
+        {
+          "state": 1,
+          "mass": "1/3",
+          "contribution": "1/3"
+        },
+        {
+          "state": 3,
+          "mass": "1/8",
+          "contribution": "1/4"
+        }
+      ]
+    }
+  ],
+  "accounting": {
+    "toy_policy_value_dp": 4,
+    "toy_path_enumeration_roots": 4,
+    "actual_checkpoint_reads": 0,
+    "actual_actor": 0,
+    "actual_value_dp": 0,
+    "model_edits": 0,
+    "new_world_sampling": 0,
+    "entropy": 0
+  },
+  "runtime": {
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "python_version": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_soft_seconds": 5,
+    "cpu_hard_seconds": 6,
+    "address_space_bytes": 268435456,
+    "wall_timeout_seconds": 10
+  },
+  "output": "create-only fixed synthetic output, no retries after unknown execution"
+}

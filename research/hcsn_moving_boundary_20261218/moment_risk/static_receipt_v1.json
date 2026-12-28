@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.hcsn.moment-risk.static.v1",
+  "time_utc": "2026-12-18T12:10:46.496352+00:00",
+  "scientific_evaluations": 0,
+  "static_AST": "all 13 Python source/dependency files parse",
+  "ast_hashes": {
+    "moment_risk/__init__.py": "95233a65dc04f030fd2f0dfd316a74248fcc53676232e80f3c84a9ccfc1e8f30",
+    "moment_risk/common.py": "311df9ce2800afb848b44f6f60c727822aa51318827974bcf037331692c02e86",
+    "moment_risk/numpy_channel.py": "2cc83d2e8b4a691af0935eb5cd4170db30ccbfb0a3aa1de0443b9e206d69468d",
+    "moment_risk/torch_channel.py": "ae2cafb40efef51b899154874c1307f0da92c3bc173b1658a073f8e70c0131af",
+    "moment_risk/test_moment_risk.py": "49e696cfb61fa9869a2fe67806ce7ed10834282987f1ae1558eb541f8523d405",
+    "moment_risk/qualification_checks.py": "d8b531a5cc057ac08c13f32d84c228edbfd1a01222904e301b49191d7fb73163",
+    "moment_risk/interface_checks.py": "d3f658eadf83d0fed6e35d9c07645aaa00de767a6effe27b476d2683c209fde4",
+    "moment_risk/qualify.py": "b95ac466bec493fc748c31c798f68fba259149e3ac5b37bb785bdb3ed9734817",
+    "moment_risk/reference.py": "3f8354efc011adc8fcba7ee3ffbf6b60fb15283666b29234bb914e42b28ea0cf",
+    "moving_boundary.py": "734953c6f7c527ef4812c2eb13a1a033deadc21f60ca3c3591ab5573f3da8541",
+    "smooth_risk.py": "2da591da09274dd8a1abb845ee8cbf11938cb76df5deffb5077916aa2fec9c1e",
+    "torch_boundary.py": "a167a1df207f82554f49a8cc9bb20e0457ad4fe654bb414160649402ff5166ed",
+    "torch_smooth_risk.py": "58c79e9a4dda143b69e336f481c2e01d3201b6eff5d14752ab4f90ac0d3df204"
+  },
+  "ruff_check": {
+    "exit_code": 0,
+    "output": "All checks passed!",
+    "scope": "moment_risk"
+  },
+  "format": {
+    "scoped_ruff_exit_code": 0,
+    "changed_files": 5,
+    "unchanged_files": 3,
+    "just_fmt_exit_code": 0,
+    "just_fmt_output": "No changed files need formatting. Use --all for a full repository check."
+  },
+  "earlier_static_findings": {
+    "import_sort_diagnostics": 3,
+    "first_source_pass": 2,
+    "qualifier_pass": 1,
+    "all_fixed_before_freeze": true
+  },
+  "expected_stage_counts": {
+    "units": 1,
+    "phi": 1,
+    "affine": 36,
+    "forward": 80,
+    "refinement": 20,
+    "discount": 5,
+    "gradient": 20,
+    "detach_control": 1,
+    "contact": 40,
+    "batch": 2,
+    "stopped": 2,
+    "rejection": 1,
+    "configuration": 1,
+    "fault": 1,
+    "coverage": 1
+  },
+  "FD_coordinate_count": 272,
+  "FD_component_count": 1360,
+  "source_hashes": {
+    "moment_risk/__init__.py": "36060bb331ef3191df7c81047df3dc99b2b97e5fa0b464194abd457a7dd2b6b6",
+    "moment_risk/common.py": "33386d4cf628733c39af96c1cd2b775a5769aa270398974f7a3ab9527622d5ef",
+    "moment_risk/numpy_channel.py": "3292cae4e5ddcce8dc7ddc0c192a628b578769401e1c7bbd87059109d9d0b8b5",
+    "moment_risk/torch_channel.py": "e990d2ab139687cfee240a5bdfd9b2781e7ac913b3fc2b5c35ac8194ba46af43",
+    "moment_risk/test_moment_risk.py": "574bc3ed5bc78701a0d45efb00742b17af23fef4665cdc8991c3abdd345373f2",
+    "moment_risk/qualification_checks.py": "aeadfca219ad42377a0fdc0a4988a7b0df4aaa6f02450a7df76a8bc90fe5f22f",
+    "moment_risk/interface_checks.py": "ad7a617572a7ab84a90f6b7137cc212bd5f2444d7701df6d0114333bac63737d",
+    "moment_risk/qualify.py": "987288077554da212925c02fd44c650734bd0f513a7e717f758b74d406cfe1f7",
+    "moment_risk/reference.py": "13203a659e180d3b2d4c0af4d59f0b8f7e2565755cd5085018fb197741c2f114",
+    "moment_risk/protocol_v1.json": "e1ad13084832aca8b137496a67daaa4cd5f09e266f89aa2c7c63c5cdba757551",
+    "moment_risk/THEORY_ZH.md": "c35191d7e8a6c86efa2893b4f4dbbe6b5c471c3d2a0dbd2eb768ba086050ece3",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "smooth_risk.py": "9b304f36bad2e6b5f0324778616c0a51899bb81c1891136db65e1dd82e71237a",
+    "torch_boundary.py": "5334117d7060237751c0ad49aa0e6c05eeff8a174f377b16d2a2c26de1ede044",
+    "torch_smooth_risk.py": "8e8aa57541fd77c16945578160f3bba0a1bc034c78f0d03a9730ca020a3a4c31"
+  },
+  "manifest_sha256": "f57d21029cde647f27437e1a919721879a9d0759529afe788509ccffdb96f014",
+  "unit_tests_present": 6,
+  "unit_tests_executed": 0
+}

@@ -1,0 +1,25 @@
+{
+  "code_pins": {
+    "diagnose_joint196_infeasibility.py": "c6f976a54aa3bf30355d042f243e734e52b02cf8772e82126c32ae09197754c3",
+    "joint196_exact_compiler.py": "6019a8b85bcf95cf676e3c2eb7815c486a2a3a691e79d35c0478f08a47329da4",
+    "joint196_outer_compiler.py": "3b57f8cb5eac55d9727b0620020d03ca6c5053fd7da2cce95c71ed0609071274",
+    "joint196_tangent_compiler.py": "9b049139e2c128e119e905e62a3f3346b4f7f1e8d22c2e2d90fb60118186b790"
+  },
+  "created_utc": "2026-12-17T16:01:28.381677+00:00",
+  "input_pins": {
+    "diagnostics_v1/DESIGN_REPRESENTATIONS.npz": "070c323ee8fe7afcd1d3bbfb664ffb5fb46a5d4aa1fdc81875d87ab876b99235",
+    "diagnostics_v1/STATE_METADATA.json": "0917885c74ff40fdb5b456d2212f06b3f35141f94b43d965b87595a6ebf26bb7",
+    "private/source/private/fit_53_A.json.gz": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd",
+    "results/design33/REPRESENTATION_GROUPS.json": "d3a0dce7c6a4e06856c7574bf94e65fc3c48e5988c527212329e73f768c847f5"
+  },
+  "no_neural_backpropagation": true,
+  "proof_scope": "Exact norm separation of outer excludes only declared fixed chosen-action/margin/radius cell. Outer feasible point does not prove real nonlinear or safe-policy feasibility.",
+  "qualifying_synthetic_checks": 13,
+  "radius": "4",
+  "runner_sha256": "010c9dc5fc86dd94913f3d548a3d94c65e8f783c1532b1b5e907045455d8f09a",
+  "schema": "joint196-fixed-action-outer-diagnostic-v1",
+  "scope": "Existing old368+16train+16validation only; cached design representations. No original32test, new seed/world, new candidate/Actor or quality claim. Prior v1/v2 unchanged.",
+  "stage1": "All selected-terminal necessities s*h*b>=2*margin from STOP comparison. One normalized strict-separation LP; exact positive witness with rational rescaling, or exact Gordan reconstruction. If no passing witness, one fixed-margin box-relaxation LP with exact norm separation. Numeric zero alone is inconclusive.",
+  "stage2": "Only when sign necessities have an exact within-ball fixed-margin witness: one outer phase-I LP. STOP and Q comparisons exact. Continuation lower chord q>=+/-c_lo*z with R_hi=|new_h dot parent_Belief|+4 sqrt_up(h dot h). c_lo from64-term positive Taylor exp lower bound, then downward rational rounding. Terminal y>=0, y>=2*STOPmargin, y>=opposite_margin, and q_j<=alpha_hi+beta_hi*y-margin for anchors{0,abs(center_logit),1}. Independent outward intercept/slope. No arbitrary U.",
+  "strict_score_margin": "1/1048576"
+}

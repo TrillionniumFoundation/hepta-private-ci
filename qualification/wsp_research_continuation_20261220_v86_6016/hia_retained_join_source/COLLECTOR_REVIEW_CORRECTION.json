@@ -1,0 +1,26 @@
+{
+  "artifact_aggregate_includes": "all intent.artifacts including both official receipts",
+  "corrected": "legacy max_artifact_bytes is per file; collect aggregate is explicit max_bytes, default 64MiB",
+  "experiment_32MiB_self_cap": "permitted stricter experiment cap, not profile aggregate",
+  "logs": "stdout/stderr are individually bounded; excluded from artifact aggregate",
+  "new_runtime_or_scientific_calls": 0,
+  "schema": "wsp601614.collector-source-review-correction.v1",
+  "sources": [
+    {
+      "bytes": 18783,
+      "path": "/workspace/scratch/601614ff46a5/hia_private_upload_observation_v75/candidate/job/remote_runner.py",
+      "sha256": "e4d0b7b95735c95ee621e5ff6f69918199dd24bb688cc7f939734fe5efb1d34f"
+    },
+    {
+      "bytes": 61273,
+      "path": "/workspace/scratch/601614ff46a5/hia_private_upload_observation_v75/candidate/job/hepta_colab.py",
+      "sha256": "ec12ada34cd268bc501ff94ebe28d8f49cc50bd624cdb7c723b14ce77447507d"
+    },
+    {
+      "bytes": 125670,
+      "path": "/workspace/scratch/601614ff46a5/hia_private_upload_observation_v75/integration/router/hepta_compute_base.py",
+      "sha256": "357a695eec57a5b324ead1b6e69eaed1e934c0aeb0af537670e7728d16fe84d4"
+    }
+  ],
+  "superseded_claim": "legacy max_artifact_bytes=32MiB was incorrectly described as aggregate"
+}

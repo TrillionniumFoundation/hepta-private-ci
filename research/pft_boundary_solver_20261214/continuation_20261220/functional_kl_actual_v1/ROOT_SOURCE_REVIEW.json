@@ -1,0 +1,29 @@
+{
+  "schema": "pft.functional-kl-actual.root-source-review.v1",
+  "source_freeze_sha256": "1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2",
+  "reviewed_files": [
+    "run_actual_model.py",
+    "execute_registered_actual.py",
+    "actual_support.py",
+    "actual_arm.py",
+    "run_mock_review.py",
+    "PROTOCOL.json",
+    "MOCK_PROTOCOL.json",
+    "SOURCE_FREEZE.json"
+  ],
+  "findings_resolved_before_execution": [
+    "Timeout/interruption propagates after restoration and evidence; later arms forbidden",
+    "All four reports/proposals and in-memory records sealed before transfer members",
+    "Partial metric failure retains prior observations and encoding receipts",
+    "Planned F32 rows explicitly distinguished from actual independent pre-restoration head readback",
+    "True partial-write mock checks observed rows differ from plan and original parent; failing readback does not prevent rollback",
+    "Torch/BLAS2 and interop1 clarified before any actual or mock run"
+  ],
+  "pre_registered_mock_groups": 20,
+  "root_reviewed_mock_source": true,
+  "mock_executions_at_publication": 0,
+  "real_model_runs_at_publication": 0,
+  "real_solver_calls_at_publication": 0,
+  "actual_launch_status": "Not launched. ROG physical correction job has unknown terminal state after SSH timeout; do not launch concurrent model work until authoritative state and admission are restored.",
+  "permitted_next_step": "One frozen local pure mock execution into a fresh exclusive directory; preserve every first result."
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "pft.rog-case03-array-protocol.v2",
+  "id": "pft-rog-path-floor-case03-array-20261220-aa905-v2-development",
+  "scope": "Single preexposed cached-Z case03 developmental follow-up after retained V1 failure. Same H/P/Z NPZ bytes, original rho and gates; no model install, not independent confirmation, not the three-case actual-model protocol.",
+  "case": "case_03",
+  "rho": 0.95,
+  "metric": "identity",
+  "source_sha256": {
+    "path_probability_floor.py": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+    "newton_cg_refinement.py": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e",
+    "original_space_dual.py": "5b7bd9b2ad8637c7c4f11c5467a10567c6270efba2c7f7080f7661e54cc930da",
+    "probability_boundary.py": "f1f7bc7693b62e97785620c01f8846bb74e10a64cc5420e673b4d03290b6c37a",
+    "case03_array_runner.py": "4b27eac0da97c3e3f4e27816b9595f8c9cab199f56f3b9452f5818079b286586"
+  },
+  "source_origins": {
+    "V1_original_floor_sha256": "22c3bd99789fe503bb687e6a42cecd43c1cb499cef6b2be5d0867bd527ceca57",
+    "V1_complete_artifacts_commit": "bb8cc17f5357dfe7c0bb1457ce577a19c99602b9",
+    "V2_independent_review_blob": "e6cbe7b789bb53f8d047a29fb047e2554dab4ba8",
+    "V2_review_result_blob": "3b63ff212ede3c8ab3c7b70bb1f000d9f18f23cc",
+    "V2_source_freeze": "this directory SOURCE_FREEZE.json binds all executable source by SHA256"
+  },
+  "input_url": "file:../COORDINATOR_INPUTS.npz",
+  "input_sha256": "200f628fda3a9de5726c4510946817bac447176246220535aecff3d50868a97c",
+  "input_bytes": 12377376,
+  "input_download_max_bytes": 33554432,
+  "input_expanded_max_bytes": 33554432,
+  "dimensions": {
+    "H": [
+      33,
+      128
+    ],
+    "P": [
+      16,
+      128
+    ],
+    "Z": [
+      33,
+      50304
+    ],
+    "U": [
+      128,
+      28
+    ]
+  },
+  "solver_options": {
+    "rank_rtol": 1e-12,
+    "initial_lambda": 1.0,
+    "max_lambda": 1099511627776.0,
+    "max_bracket_steps": 41,
+    "max_bisections": 60,
+    "inner_maxiter": 2000,
+    "inner_maxfun": 4000,
+    "inner_maxls": 50,
+    "inner_gtol": 1e-10,
+    "inner_ftol": 1e-15,
+    "relative_gap_tolerance": 1e-06,
+    "stationarity_tolerance": 1e-07,
+    "refinement_max_steps": 8,
+    "refinement_max_cg_iterations": 128,
+    "refinement_max_backtracks": 24,
+    "refinement_armijo": 0.0001,
+    "retain_candidate": true
+  },
+  "same_q_reference": {
+    "per_token_q": "exp(log(.95)/33)",
+    "rank_rtol": 1e-12,
+    "regularization": 0.0,
+    "strict_floor_rounding_failures_preserved": true
+  },
+  "additional_diagnostics": "Every finite candidate reaching original final gates is preserved, accepted or rejected; independently evaluate original H/P/Z complete vocabulary and original-space dual exactly once. No diagnostic-driven tuning.",
+  "candidate_acceptance": "frozen solver accepted plus independent complete-vocabulary loss <= -log(.95), exp(-loss)>=.95, max_abs(PU)<=1e-8; no probability epsilon or safety buffer.",
+  "resource_policy": {
+    "provider": "rog_cpu_fallback",
+    "accelerator": "cpu",
+    "affinity_count": 1,
+    "BLAS_threads": 1,
+    "nice_increment": 15,
+    "address_space_bytes": 2147483648,
+    "cpu_soft_seconds": 550,
+    "cpu_hard_seconds": 560,
+    "per_file_size_bytes": 33554432,
+    "threadpoolctl_version": "3.6.0",
+    "package_installation": "own deps only",
+    "no_shared_runtime_changes": true,
+    "cloud_runtimes_allocated": 0,
+    "cloud_scientific_jobs_submitted": 0,
+    "dependency_wheel_sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb"
+  },
+  "soft_stop_seconds": 540,
+  "manager_timeout_seconds": 600,
+  "maximum_scientific_floor_solver_calls": 1,
+  "no_scientific_retry_on_rejection_or_timeout": true,
+  "output_artifacts": [
+    "STARTED.json",
+    "RUN_PROTOCOL.json",
+    "RESULTS.json",
+    "FLOOR_SOLVER.json",
+    "PROPOSALS.npz",
+    "PROGRESS.jsonl"
+  ],
+  "input_origin_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/b12e9b095e5771634c8f8bd7c1760d0710b72b40/research/pft_boundary_solver_20261214/continuation_20261220/physical_target_gram/actual_two_hosts_v3/COORDINATOR_INPUTS.npz",
+  "transport_fallback": {
+    "colab_blocker": "AUTH_KEYRING_LOCKED",
+    "kaggle_blocker": "HTTP_ERROR",
+    "original_request": "REQUEST_NOT_FOUND",
+    "scientific_calls_before_fallback": 0,
+    "source_bundle_sha256": "41ef97416424eeb3cd880cd773e0f1001c75ea1196cde643ccd267b4e33828b8",
+    "cloud_attempt_sha256": "82dcff349f835c22c0115f0deee36dd23cb99fe6a3ea360bc4af194a024d3253"
+  },
+  "development_comparison": {
+    "same_case_development_only": true,
+    "V1_rejection_remains_original_failure": true,
+    "new_full_model_installations": 0,
+    "new_head_products": 0,
+    "cached_Z_must_not_be_relabelled_as_new_actual_runner_H_times_parent_head": true,
+    "V1_frozen_array_floor_solver_calls": 1,
+    "V2_maximum_floor_solver_calls": 1,
+    "same_q_maximum_solver_calls": 1
+  }
+}

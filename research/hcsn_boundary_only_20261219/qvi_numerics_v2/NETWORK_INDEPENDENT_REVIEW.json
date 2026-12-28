@@ -1,0 +1,30 @@
+{
+  "schema": "hcsn.stationary-qvi.network-independent-source-review.v1",
+  "review_kind": "Read-only source and mathematical proof review; no new experiment or repeated author test run",
+  "network_source_sha256": "c351101e1066c90cdbb2d2b9e08dd31bc65109a9d188f064e33495fb6b0f0ca4",
+  "scalar_source_sha256": "7328d93f7c8f4bb74f11666b9f389e527f3e82c21d77337971f1c600ef8f2145",
+  "test_source_read_sha256": "5915111ce9a90f632a47b3fbe5af54963de53870b9b54be8a00346816f9da7f8",
+  "author_theory_read_sha256": "3dffa6b8698b42fd744c6241022b30ab7aeff685765d7fd0699fa43fbbd8ff39",
+  "acceptance_soundness_flaw_found": false,
+  "reviewed_items": [
+    "Exact finite binary64 input semantics and copied normalized request",
+    "Outward affine center products and sums",
+    "Outward absolute row sums and lower contraction gap",
+    "Exact Decimal center endpoints reach scalar geometry without float conversion",
+    "Monotone boundary interval union at center endpoints",
+    "Full boundary interval residual rather than treating returned float as exact",
+    "Exact maximum endpoint absolute residual and upward final division",
+    "Acceptance uses exact Decimal comparison with binary64 tolerance",
+    "Best precision attempt selection and sufficient-contraction early refusal",
+    "Explicit incomplete scalar counters and conservative representation failures"
+  ],
+  "conditional_guarantee": "Under the pinned Decimal contract and global 1-Lipschitz monotone scalar boundary theorem, accepted implies infinity-norm candidate error to the unique stationary fixed point is no larger than the requested exact binary64 absolute tolerance.",
+  "limitations": [
+    "Scalar endpoint calls may refuse because their float representative cannot meet the local budget, even when a real fixed point exists",
+    "No machine-level formal verification of Decimal implementation",
+    "No LP/QP optimality, dynamic trajectory, noisy observation or task performance guarantee",
+    "Author-reported 70 development validations were read, not rerun by this independent reviewer"
+  ],
+  "modified_solver_source": false,
+  "new_qualification_points_generated": false
+}

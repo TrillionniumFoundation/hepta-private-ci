@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/601614ff46a5/research_resume21/colab_control/private_chunk_runner_contract_preparation_v1/source/remote_runner.py", line 243, in _hepta_main
+    proc = subprocess.Popen([sys.executable, "-u", "-c", bootstrap, str(script)],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+test_runner_chunk_contract.NewRunnerContract.test_06_prechild_fixture_failure_reports_declared_contract.<locals>.InjectedPreChildStop: fixture-only-zero-real-child

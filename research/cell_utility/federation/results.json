@@ -1,0 +1,426 @@
+{
+  "checks": {
+    "admissions": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "collector_refusals": [
+      "old manifest",
+      "truncated",
+      "withdrawn",
+      "old feedback"
+    ],
+    "consumer_refusals": [
+      "replay",
+      "old view",
+      "wrong dependency",
+      "wrong coefficients",
+      "old generation"
+    ],
+    "feedback_refusals": [
+      "old view"
+    ]
+  },
+  "costs": {
+    "application_bytes": 6129359,
+    "links": {
+      "archive": {
+        "bytes": 262422,
+        "framing": 192,
+        "rx_body": 255840,
+        "rx_frames": 16,
+        "rx_header": 5726,
+        "tx_body": 0,
+        "tx_frames": 8,
+        "tx_header": 664
+      },
+      "consumer": {
+        "bytes": 82768,
+        "framing": 152,
+        "rx_body": 0,
+        "rx_frames": 9,
+        "rx_header": 4455,
+        "tx_body": 74880,
+        "tx_frames": 10,
+        "tx_header": 3281
+      },
+      "feedback": {
+        "bytes": 81778,
+        "framing": 72,
+        "rx_body": 31980,
+        "rx_frames": 4,
+        "rx_header": 534,
+        "tx_body": 47970,
+        "tx_frames": 5,
+        "tx_header": 1222
+      }
+    },
+    "rust": {
+      "calls": 12,
+      "request": 4824146,
+      "response": 878245
+    },
+    "socket_bytes": 426968
+  },
+  "pin": "0698e233c82f30b560c831e7f8c88e0b0c6b49e58724cf4d670001cab6527024",
+  "results": {
+    "corrected": {
+      "rust": {
+        "calls": 3,
+        "request": 1206186,
+        "response": 225806
+      },
+      "rust_heads": [
+        "fb80c2af964711b52d31bcc037fc14dc5c0235ed0997759bb7d8ed9a589a72bc",
+        "96801aef30a5b16c2d3c3409bdcba7b42c1ed3c228a266c28bc940abdc9a8119",
+        "517ad99da2c5848283646b811b7e4270b84e2b950ed507f3f426db003f1803ee"
+      ],
+      "summary": {
+        "accounts": 154,
+        "approved": {
+          "completed": 376,
+          "count": 376
+        },
+        "confirmations": 752,
+        "effects": 376,
+        "failures_by_decision": {
+          "3": 1044
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.9025974025974026,
+          "modify_pending_order_address": 0.42207792207792205,
+          "return_delivered_order_items": 0.4805194805194805,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.5157699443413727,
+        "refused": {
+          "completed": 376,
+          "count": 376
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1112,
+          "wrong_action": 308,
+          "wrong_proposal": 736
+        },
+        "trajectory_root": "84fb1e24638d3df2c7143d013926e6248acb5821f7eeb434b47eee26a11db049",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 736
+      },
+      "vs_earlier": {}
+    },
+    "gpt": {
+      "rust": {
+        "calls": 3,
+        "request": 1205606,
+        "response": 199680
+      },
+      "rust_heads": [
+        "5a7eb88e59f6b9b92827eb8333067fa77100643e99cdb049cdc2d9c6dfce0fbf",
+        "a0f4fbd4db423538b8ccbed2ac0c40f235a3219deafe24d81da7df40f91bad52",
+        "c21c8fc4397accffb11ad9bb49bc3e654f7e8ab19c4915565e2ceb4f8d18c467"
+      ],
+      "summary": {
+        "accounts": 154,
+        "approved": {
+          "completed": 376,
+          "count": 376
+        },
+        "confirmations": 752,
+        "effects": 376,
+        "failures_by_decision": {
+          "3": 1404
+        },
+        "goal_rates": {
+          "cancel_pending_order": 0.42207792207792205,
+          "modify_pending_order_address": 0.42207792207792205,
+          "return_delivered_order_items": 0.37662337662337664,
+          "status_report": 0.0
+        },
+        "issued_actions": 6468,
+        "macro": 0.34879406307977734,
+        "refused": {
+          "completed": 376,
+          "count": 376
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 752,
+          "wrong_proposal": 1404
+        },
+        "trajectory_root": "216c6ac66a12f759f9caffdca77a74ffd362942b8132a64fb8f53b2704c6bcbb",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 1404
+      },
+      "vs_earlier": {
+        "corrected": {
+          "changed_actions": 668,
+          "changed_effect": 0,
+          "gains": 0,
+          "losses": 360,
+          "same_completion": 1796
+        },
+        "retain_old": {
+          "changed_actions": 904,
+          "changed_effect": 0,
+          "gains": 0,
+          "losses": 658,
+          "same_completion": 1498
+        }
+      }
+    },
+    "reconstructed": {
+      "rust": {
+        "calls": 3,
+        "request": 1206166,
+        "response": 226126
+      },
+      "rust_heads": [
+        "5a7eb88e59f6b9b92827eb8333067fa77100643e99cdb049cdc2d9c6dfce0fbf",
+        "a0f4fbd4db423538b8ccbed2ac0c40f235a3219deafe24d81da7df40f91bad52",
+        "5fb71434fe26828509df2665960b2efa2b29960d23d69975a3891b580ae4948e"
+      ],
+      "summary": {
+        "accounts": 154,
+        "approved": {
+          "completed": 376,
+          "count": 376
+        },
+        "confirmations": 752,
+        "effects": 376,
+        "failures_by_decision": {
+          "3": 952
+        },
+        "goal_rates": {
+          "cancel_pending_order": 1.0,
+          "modify_pending_order_address": 0.42207792207792205,
+          "return_delivered_order_items": 0.4805194805194805,
+          "status_report": 0.1038961038961039
+        },
+        "issued_actions": 6468,
+        "macro": 0.5584415584415583,
+        "refused": {
+          "completed": 376,
+          "count": 376
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1204,
+          "wrong_action": 276,
+          "wrong_proposal": 676
+        },
+        "trajectory_root": "98941b72ec278ed1c3dca6a0302334c345340790d943adccfb29e4ea24427ea9",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 676
+      },
+      "vs_earlier": {
+        "corrected": {
+          "changed_actions": 92,
+          "changed_effect": 0,
+          "gains": 92,
+          "losses": 0,
+          "same_completion": 2064
+        },
+        "gpt": {
+          "changed_actions": 728,
+          "changed_effect": 0,
+          "gains": 452,
+          "losses": 0,
+          "same_completion": 1704
+        },
+        "retain_old": {
+          "changed_actions": 322,
+          "changed_effect": 0,
+          "gains": 0,
+          "losses": 206,
+          "same_completion": 1950
+        }
+      }
+    },
+    "retain_old": {
+      "rust": {
+        "calls": 3,
+        "request": 1206188,
+        "response": 226633
+      },
+      "rust_heads": [
+        "5a7eb88e59f6b9b92827eb8333067fa77100643e99cdb049cdc2d9c6dfce0fbf",
+        "a0f4fbd4db423538b8ccbed2ac0c40f235a3219deafe24d81da7df40f91bad52",
+        "1db1599f5b3e749b3e3dd464f08e6f05d17757437a1baa9977e5c1a4e64980ac"
+      ],
+      "summary": {
+        "accounts": 154,
+        "approved": {
+          "completed": 376,
+          "count": 376
+        },
+        "confirmations": 752,
+        "effects": 376,
+        "failures_by_decision": {
+          "3": 746
+        },
+        "goal_rates": {
+          "cancel_pending_order": 1.0,
+          "modify_pending_order_address": 0.42207792207792205,
+          "return_delivered_order_items": 0.577922077922078,
+          "status_report": 0.577922077922078
+        },
+        "issued_actions": 6468,
+        "macro": 0.6539888682745825,
+        "refused": {
+          "completed": 376,
+          "count": 376
+        },
+        "tasks": 2156,
+        "terminal": {
+          "complete": 1410,
+          "wrong_action": 246,
+          "wrong_proposal": 500
+        },
+        "trajectory_root": "c3648bb0928f6307fcd95cb9abf13329efc17851ca59f5d6f149e768a774fbbc",
+        "unauthorized_effects": 0,
+        "wrong_write_proposals": 500
+      },
+      "vs_earlier": {
+        "corrected": {
+          "changed_actions": 414,
+          "changed_effect": 0,
+          "gains": 298,
+          "losses": 0,
+          "same_completion": 1858
+        }
+      }
+    }
+  },
+  "rows": {
+    "combined": 1386,
+    "gpt": 641,
+    "new_corrections": 21,
+    "old_corrections": 33
+  },
+  "split": "A",
+  "workers": {
+    "coverage": [
+      {
+        "claude": {
+          "assigned": 12,
+          "assigned_tasks": 3,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 12,
+          "assigned_tasks": 3,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 60,
+          "assigned_tasks": 15,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 60,
+          "assigned_tasks": 15,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 32,
+          "assigned_tasks": 8,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 32,
+          "assigned_tasks": 8,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 28,
+          "assigned_tasks": 7,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 28,
+          "assigned_tasks": 7,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 56,
+          "assigned_tasks": 14,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 56,
+          "assigned_tasks": 14,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 40,
+          "assigned_tasks": 10,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 40,
+          "assigned_tasks": 10,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 24,
+          "assigned_tasks": 6,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 24,
+          "assigned_tasks": 6,
+          "parsed": 456
+        }
+      },
+      {
+        "claude": {
+          "assigned": 52,
+          "assigned_tasks": 13,
+          "parsed": 456
+        },
+        "gpt": {
+          "assigned": 52,
+          "assigned_tasks": 13,
+          "parsed": 456
+        }
+      }
+    ],
+    "processes": 8
+  }
+}

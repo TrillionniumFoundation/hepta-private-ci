@@ -27,6 +27,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<(), ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
         self.require_settled_revocations()?;
         let intent = transaction.intent();
         self.require_unretired_operation(&intent.operation_id)?;

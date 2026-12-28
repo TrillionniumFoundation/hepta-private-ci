@@ -105,3 +105,44 @@ fn exact_byte_limit_is_accepted_and_excess_or_nonregular_files_are_rejected() {
         ));
     }
 }
+
+#[test]
+fn bias_candidate_keeps_every_other_parent_field_and_does_not_mutate_the_loaded_head() {
+    let mut bytes = serde_json::to_vec_pretty(&document()).expect("original bytes");
+    bytes.resize(MAX_ARTIFACT_BYTES as usize, b' ');
+    let original_bytes = bytes.clone();
+    let parent =
+        LoadedSequenceHeadV1::load(file_for(&bytes), Digest32::of_bytes(&bytes)).expect("original");
+    let original = Arc::clone(parent.head());
+    let candidate = parent.with_bias_bytes(&bytes, 4).expect("candidate");
+    let mut expected = document();
+    expected["bias_q24"] = json!(4);
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&candidate).expect("document"),
+        expected
+    );
+    assert_eq!((parent.head(), bytes), (&original, original_bytes));
+    let decoded = LoadedSequenceHeadV1::decode(&candidate, Digest32::of_bytes(&candidate))
+        .expect("candidate numerical head");
+    assert_eq!(decoded.head().bias_q24(), 4);
+    assert_ne!(decoded.head().digest(), parent.head().digest());
+}
+
+#[test]
+fn bias_candidate_rejects_different_parent_bytes_and_invalid_replacement() {
+    let bytes = serde_json::to_vec(&document()).expect("original bytes");
+    let parent =
+        LoadedSequenceHeadV1::load(file_for(&bytes), Digest32::of_bytes(&bytes)).expect("original");
+    let other = serde_json::to_vec_pretty(&document()).expect("same values but different bytes");
+    assert_eq!(
+        parent.with_bias_bytes(&other, 4),
+        Err(SequenceArtifactErrorV1::ContentMismatch)
+    );
+    assert_eq!(
+        parent.with_bias_bytes(&bytes, 8 * (1 << 24) + 1),
+        Err(SequenceArtifactErrorV1::InvalidHead(
+            SequenceReadErrorV3::InvalidHead
+        ))
+    );
+    assert_eq!(parent.head().bias_q24(), 0);
+}

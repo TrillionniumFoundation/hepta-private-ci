@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn.logchart.independent-raw-audit.protocol.v1",
+  "client_date": "2026-12-19",
+  "source_stage": "/tmp/hcsn-qvi-log-chart-v1",
+  "expected_publication": "718dd5adab56f10987ab867e3127d85a40e630a0",
+  "expected_manifest_sha256": "980f8aa4762120b00a2cecdc76c7bd1a9e7721787180b7034ca6d0d75336dc62",
+  "producer_summary_observed_before_authoring": true,
+  "scope": "Read-only saved-artifact audit; original qualifications and tolerances unchanged",
+  "forbidden": [
+    "import tested library",
+    "import producer driver",
+    "Lambert W evaluation",
+    "root solve",
+    "linear solve",
+    "training",
+    "modifying original source or results",
+    "Git ref mutation"
+  ],
+  "allowed": [
+    "read NPZ with allow_pickle=False",
+    "hash exact original bytes before and after",
+    "recompute algebra, finite differences and norms from saved arrays",
+    "evaluate equations at saved roots using independent 800-dps elementary arithmetic",
+    "parse saved 600-digit strings"
+  ],
+  "original_gate_policy": "Reconstruct every producer check by name and compare pass status and saved numeric metrics; no gate relaxation",
+  "extra_high_precision_working_dps": 800,
+  "extra_saved_string_consistency_atol": "1e-120",
+  "extra_saved_string_consistency_rtol": "1e-120",
+  "extra_primitive_value_atol": "Original protocol coordinate_atol",
+  "extra_primitive_derivative_atol": "Original protocol jacobian_atol",
+  "extra_mp_tolerance_scope": "Numerical saved-reference algebra consistency, not interval certification or 600-correct-digit claim",
+  "original_fields_to_cover": [
+    "all frozen source identities",
+    "all recorded output hashes and NPZ keys",
+    "all seven stored roots and high-precision point records",
+    "every successful forward/inverse output",
+    "all 392 vector finite differences",
+    "1176 pairs and three norms",
+    "all seven rejection controls",
+    "source before/after",
+    "cost envelope and separate audit cost"
+  ],
+  "preserve_all_failures": true,
+  "science_replays": 0
+}

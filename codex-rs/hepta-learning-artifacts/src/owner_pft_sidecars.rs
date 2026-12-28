@@ -141,6 +141,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(), ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
         let intent = transaction.intent();
+        self.require_no_pending_dataset_revocation()?;
         self.require_settled_revocations()?;
         self.require_unretired_operation(&intent.operation_id)?;
         if intent.admission.validated_manifest.manifest.producer_id != writer.producer_id
@@ -179,6 +180,7 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PftSidecarDurabilityV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
         let intent = transaction.intent();
+        self.require_no_pending_dataset_revocation()?;
         self.require_settled_revocations()?;
         self.require_unretired_operation(&intent.operation_id)?;
         let recovery = self

@@ -1,0 +1,67 @@
+{
+  "schema": "wsp.r22.source94-final-budget-binding.v1",
+  "source_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "norm_reference_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+  "scope": "Fresh source ACT merge byte-identical to original Torch full capture; scorer1/scorer3 full matrices reused from the same immutable source/parent/base identities, not freshly recaptured",
+  "layers": [
+    {
+      "layer": "act_head.2",
+      "source_delta_squared_int": "964957503682670879763914537884049636935872660494627099604782118701399731094803185664",
+      "parent_squared_int": "349006070772024218254546742880774116008335213685889547355442485683384880189187752057634816",
+      "exact_per_layer_pass": true,
+      "relative_norm_display": 0.001662790762447248
+    },
+    {
+      "layer": "scorer.1",
+      "source_delta_squared_int": "18572385657289162439228291243406785473193839182143649974057414279900992240380140322816",
+      "parent_squared_int": "195208881223116829900910399878148393201539814768734917636399139422260972324604507722673553408",
+      "exact_per_layer_pass": true,
+      "relative_norm_display": 0.00030844949277052493
+    },
+    {
+      "layer": "scorer.3",
+      "source_delta_squared_int": "1941265341363428016527604827851063305315561664275438386619298630889494842676860682240",
+      "parent_squared_int": "88315824281806398250183595798417469642273678514706051331309338692299402363166669269893120",
+      "exact_per_layer_pass": true,
+      "relative_norm_display": 0.0046883841286958555
+    }
+  ],
+  "exact_global_pass": true,
+  "source_global_relative_norm_display": 0.00033133503415104575,
+  "sumQ": "195646203118170660517415130216827584787190423660935513235085891246636656607156862144001081344",
+  "sumN": "21478608502335261335519810609141898415445273506913715460281495029491886814151804190720",
+  "source_ACT_full_matrix_expected_sha256": "00b394aa141ee1855fe604116181a788ab18e44690ddf83bf676db83b164e3b0",
+  "new_source_capture_forward_succeeded": true,
+  "new_source_ACT_merge_reconstruction_done": true,
+  "fresh_verification": {
+    "ACT_relative_norm_display": 0.001662790762447248,
+    "arrays_exact_verified": 33,
+    "candidate_or_production_edit": false,
+    "current_ACT_squared_difference_integer_2p298": "964957503682670879763914537884049636935872660494627099604782118701399731094803185664",
+    "current_parent_ACT_squared_norm_integer_2p298": "349006070772024218254546742880774116008335213685889547355442485683384880189187752057634816",
+    "exact_ACT_profile_pass": true,
+    "new_encoder_model_forward_count": 0,
+    "numpy": "2.3.5",
+    "old_Torch_capture_source_ACT_matrix_exact_bytes_matched": true,
+    "optimizer_steps": 0,
+    "parent_ACT_B_zero": true,
+    "parent_all_six_factor_payloads_match_prior_actual_parent_capture": true,
+    "parent_full_ACT_matrix_sha256": "1c6eb4f79ccd9167befead4ee916584039d2a58d9551c4965eb01c815d7baff3",
+    "schema": "wsp.r22.source_ACT_actual_capture_verification.v1",
+    "snapshot_bytes": 757949,
+    "snapshot_sha256": "1b1e62af65cbc5f050278ecd9a624b3e676d89c1314ffd8009e1697b9185b73c",
+    "source_ACT_B_nonzero_count": 2,
+    "source_all_six_factor_payloads_match_original_adapter": true,
+    "source_full_ACT_matrix_sha256": "00b394aa141ee1855fe604116181a788ab18e44690ddf83bf676db83b164e3b0",
+    "whole_profile_recheck": {
+      "all_three_per_layer_pass": true,
+      "exact_global_pass": true,
+      "global_relative_norm_display": 0.00033133503415104575,
+      "old_full_norm_result_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+      "other_two_layers": "Previously captured full matrices under same source/parent/base identities; not recaptured in this verification"
+    }
+  },
+  "inference_quality_or_live_admission_claim": false
+}

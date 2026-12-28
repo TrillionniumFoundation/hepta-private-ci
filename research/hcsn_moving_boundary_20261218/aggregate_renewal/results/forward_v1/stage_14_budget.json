@@ -1,0 +1,27 @@
+{
+  "name": "budget",
+  "result": {
+    "checks": {
+      "old_budget_enforced": true,
+      "new_budget_estimate": true,
+      "exact_budget_accepts": true,
+      "below_budget_rejects_before_grid": true,
+      "fixed_times_copied": true,
+      "fixed_times_read_only": true
+    },
+    "old_rejection": {
+      "passed": true,
+      "exception_type": "MemoryError",
+      "message": "estimated array workspace 12423344 exceeds budget 3145728"
+    },
+    "new_estimated_bytes": 2278528,
+    "below_estimate_rejection": {
+      "passed": true,
+      "exception_type": "MemoryError",
+      "message": "aggregate array estimate 2278528 exceeds budget 2278527",
+      "quadrature_calls": 0
+    },
+    "interpretation": "Named-array analytical accounting and allocation guards only, not measured RSS, end-to-end speed or proof that all physical inputs are numerically resolved.",
+    "passed": true
+  }
+}

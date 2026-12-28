@@ -17,7 +17,11 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use std::collections::BTreeSet;
 use std::fs;
+use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::sync::Arc;
 
 const Q: i64 = 1 << 24;
@@ -124,26 +128,24 @@ impl Fixture {
         .expect("fixture verifier")
     }
 
-    fn metrics_file(&self) -> fs::File {
-        OpenOptions::new()
+    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
+        self.worker_with_metrics_handle(authority).0
+    }
+
+    // The clone shares the writer's cursor and lock lifetime; close it before cold open.
+    fn worker_with_metrics_handle(
+        &self,
+        authority: &FinalUseAuthority,
+    ) -> (NeuronMicrobatchWorkerV1, File) {
+        let file = OpenOptions::new()
             .read(true)
             .write(true)
             .create(true)
             .truncate(false)
             .open(self.root.path().join("metrics"))
-            .expect("metrics file")
-    }
-
-    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
-        self.worker_from_file(authority, self.metrics_file())
-    }
-
-    fn worker_from_file(
-        &self,
-        authority: &FinalUseAuthority,
-        file: fs::File,
-    ) -> NeuronMicrobatchWorkerV1 {
-        NeuronMicrobatchWorkerV1::new_authorized(
+            .expect("metrics file");
+        let observed = file.try_clone().expect("original metrics handle");
+        let worker = NeuronMicrobatchWorkerV1::new_authorized(
             id("worker"),
             generation(),
             d("scope"),
@@ -151,7 +153,8 @@ impl Fixture {
                 .expect("metrics"),
             authority.clone(),
         )
-        .expect("worker")
+        .expect("worker");
+        (worker, observed)
     }
 
     fn assign(&self, control: &mut DurableInferenceControl) {
@@ -238,13 +241,23 @@ impl Fixture {
     }
 }
 
+fn snapshot_metrics_bytes(file: &mut File) -> Vec<u8> {
+    let position = file.stream_position().expect("metrics cursor");
+    file.seek(SeekFrom::Start(0)).expect("metrics start");
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes).expect("metrics bytes");
+    file.seek(SeekFrom::Start(position))
+        .expect("restore metrics cursor");
+    bytes
+}
+
 #[derive(Default)]
 enum Fault {
     #[default]
     None,
     Runtime,
     Numeric,
-    MetricsTail(fs::File),
+    MetricsTail(Option<File>),
     #[cfg(unix)]
     ReceiptPermission(std::path::PathBuf),
 }
@@ -275,21 +288,19 @@ impl NeuronFeatureBackendV2 for MatrixBackend {
             .map(|value| i64::try_from(value).expect("bounded matrix"))
             .collect::<Vec<_>>();
         let mut actual_runtime = runtime();
-        match &self.fault {
+        match &mut self.fault {
             Fault::None => (),
             Fault::Runtime => actual_runtime.device_digest = d("different-device"),
             Fault::Numeric => drive[0] = i64::MAX,
-            Fault::MetricsTail(file) => {
-                use std::io::Seek;
-                use std::io::SeekFrom;
+            Fault::MetricsTail(handle) => {
                 use std::io::Write;
-                // The fixture cloned this exact open-file object before moving
-                // the original into the writer. Its cursor is shared; append at
-                // EOF once, then the writer's length check observes the same tail.
-                let mut file = file;
-                file.seek(SeekFrom::End(0)).expect("fixture metrics tail");
+                let mut file = handle.take().expect("one metrics-tail fault");
+                let position = file.stream_position().expect("metrics cursor");
+                file.seek(SeekFrom::End(0)).expect("metrics tail");
                 file.write_all(&[0]).expect("partial trailing frame");
                 file.sync_all().expect("sync fixture tail");
+                file.seek(SeekFrom::Start(position))
+                    .expect("restore metrics cursor");
             }
             #[cfg(unix)]
             Fault::ReceiptPermission(path) => {

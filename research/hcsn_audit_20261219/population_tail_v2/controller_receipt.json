@@ -1,0 +1,68 @@
+{
+  "schema": "hcsn.population-tail.controller.v1",
+  "source_commit": "3f14f5af4f7c7410188f96ac5901dbce248dfd5c",
+  "execution_freeze_sha256": "c8a02c25ebfaff2d57717f3837aad09151410d58aa869d19a0910457b7244ccb",
+  "producer_manifest_sha256": "d208dc393fbfee8a146ad177de0edc3134ab12d75cbac06a798d93ee11f19bc6",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/dev/shm/hcsn-b963-population-tail-v2/qualify_population_tail.py",
+    "--output",
+    "/dev/shm/hcsn-b963-population-tail-v2/results_original_v1",
+    "--manifest-sha256",
+    "d208dc393fbfee8a146ad177de0edc3134ab12d75cbac06a798d93ee11f19bc6",
+    "--source-commit",
+    "3f14f5af4f7c7410188f96ac5901dbce248dfd5c"
+  ],
+  "python": "3.12.16",
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_exception": null,
+  "requested_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "thread_scope": "Environment requests; native BLAS thread getter and CPU affinity not verified.",
+  "wall_seconds": 0.3672112250060309,
+  "child_user_seconds": 0.250648,
+  "child_system_seconds": 0.106042,
+  "child_maxrss_bytes_linux": 31555584,
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "wall_timeout_seconds": 120
+  },
+  "source_before": {
+    "population_flow.py": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+    "population_flow_v1_frozen.py": "4f31026e7e10cb112b900cc2115d46ad8307aec4cce5dfcb790fb566f0591841",
+    "qualification_io_frozen.py": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+    "qualify_population_tail.py": "028a4c01ed58be433bd2e5072c937b76ec094aa78fc70551cfbd5aaeb2123b14",
+    "protocol.json": "4d6c77b65467ace9c26df1af75967c787d8ed2db1c9997146b8075ec09b57443",
+    "run_once.py": "ba40cac5352f7b5283f43d88a559dd8cf0864a3d2851ba733088752ba52300d9",
+    "README_ZH.md": "bbfded23dc682d5bb994037e3192a2cee86865f8dc170967ec1ecaaee3365c30",
+    "TAIL_STATIC_REVIEW_ZH.md": "b800719c05f51cb848dd37a08c8e4dffb6494b16161457a0235edb20ca44da25",
+    "TAIL_STATIC_REVIEW.json": "ab4c045ce4685370fb6ccb9c166d427a0ad289a0dd9de761ecb909805510bc6b",
+    "STATIC_PREPARATION.json": "f394afa15206f9db68d6e25e5138844ae8d80a12ade1f2248dd6efec454f8713"
+  },
+  "source_after": {
+    "population_flow.py": "78d46ef1cf7c2b3aae2e54ff9626fe8b04044c23db1ad6a304a85cf64c84bb9d",
+    "population_flow_v1_frozen.py": "4f31026e7e10cb112b900cc2115d46ad8307aec4cce5dfcb790fb566f0591841",
+    "qualification_io_frozen.py": "4c71aec1b5a1022886e2f27ea6b90e59439756d8a339e0c8855cc5adb6e63bf4",
+    "qualify_population_tail.py": "028a4c01ed58be433bd2e5072c937b76ec094aa78fc70551cfbd5aaeb2123b14",
+    "protocol.json": "4d6c77b65467ace9c26df1af75967c787d8ed2db1c9997146b8075ec09b57443",
+    "run_once.py": "ba40cac5352f7b5283f43d88a559dd8cf0864a3d2851ba733088752ba52300d9",
+    "README_ZH.md": "bbfded23dc682d5bb994037e3192a2cee86865f8dc170967ec1ecaaee3365c30",
+    "TAIL_STATIC_REVIEW_ZH.md": "b800719c05f51cb848dd37a08c8e4dffb6494b16161457a0235edb20ca44da25",
+    "TAIL_STATIC_REVIEW.json": "ab4c045ce4685370fb6ccb9c166d427a0ad289a0dd9de761ecb909805510bc6b",
+    "STATIC_PREPARATION.json": "f394afa15206f9db68d6e25e5138844ae8d80a12ade1f2248dd6efec454f8713"
+  },
+  "source_identities_unchanged": true,
+  "controller_unchanged": true,
+  "stdout_bytes": 357,
+  "stderr_bytes": 0,
+  "scientific_summary_exists": true
+}

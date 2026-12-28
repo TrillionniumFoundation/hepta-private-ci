@@ -1,0 +1,178 @@
+{
+  "after_only_review": {
+    "checks": 2924,
+    "full_private_review": {
+      "bytes": 496670,
+      "sha256": "6c384238c1bed74ca0c16f7405d925490bbe59c634d616561ebc1ff7810fe402"
+    },
+    "metadata_checker_revisions_retained": [
+      "CONFIG self-digest exclusion",
+      "separate frozen task-source module identities"
+    ],
+    "rank_not_recomputed": true,
+    "saved_file_identities": 104,
+    "status": "AFTER_ONLY_SAVED_BYTES_AND_COUNTERS_PASSED"
+  },
+  "costs": {
+    "integer_stage_CPU_seconds": 0.04531854999999996,
+    "measurements_are_process_time_not_wait4": true,
+    "nested_CPU_scopes_must_not_be_summed": true,
+    "process_CPU_snapshot_seconds": 2.547363039,
+    "provider_setup_and_transport_not_in_source_wall": true,
+    "source_CPU_increment_seconds": 2.4840814079999998,
+    "source_wall_seconds": 4.383690301999877
+  },
+  "evidence": {
+    "archive": {
+      "bytes": 1147247,
+      "sha256": "95d3749368381fee2df6d321b672b4fcb5cc6b78a309389bdc7a472d15104ec1"
+    },
+    "archive_members": 33,
+    "collected_artifacts": 8,
+    "complete_logs": 2,
+    "events": 26,
+    "failed_retrievals_did_not_redispatch_science": true,
+    "retained_original_bytes_excluding_manifest": 1138053,
+    "retained_original_files_excluding_manifest": 32,
+    "retrieval_failure_history_preserved": 6,
+    "scientific_files_including_index": 29
+  },
+  "new_candidate_created": false,
+  "new_test_executed": false,
+  "new_train_gate_executed": false,
+  "normal_job_state": "COLLECTED",
+  "normal_provider_terminal": "succeeded",
+  "normal_release": "released",
+  "not_a_global_action_or_representation_impossibility_result": true,
+  "old_D_negative_LP_reserve_rows": [
+    5
+  ],
+  "old_three_arm_qualification": "FAILED_EXIT2_UNCHANGED",
+  "operations": {
+    "Actor_calls": 0,
+    "DAG_DP_calls": 0,
+    "LP_calls": 0,
+    "Torch_imports": 0,
+    "automatic_retries": 0,
+    "backward_calls": 0,
+    "candidate_serializations": 0,
+    "candidate_whole_readbacks": 0,
+    "data_original_identity_checks": 33,
+    "direct_RN32_value_intents": 0,
+    "direct_RN32_values_returned": 0,
+    "dyadic_reductions": 219,
+    "ending_input_byte_checks": 33,
+    "ending_source_byte_checks": 7,
+    "events_durable": 26,
+    "evidence_original_bytes_written": 1133035,
+    "evidence_original_files_written": 29,
+    "exact_projected_parameter_hypotheses": 0,
+    "exact_rowspace_call_intents": 1,
+    "exact_rowspace_call_returns": 1,
+    "fegetenv_metadata_calls": 3,
+    "fegetround_metadata_calls": 3,
+    "forward_intents": 0,
+    "forward_returns": 0,
+    "independent_RN32_verifier_intents": 0,
+    "independent_RN32_verifier_returns": 0,
+    "integer_bit_checks": 23120,
+    "integer_exact_divmods": 4332,
+    "integer_left_shifts": 1241,
+    "integer_multiplies": 8664,
+    "integer_phase_cpu_elapsed": 0.04531854999999996,
+    "integer_subtracts": 4332,
+    "logical_forward_rows": 0,
+    "maximum_integer_bits_seen": 1997,
+    "new_child_processes": 0,
+    "new_environment_installations": 0,
+    "optimizer_steps": 0,
+    "original_F32_lift_word_checks": 19,
+    "original_F64_words_integer_decoded": 595,
+    "rank_element_updates": 4332,
+    "rank_pivot_element_checks": 437,
+    "retained_manifest_member_checks": 29,
+    "runtime_file_bytes_hashed": 257360472,
+    "runtime_file_hash_checks": 4598,
+    "saved_model_support_word_checks": 368,
+    "scalar_Fraction_actual_gcd_calls": 0,
+    "scalar_Fraction_construction_intents": 0,
+    "scalar_Fraction_constructions_returned": 0,
+    "scalar_Fraction_total_constructor_calls": 0,
+    "scalar_RN32_actual_divmod_calls": 0
+  },
+  "production_adoption": false,
+  "rank": 19,
+  "runtime": {
+    "BLAS": [
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.188.0"
+      }
+    ],
+    "all_transitive_system_files_claimed": false,
+    "audit_denials": [],
+    "complete_before_after_manifest_equal": true,
+    "fenv": {
+      "control_bits": 8064,
+      "floating_control_modified": false,
+      "mxcsr": 8096,
+      "rounding": 0,
+      "sticky_status_flags_not_required_equal": true
+    },
+    "numpy": "2.4.6",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "runtime_ending_passed": true,
+    "saved_executable_mappings": 26,
+    "saved_module_origins": 198,
+    "saved_origin_bytes_per_pass": 128680236,
+    "saved_origin_files_per_pass": 2299,
+    "threadpoolctl": "3.8.0"
+  },
+  "saved_matrix_shape": [
+    32,
+    19
+  ],
+  "scientific_source_result_passed": true,
+  "scope": "Exact rank of saved 32x19 augmented training features; no new cloud hidden-feature forward",
+  "source_pins": {
+    "CLOUD_ENTRY": {
+      "bytes": 1974,
+      "sha256": "48700f2a19c8b3eb192783b811337c42dbf23138f729e305ac8e386f089c5db8"
+    },
+    "CLOUD_SOURCE_RESULT": {
+      "bytes": 2990,
+      "sha256": "a29b965af0d9e9d370dbfa29f083f04270601b2c809adb4f19e9d50f091d2d58"
+    },
+    "ROOT_TOOL_ORIGINALS": {
+      "bytes": 158732,
+      "sha256": "9562406feba9255d974411abc77641a2f1946ee8cc10436fcf15a5b8b2723ae7"
+    },
+    "exact_rank_record": {
+      "bytes": 45790,
+      "sha256": "35eacc336e1cb67033a68cea2b35ad27ab8085620fc577e71354dea3fc8ea34e"
+    },
+    "exact_rowspace_result": {
+      "bytes": 674,
+      "sha256": "869da1741e363ec75a6a4756d0360c73cce110361fcace987f0dcd8ede7b4d09"
+    },
+    "program": {
+      "bytes": 26386,
+      "sha256": "8b73fc91643419f4620f65083c331eb01872b564bbed2d59e9066696e4c5d911"
+    },
+    "protocol": {
+      "bytes": 15004,
+      "sha256": "b6b1c15302e561490cc24a17d527eba21f0d3ecd72f08e7a269927060e32c9df"
+    },
+    "scientific_RESULT": {
+      "bytes": 2936,
+      "sha256": "5767be849a061d16e39a1e6013d9b441022cdec0641add773003dcead8100298"
+    }
+  },
+  "status": "FULL_COLUMN_RANK_REPRESENTATIVE_IS_D",
+  "unique_same_training_preactivation_representative": "original_D"
+}

@@ -1,0 +1,91 @@
+{
+  "CPU_scope": "process_CPU snapshot, no explicit wait4",
+  "all18_saved_results_equal_independent_literals": true,
+  "counts": {
+    "case_completed": 18,
+    "case_started": 18,
+    "empty_interval_cases": 7,
+    "interval_calls": 17,
+    "literal_rank_word_checks": 8,
+    "model_calls": 0,
+    "nonempty_interval_cases": 10,
+    "objective_selections": 10,
+    "scientific_input_reads": 0
+  },
+  "event_records": 36,
+  "expected_cases": [
+    "finite_numeric_rank_codec",
+    "zero_only_preserves_baseline_negative_zero",
+    "new_zero_is_positive_even_after_negative_target",
+    "real_singleton_half_subnormal_has_no_f32",
+    "subnormal_midpoint_tie_admits_both_values",
+    "subnormal_nearest_value_outside_smaller_ball",
+    "negative_subnormal_tie_uses_new_zero_policy",
+    "representable_center_with_zero_radius",
+    "nonrepresentable_normal_midpoint_zero_radius",
+    "two_sided_ball_excludes_both_linear_ends",
+    "only_left_linear_endpoint_is_in_ball",
+    "only_right_linear_endpoint_is_in_ball",
+    "linear_interval_above_all_finite_values",
+    "positive_maximum_and_out_of_range_target",
+    "reversed_real_linear_interval",
+    "negative_remaining_squared_radius",
+    "linear_interval_below_all_finite_values",
+    "negative_maximum_and_out_of_range_target"
+  ],
+  "files": [
+    {
+      "bytes": 5340,
+      "name": "CASE_EVENTS.jsonl",
+      "sha256": "3b9a42dd7fc999085ace1fa5b5fe373c38ec3fde8b57f622f81e62e994d558ea"
+    },
+    {
+      "bytes": 6074,
+      "name": "RESULT.json",
+      "sha256": "aa6d6874cccc60f8d093c83ce36bc72fa8a8253b276dc8c34fd2d6546d4f1e63"
+    },
+    {
+      "bytes": 249,
+      "name": "STARTED.json",
+      "sha256": "7e46a3d8abd1fdbca24afe7849f6d39be8470242ed1f1c6d04921722ddd0bb30"
+    },
+    {
+      "bytes": 462,
+      "name": "TERMINAL.json",
+      "sha256": "a2c59942f8987608497f24738d8895406695eefe81bee7bddc8e48c87b0f8319"
+    },
+    {
+      "bytes": 0,
+      "name": "stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 270,
+      "name": "stdout.log",
+      "sha256": "0033b0535e23718a61498322b5e87f6077444e4c52d6ffa51fa67162168ae5dd"
+    }
+  ],
+  "model_or_scientific_data_reads": 0,
+  "module_wall_seconds": 0.08552712600067025,
+  "new_function_calls_in_review": 0,
+  "operation_counts": {
+    "auxiliary_RN32_neighbour_checks": 32,
+    "auxiliary_direct_rational_RN32_completed": 32,
+    "auxiliary_direct_rational_RN32_intents": 32,
+    "ball_lower_binary_search_steps": 83,
+    "ball_upper_binary_search_steps": 76,
+    "coordinate_ball_nearest_center_refusals": 2,
+    "exact_ball_squared_comparisons": 217,
+    "implicit_one_coordinate_family_optima": 10,
+    "linear_endpoint_adjacent_rank_adjustments": 1,
+    "linear_rank_intervals_nonempty": 12,
+    "nearest_rank_selections": 22,
+    "one_coordinate_F32_intervals_nonempty": 10,
+    "one_coordinate_sphere_interval_calls": 17
+  },
+  "prior25_repeated": false,
+  "process_CPU_seconds": 0.12619166,
+  "schema": "wsp.root.rank-ball18.saved-byte-review.v1",
+  "status": "PASS_FIXED18",
+  "tool_wall_seconds": 0.046583607
+}

@@ -1,0 +1,22 @@
+{
+  "correction": "Highest fixed-safe score alone need not give least restrictive fixed-m witness because a lower-ID STOP can win unsafe ties. Prior witness failure remains unchanged.",
+  "created_utc": "2026-12-17T16:22:49.540343+00:00",
+  "input_and_code_pins": {
+    "diagnostics_v1/DESIGN_REPRESENTATIONS.npz": "070c323ee8fe7afcd1d3bbfb664ffb5fb46a5d4aa1fdc81875d87ab876b99235",
+    "private/source/private/fit_53_A.json.gz": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd",
+    "safeset_q147_v1/PRE_SOLVER_RECEIPT.json": "1ba30fbb4d4dbd6b71f9a6546f2f94da6dc9a26537e77bfab80efe0a5acdfb37",
+    "safeset_q147_v1/SAFE_WITNESS_CHOICES_PRIVATE.json": "8dd2a49c6bb8dbb97b67c55f7e4f9249a4971efe405f0807ddc30f0c6a2000bd",
+    "src/diagnose_joint196_infeasibility.py": "c6f976a54aa3bf30355d042f243e734e52b02cf8772e82126c32ae09197754c3",
+    "src/joint196_exact_compiler.py": "6019a8b85bcf95cf676e3c2eb7815c486a2a3a691e79d35c0478f08a47329da4",
+    "src/joint196_outer_compiler.py": "3b57f8cb5eac55d9727b0620020d03ca6c5053fd7da2cce95c71ed0609071274",
+    "src/safeset_q147_compiler.py": "9a2b88608d2a82c1f4ce810d3e80bf4fe884936611ff8682905b3c3b6ff70551"
+  },
+  "mandatory_subset": "All singleton-safe groups, plus only-fixed-safe multiple groups. In actual data latter are exactly{STOP,SUBMIT0,SUBMIT1}, with continuation unsafe. Compile exact union q_unsafe<=max(0,max(terminal_scores)-m), choosing one STOP or submit witness attaining all thresholds. Exclude groups depending on continuation witness choices.",
+  "radius": "same totalhead4, exact existing remainingQ squared budget",
+  "recovery_notice": "First source-write attempt failed during executor outage; source/protocol/output absence independently confirmed after recovery. No prior job launched, no new data consumed.",
+  "schema": "fixed-B-mandatory-safe-set-diagnostic-protocol-v1",
+  "scope": "Existing cache only. No new Actor, candidate, weight modification, seed/world or original32test. Infeasibility excludes this fixedBelief declaredmargin-witness union, not arbitrarily small true margins or other Belief heads.",
+  "solver": "One HiGHS PhaseI on necessary subset; exact remaining-norm certificate. If positive certificate, attempt exact nonnegative normalized Farkas reconstruction on dual support. Numerical status/zero is not a proof.",
+  "source_sha256": "c9b07e795ce77a99ce5e5e059fbeea49c5739c7448e3329611eb974f55e96c69",
+  "strict_score_margin": "1/1048576"
+}

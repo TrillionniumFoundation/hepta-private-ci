@@ -1,0 +1,3 @@
+L. Candanedo (2017), [Appliances Energy Prediction](https://doi.org/10.24432/C5VC8G), UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source archive](https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip). No endorsement implied.
+
+Transformations are specified in [the prospective protocol](READOUT_PROTOCOL.md). The forecast file contains derived estimates. For independent replay the outcome log after scoring will include one thresholded bit per disjoint future window, computed from the 17th reading of each block. These derived data retain the original attribution and license. No archive, full sensor sequence or raw consumption series is redistributed.

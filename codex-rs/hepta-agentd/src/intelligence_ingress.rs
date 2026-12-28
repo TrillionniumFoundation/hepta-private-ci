@@ -21,6 +21,7 @@ use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
 use crate::AgentdProductEvaluationV1;
+use crate::AgentdPublishedRunStartV1;
 
 #[path = "intelligence_ingress_authoritative.rs"]
 mod authoritative;
@@ -186,6 +187,16 @@ impl AgentdIntelligenceInvocationV1 {
     }
 }
 
+/// Host-selected neural execution contract. Request data cannot select this profile.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AgentdCanonicalNeuralProfileV1 {
+    /// Existing in-process Sparse inputs, validated by the canonical owner pipeline.
+    SuppliedSparse,
+    /// The original committed Cell journal and scoring owner are required.
+    /// Missing owners, scope mismatches and stage failures never select another profile.
+    CommittedCell,
+}
+
 /// Composition seam for the seven canonical intelligence owners.
 ///
 /// Implementations are host-owned and must derive current stage inputs from
@@ -199,6 +210,68 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Borrow the actual immutable publication facts at a trusted host boundary.
+    /// This compatibility builder alone does not satisfy product qualification.
+    fn build_published(
+        &self,
+        published: &AgentdPublishedRunStartV1<'_>,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(published.identity(), published.record())
+    }
+
+    /// Existing product providers retain their declared Sparse contract. A host
+    /// choosing CommittedCell must supply its original owner through the methods below.
+    fn canonical_neural_profile(&self) -> AgentdCanonicalNeuralProfileV1 {
+        AgentdCanonicalNeuralProfileV1::SuppliedSparse
+    }
+
+    /// Open the original run's Cell journal/witness and authenticated control,
+    /// readback and scoring owners. Missing deployment bindings cannot fall back
+    /// to caller drive vectors or precomputed policy scores.
+    fn cell_stage(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Box<dyn crate::AgentdCellStageV1>, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.committed_cell_owner_required".to_string(),
+        ))
+    }
+
+    /// Select one typed committed state for the canonical neural stage. The
+    /// default preserves existing Sparse providers without changing their API.
+    /// MEM hosts must install their original result, journal, clock and scorer.
+    fn canonical_cell_stage(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV2, AgentdError> {
+        self.cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV2::Sparse)
+    }
+
+    /// Explicit outer version for a fixed two-state readset. Existing providers
+    /// keep their V2 behavior; no default combined owner/scorer is installed.
+    fn canonical_cell_stage_v3(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV3, AgentdError> {
+        self.canonical_cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV3::Single)
+    }
+
+    /// Supply the selected candidate's independently signed evaluation after
+    /// context compilation. `None` preserves prebuilt evaluation compatibility;
+    /// an installed port's failure never falls back to another candidate.
+    fn selected_evaluation(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>, AgentdError> {
+        Ok(None)
+    }
 
     /// Supply published product evidence for this exact durable RunStart.
     ///

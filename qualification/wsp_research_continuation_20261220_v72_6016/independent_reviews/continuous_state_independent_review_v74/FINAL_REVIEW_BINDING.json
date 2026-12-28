@@ -1,0 +1,30 @@
+{
+  "schema": "continuous-state-reachability-independent-review-v74",
+  "verdict": "PASS_AFTER_EXPLICIT_LEGALITY_AND_LIPSCHITZ_DOMAIN_FIXES",
+  "initial": {
+    "bytes": 7898,
+    "sha256": "7837871e024934db384ca08b8b83ce7dd4e2c27f05775ac81bc3b834e5585c2a"
+  },
+  "revised": {
+    "bytes": 8137,
+    "sha256": "318e535e00911e7f22018115c6c5e3f50c72fa747705ffb1136fa6f8998d38db"
+  },
+  "reviewed_equations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "fixes": [
+    "target action legal on all of B",
+    "reference point in B or Lipschitz domain extended to B union reference point for scores and advantages",
+    "nonnegative error budget defined over all candidate occupancy"
+  ],
+  "original_counterexamples_retained": true,
+  "model_calls": 0,
+  "real_transition_probability_calculations": 0,
+  "real_advantage_calculations": 0,
+  "new_scientific_tests": 0
+}

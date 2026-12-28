@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.parameter-block-gramian-synthetic.v1",
+  "date": "2026-12-19",
+  "scope": "Standard weighted minimum-norm / Gramian algebra and local residual bounds, not a new global PFT theorem",
+  "data": "Deterministic synthetic arrays only; no real cache, model, calibration, test, final or remote execution",
+  "seed": 20261219,
+  "dtype": "IEEE binary64 algebra; explicit IEEE binary32 byte round-trip in one synthetic installation check",
+  "parameter_owner_partition": "Horizontal Jacobian column blocks J=[J_j], disjoint parameter coordinates; Q=diag(Q_j), each Q_j symmetric positive definite",
+  "feasibility": "Exact equality requires r in Range(J); otherwise pseudoinverse only produces the Euclidean output-space projection",
+  "pseudoinverse_relative_eigenvalue_cutoff": 1e-12,
+  "central_whitened_svd_relative_singular_value_cutoff": 1e-6,
+  "numeric_comparison": {
+    "rtol": 1e-10,
+    "atol": 1e-11
+  },
+  "checks": [
+    "Full-rank 3-block kernel solve versus independent centralized whitened least-squares oracle and nullspace energy",
+    "Rank-deficient feasible and infeasible targets with explicit output projection",
+    "Feasible data-row partition counterexample: missing cross terms yields wrong update",
+    "Sharp sqrt(sum eps_j^2) Jacobian aggregation and metric-whitened version",
+    "Near rank change: arbitrarily small Jacobian error can imply arbitrarily large step and unit true residual",
+    "Composite nonlinear bound with dual residual, kernel assembly error, local solves, and binary32 installation"
+  ],
+  "nonlinear_fixture": "Analytic vector quadratic, exact Jacobian and global Lipschitz bound L=sqrt(sum ||H_k||_2^2)",
+  "claims_not_made": [
+    "unique recovery from one input/output pair",
+    "global nonlinear convergence",
+    "FBSDE inversion",
+    "physical decentralized execution",
+    "communication or wall-clock speedup",
+    "privacy",
+    "fresh holdout performance"
+  ],
+  "required_results": [
+    "per-case numerical values",
+    "finite JSON",
+    "source/protocol SHA256",
+    "local environment and wall time",
+    "explicit zero remote calls"
+  ]
+}

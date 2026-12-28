@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.wsp.r22.terminal49-gradient.implementation.v1",
+  "status": "FROZEN_BEFORE_ACTUAL_GRADIENT_RUN_AFTER_FIXED_DIRECT_SUCCESS",
+  "pre_result_method_protocol": {
+    "bytes": 6692,
+    "sha256": "703ce2b2d304ad8f3c059113fc2123e6a4d9fc1d890ed2de8bdb8b41834d264c"
+  },
+  "implementation_choices_not_hyperparameter_retuning": {
+    "GD_step": "Compute exact feature-only sum of squared F64-as-real augmented features divided by N; convert its reciprocal once to nearest F64.",
+    "ADAM": "Standard F64 beta1=0.9, beta2=0.999, epsilon=1e-8, eta=1/32, zero first/second moments and usual bias correction; full batch in fixed class order.",
+    "projection": "Exact squared distance after every candidate serialization. If outside, use numerical radial scaling and at most64 nextafter(scale,0) adjustments; nonfinite/failure terminates arm with previous valid candidate.",
+    "source": "Each method independently starts at original49 source coordinates. No scalar or direct warm start.",
+    "traces": "Every attempted/committed update is counted; every successful step retains loss-before-update, gradient norm, projection/exact distance, coordinate SHA and complete4324-word candidate SHA. Full trace is emitted on normal return or ordinary failure; fixed-checkpoint words retained privately.",
+    "stopping": "Only first exact ball+margin-passing predeclared checkpoint, or final valid in-ball iterate at cap/failure. No root outcome used for optimization or selection.",
+    "quality": "A new validator deliberately removes the old direct validator's mismatch early return. Both gradient candidates always receive all15066 full4x48 calls and all64 original root laws; target-match still requires exact sealed optimum law equality.",
+    "direct": "Reference the already completed fixed direct result and candidate; no new direct run. Separate old scalar and v1 import-failure costs preserved; unavailable direct QP-only timing remains null.",
+    "scope": "Same49 budget/targets/features, different optimization objective. Manual analytic gradients are counted as traditional training; no autograd library is required."
+  },
+  "original_published_direct_modules_unchanged": 12,
+  "qualification": {
+    "bytes": 3553,
+    "sha256": "365d628c22cdb3f2dd1d0d67d915161de920c708ec864ac726a6989f777155db",
+    "cases": 9,
+    "seconds": 7.3147883679994266,
+    "constructed_head_rows": 30132,
+    "constructed_original_law_calls": 192,
+    "constructed_gradient_steps_completed": 8194,
+    "actual_model_calls": 0
+  },
+  "raw_weights_or_hidden_in_source_package": false,
+  "actual_scientific_job_started": false,
+  "production_adoption": false
+}

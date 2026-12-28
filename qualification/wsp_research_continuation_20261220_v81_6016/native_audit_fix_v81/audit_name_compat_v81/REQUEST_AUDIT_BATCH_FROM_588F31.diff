@@ -1,0 +1,10 @@
+--- 588f31/src/mcp/runtime/request_audit_batch.rs
++++ v81/src/mcp/runtime/request_audit_batch.rs
+@@ -788,3 +788,7 @@
+ #[cfg(all(test, unix))]
+ #[path = "request_audit_batch_tests.rs"]
+ mod tests;
++
++#[cfg(all(test, unix))]
++#[path = "request_audit_cohort3072_batch_name_tests.rs"]
++mod cohort3072_name_compat_tests;

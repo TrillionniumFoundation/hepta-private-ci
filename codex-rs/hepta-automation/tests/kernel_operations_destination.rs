@@ -163,3 +163,30 @@ async fn destination_dedupe_and_task_survive_store_reopen() {
     assert_eq!(replay.task, first.task);
     assert_eq!(replay.destination_receipt, first.destination_receipt);
 }
+
+#[tokio::test]
+async fn empty_task_recovery_preserves_destination_and_checks_page_limit()
+-> Result<(), Box<dyn std::error::Error>> {
+    let f = Fixture::new();
+    let destination = AutomationStore::open(&f.layout).await?;
+    let source = codex_hepta_operations::DurableOperationStore::open(
+        &f.layout.agent_root().join("source.sqlite3"),
+    )
+    .await?;
+    let observer = codex_hepta_types::StableId::new("fixture:observer")?;
+    let g = generation(1);
+    let page = destination
+        .reconcile_task_operation_page(&source, &observer, g, None, 1)
+        .await?;
+    assert_eq!(
+        page,
+        codex_hepta_automation::TaskOperationRecoveryPage::default()
+    );
+    let invalid = destination
+        .reconcile_task_operation_page(&source, &observer, g, None, 0)
+        .await;
+    assert_eq!(invalid, Err(AutomationError::Invalid));
+    assert!(destination.list_tasks(1).await?.is_empty());
+    source.close().await;
+    Ok(())
+}

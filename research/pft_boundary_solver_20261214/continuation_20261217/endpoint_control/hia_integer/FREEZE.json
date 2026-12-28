@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.pft.hia-integer-affine-endpoint.freeze.v1",
+  "function": "endpoint_integer",
+  "real_map": "2*x+1/4",
+  "q24_input_domain": [
+    0,
+    50331648
+  ],
+  "real_input_domain": [
+    0,
+    3
+  ],
+  "q24_output_range": [
+    4194304,
+    104857600
+  ],
+  "real_output_range": [
+    0.25,
+    6.25
+  ],
+  "maximum_checked_integer_sum": 104857600,
+  "rounding": "exact for already-represented input Q24 values; no fractional-coefficient rounding is exercised",
+  "scope": "Separate integer-coefficient affine endpoint. It does not replace or qualify the original (3/2)*x+1/4 program, whose checked multiplication and division remain outside the observed independent proof profile.",
+  "case_count": 304,
+  "returned_cases": 301,
+  "trapped_cases": 3,
+  "generator_seed": "20261217",
+  "inputs": {
+    "program": {
+      "bytes": 1081,
+      "hex": "4b2753cb584638ecc3140a87b87ba1b197ae2588a60eb8b25919e7cd30332f5a"
+    },
+    "workload": {
+      "bytes": 32590,
+      "hex": "f5cd4030b6e4e9bb2a3066aee1260d57f513ff97f420ffbd89ba56bd875bdac7"
+    }
+  },
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "required_claims": [
+    "core_admission",
+    "lowering_refinement",
+    "encoding_check"
+  ],
+  "same_program_baseline": true,
+  "execution_status": "PREPARED_NOT_EXECUTED",
+  "adoption_requested": false,
+  "learning_benefit_claimed": false
+}

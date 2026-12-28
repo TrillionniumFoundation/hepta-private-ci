@@ -1,0 +1,72 @@
+{
+  "all_gates_passed": true,
+  "cost_summary": {
+    "ffi_cpu_ns_sum": 1266673,
+    "ffi_wall_ns_max": 20218,
+    "ffi_wall_ns_median": 712.0,
+    "ffi_wall_ns_sum": 1716810,
+    "independent_verifier_cpu_through_checks": 0.342725514,
+    "independent_verifier_wall_through_checks": 0.3427489490713924,
+    "native_loop_controller_cpu": 0.018689231,
+    "native_loop_full_wall": 0.10358327091671526,
+    "no_speedup_claim": true,
+    "owner_compute_cpu_sum_nested": 0.002730343000000024,
+    "owner_compute_wall_sum_nested": 0.0027344468981027603,
+    "owner_reaped_child_cpu": 0.132069,
+    "request_bytes_reconstructed": 59930,
+    "response_bytes_reconstructed": 69177
+  },
+  "counts": {
+    "model_backward_calls": 0,
+    "model_forward_calls": 0,
+    "native_bigint_mismatches": 0,
+    "native_calls_observed": 2304,
+    "owner_gradient_responses": 48,
+    "quantization_mismatches": 0,
+    "torch_module_calls": 0
+  },
+  "curvature": {
+    "anchor_mass_gradient_defect_norm_upper": {
+      "approximate_float": 1.7970651008947236e-17,
+      "denominator": "730750818665451459101842416358141509827966271488",
+      "numerator": "13132067936739314040903750058649"
+    },
+    "exact_stored_field_hessian_upper": {
+      "approximate_float": 1.625,
+      "denominator": "44601490397061246283071436545296723011960832",
+      "numerator": "72477421895224525372553918035187806810581837"
+    },
+    "exact_stored_literal_kl_hessian_upper": {
+      "approximate_float": 1.625,
+      "denominator": "6277101735386680763835789423207666416102355444464034512896",
+      "numerator": "10200290320003356248884206800697068662653151212217492984123"
+    },
+    "maximum_anchor_mass_deviation_from_one": {
+      "approximate_float": 2.636779683484747e-16,
+      "denominator": "72057594037927936",
+      "numerator": "19"
+    },
+    "mu": 1,
+    "q_contracting_curvature_condition": true,
+    "q_curvature_condition": "alpha*upper <= 1+q; alpha*mu=1-q",
+    "registered_nominal_L": "13/8",
+    "registered_step": "8/13",
+    "scope": "Original p-target field and literal saved KL are distinguished. The known target-mass derivative defect is bounded; ordinary matrix/exp/gradient errors are not interval-certified."
+  },
+  "final_envelope": {
+    "approximate_float": 2.5058573165298176e-09,
+    "denominator": "413510650462389483228192627846335716506801035200692224",
+    "numerator": "1036198688924182696189582740011916845265063097"
+  },
+  "freeze_commit": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "gates": {
+    "all_input_source_and_raw_file_identities": true,
+    "all_paired_observed_q_envelopes": true,
+    "all_same_input_local_defects_le_5_over_Q": true,
+    "complete_24_round_native_feedback_and_independent_f64": true,
+    "exact_owner_calls_process_counts_and_ipc_bytes": true,
+    "exact_ties_even_quantization_mismatches_zero": true,
+    "fresh_f64_terminal_residual_le_1e_6": true,
+    "fresh_native_terminal_residual_le_1e_6": true,
+    "host_gradient_discrepancy_within_registered_tolerance": true,
+    "host_loss_discrepancy_within_registered_tolerance": 

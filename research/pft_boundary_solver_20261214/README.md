@@ -4,6 +4,10 @@ Research and native implementation work dated 2026-12-14.
 
 Start with the [Chinese research report](REPORT.zh-CN.md). It records repository scope, the distinction between training-state boundary data and model input/output, new code and proofs, real execution results, and remaining full-model goals.
 
+## 2026-12-17 continuation
+
+The [current audit](continuation_20261217/AUDIT.zh-CN.md) and [inverse-field derivation](continuation_20261217/INVERSE_FIELD_DERIVATION.zh-CN.md) continue the original research line. New work covers complete finite-profile exact PSD admission, automatic witnesses, original-objective native integration and exact real-row and n=1/n=2 bounded-integer Gram/RHS realizability, quantified endpoint ambiguity, and measured witness communication costs. Native, numerical, task-quality and adoption evidence retain separate scopes. See the continuation directory for current receipts; historical records below keep their original identities.
+
 ## Native additions
 
 - [Moment-to-head ridge compiler](../../codex-rs/hepta-neuron/src/head_ridge.rs): exact global Q24 moments, one bound prior, an immutable existing `CellHeadV1`, and an exact integer residual-based parameter error bound. [Derivation](NATIVE_SOLVER.zh-CN.md).

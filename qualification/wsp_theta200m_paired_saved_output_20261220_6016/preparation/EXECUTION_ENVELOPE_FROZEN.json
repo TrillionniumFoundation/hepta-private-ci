@@ -1,0 +1,52 @@
+{
+  "affinity_cpu": 0,
+  "approval_contract": "Explicit root review must set approved true and exactly bind envelope_sha256, protocol_sha256 and worker_sha256. Approval file and its SHA are launch arguments.",
+  "automatic_retries": 0,
+  "budgets": {
+    "affinity_cores": 1,
+    "cleanup_wall_seconds": 2,
+    "parent_cpu_hard_seconds": 7,
+    "parent_cpu_soft_seconds": 5,
+    "subprocess_wall_seconds": 15,
+    "worker_address_space_bytes": 268435456,
+    "worker_cpu_hard_seconds": 6,
+    "worker_cpu_soft_seconds": 5
+  },
+  "output_root": "/tmp/wsp601614-theta-paired-saved-output-execution-20261218-v1",
+  "pins": {
+    "bootstrap": {
+      "bytes": 745,
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/bootstrap.py",
+      "sha256": "8b0e2a8cea2049808a9013a7c05c8dd2213ca8f742401fc8e383a293def59d1b"
+    },
+    "launcher": {
+      "bytes": 6900,
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/launch_once.py",
+      "sha256": "359271233149a27d18388c394e9a35fcf4d7d60c101a066bdfb3b3564f6abe82"
+    },
+    "profile": {
+      "bytes": 458,
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/NUMERIC_PROFILE_PREPARATION.json",
+      "sha256": "0f38bdd19bf18e4e67c7d398013d8bc6d0dee2909c2a5af53d39978194111586"
+    },
+    "protocol": {
+      "bytes": 3029,
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+      "sha256": "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587"
+    },
+    "worker": {
+      "bytes": 16083,
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/saved_output_reader.py",
+      "sha256": "4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3"
+    }
+  },
+  "python": {
+    "bytes": 13363368,
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "schema": "theta.saved-output.paired-audit.envelope.v1",
+  "scope": "one_stdlib_saved_output_audit_zero_model",
+  "uniqueness": "LAUNCH_INTENT O_EXCL and fresh output directory. Failure retains evidence and is not retried.",
+  "wall_scope": "Child wait starts immediately after Popen returns; hash checks/preparation and bounded cleanup are separately reported. No preexec_fn."
+}

@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "stages": [
+    {
+      "name": "ledger-test",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger"
+      ],
+      "returncode": 0,
+      "wall_seconds": 61.67814112221822
+    },
+    {
+      "name": "ledger-fix",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-ledger"
+      ],
+      "returncode": 0,
+      "wall_seconds": 12.596038782037795
+    },
+    {
+      "name": "fmt",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.9193866937421262
+    }
+  ],
+  "formatted_sources_sha256": "b4233a624c28b11b31301ae80a4bc57f91f138436cd1083c8f5f646994abbdff",
+  "formatted_sources_bytes": 28416,
+  "files": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/episode_projection.rs",
+      "sha256": "2f0dbe3c6f6351b33ddc7e265d3f4398b1e5c61de9ad3b049db98a9b6c2e667e",
+      "bytes": 8771,
+      "lines": 210,
+      "prebuild_sha256": "dd5aae2af29be23f77e7e8fad8fec87973697d4eb80408806e1c3331ef817c2b"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/episode_projection_tests.rs",
+      "sha256": "9a628d4016dcefbdad15f20284397841204a973218857a239048f2cf77161af7",
+      "bytes": 10093,
+      "lines": 298,
+      "prebuild_sha256": "1e38304fb23b397fce29b6afee5676ffe3eab3678b5ffb5a35fd444156669b5e"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "sha256": "332323b38ee03486408f482617622f98ff83456b844b015f49b0638b178bee3c",
+      "bytes": 8694,
+      "lines": 210,
+      "prebuild_sha256": "5ebb14ab87bb347c67586b886e90414d9920af5e867c68a75ac91e2024e6f9df"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "sha256": "a727305a0f411e8d294d76888ec85d5a029c6a1b1aad3720102d594a3a73b30f",
+      "bytes": 48932,
+      "lines": 1264,
+      "prebuild_sha256": "a727305a0f411e8d294d76888ec85d5a029c6a1b1aad3720102d594a3a73b30f"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+      "sha256": "91a9179ec481adbaa733a6e140b3a362b9f28db7d63b798aed5d3871c83327cc",
+      "bytes": 11474,
+      "lines": 308,
+      "prebuild_sha256": "91a9179ec481adbaa733a6e140b3a362b9f28db7d63b798aed5d3871c83327cc"
+    }
+  ],
+  "test_summary": "ggled_into_policy_candidates\n        PASS [   0.008s] (129/143) codex-hepta-learning-ledger shadow_tests::shadow_bridge_does_not_weaken_independent_terminal_outcome_rules\n        PASS [   0.069s] (130/143) codex-hepta-learning-ledger signed_evidence::tests::distinct_keys_do_not_make_one_controller_independent\n        PASS [   0.068s] (131/143) codex-hepta-learning-ledger signed_evidence::tests::observer_and_evaluator_require_pairwise_independence\n        PASS [   0.038s] (132/143) codex-hepta-learning-ledger signed_evidence::tests::trust_epoch_revocation_scope_and_expiry_fail_closed\n        PASS [   0.051s] (133/143) codex-hepta-learning-ledger signed_evidence::tests::signed_evidence_binds_actual_bytes_and_credential_not_digest_claims\n        PASS [   0.038s] (134/143) codex-hepta-learning-ledger signed_evidence::tests::verified_evidence_current_check_preserves_original_window_and_scheduled_revocation\n        PASS [   0.062s] (135/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback\n        PASS [   0.095s] (136/143) codex-hepta-learning-ledger signed_evidence::tests::verified_evidence_current_check_reads_current_key_role_credential_controller_and_epoch\n        PASS [   0.012s] (137/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_retroactive_effective_time\n        PASS [   0.011s] (138/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_root_substitution_and_revocation\n        PASS [   0.036s] (139/143) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rotation_is_monotonic_and_content_addressed\n        PASS [   0.034s] (140/143) codex-hepta-learning-ledger witness::tests::witness_advances_monotonically_and_recovers_exact_frontier\n        PASS [   0.013s] (141/143) codex-hepta-learning-ledger witness::tests::witness_rejects_skips_and_binding_mismatch\n        PASS [   8.863s] (142/143) codex-hepta-learning-ledger production::tests::product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen\n        SLOW [> 30.000s] (\u2500\u2500\u2500\u2500\u2500\u2500\u2500) codex-hepta-learning-ledger segments::tests::history_exceeds_v1_record_capacity_without_resetting_chain_or_limits\n        PASS [  48.825s] (143/143) codex-hepta-learning-ledger segments::tests::history_exceeds_v1_record_capacity_without_resetting_chain_or_limits\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n     Summary [  52.628s] 143 tests run: 143 passed (1 slow), 2 skipped\n",
+  "git_status": " M codex-rs/hepta-intelligence/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs\n M codex-rs/hepta-learning-ledger/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/production.rs\n M codex-rs/hepta-neuron/src/lib.rs\n?? codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs\n?? codex-rs/hepta-learning-ledger/src/episode_projection.rs\n?? codex-rs/hepta-learning-ledger/src/episode_projection_tests.rs\n?? codex-rs/hepta-neuron/examples/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit_tests.rs\n",
+  "cargo_lock_sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2"
+}

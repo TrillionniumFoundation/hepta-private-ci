@@ -1,0 +1,34 @@
+{
+  "stage": "Additional independent time-interleaved HCSN synthetic trial frozen after prior 32-episode study, local kernel development and comparisons. Preregistered only for the new cloud outputs. Prior information explicitly used.",
+  "input": "33 different synthetic episodes of 8 steps. Pairwise durations sum to 100000 us, split differently across episodes every pair. A leg can share a batch only when prior microsecond clock and step length match. Repartition every tick. Distinct seed 6184379. Target and boundary defined in cases.py.",
+  "arithmetic": "Restricted four-bin two-stage sparse 9x9 matrix times three marked rows. Fixed left-to-right unrolled row Horner, degree 24. Compile with previous strict floating-point flags if gcc is available. Otherwise use vectorized NumPy in the same order. Output restricted to domain. Use degree-18 ordered lower column. Same unchanged CPU flow, weights, targets, metadata and precision for all methods.",
+  "modes": {
+    "native": "original BatchedFlow and native partitions",
+    "padded": "duplicate only a physical singleton into a two-lane call, discard extra state, representation, and prediction before all training, merging, and score counts",
+    "split": "use only width-one calls, actual per-step order from the same logical schedule",
+    "poly": "24-term sparse action in place of augmented exponential, fixed 18-term first hit. No padding."
+  },
+  "layouts": [
+    "one",
+    "three",
+    "five",
+    "seven",
+    "all",
+    "rotate",
+    "backward",
+    "shuffle"
+  ],
+  "design": "Each of 4 methods by 8 layouts. Includes odd width 3,5,7 and remainders, full compatible bucket, dynamic widths, reversed batches preserving membership and paired position reversal, plus new grouping using shuffle. Full fit 264 rows and a separate fit on first 25 episodes 200 rows leaving 8=64 test rows. Original dyadic exact sums and SUM 0.01 penalty except bias. At each fit verify all state, features, Gram, cross, weights, both canonically and partition-evaluated predictions.",
+  "gates": "All layouts vs native-one, same method-one, same layout native, and native-all. Check bitwise equality with strict comparison of unrounded moments as well as separate fieldwise abs(x-y)<=1e-10*(1+max(abs(x),abs(y))). Clock, density, boundary and all seven features count. Never replace an old fixture qualification. Do not select by outcome.",
+  "bounds": "Validate cloud poly action for every recorded pair using independent 36-term integer recurrence and a remainder bound. Check timed local C comparisons separately on all 256 previous width-one rows. Local comparisons are post hoc and not end-to-end speed claims.",
+  "cloud": "Private CPU Kaggle, application offline, no downloads or installs. One submission under a new identity, no retry of an ambiguous action. Extra numeric rows are not contributions. No user data or new utility claims. Costs may not include provider billing.",
+  "source_archive_sha256": "0a4e9410af0d083d3ccd6349123386c3a3bfadaee7247a6b5f02591221d6ba59",
+  "synthetic_bytes_sha256": "fece556e575db3b9e956ab259e08653a12306282e558432b95c0fa21b7b19562",
+  "scripts": {
+    "dynamic.py": "c3430fe080826a6eb6654c7cb63e40ea72a5ba5bff0e15103a1517e413705293",
+    "cases.py": "7d723c8584298d3761c46f082c3b7dcfc29f2e3eff525e9bff6e993323c9763b",
+    "kernels.py": "0b699b41a64de91b43f5d3fdbea544e00feaa73c8a4c1341e997677bf7d0a1ed",
+    "kernel.c": "0318c941bbc15e35530849f1efa45deece45833762b340ec51b79fed3300aa4e"
+  },
+  "prior_sha256": "dd61c9f928e509c8cd833545be2e0d97ee95974a907e09c4bc7050b13583bfaa"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "pft.hia.closed-loop-q32.recovery-root-review.v1",
+  "review": "Read complete recovery wrapper, protocol, static receipt and original failure handoff.",
+  "change": "Only the frozen verifier module's json.dump handles numpy.bool_ by equivalent Python bool. Original verifier/source/data/trajectory remain unchanged; every other unsupported JSON type raises.",
+  "original_job": {
+    "state": "failed",
+    "exit_code": 1,
+    "job_id": "1a2a111dacc-d253-f45a"
+  },
+  "authorized_next_step": "One saved-data verifier invocation, after this source freeze; no new native invocation, owner process or optimization trajectory.",
+  "extra_costs": "74 gradient evaluations and 19200 rows plus independent saved-data checks, imports, hashing and serialization; charge separately from the original failed verification.",
+  "result_before_execution": "not yet executed",
+  "no_numeric_gate_change": true
+}

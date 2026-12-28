@@ -1,0 +1,13 @@
+{
+  "schema": "persistent-memory-fast-state-peer-algebra-note-v1",
+  "reviewer": "/root/neuroscience",
+  "type": "Conversation-delivered paper-only partial algebra review",
+  "scope": "Section 8 nonnegative comparison matrix, weighted max norm and synchronous old-memory counterexample; not a full-document independent review",
+  "recorded_message": "纯纸面核对无阻断：明确 a,b,L_m,q≥0、q<1，M=[[a,b],[L_m,q]] 的ρ(M)<1确等价 a<1且bL_m<(1−a)(1−q)；取权重(w_m,w_x)=(1,k)，两行加权和分别a+bk、q+L_m/k，故你给的开区间正确。b=0时上界省略，L_m=0时只需k>0；两者为0任意正k（仍a,q<1）。反例必须明确同步使用旧m：m⁺=clip(2x), x⁺=.75x+.25m，此时原点局部矩阵[[0,2],[.25,.75]]，λ+=(3+√41)/8>1，[-1,1]²不变且快态有界；若fast用新m，矩阵/特征值改变，不能沿用该数值。HOLD a=1,b=0有特征值1，确不能给全状态严格收缩。0执行/0新文件。",
+  "notation_mapping": "Peer L_m is the separately required incremental constant ell_m in this document, not the origin growth L0.",
+  "execution": {
+    "numerical": 0,
+    "native": 0,
+    "cargo": 0
+  }
+}

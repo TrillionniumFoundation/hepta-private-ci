@@ -1,0 +1,43 @@
+{
+  "schema": "pft.functional-kl-actual.outer-envelope-amendment.v1",
+  "prior_plan_commit": "e529f7bab3173d5fffae4b145359d3be1a0c4964",
+  "prior_outer_timeout_seconds": 1200,
+  "corrected_outer_timeout_seconds": 1230,
+  "scientific_whole_process_seconds": 1200,
+  "scientific_soft_stop_seconds": 1185,
+  "scientific_subprocess_timeout_seconds": 1200,
+  "reason": "The original outer timeout started before launcher admission and wrapper preflight, so it could terminate the wrapper before its scientific subprocess timeout and cleanup. Reserve 30 seconds for admission and final receipts; no scientific budget or tolerance is increased.",
+  "science_runs_before_amendment": 0,
+  "source_freeze_unchanged": true,
+  "source_freeze_sha256": "1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2",
+  "fixed_kappa": [
+    0,
+    0.1,
+    1,
+    10
+  ],
+  "thresholds_changed": false,
+  "actual_once": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-aa90530a-runtime-recovery-v1/venv/bin/python",
+    "args": [
+      "-u",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a/launch_actual_once.py"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft-functional-kl-actual-v1-aa90530a",
+    "env": {
+      "MALLOC_ARENA_MAX": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "pft-functional-kl-actual-v1-aa90530a-four-kappa-actual-once",
+    "timeout_seconds": 1230,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15
+  }
+}

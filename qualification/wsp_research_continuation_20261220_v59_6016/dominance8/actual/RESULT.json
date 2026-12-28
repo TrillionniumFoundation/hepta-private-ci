@@ -1,0 +1,112 @@
+{
+  "all177_or_NDU_claim": false,
+  "all_inputs_unchanged": true,
+  "artifacts_before_result": {
+    "PREFLIGHT.json": {
+      "bytes": 3660,
+      "sha256": "e34355befaef811e444e26af6c14d3642ce0ca61d14d1213f6969f87a0c5e72f"
+    },
+    "RESTORATION_B_independent.json": {
+      "bytes": 1935,
+      "sha256": "9457c9cf11b2a003c49cf5045b157dc71c76801f1a54e75463a02b47cd58955f"
+    },
+    "RESTORATION_B_independent_STATE_11.json": {
+      "bytes": 520,
+      "sha256": "ab0a4cbca8ae8ab9e147ec49767721adc1e9048ae30bfd3925bf418252113f67"
+    },
+    "RESTORATION_B_independent_STATE_14.json": {
+      "bytes": 516,
+      "sha256": "583c38f0850dd126b8f986066dda75d593e3a4ff91daa3aed16593def8ec5764"
+    },
+    "RESTORATION_B_independent_STATE_17.json": {
+      "bytes": 522,
+      "sha256": "09486cc29b2b43780edd0a3b017ed087d107122e6128dee7cc92642d24cbbf9f"
+    },
+    "RESTORATION_B_independent_STATE_20.json": {
+      "bytes": 520,
+      "sha256": "549c34dad08229ca03db2b3c240f7d0c8df9f77610e1613b3374f1938bfe22a6"
+    },
+    "RESTORATION_B_learned.json": {
+      "bytes": 1915,
+      "sha256": "2f26d0b438cd54d3f982d9b67a05fb9c11155501983326001bcc6c6f08e4def9"
+    },
+    "RESTORATION_B_learned_STATE_11.json": {
+      "bytes": 520,
+      "sha256": "145925e90daf18f913c7f3a070db63af5991b352eb99a5b96d6d9a142044abb5"
+    },
+    "RESTORATION_B_learned_STATE_14.json": {
+      "bytes": 516,
+      "sha256": "835c838ae408cf18e87ec1f15adbd09558d77a7ac66225b91175f16deb42dc58"
+    },
+    "RESTORATION_B_learned_STATE_17.json": {
+      "bytes": 522,
+      "sha256": "8313585271ea8e4ac31b2256c01c5803d8226d540bd1006d6720074a0472cb89"
+    },
+    "RESTORATION_B_learned_STATE_20.json": {
+      "bytes": 520,
+      "sha256": "cb10d2a0e1c28032fc5b80a24dc9b6253acce06e700c0371b4baefc752f90724"
+    }
+  },
+  "automatic_retry": false,
+  "baseline_nonregression_inherited_from_complete_prior_a": true,
+  "common_state_policy_pin": {
+    "bytes": 278,
+    "sha256": "c6edf7055a137ac07414cd067bcc33c8739d44f76ac4a058d7368f4ea858d43b"
+  },
+  "counts": {
+    "baseline_edge_accumulations": 8,
+    "baseline_edge_products": 8,
+    "exact_b_rows_written": 8,
+    "full_law_normalization_calls": 0,
+    "new_Actor_forward_training_DP_LP_calls": 0,
+    "new_neural_candidates": 0,
+    "original_stored_word_calls": 8,
+    "probability_divisions": 8,
+    "raw_mass_additions": 8,
+    "restoration_rows": 8,
+    "restoration_subtractions": 8,
+    "saved_delta_Fraction_decodes": 16
+  },
+  "counts_not_full_python_or_bigint_instructions": true,
+  "diagnostic_cpu_ns_before_final_write": 57360782,
+  "diagnostic_wall_ns_before_final_write": 166274877,
+  "implication_conditional_on_pinned_exact_values_common_DAG_and_laws": true,
+  "key": "wsp601614-saved278-restoration-dominance8-20261220-v1",
+  "laws": {
+    "independent": {
+      "all_b_nonnegative": true,
+      "negative_states": [],
+      "positive_states": [
+        11,
+        14,
+        17,
+        20
+      ],
+      "rows": "RESTORATION_B_independent.json",
+      "zero_states": []
+    },
+    "learned": {
+      "all_b_nonnegative": true,
+      "negative_states": [],
+      "positive_states": [
+        11,
+        14,
+        17,
+        20
+      ],
+      "rows": "RESTORATION_B_learned.json",
+      "zero_states": []
+    }
+  },
+  "no_value_vectors_or_new_neural_weights_computed": true,
+  "old_candidate_nonregression_sufficient_condition": true,
+  "passed": true,
+  "restored_states": [
+    11,
+    14,
+    17,
+    20
+  ],
+  "science_completed": true,
+  "sufficient_condition_failure_does_not_prove_value_regression": true
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.pft.preservation-interval-test-receipt.v1",
+  "created_utc": "2026-12-20T00:37:03.386845+00:00",
+  "execution": "unittest defaultTestLoader plus TextTestRunner(verbosity=2), source-bound local run",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "source_before": {
+    "preservation_interval.py": {
+      "bytes": 10384,
+      "sha256": "30e5032e9d27e6a3e069a1a78557a459560fa45c50554721cdc4af35d7967d5a"
+    },
+    "test_preservation_interval.py": {
+      "bytes": 12264,
+      "sha256": "3537874d54e5edc1554770f398f475130f28674b74bd6cb18ed0b0479b97106a"
+    },
+    "PRESERVATION_INTERVAL_README.md": {
+      "bytes": 5099,
+      "sha256": "72a4f12cf1db07fd815bfbfe11b1d3080d6a2a61dd04867f296a201c7a7c0d8d"
+    }
+  },
+  "source_after": {
+    "preservation_interval.py": {
+      "bytes": 10384,
+      "sha256": "30e5032e9d27e6a3e069a1a78557a459560fa45c50554721cdc4af35d7967d5a"
+    },
+    "test_preservation_interval.py": {
+      "bytes": 12264,
+      "sha256": "3537874d54e5edc1554770f398f475130f28674b74bd6cb18ed0b0479b97106a"
+    },
+    "PRESERVATION_INTERVAL_README.md": {
+      "bytes": 5099,
+      "sha256": "72a4f12cf1db07fd815bfbfe11b1d3080d6a2a61dd04867f296a201c7a7c0d8d"
+    }
+  },
+  "source_unchanged": true,
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "exact_fraction_full_vocabulary_cases": 96,
+  "wall_seconds_for_test_loading_and_runner": 1.1921211179997044,
+  "cpu_user_seconds": 0.5275340000000001,
+  "cpu_system_seconds": 0.101748,
+  "process_maximum_rss_kib": 31808,
+  "log": {
+    "file": "PRESERVATION_INTERVAL_TEST_LOG.txt",
+    "bytes": 3577,
+    "sha256": "45608ff4ecdb94a62d5e74f4faa3e9c7223a6865d8bb837267d386ca352f62e4"
+  },
+  "prior_attempts": [
+    {
+      "phase": "initial invocation",
+      "exit_code": 1,
+      "reason": "Test-file creation used a duplicated relative directory; subsequent unittest module import failed before the scientific tests were available. Corrected working-directory-relative filename; no production source change."
+    },
+    {
+      "phase": "development suite",
+      "tests_run": 20,
+      "failures": 0,
+      "errors": 0,
+      "unittest_reported_seconds": 2.653,
+      "observation": "Passed before adding the independent reviewer's non-certified 0.1 boundary regression."
+    }
+  ],
+  "scope": {
+    "synthetic_local_arrays_only": true,
+    "model_loads": 0,
+    "model_forwards": 0,
+    "npz_reads": 0,
+    "remote_calls": 0,
+    "final_panel_reads": 0,
+    "historical_jobs_replayed": false,
+    "ce_optimization": false,
+    "new_quality_gate_closed": false,
+    "strict_rounding_certificate": false,
+    "original_cache_ssh_blocker_changed": false
+  }
+}

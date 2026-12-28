@@ -1,0 +1,794 @@
+{
+  "schema": "hepta.hcsn.learning-final-independent-review.v1",
+  "result_commit": "2ef7c1c4f3665026ac72dd252260b18191c0015b",
+  "source_commit": "f3bbaf91883be02325e7e2bb22c63b5dc2193f45",
+  "method": "Python standard library only: decode NPZ arrays, inspect JSON and source, recompute saved prediction metrics and closed-form scalar baselines; no model or training execution.",
+  "publication_files": {
+    "summary.json": {
+      "published_blob_sha": "1ad397dc612a051386afb594366555d968298588",
+      "git_blob_matches": true,
+      "sha256": "4e493aac2d743a4a5e5113307db8366193ecb27bfe61bbe98af7bc64311422ca",
+      "bytes": 327132
+    },
+    "started.json": {
+      "published_blob_sha": "f6196b926c22c4cf24516aa63f2ee6a1973826fb",
+      "git_blob_matches": true,
+      "sha256": "204449bc3f1bdf2eeb357cb30707ff011afe359321bfd4c0f2ea1de06454b081",
+      "bytes": 811
+    },
+    "provenance.json": {
+      "published_blob_sha": "6f323097b7b21ec16bcc61c29f4fdf134c264948",
+      "git_blob_matches": true,
+      "sha256": "64105c980a5f1f7c74c636389521c210698bf7d20991e78ecaa3f0ac1baaede0",
+      "bytes": 1059
+    },
+    "inputs_1801.npz": {
+      "published_blob_sha": "df70bc32db5f86296fcf14b18506a8a449bbd478",
+      "git_blob_matches": true,
+      "sha256": "4a4a9fbe353dc9adde6c54c3237bceffbfb8a63b7fe03d4731bd055b41aa321f",
+      "bytes": 10840
+    },
+    "inputs_1802.npz": {
+      "published_blob_sha": "b20f4d8b5c44a48bdd8e92efbddc16eb216a966d",
+      "git_blob_matches": true,
+      "sha256": "a702021f2186c8b33ea9f5c02b8ad69d88cdea86d23761f3752b70e273595c83",
+      "bytes": 10843
+    },
+    "inputs_1803.npz": {
+      "published_blob_sha": "ce405d2722b127d700f51593ad1707b1dbad28ea",
+      "git_blob_matches": true,
+      "sha256": "8a2142c8f38b9df11e88924dfba390d3f851cb628aeeadd51dcb35f648fcabfd",
+      "bytes": 10835
+    }
+  },
+  "source_hash_checks": {
+    "learn.py": true,
+    "learning_data.py": true,
+    "moving_boundary.py": true,
+    "torch_boundary.py": true,
+    "protocol.json": true
+  },
+  "start_and_finish_source_hashes_match": true,
+  "current_learn_py_identity_note": "Parent added a model_type factory after this run. Formal learning_v1 belongs to f3bbaf9, not the current mutable working file.",
+  "prior_commit_6440f2f_note": "Read-only local Git check before the executor reset found learn.py, learning_data.py and protocol.json matching, but both numerical kernel files differed. It is not the exact execution source commit.",
+  "seeds": [
+    {
+      "seed": 1801,
+      "npz_sha256_matches_summary": true,
+      "array_shapes": {
+        "times": [
+          9
+        ],
+        "train_covariates": [
+          128,
+          2
+        ],
+        "train_counts": [
+          128
+        ],
+        "validation_covariates": [
+          64,
+          2
+        ],
+        "validation_counts": [
+          64
+        ],
+        "test_covariates": [
+          256,
+          2
+        ],
+        "test_true_risk": [
+          256
+        ]
+      },
+      "all_splits_and_seeds_have_distinct_exact_covariate_rows": true,
+      "truth_risk_range": [
+        0.2869893544612743,
+        0.6435479843704875
+      ],
+      "count_ranges": {
+        "train_counts": [
+          68,
+          171
+        ],
+        "validation_counts": [
+          302,
+          659
+        ]
+      },
+      "models": {
+        "full_polygon": {
+          "test_expected_nll": 0.6777549863403207,
+          "test_risk_rmse": 0.006108304143248828,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 8.673617379884035e-19,
+          "fit_wall_seconds": 98.32474693399945,
+          "test_wall_seconds": 0.43729141099993285,
+          "recorded_prediction_refinement_max_absolute_error": 4.984901380566953e-14,
+          "selection_step": 63,
+          "validation_nll": 0.6770267550367506,
+          "second_best_gap": 1.0387697449987243e-06,
+          "last_validation_minus_selected": 1.451730369850246e-05,
+          "parameters": [
+            0.08083317124660323,
+            -0.05187569356411469,
+            0.046432209295976856
+          ],
+          "steps_within_1e_6_of_best": [
+            63
+          ],
+          "steps_within_1e_5_of_best": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            81
+          ]
+        },
+        "endpoint_chord": {
+          "test_expected_nll": 0.6821360621897654,
+          "test_risk_rmse": 0.04647517730711359,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 0.9548785979995955,
+          "test_wall_seconds": 0.0022413319993574987,
+          "recorded_prediction_refinement_max_absolute_error": 3.3306690738754696e-16,
+          "selection_step": 23,
+          "validation_nll": 0.6817377156555592,
+          "second_best_gap": 7.9553525189624e-07,
+          "last_validation_minus_selected": 6.403838191948452e-05,
+          "parameters": [
+            0.07899157798442052
+          ],
+          "steps_within_1e_6_of_best": [
+            9,
+            23
+          ],
+          "steps_within_1e_5_of_best": [
+            9,
+            23,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "independent_prediction_max_absolute_error": 3.3306690738754696e-16,
+          "independent_selected_validation_nll_absolute_error": 1.1102230246251565e-16
+        },
+        "frozen_boundary": {
+          "test_expected_nll": 0.6925988858285176,
+          "test_risk_rmse": 0.08578611016766187,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 0.0,
+          "test_wall_seconds": null,
+          "recorded_prediction_refinement_max_absolute_error": null,
+          "independent_prediction_max_absolute_error": 0.0
+        },
+        "logistic_features": {
+          "test_expected_nll": 0.6777612621748171,
+          "test_risk_rmse": 0.006332832138656099,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 0.1130792020003355,
+          "test_wall_seconds": 0.00036352299957798095,
+          "recorded_prediction_refinement_max_absolute_error": null,
+          "selection_step": 80,
+          "validation_nll": 0.6770301518940779,
+          "second_best_gap": 9.209629170392475e-08,
+          "last_validation_minus_selected": 1.3013404998041267e-07,
+          "parameters": [
+            -0.06159166045390276,
+            0.5174016031533776,
+            -0.2723824796263014,
+            0.15228481213693473
+          ],
+          "steps_within_1e_6_of_best": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160
+          ],
+          "steps_within_1e_5_of_best": [
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160
+          ],
+          "independent_prediction_max_absolute_error": 1.1102230246251565e-16,
+          "independent_selected_validation_nll_absolute_error": 1.1102230246251565e-16
+        }
+      },
+      "full_vs_logistic": {
+        "logistic_minus_full_test_nll": 6.275834496416444e-06,
+        "logistic_minus_full_test_rmse": 0.00022452799540727177,
+        "full_to_logistic_fit_time_ratio": 869.5210542227537,
+        "first_full_step_at_logistic_selected_validation_nll": 62,
+        "matched_quality_wall_time_measured": false
+      }
+    },
+    {
+      "seed": 1802,
+      "npz_sha256_matches_summary": true,
+      "array_shapes": {
+        "times": [
+          9
+        ],
+        "train_covariates": [
+          128,
+          2
+        ],
+        "train_counts": [
+          128
+        ],
+        "validation_covariates": [
+          64,
+          2
+        ],
+        "validation_counts": [
+          64
+        ],
+        "test_covariates": [
+          256,
+          2
+        ],
+        "test_true_risk": [
+          256
+        ]
+      },
+      "all_splits_and_seeds_have_distinct_exact_covariate_rows": true,
+      "truth_risk_range": [
+        0.26770735323766176,
+        0.641785044846296
+      ],
+      "count_ranges": {
+        "train_counts": [
+          71,
+          171
+        ],
+        "validation_counts": [
+          315,
+          677
+        ]
+      },
+      "models": {
+        "full_polygon": {
+          "test_expected_nll": 0.6764636457807094,
+          "test_risk_rmse": 0.004121154959310872,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 96.31255633399996,
+          "test_wall_seconds": 0.5972395609996966,
+          "recorded_prediction_refinement_max_absolute_error": 5.0182080713057076e-14,
+          "selection_step": 24,
+          "validation_nll": 0.6751825844513806,
+          "second_best_gap": 4.030160916657088e-06,
+          "last_validation_minus_selected": 4.654901034384373e-05,
+          "parameters": [
+            0.08390512238802289,
+            -0.05801703552172831,
+            0.04614165772278462
+          ],
+          "steps_within_1e_6_of_best": [
+            24
+          ],
+          "steps_within_1e_5_of_best": [
+            24,
+            25,
+            45,
+            51
+          ]
+        },
+        "endpoint_chord": {
+          "test_expected_nll": 0.6814559259365383,
+          "test_risk_rmse": 0.04930286148780329,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 6.938893903907228e-18,
+          "fit_wall_seconds": 1.3420407699995849,
+          "test_wall_seconds": 0.006981368999731785,
+          "recorded_prediction_refinement_max_absolute_error": 2.220446049250313e-16,
+          "selection_step": 19,
+          "validation_nll": 0.6786741976161788,
+          "second_best_gap": 3.0817532454818775e-06,
+          "last_validation_minus_selected": 0.00048273496124240367,
+          "parameters": [
+            0.08556212453424378
+          ],
+          "steps_within_1e_6_of_best": [
+            19
+          ],
+          "steps_within_1e_5_of_best": [
+            10,
+            19
+          ],
+          "independent_prediction_max_absolute_error": 4.440892098500626e-16,
+          "independent_selected_validation_nll_absolute_error": 0.0
+        },
+        "frozen_boundary": {
+          "test_expected_nll": 0.6926184838048375,
+          "test_risk_rmse": 0.08925050254854408,
+          "nll_recompute_absolute_error": 1.1102230246251565e-16,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 0.0,
+          "test_wall_seconds": null,
+          "recorded_prediction_refinement_max_absolute_error": null,
+          "independent_prediction_max_absolute_error": 0.0
+        },
+        "logistic_features": {
+          "test_expected_nll": 0.6765672694280642,
+          "test_risk_rmse": 0.00820993521543215,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 0.1852901229995041,
+          "test_wall_seconds": 0.000787218000368739,
+          "recorded_prediction_refinement_max_absolute_error": null,
+          "selection_step": 93,
+          "validation_nll": 0.6754363189288671,
+          "second_best_gap": 1.1419314860372509e-07,
+          "last_validation_minus_selected": 8.841228446465621e-06,
+          "parameters": [
+            -0.09331563961869659,
+            0.5175652288326459,
+            -0.324602053609545,
+            0.15257500621123257
+          ],
+          "steps_within_1e_6_of_best": [
+            81,
+            82,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "steps_within_1e_5_of_best": [
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160
+          ],
+          "independent_prediction_max_absolute_error": 1.1102230246251565e-16,
+          "independent_selected_validation_nll_absolute_error": 0.0
+        }
+      },
+      "full_vs_logistic": {
+        "logistic_minus_full_test_nll": 0.00010362364735483354,
+        "logistic_minus_full_test_rmse": 0.004088780256121277,
+        "full_to_logistic_fit_time_ratio": 519.793255975429,
+        "first_full_step_at_logistic_selected_validation_nll": 8,
+        "matched_quality_wall_time_measured": false
+      }
+    },
+    {
+      "seed": 1803,
+      "npz_sha256_matches_summary": true,
+      "array_shapes": {
+        "times": [
+          9
+        ],
+        "train_covariates": [
+          128,
+          2
+        ],
+        "train_counts": [
+          128
+        ],
+        "validation_covariates": [
+          64,
+          2
+        ],
+        "validation_counts": [
+          64
+        ],
+        "test_covariates": [
+          256,
+          2
+        ],
+        "test_true_risk": [
+          256
+        ]
+      },
+      "all_splits_and_seeds_have_distinct_exact_covariate_rows": true,
+      "truth_risk_range": [
+        0.2860523224692684,
+        0.6409048249517282
+      ],
+      "count_ranges": {
+        "train_counts": [
+          69,
+          166
+        ],
+        "validation_counts": [
+          324,
+          654
+        ]
+      },
+      "models": {
+        "full_polygon": {
+          "test_expected_nll": 0.6778201813776904,
+          "test_risk_rmse": 0.0035593756053199795,
+          "nll_recompute_absolute_error": 1.1102230246251565e-16,
+          "rmse_recompute_absolute_error": 4.336808689942018e-19,
+          "fit_wall_seconds": 105.7534504639998,
+          "test_wall_seconds": 0.3487083840000196,
+          "recorded_prediction_refinement_max_absolute_error": 4.9404924595819466e-14,
+          "selection_step": 39,
+          "validation_nll": 0.6812375140250153,
+          "second_best_gap": 2.769492552179287e-06,
+          "last_validation_minus_selected": 0.00014998897009221857,
+          "parameters": [
+            0.07608600663792434,
+            -0.05907291826021877,
+            0.04618715233633129
+          ],
+          "steps_within_1e_6_of_best": [
+            39
+          ],
+          "steps_within_1e_5_of_best": [
+            38,
+            39,
+            40
+          ]
+        },
+        "endpoint_chord": {
+          "test_expected_nll": 0.6819679901248468,
+          "test_risk_rmse": 0.04498338677614912,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 1.0588054059999195,
+          "test_wall_seconds": 0.002308389000063471,
+          "recorded_prediction_refinement_max_absolute_error": 2.220446049250313e-16,
+          "selection_step": 35,
+          "validation_nll": 0.6855250739013039,
+          "second_best_gap": 1.0016246851929367e-06,
+          "last_validation_minus_selected": 0.00023117590847898661,
+          "parameters": [
+            0.07416880528986157
+          ],
+          "steps_within_1e_6_of_best": [
+            35
+          ],
+          "steps_within_1e_5_of_best": [
+            8,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "independent_prediction_max_absolute_error": 3.3306690738754696e-16,
+          "independent_selected_validation_nll_absolute_error": 1.1102230246251565e-16
+        },
+        "frozen_boundary": {
+          "test_expected_nll": 0.6930285016078971,
+          "test_risk_rmse": 0.08669117146643539,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 0.0,
+          "fit_wall_seconds": 0.0,
+          "test_wall_seconds": null,
+          "recorded_prediction_refinement_max_absolute_error": null,
+          "independent_prediction_max_absolute_error": 0.0
+        },
+        "logistic_features": {
+          "test_expected_nll": 0.6778821672048205,
+          "test_risk_rmse": 0.006523411757005154,
+          "nll_recompute_absolute_error": 0.0,
+          "rmse_recompute_absolute_error": 8.673617379884035e-19,
+          "fit_wall_seconds": 0.12209860700022546,
+          "test_wall_seconds": 0.0009341180002593319,
+          "recorded_prediction_refinement_max_absolute_error": null,
+          "selection_step": 73,
+          "validation_nll": 0.6813576778459693,
+          "second_best_gap": 1.6761326249170594e-07,
+          "last_validation_minus_selected": 2.0509231255183558e-05,
+          "parameters": [
+            -0.06688407234025921,
+            0.49271914077545403,
+            -0.2767255591460143,
+            0.18396676389008032
+          ],
+          "steps_within_1e_6_of_best": [
+            72,
+            73,
+            74,
+            75
+          ],
+          "steps_within_1e_5_of_best": [
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ],
+          "independent_prediction_max_absolute_error": 1.1102230246251565e-16,
+          "independent_selected_validation_nll_absolute_error": 0.0
+        }
+      },
+      "full_vs_logistic": {
+        "logistic_minus_full_test_nll": 6.198582713001777e-05,
+        "logistic_minus_full_test_rmse": 0.0029640361516851746,
+        "full_to_logistic_fit_time_ratio": 866.131506838604,
+        "first_full_step_at_logistic_selected_validation_nll": 8,
+        "matched_quality_wall_time_measured": false
+      }
+    }
+  ],
+  "aggregate": {
+    "full_polygon": {
+      "mean_test_expected_nll": 0.6773462711662401,
+      "mean_seed_test_risk_rmse": 0.004596278235959893,
+      "pooled_test_risk_rmse": 0.004724561792901375,
+      "mean_fit_wall_seconds": 100.13025124399974,
+      "total_fit_wall_seconds": 300.3907537319992,
+      "selection_steps": [
+        63,
+        24,
+        39
+      ],
+      "maximum_recorded_refinement_error": 5.0182080713057076e-14
+    },
+    "endpoint_chord": {
+      "mean_test_expected_nll": 0.6818533260837168,
+      "mean_seed_test_risk_rmse": 0.04692047519035533,
+      "pooled_test_risk_rmse": 0.04695465664683248,
+      "mean_fit_wall_seconds": 1.1185749246663665,
+      "total_fit_wall_seconds": 3.3557247739991,
+      "selection_steps": [
+        23,
+        19,
+        35
+      ],
+      "maximum_recorded_refinement_error": 3.3306690738754696e-16
+    },
+    "frozen_boundary": {
+      "mean_test_expected_nll": 0.692748623747084,
+      "mean_seed_test_risk_rmse": 0.08724259472754711,
+      "pooled_test_risk_rmse": 0.08725492939864733,
+      "mean_fit_wall_seconds": 0.0,
+      "total_fit_wall_seconds": 0.0,
+      "selection_steps": [
+        null,
+        null,
+        null
+      ],
+      "maximum_recorded_refinement_error": null
+    },
+    "logistic_features": {
+      "mean_test_expected_nll": 0.6774035662692339,
+      "mean_seed_test_risk_rmse": 0.0070220597036978,
+      "pooled_test_risk_rmse": 0.007072545512742013,
+      "mean_fit_wall_seconds": 0.14015597733335503,
+      "total_fit_wall_seconds": 0.42046793200006505,
+      "selection_steps": [
+        80,
+        93,
+        73
+      ],
+      "maximum_recorded_refinement_error": null
+    },
+    "all": {
+      "model_runs": 12,
+      "fitted_runs": 9,
+      "distinct_covariate_rows_all_seeds": 1344,
+      "maximum_nll_recompute_error": 1.1102230246251565e-16,
+      "maximum_rmse_recompute_error": 6.938893903907228e-18,
+      "runner_measured_wall_seconds": 339.96702323499994,
+      "wall_scope": "Includes warmup, data generation/write, fit, evaluation and refinement from the main timer; excludes module import and earlier source/start-record setup.",
+      "max_prediction_refinement_scope": "Copied from the existing formal run; no quadrature replay performed during this audit."
+    }
+  }
+}

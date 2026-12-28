@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.learn-r1-plan.sources.v1",
+  "date": "2026-12-23",
+  "retrieval_status": "web primary sources and actual complete Pocket source reads; no experiment",
+  "web_sources": [
+    {
+      "title": "Vectorized instructive signals in cortical dendrites",
+      "url": "https://www.nature.com/articles/s41586-026-10190-7",
+      "doi": "10.1038/s41586-026-10190-7",
+      "published": "2026-02-25",
+      "web_ref": "turn288857305search2",
+      "primary": true,
+      "used_for": "causal-role teaching signals and direction/assignment ablation; no system-level RSI inference"
+    },
+    {
+      "title": "Model-agnostic linear-memory online learning in spiking neural networks",
+      "url": "https://www.nature.com/articles/s41467-026-68453-w",
+      "doi": "10.1038/s41467-026-68453-w",
+      "published": "2026-01-19",
+      "web_ref": "turn288857305search0",
+      "primary": true,
+      "used_for": "online trace/compiler mechanism, bounded scope"
+    },
+    {
+      "title": "D-RTRL: parameter-dimensional online traces",
+      "url": "https://brainx.chaobrain.com/braintrace/tutorials/drtrl.html",
+      "web_ref": "turn787613416view0",
+      "primary": true,
+      "used_for": "explicit diagonal/block approximation and lack of universal BPTT equality"
+    },
+    {
+      "title": "Theoretical frameworks for credit assignment via behavioral timescale synaptic plasticity",
+      "url": "https://www.nature.com/articles/s41467-026-79000-y",
+      "doi": "10.1038/s41467-026-79000-y",
+      "published": "2026-11-14",
+      "version_observed": "peer-reviewed accepted article in early publication; subject to edits",
+      "web_ref": "turn288857305search1",
+      "primary": true,
+      "used_for": "temporal traces/plateau hypotheses and stated depth/recurrence limitation"
+    },
+    {
+      "title": "Backpropagation through space, time and the brain",
+      "url": "https://www.nature.com/articles/s41467-025-66666-z",
+      "doi": "10.1038/s41467-025-66666-z",
+      "published_online": "2025-12-26",
+      "volume_year": 2026,
+      "web_ref": "turn787613416view1",
+      "primary": true,
+      "used_for": "GLE is online approximate credit/gradient framework, not universal gradient-free learning"
+    },
+    {
+      "title": "A solution to the learning dilemma for recurrent networks of spiking neurons",
+      "url": "https://www.nature.com/articles/s41467-020-17236-y",
+      "doi": "10.1038/s41467-020-17236-y",
+      "published": "2020-07-17",
+      "web_ref": "turn353786724search0",
+      "related_primary_ref": "turn353786724search7",
+      "primary": true,
+      "used_for": "eligibility multiplied by learning signal; full future signal unavailable locally in general"
+    },
+    {
+      "title": "Human Activity Recognition Using Smartphones",
+      "url": "https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones",
+      "doi": "10.24432/C54S4K",
+      "web_ref": "turn787613416view2",
+      "primary": true,
+      "used_for": "official 30-subject 50Hz 128-sample 50%-overlap, subject partition and raw sensor role",
+      "archive_downloaded": false,
+      "archive_sha256": null
+    },
+    {
+      "title": "SciPy lsq_linear official documentation",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.lsq_linear.html",
+      "web_ref": "turn353786724search1",
+      "primary": true,
+      "used_for": "bounded convex least-squares baseline; final package pin still required"
+    }
+  ],
+  "complete_remote_source_reads": [
+    {
+      "path": "/home/alex/work/cell-fcf2-composite-readset-20261223/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b",
+      "size": 16517,
+      "version": "66306:54314925:16517:1798034266714202459:1798034266714202459"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-composite-readset-20261223/codex-rs/hepta-neuron/src/sparse.rs",
+      "sha256": "77ff81b7d618b6318665d87d3ff6fd284013a6e252420deb84fe2fc9dc783a4e",
+      "size": 19969,
+      "version": "66306:54575560:19969:1798045507906671514:1798045507906671514"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-composite-readset-20261223/codex-rs/hepta-neuron/src/cell_types.rs",
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "size": 12226,
+      "version": "66306:54575506:12226:1798034266749173527:1798034266749173527"
+    }
+  ],
+  "r1_draft_observation": {
+    "paths": [
+      "joint-parameter-closure-design/R1_FIELD_CONTRACT_V1.md",
+      "joint-parameter-closure-design/DESIGN_ZH.md",
+      "cell-parameter-reader/codex-rs/hepta-infer-worker-host/src/sequence_parameter_reader_v1.rs",
+      "cell-parameter-reader/codex-rs/hepta-agentd/tests/sequence_parameters.rs",
+      "cell-parameter-reader/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs"
+    ],
+    "read_in_local_tools_before_offline": true,
+    "final_source_manifest": null,
+    "published_r1_commit": null,
+    "execution_status": "sibling reports 17 changed source/10 tests draft, no execution; not adopted as final source pin"
+  },
+  "published_composite": {
+    "commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+    "tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
+    "source": "root publication/ref readback message; R1 is separate"
+  }
+}

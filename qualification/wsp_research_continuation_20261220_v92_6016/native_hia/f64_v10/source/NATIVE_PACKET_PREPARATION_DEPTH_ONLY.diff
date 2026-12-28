@@ -1,0 +1,23 @@
+--- preparation-v1-failed-before-write
++++ preparation-v2-exact-depth8-source-closure
+@@ -181,9 +181,9 @@
+     stager = ''.join(lines)
+     subdirs = sorted({str(parent) for name in entries for parent in Path(name).parents if str(parent) != '.'},
+                      key=lambda x:(len(Path(x).parts),x))
+-    assert max(len(Path(name).parts) for name in entries) <= 5
++    assert max(len(Path(name).parts) for name in entries) <= 8
+     a=" if Path(name).is_absolute() or '..' in parts or len(parts)>2:raise RuntimeError('source member path')"
+-    b=" if Path(name).is_absolute() or '..' in parts or len(parts)>5:raise RuntimeError('source member path')"
++    b=" if Path(name).is_absolute() or '..' in parts or len(parts)>8:raise RuntimeError('source member path')"
+     assert stager.count(a)==1;stager=stager.replace(a,b)
+     a="(ROOT/'candidate').mkdir(mode=0o700)\n(ROOT/'inputs').mkdir(mode=0o700)"
+     b='SUBDIRS='+repr(subdirs)+'\nfor name in SUBDIRS:(ROOT/name).mkdir(mode=0o700)'
+@@ -221,7 +221,7 @@
+         'staged_files': {name:pin(raw) for name,raw in sorted(entries.items())},
+         'staged_file_count': len(entries), 'aggregate_staged_bytes': sum(map(len,entries.values())),
+         'same_original_stage_aggregate_byte_limit': 1048576,
+-        'new_directory_depth_limit_for_fixed_retained_sources': 5,
++        'new_directory_depth_limit_for_fixed_retained_sources': 8,
+         'immutable_original_F64_program': pin(entries['candidate/word_patch.hepta']),
+         'parameters': {'forward_full_words':147,'inverse_full_words':147,'parameter_native_pages':2,
+                        'full_parent':scope['parent_sha256'],'full_candidate':scope['candidate_sha256']},

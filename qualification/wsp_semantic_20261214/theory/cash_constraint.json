@@ -1,0 +1,148 @@
+{
+  "models": [
+    {
+      "objective": "bounded_instant",
+      "initial": {
+        "0": "1"
+      },
+      "cash_floor": "0",
+      "scope": "declared finite fitted law only; this is not an out-of-sample profitability claim",
+      "ndu_only": {
+        "utility": "253/320",
+        "utility_decimal": 0.790625,
+        "cash": "-3/20",
+        "cash_decimal": -0.15,
+        "states": 9,
+        "policy_sha256": "272d863114d75585e4763f30290e28b6790a7fae35b1436f8a339f4a6231dbad",
+        "utility_weight": "1",
+        "cash_weight": "0",
+        "tie": "cash_high"
+      },
+      "oracle_calls": 4,
+      "maximum_cash": {
+        "utility": "0",
+        "utility_decimal": 0.0,
+        "cash": "0",
+        "cash_decimal": 0.0,
+        "states": 9,
+        "policy_sha256": "e14d6920796c2d288d8bb9261d5db3f8a9d119a6c3fb1a7b095571c201f34055",
+        "utility_weight": "0",
+        "cash_weight": "1",
+        "tie": "utility_high"
+      },
+      "status": "exact_optimum",
+      "constrained_utility": "0",
+      "constrained_cash": "0",
+      "dual_lambda": "253/48",
+      "dual_upper_bound": "0",
+      "mixture": [
+        {
+          "probability": "1",
+          "policy": {
+            "utility": "0",
+            "utility_decimal": 0.0,
+            "cash": "0",
+            "cash_decimal": 0.0,
+            "states": 9,
+            "policy_sha256": "fc518b58de2757ba7b8afeb5a33d8886b9148f3d08b9def794955322e4217483",
+            "utility_weight": "1",
+            "cash_weight": "253/48",
+            "tie": "cash_high"
+          }
+        }
+      ],
+      "search": [
+        {
+          "lambda_exact": "253/48",
+          "dual_upper_bound": "0",
+          "cash_low": "-3/20",
+          "cash_high": "0"
+        }
+      ],
+      "name": "legal_symmetric_negative_cash",
+      "conditional_cash": {
+        "max_conditional_trade_mean": "-1/10",
+        "witness": {
+          "t": 1,
+          "cell": 0,
+          "action": 1
+        },
+        "positive_cost_margin": "1/10"
+      },
+      "midpoint_constraint": {
+        "objective": "bounded_instant",
+        "initial": {
+          "0": "1"
+        },
+        "cash_floor": "-3/40",
+        "scope": "declared finite fitted law only; this is not an out-of-sample profitability claim",
+        "ndu_only": {
+          "utility": "253/320",
+          "utility_decimal": 0.790625,
+          "cash": "-3/20",
+          "cash_decimal": -0.15,
+          "states": 9,
+          "policy_sha256": "272d863114d75585e4763f30290e28b6790a7fae35b1436f8a339f4a6231dbad",
+          "utility_weight": "1",
+          "cash_weight": "0",
+          "tie": "cash_high"
+        },
+        "oracle_calls": 4,
+        "maximum_cash": {
+          "utility": "0",
+          "utility_decimal": 0.0,
+          "cash": "0",
+          "cash_decimal": 0.0,
+          "states": 9,
+          "policy_sha256": "e14d6920796c2d288d8bb9261d5db3f8a9d119a6c3fb1a7b095571c201f34055",
+          "utility_weight": "0",
+          "cash_weight": "1",
+          "tie": "utility_high"
+        },
+        "status": "exact_optimum",
+        "constrained_utility": "253/640",
+        "constrained_cash": "-3/40",
+        "dual_lambda": "253/48",
+        "dual_upper_bound": "253/640",
+        "mixture": [
+          {
+            "probability": "1/2",
+            "policy": {
+              "utility": "253/320",
+              "utility_decimal": 0.790625,
+              "cash": "-3/20",
+              "cash_decimal": -0.15,
+              "states": 9,
+              "policy_sha256": "272d863114d75585e4763f30290e28b6790a7fae35b1436f8a339f4a6231dbad",
+              "utility_weight": "1",
+              "cash_weight": "253/48",
+              "tie": "cash_low"
+            }
+          },
+          {
+            "probability": "1/2",
+            "policy": {
+              "utility": "0",
+              "utility_decimal": 0.0,
+              "cash": "0",
+              "cash_decimal": 0.0,
+              "states": 9,
+              "policy_sha256": "fc518b58de2757ba7b8afeb5a33d8886b9148f3d08b9def794955322e4217483",
+              "utility_weight": "1",
+              "cash_weight": "253/48",
+              "tie": "cash_high"
+            }
+          }
+        ],
+        "search": [
+          {
+            "lambda_exact": "253/48",
+            "dual_upper_bound": "253/640",
+            "cash_low": "-3/20",
+            "cash_high": "0"
+          }
+        ]
+      }
+    }
+  ]
+}

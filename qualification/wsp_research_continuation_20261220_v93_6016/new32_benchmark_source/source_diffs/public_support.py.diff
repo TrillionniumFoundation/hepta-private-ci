@@ -1,0 +1,11 @@
+--- D8/public_support.py
++++ new32/public_support.py
+@@ -43,7 +43,7 @@
+ 
+ class Limits:
+     def __init__(self, created_monotonic, phase):
+-        require(phase in ("A", "B", "D"), "phase_deadline_contract")
++        require(phase in ("A", "B", "D", "H"), "phase_deadline_contract")
+         self.start, self.phase, self.restoring = created_monotonic, "initialization", False
+         self.work_cap, self.cleanup_cap = (250, 280) if phase == "A" else (530, 580)
+     def check(self):

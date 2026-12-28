@@ -20,19 +20,23 @@ mod export;
 mod history;
 #[path = "cell_inference_clock_journal_tests.rs"]
 mod inference_clock;
+#[path = "cell_mem_journal_tests.rs"]
+mod memory;
 #[path = "cell_queue_cost_journal_tests.rs"]
 mod queue_cost;
 #[path = "cell_journal_readback_tests.rs"]
 mod readback;
 #[path = "cell_representation_journal_tests.rs"]
 mod representation;
+#[path = "cell_journal_transition_tests.rs"]
+mod transition;
 
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
-struct Fixture(PathBuf);
+pub(super) struct Fixture(pub(super) PathBuf);
 
 impl Fixture {
-    fn new() -> Self {
+    pub(super) fn new() -> Self {
         let serial = NEXT.fetch_add(1, Ordering::Relaxed);
         let root = std::env::temp_dir().join(format!(
             "hepta-cell-journal-{}-{serial}",
@@ -42,7 +46,7 @@ impl Fixture {
         Self(root)
     }
 
-    fn file(&self, name: &str) -> File {
+    pub(super) fn file(&self, name: &str) -> File {
         checked(
             OpenOptions::new()
                 .read(true)
@@ -53,7 +57,7 @@ impl Fixture {
         )
     }
 
-    fn witness(&self) -> FileAnchorWitnessStore {
+    pub(super) fn witness(&self) -> FileAnchorWitnessStore {
         checked(FileAnchorWitnessStore::open(
             self.file("witness"),
             JournalScope {
@@ -93,7 +97,7 @@ fn specs() -> Vec<CellJournalPartitionV1> {
         .collect()
 }
 
-fn journal_bytes<W: AnchorWitnessStore>(journal: &mut CellOwnerJournalV1<W>) -> Vec<u8> {
+pub(super) fn journal_bytes<W: AnchorWitnessStore>(journal: &mut CellOwnerJournalV1<W>) -> Vec<u8> {
     let position = checked(journal.file.stream_position());
     checked(journal.file.rewind());
     let mut bytes = Vec::new();
@@ -269,9 +273,9 @@ fn shared_file_recovers_independent_checkpoints_and_exact_policy_receipts() {
     ));
 }
 
-struct FailOnce<W> {
-    inner: W,
-    fail: Arc<AtomicBool>,
+pub(super) struct FailOnce<W> {
+    pub(super) inner: W,
+    pub(super) fail: Arc<AtomicBool>,
 }
 
 impl<W: AnchorWitnessStore> AnchorWitnessStore for FailOnce<W> {

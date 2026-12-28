@@ -1,0 +1,43 @@
+{
+  "schema": "pft.precision-independent-local-checks.v1",
+  "passed": true,
+  "source_pins": {
+    "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/full_parameter_inverse/precision_diagnostic/diagnostic_math.py": "2bab6e3b72a17f1e2efaf040c02cf022fd02e5814c40a1f2d716a1199893233b",
+    "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/full_parameter_inverse/precision_diagnostic/diagnose_modes.py": "fd23d0068c9d0a39972a62fcceef9e3aae004bb9e7d81b0978a70eca91c600cc",
+    "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/full_parameter_inverse/inverse_math.py": "0625c242acf8362330483adc72bc03862c760e909e96a50ab76f52fa1828c7eb",
+    "/workspace/scratch/53fa14228509/repo/research/pft_boundary_solver_20261214/continuation_20261219/full_parameter_inverse/precision_diagnostic/PROTOCOL.json": "aff9a62298337f1feb5d99d9dfdbc3a7d0c78d0ae7c09aa156a4df84e1e81a8f"
+  },
+  "checks": [
+    "actual asymmetric RN32 installations: corrected even term equals independent analytic quadratic remainder",
+    "nonconstant mode offset: same-mode and cross-mode algebra independently checked",
+    "actual diagnostic orchestration with synthetic model/probe: 18 forwards, 36 prompts, 4608 token visits and same-state grad/inference pairs",
+    "unavailable mock JVP does not trigger fallback, preserves fixed 18 observations and remains incomplete",
+    "candidate inference failure propagates, writes partial result, restores mock parameter/buffer/flag state"
+  ],
+  "flows": [
+    {
+      "mode": "success",
+      "ordinary_forwards_started": 18,
+      "status": "completed",
+      "parent_restored": true
+    },
+    {
+      "mode": "jvp_unavailable",
+      "ordinary_forwards_started": 18,
+      "status": "observations_complete_JVP_unavailable",
+      "parent_restored": true
+    },
+    {
+      "mode": "forward_failure",
+      "ordinary_forwards_started": 6,
+      "status": "failed",
+      "parent_restored": true
+    }
+  ],
+  "real_torch_imported": false,
+  "real_model_or_private_input_loaded": false,
+  "remote_execution": false,
+  "jvp_api_qualified": false,
+  "scope": "independent analytic F32-asymmetry examples plus actual core orchestration under explicit mocks",
+  "wall_seconds": 0.21261571499780985
+}

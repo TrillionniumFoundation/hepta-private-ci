@@ -1,0 +1,101 @@
+72213: 2026-12-24T01:08:39.0387900Z ---- neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation stdout ----
+72214: 2026-12-24T01:08:39.0388292Z 
+72215: 2026-12-24T01:08:39.0393987Z thread 'neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation' (11492) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_failure_tests.rs:138:63:
+72216: 2026-12-24T01:08:39.0395007Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+72217: 2026-12-24T01:08:39.0395728Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+72218: 2026-12-24T01:08:39.0396042Z 
+72219: 2026-12-24T01:08:39.0396404Z ---- neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success stdout ----
+72220: 2026-12-24T01:08:39.0396837Z 
+72221: 2026-12-24T01:08:39.0397388Z thread 'neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success' (7252) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_tests.rs:277:38:
+72222: 2026-12-24T01:08:39.0398381Z partial trailing frame: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+72223: 2026-12-24T01:08:39.0398949Z 
+72224: 2026-12-24T01:08:39.0399305Z ---- neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt stdout ----
+72225: 2026-12-24T01:08:39.0399773Z 
+72226: 2026-12-24T01:08:39.0400355Z thread 'neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt' (11008) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_failure_tests.rs:112:70:
+72227: 2026-12-24T01:08:39.0401304Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+72228: 2026-12-24T01:08:39.0401689Z 
+72229: 2026-12-24T01:08:39.0402016Z ---- neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release stdout ----
+72230: 2026-12-24T01:08:39.0402414Z 
+72231: 2026-12-24T01:08:39.0402961Z thread 'neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release' (1608) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_tests.rs:322:63:
+72232: 2026-12-24T01:08:39.0403880Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+72233: 2026-12-24T01:08:39.0404267Z 
+72234: 2026-12-24T01:08:39.0404704Z ---- neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values stdout ----
+72235: 2026-12-24T01:08:39.0405164Z 
+72236: 2026-12-24T01:08:39.0406348Z thread 'neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values' (716) panicked at hepta-infer-worker-host/src\neuron_feature_sequence_integration_tests.rs:219:68:
+72237: 2026-12-24T01:08:39.0407396Z control bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+72238: 2026-12-24T01:08:39.0407805Z 
+72239: 2026-12-24T01:08:39.0407808Z 
+72240: 2026-12-24T01:08:39.0407862Z failures:
+72241: 2026-12-24T01:08:39.0408251Z     neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success
+72242: 2026-12-24T01:08:39.0408896Z     neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation
+72243: 2026-12-24T01:08:39.0409528Z     neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt
+72245: 2026-12-24T01:08:39.0410960Z     neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release
+72246: 2026-12-24T01:08:39.0411317Z 
+72247: 2026-12-24T01:08:39.0411524Z test result: FAILED. 68 passed; 5 failed; 0 ignored; 0 measured; 75 filtered out; finished in 26.93s
+72248: 2026-12-24T01:08:39.0411795Z 
+72249: 2026-12-24T01:08:39.0411886Z ================================================================================
+72250: 2026-12-24T01:08:40.1043587Z [3,788 / 3,789] 123 / 169 tests, 1 failed; Testing //codex-rs/exec:exec-all-test (shard 1 of 8); 379s local, remote-cache
+72251: 2026-12-24T01:08:41.8758450Z WARNING: Uploading BEP referenced local file: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact
+72252: 2026-12-24T01:08:41.8759519Z com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact
+72253: 2026-12-24T01:08:41.8760488Z 	at com.google.devtools.build.lib.remote.GoogleChannelConnectionFactory$1.onFailure(GoogleChannelConnectionFactory.java:163)
+72470: 2026-12-24T01:09:10.3917922Z ---- suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt stdout ----
+72471: 2026-12-24T01:09:10.3918199Z 
+72472: 2026-12-24T01:09:10.3918657Z thread 'suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt' (9792) panicked at external/rules_rs++crate+crates__wiremock-0.6.5/src\mock_server\exposed_server.rs:367:17:
+72473: 2026-12-24T01:09:10.3919254Z Verifications failed:
+72474: 2026-12-24T01:09:10.3919409Z - Mock #0.
+72475: 2026-12-24T01:09:10.3919590Z 	Expected range of matching incoming requests: == 2
+72476: 2026-12-24T01:09:10.3919830Z 	Number of matched incoming requests: 1
+72477: 2026-12-24T01:09:10.3919967Z 
+72478: 2026-12-24T01:09:10.3920029Z Received requests:
+72644: 2026-12-24T01:09:10.4381488Z     suite::resume::exec_fork_creates_distinct_threads_with_and_without_a_prompt
+72645: 2026-12-24T01:09:10.4381712Z 
+72646: 2026-12-24T01:09:10.4381916Z test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 79.32s
+72647: 2026-12-24T01:09:10.4382181Z 
+72648: 2026-12-24T01:09:10.4382275Z ================================================================================
+72649: 2026-12-24T01:09:12.1211291Z [3,789 / 3,790] 124 / 169 tests, 1 failed; Testing //codex-rs/cli:cli-sandbox_cloud_config-test; 1s remote-cache
+72650: 2026-12-24T01:09:13.4749619Z WARNING: Uploading BEP referenced local file: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact
+72651: 2026-12-24T01:09:13.4751457Z com.google.devtools.build.lib.remote.common.RemoteExecutionCapabilitiesException: io.grpc.StatusRuntimeException: UNAVAILABLE: there was an issue with your request - please contact support at https://buildbuddy.io/contact
+72652: 2026-12-24T01:09:13.4753054Z 	at com.google.devtools.build.lib.remote.GoogleChannelConnectionFactory$1.onFailure(GoogleChannelConnectionFactory.java:163)
+73651: 2026-12-24T01:09:32.7956285Z ---- neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation stdout ----
+73652: 2026-12-24T01:09:32.7956731Z 
+73653: 2026-12-24T01:09:32.7957292Z thread 'neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation' (11492) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_failure_tests.rs:138:63:
+73654: 2026-12-24T01:09:32.7958305Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+73655: 2026-12-24T01:09:32.7958841Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+73656: 2026-12-24T01:09:32.7959083Z 
+73657: 2026-12-24T01:09:32.7966901Z ---- neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success stdout ----
+73658: 2026-12-24T01:09:32.7967422Z 
+73659: 2026-12-24T01:09:32.7968002Z thread 'neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success' (7252) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_tests.rs:277:38:
+73660: 2026-12-24T01:09:32.7969013Z partial trailing frame: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+73661: 2026-12-24T01:09:32.7969455Z 
+73662: 2026-12-24T01:09:32.7969919Z ---- neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt stdout ----
+73663: 2026-12-24T01:09:32.7970339Z 
+73664: 2026-12-24T01:09:32.7970926Z thread 'neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt' (11008) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_failure_tests.rs:112:70:
+73665: 2026-12-24T01:09:32.7972127Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+73666: 2026-12-24T01:09:32.7972525Z 
+73667: 2026-12-24T01:09:32.7972859Z ---- neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release stdout ----
+73668: 2026-12-24T01:09:32.7973259Z 
+73669: 2026-12-24T01:09:32.7973821Z thread 'neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release' (1608) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_tests.rs:322:63:
+73670: 2026-12-24T01:09:32.7974755Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+73671: 2026-12-24T01:09:32.7975279Z 
+73672: 2026-12-24T01:09:32.7975678Z ---- neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values stdout ----
+73673: 2026-12-24T01:09:32.7976150Z 
+73674: 2026-12-24T01:09:32.7976782Z thread 'neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values' (716) panicked at hepta-infer-worker-host/src\neuron_feature_sequence_integration_tests.rs:219:68:
+73675: 2026-12-24T01:09:32.7977808Z control bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+73676: 2026-12-24T01:09:32.7978222Z 
+73677: 2026-12-24T01:09:32.7978225Z 
+73678: 2026-12-24T01:09:32.7978282Z failures:
+73679: 2026-12-24T01:09:32.7978679Z     neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success
+73680: 2026-12-24T01:09:32.7979321Z     neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation
+73681: 2026-12-24T01:09:32.7979958Z     neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt
+73683: 2026-12-24T01:09:32.7981492Z     neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release
+73684: 2026-12-24T01:09:32.7982181Z 
+73685: 2026-12-24T01:09:32.7982517Z test result: FAILED. 68 passed; 5 failed; 0 ignored; 0 measured; 75 filtered out; finished in 26.93s
+73686: 2026-12-24T01:09:32.7982966Z 
+73687: 2026-12-24T01:09:32.7983323Z ##[endgroup]
+73688: 2026-12-24T01:09:32.8697292Z ##[error]Process completed with exit code 3.
+73689: 2026-12-24T01:09:32.9705990Z ##[group]Run ./.github/scripts/report-windows-loader-faults.ps1
+73690: 2026-12-24T01:09:32.9708296Z [36;1m./.github/scripts/report-windows-loader-faults.ps1[0m
+73691: 2026-12-24T01:09:32.9708625Z [36;1m./.github/scripts/probe-windows-fs-helper-loader.ps1[0m
+73692: 2026-12-24T01:09:32.9817197Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+73693: 2026-12-24T01:09:32.9817523Z env:
+73694: 2026-12-24T01:09:32.9817669Z   CI_BUILD_ROOT: D:

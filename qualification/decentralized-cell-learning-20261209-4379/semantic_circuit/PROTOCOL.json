@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.semantic-circuit.freeze.v1",
+  "frozen_at_utc": "2026-12-10T08:04:10.682718+00:00",
+  "input_sha256": "f2747bda8f716d4ad374aa83b16dbbefb97dfc6efb93cfc391a3faa6399b77c1",
+  "input_member": "../action_edit/study_artifacts.tar.xz : frozen_inputs/dataset.json",
+  "code_sha256": {
+    "evaluate.py": "63b962a0f98400be8834dc64e25078eaf148319b613ca7ea48ee84cca6b5bd7c",
+    "slots.py": "53295b1c5c9d7b64e35b02f43106a77f603bb5d34372cea674369acdd6dd3591"
+  },
+  "arms": [
+    "whole contract retrieval based on normalized patch semantics",
+    "factorized separate slots",
+    "factorized shared interval endpoint notion"
+  ],
+  "fit": "8 historical observed entry states; 32 OFFLINE counterfactual patch probes using only already public tests, not within six-action original rollout. Exactly one all-pass option admits one label; other rows skipped. Three count rules use identical admitted pairs.",
+  "evaluation": "8 already exposed historical select states; selectors receive only contract and patch texts. One choice or abstention. Seal all 24 choices before public grading. Never use select test outputs, hidden scores, task family fields, prior expert grades or patch position as model inputs.",
+  "predeclared_controls": "All 24 permutations per select source per arm, exact active-weight equality under removal of each admitted fit source vs fresh rebuilding, count changes on exposed choices. No retuning.",
+  "interpretation": "Engineered grammar and three proposed topologies; public diagnostics not external user imitation, official tasks, independent generalization or self-organization. Supplied Python templates interpreted, pinned SQL in local SQLite memory.",
+  "executions": 1,
+  "new_user_tasks": 0,
+  "new_native_executions": 0,
+  "new_teacher_calls": 0,
+  "hidden_grade_calls": 0,
+  "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.root.directional-functional-v3.admission.v1",
+  "admitted": true,
+  "root_review": "Full method and exact regenerated V2-to-V3 driver/checker diffs read; all protocol fields parsed; whole original 27 input packet members preserved and checked; prior V5 build independently qualified. No science run by this admission.",
+  "pins": [
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/METHOD_FOR_REVIEW_ZH.md",
+      "bytes": 11115,
+      "sha256": "24ad6ce425a156e92effa2d0bd464f483547f0fc0bd474218ea8ed7fffb800cf"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/PROTOCOL_FROZEN.json",
+      "bytes": 17883,
+      "sha256": "832b4de5beef3b3f9282ca75e0dbb2fcdd5d76c3436a8a9ba9a8dbce47d5ca34"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/REQUEST_FROZEN.json",
+      "bytes": 723,
+      "sha256": "ee749e57eab39e347748b790b0524ddc44dc824f7a9daacc4933a6179426e908"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/run_functional_once.py",
+      "bytes": 21696,
+      "sha256": "d9cb41e5b46ae55e9b770295ca8a6256d78de34f803fdef5a3b7134695127c9f"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/saved_output_check.py",
+      "bytes": 19950,
+      "sha256": "242fc6cb68be535a331a3e2e1e18f758be230ad21a2d5311b4b59142e5dd5817"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/FIXTURE_FROZEN.json",
+      "bytes": 8418,
+      "sha256": "17bee0193ecc241c1875d9cc3ebc1c9e0ec8f7294541f30168b8ff4350f98648"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/DRIVER_V2_TO_V3.patch",
+      "bytes": 3891,
+      "sha256": "269f423755841af0e749a85b09fde30937b6cb6904c1d188f71f3e9a74578c44"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/SAVED_CHECK_V2_TO_V3.patch",
+      "bytes": 6440,
+      "sha256": "530d886f120df261ce5c2195d873a30aadd6764cac4ac68e535e4653968642e1"
+    },
+    {
+      "path": "/home/agent/wsp601614-hia-reconcile-20261221-v1/functional_preparation_v3/REMOTE_STAGE_AND_PREFLIGHT.json",
+      "bytes": 10953,
+      "sha256": "e21d674f3931c47c2d6985265605ab0cb916ff7a860408b51d83240230c4df2c"
+    }
+  ],
+  "request": {
+    "args": [
+      "-I",
+      "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-test-path-fix-20261221-v1/run_functional_once_v3.py",
+      "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-test-path-fix-20261221-v1/FUNCTIONAL_PROTOCOL_V3.json",
+      "832b4de5beef3b3f9282ca75e0dbb2fcdd5d76c3436a8a9ba9a8dbce47d5ca34"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/.local/state/hepta-research/wsp601614-real24-value-owner-test-path-fix-20261221-v1",
+    "executable": "/usr/bin/python3.12",
+    "host": "desktop",
+    "idempotency_key": "wsp601614-real24-value-owner-directional-native-test-20261221-v1",
+    "memory_max_bytes": 1073741824,
+    "nice": 10,
+    "timeout_seconds": 100
+  },
+  "unchanged_prior_budget": {
+    "CPUQuota_percent": 100,
+    "archive_bytes": 25165824,
+    "artifact_files": 510,
+    "artifact_total_bytes": 14680064,
+    "child": 1,
+    "child_AS_bytes": 1073741824,
+    "child_CPU_soft_hard": [
+      30,
+      31
+    ],
+    "child_file_bytes": 1048576,
+    "child_wall_seconds": 60,
+    "collection_raw_bytes": 20971520,
+    "driver_alarm_seconds": 90,
+    "genuine_forward": 3,
+    "genuine_inverse": 2,
+    "native_intents": 6,
+    "native_patch": 5,
+    "outer_seconds": 100,
+    "sampled_and_final_cgroup_CPU_gate_seconds": 40,
+    "stream_bytes_each": 1048576,
+    "synthetic_unreturned": 1,
+    "systemd_MemoryMax_bytes": 1073741824,
+    "value_native_reference_Actor_DP_training_Cargo": 0
+  },
+  "new_direction_metadata": {
+    "cases": 22,
+    "accept": 6,
+    "refuse": 16
+  },
+  "expected_if_success": {
+    "new_forward": 3,
+    "new_inverse": 2,
+    "prior_failed_attempt_real_patches": 2,
+    "cumulative_patches_only_if_new_five_pass": 7,
+    "synthetic_unreturned_inverse": 1
+  },
+  "not_exercised": [
+    "original24 value graph native replay",
+    "Actor",
+    "DP",
+    "model quality training",
+    "MCP transport",
+    "actual process crash",
+    "production activation"
+  ],
+  "new_scientific_calls_by_review": 0,
+  "no_automatic_retry": true
+}

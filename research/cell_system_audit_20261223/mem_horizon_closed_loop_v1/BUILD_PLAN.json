@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.cell.mem-horizon.build-plan.v1",
+  "status": "NOT_EXECUTED",
+  "base_ref": "ef28ec33229ae57aeae60a04e986197756711277",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "isolation": "new task-owned worktree; do not use another active Rust target or modify baseline production files",
+  "toolchain": "1.96.0",
+  "commands_after_static_GO": [
+    "rustc +1.96.0 --version --verbose",
+    "just test -p codex-hepta-neuron --example mem_horizon_loop",
+    "cargo +1.96.0 build --locked -p codex-hepta-neuron --example mem_horizon_loop"
+  ],
+  "command_environment": "the scoped just invocation must resolve rustc 1.96.0; pin and retain actual tool versions and argv",
+  "expected_unit_tests": [
+    "actual_grid_refuses_rounding_and_unpaired_validity",
+    "observer_uses_only_current_visible_pair_and_rejects_zero_mass",
+    "planner_gate_rejects_rebinding_and_modified_return_copies",
+    "original_clock_mapping_never_renews_during_ipc"
+  ],
+  "required_actual_receipt_fields": {
+    "source_manifest_sha256": "SHA256 of the frozen full SOURCE_MANIFEST_V1.json",
+    "base_ref": "actual checked-out base ref, equal to this plan",
+    "rustc_release": "actual release string; must be 1.96.0",
+    "binary_sha256": "actual ordinary example executable bytes",
+    "unit_tests_passed": "actual complete successful count, must be 4",
+    "source_files": "all seven Rust source SHA256 values from the actually built checkout",
+    "commands": "original command/exit/stdout/stderr receipts, including every first failure"
+  },
+  "no_dependency_changes": true,
+  "no_new_Rust_or_native_runs_yet": true,
+  "finalization": "after real native qualification: scoped just fix, then actual just fmt; retain any out-of-scope baseline changes and restore them exactly; do not test after fmt"
+}

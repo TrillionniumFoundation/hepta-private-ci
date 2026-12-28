@@ -325,7 +325,7 @@ async fn cell_learning_partial_composition_cannot_reenter_the_compatibility_path
     );
     let result = fixture
         .state
-        .start_canonical_intelligence(source.record())
+        .start_canonical_intelligence_for_fixture(source.record())
         .await;
     assert!(matches!(
         result,

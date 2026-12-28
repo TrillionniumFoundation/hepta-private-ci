@@ -1,0 +1,124 @@
+{
+  "certificate": {
+    "arithmetic": "Fraction on original binary64 coefficient words plus strict transcendental enclosures",
+    "dual_identity": "D=L(theta)-.5||gradient L(theta)||^2",
+    "dual_tie": "ascending exact constraint index after numeric multiplier value",
+    "dual_top_positive_multipliers": 512,
+    "gap_is_for": "only this frozen conservative fixed-witness trust-region QCQP",
+    "loose_or_missing_dual_does_not_imply_optimality": true,
+    "near_optimal_label_requires_gap_le": "1/100000000",
+    "require_all_primal_constraints_exact": true,
+    "require_reference_objective_not_exceeded": true,
+    "require_slsqp_success_before_actor": true
+  },
+  "compiler_qualification_sha256": "1b4f4ac2a06d45f217db4857452c2e5ba6d093eb991c6b1f1afa74262062530e",
+  "constraints": {
+    "clip_free_requirement": "|z0|+1<700",
+    "comparison": "witness only versus legal unsafe; all safe rivals may win",
+    "exact_certificate_uses_original_untightened_constraints": true,
+    "interval": {
+      "highest_taylor_degree": 32,
+      "integer_internal_bits": 128,
+      "omitted_tail_first_degree": 33,
+      "output_dyadic_bits": 96,
+      "range_reduced_argument_max": "1/8"
+    },
+    "margin_higher_unsafe_id": "0",
+    "margin_lower_unsafe_id": "1/1048576",
+    "numerical_only_score_guard": "1/68719476736",
+    "opposite_terminal_beta_magnitude": 2,
+    "order": "comparison rows: frozen group order and ascending unsafe; trust rho-d/rho+d per group; head radius last",
+    "remainder_coefficient": "1/10",
+    "tanh_center_domain": "|z0|<=64",
+    "trust_each_group": "|h dot (B-B_reference)|<=1"
+  },
+  "exit_rules": [
+    "reference not exact feasible: stop before solver",
+    "one solver process fails or times out: preserve partial; no retry",
+    "proposal failed success/primal/norm/objective check: preserve; no Actor",
+    "valid proposal: one complete design Actor plus both fixed law DAGs",
+    "any actual unsafe action or negative state value: reject candidate, preserve full observations",
+    "no new tuning/extra iterations/new witness/reseed after outcome"
+  ],
+  "fixed_root": "/tmp/wsp77_joint_curvature_v1",
+  "frozen_utc": "2026-12-17T18:24:36.251774+00:00",
+  "input_manifest_sha256": "09a0df74d84eda0a966d0a650a9720daade532ce6d2a0d473e929577e2cdd694",
+  "interval_qualification_sha256": "ca973828d47c412533955cedac11f19bf6dd3577e4cb6976ecc1cc1fbd7e854f",
+  "limits": {
+    "device": "local CPU fallback after parent-documented cloud failure",
+    "estimated_inputs_bytes": 11345640,
+    "estimated_total_new_outputs_max_bytes": 83886080,
+    "minimum_free_disk_bytes": 268435456,
+    "retry_or_restart": false,
+    "scientific_hard_wall_seconds": 300,
+    "scientific_timeout_scope": "external process-group SIGKILL covers main and worker",
+    "single_CPU_thread": true,
+    "target_RAM_bytes": 1073741824,
+    "worker_hard_wall_seconds": 180,
+    "worker_timeout_scope": "one worker process, no spawned descendants; kills all native threads"
+  },
+  "numeric_profile_sha256": "cded8d21f8b3a96f3c2735c6eec14e3c03e248b9e1db9bd7838f5991999661fb",
+  "objective": ".5*||head-parent_head||^2; fixed reference head warm start; no new witness selection",
+  "output_directory": "output",
+  "parameterization": {
+    "Belief": 49,
+    "Q": 147,
+    "W1": "charge column index3 fixed zero, no other W1 or b1 change",
+    "fixed_W1_norm": "reported separately; not included in head radius4",
+    "fixed_core": "all artifact fields except w2,b2 unchanged from reference",
+    "head_radius_squared": "16",
+    "total_head": 196
+  },
+  "parent_gzip_sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd",
+  "reference": "previously frozen closest_highest; all 8202 witnesses unchanged",
+  "reference_gzip_sha256": "b7a831c5cf7f0e76c0e4cbe87735ca7af134d35451d1aa9ebf9245cf94656870",
+  "request_id": "wsp77-joint-curvature-design33-20261217-v1",
+  "schema": "hepta-joint-curvature-design-once-v1",
+  "scope": {
+    "baseline": "frozen original parent actions; recompute exact graph values, no new parent Actor",
+    "forbidden": [
+      "old32test",
+      "Fresh128 inputs",
+      "Fresh128 results",
+      "new holdout"
+    ],
+    "groups": 8202,
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "new_seeds": 0,
+    "new_worlds": 0,
+    "phases": {
+      "old": 1,
+      "train": 16,
+      "validation": 16
+    },
+    "states": 13452,
+    "worlds": 33
+  },
+  "solver": {
+    "algorithm": "scipy.optimize.minimize SLSQP",
+    "fallback_solver": null,
+    "ftol": 1e-12,
+    "jacobian": "explicit analytic objective and constraints, no network backpropagation",
+    "max_calls": 1,
+    "maxiter": 200,
+    "parameter_grid": null,
+    "scipy": "1.17.0"
+  },
+  "source_manifest_sha256": "687245e227ddc1d5a3b488a3f58f2ecc858d408a206b1204f04f025630cda41f",
+  "verification": {
+    "both_law_allstate_nondecrease_required": true,
+    "formal_NDU_admission": false,
+    "freeze_complete_candidate_before_actor": true,
+    "full_safe_membership_required": true,
+    "max_DP_passes": 132,
+    "max_DP_state_updates": 53808,
+    "max_candidate_actor_calls": 13452,
+    "parent_actor_calls": 0,
+    "raw_actor": "unaltered original NumpyPolicy predict incl original MatMult,sigmoid,first-max",
+    "save_negative_results": true,
+    "test_selection_or_generalization_claim": false
+  }
+}

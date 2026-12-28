@@ -168,13 +168,13 @@ filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
 
-# The rolling-upgrade fixture serializes these two real fleets in-process.
-# Nextest gives each case its own process, so carry the same exclusion here.
+# Each scenario keeps its own fleet concurrent. Nextest runs the two scenarios
+# in separate processes, so their in-process semaphore cannot serialize them.
 [test-groups.hepta_agentd_rolling_fleet]
 max-threads = 1
 
 [[profile.default.overrides]]
-filter = 'binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & (test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers) | test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated))'
+filter = 'package(codex-hepta-agentd) & binary(=five_agent_rolling_upgrade)'
 test-group = 'hepta_agentd_rolling_fleet'
 
 # This one qualification deliberately waits for its original 60-second source

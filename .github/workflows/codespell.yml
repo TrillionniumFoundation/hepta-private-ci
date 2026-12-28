@@ -42,14 +42,23 @@ jobs:
             --require-hashes -r "$RUNNER_TEMP/codespell-requirements.txt"
       - name: Annotate locations with typos
         uses: codespell-project/codespell-problem-matcher@b80729f885d32f78a716c2f107b4db1025001c42 # v1.1.0
+      - name: Prepare exact reviewed spelling scope
+        id: reviewed-spelling
+        run: |
+          python3 -B scripts/hepta_codespell_reviewed.py \
+            --repo-root . \
+            --manifest scripts/codespell_reviewed.json \
+            --output-dir "$RUNNER_TEMP/_github_workflow/codespell-reviewed" \
+            --github-output "$GITHUB_OUTPUT"
       - name: Codespell
         shell: bash
         env:
           # Exact compressed archives and hash-bound fixture payloads are binary evidence.
-          CODESPELL_SKIP: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./qualification/rust_consolidation_20261209/context_lease_validation/complete-evidence.tar.gz.b64,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00003.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00004.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00005.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00008.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00019.bin,${{ steps.custody.outputs.skip }}
+          CODESPELL_SKIP: ./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704,./qualification/rust_consolidation_20261209/context_lease_validation/complete-evidence.tar.gz.b64,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00003.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00004.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00005.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00008.bin,./qualification/hcsn_implicit_control_20261208/ORIGINAL_CHECKPOINT.zip.parts/part-00019.bin,${{ steps.custody.outputs.skip }},${{ steps.reviewed-spelling.outputs.skip }}
         run: |
           "$RUNNER_TEMP/codespell-venv/bin/codespell" --count \
-            --ignore-words .codespellignore --skip "$CODESPELL_SKIP"
+            --ignore-words .codespellignore --skip "$CODESPELL_SKIP" \
+            . "$RUNNER_TEMP/_github_workflow/codespell-reviewed"
 
       - name: Verify original historical spelling evidence
         shell: bash

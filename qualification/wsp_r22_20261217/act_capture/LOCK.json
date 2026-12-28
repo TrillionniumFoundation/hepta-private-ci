@@ -1,0 +1,107 @@
+{
+  "schema": "wsp.r22.act.four-state-capture.v1",
+  "status": "FROZEN_BEFORE_MODEL_EXECUTION",
+  "purpose": "Factual capture of pooled token and ACT layer prefixes for the original four already-used training states. No fit, selection, new quality evaluation, or production application.",
+  "selection": {
+    "source": "Original pinned job.training_row_ids in unchanged order",
+    "available_rows": 32,
+    "indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "first4_ordered_ids_sha256": "0f5715e948be5370d364179e64c04c05a9b4635a26e32022fa2182c3e8579096",
+    "known_tokens": [
+      381,
+      843,
+      837,
+      842
+    ],
+    "horizon_seconds": 300,
+    "labels_emitted": false,
+    "independent_holdout": false
+  },
+  "pinned_input_sha256": {
+    "job": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5",
+    "dataset": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+    "features": "72aed869035adf187ae3e600908c6e413fd55e76f895691bcea735b2fa65e117",
+    "scorer_state": "f91d2098bfe95a2edd4f0b03bee8bb0dd5ca09ad4451f393cbea4b7930fea58d",
+    "snapshot4": "5488195934446041204128ac980b75dbe1a17e8a3133065b531cfc71674c9331",
+    "parent": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "source": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+  },
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "base_manifest_sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701",
+  "model_source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+  "resident_model_source_sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+  "upstream_common_sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+  "original_producer_sha256": "c46d20d081bf1700cced6ea65503e8779ef2901f83dd7d58e4fcf976dd21958f",
+  "original_feature_manifest_sha256": "7c3cc980d387d5e2459e9931548abe503c6672c9cd7ea2e843e04651d19a0797",
+  "graph": {
+    "production_module_modification": false,
+    "ast_rewrite": false,
+    "observation": "Read-only PyTorch forward/pre-forward hooks that return None",
+    "restore_parent_allow_scorer_only": true,
+    "act_target": "Frozen parent answer correctness ACT=0, ESCALATE=1; not trade permission",
+    "parent_act_adapter_B": "Initialized zero because the pinned parent contains only scorer pairs",
+    "factor_family_claim": false
+  },
+  "numeric": {
+    "device": "cpu",
+    "dtype": "float32",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "numpy_version": "2.4.1",
+    "threads": 2,
+    "interop_threads": 1,
+    "per_row_batch_size": 1,
+    "gradient_mode": "torch.no_grad",
+    "model_mode": "eval",
+    "price_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "max_len": 1024,
+    "head_max_len": 256,
+    "autocast": false,
+    "deterministic_or_flush_mode_changes": false,
+    "gpu_parity_claim": false
+  },
+  "gates": {
+    "source_closure_must_finish_before_launch": true,
+    "original_source_prefix_verifier": true,
+    "all_original_python_runtime_hashes": true,
+    "full_base_tokenizer_snapshot": true,
+    "old_feature_same_bytes": true,
+    "exact_old_first4_features": "F32 raw byte equality per row; no approximate tolerance",
+    "exact_old_first4_parent_hidden_and_probabilities": "F32 raw byte equality per row against both existing caches",
+    "exact_old_snapshot_post_ln_z": "F32 raw byte equality",
+    "expected_token_counts": true,
+    "all_arrays_finite": true,
+    "all_model_parameters_unchanged": true,
+    "all_source_files_unchanged": true
+  },
+  "resource": {
+    "live_memavailable_min_bytes": 4294967296,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "nice": 15,
+    "supervisor_timeout_seconds": 300,
+    "cooperative_source_verification_seconds": 60,
+    "cooperative_capture_seconds": 240,
+    "once_only": true,
+    "retry_after_failure": false
+  },
+  "permitted_output": {
+    "private_npz": "Original 4 rows' ACT input772 / pooled768 / ACT pre-GELU256 / hidden256 / logits2; corresponding original PRICE/LN/GELU observations; full ACT first/base-final parameters and complete configured parent adapter state",
+    "public_receipt": "Shapes, SHA-256, exact parity booleans, software/numeric profile, timing, memory, failure state. No labels or individual parameter values.",
+    "output_directory_policy": "Create-only independent research directory; original producer outputs never overwritten"
+  },
+  "exclusions": [
+    "No optimizer or gradients",
+    "No source/candidate weight mutation",
+    "No production service or trading control",
+    "No October, SCAN or T6 input",
+    "No C/F/B quality selection",
+    "No claim of unseen data or NDU improvement",
+    "No claim of whole-factor-family FP32 certification"
+  ]
+}

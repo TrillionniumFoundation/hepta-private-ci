@@ -1,0 +1,59 @@
+hia-asm.v1 hepta.hia.program.v8 prefix_clip
+exports(prefix_clip)
+fn prefix_clip(base:u64,proposal:u64,reserve:u64,change:u64) -> (u64) effects(trap) entry(entry)
+block entry(base:u64,proposal:u64,reserve:u64,change:u64)
+  unit:u64 = const() {"value":1048576}
+  cap:u64 = const() {"value":1099511627776}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(base,unit)
+  b:bool = compare.le(proposal,unit)
+  c:bool = compare.le(reserve,cap)
+  d:bool = compare.le(change,one)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid side(base,proposal,reserve,change,unit) reject()
+block side(p:u64,q:u64,r:u64,allow:u64,scale:u64)
+  cut:u64 = const() {"value":524288}
+  below:u64 = const() {"value":524287}
+  yes:u64 = const() {"value":1}
+  up:bool = compare.le(p,q)
+  high:bool = compare.ge(p,cut)
+  newhigh:bool = compare.ge(q,cut)
+  same:bool = compare.eq(high,newhigh)
+  granted:bool = compare.eq(allow,yes)
+  keep:bool = bool.or(granted,same)
+  edge:u64 = select(high,cut,below)
+  target:u64 = select(keep,q,edge)
+  flipbase:u64 = int.sub.checked(scale,p)
+  flipgoal:u64 = int.sub.checked(scale,target)
+  low:u64 = select(up,p,flipbase)
+  top:u64 = select(up,target,flipgoal)
+  square:u64 = int.mul.checked(low,low)
+  ceiling:u64 = int.add.checked(square,r)
+  endcost:u64 = int.mul.checked(top,top)
+  ok:bool = compare.le(endcost,ceiling)
+  branch ok done(top,up) search(low,top,ceiling,up)
+block search(lo:u64,hi:u64,bound:u64,forward:bool)
+  next:u64 = const() {"value":1}
+  gap:u64 = int.sub.checked(hi,lo)
+  adjacent:bool = compare.le(gap,next)
+  branch adjacent done(lo,forward) halve(lo,hi,bound,forward)
+block halve(left:u64,right:u64,limit:u64,positive:bool)
+  two:u64 = const() {"value":2}
+  total:u64 = int.add.checked(left,right)
+  middle:u64 = int.div.checked(total,two)
+  cost:u64 = int.mul.checked(middle,middle)
+  fits:bool = compare.le(cost,limit)
+  start:u64 = select(fits,middle,left)
+  stop:u64 = select(fits,right,middle)
+  jump search(start,stop,limit,positive)
+block done(v:u64,increasing:bool)
+  full:u64 = const() {"value":1048576}
+  reverse:u64 = int.sub.checked(full,v)
+  result:u64 = select(increasing,v,reverse)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

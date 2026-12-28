@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.wsp.circuit-factor-ablation-protocol.v1",
+  "source_sha256": "eb6ccc17bab1093ff00b3e513cb9eb8f080261a80d4ff4492dd4562a932532ab",
+  "prior_scope": "Four previously frozen checkpoint choices, reused historical data; no new selection.",
+  "arm_count": 10,
+  "factor_restorations": [
+    "A1",
+    "B1",
+    "A3",
+    "B3",
+    "A3+B3 (first layer only)",
+    "A1+B1 (last layer only)"
+  ],
+  "raw_quality": true,
+  "same_B200_scalar_calibration": true,
+  "neural_gradient": false,
+  "representation_decomposition": "post-LN, pre-GELU, hidden, and logits; exact input/option/interaction ANOVA with B224 fixed reference.",
+  "tests": [
+    "unchanged 764 hidden channels",
+    "four existing raw and scalar metric tables exact",
+    "isolated file restore",
+    "in-memory original restore",
+    "source checksums unchanged"
+  ],
+  "privacy": "Raw activations, predictions, factor coefficients and profiles remain on source host; public aggregate energies and quality only."
+}

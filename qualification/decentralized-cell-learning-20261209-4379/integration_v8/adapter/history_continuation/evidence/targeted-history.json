@@ -1,0 +1,230 @@
+{
+  "candidate_sha256": "ecaeba250a55f37046335fefc821dc69b7a07207a59852070c93b499ceb8ec08",
+  "cloud_jobs": 0,
+  "control_chain": {
+    "events": 64,
+    "exact_cut_equal": true,
+    "frontier": "62248ad3a5c47155e93f42a9e00f651a9521c60ed1c61f52e6ef295c346b57be"
+  },
+  "dag_scenarios": [
+    {
+      "active": [
+        "a",
+        "b",
+        "cross",
+        "diamond",
+        "final",
+        "left",
+        "right",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": []
+    },
+    {
+      "active": [
+        "b",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "a"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "diamond",
+        "left",
+        "right"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "b"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "cross",
+        "right",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "left"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "left",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "right"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "cross",
+        "left",
+        "right",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "diamond"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "diamond",
+        "left",
+        "right",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "cross"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "cross",
+        "diamond",
+        "left",
+        "right",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "final"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "cross",
+        "diamond",
+        "final",
+        "left",
+        "right"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "unrelated"
+      ]
+    },
+    {
+      "active": [
+        "b",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [
+        "a"
+      ],
+      "short_circuit_trace_equal": true,
+      "withdrawn": []
+    },
+    {
+      "active": [
+        "a",
+        "diamond",
+        "left",
+        "right"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [
+        "b"
+      ],
+      "short_circuit_trace_equal": true,
+      "withdrawn": []
+    },
+    {
+      "active": [
+        "a",
+        "b",
+        "unrelated"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "active": [],
+      "exact_cut_equal": true,
+      "revoked": [],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "active": [
+        "a",
+        "right"
+      ],
+      "exact_cut_equal": true,
+      "revoked": [
+        "b"
+      ],
+      "short_circuit_trace_equal": true,
+      "withdrawn": [
+        "left"
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.6062439589995847,
+  "model_calls": 0,
+  "passed": true,
+  "production_adoption": false,
+  "rollback": {
+    "aborted_changes_discarded": true,
+    "changed_epoch_rejected": true,
+    "prior_cut_rejected": true,
+    "repeated_withdrawal_idempotent": true,
+    "unrelated_branch_rows": 2
+  },
+  "schema": "hepta.owner.normal-history-qualification.v1",
+  "short_circuit_guard": {
+    "exact_memo_equal": true,
+    "first_parent_inactive": true,
+    "later_parent_not_read": true
+  },
+  "source_sha256": "2841ac272c5cac424e5ed491f7e795a2054ebcd6d4b4f247df987efad15c5c71"
+}

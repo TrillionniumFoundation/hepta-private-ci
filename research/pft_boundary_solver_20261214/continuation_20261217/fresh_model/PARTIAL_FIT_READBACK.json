@@ -1,0 +1,61 @@
+{
+  "schema": "pft.natural14m.partial-fit-readback.v1",
+  "source_head_before_publication": "127a39c51aace39ebe46748384cbe852860fdbb6",
+  "protocol": "PROTOCOL.md",
+  "source_manifest_sha256": "ce7543fa51df8ec93caa5b76aaedd9d88370eae8eec3d71e5aed8e1b7aad1c91",
+  "original_fit": {
+    "job_id": "1a287af7ccf-774e-464e",
+    "idempotency_key": "pft66c-natural14m-scientific-fit-ad34f475-20261217-v1",
+    "request_digest": "c8996a8a08a6866116d32dc5d118a5c539c35e52b5cd84fe24f0c1a8949bf253",
+    "host": "ROG",
+    "current_terminal_state_confirmed": false,
+    "resubmitted": false
+  },
+  "observed_forward": {
+    "prompts": 2944,
+    "input_token_visits": 376832,
+    "common_feature_seconds": 14.735726951854303,
+    "canonical_loader_probe_tokens": 32,
+    "scientific_final_test_loaded": false
+  },
+  "fully_read_candidate_receipts": [
+    {
+      "id": "B_rho1e-01_beta256",
+      "relative_gradient": 0.00042785830279530254,
+      "required_relative_gradient": 1e-7,
+      "converged": false,
+      "eligible": false,
+      "closure_evaluations": 848,
+      "iterations": 724,
+      "gradient_evaluations_in_fit": 850,
+      "total_candidate_objective_evaluations": 852,
+      "calibration_protection_top1_changes": 0
+    },
+    {
+      "id": "B_rho1e-01_beta1",
+      "relative_gradient": 0.0000014388637569443241,
+      "required_relative_gradient": 1e-7,
+      "converged": false,
+      "eligible": false,
+      "closure_evaluations": 724,
+      "iterations": 512,
+      "gradient_evaluations_in_fit": 726,
+      "total_candidate_objective_evaluations": 728,
+      "calibration_protection_top1_changes": 2,
+      "maximum_permitted_top1_changes": 1
+    }
+  ],
+  "interpretation": {
+    "fresh_forward_executed": true,
+    "new_quality_improvement_established": false,
+    "complete_grid_cost_comparison_valid": false,
+    "final_test_result_available": false,
+    "optimizer_return_does_not_imply_external_gradient_gate": true
+  },
+  "pending": "Recover original job and sealed selection. Run the frozen independent selection audit before final test. Stronger Newton-PCG work is a separately frozen train-only supplement and cannot overwrite the original candidates or selection.",
+  "evidence": [
+    "partial_fit/feature_complete.json",
+    "partial_fit/B_rho1e-01_beta256.json",
+    "partial_fit/B_rho1e-01_beta1.json"
+  ]
+}

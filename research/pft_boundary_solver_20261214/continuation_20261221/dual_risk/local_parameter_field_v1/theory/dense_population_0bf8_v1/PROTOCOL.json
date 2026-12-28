@@ -1,0 +1,159 @@
+{
+  "schema": "pft.dense-field.finite-corpus-iid-design.0bf8.v1",
+  "sample_size": 5391,
+  "global_bound": 18,
+  "alpha": {"numerator": 1, "denominator": 20},
+  "risk_budget": {"numerator": 1, "denominator": 100},
+  "context_tokens": 128,
+  "replacement": true,
+  "root_confirmed_no_existing_dense_population_directory": true,
+  "status": "SOURCE_PREPARED_NOT_EXECUTED",
+  "purpose": "One prospective fixed-n zero-native-support-hit check for the frozen dense_mixed G18 field on the same finite-corpus token-position distribution as population_iid_v1.",
+  "execution_authorized_by_this_file": false,
+  "execution_prerequisites": [
+    "Root must first confirm that no equivalent dense G18 prospective experiment has already been run or registered on the execution host.",
+    "Freeze and independently review a runner, final source manifest, dense candidate, G18 proof/result and arithmetic profile before any new sample draw.",
+    "Publish/read back final source identity and obtain the root task's execution GO; this design alone performs no model call or sampling.",
+    "All pointwise G18 assumptions and immutable runtime/corpus identities must hold.",
+    "Record this single conditional alpha allocation in the study's testing ledger; no global simultaneous 95 percent claim is created by this file."
+  ],
+  "source_basis": {
+    "github_commit": "5a2bee2f68a8856541198d034a680ea313cf9aad",
+    "old_runner": "../../population_iid_v1/run_population.py",
+    "old_protocol": "../../population_iid_v1/PROTOCOL.json",
+    "old_runner_git_blob_sha": "6f7a6acc14463e71aab3b90da01b4599350de97c",
+    "old_protocol_git_blob_sha": "8802d5963660de197089228871f3c74a84a755a0",
+    "dense_reference_protocol": "../dense_actual_v1/PROTOCOL.json",
+    "dense_reference_manifest": "../dense_actual_v1/MANIFEST.json",
+    "old_n5092_used_as_new_draws": false,
+    "previously_observed_dense_future64_used_as_new_draws": false
+  },
+  "candidate": {
+    "key": "dense_mixed",
+    "coefficient_array_sha256": "c1eb003c71960bb5da58512f1a02819f5f01017935ba2505a4f0e4ae451e37c9",
+    "candidate_npz_sha256": "e6d46c38ec0a88f7f6240236b22f835b1ca46bf47fb6c852d24160758e4e2429",
+    "candidate_result_sha256": "f905a194c48b4695737f08a0361b55caa02833f93e6350a3f9c11e101701afc2",
+    "support_bank_sha256": "14938318a30aa5a770c27f25858fd2d60b8bb93ebe419d67b4603750185f516c",
+    "dense_field_source_sha256": "6965aeded342c8873d676bd30dc8824f30ccce8c7bec34fd4771ebcdeabf1ab0",
+    "amplitude_bound_manifest_sha256": "a0171a405b8594ed6464df65bad26004c03fb861ed95bc043974084801e111fe",
+    "amplitude_bound_result_sha256": "33a43e7c7cdbf4dfd563072bc6a7c105657410f05fa66c828d5f3f9e502d3e20",
+    "refit_allowed": false,
+    "supports_may_change": false,
+    "base_parameter_writes_allowed": false,
+    "identity_status": "Copied from locally read dense_actual_v1 manifest/protocol; execution must verify all referenced bytes anew."
+  },
+  "corpus": {
+    "source": "https://github.com/karpathy/char-rnn/blob/master/data/tinyshakespeare/input.txt",
+    "github_blob_sha": "7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "bytes": 1115394,
+    "acquisition": "Reuse previously acquired exact bytes; no new network fetch. Strict UTF-8 without newline normalization.",
+    "tokenization": "Tokenize the entire exact file once with pinned tokenizer.json and tokenizers 0.22.2, add_special_tokens=False; no per-window retokenization."
+  },
+  "distribution": {
+    "name": "uniform-fixed-corpus-token-position",
+    "population": "All t in {128,...,N-1}, with mass 1/(N-128), where N is the complete pinned-tokenizer token count.",
+    "input": "T[t-128:t]",
+    "target": "T[t]",
+    "context_tokens": 128,
+    "batch_size": 1,
+    "runtime": "Same pinned eager CPU/F32 model, attention mask all ones, no KV cache, eval state; immutable deterministic observation contract.",
+    "replacement": true,
+    "duplicates_retained": true,
+    "prior_panel_exclusion": false,
+    "support_conditioning": false,
+    "label_filtering": false,
+    "sampler": "Exactly 5391 calls to secrets.randbelow(N-128)+128 after all freezes and before model load, under the independent exact-uniform sampler assumption.",
+    "before_model_load": "Persist the complete ordered SAMPLES.json with token/corpus/tokenizer identities, population bounds and duplicates; flush and fsync."
+  },
+  "arithmetic_profile": {
+    "relative_path": "../../../fresh64/RUNTIME_PROFILE.json",
+    "sha256": "6bc335e57e100ab6deafb70ac9414f6a8da227dddde320aea529877abb514a76",
+    "field_evaluation": "Use the pinned dense implementation and complete F32 parent logits; count its native active-support event even when the output happens to round unchanged.",
+    "required_envelope": "For every point in the declared finite population, |NLL_dense-NLL_parent| <= 18*S under the reviewed G18 arithmetic assumptions.",
+    "inactive_semantics": "Exact parent-logits alias and bitwise equality, not a tolerance on subtracted NLLs."
+  },
+  "test": {
+    "sample_size": 5391,
+    "support_hit_pass_count": 0,
+    "global_nll_envelope_G": "18",
+    "risk_budget": "1/100",
+    "support_probability_threshold": "1/1800",
+    "conditional_failure_probability": "1/20",
+    "conditional_confidence_level": "19/20",
+    "loss": "Exact mathematical negative log softmax probability of the observed F32 logits at target T[t].",
+    "exact_integer_acceptance_design": "20 * 1799**5391 <= 1800**5391",
+    "exact_integer_previous_n_fails": "20 * 1799**5390 > 1800**5390",
+    "minimality_scope": "Smallest integer n for this distribution-independent Bernoulli zero-hit design at p0=1/1800 and eta=1/20; not an optimized discrete finite-population design.",
+    "frequentist_statement": "Conditional on all pre-freeze history and the stated assumptions, the probability that this complete single-run gate passes while true E|DeltaNLL|>1/100 is at most 1/20.",
+    "postselection_posterior_interpretation_allowed": false,
+    "maximum_model_observations": 5391,
+    "maximum_field_applications": 5391,
+    "input_tokens": 690048,
+    "candidate_arms": 1,
+    "new_sample_lists": 1,
+    "automatic_retries": 0,
+    "additional_draws": 0,
+    "optional_stopping_to_pass": false
+  },
+  "outcome_policy": {
+    "zero_hits": "Pass only after all 5391 observations and all immutable-input/runtime/accounting checks complete; report the conditional finite-population bound.",
+    "any_hit": "Complete the same 5391 planned draws where operationally possible, retain all hits and all observations, and mark the registered zero-hit gate FAILED. A hit is not by itself proof that true risk exceeds .01.",
+    "failure_or_incomplete": "Retain the original draw list, completed prefix, returned failing-draw arrays and counters; report INCOMPLETE or INVALID, with no confidence claim and no automatic restart/redraw.",
+    "future_refitting": "Any subsequent change to supports, model, runtime, distribution or candidate requires separate inference; do not retroactively re-label this sample as independent."
+  },
+  "execution": {
+    "runner": "run.py",
+    "manifest": "MANIFEST.json",
+    "manifest_sha256_required_as_external_argument": true,
+    "source_and_input_manifest_relative_to": "../../../",
+    "candidate_manifest_relative_to": "../real_dense_v1/run_v1/",
+    "output": "run_v1",
+    "output_must_not_already_exist": true,
+    "soft_stop_seconds_from_process_entry": 540,
+    "external_process_timeout_seconds": 600,
+    "external_cpu_quota_percent": 200,
+    "external_memory_max_bytes": 2147483648,
+    "external_nice": 15,
+    "output_budget_bytes": 536870912,
+    "failure_array_reserve_bytes": 2097152,
+    "external_controls_must_have_separate_execution_receipt": true,
+    "successful_delivery_requires": "Exit code 0, complete RESULTS.json, a matching COMPLETION.json results_sha256, all 5391 rows and arrays, and all registered gates. Missing or failed finalization invalidates a pass flag in any partial file.",
+    "hard_kill_limit": "A hard process kill or unavailable filesystem can prevent finally from completing; any retained artifacts remain partial, never a confidence result. No automatic restart."
+  },
+  "multiple_testing": {
+    "current_allocation": "One conditional test at eta=1/20 after all previous history; this is not a familywise 95 percent budget for all historical and future studies.",
+    "global_requirement": "For simultaneous confidence across future tests j, preassign conditional eta_j with sum eta_j<=1/20, and choose n_j by denominator_j*1799**n_j<=1800**n_j for eta_j=1/denominator_j.",
+    "integer_verified_examples": [
+      {
+        "eta": "1/20",
+        "minimum_n": 5391
+      },
+      {
+        "eta": "1/40",
+        "minimum_n": 6639
+      },
+      {
+        "eta": "1/80",
+        "minimum_n": 7886
+      }
+    ],
+    "fixed_support_uniformity": "A genuinely pre-frozen common support event and proven common G envelope can control a whole coefficient family on one confidence event. Such uniformity does not authorize changing supports or using a later selected sampling law."
+  },
+  "recording": {
+    "ordered_draws": "Full positions, duplicate count, population N, corpus/token/tokenizer hashes before observation.",
+    "each_draw": "Position, target, native active-cell IDs, support indicator, HIDDEN.npy F32[5391,128], ACTIVE.npy uint8[5391,33], DISTANCES2/GAIN/GATES.npy F64[5391,33], ordered ROWS.jsonl with per-row payload and array byte hashes, and exact inactive alias/word checks; preserve every support hit even if its rounded logit change is zero.",
+    "hit_details": "Retain returned parent/candidate full logits, routing data, logit oscillation and descriptive NLL change; observations never returned by a failing API are not invented.",
+    "final": "Full count, hit count, source/candidate/model/profile/corpus before-and-after identities, started/completed model and field counters, unchanged model/training state, full ROUTES_BEFORE/AFTER.json including gradient metadata, immutable in-memory field identities, integer design check, failures and costs."
+  },
+  "claim_scope": "Fixed finite Shakespeare token-position distribution and frozen contextual dense output field. No claim of broad task generalization, edited-policy free-generation risk, efficacy, historical-weight recovery, whole-model training, distributed speedup, or end-to-end acceleration.",
+  "preparation_actions": {
+    "model_calls": 0,
+    "sample_draws": 0,
+    "corpus_reads": 0,
+    "tokenizer_calls": 0,
+    "runner_executed": false,
+    "source_static_analysis_performed": true,
+    "exact_integer_design_checks_only": true
+  }
+}

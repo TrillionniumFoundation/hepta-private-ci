@@ -1,0 +1,174 @@
+--- v81/BUILD_PROTOCOL_FROZEN.json
++++ v83/BUILD_PROTOCOL_FROZEN.json
+@@ -75,10 +75,15 @@
+       "bytes": 23949,
+       "path": "src/mcp/runtime/request_audit_batch.rs",
+       "sha256": "b417b69b208841d491d5efee3c7d0a372acb15a169743f2442251a80b6d11530"
++    },
++    {
++      "bytes": 24088,
++      "path": "src/mcp/rea_model_parser.rs",
++      "sha256": "ce14b24d0aa00281f241077d2bd2bc9982f7cd2deac8c7e1af6080ea724cd6fc"
+     }
+   ],
+   "base_tree": "4296da4b33b9e0b3c737d1c643cb73d63908d549",
+-  "build_driver_sha256": "d8d0b00e35f5d709d320d4ebe25650e8e2563d2afc0588a71142d5e47ed0c11c",
++  "build_driver_sha256": "d28140e045ee31b1b024eb990a84359efa2ced80cf57a2531d5a35d7687da225",
+   "build_limits": {
+     "cargo_jobs": 2,
+     "cpu_quota_percent": 200,
+@@ -114,9 +119,9 @@
+       "source_path": "src/mcp/weight_artifact_cohort3072_v1.rs"
+     },
+     {
+-      "bytes": 8203,
++      "bytes": 13320,
+       "overlay_path": "overlay/weight_artifact_cohort3072_v1_tests.rs",
+-      "sha256": "2516b9603ff2958e5985c5bdaf6c2e123db76508ed0c537c53544b6eafac6ea6",
++      "sha256": "17574d88561fbfb378e1ca9bd3d733d7865372d269b1ea957ec907ec043dfde9",
+       "source_path": "src/mcp/weight_artifact_cohort3072_v1_tests.rs"
+     },
+     {
+@@ -144,9 +149,9 @@
+       "source_path": "src/mcp/weight_tensor.rs"
+     },
+     {
+-      "bytes": 3399,
++      "bytes": 3722,
+       "overlay_path": "overlay/weight_tensor_cohort3072_v1.rs",
+-      "sha256": "40f9c731ecde766865334f2f297b935d38b3ee6996bc15511f2bb2fccf1c5912",
++      "sha256": "9b82e4ef4a9eeb2f0e4bc696e46dd3293e5cf74eb2ecb713da4735f8e68a6ad7",
+       "source_path": "src/mcp/weight_tensor_cohort3072_v1.rs"
+     },
+     {
+@@ -686,13 +691,32 @@
+     }
+   ],
+   "compile_time_input_inventory_sha256": "801b814c000f1468e29c64a4e5138a4890302d2bbb016e4242d8155a3081b9f3",
++  "descriptor_shape_contract": {
++    "caps_changed": false,
++    "dimension_order_and_rank_exact": true,
++    "new_cumulative_cap": 3072,
++    "numeric_or_loose_string_coercion": false,
++    "old_1024_cap": 1024,
++    "request_type": "Vec<u64>",
++    "wire_type": "array of canonical decimal u64 strings"
++  },
+   "exact_test_names": [
+-    "mcp::runtime::request_audit::cohort3072_name_compat_tests::three_registered_tools_round_trip_serial_audit",
+-    "mcp::runtime::request_audit::cohort3072_name_compat_tests::unknown_digit_names_and_legacy_bounds_remain_rejected",
+-    "mcp::runtime::request_audit::cohort3072_name_compat_tests::registered_tool_does_not_bypass_unwritable_audit",
+-    "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::three_registered_tools_round_trip_batch_audit",
+-    "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::unknown_digit_names_rejected_before_batch_disk_admission",
+-    "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::registered_tool_does_not_bypass_unwritable_batch_audit"
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_exact_radius_boundary",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_integer_width_and_zero",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_count_and_old_cap",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_nonfinite_and_invalid_radius",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_one_complete_member",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_total_not_per_member",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_duplicate_index_and_shape",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_bad_word_and_range",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_tensor_map_binding",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_effective_and_quality_gates_fail_closed",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_hia_references_never_self_authenticate",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_absence_status_has_no_writes",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_real_full_3072",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_dimension_order_and_rank",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_requires_canonical_decimal_strings",
++    "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_descriptor_preserves_new_and_legacy_caps"
+   ],
+   "fault_injection": false,
+   "general_digit_names_allowed": false,
+@@ -701,30 +725,42 @@
+   "install_or_active_pointer_changes": false,
+   "model_operations": 0,
+   "native_parameter_calls": 0,
+-  "new_isolated_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81",
++  "new_isolated_root": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_descriptor_shape_wsp601614_v83",
+   "old_412_case_rerun": false,
+   "old_ascii_lowercase_underscore_policy_preserved": true,
+   "old_source_binary_config_unchanged": true,
+   "old_target_cache_reused_or_written": false,
+-  "original_cohort_tests_retained_not_rerun": {
+-    "actual_result_sha256": "ee2f18634fda4838547d042e9febcd85281302e1301323bac70f57327567c5c6",
+-    "count": 12,
++  "post_build_native_request_requires_separate_review": true,
++  "prior_audit_qualified_build": {
++    "binary_sha256": "f19ad109896d81a83f1ee5302e2cef65ea0bd4f100fb03bc4311aed60331599d",
++    "controller": "1a29c49f094-d253-80fd",
++    "exact_tests_passed": 6,
++    "exit_code": 0,
++    "result_path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81/build_actual/RESULT.json",
++    "result_sha256": "c1634343afc81d4595c0053698af87df4a46402f5ca5f3d74fe8c622ad3cf967"
++  },
++  "prior_audit_tests": {
+     "names": [
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_exact_radius_boundary",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_integer_width_and_zero",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_count_and_old_cap",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_nonfinite_and_invalid_radius",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_one_complete_member",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_total_not_per_member",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_duplicate_index_and_shape",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_bad_word_and_range",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_tensor_map_binding",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_effective_and_quality_gates_fail_closed",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_hia_references_never_self_authenticate",
+-      "mcp::weight_artifact::cohort3072_v1::tests::cohort3072_absence_status_has_no_writes"
+-    ]
++      "mcp::runtime::request_audit::cohort3072_name_compat_tests::three_registered_tools_round_trip_serial_audit",
++      "mcp::runtime::request_audit::cohort3072_name_compat_tests::unknown_digit_names_and_legacy_bounds_remain_rejected",
++      "mcp::runtime::request_audit::cohort3072_name_compat_tests::registered_tool_does_not_bypass_unwritable_audit",
++      "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::three_registered_tools_round_trip_batch_audit",
++      "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::unknown_digit_names_rejected_before_batch_disk_admission",
++      "mcp::runtime::request_audit::batch::cohort3072_name_compat_tests::registered_tool_does_not_bypass_unwritable_batch_audit"
++    ],
++    "rerun": false,
++    "result_path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_audit_name_wsp601614_v81/build_actual/finite_tests.stdout",
++    "result_sha256": "fcd8dfbc0ca7635aa4507a8ceae32f354efc8d2cb7bf6c3686f9dcb8905526c5"
+   },
+-  "post_build_native_request_requires_separate_review": true,
++  "prior_descriptor_failure": {
++    "audit_not_rewritten": true,
++    "controller": "1a29c66d5c6-d253-83d9",
++    "exit_code": 1,
++    "original_patch_audit_state": "unknown",
++    "preserved_without_replay": true,
++    "result_path": "/tmp/wsp0b80-runtime-admission-20261221-v1/cohort3072_analytic_wsp601614_v82/RESULT.json",
++    "result_sha256": "8d14dc5eac97eb0a90f7a358f11910ad59bc266fcf03a9c849a9c1093fce3c54"
++  },
+   "prior_failed_build": {
+     "controller": "1a29c0cb036-d253-7cff",
+     "exit_code": 1,
+@@ -750,19 +786,25 @@
+     "result_sha256": "ee2f18634fda4838547d042e9febcd85281302e1301323bac70f57327567c5c6"
+   },
+   "qualification_boundary": {
+-    "audit_tests_only": true,
++    "affected_existing_test_count": 12,
++    "descriptor_execution": "unchanged inspect_tensor_descriptor cfg(test) parser and header/extent/probe checks",
++    "existing_fixture_shape_corrected_to_actual_descriptor": true,
+     "fault_or_crash_injection": false,
+     "hia_calls": 0,
+     "model_operations": 0,
+     "new_runtime_server_launches": 0,
+-    "new_test_count": 6,
++    "new_test_count": 4,
+     "parameter_handler_calls": 0,
+-    "permission_cases": "ordinary 0500 disposable fixture root, restored before cleanup; existing unprivileged operator only",
+-    "separate_native_review_required": true
++    "production_descriptor_worker_process_launches": 0,
++    "real_checkpoint_inputs": 0,
++    "separate_native_review_required": true,
++    "synthetic_descriptor_fixture_calls": 4,
++    "total_selected_tests": 16,
++    "unchanged_audit_tests_selected": false
+   },
+   "request_begin_lock_sync_archive_outcome_flows_unchanged": true,
+   "runtime_server_launches": 0,
+-  "schema": "hepta-audit-canonical-name-build-qualification-v1",
++  "schema": "hepta-descriptor-shape-build-qualification-v1",
+   "source_dependency_change_only": false,
+   "sparse_paths": [
+     ".cargo",

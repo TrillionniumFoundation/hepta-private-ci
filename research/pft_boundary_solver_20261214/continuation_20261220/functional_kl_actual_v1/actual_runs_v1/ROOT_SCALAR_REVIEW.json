@@ -1,0 +1,1005 @@
+{
+  "schema": "pft.functional-kl-actual.root-scalar-review.v1",
+  "results_git_blob": "bd3a200e152143ea5f9b9841d02c474433c3dd2b",
+  "results_sha256": "a24e332bf221a736ffb75d79a77c27380c94d3946d990aa13597cc63da4f1c84",
+  "root_authoritative_status": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "automatic_retry": false,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1863,
+        "stored": 1863
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "at_unix_ms": 1797828595762
+  },
+  "checks": [
+    {
+      "name": "fixed_source_commit",
+      "passed": true,
+      "observed": "d7fb3b6e42feeb627d45b7c5c96c590ca4bcd1d6"
+    },
+    {
+      "name": "source_freeze",
+      "passed": true,
+      "observed": "1fea64d51244f2b31b201062e8f78bc0e63fabb7b2e8893f97d065b4899c6eb2"
+    },
+    {
+      "name": "primary_kappa_fixed",
+      "passed": true,
+      "observed": 10
+    },
+    {
+      "name": "four_arms_in_fixed_order",
+      "passed": true,
+      "observed": [
+        0,
+        0.1,
+        1,
+        10
+      ]
+    },
+    {
+      "name": "integrity_errors_empty",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "complete",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "numerical_fitting_complete_before_transfer",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "design_and_independent_parent_words_identical",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "transfer_open_after_candidate_seal",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "final_parent_restored",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "files_unchanged",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "input_files_unchanged",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "model_unchanged",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "source_freeze_unchanged",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "whole_process_budget_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "all_arm_observations_complete",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "output_size_within_budget",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "candidate_seal_identity",
+      "passed": true,
+      "observed": "f092d6427650c9585e79851237222ff6b8d0831f226a1d1c46b79700952a6cd6"
+    },
+    {
+      "name": "one_parent_transfer_baseline",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "three_transfer_members_read",
+      "passed": true,
+      "observed": 3
+    },
+    {
+      "name": "no_calibration_labels_for_fitting",
+      "passed": true,
+      "observed": false
+    },
+    {
+      "name": "parent_head_restored",
+      "passed": true,
+      "observed": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6"
+    },
+    {
+      "name": "new_reverse_ad_calls",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "physical_owner_jobs",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "hia_native_executions",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "cloud_jobs",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "arm_0_kappa_identity",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "arm_0_numeric_accepted",
+      "passed": true,
+      "observed": "accepted"
+    },
+    {
+      "name": "arm_0_evaluated",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_parent_restored",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_installation_started",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_encoding_all_exact",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_boundary_and_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_observed_writable_rows_before_restore_recorded",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_errors_empty",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "arm_0_strict_log_floor",
+      "passed": true,
+      "observed": -0.051293265437829784
+    },
+    {
+      "name": "arm_0_strict_exp_floor",
+      "passed": true,
+      "observed": 0.9500000275022351
+    },
+    {
+      "name": "arm_0_log_exp_consistency",
+      "passed": true,
+      "observed": 0.9500000275022351
+    },
+    {
+      "name": "arm_0_greedy_eos",
+      "passed": true,
+      "observed": 33
+    },
+    {
+      "name": "arm_0_protection_logit",
+      "passed": true,
+      "observed": 0.00000858306884765625
+    },
+    {
+      "name": "arm_0_protection_nll",
+      "passed": true,
+      "observed": 0.0000015200399845483048
+    },
+    {
+      "name": "arm_0_protection_top1",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "arm_0_features_teacher",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_encoding_teacher",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_0_features_protection",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_encoding_protection",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_0_features_calibration",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_encoding_calibration",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_0_features_transfer",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_0_encoding_transfer",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_0_mean_vector_protection",
+      "passed": true,
+      "observed": {
+        "reported": -1.489708573551747e-7,
+        "recomputed": -1.489708573551747e-7
+      }
+    },
+    {
+      "name": "arm_0_mean_difference_protection",
+      "passed": true,
+      "observed": -1.489708573551747e-7
+    },
+    {
+      "name": "arm_0_mean_kl_protection",
+      "passed": true,
+      "observed": 6.056103447789096e-13
+    },
+    {
+      "name": "arm_0_mean_vector_calibration",
+      "passed": true,
+      "observed": {
+        "reported": 1.0302353835433244,
+        "recomputed": 1.0302353835433247
+      }
+    },
+    {
+      "name": "arm_0_mean_difference_calibration",
+      "passed": true,
+      "observed": 1.0302353835433244
+    },
+    {
+      "name": "arm_0_mean_kl_calibration",
+      "passed": true,
+      "observed": 0.9502615948813329
+    },
+    {
+      "name": "arm_0_mean_vector_transfer",
+      "passed": true,
+      "observed": {
+        "reported": 0.766005772417143,
+        "recomputed": 0.766005772417143
+      }
+    },
+    {
+      "name": "arm_0_mean_difference_transfer",
+      "passed": true,
+      "observed": 0.766005772417143
+    },
+    {
+      "name": "arm_0_mean_kl_transfer",
+      "passed": true,
+      "observed": 0.6224260999168101
+    },
+    {
+      "name": "arm_0_failure_matches_original_guard",
+      "passed": true,
+      "observed": 0.766005772417143
+    },
+    {
+      "name": "arm_1_kappa_identity",
+      "passed": true,
+      "observed": 0.1
+    },
+    {
+      "name": "arm_1_numeric_accepted",
+      "passed": true,
+      "observed": "accepted"
+    },
+    {
+      "name": "arm_1_evaluated",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_parent_restored",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_installation_started",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_encoding_all_exact",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_boundary_and_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_observed_writable_rows_before_restore_recorded",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_errors_empty",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "arm_1_strict_log_floor",
+      "passed": true,
+      "observed": -0.051293266516941716
+    },
+    {
+      "name": "arm_1_strict_exp_floor",
+      "passed": true,
+      "observed": 0.9500000264770787
+    },
+    {
+      "name": "arm_1_log_exp_consistency",
+      "passed": true,
+      "observed": 0.9500000264770787
+    },
+    {
+      "name": "arm_1_greedy_eos",
+      "passed": true,
+      "observed": 33
+    },
+    {
+      "name": "arm_1_protection_logit",
+      "passed": true,
+      "observed": 0.0000095367431640625
+    },
+    {
+      "name": "arm_1_protection_nll",
+      "passed": true,
+      "observed": 0.000003308794283896077
+    },
+    {
+      "name": "arm_1_protection_top1",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "arm_1_features_teacher",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_encoding_teacher",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_1_features_protection",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_encoding_protection",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_1_features_calibration",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_encoding_calibration",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_1_features_transfer",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_1_encoding_transfer",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_1_mean_vector_protection",
+      "passed": true,
+      "observed": {
+        "reported": -3.1577769424550846e-7,
+        "recomputed": -3.1577769424550846e-7
+      }
+    },
+    {
+      "name": "arm_1_mean_difference_protection",
+      "passed": true,
+      "observed": -3.1577769424550846e-7
+    },
+    {
+      "name": "arm_1_mean_kl_protection",
+      "passed": true,
+      "observed": 6.484516430176217e-13
+    },
+    {
+      "name": "arm_1_mean_vector_calibration",
+      "passed": true,
+      "observed": {
+        "reported": 0.32935536370005325,
+        "recomputed": 0.32935536370005325
+      }
+    },
+    {
+      "name": "arm_1_mean_difference_calibration",
+      "passed": true,
+      "observed": 0.32935536370005325
+    },
+    {
+      "name": "arm_1_mean_kl_calibration",
+      "passed": true,
+      "observed": 0.27403287618405875
+    },
+    {
+      "name": "arm_1_mean_vector_transfer",
+      "passed": true,
+      "observed": {
+        "reported": 0.6955539641905342,
+        "recomputed": 0.6955539641905341
+      }
+    },
+    {
+      "name": "arm_1_mean_difference_transfer",
+      "passed": true,
+      "observed": 0.6955539641905342
+    },
+    {
+      "name": "arm_1_mean_kl_transfer",
+      "passed": true,
+      "observed": 0.557700849030712
+    },
+    {
+      "name": "arm_1_failure_matches_original_guard",
+      "passed": true,
+      "observed": 0.6955539641905342
+    },
+    {
+      "name": "arm_2_kappa_identity",
+      "passed": true,
+      "observed": 1
+    },
+    {
+      "name": "arm_2_numeric_accepted",
+      "passed": true,
+      "observed": "accepted"
+    },
+    {
+      "name": "arm_2_evaluated",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_parent_restored",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_installation_started",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_encoding_all_exact",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_boundary_and_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_observed_writable_rows_before_restore_recorded",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_errors_empty",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "arm_2_strict_log_floor",
+      "passed": true,
+      "observed": -0.05129299972909725
+    },
+    {
+      "name": "arm_2_strict_exp_floor",
+      "passed": true,
+      "observed": 0.9500002799255719
+    },
+    {
+      "name": "arm_2_log_exp_consistency",
+      "passed": true,
+      "observed": 0.9500002799255719
+    },
+    {
+      "name": "arm_2_greedy_eos",
+      "passed": true,
+      "observed": 33
+    },
+    {
+      "name": "arm_2_protection_logit",
+      "passed": true,
+      "observed": 0.0000095367431640625
+    },
+    {
+      "name": "arm_2_protection_nll",
+      "passed": true,
+      "observed": 9.335529167486811e-7
+    },
+    {
+      "name": "arm_2_protection_top1",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "arm_2_features_teacher",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_encoding_teacher",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_2_features_protection",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_encoding_protection",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_2_features_calibration",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_encoding_calibration",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_2_features_transfer",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_2_encoding_transfer",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_2_mean_vector_protection",
+      "passed": true,
+      "observed": {
+        "reported": 7.110074619462361e-8,
+        "recomputed": 7.110074619462361e-8
+      }
+    },
+    {
+      "name": "arm_2_mean_difference_protection",
+      "passed": true,
+      "observed": 7.110074619462361e-8
+    },
+    {
+      "name": "arm_2_mean_kl_protection",
+      "passed": true,
+      "observed": 6.117321303463606e-13
+    },
+    {
+      "name": "arm_2_mean_vector_calibration",
+      "passed": true,
+      "observed": {
+        "reported": 0.06673889769846506,
+        "recomputed": 0.06673889769846506
+      }
+    },
+    {
+      "name": "arm_2_mean_difference_calibration",
+      "passed": true,
+      "observed": 0.06673889769846506
+    },
+    {
+      "name": "arm_2_mean_kl_calibration",
+      "passed": true,
+      "observed": 0.04804693369141962
+    },
+    {
+      "name": "arm_2_mean_vector_transfer",
+      "passed": true,
+      "observed": {
+        "reported": 0.628330572882418,
+        "recomputed": 0.6283305728824182
+      }
+    },
+    {
+      "name": "arm_2_mean_difference_transfer",
+      "passed": true,
+      "observed": 0.628330572882418
+    },
+    {
+      "name": "arm_2_mean_kl_transfer",
+      "passed": true,
+      "observed": 0.4905022938906373
+    },
+    {
+      "name": "arm_2_failure_matches_original_guard",
+      "passed": true,
+      "observed": 0.628330572882418
+    },
+    {
+      "name": "arm_3_kappa_identity",
+      "passed": true,
+      "observed": 10
+    },
+    {
+      "name": "arm_3_numeric_accepted",
+      "passed": true,
+      "observed": "accepted"
+    },
+    {
+      "name": "arm_3_evaluated",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_parent_restored",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_installation_started",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_encoding_all_exact",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_boundary_and_protection_passed",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_observed_writable_rows_before_restore_recorded",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_errors_empty",
+      "passed": true,
+      "observed": []
+    },
+    {
+      "name": "arm_3_strict_log_floor",
+      "passed": true,
+      "observed": -0.05129316147560558
+    },
+    {
+      "name": "arm_3_strict_exp_floor",
+      "passed": true,
+      "observed": 0.9500001262663561
+    },
+    {
+      "name": "arm_3_log_exp_consistency",
+      "passed": true,
+      "observed": 0.9500001262663561
+    },
+    {
+      "name": "arm_3_greedy_eos",
+      "passed": true,
+      "observed": 33
+    },
+    {
+      "name": "arm_3_protection_logit",
+      "passed": true,
+      "observed": 0.000009059906005859375
+    },
+    {
+      "name": "arm_3_protection_nll",
+      "passed": true,
+      "observed": 0.000001327198517753203
+    },
+    {
+      "name": "arm_3_protection_top1",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "arm_3_features_teacher",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_encoding_teacher",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_3_features_protection",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_encoding_protection",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_3_features_calibration",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_encoding_calibration",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_3_features_transfer",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "arm_3_encoding_transfer",
+      "passed": true,
+      "observed": "parent_full_plus_candidate_writable"
+    },
+    {
+      "name": "arm_3_mean_vector_protection",
+      "passed": true,
+      "observed": {
+        "reported": 9.902827987913043e-9,
+        "recomputed": 9.902827987913043e-9
+      }
+    },
+    {
+      "name": "arm_3_mean_difference_protection",
+      "passed": true,
+      "observed": 9.902827987913043e-9
+    },
+    {
+      "name": "arm_3_mean_kl_protection",
+      "passed": true,
+      "observed": 3.8188080098432033e-13
+    },
+    {
+      "name": "arm_3_mean_vector_calibration",
+      "passed": true,
+      "observed": {
+        "reported": 0.004081716585864951,
+        "recomputed": 0.004081716585864951
+      }
+    },
+    {
+      "name": "arm_3_mean_difference_calibration",
+      "passed": true,
+      "observed": 0.004081716585864951
+    },
+    {
+      "name": "arm_3_mean_kl_calibration",
+      "passed": true,
+      "observed": 0.00677965535794597
+    },
+    {
+      "name": "arm_3_mean_vector_transfer",
+      "passed": true,
+      "observed": {
+        "reported": 0.6276838530848439,
+        "recomputed": 0.6276838530848438
+      }
+    },
+    {
+      "name": "arm_3_mean_difference_transfer",
+      "passed": true,
+      "observed": 0.6276838530848439
+    },
+    {
+      "name": "arm_3_mean_kl_transfer",
+      "passed": true,
+      "observed": 0.49434759856804333
+    },
+    {
+      "name": "arm_3_failure_matches_original_guard",
+      "passed": true,
+      "observed": 0.6276838530848439
+    },
+    {
+      "name": "overall_scientific_failure",
+      "passed": true,
+      "observed": false
+    },
+    {
+      "name": "model_call_total",
+      "passed": true,
+      "observed": {
+        "backbone_calls": 370,
+        "head_calls": 370,
+        "prompts": 970,
+        "input_tokens": 129440
+      }
+    }
+  ],
+  "all_checks_passed": true,
+  "check_count": 168,
+  "arms": [
+    {
+      "index": 0,
+      "kappa": 0,
+      "numeric_energy": 0.6415529874701169,
+      "installed_energy": 0.6415529885530475,
+      "actual_path_probability": 0.9500000275022351,
+      "protection_max_logit_drift": 0.00000858306884765625,
+      "calibration_mean_nll_change": 1.0302353835433244,
+      "calibration_mean_forward_kl": 0.9502615948813329,
+      "transfer_mean_nll_change": 0.766005772417143,
+      "transfer_mean_forward_kl": 0.6224260999168101,
+      "transfer_top1_changes": 15,
+      "boundary_and_protection_passed": true,
+      "scientific_success": false,
+      "parent_restored": true,
+      "solver_wall_seconds": 10.930389672052115
+    },
+    {
+      "index": 1,
+      "kappa": 0.1,
+      "numeric_energy": 0.6613657793547303,
+      "installed_energy": 0.661365777489704,
+      "actual_path_probability": 0.9500000264770787,
+      "protection_max_logit_drift": 0.0000095367431640625,
+      "calibration_mean_nll_change": 0.32935536370005325,
+      "calibration_mean_forward_kl": 0.27403287618405875,
+      "transfer_mean_nll_change": 0.6955539641905342,
+      "transfer_mean_forward_kl": 0.557700849030712,
+      "transfer_top1_changes": 15,
+      "boundary_and_protection_passed": true,
+      "scientific_success": false,
+      "parent_restored": true,
+      "solver_wall_seconds": 5.462436742149293
+    },
+    {
+      "index": 2,
+      "kappa": 1,
+      "numeric_energy": 0.727373908519577,
+      "installed_energy": 0.7273739104878859,
+      "actual_path_probability": 0.9500002799255719,
+      "protection_max_logit_drift": 0.0000095367431640625,
+      "calibration_mean_nll_change": 0.06673889769846506,
+      "calibration_mean_forward_kl": 0.04804693369141962,
+      "transfer_mean_nll_change": 0.628330572882418,
+      "transfer_mean_forward_kl": 0.4905022938906373,
+      "transfer_top1_changes": 14,
+      "boundary_and_protection_passed": true,
+      "scientific_success": false,
+      "parent_restored": true,
+      "solver_wall_seconds": 6.1905915648676455
+    },
+    {
+      "index": 3,
+      "kappa": 10,
+      "numeric_energy": 0.8427859949552787,
+      "installed_energy": 0.8427859940902105,
+      "actual_path_probability": 0.9500001262663561,
+      "protection_max_logit_drift": 0.000009059906005859375,
+      "calibration_mean_nll_change": 0.004081716585864951,
+      "calibration_mean_forward_kl": 0.00677965535794597,
+      "transfer_mean_nll_change": 0.6276838530848439,
+      "transfer_mean_forward_kl": 0.49434759856804333,
+      "transfer_top1_changes": 15,
+      "boundary_and_protection_passed": true,
+      "scientific_success": false,
+      "parent_restored": true,
+      "solver_wall_seconds": 5.173642971087247
+    }
+  ],
+  "scope": "Independent arithmetic and consistency checks of complete original JSON, not yet independent raw-array reconstruction or solver-report reexecution.",
+  "new_model_or_solver_calls": 0,
+  "complete_offline_package": false,
+  "first_fixed_transfer_test_scientifically_successful": false,
+  "transfer_panel_is_now_exposed_development_data": true,
+  "recovery_note": "Original 168 checks passed before exec-runtime replacement. Reconstructed from identical Git RESULT bytes and rechecked after loss of ephemeral stores; no scientific execution was repeated."
+}

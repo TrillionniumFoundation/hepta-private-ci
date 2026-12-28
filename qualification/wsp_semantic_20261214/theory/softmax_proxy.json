@@ -1,0 +1,218 @@
+{
+  "schema": "hepta.wsp.conditional-softmax-synthetic.v1",
+  "source_sha256": "d7c9d7914b807869c3343e40d06b6b467afd14aa620fdc3b1e78ef690279833e",
+  "scope": "Synthetic fixed-input proxy and numerical checks; no checkpoint or F data read.",
+  "numpy": "2.3.5",
+  "states": 200,
+  "options": 7,
+  "dimension": 13,
+  "guard_rows": 8,
+  "new_rows": 192,
+  "normalization": "Separate means over group rows and all seven options.",
+  "conditional_solutions": [
+    {
+      "strength": 0.1,
+      "guard_to_new_per_row_weight_ratio": 2.4000000000000004,
+      "objective": 42.509257659627615,
+      "mu": 0.002941454968789632,
+      "residual_norm": 3.2713412366331127e-15,
+      "residual_objective_error_upper_in_exact_arithmetic": 3.63822448415719e-27,
+      "decoded_f32_factor_real_arithmetic_proxy_gap": 1.4210854715202004e-14,
+      "quadratic_rounding_term": 8.310081648972379e-15,
+      "residual_cross_term": 2.2906307136214413e-22,
+      "guard": {
+        "centered_per_option_mse": 29.924694195219438,
+        "teacher_KL": 1.486716405014341,
+        "teacher_KL_upper": 52.368214841634014,
+        "mean_absolute_hard_CE_change": 1.5014900331284868,
+        "mean_absolute_hard_CE_change_upper": 20.468163540803364,
+        "strict_argmax_certificates": 1,
+        "certificates_preserved": 1,
+        "actual_argmax_agreements": 5
+      },
+      "new": {
+        "centered_per_option_mse": 39.425748543099566,
+        "teacher_KL": 3.0080009617307426,
+        "teacher_KL_upper": 68.99505995042423,
+        "mean_absolute_hard_CE_change": 3.1445099388047333,
+        "mean_absolute_hard_CE_change_upper": 23.493839183994467,
+        "strict_argmax_certificates": 6,
+        "certificates_preserved": 6,
+        "actual_argmax_agreements": 104
+      }
+    },
+    {
+      "strength": 0.3,
+      "guard_to_new_per_row_weight_ratio": 7.199999999999999,
+      "objective": 47.56635671496574,
+      "mu": 0.002941454968789632,
+      "residual_norm": 4.8940026574830026e-15,
+      "residual_objective_error_upper_in_exact_arithmetic": 8.14265806058092e-27,
+      "decoded_f32_factor_real_arithmetic_proxy_gap": 5.684341886080802e-14,
+      "quadratic_rounding_term": 5.2505726636376075e-14,
+      "residual_cross_term": -3.882454391014628e-22,
+      "guard": {
+        "centered_per_option_mse": 21.573970572791325,
+        "teacher_KL": 0.8646950587736082,
+        "teacher_KL_upper": 37.75444850238482,
+        "mean_absolute_hard_CE_change": 0.8843598422509398,
+        "mean_absolute_hard_CE_change_upper": 17.379171097008008,
+        "strict_argmax_certificates": 1,
+        "certificates_preserved": 1,
+        "actual_argmax_agreements": 6
+      },
+      "new": {
+        "centered_per_option_mse": 40.997546104911024,
+        "teacher_KL": 3.3581702513002534,
+        "teacher_KL_upper": 71.7457056835943,
+        "mean_absolute_hard_CE_change": 3.518349648922443,
+        "mean_absolute_hard_CE_change_upper": 23.957580125479165,
+        "strict_argmax_certificates": 5,
+        "certificates_preserved": 5,
+        "actual_argmax_agreements": 100
+      }
+    },
+    {
+      "strength": 1.0,
+      "guard_to_new_per_row_weight_ratio": 24.0,
+      "objective": 58.12622278393633,
+      "mu": 0.002941454968789632,
+      "residual_norm": 7.313541507402178e-15,
+      "residual_objective_error_upper_in_exact_arithmetic": 1.818416054232645e-26,
+      "decoded_f32_factor_real_arithmetic_proxy_gap": 4.263256414560601e-14,
+      "quadratic_rounding_term": 5.0536944621178826e-14,
+      "residual_cross_term": -1.7416106424607933e-22,
+      "guard": {
+        "centered_per_option_mse": 10.961082431085183,
+        "teacher_KL": 0.246364142106686,
+        "teacher_KL_upper": 19.18189425439907,
+        "mean_absolute_hard_CE_change": 0.2744533205158349,
+        "mean_absolute_hard_CE_change_upper": 12.387701725307748,
+        "strict_argmax_certificates": 2,
+        "certificates_preserved": 2,
+        "actual_argmax_agreements": 7
+      },
+      "new": {
+        "centered_per_option_mse": 47.07063682570296,
+        "teacher_KL": 4.1817644919608865,
+        "teacher_KL_upper": 82.37361444498018,
+        "mean_absolute_hard_CE_change": 4.380176101273161,
+        "mean_absolute_hard_CE_change_upper": 25.67077941083678,
+        "strict_argmax_certificates": 7,
+        "certificates_preserved": 7,
+        "actual_argmax_agreements": 90
+      }
+    },
+    {
+      "strength": 3.0,
+      "guard_to_new_per_row_weight_ratio": 72.0,
+      "objective": 71.95510892217241,
+      "mu": 0.002941454968789632,
+      "residual_norm": 1.477380474248021e-14,
+      "residual_objective_error_upper_in_exact_arithmetic": 7.420317797989064e-26,
+      "decoded_f32_factor_real_arithmetic_proxy_gap": 1.4210854715202004e-13,
+      "quadratic_rounding_term": 1.3098836008162693e-13,
+      "residual_cross_term": -5.143514329667225e-22,
+      "guard": {
+        "centered_per_option_mse": 4.733533327273196,
+        "teacher_KL": 0.09959033838408485,
+        "teacher_KL_upper": 8.283683322728093,
+        "mean_absolute_hard_CE_change": 0.13813364689790597,
+        "mean_absolute_hard_CE_change_upper": 8.140606032834702,
+        "strict_argmax_certificates": 5,
+        "certificates_preserved": 5,
+        "actual_argmax_agreements": 8
+      },
+      "new": {
+        "centered_per_option_mse": 57.67268144273833,
+        "teacher_KL": 5.323664556167727,
+        "teacher_KL_upper": 100.92719252479208,
+        "mean_absolute_hard_CE_change": 5.559602616325344,
+        "mean_absolute_hard_CE_change_upper": 28.41509352788297,
+        "strict_argmax_certificates": 1,
+        "certificates_preserved": 1,
+        "actual_argmax_agreements": 88
+      }
+    },
+    {
+      "strength": 10.0,
+      "guard_to_new_per_row_weight_ratio": 240.0,
+      "objective": 93.29166179931998,
+      "mu": 0.002941454968789632,
+      "residual_norm": 3.587379963147037e-14,
+      "residual_objective_error_upper_in_exact_arithmetic": 4.375146020095073e-25,
+      "decoded_f32_factor_real_arithmetic_proxy_gap": 3.126388037344441e-13,
+      "quadratic_rounding_term": 2.97674159803813e-13,
+      "residual_cross_term": -9.016823100228364e-22,
+      "guard": {
+        "centered_per_option_mse": 2.365188456498964,
+        "teacher_KL": 0.11392289886716415,
+        "teacher_KL_upper": 4.139079798873187,
+        "mean_absolute_hard_CE_change": 0.16414534573957024,
+        "mean_absolute_hard_CE_change_upper": 5.754358208435194,
+        "strict_argmax_certificates": 5,
+        "certificates_preserved": 5,
+        "actual_argmax_agreements": 7
+      },
+      "new": {
+        "centered_per_option_mse": 69.56791677647682,
+        "teacher_KL": 6.377468960084767,
+        "teacher_KL_upper": 121.74385435883444,
+        "mean_absolute_hard_CE_change": 6.635639365923059,
+        "mean_absolute_hard_CE_change_upper": 31.208185382535067,
+        "strict_argmax_certificates": 2,
+        "certificates_preserved": 2,
+        "actual_argmax_agreements": 75
+      }
+    }
+  ],
+  "maxima": {
+    "lstsq_row": 1.354472090042691e-13,
+    "translation_row": 1.8601786777594498e-13,
+    "objective_identity": 3.410605131648481e-13,
+    "quantization_identity_with_residual": 1.49646448323134e-14,
+    "normal_residual": 3.587379963147037e-14
+  },
+  "random_logit_checks": 512,
+  "largest_hessian_eigenvalue": 0.4938880479343408,
+  "largest_random_KL_bound_ratio": 0.5704353313283165,
+  "near_sharp_KL_bound_ratio": 0.9999998336063243,
+  "centered_guard_rank_64d": 48,
+  "arithmetic_counterexample": {
+    "real_arithmetic_logits": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "sequential_f32_logits": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "decoded_f32_factor_real_proxy_mse": 0,
+    "actual_supplied_logits": {
+      "centered_per_option_mse": 0.12244897959183677,
+      "teacher_KL": 0.09227897073550803,
+      "teacher_KL_upper": 0.21428571428571436,
+      "mean_absolute_hard_CE_change": 0.7804879685697177,
+      "mean_absolute_hard_CE_change_upper": 1.3093073414159544,
+      "strict_argmax_certificates": 0,
+      "certificates_preserved": 0,
+      "actual_argmax_agreements": 1
+    },
+    "scope": "A specified scalar F32 reduction, not a claim about a particular BLAS kernel."
+  },
+  "exact_theory": "See ALTER_ACTUAL_AUDIT.zh-CN.md; floating diagnostics are not interval certificates."
+}

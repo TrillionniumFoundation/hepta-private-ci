@@ -53,6 +53,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_no_pending_dataset_revocation()?;
         self.require_settled_revocations()?;
         self.require_unretired_operation(&operation_id)?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id

@@ -1,0 +1,434 @@
+{
+  "schema": "hcsn.har.research-profile-dispatch-preparation.v2",
+  "science_source_commit": "3e03a4b59997ac229d42e29b9a7ba908d9377c21",
+  "helper_sha256": "51eaf4c1a55b6574bff50632a55ba7247c22119bb225bb0e4ecaadc5f439ec02",
+  "profile_definitions_sha256": "9bf65c902e9cdbbddadabf1ab7a903f114a318968954528e8019dfaf112fbe95",
+  "qualification_summary_sha256": "e87a4fa17f66fc1183bb1ddab5d5c2782de8377eceafab2b50d63fdc8aa99526",
+  "scientific_source_and_protocol_changed": false,
+  "resource_selection": "Official closed per-task research profile through documented account manager selector",
+  "profile_maximum_wall_seconds": 3600,
+  "actual_submitted_wall_seconds": 600,
+  "shared_science_budget_seconds": 480,
+  "collection_bytes": 10485760,
+  "account_template_semantics": "__observed_account__ is a placeholder replaced only by the observed prior qualified account alias; not a credential or override",
+  "seeds": [
+    {
+      "spec": {
+        "schema": "hcsn.official-colab.research-profile-freeze.v2",
+        "request_id": "hcsn-har-20261218-research-v2",
+        "provider": "colab",
+        "accelerator": "T4",
+        "source_file": "hcsn_har_seed_20261218_v1.py",
+        "source_bytes": 48227,
+        "source_sha256": "440ffb09f9a97e1625bc0e94a7bd3102c69d84875ff22ccbf8bd2483ed08d824",
+        "source_commit": "3e03a4b59997ac229d42e29b9a7ba908d9377c21",
+        "embedded_scientific_payload_sha256": "83593f868a04ade83fb96f3abd3026c226c1cea7b2197ea367c17d46858a88e6",
+        "artifacts": [
+          "har_wrapper_receipt.json",
+          "har_seed_20261218_v1.tar.gz"
+        ],
+        "source_budget_seconds": 480,
+        "allocation_seconds": 600,
+        "collection_bytes": 10485760,
+        "automatic_scientific_retry": false,
+        "seed": 20261218,
+        "route": "official-account-manager",
+        "provision_key": "hcsn-har-20261218-research-v2",
+        "submission_key": "hcsn-har-20261218-research-v2",
+        "resource_contract": {
+          "schema": "hepta-colab-resource-v1",
+          "name": "research-3600s-128m-v1",
+          "limits": {
+            "max_wall_seconds": 3600,
+            "max_artifact_bytes": 134217728,
+            "max_output_bytes": 8388608
+          },
+          "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+        },
+        "resource_profile_source_sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+        "runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+        "qualification_summary_sha256": "e87a4fa17f66fc1183bb1ddab5d5c2782de8377eceafab2b50d63fdc8aa99526",
+        "science_source_changed": false,
+        "actual_submitted_wall_seconds": 600,
+        "shared_science_budget_seconds": 480,
+        "archive_budget_bytes": 9437184,
+        "existing_runtime_or_global_configuration_modified": false,
+        "controller_recovery": "Observe original controller/provider identities; no automatic retry",
+        "previous_failure": "V1 first-seed download exceeded the legacy per-file resource contract before scientific entry"
+      },
+      "local_source": "research/hcsn_continuation_20261218/native/har_payloads/seed_20261218_v1/hcsn_har_seed_20261218_v1.py",
+      "remote_source": "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261218-research-v2/hcsn_har_seed_20261218_v1.py",
+      "remote_output_directory": "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261218-research-v2/outputs",
+      "command_templates": {
+        "readiness": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "readiness"
+        ],
+        "select": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "select",
+          "--kind",
+          "gpu",
+          "--accelerator",
+          "T4",
+          "--shape",
+          "standard"
+        ],
+        "create": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "create",
+          "--key",
+          "hcsn-har-20261218-research-v2",
+          "--kind",
+          "gpu",
+          "--accelerator",
+          "T4",
+          "--shape",
+          "standard",
+          "--resource-profile",
+          "research-3600s-128m-v1"
+        ],
+        "reconcile": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "reconcile",
+          "--key",
+          "hcsn-har-20261218-research-v2"
+        ],
+        "bind": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261218-research-v2",
+          "manage",
+          "bind",
+          "--key",
+          "hcsn-har-20261218-research-v2"
+        ],
+        "inspect_key": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261218-research-v2",
+          "run",
+          "inspect-key",
+          "--key",
+          "hcsn-har-20261218-research-v2"
+        ],
+        "submit": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261218-research-v2",
+          "run",
+          "submit",
+          "--key",
+          "hcsn-har-20261218-research-v2",
+          "--code-file",
+          "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261218-research-v2/hcsn_har_seed_20261218_v1.py",
+          "--wall-seconds",
+          "600",
+          "--artifact",
+          "har_wrapper_receipt.json",
+          "--artifact",
+          "har_seed_20261218_v1.tar.gz"
+        ],
+        "release": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "release",
+          "--key",
+          "hcsn-har-20261218-research-v2"
+        ]
+      }
+    },
+    {
+      "spec": {
+        "schema": "hcsn.official-colab.research-profile-freeze.v2",
+        "request_id": "hcsn-har-20261219-research-v2",
+        "provider": "colab",
+        "accelerator": "T4",
+        "source_file": "hcsn_har_seed_20261219_v1.py",
+        "source_bytes": 48227,
+        "source_sha256": "9694173a9fd54e723055940adcb89e0f94bf573f700fb0336bc2a685840c9e9b",
+        "source_commit": "3e03a4b59997ac229d42e29b9a7ba908d9377c21",
+        "embedded_scientific_payload_sha256": "6409d425bcd0838bc0acd6cf1e396fb68ee730667c278482155927a1c397d2ba",
+        "artifacts": [
+          "har_wrapper_receipt.json",
+          "har_seed_20261219_v1.tar.gz"
+        ],
+        "source_budget_seconds": 480,
+        "allocation_seconds": 600,
+        "collection_bytes": 10485760,
+        "automatic_scientific_retry": false,
+        "seed": 20261219,
+        "route": "official-account-manager",
+        "provision_key": "hcsn-har-20261219-research-v2",
+        "submission_key": "hcsn-har-20261219-research-v2",
+        "resource_contract": {
+          "schema": "hepta-colab-resource-v1",
+          "name": "research-3600s-128m-v1",
+          "limits": {
+            "max_wall_seconds": 3600,
+            "max_artifact_bytes": 134217728,
+            "max_output_bytes": 8388608
+          },
+          "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+        },
+        "resource_profile_source_sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+        "runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+        "qualification_summary_sha256": "e87a4fa17f66fc1183bb1ddab5d5c2782de8377eceafab2b50d63fdc8aa99526",
+        "science_source_changed": false,
+        "actual_submitted_wall_seconds": 600,
+        "shared_science_budget_seconds": 480,
+        "archive_budget_bytes": 9437184,
+        "existing_runtime_or_global_configuration_modified": false,
+        "controller_recovery": "Observe original controller/provider identities; no automatic retry",
+        "previous_failure": "V1 first-seed download exceeded the legacy per-file resource contract before scientific entry"
+      },
+      "local_source": "research/hcsn_continuation_20261218/native/har_payloads/seed_20261219_v1/hcsn_har_seed_20261219_v1.py",
+      "remote_source": "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261219-research-v2/hcsn_har_seed_20261219_v1.py",
+      "remote_output_directory": "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261219-research-v2/outputs",
+      "command_templates": {
+        "readiness": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "readiness"
+        ],
+        "select": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "select",
+          "--kind",
+          "gpu",
+          "--accelerator",
+          "T4",
+          "--shape",
+          "standard"
+        ],
+        "create": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "create",
+          "--key",
+          "hcsn-har-20261219-research-v2",
+          "--kind",
+          "gpu",
+          "--accelerator",
+          "T4",
+          "--shape",
+          "standard",
+          "--resource-profile",
+          "research-3600s-128m-v1"
+        ],
+        "reconcile": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "reconcile",
+          "--key",
+          "hcsn-har-20261219-research-v2"
+        ],
+        "bind": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261219-research-v2",
+          "manage",
+          "bind",
+          "--key",
+          "hcsn-har-20261219-research-v2"
+        ],
+        "inspect_key": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261219-research-v2",
+          "run",
+          "inspect-key",
+          "--key",
+          "hcsn-har-20261219-research-v2"
+        ],
+        "submit": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261219-research-v2",
+          "run",
+          "submit",
+          "--key",
+          "hcsn-har-20261219-research-v2",
+          "--code-file",
+          "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261219-research-v2/hcsn_har_seed_20261219_v1.py",
+          "--wall-seconds",
+          "600",
+          "--artifact",
+          "har_wrapper_receipt.json",
+          "--artifact",
+          "har_seed_20261219_v1.tar.gz"
+        ],
+        "release": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "release",
+          "--key",
+          "hcsn-har-20261219-research-v2"
+        ]
+      }
+    },
+    {
+      "spec": {
+        "schema": "hcsn.official-colab.research-profile-freeze.v2",
+        "request_id": "hcsn-har-20261220-research-v2",
+        "provider": "colab",
+        "accelerator": "T4",
+        "source_file": "hcsn_har_seed_20261220_v1.py",
+        "source_bytes": 48228,
+        "source_sha256": "4b2c57a92c8d7a03d34f0f2a2d9cf9dad0d0e4ac257b598000d2b4b358278fcf",
+        "source_commit": "3e03a4b59997ac229d42e29b9a7ba908d9377c21",
+        "embedded_scientific_payload_sha256": "7aaab2a8b8fa030f187b36dd88dbd7444157a452932d407c7431c0b200772c9e",
+        "artifacts": [
+          "har_wrapper_receipt.json",
+          "har_seed_20261220_v1.tar.gz"
+        ],
+        "source_budget_seconds": 480,
+        "allocation_seconds": 600,
+        "collection_bytes": 10485760,
+        "automatic_scientific_retry": false,
+        "seed": 20261220,
+        "route": "official-account-manager",
+        "provision_key": "hcsn-har-20261220-research-v2",
+        "submission_key": "hcsn-har-20261220-research-v2",
+        "resource_contract": {
+          "schema": "hepta-colab-resource-v1",
+          "name": "research-3600s-128m-v1",
+          "limits": {
+            "max_wall_seconds": 3600,
+            "max_artifact_bytes": 134217728,
+            "max_output_bytes": 8388608
+          },
+          "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+        },
+        "resource_profile_source_sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+        "runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+        "qualification_summary_sha256": "e87a4fa17f66fc1183bb1ddab5d5c2782de8377eceafab2b50d63fdc8aa99526",
+        "science_source_changed": false,
+        "actual_submitted_wall_seconds": 600,
+        "shared_science_budget_seconds": 480,
+        "archive_budget_bytes": 9437184,
+        "existing_runtime_or_global_configuration_modified": false,
+        "controller_recovery": "Observe original controller/provider identities; no automatic retry",
+        "previous_failure": "V1 first-seed download exceeded the legacy per-file resource contract before scientific entry"
+      },
+      "local_source": "research/hcsn_continuation_20261218/native/har_payloads/seed_20261220_v1/hcsn_har_seed_20261220_v1.py",
+      "remote_source": "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261220-research-v2/hcsn_har_seed_20261220_v1.py",
+      "remote_output_directory": "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261220-research-v2/outputs",
+      "command_templates": {
+        "readiness": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "readiness"
+        ],
+        "select": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "select",
+          "--kind",
+          "gpu",
+          "--accelerator",
+          "T4",
+          "--shape",
+          "standard"
+        ],
+        "create": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "create",
+          "--key",
+          "hcsn-har-20261220-research-v2",
+          "--kind",
+          "gpu",
+          "--accelerator",
+          "T4",
+          "--shape",
+          "standard",
+          "--resource-profile",
+          "research-3600s-128m-v1"
+        ],
+        "reconcile": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "reconcile",
+          "--key",
+          "hcsn-har-20261220-research-v2"
+        ],
+        "bind": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261220-research-v2",
+          "manage",
+          "bind",
+          "--key",
+          "hcsn-har-20261220-research-v2"
+        ],
+        "inspect_key": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261220-research-v2",
+          "run",
+          "inspect-key",
+          "--key",
+          "hcsn-har-20261220-research-v2"
+        ],
+        "submit": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "--provision-key",
+          "hcsn-har-20261220-research-v2",
+          "run",
+          "submit",
+          "--key",
+          "hcsn-har-20261220-research-v2",
+          "--code-file",
+          "/home/qian-qi/HeptaRuntimeTasks/hcsn-har-seed-20261220-research-v2/hcsn_har_seed_20261220_v1.py",
+          "--wall-seconds",
+          "600",
+          "--artifact",
+          "har_wrapper_receipt.json",
+          "--artifact",
+          "har_seed_20261220_v1.tar.gz"
+        ],
+        "release": [
+          "/home/qian-qi/.local/bin/hepta-colab-account",
+          "__observed_account__",
+          "manage",
+          "release",
+          "--key",
+          "hcsn-har-20261220-research-v2"
+        ]
+      }
+    }
+  ],
+  "publication_and_dispatch_freeze_required": true,
+  "allocation_performed": false,
+  "scientific_execution_performed": false,
+  "commands_executed_by_this_builder": false
+}

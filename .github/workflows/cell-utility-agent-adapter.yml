@@ -1,0 +1,43 @@
+name: Cell utility offline agent adapter
+on:
+  push:
+    branches: [research/cell-utility-20261224-e814]
+    paths: [.github/workflows/cell-utility-agent-adapter.yml]
+permissions:
+  contents: read
+jobs:
+  local-agent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Read the exact study revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: research/cell_utility
+      - name: Install the pinned public SDK in an isolated environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3.12 -m venv "$RUNNER_TEMP/adapter"
+          "$RUNNER_TEMP/adapter/bin/python" -m pip --isolated install --disable-pip-version-check --only-binary=:all: 'numpy==2.3.5' 'openai-agents==0.28.0'
+          "$RUNNER_TEMP/adapter/bin/python" -m pip check
+          "$RUNNER_TEMP/adapter/bin/python" -m pip list
+      - name: Exercise real SDK events and an offline scripted model
+        env:
+          OPENAI_AGENTS_DISABLE_TRACING: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          TEST_LOCAL_AGENT_TYPES: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/cell_utility
+          "$RUNNER_TEMP/adapter/bin/python" -B -m unittest -v \
+            host.adapter.test_adapter.AdapterTests.test_installed_sdk_types \
+            host.adapter.test_offline_runner host.adapter.test_live host.adapter.test_live_sdk host.test_ties \
+            host.replies.test_memory host.replies.test_sdk \
+            host.replies.test_tools host.replies.test_tools_sdk
+          git diff --exit-code HEAD --

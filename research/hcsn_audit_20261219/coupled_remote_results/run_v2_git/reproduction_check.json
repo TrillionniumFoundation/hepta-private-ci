@@ -1,0 +1,71 @@
+{
+  "schema": "hcsn.coupled.cross-host-scalar-reproduction.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "flux_sup_sample",
+      "expected_observed_scalar": 0.0049970740233355425,
+      "actual": 0.0049970740233355425,
+      "absolute_difference": 0.0,
+      "tolerance": 5.017074023335543e-08,
+      "passed": true
+    },
+    {
+      "name": "boundary_sup_sample",
+      "expected_observed_scalar": 1.1689377179407989e-07,
+      "actual": 1.1689377179407989e-07,
+      "absolute_difference": 0.0,
+      "tolerance": 2.011689377179408e-10,
+      "passed": true
+    },
+    {
+      "name": "density_sup_queries",
+      "expected_observed_scalar": 1.2791283722224378e-06,
+      "actual": 1.2791283722224378e-06,
+      "absolute_difference": 0.0,
+      "tolerance": 2.127912837222244e-10,
+      "passed": true
+    },
+    {
+      "name": "minimum_flux",
+      "expected_observed_scalar": 0,
+      "actual": 0.0,
+      "absolute_difference": 0.0,
+      "tolerance": 2e-10,
+      "passed": true
+    },
+    {
+      "name": "minimum_density_queries",
+      "expected_observed_scalar": 3.3557544441842335e-07,
+      "actual": 3.3557544441842335e-07,
+      "absolute_difference": 0.0,
+      "tolerance": 2.0335575444418423e-10,
+      "passed": true
+    },
+    {
+      "name": "mass_balance_defect",
+      "expected_observed_scalar": -4.32983542797416e-07,
+      "actual": -4.32983542797416e-07,
+      "absolute_difference": 0.0,
+      "tolerance": 2.0432983542797417e-10,
+      "passed": true
+    },
+    {
+      "name": "active_mass_error",
+      "expected_observed_scalar": -2.656582431814769e-07,
+      "actual": -2.656582431814769e-07,
+      "absolute_difference": 0.0,
+      "tolerance": 2.0265658243181478e-10,
+      "passed": true
+    },
+    {
+      "name": "refractory_mass_error",
+      "expected_observed_scalar": -1.6732529956042796e-07,
+      "actual": -1.6732529956042796e-07,
+      "absolute_difference": 0.0,
+      "tolerance": 2.0167325299560428e-10,
+      "passed": true
+    }
+  ],
+  "scope": "Agreement with scalar outputs observed before local environment loss; no original NPZ byte comparison."
+}

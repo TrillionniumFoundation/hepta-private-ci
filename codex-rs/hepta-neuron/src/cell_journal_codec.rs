@@ -13,7 +13,10 @@ use crate::SparseTick;
 use crate::cell_journal::CellJournalPartitionV1;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::cell_types::*;
-use crate::sparse_tick;
+
+#[path = "cell_journal_transition.rs"]
+mod transition;
+pub(crate) use transition::validate_commit;
 
 pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
 
@@ -306,53 +309,6 @@ pub(crate) fn apply_record(
         truncated_input_bytes: read.usize()?,
     };
     read.finish()?;
-    let (checkpoint, _) = sparse_tick(&spec.definition.native, &tick, snapshot.checkpoint.as_ref())
-        .map_err(|_| CellExecutionError::JournalCorrupt)?;
-    if deadline_micros <= tick.monotonic_micros
-        || decided_at_micros < tick.monotonic_micros
-        || committed_at_micros < decided_at_micros
-        || deadline_exceeded != (committed_at_micros >= deadline_micros)
-        || tick.monotonic_micros == 0
-        || tick.scope_digest != spec.scope.digest()
-        || tick.body_digest != spec.definition.bundle_digest
-        || tick.input_digest != operation_digest
-        || semantic_request_digest.is_zero()
-        || bundle_digest != spec.definition.bundle_digest
-        || source_frontier != snapshot.source_frontier
-        || checkpoint_before
-            != snapshot
-                .checkpoint
-                .as_ref()
-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
-        || checkpoint_after != checkpoint.digest()
-        || model_output_digest.is_zero()
-        || cost.checkpoint_bytes != checkpoint.bounded_encoded_bytes() as u64
-        || cost
-            .consumed_input_bytes
-            .checked_add(cost.truncated_input_bytes)
-            .is_none_or(|total| total > spec.definition.max_input_bytes)
-        || policy.len() != spec.definition.candidates.len()
-        || policy
-            .iter()
-            .zip(&spec.definition.candidates)
-            .any(|(p, c)| {
-                p.candidate_id != c.candidate_id
-                    || (c.kind == CellCandidateKindV1::Abstain && !p.allowed)
-                    || (!p.allowed && p.probability_ppm != 0)
-            })
-        || policy
-            .iter()
-            .filter(|p| p.probability_ppm == 1_000_000 && p.candidate_id == selected_candidate)
-            .count()
-            != 1
-        || policy
-            .iter()
-            .map(|p| u64::from(p.probability_ppm))
-            .sum::<u64>()
-            != 1_000_000
-    {
-        return Err(CellExecutionError::JournalCorrupt);
-    }
     let abstain_candidate = spec
         .definition
         .candidates
@@ -361,9 +317,6 @@ pub(crate) fn apply_record(
         .ok_or(CellExecutionError::JournalCorrupt)?
         .candidate_id
         .clone();
-    if deadline_exceeded && selected_candidate != abstain_candidate {
-        return Err(CellExecutionError::JournalCorrupt);
-    }
     let receipt = CellDecisionReceiptV1 {
         operation_id,
         operation_digest,
@@ -386,6 +339,16 @@ pub(crate) fn apply_record(
         cost,
         authority: AuthorityPosture::DENY_ALL,
     };
+    let checkpoint = validate_commit(
+        spec,
+        &snapshot,
+        &tick,
+        &receipt,
+        deadline_micros,
+        decided_at_micros,
+        committed_at_micros,
+    )
+    .map_err(|_| CellExecutionError::JournalCorrupt)?;
     owner.commit(
         CellStateProposalV1 {
             snapshot,

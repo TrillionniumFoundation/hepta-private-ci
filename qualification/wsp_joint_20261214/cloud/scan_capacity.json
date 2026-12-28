@@ -1,0 +1,78 @@
+{
+  "schema": "wsp.scan.planner-after-four.v1",
+  "scope": "Public benchmark only. CLI excerpts. Preflight states are not reservations. No inferred training failures.",
+  "completed_4": {
+    "recorded_at_utc": "2026-12-15T02:17:36.563Z",
+    "observations": [
+      "original_lookup 4 2 None REQUEST_NOT_FOUND",
+      "free_resource_candidates 3 [[], [], []]",
+      "free_tier True zero_paid_and_rate False idle False",
+      "free_tier True zero_paid_and_rate True idle True",
+      "plan 0 PLANNED None",
+      "execute 0 REMOTE_TERMINAL None True",
+      "collect 0 COLLECTED None True"
+    ]
+  },
+  "lookup_after_4": {
+    "recorded_at_utc": "2026-12-15T02:19:29.389Z",
+    "observations": [
+      "5 src_present False related 0 time 1797301169 state None REQUEST_NOT_FOUND",
+      "6 src_present True related 1 time 1797301169 state None REQUEST_NOT_FOUND",
+      "7 src_present True related 1 time 1797301169 state None REQUEST_NOT_FOUND"
+    ]
+  },
+  "missing_5": {
+    "host_process_status": "INVALID_ARGUMENT",
+    "reason": "FileNotFoundError for the matching job directory",
+    "terminal_state_confirmed": false,
+    "action": "No resubmission"
+  },
+  "eligibility": {
+    "recorded_at_utc": "2026-12-15T02:20:54.594Z",
+    "observations": [
+      "colab [{'ready': True, 'active': 0, 'blockers': []}, {'ready': True, 'active': 0, 'blockers': []}, {'ready': True, 'active': 0, 'blockers': []}]",
+      "kaggle [{'ready': False, 'active': None, 'blockers': ['AUTH_INVALID']}, {'ready': False, 'active': None, 'blockers': ['AUTH_INVALID']}, {'ready': False, 'active': None, 'blockers': ['AUTH_INVALID']}]"
+    ]
+  },
+  "attempt_6": [
+    {
+      "recorded_at_utc": "2026-12-15T02:18:08.684Z",
+      "observations": [
+        "original_lookup 6 2 None REQUEST_NOT_FOUND",
+        "free_resource_candidates 0 [['ACCOUNT_OR_REQUEST_BUSY'], ['ACCOUNT_OR_REQUEST_BUSY'], ['ACCOUNT_OR_REQUEST_BUSY']]",
+        "unavailable"
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-15T02:21:35.400Z",
+      "observations": [
+        "original_lookup 6 2 None REQUEST_NOT_FOUND",
+        "free_resource_candidates 0 [['ACCOUNT_OR_REQUEST_BUSY'], ['BOOTSTRAP_OPERATION_FAILED'], ['BOOTSTRAP_OPERATION_FAILED']]",
+        "unavailable"
+      ]
+    }
+  ],
+  "attempt_7": {
+    "recorded_at_utc": "2026-12-15T02:19:33.898Z",
+    "observations": [
+      "original_lookup 7 2 None REQUEST_NOT_FOUND",
+      "free_resource_candidates 2 [[], ['ACCOUNT_OR_REQUEST_BUSY'], []]",
+      "free_tier True zero_paid_and_rate False idle False",
+      "free_tier True zero_paid_and_rate False idle False",
+      "free_resource_not_confirmed"
+    ]
+  },
+  "completed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "unresolved": [
+    5,
+    6,
+    7
+  ],
+  "F_evaluated": false
+}

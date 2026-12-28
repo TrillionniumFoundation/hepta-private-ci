@@ -1,0 +1,11 @@
+--- a/source/feature_native.py
++++ b/source/feature_native.py
+@@ -103,7 +103,7 @@
+             and context["head_identity"] == parent.facts["head_identity"]
+             and context["window"] == window.a2() and context["ordinal"] == ordinal
+             and context["actual_reader_result_for_this_training_row"] is None
+-            and context["training_Reader_calls_for_this_training_row"] == 0, "actual R1/source feature-only origin")
++            and context["training_Reader_calls_for_this_row"] == 0, "actual R1/source feature-only origin")
+     require(native["role"] == "eligibility" and native["native_confirmed"] == 1
+             and [wire.signed(x) for x in words[24:73]] == numbers
+             and [wire.signed(x) for x in words[73:]] == values

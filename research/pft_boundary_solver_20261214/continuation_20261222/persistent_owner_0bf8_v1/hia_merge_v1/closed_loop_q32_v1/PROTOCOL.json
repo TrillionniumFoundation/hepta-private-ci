@@ -1,0 +1,94 @@
+{
+  "schema": "pft.hia.closed-loop-q32.registered-design.0bf8.v1",
+  "status": "freeze_candidate_no_scientific_execution",
+  "purpose": "Close the gap between native frozen-input qualification and actual state-dependent owner-gradient/native-update feedback.",
+  "scope": "One host, two real persistent Python owner processes, ordinary F64 host gradients, retained HIA-native Q32 integer merge/update only. No LLM training, physical multi-host consensus, F64-native support or speedup claim.",
+  "fixed": {
+    "steps": 24,
+    "owners": 2,
+    "shape": [
+      8,
+      12
+    ],
+    "training_rows": 256,
+    "anchor_rows": 128,
+    "mu": 1,
+    "gamma": 0.25,
+    "nominal_L": "13/8",
+    "exact_alpha": "8/13",
+    "f64_alpha": 0.6153846153846154,
+    "contraction": "5/13",
+    "initial_state": "all zero",
+    "q": 4294967296,
+    "step_q": 2643056798,
+    "warmup": 0,
+    "repeats": 1
+  },
+  "source_files": [
+    "PROTOCOL.json",
+    "REFERENCES.json",
+    "THEORY_ZH.md",
+    "README_ZH.md",
+    "independent_math.py",
+    "run_closedloop.py",
+    "verify_closedloop.py",
+    "execute_once.py"
+  ],
+  "inputs": "Exact archived original bytes named and hashed in REFERENCES.json. No regenerated samples, new labels, selection, training split or random seed execution.",
+  "owner_protocol": "Reuse exact frozen owner_core.py and original run.py Client. Each round transmits the current returned-native state Bq/Q. Owner gradients retain original globally normalized shard weights. Never average owners or add a second prior.",
+  "state_transition": "Quantize each returned F64 local gradient independently by nearest/ties-to-even Q32; call merge_q32 once for each of 96 coordinates; compare each actual return to independent full-product bigint oracle; only returned-native outputs advance the state after all 96 pass.",
+  "native_abi": {
+    "symbol": "merge_q32",
+    "args": [
+      "i64",
+      "i64",
+      "i64"
+    ],
+    "result": "i64",
+    "invalid_sentinel": "-9223372036854775808",
+    "native_calls": 2304,
+    "guard_abs_bq": 8589934592,
+    "guard_abs_g_each": 4294967296,
+    "guard_abs_g_sum": 5368709122
+  },
+  "reference": "Independent scalar-row/math.exp/math.fsum ordinary F64 gradient implementation, zero initialization and 24 fresh state-dependent steps using binary64 alpha. It is an accuracy comparator, not a performance baseline. Prior saved persistent_0 is read only for an additional historical diagnostic.",
+  "identity_and_exactly_once": "Exactly two ready owner IDs and PIDs, pinned shard hashes, fixed new model/session identity, 24 ordered rounds, input-state digests, compute_calls=t+1 and cached=false; exactly one fresh contribution per owner per round and no restart/resubmission/retry. Prior term Bq occurs inside the native function once.",
+  "gates": {
+    "all_input_and_source_identities": true,
+    "complete_24_rounds": true,
+    "owner_process_starts": 2,
+    "owner_accepted_gradient_calls": 48,
+    "native_calls": 2304,
+    "native_vs_independent_bigint_mismatches": 0,
+    "quantization_vs_exact_ties_even_mismatches": 0,
+    "sentinel_count": 0,
+    "all_integer_guards_and_state_bounds": true,
+    "host_gradient_implementation_max_abs_discrepancy": 1e-12,
+    "same_input_native_exact_rational_component_defect": "<=5/2^32",
+    "paired_observed_q_recurrence_all_steps": true,
+    "maximum_native_vs_independent_f64_parameter_abs_error": 1e-7,
+    "fresh_native_terminal_gradient_norm": 0.000001,
+    "fresh_f64_terminal_gradient_norm": 0.000001,
+    "stored_feature_exact_q_curvature_condition": true,
+    "model_forward_calls": 0,
+    "model_backward_calls": 0,
+    "torch_module_calls": 0
+  },
+  "error_contract": {
+    "ideal_math": "For an exact real mu-strongly convex L-smooth gradient map and alpha=8/13, q=5/13 when alpha*L<=1+q. Ordinary gradient errors enter separately as alpha*(epsilon_q+epsilon_f), not assumed zero.",
+    "local": "Exact binary-rational local update defects computed from saved F64 gradient operands and ideal alpha=8/13.",
+    "observed": "Exact rational norm brackets give rho=max(0, upper||Tq-Tf|| - q*lower||q-f||). Dnext=q*D+rho+upper||delta_q||+upper||delta_f||. This certifies the observed paired finite trajectory even when unknown floating-gradient errors exist.",
+    "gradient_error_limit": "NumPy-versus-scalar discrepancy and stored anchor-mass error are diagnostics. They are not certified mathematical-gradient error upper bounds. No universal exp/BLAS interval proof is claimed.",
+    "anchor_mass": "Stored anchor probabilities need not sum to 1 as exact binary rationals. Report exact mass error and its known gradient-defect bound; check literal stored-KL as well as p-target-field curvature. Keep original data/gradient code unchanged."
+  },
+  "observations": "Save every state, each returned owner gradient, independent quantized gradients, every native call attempt/return and time, all identity receipts, independent F64 data gradients/trajectory, fresh terminal gradients and all costs. Incremental JSONL retains attempted native inputs if the process faults.",
+  "costs": "Separate native-loop coordinator CPU/wall, owner startup/shutdown/reaped child CPU, all owner compute CPU/wall, transport application bytes, quantization, native FFI plus timer overhead, bigint checks, independent F64 loop, terminal checks, output saving, and independent saved-data verification. Wrapper measures child startup and full run/verify subprocess wall/CPU. Historical emit/qualification and new control-plane/transfer costs remain separately referenced; unknown totals are not zero.",
+  "timeouts": {
+    "run_seconds": 120,
+    "verify_seconds": 120,
+    "cleanup_seconds": 10,
+    "owner_frame_seconds": 30
+  },
+  "failure": "Fail and retain partial evidence on guard, digest, identity, timeout, sentinel, native/oracle mismatch or process error. Never clip, enlarge guards, regenerate data or rerun automatically. A failed acceptance gate remains a completed failing observation.",
+  "execution_gate": "Require a root-provided FROZEN.json with exact candidate SHA256 values and git_commit, plus matching --go-commit. No science before root supplies freeze commit and explicit GO."
+}

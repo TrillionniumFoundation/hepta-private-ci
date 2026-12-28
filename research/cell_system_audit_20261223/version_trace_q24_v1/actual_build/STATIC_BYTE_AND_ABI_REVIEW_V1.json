@@ -1,0 +1,746 @@
+{
+  "schema": "hepta.research.version-trace.actual-frame-abi-independent-review.v1",
+  "status": "GO_STATIC_FRAME_ABI_WITH_LIMITS",
+  "original_files": [
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-retained-v1/raw/OBJECT_DISASSEMBLY.stdout",
+      "bytes": 818241,
+      "sha256": "50bdf5a2953b2fc53447dd3db44f0887562d2bb9f472c17f816cac32d2370ef0",
+      "version": "66306:45090787:818241:1798087232517169476:1798087232517169476"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-retained-v1/raw/build/trace.o",
+      "bytes": 79656,
+      "sha256": "98f5fb74931f65c830df6246c29200ed5cdd2fa183788c23f18f0d4328875485",
+      "version": "66306:45090856:79656:1798087232680464829:1798087232680464829"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-retained-v1/raw/build/libversion_trace.so",
+      "bytes": 90984,
+      "sha256": "160c7044eadcf84925ee2488e5bfd1042c8e76558ddfb5d340e07f60ce1a9668",
+      "version": "66306:45090851:90984:1798087232676589379:1798087232676589379"
+    }
+  ],
+  "text_bytes": 79073,
+  "text_equal_object_library": true,
+  "disassembly_bytes_cover_text_exactly": true,
+  "instruction_count": 15498,
+  "instruction_mnemonics": {
+    "push": 7,
+    "mov": 8083,
+    "sub": 458,
+    "lea": 56,
+    "call": 28,
+    "leave": 16,
+    "ret": 16,
+    "movabs": 499,
+    "cmp": 1209,
+    "sete": 155,
+    "movzbl": 311,
+    "and": 537,
+    "test": 230,
+    "je": 34,
+    "jmp": 24,
+    "setae": 50,
+    "mul": 336,
+    "jae": 821,
+    "ud2": 1305,
+    "jbe": 436,
+    "add": 481,
+    "cmovne": 216,
+    "setb": 12,
+    "imul": 18,
+    "jno": 22,
+    "setne": 14,
+    "or": 32,
+    "setbe": 58,
+    "setge": 10,
+    "setle": 10,
+    "setl": 1,
+    "neg": 2,
+    "jne": 6,
+    "cqto": 2,
+    "idiv": 2,
+    "setg": 1
+  },
+  "register_references": {
+    "%rbp": 7636,
+    "%rsp": 38,
+    "%rdi": 46,
+    "%rsi": 35,
+    "%rdx": 2636,
+    "%rcx": 4245,
+    "%r8": 1,
+    "%r9": 1,
+    "%rax": 8108,
+    "%al": 622,
+    "%eax": 319
+  },
+  "functions": [
+    {
+      "start": "0x0",
+      "end": "0x4e",
+      "frame": 64,
+      "subtractions": [
+        {
+          "off": 4,
+          "amount": 64
+        }
+      ],
+      "distinct_callees": [
+        "0x4e"
+      ],
+      "call_sites": 1,
+      "return_sites": [
+        "0x4d"
+      ],
+      "trap_sites": 0,
+      "branch_sites": 0,
+      "min_rbp_ref": -64,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 29232,
+        "path": [
+          0,
+          78,
+          52455,
+          67784
+        ]
+      }
+    },
+    {
+      "start": "0x4e",
+      "end": "0x7a0e",
+      "frame": 15456,
+      "subtractions": [
+        {
+          "off": 82,
+          "amount": 4096
+        },
+        {
+          "off": 93,
+          "amount": 4096
+        },
+        {
+          "off": 104,
+          "amount": 4096
+        },
+        {
+          "off": 115,
+          "amount": 3168
+        }
+      ],
+      "distinct_callees": [
+        "0x7a0e",
+        "0xcce7",
+        "0x12518",
+        "0x13236"
+      ],
+      "call_sites": 19,
+      "return_sites": [
+        "0x7976",
+        "0x799d",
+        "0x79d5",
+        "0x7a0d"
+      ],
+      "trap_sites": 549,
+      "branch_sites": 564,
+      "min_rbp_ref": -15456,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 29152,
+        "path": [
+          78,
+          52455,
+          67784
+        ]
+      }
+    },
+    {
+      "start": "0x7a0e",
+      "end": "0xcce7",
+      "frame": 12720,
+      "subtractions": [
+        {
+          "off": 31250,
+          "amount": 4096
+        },
+        {
+          "off": 31261,
+          "amount": 4096
+        },
+        {
+          "off": 31272,
+          "amount": 4096
+        },
+        {
+          "off": 31283,
+          "amount": 432
+        }
+      ],
+      "distinct_callees": [],
+      "call_sites": 0,
+      "return_sites": [
+        "0xcce6"
+      ],
+      "trap_sites": 309,
+      "branch_sites": 309,
+      "min_rbp_ref": -12144,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 12736,
+        "path": [
+          31246
+        ]
+      }
+    },
+    {
+      "start": "0xcce7",
+      "end": "0x108c8",
+      "frame": 9072,
+      "subtractions": [
+        {
+          "off": 52459,
+          "amount": 4096
+        },
+        {
+          "off": 52470,
+          "amount": 4096
+        },
+        {
+          "off": 52481,
+          "amount": 880
+        }
+      ],
+      "distinct_callees": [
+        "0x108c8"
+      ],
+      "call_sites": 8,
+      "return_sites": [
+        "0xfc45",
+        "0x108c7"
+      ],
+      "trap_sites": 259,
+      "branch_sites": 262,
+      "min_rbp_ref": -9072,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 13680,
+        "path": [
+          52455,
+          67784
+        ]
+      }
+    },
+    {
+      "start": "0x108c8",
+      "end": "0x12518",
+      "frame": 4576,
+      "subtractions": [
+        {
+          "off": 67788,
+          "amount": 4096
+        },
+        {
+          "off": 67799,
+          "amount": 480
+        }
+      ],
+      "distinct_callees": [],
+      "call_sites": 0,
+      "return_sites": [
+        "0x11112",
+        "0x119b5",
+        "0x124ef",
+        "0x12517"
+      ],
+      "trap_sites": 133,
+      "branch_sites": 145,
+      "min_rbp_ref": -4576,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 4592,
+        "path": [
+          67784
+        ]
+      }
+    },
+    {
+      "start": "0x12518",
+      "end": "0x13236",
+      "frame": 2480,
+      "subtractions": [
+        {
+          "off": 75036,
+          "amount": 2480
+        }
+      ],
+      "distinct_callees": [],
+      "call_sites": 0,
+      "return_sites": [
+        "0x131e5",
+        "0x1320d",
+        "0x13235"
+      ],
+      "trap_sites": 43,
+      "branch_sites": 49,
+      "min_rbp_ref": -2480,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 2496,
+        "path": [
+          75032
+        ]
+      }
+    },
+    {
+      "start": "0x13236",
+      "end": "0x134e1",
+      "frame": 928,
+      "subtractions": [
+        {
+          "off": 78394,
+          "amount": 928
+        }
+      ],
+      "distinct_callees": [],
+      "call_sites": 0,
+      "return_sites": [
+        "0x134e0"
+      ],
+      "trap_sites": 12,
+      "branch_sites": 14,
+      "min_rbp_ref": -352,
+      "max_rbp_ref": -8,
+      "local_refs_within_frame": true,
+      "frame_multiple16": true,
+      "rsp_other": [],
+      "peak": {
+        "bytes": 944,
+        "path": [
+          78390
+        ]
+      }
+    }
+  ],
+  "prologue_checks": {
+    "prologues": [
+      {
+        "start": 0,
+        "body_start": 8,
+        "frame": 64,
+        "probes": 0
+      },
+      {
+        "start": 78,
+        "body_start": 126,
+        "frame": 15456,
+        "probes": 4
+      },
+      {
+        "start": 31246,
+        "body_start": 31294,
+        "frame": 12720,
+        "probes": 4
+      },
+      {
+        "start": 52455,
+        "body_start": 52492,
+        "frame": 9072,
+        "probes": 3
+      },
+      {
+        "start": 67784,
+        "body_start": 67810,
+        "frame": 4576,
+        "probes": 2
+      },
+      {
+        "start": 75032,
+        "body_start": 75047,
+        "frame": 2480,
+        "probes": 1
+      },
+      {
+        "start": 78390,
+        "body_start": 78405,
+        "frame": 928,
+        "probes": 1
+      }
+    ],
+    "unrecognized_rbp_uses": []
+  },
+  "calls_and_callee": {
+    "calls": [
+      {
+        "call": "0x40",
+        "caller": "0x0",
+        "target": "0x4e",
+        "argument_words": 6,
+        "argument_offset": -64,
+        "result_offset": -8,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x3a0",
+        "caller": "0x4e",
+        "target": "0x7a0e",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x4ce",
+        "caller": "0x4e",
+        "target": "0xcce7",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x5fc",
+        "caller": "0x4e",
+        "target": "0x12518",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x2a3f",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x2e1b",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x2ed5",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x33c5",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x347f",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x3839",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x38f3",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x3cad",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x3d78",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x4132",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x41fd",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x45b7",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x4682",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x4a3c",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x4b07",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x4ec1",
+        "caller": "0x4e",
+        "target": "0x13236",
+        "argument_words": 2,
+        "argument_offset": -15456,
+        "result_offset": -14944,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0xff6e",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x10062",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x10167",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x1026c",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x10371",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x10476",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x1057b",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      },
+      {
+        "call": "0x10680",
+        "caller": "0xcce7",
+        "target": "0x108c8",
+        "argument_words": 3,
+        "argument_offset": -9072,
+        "result_offset": -8560,
+        "argument_result_disjoint": true
+      }
+    ],
+    "other_callee_saved_register_references": [],
+    "unexpected_rbp_writes": []
+  },
+  "library_program_headers": [
+    {
+      "type": 1,
+      "flags": 4,
+      "offset": 0,
+      "vaddr": 0,
+      "filesz": 572,
+      "memsz": 572,
+      "align": 4096
+    },
+    {
+      "type": 1,
+      "flags": 5,
+      "offset": 4096,
+      "vaddr": 4096,
+      "filesz": 79073,
+      "memsz": 79073,
+      "align": 4096
+    },
+    {
+      "type": 1,
+      "flags": 4,
+      "offset": 86016,
+      "vaddr": 86016,
+      "filesz": 0,
+      "memsz": 0,
+      "align": 4096
+    },
+    {
+      "type": 1,
+      "flags": 6,
+      "offset": 89888,
+      "vaddr": 89888,
+      "filesz": 224,
+      "memsz": 224,
+      "align": 4096
+    },
+    {
+      "type": 2,
+      "flags": 6,
+      "offset": 89888,
+      "vaddr": 89888,
+      "filesz": 224,
+      "memsz": 224,
+      "align": 8
+    },
+    {
+      "type": 1685382481,
+      "flags": 6,
+      "offset": 0,
+      "vaddr": 0,
+      "filesz": 0,
+      "memsz": 0,
+      "align": 16
+    },
+    {
+      "type": 1685382482,
+      "flags": 4,
+      "offset": 89888,
+      "vaddr": 89888,
+      "filesz": 224,
+      "memsz": 224,
+      "align": 1
+    }
+  ],
+  "stack_bound_bytes_before_host_call": 29232,
+  "stack_bound_bytes_from_f0_entry_rsp": 29224,
+  "output_word_store_sites": 104,
+  "internal_result_store_sites": 15,
+  "normal_returns": 16,
+  "explicit_jump_sites": 1343,
+  "application_u32_return": true,
+  "independent_static_parsing_in_functions_only": true,
+  "new_objdump": 0,
+  "new_build": 0,
+  "new_dlopen": 0,
+  "new_application_f0": 0,
+  "new_Reader": 0,
+  "new_models": 0,
+  "new_official_data": 0,
+  "git_refs_changed": false,
+  "scope_limits": [
+    "Original objdump decoder semantics are trusted; this is not a second disassembler.",
+    "All original bytes were read with pinned versions; hashes come from tool file_info.",
+    "Host caller must satisfy Linux x86-64 System V ABI and valid disjoint buffers.",
+    "Maximum stack is library increment, not whole ctypes/Python stack.",
+    "Normal return ABI does not assert no traps on every input.",
+    "Application220_plus_host6 not executed by this review."
+  ],
+  "sources": {
+    "candidate_manifest": "f0b9e2f6803e8173b0fe06746ba975b8f8f455e128473f6c8932a673bf20bb03",
+    "native_py": "d3f19e8cbcad7d673a0ef37613401311307e2053b3aea1af3619eb0d36500344",
+    "abi_json": "3514d4e164b8dabb7d1d4e66af10869b2c86908451e3d441c1b105cb4ba6e72a",
+    "generate_trace": "c99a01fc7db157e33a2b77e21e098919dbcacd3e64a4f28265e97a5c2d7f4541",
+    "generate_validation": "047224d95adc89918512a2d3577f8e1cc26675dafaa8fd0c5f71551af31136ec",
+    "primary_abi_url": "https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex"
+  }
+}

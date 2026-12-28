@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 cross_bin
+exports(cross_bin)
+fn cross_bin(previous:u64,current:u64,threshold:u64) -> (u64) effects(trap) entry(entry)
+block entry(previous:u64,current:u64,threshold:u64)
+  na:u64 = const() {"value":10000001}
+  z:u64 = const() {"value":0}
+  a:bool = compare.le(previous,na)
+  b:bool = compare.le(current,na)
+  c:bool = compare.lt(z,threshold)
+  d:bool = compare.lt(threshold,na)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid classify(previous,current,threshold,na) reject()
+block classify(prev:u64,now:u64,cut:u64,missing:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  ap:bool = compare.eq(prev,missing)
+  bp:bool = compare.eq(now,missing)
+  absent:bool = bool.or(ap,bp)
+  twice:u64 = int.add.checked(now,now)
+  sum:u64 = int.add.checked(prev,cut)
+  low:bool = compare.lt(now,cut)
+  falling:bool = compare.lt(now,prev)
+  rising:bool = compare.lt(prev,now)
+  under:bool = compare.lt(twice,sum)
+  over:bool = compare.ge(twice,sum)
+  goesup:u64 = select(over,two,one)
+  goesdown:u64 = select(under,two,one)
+  fromlow:u64 = select(rising,goesup,zero)
+  fromhigh:u64 = select(falling,goesdown,zero)
+  group:u64 = select(low,fromlow,fromhigh)
+  bin:u64 = select(absent,three,group)
+  ret(bin)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

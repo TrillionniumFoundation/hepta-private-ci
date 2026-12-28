@@ -1,0 +1,43 @@
+{
+  "schema": "pft.population-iid.execution-receipt.v1",
+  "host": "rog",
+  "job_id": "1a29990c0ef-d253-4a1e",
+  "idempotency_key": "pft-local-field-population-iid-95e8-v1",
+  "request_digest": "cbd174539940c7ee3c3a6392af1fb22f7d1b7dd3c5be50d116176f8bee869da3",
+  "launch_state": "launched",
+  "reused": false,
+  "created_unix_ms": 1797872730351,
+  "terminal_at_unix_ms": 1797872768605,
+  "supervisor_elapsed_seconds": 38.254,
+  "state": "succeeded",
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "automatic_retry": false,
+  "output_complete": true,
+  "output_durable": true,
+  "log_truncated": {
+    "stderr": false,
+    "stdout": false
+  },
+  "log_bytes": {
+    "stderr": {
+      "seen": 50,
+      "stored": 50
+    },
+    "stdout": {
+      "seen": 3446,
+      "stored": 3446
+    }
+  },
+  "source_commit_before_launch": "f23efb9140a6bb7c87e3612232af8a63ee04fe69",
+  "source_manifest_sha256": "7c1c303f5838184d6dc6bce0440d93f2fc6cf33c50e418192287a04e2782b3b5",
+  "result_sha256": "357b01faabec6346e37db8414ad16f80ed6e607cdbf184fd22d21eb022109f54",
+  "resource_limits": {
+    "timeout_seconds": 600,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 2147483648,
+    "nice": 15
+  },
+  "note": "Single preregistered sampling/model run. The retained stderr is a torch_dtype deprecation warning. Scientific gates are in RESULTS.json and independently reviewed separately."
+}

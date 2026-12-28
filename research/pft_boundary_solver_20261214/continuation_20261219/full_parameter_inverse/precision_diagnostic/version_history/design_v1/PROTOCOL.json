@@ -1,0 +1,65 @@
+{
+  "baseline_selection": "first registered pre-run observation in each mode; report all repetitions, no averaging or selection",
+  "batch": 16,
+  "directions": "reuse each exact original inverse arm coefficient and original pinned full Jacobian blocks; +/- independently install from exact parent",
+  "epsilon_order": [
+    0.001,
+    0.01,
+    0.05
+  ],
+  "final_data_read": false,
+  "full_state_restoration_required": true,
+  "id": "pft-full-parameter-execution-mode-diagnostic-v1-draft",
+  "input_sequence_length": 128,
+  "interop_threads": 1,
+  "jvp": "one torch.func.jvp over torch.func.functional_call at parent, direction RN32(J^T solve(K,[1,1])); compare with stored full-J F64 contraction on the same RN32 tangent",
+  "jvp_attempts": 1,
+  "jvp_failure": "record unsupported/failure without fallback; continue fixed differences only after verified full parent restoration",
+  "loader_probes_separate": 2,
+  "maximum_jvp_function_calls": 1,
+  "maximum_observation_forward_calls": 18,
+  "maximum_observation_input_token_visits": 4608,
+  "maximum_observation_prompts": 36,
+  "mode_meanings": {
+    "grad": "all canonical parameters requires_grad=True; frozen collect_observation with torch.enable_grad",
+    "inference": "all canonical parameters requires_grad=False; frozen collect_observation with torch.inference_mode"
+  },
+  "modes": [
+    "grad",
+    "inference"
+  ],
+  "new_training_or_quality_comparison": false,
+  "observation_labels": [
+    285,
+    190
+  ],
+  "observation_rows": [
+    0,
+    1
+  ],
+  "old_inverse_arm_names": [
+    "epsilon_1e-3__inverse",
+    "epsilon_1e-2__inverse",
+    "epsilon_5e-2__inverse"
+  ],
+  "parent_artifact_admission": "verify exact old PARENT_OBSERVATIONS.npz file SHA, then materialize only observation_contexts/labels/log_probs; container also contains already exposed protection arrays",
+  "parent_repeats_after": 1,
+  "parent_repeats_before": 2,
+  "positive_installed_state_must_match_original": true,
+  "precision_flags_changed": false,
+  "protection_forward_performed": false,
+  "reference_result_sha256": "ad2d6ba62ba031f6e453c173a59c5c66a91a7ee8adf5100bcb343652cbfb831d",
+  "reference_source_freeze_sha256": "73b9b18072c755c39c5ec501aaadbccf1f1c88953821c4dbc9e567dbcaa33f9f",
+  "required_torch": "2.13.0+cpu",
+  "required_transformers": "4.57.3",
+  "sign_order": [
+    1,
+    -1
+  ],
+  "startup_requirement": "separate qualified harness must verify its own new sources plus old full source freeze, input SHA and every old Jacobian artifact before model use; no standalone or remote launcher provided by this draft",
+  "status": "registered-design-not-executed-or-API-qualified",
+  "threads": 4,
+  "threads_changed": false,
+  "uniform_hessian_or_jacobian_error_bound_claim": false,
+  "vocabulary": 50304
+}

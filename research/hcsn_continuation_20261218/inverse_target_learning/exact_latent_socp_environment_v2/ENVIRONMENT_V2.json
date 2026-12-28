@@ -1,0 +1,111 @@
+{
+  "schema": "hcsn.exact-latent-socp.environment.v2",
+  "purpose": "Only supply the missing pinned cffi/pycparser dependencies to the unchanged mathematical V1 runner.",
+  "mathematical_source": {
+    "commit": "032e6bc920dbe1d3811bfc7d98e325ec35ebd568",
+    "package_path": "research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp",
+    "module": "research.hcsn_continuation_20261218.inverse_target_learning.exact_latent_socp.run_qualification",
+    "manifest_sha256": "28ec32abb6560d8e91133923488c0adffab8c3ea6570331b9c0ae3e8dd438c5c",
+    "protocol_sha256": "a68e80a898e9d3a83e86bf784c0a8ffaec5851f950082b78f2c7255fb6dd0b5b",
+    "source_files_changed": 0,
+    "case_definitions_changed": 0,
+    "thresholds_changed": 0
+  },
+  "prior_failure": {
+    "source_commit": "032e6bc920dbe1d3811bfc7d98e325ec35ebd568",
+    "summary_sha256": "f40e17549dd674bb5ef1a73369a6ff0b60cf6f455dc98f4012611f5440f2e135",
+    "archive_sha256": "2f8e0f2daf9dde3d88a48bd84171d7bd8a7ad3810ecab3a2e8027a10ca0523a1",
+    "status": "preflight_failed",
+    "executed_cases": 0,
+    "solver_calls": 0,
+    "reason": "No module named 'cffi'"
+  },
+  "platform": {
+    "python_version": "3.14.4",
+    "implementation": "cpython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "soabi": "cpython-314-x86_64-linux-gnu",
+    "py_gil_disabled": 0
+  },
+  "resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "wall_seconds": 600
+  },
+  "wheels": [
+    {
+      "name": "cffi",
+      "version": "2.0.0",
+      "filename": "cffi-2.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/47/d9/d83e293854571c877a92da46fdec39158f8d7e68da75bf73581225d28e90/cffi-2.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "afb8db5439b81cf9c9d0c80404b60c3cc9c3add93e114dcae767f1477cb53775",
+      "bytes": 219244,
+      "metadata_file": "cffi_2_0_0_METADATA.txt",
+      "metadata_sha256": "b98ce7e3417af089bc12d5c73412d9b3b1683ccf8ec73c986c35ac8c9be1ba39",
+      "wheel_metadata_file": "cffi_2_0_0_WHEEL.txt",
+      "wheel_metadata_sha256": "f3d33fcf8594e0d76cad413f7f270ea996fd2011f8bb58c13963d83b33ae52c5",
+      "requires_dist": [
+        "pycparser; implementation_name != \"PyPy\""
+      ],
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "pycparser",
+      "version": "2.23",
+      "filename": "pycparser-2.23-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a0/e3/59cd50310fc9b59512193629e1984c1f95e5c8ae6e5d8c69532ccc65a7fe/pycparser-2.23-py3-none-any.whl",
+      "sha256": "e5c6e8d3fbad53479cab09ac03729e0a9faf2bee3db8208a550daf5af81a5934",
+      "bytes": 118140,
+      "metadata_file": "pycparser_2_23_METADATA.txt",
+      "metadata_sha256": "a2c9a11ccc5ade7e6c3f0bf959e529cb23e79bbe9ea215d8199c8a1a659b3c57",
+      "wheel_metadata_file": "pycparser_2_23_WHEEL.txt",
+      "wheel_metadata_sha256": "a2241587fe4f9d033413780f762cf4f5608d9b08870cc6867abfde96a0777283",
+      "requires_dist": [],
+      "requires_python": ">=3.8"
+    }
+  ],
+  "clarabel_wheel": {
+    "version": "0.11.1",
+    "filename": "clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/6b/a9/c76edf781ca3283186ff4b54a9a4fb51367fd04313a68e2b09f062407439/clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+    "declared_requirements": [
+      "numpy",
+      "scipy",
+      "cffi"
+    ],
+    "declared_requirements_source": "https://github.com/oxfordcontrol/Clarabel.rs/blob/main/pyproject.toml",
+    "metadata_policy": "Read and verify the exact pinned wheel METADATA before solving; reject any different requirement declaration.",
+    "native_import_status": "unverified; cp39-abi3 is compatibility metadata, not a completed host import check"
+  },
+  "dependency_resolution": {
+    "cffi_marker": "implementation_name != \"PyPy\"",
+    "observed_implementation_name": "cpython",
+    "cffi_requirement_applies": true,
+    "pycparser_version": "2.23",
+    "pycparser_additional_requirements": [],
+    "automatic_resolver": false,
+    "pip_called": false,
+    "system_installation": false
+  },
+  "execution": {
+    "input_wheels": "caller supplies hash-pinned local files; wrapper does not download",
+    "supplemental_vendor": "new output_root/vendor containing only the two supplemental wheels",
+    "native_preflight": "import pycparser, cffi, and _cffi_backend in wrapper only after hash/metadata/platform checks; verify versions and origin against extracted wheel bytes",
+    "original_runner": "spawn an unchanged subprocess with PYTHONPATH set only to the new supplemental vendor; original runner stages its original pinned Clarabel wheel into qualification_v2/vendor",
+    "output": "new output_root/qualification_v2; never overwrite qualification_v1",
+    "numerical_rerun_justification": "no mathematical cases ran in the retained V1 attempt",
+    "immutable_old_files": true,
+    "backend_fallback": false,
+    "training": false,
+    "heldout": false
+  },
+  "materials_observation": {
+    "job_id": "1a28cfff893-774e-7947",
+    "metadata_collection_wall_seconds": 6.556497795972973,
+    "package_imports": false,
+    "package_installation": false,
+    "native_import_verified_at_freeze": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "pure source audit; no import or runtime call",
+  "upstream_url": "https://raw.githubusercontent.com/joblib/threadpoolctl/3.8.0/threadpoolctl.py",
+  "upstream_bytes": 82267,
+  "upstream_sha256": "bc96c525c34e83ef7cac997181a784c8c6662e61a3f38f58d202bd3b50e1d866",
+  "same_as_prior_actual_image": true,
+  "blocks_read": [
+    "ThreadpoolController class cache declaration",
+    "_find_libraries_with_dl_iterate_phdr",
+    "_get_libc complete body"
+  ],
+  "finding": "3.8.0 already uses ctypes.CDLL(None, mode=_RTLD_NOLOAD); unnecessary custom cache integration removed before execution",
+  "scientific_or_introspection_calls": 0,
+  "new_guard": {
+    "bytes": 11566,
+    "sha256": "9e6ef1b7e338f06d4b88bb0ad01e1a6b278788fe883afa05dcdfacf5713c37a8"
+  }
+}

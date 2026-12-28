@@ -1,0 +1,247 @@
+{
+  "schema": "pft.physical-path-floor.protocol.v1",
+  "id": "pft-physical-path-floor-stdlib-case03-20261220-v1",
+  "status_at_creation": "source_and_synthetic_only_no_physical_dispatch",
+  "purpose": "One fixed fresh-V3 case03 physical engineering validation of standard target-Gram reduction with the unchanged reviewed probability-floor V2 solver.",
+  "case": "case_03",
+  "rho": 0.95,
+  "metric": "identity",
+  "probability_buffer": 0.0,
+  "dimensions": {
+    "target_rows": 33,
+    "protection_rows": 16,
+    "hidden_width": 128,
+    "writable_tokens": 28,
+    "vocabulary": 50304
+  },
+  "target_tokens": [
+    281,
+    1642,
+    731,
+    752,
+    253,
+    1416,
+    273,
+    253,
+    187,
+    18362,
+    310,
+    13,
+    368,
+    871,
+    15,
+    7764,
+    13,
+    7057,
+    457,
+    312,
+    13,
+    310,
+    436,
+    1457,
+    12123,
+    390,
+    6976,
+    7721,
+    187,
+    9,
+    395,
+    703,
+    0
+  ],
+  "writable_tokens": [
+    0,
+    9,
+    13,
+    15,
+    187,
+    253,
+    273,
+    281,
+    310,
+    312,
+    368,
+    390,
+    395,
+    436,
+    457,
+    703,
+    731,
+    752,
+    871,
+    1416,
+    1457,
+    1642,
+    6976,
+    7057,
+    7721,
+    7764,
+    12123,
+    18362
+  ],
+  "owners": [
+    {
+      "id": "owner_0",
+      "host_alias": "ai395",
+      "feature_columns": [
+        0,
+        64
+      ]
+    },
+    {
+      "id": "owner_1",
+      "host_alias": "pocket4",
+      "feature_columns": [
+        64,
+        128
+      ]
+    }
+  ],
+  "worker_python": "/usr/bin/python3",
+  "worker_dependencies": "Python standard library only; no NumPy, model import, or environment installation",
+  "resource_limits_per_owner_phase": {
+    "cpu_affinity_count": 1,
+    "address_space_bytes": 268435456,
+    "cpu_soft_seconds": 50,
+    "cpu_hard_seconds": 55,
+    "wall_alarm_seconds": 55,
+    "controller_timeout_seconds": 60
+  },
+  "local_stage_external_admission": {
+    "prepare_timeout_seconds": 60,
+    "phase1_timeout_seconds": 60,
+    "phase2_timeout_seconds": 1200,
+    "phase3_timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "blas_threads": 2,
+    "enforced_by_external_process_tool": true
+  },
+  "fresh_source_identity": "FRESH_SOURCE_IDENTITY.json",
+  "input_rule": "Read only the four bound fresh H/P/target/writable members before owner dispatch. Recompute Z from the complete pinned F32 parent head in F64 and demand exact V3 H/P/Z array hashes. Raw-copy the reference archive without opening any U member; open only floor_update after all phase3 U blocks are immutable.",
+  "solver_dependency_sha256": "72c4bb488b8c97ad37066ebcac65f7a9de2331fcd8f9712cca54f7663fc02ab5",
+  "refinement_dependency_sha256": "4c87485836b7639d0b24a218e398afd980c055f6228021e2955931e4ae6fde5e",
+  "solver_options": {
+    "rank_rtol": 1e-12,
+    "initial_lambda": 1.0,
+    "max_lambda": 1099511627776.0,
+    "max_bracket_steps": 41,
+    "max_bisections": 60,
+    "inner_maxiter": 2000,
+    "inner_maxfun": 4000,
+    "inner_maxls": 50,
+    "inner_gtol": 1e-10,
+    "inner_ftol": 1e-15,
+    "relative_gap_tolerance": 1e-06,
+    "stationarity_tolerance": 1e-07,
+    "refinement_max_steps": 8,
+    "refinement_max_cg_iterations": 128,
+    "refinement_max_backtracks": 24,
+    "refinement_armijo": 0.0001,
+    "retain_candidate": false
+  },
+  "phases": [
+    {
+      "number": 1,
+      "owner_outputs": [
+        "PP=P_j P_j.T",
+        "HP=H_j P_j.T",
+        "||H_j||_F^2"
+      ],
+      "coordinator": "Sum received PP/HP; full rank 16; compute B=HP(PP)^-1 and retain range check."
+    },
+    {
+      "number": 2,
+      "owner_input": "B",
+      "owner_outputs": [
+        "K_j=A_j A_j.T",
+        "P_j A_j.T"
+      ],
+      "coordinator": "Sum received residual Grams directly; full rank 33 and protection cross gate; K=V diag(lambda) V.T; Hred=V sqrt(lambda); one unchanged floor V2 call with empty P and rho=.95; C=V/sqrt(lambda) times the RETURNED INPUT-COORDINATE UPDATE."
+    },
+    {
+      "number": 3,
+      "owner_input": "C",
+      "owner_outputs": [
+        "U_j=A_j.T C",
+        "H_j U_j",
+        "P_j U_j",
+        ".5||U_j||^2"
+      ],
+      "coordinator": "Assemble only received U blocks; independently check original full-V path floor, protection, energy/range, original-space dual residual/gap and the bound V3 reference."
+    }
+  ],
+  "rank_rule": "Both small Grams retain all eigenvalues strictly above max(1e-12*max(1,maxabs_eigenvalue),256*eps*size*max(1,maxabs_eigenvalue)). No jitter, truncation, replacement, retry, or local-projection fallback.",
+  "gates": {
+    "range_and_cross_norm_relative": 1e-10,
+    "max_abs_original_P_U": 1e-08,
+    "energy_identity_relative": 1e-07,
+    "range_identity_relative": 1e-08,
+    "owner_vs_central_statistics_relative": 1e-10,
+    "fresh_V3_offline_proposal_and_energy_relative": 1e-06,
+    "strict_full_path_probability": 0.95,
+    "strict_loss_max": "-log(.95)",
+    "original_stationarity_relative": 1e-07,
+    "original_duality_gap_relative": 1e-06,
+    "negative_gap_roundoff": "64*eps*(33+128)*max(1,E)",
+    "F32_word_differences": "Report every word difference; equality is not required."
+  },
+  "dual_diagnostic": "D uses actual original H@received-U and full Z. zeta=-(PP)^-1(received_PU+mu*HP.T@D). R=U+mu*H.T@D+P.T@zeta. lower=E+mu*(loss-alpha)+<zeta,P@U>-.5||R||^2. Original selected-mu lower and gap are recomputed; reduced best historical bound is not imported. Also report lower-1e-8*||zeta||_1 for the tolerance-expanded protection set.",
+  "dual_scope": "Ordinary-F64 diagnostics, not interval certificates. The additional final original-space gap gate can reject a reduced accepted result; rejection is retained without another solve.",
+  "failure_rule": "Every ambiguous launch, failed owner, rank/source/transport/quality failure remains evidence. Never replace missing owner statistics with centralized statistics, never replay a phase or choose new parameters. A rejected floor writes its full solver trace and emits no phase3 requests.",
+  "logical_F64_payload_bytes": {
+    "phase1_owner_PP_HP_Hnorm": 12560,
+    "B_broadcast": 8448,
+    "phase2_owner_Gram_Pcross": 25872,
+    "C_broadcast": 14784,
+    "phase3_owner_HU_PU_energy": 21968,
+    "core_total_excluding_U": 83632,
+    "U_collection": 28672,
+    "core_plus_U": 112304,
+    "initial_H_P_distribution": 50176,
+    "initial_H_P_plus_core_plus_U": 162480,
+    "full_Z_kept_at_coordinator": 13280256
+  },
+  "payload_exclusions": [
+    "base64/JSON encoding",
+    "source/receipt/hash transfer",
+    "transport framing and launches",
+    "source/model hashing",
+    "checkpoint head reading and F64 Z construction",
+    "environment/model downloads",
+    "backbone feature extraction already incurred by V3"
+  ],
+  "cost_reporting": [
+    "source and dependency imports",
+    "model/source/input byte checks",
+    "fresh H/P archive read",
+    "complete head read and Z reconstruction",
+    "owner packet construction/encoding",
+    "each authenticated transport start/read/status/download operation",
+    "all six owner fresh-process elapsed/CPU/RSS",
+    "phase1 spectral/range calculation",
+    "phase2 spectral work and complete V2 solver trace/counts",
+    "phase3 original verification and reference read",
+    "final integrity and output writes",
+    "whole controller wall and outer process wall"
+  ],
+  "required_registration": [
+    "Root independently reviews and publishes source freeze before real preparation.",
+    "Root publishes prepared owner packets/problem identity/run manifest before any physical phase.",
+    "Fresh per-host resource admission and exact source/input/request readbacks precede each launch.",
+    "Each phase has two authenticated distinct-host job records and immutable predecessor/result bindings.",
+    "Root records complete success/failure/unknown state and never infers physical execution from local synthetic results."
+  ],
+  "claims_excluded": [
+    "Full-network parameter recovery",
+    "General weight identification from input/output alone",
+    "Complete decentralized end-to-end training",
+    "Two-host speedup",
+    "New mathematical algorithm",
+    "Independent generalization sample",
+    "Inherited V3 actual-model success for the physical U",
+    "Physical floor success inferred from the prior margin run"
+  ],
+  "actual_model_policy": "This protocol does not load or run a model. A later actual installation/evaluation of the physical U needs its own preregistered unchanged probability/greedy/protection/readback/restoration gates."
+}

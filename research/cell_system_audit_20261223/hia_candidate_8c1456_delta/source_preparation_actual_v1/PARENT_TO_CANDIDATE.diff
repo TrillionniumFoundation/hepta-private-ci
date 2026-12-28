@@ -1,0 +1,49 @@
+diff --git a/codex-rs/hepta-context-compiler/src/generation_tokenizer.rs b/codex-rs/hepta-context-compiler/src/generation_tokenizer.rs
+index 7e98a99089..c651e70ad8 100644
+--- a/codex-rs/hepta-context-compiler/src/generation_tokenizer.rs
++++ b/codex-rs/hepta-context-compiler/src/generation_tokenizer.rs
+@@ -33,7 +33,7 @@ mod process;
+ #[path = "generation_tokenizer_worker.rs"]
+ mod worker;
+ 
+-const PRODUCER_SHA256: &str = "c9d49344342b614e4d3afa3cd28cffa36dcd3e4c535586f40185c47c2d402a77";
++const PRODUCER_SHA256: &str = "05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677";
+ 
+ /// Physical locations; no PATH lookup, download or fallback is performed.
+ #[derive(Clone, Debug)]
+diff --git a/scripts/test_generation_tokenizer_manifest.py b/scripts/test_generation_tokenizer_manifest.py
+index df697c16e6..c13a78d5f6 100644
+--- a/scripts/test_generation_tokenizer_manifest.py
++++ b/scripts/test_generation_tokenizer_manifest.py
+@@ -1,10 +1,12 @@
+ """Admission checks independent of optional generation-model assets."""
+ 
+ import copy
++import hashlib
+ import importlib.util
+ import json
+ import os
+ from pathlib import Path
++import re
+ import tempfile
+ import unittest
+ 
+@@ -55,6 +57,18 @@ class ManifestAdmissionTests(unittest.TestCase):
+         selected.update(changes)
+         return OWNER.admit_manifest(self.path, OWNER.digest(raw), **selected)
+ 
++    def test_rust_producer_pin_matches_complete_repository_source(self):
++        rust = (
++            PATH.resolve().parents[1]
++            / "codex-rs/hepta-context-compiler/src/generation_tokenizer.rs"
++        ).read_text(encoding="utf-8")
++        pins = re.findall(
++            r'(?m)^const\s+PRODUCER_SHA256:\s*&str\s*=\s*"([0-9a-f]{64})";',
++            rust,
++        )
++        self.assertEqual(len(pins), 1)
++        self.assertEqual(pins[0], hashlib.sha256(PATH.read_bytes()).hexdigest())
++
+     def test_exact_selection_and_whole_manifest_are_retained(self):
+         value = qualification_manifest()
+         self.assertEqual(self.admit(value), value)

@@ -1,7 +1,7 @@
 //! Opt-in durable capture at the actual structured policy input boundary.
 //!
-//! This records this invocation's exact structured input before canonical
-//! preparation begins. A historical Decision may already exist from an invocation
+//! This records this invocation's exact structured input before its canonical
+//! decision. A historical Decision may already exist from an invocation
 //! made before capture was enabled. This record MUST NOT establish a source
 //! relation for that old Decision. Its expected record ID is only a join key;
 //! timestamps or a later relation signature do not prove first-decision order.
@@ -237,14 +237,12 @@ impl AgentdPredecisionInputOwnerV1 {
         .transpose()
     }
 
-    // Sole production caller: start_canonical_intelligence, before its runner.
-    pub(crate) fn capture(
+    fn require_run(
         &self,
         identity: &AgentdIdentity,
         source: &AgentdObservedObjectiveInputV1,
         run: &CanonicalIntelligenceRunRequestV1,
-        request: &CalibratedDecisionRequestV1,
-    ) -> Result<AgentdObservedInvocationInputV1, PredecisionInputErrorV1> {
+    ) -> Result<(), PredecisionInputErrorV1> {
         self.require_identity(identity)?;
         let original = &source.record().snapshot;
         if source.owner() != &self.scope.owner
@@ -256,7 +254,23 @@ impl AgentdPredecisionInputOwnerV1 {
             || run.legal_candidates.state_digest != original.objective_digest
             || run.snapshot.body_generation().get() != original.generation
             || run.snapshot.authority_epoch() != original.authority_epoch
-            || request.objective_digest != original.objective_digest
+        {
+            return Err(PredecisionInputErrorV1::ContextMismatch);
+        }
+        Ok(())
+    }
+
+    // Sole product path: the original canonical input capture boundary.
+    pub(crate) fn capture(
+        &self,
+        identity: &AgentdIdentity,
+        source: &AgentdObservedObjectiveInputV1,
+        run: &CanonicalIntelligenceRunRequestV1,
+        request: &CalibratedDecisionRequestV1,
+    ) -> Result<AgentdObservedInvocationInputV1, PredecisionInputErrorV1> {
+        self.require_run(identity, source, run)?;
+        let original = &source.record().snapshot;
+        if request.objective_digest != original.objective_digest
             || run
                 .legal_candidates
                 .candidates
@@ -307,6 +321,80 @@ pub(crate) struct CanonicalPredecisionCaptureV1<'a> {
     pub writer_custody: Option<Arc<File>>,
 }
 
+/// Retain the original source and owner reservation before dispatching Cell
+/// work. The actual scored request is supplied once at the decision boundary;
+/// constructing this value writes nothing and grants no decision authority.
+pub(crate) struct PreparedCanonicalPredecisionCaptureV1 {
+    owner: Arc<AgentdPredecisionInputOwnerV1>,
+    identity: AgentdIdentity,
+    source: AgentdObservedObjectiveInputV1,
+    run: CanonicalIntelligenceRunRequestV1,
+    _permit: tokio::sync::OwnedSemaphorePermit,
+}
+
+impl PreparedCanonicalPredecisionCaptureV1 {
+    pub(crate) fn prepare(
+        state: &crate::AgentdState,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        run: &CanonicalIntelligenceRunRequestV1,
+    ) -> Result<Option<Self>, crate::AgentdError> {
+        let Some(owner) = state.predecision_input_owner.get() else {
+            return Ok(None);
+        };
+        let permit = Arc::clone(&owner.blocking)
+            .try_acquire_owned()
+            .map_err(|_| crate::AgentdError::Invalid("predecision original owner busy".into()))?;
+        require_candidate_capacity(run.legal_candidates.candidates.len())?;
+        let source = state
+            .objective_input_owner
+            .get()
+            .ok_or_else(|| {
+                crate::AgentdError::Invalid("predecision requires original objective capture".into())
+            })?
+            .get(&record.snapshot.run_id)?
+            .ok_or_else(|| {
+                crate::AgentdError::Invalid("predecision original objective capture missing".into())
+            })?;
+        if source.record() != record {
+            return Err(crate::AgentdError::Invalid(
+                "predecision RunStart mismatch".into(),
+            ));
+        }
+        owner
+            .require_run(state.identity(), &source, run)
+            .map_err(|error| crate::AgentdError::Invalid(error.to_string()))?;
+        Ok(Some(Self {
+            owner: Arc::clone(owner),
+            identity: state.identity().clone(),
+            source,
+            run: run.clone(),
+            _permit: permit,
+        }))
+    }
+
+    /// Called synchronously inside an already bounded original-owner worker.
+    /// Keep the reservation through the actual file/witness result; callers
+    /// retain their original deadline and writer custody around this work.
+    pub(crate) fn capture(
+        self,
+        request: &CalibratedDecisionRequestV1,
+    ) -> Result<AgentdObservedInvocationInputV1, crate::AgentdError> {
+        require_candidate_capacity(request.candidates.len())?;
+        self.owner
+            .capture(&self.identity, &self.source, &self.run, request)
+            .map_err(|error| crate::AgentdError::Invalid(error.to_string()))
+    }
+}
+
+fn require_candidate_capacity(count: usize) -> Result<(), crate::AgentdError> {
+    if !(1..=MAX_CANDIDATES).contains(&count) {
+        return Err(crate::AgentdError::Invalid(
+            PredecisionInputErrorV1::Capacity.to_string(),
+        ));
+    }
+    Ok(())
+}
+
 /// An opted-in host requires the original publication capture and acknowledges
 /// the predecision file+witness before the real canonical runner can begin.
 pub(crate) async fn capture_canonical_input(
@@ -316,37 +404,12 @@ pub(crate) async fn capture_canonical_input(
     request: &CalibratedDecisionRequestV1,
     execution: CanonicalPredecisionCaptureV1<'_>,
 ) -> Result<Option<AgentdObservedInvocationInputV1>, crate::AgentdError> {
-    let Some(owner) = state.predecision_input_owner.get() else {
+    let Some(prepared) = PreparedCanonicalPredecisionCaptureV1::prepare(state, record, run)? else {
         return Ok(None);
     };
-    let permit = Arc::clone(&owner.blocking)
-        .try_acquire_owned()
-        .map_err(|_| crate::AgentdError::Invalid("predecision original owner busy".into()))?;
-    if !(1..=MAX_CANDIDATES).contains(&run.legal_candidates.candidates.len())
-        || !(1..=MAX_CANDIDATES).contains(&request.candidates.len())
-    {
-        return Err(crate::AgentdError::Invalid(
-            PredecisionInputErrorV1::Capacity.to_string(),
-        ));
-    }
-    let source = state
-        .objective_input_owner
-        .get()
-        .ok_or_else(|| {
-            crate::AgentdError::Invalid("predecision requires original objective capture".into())
-        })?
-        .get(&record.snapshot.run_id)?
-        .ok_or_else(|| {
-            crate::AgentdError::Invalid("predecision original objective capture missing".into())
-        })?;
-    if source.record() != record {
-        return Err(crate::AgentdError::Invalid(
-            "predecision RunStart mismatch".into(),
-        ));
-    }
-    let owner = Arc::clone(owner);
-    let identity = state.identity().clone();
-    let run = run.clone();
+    // Preserve the existing pre-worker capacity refusal as well as the check
+    // at the consuming boundary used by a later Cell-scored request.
+    require_candidate_capacity(request.candidates.len())?;
     let request = request.clone();
     // The existing retained worker keeps capacity and the original File until
     // the real capture finishes, even when its request times out or is dropped.
@@ -355,8 +418,7 @@ pub(crate) async fn capture_canonical_input(
     let observed = execution
         .runner
         .run_retained_owner_work_until(execution.deadline, move || {
-            let _permit = permit;
-            let result = owner.capture(&identity, &source, &run, &request);
+            let result = prepared.capture(&request);
             drop(writer_custody);
             result
         })
@@ -369,7 +431,6 @@ pub(crate) async fn capture_canonical_input(
             crate::AgentdIntelligenceIoErrorV1::Pending(_observation) => {
                 crate::AgentdError::Invalid(PredecisionInputErrorV1::CommitUncertain.to_string())
             }
-        })?
-        .map_err(|error| crate::AgentdError::Invalid(error.to_string()))?;
+        })??;
     Ok(Some(observed))
 }

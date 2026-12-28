@@ -1,0 +1,45 @@
+{
+  "schema": "icl-v3-offline-saved-evidence-review-plan-v1",
+  "timing": "Written while the original execute controller is running, before any V3 scientific output has been read.",
+  "scope": "No model, tokenizer, optimizer, backward, provider, or network execution. Review original saved evidence and preserve all failures.",
+  "primary_metric": "The exact frozen author normalize/is_correct functions, unchanged. Secondary first-line/full-generation exact-alias descriptions never replace it.",
+  "complete_run_contract": {
+    "arms": ["subset_000", "subset_001", "subset_010", "subset_011", "subset_100", "subset_101", "subset_110", "subset_111", "adam32_lr001"],
+    "formats": ["train", "qa", "arrow", "word_answer"],
+    "saved_generation_sequences": 5130,
+    "generate_batches": 180,
+    "ppl_windows": 72,
+    "teacher_forwards": 36,
+    "target_backwards": 32,
+    "optimizer_steps": 32,
+    "full_parameter_hash_manifests": 20,
+    "original_parameter_manifest_sha256": "391f1d1d5d2e6930719cf3bd8f7c24799837b15403a725b3560179a500475ca1"
+  },
+  "checks": [
+    "All retrieved bytes and frozen source/protocol identities, with incomplete or missing outputs retained as such.",
+    "Every saved generation, fixed cohort/answers/prompt, primary score, paired gain/regression, and all seven eight-point integer finite differences.",
+    "All 20 full-parameter manifests, exact 2688 scalar support and unchanged aliases/buffers; 9 exact slice restorations and 9 restored baseline generation/token rechecks.",
+    "Actual raw FP32 author subset additions against original/delta bytes; final gradient parameters against saved step 32 parameters_after.",
+    "All 32 x 6 x 3 raw training state buffers: finite values, hashes, contiguous offsets, step-to-step exact parameter continuity, actual initial/original and final/committed word identity.",
+    "Exact frozen teacher batch rows and prompt/answer/pad masks; original-versus-functional and functional-versus-committed logits/loss identities.",
+    "Independent FP64 diagnostics of recorded clipping norm, scaled gradients, Adam moments and parameter update using saved states. Diagnostics do not recompute Qwen gradients or teacher logits.",
+    "Every root forward event pair and its generation/PPL/teacher assignment, input/attention/row counts, 32 backward/optimizer event pairs, and separately counted 3-forward/2-backward CPU interface probe.",
+    "All 72 PPL losses, window identity/order, original FP32 scalar words, mean and reported PPL; no new forward."
+  ],
+  "numeric_diagnostic_bounds_fixed_before_outputs": {
+    "float32_epsilon": 1.1920928955078125e-7,
+    "norm_relative_bound": "32 * epsilon * max(recorded_norm, independent_fp64_norm) + smallest_normal_f32",
+    "clipping_per_coordinate_bound": "8 * epsilon * max(abs(actual), abs(ideal)) + smallest_normal_f32",
+    "first_moment_per_coordinate_bound": "8 * epsilon * (abs(previous_moment) + abs(used_gradient)) + smallest_normal_f32",
+    "second_moment_per_coordinate_bound": "8 * epsilon * (abs(previous_moment) + used_gradient**2) + smallest_normal_f32",
+    "parameter_update_per_coordinate_bound": "32 * epsilon * (abs(previous_parameter) + abs(ideal_update)) + smallest_normal_f32",
+    "interpretation": "These are explicit numerical diagnostics against the ideal recurrence with saved actual states. They are not claims of FP32 operation-order bit identity or independent full-network gradient correctness. Report exact word matches separately where available."
+  },
+  "limits": [
+    "Full parameter artifacts are cloud-computed per-tensor hash manifests, not a local copy of all 1.98 GB of FP32 checkpoint bytes.",
+    "Saved logits hashes and raw gradients support internal consistency checks; full Qwen gradients and cross-entropy values are not independently recomputed offline.",
+    "The 114 test examples were previously exposed; this is fixed-cohort descriptive comparison, not new held-out discovery or hyperparameter/model selection.",
+    "One fixed 32-step gradient recipe does not establish an optimal traditional-training baseline or match historical author LLM-search costs.",
+    "A failed or incomplete run is never upgraded to scientific success by a partial audit."
+  ]
+}

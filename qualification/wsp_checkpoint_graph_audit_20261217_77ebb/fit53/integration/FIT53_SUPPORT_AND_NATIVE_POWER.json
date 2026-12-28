@@ -1,0 +1,129 @@
+{
+  "schema": "fit53-task-support-native-power-v1",
+  "source_pins": {
+    "joint_task.py": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5",
+    "joint_protocol.json": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+  },
+  "source_code_sha256": "63fd921e57e83e2addd1b2e103c977ceeab26a4372126a265b862a923789d26e",
+  "counts_from_manual_source_proof": {
+    "read_max": 3,
+    "repair_max": 3,
+    "nonterminal_ticks_max": 6,
+    "reason": "Initial budget=3; only READ decrements it; only failed READ breaks; REPAIR requires broken and clears it; every nonterminal action advances tick to deadline6."
+  },
+  "support_scope": "Exact real task episode reward minus nonnegative costs; terminal reward in {-1,0,1}.",
+  "binary64_full_actor_support_proven": false,
+  "numeric_scope": "An actual floating-point evaluator requires outward rounding or a separately validated envelope. This script does not certify its full posterior/transition execution.",
+  "comparisons_in_illustrative_family": 28,
+  "illustrative_family_alpha": "1/32",
+  "illustrative_each_alpha": "1/1024",
+  "alpha_bits": 10,
+  "native_sha256": "6b364aeda8469bb1c5d7f6cc60177af93bd32bf82cb5deffcf6fd234f4213d18",
+  "qualification_sha256": "3a16f8ffd4257c3a3ad06d0b7532d4de95f1e808880a0d919ceec5847e2c30a5",
+  "power_necessary_condition": "Even q_i=B and gamma=0 require n>2*m for strict acceptance.",
+  "frozen_experiment_modified": false,
+  "model_quality_measurements": 0,
+  "fresh_entropy_draws": 0,
+  "domains": {
+    "iid": {
+      "semantic_max_cost": "21/40",
+      "semantic_min_utility": "-61/40",
+      "semantic_max_utility": "1",
+      "semantic_utility_span": "101/40",
+      "native_power_cases": [
+        {
+          "n": 16,
+          "arguments": [
+            16,
+            40400,
+            0,
+            0,
+            2525,
+            10
+          ],
+          "native": 0,
+          "reference": 0,
+          "scope": "Hypothetical maximal positive differences, not observed model rows"
+        },
+        {
+          "n": 20,
+          "arguments": [
+            20,
+            50500,
+            0,
+            0,
+            2525,
+            10
+          ],
+          "native": 0,
+          "reference": 0,
+          "scope": "Hypothetical maximal positive differences, not observed model rows"
+        },
+        {
+          "n": 21,
+          "arguments": [
+            21,
+            53025,
+            0,
+            0,
+            2525,
+            10
+          ],
+          "native": 1,
+          "reference": 1,
+          "scope": "Hypothetical maximal positive differences, not observed model rows"
+        }
+      ]
+    },
+    "ood": {
+      "semantic_max_cost": "21/20",
+      "semantic_min_utility": "-41/20",
+      "semantic_max_utility": "1",
+      "semantic_utility_span": "61/20",
+      "native_power_cases": [
+        {
+          "n": 16,
+          "arguments": [
+            16,
+            48800,
+            0,
+            0,
+            3050,
+            10
+          ],
+          "native": 0,
+          "reference": 0,
+          "scope": "Hypothetical maximal positive differences, not observed model rows"
+        },
+        {
+          "n": 20,
+          "arguments": [
+            20,
+            61000,
+            0,
+            0,
+            3050,
+            10
+          ],
+          "native": 0,
+          "reference": 0,
+          "scope": "Hypothetical maximal positive differences, not observed model rows"
+        },
+        {
+          "n": 21,
+          "arguments": [
+            21,
+            64050,
+            0,
+            0,
+            3050,
+            10
+          ],
+          "native": 1,
+          "reference": 1,
+          "scope": "Hypothetical maximal positive differences, not observed model rows"
+        }
+      ]
+    }
+  }
+}

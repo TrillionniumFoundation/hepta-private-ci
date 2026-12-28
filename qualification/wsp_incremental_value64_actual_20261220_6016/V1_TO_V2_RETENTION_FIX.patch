@@ -1,0 +1,25 @@
+--- v1/qualify_saved_policies.py
++++ v2/qualify_saved_policies.py
+@@ -41,8 +41,11 @@
+ 
+ def write_new(path, raw):
+     global OUTPUT_BYTES
+-    need(len(raw) <= 4 * 1024**2 and OUTPUT_BYTES + len(raw) <= 8 * 1024**2,
+-         'fixed output size budget')
++    terminal = path.name in ('RESULT.json', 'TERMINAL_RESULT.json')
++    maximum = 8 * 1024**2 if terminal else 8 * 1024**2 - 262144
++    per_file = 131072 if terminal else 4 * 1024**2
++    need(len(raw) <= per_file and OUTPUT_BYTES + len(raw) <= maximum,
++         'fixed output budget with two terminal receipts reserved')
+     with path.open('xb') as f:
+         f.write(raw)
+         f.flush()
+@@ -116,7 +119,7 @@
+     need(len(archive) == p['archive']['bytes'] <= 16 * 1024**2
+          and sha(archive) == p['archive']['sha256'], 'complete original archive')
+     out = Path(p['output_root'])
+-    claim = ROOT / 'EXECUTION_CLAIM.json'
++    claim = Path(p['durable_claim_path'])
+     need(not claim.exists() and not out.exists(), 'unique execution already claimed')
+     need(os.statvfs('/tmp').f_bavail * os.statvfs('/tmp').f_frsize >= 32 * 1024**2, 'output capacity')
+     write_new(claim, canonical({'key': KEY, 'protocol_sha256': sha(raw), 'automatic_retry': False,

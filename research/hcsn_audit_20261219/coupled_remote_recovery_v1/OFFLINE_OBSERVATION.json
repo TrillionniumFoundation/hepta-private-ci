@@ -1,0 +1,214 @@
+{
+  "schema": "hcsn.coupled.offline-observed-summary.v1",
+  "origin": "Transcription of exact scalar tool outputs observed before the local execution environment became offline; this is a newly authored observation summary.",
+  "original_source_commit": "3a507c58e802a2968fdd10a2e0c5a358bb47c11a",
+  "original_source_manifest_sha256": "e7f7c4b6846d25a5edfe4c9271636837af7a53e92617c72ff78f75c5891e3019",
+  "original_scientific_run_status": "complete",
+  "original_scientific_gate_passed": false,
+  "original_case_gate": {
+    "positive_flux_feedback": true,
+    "negative_flux_feedback": false
+  },
+  "original_raw_files_currently_accessible": false,
+  "original_npz_uploaded": false,
+  "original_raw_review_uploaded": false,
+  "observed_prior_raw_review_sha256": "529d281807441e1efb653f3062e47d63fc24371a9c6455fc28cc56fbfb584a46",
+  "prior_raw_review_checks": 149,
+  "prior_raw_review_record_integrity_passed": true,
+  "prior_raw_review_hash_independently_rechecked_after_offline": false,
+  "grid_rows": [
+    {
+      "case": "positive_flux_feedback",
+      "n": 16,
+      "flux_error": 0.20492503060842004,
+      "boundary_error": 0.00012223805768407647,
+      "density_error": 0.0032843654839931347,
+      "minimum_density": -0.0032843654839931347,
+      "mass_balance_defect": 0.0034507339805225357,
+      "elapsed_seconds": 0.18341217200213578
+    },
+    {
+      "case": "positive_flux_feedback",
+      "n": 32,
+      "flux_error": 0.10328982426886395,
+      "boundary_error": 0.000008600296363736604,
+      "density_error": 0.00008722561350882341,
+      "minimum_density": -0.000030274605641200658,
+      "mass_balance_defect": 0.000046083077715142196,
+      "elapsed_seconds": 0.33998405799866305
+    },
+    {
+      "case": "positive_flux_feedback",
+      "n": 64,
+      "flux_error": 0.04333525412010675,
+      "boundary_error": 0.0000018200879164931294,
+      "density_error": 0.00002891914981451027,
+      "minimum_density": 0.000003679935528022593,
+      "mass_balance_defect": -0.000002042470457652712,
+      "elapsed_seconds": 0.728695688998414
+    },
+    {
+      "case": "positive_flux_feedback",
+      "n": 128,
+      "flux_error": 0.01156156727417378,
+      "boundary_error": 4.7125735314068606e-7,
+      "density_error": 0.000007810794035223445,
+      "minimum_density": 9.646110750161085e-7,
+      "mass_balance_defect": -5.505554839801974e-7,
+      "elapsed_seconds": 1.7910779679987172
+    },
+    {
+      "case": "negative_flux_feedback",
+      "n": 16,
+      "flux_error": 0.169518578005575,
+      "boundary_error": 0.000007529332197109273,
+      "density_error": 0.0013432294566414898,
+      "minimum_density": -0.0013432294566414898,
+      "mass_balance_defect": 0.0008213081285914914,
+      "elapsed_seconds": 0.17917198600116535
+    },
+    {
+      "case": "negative_flux_feedback",
+      "n": 32,
+      "flux_error": 0.029327409693723716,
+      "boundary_error": 0.0000014830611800090154,
+      "density_error": 0.00010183747935653409,
+      "minimum_density": 0.00010121616430981695,
+      "mass_balance_defect": -0.00006593279706523791,
+      "elapsed_seconds": 0.31540912100172136
+    },
+    {
+      "case": "negative_flux_feedback",
+      "n": 64,
+      "flux_error": 0.01535949104075085,
+      "boundary_error": 4.5360075636574626e-7,
+      "density_error": 0.000003491638378316786,
+      "minimum_density": -8.928036060590339e-7,
+      "mass_balance_defect": -3.0217364210827213e-7,
+      "elapsed_seconds": 0.6851173849972838
+    },
+    {
+      "case": "negative_flux_feedback",
+      "n": 128,
+      "flux_error": 0.0049970740233355425,
+      "boundary_error": 1.1689377179407989e-7,
+      "density_error": 0.0000012791283722224378,
+      "minimum_density": 3.3557544441842335e-7,
+      "mass_balance_defect": -4.32983542797416e-7,
+      "elapsed_seconds": 2.488303314999939
+    }
+  ],
+  "last_pair_orders": {
+    "positive_flux_feedback": {
+      "flux": 1.9062041833326546,
+      "boundary": 1.949421104845283,
+      "density": 1.8884840161019456
+    },
+    "negative_flux_feedback": {
+      "flux": 1.6199749165654358,
+      "boundary": 1.9562249821128939,
+      "density": 1.4487430906786534
+    }
+  },
+  "recorded_grid_elapsed_seconds_sum": 6.71117169399804,
+  "largest_gauss_rule_difference": 3.6374236955794004e-12,
+  "negative_case_diagnosis": {
+    "nodes": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "peak_times": [
+      0.0375,
+      0.09375,
+      0.028124999999999997,
+      0.032812499999999994
+    ],
+    "reset_delay": 0.29,
+    "all_flux_peaks_precede_first_reset": true,
+    "nodal_flux_sup_errors": [
+      0.00386194745938484,
+      0.0005454114268240509,
+      0.00026586196210534596,
+      0.00007431658982735845
+    ],
+    "exact_node_interpolation_sup_errors": [
+      0.1714495517352674,
+      0.029197119142060024,
+      0.015469041397214958,
+      0.005039655379146749
+    ],
+    "n128_peak_interpolation_component": 0.005039655379146749,
+    "n128_peak_numerical_node_component": -0.000042581355811206756,
+    "density_last_two_peak_relative_positions": [
+      0.975,
+      0.975
+    ],
+    "reset_margin": 0.5,
+    "flux_errors_over_h_squared": [
+      30.13663608988,
+      20.855046893314643,
+      43.68921896035798,
+      56.85559777661773
+    ],
+    "boundary_errors_over_h_squared": [
+      0.0013385479461527597,
+      0.0010546212835619666,
+      0.001290242151440345,
+      0.001329991359079309
+    ],
+    "density_errors_over_h_squared": [
+      0.238796347847376,
+      0.0724177630979798,
+      0.009931771387212192,
+      0.014553638368397515
+    ],
+    "delay_fractional_parts": [
+      0.8666666666666667,
+      0.7333333333333334,
+      0.4666666666666668,
+      0.9333333333333336
+    ],
+    "curvature_form": {
+      "A": 0.245,
+      "D": 0.0288,
+      "c": "(0.7/sqrt(2*pi))*exp(-0.168)",
+      "density": "f(t)=c*t^(-3/2)*exp(-A/t-D*t), t<r",
+      "second_derivative_ratio": "A^2/t^4 - 5*A/t^3 + (15/4-2*A*D)/t^2 + 3*D/t + D^2",
+      "linear_interpolation_leading_error": "h^2*theta*(1-theta)*f''/2"
+    },
+    "interpretation": "The saved flux-error peaks occur before reset and are dominated by interpolation of exact flux nodes. Current saved scalar observations do not identify reset-grid phase as the cause of terminal density convergence variation."
+  },
+  "positive_solver_flag_exception": {
+    "n": 128,
+    "node": 97,
+    "solver_success_flag": false,
+    "node_residual": [
+      8.981704269217516e-14,
+      2.581268532253489e-15
+    ],
+    "original_residual_gate_passed": true
+  },
+  "original_mesh_sufficient_condition": {
+    "positive_all_grids": false,
+    "negative_only_n128": true,
+    "scope": "Only exp(lambda*h)*q<1; no complete interval certificate or invariant-ball certificate."
+  },
+  "local_refinement_prepare_failure": {
+    "errno": 28,
+    "message": "No space left on device",
+    "tmp_total_display": "4.9G",
+    "tmp_used_percent": 100,
+    "inode_used_percent": 10,
+    "partial_protocol_bytes": 0,
+    "manifest_created": false,
+    "scientific_256_512_executions": 0
+  },
+  "limits": [
+    "No NPZ arrays or raw-review file were reconstructed from these scalar observations.",
+    "The original failed qualification remains failed.",
+    "An O(h^2) upper bound does not imply every two-grid empirical order meets 1.7.",
+    "The mathematical regularity/feedback theorem is conditional and unchanged."
+  ]
+}

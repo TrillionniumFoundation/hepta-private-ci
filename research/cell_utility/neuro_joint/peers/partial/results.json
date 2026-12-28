@@ -1,0 +1,820 @@
+{
+  "arms": {
+    "blackout": {
+      "discarded": 0,
+      "exchange_bytes": 12880,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 14616,
+      "passes_both": false,
+      "relayed": 0,
+      "retained_edges": 0,
+      "schedule": {
+        "blackout": 784,
+        "requested": 784
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6360894573786249,
+          "accuracy_delta": 0.0,
+          "brier": 0.26636233417853405,
+          "delta": 0.0005689640786832832,
+          "interval": [
+            0.00010497583150898436,
+            0.0011648686449994027
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6356612565485446,
+          "accuracy_delta": 0.0,
+          "brier": 0.2541199465815102,
+          "delta": -5.888497664224706e-05,
+          "interval": [
+            -0.000141250094574889,
+            6.879011306780457e-06
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 489715,
+      "uploaded": 112,
+      "versus": "off",
+      "worst_cumulative_minus_fixed_graph": -7.702508043897719,
+      "worst_cumulative_minus_fixed_peer": 0.09906965373964738
+    },
+    "clean": {
+      "discarded": 0,
+      "exchange_bytes": 103040,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 784,
+      "retained_edges": 784,
+      "schedule": {
+        "requested": 784
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6271598161446029,
+          "accuracy_delta": -0.008929641234022,
+          "brier": 0.26436729113527047,
+          "delta": -0.0014260789645803734,
+          "interval": [
+            -0.0054400682935231166,
+            0.0024644097230174366
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6410966375123537,
+          "accuracy_delta": 0.005435380963808494,
+          "brier": 0.25021870619945996,
+          "delta": -0.003960125358692406,
+          "interval": [
+            -0.0067933774689955,
+            -0.0012515173536409732
+          ],
+          "passes": true
+        }
+      },
+      "total_bytes": 579875,
+      "uploaded": 112,
+      "versus": "off",
+      "worst_cumulative_minus_fixed_graph": -8.156449719227286,
+      "worst_cumulative_minus_fixed_peer": 0.19550094785518368
+    },
+    "edge": {
+      "discarded": 23,
+      "exchange_bytes": 88780,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 660,
+      "retained_edges": 637,
+      "schedule": {
+        "blackout": 112,
+        "delayed": 12,
+        "expired": 11,
+        "omitted": 12,
+        "requested": 784
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.628515026123047,
+          "accuracy_delta": -0.002897451219494191,
+          "brier": 0.26365020252952603,
+          "delta": -0.0008280826177300348,
+          "interval": [
+            -0.002886033984356789,
+            0.0011987270980277976
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6365960411785014,
+          "accuracy_delta": -0.0001680314434158574,
+          "brier": 0.251419423374478,
+          "delta": -0.000931544688285866,
+          "interval": [
+            -0.0030452665422784175,
+            0.0007783625668203561
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 565615,
+      "uploaded": 112,
+      "versus": "group",
+      "worst_cumulative_minus_fixed_graph": -8.176578679011858,
+      "worst_cumulative_minus_fixed_peer": 0.07752795729139095
+    },
+    "group": {
+      "discarded": 23,
+      "exchange_bytes": 88780,
+      "max_error": 1.3877787807814457e-15,
+      "no_peer_decisions": 6689,
+      "passes_both": false,
+      "relayed": 660,
+      "retained_edges": 427,
+      "schedule": {
+        "blackout": 112,
+        "delayed": 12,
+        "expired": 11,
+        "omitted": 12,
+        "requested": 784
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6314124773425411,
+          "accuracy_delta": -0.004676980036083819,
+          "brier": 0.264478285147256,
+          "delta": -0.0013150849525946668,
+          "interval": [
+            -0.004651369851258422,
+            0.0021033696139763644
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6367640726219171,
+          "accuracy_delta": 0.0011028160733719673,
+          "brier": 0.2523509680627637,
+          "delta": -0.0018278634953886018,
+          "interval": [
+            -0.003962237171670792,
+            0.00013337745800234244
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 565615,
+      "uploaded": 112,
+      "versus": "off",
+      "worst_cumulative_minus_fixed_graph": -7.817037539812347,
+      "worst_cumulative_minus_fixed_peer": 0.1647261276284695
+    },
+    "off": {
+      "discarded": 0,
+      "exchange_bytes": 0,
+      "max_error": 0.0,
+      "no_peer_decisions": 15855,
+      "passes_both": false,
+      "relayed": 0,
+      "retained_edges": 0,
+      "schedule": {},
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6360894573786249,
+          "accuracy_delta": 0.0,
+          "brier": 0.2657933700998507,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6356612565485446,
+          "accuracy_delta": 0.0,
+          "brier": 0.2541788315581524,
+          "delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 476835,
+      "uploaded": 0,
+      "versus": "off",
+      "worst_cumulative_minus_fixed_graph": -7.744177165288367,
+      "worst_cumulative_minus_fixed_peer": 7.105427357601002e-15
+    },
+    "pair_clean_0": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6348076189437413,
+          "accuracy_delta": 0.0076478027991381745,
+          "brier": 0.26358600518841524,
+          "delta": -0.0007812859468549839,
+          "interval": [
+            -0.0033977926264070883,
+            0.001867428202365419
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6381321977685063,
+          "accuracy_delta": -0.0029644397438470913,
+          "brier": 0.2512320827520375,
+          "delta": 0.0010133765525772917,
+          "interval": [
+            -0.0007716195546133889,
+            0.0027531566225198487
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.139220887581672,
+      "worst_cumulative_minus_fixed_peer": -0.013855912940087478
+    },
+    "pair_clean_1": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6342863441286278,
+          "accuracy_delta": 0.007126527984024869,
+          "brier": 0.2631439654235081,
+          "delta": -0.0012233257117622157,
+          "interval": [
+            -0.003954324444735546,
+            0.0015340274100512532
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6385923946132513,
+          "accuracy_delta": -0.0025042428991022356,
+          "brier": 0.2513233695774541,
+          "delta": 0.001104663377993965,
+          "interval": [
+            -0.0008472894449122401,
+            0.003055046811572203
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.165009923762035,
+      "worst_cumulative_minus_fixed_peer": -0.09247539304116259
+    },
+    "pair_clean_2": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6348694544455704,
+          "accuracy_delta": 0.007709638300967577,
+          "brier": 0.2627708998550283,
+          "delta": -0.001596391280242339,
+          "interval": [
+            -0.004177113600775364,
+            0.0010541688619627925
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6404485492213188,
+          "accuracy_delta": -0.0006480882910347113,
+          "brier": 0.25132704079370577,
+          "delta": 0.0011083345942457926,
+          "interval": [
+            -0.000897453907697494,
+            0.00324204652174669
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.168462831430148,
+      "worst_cumulative_minus_fixed_peer": -0.07024565676362471
+    },
+    "pair_clean_3": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6367035596641591,
+          "accuracy_delta": 0.009543743519556181,
+          "brier": 0.2623273180349097,
+          "delta": -0.0020399731003607623,
+          "interval": [
+            -0.004427207587501372,
+            0.00044566449977748184
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6399575744521084,
+          "accuracy_delta": -0.0011390630602453181,
+          "brier": 0.2514008466797142,
+          "delta": 0.0011821404802540702,
+          "interval": [
+            -0.0007593875967308799,
+            0.00327464123657204
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.215264282398337,
+      "worst_cumulative_minus_fixed_peer": -0.06015646879342995
+    },
+    "pair_clean_4": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6364323040031133,
+          "accuracy_delta": 0.009272487858510257,
+          "brier": 0.2628829288881451,
+          "delta": -0.001484362247125129,
+          "interval": [
+            -0.003885349113945939,
+            0.0009582819650136941
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.639310685930054,
+          "accuracy_delta": -0.0017859515822996014,
+          "brier": 0.2514646541264047,
+          "delta": 0.0012459479269443976,
+          "interval": [
+            -0.0005349176075658232,
+            0.0031251744476029327
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.157010023480339,
+      "worst_cumulative_minus_fixed_peer": -0.07095972449504728
+    },
+    "pair_clean_5": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6365498604448457,
+          "accuracy_delta": 0.009390044300242597,
+          "brier": 0.26362924600063214,
+          "delta": -0.0007380451346383974,
+          "interval": [
+            -0.0031770750875047744,
+            0.0017620782808719603
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6397466326118165,
+          "accuracy_delta": -0.00135000490053718,
+          "brier": 0.2514661880184019,
+          "delta": 0.0012474818189418218,
+          "interval": [
+            -0.00043478545914775663,
+            0.002949561325716658
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.111989819577978,
+      "worst_cumulative_minus_fixed_peer": -0.08846281120561628
+    },
+    "pair_clean_6": {
+      "discarded": 0,
+      "exchange_bytes": 38640,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 0,
+      "passes_both": false,
+      "relayed": 224,
+      "retained_edges": 224,
+      "schedule": {
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6362493429193237,
+          "accuracy_delta": 0.009089526774720271,
+          "brier": 0.26369165358493535,
+          "delta": -0.0006756375503350325,
+          "interval": [
+            -0.0031779367026469607,
+            0.0018494033242770515
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6379084124475813,
+          "accuracy_delta": -0.0031882250647720296,
+          "brier": 0.25130331664866773,
+          "delta": 0.0010846104492076675,
+          "interval": [
+            -0.0005435869699719211,
+            0.0027132947588926625
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 515475,
+      "uploaded": 112,
+      "versus": "clean",
+      "worst_cumulative_minus_fixed_graph": -8.110810405047744,
+      "worst_cumulative_minus_fixed_peer": -0.04857959325218175
+    },
+    "pair_edge_0": {
+      "discarded": 7,
+      "exchange_bytes": 34500,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 188,
+      "retained_edges": 181,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 4,
+        "expired": 3,
+        "omitted": 4,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6342597672446095,
+          "accuracy_delta": 0.005744741121562606,
+          "brier": 0.2640434530562173,
+          "delta": 0.0003932505266914525,
+          "interval": [
+            -0.002488297852926994,
+            0.0031525434153746906
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6369181684177231,
+          "accuracy_delta": 0.00032212723922205494,
+          "brier": 0.25217128064368016,
+          "delta": 0.0007518572692020193,
+          "interval": [
+            -0.0008528012344372535,
+            0.0024158280438559515
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511335,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -7.9876275893021464,
+      "worst_cumulative_minus_fixed_peer": 0.13327887252976112
+    },
+    "pair_edge_1": {
+      "discarded": 8,
+      "exchange_bytes": 34500,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 188,
+      "retained_edges": 180,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 4,
+        "expired": 4,
+        "omitted": 4,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.634262115752629,
+          "accuracy_delta": 0.005747089629582003,
+          "brier": 0.26367182061012046,
+          "delta": 2.1618080594554138e-05,
+          "interval": [
+            -0.003094677489444348,
+            0.003011893887704701
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6371614346817908,
+          "accuracy_delta": 0.0005653935032895423,
+          "brier": 0.25229398673198283,
+          "delta": 0.0008745633575047743,
+          "interval": [
+            -0.0008678169994257562,
+            0.002728550545252995
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511335,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -8.07939214072854,
+      "worst_cumulative_minus_fixed_peer": 0.05152503917731721
+    },
+    "pair_edge_2": {
+      "discarded": 8,
+      "exchange_bytes": 34500,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 188,
+      "retained_edges": 180,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 4,
+        "expired": 4,
+        "omitted": 4,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6347998036943107,
+          "accuracy_delta": 0.006284777571263634,
+          "brier": 0.2629509349378634,
+          "delta": -0.000699267591662572,
+          "interval": [
+            -0.003720912406699918,
+            0.002095737958567096
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.638042333255726,
+          "accuracy_delta": 0.0014462920772249134,
+          "brier": 0.2520636657084835,
+          "delta": 0.0006442423340055453,
+          "interval": [
+            -0.0011659250296256684,
+            0.0025978085552297876
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511335,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -8.20208721919462,
+      "worst_cumulative_minus_fixed_peer": 0.016699008266122917
+    },
+    "pair_edge_3": {
+      "discarded": 6,
+      "exchange_bytes": 34615,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 189,
+      "retained_edges": 183,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 3,
+        "expired": 3,
+        "omitted": 3,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6363031104902429,
+          "accuracy_delta": 0.007788084367195885,
+          "brier": 0.26264267357386045,
+          "delta": -0.001007528955665631,
+          "interval": [
+            -0.0036301803837752696,
+            0.001480628655384978
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6376022585607075,
+          "accuracy_delta": 0.001006217382206185,
+          "brier": 0.2518499409191169,
+          "delta": 0.00043051754463887485,
+          "interval": [
+            -0.0012811732631132532,
+            0.00235404606163607
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511450,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -8.251079738575108,
+      "worst_cumulative_minus_fixed_peer": 0.0039908189013786455
+    },
+    "pair_edge_4": {
+      "discarded": 6,
+      "exchange_bytes": 34615,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 189,
+      "retained_edges": 183,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 3,
+        "expired": 3,
+        "omitted": 3,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.635887655671082,
+          "accuracy_delta": 0.007372629548034967,
+          "brier": 0.26284329458662625,
+          "delta": -0.000806907942899938,
+          "interval": [
+            -0.003223027506078225,
+            0.0016009998949222852
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.638653459728015,
+          "accuracy_delta": 0.002057418549514006,
+          "brier": 0.2519489725513325,
+          "delta": 0.0005295491768544798,
+          "interval": [
+            -0.0011241237351941019,
+            0.00239188556906757
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511450,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -8.301106694349198,
+      "worst_cumulative_minus_fixed_peer": -0.03330836335033993
+    },
+    "pair_edge_5": {
+      "discarded": 6,
+      "exchange_bytes": 34615,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 189,
+      "retained_edges": 183,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 3,
+        "expired": 3,
+        "omitted": 3,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6358910671284094,
+          "accuracy_delta": 0.0073760410053622565,
+          "brier": 0.26360111844423906,
+          "delta": -4.9084085287048175e-05,
+          "interval": [
+            -0.0024571000731876277,
+            0.002357633798295917
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6378553185974909,
+          "accuracy_delta": 0.0012592774189896768,
+          "brier": 0.2520461090112951,
+          "delta": 0.0006266856368170771,
+          "interval": [
+            -0.000911888860450373,
+            0.0023162201488617384
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511450,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -8.159303150316095,
+      "worst_cumulative_minus_fixed_peer": -0.03954121980859426
+    },
+    "pair_edge_6": {
+      "discarded": 5,
+      "exchange_bytes": 34615,
+      "max_error": 2.220446049250313e-16,
+      "no_peer_decisions": 2301,
+      "passes_both": false,
+      "relayed": 189,
+      "retained_edges": 184,
+      "schedule": {
+        "blackout": 32,
+        "delayed": 3,
+        "expired": 2,
+        "omitted": 3,
+        "requested": 224
+      },
+      "sources": {
+        "gpt": {
+          "accuracy": 0.6357867938574336,
+          "accuracy_delta": 0.0072717677343864,
+          "brier": 0.2639547470118675,
+          "delta": 0.00030454448234155696,
+          "interval": [
+            -0.0022909696637017757,
+            0.0028299448870265993
+          ],
+          "passes": false
+        },
+        "o4": {
+          "accuracy": 0.6367510655858705,
+          "accuracy_delta": 0.00015502440736958197,
+          "brier": 0.25196122790775194,
+          "delta": 0.000541804533273842,
+          "interval": [
+            -0.0008981874770105829,
+            0.002068848216103194
+          ],
+          "passes": false
+        }
+      },
+      "total_bytes": 511450,
+      "uploaded": 112,
+      "versus": "edge",
+      "worst_cumulative_minus_fixed_graph": -7.98338363422457,
+      "worst_cumulative_minus_fixed_peer": -0.004217727715840169
+    }
+  },
+  "rows": 15855,
+  "tasks": 114
+}

@@ -1,0 +1,1284 @@
+{
+  "schema": "hepta.pft.dual-risk.archive-results.v1",
+  "input_manifest": {
+    "schema": "hepta.pft.dual-risk.input-manifest.v1",
+    "source_commit": "ed2970a1f59e9e55323c51a4b20930cdede86fd9",
+    "compact_parent_sha256": "c59f15c0e011b03e68c3e67bb3195984059ff7be4b24972562a53942c3e97a8a",
+    "files": {
+      "INPUTS.npz": {
+        "sha256": "a7b1ef8d1a6ecc1cfe53726ae21a72c85d99c92bf9ae2b9cf6e4317383511e01",
+        "bytes": 158441
+      }
+    },
+    "arrays": {
+      "prompt": {
+        "shape": [
+          128
+        ],
+        "dtype": "int64",
+        "sha256": "14de44b8239b62000580079b44ace13f8c1bcfd0213c04e2d3324c07c6504571"
+      },
+      "targets": {
+        "shape": [
+          33
+        ],
+        "dtype": "int64",
+        "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+      },
+      "writable": {
+        "shape": [
+          28
+        ],
+        "dtype": "int64",
+        "sha256": "5ae6d110fbb73a39bf4ff6493867088a0856e159a6ac3214dda9b7ffa0a39d67"
+      },
+      "teacher_hidden": {
+        "shape": [
+          33,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "1d35d480ac6bdf9f067f8d842aecb8465f95b7e904ec461701df570673339f36"
+      },
+      "teacher_labels": {
+        "shape": [
+          33
+        ],
+        "dtype": "int64",
+        "sha256": "f63eacbdcc397cc8226b5bafc09f713782db3a9fd93666dbb33e506cf7e23cfd"
+      },
+      "protection_hidden": {
+        "shape": [
+          16,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "87354753203129142ec6b945e262b6a61837abaf2d864098c0519c2bbbe8858c"
+      },
+      "protection_labels": {
+        "shape": [
+          16
+        ],
+        "dtype": "int64",
+        "sha256": "0f60d82d7fbdb6bd30f4f8bea915606d543bdf17654f3751318ce45bf9f86e7e"
+      },
+      "calibration_hidden": {
+        "shape": [
+          64,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "da8544d972293da884b15dec029f0e79ffd37acfd2b476081ef38fcf71dae37f"
+      },
+      "calibration_labels": {
+        "shape": [
+          64
+        ],
+        "dtype": "int64",
+        "sha256": "322cbc58f4964eff3c3a35841eae2e92f18c7cabb42a04f1ec15b3b57c1af66a"
+      },
+      "transfer_hidden": {
+        "shape": [
+          32,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "9850248aa0aeba61bee5da73dda574362d2cf424d3d1e51c4e89c4842d741123"
+      },
+      "transfer_labels": {
+        "shape": [
+          32
+        ],
+        "dtype": "int64",
+        "sha256": "472cb830dd17a238f6869229b7f48f710c2d828746d935153c93c4dd3a5394b6"
+      },
+      "teacher_writable_logits": {
+        "shape": [
+          33,
+          28
+        ],
+        "dtype": "float32",
+        "sha256": "ee62ecaef0deb83481e5732d3cb450854b2b34db2757c701d984f2ae7578edea"
+      },
+      "teacher_frozen_logsumexp": {
+        "shape": [
+          33
+        ],
+        "dtype": "float64",
+        "sha256": "f77135a367f05944599ae18015c1941fc63727b771cace73c281edd15feee5f7"
+      },
+      "teacher_label_logit": {
+        "shape": [
+          33
+        ],
+        "dtype": "float32",
+        "sha256": "4361032abb9dced3002e76ff66ff8e5aafd54d3645ea17725938a56239166dfb"
+      },
+      "teacher_log_partition": {
+        "shape": [
+          33
+        ],
+        "dtype": "float64",
+        "sha256": "dcacb80bb9e91113ccaa7418e00892d8149c68b9543de65e2159018875e6f9b2"
+      },
+      "protection_writable_logits": {
+        "shape": [
+          16,
+          28
+        ],
+        "dtype": "float32",
+        "sha256": "53060846e2e4c1f82b1246fe8833ecb2336e7a86ddaa3e761a465c7844a838a7"
+      },
+      "protection_frozen_logsumexp": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "sha256": "bdb8e46d6fb240660fcced35f9a1d72b6c1a4e1f02eb0dac0f3808466aa30d53"
+      },
+      "protection_label_logit": {
+        "shape": [
+          16
+        ],
+        "dtype": "float32",
+        "sha256": "04846d24b09fc061dd745d7cc061b6112697a8666ffb84547d4afea74fc144c5"
+      },
+      "protection_log_partition": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "sha256": "a3253450b7d69ed50046f7f47d3f6b6a1cfb160af40a06486b795fe07e985417"
+      },
+      "calibration_writable_logits": {
+        "shape": [
+          64,
+          28
+        ],
+        "dtype": "float32",
+        "sha256": "d551f0179c3261d32a0c65cfb5b52d670cb1cbfa2d196c5beda46e98ec588932"
+      },
+      "calibration_frozen_logsumexp": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "921e8f648457e1c4b8d1d3c1d0252bfd027dc6ef40effc872c7e1253b4d32004"
+      },
+      "calibration_label_logit": {
+        "shape": [
+          64
+        ],
+        "dtype": "float32",
+        "sha256": "db2063ce2d03b2a3e55f6c581278e1f063dadae9da483e1ffa82c6823729b9a5"
+      },
+      "calibration_log_partition": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "273da008772e293e7cde0d5a9fbf5d8168ee904def3f6b0dd81a5471c79cfe2a"
+      },
+      "transfer_writable_logits": {
+        "shape": [
+          32,
+          28
+        ],
+        "dtype": "float32",
+        "sha256": "9c4caec6c249d697803480d154c2a94eb246d9b89553614746eaa61b7fd56aa7"
+      },
+      "transfer_frozen_logsumexp": {
+        "shape": [
+          32
+        ],
+        "dtype": "float64",
+        "sha256": "ff17e61984a11c0ad56d4a57fd622717c36ba51c8dc315e31d61f23ee8a93891"
+      },
+      "transfer_label_logit": {
+        "shape": [
+          32
+        ],
+        "dtype": "float32",
+        "sha256": "a1b2a534996432f119eba8da4fc9c09e000a0efc13c9396533fa165a7576ba2f"
+      },
+      "transfer_log_partition": {
+        "shape": [
+          32
+        ],
+        "dtype": "float64",
+        "sha256": "f990a0808dd39475041b4ce2f75ef3aded7027822271d21f8789bedfcb85cc91"
+      },
+      "archived_kappa0_update": {
+        "shape": [
+          128,
+          28
+        ],
+        "dtype": "float64",
+        "sha256": "b639db515fbf2499a581669c92a2e1186ae85b9fd9748184d0e60989193e4560"
+      },
+      "archived_kappa10_update": {
+        "shape": [
+          128,
+          28
+        ],
+        "dtype": "float64",
+        "sha256": "d477d074aef0ca8ae430f90565a00b504922b37476312385424cff63f18292e9"
+      },
+      "parent_rows": {
+        "shape": [
+          28,
+          128
+        ],
+        "dtype": "float32",
+        "sha256": "2e2139c8fa1ebd68aad90814f2a942fd6847cd9e4e1b9e1a88a47947eb3dd8cd"
+      }
+    },
+    "scope": "Previously exposed development features; labels and logits retained; no new forward or solver call in preparation."
+  },
+  "panels_are_exposed_development": true,
+  "model_calls": 0,
+  "backprop_calls": 0,
+  "backbone_parameters": 14067712,
+  "edited_coordinates": 3584,
+  "endpoint_rows": 49,
+  "target_rows": 33,
+  "protection_rows": 16,
+  "input_verification_seconds": 0.02173494099997697,
+  "comparators": {
+    "archived_kappa0": {
+      "teacher": {
+        "rows": 33,
+        "parent_mean_nll": 3.9903538665488734,
+        "candidate_mean_nll": 0.0015543409290583328,
+        "mean_nll_change": -3.9887995256198154,
+        "mean_forward_kl": 6.433571637226796,
+        "maximum_absolute_logit_shift": 17.12675598600686,
+        "path_nll": 0.05129325065892498,
+        "path_probability": 0.9500000415421952,
+        "empirical_risk": 233.90380712227054,
+        "all_label_mean_nll_absolute_bound": 30.58782811003557,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "protection": {
+        "rows": 16,
+        "parent_mean_nll": 4.745803628476191,
+        "candidate_mean_nll": 4.7458036284761915,
+        "mean_nll_change": 2.1806016194114708e-16,
+        "mean_forward_kl": 1.0909123743697641e-16,
+        "maximum_absolute_logit_shift": 6.089669219197238e-15,
+        "path_nll": 75.93285805561906,
+        "path_probability": 1.0538498821622134e-33,
+        "empirical_risk": 4.090680483838195e-29,
+        "all_label_mean_nll_absolute_bound": 1.2791685555607119e-14,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "calibration": {
+        "rows": 64,
+        "parent_mean_nll": 3.75294964214643,
+        "candidate_mean_nll": 4.78318494208986,
+        "mean_nll_change": 1.0302352999434294,
+        "mean_forward_kl": 0.9502615638375079,
+        "maximum_absolute_logit_shift": 12.635628681297097,
+        "path_nll": 306.123836293751,
+        "path_probability": 1.127475513291205e-133,
+        "empirical_risk": 126.2466312056675,
+        "all_label_mean_nll_absolute_bound": 22.471905233483653,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "transfer": {
+        "rows": 32,
+        "parent_mean_nll": 4.0687587000276855,
+        "candidate_mean_nll": 4.834764216555852,
+        "mean_nll_change": 0.7660055165281665,
+        "mean_forward_kl": 0.6224259352286179,
+        "maximum_absolute_logit_shift": 8.620371560372964,
+        "path_nll": 154.71245492978727,
+        "path_probability": 6.445172453857737e-68,
+        "empirical_risk": 74.71112356409041,
+        "all_label_mean_nll_absolute_bound": 17.287119316310676,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "original_energy": 0.6415529874701169
+    },
+    "archived_kappa10": {
+      "teacher": {
+        "rows": 33,
+        "parent_mean_nll": 3.9903538665488734,
+        "candidate_mean_nll": 0.0015543384821788391,
+        "mean_nll_change": -3.9887995280666946,
+        "mean_forward_kl": 6.197744532400616,
+        "maximum_absolute_logit_shift": 16.72378009516866,
+        "path_nll": 0.05129316991190169,
+        "path_probability": 0.9500001182518738,
+        "empirical_risk": 183.03703511225677,
+        "all_label_mean_nll_absolute_bound": 27.058236092713567,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "protection": {
+        "rows": 16,
+        "parent_mean_nll": 4.745803628476191,
+        "candidate_mean_nll": 4.7458036284761915,
+        "mean_nll_change": 1.140038584368508e-16,
+        "mean_forward_kl": -3.3911194995197427e-17,
+        "maximum_absolute_logit_shift": 6.716114977665209e-15,
+        "path_nll": 75.93285805561906,
+        "path_probability": 1.0538498821622134e-33,
+        "empirical_risk": 3.876032253301402e-29,
+        "all_label_mean_nll_absolute_bound": 1.2451557739176897e-14,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "calibration": {
+        "rows": 64,
+        "parent_mean_nll": 3.75294964214643,
+        "candidate_mean_nll": 3.7570313393701187,
+        "mean_nll_change": 0.00408169722368831,
+        "mean_forward_kl": 0.006779658305723814,
+        "maximum_absolute_logit_shift": 9.019688867103978,
+        "path_nll": 240.4500057196876,
+        "path_probability": 3.7487747178624296e-105,
+        "empirical_risk": 50.83278676299447,
+        "all_label_mean_nll_absolute_bound": 14.25942309674476,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "transfer": {
+        "rows": 32,
+        "parent_mean_nll": 4.0687587000276855,
+        "candidate_mean_nll": 4.696442694694108,
+        "mean_nll_change": 0.6276839946664223,
+        "mean_forward_kl": 0.49434772125851106,
+        "maximum_absolute_logit_shift": 9.973281852055724,
+        "path_nll": 150.28616623021145,
+        "path_probability": 5.389485400705141e-66,
+        "empirical_risk": 60.16898196364838,
+        "all_label_mean_nll_absolute_bound": 15.513733524029394,
+        "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+      },
+      "original_energy": 0.8427859949552787
+    }
+  },
+  "panels": {
+    "calibration64": {
+      "risk_rows": 64,
+      "geometry_seconds": 0.03441476699981649,
+      "minimum_risk": 7.9660713507679125e-28,
+      "unconstrained_risk": 126.24663120566757,
+      "unconstrained_energy": 0.6415529874701171,
+      "cases": {
+        "fraction_1": {
+          "solve_and_diagnostics_seconds": 0.002445029999989856,
+          "diagnostics": {
+            "status": "unconstrained_energy_solution",
+            "accepted": true,
+            "energy": 0.6415529874701171,
+            "risk": 126.24663120566757,
+            "budget": 126.24663120566757,
+            "risk0": 126.24663120566757,
+            "risk_floor": 7.9660713507679125e-28,
+            "endpoint_relative_residual": 2.1303923132105502e-16,
+            "endpoint_rank": 49,
+            "risk_rank": 64,
+            "risk_multiplier": 0.0,
+            "dual_lower_bound": 0.6415529874701171,
+            "dual_gap": 0.0,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 1.1609329719663883e-16,
+            "equality_multiplier_norm": 0.03237990159915712,
+            "equality_multiplier_term": 4.136205401059699e-17,
+            "complementarity": 0.0,
+            "dual_residual_half_squared": 1.0120945055474443e-29
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.0015543409290579829,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.4335716372267955,
+              "maximum_absolute_logit_shift": 17.12675598600686,
+              "path_nll": 0.051293250658913436,
+              "path_probability": 0.9500000415422062,
+              "empirical_risk": 233.9038071222706,
+              "all_label_mean_nll_absolute_bound": 30.587828110035574,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 1.4566256187342752e-16,
+              "mean_forward_kl": 8.318950399662064e-17,
+              "maximum_absolute_logit_shift": 1.8827740288693364e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 4.272121692848585e-28,
+              "all_label_mean_nll_absolute_bound": 4.1338222955751664e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 4.783184942089861,
+              "mean_nll_change": 1.0302352999434305,
+              "mean_forward_kl": 0.9502615638375091,
+              "maximum_absolute_logit_shift": 12.635628681297097,
+              "path_nll": 306.1238362937511,
+              "path_probability": 1.127475513291141e-133,
+              "empirical_risk": 126.24663120566755,
+              "all_label_mean_nll_absolute_bound": 22.471905233483657,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.834764216555852,
+              "mean_nll_change": 0.7660055165281667,
+              "mean_forward_kl": 0.6224259352286181,
+              "maximum_absolute_logit_shift": 8.620371560372966,
+              "path_nll": 154.71245492978727,
+              "path_probability": 6.445172453857737e-68,
+              "empirical_risk": 74.71112356409041,
+              "all_label_mean_nll_absolute_bound": 17.287119316310676,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 0.6415529885530474,
+            "risk": 126.24662998353126,
+            "weight_rounding_norm": 6.711687332767695e-08,
+            "endpoint_residual_norm": 5.566496155024666e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.6201263381153694e-14,
+          "independent_target_relative_residual": 1.4972255335851556e-15
+        },
+        "fraction_0.5": {
+          "solve_and_diagnostics_seconds": 0.01421407799989538,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 0.6920210356770536,
+            "risk": 63.12331560283377,
+            "budget": 63.123315602833785,
+            "risk0": 126.24663120566757,
+            "risk_floor": 7.9660713507679125e-28,
+            "endpoint_relative_residual": 2.0844598871384374e-16,
+            "endpoint_rank": 49,
+            "risk_rank": 64,
+            "risk_multiplier": 0.00226039092277624,
+            "dual_lower_bound": 0.6920210356770533,
+            "dual_gap": 3.3306690738754696e-16,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 1.2070016494167815e-16,
+            "equality_multiplier_norm": 0.03774281210901675,
+            "equality_multiplier_term": -3.0960602040081435e-16,
+            "complementarity": 3.212208700313454e-17,
+            "dual_residual_half_squared": 1.2037993641175485e-29
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.0015543409290577944,
+              "mean_nll_change": -3.9887995256198163,
+              "mean_forward_kl": 6.433571637226797,
+              "maximum_absolute_logit_shift": 17.12675598600686,
+              "path_nll": 0.05129325065890722,
+              "path_probability": 0.9500000415422121,
+              "empirical_risk": 233.9038071222706,
+              "all_label_mean_nll_absolute_bound": 30.587828110035574,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 2.4513811119897255e-16,
+              "mean_forward_kl": 1.9716846705102205e-16,
+              "maximum_absolute_logit_shift": 1.9029832410506e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 4.376738987971562e-28,
+              "all_label_mean_nll_absolute_bound": 4.184131445340389e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 4.363903549585751,
+              "mean_nll_change": 0.6109539074393211,
+              "mean_forward_kl": 0.536186327811324,
+              "maximum_absolute_logit_shift": 11.373365837683677,
+              "path_nll": 279.28982717348805,
+              "path_probability": 5.081234133677035e-122,
+              "empirical_risk": 63.12331560283378,
+              "all_label_mean_nll_absolute_bound": 15.890036576777762,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.806579915487173,
+              "mean_nll_change": 0.7378212154594885,
+              "mean_forward_kl": 0.6008480973575344,
+              "maximum_absolute_logit_shift": 8.49873899021434,
+              "path_nll": 153.81055729558955,
+              "path_probability": 1.5882677151963074e-67,
+              "empirical_risk": 68.67453490905453,
+              "all_label_mean_nll_absolute_bound": 16.574020020387877,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 0.6920210367690232,
+            "risk": 63.12331551816861,
+            "weight_rounding_norm": 6.896413437042903e-08,
+            "endpoint_residual_norm": 5.541707458196956e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.5757174171303632e-14,
+          "independent_target_relative_residual": 1.5099117835274083e-15
+        },
+        "fraction_0.1": {
+          "solve_and_diagnostics_seconds": 0.012387073000127202,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 1.3316230339556983,
+            "risk": 12.624663120566758,
+            "budget": 12.624663120566758,
+            "risk0": 126.24663120566757,
+            "risk_floor": 7.9660713507679125e-28,
+            "endpoint_relative_residual": 1.5661213794733184e-16,
+            "endpoint_rank": 49,
+            "risk_rank": 64,
+            "risk_multiplier": 0.06151397240792402,
+            "dual_lower_bound": 1.3316230339556978,
+            "dual_gap": 4.440892098500626e-16,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 5.499353750896157e-17,
+            "equality_multiplier_norm": 0.09202291877725624,
+            "equality_multiplier_term": -3.885747733815066e-16,
+            "complementarity": 0.0,
+            "dual_residual_half_squared": 1.6934809960353669e-28
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.001554340929058306,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.433571637226797,
+              "maximum_absolute_logit_shift": 17.126755986006863,
+              "path_nll": 0.051293250658924094,
+              "path_probability": 0.950000041542196,
+              "empirical_risk": 233.9038071222706,
+              "all_label_mean_nll_absolute_bound": 30.587828110035574,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.745803628476191,
+              "mean_nll_change": -1.2620113287731272e-16,
+              "mean_forward_kl": -1.0124563534086636e-16,
+              "maximum_absolute_logit_shift": 1.8192744626805103e-14,
+              "path_nll": 75.93285805561905,
+              "path_probability": 1.0538498821622285e-33,
+              "empirical_risk": 4.576507176508768e-28,
+              "all_label_mean_nll_absolute_bound": 4.278554511284748e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 3.9040526041284416,
+              "mean_nll_change": 0.1511029619820112,
+              "mean_forward_kl": 0.11182166427557333,
+              "maximum_absolute_logit_shift": 6.259645909330997,
+              "path_nll": 249.85936666422026,
+              "path_probability": 3.0722447155752464e-109,
+              "empirical_risk": 12.624663120566762,
+              "all_label_mean_nll_absolute_bound": 7.106240390126628,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.7500824061428855,
+              "mean_nll_change": 0.6813237061151998,
+              "mean_forward_kl": 0.5877064746087111,
+              "maximum_absolute_logit_shift": 9.855205660814141,
+              "path_nll": 152.00263699657233,
+              "path_probability": 9.684863802446856e-67,
+              "empirical_risk": 77.56418515529069,
+              "all_label_mean_nll_absolute_bound": 17.614106296408078,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 1.331623033788969,
+            "risk": 12.624662948476047,
+            "weight_rounding_norm": 7.139773508611941e-08,
+            "endpoint_residual_norm": 6.373055406189061e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.5757174171303632e-14,
+          "independent_target_relative_residual": 1.5109996685996531e-15
+        },
+        "fraction_0.01": {
+          "solve_and_diagnostics_seconds": 0.012293984999814711,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 4.85996287802169,
+            "risk": 1.2624663120566757,
+            "budget": 1.2624663120566757,
+            "risk0": 126.24663120566757,
+            "risk_floor": 7.9660713507679125e-28,
+            "endpoint_relative_residual": 9.547178286442527e-17,
+            "endpoint_rank": 49,
+            "risk_rank": 64,
+            "risk_multiplier": 1.5583887422465375,
+            "dual_lower_bound": 4.859962878021689,
+            "dual_gap": 1.7763568394002505e-15,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 1.9454398657169262e-17,
+            "equality_multiplier_norm": 0.3419920723216138,
+            "equality_multiplier_term": -2.2128989835772707e-15,
+            "complementarity": 0.0,
+            "dual_residual_half_squared": 7.873741860981111e-26
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.0015543409290584404,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.433571637226798,
+              "maximum_absolute_logit_shift": 17.12675598600686,
+              "path_nll": 0.051293250658928535,
+              "path_probability": 0.9500000415421918,
+              "empirical_risk": 233.90380712227068,
+              "all_label_mean_nll_absolute_bound": 30.587828110035577,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 3.3610267347050637e-16,
+              "mean_forward_kl": 2.168510394677745e-16,
+              "maximum_absolute_logit_shift": 2.901779540053385e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 6.186408652513802e-28,
+              "all_label_mean_nll_absolute_bound": 4.974498427988013e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 3.7764263025468865,
+              "mean_nll_change": 0.023476660400456262,
+              "mean_forward_kl": 0.007737431827508329,
+              "maximum_absolute_logit_shift": 1.5161176404366472,
+              "path_nll": 241.69128336300074,
+              "path_probability": 1.0834510912418908e-105,
+              "empirical_risk": 1.2624663120566757,
+              "all_label_mean_nll_absolute_bound": 2.2471905233483658,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 5.557533844203466,
+              "mean_nll_change": 1.4887751441757802,
+              "mean_forward_kl": 1.4323696976950089,
+              "maximum_absolute_logit_shift": 16.4821311512993,
+              "path_nll": 177.8410830145109,
+              "path_probability": 5.815659766934795e-78,
+              "empirical_risk": 216.31034978662052,
+              "all_label_mean_nll_absolute_bound": 29.41498596203102,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 4.85996288106719,
+            "risk": 1.2624663250379813,
+            "weight_rounding_norm": 9.601539102580976e-08,
+            "endpoint_residual_norm": 7.604279141733728e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.901779540053385e-14,
+          "independent_target_relative_residual": 1.6638616702561864e-15
+        },
+        "absolute_nll_bound_0.01": {
+          "solve_and_diagnostics_seconds": 0.01529614599985507,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 11.36202429211346,
+            "risk": 2.4999999999999645e-05,
+            "budget": 2.5e-05,
+            "risk0": 126.24663120566757,
+            "risk_floor": 7.9660713507679125e-28,
+            "endpoint_relative_residual": 7.08521525060635e-17,
+            "endpoint_rank": 49,
+            "risk_rank": 64,
+            "risk_multiplier": 925.2006576699953,
+            "dual_lower_bound": 11.362024292113452,
+            "dual_gap": 8.881784197001252e-15,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 1.615870343361227e-17,
+            "equality_multiplier_norm": 0.7355158451095892,
+            "equality_multiplier_term": -8.437367176699757e-15,
+            "complementarity": 3.291436847444899e-16,
+            "dual_residual_half_squared": 4.528735632129448e-20
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.0015543409290581713,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.433571637226798,
+              "maximum_absolute_logit_shift": 17.126755986006863,
+              "path_nll": 0.051293250658919654,
+              "path_probability": 0.9500000415422002,
+              "empirical_risk": 233.90380712227076,
+              "all_label_mean_nll_absolute_bound": 30.587828110035584,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 3.272393207104374e-16,
+              "mean_forward_kl": 1.7029802206501183e-17,
+              "maximum_absolute_logit_shift": 2.95643589011882e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 7.97508574330166e-28,
+              "all_label_mean_nll_absolute_bound": 5.6480388608088243e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 3.753076610262095,
+              "mean_nll_change": 0.0001269681156651615,
+              "mean_forward_kl": 1.1506185226368184e-07,
+              "maximum_absolute_logit_shift": 0.007528443460099605,
+              "path_nll": 240.1969030567741,
+              "path_probability": 4.82847994813033e-105,
+              "empirical_risk": 2.4999999999999645e-05,
+              "all_label_mean_nll_absolute_bound": 0.009999999999999929,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 6.980231799317315,
+              "mean_nll_change": 2.9114730992896294,
+              "mean_forward_kl": 2.8582331198749804,
+              "maximum_absolute_logit_shift": 26.406982767601292,
+              "path_nll": 223.3674175781541,
+              "path_probability": 9.834745113752029e-98,
+              "empirical_risk": 416.8207815639478,
+              "all_label_mean_nll_absolute_bound": 40.83237840557162,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 11.36202429545001,
+            "risk": 2.5000021525221253e-05,
+            "weight_rounding_norm": 1.3503143206995623e-07,
+            "endpoint_residual_norm": 9.582900322547627e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.95643589011882e-14,
+          "independent_target_relative_residual": 1.845897724179151e-15
+        }
+      },
+      "risk_floor_metrics": {
+        "teacher": {
+          "rows": 33,
+          "parent_mean_nll": 3.9903538665488734,
+          "candidate_mean_nll": 0.0015543409290585482,
+          "mean_nll_change": -3.9887995256198154,
+          "mean_forward_kl": 6.433571637226798,
+          "maximum_absolute_logit_shift": 17.126755986006856,
+          "path_nll": 0.05129325065893209,
+          "path_probability": 0.9500000415421884,
+          "empirical_risk": 233.9038071222707,
+          "all_label_mean_nll_absolute_bound": 30.58782811003558,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        },
+        "protection": {
+          "rows": 16,
+          "parent_mean_nll": 4.745803628476191,
+          "candidate_mean_nll": 4.7458036284761915,
+          "mean_nll_change": 3.234446131067381e-16,
+          "mean_forward_kl": -3.4539032950893065e-17,
+          "maximum_absolute_logit_shift": 2.901519333517222e-14,
+          "path_nll": 75.93285805561906,
+          "path_probability": 1.0538498821622134e-33,
+          "empirical_risk": 7.430923074965231e-28,
+          "all_label_mean_nll_absolute_bound": 5.4519439010192434e-14,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        },
+        "calibration": {
+          "rows": 64,
+          "parent_mean_nll": 3.75294964214643,
+          "candidate_mean_nll": 3.7529496421464303,
+          "mean_nll_change": 3.664772749590456e-16,
+          "mean_forward_kl": 3.514545751055392e-16,
+          "maximum_absolute_logit_shift": 3.399942846873962e-14,
+          "path_nll": 240.18877709737154,
+          "path_probability": 4.8678758280456814e-105,
+          "empirical_risk": 7.9660713507679125e-28,
+          "all_label_mean_nll_absolute_bound": 5.6448459149096044e-14,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        },
+        "transfer": {
+          "rows": 32,
+          "parent_mean_nll": 4.0687587000276855,
+          "candidate_mean_nll": 6.989461469491195,
+          "mean_nll_change": 2.9207027694635093,
+          "mean_forward_kl": 2.8675971078196767,
+          "maximum_absolute_logit_shift": 26.49081223848307,
+          "path_nll": 223.66276702371823,
+          "path_probability": 7.319720101178643e-98,
+          "empirical_risk": 418.199986153153,
+          "all_label_mean_nll_absolute_bound": 40.89987707331908,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        }
+      },
+      "risk_floor_energy": 11.408401152456857
+    },
+    "development96": {
+      "risk_rows": 96,
+      "geometry_seconds": 0.0069291350000639795,
+      "minimum_risk": 6.2670440726789955,
+      "unconstrained_risk": 109.0681286584752,
+      "unconstrained_energy": 0.6415529874701171,
+      "cases": {
+        "fraction_1": {
+          "solve_and_diagnostics_seconds": 0.0025884149999910733,
+          "diagnostics": {
+            "status": "unconstrained_energy_solution",
+            "accepted": true,
+            "energy": 0.6415529874701171,
+            "risk": 109.0681286584752,
+            "budget": 109.0681286584752,
+            "risk0": 109.0681286584752,
+            "risk_floor": 6.2670440726789955,
+            "endpoint_relative_residual": 2.1303923132105502e-16,
+            "endpoint_rank": 49,
+            "risk_rank": 79,
+            "risk_multiplier": 0.0,
+            "dual_lower_bound": 0.6415529874701171,
+            "dual_gap": 0.0,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 1.1609329719663883e-16,
+            "equality_multiplier_norm": 0.03237990159915712,
+            "equality_multiplier_term": 4.136205401059699e-17,
+            "complementarity": 0.0,
+            "dual_residual_half_squared": 1.0120945055474443e-29
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.0015543409290579829,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.4335716372267955,
+              "maximum_absolute_logit_shift": 17.12675598600686,
+              "path_nll": 0.051293250658913436,
+              "path_probability": 0.9500000415422062,
+              "empirical_risk": 233.9038071222706,
+              "all_label_mean_nll_absolute_bound": 30.587828110035574,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 1.4566256187342752e-16,
+              "mean_forward_kl": 8.318950399662064e-17,
+              "maximum_absolute_logit_shift": 1.8827740288693364e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 4.272121692848585e-28,
+              "all_label_mean_nll_absolute_bound": 4.1338222955751664e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 4.783184942089861,
+              "mean_nll_change": 1.0302352999434305,
+              "mean_forward_kl": 0.9502615638375091,
+              "maximum_absolute_logit_shift": 12.635628681297097,
+              "path_nll": 306.1238362937511,
+              "path_probability": 1.127475513291141e-133,
+              "empirical_risk": 126.24663120566755,
+              "all_label_mean_nll_absolute_bound": 22.471905233483657,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.834764216555852,
+              "mean_nll_change": 0.7660055165281667,
+              "mean_forward_kl": 0.6224259352286181,
+              "maximum_absolute_logit_shift": 8.620371560372966,
+              "path_nll": 154.71245492978727,
+              "path_probability": 6.445172453857737e-68,
+              "empirical_risk": 74.71112356409041,
+              "all_label_mean_nll_absolute_bound": 17.287119316310676,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 0.6415529885530474,
+            "risk": 109.06812731768643,
+            "weight_rounding_norm": 6.711687332767695e-08,
+            "endpoint_residual_norm": 5.566496155024666e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.6201263381153694e-14,
+          "independent_target_relative_residual": 1.4972255335851556e-15
+        },
+        "fraction_0.5": {
+          "solve_and_diagnostics_seconds": 0.01663475999998809,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 0.7033922706720456,
+            "risk": 57.66758636557709,
+            "budget": 57.667586365577094,
+            "risk0": 109.0681286584752,
+            "risk_floor": 6.2670440726789955,
+            "endpoint_relative_residual": 2.0517623285025057e-16,
+            "endpoint_rank": 49,
+            "risk_rank": 79,
+            "risk_multiplier": 0.0033859043996149743,
+            "dual_lower_bound": 0.7033922706720455,
+            "dual_gap": 1.1102230246251565e-16,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 1.23223512526642e-16,
+            "equality_multiplier_norm": 0.03959356139412058,
+            "equality_multiplier_term": -6.373205232422772e-17,
+            "complementarity": 2.4058297751245833e-17,
+            "dual_residual_half_squared": 1.3706314348838133e-29
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.0015543409290583597,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.433571637226797,
+              "maximum_absolute_logit_shift": 17.126755986006863,
+              "path_nll": 0.05129325065892587,
+              "path_probability": 0.9500000415421943,
+              "empirical_risk": 233.9038071222706,
+              "all_label_mean_nll_absolute_bound": 30.587828110035574,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 8.836247705756861e-17,
+              "mean_forward_kl": 5.4992059175747645e-18,
+              "maximum_absolute_logit_shift": 1.9234597708743166e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 4.456732011346198e-28,
+              "all_label_mean_nll_absolute_bound": 4.222194695343264e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 4.370285440721693,
+              "mean_nll_change": 0.6173357985752623,
+              "mean_forward_kl": 0.5436617488064126,
+              "maximum_absolute_logit_shift": 11.653806887379169,
+              "path_nll": 279.69826820618835,
+              "path_probability": 3.3774234945234915e-122,
+              "empirical_risk": 62.43094169927782,
+              "all_label_mean_nll_absolute_bound": 15.802650625673886,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.626255763552429,
+              "mean_nll_change": 0.5574970635247438,
+              "mean_forward_kl": 0.4432055148797356,
+              "maximum_absolute_logit_shift": 7.757844413400779,
+              "path_nll": 148.04018443367772,
+              "path_probability": 5.092895915589531e-65,
+              "empirical_risk": 48.140875698175606,
+              "all_label_mean_nll_absolute_bound": 13.876725218606241,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 0.7033922705438654,
+            "risk": 57.66758639670903,
+            "weight_rounding_norm": 6.682042354622703e-08,
+            "endpoint_residual_norm": 4.707783354131612e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.531308496145357e-14,
+          "independent_target_relative_residual": 1.487990602337721e-15
+        },
+        "fraction_0.1": {
+          "solve_and_diagnostics_seconds": 0.015775413000028493,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 1.4670094136731957,
+            "risk": 16.547152531258618,
+            "budget": 16.547152531258618,
+            "risk0": 109.0681286584752,
+            "risk_floor": 6.2670440726789955,
+            "endpoint_relative_residual": 1.5170744860540172e-16,
+            "endpoint_rank": 49,
+            "risk_rank": 79,
+            "risk_multiplier": 0.08905172138118325,
+            "dual_lower_bound": 1.467009413673196,
+            "dual_gap": -2.220446049250313e-16,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 5.867585688355138e-17,
+            "equality_multiplier_norm": 0.12249126768645427,
+            "equality_multiplier_term": 2.058621739654715e-16,
+            "complementarity": 0.0,
+            "dual_residual_half_squared": 3.2755509558602292e-28
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.001554340929058306,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.433571637226797,
+              "maximum_absolute_logit_shift": 17.12675598600686,
+              "path_nll": 0.051293250658924094,
+              "path_probability": 0.950000041542196,
+              "empirical_risk": 233.90380712227065,
+              "all_label_mean_nll_absolute_bound": 30.587828110035577,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.7458036284761915,
+              "mean_nll_change": 1.1221492485224971e-17,
+              "mean_forward_kl": -1.7783419001554428e-17,
+              "maximum_absolute_logit_shift": 2.1412295057319293e-14,
+              "path_nll": 75.93285805561906,
+              "path_probability": 1.0538498821622134e-33,
+              "empirical_risk": 5.284175338422808e-28,
+              "all_label_mean_nll_absolute_bound": 4.59746684095614e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 3.9437126735353103,
+              "mean_nll_change": 0.19076303138888023,
+              "mean_forward_kl": 0.15192073658204483,
+              "maximum_absolute_logit_shift": 7.093169436433426,
+              "path_nll": 252.39761110625986,
+              "path_probability": 2.4272261980591353e-110,
+              "empirical_risk": 16.920387845297128,
+              "all_label_mean_nll_absolute_bound": 8.226879808359213,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.2359363053437455,
+              "mean_nll_change": 0.16717760531606024,
+              "mean_forward_kl": 0.1307578058544011,
+              "maximum_absolute_logit_shift": 5.689218766124084,
+              "path_nll": 135.54996177099986,
+              "path_probability": 1.3533171349820828e-59,
+              "empirical_risk": 15.80068190318159,
+              "all_label_mean_nll_absolute_bound": 7.95001431525292,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 1.4670094150962858,
+            "risk": 16.54715288143741,
+            "weight_rounding_norm": 7.34936513117665e-08,
+            "endpoint_residual_norm": 5.742093749819067e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.6645352591003757e-14,
+          "independent_target_relative_residual": 1.4993102720039239e-15
+        },
+        "fraction_0.01": {
+          "solve_and_diagnostics_seconds": 0.013707855999882668,
+          "diagnostics": {
+            "status": "active_risk_budget",
+            "accepted": true,
+            "energy": 5.843811757357791,
+            "risk": 7.295054918536957,
+            "budget": 7.295054918536957,
+            "risk0": 109.0681286584752,
+            "risk_floor": 6.2670440726789955,
+            "endpoint_relative_residual": 8.795841452600833e-17,
+            "endpoint_rank": 49,
+            "risk_rank": 79,
+            "risk_multiplier": 2.6570291248508835,
+            "dual_lower_bound": 5.843811757357789,
+            "dual_gap": 2.6645352591003757e-15,
+            "numeric_scope": "float64 diagnostic, not interval enclosure",
+            "stationarity_relative_residual": 2.3672257133054107e-17,
+            "equality_multiplier_norm": 1.2658030569326915,
+            "equality_multiplier_term": -2.5931326932627412e-15,
+            "complementarity": 0.0,
+            "dual_residual_half_squared": 2.23796397325647e-25
+          },
+          "metrics": {
+            "teacher": {
+              "rows": 33,
+              "parent_mean_nll": 3.9903538665488734,
+              "candidate_mean_nll": 0.001554340929058279,
+              "mean_nll_change": -3.9887995256198154,
+              "mean_forward_kl": 6.433571637226797,
+              "maximum_absolute_logit_shift": 17.126755986006856,
+              "path_nll": 0.051293250658923206,
+              "path_probability": 0.9500000415421969,
+              "empirical_risk": 233.90380712227054,
+              "all_label_mean_nll_absolute_bound": 30.58782811003557,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "protection": {
+              "rows": 16,
+              "parent_mean_nll": 4.745803628476191,
+              "candidate_mean_nll": 4.745803628476191,
+              "mean_nll_change": -2.827328215299074e-16,
+              "mean_forward_kl": -1.3007269058516314e-17,
+              "maximum_absolute_logit_shift": 2.78155320751767e-14,
+              "path_nll": 75.93285805561905,
+              "path_probability": 1.0538498821622285e-33,
+              "empirical_risk": 7.154444750253686e-28,
+              "all_label_mean_nll_absolute_bound": 5.349558766946555e-14,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "calibration": {
+              "rows": 64,
+              "parent_mean_nll": 3.75294964214643,
+              "candidate_mean_nll": 3.8454780353392017,
+              "mean_nll_change": 0.09252839319277142,
+              "mean_forward_kl": 0.04542018228271087,
+              "maximum_absolute_logit_shift": 3.7470455567636556,
+              "path_nll": 246.1105942617089,
+              "path_probability": 1.3047490046230333e-107,
+              "empirical_risk": 7.614849818144355,
+              "all_label_mean_nll_absolute_bound": 5.519003467346023,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            },
+            "transfer": {
+              "rows": 32,
+              "parent_mean_nll": 4.0687587000276855,
+              "candidate_mean_nll": 4.10621136719384,
+              "mean_nll_change": 0.03745266716615411,
+              "mean_forward_kl": 0.046142573359959145,
+              "maximum_absolute_logit_shift": 3.2192260178072982,
+              "path_nll": 131.39876375020287,
+              "path_probability": 8.594922685030532e-58,
+              "empirical_risk": 6.655465119322152,
+              "all_label_mean_nll_absolute_bound": 5.159637630424118,
+              "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+            }
+          },
+          "f32_storage_simulation": {
+            "energy": 5.843811769780121,
+            "risk": 7.295055026331806,
+            "weight_rounding_norm": 1.0302111079064384e-07,
+            "endpoint_residual_norm": 6.717201701526331e-06,
+            "model_forward_performed": false
+          },
+          "independent_endpoint_absolute_max": 2.7977620220553945e-14,
+          "independent_target_relative_residual": 1.6214179995730501e-15
+        },
+        "absolute_nll_bound_0.01": {
+          "solve_and_diagnostics_seconds": 9.176000048682909e-06,
+          "diagnostics": {
+            "accepted": false,
+            "status": "below_computed_risk_floor",
+            "budget": 2.5e-05,
+            "risk_floor": 6.2670440726789955,
+            "numeric_scope": "float64 diagnostic, not exact infeasibility"
+          }
+        }
+      },
+      "risk_floor_metrics": {
+        "teacher": {
+          "rows": 33,
+          "parent_mean_nll": 3.9903538665488734,
+          "candidate_mean_nll": 0.0015543409290584673,
+          "mean_nll_change": -3.9887995256198154,
+          "mean_forward_kl": 6.433571637226797,
+          "maximum_absolute_logit_shift": 17.126755986006852,
+          "path_nll": 0.051293250658929423,
+          "path_probability": 0.950000041542191,
+          "empirical_risk": 233.9038071222704,
+          "all_label_mean_nll_absolute_bound": 30.58782811003556,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        },
+        "protection": {
+          "rows": 16,
+          "parent_mean_nll": 4.745803628476191,
+          "candidate_mean_nll": 4.7458036284761915,
+          "mean_nll_change": -8.104411239329146e-18,
+          "mean_forward_kl": 3.818683886497634e-17,
+          "maximum_absolute_logit_shift": 5.385400220896412e-14,
+          "path_nll": 75.93285805561906,
+          "path_probability": 1.0538498821622134e-33,
+          "empirical_risk": 2.3164360088901663e-27,
+          "all_label_mean_nll_absolute_bound": 9.62587348533143e-14,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        },
+        "calibration": {
+          "rows": 64,
+          "parent_mean_nll": 3.75294964214643,
+          "candidate_mean_nll": 3.8540930471769785,
+          "mean_nll_change": 0.10114340503054828,
+          "mean_forward_kl": 0.036376522568351895,
+          "maximum_absolute_logit_shift": 3.125401842462514,
+          "path_nll": 246.66195501932663,
+          "path_probability": 7.517510435423067e-108,
+          "empirical_risk": 6.56990604174719,
+          "all_label_mean_nll_absolute_bound": 5.126365590453802,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        },
+        "transfer": {
+          "rows": 32,
+          "parent_mean_nll": 4.0687587000276855,
+          "candidate_mean_nll": 4.082636304052615,
+          "mean_nll_change": 0.013877604024930008,
+          "mean_forward_kl": 0.04572413105467295,
+          "maximum_absolute_logit_shift": 2.4716068378435576,
+          "path_nll": 130.64436172968368,
+          "path_probability": 1.8275724770445945e-57,
+          "empirical_risk": 5.661320134542604,
+          "all_label_mean_nll_absolute_bound": 4.75870576293286,
+          "metric_scope": "float64 fixed-feature counterfactual; no new model forward"
+        }
+      },
+      "risk_floor_energy": 41.582706711962274
+    }
+  },
+  "runner_wall_after_imports_seconds": 0.2119732290000229,
+  "all_regular_frontier_cases_accepted": true
+}

@@ -1,0 +1,58 @@
+{
+  "final_report": {
+    "bytes": 6801,
+    "name": "FINAL_RESULT_REPORT_SNAPSHOT_ZH.md",
+    "path": "/workspace/scratch/601614ff46a5/neuron_fkeep_v85_recovery_v89/rank4_minor_independent_review_v91/FINAL_RESULT_REPORT_SNAPSHOT_ZH.md",
+    "sha256": "cda09fdbb8e38268a6499094c164098cbc46275a9fd3c2c540559cce2460160a"
+  },
+  "final_review": {
+    "bytes": 3170,
+    "name": "FINAL_INDEPENDENT_REVIEW_ZH.md",
+    "path": "/workspace/scratch/601614ff46a5/neuron_fkeep_v85_recovery_v89/rank4_minor_independent_review_v91/FINAL_INDEPENDENT_REVIEW_ZH.md",
+    "sha256": "15e6150909e3b2887c023511b619c48fa93a9c237e8b0e5e9367649cea2a2f0c"
+  },
+  "first_local_binding_assertion": {
+    "failed_before_any_write": true,
+    "no_source_or_report_change": true,
+    "reason": "expected comma after I504; actual approved report uses semicolon"
+  },
+  "new_determinants": 0,
+  "new_model_solver_calls": 0,
+  "new_target_dots": 0,
+  "original_report_snapshot": {
+    "bytes": 6775,
+    "name": "ORIGINAL_RESULT_REPORT_ZH.md",
+    "sha256": "58470cec19bbae08b085bde37d38c4a39e75e8ef592e6fd4c49018f958918010"
+  },
+  "prior_review_binding": {
+    "bytes": 4021,
+    "sha256": "5b403202c06f09380f9bb86760c0a7be016adc53ef9fc10b80b90def343e1e73"
+  },
+  "schema": "checkpoint-rank4-final-static-review-v91",
+  "single_expected_report_change_verified": true,
+  "status": "PASS_FINAL_TERMINOLOGY_CLOSED",
+  "unchanged_protocol_worker_actual_result_receipt": {
+    "EXECUTION_TOOL_RECEIPT.json": {
+      "bytes": 392,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v89_continuation/checkpoint_rank/EXECUTION_TOOL_RECEIPT.json",
+      "sha256": "b558f207bdd51fce9866978528e44e60cc35e2bb60b4a82870f52a615f4b90a4"
+    },
+    "PROTOCOL_FROZEN.json": {
+      "bytes": 2912,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v89_continuation/checkpoint_rank/PROTOCOL_FROZEN.json",
+      "sha256": "165f487f9c7379a94be9bc8289c74b2c69c9ba24aab39dc9cffc226af7c22407"
+    },
+    "RESULT.json": {
+      "bytes": 9913,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v89_continuation/checkpoint_rank/RESULT.json",
+      "sha256": "3b3f15cea2c3bf50efa138621860971c02e5db13b27d39a27284cec00aefd454"
+    },
+    "exact_saved_response_rank.py": {
+      "bytes": 9740,
+      "path": "/workspace/scratch/601614ff46a5/root_wsp_v89_continuation/checkpoint_rank/exact_saved_response_rank.py",
+      "sha256": "e72c1873f56c45f62b37d45c430c01505da1d92eb64a543d937124c95203c2ae"
+    }
+  },
+  "unified_diff": "--- ORIGINAL_RESULT_REPORT_ZH.md\n+++ FINAL_RESULT_REPORT_ZH.md\n@@ -28,7 +28,7 @@\n \n 实际的三个因子行列式均非零，直接对 Y₄ 进行 4! 项排列求和得到的行列式也与三者之积完全相同。令 S=2^149，将每个原始有限 F32 字解码为整数 Sx；则 Y₄ 的整数分子按 S³ 缩放，其行列式按 S¹² 缩放。所有非零判定在任意精度整数上完成，没有 SVD 阈值、浮点容差或素数选择。[实现](exact_saved_response_rank.py)\n \n-对任意 rank(D)≤3，rank(D[G₂,N₂])≤3，而 rank(Y₄)=4，所以等式不可能成立。反过来，由既有 rank(K)=504 可取实数右逆 K†，定义 D=YK†，即得 DK=Y。D 只有四行，所以秩至多 4；本次子式又迫使它至少为 4。这一充分必要性没有声称范数预算、机器舍入、父模型保护或端到端质量也自动通过。\n+对任意 rank(D)≤3，rank(D[G₂,N₂])≤3，而 rank(Y₄)=4，所以等式不可能成立。反过来，由既有 rank(K)=504 可取实数左逆 K†，满足 K†K=I₅₀₄；定义 D=YK†，即得 DK=Y。D 只有四行，所以秩至多 4；本次子式又迫使它至少为 4。这一充分必要性没有声称范数预算、机器舍入、父模型保护或端到端质量也自动通过。\n \n ### 保守的数值下界\n \n",
+  "unified_diff_sha256": "7eb6a58e6688b9ffa825404f2a8ddca740df67f52d21c8b7d4bdc15b647998c8"
+}

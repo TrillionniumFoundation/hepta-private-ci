@@ -1,0 +1,71 @@
+{
+  "schema": "hcsn.qvi-enclosure-qualification.review-identity.v2",
+  "source_commit": "33f2b4e4fd60d743b1edbbc80e9ffa00056f7f1b",
+  "original_archive_sha256": "40cd1abbd9550ee323be41b4d8b4925fbe6b47db3368492b81a7699ec260471c",
+  "files": [
+    {
+      "path": "COLAB_RECEIPT.json",
+      "bytes": 893,
+      "sha256": "8781e25549d2e1983891b1ef47b7849125a362b824710ee453022d96bf10ba96"
+    },
+    {
+      "path": "ROOT_QUALIFICATION_REVIEW.json",
+      "bytes": 1136766,
+      "sha256": "58195c7cd35dff21d4a9976178326d05ef778ec1296e22668d984598ac346adf"
+    },
+    {
+      "path": "numerics_colab_originals_v2.tar.gz",
+      "bytes": 1016938,
+      "sha256": "40cd1abbd9550ee323be41b4d8b4925fbe6b47db3368492b81a7699ec260471c"
+    },
+    {
+      "path": "numerics_raw_review_v2.tar.gz",
+      "bytes": 49434,
+      "sha256": "f6ba19139f8e9d45c04271727e9e7712a54d4feacd2747018626bc4bec3d68e0"
+    },
+    {
+      "path": "numerics_raw_review_v2_all_runs.tar.gz",
+      "bytes": 150488,
+      "sha256": "1510b6b48590f3620cb69e763b14b7b28b8ca32143e83c5bc7341dc535c38a04"
+    }
+  ],
+  "final_review_run": 2,
+  "review_executions": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_numerics_v2/review_qualification.py",
+        "--original-directory",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_numerics_qualification_v2/extracted",
+        "--archive",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_numerics_qualification_v2/numerics_qualification_v2.tar.gz",
+        "--repo",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci",
+        "--output",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/numerics_qualification_review_001"
+      ],
+      "exit_code": 0,
+      "process_wall_seconds": 13.346726880000006
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci/research/hcsn_boundary_only_20261219/qvi_numerics_v2/review_qualification.py",
+        "--original-directory",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_numerics_qualification_v2/extracted",
+        "--archive",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/colab_numerics_qualification_v2/numerics_qualification_v2.tar.gz",
+        "--repo",
+        "/workspace/scratch/56b131d0779f/hepta-private-ci",
+        "--output",
+        "/workspace/scratch/56b131d0779f/hcsn_resume_work/numerics_qualification_review_002"
+      ],
+      "exit_code": 0,
+      "process_wall_seconds": 12.883054568999796
+    }
+  ],
+  "total_review_process_wall_seconds": 26.229781448999802,
+  "revision_note": "Both raw arithmetic runs pass all5307 checks. Run002 adds exact hypothetical derivative midpoint error bounds and directs their float lower-bound display downward. No qualification data, source solver, oracle, thresholds or outcomes changed. Run001 source/output/receipts and prior release identity are preserved.",
+  "originals_preserved": true,
+  "scope": "512 physical points and3negative controls; boundary tolerance and derivative containment passed. No derivative midpoint/BP accuracy qualification."
+}

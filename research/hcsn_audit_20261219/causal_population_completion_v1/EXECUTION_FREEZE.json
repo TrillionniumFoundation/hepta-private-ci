@@ -1,0 +1,12 @@
+{
+  "schema": "hcsn.causal-population.completion-execution-freeze.v1",
+  "controller_sha256": "5bdc8dd5bbd71eac178ebb36fc79d1c093babd88ee148fdb1dd7d45795e37175",
+  "producer_manifest_sha256": "d32419694f7c58fb2308364ad87a9d7ce5030b3b3343b6cd04b5e9af774fd87d",
+  "invocations": 1,
+  "resource_limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "wall_seconds": 120
+  },
+  "retry_policy": "No replay of seven immutable completed calls; one continuation of unexecuted scientific calls. Preserve original failure."
+}

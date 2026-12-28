@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn.coupled.local-v2-controller-request.v1",
+  "published_commit": "198e90eb927c2689d1687b11d522a92af0dddf3c",
+  "manifest_sha256": "104ebd31161bd568d1476e3130a1f9c17b0c145205b0592a3203dc9f15f9a591",
+  "started_at_utc": "2026-12-19T07:20:47.819230+00:00",
+  "argv": [
+    "/usr/bin/timeout",
+    "--kill-after=5s",
+    "600s",
+    "/usr/bin/taskset",
+    "-c",
+    "0",
+    "/usr/bin/prlimit",
+    "--as=1073741824:1073741824",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "BLIS_NUM_THREADS=1",
+    "NUMEXPR_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "python3",
+    "/tmp/hcsn-b963-local-n512-v2/research/hcsn_audit_20261219/complete_coupled_n512_local_v2.py",
+    "--freeze",
+    "/tmp/hcsn-b963-local-n512-v2/research/hcsn_audit_20261219/coupled_n512_local_v2",
+    "--expect-manifest-sha256",
+    "104ebd31161bd568d1476e3130a1f9c17b0c145205b0592a3203dc9f15f9a591",
+    "--publication-commit",
+    "198e90eb927c2689d1687b11d522a92af0dddf3c",
+    "--output",
+    "/tmp/hcsn-b963-local-n512-v2/research/hcsn_audit_20261219/coupled_local_results/n512_completion_v2"
+  ],
+  "new_grids": [
+    512
+  ],
+  "prior_grids_reexecuted": 0,
+  "no_automatic_retry": true
+}

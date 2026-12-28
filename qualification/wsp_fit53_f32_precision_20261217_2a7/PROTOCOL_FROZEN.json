@@ -1,0 +1,44 @@
+{
+  "actor_call_cap": 53808,
+  "arms": [
+    "parent_fp64",
+    "parent_f32",
+    "reference_f32",
+    "v2_f32"
+  ],
+  "baseline_residual_row_cap": 80712,
+  "cached_original_fp64_comparators": [
+    "parent",
+    "reference",
+    "v2"
+  ],
+  "data_scope": "All previously exposed original design worlds only: old368 plus 16train and16validation. No original32test or Fresh128 read. No inference on independent generalization.",
+  "dtype_contract": "All four network tensors stored as little-endian F32, then exactly converted to FP64 for unmodified original NumpyPolicy; this is not F32 arithmetic",
+  "fixed_root": "/tmp/hepta-fit53-f32-qualification-2a7-v1",
+  "freeze_before_execution": true,
+  "frozen_utc": "2026-12-18T00:26:17.974386+00:00",
+  "input_manifest_sha256": "1f61be18fdaa8f1e05562623906e8f8a163d98ba944a179dfd2b3f4a2c7167f9",
+  "law_names": [
+    "independent",
+    "learned"
+  ],
+  "neural_backprop_calls": 0,
+  "new_seed_draws": 0,
+  "new_worlds": 0,
+  "numeric_profile_sha256": "5a55ff01bca1d995703902fbb0ae0be28522f8fe635cab4878c93242d1874989",
+  "optimizer_calls": 0,
+  "outer_wall_seconds": 330,
+  "physical_core_contract": "All non-network JSON fields identical across parent/reference/v2; bytes and semantic canonical SHA frozen",
+  "resource": "Local single-thread CPU, same frozen numerical profile as v2; small deterministic qualification and no GPU workload",
+  "runtime_provider_scope": "Subsequent native owner complete-episode integration is separately frozen; no native/production claim from this precision experiment",
+  "schema": "hepta.fit53.f32-storage-original-actor-design33.v1",
+  "scientific_attempts": 1,
+  "scientific_wall_seconds": 300,
+  "selection": "No model selection or retuning. Report all four arms, all quantization differences and failures. No acceptance threshold hiding negative result.",
+  "source_manifest_sha256": "a7d2915da0ef94e36c47794224b84be82a08ead2b4b3859ca799cc3fe59ba7e0",
+  "states": 13452,
+  "value_objective": "Original T6 task expected terminal reward less all original fees, exact Fraction of stored binary64 words followed by exact edge-row normalization",
+  "value_pass_cap": 264,
+  "value_state_update_cap": 107616,
+  "worlds": 33
+}

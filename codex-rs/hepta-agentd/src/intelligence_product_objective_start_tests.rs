@@ -164,7 +164,7 @@ async fn objective_start_consumes_product_receipt_and_attaches_current_run_conte
     );
     let admission = host
         .state
-        .start_canonical_intelligence(&record)
+        .start_canonical_intelligence_for_fixture(&record)
         .await
         .unwrap()
         .unwrap();
@@ -212,7 +212,7 @@ async fn objective_start_requires_migrated_product_provider_without_legacy_fallb
             .set(Arc::new(LegacyOnlyProvider))
             .is_ok()
     );
-    let result = host.state.start_canonical_intelligence(&record).await;
+    let result = host.state.start_canonical_intelligence_for_fixture(&record).await;
     assert!(matches!(
         result,
         Err(AgentdError::Invalid(code))
@@ -232,7 +232,7 @@ async fn compatibility_objective_admission_cannot_enter_the_physical_path() {
     );
     let admission = host
         .state
-        .start_canonical_intelligence(&record)
+        .start_canonical_intelligence_for_fixture(&record)
         .await
         .unwrap()
         .unwrap();
@@ -253,4 +253,140 @@ async fn compatibility_objective_admission_cannot_enter_the_physical_path() {
             .is_none()
     );
     assert_eq!(admission.disposition(), "canonical_ready");
+}
+
+struct MissingCommittedCellProvider(ProductProvider);
+
+impl AgentdIntelligenceInvocationProviderV1 for MissingCommittedCellProvider {
+    fn build(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        panic!("committed Cell selection must not fall back to legacy build");
+    }
+
+    fn build_product_qualified(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
+        self.0.build_product_qualified(identity, record)
+    }
+
+    fn canonical_neural_profile(&self) -> crate::AgentdCanonicalNeuralProfileV1 {
+        crate::AgentdCanonicalNeuralProfileV1::CommittedCell
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn declared_committed_cell_requires_its_owner_without_sparse_fallback() {
+    let (host, product, record) = configured_fixture().await;
+    assert!(host.state.intelligence_invocation.set(Arc::new(
+        MissingCommittedCellProvider(ProductProvider(Mutex::new(Some(product))))
+    )).is_ok());
+    let result = host.state.start_canonical_intelligence_for_fixture(&record).await;
+    assert!(matches!(result, Err(AgentdError::Invalid(code))
+        if code == "agentd.intelligence.committed_cell_owner_required"));
+    assert_eq!(host.state.active_run_count().unwrap(), 0);
+}
+
+struct SelectedCellOwner(codex_hepta_neuron::CellScopeV1);
+
+impl crate::AgentdCellStageV1 for SelectedCellOwner {
+    fn scope(&self) -> &codex_hepta_neuron::CellScopeV1 {
+        &self.0
+    }
+
+    fn complete(
+        &mut self,
+        _input: &codex_hepta_intelligence::CanonicalPortInputV1,
+        _template: codex_hepta_intuition::CalibratedDecisionRequestV1,
+    ) -> Result<crate::AgentdCellStageCompletionV1, codex_hepta_intelligence::CanonicalPortFailureV1> {
+        panic!("provider selection must not execute the Cell before canonical preparation");
+    }
+}
+
+struct CommittedCellProvider {
+    product: ProductProvider,
+    scope: codex_hepta_neuron::CellScopeV1,
+    opened: Arc<std::sync::atomic::AtomicUsize>,
+}
+
+impl AgentdIntelligenceInvocationProviderV1 for CommittedCellProvider {
+    fn build(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        panic!("committed Cell selection must not call the legacy builder");
+    }
+
+    fn build_product_qualified(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
+        self.product.build_product_qualified(identity, record)
+    }
+
+    fn canonical_neural_profile(&self) -> crate::AgentdCanonicalNeuralProfileV1 {
+        crate::AgentdCanonicalNeuralProfileV1::CommittedCell
+    }
+
+    fn cell_stage(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<Box<dyn crate::AgentdCellStageV1>, AgentdError> {
+        assert_eq!(self.scope.agent_id.as_str(), identity.agent_id.as_str());
+        assert_eq!(self.scope.run_id, record.snapshot.run_id);
+        self.opened.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        Ok(Box::new(SelectedCellOwner(self.scope.clone())))
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn declared_cell_selects_its_owner_in_the_original_provider_window() {
+    let (host, product, record) = configured_fixture().await;
+    let identity = host.state.identity().clone();
+    let scope = codex_hepta_neuron::CellScopeV1 {
+        agent_id: StableId::new(identity.agent_id.as_str()).unwrap(),
+        cell_id: StableId::new("cell.provider-selection").unwrap(),
+        run_id: record.snapshot.run_id.clone(),
+        principal_digest: product.invocation.inputs.objective_profile.principal_scope_digest,
+    };
+    let opened = Arc::new(std::sync::atomic::AtomicUsize::new(/*v*/ 0));
+    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> = Arc::new(CommittedCellProvider {
+        product: ProductProvider(Mutex::new(Some(product))),
+        scope: scope.clone(),
+        opened: Arc::clone(&opened),
+    });
+    let runner = host.state.intelligence_product.get().unwrap();
+    let (_, context) = runner
+        .build_host_contextual_invocation(
+            Arc::clone(&provider),
+            identity.clone(),
+            record.clone(),
+            /*writer*/ None,
+        )
+        .await
+        .expect("qualified provider in original window");
+    let deadline = context.deadline();
+    let selected = runner
+        .build_host_cell_preparation(provider, identity.clone(), record.clone(), context.clone())
+        .await
+        .expect("declared Cell owner")
+        .expect("Cell profile selected");
+    assert_eq!(selected.expected_scopes, crate::AgentdCanonicalCellScopesV1::Single(scope));
+    assert_eq!(opened.load(std::sync::atomic::Ordering::SeqCst), 1);
+    assert_eq!(context.deadline(), deadline);
+
+    // The legacy default has an explicit Sparse contract and never opens Cell.
+    let ordinary = runner
+        .build_host_cell_preparation(Arc::new(LegacyOnlyProvider), identity, record, context)
+        .await
+        .expect("ordinary provider compatibility");
+    assert!(ordinary.is_none());
+    assert_eq!(host.state.active_run_count().unwrap(), 0);
 }

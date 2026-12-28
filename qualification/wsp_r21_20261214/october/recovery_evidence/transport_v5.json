@@ -1,0 +1,134 @@
+{
+  "completion_probe": {
+    "expected_version": "66306:40908572:470853:1797313134267570967:1797313134268132760",
+    "observed_utc": "2026-12-15T06:29:15.561Z",
+    "offset": 327680,
+    "retry_within_attempt": false,
+    "source": "root reported successful h_read_multiple_files"
+  },
+  "no_new_source_downloads": true,
+  "result": {
+    "bundle_bytes": 470853,
+    "bundle_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/stage0_verified_32ace5b7aabd7a38.tar.gz",
+    "bundle_sha256": "19a42f11fd52b59a51300b716941961a0d12fab0e4b7fb9d8bce80fcd499bae5",
+    "complete": false,
+    "failure": {
+      "message": "HTTP Error 503: Service Unavailable",
+      "observed": "2026-12-15T05:38:54.250996+00:00",
+      "path": "2026/09/06/13h_ticks.bi5",
+      "redirects": [
+        {
+          "followed": true,
+          "from": "https://www.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "https_upgrade": true,
+          "location": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "provided_url": "http://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5",
+          "status": 301,
+          "to": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/09/06/13h_ticks.bi5"
+        }
+      ],
+      "retry_after": null,
+      "status": 503,
+      "type": "HTTPError"
+    },
+    "receipt_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/recovery_32ace5b7aabd7a38.json",
+    "receipt_sha256": "32ace5b7aabd7a38c7f8ad4a9583c835bf20004fc116c87f445e33c9950c6333",
+    "verified_hours": 19
+  },
+  "schema": "hepta.wsp.r21.complete-bundle-transfer-input.v1",
+  "tag": "v5",
+  "terminal": {
+    "at_unix_ms": 1797313134317,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "job_id": "1a278328d4f-10ced-1c91f",
+    "launch_nonce": "b9a8f31a497d76221a445dfb47fc4d6d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1715,
+        "stored": 1715
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "transfer": {
+    "chunks": [
+      {
+        "chunk_sha256": "d665649cb52a423f44632b04eb1b673e458cb719b4976b765e55aea29a3b1c2b",
+        "eof": false,
+        "next_offset": 65536,
+        "offset": 0
+      },
+      {
+        "chunk_sha256": "3ef4e02788bc98c072fb738fa2ba213825fef1445115643725da56e4ee00b68d",
+        "eof": false,
+        "next_offset": 131072,
+        "offset": 65536
+      },
+      {
+        "chunk_sha256": "262e8d548dfabd2dcbdba6332b8d15e4c36d17f1580c98cde860402ee9c71080",
+        "eof": false,
+        "next_offset": 196608,
+        "offset": 131072
+      },
+      {
+        "chunk_sha256": "46b2ffeeb77784979aeaed9d58cfcfa45b21de6d886d9c60732d429ef9644ac7",
+        "eof": false,
+        "next_offset": 262144,
+        "offset": 196608
+      },
+      {
+        "chunk_sha256": "086f1ba042edd34783741caf4b538b48c81447154dcdc264a3fac03de8ce2604",
+        "eof": false,
+        "next_offset": 327680,
+        "offset": 262144
+      },
+      {
+        "chunk_sha256": "27bde672893c5e889403dde3e0ff3057b10742a8ee770370d0cd740b35f55d85",
+        "eof": false,
+        "next_offset": 393216,
+        "offset": 327680
+      },
+      {
+        "chunk_sha256": "1d735288f4f9c328d23df54aae133f058b98e915b1e9688b3791d7d301cc0de6",
+        "eof": false,
+        "next_offset": 458752,
+        "offset": 393216
+      },
+      {
+        "chunk_sha256": "dee675a11f20d20e7f6742cc8c748a0add247f42f681f4e27942baade28dd04d",
+        "eof": true,
+        "next_offset": 470853,
+        "offset": 458752
+      }
+    ],
+    "expected_bytes": 470853,
+    "expected_sha256": "19a42f11fd52b59a51300b716941961a0d12fab0e4b7fb9d8bce80fcd499bae5",
+    "expected_version": "66306:40908572:470853:1797313134267570967:1797313134268132760",
+    "method": "h_binary_read with version fixed on every continuation; client checked each chunk before append",
+    "remote_path": "/home/alex/wsp-r21-october-recovery-ef7f2d66edc9/stage0_verified_32ace5b7aabd7a38.tar.gz"
+  }
+}

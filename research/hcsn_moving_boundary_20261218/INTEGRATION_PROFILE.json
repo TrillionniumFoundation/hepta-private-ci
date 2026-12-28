@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.hcsn.moving-boundary.research-profile.v1",
+  "status": "Research contract description; no production activation or schema migration",
+  "baseline_main": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+  "coordinates": "Absolute log state and absolute log boundary; distance is their difference",
+  "time": "Fixed strictly increasing knots starting at zero",
+  "boundary": {
+    "interpolation": "Continuous piecewise linear",
+    "information": "A deterministic forecast conditional on information available at the forecast origin",
+    "initial_knot": "Affects both initial distance and first interval slope",
+    "stochastic_subclass": "Constant-coefficient correlated Gaussian state/boundary pair with a deterministic polygon trend"
+  },
+  "observation": {
+    "event": "First continuous-time contact, including crossings between positive knots",
+    "initial_contact": "Immediately stopped",
+    "reset": "No reset or regenerative events in the passage operator",
+    "outputs": ["first_hit_probability", "survival_probability", "discounted_first_hit_mass"]
+  },
+  "numerics": {
+    "arithmetic": "float64",
+    "space": "Positive Gauss-Legendre quadrature on a fixed truncated half-line",
+    "checks": ["arithmetic_domain", "mass_balance", "endpoint_tail_budget", "spatial_refinement", "independent_derivative_checks"],
+    "scope": "Empirical numerical qualification plus an exact-integral tail bound; no uniform floating-point error theorem"
+  },
+  "derivatives": {
+    "general_layer": ["boundary_knots", "initial_state", "physical_drift", "diffusion"],
+    "fixed_diffusion_profile": "Boundary, initial state and drift only; diffusion is declared immutable profile data",
+    "excluded": ["changes in knot count", "global derivatives across stopped/rejected branches", "nonlinear endogenous stochastic feedback without a joint model"]
+  },
+  "existing_runtime_difference": {
+    "continuous_time_v1": "Left-end sampling with zero-order-held boundary",
+    "required_work": "A distinct explicit interpolation/observation profile and replay identity before runtime adoption"
+  },
+  "learning_publication": {
+    "observed_label_learning": "Ordinary task-loss backpropagation in the qualified research layer",
+    "direct_calibration": "Scalar monotone inverse solve; must retain its real method and independent residual validation",
+    "required_work": "The current hcsn_candidate publication accepts TaskLossBackpropagation; direct solves need an explicit truthful learning-rule contract"
+  },
+  "hia": {
+    "this_run": "New operators were executed in Python/NumPy/SciPy/Torch CPU",
+    "native_requirements": ["precision_and_range_contract", "batched_memory_ABI", "validated_primitives", "forward_and_derivative_replay", "persistent_state", "measured_total_cost"]
+  }
+}

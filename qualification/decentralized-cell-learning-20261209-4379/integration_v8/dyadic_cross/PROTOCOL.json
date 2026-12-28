@@ -1,0 +1,17 @@
+{
+  "stage": "Post hoc development on retained HCSN sufficient statistics and local digits results. Frozen before independent remote environment only.",
+  "inputs": {
+    "digits.py": "ad744a8ce5734f29a84fc578c4f71692fee9c60f47139c5a4fc66b0395a604c0",
+    "MOMENTS.json": "3b4acf03e8569687bdd930024ffeb4ce64371bef62522d3e67122b7a81225f79",
+    "integer.py": "89d6c6db657acbbeaf3b7f9a2e5d841588f600d3181b4ab8878467d700cfd17a",
+    "certified.py": "9f6fe9d3f276ebc926a33c9aac8c42ca204dad486dca24acf5d3be81309a9339",
+    "solver.c": "08d1b4a5a544f4ba41dd479347a53fefd7382c910d7ec22c6fb3f59ef91b1d15",
+    "trial.py": "ed933b8e931bce035b923a394941d1e9916a796676deb36a89ef183d1d9d2203"
+  },
+  "launcher": "086fab312a3136e05938789a3eb267aa714a2952665e94bf9e0940d89f74f9bd",
+  "local_sha256": "6089fa88c97c8415402bf6441a371a3599379903b89ddce54f5d7c8bc2399dd1",
+  "small": "16 aggregate Gram and RHS matrices from synthetic HCSN traces, 9 nonnegative lambdas. Compare NumPy, PyTorch if installed and strict GCC if installed. Retain raw proposals and exact checks. No individual user data or raw synthetic trajectories.",
+  "large": "Built-in sklearn digits only, 1797 rows in original order, first 1400 training. Divide pixels by 16, ten one-hot classes. Compare SUM penalty 0.01 and 1e-6 excluding intercept. Bareiss rational target, exact correction, direct, preconditioned CG and the same CG with autograd normal products if PyTorch is available. No hyperparameter selection. No online downloads or installs.",
+  "timing": "CPU single-thread attempts. Each end-to-end digits solve includes system construction and excludes initial dataset reading, inference metrics and model validation after solve. One warm-up followed by five randomly ordered blocks, store wall and process nanoseconds. Retain all failures. No convergence guarantee or utility inference.",
+  "cloud": "One private offline Kaggle CPU job through HeptaRuntime, 600 seconds, no retries on an ambiguous effect. No new user samples or network access for the study."
+}

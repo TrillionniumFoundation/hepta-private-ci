@@ -1,0 +1,7 @@
+# Post hoc last-decision correction
+
+The residual evaluation exposed an expected 4.5 second visits per eight cases. Four of these would repeat identical public bytes. This follows from the recorded actions and the public proposal table, without access to references. The following correction is exploratory on this same cohort.
+
+At the last live node only, stop when every possible successor of the requested action has exactly the same complete output cache and the net extra charge is positive. Check the full tuple of bytes and each innovation. Never use the realized second innovation or a target to make this decision. Keep the original root, and separately re-solve the native problem with the exact terminal identities imposed before the root backup. Test both on all rows. Retain the original unmodified comparison, neutral control, uniform control and every schedule. Report modeled charge savings and the maximum constant extra path charge the corrected advantage could afford. The application is conditional on an already available proposal table. Its computation is extra work.
+
+Also report a changed action menu in which either first text expert can be requested deterministically at the same nominal fee. This tests dependence on the original two-point innovation model. Do not count this diagnostic as a comparison under the old menu. Include the best fixed alternative selected by leave-one-participant-out training. No inference to a fresh sample.

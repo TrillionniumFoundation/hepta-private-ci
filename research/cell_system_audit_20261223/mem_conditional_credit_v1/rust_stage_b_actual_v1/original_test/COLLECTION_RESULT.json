@@ -1,0 +1,188 @@
+{
+  "attempt_revision": 1,
+  "collection_status": "COMPLETE",
+  "collector_final_receipt_write_unmeasured": true,
+  "collector_observed_monotonic_ns": 3383745543,
+  "confirmed_rust_tests": 5,
+  "cost": {
+    "aggregation_rule": "Nested supervisor/unit measurements describe the same original test attempt; never add them.",
+    "complete_scientific_active_ns": null,
+    "missing_measurements_are_null_not_zero": true,
+    "original_started_unix_ms": 1798103170266,
+    "original_terminal_unix_ms": 1798103582288,
+    "realtime_span_is_not_monotonic_active_time": true,
+    "supervisor_realtime_span_ms": 412022,
+    "systemd_fields": {
+      "ActiveState": "inactive",
+      "CPUUsageNSec": "[not set]",
+      "ExecMainExitTimestampMonotonic": "0",
+      "ExecMainPID": "0",
+      "ExecMainStartTimestampMonotonic": "0",
+      "IOReadBytes": "[not set]",
+      "IOWriteBytes": "[not set]",
+      "Id": "hepta-runtime-job-1a2a74cfa5f-d253-1a336.service",
+      "InvocationID": "",
+      "LoadState": "not-found",
+      "MemoryPeak": "[not set]"
+    },
+    "systemd_main_monotonic_span_ns": null,
+    "systemd_same_original_inactive_invocation": false,
+    "systemd_unit_cpu_ns": null,
+    "systemd_unit_io_read_bytes": null,
+    "systemd_unit_io_write_bytes": null,
+    "systemd_unit_memory_peak_bytes": null
+  },
+  "counts": {
+    "all_five_new_once": true,
+    "binaries_reported": 1,
+    "executed": 5,
+    "five_tests_are_the_entire_target_count": true,
+    "no_extra_list_or_test_execution": true,
+    "original_run_line": " Nextest run ID 66ba98ea-8586-486d-bb53-7519a5d9941b with nextest profile: local",
+    "original_start_line": "    Starting 5 tests across 1 binary",
+    "original_summary_fields": {
+      "passed": 5,
+      "skipped": 0
+    },
+    "original_summary_line": "     Summary [   3.040s] 5 tests run: 5 passed, 0 skipped",
+    "passed": 5,
+    "run_uuid": "66ba98ea-8586-486d-bb53-7519a5d9941b",
+    "schema": "hepta.research.mem-direct-stage-b-original-test-counts.v1",
+    "skipped_not_represented_in_xml": 0,
+    "stage_a_full_suite_count_not_added": true,
+    "suite_count": 1,
+    "suites": [
+      {
+        "actual_counts": {
+          "error": 0,
+          "failure": 0,
+          "passed": 5,
+          "skipped": 0,
+          "testcases": 5
+        },
+        "attributes": {
+          "errors": "0",
+          "failures": "0",
+          "name": "codex-hepta-agentd::mem_direct_parameters",
+          "skipped": "0",
+          "tests": "5"
+        }
+      }
+    ],
+    "whole_agentd_suite_not_run": true,
+    "xml_counts": {
+      "error": 0,
+      "failure": 0,
+      "passed": 5,
+      "skipped": 0,
+      "testcases": 5
+    },
+    "xml_root_attributes": {
+      "errors": "0",
+      "failures": "0",
+      "name": "nextest-run",
+      "skipped": "0",
+      "tests": "5",
+      "time": "3.040",
+      "timestamp": "2026-12-24T01:12:59.142-08:00",
+      "uuid": "66ba98ea-8586-486d-bb53-7519a5d9941b"
+    }
+  },
+  "five_new_once": true,
+  "junit_attribution": {
+    "attribution": "same unique original run UUID, XML UUID, original time interval, exact log counters",
+    "original_h_started_unix_ms": 1798103170266,
+    "original_h_terminal_unix_ms": 1798103582288,
+    "original_mtime_ns": 1798103582183587451,
+    "original_report": {
+      "bytes": 1340,
+      "path": "/home/alex/work/cell-fcf2-mem-direct-stage-b-20261224-v1/codex-rs/target/nextest/local/junit.xml",
+      "sha256": "74ffb776283967f2671fcead0a17fb133b16a478c37610e31620f22cda164ace"
+    },
+    "path_line_not_required_or_invented": true,
+    "retained_report": {
+      "bytes": 1340,
+      "path": "/home/alex/work/cell-fcf2-mem-direct-stage-b-test-evidence-20261224-v1/nextest/JUNIT.xml",
+      "sha256": "74ffb776283967f2671fcead0a17fb133b16a478c37610e31620f22cda164ace"
+    },
+    "run_uuid": "66ba98ea-8586-486d-bb53-7519a5d9941b",
+    "xml_timestamp_ns": 1798103579142000000
+  },
+  "new_files_in_each_frontier": 2,
+  "new_scientific_calls": 0,
+  "new_test_files_retained": 2,
+  "new_tests_run_by_collector": 0,
+  "original_exit": 0,
+  "original_job": "1a2a74cfa5f-d253-1a336",
+  "original_runtime_file_pins": [
+    {
+      "bytes": 1457,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/request.json",
+      "sha256": "9920b490f075dfb86d8dadee43069ee5fbf17463de28e03af5d8e5d9f0fecae7"
+    },
+    {
+      "bytes": 333,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/started.json",
+      "sha256": "5740155f355159b35ab7f0db16e9687a37d1fbcbd809e85c878d2091aebe46c2"
+    },
+    {
+      "bytes": 503,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/exit.json",
+      "sha256": "4f0add3a2dd118b0c81f3ff9b1d96e94f84d8be2bca3e90f5012fe6bd77a939f"
+    },
+    {
+      "bytes": 208,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/exit.witness.json",
+      "sha256": "1cd37485415cd830df8556fbbc696d2a60d28c9f415083ff6465d105c1e3f105"
+    },
+    {
+      "bytes": 118,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/child.json",
+      "sha256": "08865846abf2fc4e051a7a87670e10d1084448fee3bcdca247868c755c23f8a4"
+    },
+    {
+      "bytes": 333,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/owner-intent.json",
+      "sha256": "5740155f355159b35ab7f0db16e9687a37d1fbcbd809e85c878d2091aebe46c2"
+    },
+    {
+      "bytes": 97,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/launch.json",
+      "sha256": "4055c53959a037bb65b465eaae80861becdc44e9413609c58f30860bc6b0ee20"
+    },
+    {
+      "bytes": 40463,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/runner.py",
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    {
+      "bytes": 0,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 55575,
+      "path": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2a74cfa5f-d253-1a336/stderr.log",
+      "sha256": "8fd164f274d5d33b57b797e386dedd9db1ce0c176f707da2e32ec5ee111c24ea"
+    }
+  ],
+  "original_test_status": "PASSED_ORIGINAL_STAGE_B_FIVE_TESTS",
+  "published_parent_source_files_retained": 12,
+  "request_digest": "b0beb7dce23e979530c6f17b0f1f90cd4bb8730267a050aabd8e92624b2baee1",
+  "root_authoritative_status": {
+    "bytes": 734,
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/stage-b-collector-v1/AUTHORITATIVE_STATUS_V1.json",
+    "sha256": "ca6cae6e3e981bb1842e6dd9146aac30838f1db87f5db7069834c6c76e5f1ac3"
+  },
+  "schema": "hepta.research.mem-direct-stage-b-terminal-collection.v1",
+  "source_inputs_unchanged": true,
+  "source_manifest": {
+    "bytes": 9102,
+    "path": "/home/alex/work/cell-fcf2-mem-direct-stage-b-preparation-20261224-v1/SOURCE_MANIFEST_BEFORE_TEST.json",
+    "sha256": "39b3e07b5378715354ffd9f9402d1267f913acae2cc54b0aa93a9f4e9ed55da0"
+  },
+  "source_mutations": 0,
+  "stage_a_583_not_added_to_stage_b": true,
+  "tracked_files_checked_each_frontier": 18485,
+  "whole_agentd_or_cli_or_new_hia_qualification_not_claimed": true
+}

@@ -1,0 +1,13 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "343:11|def validate_provider_intent(provider, intent, payload):\n344:e6|    if type(intent.get(\"kaggle_internet\", False)) is not bool:\n345:49|        raise RouterError(\"INVALID_INTERNET_SETTING\")\n346:2f|    refs = {kind: input_references(intent.get(\"kaggle_\" + kind + \"_sources\", []), kind)\n347:3d|            for kind in INPUT_REFERENCE_KINDS}\n348:bc|    if provider == \"colab\" and (intent.get(\"kaggle_internet\") or any(refs.values()) or intent.get(\"private_input_manifest_sha256\")):\n349:f5|        raise RouterError(\"COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED\")\n350:af|    try:\n351:d6|        payload.decode(\"utf-8\")\n352:3d|    except UnicodeError:\n353:85|        raise RouterError(\"SOURCE_MUST_BE_UTF8\") from None\n354:c2|    if provider == \"colab\":\n355:4f|        if len(payload) > 262144:\n356:75|            raise RouterError(\"COLAB_SOURCE_LIMIT_EXCEEDED\")\n357:53|        if not 1 <= intent[\"timeout\"] <= 600:\n358:f3|            raise RouterError(\"COLAB_PROFILE_WALL_LIMIT_EXCEEDED\")\n359:95|        if len(intent[\"artifacts\"]) > 32 or set(intent[\"artifacts\"]) & {\"stdout\", \"stderr\"}:\n360:47|            raise RouterError(\"COLAB_ARTIFACT_CONTRACT_INVALID\")\n361:c5|\n362:c5|\n363:17|EVIDENCE_BODY_LIMIT = 65536\n364:88|EVIDENCE_EVENT_LIMIT = 32\n365:a2|EVIDENCE_STAGES = frozenset({\"SDK_PARAMETERS\", \"ASSIGNMENT_GET\", \"ASSIGNMENT_POST\",\n366:e8|                             \"ASSIGNMENT_RESULT\", \"OWNERSHIP_VERIFY\"})\n367:cc|EVIDENCE_PHASES = frozenset({\"begin\", \"parameters_ready\", \"dispatch_intent\", \"response\",\n368:91|                             \"exception\", \"complete\", \"evidence_write_failed\"})\n369:06|EVIDENCE_BODY_STATES = frozenset({\"hashed\", \"omitted_over_limit\", \"not_cached\", \"unavailable\"})\n370:2d|EVIDENCE_HEX = re.compile(r\"^[0-9a-f]{64}$\")\n371:0f|EVIDENCE_CLASS = re.compile(r\"^[A-Za-z_][A-Za-z0-9_.]{0,159}$\")\n372:cc|EVIDENCE_TIME = re.compile(r\"^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,6})?\\+00:00$\")\n373:c5|\n374:c5|\n375:53|def public_allocation_evidence(value):\n376:0b|    \"\"\"Strict projection: journal additions cannot expose messages or HTTP data.\"\"\"\n[... 1577 more lines, 1953 total]"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

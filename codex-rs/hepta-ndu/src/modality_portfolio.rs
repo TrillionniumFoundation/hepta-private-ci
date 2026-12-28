@@ -16,7 +16,7 @@ pub enum ModalityV1 {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum ActionV1 {
+pub enum ActionV1 {
     Emit,
     Refine(ModalityV1),
 }
@@ -29,7 +29,7 @@ pub enum PolicyV1 {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct ConfigV1 {
+pub struct ConfigV1 {
     pub session_id: u64,
     pub q_index: u32,
     pub q_digest: Digest32,
@@ -84,7 +84,7 @@ pub(crate) fn bundle_digest(domain: &[u8], hashes: &[Digest32; 4]) -> Digest32 {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) struct ActionValueV1 {
+pub struct ActionValueV1 {
     pub action: ActionV1,
     pub value: f64,
     pub cost_macs: u64,
@@ -124,7 +124,7 @@ impl fmt::Display for PortfolioError {
 impl Error for PortfolioError {}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct SessionV1 {
+pub struct SessionV1 {
     config: ConfigV1,
     state: SnapshotV1,
     output_digests: Option<[Digest32; 4]>,
@@ -234,6 +234,15 @@ impl SessionV1 {
                 eligible: self.eligible_action_v1(action, cost_macs, depth),
             }
         }))
+    }
+
+    /// Complete legal menu for this ready snapshot, in stable Emit-first order.
+    pub fn eligible_actions(&self) -> Result<Vec<ActionV1>, PortfolioError> {
+        Ok(self
+            .ready_menu_v1()?
+            .into_iter()
+            .filter_map(|entry| entry.eligible.then_some(entry.action))
+            .collect())
     }
 
     pub fn choose(

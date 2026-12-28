@@ -1237,3 +1237,6 @@ async fn verified_backup_reopens_with_the_exact_operation_snapshot() {
     assert_eq!(record.semantic_digest, operation.semantic_digest());
     assert_eq!(record.state, DurableOperationState::Prepared);
 }
+#[cfg(unix)]
+#[path = "durable_recovery_scan_tests.rs"]
+mod recovery_scan_tests;

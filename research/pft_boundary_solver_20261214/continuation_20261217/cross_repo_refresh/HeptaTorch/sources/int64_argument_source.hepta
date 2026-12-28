@@ -1,0 +1,45 @@
+fn ranknmm_restore_v1_previous_argument(start_s:mutbuf,start_opcode:u64,start_position:u64,start_raw:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(start_s:mutbuf,start_opcode:u64,start_position:u64,start_raw:u64)
+  v1:u64 = const() {"value":1}
+  v2:bool = compare.eq(start_position,v1)
+  v3:u64 = const() {"value":2}
+  v4:bool = compare.eq(start_position,v3)
+  v5:bool = bool.or(v2,v4)
+  v6:u64 = const() {"value":32}
+  v7:bool = compare.eq(start_opcode,v6)
+  v8:bool = bool.and(v7,v5)
+  branch v8 lookup(start_s,start_opcode,start_position,start_raw) previous(start_s,start_opcode,start_position,start_raw)
+block lookup(lookup_s:mutbuf,lookup_opcode:u64,lookup_position:u64,lookup_raw:u64)
+  v9:u64 = call(lookup_s,lookup_raw) {"function":"rankn_previous_public_node"}
+  v10:u64 = const() {"value":0}
+  v11:bool = compare.eq(v9,v10)
+  branch v11 zero() dtype(lookup_s,lookup_opcode,lookup_position,lookup_raw,v9)
+block dtype(dtype_s:mutbuf,dtype_opcode:u64,dtype_position:u64,dtype_raw:u64,dtype_node:u64)
+  v12:u64 = call(dtype_s,dtype_node) {"function":"tensor_dtype"}
+  v13:u64 = const() {"value":2}
+  v14:bool = compare.eq(v12,v13)
+  branch v14 rank(dtype_s,dtype_opcode,dtype_position,dtype_raw,dtype_node) previous(dtype_s,dtype_opcode,dtype_position,dtype_raw)
+block rank(rank_s:mutbuf,rank_opcode:u64,rank_position:u64,rank_raw:u64,rank_node:u64)
+  original_rank_pointer:u64 = call(rank_s,rank_node) {"function":"dptr"}
+  original_rank:u64 = call(rank_s,original_rank_pointer) {"function":"getw"}
+  original_rank_four:u64 = const() {"value":4}
+  original_rank_high:bool = compare.gt(original_rank,original_rank_four)
+  branch original_rank_high descriptor(rank_s,rank_node) previous(rank_s,rank_opcode,rank_position,rank_raw)
+block descriptor(descriptor_s:mutbuf,descriptor_node:u64)
+  v15:u64 = call(descriptor_s,descriptor_node) {"function":"rankn_descriptor_valid"}
+  v16:u64 = const() {"value":1}
+  v17:bool = compare.eq(v15,v16)
+  branch v17 done(descriptor_node) corrupt(descriptor_s)
+block done(done_node:u64)
+  ret(done_node)
+block previous(previous_s:mutbuf,previous_opcode:u64,previous_position:u64,previous_raw:u64)
+  v18:u64 = call(previous_s,previous_opcode,previous_position,previous_raw) {"function":"int64mm_v1_previous_argument"}
+  ret(v18)
+block corrupt(corrupt_s:mutbuf)
+  v19:u64 = const() {"value":9}
+  v20:u64 = call(corrupt_s,v19) {"function":"terror"}
+  ret(v20)
+block zero()
+  v21:u64 = const() {"value":0}
+  ret(v21)
+end

@@ -1,0 +1,74 @@
+{
+  "automatic_retry": false,
+  "completed": true,
+  "contract": "stored319 H; other hidden activations fixed; all four original readouts exact; bias adjustable",
+  "counts": {
+    "checker_product_terms": 117649,
+    "checker_ratio_decodes": 2352,
+    "inverse_normalizations": 4802,
+    "inverse_row_updates": 230496,
+    "producer_word_decodes": 15312,
+    "rank_row_normalizations": 1225,
+    "rank_row_updates": 56728,
+    "small_exact_product_terms": 235,
+    "small_exact_row_terms": 36,
+    "total_algebra_work": 428835
+  },
+  "does_not_exclude": [
+    "approximate absorption",
+    "action-only preservation",
+    "multiple-body-row edits",
+    "new-state representation"
+  ],
+  "error": null,
+  "full_ASPIRE_paper_reproduction": false,
+  "full_rank_49_proved": true,
+  "key": "wsp601614-aspire-core-and-real319-capacity-20261221-v1",
+  "new_calls": {
+    "Actor": 0,
+    "Belief": 0,
+    "DP": 0,
+    "candidate_creation": 0,
+    "gradient": 0,
+    "native": 0,
+    "tanh": 0
+  },
+  "outputs_before_result": {
+    "CHECKPOINT_BINDING.json": {
+      "bytes": 6497,
+      "sha256": "0971c1d7364380f53dd389aee79f6e74f0566af3b85e3f8ddda39a95b52dbf29"
+    },
+    "FIXED_FOUR_CASES.json": {
+      "bytes": 3341,
+      "sha256": "d95a7aab4df3a6e4791754ece394d91af345cb7b0d6300a98974054bfb0de4d8"
+    },
+    "INDEPENDENT_CHECK.json": {
+      "bytes": 239,
+      "sha256": "6049585e56b77830b40b4ee7945859256a222b2ddb1c5e7102be40ced61370d0"
+    },
+    "PREFLIGHT.json": {
+      "bytes": 2418,
+      "sha256": "c98253e849e70f90ce17ef26f4eea5bcf1c31697cd5a75e7f59f4d1bb97dea41"
+    },
+    "RANK_PROOF.json": {
+      "bytes": 43556,
+      "sha256": "ff16ee2802db6d860d32ad4562236eff5e169a3118f455fcc6f11b2944c00906"
+    }
+  },
+  "poisoned_outputs": [],
+  "runtime": {
+    "maxrss_kib": 21508,
+    "self_cpu_ns": 254316817,
+    "wall_ns": 256583406
+  },
+  "stages": [
+    "four_case_call_intent",
+    "four_case_complete",
+    "real_matrix_decode_intent",
+    "fixed_row_elimination_intent",
+    "minor_inverse_intent",
+    "independent_original_byte_product_intent",
+    "independent_original_byte_product_complete"
+  ],
+  "strict_exact_all_four_readout_absorption_impossible_for_any_nonempty_hidden_subset": true
+}

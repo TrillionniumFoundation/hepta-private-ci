@@ -1,0 +1,172 @@
+{
+  "cpu": 0,
+  "execution_root": "/workspace/scratch/601614ff46a5/research_tmp/fresh5_causal_four_worlds_20261218_v1",
+  "failure": "Retain first failed result and receipt; no automatic re-execution.",
+  "interpretation": "Four worlds selected explicitly after exposure for fixed-policy causal diagnosis only. Suffix effects and one-state policy counterfactuals are not weight-level interventions. No candidate selection, new generalization or admission claim.",
+  "known_exposure_count": 4080,
+  "limits": {
+    "AS_bytes": 536870912,
+    "CPU_hard_seconds": 30,
+    "states": 2066,
+    "wall_seconds": 60,
+    "worlds": 4
+  },
+  "new_Actor": 0,
+  "new_backward": 0,
+  "new_entropy": 0,
+  "new_head_forward": 0,
+  "new_optimizer": 0,
+  "new_value_DP": 0,
+  "new_worlds": 0,
+  "numpy_version": "2.3.5",
+  "original_checkpoints": {
+    "matched_bp4_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "4f12b9d122529035a9b25f568e0a18111eb4f66d32f158cef5b7525beff1fd74",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/matched_bp4_f32.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "new_autograd_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "464ea41dfaf73f9ed2e13be1e1837b67949f24b03b1919b84fd24f5cd8afeea4",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/new_autograd_f32.safetensors",
+      "sha256": "6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "new_direct_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "366f9de63fb357e975f76bdcd02733ee3fb43efdd965f9e7fc95072858260de4",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/new_direct_f32.safetensors",
+      "sha256": "6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "parent": {
+      "bytes": 17592,
+      "canonical_sha256": "04a74489f2c19471905332fbf2a5d11b53a6968d17acc2417c7d0e8b035f6d82",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/parent.safetensors",
+      "sha256": "f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "robust_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "cee403f97cee1b79a661a1dd86e44d52b3e6ee6c77a297c718730e7603f27abc",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/robust_f32.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    }
+  },
+  "original_results_commit": "802e5881e451611028f5075e64ad4876c2ab9a87",
+  "original_scientific_protocol_sha256": "c10cc650012f76e430616e2de360b1eea0c11d52ab9a8ad4141fce657330ddaf",
+  "original_scientific_result_sha256": "92644320a5613975a897ba6803cab08ca4e64ad954871d6b26b9d7a317c97770",
+  "permitted_operations": "Decode only saved graph/probability words, actions, scores and exact values. Forward support/mass under five saved policies, reused exact first divergence, four one-step substitutions per frontier, candidate-occupancy weighted BP4-reference advantages. No new recursive value construction.",
+  "provenance_pins": {
+    "inputs/EXPOSURE4080_MERGE_RECEIPT.json": {
+      "bytes": 2445,
+      "sha256": "f96636c6bce1860764ee42124ec3d9ee5aed677ba8e21eb10de5a9aa2b88b994"
+    },
+    "inputs/ORIGINAL_ALL_EVIDENCE_MANIFEST.json": {
+      "bytes": 57025,
+      "sha256": "041df162d51dc62d5928bba340c489f4a60d50646378750c14a09e1e1399d048"
+    },
+    "inputs/ORIGINAL_PROTOCOL_FROZEN.json": {
+      "bytes": 16820,
+      "sha256": "c10cc650012f76e430616e2de360b1eea0c11d52ab9a8ad4141fce657330ddaf"
+    },
+    "inputs/ORIGINAL_RESULT.json": {
+      "bytes": 351662,
+      "sha256": "92644320a5613975a897ba6803cab08ca4e64ad954871d6b26b9d7a317c97770"
+    }
+  },
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "python_sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796",
+  "schema": "hepta.fresh5.post-exposure-four-world-attribution.v1",
+  "source_pins": {
+    "fit53_saved_importer.py": {
+      "bytes": 9943,
+      "sha256": "a39e1244e23a8549f86199ce46eda268341344a4374e6fa5ba0240d214e8a89a"
+    },
+    "launch_once.py": {
+      "bytes": 3197,
+      "sha256": "0ccab65bd2151972ee1c146bf5f8e030180dc8afaf28c9742e81d89de8a9c0d3"
+    },
+    "one_step_attribution.py": {
+      "bytes": 2453,
+      "sha256": "01620dc2d04e113bccef81eb1b681e31f22b9add8d0b3cb5a2dea20b8cedb243"
+    },
+    "run_saved_four.py": {
+      "bytes": 11567,
+      "sha256": "4f0ffa80e76f9ff0da8b6134103a4abee0d6e83a780f7c4383c1289c6c2f706e"
+    },
+    "saved_policy_defect_decomposition.py": {
+      "bytes": 7781,
+      "sha256": "e444de19d09d255fcf36df5329de2ac3a2ab166b70a099318eb9801c5f93da94"
+    }
+  },
+  "states_total": 2066,
+  "worlds": [
+    {
+      "bytes": 141430,
+      "edited_arm": "new_direct_f32",
+      "index": 1,
+      "path": "inputs/iid_01.tar.gz",
+      "root": 0,
+      "sha256": "c378b090b939237c0a7f7117b671cdae76ee2b04da9e1f7c2c108f27f30411bd",
+      "signature_sha256": "d4776cc8448a4edec862ad34b9e2f4f11544030d7a8fd6cfc1df1bf906246783",
+      "split": "iid",
+      "states": 452,
+      "tag": "iid_01"
+    },
+    {
+      "bytes": 209042,
+      "edited_arm": "new_direct_f32",
+      "index": 27,
+      "path": "inputs/ood_27.tar.gz",
+      "root": 0,
+      "sha256": "391fce8b610c14e239c230e13a850814c16dcd20b5eb3040f9881a98f312b252",
+      "signature_sha256": "b8ea4584a88042091f65262c1348ea0eada50d1302d6b4f4fc1274408037233e",
+      "split": "ood",
+      "states": 785,
+      "tag": "ood_27"
+    },
+    {
+      "bytes": 147173,
+      "edited_arm": "new_autograd_f32",
+      "index": 10,
+      "path": "inputs/iid_10.tar.gz",
+      "root": 0,
+      "sha256": "c906ebce904be4b5ea510cd0e1aa3d546c5d09c8aa476a217484b700e685b773",
+      "signature_sha256": "a61a3ba615db9abab315f079eb966cc82cda24a3d70bec3183bb941b8aa7b59a",
+      "split": "iid",
+      "states": 531,
+      "tag": "iid_10"
+    },
+    {
+      "bytes": 106417,
+      "edited_arm": "new_autograd_f32",
+      "index": 56,
+      "path": "inputs/ood_56.tar.gz",
+      "root": 0,
+      "sha256": "088892dac142b6a831341d318bc1d812c7bfda8a07ed90ffddbcb50913d8f4ba",
+      "signature_sha256": "65ba4abcaa49adddda7e9393932b7d19d009d32055bcc0834532fe9eb1e87a86",
+      "split": "ood",
+      "states": 298,
+      "tag": "ood_56"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "pft.feature-uncertainty.synthetic-protocol.v1",
+  "registered_before_execution": true,
+  "scope": "one fixed mathematical check; zero model/physical-owner/HIA calls",
+  "binary": {
+    "rho": 0.95,
+    "epsilon": 0.1,
+    "epsilon_protection": 0.01,
+    "tau_values": [
+      0.04,
+      0.02
+    ],
+    "epsilon_one_infeasibility": true
+  },
+  "multiclass": {
+    "dimension": 2,
+    "vocabulary": 6,
+    "writable": [
+      0,
+      2
+    ],
+    "target": 2,
+    "ellipse_directions": 257,
+    "jensen_points": 11,
+    "eta": 0,
+    "fixed_code_defines_arrays": true
+  },
+  "numeric_formula_tolerance": 1e-14,
+  "no_real_error_radius_estimation": true,
+  "no_retry_or_parameter_selection": true,
+  "source_files": {
+    "FEATURE_UNCERTAINTY_BOUNDARY_ZH.md": "f1ac9b2a5401014b417d16ba55b6cbb52752a07440826c68d160038ad6e8fded",
+    "check_feature_uncertainty.py": "91d7fd64a7130cb1cfec425d9dadde4dfbd35594c14dc9aeb24b97634683cd41"
+  }
+}

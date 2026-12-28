@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "reviewer": "/root/wsp_literature",
+  "reviewed_path": "reports/SHARED_Q147_REALIZATION_ZH.md",
+  "reviewed_sha256": "0a1f59915de0149d26087b7f36464b8eefa9a1dbe1b17449821cedd7895bd3cc",
+  "scope": "Pure mathematical and prose review of section 7, using the stated finite DAG, fixed laws, rewards, legal masks, exact state identity and qualified score realization assumptions. No solver, graph execution, model, or numerical experiment.",
+  "conclusion": "Lower propagation is sufficient for path-safety soundness. It need not force r to equal the minimal reachable closure.",
+  "proof": [
+    "Because r_root=1 and sum_a x_root,a=r_root with binary variables, exactly one safe action is selected at the root. Its indicator constraints must force the implemented first-legal argmax to that same action.",
+    "If an actual positive-probability path reaches state s with r_s=1, exactly one selected safe action exists there. For every child of that action in either law's positive-support graph, r_child>=x_s,a=1. Thus the next visited state is marked. Induction over path length keeps every actual root path within marked states and every executed action within the safe set.",
+    "Disconnected marked components and other extra marked states do not invalidate this induction. They impose extra conditions and can make a particular binary assignment unnecessarily restrictive, but upper-reach propagation is unnecessary for the claimed soundness. The exact phrase for r is a selected closed superset of reachable states, rather than an if-and-only-if reachable-state flag.",
+    "For completeness relative to a fixed qualified-margin safe realization, choose r equal to its true positive-support root closure and x equal to the realized action on that closure. These variables satisfy the lower constraints. If separately forced protection states exist, take the closure of all forced roots/states under their jointly consistent chosen actions. Conflicting forced labels or unavailable hidden representations remain genuine feasibility obstacles.",
+    "Safety must be compositional: for each allowed action and each fixed law, a common state lower envelope must satisfy the required Bellman inequality, with terminal boundaries and closure qualified. Actions that merely belong to separate globally good policies cannot be mixed without such a local envelope or an equivalent proof. The report explicitly invokes the earlier safe-action-envelope theorem; that dependency must remain in the implementation contract.",
+    "The union of two fixed supports gives path closure for each fixed law. This fact alone does not extend value guarantees to arbitrary time-varying switching laws, nonlinear path risk, changed terminal payoffs, unobserved roots, or changed state representations."
+  ],
+  "implementation_obligations": [
+    "Binary r and x, exact one action at each marked state, mask-legal safety sets, and all positive-support successors must be encoded; omitting a positive edge defeats the induction.",
+    "Indicator score constraints must include first-index tie semantics and actual F32/backend error qualification, not just a floating LP solution.",
+    "Unknown H of newly reached states cannot be free optimization variables. Input provenance and budget remain part of the original report's explicit boundary.",
+    "The proof establishes soundness of feasible solutions; solver failure on a stronger margin or limited known-state domain is not a global impossibility theorem."
+  ],
+  "scientific_executions": 0
+}

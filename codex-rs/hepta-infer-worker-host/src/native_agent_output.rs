@@ -187,3 +187,7 @@ mod tests;
 #[cfg(test)]
 #[path = "native_agent_output_history_tests.rs"]
 mod historical_tests;
+
+#[cfg(test)]
+#[path = "native_output_stream_tests.rs"]
+mod retained_stream_tests;

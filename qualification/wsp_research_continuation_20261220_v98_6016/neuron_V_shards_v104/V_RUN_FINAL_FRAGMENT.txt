@@ -1,0 +1,26 @@
+        _index, receipt = evidence.finish()
+        root_metrics = canonical({'schema': 'fresh64-V-shard-root-metrics-v1',
+            'shard_id': cfg['shard_id'], 'world_indices': prepared['shard']['world_indices'],
+            'world_partition_canonical_sha256': cfg['world_partition_canonical_sha256'],
+            'models_and_laws': [list(MODELS), list(LAWS)],
+            'world_rows_in_original_order': worlds,
+            'per_shard_confirmation_or_summary_computed': False,
+            'retained_world_frame_schema_unchanged': True})
+        need(len(root_metrics) <= 16 << 20, 'bounded duplicate root-only exact records')
+        compressed = zlib.compress(root_metrics, 9)
+        root_ref = outputs.put('SHARD_ROOT_METRICS.json.zlib', compressed, 4 << 20)
+        budget('V_shard_complete_evidence_readback', counts['completed_worlds'])
+        return {'completed': True, 'worlds': counts['completed_worlds'],
+                'law_states': counts['law_states'], 'shard_id': cfg['shard_id'],
+                'world_indices': prepared['shard']['world_indices'],
+                'world_partition_canonical_sha256': cfg['world_partition_canonical_sha256'],
+                'models_and_laws': [list(MODELS), list(LAWS)], 'verification_index': receipt,
+                'root_metrics_compressed': root_ref, 'root_metrics_uncompressed': pin(root_metrics),
+                'new_Actor_or_optimizer_or_entropy_calls': 0,
+                'global_world_count': 64, 'global_law_states': 55398,
+                'complete_cohort_confirmation': False,
+                'original_28_events_only_in_one_later_complete64_summary': True,
+                'pooled_CVaR_bound_predeclared_vacuous_at_n32': True,
+                'fixed_endpoint_not_selected_from_this_quality': True,
+                'full_payoff_uses_exact_sums_of_saved_F64_edge_fees': True,
+                'real_CallPut_or_physical_FirstPassage_intervention_claimed': False}

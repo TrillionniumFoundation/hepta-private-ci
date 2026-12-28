@@ -1,0 +1,509 @@
+{
+  "schema": "hepta.pft.native-post-fix-root-acceptance.v1",
+  "accepted": true,
+  "disposition": "Actual pinned native tests and fixtures passed; the sole post-test source replacement is accepted by bounded integer equivalence review. Historical helper failure remains unchanged.",
+  "tested_source_commit": "3161ccac6e222c0c3cda19ec7d3029dba6a4d80f",
+  "tested_source_tree": "29d015376c4c99c75a30b94c829531d16699932e",
+  "tested_binary_sha256": "6fd1153f7a8c304b68380b1ce00dbc69845b9ef00c632d952d918f08c4249764",
+  "tested_core_source_blob": "4bf405a217fe01df126c82915f977169a3301953",
+  "accepted_core_source_blob": "714b98c23691bf6acee5dbca2af4f38326854dfa",
+  "equivalence": {
+    "old_expression": "width * entry_exponent + width + (width * ceil_log_width + 1) / 2",
+    "new_expression": "width * entry_exponent + width + (width * ceil_log_width).div_ceil(2)",
+    "domain": "width is u32 after validation in 1..=65; ceil_log_width <= 7; product <=455; product+1 <=456, no unsigned overflow; (k+1)/2=ceil(k/2)",
+    "tests_after_fix_repeated": false
+  },
+  "actual_test_counts": {
+    "crate": 372,
+    "explicit_example": 10,
+    "skipped": 0,
+    "fixtures": {
+      "legacy": {
+        "positive": 5,
+        "negative": 6,
+        "total": 11
+      },
+      "charpoly": {
+        "positive": 5,
+        "negative": 8,
+        "total": 13
+      }
+    }
+  },
+  "historical_helper_result_rewritten": false,
+  "strict_runner_review": {
+    "old_blob": "be894e479da5817f299e5fcb59e7f6ea82327c84",
+    "accepted_blob": "396c9d968a5a4dc4bf7a6c43e0eab1a1991de270",
+    "new_runner_executed": false,
+    "two_additional_predicates_verified_from_original_receipts": true
+  },
+  "raw_original_files_verified": 18,
+  "output_archive": {
+    "git_blob": "beff42cfed8e2daf01fd16c22df99ebe0e22fbba",
+    "sha256": "a3ec4c6ec8b17f3da523725a08e4349464101249c34947ab2b98eb6301c6d6bf",
+    "bytes": 208487,
+    "manifest_blob": "1229a2ac118ba3483545290458d655c1d435abd3",
+    "listed_payload_files": 91,
+    "listed_payload_bytes": 727094,
+    "archive_binary_digest_rechecked_by_root": false
+  },
+  "timing_scope": {
+    "release_paired_core_benchmark_is_separate": true,
+    "debug_process_single_observation_width64_seconds": {
+      "legacy": 0.6509755,
+      "charpoly": 0.774152833
+    },
+    "end_to_end_speedup_established": false
+  },
+  "scope": {
+    "github_workflow_pass_claimed": false,
+    "new_model_forward": false,
+    "task_quality_measured": false,
+    "physical_decentralization_measured": false,
+    "receiver_psd_verification_establishes_source_truth": false
+  },
+  "independent_review_execution": "functions JavaScript V8, original Git blobs read back; not a native test rerun",
+  "checks_passed": 110,
+  "checks": [
+    {
+      "id": "sha256_empty_known_answer",
+      "passed": true
+    },
+    {
+      "id": "sha256_abc_known_answer",
+      "passed": true
+    },
+    {
+      "id": "original_file_0_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_0_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_0_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_1_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_1_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_1_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_2_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_2_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_2_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_3_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_3_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_3_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_4_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_4_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_4_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_5_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_5_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_5_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_6_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_6_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_6_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_7_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_7_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_7_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_8_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_8_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_8_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_9_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_9_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_9_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_10_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_10_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_10_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_11_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_11_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_11_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_12_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_12_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_12_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_13_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_13_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_13_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_14_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_14_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_14_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_15_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_15_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_15_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_16_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_16_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_16_sha256",
+      "passed": true
+    },
+    {
+      "id": "original_file_17_full_eof",
+      "passed": true
+    },
+    {
+      "id": "original_file_17_bytes",
+      "passed": true
+    },
+    {
+      "id": "original_file_17_sha256",
+      "passed": true
+    },
+    {
+      "id": "crate_source_matches",
+      "passed": true
+    },
+    {
+      "id": "actual_scoped_just_test_pass",
+      "passed": true
+    },
+    {
+      "id": "crate_command_log_binding",
+      "passed": true
+    },
+    {
+      "id": "crate_372_and_zero_skipped",
+      "passed": true
+    },
+    {
+      "id": "example_10_and_zero_skipped",
+      "passed": true
+    },
+    {
+      "id": "helper_original_failed_preserved",
+      "passed": true
+    },
+    {
+      "id": "example_and_both_fixture_gates_pass",
+      "passed": true
+    },
+    {
+      "id": "post_test_fix_fmt_pass",
+      "passed": true
+    },
+    {
+      "id": "single_post_test_source",
+      "passed": true
+    },
+    {
+      "id": "binary_ci_before_after",
+      "passed": true
+    },
+    {
+      "id": "legacy_binary_binding",
+      "passed": true
+    },
+    {
+      "id": "legacy_source_binding",
+      "passed": true
+    },
+    {
+      "id": "legacy_all_passed",
+      "passed": true
+    },
+    {
+      "id": "legacy_manifest_binding",
+      "passed": true
+    },
+    {
+      "id": "legacy_counts",
+      "passed": true
+    },
+    {
+      "id": "legacy_pythia_width_1.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_pythia_width_4.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_pythia_width_16.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_pythia_width_32.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_pythia_width_64.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_reject_tampered_diagonal.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_reject_stale_source_head.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_reject_duplicate_sample.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_reject_different_row_oracle.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_reject_legacy_profile_new_witness.json",
+      "passed": true
+    },
+    {
+      "id": "legacy_reject_noncanonical_integer.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_binary_binding",
+      "passed": true
+    },
+    {
+      "id": "charpoly_source_binding",
+      "passed": true
+    },
+    {
+      "id": "charpoly_all_passed",
+      "passed": true
+    },
+    {
+      "id": "charpoly_manifest_binding",
+      "passed": true
+    },
+    {
+      "id": "charpoly_counts",
+      "passed": true
+    },
+    {
+      "id": "charpoly_pythia_width_1.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_pythia_width_4.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_pythia_width_16.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_pythia_width_32.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_pythia_width_64.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_negative_gram.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_stale_source_head.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_duplicate_sample.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_different_row_oracle.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_unknown_profile.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_forbidden_exact_witness.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_forbidden_null_transform.json",
+      "passed": true
+    },
+    {
+      "id": "charpoly_reject_noncanonical_decimal.json",
+      "passed": true
+    },
+    {
+      "id": "old_runner_unchanged_during_run",
+      "passed": true
+    },
+    {
+      "id": "strict_runner_only_adds_two_rejection_stage_checks",
+      "passed": true
+    },
+    {
+      "id": "reject_forbidden_exact_witness.json_additional_rejection_stage_readback",
+      "passed": true
+    },
+    {
+      "id": "reject_forbidden_null_transform.json_additional_rejection_stage_readback",
+      "passed": true
+    },
+    {
+      "id": "only_exact_source_replacement",
+      "passed": true
+    },
+    {
+      "id": "source_bounds_precede_bound_computation",
+      "passed": true
+    },
+    {
+      "id": "postfix_raw_source_matches_git_blob_content",
+      "passed": true
+    },
+    {
+      "id": "patch_binding",
+      "passed": true
+    },
+    {
+      "id": "archive_matches_source_and_binary",
+      "passed": true
+    },
+    {
+      "id": "archive_manifest_unique_names",
+      "passed": true
+    }
+  ]
+}
