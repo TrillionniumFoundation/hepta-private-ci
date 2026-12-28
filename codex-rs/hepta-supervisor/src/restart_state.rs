@@ -13,7 +13,6 @@ use crate::restart_journal::read_restart_journal;
 use crate::restart_journal::restore_window;
 use crate::restart_journal::unix_millis_now;
 use crate::restart_journal::write_restart_journal;
-use crate::restart_policy::clear_restart_budget;
 use crate::runtime::AgentSlot;
 
 impl<D: ProcessDriver> Supervisor<D> {
@@ -32,33 +31,6 @@ impl<D: ProcessDriver> Supervisor<D> {
                 ))
             })?;
         self.persist_restart_budget_for_release(agent_id, slot, release_id)
-    }
-
-    pub(crate) fn reset_restart_budget_for_release(
-        &self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-        release_id: ReleaseId,
-    ) -> Result<(), SupervisorError> {
-        reset_slot_restart_budget(slot);
-        self.persist_restart_budget_for_release(agent_id, slot, release_id)
-    }
-
-    pub(crate) fn reset_restart_budget(
-        &self,
-        agent_id: &AgentId,
-        slot: &mut AgentSlot<D::Process>,
-    ) -> Result<(), SupervisorError> {
-        let release_id = slot
-            .active_release
-            .as_ref()
-            .map(|release| release.release_id().clone())
-            .ok_or_else(|| {
-                SupervisorError::Invalid(format!(
-                    "agent {agent_id} has no active release for restart reset"
-                ))
-            })?;
-        self.reset_restart_budget_for_release(agent_id, slot, release_id)
     }
 
     pub(crate) fn restore_matrix_restart_budget(
@@ -119,25 +91,4 @@ impl<D: ProcessDriver> Supervisor<D> {
         )?;
         write_restart_journal(record.layout.run_root(), &journal)
     }
-}
-
-fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
-    slot.restart_pending = false;
-    clear_restart_budget(
-        &mut slot.restart_attempt,
-        &mut slot.restart_window_started_at,
-    );
-    slot.restart_window_started_unix_millis = None;
-    slot.restart_retry_at = None;
-    slot.restart_automatic = false;
-    slot.restart_after_exit = false;
-    slot.restart_exhausted = false;
-    clear_restart_budget(
-        &mut slot.matrix.restart_attempt,
-        &mut slot.matrix.restart_window_started_at,
-    );
-    slot.matrix.restart_window_started_unix_millis = None;
-    slot.matrix.retry_at = None;
-    slot.matrix.restart_after_exit = false;
-    slot.matrix.restart_exhausted = false;
 }
