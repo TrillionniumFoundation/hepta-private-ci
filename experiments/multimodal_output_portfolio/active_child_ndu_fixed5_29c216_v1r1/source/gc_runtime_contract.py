@@ -1,0 +1,55 @@
+"""Standard-library-only source/profile limits. These are caps, not measured usage."""
+PROFILE="ndu.actual-active-child.same-N2-C0.v1r1"
+KEY="ndu-active-child-ndu-fixed5-29c21622-v1r1"
+ROOT="/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1"
+SOURCE_ROOT=ROOT+"/source_package"
+OUTPUT_ROOT=ROOT+"/first_qualification_v1"
+ACTIVE_SOURCE="1cd5681657514fc0d67df21c22f0595d3ea75ec1bb2a8ee4eb156db385388628"
+JOINT_SOURCE="a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4"
+PAIRED_SOURCE="aed075ee31475f603c4fad3d3669e054fc97183d0a8dca43ef5ba4021ab2dbbe"
+MATH_WALL,CLOSE_WALL,TOTAL_WALL=3600,900,4500
+NORMAL_WALL=4800
+CPU=(4200,4500)
+ADDRESS_SPACE=3<<30
+SOURCE_CAP=64<<20
+FILE_CAP=64<<20
+META_CAP=64<<20
+RUN_META_CAP=128<<20
+ARCHIVE_REPORT_CAP=128<<20
+RECEIPT_CAP=2<<20
+EVIDENCE_CAP=24<<30
+RAW_CAP=23<<30
+ARCHIVE_CAP=25<<30
+FREE_DISK=64<<30
+MAX_ENTRIES=16384
+MAX_FILES=200000
+STENCIL_NODE_CAP=128<<20
+SKELETON_NODE_CAP=16<<30
+GRAPH_NODE_CAP=2<<20
+GRAPH_POOL_WORD_CAP=32<<20
+GRAPH_PART_CAP=8
+GRAPH_DENSE_INSTANCE_CAP=128
+GRAPH_DENSE_WORD_CAP=1<<20
+GRAPH_STENCIL_INSTANCE_CAP=16
+SELECTED_NPY_CAP=14<<20
+BASELINE_VM_CAP=1<<30
+LOG_CAP=8<<20
+READBACK_WALL=3600
+READBACK_AS=3<<30
+def resources():
+    return {"math_wall":MATH_WALL,"closing_wall":CLOSE_WALL,"absolute_total_wall":TOTAL_WALL,
+        "normal_wall":NORMAL_WALL,"cpu_soft_hard":list(CPU),"address_space":ADDRESS_SPACE,
+        "one_cpu_percent":100,"native_additional_cpu_soft_hard":[20,25],"native_additional_AS":128<<20,
+        "native_MAX_COMMANDS":4096,"native_MAX_CONTEXTS":1024,"native_expected_commands":50,
+        "native_expected_contexts":40,"native_IO_seconds":60,"native_one_command_seconds":5,
+        "evidence_cap":EVIDENCE_CAP,"raw_unique_cap":RAW_CAP,"archive_cap":ARCHIVE_CAP,
+        "run_metadata_cap":RUN_META_CAP,"one_file_cap":FILE_CAP,"max_entries":MAX_ENTRIES,
+        "max_files":MAX_FILES,"free_disk":FREE_DISK,"baseline_VM_cap":BASELINE_VM_CAP,
+        "all_skeleton_node_bytes":SKELETON_NODE_CAP,"all_stencil_node_bytes":STENCIL_NODE_CAP,
+        "per_graph_projected_nodes_bytes":GRAPH_NODE_CAP,"per_graph_pool_bytes":GRAPH_POOL_WORD_CAP,
+        "per_graph_parts":GRAPH_PART_CAP,"per_graph_dense_instances":GRAPH_DENSE_INSTANCE_CAP,
+        "per_graph_dense_words":GRAPH_DENSE_WORD_CAP,"per_graph_stencils":GRAPH_STENCIL_INSTANCE_CAP,
+        "source_cap":SOURCE_CAP,"log_cap_per_stream":LOG_CAP,
+        "caps_not_success_or_runtime_predictions":True,"public600_art32m_admitted":False,
+        "private_cpu600_art96m_admitted":False,"automatic_retry":False}
+
