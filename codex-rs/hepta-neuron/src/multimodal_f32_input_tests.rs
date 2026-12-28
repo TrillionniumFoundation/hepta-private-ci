@@ -370,3 +370,183 @@ fn target_owner_generation_and_digest_are_bound() {
     }
 }
 
+#[test]
+fn projector_parameters_and_slot_order_are_bound() {
+    let f = Fixture::new();
+    let changed = must(MultimodalStemProjectionV1::new(
+        gen1(),
+        ["text", "audio", "image", "video"]
+            .iter()
+            .map(|name| {
+                test_projector(
+                    name,
+                    /*width*/ 2,
+                    /*output_width*/ 1,
+                    vec![Q / 4; 2],
+                )
+            })
+            .collect(),
+    ));
+    let inputs = f.inputs(&[0]);
+    assert_eq!(
+        f.binding.project(&changed, &f.request(&inputs)),
+        Err(MultimodalF32Error::BindingMismatch("stem manifest")),
+    );
+    let wrong_order = f
+        .ids
+        .iter()
+        .rev()
+        .map(|name| ModalityF32SpecV1 {
+            modality_id: name.clone(),
+            tensor_id: f.tensor.clone(),
+        })
+        .collect();
+    assert_eq!(
+        MultimodalF32BindingV1::new(
+            &f.stem,
+            Fixture::model(),
+            Fixture::contract(),
+            Fixture::encoder(),
+            wrong_order
+        ),
+        Err(MultimodalF32Error::SpecOrderMismatch),
+    );
+}
+
+#[test]
+fn tensor_semantics_are_checked_even_when_width_matches() {
+    let f = Fixture::new();
+    let raw = id("test.raw-pooled");
+    let mut inputs = f.inputs(&[0]);
+    inputs[0].tensor_id = &raw;
+    let mut owner = owner(CaptureDriver::default());
+    assert_eq!(
+        invoke(&f, &mut owner, &f.request(&inputs)),
+        Err(MultimodalF32Error::TensorMismatch("text".into())),
+    );
+    assert_eq!(owner.into_driver().calls, 0);
+}
+
+#[test]
+fn empty_unknown_and_duplicate_modalities_fail_before_driver() {
+    let f = Fixture::new();
+    let unknown = id("not-configured");
+    for case in 0..3 {
+        let mut inputs = if case == 0 {
+            Vec::new()
+        } else {
+            f.inputs(&[0, 1])
+        };
+        let error = match case {
+            0 => MultimodalF32Error::InputCount(0),
+            1 => {
+                inputs[0].modality_id = &unknown;
+                MultimodalF32Error::UnknownModality("not-configured".into())
+            }
+            _ => {
+                inputs[1].modality_id = &f.ids[0];
+                MultimodalF32Error::DuplicateModality("text".into())
+            }
+        };
+        let mut owner = owner(CaptureDriver::default());
+        assert_eq!(invoke(&f, &mut owner, &f.request(&inputs)), Err(error));
+        assert_eq!(owner.into_driver().calls, 0);
+    }
+}
+
+#[test]
+fn stem_keeps_truncation_toward_zero_after_rne_input_conversion() {
+    let stem = must(MultimodalStemProjectionV1::new(
+        gen1(),
+        vec![test_projector(
+            "text",
+            /*width*/ 1,
+            /*output_width*/ 1,
+            vec![3 * Q / 4],
+        )],
+    ));
+    let name = id("text");
+    let tensor = id("test.unit");
+    let binding = must(MultimodalF32BindingV1::new(
+        &stem,
+        Fixture::model(),
+        Fixture::contract(),
+        Fixture::encoder(),
+        vec![ModalityF32SpecV1 {
+            modality_id: name.clone(),
+            tensor_id: tensor.clone(),
+        }],
+    ));
+    // -2^-24 is exactly one negative Q24 tick. Its affine product is -3/4
+    // tick, which the original stem truncates to zero, rather than to -1.
+    let data = words(&[0xb380_0000]);
+    let inputs = [ModalityF32InputV1 {
+        modality_id: &name,
+        tensor_id: &tensor,
+        shape: &[1],
+        values_f32le: &data,
+    }];
+    let request = MultimodalF32RequestV1 {
+        generation: gen1(),
+        source_model_digest: Fixture::model(),
+        source_contract_digest: Fixture::contract(),
+        inputs: &inputs,
+    };
+    assert_eq!(
+        must(binding.project(&stem, &request))
+            .stem()
+            .feature_vector_q24(),
+        &[0, 0],
+    );
+}
+
+#[test]
+fn dense_768_square_remains_over_existing_projector_cap() {
+    let result = ModalityProjectorV1::new(
+        id("text"),
+        gen1(),
+        Digest32::of_bytes(b"shape-only-negative"),
+        /*input_width*/ 768,
+        /*output_width*/ 768,
+        Vec::new(),
+        Vec::new(),
+    );
+    assert_eq!(
+        result,
+        Err(MultimodalStemError::ProjectorParameterLimitExceeded(
+            589_824
+        )),
+    );
+}
+
+#[test]
+fn invalid_cells_make_no_driver_call_and_bad_output_is_not_retried() {
+    let f = Fixture::new();
+    let inputs = f.inputs(&[0]);
+    let mut untouched = owner(CaptureDriver::default());
+    assert_eq!(
+        f.binding.encode_for_cells(
+            &mut untouched,
+            id("request"),
+            &f.stem,
+            &f.request(&inputs),
+            &[],
+        ),
+        Err(MultimodalF32Error::Encoder(SharedEncoderError::EmptyCells)),
+    );
+    assert_eq!(untouched.into_driver().calls, 0);
+    let mut attempted = owner(CaptureDriver {
+        wrong_digest: true,
+        ..CaptureDriver::default()
+    });
+    assert_eq!(
+        invoke(&f, &mut attempted, &f.request(&inputs)),
+        Err(MultimodalF32Error::Encoder(
+            SharedEncoderError::OutputDigestMismatch
+        )),
+    );
+    assert_eq!(attempted.into_driver().calls, 1);
+}
+
+#[path = "multimodal_f32_e64_tests.rs"]
+mod e64;
