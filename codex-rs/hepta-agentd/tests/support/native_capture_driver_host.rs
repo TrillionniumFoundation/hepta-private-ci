@@ -28,8 +28,15 @@ use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
+#[path = "native_canonical_provider.rs"]
+mod canonical;
 #[path = "native_capture_policy.rs"]
 mod policy;
+
+enum AdmissionMode {
+    Compatibility,
+    Canonical,
+}
 
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
@@ -38,7 +45,7 @@ pub(super) struct DriverHost {
     pub signing: Arc<Signing>,
     pub policy: Sha256Digest,
     pub original: NativeTerminalDecisionV1,
-    pub policy_receipt: AgentdIntuitionDecisionReceiptV2,
+    pub objective_admission: Option<codex_hepta_agent_protocol::ObjectiveRunAdmission>,
     policy_host: Arc<AgentdIntuitionPolicyHostV1>,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
@@ -49,6 +56,14 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_with_admission(base_url, AdmissionMode::Compatibility).await
+    }
+
+    pub async fn start_canonical(base_url: &str) -> TestResult<Self> {
+        Self::start_with_admission(base_url, AdmissionMode::Canonical).await
+    }
+
+    async fn start_with_admission(base_url: &str, admission: AdmissionMode) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -131,14 +146,22 @@ impl DriverHost {
             workspace,
         )?;
         let identity = config.identity().clone();
+        let objective = match admission {
+            AdmissionMode::Compatibility => None,
+            AdmissionMode::Canonical => Some(canonical::objective::ObjectiveFixture::new()?),
+        };
         let now = owners::now_ms()?;
         let (writer, signing) = owners::learning_for_objective(
             &canonical.join("learning"),
             owners::WitnessMode::Writable,
             now,
-            digest("native-objective"),
+            objective.as_ref().map_or_else(
+                || digest("native-objective"),
+                |fixture| fixture.objective_digest,
+            ),
             /*max_records*/ 128,
         )?;
+        let predecessor = writer.snapshot()?.head_digest;
         let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
         let signing = Arc::new(signing);
         let policy_host = policy::new_host(&identity, Arc::clone(&learning), &signing)?;
@@ -174,6 +197,20 @@ impl DriverHost {
         let config = config
             .with_intuition_policy_host(Arc::clone(&policy_host))?
             .with_shared_terminal_runtime(bootstrap)?;
+        let (config, canonical_provider) = if let Some(objective) = objective {
+            let (config, provider) = canonical::Provider::configure(
+                config,
+                &canonical,
+                objective,
+                Arc::clone(&signing),
+                Arc::clone(&policy_host),
+                predecessor,
+            )
+            .await?;
+            (config, Some(provider))
+        } else {
+            (config, None)
+        };
         let policy = seed_replay(&source, &consumer).await?;
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
@@ -240,16 +277,26 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (policy_receipt, intelligence) = admit(
-            &handle,
-            &policy_host,
-            &signing,
-            &identity,
-            &registry,
-            "capture-first",
-        )
-        .await?;
-        let original = NativeTerminalDecisionV1::try_from(&policy_receipt)?;
+        let (original, intelligence, objective_admission) =
+            if let Some(provider) = canonical_provider {
+                let (original, intelligence, receipt) = provider.admit(&identity, &handle).await?;
+                (original, intelligence, Some(receipt))
+            } else {
+                let (receipt, intelligence) = admit(
+                    &handle,
+                    &policy_host,
+                    &signing,
+                    &identity,
+                    &registry,
+                    "capture-first",
+                )
+                .await?;
+                (
+                    NativeTerminalDecisionV1::try_from(&receipt)?,
+                    intelligence,
+                    None,
+                )
+            };
         Ok(Self {
             root,
             identity,
@@ -257,7 +304,7 @@ impl DriverHost {
             signing,
             policy,
             original,
-            policy_receipt,
+            objective_admission,
             policy_host,
             intelligence,
             driver,
@@ -278,7 +325,7 @@ impl DriverHost {
         )
         .await?;
         self.original = NativeTerminalDecisionV1::try_from(&policy_receipt)?;
-        self.policy_receipt = policy_receipt;
+        self.objective_admission = None;
         self.intelligence = intelligence;
         Ok(())
     }

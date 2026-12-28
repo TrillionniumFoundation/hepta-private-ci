@@ -125,7 +125,7 @@ pub(super) fn commit(
     )?)
 }
 
-fn request_and_profile(
+pub(super) fn request_and_profile(
     objective_digest: Digest32,
 ) -> TestResult<(CalibratedDecisionRequestV1, CanonicalPolicyProfileV1)> {
     let policy_digest = digest("policy:native-capture-policy");
@@ -215,7 +215,7 @@ fn request_and_profile(
     Ok((request, profile))
 }
 
-fn commitments(
+pub(super) fn commitments(
     request: &CalibratedDecisionRequestV1,
     profile: &CanonicalPolicyProfileV1,
 ) -> TestResult<(ScoringCommitmentV2, AssignmentCommitmentV2)> {
