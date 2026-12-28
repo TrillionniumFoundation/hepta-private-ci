@@ -265,6 +265,18 @@ impl AuthenticatedFederationFrameV1 {
         credentials: &PeerCredentialRegistryV1,
         replay: &mut ReplayCacheV1,
     ) -> Result<VerifiedFederationFrameV1, FederationProtocolError> {
+        self.authenticate(expected_receiver_peer_id, now_unix_ms, credentials)?
+            .admit_replay(replay)
+    }
+
+    /// Authenticate immutable bytes before any durable owner transaction is
+    /// staged. Only consuming the returned token can admit its exact nonce.
+    pub(crate) fn authenticate(
+        &self,
+        expected_receiver_peer_id: &StableId,
+        now_unix_ms: u64,
+        credentials: &PeerCredentialRegistryV1,
+    ) -> Result<AuthenticatedFrameAdmissionV1<'_>, FederationProtocolError> {
         self.validate_shape(now_unix_ms)?;
         if &self.receiver_peer_id != expected_receiver_peer_id {
             return Err(FederationProtocolError::ReceiverMismatch);
@@ -283,17 +295,9 @@ impl AuthenticatedFederationFrameV1 {
         verifier
             .verify_slice(&self.mac)
             .map_err(|_| FederationProtocolError::MacMismatch)?;
-        replay.admit(ReplayAdmissionV1 {
-            sender_peer_id: &self.sender_peer_id,
-            receiver_peer_id: &self.receiver_peer_id,
-            key_id: &self.key_id,
-            generation: self.key_generation,
-            nonce: self.nonce.as_bytes(),
-            expires_unix_ms: self.expires_unix_ms,
-            now_unix_ms,
-        })?;
-        Ok(VerifiedFederationFrameV1 {
-            frame: self.clone(),
+        Ok(AuthenticatedFrameAdmissionV1 {
+            frame: self,
+            observed_unix_ms: now_unix_ms,
             frame_digest: Digest32::of_bytes(&self.mac_input()),
         })
     }
@@ -347,6 +351,36 @@ impl AuthenticatedFederationFrameV1 {
     }
 }
 
+/// Crate-private admission token; it is neither a verified replay receipt nor
+/// serializable authority. The original frame stays immutably borrowed until
+/// its exact directional nonce is recorded in the staged live replay owner.
+pub(crate) struct AuthenticatedFrameAdmissionV1<'a> {
+    frame: &'a AuthenticatedFederationFrameV1,
+    observed_unix_ms: u64,
+    frame_digest: Digest32,
+}
+
+impl AuthenticatedFrameAdmissionV1<'_> {
+    pub(crate) fn admit_replay(
+        self,
+        replay: &mut ReplayCacheV1,
+    ) -> Result<VerifiedFederationFrameV1, FederationProtocolError> {
+        replay.admit(ReplayAdmissionV1 {
+            sender_peer_id: &self.frame.sender_peer_id,
+            receiver_peer_id: &self.frame.receiver_peer_id,
+            key_id: &self.frame.key_id,
+            generation: self.frame.key_generation,
+            nonce: self.frame.nonce.as_bytes(),
+            expires_unix_ms: self.frame.expires_unix_ms,
+            now_unix_ms: self.observed_unix_ms,
+        })?;
+        Ok(VerifiedFederationFrameV1 {
+            frame: self.frame.clone(),
+            frame_digest: self.frame_digest,
+        })
+    }
+}
+
 /// Read-only result of verification at the supplied observation time.
 /// This value does not grant ongoing authority: later use must still check the
 /// host's current credential, request and generation boundaries.
@@ -363,6 +397,26 @@ impl VerifiedFederationFrameV1 {
 
     pub const fn frame_digest(&self) -> Digest32 {
         self.frame_digest
+    }
+
+    pub fn sender_peer_id(&self) -> &StableId {
+        &self.frame.sender_peer_id
+    }
+
+    pub fn receiver_peer_id(&self) -> &StableId {
+        &self.frame.receiver_peer_id
+    }
+
+    pub const fn issued_unix_ms(&self) -> u64 {
+        self.frame.issued_unix_ms
+    }
+
+    pub const fn expires_unix_ms(&self) -> u64 {
+        self.frame.expires_unix_ms
+    }
+
+    pub const fn message(&self) -> &FederationWireMessageV1 {
+        &self.frame.message
     }
 }
 

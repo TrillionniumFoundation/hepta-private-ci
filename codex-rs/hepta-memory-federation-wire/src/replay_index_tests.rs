@@ -20,15 +20,15 @@ fn nonce(peer: &str, slot: u64) -> [u8; 32] {
 fn admit(cache: &mut ReplayCacheV1, peer: &str, slot: u64, expiry: u64, now: u64) {
     let nonce = nonce(peer, slot);
     cache
-        .admit(
-            &id(peer),
-            &id("local"),
-            &id("key"),
-            /*generation*/ 1,
-            &nonce,
-            expiry,
-            now,
-        )
+        .admit(ReplayAdmissionV1 {
+            sender_peer_id: &id(peer),
+            receiver_peer_id: &id("local"),
+            key_id: &id("key"),
+            generation: 1,
+            nonce: &nonce,
+            expires_unix_ms: expiry,
+            now_unix_ms: now,
+        })
         .expect("admission");
 }
 
@@ -148,15 +148,15 @@ fn architecture_capacity_keeps_all_unexpired_nonces() {
     assert_eq!(cache.len(), MAX_FEDERATION_REPLAY_ENTRIES);
     let nonce = nonce("extra", u64::MAX);
     assert!(matches!(
-        cache.admit(
-            &id("extra"),
-            &id("local"),
-            &id("key"),
-            /*generation*/ 1,
-            &nonce,
-            /*expires_unix_ms*/ 100,
-            /*now_unix_ms*/ 10
-        ),
+        cache.admit(ReplayAdmissionV1 {
+            sender_peer_id: &id("extra"),
+            receiver_peer_id: &id("local"),
+            key_id: &id("key"),
+            generation: 1,
+            nonce: &nonce,
+            expires_unix_ms: 100,
+            now_unix_ms: 10,
+        }),
         Err(ReplayError::CapacityExhausted)
     ));
     assert_eq!(
@@ -166,5 +166,44 @@ fn architecture_capacity_keeps_all_unexpired_nonces() {
         0
     );
     assert_eq!(cache.len(), MAX_FEDERATION_REPLAY_ENTRIES);
+    check_indexes(&cache);
+}
+
+#[test]
+fn legacy_constructor_keeps_full_expiry_cleanup_and_global_capacity() {
+    let mut cache = ReplayCacheV1::new(/*capacity*/ 130).expect("legacy global cache");
+    for slot in 0..130 {
+        admit(&mut cache, "old", slot, /*expiry*/ 20, /*now*/ 10);
+    }
+    admit(
+        &mut cache, "new", /*slot*/ 0, /*expiry*/ 100, /*now*/ 20,
+    );
+    assert_eq!(cache.len(), 1);
+    check_indexes(&cache);
+}
+
+#[test]
+fn partition_limit_never_evicts_a_live_peer_and_leaves_other_capacity_usable() {
+    let mut cache = ReplayCacheV1::with_limits(/*capacity*/ 4, /*per_credential_capacity*/ 2)
+        .expect("partitioned host cache");
+    admit(&mut cache, "first", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10);
+    admit(&mut cache, "first", /*slot*/ 1, /*expiry*/ 100, /*now*/ 10);
+    let extra = nonce("first", /*slot*/ 2);
+    assert_eq!(
+        cache.admit(ReplayAdmissionV1 {
+            sender_peer_id: &id("first"),
+            receiver_peer_id: &id("local"),
+            key_id: &id("key"),
+            generation: 1,
+            nonce: &extra,
+            expires_unix_ms: 100,
+            now_unix_ms: 10,
+        }),
+        Err(ReplayError::CredentialCapacityExhausted),
+    );
+    assert_eq!(cache.len(), 2);
+    admit(&mut cache, "second", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10);
+    admit(&mut cache, "second", /*slot*/ 1, /*expiry*/ 100, /*now*/ 10);
+    assert_eq!(cache.len(), 4);
     check_indexes(&cache);
 }

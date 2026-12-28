@@ -1,0 +1,1540 @@
+{
+  "base": "70a3e2e0e2b420f356541ddfc3d54b96a0debd62",
+  "source_inventory_commit": "39e80cf473ca7e84528ef4437e8b66288bf0d466",
+  "inventory_snapshot": "01bb2e01a01244166baf5cdd86864d0043061693",
+  "donor": "a9d6327fa7f6d7a60a984bd3563ee92de5088e7f",
+  "summary": {
+    "introduced_entries": 39,
+    "source_entries": 38,
+    "families": {
+      "rescue_probe": 1,
+      "client": 13,
+      "credential_compaction": 1,
+      "file_store": 2,
+      "host": 4,
+      "product": 12,
+      "recovery": 5,
+      "replay_index": 1
+    }
+  },
+  "active_paths": [
+    "codex-rs/hepta-memory-federation-wire/src/attempt.rs",
+    "codex-rs/hepta-memory-federation-wire/src/attempt_tests.rs",
+    "codex-rs/hepta-memory-federation-wire/src/codec.rs",
+    "codex-rs/hepta-memory-federation-wire/src/credential.rs",
+    "codex-rs/hepta-memory-federation-wire/src/credential_tests.rs",
+    "codex-rs/hepta-memory-federation-wire/src/lib.rs",
+    "codex-rs/hepta-memory-federation-wire/src/protocol.rs",
+    "codex-rs/hepta-memory-federation-wire/src/replay.rs",
+    "codex-rs/hepta-memory-federation-wire/src/tests.rs",
+    "codex-rs/hepta-memory-federation-wire/src/validation_tests.rs"
+  ],
+  "existing_root_exports": [
+    "attempt::AttemptRegistryError",
+    "attempt::FederationAttemptRegistryV1",
+    "attempt::MAX_FEDERATION_ATTEMPTS",
+    "codec::AUTHENTICATED_FRAME_FORMAT_VERSION_V1",
+    "codec::AUTHENTICATED_FRAME_SCHEMA_V1",
+    "codec::AuthenticatedFrameCodecV1",
+    "codec::FederationCodecError",
+    "codec::MAX_AUTHENTICATED_FRAME_BYTES",
+    "codec::decode_registered_frame_v1",
+    "codec::encode_registered_frame_v1",
+    "codec::registered_codec_v1",
+    "credential::CredentialError",
+    "credential::FEDERATION_MAC_KEY_BYTES",
+    "credential::MAX_FEDERATION_CREDENTIAL_ENTRIES",
+    "credential::PeerCredentialRegistryV1",
+    "credential::PeerCredentialV1",
+    "protocol::AuthenticatedFederationFrameV1",
+    "protocol::AuthenticatedFrontierV1",
+    "protocol::FEDERATION_MAC_BYTES",
+    "protocol::FEDERATION_NONCE_BYTES",
+    "protocol::FederationCancelAckMessageV1",
+    "protocol::FederationCancelMessageV1",
+    "protocol::FederationCancellationDispositionV1",
+    "protocol::FederationCancellationReasonV1",
+    "protocol::FederationNonceV1",
+    "protocol::FederationProtocolError",
+    "protocol::FederationQueryMessageV1",
+    "protocol::FederationResponseMessageV1",
+    "protocol::FederationWireMessageV1",
+    "protocol::MAX_AUTHENTICATED_FRAME_LIFETIME_MS",
+    "protocol::VerifiedFederationFrameV1",
+    "replay::MAX_FEDERATION_REPLAY_ENTRIES",
+    "replay::ReplayAdmissionV1",
+    "replay::ReplayCacheV1",
+    "replay::ReplayError"
+  ],
+  "introduced_files": [
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/rollup-rescue/src/bin/memory_federation_capacity_probe.rs",
+      "baseline_blob": "4ea79603def56fe65296c1301be6c870077f5f63",
+      "family": "rescue_probe",
+      "classification": "qualification_probe",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/admission.rs",
+      "baseline_blob": "b1aa79520c3ba1f3c89267be5036f1aa065d831e",
+      "family": "client",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "admit",
+          "kind": "fn",
+          "line": 20
+        },
+        {
+          "name": "validate_cancellation_ack",
+          "kind": "fn",
+          "line": 122
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/error.rs",
+      "baseline_blob": "a5a48bb2e8bd89677cfc0769e0dcbd901f28bc2f",
+      "family": "client",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "FederationClientError",
+          "kind": "enum",
+          "line": 10
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/lifecycle.rs",
+      "baseline_blob": "b29bfaa38735697a642cc44eb3bf3d5038f0450c",
+      "family": "client",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "open",
+          "kind": "fn",
+          "line": 33
+        },
+        {
+          "name": "local_peer_id",
+          "kind": "fn",
+          "line": 65
+        },
+        {
+          "name": "bind_outbound_credential",
+          "kind": "fn",
+          "line": 69
+        },
+        {
+          "name": "enroll_credential",
+          "kind": "fn",
+          "line": 89
+        },
+        {
+          "name": "rotate_credential",
+          "kind": "fn",
+          "line": 97
+        },
+        {
+          "name": "revoke_credential",
+          "kind": "fn",
+          "line": 105
+        },
+        {
+          "name": "begin_query",
+          "kind": "fn",
+          "line": 117
+        },
+        {
+          "name": "begin_query_with_frame_check",
+          "kind": "fn",
+          "line": 133
+        },
+        {
+          "name": "cancel_query",
+          "kind": "fn",
+          "line": 175
+        },
+        {
+          "name": "into_recovery_store",
+          "kind": "fn",
+          "line": 213
+        },
+        {
+          "name": "seal_outbound",
+          "kind": "fn",
+          "line": 217
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/mod.rs",
+      "baseline_blob": "19e9e2ae7e86decadcf6d305a42a9e763d46509a",
+      "family": "client",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "FederationWireClientV1",
+          "kind": "struct",
+          "line": 35
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/persistence.rs",
+      "baseline_blob": "ac56ca1112d1af83a91dc4be9ebfc27f3bc572c2",
+      "family": "client",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "maintain_expired",
+          "kind": "fn",
+          "line": 24
+        },
+        {
+          "name": "recovery_snapshot",
+          "kind": "fn",
+          "line": 35
+        },
+        {
+          "name": "last_frontier",
+          "kind": "fn",
+          "line": 45
+        },
+        {
+          "name": "clone_recovery",
+          "kind": "fn",
+          "line": 49
+        },
+        {
+          "name": "replace_state",
+          "kind": "fn",
+          "line": 56
+        },
+        {
+          "name": "replace_state_and_replay",
+          "kind": "fn",
+          "line": 65
+        },
+        {
+          "name": "persist_current",
+          "kind": "fn",
+          "line": 88
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/snapshot.rs",
+      "baseline_blob": "66f2c6e4a300a06fa5ae3a2e035bf3329b8fbe62",
+      "family": "client",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "ClientAttemptIdentity",
+          "kind": "struct",
+          "line": 20
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 27
+        },
+        {
+          "name": "ClientAttemptMetadata",
+          "kind": "struct",
+          "line": 41
+        },
+        {
+          "name": "retain_live_attempts",
+          "kind": "fn",
+          "line": 45
+        },
+        {
+          "name": "encode_client_snapshot",
+          "kind": "fn",
+          "line": 72
+        },
+        {
+          "name": "restore_client_snapshot",
+          "kind": "fn",
+          "line": 136
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/snapshot_validation_tests.rs",
+      "baseline_blob": "6ab62b8bb7db9e3518d3d8cdb4cb50461d2543b3",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "valid_pending_and_cancelled_metadata_survive_reopen",
+        "missing_pending_metadata_is_rejected_on_reopen",
+        "metadata_for_an_unknown_attempt_is_rejected_on_reopen",
+        "metadata_expiry_cannot_hide_or_extend_a_live_durable_attempt",
+        "cancelled_metadata_cannot_drop_or_replace_the_durable_cancellation_id",
+        "expired_metadata_cannot_bypass_the_configured_attempt_capacity",
+        "restored_frontier_cannot_exceed_the_persisted_observation_clock",
+        "oversized_outer_snapshot_is_rejected_before_decode",
+        "outer_encoding_rejects_a_snapshot_that_the_bounded_store_cannot_reopen"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/duplex.rs",
+      "baseline_blob": "56c49f46b743ac1f3be70a2d2eb3a61b7d539dc2",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "client_and_server_form_a_correlated_duplex_read_path",
+        "pending_outbound_attempt_survives_client_restart",
+        "cancellation_ack_and_late_terminal_fence_survive_restart"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/frontier.rs",
+      "baseline_blob": "e24b862b267d70a24f854de857096fd425006e65",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "frontier_chain_is_anchored_and_survives_client_restart",
+        "frontier_chain_rejects_unanchored_first_and_wrong_successor"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/mod.rs",
+      "baseline_blob": "21ca773eb2f24333e6cbd6e6d7d927c27b8be012",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/recovery.rs",
+      "baseline_blob": "f2f7ae624231fa612f038ec57f7e8172359987d3",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "failed_store_does_not_advance_live_outbound_state",
+        "failed_inbound_store_can_be_retried_in_same_process_without_replay_poisoning",
+        "failed_inbound_store_can_be_retried_after_restart_without_state_drift",
+        "client_owner_maintenance_is_atomic_and_reconciles_expired_attempt_metadata"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/support.rs",
+      "baseline_blob": "e0bbc53a94b41c29cb8851af9b4ae1c5c889995d",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "NOW",
+          "kind": "const",
+          "line": 8
+        },
+        {
+          "name": "id",
+          "kind": "fn",
+          "line": 10
+        },
+        {
+          "name": "digest",
+          "kind": "fn",
+          "line": 14
+        },
+        {
+          "name": "credential",
+          "kind": "fn",
+          "line": 18
+        },
+        {
+          "name": "bidirectional_credentials",
+          "kind": "fn",
+          "line": 37
+        },
+        {
+          "name": "limits",
+          "kind": "fn",
+          "line": 52
+        },
+        {
+          "name": "open_client",
+          "kind": "fn",
+          "line": 61
+        },
+        {
+          "name": "open_server",
+          "kind": "fn",
+          "line": 84
+        },
+        {
+          "name": "query",
+          "kind": "fn",
+          "line": 106
+        },
+        {
+          "name": "result",
+          "kind": "fn",
+          "line": 117
+        },
+        {
+          "name": "encode_from_b",
+          "kind": "fn",
+          "line": 133
+        },
+        {
+          "name": "response_for_query",
+          "kind": "fn",
+          "line": 156
+        },
+        {
+          "name": "ControlledStore",
+          "kind": "struct",
+          "line": 186
+        },
+        {
+          "name": "fail_next_store",
+          "kind": "fn",
+          "line": 191
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/validation.rs",
+      "baseline_blob": "c6d1e23548de944a166f5eb82bbc1b7bdd1d711d",
+      "family": "client",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "authenticated_unsolicited_response_is_rejected",
+        "cancellation_ack_must_match_exact_durable_cancellation_id",
+        "response_frontier_is_bound_to_sender_and_frame_time",
+        "invalid_mac_precedes_client_staging_and_preserves_valid_response"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/credential_incoming_tests.rs",
+      "baseline_blob": "de25fa797bc9ce1b940f48b953ec4949d668cae2",
+      "family": "credential_compaction",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "rotation_and_revocation_drop_retired_secrets_but_retain_generation_guards",
+        "capacity_failure_preserves_current_trust_and_never_evicts_revocations",
+        "compatibility_helpers_keep_existing_limits_and_strict_revocation_contract"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/file_store.rs",
+      "baseline_blob": "206c6947472731dc322097f7361e93386f07a7c4",
+      "family": "file_store",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "MAX_FEDERATION_SNAPSHOT_BYTES",
+          "kind": "const",
+          "line": 22
+        },
+        {
+          "name": "FileFederationRecoveryStoreV1",
+          "kind": "struct",
+          "line": 32
+        },
+        {
+          "name": "open",
+          "kind": "fn",
+          "line": 43
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/file_store_tests.rs",
+      "baseline_blob": "ff7c6d8f51ff4fcbc2be389e749d5ac398aa1763",
+      "family": "file_store",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "reopen_preserves_the_committed_snapshot",
+        "second_writer_is_fenced_without_deleting_the_lock_inode",
+        "byte_limit_rejection_does_not_replace_the_old_snapshot",
+        "pre_rename_failure_is_retryable_and_keeps_the_prior_snapshot",
+        "ambiguous_commit_poison_fences_stale_retry_until_reopen",
+        "symlink_and_directory_replacement_fail_closed",
+        "incomplete_staging_is_discarded_only_under_the_exclusive_lock",
+        "recovery_process_worker",
+        "real_process_restart_preserves_host_replay_and_cancellation_fences"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host.rs",
+      "baseline_blob": "5dbce11b55673d42e11c3bacfbb5a4ad7704d8cb",
+      "family": "host",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "MAX_FEDERATION_HOST_PEERS",
+          "kind": "const",
+          "line": 30
+        },
+        {
+          "name": "FederationOutboundCredentialV1",
+          "kind": "struct",
+          "line": 34
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 40
+        },
+        {
+          "name": "key_id",
+          "kind": "fn",
+          "line": 46
+        },
+        {
+          "name": "generation",
+          "kind": "fn",
+          "line": 50
+        },
+        {
+          "name": "AdmittedFederationQueryV1",
+          "kind": "struct",
+          "line": 63
+        },
+        {
+          "name": "peer_id",
+          "kind": "fn",
+          "line": 74
+        },
+        {
+          "name": "query",
+          "kind": "fn",
+          "line": 77
+        },
+        {
+          "name": "admitted_unix_ms",
+          "kind": "fn",
+          "line": 81
+        },
+        {
+          "name": "response_expiry_ceiling_unix_ms",
+          "kind": "fn",
+          "line": 85
+        },
+        {
+          "name": "FederationHostQueryResultV1",
+          "kind": "struct",
+          "line": 92
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 99
+        },
+        {
+          "name": "FederationHostAdmissionV1",
+          "kind": "enum",
+          "line": 115
+        },
+        {
+          "name": "FederationWireHostV1",
+          "kind": "struct",
+          "line": 136
+        },
+        {
+          "name": "open",
+          "kind": "fn",
+          "line": 152
+        },
+        {
+          "name": "local_peer_id",
+          "kind": "fn",
+          "line": 187
+        },
+        {
+          "name": "bind_outbound_credential",
+          "kind": "fn",
+          "line": 191
+        },
+        {
+          "name": "enroll_credential",
+          "kind": "fn",
+          "line": 211
+        },
+        {
+          "name": "rotate_credential",
+          "kind": "fn",
+          "line": 220
+        },
+        {
+          "name": "revoke_credential",
+          "kind": "fn",
+          "line": 229
+        },
+        {
+          "name": "admit",
+          "kind": "fn",
+          "line": 241
+        },
+        {
+          "name": "admit_with_reply_check",
+          "kind": "fn",
+          "line": 250
+        },
+        {
+          "name": "complete_query",
+          "kind": "fn",
+          "line": 334
+        },
+        {
+          "name": "complete_query_with_frame_check",
+          "kind": "fn",
+          "line": 343
+        },
+        {
+          "name": "maintain_expired",
+          "kind": "fn",
+          "line": 408
+        },
+        {
+          "name": "recovery_snapshot",
+          "kind": "fn",
+          "line": 420
+        },
+        {
+          "name": "into_recovery_store",
+          "kind": "fn",
+          "line": 426
+        },
+        {
+          "name": "FederationHostError",
+          "kind": "enum",
+          "line": 502
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host_atomicity_tests.rs",
+      "baseline_blob": "9f644d5b1491f2e4005dc36ab106d814c94e909d",
+      "family": "host",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "query_store_failure_leaves_recovery_and_replay_retryable",
+        "cancel_store_failure_does_not_install_a_cancellation_fence",
+        "terminal_store_failure_leaves_pending_attempt_retryable",
+        "invalid_mac_precedes_recovery_staging_and_preserves_original_packet",
+        "owner_maintenance_progresses_after_failed_admission_without_replaying_queries"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host_terminal_tests.rs",
+      "baseline_blob": "64caae789851700039e1fb45e9b4dc781e774d39",
+      "family": "host",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "revoked_request_key_cannot_complete_under_still_current_response_key",
+        "request_key_rotation_fences_old_admission_but_allows_fresh_generation",
+        "response_key_rotation_does_not_revoke_current_request_authority",
+        "token_from_another_host_is_rejected_even_with_matching_pending_query",
+        "expired_request_credential_is_rejected_without_recording_terminal",
+        "reloaded_current_credentials_fence_late_callback_after_host_recovery"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host_tests.rs",
+      "baseline_blob": "c963b26f59428670d127a9094c5f1ed75814b4c3",
+      "family": "host",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "authenticated_transport_identity_and_owner_cut_form_a_vertical_read_path",
+        "secure_transport_peer_must_match_authenticated_frame_sender",
+        "durable_replay_state_survives_host_restart",
+        "cancellation_persisted_before_terminal_fences_late_completion_after_restart",
+        "recovery_snapshot_rejects_clock_rollback_on_restart",
+        "owner_cut_witness_from_another_peer_is_rejected",
+        "durable_state_partitions_replay_and_attempt_capacity_by_peer"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/body.rs",
+      "baseline_blob": "4a377193bb9f142a4d9486d5ba62eaa76d125234",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "encode_query_v2",
+          "kind": "fn",
+          "line": 65
+        },
+        {
+          "name": "decode_query_v2",
+          "kind": "fn",
+          "line": 83
+        },
+        {
+          "name": "encode_response_v2",
+          "kind": "fn",
+          "line": 103
+        },
+        {
+          "name": "decode_response_v2",
+          "kind": "fn",
+          "line": 136
+        },
+        {
+          "name": "validate_response_for_query",
+          "kind": "fn",
+          "line": 175
+        },
+        {
+          "name": "validate_response_shape",
+          "kind": "fn",
+          "line": 191
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/bridge.rs",
+      "baseline_blob": "ad14c132e192243562796bea27af9203983f9699",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "AdmittedFederationProductQueryV1",
+          "kind": "struct",
+          "line": 33
+        },
+        {
+          "name": "query",
+          "kind": "fn",
+          "line": 40
+        },
+        {
+          "name": "transport_peer_id",
+          "kind": "fn",
+          "line": 43
+        },
+        {
+          "name": "FederationProductHostAdmissionV1",
+          "kind": "enum",
+          "line": 48
+        },
+        {
+          "name": "FederationProductHostV1",
+          "kind": "struct",
+          "line": 54
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 68
+        },
+        {
+          "name": "local_peer_id",
+          "kind": "fn",
+          "line": 85
+        },
+        {
+          "name": "profile",
+          "kind": "fn",
+          "line": 89
+        },
+        {
+          "name": "admit",
+          "kind": "fn",
+          "line": 93
+        },
+        {
+          "name": "complete_query",
+          "kind": "fn",
+          "line": 165
+        },
+        {
+          "name": "maintain_expired",
+          "kind": "fn",
+          "line": 213
+        },
+        {
+          "name": "into_wire_host",
+          "kind": "fn",
+          "line": 219
+        },
+        {
+          "name": "FederationProductClientV1",
+          "kind": "struct",
+          "line": 224
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 238
+        },
+        {
+          "name": "profile",
+          "kind": "fn",
+          "line": 255
+        },
+        {
+          "name": "begin_query",
+          "kind": "fn",
+          "line": 259
+        },
+        {
+          "name": "admit_response",
+          "kind": "fn",
+          "line": 292
+        },
+        {
+          "name": "admit_response_for_query",
+          "kind": "fn",
+          "line": 304
+        },
+        {
+          "name": "maintain_expired",
+          "kind": "fn",
+          "line": 383
+        },
+        {
+          "name": "into_wire_client",
+          "kind": "fn",
+          "line": 389
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/context.rs",
+      "baseline_blob": "f31b6ce88cab345dbcbf1db92ea42416df0ec3e7",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "FEDERATION_TRANSPORT_CONTEXT_KEY_BYTES",
+          "kind": "const",
+          "line": 12
+        },
+        {
+          "name": "FederationAuthenticatedTransportV1",
+          "kind": "struct",
+          "line": 30
+        },
+        {
+          "name": "local_peer_id",
+          "kind": "fn",
+          "line": 60
+        },
+        {
+          "name": "peer_id",
+          "kind": "fn",
+          "line": 63
+        },
+        {
+          "name": "transport_profile_id",
+          "kind": "fn",
+          "line": 67
+        },
+        {
+          "name": "channel_binding_digest",
+          "kind": "fn",
+          "line": 71
+        },
+        {
+          "name": "established_unix_ms",
+          "kind": "fn",
+          "line": 75
+        },
+        {
+          "name": "expires_unix_ms",
+          "kind": "fn",
+          "line": 79
+        },
+        {
+          "name": "context_key_id",
+          "kind": "fn",
+          "line": 83
+        },
+        {
+          "name": "context_key_generation",
+          "kind": "fn",
+          "line": 87
+        },
+        {
+          "name": "FederationTransportContextIssuerV1",
+          "kind": "struct",
+          "line": 110
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 119
+        },
+        {
+          "name": "local_peer_id",
+          "kind": "fn",
+          "line": 137
+        },
+        {
+          "name": "transport_profile_id",
+          "kind": "fn",
+          "line": 141
+        },
+        {
+          "name": "verifier",
+          "kind": "fn",
+          "line": 145
+        },
+        {
+          "name": "issue_verified_channel",
+          "kind": "fn",
+          "line": 155
+        },
+        {
+          "name": "FederationTransportContextVerifierV1",
+          "kind": "struct",
+          "line": 209
+        },
+        {
+          "name": "local_peer_id",
+          "kind": "fn",
+          "line": 218
+        },
+        {
+          "name": "transport_profile_id",
+          "kind": "fn",
+          "line": 221
+        },
+        {
+          "name": "require_current_context",
+          "kind": "fn",
+          "line": 225
+        },
+        {
+          "name": "FederationProductProfileV1",
+          "kind": "struct",
+          "line": 314
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 321
+        },
+        {
+          "name": "profile_id",
+          "kind": "fn",
+          "line": 335
+        },
+        {
+          "name": "transport_profile_id",
+          "kind": "fn",
+          "line": 339
+        },
+        {
+          "name": "maximum_packet_bytes",
+          "kind": "fn",
+          "line": 343
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/error.rs",
+      "baseline_blob": "90823cddecffbb5aacc8d9cb25f437911a865ae1",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "FederationProductErrorV1",
+          "kind": "enum",
+          "line": 10
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/mod.rs",
+      "baseline_blob": "7d10dd709d5c1a04219a53bbf9af55d703987ae9",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/packet.rs",
+      "baseline_blob": "5dd1eada2d43dfea018075569ac8775e4eeba7df",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "MAX_FEDERATION_PRODUCT_BODY_BYTES",
+          "kind": "const",
+          "line": 5
+        },
+        {
+          "name": "MAX_FEDERATION_PRODUCT_FRAME_BYTES",
+          "kind": "const",
+          "line": 9
+        },
+        {
+          "name": "MAX_FEDERATION_PRODUCT_PACKET_BYTES",
+          "kind": "const",
+          "line": 10
+        },
+        {
+          "name": "FederationProductPacketV1",
+          "kind": "struct",
+          "line": 18
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 24
+        },
+        {
+          "name": "authenticated_frame",
+          "kind": "fn",
+          "line": 39
+        },
+        {
+          "name": "body",
+          "kind": "fn",
+          "line": 43
+        },
+        {
+          "name": "encode",
+          "kind": "fn",
+          "line": 47
+        },
+        {
+          "name": "decode",
+          "kind": "fn",
+          "line": 67
+        },
+        {
+          "name": "require_profile_packet_bound",
+          "kind": "fn",
+          "line": 96
+        },
+        {
+          "name": "require_body_bound",
+          "kind": "fn",
+          "line": 111
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/transport.rs",
+      "baseline_blob": "a5949204096b6726f11933d03890154bbdbf6e5d",
+      "family": "product",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "FederationProductExchangeResponseV1",
+          "kind": "struct",
+          "line": 21
+        },
+        {
+          "name": "FederationProductExchangeErrorV1",
+          "kind": "enum",
+          "line": 28
+        },
+        {
+          "name": "FederationProductExchangeFutureV1",
+          "kind": "type",
+          "line": 34
+        },
+        {
+          "name": "FederationProductExchangeV1",
+          "kind": "trait",
+          "line": 50
+        },
+        {
+          "name": "FederationProductClockV1",
+          "kind": "trait",
+          "line": 63
+        },
+        {
+          "name": "SystemFederationProductClockV1",
+          "kind": "struct",
+          "line": 68
+        },
+        {
+          "name": "FederationWireTransportV2",
+          "kind": "struct",
+          "line": 84
+        },
+        {
+          "name": "new",
+          "kind": "fn",
+          "line": 97
+        },
+        {
+          "name": "with_clock",
+          "kind": "fn",
+          "line": 106
+        },
+        {
+          "name": "into_inner",
+          "kind": "fn",
+          "line": 113
+        },
+        {
+          "name": "maintain_expired",
+          "kind": "fn",
+          "line": 128
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/transport_contention_tests.rs",
+      "baseline_blob": "c4b12d96d4e646f5ba5654f95496ed30bc2b3985",
+      "family": "product",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "busy_before_preparation_returns_without_dispatch_or_clock_observation",
+        "busy_after_exchange_keeps_pending_intent_and_does_not_blindly_replay",
+        "poisoned_owner_is_rejected_not_reported_as_temporary_backpressure",
+        "dropping_pending_exchange_preserves_the_durable_attempt"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/adapter.rs",
+      "baseline_blob": "7ab6acf6fb5ca62b81cb2f47deea27552b94a82a",
+      "family": "product",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "canonical_transport_adapter_uses_existing_v2_trait_without_parallel_engine",
+        "preparation_crossing_deadline_never_enters_exchange",
+        "preparation_clock_regression_never_enters_exchange",
+        "response_clock_must_not_regress_below_dispatch_observation",
+        "terminal_persistence_crossing_deadline_does_not_expose_evidence",
+        "terminal_persistence_crossing_response_expiry_does_not_expose_evidence",
+        "wrong_attempt_response_is_rejected_before_its_terminal_state_is_consumed",
+        "expired_response_body_is_rejected_while_its_frame_is_still_current",
+        "wrapped_client_can_reclaim_expired_attempts_without_any_exchange"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/atomicity.rs",
+      "baseline_blob": "71a7099af72c7b51c1d87f64e9bef87171af0ccf",
+      "family": "product",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "query_body_tamper_is_rejected_before_server_replay_is_committed",
+        "response_body_tamper_is_rejected_before_client_terminal_state_is_committed",
+        "transport_profile_mismatch_fails_before_wire_admission",
+        "expired_owner_response_does_not_commit_terminal_state",
+        "outgoing_query_profile_rejection_does_not_commit_pending_state",
+        "outgoing_response_profile_rejection_does_not_commit_terminal_state",
+        "oversized_cancel_reply_preserves_replay_and_cancellation_state"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/horizon.rs",
+      "baseline_blob": "42df1663f04b37c144ebee762f1360ec712c7d92",
+      "family": "product",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "query_exceeding_signing_horizon_preserves_durable_state",
+        "response_exceeding_signing_horizon_preserves_durable_state",
+        "response_at_signing_horizon_is_accepted_end_to_end",
+        "query_at_signing_horizon_is_accepted_by_host"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/mod.rs",
+      "baseline_blob": "f7f19ea34de2a9ad1157174a54cba5fb9fc4c8b3",
+      "family": "product",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "canonical_product_body_encoding_is_stable",
+        "transport_context_from_untrusted_issuer_is_rejected_before_replay_commit",
+        "transport_context_for_another_local_host_is_rejected_before_replay_commit",
+        "canonical_v2_query_and_response_cross_the_authenticated_product_bridge"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery.rs",
+      "baseline_blob": "35e016270c7acf88e70ad72f6c3c629b55c6573b",
+      "family": "recovery",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "MAX_FEDERATION_RECOVERY_BYTES",
+          "kind": "const",
+          "line": 17
+        },
+        {
+          "name": "FEDERATION_RECOVERY_CLEANUP_BATCH",
+          "kind": "const",
+          "line": 20
+        },
+        {
+          "name": "FederationRecoveryLimitsV1",
+          "kind": "struct",
+          "line": 32
+        },
+        {
+          "name": "validate",
+          "kind": "fn",
+          "line": 40
+        },
+        {
+          "name": "DurableFederationStateV1",
+          "kind": "struct",
+          "line": 91
+        },
+        {
+          "name": "empty",
+          "kind": "fn",
+          "line": 106
+        },
+        {
+          "name": "restore_with_persisted_clock",
+          "kind": "fn",
+          "line": 127
+        },
+        {
+          "name": "snapshot_bytes",
+          "kind": "fn",
+          "line": 258
+        },
+        {
+          "name": "preflight_frame",
+          "kind": "fn",
+          "line": 295
+        },
+        {
+          "name": "record_verified_frame",
+          "kind": "fn",
+          "line": 334
+        },
+        {
+          "name": "begin_attempt",
+          "kind": "fn",
+          "line": 370
+        },
+        {
+          "name": "observe_terminal",
+          "kind": "fn",
+          "line": 415
+        },
+        {
+          "name": "observe_cancel",
+          "kind": "fn",
+          "line": 456
+        },
+        {
+          "name": "is_cancelled",
+          "kind": "fn",
+          "line": 531
+        },
+        {
+          "name": "last_observed_unix_ms",
+          "kind": "fn",
+          "line": 542
+        },
+        {
+          "name": "replay_len",
+          "kind": "fn",
+          "line": 546
+        },
+        {
+          "name": "attempt_len",
+          "kind": "fn",
+          "line": 550
+        },
+        {
+          "name": "FederationRecoveryStoreV1",
+          "kind": "trait",
+          "line": 597
+        },
+        {
+          "name": "InMemoryFederationRecoveryStoreV1",
+          "kind": "struct",
+          "line": 603
+        },
+        {
+          "name": "from_snapshot",
+          "kind": "fn",
+          "line": 608
+        },
+        {
+          "name": "snapshot",
+          "kind": "fn",
+          "line": 613
+        },
+        {
+          "name": "FederationRecoveryError",
+          "kind": "enum",
+          "line": 833
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_client.rs",
+      "baseline_blob": "de99c6486149467bb46285a6c76e65c18b6dbbae",
+      "family": "recovery",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "ClientAttemptRecordRef",
+          "kind": "struct",
+          "line": 9
+        },
+        {
+          "name": "restore",
+          "kind": "fn",
+          "line": 18
+        },
+        {
+          "name": "client_attempts",
+          "kind": "fn",
+          "line": 27
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_index.rs",
+      "baseline_blob": "02ecb2eaa658d1cc241238dddcb547eb2a49548e",
+      "family": "recovery",
+      "classification": "unique_unrooted_module",
+      "previously_reachable": false,
+      "public_declarations": [
+        {
+          "name": "stage_at",
+          "kind": "fn",
+          "line": 13
+        },
+        {
+          "name": "stage_maintenance_at",
+          "kind": "fn",
+          "line": 16
+        },
+        {
+          "name": "purge_expired",
+          "kind": "fn",
+          "line": 36
+        },
+        {
+          "name": "purge_expired_bounded",
+          "kind": "fn",
+          "line": 43
+        },
+        {
+          "name": "remove_attempt",
+          "kind": "fn",
+          "line": 81
+        },
+        {
+          "name": "rebuild_indexes",
+          "kind": "fn",
+          "line": 89
+        }
+      ],
+      "tests": []
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_index_tests.rs",
+      "baseline_blob": "363b561564b137ad4f26e4147502d6ef40a8f301",
+      "family": "recovery",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "shared_cleanup_budget_preserves_live_cancellation_through_restart",
+        "staged_clone_never_installs_a_transition_in_the_live_owner",
+        "restoration_rebuilds_derived_indexes_without_changing_wire_snapshot",
+        "expired_cancel_removes_the_corresponding_index_and_partition_count",
+        "record_cannot_bypass_capacity_expiry_or_duplicate_checks"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_validation_tests.rs",
+      "baseline_blob": "21e82c32772877f6fad90b005f5c25ccfd92f3dd",
+      "family": "recovery",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "invalid_begin_is_rejected_instead_of_silently_dropping_a_cancelled_attempt",
+        "expired_records_still_require_valid_semantics",
+        "cancellation_cannot_predate_begin_or_exceed_the_snapshot_clock",
+        "terminal_timestamps_are_checked_even_after_expiry",
+        "zero_query_digest_is_not_hidden_by_expiration",
+        "valid_expired_cancellation_is_collected",
+        "host_profiles_cannot_widen_recovery_architecture_limits"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/replay_index_tests.rs",
+      "baseline_blob": "3853af847d277c047c7f1423d629313b785f93bd",
+      "family": "replay_index",
+      "classification": "unregistered_regression",
+      "previously_reachable": false,
+      "public_declarations": [],
+      "tests": [
+        "bounded_cleanup_reclaims_only_expired_entries_and_exact_partition_counts",
+        "admission_cleanup_is_bounded_and_does_not_scan_away_the_whole_backlog",
+        "cloned_transaction_and_zero_budget_do_not_drop_live_fences",
+        "architecture_capacity_keeps_all_unexpired_nonces"
+      ]
+    }
+  ],
+  "api_conflicts": [
+    {
+      "component": "protocol",
+      "missing": [
+        "authenticate before replay",
+        "opaque admission.consume replay",
+        "verified frame immutable getters"
+      ],
+      "preserve": [
+        "verify signature",
+        "MAC bytes and domains",
+        "directional current credential and lifetime checks"
+      ]
+    },
+    {
+      "component": "replay",
+      "missing": [
+        "FederationReplayKeyV1",
+        "with_limits",
+        "clone for staged transactions",
+        "bounded indexed expiry",
+        "per-credential counts",
+        "monotonic observation"
+      ],
+      "preserve": [
+        "ReplayAdmissionV1 argument",
+        "new capacity behavior",
+        "MAX_FEDERATION_REPLAY_ENTRIES=16384",
+        "unexpired nonces never evicted"
+      ]
+    },
+    {
+      "component": "credential",
+      "conflict": "Current V1 tests require idempotent revoke, per-generation metadata, full-capacity rotation refusal; incoming tests require compact generation floors, explicit idempotent method and full-capacity rotation success. These are different contracts.",
+      "decision": "Preserve V1. Add a separate named version for compact registry semantics and wire explicit consumers; do not replace old tests or downgrade generation fences."
+    },
+    {
+      "component": "dependencies",
+      "missing": [
+        "serde",
+        "serde_json",
+        "codex-hepta-memory-federation (product bridge)"
+      ],
+      "cycle_check": "memory-federation depends only on types; no hepta-memory change needed"
+    },
+    {
+      "component": "product_transport",
+      "current_caller": "implements existing codex_hepta_memory_federation::FederationTransportV2",
+      "qualification_boundary": "selected real secure-channel implementation must provision context issuer/verifier; fixtures are not deployment authority"
+    }
+  ],
+  "validation": {
+    "native": "pending: local toolchain absent",
+    "stages": [
+      "compatible authentication/replay primitives plus durable host/client/file-store and registered existing regressions",
+      "product packet/bridge and actual existing V2 transport fixture",
+      "explicit versioned compact credentials with preserved V1 tests",
+      "rescue probe needs intentional Cargo/Bazel target and native qualification before active claim"
+    ]
+  },
+  "phase_one": {
+    "literal_reachable_introduced_paths": [
+      "codex-rs/hepta-memory-federation-wire/src/client/admission.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/error.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/lifecycle.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/mod.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/persistence.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/snapshot.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client/snapshot_validation_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/duplex.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/frontier.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/mod.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/recovery.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/support.rs",
+      "codex-rs/hepta-memory-federation-wire/src/client_tests/validation.rs",
+      "codex-rs/hepta-memory-federation-wire/src/file_store.rs",
+      "codex-rs/hepta-memory-federation-wire/src/file_store_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host_atomicity_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host_terminal_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/host_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_client.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_index.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_index_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/recovery_validation_tests.rs",
+      "codex-rs/hepta-memory-federation-wire/src/replay_index_tests.rs"
+    ],
+    "previous_compatibility_tests_preserved": true,
+    "original_replay_key_function": "byte-identical",
+    "dependencies_added": [
+      "serde",
+      "serde_json"
+    ],
+    "native_status": "pending"
+  }
+}
