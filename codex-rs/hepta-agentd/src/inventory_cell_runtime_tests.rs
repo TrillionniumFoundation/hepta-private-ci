@@ -461,7 +461,7 @@ async fn inventory_readout_uses_parameter_values_even_when_owner_fact_is_differe
 
 #[tokio::test]
 async fn inventory_release_restart_requires_selection_and_control_rechecks_lifecycle_after_read() {
-    let fixture = ControlFixture::new().await;
+    let mut fixture = ControlFixture::new().await;
     let data = OriginalData::read();
     data.import(&fixture).await;
     let owner = snapshot(&fixture).await;
@@ -483,8 +483,8 @@ async fn inventory_release_restart_requires_selection_and_control_rechecks_lifec
         .inventory_cell_snapshot(
             /*after*/ None, /*expected_owner_cut*/ None, /*limit*/ 2,
         )
-        .await
-        .unwrap();
+        .await;
+    let first = fixture.observe_control_failure(first).await.unwrap();
     assert_eq!(first.owner_cut_digest, owner.owner_cut_digest());
     assert!(first.next_after.is_some());
     assert!(
@@ -736,7 +736,7 @@ async fn inventory_cell_dependencies_invalidate_whole_changed_model_but_preserve
 
 #[tokio::test]
 async fn inventory_cell_dependency_withdrawal_preserves_other_cell_and_fences_republication() {
-    let fixture = ControlFixture::new().await;
+    let mut fixture = ControlFixture::new().await;
     let data = OriginalData::read();
     data.import(&fixture).await;
     let owner = snapshot(&fixture).await;
@@ -763,16 +763,9 @@ async fn inventory_cell_dependency_withdrawal_preserves_other_cell_and_fences_re
         /*entity*/ 0,
         /*workflow*/ 3,
     );
-    assert_eq!(
-        fixture
-            .client
-            .inventory_cell_read(request(&after))
-            .await
-            .unwrap()
-            .result
-            .status,
-        MemoryReadStatusV1::Ok
-    );
+    let live_read = fixture.client.inventory_cell_read(request(&after)).await;
+    let live_read = fixture.observe_control_failure(live_read).await.unwrap();
+    assert_eq!(live_read.result.status, MemoryReadStatusV1::Ok);
     resolver.set(
         MemoryOperationV1::Semantic,
         /*entity*/ 0,

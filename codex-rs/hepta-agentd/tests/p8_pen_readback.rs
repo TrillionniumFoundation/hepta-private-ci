@@ -23,22 +23,22 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
-#[allow(
-    dead_code,
-    reason = "register a test consumer without starting a daemon"
-)]
-#[path = "support/fleet.rs"]
-mod fleet;
 #[allow(dead_code, reason = "only local test owners are used")]
 #[path = "../src/native_terminal_owners_test_support.rs"]
 mod owners;
 #[allow(dead_code, reason = "the caller uses the public Replay host")]
 #[path = "../src/hcsn_pen_runtime_test_support.rs"]
 mod pen;
+#[allow(
+    dead_code,
+    reason = "register a test consumer without starting a daemon"
+)]
+mod support;
 
 use owners as authbus_ingress;
 use owners::TestResult;
 use owners::digest;
+use support::fleet;
 
 const SIZE: usize = 10_664;
 

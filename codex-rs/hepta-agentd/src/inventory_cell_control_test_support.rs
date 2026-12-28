@@ -196,6 +196,34 @@ impl ControlFixture {
         CognitiveAccess::agent_private(self.state.identity().agent_id.clone())
     }
 
+    /// Retain the original failed request while allowing a bounded observation
+    /// of the already-running server's existing failure-only phase diagnostic.
+    /// Successful requests do not cancel, join, or issue another request.
+    pub(crate) async fn observe_control_failure<T>(
+        &mut self,
+        result: Result<T, crate::AgentdError>,
+    ) -> Result<T, crate::AgentdError> {
+        if result.is_err() {
+            self.cancellation.cancel();
+            if let Some(mut control) = self.control.take() {
+                match tokio::time::timeout(std::time::Duration::from_secs(/*secs*/ 2), &mut control)
+                    .await
+                {
+                    Ok(outcome) => {
+                        eprintln!("inventory fixture server after failed request: {outcome:?}");
+                    }
+                    Err(_) => {
+                        control.abort();
+                        eprintln!(
+                            "inventory fixture server observation expired; abort requested; original request error retained"
+                        );
+                    }
+                }
+            }
+        }
+        result
+    }
+
     pub(crate) async fn finish(mut self) {
         self.cancellation.cancel();
         self.control

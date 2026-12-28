@@ -38,8 +38,6 @@ use tokio_util::sync::CancellationToken;
 mod cell;
 #[path = "support/native_capture_effect.rs"]
 mod effect;
-#[path = "support/fleet.rs"]
-mod fleet;
 #[allow(
     dead_code,
     reason = "the shared test issuer uses the clock from this module"
@@ -48,10 +46,12 @@ mod fleet;
 mod owners;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication;
+mod support;
 
 use cell::digest;
 use cell::id;
 use owners::TestResult;
+use support::fleet;
 
 // Owner fixture time is separate from the Unix clock of Memory and FinalUse.
 const OWNER_TIME: u64 = 50;

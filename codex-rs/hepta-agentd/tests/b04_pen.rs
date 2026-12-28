@@ -34,19 +34,19 @@ use tokio_util::sync::CancellationToken;
 
 #[path = "support/native_capture_effect.rs"]
 mod effect;
-#[path = "support/fleet.rs"]
-mod fleet;
 #[allow(dead_code, reason = "only the artifact owner and clock are needed")]
 #[path = "../src/native_terminal_owners_test_support.rs"]
 mod owners;
 #[allow(dead_code, reason = "the caller uses the public Replay host directly")]
 #[path = "../src/hcsn_pen_runtime_test_support.rs"]
 mod pen;
+mod support;
 
 // The publication helper uses this namespace only for the native millisecond clock.
 use owners as authbus_ingress;
 use owners::TestResult;
 use owners::digest;
+use support::fleet;
 
 fn id(name: &str) -> StableId {
     owners::id(name).expect("fixture ID")
