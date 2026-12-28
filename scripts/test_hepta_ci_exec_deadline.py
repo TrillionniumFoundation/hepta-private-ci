@@ -90,6 +90,9 @@ class CommandDeadlineTests(unittest.TestCase):
         self.assertGreater(int(namespace_pid), 0)
         proc_pid = int(initial_stat.split(" ", 1)[0])
         starttime = initial_stat.rsplit(")", 1)[1].split()[19]
+        self.assert_descendant_stopped(proc_pid, starttime)
+
+    def assert_descendant_stopped(self, proc_pid: int, starttime: str) -> None:
         # The mounted procfs may expose a different PID namespace. Observe the
         # child's own procfs identity and never mistake a reused PID for it.
         # An orphan may briefly remain a zombie until init reaps it. It must no
