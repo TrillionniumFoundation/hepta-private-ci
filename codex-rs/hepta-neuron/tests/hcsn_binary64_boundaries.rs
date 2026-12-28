@@ -75,7 +75,9 @@ fn compare(head: &HcsnShadowReadoutV1, origin: FeatureOrigin, values: [f64; 7], 
     if expected.is_finite() {
         assert_eq!(
             actual
-                .unwrap_or_else(|error| panic!("finite reference prediction was rejected: {error:?}"))
+                .unwrap_or_else(|error| panic!(
+                    "finite reference prediction was rejected: {error:?}"
+                ))
                 .to_bits(),
             expected.to_bits(),
         );
