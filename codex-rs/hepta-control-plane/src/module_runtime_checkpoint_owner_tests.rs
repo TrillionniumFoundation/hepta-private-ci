@@ -83,9 +83,7 @@ fn promote(
         .expect("promote with the required original-owner evidence");
 }
 
-fn rehash(
-    mut checkpoint: RuntimeModuleRegistryCheckpointV1,
-) -> RuntimeModuleRegistryCheckpointV1 {
+fn rehash(mut checkpoint: RuntimeModuleRegistryCheckpointV1) -> RuntimeModuleRegistryCheckpointV1 {
     checkpoint.checkpoint_digest = checkpoint_digest(&checkpoint);
     checkpoint
 }
@@ -326,7 +324,11 @@ fn compacted_grandparent_does_not_prevent_selected_or_pending_restore() {
     registry
         .register_candidate(fourth.clone())
         .expect("pending candidate referencing the retained older payload");
-    assert!(registry.record(&first.module_id, first.generation).is_none());
+    assert!(
+        registry
+            .record(&first.module_id, first.generation)
+            .is_none()
+    );
     assert!(
         registry
             .record(&second.module_id, second.generation)

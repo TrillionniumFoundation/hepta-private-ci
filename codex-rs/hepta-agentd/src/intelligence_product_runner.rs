@@ -74,7 +74,6 @@ impl CellPreparationV1 {
     }
 }
 
-
 pub(super) struct AgentdPreparationModeV1 {
     pub(super) evaluation: AgentdEvaluationModeV1,
     pub(super) prompt_delivery: Option<crate::AgentdIntelligencePromptDeliveryV1>,
@@ -275,8 +274,14 @@ impl AgentdIntelligenceProductRunnerV1 {
                 #[cfg(unix)]
                 checkpointed_custody: None,
             },
-            CellPreparationV1 { stage: cell, expected_scopes, selected_evaluation, predecision: None },
-        ).await
+            CellPreparationV1 {
+                stage: cell,
+                expected_scopes,
+                selected_evaluation,
+                predecision: None,
+            },
+        )
+        .await
     }
 
     async fn prepare_cell_for_run_start_with_mode(
@@ -290,15 +295,17 @@ impl AgentdIntelligenceProductRunnerV1 {
         cell.validate(record, &request, &inputs)?;
         let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)
             .inspect_err(|_| self.telemetry.record_run_identity_rejection())?;
-        let (outcome, policy) = self.prepare_with_run_fence_and_cell(
-            request,
-            inputs,
-            record.snapshot.generation,
-            record.snapshot.fence_digest.to_string(),
-            Some(original),
-            mode,
-            Some(cell),
-        ).await?;
+        let (outcome, policy) = self
+            .prepare_with_run_fence_and_cell(
+                request,
+                inputs,
+                record.snapshot.generation,
+                record.snapshot.fence_digest.to_string(),
+                Some(original),
+                mode,
+                Some(cell),
+            )
+            .await?;
         let policy = policy.ok_or(AgentdIntelligenceProductError::MissingCellPolicy)?;
         Ok(AgentdPreparedCellRunV1 {
             outcome,
@@ -328,22 +335,27 @@ impl AgentdIntelligenceProductRunnerV1 {
                 crate::AgentdError::Invalid(format!("physical prompt: {error}"))
             })?;
         }
-        let completed = self.prepare_cell_for_run_start_with_mode(
-            record, request, inputs,
-            AgentdPreparationModeV1 {
-                evaluation: AgentdEvaluationModeV1::Product(Box::new(product)),
-                prompt_delivery: prompt,
-                writer_custody: context.writer_custody(),
-                original_deadline: Some(original_deadline.min(context.deadline())),
-                #[cfg(any(unix, test))]
-                objective_publication: None,
-                #[cfg(unix)]
-                checkpointed_custody: None,
-            },
-            cell,
-        ).await.map_err(|error| {
-            crate::AgentdError::Protocol(format!("canonical Cell preparation failed: {error}"))
-        })?;
+        let completed = self
+            .prepare_cell_for_run_start_with_mode(
+                record,
+                request,
+                inputs,
+                AgentdPreparationModeV1 {
+                    evaluation: AgentdEvaluationModeV1::Product(Box::new(product)),
+                    prompt_delivery: prompt,
+                    writer_custody: context.writer_custody(),
+                    original_deadline: Some(original_deadline.min(context.deadline())),
+                    #[cfg(any(unix, test))]
+                    objective_publication: None,
+                    #[cfg(unix)]
+                    checkpointed_custody: None,
+                },
+                cell,
+            )
+            .await
+            .map_err(|error| {
+                crate::AgentdError::Protocol(format!("canonical Cell preparation failed: {error}"))
+            })?;
         context.require_record(record)?;
         Ok(completed)
     }

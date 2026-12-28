@@ -1,5 +1,4 @@
 use super::*;
-use futures::FutureExt;
 use crate::session::TurnInput;
 use crate::session::tests::attach_in_memory_thread_store;
 use crate::session::tests::make_session_and_context_with_rx;
@@ -8,6 +7,7 @@ use crate::tasks::SessionTask;
 use crate::tasks::SessionTaskResult;
 use codex_protocol::protocol::AgentStatus;
 use codex_protocol::protocol::Submission;
+use futures::FutureExt;
 use std::pin::Pin;
 use std::task::Poll;
 use tokio::sync::Notify;

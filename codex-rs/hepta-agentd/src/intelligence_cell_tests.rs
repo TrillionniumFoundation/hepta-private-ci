@@ -42,8 +42,7 @@ async fn committed_cell_changes_consumed_policy_and_cold_replay_does_not_dispatc
             &value.owners,
             value.request.snapshot.revocation_frontier_digest(),
         );
-        let runner = fixture_runner(authority, authority_verifier())
-            .expect("runner");
+        let runner = fixture_runner(authority, authority_verifier()).expect("runner");
         let cell = stage(
             directory.path(),
             &value,
@@ -322,8 +321,7 @@ async fn checked_scope_cannot_switch_before_committed_output_consumption() {
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        fixture_runner(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     let record = live_record(&value);
     let result = runner
         .prepare_cell_for_run_start(
@@ -461,8 +459,7 @@ async fn cell_policy_consumes_profile_forced_slow_path() {
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        fixture_runner(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     let control = Arc::new(Mutex::new(ControlState::default()));
     control.lock().expect("control").risk_rule = Some(CanonicalRiskRuleV1::AlwaysSlowPath);
     let cell = stage(
@@ -551,69 +548,97 @@ mod physical;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn committed_cell_retains_current_product_qualification_in_the_shared_runner() {
-    let (value, trust, product) = product_qualified::qualified_fixture(
-        signed::signed_fixture().0, generation(/*value*/ 7),
-    );
+    let (value, trust, product) =
+        product_qualified::qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
     let expected_qualification = product.qualification.clone();
     let directory = authority_test_directory().expect("private authority directory");
     let authority = directory.path().join("authority.json");
     write_authority_file(
-        &authority, &value.owners, value.request.snapshot.revocation_frontier_digest(),
+        &authority,
+        &value.owners,
+        value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = fixture_runner(authority, authority_verifier()).expect("runner")
-        .with_evaluation_trust(trust).expect("activated product evaluator");
+    let runner = fixture_runner(authority, authority_verifier())
+        .expect("runner")
+        .with_evaluation_trust(trust)
+        .expect("activated product evaluator");
     let record = live_record(&value);
     let original = crate::intelligence_run_start::RunStartProvenance::from_record(&record)
         .expect("original durable fixture");
     let entered = crate::intelligence_run_start::wall_clock_micros().expect("original clock");
-    let remaining = original.remaining_budget_at(entered, value.request.budget.total_micros)
+    let remaining = original
+        .remaining_budget_at(entered, value.request.budget.total_micros)
         .expect("original remaining budget");
     let context = crate::AgentdIntelligenceInvocationContextV1::from_window(
-        record.clone(), original, entered,
-        Instant::now() + Duration::from_micros(remaining), /*writer*/ None,
-    ).expect("retained invocation window");
+        record.clone(),
+        original,
+        entered,
+        Instant::now() + Duration::from_micros(remaining),
+        /*writer*/ None,
+    )
+    .expect("retained invocation window");
     let checkpoints = Arc::new(Mutex::new(Vec::new()));
     let cell = stage(
-        directory.path(), &value, /*observation*/ 3,
-        Arc::new(Mutex::new(ControlState::default())), Arc::clone(&checkpoints),
+        directory.path(),
+        &value,
+        /*observation*/ 3,
+        Arc::new(Mutex::new(ControlState::default())),
+        Arc::clone(&checkpoints),
     );
     let expected_scopes = crate::AgentdCanonicalCellScopesV1::Single(cell.scope().clone());
-    let completed = runner.prepare_product_qualified_cell_for_run_start(
-        &record, value.request, value.inputs, product, /*prompt*/ None, &context,
-        context.deadline(),
-        CellPreparationV1 {
-            stage: crate::AgentdCanonicalCellStageV3::Single(
-                crate::AgentdCanonicalCellStageV2::Sparse(cell),
-            ),
-            expected_scopes,
-            selected_evaluation: None,
-            predecision: Some(super::super::CellPredecisionV1 {
-                capture: None,
-                prediction: None,
-                context: context.clone(),
-                deadline: context.deadline(),
-            }),
-        },
-    ).await.expect("committed Cell with published product qualification");
+    let completed = runner
+        .prepare_product_qualified_cell_for_run_start(
+            &record,
+            value.request,
+            value.inputs,
+            product,
+            /*prompt*/ None,
+            &context,
+            context.deadline(),
+            CellPreparationV1 {
+                stage: crate::AgentdCanonicalCellStageV3::Single(
+                    crate::AgentdCanonicalCellStageV2::Sparse(cell),
+                ),
+                expected_scopes,
+                selected_evaluation: None,
+                predecision: Some(super::super::CellPredecisionV1 {
+                    capture: None,
+                    prediction: None,
+                    context: context.clone(),
+                    deadline: context.deadline(),
+                }),
+            },
+        )
+        .await
+        .expect("committed Cell with published product qualification");
     assert_eq!(checkpoints.lock().expect("checkpoints").len(), 1);
-    let observation = completed.observation.as_ref().expect("actual Cell predecision boundary");
+    let observation = completed
+        .observation
+        .as_ref()
+        .expect("actual Cell predecision boundary");
     assert!(observation.input.is_none());
     assert!(observation.semantic.is_none());
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = completed.outcome else {
         panic!("actual Cell and current product qualification must both reach Ready");
     };
-    assert_eq!(prepared.consumed_product_qualification(), Some(&expected_qualification));
-    prepared.require_run_start(&record).expect("same original RunStart");
-    assert_eq!(prepared.run_snapshot().deadline_ms, record.admission.deadline_unix_micros.div_ceil(1_000));
+    assert_eq!(
+        prepared.consumed_product_qualification(),
+        Some(&expected_qualification)
+    );
+    prepared
+        .require_run_start(&record)
+        .expect("same original RunStart");
+    assert_eq!(
+        prepared.run_snapshot().deadline_ms,
+        record.admission.deadline_unix_micros.div_ceil(1_000)
+    );
     assert!(!prepared.envelope.authority.grants_any());
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn committed_cell_cannot_restart_expired_preparation_window() {
-    let (value, trust, product) = product_qualified::qualified_fixture(
-        signed::signed_fixture().0,
-        generation(/*value*/ 7),
-    );
+    let (value, trust, product) =
+        product_qualified::qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
     let directory = authority_test_directory().expect("private authority directory");
     let authority = directory.path().join("authority.json");
     write_authority_file(
@@ -671,7 +696,9 @@ async fn committed_cell_cannot_restart_expired_preparation_window() {
         )
         .await;
     assert!(matches!(result, Err(crate::AgentdError::Protocol(_))));
-    context.require_record(&record).expect("original context remains live");
+    context
+        .require_record(&record)
+        .expect("original context remains live");
     assert_eq!(control.lock().expect("control").executions, 0);
     assert!(checkpoints.lock().expect("checkpoints").is_empty());
     assert_eq!(Arc::strong_count(&writer), 2);

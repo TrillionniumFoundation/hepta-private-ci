@@ -1418,10 +1418,10 @@ pub use result_retention::ProductEvaluationRetentionPolicyV2;
 pub use result_retention::RetainedProductEvaluationV2;
 pub use result_retention::RetainedProductTemporalEvaluationV2;
 
-#[path = "product_runner_qualification_prepare.rs"]
-mod qualification_prepare;
 #[path = "product_runner_qualification_codec.rs"]
 mod qualification_codec;
+#[path = "product_runner_qualification_prepare.rs"]
+mod qualification_prepare;
 #[path = "product_runner_qualification_publication.rs"]
 mod qualification_publication;
 pub use qualification_publication::ProductQualificationCurrentTimingV1;

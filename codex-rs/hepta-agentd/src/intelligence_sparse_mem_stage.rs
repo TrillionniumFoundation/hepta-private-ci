@@ -64,7 +64,12 @@ where
         template: CalibratedDecisionRequestV1,
         execution: crate::AgentdCellStageExecutionV1,
     ) -> Result<AgentdSparseMemStageCompletionV1, CanonicalPortFailureV1> {
-        self.complete_in_worker_v2(input, template, execution, crate::AgentdCellPolicyStateBindingV2::Committed)
+        self.complete_in_worker_v2(
+            input,
+            template,
+            execution,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     fn complete_in_worker_v2(
@@ -100,8 +105,11 @@ where
                 .require_sparse_mem_readset_current(&self.read_use.query, &features.readset)
                 .map_err(cell_failure)?;
             window.observe((self.clock)())?;
-            let required_state = policy_state.required_state(features.state_digest, features.feature_snapshot_digest)?;
-            let policy = self.scorer.score_committed_v2(&features, template, policy_state)?;
+            let required_state = policy_state
+                .required_state(features.state_digest, features.feature_snapshot_digest)?;
+            let policy = self
+                .scorer
+                .score_committed_v2(&features, template, policy_state)?;
             window.observe((self.clock)())?;
 
             let mut identity = policy.request.clone();

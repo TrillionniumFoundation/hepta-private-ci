@@ -269,14 +269,15 @@ fn receipt_rejects_generation_rewind_and_baseline_drift() {
 
 #[test]
 fn signing_payload_binds_predecessor_candidate_and_longitudinal_policy_qualified_v2() {
-    let first = selection_signing_payload_v2(&receipt()).unwrap_or_else(|error| panic!("payload: {error:?}"));
+    let first = selection_signing_payload_v2(&receipt())
+        .unwrap_or_else(|error| panic!("payload: {error:?}"));
     let mut changed = receipt();
     changed.predecessor_artifact_digest = digest("other-baseline");
     changed.no_change_baseline_digest = changed.predecessor_artifact_digest;
-    let second = selection_signing_payload_v2(&changed).unwrap_or_else(|error| panic!("payload: {error:?}"));
+    let second =
+        selection_signing_payload_v2(&changed).unwrap_or_else(|error| panic!("payload: {error:?}"));
     assert_ne!(first, second);
 }
-
 
 #[test]
 fn receipt_rejects_generation_rewind_and_baseline_drift_qualified_v2() {

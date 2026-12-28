@@ -121,10 +121,8 @@ impl LearningArtifactOwnerHost {
         // Revalidate and resync their exact records before deciding which
         // original operations still fence this separate transaction protocol.
         let pending = self.recovery_required_operations()?;
-        let pending =
-            self.reconcile_retired_operations(pending, withdrawals, head.binding, now)?;
-        let pending =
-            self.reconcile_current_closures(pending, withdrawals, head.binding, now)?;
+        let pending = self.reconcile_retired_operations(pending, withdrawals, head.binding, now)?;
+        let pending = self.reconcile_current_closures(pending, withdrawals, head.binding, now)?;
         let pending =
             self.reconcile_withdrawn_current_closures(pending, withdrawals, head.binding, now)?;
         if let Some(pending) = pending.first() {

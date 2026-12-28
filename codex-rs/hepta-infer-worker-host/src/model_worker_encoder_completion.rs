@@ -6,9 +6,9 @@
 use std::error::Error as StdError;
 use std::fmt;
 
-use codex_hepta_neuron::SharedFeatureBatchV1;
 use codex_hepta_ndu::GenerationCompletionEvidenceV1;
 use codex_hepta_ndu::GenerationExecutionDecisionV1;
+use codex_hepta_neuron::SharedFeatureBatchV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;

@@ -75,7 +75,9 @@ impl HistoryCase {
     ) -> RetentionResult<HistoricalProductEvaluationInputsV1> {
         runner.recover_historical_retained_inputs_v1(
             ProductInputRetentionStorageV1 {
-                file: self.files.open("inputs")
+                file: self
+                    .files
+                    .open("inputs")
                     .map_err(|error| ProductInputRetentionErrorV1::Io(error.kind()))?,
                 authority: self.witness.clone(),
             },
@@ -94,7 +96,9 @@ impl HistoryCase {
     ) -> RetentionResult<HistoryEvaluation> {
         runner.recover_historical_retained_evaluation_v2(
             ProductInputRetentionStorageV1 {
-                file: self.files.open("evaluation")
+                file: self
+                    .files
+                    .open("evaluation")
                     .map_err(|error| ProductInputRetentionErrorV1::Io(error.kind()))?,
                 authority: self.witness.clone(),
             },
@@ -188,8 +192,11 @@ impl HistoryCase {
         runner: &mut Runner,
     ) -> RetentionResult<RetainedProductTemporalEvaluationV2> {
         let mut current = self.case.recover_v2(runner, "evaluation")?;
-        self.case.read_v2(runner, &mut current)?
-            .ok_or(ProductInputRetentionErrorV1::Binding("complete current result"))
+        self.case
+            .read_v2(runner, &mut current)?
+            .ok_or(ProductInputRetentionErrorV1::Binding(
+                "complete current result",
+            ))
     }
 
     pub(super) fn current_bundle(
@@ -251,7 +258,9 @@ impl HistoryPublicationCase {
         runner.recover_historical_retained_qualification_v1(
             &mut history_source(case, evaluation),
             ProductInputRetentionStorageV1 {
-                file: case.files.open(self.name)
+                file: case
+                    .files
+                    .open(self.name)
                     .map_err(|error| ProductInputRetentionErrorV1::Io(error.kind()))?,
                 authority: self.witness.clone(),
             },
@@ -268,7 +277,8 @@ impl HistoryPublicationCase {
         publication: &mut HistoryPublication,
     ) -> RetentionResult<Option<HistoricalRetainedProductQualificationV1>> {
         runner.read_historical_retained_qualification_v1(
-            &mut history_source(case, evaluation), publication,
+            &mut history_source(case, evaluation),
+            publication,
         )
     }
 
@@ -279,7 +289,11 @@ impl HistoryPublicationCase {
     ) -> TestResult<HistoryPublicationSnapshot> {
         Ok(HistoryPublicationSnapshot {
             source: case.read_snapshot(evaluation)?,
-            publication_anchors: self.witness.inner.anchors.lock()
+            publication_anchors: self
+                .witness
+                .inner
+                .anchors
+                .lock()
                 .map_err(|_| std::io::Error::other("publication test witness lock"))?
                 .clone(),
             publication_cas_calls: self.witness.inner.anchor_cas_calls.load(Ordering::SeqCst),
@@ -315,7 +329,9 @@ impl HistoryPublicationCase {
         let mut evaluation = case.case.recover_v2(runner, "evaluation")?;
         let mut publication = self.inner.recover(&case.case, runner, &mut evaluation)?;
         runner.publish_retained_qualification_v1(
-            &mut source(&case.case, &mut evaluation), &mut publication, request.request(50),
+            &mut source(&case.case, &mut evaluation),
+            &mut publication,
+            request.request(50),
         )
     }
 
@@ -327,7 +343,10 @@ impl HistoryPublicationCase {
     ) -> RetentionResult<Publication> {
         let mut evaluation = case.case.recover_v2(runner, "evaluation")?;
         runner.create_retained_qualification_v1(
-            &mut source(&case.case, &mut evaluation), storage, self.operation, self.policy,
+            &mut source(&case.case, &mut evaluation),
+            storage,
+            self.operation,
+            self.policy,
         )
     }
 }

@@ -210,9 +210,9 @@ fn inline_checkpoint_import_requires_the_complete_counted_frame() {
 
 #[test]
 fn mixed_inline_checkpoint_preserves_all_families_through_current_compaction() {
-    use codex_hepta_types::Digest32;
     use crate::durable_control::InferenceRequest;
     use crate::durable_control::generation::GenerationBindingV1;
+    use codex_hepta_types::Digest32;
 
     let path = path("inline-mixed-current-migration");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
@@ -261,20 +261,21 @@ fn mixed_inline_checkpoint_preserves_all_families_through_current_compaction() {
         control.native.records.clone(),
         control.journal_capacity_status().reserved_headroom_bytes,
     );
-    let non_native_image =
-        crate::durable_control::generation_maintenance::checkpoint_state_image(
-            &control.records,
-            &control.generation,
-            &control.local_candidate,
-        )
+    let non_native_image = crate::durable_control::generation_maintenance::checkpoint_state_image(
+        &control.records,
+        &control.generation,
+        &control.local_candidate,
+    )
+    .unwrap();
+    let header_end = non_native_image
+        .iter()
+        .position(|byte| *byte == b'\n')
         .unwrap();
-    let header_end = non_native_image.iter().position(|byte| *byte == b'\n').unwrap();
     let non_native_lines = &non_native_image[header_end + 1..];
     let native_image = inline_checkpoint_bytes(&control);
     let native_header_end = native_image.find('\n').unwrap();
-    let count = control.records.len()
-        + control.generation.records.len()
-        + control.native.records.len();
+    let count =
+        control.records.len() + control.generation.records.len() + control.native.records.len();
     let mut mixed = format!(
         "{}{count}\n",
         crate::durable_control::checkpoint_frame::HEADER
@@ -298,7 +299,11 @@ fn mixed_inline_checkpoint_preserves_all_families_through_current_compaction() {
     assert_eq!(held_journal_bytes(&control).unwrap(), mixed);
     let receipt = control.compact_journal().unwrap();
     assert_eq!(
-        (receipt.legacy_records, receipt.generation_records, receipt.native_records),
+        (
+            receipt.legacy_records,
+            receipt.generation_records,
+            receipt.native_records
+        ),
         (1, 1, 1)
     );
     assert_eq!(
@@ -321,9 +326,8 @@ fn mixed_inline_checkpoint_preserves_all_families_through_current_compaction() {
         .split_inclusive(|byte| *byte == b'\n')
         .filter(|line| {
             line.starts_with(crate::durable_control::LEGACY_CHECKPOINT_PREFIX.as_bytes())
-                || line.starts_with(
-                    crate::durable_control::generation::CHECKPOINT_PREFIX.as_bytes(),
-                )
+                || line
+                    .starts_with(crate::durable_control::generation::CHECKPOINT_PREFIX.as_bytes())
         })
         .flatten()
         .copied()

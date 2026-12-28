@@ -15,9 +15,9 @@ use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::Error as ControlError;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use core_test_support::responses;
+use pretty_assertions::assert_eq;
 use serde::Deserialize;
 use serde::Serialize;
-use pretty_assertions::assert_eq;
 use tokio::sync::oneshot;
 use tokio::time::Instant;
 use tokio_util::sync::CancellationToken;
@@ -228,10 +228,7 @@ async fn worker_loss_before_cleanup_preserves_timeout_usage_and_owner_loss() -> 
         PathBuf::from(path)
     } else if codex_utils_cargo_bin::runfiles_available() {
         let binary_name = format!("codex{}", std::env::consts::EXE_SUFFIX);
-        codex_utils_cargo_bin::resolve_bazel_runfile(
-            Some("codex-rs/cli"),
-            Path::new(&binary_name),
-        )?
+        codex_utils_cargo_bin::resolve_bazel_runfile(Some("codex-rs/cli"), Path::new(&binary_name))?
     } else {
         codex_utils_cargo_bin::cargo_bin("codex")?
     };

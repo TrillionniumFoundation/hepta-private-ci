@@ -89,7 +89,10 @@ fn dataset_revocation_uses_the_original_observation_fence_and_releases_it_after_
         &directory.root,
         fixture::trust(
             &fixture::key(),
-            service.withdrawal_registry().scope_digest().fixture("scope"),
+            service
+                .withdrawal_registry()
+                .scope_digest()
+                .fixture("scope"),
         ),
         service
             .host
@@ -124,7 +127,9 @@ fn dataset_revocation_uses_the_original_observation_fence_and_releases_it_after_
         .fixture("publish under available observation fence");
     assert!(service.observation_guard.is_none());
     assert_eq!(service.recovery_required(), None);
-    let view = service.current_registry_view(/*now*/ 20).fixture("settled view");
+    let view = service
+        .current_registry_view(/*now*/ 20)
+        .fixture("settled view");
     assert_eq!(view.signed_head(), &head);
     assert_eq!(view.receipt(), receipt.registry_receipt);
     assert_eq!(
@@ -221,17 +226,26 @@ fn dataset_revocation_reconciles_a_retired_original_operation_without_erasing_it
         .fixture("retire the actual unpublished operation");
     assert_eq!(retired.checkpoint.phase, transaction.phase());
     assert_eq!(
-        service.host.recovery_required_operations().fixture("original non-ACK journal"),
+        service
+            .host
+            .recovery_required_operations()
+            .fixture("original non-ACK journal"),
         vec![retired.checkpoint.clone()]
     );
     let receipt = service
         .publish_dataset_revocation(request.clone(), head.clone(), /*now*/ 20)
         .fixture("retirement is a verified disposition, not an unresolved operation");
     assert_eq!(
-        service.host.recovery_required_operations().fixture("retained original history"),
+        service
+            .host
+            .recovery_required_operations()
+            .fixture("retained original history"),
         vec![retired.checkpoint]
     );
-    let scope = service.withdrawal_registry().scope_digest().fixture("scope");
+    let scope = service
+        .withdrawal_registry()
+        .scope_digest()
+        .fixture("scope");
     let config = LearningArtifactOwnerServiceConfigV1 {
         root: directory.root.clone(),
         trust: fixture::trust(&fixture::key(), scope),
@@ -270,7 +284,10 @@ fn dataset_revocation_cannot_reuse_a_live_or_physically_fenced_original_preparat
     config.writer_lease.signature = fixture::key()
         .sign(&config.writer_lease.signing_bytes())
         .to_bytes();
-    for signers in [&mut config.trust.writer_signers, &mut config.trust.head_signers] {
+    for signers in [
+        &mut config.trust.writer_signers,
+        &mut config.trust.head_signers,
+    ] {
         for signer in signers {
             signer.expires_at = u64::MAX;
         }

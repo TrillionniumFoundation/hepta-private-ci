@@ -183,7 +183,12 @@ where
         template: CalibratedDecisionRequestV1,
         execution: AgentdCellStageExecutionV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
-        self.complete_in_worker_v2(input, template, execution, AgentdCellPolicyStateBindingV2::Committed)
+        self.complete_in_worker_v2(
+            input,
+            template,
+            execution,
+            AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     fn complete_in_worker_v2(
@@ -287,7 +292,12 @@ where
         if let Some(parameters) = self.parameters.as_mut() {
             parameters.require_current().map_err(parameter_failure)?;
         }
-        binding.finish_v2(receipt, (self.clock_micros)(), &mut self.scorer, policy_state)
+        binding.finish_v2(
+            receipt,
+            (self.clock_micros)(),
+            &mut self.scorer,
+            policy_state,
+        )
     }
 }
 

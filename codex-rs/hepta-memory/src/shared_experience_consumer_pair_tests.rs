@@ -9,7 +9,9 @@ fn collect(entry: &SharedReplayConsumerEntryV1) -> Vec<(SharedExperienceUseV1, S
 }
 
 async fn different_purpose() -> Fixture {
-    let mut fixture = Fixture::new(/*owner*/ 1, /*count*/ 1).await.expect("original fixture");
+    let mut fixture = Fixture::new(/*owner*/ 1, /*count*/ 1)
+        .await
+        .expect("original fixture");
     let purpose = SharedExperiencePurposeV1::Replay {
         parameter_scope: "domain.next-action-head".into(),
         artifact_consumer: fixture.consumer.agent_id().clone(),
@@ -38,7 +40,9 @@ async fn different_purpose() -> Fixture {
 
 #[tokio::test]
 async fn paired_replay_same_agent_distinct_purposes_reverse_order() {
-    let first = Fixture::new(/*owner*/ 1, /*count*/ 1).await.expect("original fixture");
+    let first = Fixture::new(/*owner*/ 1, /*count*/ 1)
+        .await
+        .expect("original fixture");
     let second = different_purpose().await;
     assert_eq!(first.store.owner_agent_id(), second.store.owner_agent_id());
     let (forward, reverse) = tokio::join!(
@@ -69,7 +73,9 @@ async fn paired_replay_same_agent_distinct_purposes_reverse_order() {
 
 #[tokio::test]
 async fn paired_replay_refuses_alias_wrong_purpose_and_combined_budget() {
-    let first = Fixture::new(/*owner*/ 1, /*count*/ 1).await.expect("original fixture");
+    let first = Fixture::new(/*owner*/ 1, /*count*/ 1)
+        .await
+        .expect("original fixture");
     let second = different_purpose().await;
     assert!(
         with_shared_replay_pair_v1(
@@ -148,7 +154,9 @@ async fn paired_replay_refuses_alias_wrong_purpose_and_combined_budget() {
 
 #[tokio::test]
 async fn paired_replay_later_revocation_releases_both_without_callback() {
-    let first = Fixture::new(/*owner*/ 1, /*count*/ 1).await.expect("original fixture");
+    let first = Fixture::new(/*owner*/ 1, /*count*/ 1)
+        .await
+        .expect("original fixture");
     let second = different_purpose().await;
     let (earlier, later) = if first.store.path() < second.store.path() {
         (&first, &second)
@@ -184,7 +192,9 @@ async fn paired_replay_later_revocation_releases_both_without_callback() {
 
 #[tokio::test]
 async fn paired_replay_callback_overrun_preserves_entered_outcome() {
-    let first = Fixture::new(/*owner*/ 1, /*count*/ 1).await.expect("original fixture");
+    let first = Fixture::new(/*owner*/ 1, /*count*/ 1)
+        .await
+        .expect("original fixture");
     let second = different_purpose().await;
     let calls = AtomicUsize::new(0);
     let result = with_shared_replay_pair_v1(
@@ -214,9 +224,14 @@ async fn paired_replay_callback_overrun_preserves_entered_outcome() {
 
 #[tokio::test]
 async fn paired_replay_excludes_both_actual_writers_until_release() {
-    let first = Fixture::new(/*owner*/ 1, /*count*/ 1).await.expect("original fixture");
+    let first = Fixture::new(/*owner*/ 1, /*count*/ 1)
+        .await
+        .expect("original fixture");
     let second = different_purpose().await;
-    let contenders = [first.no_wait_handle().await.expect("original contender"), second.no_wait_handle().await.expect("original contender")];
+    let contenders = [
+        first.no_wait_handle().await.expect("original contender"),
+        second.no_wait_handle().await.expect("original contender"),
+    ];
     let access = [first.access.clone(), second.access.clone()];
     let uses = [first.uses[0].clone(), second.uses[0].clone()];
     let (command, commands) = std::sync::mpsc::channel();

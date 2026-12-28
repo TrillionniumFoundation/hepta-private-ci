@@ -1,8 +1,11 @@
 //! Actual SNIPS-Q64-v2 bytes and strict-support current entry points; no re-sealing.
 
+use super::historical::HistoryCase;
+use super::historical::HistoryEvaluation;
+use super::historical::HistoryPublicationCase;
+use super::historical::archive_codec;
+use super::historical::published_history;
 use super::*;
-use super::historical::{HistoryCase, HistoryEvaluation, HistoryPublicationCase};
-use super::historical::{archive_codec, published_history};
 use crate::HistoricalProductNumericProfileV1;
 use crate::product_result_codec_io::ResultCodecLimitsV1;
 use pretty_assertions::assert_eq;
@@ -39,7 +42,8 @@ fn actual_snips_v2_e2_recovers_diagnostics_but_cannot_release_or_recompute() -> 
         case.recover_history_inputs(&runner, HistoricalProductNumericProfileV1::LegacySnipsV1),
         "missing input authority anchor",
     );
-    let retained = case.recover_history_inputs(&runner, HistoricalProductNumericProfileV1::SnipsQ64V2)?;
+    let retained =
+        case.recover_history_inputs(&runner, HistoricalProductNumericProfileV1::SnipsQ64V2)?;
     assert_eq!(retained.recorded_compute_attempts(), 1);
     assert!(retained.raw_inputs_digest().is_some());
     let before = case.storage_snapshot()?;
@@ -161,8 +165,12 @@ fn snips_v2_qualification_is_readonly_and_strict_support_current_completes() -> 
     let publication_case = history_v2::publication_case();
     let mut publication = publication_case.recover(&case, &mut runner, &mut evaluation)?;
     let before = publication_case.snapshot(&case, &evaluation)?;
-    let historical =
-        published_history(publication_case.read(&case, &mut runner, &mut evaluation, &mut publication)?);
+    let historical = published_history(publication_case.read(
+        &case,
+        &mut runner,
+        &mut evaluation,
+        &mut publication,
+    )?);
     let expected = archive_codec::decode_capsule(
         history_v2::CAPSULE,
         /*max_bytes*/ RESULT_BYTES,
@@ -206,7 +214,10 @@ fn snips_v2_qualification_is_readonly_and_strict_support_current_completes() -> 
     // The current strict owner now binds the complete cohort plan; it does
     // not expose the old receipt-only numeric-profile discriminator.
     assert_eq!(current.receipt().product_plan, fresh.frozen);
-    assert_ne!(current.receipt().product_plan.cohort_receipt_seal, Digest32::ZERO);
+    assert_ne!(
+        current.receipt().product_plan.cohort_receipt_seal,
+        Digest32::ZERO
+    );
     let request = RequestCase::new(&fresh, &current_runner, current.receipt())?;
     let fresh_publication = PublicationCase::new("current-publication");
     let mut current_publication =
@@ -250,8 +261,16 @@ fn snips_v2_qualification_is_readonly_and_strict_support_current_completes() -> 
     // Historical qualification receipts have a separate public type. The
     // compile-fail API regression covers their rejection by the current
     // revalidation entry; no conversion or replacement seal is provided.
-    current_qualification_source_rejected(publication_case.current_revalidate(&case, &mut runner, &request));
-    current_qualification_source_rejected(publication_case.current_publish(&case, &mut runner, &request));
+    current_qualification_source_rejected(publication_case.current_revalidate(
+        &case,
+        &mut runner,
+        &request,
+    ));
+    current_qualification_source_rejected(publication_case.current_publish(
+        &case,
+        &mut runner,
+        &request,
+    ));
     assert_eq!(publication_case.snapshot(&case, &evaluation)?, before);
 
     let file = case.files.create("new-publication-must-stay-empty")?;

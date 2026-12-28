@@ -43,8 +43,7 @@ async fn timed_out_mem_readback_holds_permit_and_never_scores_its_late_commit() 
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let mut runner =
-        fixture_runner(authority, authority_verifier()).expect("runner");
+    let mut runner = fixture_runner(authority, authority_verifier()).expect("runner");
     runner.worker_slots = Arc::new(tokio::sync::Semaphore::new(1));
     let runner = Arc::new(runner);
     let mut record = cell::live_record(&value);

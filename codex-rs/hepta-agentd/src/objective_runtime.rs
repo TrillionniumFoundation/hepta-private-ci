@@ -510,11 +510,19 @@ impl ObjectiveRuntimeHost {
                         None => return Err(invalid("Circuit task returned no terminal outcome")),
                     }
                 } else {
-                    let published_run_start = AgentdPublishedRunStartV1::from_authenticated_publication(
-                        agentd.identity(), &authenticated.claims().subject_id, &run_id,
-                        current_generation, &record, &published.publication,
-                    )?;
-                    match agentd.start_canonical_intelligence(&published_run_start).await? {
+                    let published_run_start =
+                        AgentdPublishedRunStartV1::from_authenticated_publication(
+                            agentd.identity(),
+                            &authenticated.claims().subject_id,
+                            &run_id,
+                            current_generation,
+                            &record,
+                            &published.publication,
+                        )?;
+                    match agentd
+                        .start_canonical_intelligence(&published_run_start)
+                        .await?
+                    {
                         Some(admission) => {
                             // This terminal event is observational, not a durable
                             // audit or transport acknowledgement. The in-process

@@ -38,7 +38,12 @@ fn original_replay(host: &Fixture, record: &RunStartRecordV1) -> RunStartAppendR
     let file = OpenOptions::new()
         .read(true)
         .write(true)
-        .open(host.state.identity().home_root.join("product-run-start.journal"))
+        .open(
+            host.state
+                .identity()
+                .home_root
+                .join("product-run-start.journal"),
+        )
         .unwrap();
     let mut journal = DurableRunStartJournal::recover(
         file,
@@ -47,8 +52,13 @@ fn original_replay(host: &Fixture, record: &RunStartRecordV1) -> RunStartAppendR
         RunStartRecovery::Unacknowledged,
     )
     .unwrap();
-    let publication = journal.append(journal.head_digest(), record.clone()).unwrap();
-    assert_eq!(publication.disposition, RunStartAppendDisposition::IdempotentReplay);
+    let publication = journal
+        .append(journal.head_digest(), record.clone())
+        .unwrap();
+    assert_eq!(
+        publication.disposition,
+        RunStartAppendDisposition::IdempotentReplay
+    );
     publication
 }
 
@@ -95,15 +105,28 @@ async fn configured_qualified_provider_receives_original_publication_and_reaches
     let (host, product, record) = configured_fixture().await;
     let publication = original_replay(&host, &record);
     let published = AgentdPublishedRunStartV1::from_fixture_publication(
-        host.state.identity(), &record, &publication,
-    ).unwrap();
+        host.state.identity(),
+        &record,
+        &publication,
+    )
+    .unwrap();
     let provider = Arc::new(PublishedProductProvider {
         expected: PublicationFacts::observe(&published),
         product: Mutex::new(Some(product)),
         calls: AtomicUsize::new(/*v*/ 0),
     });
-    assert!(host.state.intelligence_invocation.set(provider.clone()).is_ok());
-    let admission = host.state.start_canonical_intelligence(&published).await.unwrap().unwrap();
+    assert!(
+        host.state
+            .intelligence_invocation
+            .set(provider.clone())
+            .is_ok()
+    );
+    let admission = host
+        .state
+        .start_canonical_intelligence(&published)
+        .await
+        .unwrap()
+        .unwrap();
     assert_eq!(admission.disposition(), "canonical_ready");
     assert_eq!(provider.calls.load(Ordering::SeqCst), 1);
     assert_eq!(host.state.active_run_count().unwrap(), 1);
@@ -114,12 +137,23 @@ async fn published_default_preserves_existing_product_qualification() {
     let (host, product, record) = configured_fixture().await;
     let publication = original_replay(&host, &record);
     let published = AgentdPublishedRunStartV1::from_fixture_publication(
-        host.state.identity(), &record, &publication,
-    ).unwrap();
-    assert!(host.state.intelligence_invocation.set(Arc::new(
-        ProductProvider(Mutex::new(Some(product))),
-    )).is_ok());
-    let admission = host.state.start_canonical_intelligence(&published).await.unwrap().unwrap();
+        host.state.identity(),
+        &record,
+        &publication,
+    )
+    .unwrap();
+    assert!(
+        host.state
+            .intelligence_invocation
+            .set(Arc::new(ProductProvider(Mutex::new(Some(product))),))
+            .is_ok()
+    );
+    let admission = host
+        .state
+        .start_canonical_intelligence(&published)
+        .await
+        .unwrap()
+        .unwrap();
     assert_eq!(admission.disposition(), "canonical_ready");
 }
 
@@ -128,9 +162,17 @@ async fn published_default_refuses_a_legacy_only_provider() {
     let (host, _product, record) = configured_fixture().await;
     let publication = original_replay(&host, &record);
     let published = AgentdPublishedRunStartV1::from_fixture_publication(
-        host.state.identity(), &record, &publication,
-    ).unwrap();
-    assert!(host.state.intelligence_invocation.set(Arc::new(LegacyOnlyProvider)).is_ok());
+        host.state.identity(),
+        &record,
+        &publication,
+    )
+    .unwrap();
+    assert!(
+        host.state
+            .intelligence_invocation
+            .set(Arc::new(LegacyOnlyProvider))
+            .is_ok()
+    );
     assert!(matches!(
         host.state.start_canonical_intelligence(&published).await,
         Err(AgentdError::Invalid(code))
@@ -179,12 +221,16 @@ impl AgentdIntelligenceInvocationProviderV1 for BlockingPhysicalProvider {
         let deadline = context.deadline();
         let wait = self.wait.lock().unwrap().take().unwrap();
         wait.entered.send(()).unwrap();
-        wait.release.recv_timeout(Duration::from_secs(/*secs*/ 3)).unwrap();
+        wait.release
+            .recv_timeout(Duration::from_secs(/*secs*/ 3))
+            .unwrap();
         context.require_record(published.record())?;
         assert_eq!(context.deadline(), deadline);
         assert_eq!(PublicationFacts::observe(published), self.expected);
         self.finished.store(true, Ordering::SeqCst);
-        Err(AgentdError::Invalid("observed original physical publication".into()))
+        Err(AgentdError::Invalid(
+            "observed original physical publication".into(),
+        ))
     }
 }
 
@@ -194,27 +240,50 @@ async fn published_physical_provider_retains_original_facts_and_writer_after_can
     let publication = original_replay(&host, &record);
     let identity = host.state.identity().clone();
     let writer_path = identity.home_root.join("published-provider-writer");
-    let writer = Arc::new(OpenOptions::new().read(true).write(true).create_new(true)
-        .open(&writer_path).unwrap());
+    let writer = Arc::new(
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(&writer_path)
+            .unwrap(),
+    );
     writer.try_lock().unwrap();
     let weak = Arc::downgrade(&writer);
-    let contender = OpenOptions::new().read(true).write(true).open(&writer_path).unwrap();
+    let contender = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&writer_path)
+        .unwrap();
     let (entered, reached) = tokio::sync::oneshot::channel();
     let (release, blocked) = std::sync::mpsc::channel();
     let finished = Arc::new(AtomicBool::new(/*v*/ false));
-    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> = Arc::new(BlockingPhysicalProvider {
-        expected: PublicationFacts { identity: identity.clone(), record: record.clone(), publication: publication.clone() },
-        wait: Mutex::new(Some(PhysicalProviderWait { entered, release: blocked })),
-        finished: Arc::clone(&finished),
-    });
+    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> =
+        Arc::new(BlockingPhysicalProvider {
+            expected: PublicationFacts {
+                identity: identity.clone(),
+                record: record.clone(),
+                publication: publication.clone(),
+            },
+            wait: Mutex::new(Some(PhysicalProviderWait {
+                entered,
+                release: blocked,
+            })),
+            finished: Arc::clone(&finished),
+        });
     let runner = Arc::clone(host.state.intelligence_product.get().unwrap());
     let task = tokio::spawn(async move {
-        let published = AgentdPublishedRunStartV1::from_fixture_publication(
-            &identity, &record, &publication,
-        ).unwrap();
-        runner.build_host_published_contextual_physical_invocation(provider, &published, writer).await
+        let published =
+            AgentdPublishedRunStartV1::from_fixture_publication(&identity, &record, &publication)
+                .unwrap();
+        runner
+            .build_host_published_contextual_physical_invocation(provider, &published, writer)
+            .await
     });
-    tokio::time::timeout(Duration::from_secs(/*secs*/ 3), reached).await.unwrap().unwrap();
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 3), reached)
+        .await
+        .unwrap()
+        .unwrap();
     task.abort();
     assert!(matches!(task.await, Err(error) if error.is_cancelled()));
     assert!(weak.upgrade().is_some());
@@ -224,7 +293,9 @@ async fn published_physical_provider_retains_original_facts_and_writer_after_can
         while weak.upgrade().is_some() {
             tokio::task::yield_now().await;
         }
-    }).await.unwrap();
+    })
+    .await
+    .unwrap();
     assert!(finished.load(Ordering::SeqCst));
     contender.try_lock().unwrap();
     contender.unlock().unwrap();

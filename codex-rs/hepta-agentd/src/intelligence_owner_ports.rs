@@ -3,7 +3,10 @@
 use super::*;
 
 pub(super) struct AgentdOwnerPortsV1 {
-    cell_stage: Option<(crate::AgentdCanonicalCellScopesV1, crate::AgentdCanonicalCellStageV3)>,
+    cell_stage: Option<(
+        crate::AgentdCanonicalCellScopesV1,
+        crate::AgentdCanonicalCellStageV3,
+    )>,
     cell_policy: Option<crate::AgentdCellScoredPolicyV1>,
     cell_predecision: Option<super::CellPredecisionV1>,
     cell_observation: Option<super::CellDecisionObservationV1>,
@@ -86,10 +89,12 @@ impl AgentdOwnerPortsV1 {
     }
 
     pub(super) fn take_cell_policy(&mut self) -> Option<super::CapturedCellPolicyV1> {
-        self.cell_policy.take().map(|policy| super::CapturedCellPolicyV1 {
-            policy,
-            observation: self.cell_observation.take(),
-        })
+        self.cell_policy
+            .take()
+            .map(|policy| super::CapturedCellPolicyV1 {
+                policy,
+                observation: self.cell_observation.take(),
+            })
     }
 
     pub(super) fn with_prompt_delivery(
@@ -308,7 +313,8 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                 crate::AgentdCellStageExecutionV1::new(runtime.clone(), *deadline, input)?;
             let policy_state = match &self.prompt_delivery {
                 Some(prompt) => {
-                    let prompt = prompt.require_stage(input.objective_digest, input.snapshot_digest)
+                    let prompt = prompt
+                        .require_stage(input.objective_digest, input.snapshot_digest)
                         .map_err(|_| Self::reject(input.stage, "original Cell prompt delivery"))?;
                     crate::AgentdCellPolicyStateBindingV2::PromptConditioned {
                         prompt_stage_digest: prompt.prompt_stage_digest,
@@ -316,9 +322,8 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                 }
                 None => crate::AgentdCellPolicyStateBindingV2::Committed,
             };
-            let completed = stage.complete_in_worker_v2(
-                input, template.clone(), execution, policy_state,
-            )?;
+            let completed =
+                stage.complete_in_worker_v2(input, template.clone(), execution, policy_state)?;
             let (output, policy) = match (&scopes, completed) {
                 (
                     crate::AgentdCanonicalCellScopesV1::Single(scope),
@@ -589,13 +594,16 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             input.stage,
             "evaluation request",
         )?;
-        let candidate = self.selected_candidate.as_ref()
+        let candidate = self
+            .selected_candidate
+            .as_ref()
             .ok_or_else(|| Self::reject(input.stage, "selected candidate"))?;
         let started = Instant::now();
         let receipt = if let Some(source) = self.selected_evaluation.take() {
             let selected_receipt = source.evaluate(input, candidate)?;
             if let Some(session) = self.evaluation_session.take() {
-                let now = wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
+                let now =
+                    wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
                 let qualified_receipt = session.evaluate(input, candidate, now)?;
                 Digest32::of_parts(&[
                     b"hepta.agentd.qualified-selected-evaluation.v1\0",

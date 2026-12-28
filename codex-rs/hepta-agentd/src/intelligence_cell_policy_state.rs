@@ -30,7 +30,9 @@ impl AgentdCellPolicyStateBindingV2 {
         }
         match self {
             Self::Committed => Ok(committed_state),
-            Self::PromptConditioned { prompt_stage_digest } => {
+            Self::PromptConditioned {
+                prompt_stage_digest,
+            } => {
                 if prompt_stage_digest.is_zero() {
                     return Err(rejected("missing original prompt stage"));
                 }
@@ -45,9 +47,9 @@ impl AgentdCellPolicyStateBindingV2 {
     pub(crate) fn require_committed(self) -> Result<(), CanonicalPortFailureV1> {
         match self {
             Self::Committed => Ok(()),
-            Self::PromptConditioned { .. } => {
-                Err(rejected("physical Cell requires a versioned scorer and completion"))
-            }
+            Self::PromptConditioned { .. } => Err(rejected(
+                "physical Cell requires a versioned scorer and completion",
+            )),
         }
     }
 }

@@ -12,10 +12,10 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 
-#[path = "support/cell_head_source_set_model_update.rs"]
-mod support;
 #[path = "support/cell_head_source_set_authorization.rs"]
 mod authorization;
+#[path = "support/cell_head_source_set_model_update.rs"]
+mod support;
 use authorization::authorization;
 use support::*;
 

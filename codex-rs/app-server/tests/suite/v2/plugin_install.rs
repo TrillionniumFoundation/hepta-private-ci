@@ -1842,7 +1842,10 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
         Some(plugin_callback_port)
     );
     let (connects, _, errors) = proxy.observations();
-    assert!(!connects.is_empty(), "OAuth discovery must traverse the configured CONNECT proxy");
+    assert!(
+        !connects.is_empty(),
+        "OAuth discovery must traverse the configured CONNECT proxy"
+    );
     assert!(connects.iter().all(|target| target == origin.address()));
     assert_eq!(errors, Vec::<String>::new());
     Ok(())

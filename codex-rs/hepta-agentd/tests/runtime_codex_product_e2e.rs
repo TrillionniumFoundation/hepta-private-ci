@@ -116,7 +116,6 @@ async fn run_native_provider_turn(auth: ProviderAuth) -> Result<()> {
     }
     mount_terminal_response(&provider, auth).await;
 
-
     // Keep an earlier Result error visible before the mock's Drop verification.
     let outcome: Result<()> = async {
         if auth == ProviderAuth::Borrowed {

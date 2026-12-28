@@ -63,12 +63,20 @@ async fn physical_mem_policy_binds_original_checkpoint_and_prompt_across_cold_re
             completed.policy.request.state_digest,
             policy_state
                 .required_state(
-                    completed.features.checkpoint().partition_snapshot.checkpoint.digest(),
+                    completed
+                        .features
+                        .checkpoint()
+                        .partition_snapshot
+                        .checkpoint
+                        .digest(),
                     completed.features.feature_snapshot_digest(),
                 )
                 .expect("actual checkpoint and features"),
         );
-        let current = (completed.policy.request, completed.features.checkpoint().clone());
+        let current = (
+            completed.policy.request,
+            completed.features.checkpoint().clone(),
+        );
         if let Some(previous) = previous {
             assert_eq!(current, previous);
         }
@@ -80,5 +88,8 @@ async fn physical_mem_policy_binds_original_checkpoint_and_prompt_across_cold_re
         committed_bytes = Some(bytes);
     }
     assert_eq!(native.calls, 9);
-    assert_eq!(capture.lock().expect("original checkpoint captures").len(), 2);
+    assert_eq!(
+        capture.lock().expect("original checkpoint captures").len(),
+        2
+    );
 }

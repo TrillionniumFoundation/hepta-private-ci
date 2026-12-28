@@ -20,8 +20,8 @@ use codex_hepta_neuron::CellScopeV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
-use crate::GenerationCellObservationV1;
 use super::Result;
+use crate::GenerationCellObservationV1;
 
 #[path = "native_generation_binding_query.rs"]
 mod query;
@@ -35,19 +35,24 @@ mod gate;
 pub(crate) use gate::NativeGenerationBindingSessionV1;
 pub(crate) use gate::NativeGenerationStepGateV1;
 
-#[path = "native_generation_numeric_evidence.rs"]
-mod numeric_evidence;
-#[path = "native_generation_projection.rs"]
-mod projection;
 #[path = "native_generation_consequence.rs"]
 mod consequence;
+#[path = "native_generation_numeric_evidence.rs"]
+mod numeric_evidence;
 #[path = "native_generation_numeric_provider.rs"]
 mod numeric_provider;
-pub use projection::{NativeEncodedQueryV1, NativeProjectionContractV1,
-    NativeProjectionEncoderV1, NativeProjectionWorkV1};
+#[path = "native_generation_projection.rs"]
+mod projection;
 pub use consequence::NativeProjectionConsequenceModelV1;
-pub use numeric_provider::{NativeProjectionCellPortV1, NativeProjectionCellReadbackV1,
-    NativeProjectionHostFutureV1, NativeProjectionSourceFrameV1, NativeProjectionStepProviderV1};
+pub use numeric_provider::NativeProjectionCellPortV1;
+pub use numeric_provider::NativeProjectionCellReadbackV1;
+pub use numeric_provider::NativeProjectionHostFutureV1;
+pub use numeric_provider::NativeProjectionSourceFrameV1;
+pub use numeric_provider::NativeProjectionStepProviderV1;
+pub use projection::NativeEncodedQueryV1;
+pub use projection::NativeProjectionContractV1;
+pub use projection::NativeProjectionEncoderV1;
+pub use projection::NativeProjectionWorkV1;
 
 /// The host fixes this policy before entering the generation loop. Registered
 /// utility/resource axes retain their original units; modeled DP units are not
@@ -75,20 +80,35 @@ impl NativeGenerationNduPolicyV1 {
         scalarization: Option<ScalarizationProfile>,
         evaluation: EvaluationPolicyV1,
     ) -> Result<Self> {
-        if native_profile.is_zero() || cell_definition.is_zero()
+        if native_profile.is_zero()
+            || cell_definition.is_zero()
             || cell_scope.agent_id != source_template.base.principal_id
         {
             return Err("native/Cell policy identities must be explicit".into());
         }
         source_template.digest()?;
-        Ok(Self { native_profile, cell_definition, cell_scope, source_template,
-            utility, scalarization, evaluation, projection: None, consequence_model: None })
+        Ok(Self {
+            native_profile,
+            cell_definition,
+            cell_scope,
+            source_template,
+            utility,
+            scalarization,
+            evaluation,
+            projection: None,
+            consequence_model: None,
+        })
     }
 
-    pub fn with_projection(mut self, contract: NativeProjectionContractV1,
-        consequence_model: Digest32) -> Result<Self> {
+    pub fn with_projection(
+        mut self,
+        contract: NativeProjectionContractV1,
+        consequence_model: Digest32,
+    ) -> Result<Self> {
         contract.require_identity(&self.source_template)?;
-        if consequence_model.is_zero() { return Err("native numeric model identity is missing".into()); }
+        if consequence_model.is_zero() {
+            return Err("native numeric model identity is missing".into());
+        }
         self.projection = Some(contract);
         self.consequence_model = Some(consequence_model);
         Ok(self)
@@ -97,33 +117,55 @@ impl NativeGenerationNduPolicyV1 {
         self.projection.as_ref()
     }
 
-    pub fn consequence_model_digest(&self) -> Option<Digest32> { self.consequence_model }
-    pub fn native_profile(&self) -> Digest32 { self.native_profile }
-    pub fn cell_definition(&self) -> Digest32 { self.cell_definition }
-    pub fn cell_scope(&self) -> &CellScopeV1 { &self.cell_scope }
-    pub fn source_template(&self) -> &FeatureSequenceIdentityV3 { &self.source_template }
-    pub fn utility(&self) -> &UtilityProfile { &self.utility }
-    pub fn scalarization(&self) -> Option<&ScalarizationProfile> { self.scalarization.as_ref() }
-    pub fn evaluation(&self) -> &EvaluationPolicyV1 { &self.evaluation }
+    pub fn consequence_model_digest(&self) -> Option<Digest32> {
+        self.consequence_model
+    }
+    pub fn native_profile(&self) -> Digest32 {
+        self.native_profile
+    }
+    pub fn cell_definition(&self) -> Digest32 {
+        self.cell_definition
+    }
+    pub fn cell_scope(&self) -> &CellScopeV1 {
+        &self.cell_scope
+    }
+    pub fn source_template(&self) -> &FeatureSequenceIdentityV3 {
+        &self.source_template
+    }
+    pub fn utility(&self) -> &UtilityProfile {
+        &self.utility
+    }
+    pub fn scalarization(&self) -> Option<&ScalarizationProfile> {
+        self.scalarization.as_ref()
+    }
+    pub fn evaluation(&self) -> &EvaluationPolicyV1 {
+        &self.evaluation
+    }
 
     /// The host numeric producer must use this objective for ALL contributions.
     /// The Cell source belongs to its real owner, not to a caller-supplied receipt.
     pub fn objective_digest(
-        &self, query: &NativeGenerationStepQueryV1,
-        cell: &GenerationCellObservationV1, use_at: &NativeGenerationUseV1,
+        &self,
+        query: &NativeGenerationStepQueryV1,
+        cell: &GenerationCellObservationV1,
+        use_at: &NativeGenerationUseV1,
     ) -> Result<Digest32> {
         let input = query.encoder_input_digest();
         let observed = cell.observation_digest();
         let use_digest = use_at.digest()?;
         Ok(Digest32::of_parts(&[
             b"hepta.native-generation.current-ndu.v1\0",
-            input.as_array(), observed.as_array(), use_digest.as_array(),
+            input.as_array(),
+            observed.as_array(),
+            use_digest.as_array(),
         ]))
     }
 
     fn require_source(
-        &self, query: &NativeGenerationStepQueryV1,
-        cell: &GenerationCellObservationV1, now_ms: u64,
+        &self,
+        query: &NativeGenerationStepQueryV1,
+        cell: &GenerationCellObservationV1,
+        now_ms: u64,
         encoded: Option<&NativeEncodedQueryV1>,
     ) -> Result<()> {
         let mut expected = self.source_template.clone();
@@ -136,7 +178,9 @@ impl NativeGenerationNduPolicyV1 {
                 encoded.require_query(query, now_ms)?;
                 if cell.source_content_digest() != encoded.sequence().content_digest()
                     || cell.source_expires_at_ms() != encoded.sequence().expires_at_ms()
-                { return Err("native Cell consumed another encoded sequence".into()); }
+                {
+                    return Err("native Cell consumed another encoded sequence".into());
+                }
                 encoded.stem_source_digest()
             }
             _ => return Err("native projection requires its private actual encoding proof".into()),
@@ -197,82 +241,143 @@ impl NativeGenerationStepInputsV1 {
     }
 
     pub(super) fn evaluate_projected_current<W: AnchorWitnessStore + Send + Sync + 'static>(
-        policy: &NativeGenerationNduPolicyV1, query: &NativeGenerationStepQueryV1,
-        use_at: &NativeGenerationUseV1, view: Arc<CellOwnerJournalReadbackV1<W>>,
-        cell: GenerationCellObservationV1, contributions: ContributionSet,
-        encoding: NativeEncodedQueryV1, numeric_evidence: serde_json::Value,
+        policy: &NativeGenerationNduPolicyV1,
+        query: &NativeGenerationStepQueryV1,
+        use_at: &NativeGenerationUseV1,
+        view: Arc<CellOwnerJournalReadbackV1<W>>,
+        cell: GenerationCellObservationV1,
+        contributions: ContributionSet,
+        encoding: NativeEncodedQueryV1,
+        numeric_evidence: serde_json::Value,
     ) -> Result<Self> {
-        Self::evaluate_bound(policy, query, use_at, view, cell, contributions,
-            Some(encoding), Some(numeric_evidence))
+        Self::evaluate_bound(
+            policy,
+            query,
+            use_at,
+            view,
+            cell,
+            contributions,
+            Some(encoding),
+            Some(numeric_evidence),
+        )
     }
 
     #[allow(clippy::too_many_arguments)]
     fn evaluate_bound<W: AnchorWitnessStore + Send + Sync + 'static>(
-        policy: &NativeGenerationNduPolicyV1, query: &NativeGenerationStepQueryV1,
-        use_at: &NativeGenerationUseV1, view: Arc<CellOwnerJournalReadbackV1<W>>,
-        cell: GenerationCellObservationV1, contributions: ContributionSet,
-        encoding: Option<NativeEncodedQueryV1>, numeric_evidence: Option<serde_json::Value>,
+        policy: &NativeGenerationNduPolicyV1,
+        query: &NativeGenerationStepQueryV1,
+        use_at: &NativeGenerationUseV1,
+        view: Arc<CellOwnerJournalReadbackV1<W>>,
+        cell: GenerationCellObservationV1,
+        contributions: ContributionSet,
+        encoding: Option<NativeEncodedQueryV1>,
+        numeric_evidence: Option<serde_json::Value>,
     ) -> Result<Self> {
         cell.require_current(&view)?;
         policy.require_source(query, &cell, use_at.now_ms(), encoding.as_ref())?;
         let objective = policy.objective_digest(query, &cell, use_at)?;
-        let mut expected: BTreeSet<_> = query.catalog().iter()
-            .map(|row| row.candidate_id.clone()).collect();
+        let mut expected: BTreeSet<_> = query
+            .catalog()
+            .iter()
+            .map(|row| row.candidate_id.clone())
+            .collect();
         expected.insert(StableId::new("abstain")?);
         if contributions.contributions.len() > 4096 {
             return Err("native current contribution envelope exceeds original NDU cap".into());
         }
-        let actual: BTreeSet<_> = contributions.contributions.iter()
-            .map(|row| row.candidate_id.clone()).collect();
-        if actual != expected || contributions.objective_digest != objective
+        let actual: BTreeSet<_> = contributions
+            .contributions
+            .iter()
+            .map(|row| row.candidate_id.clone())
+            .collect();
+        if actual != expected
+            || contributions.objective_digest != objective
             || contributions.generation != cell.source_identity().base.generation
         {
             return Err("native NDU contribution input/generation/action catalog differs".into());
         }
         for row in query.catalog().iter().filter(|row| !row.eligible) {
-            if !contributions.contributions.iter().any(|value|
+            if !contributions.contributions.iter().any(|value| {
                 value.candidate_id == row.candidate_id
-                    && value.feasibility == FeasibilityPosture::HardConstraintViolation)
-            {
-                return Err("native modeled-ineligible action lacks explicit hard rejection".into());
+                    && value.feasibility == FeasibilityPosture::HardConstraintViolation
+            }) {
+                return Err(
+                    "native modeled-ineligible action lacks explicit hard rejection".into(),
+                );
             }
         }
         // This is the original evaluator, including required organs, registered
         // axes, complete aggregation, abstain and feasibility. The supplied
         // numbers remain a responsibility of the explicit host numeric producer.
         let evaluation = evaluate_candidates_with_policy(
-            contributions.clone(), policy.utility.clone(), policy.scalarization.clone(),
+            contributions.clone(),
+            policy.utility.clone(),
+            policy.scalarization.clone(),
             policy.evaluation.clone(),
         )?;
         let selected = query.selected_candidate();
-        if !evaluation.base.evaluated_candidates.iter()
+        if !evaluation
+            .base
+            .evaluated_candidates
+            .iter()
             .any(|row| &row.candidate_id == selected)
-            || evaluation.base.rejected_candidates.iter()
+            || evaluation
+                .base
+                .rejected_candidates
+                .iter()
                 .any(|row| &row.candidate_id == selected)
         {
-            return Err("native selected action is not feasible in this exact NDU evaluation".into());
+            return Err(
+                "native selected action is not feasible in this exact NDU evaluation".into(),
+            );
         }
         let binding_digest = Digest32::of_parts(&[
             b"hepta.native-generation.step-inputs.v1\0",
-            objective.as_array(), evaluation.evaluation_digest_v2.as_array(),
+            objective.as_array(),
+            evaluation.evaluation_digest_v2.as_array(),
         ]);
         let binding_digest = if let Some(numeric) = &numeric_evidence {
-            Digest32::of_parts(&[b"hepta.native-generation.numeric-step-inputs.v1\0",
-                binding_digest.as_array(), &serde_json::to_vec(numeric)?])
-        } else { binding_digest };
-        let current = Box::new(CellLease { view, cell: cell.clone() });
+            Digest32::of_parts(&[
+                b"hepta.native-generation.numeric-step-inputs.v1\0",
+                binding_digest.as_array(),
+                &serde_json::to_vec(numeric)?,
+            ])
+        } else {
+            binding_digest
+        };
+        let current = Box::new(CellLease {
+            view,
+            cell: cell.clone(),
+        });
         current.require_current()?;
-        Ok(Self { policy: policy.clone(), cell, current, objective,
-            evaluation, contributions, encoding, numeric_evidence, binding_digest })
+        Ok(Self {
+            policy: policy.clone(),
+            cell,
+            current,
+            objective,
+            evaluation,
+            contributions,
+            encoding,
+            numeric_evidence,
+            binding_digest,
+        })
     }
 
-    pub fn cell(&self) -> &GenerationCellObservationV1 { &self.cell }
-    pub fn evaluation(&self) -> &NduEvaluationReceiptV2 { &self.evaluation }
-    pub fn binding_digest(&self) -> Digest32 { self.binding_digest }
+    pub fn cell(&self) -> &GenerationCellObservationV1 {
+        &self.cell
+    }
+    pub fn evaluation(&self) -> &NduEvaluationReceiptV2 {
+        &self.evaluation
+    }
+    pub fn binding_digest(&self) -> Digest32 {
+        self.binding_digest
+    }
 
     fn require(
-        &self, policy: &NativeGenerationNduPolicyV1,
-        query: &NativeGenerationStepQueryV1, use_at: &NativeGenerationUseV1,
+        &self,
+        policy: &NativeGenerationNduPolicyV1,
+        query: &NativeGenerationStepQueryV1,
+        use_at: &NativeGenerationUseV1,
     ) -> Result<()> {
         self.current.require_current()?;
         policy.require_source(query, &self.cell, use_at.now_ms(), self.encoding.as_ref())?;

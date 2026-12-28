@@ -127,9 +127,10 @@ pub(super) fn restore(saved: &SavedCase) -> TestResult<(HistoryCase, Runner)> {
     reader.end();
     // This original owner fence transition precedes each no-append snapshot.
     let runner = case.reopen_runner(saved.namespace, minimum)?;
-    Ok((HistoryCase::from_capture(
-        case, RESULT, HistoricalProductNumericProfileV1::SnipsQ64V2,
-    )?, runner))
+    Ok((
+        HistoryCase::from_capture(case, RESULT, HistoricalProductNumericProfileV1::SnipsQ64V2)?,
+        runner,
+    ))
 }
 
 pub(super) fn snips_q64_evaluation(

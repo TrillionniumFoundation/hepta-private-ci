@@ -52,7 +52,9 @@ impl AgentdIntelligenceInvocationProviderV1 for PublicationObserver {
             published.record().clone(),
             published.publication().clone(),
         ));
-        Err(AgentdError::Invalid("observed authenticated publication".into()))
+        Err(AgentdError::Invalid(
+            "observed authenticated publication".into(),
+        ))
     }
 }
 
@@ -60,21 +62,38 @@ impl AgentdIntelligenceInvocationProviderV1 for PublicationObserver {
 async fn authenticated_objective_start_preserves_original_receipt_after_later_publication() {
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
     let identity = fixture.state.identity().clone();
-    let owner = Arc::new(AgentdObjectiveInputOwnerV1::new(
-        identity.agent_id.clone(),
-        identity.spawn_generation,
-        ObjectiveInputCapacityV1 {
-            maximum_records: 4,
-            maximum_objective_bytes: 1_048_576,
-        },
-    ).unwrap());
+    let owner = Arc::new(
+        AgentdObjectiveInputOwnerV1::new(
+            identity.agent_id.clone(),
+            identity.spawn_generation,
+            ObjectiveInputCapacityV1 {
+                maximum_records: 4,
+                maximum_objective_bytes: 1_048_576,
+            },
+        )
+        .unwrap(),
+    );
     let (runner, _qualified_fixture) = crate::intelligence_product::objective_start_fixture(
         &identity.home_root,
         Generation::new(fixture.state.current_generation().unwrap()).unwrap(),
     );
-    assert!(fixture.state.intelligence_product.set(Arc::new(runner)).is_ok());
-    let provider = Arc::new(PublicationObserver { calls: Mutex::new(Vec::new()) });
-    assert!(fixture.state.intelligence_invocation.set(provider.clone()).is_ok());
+    assert!(
+        fixture
+            .state
+            .intelligence_product
+            .set(Arc::new(runner))
+            .is_ok()
+    );
+    let provider = Arc::new(PublicationObserver {
+        calls: Mutex::new(Vec::new()),
+    });
+    assert!(
+        fixture
+            .state
+            .intelligence_invocation
+            .set(provider.clone())
+            .is_ok()
+    );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     let first = request(&fixture, /*sequence*/ 1, &["read"]);
     let second = request(&fixture, /*sequence*/ 2, &["read"]);
@@ -90,12 +109,15 @@ async fn authenticated_objective_start_preserves_original_receipt_after_later_pu
     for (call, source) in [(&calls[0], &original), (&calls[1], &later)] {
         assert_eq!(&call.0, &identity);
         assert_eq!(&call.1, source.record());
-        assert_eq!(call.2, RunStartAppendReceipt {
-            disposition: RunStartAppendDisposition::Appended,
-            sequence: source.publication_sequence(),
-            record_digest: source.record_digest(),
-            chain_digest: source.chain_digest(),
-        });
+        assert_eq!(
+            call.2,
+            RunStartAppendReceipt {
+                disposition: RunStartAppendDisposition::Appended,
+                sequence: source.publication_sequence(),
+                record_digest: source.record_digest(),
+                chain_digest: source.chain_digest(),
+            }
+        );
     }
     let mut replay = calls[0].clone();
     replay.2.disposition = RunStartAppendDisposition::IdempotentReplay;
@@ -104,7 +126,12 @@ async fn authenticated_objective_start_preserves_original_receipt_after_later_pu
     assert_eq!(fixture.state.active_run_count().unwrap(), 0);
 
     fixture.trust(/*revoked*/ true);
-    assert!(client.objective_start(request(&fixture, /*sequence*/ 3, &["read"])).await.is_err());
+    assert!(
+        client
+            .objective_start(request(&fixture, /*sequence*/ 3, &["read"]))
+            .await
+            .is_err()
+    );
     assert_eq!(provider.calls.lock().unwrap().len(), 3);
     assert!(owner.get(&id("run.capture.3")).unwrap().is_none());
     cancellation.cancel();

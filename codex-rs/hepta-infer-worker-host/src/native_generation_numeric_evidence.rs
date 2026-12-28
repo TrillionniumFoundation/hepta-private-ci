@@ -3,28 +3,52 @@
 
 use codex_hepta_infer_core::durable_control::native::MAX_NATIVE_NDU_EVIDENCE_BYTES_V1;
 use codex_hepta_infer_core::durable_control::native::native_ndu_record_digest_v1;
-use codex_hepta_ndu::{AxisAggregationRule, AxisLimit, AxisValue, CandidateUtility};
-use serde_json::{Value, json};
+use codex_hepta_ndu::AxisAggregationRule;
+use codex_hepta_ndu::AxisLimit;
+use codex_hepta_ndu::AxisValue;
+use codex_hepta_ndu::CandidateUtility;
+use serde_json::Value;
+use serde_json::json;
 
-use super::{NativeGenerationStepInputsV1, NativeGenerationStepQueryV1};
-use super::{NativeGenerationUseV1, Result};
+use super::NativeGenerationStepInputsV1;
+use super::NativeGenerationStepQueryV1;
+use super::NativeGenerationUseV1;
+use super::Result;
 
 fn axes(rows: &[AxisValue]) -> Value {
-    Value::Array(rows.iter().map(|row| json!({
-        "axis": row.axis.as_str(), "raw_q32": row.value.raw().to_string(),
-    })).collect())
+    Value::Array(
+        rows.iter()
+            .map(|row| {
+                json!({
+                    "axis": row.axis.as_str(), "raw_q32": row.value.raw().to_string(),
+                })
+            })
+            .collect(),
+    )
 }
 
 fn limits(rows: &[AxisLimit]) -> Value {
-    Value::Array(rows.iter().map(|row| json!({
-        "axis": row.axis.as_str(), "maximum_raw_q32": row.maximum.raw().to_string(),
-    })).collect())
+    Value::Array(
+        rows.iter()
+            .map(|row| {
+                json!({
+                    "axis": row.axis.as_str(), "maximum_raw_q32": row.maximum.raw().to_string(),
+                })
+            })
+            .collect(),
+    )
 }
 
 fn rules(rows: &[AxisAggregationRule]) -> Value {
-    Value::Array(rows.iter().map(|row| json!({
-        "axis": row.axis.as_str(), "operator": format!("{:?}", row.operator),
-    })).collect())
+    Value::Array(
+        rows.iter()
+            .map(|row| {
+                json!({
+                    "axis": row.axis.as_str(), "operator": format!("{:?}", row.operator),
+                })
+            })
+            .collect(),
+    )
 }
 
 fn candidate(row: &CandidateUtility) -> Value {
@@ -49,7 +73,9 @@ fn hex(bytes: &[u8]) -> String {
 
 impl NativeGenerationStepInputsV1 {
     pub(crate) fn final_use_evidence(
-        &self, query: &NativeGenerationStepQueryV1, use_at: &NativeGenerationUseV1,
+        &self,
+        query: &NativeGenerationStepQueryV1,
+        use_at: &NativeGenerationUseV1,
     ) -> Result<String> {
         let NativeGenerationUseV1::FinalUse(final_use) = use_at else {
             return Err("only the original dispatched FinalUse has numerical evidence".into());
@@ -57,9 +83,11 @@ impl NativeGenerationStepInputsV1 {
         self.require(&self.policy, query, use_at)?;
         let utility = self.policy.utility();
         let policy = self.policy.evaluation();
-        let scalarization = self.policy.scalarization().map(|p| json!({
-            "profile_id": p.profile_id.as_str(), "weights": axes(&p.weights),
-        }));
+        let scalarization = self.policy.scalarization().map(|p| {
+            json!({
+                "profile_id": p.profile_id.as_str(), "weights": axes(&p.weights),
+            })
+        });
         let utility_profile = json!({
             "profile_id": utility.profile_id.as_str(),
             "axis_registry_digest": utility.axis_registry_digest.to_string(),
@@ -79,15 +107,22 @@ impl NativeGenerationStepInputsV1 {
             "uncertainty_rules": rules(&policy.uncertainty_rules),
             "pareto_absolute_tolerances": axes(&policy.pareto_absolute_tolerances),
         });
-        let contributions: Vec<_> = self.contributions.contributions.iter().map(|row| json!({
-            "candidate_id": row.candidate_id.as_str(), "organ_id": row.organ_id.as_str(),
-            "objective_digest": row.objective_digest.to_string(),
-            "generation": row.generation.get().to_string(),
-            "feasibility": format!("{:?}", row.feasibility),
-            "utility": axes(&row.utility), "risk": axes(&row.risk),
-            "resource": axes(&row.resource), "uncertainty": axes(&row.uncertainty),
-            "support_digest": row.support_digest.to_string(),
-        })).collect();
+        let contributions: Vec<_> = self
+            .contributions
+            .contributions
+            .iter()
+            .map(|row| {
+                json!({
+                    "candidate_id": row.candidate_id.as_str(), "organ_id": row.organ_id.as_str(),
+                    "objective_digest": row.objective_digest.to_string(),
+                    "generation": row.generation.get().to_string(),
+                    "feasibility": format!("{:?}", row.feasibility),
+                    "utility": axes(&row.utility), "risk": axes(&row.risk),
+                    "resource": axes(&row.resource), "uncertainty": axes(&row.uncertainty),
+                    "support_digest": row.support_digest.to_string(),
+                })
+            })
+            .collect();
         let base = &self.evaluation.base;
         let evaluation = json!({
             "objective_digest": base.objective_digest.to_string(),
@@ -168,28 +203,47 @@ impl NativeGenerationStepInputsV1 {
             "observed_now_ms": final_use.now_ms().to_string(),
             "current_use_digest": use_at.digest()?.to_string(),
         }));
-        object.insert("fixed_numeric_model_digest".into(),
-            self.policy.consequence_model_digest().map(|d| json!(d.to_string())).unwrap_or(Value::Null));
-        object.insert("source_identity".into(), identity(self.cell.source_identity()));
-        object.insert("source_template".into(), identity(self.policy.source_template()));
+        object.insert(
+            "fixed_numeric_model_digest".into(),
+            self.policy
+                .consequence_model_digest()
+                .map(|d| json!(d.to_string()))
+                .unwrap_or(Value::Null),
+        );
+        object.insert(
+            "source_identity".into(),
+            identity(self.cell.source_identity()),
+        );
+        object.insert(
+            "source_template".into(),
+            identity(self.policy.source_template()),
+        );
         object.insert("utility_profile".into(), utility_profile);
         object.insert("evaluation_policy".into(), evaluation_policy);
         object.insert("scalarization".into(), scalarization.unwrap_or(Value::Null));
-        object.insert("contribution_set".into(), json!({
-            "objective_digest": self.contributions.objective_digest.to_string(),
-            "generation": self.contributions.generation.get().to_string(),
-            "contributions": contributions,
-        }));
+        object.insert(
+            "contribution_set".into(),
+            json!({
+                "objective_digest": self.contributions.objective_digest.to_string(),
+                "generation": self.contributions.generation.get().to_string(),
+                "contributions": contributions,
+            }),
+        );
         object.insert("evaluation".into(), evaluation);
-        object.insert("evaluation_digests".into(), json!({
-            "v1": base.evaluation_digest.to_string(),
-            "policy": self.evaluation.evaluation_policy_digest.to_string(),
-            "v2": self.evaluation.evaluation_digest_v2.to_string(),
-            "advisory_recommendation": base.advisory_recommendation.as_ref()
-                .map(|id| id.as_str()),
-        }));
-        object.insert("numeric_producer".into(),
-            self.numeric_evidence.clone().unwrap_or(Value::Null));
+        object.insert(
+            "evaluation_digests".into(),
+            json!({
+                "v1": base.evaluation_digest.to_string(),
+                "policy": self.evaluation.evaluation_policy_digest.to_string(),
+                "v2": self.evaluation.evaluation_digest_v2.to_string(),
+                "advisory_recommendation": base.advisory_recommendation.as_ref()
+                    .map(|id| id.as_str()),
+            }),
+        );
+        object.insert(
+            "numeric_producer".into(),
+            self.numeric_evidence.clone().unwrap_or(Value::Null),
+        );
         object.insert("physical_generation_cost".into(), Value::Null);
         let encoded = serde_json::to_string(&document)?;
         if encoded.len() > MAX_NATIVE_NDU_EVIDENCE_BYTES_V1 {

@@ -53,7 +53,6 @@ fn checkpoint_retains_complete_v3_input_authority_loss_and_uncertain_dispatch() 
     assert_eq!(control.settle_native("r1", observed), Err(Error::Conflict));
 }
 
-
 #[test]
 fn content_addressed_checkpoint_keeps_prepared_input_and_ndu_owner_cut() {
     let path = path("prepared-v2-modern-checkpoint");
@@ -93,7 +92,10 @@ fn content_addressed_checkpoint_keeps_prepared_input_and_ndu_owner_cut() {
     let reopened = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native_record("r1"), Some(&released));
     assert_eq!(released.prepared_input_v2, Some(input()));
-    assert_eq!(reopened.native_ndu_final_use("r1").unwrap(), Some(&evidence));
+    assert_eq!(
+        reopened.native_ndu_final_use("r1").unwrap(),
+        Some(&evidence)
+    );
     drop(reopened);
 
     let reference_line = original_journal
@@ -175,7 +177,10 @@ fn content_addressed_checkpoint_keeps_prepared_input_and_ndu_owner_cut() {
     std::fs::write(&path, &original_journal).unwrap();
     let restored = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(restored.native_record("r1"), Some(&released));
-    assert_eq!(restored.native_ndu_final_use("r1").unwrap(), Some(&evidence));
+    assert_eq!(
+        restored.native_ndu_final_use("r1").unwrap(),
+        Some(&evidence)
+    );
     drop(restored);
     std::fs::remove_file(&path).unwrap();
     std::fs::remove_dir_all(sibling_directory(&path, "archive")).unwrap();

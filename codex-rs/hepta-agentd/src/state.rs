@@ -1040,7 +1040,8 @@ impl AgentdState {
     pub(crate) async fn start_canonical_intelligence_for_fixture(
         &self,
         record: &RunStartRecordV1,
-    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
+    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
+    {
         self.start_canonical_intelligence_source(CanonicalRunStartSource::Fixture(record))
             .await
     }
@@ -1048,7 +1049,8 @@ impl AgentdState {
     async fn start_canonical_intelligence_source(
         &self,
         source: CanonicalRunStartSource<'_>,
-    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError> {
+    ) -> Result<Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>, AgentdError>
+    {
         let record = match source {
             CanonicalRunStartSource::Published(published) => published.record(),
             #[cfg(test)]
@@ -1168,10 +1170,14 @@ impl AgentdState {
             intuition_product,
         } = invocation;
         let episode_id = request.run_id.clone();
-        let mut cell = runner.build_host_cell_preparation(
-            Arc::clone(provider), self.identity.clone(), record.clone(),
-            invocation_context.clone(),
-        ).await?;
+        let mut cell = runner
+            .build_host_cell_preparation(
+                Arc::clone(provider),
+                self.identity.clone(),
+                record.clone(),
+                invocation_context.clone(),
+            )
+            .await?;
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         if let Some(cell) = &cell {
@@ -1330,71 +1336,82 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let (outcome, intuition_product, intuition_request) = if let Some(cell) = cell {
-            let completed = runner.prepare_product_qualified_cell_for_run_start(
-                record, request, inputs, evaluation, prompt, &invocation_context,
-                preparation_deadline.ok_or_else(|| {
-                    AgentdError::Protocol("Cell preparation has no original cutoff".into())
-                })?,
-                cell,
-            ).await?;
-            let observation = completed.observation.ok_or_else(|| {
-                AgentdError::Protocol("Cell preparation has no actual predecision boundary".into())
-            })?;
-            observed_input = observation.input;
-            semantic = observation.semantic;
-            (completed.outcome, Some(completed.policy.product), completed.policy.request)
-        } else {
-        let outcome = if semantic.is_some() {
-            runner
-                .prepare_contextual_product_qualified_for_run_start(
+            let completed = runner
+                .prepare_product_qualified_cell_for_run_start(
                     record,
                     request,
                     inputs,
                     evaluation,
                     prompt,
                     &invocation_context,
+                    preparation_deadline.ok_or_else(|| {
+                        AgentdError::Protocol("Cell preparation has no original cutoff".into())
+                    })?,
+                    cell,
                 )
-                .await?
+                .await?;
+            let observation = completed.observation.ok_or_else(|| {
+                AgentdError::Protocol("Cell preparation has no actual predecision boundary".into())
+            })?;
+            observed_input = observation.input;
+            semantic = observation.semantic;
+            (
+                completed.outcome,
+                Some(completed.policy.product),
+                completed.policy.request,
+            )
         } else {
-            match (prompt, physical_custody.as_ref()) {
-                (Some(prompt), Some(custody)) => {
-                    runner
-                        .prepare_physical_product_qualified_for_run_start(
-                            record,
-                            request,
-                            inputs,
-                            evaluation,
-                            crate::intelligence_product::PhysicalPreparationV1 {
-                                prompt,
-                                writer_custody: Arc::clone(&custody.writer),
-                                deadline: physical_deadline.ok_or_else(|| {
-                                    AgentdError::Protocol(
-                                        "physical preparation has no original cutoff".into(),
-                                    )
-                                })?,
-                            },
-                        )
-                        .await
+            let outcome = if semantic.is_some() {
+                runner
+                    .prepare_contextual_product_qualified_for_run_start(
+                        record,
+                        request,
+                        inputs,
+                        evaluation,
+                        prompt,
+                        &invocation_context,
+                    )
+                    .await?
+            } else {
+                match (prompt, physical_custody.as_ref()) {
+                    (Some(prompt), Some(custody)) => {
+                        runner
+                            .prepare_physical_product_qualified_for_run_start(
+                                record,
+                                request,
+                                inputs,
+                                evaluation,
+                                crate::intelligence_product::PhysicalPreparationV1 {
+                                    prompt,
+                                    writer_custody: Arc::clone(&custody.writer),
+                                    deadline: physical_deadline.ok_or_else(|| {
+                                        AgentdError::Protocol(
+                                            "physical preparation has no original cutoff".into(),
+                                        )
+                                    })?,
+                                },
+                            )
+                            .await
+                    }
+                    (None, None) => {
+                        runner
+                            .prepare_product_qualified_for_run_start(
+                                record, request, inputs, evaluation,
+                            )
+                            .await
+                    }
+                    _ => {
+                        return Err(AgentdError::Protocol(
+                            "physical prompt custody differs".into(),
+                        ));
+                    }
                 }
-                (None, None) => {
-                    runner
-                        .prepare_product_qualified_for_run_start(
-                            record, request, inputs, evaluation,
-                        )
-                        .await
-                }
-                _ => {
-                    return Err(AgentdError::Protocol(
-                        "physical prompt custody differs".into(),
-                    ));
-                }
-            }
-            .map_err(|error| {
-                AgentdError::Protocol(format!(
-                    "canonical intelligence preparation failed: {error}"
-                ))
-            })?
-        };
+                .map_err(|error| {
+                    AgentdError::Protocol(format!(
+                        "canonical intelligence preparation failed: {error}"
+                    ))
+                })?
+            };
             (outcome, intuition_product, intuition_request)
         };
 

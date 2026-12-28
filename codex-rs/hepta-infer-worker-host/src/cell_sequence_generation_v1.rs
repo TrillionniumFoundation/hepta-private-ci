@@ -18,7 +18,7 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
-use codex_hepta_ndu::GenerationExecutionDecisionV1;
+use super::CellSequenceReaderV1;
 use crate::model_worker::GenerationOutputValidatorV1;
 use crate::model_worker::GenerationWorkerErrorV1;
 use crate::model_worker::GenerationWorkerSessionV1;
@@ -26,7 +26,7 @@ use crate::model_worker::GenerationWorkerStepReceiptV1;
 use crate::model_worker::InferenceWorker;
 use crate::model_worker::ModelDriver;
 use crate::model_worker::WorkerRequest;
-use super::CellSequenceReaderV1;
+use codex_hepta_ndu::GenerationExecutionDecisionV1;
 
 /// Only this module constructs a binding; public receipt copies are not inputs.
 /// The Cell source, clock, definition table and independent witness are still
@@ -61,7 +61,9 @@ impl std::fmt::Display for GenerationCellErrorV1 {
 }
 impl std::error::Error for GenerationCellErrorV1 {}
 impl From<CellExecutionError> for GenerationCellErrorV1 {
-    fn from(error: CellExecutionError) -> Self { Self::Cell(error) }
+    fn from(error: CellExecutionError) -> Self {
+        Self::Cell(error)
+    }
 }
 
 impl GenerationCellObservationV1 {
@@ -101,7 +103,8 @@ impl GenerationCellObservationV1 {
             return Err(CellExecutionError::InferencePending.into());
         }
         let semantic = canonical_cell_step_request_digest_v1(definition, input)?;
-        let receipt = view.lookup(&input.scope, &input.operation_id, semantic)?
+        let receipt = view
+            .lookup(&input.scope, &input.operation_id, semantic)?
             .ok_or(GenerationCellErrorV1::NoCommittedCell)?;
         if state.definition_digest != definition_digest
             || state.scope != input.scope
@@ -136,32 +139,58 @@ impl GenerationCellObservationV1 {
         let source_identity = reader.provider.sequence.identity().clone();
         let source_expires_at_ms = reader.provider.sequence.expires_at_ms();
         let source_content_digest = reader.provider.sequence.content_digest();
-        let binding = Self { state, receipt, input_bytes, input_digest, observation_digest,
-            source_identity, source_expires_at_ms, source_content_digest };
+        let binding = Self {
+            state,
+            receipt,
+            input_bytes,
+            input_digest,
+            observation_digest,
+            source_identity,
+            source_expires_at_ms,
+            source_content_digest,
+        };
         binding.require_current(view)?;
         Ok(binding)
     }
 
-    pub fn state(&self) -> &CellOwnerSnapshotV1 { &self.state }
-    pub fn cell_receipt(&self) -> &CellDecisionReceiptV1 { &self.receipt }
+    pub fn state(&self) -> &CellOwnerSnapshotV1 {
+        &self.state
+    }
+    pub fn cell_receipt(&self) -> &CellDecisionReceiptV1 {
+        &self.receipt
+    }
     /// The selected driver must consume these exact bytes under this profile.
-    pub fn input_bytes(&self) -> &[u8] { &self.input_bytes }
-    pub fn input_digest(&self) -> Digest32 { self.input_digest }
-    pub fn observation_digest(&self) -> Digest32 { self.observation_digest }
+    pub fn input_bytes(&self) -> &[u8] {
+        &self.input_bytes
+    }
+    pub fn input_digest(&self) -> Digest32 {
+        self.input_digest
+    }
+    pub fn observation_digest(&self) -> Digest32 {
+        self.observation_digest
+    }
 
     /// Original admitted sequence identity; not a new source-use grant.
-    pub fn source_identity(&self) -> &FeatureSequenceIdentityV3 { &self.source_identity }
-    pub fn source_expires_at_ms(&self) -> u64 { self.source_expires_at_ms }
-    pub fn source_content_digest(&self) -> Digest32 { self.source_content_digest }
+    pub fn source_identity(&self) -> &FeatureSequenceIdentityV3 {
+        &self.source_identity
+    }
+    pub fn source_expires_at_ms(&self) -> u64 {
+        self.source_expires_at_ms
+    }
+    pub fn source_content_digest(&self) -> Digest32 {
+        self.source_content_digest
+    }
 
     pub(crate) fn require_current<W: AnchorWitnessStore>(
-        &self, view: &CellOwnerJournalReadbackV1<W>,
+        &self,
+        view: &CellOwnerJournalReadbackV1<W>,
     ) -> Result<(), GenerationCellErrorV1> {
         if view.pending_inference(&self.receipt.scope)?.is_some() {
             return Err(CellExecutionError::InferencePending.into());
         }
         let found = view.lookup(
-            &self.receipt.scope, &self.receipt.operation_id,
+            &self.receipt.scope,
+            &self.receipt.operation_id,
             self.receipt.semantic_request_digest,
         )?;
         if found.as_ref() != Some(&self.receipt)
@@ -207,14 +236,22 @@ fn push_id(bytes: &mut Vec<u8>, id: &StableId) {
 }
 
 fn observation_digest(
-    state: &CellOwnerSnapshotV1, receipt: &CellDecisionReceiptV1, input: Digest32,
+    state: &CellOwnerSnapshotV1,
+    receipt: &CellDecisionReceiptV1,
+    input: Digest32,
 ) -> Digest32 {
     let mut bytes = b"hepta.generation.cell-sequence-state.v1\0".to_vec();
     for digest in [
-        state.scope.digest(), state.definition_digest, state.source_frontier,
-        receipt.operation_digest, receipt.semantic_request_digest,
-        receipt.bundle_digest, receipt.checkpoint_before, receipt.checkpoint_after,
-        receipt.model_output_digest, input,
+        state.scope.digest(),
+        state.definition_digest,
+        state.source_frontier,
+        receipt.operation_digest,
+        receipt.semantic_request_digest,
+        receipt.bundle_digest,
+        receipt.checkpoint_before,
+        receipt.checkpoint_after,
+        receipt.model_output_digest,
+        input,
     ] {
         bytes.extend_from_slice(digest.as_array());
     }
@@ -223,9 +260,14 @@ fn observation_digest(
     }
     push_id(&mut bytes, &receipt.operation_id);
     push_id(&mut bytes, &receipt.selected_candidate);
-    for values in [&receipt.representation.drive_q24, &receipt.representation.prediction_q24] {
+    for values in [
+        &receipt.representation.drive_q24,
+        &receipt.representation.prediction_q24,
+    ] {
         bytes.extend_from_slice(&(values.len() as u64).to_be_bytes());
-        for value in values { bytes.extend_from_slice(&value.to_be_bytes()); }
+        for value in values {
+            bytes.extend_from_slice(&value.to_be_bytes());
+        }
     }
     bytes.extend_from_slice(&(receipt.policy.len() as u64).to_be_bytes());
     for entry in &receipt.policy {
@@ -238,9 +280,13 @@ fn observation_digest(
     bytes.push(u8::from(receipt.deadline_exceeded));
     let cost = &receipt.cost;
     for value in [
-        cost.model_latency_micros, cost.queue_age_micros, cost.resident_bytes,
-        cost.transient_allocation_bytes, cost.checkpoint_bytes,
-        cost.consumed_input_bytes as u64, cost.truncated_input_bytes as u64,
+        cost.model_latency_micros,
+        cost.queue_age_micros,
+        cost.resident_bytes,
+        cost.transient_allocation_bytes,
+        cost.checkpoint_bytes,
+        cost.consumed_input_bytes as u64,
+        cost.truncated_input_bytes as u64,
     ] {
         bytes.extend_from_slice(&value.to_be_bytes());
     }

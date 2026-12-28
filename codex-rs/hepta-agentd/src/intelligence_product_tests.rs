@@ -1185,10 +1185,10 @@ mod signed;
 #[path = "intelligence_product_qualified_tests.rs"]
 mod qualified;
 
-#[path = "intelligence_published_qualified_tests.rs"]
-pub(super) mod product_qualified;
 #[path = "intelligence_cell_tests.rs"]
 mod cell;
+#[path = "intelligence_published_qualified_tests.rs"]
+pub(super) mod product_qualified;
 
 #[path = "intelligence_selected_evaluation_tests.rs"]
 mod selected_evaluation;

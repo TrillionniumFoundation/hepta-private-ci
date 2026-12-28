@@ -251,7 +251,11 @@ pub(crate) fn authority_verifier() -> IntelligenceAuthorityVerifierV1 {
     }
 }
 
-pub(crate) fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], frontier: Digest32) {
+pub(crate) fn write_authority_file(
+    path: &std::path::Path,
+    owners: &[OwnerBindingV1],
+    frontier: Digest32,
+) {
     let not_before_ms = wall_clock_ms().expect("authority fixture clock");
     write_authority_file_with_window(
         path,

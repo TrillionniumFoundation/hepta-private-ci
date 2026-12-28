@@ -290,7 +290,8 @@ pub(super) fn delivery(
             mandatory_groups: Vec::new(),
         },
         &ByteTokenizer,
-    ).expect("actual retained prompt compilation");
+    )
+    .expect("actual retained prompt compilation");
     let delivery = prepare_prompt_delivery_v1(
         &registry,
         &selected.portfolio,
@@ -302,7 +303,8 @@ pub(super) fn delivery(
             attachment_id: id("attachment:cell-physical"),
         },
         &ByteTokenizer,
-    ).expect("actual retained prompt delivery");
+    )
+    .expect("actual retained prompt delivery");
     crate::AgentdIntelligencePromptDeliveryV1::new(request, prepared, delivery)
         .expect("same canonical request and snapshot")
 }

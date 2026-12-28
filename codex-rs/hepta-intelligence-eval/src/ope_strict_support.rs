@@ -8,7 +8,10 @@ use crate::propensity_support::SupportError;
 
 /// Compute the versioned strict-support estimate without changing a V1 receipt.
 /// All current row validation and exact-ceiling guards remain required.
-pub fn estimate_ope_strict_support_v3(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeError> {
+pub fn estimate_ope_strict_support_v3(
+    plan: &OpePlan,
+    rows: &[OpeRow],
+) -> Result<OpeEstimate, OpeError> {
     if plan.plan_digest.is_zero()
         || plan.minimum_rows == 0
         || plan.minimum_rows > MAX_ROWS

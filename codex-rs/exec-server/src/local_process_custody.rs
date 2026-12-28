@@ -205,11 +205,14 @@ impl ProcessCustody {
         let registry = self.registry.upgrade().ok_or_else(|| {
             internal_error("original process custody registry is no longer available".to_string())
         })?;
-        let state = registry.state.lock().map_err(|_| {
-            internal_error("process custody registry is poisoned".to_string())
-        })?;
+        let state = registry
+            .state
+            .lock()
+            .map_err(|_| internal_error("process custody registry is poisoned".to_string()))?;
         if state.poisoned {
-            return Err(internal_error("process custody registry is poisoned".to_string()));
+            return Err(internal_error(
+                "process custody registry is poisoned".to_string(),
+            ));
         }
         effect(self.observed_exit_code(), self.outcome_is_unknown())
     }

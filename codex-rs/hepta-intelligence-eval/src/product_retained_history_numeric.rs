@@ -38,7 +38,9 @@ impl HistoricalProductNumericProfileV1 {
 
 impl ProductTemporalEvaluationReceiptV1 {
     /// Identifies original history bytes only; it does not admit current work.
-    pub fn numeric_profile(&self) -> Result<HistoricalProductNumericProfileV1, ProductEvaluationError> {
+    pub fn numeric_profile(
+        &self,
+    ) -> Result<HistoricalProductNumericProfileV1, ProductEvaluationError> {
         for profile in [
             HistoricalProductNumericProfileV1::StrictSupportV3,
             HistoricalProductNumericProfileV1::SnipsQ64V2,
@@ -50,12 +52,12 @@ impl ProductTemporalEvaluationReceiptV1 {
         }
         Err(ProductEvaluationError::Integrity("product evaluation"))
     }
-
-
 }
 
 impl ProductQualificationReceiptV1 {
-    pub fn numeric_profile(&self) -> Result<HistoricalProductNumericProfileV1, ProductEvaluationError> {
+    pub fn numeric_profile(
+        &self,
+    ) -> Result<HistoricalProductNumericProfileV1, ProductEvaluationError> {
         for profile in [
             HistoricalProductNumericProfileV1::StrictSupportV3,
             HistoricalProductNumericProfileV1::SnipsQ64V2,
@@ -69,8 +71,6 @@ impl ProductQualificationReceiptV1 {
             "qualification receipt seal",
         ))
     }
-
-
 }
 
 fn temporal_seal(

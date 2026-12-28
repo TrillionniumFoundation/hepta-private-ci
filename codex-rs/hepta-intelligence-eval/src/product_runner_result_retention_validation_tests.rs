@@ -138,8 +138,8 @@ fn result_capacity_preflight_rejects_before_consumption_or_authority_write() -> 
     // The declared single-metric fixture profile has a conservative maximum
     // Original bound: 3072 + 614 + 130*(16+16) = 7846 bytes.
     // The current profile also preserves both cohort fields and its mode tag.
-    let current_maximum = 7846
-        + crate::product_runner::result_codec::CURRENT_COHORT_ENCODING_EXTRA_BYTES;
+    let current_maximum =
+        7846 + crate::product_runner::result_codec::CURRENT_COHORT_ENCODING_EXTRA_BYTES;
     for max_result_bytes in [0, 7845, current_maximum - 1, 16 * 1024 * 1024 + 1] {
         let case = Case::new()?;
         let runner = case.runner("capacity-v2")?;

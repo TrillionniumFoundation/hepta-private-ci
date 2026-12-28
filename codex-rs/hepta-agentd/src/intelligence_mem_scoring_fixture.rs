@@ -25,7 +25,11 @@ impl crate::AgentdMemCellScoringPortV1 for MemScorer {
         features: &crate::AgentdCommittedMemFeaturesV1,
         request: CalibratedDecisionRequestV1,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
-        self.score_for_state(features, request, crate::AgentdCellPolicyStateBindingV2::Committed)
+        self.score_for_state(
+            features,
+            request,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     fn score_committed_v2(
@@ -71,7 +75,8 @@ impl MemScorer {
             .expect("nonnegative fixture sum")
             << 7;
         request.state_digest = policy_state.required_state(
-            checkpoint.partition_snapshot.checkpoint.digest(), features.feature_snapshot_digest(),
+            checkpoint.partition_snapshot.checkpoint.digest(),
+            features.feature_snapshot_digest(),
         )?;
         for candidate in &mut request.candidates {
             match candidate.candidate_id.as_str() {

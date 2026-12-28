@@ -259,4 +259,3 @@ fn invalid(message: &str) -> AgentdError {
 #[cfg(all(test, unix))]
 #[path = "evidence_image_preparation_tests.rs"]
 mod tests;
-

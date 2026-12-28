@@ -13,7 +13,11 @@ impl AgentdCellScoringPortV1 for Scorer {
         features: &AgentdCommittedCellFeaturesV1,
         request: CalibratedDecisionRequestV1,
     ) -> Result<AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
-        self.score_for_state(features, request, crate::AgentdCellPolicyStateBindingV2::Committed)
+        self.score_for_state(
+            features,
+            request,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     fn score_committed_v2(
@@ -37,7 +41,8 @@ impl Scorer {
         self.0.lock().expect("capture").push(checkpoint.clone());
         let activation = checkpoint.activation_q24().expect("committed activation")[0];
         request.state_digest = policy_state.required_state(
-            checkpoint.receipt.checkpoint_after, features.feature_snapshot_digest(),
+            checkpoint.receipt.checkpoint_after,
+            features.feature_snapshot_digest(),
         )?;
         // Actual committed activation causally determines calibrated confidence.
         let confidence = (activation as u64) << 8;

@@ -35,8 +35,12 @@ async fn wait_for_worker_exit(lifetime: &TerminalNativeLifetimeV1) {
 
 #[tokio::test]
 async fn cancellation_before_fit_keeps_real_worker_tracked_until_exit() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let lifetime = owner.native_lifetime();
     let (entered, release) = pause_before_fit(&lifetime);
     let state = fixture.daemon.state();
@@ -53,7 +57,12 @@ async fn cancellation_before_fit_keeps_real_worker_tracked_until_exit() {
     bootstrap.attach_native_lifetime(&state).unwrap();
     assert!(
         state
-            .attach_terminal_native_lifetime(fixture.native_owner().expect("current original terminal owner").native_lifetime())
+            .attach_terminal_native_lifetime(
+                fixture
+                    .native_owner()
+                    .expect("current original terminal owner")
+                    .native_lifetime()
+            )
             .is_err()
     );
     let cancellation = CancellationToken::new();
@@ -97,8 +106,12 @@ async fn cancellation_before_fit_keeps_real_worker_tracked_until_exit() {
 
 #[tokio::test]
 async fn draining_closes_native_admission_and_cannot_finish_with_live_worker() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let lifetime = owner.native_lifetime();
     let (entered, release) = pause_before_fit(&lifetime);
     let state = fixture.daemon.state();
@@ -220,7 +233,10 @@ async fn draining_closes_native_admission_and_cannot_finish_with_live_worker() {
         )
         .unwrap();
     assert!(stale_running_state.refresh_generation().is_err());
-    let rejected_lifetime = fixture.native_owner().expect("current original terminal owner").native_lifetime();
+    let rejected_lifetime = fixture
+        .native_owner()
+        .expect("current original terminal owner")
+        .native_lifetime();
     assert!(
         stale_running_state
             .attach_terminal_native_lifetime(Arc::clone(&rejected_lifetime))
@@ -232,15 +248,22 @@ async fn draining_closes_native_admission_and_cannot_finish_with_live_worker() {
 
 #[tokio::test]
 async fn deadline_before_fit_keeps_real_worker_tracked_and_refuses_late_entry() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = Arc::new(fixture.native_owner().expect("current original terminal owner"));
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = Arc::new(
+        fixture
+            .native_owner()
+            .expect("current original terminal owner"),
+    );
     let lifetime = owner.native_lifetime();
     let (entered, release) = pause_before_fit(&lifetime);
     let request = fixture.request.clone();
     let training_owner = Arc::clone(&owner);
     let end = tokio::time::Instant::now() + Duration::from_secs(/*secs*/ 5);
-    let submitted =
-        tokio::spawn(async move { training_owner.train_until(request, /*now*/ 50, end).await });
+    let submitted = tokio::spawn(async move {
+        training_owner.train_until(request, /*now*/ 50, end).await
+    });
     tokio::time::timeout(Duration::from_secs(/*secs*/ 5), entered)
         .await
         .unwrap()

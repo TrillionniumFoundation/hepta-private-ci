@@ -1,19 +1,19 @@
 //! Restore a historical operation through its real result and anchor owners.
 //! There is no create, publish, retry, or current qualification method here.
 
-use super::*;
 use super::qualification_codec::QualificationCodecLimitsV1;
 use super::qualification_codec::StoredQualificationCapsuleV1;
 use super::qualification_codec::StoredQualificationRequestV1;
 use super::qualification_codec::StoredQualificationTimingV1;
+use super::*;
 use crate::product_input_journal::ProductInputJournalAnchorV1;
 use crate::product_result_codec_io::ResultCodecLimitsV1;
 use crate::qualification_publication_journal::FileQualificationPublicationJournalV1;
 
-#[path = "product_retained_history_qualification_source.rs"]
-mod source;
 #[path = "product_retained_history_qualification_read.rs"]
 mod readback;
+#[path = "product_retained_history_qualification_source.rs"]
+mod source;
 #[path = "product_retained_history_qualification_types.rs"]
 mod types;
 
@@ -25,7 +25,6 @@ pub use types::HistoricalRetainedProductQualificationV1;
 fn qualification_limits(
     policy: ProductQualificationPublicationPolicyV1,
 ) -> Result<QualificationCodecLimitsV1, ProductInputRetentionErrorV1> {
-
     if policy.clock_profile.is_zero()
         || !(1..=1024 * 1024).contains(&policy.max_record_bytes)
         || policy.retention_receipt_digests > 4096
@@ -38,7 +37,6 @@ fn qualification_limits(
         retention_digests: policy.retention_receipt_digests,
         snapshot_ids: policy.snapshot_ids,
     })
-
 }
 
 impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {

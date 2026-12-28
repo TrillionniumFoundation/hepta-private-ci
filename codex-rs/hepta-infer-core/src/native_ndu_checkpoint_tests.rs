@@ -1,7 +1,7 @@
 //! Original NDU evidence retained through the current maintenance formats.
 
-use super::*;
 use super::super::super as native;
+use super::*;
 use pretty_assertions::assert_eq;
 
 #[test]
@@ -18,12 +18,14 @@ fn native_checkpoint_retains_the_original_ndu_owner_after_abort_and_reopen()
     assert_eq!(control.native_record("step"), Some(&stopped));
     assert_eq!(control.native_ndu_final_use("step")?, Some(&evidence));
     let before = native::read_native_private_handle(
-        &mut control.file, crate::durable_control::MAX_JOURNAL_BYTES,
+        &mut control.file,
+        crate::durable_control::MAX_JOURNAL_BYTES,
     )?;
     assert_eq!(control.record_native_ndu_final_use("step", raw)?, evidence);
     assert_eq!(
         native::read_native_private_handle(
-            &mut control.file, crate::durable_control::MAX_JOURNAL_BYTES,
+            &mut control.file,
+            crate::durable_control::MAX_JOURNAL_BYTES,
         )?,
         before
     );
@@ -44,22 +46,26 @@ fn mixed_prefix_retains_ndu_evidence_on_both_sides_of_the_dependency_cut()
     let first = control.dispatch_native("step", dispatch())?;
     let first_evidence = control.record_native_ndu_final_use("step", body(&first, "19")?)?;
     control.native_started("step", "observed-turn".into())?;
-    let settled = control.settle_native("step", native::NativeRunOutput {
-        thread_id: "thread".into(),
-        turn_id: "observed-turn".into(),
-        model: "fixed-test-model".into(),
-        model_provider: "provider".into(),
-        status: native::NativeRunStatus::Completed,
-        boundary_status: native::NativeBoundaryStatus::Succeeded,
-        output: "actual observed output".into(),
-        observed_output_tokens: None,
-        terminal_observed: true,
-        stop_reason: None,
-        owner_authority: native::NativeOwnerAuthority::ObservedReady,
-        codex_terminal_correlation_digest: Some(Digest32::of_bytes(b"correlation").to_string()),
-    })?;
+    let settled = control.settle_native(
+        "step",
+        native::NativeRunOutput {
+            thread_id: "thread".into(),
+            turn_id: "observed-turn".into(),
+            model: "fixed-test-model".into(),
+            model_provider: "provider".into(),
+            status: native::NativeRunStatus::Completed,
+            boundary_status: native::NativeBoundaryStatus::Succeeded,
+            output: "actual observed output".into(),
+            observed_output_tokens: None,
+            terminal_observed: true,
+            stop_reason: None,
+            owner_authority: native::NativeOwnerAuthority::ObservedReady,
+            codex_terminal_correlation_digest: Some(Digest32::of_bytes(b"correlation").to_string()),
+        },
+    )?;
     let prefix = native::read_native_private_handle(
-        &mut control.file, crate::durable_control::MAX_JOURNAL_BYTES,
+        &mut control.file,
+        crate::durable_control::MAX_JOURNAL_BYTES,
     )?;
     let capture = crate::durable_control::capture::native_capture_request_v1(
         &settled,
@@ -77,7 +83,8 @@ fn mixed_prefix_retains_ndu_evidence_on_both_sides_of_the_dependency_cut()
     let second_evidence =
         control.record_native_ndu_final_use("second-step", body(&second, "23")?)?;
     let before = native::read_native_private_handle(
-        &mut control.file, crate::durable_control::MAX_JOURNAL_BYTES,
+        &mut control.file,
+        crate::durable_control::MAX_JOURNAL_BYTES,
     )?;
     let capture_before = control.capture.records.clone();
     let reserved = control.journal_capacity_status().reserved_headroom_bytes;
@@ -86,13 +93,18 @@ fn mixed_prefix_retains_ndu_evidence_on_both_sides_of_the_dependency_cut()
     assert_eq!(receipt.reserved_headroom_bytes, reserved);
     assert!(
         native::read_native_private_handle(
-            &mut control.file, crate::durable_control::MAX_JOURNAL_BYTES,
-        )?.ends_with(&before[prefix.len()..])
+            &mut control.file,
+            crate::durable_control::MAX_JOURNAL_BYTES,
+        )?
+        .ends_with(&before[prefix.len()..])
     );
     assert_eq!(control.native_record("step"), Some(&settled));
     assert_eq!(control.native_record("second-step"), Some(&second));
     assert_eq!(control.native_ndu_final_use("step")?, Some(&first_evidence));
-    assert_eq!(control.native_ndu_final_use("second-step")?, Some(&second_evidence));
+    assert_eq!(
+        control.native_ndu_final_use("second-step")?,
+        Some(&second_evidence)
+    );
     assert_eq!(control.capture.records, capture_before);
     let stopped = control.abort_native_before_effect(abort, "retained live abort proof".into())?;
     control.record_native_capture_response(
@@ -106,8 +118,14 @@ fn mixed_prefix_retains_ndu_evidence_on_both_sides_of_the_dependency_cut()
     let reopened = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
     assert_eq!(reopened.native_record("step"), Some(&settled));
     assert_eq!(reopened.native_record("second-step"), Some(&stopped));
-    assert_eq!(reopened.native_ndu_final_use("step")?, Some(&first_evidence));
-    assert_eq!(reopened.native_ndu_final_use("second-step")?, Some(&second_evidence));
+    assert_eq!(
+        reopened.native_ndu_final_use("step")?,
+        Some(&first_evidence)
+    );
+    assert_eq!(
+        reopened.native_ndu_final_use("second-step")?,
+        Some(&second_evidence)
+    );
     assert_eq!(reopened.capture.records, capture_after);
     Ok(())
 }

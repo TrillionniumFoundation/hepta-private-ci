@@ -53,7 +53,10 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         policy: ProductInputRetentionPolicyV1,
     ) -> Result<HistoricalProductEvaluationInputsV1, ProductInputRetentionErrorV1> {
         let job = bindings::input_job(self.holdout.immutable_binding(), request, policy)?;
-        let ProductInputRetentionStorageV1 { file, mut authority } = storage;
+        let ProductInputRetentionStorageV1 {
+            file,
+            mut authority,
+        } = storage;
         let (_, exact) = bindings::exact_anchor(
             &mut authority,
             job,

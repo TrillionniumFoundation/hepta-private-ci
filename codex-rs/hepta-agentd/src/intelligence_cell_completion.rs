@@ -86,7 +86,12 @@ impl<'a, W: AnchorWitnessStore> AgentdCellStepBindingV1<'a, W> {
         now_micros: u64,
         scorer: &mut impl AgentdCellScoringPortV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
-        self.finish_v2(receipt, now_micros, scorer, crate::AgentdCellPolicyStateBindingV2::Committed)
+        self.finish_v2(
+            receipt,
+            now_micros,
+            scorer,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     /// Complete against an explicit scorer state contract, without altering its

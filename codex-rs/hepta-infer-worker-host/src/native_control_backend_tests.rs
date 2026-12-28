@@ -151,7 +151,9 @@ async fn authorized_owner_loss_is_retained_without_partial_plaintext() -> Result
         reason: "owner changed".to_string(),
     };
     partial.codex_terminal_correlation_digest = None;
-    let recorded = control.settle_observation_before_cleanup("lost", partial).await?;
+    let recorded = control
+        .settle_observation_before_cleanup("lost", partial)
+        .await?;
     assert!(
         recorded
             .observation
@@ -554,7 +556,8 @@ async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens
 }
 
 #[tokio::test]
-async fn authorized_pre_cleanup_checkpoint_keeps_usage_and_refusal_without_plaintext() -> Result<()> {
+async fn authorized_pre_cleanup_checkpoint_keeps_usage_and_refusal_without_plaintext() -> Result<()>
+{
     for boundary in [
         NativeBoundaryStatus::TimedOut,
         NativeBoundaryStatus::Cancelled,
@@ -607,7 +610,10 @@ async fn authorized_pre_cleanup_checkpoint_keeps_usage_and_refusal_without_plain
         assert_eq!(recorded.state, NativeReservationState::Indeterminate);
         assert_eq!(observed.boundary_status, boundary);
         assert_eq!(observed.observed_output_tokens, Some(17));
-        assert_eq!(observed.owner_authority, NativeOwnerAuthority::ObservedReady);
+        assert_eq!(
+            observed.owner_authority,
+            NativeOwnerAuthority::ObservedReady
+        );
         assert!(!observed.terminal_observed);
         assert!(!observed.succeeded());
         assert!(observed.output.is_empty());

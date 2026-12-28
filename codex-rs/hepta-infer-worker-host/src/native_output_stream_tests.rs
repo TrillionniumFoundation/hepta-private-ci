@@ -76,11 +76,12 @@ fn full_message_without_deltas_preserves_terminal_usage_and_local_boundary() {
             observe(&mut messages, &notification, &mut output).unwrap();
             assert_eq!(output, before);
         }
-        observe(&mut messages,
-                &completed("thread-a", "turn-a", "item", "full reply"),
-                &mut output,
-            )
-            .unwrap();
+        observe(
+            &mut messages,
+            &completed("thread-a", "turn-a", "item", "full reply"),
+            &mut output,
+        )
+        .unwrap();
         let mut expected = before;
         expected.output = "full reply".to_string();
         assert_eq!(output, expected);
@@ -121,50 +122,55 @@ fn completed_text_and_deltas_share_an_atomic_byte_limit() {
     observe(&mut messages, &delta("first", "é"), &mut output).unwrap();
     let before = output.clone();
     assert!(
-        observe(&mut messages,
-                &completed(
-                    "thread-a",
-                    "turn-a",
-                    "first",
-                    &"x".repeat(MAX_OUTPUT_BYTES + 1)
-                ),
-                &mut output,
-            )
-            .is_err()
+        observe(
+            &mut messages,
+            &completed(
+                "thread-a",
+                "turn-a",
+                "first",
+                &"x".repeat(MAX_OUTPUT_BYTES + 1)
+            ),
+            &mut output,
+        )
+        .is_err()
     );
     assert_eq!(output, before);
-    observe(&mut messages,
-            &completed("thread-a", "turn-a", "first", "prefix"),
-            &mut output,
-        )
-        .unwrap();
-    observe(&mut messages,
-            &delta("second", &"x".repeat(MAX_OUTPUT_BYTES - 6)),
-            &mut output,
-        )
-        .unwrap();
+    observe(
+        &mut messages,
+        &completed("thread-a", "turn-a", "first", "prefix"),
+        &mut output,
+    )
+    .unwrap();
+    observe(
+        &mut messages,
+        &delta("second", &"x".repeat(MAX_OUTPUT_BYTES - 6)),
+        &mut output,
+    )
+    .unwrap();
     let before = output.clone();
     assert_eq!(output.output.len(), MAX_OUTPUT_BYTES);
     assert!(observe(&mut messages, &delta("third", "x"), &mut output).is_err());
     assert_eq!(output, before);
     assert!(
-        observe(&mut messages,
-                &completed(
-                    "thread-a",
-                    "turn-a",
-                    "second",
-                    &"x".repeat(MAX_OUTPUT_BYTES - 5)
-                ),
-                &mut output,
-            )
-            .is_err()
-    );
-    assert_eq!(output, before);
-    observe(&mut messages,
-            &completed("thread-a", "turn-a", "second", "tail"),
+        observe(
+            &mut messages,
+            &completed(
+                "thread-a",
+                "turn-a",
+                "second",
+                &"x".repeat(MAX_OUTPUT_BYTES - 5)
+            ),
             &mut output,
         )
-        .unwrap();
+        .is_err()
+    );
+    assert_eq!(output, before);
+    observe(
+        &mut messages,
+        &completed("thread-a", "turn-a", "second", "tail"),
+        &mut output,
+    )
+    .unwrap();
     let mut expected = super::super::tests::output();
     expected.output = "prefixtail".to_string();
     assert_eq!(output, expected);
@@ -175,17 +181,17 @@ fn empty_messages_and_item_ids_cannot_grow_unbounded_metadata() {
     let mut output = output();
     let mut messages = AgentOutput::default();
     for index in 0..MAX_OUTPUT_ITEMS {
-        observe(&mut messages, &started(&index.to_string()), &mut output)
-            .unwrap();
+        observe(&mut messages, &started(&index.to_string()), &mut output).unwrap();
     }
     let before = output.clone();
     assert!(observe(&mut messages, &started("overflow"), &mut output).is_err());
     assert_eq!(output, before);
-    observe(&mut messages,
-            &completed("thread-a", "turn-a", "0", "retained"),
-            &mut output,
-        )
-        .unwrap();
+    observe(
+        &mut messages,
+        &completed("thread-a", "turn-a", "0", "retained"),
+        &mut output,
+    )
+    .unwrap();
     let mut expected = before.clone();
     expected.output = "retained".to_string();
     assert_eq!(output, expected);
@@ -193,8 +199,12 @@ fn empty_messages_and_item_ids_cannot_grow_unbounded_metadata() {
     let mut messages = AgentOutput::default();
     let mut output = before;
     assert!(
-        observe(&mut messages, &started(&"x".repeat(MAX_OUTPUT_BYTES + 1)), &mut output)
-            .is_err()
+        observe(
+            &mut messages,
+            &started(&"x".repeat(MAX_OUTPUT_BYTES + 1)),
+            &mut output
+        )
+        .is_err()
     );
     assert_eq!(output, super::super::tests::output());
 }
@@ -204,8 +214,7 @@ fn terminal_summary_is_atomic_when_a_later_item_exceeds_the_byte_limit() {
     output.boundary_status = NativeBoundaryStatus::TimedOut;
     output.observed_output_tokens = Some(17);
     let mut messages = AgentOutput::default();
-    observe(&mut messages, &delta("existing", "retained "), &mut output)
-        .unwrap();
+    observe(&mut messages, &delta("existing", "retained "), &mut output).unwrap();
     let before = output.clone();
     let items = [
         message("new", "candidate "),
@@ -219,8 +228,7 @@ fn terminal_summary_is_atomic_when_a_later_item_exceeds_the_byte_limit() {
     assert_eq!(output, before);
 
     // Failure must not retain the first item's text or completed marker.
-    observe(&mut messages, &delta("new", "retry"), &mut output)
-        .unwrap();
+    observe(&mut messages, &delta("new", "retry"), &mut output).unwrap();
     let mut expected = before;
     expected.output.push_str("retry");
     assert_eq!(output, expected);
@@ -230,11 +238,12 @@ fn terminal_summary_is_atomic_when_a_later_item_exceeds_the_byte_limit() {
 fn terminal_summary_is_atomic_when_a_later_completed_item_conflicts() {
     let mut output = output();
     let mut messages = AgentOutput::default();
-    observe(&mut messages,
-            &completed("thread-a", "turn-a", "locked", "original "),
-            &mut output,
-        )
-        .unwrap();
+    observe(
+        &mut messages,
+        &completed("thread-a", "turn-a", "locked", "original "),
+        &mut output,
+    )
+    .unwrap();
     let before = output.clone();
     let items = [
         message("new", "candidate "),
@@ -247,14 +256,10 @@ fn terminal_summary_is_atomic_when_a_later_completed_item_conflicts() {
     );
     assert_eq!(output, before);
 
-    observe(&mut messages, &delta("new", "retry"), &mut output)
-        .unwrap();
+    observe(&mut messages, &delta("new", "retry"), &mut output).unwrap();
     let mut expected = before;
     expected.output.push_str("retry");
     assert_eq!(output, expected);
-    assert!(
-        observe(&mut messages, &delta("locked", "suffix"), &mut output)
-            .is_err()
-    );
+    assert!(observe(&mut messages, &delta("locked", "suffix"), &mut output).is_err());
     assert_eq!(output, expected);
 }

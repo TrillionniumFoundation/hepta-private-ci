@@ -27,14 +27,14 @@ use super::NativeGenerationActionV1;
 use super::NativeGenerationAdmissionV1;
 use super::NativeGenerationCompletionModeV2;
 use super::NativeGenerationContinuationV1;
+use super::NativeGenerationNduPolicyV1;
 use super::NativeGenerationProfileV2;
 use super::NativeGenerationStatusV1;
-use super::NativeRunOutput;
-use super::Result;
-use super::NativeGenerationNduPolicyV1;
 use super::NativeGenerationStepProviderV1;
 use super::NativeGenerationStepQueryV1;
 use super::NativeGenerationUseV1;
+use super::NativeRunOutput;
+use super::Result;
 use super::binding::NativeGenerationBindingSessionV1;
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -80,7 +80,8 @@ impl AppServerModelDriver {
         profile: NativeGenerationProfileV2,
         cancellation: &CancellationToken,
     ) -> Result<NativeGenerationRunOutputV2> {
-        self.run_generation_exact_inner(durable, admission, task, profile, None, None, cancellation).await
+        self.run_generation_exact_inner(durable, admission, task, profile, None, None, cancellation)
+            .await
     }
 
     /// Current per-step NDU admission for the same native Refine/local Emit loop.
@@ -100,11 +101,20 @@ impl AppServerModelDriver {
             return Err("native per-step policy names a different exact-candidate profile".into());
         }
         let binding = NativeGenerationBindingSessionV1 {
-            policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
+            policy,
+            provider,
+            timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
         };
         self.run_generation_exact_inner(
-            durable, admission, task, profile, Some(binding), None, cancellation,
-        ).await
+            durable,
+            admission,
+            task,
+            profile,
+            Some(binding),
+            None,
+            cancellation,
+        )
+        .await
     }
 
     /// Complete finite g/c supplied before the first Refine. Emit retains V2's
@@ -125,11 +135,20 @@ impl AppServerModelDriver {
             return Err("native per-step policy names a different exact-candidate profile".into());
         }
         let binding = NativeGenerationBindingSessionV1 {
-            policy, provider, timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
+            policy,
+            provider,
+            timeout: self.config.timeout.min(super::super::RPC_TIMEOUT),
         };
         self.run_generation_exact_inner(
-            durable, admission, task, profile, Some(binding), Some(continuation), cancellation,
-        ).await
+            durable,
+            admission,
+            task,
+            profile,
+            Some(binding),
+            Some(continuation),
+            cancellation,
+        )
+        .await
     }
 
     async fn run_generation_exact_inner(
@@ -166,7 +185,10 @@ impl AppServerModelDriver {
             initial_observation_digest: Digest32::of_bytes(task.as_bytes()),
         };
         let (mut control, continuation) = match continuation {
-            None => (GenerationExecutionSessionV1::new(config, profile.model())?, None),
+            None => (
+                GenerationExecutionSessionV1::new(config, profile.model())?,
+                None,
+            ),
             Some(input) => {
                 if binding.is_none() {
                     return Err("Native continuation requires the current-input provider".into());
@@ -190,11 +212,22 @@ impl AppServerModelDriver {
             // V2's full digest is already in each Refine's actual prompt.
             let request_id = format!("ndu:{namespace}:{}", decision.version);
             let query = if binding.is_some() {
-                Some(NativeGenerationStepQueryV1::new(
-                    &self.config, &profile, admission.request.maximum_in_flight,
-                    decision, request_id.clone(), &task, &previous, prompt.as_deref(),
-                )?.with_continuation(continuation)?)
-            } else { None };
+                Some(
+                    NativeGenerationStepQueryV1::new(
+                        &self.config,
+                        &profile,
+                        admission.request.maximum_in_flight,
+                        decision,
+                        request_id.clone(),
+                        &task,
+                        &previous,
+                        prompt.as_deref(),
+                    )?
+                    .with_continuation(continuation)?,
+                )
+            } else {
+                None
+            };
             control.begin(decision.before)?;
             let mut step = NativeGenerationStepV2 {
                 version: decision.version,
@@ -209,19 +242,32 @@ impl AppServerModelDriver {
                 execution: None,
             };
             if decision.action == GenerationActionV1::Emit {
-                let local_gate: Result<Option<super::binding::NativeGenerationStepGateV1<'_>>> = async {
-                    match (binding.as_mut(), query) {
-                        (Some(binding), Some(query)) => {
-                            let source = candidate.as_ref()
-                                .ok_or("local completion has no successful refinement")?.1.clone();
-                            Ok(Some(binding.prepare(query, NativeGenerationUseV1::LocalSeal {
-                                now_ms: super::super::unix_time_ms()?, source,
-                            }).await?))
+                let local_gate: Result<Option<super::binding::NativeGenerationStepGateV1<'_>>> =
+                    async {
+                        match (binding.as_mut(), query) {
+                            (Some(binding), Some(query)) => {
+                                let source = candidate
+                                    .as_ref()
+                                    .ok_or("local completion has no successful refinement")?
+                                    .1
+                                    .clone();
+                                Ok(Some(
+                                    binding
+                                        .prepare(
+                                            query,
+                                            NativeGenerationUseV1::LocalSeal {
+                                                now_ms: super::super::unix_time_ms()?,
+                                                source,
+                                            },
+                                        )
+                                        .await?,
+                                ))
+                            }
+                            (None, None) => Ok(None),
+                            _ => Err("native local query/provider presence differs".into()),
                         }
-                        (None, None) => Ok(None),
-                        _ => Err("native local query/provider presence differs".into()),
                     }
-                }.await;
+                    .await;
                 let mut commit_attempted = false;
                 let sealed: Result<()> = (|| {
                     let gate: Option<super::binding::NativeGenerationStepGateV1<'_>> = local_gate?;
@@ -275,7 +321,8 @@ impl AppServerModelDriver {
                         "cost_units": decision.cost_units,
                     }))?;
                     let original_decision_digest = Digest32::of_parts(&[
-                        b"hepta.native-candidate.decision.v1\0", &decision_bytes,
+                        b"hepta.native-candidate.decision.v1\0",
+                        &decision_bytes,
                     ]);
                     let decision_digest = match gate.as_ref() {
                         None => original_decision_digest,
@@ -339,9 +386,16 @@ impl AppServerModelDriver {
             }
             let execution = match async {
                 let mut gate = match (binding.as_mut(), query) {
-                    (Some(binding), Some(query)) => Some(binding.prepare(
-                        query, NativeGenerationUseV1::Admission { now_ms: super::super::unix_time_ms()? },
-                    ).await?),
+                    (Some(binding), Some(query)) => Some(
+                        binding
+                            .prepare(
+                                query,
+                                NativeGenerationUseV1::Admission {
+                                    now_ms: super::super::unix_time_ms()?,
+                                },
+                            )
+                            .await?,
+                    ),
                     (None, None) => None,
                     _ => return Err("native per-step query/provider presence differs".into()),
                 };
@@ -352,9 +406,13 @@ impl AppServerModelDriver {
                         maximum_in_flight: admission.request.maximum_in_flight,
                     },
                     prompt.ok_or("refinement omitted its bound prompt")?,
-                    gate.as_mut(), cancellation,
-                ).await
-            }.await {
+                    gate.as_mut(),
+                    cancellation,
+                )
+                .await
+            }
+            .await
+            {
                 Ok(execution) => execution,
                 Err(error) => {
                     let reason = match durable.native_record(&step.request_id) {

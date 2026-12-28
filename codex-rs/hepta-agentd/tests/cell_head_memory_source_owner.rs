@@ -37,7 +37,11 @@ async fn preview(
     replay: MemoryPreview<'_>,
     checks: Arc<AtomicUsize>,
 ) -> TestResult<(Journal, CellHeadSourceSetTrainingPreviewV1)> {
-    let MemoryPreview { memory, target, rows } = replay;
+    let MemoryPreview {
+        memory,
+        target,
+        rows,
+    } = replay;
     let original = file(root, "strict-attempt")?;
     let witness = WatchedWitness {
         original: witness(root)?,

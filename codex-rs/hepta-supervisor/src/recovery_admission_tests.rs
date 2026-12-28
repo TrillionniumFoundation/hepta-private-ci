@@ -64,7 +64,9 @@ impl ManagedProcess for Process {
     }
 
     fn request_drain(&mut self) -> Result<(), ProcessDriverError> {
-        Err(ProcessDriverError::new("unexpected drain during rejected admission"))
+        Err(ProcessDriverError::new(
+            "unexpected drain during rejected admission",
+        ))
     }
 
     fn request_stop(&mut self) -> Result<(), ProcessDriverError> {
@@ -73,7 +75,9 @@ impl ManagedProcess for Process {
         if state.allow_stop {
             Ok(())
         } else {
-            Err(ProcessDriverError::new("unexpected stop during rejected admission"))
+            Err(ProcessDriverError::new(
+                "unexpected stop during rejected admission",
+            ))
         }
     }
 
@@ -173,7 +177,11 @@ impl Fixture {
             AgentLifecycle::Starting,
         )?;
         if lifecycle == AgentLifecycle::Running {
-            registry.compare_and_transition(&agent, starting.generation, AgentLifecycle::Running)?;
+            registry.compare_and_transition(
+                &agent,
+                starting.generation,
+                AgentLifecycle::Running,
+            )?;
         }
         let lease = ProcessLease {
             schema_version: PROCESS_LEASE_SCHEMA_VERSION,
@@ -201,7 +209,10 @@ impl Fixture {
 
     fn corrupt_control(&self) -> Result<()> {
         std::fs::write(
-            self.record()?.layout.run_root().join(control_intent::CONTROL_INTENT_FILE),
+            self.record()?
+                .layout
+                .run_root()
+                .join(control_intent::CONTROL_INTENT_FILE),
             b"{truncated",
         )?;
         Ok(())
@@ -212,7 +223,10 @@ impl Fixture {
         assert!(runtime.fenced && !runtime.healthy);
         assert_eq!(runtime.identity, self.lease.identity);
         assert_eq!(runtime.spawn_generation, self.lease.spawn_generation);
-        assert_eq!(read_lease(self.record()?.layout.run_root())?, Some(self.lease.clone()));
+        assert_eq!(
+            read_lease(self.record()?.layout.run_root())?,
+            Some(self.lease.clone())
+        );
         let state = self.state.lock().expect("process state");
         assert_eq!(state.adopted, 1);
         assert_eq!(state.drops, 0);
@@ -227,11 +241,17 @@ fn corrupt_control_retains_and_fences_the_identity_proven_main() -> Result<()> {
     fixture.corrupt_control()?;
     fixture.state.lock().expect("state").fail_kill = true;
     let record = fixture.record()?;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     fixture.assert_owned_quarantine()?;
-    assert!(matches!(fixture.slot.runtime.as_ref().expect("owner").phase, RuntimePhase::Stopping { .. }));
+    assert!(matches!(
+        fixture.slot.runtime.as_ref().expect("owner").phase,
+        RuntimePhase::Stopping { .. }
+    ));
     fixture.state.lock().expect("state").fail_kill = false;
     fixture.supervisor.tick_slot(
         &fixture.agent,
@@ -258,9 +278,12 @@ fn valid_control_for_another_process_does_not_discard_the_owned_main() -> Result
         &ProcessIdentity::new(43, "different-lifetime")?,
         record.lifecycle.generation,
     )?;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     fixture.assert_owned_quarantine()
 }
 
@@ -269,13 +292,19 @@ fn invalid_lifecycle_distance_is_rejected_before_process_adoption() -> Result<()
     let mut fixture = Fixture::new()?;
     let mut record = fixture.record()?;
     record.lifecycle.generation += 100;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     // Current lease validation grants no adoption or signal authority for
     // this invalid lifecycle distance, even when a driver could return a handle.
     assert!(fixture.slot.runtime.is_none());
-    assert_eq!(read_lease(fixture.record()?.layout.run_root())?, Some(fixture.lease));
+    assert_eq!(
+        read_lease(fixture.record()?.layout.run_root())?,
+        Some(fixture.lease)
+    );
     let state = fixture.state.lock().expect("process state");
     assert_eq!((state.adopted, state.signals, state.drops), (0, 0, 0));
     Ok(())
@@ -287,12 +316,23 @@ fn missing_identity_never_erases_a_rejected_control_journal_or_lease() -> Result
     fixture.corrupt_control()?;
     fixture.state.lock().expect("state").missing = true;
     let record = fixture.record()?;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     assert!(fixture.slot.runtime.is_none());
     assert_eq!(read_lease(record.layout.run_root())?, Some(fixture.lease));
-    assert_eq!(std::fs::read(record.layout.run_root().join(control_intent::CONTROL_INTENT_FILE))?, b"{truncated");
+    assert_eq!(
+        std::fs::read(
+            record
+                .layout
+                .run_root()
+                .join(control_intent::CONTROL_INTENT_FILE)
+        )?,
+        b"{truncated"
+    );
     assert_eq!(fixture.state.lock().expect("state").signals, 0);
     Ok(())
 }
@@ -303,9 +343,12 @@ fn rejected_identity_cannot_gain_signal_authority_from_corrupt_control() -> Resu
     fixture.corrupt_control()?;
     fixture.state.lock().expect("state").rejected = true;
     let record = fixture.record()?;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     assert!(fixture.slot.runtime.is_none());
     assert_eq!(read_lease(record.layout.run_root())?, Some(fixture.lease));
     assert_eq!(fixture.state.lock().expect("state").signals, 0);
@@ -317,16 +360,20 @@ fn durable_stop_does_not_evaluate_an_overflowing_fallback_deadline() -> Result<(
     let mut fixture = Fixture::starting()?;
     let record = fixture.record()?;
     control_intent::prepare_stop(
-        record.layout.run_root(), &fixture.agent, fixture.lease.spawn_generation,
-        &fixture.lease.identity, record.lifecycle.generation, Duration::from_secs(5),
+        record.layout.run_root(),
+        &fixture.agent,
+        fixture.lease.spawn_generation,
+        &fixture.lease.identity,
+        record.lifecycle.generation,
+        Duration::from_secs(5),
     )?;
     fixture.supervisor.config.health_timeout = Duration::MAX;
     fixture.state.lock().expect("process state").allow_stop = true;
     // Exercise the actual current recovery and durable-control dispatch instead
     // of restoring an obsolete parallel admission helper only for this test.
-    fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    )?;
+    fixture
+        .supervisor
+        .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now)?;
     assert_eq!(fixture.state.lock().expect("process state").stop_calls, 0);
     fixture.supervisor.tick_slot(
         &fixture.agent,
@@ -349,9 +396,12 @@ fn failed_fallback_deadline_still_retains_the_acquired_owner() -> Result<()> {
     let mut fixture = Fixture::starting()?;
     let record = fixture.record()?;
     fixture.supervisor.config.health_timeout = Duration::MAX;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     fixture.assert_owned_quarantine()
 }
 
@@ -360,14 +410,25 @@ fn repeated_containment_never_downgrades_an_acknowledged_kill() -> Result<()> {
     let mut fixture = Fixture::new()?;
     fixture.corrupt_control()?;
     let record = fixture.record()?;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     // The existing operator containment path also rejects the malformed
     // durable intent, but must not reissue the already acknowledged Kill.
-    assert!(fixture.supervisor.kill_slot(&fixture.agent, &mut fixture.slot).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .kill_slot(&fixture.agent, &mut fixture.slot)
+            .is_err()
+    );
     fixture.assert_owned_quarantine()?;
-    assert!(matches!(fixture.slot.runtime.as_ref().expect("owner").phase, RuntimePhase::Killing));
+    assert!(matches!(
+        fixture.slot.runtime.as_ref().expect("owner").phase,
+        RuntimePhase::Killing
+    ));
     Ok(())
 }
 
@@ -378,9 +439,12 @@ fn later_valid_catalog_cannot_replace_or_unfence_a_rejected_owner() -> Result<()
         ReleaseId::parse("later-admitted-release")?,
     )?;
     let record = fixture.record()?;
-    assert!(fixture.supervisor.recover_slot(
-        &fixture.agent, &mut fixture.slot, &record, fixture.now,
-    ).is_err());
+    assert!(
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,)
+            .is_err()
+    );
     fixture.assert_owned_quarantine()?;
     assert!(fixture.slot.active_release.is_none());
     assert!(fixture.slot.previous_release.is_none());
@@ -390,23 +454,35 @@ fn later_valid_catalog_cannot_replace_or_unfence_a_rejected_owner() -> Result<()
     // process must not be adopted a second time when that lookup becomes valid.
     let source = fixture._temp.path().join("later-admitted-agentd");
     std::fs::write(&source, b"#!/bin/sh\nexit 0\n")?;
-    fixture.registry.install_release(fixture.lease.release_id.clone(), &source, Vec::new())?;
-    fixture.registry.allow_release(&fixture.agent, &fixture.lease.release_id)?;
+    fixture
+        .registry
+        .install_release(fixture.lease.release_id.clone(), &source, Vec::new())?;
+    fixture
+        .registry
+        .allow_release(&fixture.agent, &fixture.lease.release_id)?;
     assert_eq!(
-        fixture.registry.resolve_release(&fixture.agent, &fixture.lease.release_id)?.release_id,
+        fixture
+            .registry
+            .resolve_release(&fixture.agent, &fixture.lease.release_id)?
+            .release_id,
         fixture.lease.release_id
     );
     fixture.state.lock().expect("process state").allow_stop = true;
     let record = fixture.record()?;
     assert!(matches!(
-        fixture.supervisor.recover_slot(
-            &fixture.agent, &mut fixture.slot, &record, fixture.now,
-        ),
+        fixture
+            .supervisor
+            .recover_slot(&fixture.agent, &mut fixture.slot, &record, fixture.now,),
         Err(crate::SupervisorError::AlreadyActive(_))
     ));
     fixture.assert_owned_quarantine()?;
     assert!(matches!(
-        fixture.slot.runtime.as_ref().expect("same rejected owner").phase,
+        fixture
+            .slot
+            .runtime
+            .as_ref()
+            .expect("same rejected owner")
+            .phase,
         RuntimePhase::Killing
     ));
     assert_eq!(fixture.state.lock().expect("process state").stop_calls, 0);
@@ -415,7 +491,6 @@ fn later_valid_catalog_cannot_replace_or_unfence_a_rejected_owner() -> Result<()
     assert!(fixture.slot.last_command.is_none());
     Ok(())
 }
-
 
 #[test]
 fn public_recovery_stages_durable_stop_until_the_normal_tick() -> Result<()> {
@@ -440,12 +515,20 @@ fn public_recovery_stages_durable_stop_until_the_normal_tick() -> Result<()> {
         fixture.now,
     )?;
     assert!(report.faults.is_empty());
-    let recovered = supervisor.snapshot(&fixture.agent).expect("recovered owner");
+    let recovered = supervisor
+        .snapshot(&fixture.agent)
+        .expect("recovered owner");
     assert!(recovered.active);
     assert!(!recovered.healthy);
-    assert_eq!(recovered.spawn_generation, Some(fixture.lease.spawn_generation));
+    assert_eq!(
+        recovered.spawn_generation,
+        Some(fixture.lease.spawn_generation)
+    );
     assert_eq!(recovered.process_system_id, Some(42));
-    assert_eq!(recovered.runtime_phase, Some(crate::ControlRuntimePhase::Running));
+    assert_eq!(
+        recovered.runtime_phase,
+        Some(crate::ControlRuntimePhase::Running)
+    );
     assert_eq!(fixture.state.lock().expect("process state").adopted, 1);
     assert_eq!(fixture.state.lock().expect("process state").stop_calls, 0);
     assert_eq!(fixture.state.lock().expect("process state").signals, 0);
@@ -455,9 +538,15 @@ fn public_recovery_stages_durable_stop_until_the_normal_tick() -> Result<()> {
     assert_eq!(fixture.state.lock().expect("process state").stop_calls, 1);
     assert_eq!(fixture.state.lock().expect("process state").signals, 0);
     assert_eq!(
-        supervisor.snapshot(&fixture.agent).expect("same owner").runtime_phase,
+        supervisor
+            .snapshot(&fixture.agent)
+            .expect("same owner")
+            .runtime_phase,
         Some(crate::ControlRuntimePhase::Stopping)
     );
-    assert_eq!(read_lease(record.layout.run_root())?, Some(fixture.lease.clone()));
+    assert_eq!(
+        read_lease(record.layout.run_root())?,
+        Some(fixture.lease.clone())
+    );
     Ok(())
 }

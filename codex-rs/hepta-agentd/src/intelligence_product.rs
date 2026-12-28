@@ -319,9 +319,9 @@ pub use runner::AgentdPreparedCellRunV1;
 pub(crate) use runner::CellPreparationV1;
 #[path = "intelligence_cell_predecision.rs"]
 mod cell_predecision;
-pub(crate) use cell_predecision::CellPredecisionV1;
-use cell_predecision::CellDecisionObservationV1;
 use cell_predecision::CapturedCellPolicyV1;
+use cell_predecision::CellDecisionObservationV1;
+pub(crate) use cell_predecision::CellPredecisionV1;
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

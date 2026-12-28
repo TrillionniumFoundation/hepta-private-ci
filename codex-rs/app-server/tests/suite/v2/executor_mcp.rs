@@ -550,12 +550,11 @@ async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Resu
     let http_addr = http_listener.local_addr()?;
     let executor_oauth_mcp_url = format!("http://{http_addr}/oauth-mcp");
     let proxy = HttpConnectProxy::start(http_addr, &["executor-only.invalid"]).await?;
-    let http_server_config = StreamableHttpServerConfig::default()
-        .with_allowed_hosts([
-            "executor-only.invalid".to_string(),
-            "oauth-only.invalid".to_string(),
-            http_addr.to_string(),
-        ]);
+    let http_server_config = StreamableHttpServerConfig::default().with_allowed_hosts([
+        "executor-only.invalid".to_string(),
+        "oauth-only.invalid".to_string(),
+        http_addr.to_string(),
+    ]);
     let http_mcp_service = StreamableHttpService::new(
         || Ok(ExecutorHttpMcpServer),
         Arc::new(LocalSessionManager::default()),
@@ -1113,9 +1112,15 @@ startup_timeout_sec = 10
     }));
 
     let (connects, forwarded_requests, errors) = proxy.observations();
-    assert!(!connects.is_empty(), "OAuth must traverse the configured CONNECT proxy");
+    assert!(
+        !connects.is_empty(),
+        "OAuth must traverse the configured CONNECT proxy"
+    );
     assert!(connects.iter().all(|target| *target == http_addr));
-    assert!(forwarded_requests > 0, "ordinary executor MCP must still traverse the proxy");
+    assert!(
+        forwarded_requests > 0,
+        "ordinary executor MCP must still traverse the proxy"
+    );
     assert_eq!(errors, Vec::<String>::new());
 
     http_server_handle.abort();

@@ -21,9 +21,9 @@ use crate::ProductQualificationOperationV1;
 use crate::ProductQualificationPublicationPolicyV1;
 use crate::ProductTimingEvidenceV1;
 
+use super::LegacyProductEvaluationPlanV1 as ProductFrozenEvaluationPlanV1;
 use HistoricalProductQualificationReceiptV1 as ProductQualificationReceiptV1;
 use HistoricalProductTemporalReceiptV1 as ProductTemporalEvaluationReceiptV1;
-use super::LegacyProductEvaluationPlanV1 as ProductFrozenEvaluationPlanV1;
 
 #[path = "product_retained_history_numeric.rs"]
 mod numeric;
@@ -37,10 +37,10 @@ pub use inputs::HistoricalProductEvaluationInputsV1;
 mod results;
 pub use results::HistoricalProductEvaluationV2;
 pub use results::HistoricalProductTemporalEvaluationV2;
-#[path = "product_retained_history_result_codec.rs"]
-mod result_codec;
 #[path = "product_retained_history_qualification.rs"]
 mod qualification;
+#[path = "product_retained_history_result_codec.rs"]
+mod result_codec;
 pub use qualification::HistoricalProductQualificationSourceV1;
 pub use qualification::HistoricalProductQualificationV1;
 pub use qualification::HistoricalRetainedProductQualificationV1;

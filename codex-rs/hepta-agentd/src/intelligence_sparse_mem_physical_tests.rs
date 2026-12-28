@@ -73,7 +73,10 @@ async fn physical_composite_policy_binds_fixed_readset_without_writing_original_
                 )
                 .expect("actual fixed readset and features"),
         );
-        let current = (completed.policy.request, completed.features.readset().clone());
+        let current = (
+            completed.policy.request,
+            completed.features.readset().clone(),
+        );
         if let Some(previous) = previous {
             assert_eq!(current, previous);
         }

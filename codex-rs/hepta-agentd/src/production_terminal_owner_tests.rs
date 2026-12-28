@@ -52,10 +52,7 @@ use ledger_support::digest;
 use ledger_support::id;
 use ledger_support::sign;
 
-fn ledger() -> Result<
-    (ledger_support::Fixture, Arc<Mutex<LedgerWriter>>),
-    Box<dyn Error>,
-> {
+fn ledger() -> Result<(ledger_support::Fixture, Arc<Mutex<LedgerWriter>>), Box<dyn Error>> {
     // The shared fixture retains its unique directory and native handles for
     // the lifetime of the actual Ledger writer used by these assembly controls.
     let fixture = ledger_support::Fixture::new();

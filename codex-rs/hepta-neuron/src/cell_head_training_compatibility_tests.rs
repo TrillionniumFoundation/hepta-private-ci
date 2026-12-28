@@ -29,7 +29,10 @@ fn retain_stage(
 ) -> TestResult {
     fs::create_dir(directory)?;
     for (name, bytes) in [
-        ("training", crate::journal_lock::snapshot_bytes(&mut journal.store.file)?),
+        (
+            "training",
+            crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
+        ),
         ("training-witness", journal.store.witness.snapshot_bytes()?),
     ] {
         let mut destination = File::create_new(directory.join(name))?;
@@ -149,7 +152,10 @@ fn verify_original_files(root: &Path) -> TestResult {
             }
             _ => return Err("original lifecycle state did not survive cold read".into()),
         }
-        assert_eq!(crate::journal_lock::snapshot_bytes(&mut journal.store.file)?, original_file);
+        assert_eq!(
+            crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
+            original_file
+        );
         assert_eq!(journal.store.witness.snapshot_bytes()?, original_witness);
         println!(
             "RAW_LEGACY_COLD_READ stage={stage} journal={} witness={} admission={} completion={}",

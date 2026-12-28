@@ -693,7 +693,10 @@ async fn cell_boundary_holds_original_owner_and_records_only_the_consumed_reques
             .unwrap()
             .unwrap();
     assert!(owner.readback(&source).unwrap().is_none());
-    assert_eq!(std::fs::read(temp.path().join("capture")).unwrap(), original_bytes);
+    assert_eq!(
+        std::fs::read(temp.path().join("capture")).unwrap(),
+        original_bytes
+    );
     assert!(matches!(
         PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run),
         Err(crate::AgentdError::Invalid(message)) if message == "predecision original owner busy"
@@ -704,7 +707,10 @@ async fn cell_boundary_holds_original_owner_and_records_only_the_consumed_reques
         prepared.capture(&oversized),
         Err(crate::AgentdError::Invalid(message)) if message == E::Capacity.to_string()
     ));
-    assert_eq!(std::fs::read(temp.path().join("capture")).unwrap(), original_bytes);
+    assert_eq!(
+        std::fs::read(temp.path().join("capture")).unwrap(),
+        original_bytes
+    );
     assert!(owner.readback(&source).unwrap().is_none());
 
     let prepared =
@@ -712,8 +718,8 @@ async fn cell_boundary_holds_original_owner_and_records_only_the_consumed_reques
             .unwrap()
             .unwrap();
     let entered = crate::intelligence_run_start::wall_clock_micros().unwrap();
-    let original = crate::intelligence_run_start::RunStartProvenance::from_record(source.record())
-        .unwrap();
+    let original =
+        crate::intelligence_run_start::RunStartProvenance::from_record(source.record()).unwrap();
     let remaining = original
         .remaining_budget_at(entered, /*requested_micros*/ 30_000_000)
         .unwrap();
@@ -736,7 +742,10 @@ async fn cell_boundary_holds_original_owner_and_records_only_the_consumed_reques
         .capture(&template),
         Err(error) if error.class == CanonicalPortFailureClassV1::TimedOut
     ));
-    assert_eq!(std::fs::read(temp.path().join("capture")).unwrap(), original_bytes);
+    assert_eq!(
+        std::fs::read(temp.path().join("capture")).unwrap(),
+        original_bytes
+    );
     assert!(owner.readback(&source).unwrap().is_none());
     let prepared =
         PreparedCanonicalPredecisionCaptureV1::prepare(&fixture.state, source.record(), &run)

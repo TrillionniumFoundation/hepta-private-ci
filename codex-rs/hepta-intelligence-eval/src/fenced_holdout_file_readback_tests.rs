@@ -19,7 +19,10 @@ fn original_consumption_readback_survives_takeover_without_appending() {
         LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(minimum))
             .expect("recover exact anchored history");
     let mut recovered = owner(store, Some(minimum));
-    let before = recovered.store_for_test().snapshot_bytes_for_test().expect("before readback");
+    let before = recovered
+        .store_for_test()
+        .snapshot_bytes_for_test()
+        .expect("before readback");
     let anchor = recovered.anchor();
     let actual = recovered
         .confirm_consumption(&original_plan)
@@ -29,7 +32,13 @@ fn original_consumption_readback_survives_takeover_without_appending() {
         .expect("same plan");
     assert_eq!(actual, original);
     assert_eq!(recovered.anchor(), anchor);
-    assert_eq!(recovered.store_for_test().snapshot_bytes_for_test().expect("after readback"), before);
+    assert_eq!(
+        recovered
+            .store_for_test()
+            .snapshot_bytes_for_test()
+            .expect("after readback"),
+        before
+    );
     assert_eq!(
         recovered
             .consume(&original_plan)
@@ -47,7 +56,10 @@ fn readback_refuses_a_different_plan_and_missing_plan_does_not_append() {
     let mut held = owner(store, /*minimum*/ None);
     let original = plan("readback-exact");
     held.consume(&original).expect("original consumption");
-    let before = held.store_for_test().snapshot_bytes_for_test().expect("before readback");
+    let before = held
+        .store_for_test()
+        .snapshot_bytes_for_test()
+        .expect("before readback");
     let anchor = held.anchor();
     let mut changed = original.clone();
     changed.candidate_id = id("different-candidate");
@@ -61,5 +73,10 @@ fn readback_refuses_a_different_plan_and_missing_plan_does_not_append() {
             .is_none()
     );
     assert_eq!(held.anchor(), anchor);
-    assert_eq!(held.store_for_test().snapshot_bytes_for_test().expect("after rejected read"), before);
+    assert_eq!(
+        held.store_for_test()
+            .snapshot_bytes_for_test()
+            .expect("after rejected read"),
+        before
+    );
 }

@@ -1143,7 +1143,10 @@ mod managed {
         assert_eq!(observed.0[0].0, fixture.uses[0]);
         assert_eq!(observed.1[0].0, second.uses[0]);
         assert_eq!(managed.peer.mutations.load(Ordering::SeqCst), mutations);
-        assert_eq!(managed.checkpoint.observed_current_receipt().await?, current);
+        assert_eq!(
+            managed.checkpoint.observed_current_receipt().await?,
+            current
+        );
         assert!(!fixture.store.commit_gate.commit_allowed());
         assert!(!fixture.store.commit_gate.is_fenced());
 
@@ -1305,7 +1308,10 @@ mod managed {
         combined.replay_postcheck?;
         combined.release_postcheck?;
         assert_eq!(managed.peer.mutations.load(Ordering::SeqCst), mutations);
-        assert_eq!(managed.checkpoint.observed_current_receipt().await?, current);
+        assert_eq!(
+            managed.checkpoint.observed_current_receipt().await?,
+            current
+        );
         assert!(!fixture.store.commit_gate.commit_allowed());
         assert!(!fixture.store.commit_gate.is_fenced());
 
@@ -1328,7 +1334,10 @@ mod managed {
             },
         )
         .await?;
-        assert_eq!(entered.outcome?, "entered origin and Replay work is retained");
+        assert_eq!(
+            entered.outcome?,
+            "entered origin and Replay work is retained"
+        );
         assert_eq!(entered.origin_postchecks.len(), 1);
         assert!(matches!(
             entered.origin_postchecks.first(),
@@ -1352,7 +1361,6 @@ mod managed {
         managed.close().await;
         Ok(())
     }
-
 }
 
 #[cfg(unix)]

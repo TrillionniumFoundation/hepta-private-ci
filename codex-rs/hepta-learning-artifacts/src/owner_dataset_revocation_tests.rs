@@ -247,10 +247,12 @@ fn durable_revocation_resumes_each_explicit_commit_boundary() {
             Err(ArtifactOwnerHostError::DatasetRevocationRecoveryRequired(operation))
                 if operation == request.operation_id
         ));
-        assert!(owner
-            .recover_publication(&request.operation_id)
-            .fixture("separate original journal remains untouched")
-            .is_none());
+        assert!(
+            owner
+                .recover_publication(&request.operation_id)
+                .fixture("separate original journal remains untouched")
+                .is_none()
+        );
         assert!(matches!(
             owner.begin_original_registry_publication(
                 id("unrelated-original-register"),

@@ -1,7 +1,6 @@
 #![cfg(unix)]
 //! Two actual native batches and a gen2 -> gen3 CLI continuation under original owners.
 //! Synthetic authored choices; no user-transfer, independent utility, adoption or PoUW claim.
-use pretty_assertions::assert_eq;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::descriptive_calibrated_request_bytes_v1;
 use codex_hepta_agentd::test_support::CognitiveTestHost;
@@ -9,6 +8,7 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_neuron::CellHeadSourceSetTrainingColdRouteV1;
 use codex_hepta_types::Digest32;
 use core_test_support::responses;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::fs;

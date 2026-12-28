@@ -86,10 +86,12 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
         }
         self.ensure_observation_guard()?;
-        let result = match self
-            .host
-            .publish_dataset_revocation(&request, &head, &self.withdrawal_registry, now)
-        {
+        let result = match self.host.publish_dataset_revocation(
+            &request,
+            &head,
+            &self.withdrawal_registry,
+            now,
+        ) {
             Ok((receipt, replayed)) => {
                 // Preserve uncertainty until the actual CURRENT snapshot is read.
                 self.recovery_required = Some(request.operation_id);

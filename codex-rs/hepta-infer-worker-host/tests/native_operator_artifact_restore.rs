@@ -1,13 +1,13 @@
 #![cfg(unix)]
 //! Actual native producer, publication CLI, and independent cold parent processes.
 //! Six synthetic provider observations, one fit; no adoption or independent utility.
-use pretty_assertions::assert_eq;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::descriptive_calibrated_request_bytes_v1;
 use codex_hepta_agentd::test_support::CognitiveTestHost;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_types::Digest32;
 use core_test_support::responses;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::fs;

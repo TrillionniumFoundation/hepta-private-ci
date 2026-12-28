@@ -98,7 +98,10 @@ fn validated_two_frames_cold_read_exact_original_bytes() -> TestResult {
     let empty = crate::journal_lock::snapshot_bytes(&mut journal.store.file)?;
     assert_eq!(journal.append(b"completed"), Err(E::InvalidInput));
     assert_eq!(journal.append(&vec![0; 257]), Err(E::CapacityExceeded));
-    assert_eq!(crate::journal_lock::snapshot_bytes(&mut journal.store.file)?, empty);
+    assert_eq!(
+        crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
+        empty
+    );
     journal.append(b"admitted")?;
     assert_eq!(journal.readback()?, &1);
     journal.append(b"completed")?;
@@ -109,7 +112,10 @@ fn validated_two_frames_cold_read_exact_original_bytes() -> TestResult {
     drop(journal);
     let mut cold = temp.open()?;
     assert_eq!(cold.readback()?, &2);
-    assert_eq!(crate::journal_lock::snapshot_bytes(&mut cold.store.file)?, original);
+    assert_eq!(
+        crate::journal_lock::snapshot_bytes(&mut cold.store.file)?,
+        original
+    );
     assert_eq!(cold.store.witness.snapshot_bytes()?, witness);
     println!(
         "DATA_COLD_READ journal={} witness={}",
@@ -134,7 +140,10 @@ fn original_admission_is_data_and_new_schema_cannot_reinterpret_it() -> TestResu
     assert!(matches!(changed, Err(E::ContextMismatch)));
     let mut cold = temp.open()?;
     assert_eq!(cold.readback()?, &1);
-    assert_eq!(crate::journal_lock::snapshot_bytes(&mut cold.store.file)?, original);
+    assert_eq!(
+        crate::journal_lock::snapshot_bytes(&mut cold.store.file)?,
+        original
+    );
     Ok(())
 }
 
@@ -176,7 +185,10 @@ fn lost_completion_ack_stays_uncertain_until_original_recovery() -> TestResult {
     let original = crate::journal_lock::snapshot_bytes(&mut journal.store.file)?;
     journal.recover()?;
     assert_eq!(journal.readback()?, &2);
-    assert_eq!(crate::journal_lock::snapshot_bytes(&mut journal.store.file)?, original);
+    assert_eq!(
+        crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
+        original
+    );
     drop(journal);
     let mut cold = temp.open()?;
     assert_eq!(cold.readback()?, &2);

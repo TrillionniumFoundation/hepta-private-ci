@@ -25,7 +25,11 @@ impl crate::AgentdSparseMemScoringPortV1 for CompositeScorer {
         features: &crate::AgentdCommittedSparseMemFeaturesV1,
         request: CalibratedDecisionRequestV1,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
-        self.score_committed_v2(features, request, crate::AgentdCellPolicyStateBindingV2::Committed)
+        self.score_committed_v2(
+            features,
+            request,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     fn score_committed_v2(
@@ -85,7 +89,11 @@ impl CompositeScorer {
         score_semantics_digest: Digest32,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
         self.with_score_for_state(
-            features, request, confidence, model_digest, score_semantics_digest,
+            features,
+            request,
+            confidence,
+            model_digest,
+            score_semantics_digest,
             crate::AgentdCellPolicyStateBindingV2::Committed,
         )
     }
@@ -99,9 +107,8 @@ impl CompositeScorer {
         score_semantics_digest: Digest32,
         policy_state: crate::AgentdCellPolicyStateBindingV2,
     ) -> Result<crate::AgentdCellScoredPolicyV1, CanonicalPortFailureV1> {
-        request.state_digest = policy_state.required_state(
-            features.state_digest(), features.feature_snapshot_digest(),
-        )?;
+        request.state_digest = policy_state
+            .required_state(features.state_digest(), features.feature_snapshot_digest())?;
         for candidate in &mut request.candidates {
             match candidate.candidate_id.as_str() {
                 "action.read" => candidate.calibrated_confidence = probability(confidence),

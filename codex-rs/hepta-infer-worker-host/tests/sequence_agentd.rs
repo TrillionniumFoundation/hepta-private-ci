@@ -201,8 +201,7 @@ async fn uncertain_original_attempt_remains_pending_on_cold_consumer_retry() {
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        fixture_runner(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     let record = live_record(&value);
     let (_, listener) = issuer::endpoint(directory.path()).await.expect("endpoint");
     let (owners, context) =
@@ -344,8 +343,7 @@ async fn public_prepare_rejects_mismatched_record_scope_profile_and_expiry_witho
             &value.owners,
             value.request.snapshot.revocation_frontier_digest(),
         );
-        let runner =
-            fixture_runner(path, authority_verifier()).expect("runner");
+        let runner = fixture_runner(path, authority_verifier()).expect("runner");
         let (_, listener) = issuer::endpoint(directory.path()).await.expect("endpoint");
         let (owners, _) = reader::owners(
             directory.path(),

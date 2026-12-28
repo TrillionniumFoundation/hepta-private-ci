@@ -349,7 +349,9 @@ impl PreparedCanonicalPredecisionCaptureV1 {
             .objective_input_owner
             .get()
             .ok_or_else(|| {
-                crate::AgentdError::Invalid("predecision requires original objective capture".into())
+                crate::AgentdError::Invalid(
+                    "predecision requires original objective capture".into(),
+                )
             })?
             .get(&record.snapshot.run_id)?
             .ok_or_else(|| {

@@ -527,17 +527,7 @@ fn distinct_item_ids_preserve_identical_message_text() {
     )
     .unwrap();
     observe_for_test(&mut messages, &mut output, delta("second", "same")).unwrap();
-    observe_for_test(
-        &mut messages,
-        &mut output,
-        completed("first", "same"),
-    )
-    .unwrap();
-    observe_for_test(
-        &mut messages,
-        &mut output,
-        completed("second", "same"),
-    )
-    .unwrap();
+    observe_for_test(&mut messages, &mut output, completed("first", "same")).unwrap();
+    observe_for_test(&mut messages, &mut output, completed("second", "same")).unwrap();
     assert_eq!(output.output, "samesame");
 }

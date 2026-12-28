@@ -761,7 +761,8 @@ impl codex_network_proxy::ConfigReloader for RegistrationFixtureReloader {
 
     fn maybe_reload(
         &self,
-    ) -> codex_network_proxy::ConfigReloaderFuture<'_, Option<codex_network_proxy::ConfigState>> {
+    ) -> codex_network_proxy::ConfigReloaderFuture<'_, Option<codex_network_proxy::ConfigState>>
+    {
         Box::pin(async { Ok(None) })
     }
 
@@ -784,10 +785,12 @@ async fn begin_registration_for_lifetime_test(
     // With managed_by_codex(false), build constructs a carrier without binding
     // listeners. This fixture never calls NetworkProxy::run or sends a request.
     let network = NetworkProxy::builder()
-        .state(Arc::new(codex_network_proxy::NetworkProxyState::with_reloader(
-            state,
-            Arc::new(RegistrationFixtureReloader),
-        )))
+        .state(Arc::new(
+            codex_network_proxy::NetworkProxyState::with_reloader(
+                state,
+                Arc::new(RegistrationFixtureReloader),
+            ),
+        ))
         .managed_by_codex(/*managed_by_codex*/ false)
         .http_addr("127.0.0.1:43128".parse().expect("fixture HTTP address"))
         .socks_addr("127.0.0.1:48081".parse().expect("fixture SOCKS address"))

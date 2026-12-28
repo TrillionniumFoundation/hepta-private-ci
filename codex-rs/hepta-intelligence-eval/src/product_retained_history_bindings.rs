@@ -66,7 +66,6 @@ pub(super) fn input_job(
     }
     bytes.extend_from_slice(&policy.limits.max_recorded_compute_attempts.to_be_bytes());
     Ok(Digest32::of_bytes(&bytes))
-
 }
 
 pub(super) fn result_job(
@@ -135,11 +134,9 @@ pub(super) fn result_job(
     }
     bytes.extend_from_slice(&input.max_recorded_compute_attempts.to_be_bytes());
     Ok(Digest32::of_bytes(&bytes))
-
 }
 
 pub(super) fn input_codec_limits(limits: ProductInputRetentionLimitsV1) -> InputCodecLimitsV1 {
-
     InputCodecLimitsV1 {
         training_rows: limits.training_rows,
         evaluation_rows: limits.evaluation_rows,
@@ -149,13 +146,11 @@ pub(super) fn input_codec_limits(limits: ProductInputRetentionLimitsV1) -> Input
         future_window_ids: limits.future_window_ids,
         encoded_bytes: limits.encoded_bytes,
     }
-
 }
 
 pub(super) fn input_journal_limits(
     limits: ProductInputRetentionLimitsV1,
 ) -> Result<ProductInputJournalLimitsV1, ProductInputRetentionErrorV1> {
-
     let max_input_bytes = input_codec_limits(limits).maximum_encoded_len()?;
     if max_input_bytes > 256 * 1024 * 1024
         || !(1..=1024).contains(&limits.max_recorded_compute_attempts)
@@ -166,14 +161,12 @@ pub(super) fn input_journal_limits(
         max_input_bytes,
         max_attempts: limits.max_recorded_compute_attempts,
     })
-
 }
 
 pub(super) fn result_codec_limits(
     policy: ProductEvaluationRetentionPolicyV2,
     product: &LegacyProductEvaluationPlanV1,
 ) -> Result<ResultCodecLimitsV1, ProductInputRetentionErrorV1> {
-
     let counts = [
         product.metric_roles.len(),
         product.metric_contracts.len(),
@@ -209,14 +202,12 @@ pub(super) fn result_codec_limits(
         return Err(ProductInputRetentionErrorV1::Capacity);
     }
     Ok(limits)
-
 }
 
 pub(super) fn result_journal_limits(
     policy: ProductEvaluationRetentionPolicyV2,
     product: &LegacyProductEvaluationPlanV1,
 ) -> Result<ProductEvaluationJournalLimitsV2, ProductInputRetentionErrorV1> {
-
     result_codec_limits(policy, product)?;
     let max_input_bytes = input_codec_limits(policy.input.limits).maximum_encoded_len()?;
     let max_attempts = policy.input.limits.max_recorded_compute_attempts;
@@ -228,7 +219,6 @@ pub(super) fn result_journal_limits(
         max_result_bytes: policy.max_result_bytes,
         max_attempts,
     })
-
 }
 
 pub(super) fn exact_anchor<A: HoldoutAnchorAuthorityV1>(
@@ -247,8 +237,11 @@ pub(super) fn exact_anchor<A: HoldoutAnchorAuthorityV1>(
     if acknowledged.head.is_zero() {
         return Err(ProductInputRetentionErrorV1::Binding(invalid));
     }
-    Ok((acknowledged, ProductInputJournalAnchorV1 {
-        sequence,
-        head: acknowledged.head,
-    }))
+    Ok((
+        acknowledged,
+        ProductInputJournalAnchorV1 {
+            sequence,
+            head: acknowledged.head,
+        },
+    ))
 }

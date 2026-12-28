@@ -1,6 +1,5 @@
 //! Metadata controls independently exercise unchanged policy and Memory heads.
 use super::*;
-use pretty_assertions::assert_eq;
 use crate::MemoryDraft;
 use crate::MemoryRevisionDraft;
 use crate::SharedExperienceGrantV1;
@@ -12,6 +11,7 @@ use crate::cognitive_test_support::memory_revision;
 use crate::cognitive_test_support::source;
 use crate::cognitive_test_support::workspace;
 use crate::with_shared_replay_sources_v1;
+use pretty_assertions::assert_eq;
 
 struct Fixture {
     _temp: tempfile::TempDir,

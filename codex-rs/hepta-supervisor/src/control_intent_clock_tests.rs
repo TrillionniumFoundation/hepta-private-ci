@@ -70,7 +70,10 @@ fn controlled_wall_clock_preserves_the_exact_stop_deadline_and_rollback_guard() 
             super::recover_pending(dir.path(), &agent, /*spawn_generation*/ 7, &identity, instant)?,
             Some(PendingControl::Stop { deadline, .. }) if deadline == instant
         ));
-        assert_eq!(super::read_control_intent(dir.path())?, Some(original.clone()));
+        assert_eq!(
+            super::read_control_intent(dir.path())?,
+            Some(original.clone())
+        );
     }
     {
         let _rollback = freeze_at(/*unix_ms*/ 999);

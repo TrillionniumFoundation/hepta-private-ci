@@ -3,10 +3,10 @@ use super::*;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
-#[path = "intelligence_sparse_mem_window_tests.rs"]
-mod windows;
 #[path = "intelligence_sparse_mem_physical_tests.rs"]
 mod physical;
+#[path = "intelligence_sparse_mem_window_tests.rs"]
+mod windows;
 
 fn boxed_stage<K>(
     path: &Path,

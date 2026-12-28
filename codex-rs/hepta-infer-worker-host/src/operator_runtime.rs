@@ -71,7 +71,12 @@ pub(crate) fn validate(config_path: &Path) -> OperatorResult<serde_json::Value> 
 }
 
 pub(crate) async fn execute(config_path: &Path) -> OperatorResult<serde_json::Value> {
-    execute_selected(config_path, /*selection*/ None, /*expected_config*/ None).await
+    execute_selected(
+        config_path,
+        /*selection*/ None,
+        /*expected_config*/ None,
+    )
+    .await
 }
 
 pub(crate) async fn execute_selected(

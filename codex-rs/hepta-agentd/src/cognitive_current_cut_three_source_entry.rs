@@ -67,7 +67,9 @@ pub async fn with_current_cell_head_three_source_authority_v1<T>(
         .await
         .map_err(|_| E::Fenced("three-source Current mutex deadline"))??;
     for (i, _) in &permits {
-        owners[*i].owner.with_current(|current| owners[*i].owner.require_current(current))?;
+        owners[*i]
+            .owner
+            .with_current(|current| owners[*i].owner.require_current(current))?;
     }
     let check_one = |i: usize| {
         if Instant::now() >= deadline {
@@ -77,7 +79,9 @@ pub async fn with_current_cell_head_three_source_authority_v1<T>(
             .iter()
             .find(|(index, _)| *index == i)
             .ok_or(E::Fenced("three-source Current owner missing"))?;
-        owners[i].owner.with_current(|current| owners[i].owner.require_current(current))
+        owners[i]
+            .owner
+            .with_current(|current| owners[i].owner.require_current(current))
     };
     let check = || [check_one(0), check_one(1), check_one(2)];
     let access: Vec<_> = owners

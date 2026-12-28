@@ -124,8 +124,6 @@ impl<A: HoldoutAnchorAuthorityV1> HistoricalProductEvaluationV2<A> {
         }
         Ok(())
     }
-
-
 }
 
 impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
@@ -138,7 +136,10 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         policy: ProductEvaluationRetentionPolicyV2,
     ) -> Result<HistoricalProductEvaluationV2<A>, ProductInputRetentionErrorV1> {
         let job = bindings::result_job(self.holdout.immutable_binding(), request, policy)?;
-        let ProductInputRetentionStorageV1 { file, mut authority } = storage;
+        let ProductInputRetentionStorageV1 {
+            file,
+            mut authority,
+        } = storage;
         let (acknowledged, exact) = bindings::exact_anchor(
             &mut authority,
             job,
@@ -189,12 +190,16 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
                 "missing original consumption",
             ))?;
         if retained.journal.consumption_digest() != Some(consumed.receipt().record_digest) {
-            return Err(ProductInputRetentionErrorV1::Binding("original consumption"));
+            return Err(ProductInputRetentionErrorV1::Binding(
+                "original consumption",
+            ));
         }
         let stored = retained
             .journal
             .result()
-            .ok_or(ProductInputRetentionErrorV1::Binding("missing complete result"))?;
+            .ok_or(ProductInputRetentionErrorV1::Binding(
+                "missing complete result",
+            ))?;
         let receipt = result_codec::decode(
             stored.bytes,
             bindings::result_codec_limits(retained.policy, request.product_plan)?,
@@ -212,7 +217,9 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             || receipt.execution_digest != stored.execution_digest
             || Some(stored.raw_inputs_digest) != retained.journal.raw_inputs_digest()
         {
-            return Err(ProductInputRetentionErrorV1::Binding("complete retained result"));
+            return Err(ProductInputRetentionErrorV1::Binding(
+                "complete retained result",
+            ));
         }
         if receipt.numeric_profile()? != request.numeric_profile {
             return Err(ProductInputRetentionErrorV1::Binding(
@@ -226,7 +233,9 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             attempt_id: stored.attempt_id,
             input_origin: match stored.origin {
                 StoredInputOriginV2::FreshProvider => ProductEvaluationInputOriginV1::FreshProvider,
-                StoredInputOriginV2::RetainedInputs => ProductEvaluationInputOriginV1::RetainedInputs,
+                StoredInputOriginV2::RetainedInputs => {
+                    ProductEvaluationInputOriginV1::RetainedInputs
+                }
             },
             compute_ns: stored.measured_ns,
             delivery: ProductEvaluationResultDeliveryV2::HistoricalReadback,

@@ -423,9 +423,6 @@ fn digest_q24_vector(domain: &[u8], values: &[i64]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
-
-
-
 /// Data-only projection of the existing static shared feature-space contract.
 /// Runtime owners retain their admission, checkpoint, and physical capabilities.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

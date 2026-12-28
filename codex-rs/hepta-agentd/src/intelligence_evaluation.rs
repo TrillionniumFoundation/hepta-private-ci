@@ -80,9 +80,7 @@ impl AgentdEvaluationSourceV1 {
             evidence_digest: Digest32::of_bytes(b"hepta.agentd.selected-evaluation-timeout.v1"),
         };
         let budget = Duration::from_micros(input.budget_micros);
-        if self.run_id != input.run_id
-            || input.stage != CanonicalStageV1::EvaluationAdmitted
-        {
+        if self.run_id != input.run_id || input.stage != CanonicalStageV1::EvaluationAdmitted {
             return Err(reject("selected evaluation binding"));
         }
         let binding = AgentdEvaluationBindingV1 {
@@ -93,9 +91,11 @@ impl AgentdEvaluationSourceV1 {
             candidate_set_digest: input.candidate_set_digest,
             selected_candidate_id: candidate.clone(),
         };
-        let remaining_micros = budget.checked_sub(started.elapsed())
+        let remaining_micros = budget
+            .checked_sub(started.elapsed())
             .and_then(|remaining| u64::try_from(remaining.as_micros()).ok())
-            .filter(|remaining| *remaining > 0).ok_or_else(timed_out)?;
+            .filter(|remaining| *remaining > 0)
+            .ok_or_else(timed_out)?;
         let signed = self.port.material_for_use(&binding, remaining_micros)?;
         if started.elapsed() >= budget {
             return Err(timed_out());

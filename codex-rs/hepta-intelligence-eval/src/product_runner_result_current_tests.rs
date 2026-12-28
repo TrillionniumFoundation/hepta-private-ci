@@ -33,8 +33,8 @@ fn current_result_keeps_complete_cohort_fields_and_refuses_changed_binding()
 }
 
 #[test]
-fn current_result_does_not_reinterpret_the_old_no_cohort_domain()
--> Result<(), ResultCodecErrorV1> {
+fn current_result_does_not_reinterpret_the_old_no_cohort_domain() -> Result<(), ResultCodecErrorV1>
+{
     let bytes = encode(&evaluated_fixture(fixture()), limits())?;
     let mut old_domain = b"hepta.intelligence-eval.product-temporal-result.v1\0".to_vec();
     old_domain.extend_from_slice(&bytes[DOMAIN.len()..]);
@@ -49,15 +49,16 @@ fn current_result_does_not_reinterpret_the_old_no_cohort_domain()
 fn current_result_never_discards_execution_or_paired_provenance() {
     let original = evaluated_fixture(fixture());
     let mut authenticated = original.clone();
-    authenticated.execution_evaluator = Some(codex_hepta_learning_ledger::AuthenticatedPrincipalV1 {
-        principal_id: id("negative-test-evaluator"),
-        credential_chain_digest: digest("negative-test-chain"),
-        signing_key_digest: digest("negative-test-signing-key"),
-        scope_digest: digest("negative-test-scope"),
-        authority_epoch: 1,
-        authenticated_at: 1,
-        expires_at: 2,
-    });
+    authenticated.execution_evaluator =
+        Some(codex_hepta_learning_ledger::AuthenticatedPrincipalV1 {
+            principal_id: id("negative-test-evaluator"),
+            credential_chain_digest: digest("negative-test-chain"),
+            signing_key_digest: digest("negative-test-signing-key"),
+            scope_digest: digest("negative-test-scope"),
+            authority_epoch: 1,
+            authenticated_at: 1,
+            expires_at: 2,
+        });
     assert_eq!(
         encode(&authenticated, limits()),
         Err(ResultCodecErrorV1::Integrity("retained result profile"))

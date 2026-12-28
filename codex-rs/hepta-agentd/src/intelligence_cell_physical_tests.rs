@@ -97,7 +97,10 @@ fn legacy_scorer_refuses_physical_evidence_without_entering_old_scoring() {
         Arc::new(Mutex::new(Vec::new())),
     );
     let completed = cell
-        .complete(&neural_input(&value), value.inputs.intuition_request.clone())
+        .complete(
+            &neural_input(&value),
+            value.inputs.intuition_request.clone(),
+        )
         .expect("actual original committed features");
     let mut legacy = LegacyScorer { calls: 0 };
     let physical = legacy.score_committed_v2(
@@ -107,10 +110,13 @@ fn legacy_scorer_refuses_physical_evidence_without_entering_old_scoring() {
             prompt_stage_digest: digest("retained prompt"),
         },
     );
-    assert!(matches!(physical, Err(CanonicalPortFailureV1 {
-        class: CanonicalPortFailureClassV1::Rejected,
-        ..
-    })));
+    assert!(matches!(
+        physical,
+        Err(CanonicalPortFailureV1 {
+            class: CanonicalPortFailureClassV1::Rejected,
+            ..
+        })
+    ));
     assert_eq!(legacy.calls, 0);
     let committed = legacy.score_committed_v2(
         &completed.features,
@@ -244,7 +250,9 @@ async fn physical_cell_requires_original_prompt_bound_completion_and_cutoff() {
                     prepared.envelope.context_receipt_digest,
                     prompt_binding.context_attachment_digest,
                 );
-                prepared.require_run_start(&record).expect("same original RunStart");
+                prepared
+                    .require_run_start(&record)
+                    .expect("same original RunStart");
                 assert!(!prepared.envelope.authority.grants_any());
             }
             _ => assert!(
@@ -256,8 +264,16 @@ async fn physical_cell_requires_original_prompt_bound_completion_and_cutoff() {
             PhysicalCase::OriginalPrompt | PhysicalCase::OtherPrompt => 1,
             PhysicalCase::LegacyStage | PhysicalCase::ExpiredCutoff => 0,
         };
-        assert_eq!(control.lock().expect("control").executions, expected_executions);
-        assert_eq!(checkpoints.lock().expect("checkpoints").len(), expected_executions);
-        context.require_record(&record).expect("provider window stays live");
+        assert_eq!(
+            control.lock().expect("control").executions,
+            expected_executions
+        );
+        assert_eq!(
+            checkpoints.lock().expect("checkpoints").len(),
+            expected_executions
+        );
+        context
+            .require_record(&record)
+            .expect("provider window stays live");
     }
 }

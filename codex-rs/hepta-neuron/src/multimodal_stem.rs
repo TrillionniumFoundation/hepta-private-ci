@@ -17,13 +17,13 @@ pub use codex_hepta_encoder_core::multimodal_stem::canonical_multimodal_manifest
 pub use codex_hepta_encoder_core::multimodal_stem::canonical_multimodal_source_digest_v1;
 pub use codex_hepta_encoder_core::multimodal_stem::canonical_multimodal_stem_digest_v1;
 #[cfg(test)]
-use std::fmt;
-#[cfg(test)]
 use codex_hepta_types::Digest32;
 #[cfg(test)]
 use codex_hepta_types::Generation;
 #[cfg(test)]
 use codex_hepta_types::StableId;
+#[cfg(test)]
+use std::fmt;
 
 #[cfg(test)]
 #[path = "multimodal_stem_tests.rs"]

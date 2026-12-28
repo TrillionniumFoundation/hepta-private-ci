@@ -215,7 +215,10 @@ async fn objective_start_requires_migrated_product_provider_without_legacy_fallb
             .set(Arc::new(LegacyOnlyProvider))
             .is_ok()
     );
-    let result = host.state.start_canonical_intelligence_for_fixture(&record).await;
+    let result = host
+        .state
+        .start_canonical_intelligence_for_fixture(&record)
+        .await;
     assert!(matches!(
         result,
         Err(AgentdError::Invalid(code))
@@ -285,10 +288,18 @@ impl AgentdIntelligenceInvocationProviderV1 for MissingCommittedCellProvider {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn declared_committed_cell_requires_its_owner_without_sparse_fallback() {
     let (host, product, record) = configured_fixture().await;
-    assert!(host.state.intelligence_invocation.set(Arc::new(
-        MissingCommittedCellProvider(ProductProvider(Mutex::new(Some(product))))
-    )).is_ok());
-    let result = host.state.start_canonical_intelligence_for_fixture(&record).await;
+    assert!(
+        host.state
+            .intelligence_invocation
+            .set(Arc::new(MissingCommittedCellProvider(ProductProvider(
+                Mutex::new(Some(product))
+            ))))
+            .is_ok()
+    );
+    let result = host
+        .state
+        .start_canonical_intelligence_for_fixture(&record)
+        .await;
     assert!(matches!(result, Err(AgentdError::Invalid(code))
         if code == "agentd.intelligence.committed_cell_owner_required"));
     assert_eq!(host.state.active_run_count().unwrap(), 0);
@@ -305,7 +316,8 @@ impl crate::AgentdCellStageV1 for SelectedCellOwner {
         &mut self,
         _input: &codex_hepta_intelligence::CanonicalPortInputV1,
         _template: codex_hepta_intuition::CalibratedDecisionRequestV1,
-    ) -> Result<crate::AgentdCellStageCompletionV1, codex_hepta_intelligence::CanonicalPortFailureV1> {
+    ) -> Result<crate::AgentdCellStageCompletionV1, codex_hepta_intelligence::CanonicalPortFailureV1>
+    {
         panic!("provider selection must not execute the Cell before canonical preparation");
     }
 }
@@ -344,7 +356,8 @@ impl AgentdIntelligenceInvocationProviderV1 for CommittedCellProvider {
     ) -> Result<Box<dyn crate::AgentdCellStageV1>, AgentdError> {
         assert_eq!(self.scope.agent_id.as_str(), identity.agent_id.as_str());
         assert_eq!(self.scope.run_id, record.snapshot.run_id);
-        self.opened.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        self.opened
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         Ok(Box::new(SelectedCellOwner(self.scope.clone())))
     }
 }
@@ -357,14 +370,19 @@ async fn declared_cell_selects_its_owner_in_the_original_provider_window() {
         agent_id: StableId::new(identity.agent_id.as_str()).unwrap(),
         cell_id: StableId::new("cell.provider-selection").unwrap(),
         run_id: record.snapshot.run_id.clone(),
-        principal_digest: product.invocation.inputs.objective_profile.principal_scope_digest,
+        principal_digest: product
+            .invocation
+            .inputs
+            .objective_profile
+            .principal_scope_digest,
     };
     let opened = Arc::new(std::sync::atomic::AtomicUsize::new(/*v*/ 0));
-    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> = Arc::new(CommittedCellProvider {
-        product: ProductProvider(Mutex::new(Some(product))),
-        scope: scope.clone(),
-        opened: Arc::clone(&opened),
-    });
+    let provider: Arc<dyn AgentdIntelligenceInvocationProviderV1> =
+        Arc::new(CommittedCellProvider {
+            product: ProductProvider(Mutex::new(Some(product))),
+            scope: scope.clone(),
+            opened: Arc::clone(&opened),
+        });
     let runner = host.state.intelligence_product.get().unwrap();
     let (_, context) = runner
         .build_host_contextual_invocation(
@@ -381,7 +399,10 @@ async fn declared_cell_selects_its_owner_in_the_original_provider_window() {
         .await
         .expect("declared Cell owner")
         .expect("Cell profile selected");
-    assert_eq!(selected.expected_scopes, crate::AgentdCanonicalCellScopesV1::Single(scope));
+    assert_eq!(
+        selected.expected_scopes,
+        crate::AgentdCanonicalCellScopesV1::Single(scope)
+    );
     assert_eq!(opened.load(std::sync::atomic::Ordering::SeqCst), 1);
     assert_eq!(context.deadline(), deadline);
 

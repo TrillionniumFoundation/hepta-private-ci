@@ -7,8 +7,8 @@ use pretty_assertions::assert_eq;
 use super::*;
 
 #[tokio::test]
-async fn process_spawn_requires_explicit_confirmation_shared_by_sender_clones()
--> anyhow::Result<()> {
+async fn process_spawn_requires_explicit_confirmation_shared_by_sender_clones() -> anyhow::Result<()>
+{
     let directory = tempfile::tempdir()?;
     let params: ProcessSpawnParams = serde_json::from_value(serde_json::json!({
         "command": ["controlled-no-process-is-spawned"],

@@ -234,8 +234,7 @@ impl StructuralCanaryControllerV1 {
         {
             return Err(StructuralCanaryErrorV1::Sequence);
         }
-        if observation.health_digest.is_zero() || observation.evidence_digest.is_zero()
-        {
+        if observation.health_digest.is_zero() || observation.evidence_digest.is_zero() {
             return Err(StructuralCanaryErrorV1::Observation);
         }
 

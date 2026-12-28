@@ -270,8 +270,7 @@ async fn timed_out_composite_read_holds_the_worker_until_physical_return() {
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let mut runner =
-        fixture_runner(authority, authority_verifier()).expect("runner");
+    let mut runner = fixture_runner(authority, authority_verifier()).expect("runner");
     runner.worker_slots = Arc::new(tokio::sync::Semaphore::new(1));
     let runner = Arc::new(runner);
     let mut record = cell::live_record(&value);

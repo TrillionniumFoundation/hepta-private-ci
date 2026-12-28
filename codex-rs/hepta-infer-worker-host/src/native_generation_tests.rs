@@ -168,7 +168,8 @@ async fn cancellation_stops_without_a_provider_observation_or_retry() -> Result<
         model: "model".into(),
         timeout: Duration::from_secs(5),
     })?;
-    let mut durable = DurableInferenceControl::open(temporary.path().join("journal"), /*capacity*/ 8)?;
+    let mut durable =
+        DurableInferenceControl::open(temporary.path().join("journal"), /*capacity*/ 8)?;
     let cancellation = CancellationToken::new();
     cancellation.cancel();
     let output = driver
@@ -231,7 +232,8 @@ async fn transport_failure_preserves_the_attempt_and_modeled_charge_without_an_o
         model: "model".into(),
         timeout: Duration::from_secs(5),
     })?;
-    let mut durable = DurableInferenceControl::open(temporary.path().join("journal"), /*capacity*/ 8)?;
+    let mut durable =
+        DurableInferenceControl::open(temporary.path().join("journal"), /*capacity*/ 8)?;
     let output = driver
         .run_generation(
             &mut durable,
@@ -376,7 +378,10 @@ async fn real_async_worker_binds_actions_validates_output_and_replays_without_di
         .expect_err("unserializable continuation must reject before dispatch");
     assert!(rejection.to_string().contains("native prompt capacity"));
     assert!(observed.requests().is_empty());
-    assert_eq!(durable.qualification_file_bytes(/*max_bytes*/ 1024 * 1024)?, before_rejection);
+    assert_eq!(
+        durable.qualification_file_bytes(/*max_bytes*/ 1024 * 1024)?,
+        before_rejection
+    );
     let output = driver
         .run_generation(
             &mut durable,

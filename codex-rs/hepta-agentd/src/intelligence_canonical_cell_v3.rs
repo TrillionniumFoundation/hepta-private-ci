@@ -84,21 +84,20 @@ impl AgentdCanonicalCellStageV3 {
         policy_state: crate::AgentdCellPolicyStateBindingV2,
     ) -> Result<CanonicalCellCompletionV3, CanonicalPortFailureV1> {
         match self {
-            Self::Single(stage) => {
-                stage
-                    .complete_in_worker_v2(input, template, execution, policy_state)
-                    .map(|completion| match completion {
-                        crate::intelligence_canonical_cell::CanonicalCellCompletion::Sparse(
-                            value,
-                        ) => CanonicalCellCompletionV3::Sparse(value),
-                        crate::intelligence_canonical_cell::CanonicalCellCompletion::MemPair(
-                            value,
-                        ) => CanonicalCellCompletionV3::MemPair(value),
-                    })
-            }
+            Self::Single(stage) => stage
+                .complete_in_worker_v2(input, template, execution, policy_state)
+                .map(|completion| match completion {
+                    crate::intelligence_canonical_cell::CanonicalCellCompletion::Sparse(value) => {
+                        CanonicalCellCompletionV3::Sparse(value)
+                    }
+                    crate::intelligence_canonical_cell::CanonicalCellCompletion::MemPair(value) => {
+                        CanonicalCellCompletionV3::MemPair(value)
+                    }
+                }),
             Self::SparseMem(stage) => {
                 let original_use = stage.read_use().identity_digest();
-                let completion = stage.complete_in_worker_v2(input, template, execution, policy_state)?;
+                let completion =
+                    stage.complete_in_worker_v2(input, template, execution, policy_state)?;
                 if completion.read_use_digest() != original_use {
                     return Err(CanonicalPortFailureV1 {
                         class: CanonicalPortFailureClassV1::Rejected,

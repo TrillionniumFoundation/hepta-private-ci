@@ -70,7 +70,9 @@ impl RouteAwareClientPool {
             let sending = async {
                 match client {
                     RestrictedClient::Direct(client) => client
-                        .execute_without_request_logging(request).await.map_err(RouteAwareRequestError::from),
+                        .execute_without_request_logging(request)
+                        .await
+                        .map_err(RouteAwareRequestError::from),
                     RestrictedClient::Tunnel(tunnel) => (*tunnel).send(request, deadline).await,
                 }
             };

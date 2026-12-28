@@ -207,7 +207,10 @@ async fn discovery_request_role_separates_headers_at_the_same_exact_url() -> Res
         ))),
         build_default_headers(
             Some(HashMap::from([
-                ("Authorization".to_string(), RESOURCE_AUTHORIZATION.to_string()),
+                (
+                    "Authorization".to_string(),
+                    RESOURCE_AUTHORIZATION.to_string(),
+                ),
                 ("X-Api-Key".to_string(), RESOURCE_API_KEY.to_string()),
                 ("User-Agent".to_string(), RESOURCE_USER_AGENT.to_string()),
             ])),

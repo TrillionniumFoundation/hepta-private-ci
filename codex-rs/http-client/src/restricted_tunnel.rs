@@ -77,7 +77,11 @@ impl RestrictedTunnel {
         mut request: reqwest::Request,
         deadline: Option<Instant>,
     ) -> Result<reqwest::Response, RouteAwareRequestError> {
-        let Self { builder, proxy, resolver } = self;
+        let Self {
+            builder,
+            proxy,
+            resolver,
+        } = self;
         let url = request.url().clone();
         if url.scheme() != "http"
             || proxy.uri().scheme_str() != Some("http")
@@ -95,53 +99,89 @@ impl RestrictedTunnel {
                 }
             }
         }
-        request.headers_mut().entry(ACCEPT).or_insert(HeaderValue::from_static("*/*"));
+        request
+            .headers_mut()
+            .entry(ACCEPT)
+            .or_insert(HeaderValue::from_static("*/*"));
         request.headers_mut().extend(trace_headers());
-        let authorization = request.headers_mut().remove(PROXY_AUTHORIZATION)
+        let authorization = request
+            .headers_mut()
+            .remove(PROXY_AUTHORIZATION)
             .or_else(|| proxy.basic_auth().cloned());
         // Existing cookie stores explicitly reject every non-HTTPS URL.
         // This HTTP-only transport therefore neither reads nor writes those jars.
         let mut origin_request: http::Request<reqwest::Body> = request.try_into()?;
-        let origin_authority = origin_request.uri().authority()
-            .ok_or(HttpAddressPolicyError::InvalidDestination)?.as_str().to_owned();
+        let origin_authority = origin_request
+            .uri()
+            .authority()
+            .ok_or(HttpAddressPolicyError::InvalidDestination)?
+            .as_str()
+            .to_owned();
         origin_request.headers_mut().entry(HOST).or_insert(
             HeaderValue::from_str(&origin_authority)
                 .map_err(|_| HttpAddressPolicyError::InvalidDestination)?,
         );
-        let path = origin_request.uri().path_and_query()
-            .map(|value| value.as_str()).unwrap_or("/")
-            .parse::<http::Uri>().map_err(|_| HttpAddressPolicyError::InvalidDestination)?;
+        let path = origin_request
+            .uri()
+            .path_and_query()
+            .map(|value| value.as_str())
+            .unwrap_or("/")
+            .parse::<http::Uri>()
+            .map_err(|_| HttpAddressPolicyError::InvalidDestination)?;
         *origin_request.uri_mut() = path;
 
         let establishing = async {
-            let host = url.host_str().ok_or(HttpAddressPolicyError::InvalidDestination)?;
-            let port = url.port_or_known_default().ok_or(HttpAddressPolicyError::InvalidDestination)?;
+            let host = url
+                .host_str()
+                .ok_or(HttpAddressPolicyError::InvalidDestination)?;
+            let port = url
+                .port_or_known_default()
+                .ok_or(HttpAddressPolicyError::InvalidDestination)?;
             // resolver_for classified literals under the same original resource
             // capability. A literal address has no DNS second step.
-            let peer = match host.trim_start_matches('[').trim_end_matches(']').parse::<IpAddr>() {
+            let peer = match host
+                .trim_start_matches('[')
+                .trim_end_matches(']')
+                .parse::<IpAddr>()
+            {
                 Ok(ip) => SocketAddr::new(ip, port),
                 Err(_) => {
-                    let name = host.parse().map_err(|_| HttpAddressPolicyError::InvalidDestination)?;
-                    let mut addresses = resolver.resolve(name).await.map_err(|error| {
-                        match error.downcast::<HttpAddressPolicyError>() {
+                    let name = host
+                        .parse()
+                        .map_err(|_| HttpAddressPolicyError::InvalidDestination)?;
+                    let mut addresses =
+                        resolver.resolve(name).await.map_err(|error| match error
+                            .downcast::<HttpAddressPolicyError>(
+                        ) {
                             Ok(policy) => RouteAwareRequestError::AddressPolicy(*policy),
-                            Err(error) => RouteAwareRequestError::RestrictedTransport(io::Error::other(error)),
-                        }
-                    })?;
-                    let mut peer = addresses.next().ok_or(HttpAddressPolicyError::NoPermittedAddress)?;
+                            Err(error) => {
+                                RouteAwareRequestError::RestrictedTransport(io::Error::other(error))
+                            }
+                        })?;
+                    let mut peer = addresses
+                        .next()
+                        .ok_or(HttpAddressPolicyError::NoPermittedAddress)?;
                     peer.set_port(port);
                     peer
                 }
             };
-            let proxy_host = proxy.uri().host().ok_or(HttpAddressPolicyError::ProxyUnsupported)?
-                .trim_start_matches('[').trim_end_matches(']');
+            let proxy_host = proxy
+                .uri()
+                .host()
+                .ok_or(HttpAddressPolicyError::ProxyUnsupported)?
+                .trim_start_matches('[')
+                .trim_end_matches(']');
             let proxy_port = proxy.uri().port_u16().unwrap_or(80);
-            let socket = TcpStream::connect((proxy_host, proxy_port)).await
+            let socket = TcpStream::connect((proxy_host, proxy_port))
+                .await
                 .map_err(RouteAwareRequestError::RestrictedTransport)?;
             let (mut sender, connection) = http1::Builder::new()
                 .max_buf_size(64 * 1024)
-                .handshake::<_, Empty<Bytes>>(TokioIo::new(socket)).await
-                .map_err(|error| RouteAwareRequestError::RestrictedTransport(io::Error::other(error)))?;
+                .handshake::<_, Empty<Bytes>>(TokioIo::new(socket))
+                .await
+                .map_err(|error| {
+                    RouteAwareRequestError::RestrictedTransport(io::Error::other(error))
+                })?;
             let owner = ConnectionOwner(tokio::spawn(connection.with_upgrades()));
             let authority = peer.to_string();
             let mut connect = http::Request::builder()
@@ -151,15 +191,18 @@ impl RestrictedTunnel {
             if let Some(authorization) = authorization {
                 connect = connect.header(PROXY_AUTHORIZATION, authorization);
             }
-            let connect = connect.body(Empty::<Bytes>::new())
-                .map_err(|_| RouteAwareRequestError::Build("invalid restricted CONNECT request".to_string()))?;
-            let response = sender.send_request(connect).await
-                .map_err(|error| RouteAwareRequestError::RestrictedTransport(io::Error::other(error)))?;
+            let connect = connect.body(Empty::<Bytes>::new()).map_err(|_| {
+                RouteAwareRequestError::Build("invalid restricted CONNECT request".to_string())
+            })?;
+            let response = sender.send_request(connect).await.map_err(|error| {
+                RouteAwareRequestError::RestrictedTransport(io::Error::other(error))
+            })?;
             if response.status() != StatusCode::OK {
                 return Err(RouteAwareRequestError::ProxyConnect(response.status()));
             }
-            let tunnel = hyper::upgrade::on(response).await
-                .map_err(|error| RouteAwareRequestError::RestrictedTransport(io::Error::other(error)))?;
+            let tunnel = hyper::upgrade::on(response).await.map_err(|error| {
+                RouteAwareRequestError::RestrictedTransport(io::Error::other(error))
+            })?;
             // Upgrade transferred the exact socket to this request.
             drop(owner);
             Ok::<_, RouteAwareRequestError>(tunnel)
@@ -167,22 +210,38 @@ impl RestrictedTunnel {
         // send_restricted also surrounds this future with the request's original
         // absolute deadline. The shorter optional limit covers DNS and CONNECT.
         let tunnel = match builder.connect_timeout {
-            Some(limit) => tokio::time::timeout(limit, establishing).await
+            Some(limit) => tokio::time::timeout(limit, establishing)
+                .await
                 .map_err(|_| RouteAwareRequestError::Timeout)??,
             None => establishing.await?,
         };
-        let (mut sender, connection) = http1::handshake::<_, reqwest::Body>(tunnel).await
-            .map_err(|error| RouteAwareRequestError::RestrictedTransport(io::Error::other(error)))?;
+        let (mut sender, connection) =
+            http1::handshake::<_, reqwest::Body>(tunnel)
+                .await
+                .map_err(|error| {
+                    RouteAwareRequestError::RestrictedTransport(io::Error::other(error))
+                })?;
         let owner = ConnectionOwner(tokio::spawn(connection));
-        let response = sender.send_request(origin_request).await
-            .map_err(|error| RouteAwareRequestError::RestrictedTransport(io::Error::other(error)))?;
+        let response = sender.send_request(origin_request).await.map_err(|error| {
+            RouteAwareRequestError::RestrictedTransport(io::Error::other(error))
+        })?;
         let (parts, incoming) = response.into_parts();
-        let state = ResponseBody { incoming, _connection: owner, deadline };
+        let state = ResponseBody {
+            incoming,
+            _connection: owner,
+            deadline,
+        };
         let body = stream::try_unfold(state, |mut state| async move {
             loop {
                 let frame = match state.deadline {
-                    Some(deadline) => tokio::time::timeout_at(deadline, state.incoming.frame()).await
-                        .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "restricted response deadline elapsed"))?,
+                    Some(deadline) => tokio::time::timeout_at(deadline, state.incoming.frame())
+                        .await
+                        .map_err(|_| {
+                            io::Error::new(
+                                io::ErrorKind::TimedOut,
+                                "restricted response deadline elapsed",
+                            )
+                        })?,
                     None => state.incoming.frame().await,
                 };
                 match frame {
@@ -201,7 +260,9 @@ impl RestrictedTunnel {
             .version(parts.version)
             .url(url)
             .body(reqwest::Body::wrap_stream(body))
-            .map_err(|_| RouteAwareRequestError::Build("invalid restricted HTTP response".to_string()))?;
+            .map_err(|_| {
+                RouteAwareRequestError::Build("invalid restricted HTTP response".to_string())
+            })?;
         *response.headers_mut() = parts.headers;
         response.extensions_mut().extend(parts.extensions);
         Ok(response.into())

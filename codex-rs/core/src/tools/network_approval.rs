@@ -1198,19 +1198,20 @@ pub(crate) async fn begin_network_approval(
             )))
         })?;
     let cancellation_token = CancellationToken::new();
-    let registration = session
-        .services
-        .network_approval
-        .register_owned_call(ActiveNetworkApprovalCall {
-            registration_id: registration_id.clone(),
-            turn_id: turn.sub_id.clone(),
-            trigger,
-            tool_name,
-            command,
-            environment_id,
-            permission_profile,
-            cancellation_token: cancellation_token.clone(),
-        });
+    let registration =
+        session
+            .services
+            .network_approval
+            .register_owned_call(ActiveNetworkApprovalCall {
+                registration_id: registration_id.clone(),
+                turn_id: turn.sub_id.clone(),
+                trigger,
+                tool_name,
+                command,
+                environment_id,
+                permission_profile,
+                cancellation_token: cancellation_token.clone(),
+            });
 
     Ok(Some(ActiveNetworkApproval {
         registration_id: Some(registration_id),

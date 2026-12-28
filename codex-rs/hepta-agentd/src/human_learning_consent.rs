@@ -88,7 +88,6 @@ impl PairedLearningDataUse {
     }
 }
 
-
 #[cfg(all(test, target_os = "linux"))]
 #[path = "paired_learning_consent_tests.rs"]
 mod paired_consent_tests;

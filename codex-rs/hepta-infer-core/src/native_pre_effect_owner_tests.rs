@@ -39,11 +39,7 @@ fn prepare_owned_dispatch(
                 .bind_native_execution("request-1", &fixture.plan, NOW)
                 .unwrap();
             control
-                .dispatch_native_bound_with_pre_effect_abort(
-                    "request-1",
-                    dispatch("thread-1"),
-                    NOW,
-                )
+                .dispatch_native_bound_with_pre_effect_abort("request-1", dispatch("thread-1"), NOW)
                 .unwrap()
         }
     }
@@ -76,11 +72,8 @@ fn pre_effect_proof_cannot_cross_live_journal_instances() {
         );
         assert_eq!(second.native, before);
         assert_eq!(
-            read_native_private_handle(
-                &mut second.file,
-                crate::durable_control::MAX_JOURNAL_BYTES
-            )
-            .unwrap(),
+            read_native_private_handle(&mut second.file, crate::durable_control::MAX_JOURNAL_BYTES)
+                .unwrap(),
             before_bytes
         );
         let stopped = second
@@ -108,9 +101,11 @@ fn pre_effect_proof_does_not_survive_cold_reopen() {
         let mut reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
         assert_eq!(reopened.native_record("request-1"), Some(&record));
         let before = reopened.native.clone();
-        let before_bytes =
-            read_native_private_handle(&mut reopened.file, crate::durable_control::MAX_JOURNAL_BYTES)
-                .unwrap();
+        let before_bytes = read_native_private_handle(
+            &mut reopened.file,
+            crate::durable_control::MAX_JOURNAL_BYTES,
+        )
+        .unwrap();
         assert_eq!(
             reopened.abort_native_before_effect(proof, "old live owner".to_string()),
             Err(Error::AssignmentMismatch)

@@ -783,7 +783,10 @@ mod tests {
         ThreadMetadataSync::for_resume(&resume_params(thread_id, history), /*metadata*/ None)
     }
 
-    pub(super) fn resume_params(thread_id: ThreadId, history: Vec<RolloutItem>) -> ResumeThreadParams {
+    pub(super) fn resume_params(
+        thread_id: ThreadId,
+        history: Vec<RolloutItem>,
+    ) -> ResumeThreadParams {
         ResumeThreadParams {
             thread_id,
             rollout_path: None,

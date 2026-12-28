@@ -144,12 +144,13 @@ fn strict_product_runner_accepts_reordered_frozen_cohort() {
         },
     )
     .expect("fresh fenced owner");
-    let result = ProductEvaluationRunnerV1::new(owner).evaluate_temporal_comparison_strict_support_v3(
-        &frozen,
-        &fixture.candidate_plan,
-        &fixture.baseline_plan,
-        &mut fixture.provider,
-    );
+    let result = ProductEvaluationRunnerV1::new(owner)
+        .evaluate_temporal_comparison_strict_support_v3(
+            &frozen,
+            &fixture.candidate_plan,
+            &fixture.baseline_plan,
+            &mut fixture.provider,
+        );
     assert!(result.is_ok(), "{result:?}");
 }
 

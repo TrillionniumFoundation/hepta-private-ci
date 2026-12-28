@@ -11,7 +11,8 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         &mut self,
         source: &mut HistoricalProductQualificationSourceV1<'_, A>,
         retained: &mut HistoricalProductQualificationV1<B>,
-    ) -> Result<Option<HistoricalRetainedProductQualificationV1>, ProductInputRetentionErrorV1> {
+    ) -> Result<Option<HistoricalRetainedProductQualificationV1>, ProductInputRetentionErrorV1>
+    {
         let source = self.historical_qualification_source(source)?;
         let Some(capsule) = read_checked_capsule(&source, retained)? else {
             return Ok(None);
@@ -19,7 +20,9 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         let original_bytes = retained
             .journal
             .publication_bytes()
-            .ok_or(ProductInputRetentionErrorV1::Binding("missing original capsule"))?
+            .ok_or(ProductInputRetentionErrorV1::Binding(
+                "missing original capsule",
+            ))?
             .to_vec();
         Ok(Some(HistoricalRetainedProductQualificationV1 {
             original_bytes,
@@ -43,7 +46,9 @@ fn read_checked_capsule<A: HoldoutAnchorAuthorityV1>(
     let limits = qualification_limits(retained.policy)?;
     let capsule = qualification_codec::decode_capsule(bytes, limits)?;
     if qualification_codec::encode_capsule(&capsule, limits)?.as_slice() != bytes {
-        return Err(ProductInputRetentionErrorV1::Binding("noncanonical historical capsule"));
+        return Err(ProductInputRetentionErrorV1::Binding(
+            "noncanonical historical capsule",
+        ));
     }
     let temporal = source.result.receipt();
     let frozen = &temporal.product_plan.frozen_plan;

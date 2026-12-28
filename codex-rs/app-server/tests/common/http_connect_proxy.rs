@@ -27,7 +27,10 @@ impl HttpConnectProxy {
     pub async fn start(origin: SocketAddr, virtual_hosts: &[&str]) -> io::Result<Self> {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let uri = format!("http://{}", listener.local_addr()?);
-        let virtual_hosts = virtual_hosts.iter().map(|host| (*host).to_string()).collect::<Vec<_>>();
+        let virtual_hosts = virtual_hosts
+            .iter()
+            .map(|host| (*host).to_string())
+            .collect::<Vec<_>>();
         let connect_targets = Arc::new(Mutex::new(Vec::new()));
         let forwarded_requests = Arc::new(AtomicUsize::new(0));
         let errors = Arc::new(Mutex::new(Vec::new()));
@@ -141,7 +144,13 @@ impl HttpConnectProxy {
                 }
             })
         };
-        Ok(Self { uri, connect_targets, forwarded_requests, errors, task })
+        Ok(Self {
+            uri,
+            connect_targets,
+            forwarded_requests,
+            errors,
+            task,
+        })
     }
 
     pub fn uri(&self) -> &str {

@@ -1,14 +1,18 @@
 //! Explicit complete finite payoffs for the existing Native generation loops.
 //! This is a numerical input, not a Cell receipt, permission or learned-state proof.
 
-use codex_hepta_ndu::{
-    GenerationContinuationPayoffsV1, GenerationContinuationReceiptV1,
-    GenerationContinuationScopeV1, GenerationExecutionConfigV1,
-    GenerationExecutionSessionV1, GenerationUtilityV1, start_generation_continuation_v1,
-};
-use serde_json::{Value, json};
+use codex_hepta_ndu::GenerationContinuationPayoffsV1;
+use codex_hepta_ndu::GenerationContinuationReceiptV1;
+use codex_hepta_ndu::GenerationContinuationScopeV1;
+use codex_hepta_ndu::GenerationExecutionConfigV1;
+use codex_hepta_ndu::GenerationExecutionSessionV1;
+use codex_hepta_ndu::GenerationUtilityV1;
+use codex_hepta_ndu::start_generation_continuation_v1;
+use serde_json::Value;
+use serde_json::json;
 
-use super::{NativeGenerationProfileV1, Result};
+use super::NativeGenerationProfileV1;
+use super::Result;
 
 /// The host supplies the independently selected scope and ALL existing g/c
 /// slots before the first action. The original profile retains its state graph,
@@ -22,8 +26,13 @@ pub struct NativeGenerationContinuationV1 {
 
 impl NativeGenerationContinuationV1 {
     pub(super) fn start(
-        self, config: GenerationExecutionConfigV1, profile: &NativeGenerationProfileV1,
-    ) -> Result<(GenerationExecutionSessionV1, GenerationContinuationReceiptV1)> {
+        self,
+        config: GenerationExecutionConfigV1,
+        profile: &NativeGenerationProfileV1,
+    ) -> Result<(
+        GenerationExecutionSessionV1,
+        GenerationContinuationReceiptV1,
+    )> {
         if self.expected_scope.physical_profile_digest != profile.digest()
             || config.validator_digest != profile.digest()
         {
@@ -32,7 +41,10 @@ impl NativeGenerationContinuationV1 {
         // This original constructor validates the complete scope/table, mutates
         // only primitive g/c, and calls the original finite solver exactly once.
         Ok(start_generation_continuation_v1(
-            config, profile.model(), self.expected_scope, self.payoffs,
+            config,
+            profile.model(),
+            self.expected_scope,
+            self.payoffs,
         )?)
     }
 }

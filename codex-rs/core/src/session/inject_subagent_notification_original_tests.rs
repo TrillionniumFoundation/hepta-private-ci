@@ -109,12 +109,10 @@ async fn terminal_child_notification_waits_for_normal_finish_and_stays_single() 
 
     session.begin_shutdown();
     session
-        .inject_subagent_notification(ContextualUserFragment::into(
-            SubagentNotification::new(
-                "after-shutdown",
-                AgentStatus::Completed(None),
-            ),
-        ))
+        .inject_subagent_notification(ContextualUserFragment::into(SubagentNotification::new(
+            "after-shutdown",
+            AgentStatus::Completed(None),
+        )))
         .await;
     assert_eq!(count_notifications(&session).await, 1);
 }

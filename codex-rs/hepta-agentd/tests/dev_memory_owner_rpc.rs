@@ -115,7 +115,8 @@ impl Fixture {
         anyhow::ensure!(
             initialized_status["domain"] == parsed_config.domain
                 && initialized_status["client_uid"] == parsed_config.client_uid
-                && initialized_status["head"]["cut"] == serde_json::to_value(&parsed_config.initial_cut)?,
+                && initialized_status["head"]["cut"]
+                    == serde_json::to_value(&parsed_config.initial_cut)?,
             "actual initialized owner binding differs from the supplied fixture config"
         );
         let stdout = File::create(directory.path().join("owner.stdout"))?;

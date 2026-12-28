@@ -107,6 +107,4 @@ impl<A: HoldoutAnchorAuthorityV1> HistoricalProductQualificationV1<A> {
         }
         Ok(())
     }
-
-
 }

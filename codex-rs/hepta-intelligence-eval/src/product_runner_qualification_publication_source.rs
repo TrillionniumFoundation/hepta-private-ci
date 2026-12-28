@@ -6,7 +6,8 @@ const OPERATION_DOMAIN: &[u8] = b"hepta.intelligence-eval.qualification-operatio
 const SOURCE_DOMAIN: &[u8] = b"hepta.intelligence-eval.qualification-source.v1\0";
 const CONTRACT_DOMAIN: &[u8] = b"hepta.intelligence-eval.qualification-contract.v1\0";
 const PUBLICATION_DOMAIN: &[u8] = b"hepta.intelligence-eval.qualification-publication.v1\0";
-const PROFILE: &[u8] = b"temporal-result-current-cohort-v1;qualification-capsule-v1;publication-journal-v1";
+const PROFILE: &[u8] =
+    b"temporal-result-current-cohort-v1;qualification-capsule-v1;publication-journal-v1";
 
 pub(super) struct SourceSnapshot {
     pub(super) namespace: Digest32,

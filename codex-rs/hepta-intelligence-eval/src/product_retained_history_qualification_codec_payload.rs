@@ -1,5 +1,6 @@
 //! Literal request, timing and original sealed receipt. Vector order is kept.
 
+use super::super::ProductQualificationReceiptV1;
 use super::MAX_WINDOWS;
 use super::QualificationCodecLimitsV1;
 use super::StoredQualificationRequestV1;
@@ -18,7 +19,6 @@ use crate::product_result_codec_io::Reader;
 use crate::product_result_codec_io::ResultCodecErrorV1;
 use crate::product_result_codec_io::Writer;
 use crate::product_runner::ProductQualificationContextV1;
-use super::super::ProductQualificationReceiptV1;
 
 pub(super) fn write_request(
     writer: &mut Writer,

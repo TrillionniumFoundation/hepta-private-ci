@@ -27,10 +27,10 @@ use crate::neuron_microbatch::NeuronSnapshotIdentityV1;
 use crate::neuron_microbatch::SequenceHostMaterialV1;
 use crate::sequence_reader_runtime_v1::sample_process_rss;
 
-#[path = "cell_sequence_input_v1.rs"]
-mod input;
 #[path = "cell_sequence_generation_v1.rs"]
 mod generation;
+#[path = "cell_sequence_input_v1.rs"]
+mod input;
 pub use generation::GenerationCellErrorV1;
 pub use generation::GenerationCellObservationV1;
 

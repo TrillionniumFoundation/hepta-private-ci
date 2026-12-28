@@ -274,7 +274,11 @@ where
         input: &CanonicalPortInputV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
-        self.complete_for_state(input, template, crate::AgentdCellPolicyStateBindingV2::Committed)
+        self.complete_for_state(
+            input,
+            template,
+            crate::AgentdCellPolicyStateBindingV2::Committed,
+        )
     }
 
     fn complete_in_worker_v2(

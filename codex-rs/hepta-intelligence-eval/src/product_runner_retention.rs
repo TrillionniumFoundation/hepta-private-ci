@@ -88,12 +88,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         baseline_plan: &TemporalEvaluationPlan,
         policy: ProductInputRetentionPolicyV1,
     ) -> Result<RetainedProductEvaluationInputsV1<A>, ProductInputRetentionErrorV1> {
-        let job = self.retained_job_digest(
-            product_plan,
-            candidate_plan,
-            baseline_plan,
-            policy,
-        )?;
+        let job = self.retained_job_digest(product_plan, candidate_plan, baseline_plan, policy)?;
         let ProductInputRetentionStorageV1 {
             file,
             mut authority,
@@ -271,7 +266,9 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         let frozen = crate::closure::encode_holdout_plan(&product_plan.frozen_plan)
             .map_err(ProductEvaluationError::from)?;
         let mut bytes = JOB_DOMAIN.to_vec();
-        bytes.extend_from_slice(b"input-codec-v1;temporal-q32-snips-q64-strict-support-v3;product-execution-v1");
+        bytes.extend_from_slice(
+            b"input-codec-v1;temporal-q32-snips-q64-strict-support-v3;product-execution-v1",
+        );
         for digest in [
             self.holdout.immutable_binding(),
             Digest32::of_bytes(&frozen),

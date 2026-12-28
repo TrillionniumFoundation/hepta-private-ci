@@ -98,8 +98,12 @@ pub(crate) fn evaluate_temporal_holdout_strict_support_v3(
         }
         bound_rows.push(row);
     }
-    let estimate =
-        crate::estimate_cluster_intervals_strict_support_v3(&plan.ope, &plan.confidence, &bound_rows, assignments)?;
+    let estimate = crate::estimate_cluster_intervals_strict_support_v3(
+        &plan.ope,
+        &plan.confidence,
+        &bound_rows,
+        assignments,
+    )?;
     let mut bytes = b"hepta.ope.temporal-holdout-pipeline.v2".to_vec();
     push_id(&mut bytes, &plan.evaluation_id);
     bytes.extend_from_slice(plan.plan_digest.as_array());

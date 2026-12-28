@@ -13,8 +13,16 @@ impl AgentdIntelligenceProductRunnerV1 {
         mode: AgentdPreparationModeV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence_and_cell(
-            request, inputs, generation, fence_digest, run_start, mode, /*cell*/ None,
-        ).await.map(|(outcome, _)| outcome)
+            request,
+            inputs,
+            generation,
+            fence_digest,
+            run_start,
+            mode,
+            /*cell*/ None,
+        )
+        .await
+        .map(|(outcome, _)| outcome)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -28,10 +36,15 @@ impl AgentdIntelligenceProductRunnerV1 {
         mode: AgentdPreparationModeV1,
         mut cell: Option<CellPreparationV1>,
     ) -> Result<
-        (AgentdIntelligenceProductOutcomeV1, Option<super::CapturedCellPolicyV1>),
+        (
+            AgentdIntelligenceProductOutcomeV1,
+            Option<super::CapturedCellPolicyV1>,
+        ),
         AgentdIntelligenceProductError,
     > {
-        let selected_evaluation = cell.as_mut().and_then(|cell| cell.selected_evaluation.take());
+        let selected_evaluation = cell
+            .as_mut()
+            .and_then(|cell| cell.selected_evaluation.take());
         let cell_execution = tokio::runtime::Handle::current();
         let AgentdPreparationModeV1 {
             evaluation: evaluation_mode,
@@ -148,11 +161,17 @@ impl AgentdIntelligenceProductRunnerV1 {
         // The current-owner file read remains in the same bounded worker below.
         let signed = match inputs.signed_evaluation.take() {
             Some(AgentdSignedEvaluationInputV2::Action(_))
-                if selected_evaluation.is_some() && matches!(&evaluation_mode, AgentdEvaluationModeV1::Signed) => None,
+                if selected_evaluation.is_some()
+                    && matches!(&evaluation_mode, AgentdEvaluationModeV1::Signed) =>
+            {
+                None
+            }
             signed => signed,
         };
         let selected_evaluation = if let Some(port) = selected_evaluation {
-            let trust = self.evaluation_trust.as_ref()
+            let trust = self
+                .evaluation_trust
+                .as_ref()
                 .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
             Some((std::sync::Arc::clone(trust), port))
         } else {

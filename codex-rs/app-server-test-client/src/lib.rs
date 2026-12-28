@@ -2184,10 +2184,8 @@ impl CodexClient {
                     anyhow::anyhow!("account response was not a valid JSON-RPC message")
                 })?
             } else {
-                let logged = jsonrpc_message_for_logging(
-                    &parsed,
-                    /*pending_login_response_id*/ None,
-                )?;
+                let logged =
+                    jsonrpc_message_for_logging(&parsed, /*pending_login_response_id*/ None)?;
                 let pretty = serde_json::to_string_pretty(&logged)?;
                 print_multiline_with_prefix("< ", &pretty);
                 serde_json::from_value(parsed)

@@ -1,9 +1,9 @@
 //! Actual two-database mixed identity/permission boundaries.
 use super::*;
-use pretty_assertions::assert_eq;
 use crate::SharedOriginOwnerV1;
 use crate::SharedOriginReplayOutcomeV1;
 use crate::with_shared_origin_replay_pair_v1;
+use pretty_assertions::assert_eq;
 
 fn original(f: &Fixture) -> SharedOriginOwnerV1<'_> {
     SharedOriginOwnerV1 {
@@ -201,13 +201,10 @@ async fn mixed_deadline_preserves_entered_result_and_each_failed_postcheck() {
     new.store.close().await;
 }
 
-
 // A live blocking task inhibits automatic time advancement in Tokio 1.55.
 // The channel also releases it if a failed assertion unwinds this test.
-async fn pause_without_auto_advance() -> (
-    std::sync::mpsc::Sender<()>,
-    tokio::task::JoinHandle<()>,
-) {
+async fn pause_without_auto_advance() -> (std::sync::mpsc::Sender<()>, tokio::task::JoinHandle<()>)
+{
     let (release, wait) = std::sync::mpsc::channel();
     let (entered, ready) = tokio::sync::oneshot::channel();
     let task = tokio::task::spawn_blocking(move || {
@@ -218,7 +215,6 @@ async fn pause_without_auto_advance() -> (
     tokio::time::pause();
     (release, task)
 }
-
 
 #[tokio::test]
 async fn mixed_acquisition_deadline_refuses_two_held_writers_without_entering() {

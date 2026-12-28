@@ -30,6 +30,7 @@ pub use continuation::NativeGenerationContinuationV1;
 
 #[path = "native_generation_binding.rs"]
 pub(super) mod binding;
+pub use binding::NativeEncodedQueryV1;
 pub use binding::NativeGenerationActionEntryV1;
 pub use binding::NativeGenerationBindingFutureV1;
 pub use binding::NativeGenerationFinalUseV1;
@@ -38,16 +39,15 @@ pub use binding::NativeGenerationStepInputsV1;
 pub use binding::NativeGenerationStepProviderV1;
 pub use binding::NativeGenerationStepQueryV1;
 pub use binding::NativeGenerationUseV1;
-pub use binding::NativeEncodedQueryV1;
-pub use binding::NativeProjectionContractV1;
-pub use binding::NativeProjectionEncoderV1;
-pub use binding::NativeProjectionWorkV1;
-pub use binding::NativeProjectionConsequenceModelV1;
 pub use binding::NativeProjectionCellPortV1;
 pub use binding::NativeProjectionCellReadbackV1;
+pub use binding::NativeProjectionConsequenceModelV1;
+pub use binding::NativeProjectionContractV1;
+pub use binding::NativeProjectionEncoderV1;
 pub use binding::NativeProjectionHostFutureV1;
 pub use binding::NativeProjectionSourceFrameV1;
 pub use binding::NativeProjectionStepProviderV1;
+pub use binding::NativeProjectionWorkV1;
 
 #[path = "native_generation_exact_candidate.rs"]
 mod exact_candidate;
@@ -116,7 +116,8 @@ impl AppServerModelDriver {
         profile: NativeGenerationProfileV1,
         cancellation: &CancellationToken,
     ) -> Result<NativeGenerationRunOutputV1> {
-        self.run_generation_inner(durable, admission, task, profile, None, None, cancellation).await
+        self.run_generation_inner(durable, admission, task, profile, None, None, cancellation)
+            .await
     }
 
     /// The existing loop with an explicit current-input producer. The default
@@ -136,11 +137,20 @@ impl AppServerModelDriver {
             return Err("native per-step policy names a different profile".into());
         }
         let binding = binding::NativeGenerationBindingSessionV1 {
-            policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
+            policy,
+            provider,
+            timeout: self.config.timeout.min(super::RPC_TIMEOUT),
         };
         self.run_generation_inner(
-            durable, admission, task, profile, Some(binding), None, cancellation,
-        ).await
+            durable,
+            admission,
+            task,
+            profile,
+            Some(binding),
+            None,
+            cancellation,
+        )
+        .await
     }
 
     /// Explicit complete-payoff opt-in. The same original session owns every
@@ -163,11 +173,20 @@ impl AppServerModelDriver {
             return Err("native per-step policy names a different profile".into());
         }
         let binding = binding::NativeGenerationBindingSessionV1 {
-            policy, provider, timeout: self.config.timeout.min(super::RPC_TIMEOUT),
+            policy,
+            provider,
+            timeout: self.config.timeout.min(super::RPC_TIMEOUT),
         };
         self.run_generation_inner(
-            durable, admission, task, profile, Some(binding), Some(continuation), cancellation,
-        ).await
+            durable,
+            admission,
+            task,
+            profile,
+            Some(binding),
+            Some(continuation),
+            cancellation,
+        )
+        .await
     }
 
     async fn run_generation_inner(
@@ -202,7 +221,10 @@ impl AppServerModelDriver {
             initial_observation_digest: Digest32::of_bytes(task.as_bytes()),
         };
         let (mut control, continuation) = match continuation {
-            None => (GenerationExecutionSessionV1::new(config, profile.model())?, None),
+            None => (
+                GenerationExecutionSessionV1::new(config, profile.model())?,
+                None,
+            ),
             Some(input) => {
                 if binding.is_none() {
                     return Err("Native continuation requires the current-input provider".into());
@@ -219,11 +241,22 @@ impl AppServerModelDriver {
             let prompt = profile.prompt(&task, &decision, &previous)?;
             let request_id = format!("ndu:{namespace}:{}", decision.version);
             let query = if binding.is_some() {
-                Some(NativeGenerationStepQueryV1::new(
-                    &self.config, &profile, admission.request.maximum_in_flight,
-                    decision, request_id.clone(), &task, &previous, Some(&prompt),
-                )?.with_continuation(continuation)?)
-            } else { None };
+                Some(
+                    NativeGenerationStepQueryV1::new(
+                        &self.config,
+                        &profile,
+                        admission.request.maximum_in_flight,
+                        decision,
+                        request_id.clone(),
+                        &task,
+                        &previous,
+                        Some(&prompt),
+                    )?
+                    .with_continuation(continuation)?,
+                )
+            } else {
+                None
+            };
             control.begin(decision.before)?;
             let mut step = NativeGenerationStepV1 {
                 version: decision.version,
@@ -239,9 +272,16 @@ impl AppServerModelDriver {
             };
             let execution = match async {
                 let mut gate = match (binding.as_mut(), query) {
-                    (Some(binding), Some(query)) => Some(binding.prepare(
-                        query, NativeGenerationUseV1::Admission { now_ms: super::unix_time_ms()? },
-                    ).await?),
+                    (Some(binding), Some(query)) => Some(
+                        binding
+                            .prepare(
+                                query,
+                                NativeGenerationUseV1::Admission {
+                                    now_ms: super::unix_time_ms()?,
+                                },
+                            )
+                            .await?,
+                    ),
                     (None, None) => None,
                     _ => return Err("native per-step query/provider presence differs".into()),
                 };
@@ -251,9 +291,14 @@ impl AppServerModelDriver {
                         request_id: step.request_id.clone(),
                         maximum_in_flight: admission.request.maximum_in_flight,
                     },
-                    prompt, gate.as_mut(), cancellation,
-                ).await
-            }.await {
+                    prompt,
+                    gate.as_mut(),
+                    cancellation,
+                )
+                .await
+            }
+            .await
+            {
                 Ok(execution) => execution,
                 Err(error) => {
                     let reason = match durable.native_record(&step.request_id) {

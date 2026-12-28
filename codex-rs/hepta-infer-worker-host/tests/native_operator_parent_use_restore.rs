@@ -1,13 +1,13 @@
 #![cfg(unix)]
 //! Separate native processes: live origin issuance, real old expiry and cold
 //! ParentUse recovery. Synthetic source choices; no fresh fit after expiry here.
-use pretty_assertions::assert_eq;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::descriptive_calibrated_request_bytes_v1;
 use codex_hepta_agentd::test_support::CognitiveTestHost;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_types::Digest32;
 use core_test_support::responses;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::fs;

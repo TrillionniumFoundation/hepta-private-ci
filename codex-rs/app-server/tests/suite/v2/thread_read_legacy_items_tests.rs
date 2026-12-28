@@ -53,6 +53,9 @@ async fn thread_items_list_legacy_rejects_other_thread_cursor() -> Result<()> {
         client.read_stream_until_error_message(RequestId::Integer(id)),
     )
     .await??;
-    assert_eq!(error.error.message, "invalid cursor: legacy items cursor scope does not match");
+    assert_eq!(
+        error.error.message,
+        "invalid cursor: legacy items cursor scope does not match"
+    );
     Ok(())
 }
