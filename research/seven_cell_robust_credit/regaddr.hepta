@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v8 regaddr
+exports(regaddr)
+fn regaddr(depth:u64,steady:u64,group:u64,price:u64) -> (u64) effects(trap) entry(entry)
+block entry(depth:u64,steady:u64,group:u64,price:u64)
+  limit:u64 = const() {"value":64}
+  maxslot:u64 = const() {"value":4}
+  horizon:bool = compare.le(depth,limit)
+  possible:bool = compare.le(steady,depth)
+  index:bool = compare.le(group,maxslot)
+  tariff:bool = compare.le(price,maxslot)
+  data:bool = bool.and(horizon,possible)
+  scope:bool = bool.and(index,tariff)
+  ok:bool = bool.and(data,scope)
+  branch ok advance(depth,steady,group,price) reject()
+block advance(n:u64,i:u64,g:u64,p:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  step:u64 = const() {"value":5}
+  stride:u64 = const() {"value":2145}
+  next:u64 = int.add.checked(n,one)
+  product:u64 = int.mul.checked(n,next)
+  triangle:u64 = int.div.checked(product,two)
+  base:u64 = int.mul.checked(stride,g)
+  row:u64 = int.add.checked(triangle,i)
+  offset:u64 = int.add.checked(base,row)
+  start:u64 = int.mul.checked(offset,step)
+  entryid:u64 = int.add.checked(start,p)
+  byte:u64 = int.mul.checked(entryid,two)
+  ret(byte)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end

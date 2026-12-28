@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 regact
+exports(regact)
+fn regact(depth:u64,steady:u64,alternating:u64,low:u64,high:u64) -> (u64) effects(trap) entry(entry)
+block entry(depth:u64,steady:u64,alternating:u64,low:u64,high:u64)
+  cap:u64 = const() {"value":64}
+  bound:u64 = const() {"value":65}
+  ok:bool = compare.le(depth,cap)
+  count:bool = compare.le(steady,depth)
+  ordered:bool = compare.le(low,high)
+  address:bool = compare.le(high,bound)
+  valid:bool = bool.and(ok,count)
+  interval:bool = bool.and(ordered,address)
+  accept:bool = bool.and(valid,interval)
+  branch accept inspect(depth,steady,alternating,low,high) reject()
+block inspect(n:u64,i:u64,j:u64,l:u64,h:u64)
+  rest:u64 = int.sub.checked(n,i)
+  possible:bool = compare.le(j,rest)
+  next:u64 = const() {"value":63}
+  end:u64 = const() {"value":65}
+  open:bool = compare.le(n,next)
+  short:bool = compare.le(h,rest)
+  window:bool = bool.and(open,short)
+  none:bool = compare.le(end,l)
+  known:bool = bool.or(none,window)
+  usable:bool = bool.and(possible,known)
+  branch usable decide(j,l,h) reject()
+block decide(value:u64,first:u64,last:u64)
+  paid:u64 = const() {"value":1}
+  stopped:u64 = const() {"value":0}
+  after:bool = compare.le(first,value)
+  before:bool = compare.le(value,last)
+  more:bool = bool.and(after,before)
+  result:u64 = select(more,paid,stopped)
+  ret(result)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
