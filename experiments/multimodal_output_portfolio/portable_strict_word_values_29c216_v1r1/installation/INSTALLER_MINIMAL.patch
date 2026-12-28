@@ -1,0 +1,20 @@
+--- hard_floor_source_installer
++++ strict_values_source_installer
+@@ -64,7 +64,7 @@
+                 data[name]=b
+         mfraw=data['SOURCE_MANIFEST.json']
+         if hashlib.sha256(mfraw).hexdigest()!=a.manifest_sha256:raise ValueError('Frozen manifest original SHA')
+-        mf=json.loads(mfraw);members=mf['members']
++        mf=json.loads(mfraw);members=mf['files']
+         if {x['name'] for x in members}|{'SOURCE_MANIFEST.json'}!=set(data):raise ValueError('Exact full source ZIP membership')
+         for x in members:
+             b=data[x['name']]
+@@ -80,7 +80,7 @@
+             installed.append({'name':name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+             if name.endswith('.py'):
+                 tree=ast.parse(b,filename=name);compile(tree,name,'exec');asts.append(name)
+-        result={'passed':True,'schema':'ndu.hard-floor.source-preparation.v1',
++        result={'passed':True,'schema':'ndu.strict-values.source-preparation.v1',
+                 'manifest_sha256':a.manifest_sha256,'archive_sha256':a.sha256,
+                 'destination':str(dst),'files':installed,'AST_compile_only':asts,
+                 'candidate_import_forward_gradient_FD_calls':0}
