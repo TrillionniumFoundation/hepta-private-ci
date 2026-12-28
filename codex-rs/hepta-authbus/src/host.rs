@@ -503,13 +503,6 @@ impl AuthBusAuthorityHost {
         self.store.quota_snapshot(quota_key).await
     }
 
-    pub async fn reservation_by_operation(
-        &self,
-        operation_id: &StableId,
-    ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
-        self.store.reservation_by_operation(operation_id).await
-    }
-
     pub async fn reservation(
         &self,
         reservation_id: &StableId,

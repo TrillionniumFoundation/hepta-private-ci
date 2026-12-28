@@ -32,11 +32,6 @@ enum DispatchTransition {
     ClaimForExecution,
 }
 
-enum DispatchTransition {
-    RecordOrRepeat,
-    ClaimForExecution,
-}
-
 impl AuthBusAuthorityStore {
     pub async fn mark_dispatch_attempted(
         &self,
