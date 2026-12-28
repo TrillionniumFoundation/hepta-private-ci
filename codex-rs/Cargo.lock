@@ -3183,6 +3183,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-execution-core"
+version = "0.0.0"
+dependencies = [
+ "pretty_assertions",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "codex-experimental-api-macros"
 version = "0.0.0"
 dependencies = [
@@ -3429,6 +3439,7 @@ dependencies = [
  "codex-app-server-protocol",
  "codex-arg0",
  "codex-config",
+ "codex-execution-core",
  "codex-features",
  "codex-hepta-agent-protocol",
  "codex-hepta-authbus",
@@ -3477,6 +3488,7 @@ dependencies = [
  "core_test_support",
  "ed25519-dalek",
  "http 1.5.0",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
@@ -3578,11 +3590,13 @@ version = "0.0.0"
 dependencies = [
  "codex-app-server-client",
  "codex-app-server-protocol",
+ "codex-execution-core",
  "codex-hepta-prompt-extension",
  "codex-hepta-types",
  "codex-hepta-wire",
  "codex-protocol",
  "futures",
+ "pretty_assertions",
  "serde",
  "serde_json",
  "tokio",
@@ -4019,6 +4033,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-native-journal"
+version = "0.0.0"
+dependencies = [
+ "codex-utils-path",
+ "pretty_assertions",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "codex-hepta-ndu"
 version = "0.0.0"
 dependencies = [
@@ -4142,6 +4170,7 @@ name = "codex-hepta-runtime"
 version = "0.0.0"
 dependencies = [
  "anyhow",
+ "codex-execution-core",
  "codex-hepta-contracts",
  "codex-hepta-control-plane",
  "codex-hepta-intelligence",
@@ -4153,6 +4182,7 @@ dependencies = [
  "ed25519-dalek",
  "hmac 0.12.1",
  "libc",
+ "pretty_assertions",
  "serde",
  "serde_json",
  "sha2 0.10.9",
