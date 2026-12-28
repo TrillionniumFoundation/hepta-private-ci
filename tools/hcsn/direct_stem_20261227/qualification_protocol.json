@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.hcsn.direct-event-stem.functional-protocol.v1",
+  "frozen_date_new_york": "2026-12-27",
+  "scope": "Functional numerical qualification of a directly assigned event/state HCSNStem. No semantic, calibration, NDU, general foundation quality or architecture superiority claim.",
+  "freeze_order": "Specification and input generator written before any full-scale model evaluation. No tuning to this frozen case population.",
+  "input": {
+    "shape": "[4,6,config.input_dim]",
+    "dtype": "float32",
+    "finite_box": [
+      -1,
+      1
+    ],
+    "generator": "qualification_reference.frozen_inputs_v1",
+    "cases": [
+      "zero_start_then_ramp",
+      "alternating_channel_signs",
+      "sparse_opposed_impulses",
+      "bounded_uniform_pcg64"
+    ],
+    "seed": 62027139,
+    "future_perturbation_start_index": 3,
+    "history_prefix_length": 3,
+    "new_common_suffix": "all zeros, length 2",
+    "meaning": "Dimensionless bounded numeric event features; coordinates are not text tokens, calibrated uncertainties or utility axes."
+  },
+  "numeric_tolerances": {
+    "float64_independent_block_absolute": 3e-10,
+    "float32_same_profile_absolute": 0.0002,
+    "float32_same_profile_relative": 0.00002,
+    "state_interval_absolute": 0.000003,
+    "hidden_bound_absolute": 0.0002,
+    "causal_prefix_absolute": 0,
+    "history_effect_minimum": 1e-8,
+    "head_anchor_absolute": 0.00002,
+    "head_target_absolute": 0.0002,
+    "head_delta_requested": 0.03125,
+    "head_feasibility_residual_norm_minimum": 1e-10,
+    "checkpoint_reload_same_profile_absolute": 0
+  },
+  "reference": {
+    "implementation": "Independent scalar Call/Put/hit formula with explicit rational constants and fixed-step classical RK4 integration of boundary, ready and cumulative events; no upstream affine_coefficients or renewal_scan calls.",
+    "block_width": 5,
+    "timesteps": 4,
+    "rk4_substeps": 512,
+    "dtype": "float64",
+    "fixture": "Fixed trigonometric matrices in qualification_reference.small_block_fixture_v1; independent of direct-weight compiler.",
+    "runtime": "CPU only"
+  },
+  "head_edit": {
+    "head_selector": "Lexicographically first declared numeric head; output row 0.",
+    "old_anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "new_key": [
+      3,
+      5
+    ],
+    "explicit_bias_coordinate": true,
+    "delta_target": 0.03125,
+    "solver": "CPU float64 orthogonal projection to the complement of the finite protected anchor span; write float32 head and recheck original anchors.",
+    "artifact": "Small exact FP32 head NPZ plus strict parent/protocol/source identity manifest; full base checkpoint unchanged.",
+    "rollback": "Explicit local research rollback restores original head bytes. No production monotonic-generation/admission claim.",
+    "gpu_mode": "Compute anchor hidden, solve edit, and serialize both original/edited head on CPU before first CUDA evaluation. GPU executes read-only original, preconstructed edited and restored states."
+  },
+  "execution": {
+    "required_weight_dtype": "float32",
+    "cpu_threads": 2,
+    "gpu_only_evaluation": true,
+    "cuda_min_free_bytes_for_1B": 8000000000,
+    "gradients": false,
+    "optimizer_steps": 0,
+    "full_scale_parameter_count": "Independent sum of actual named tensor numel, shapes, distinct storage; compare exact event-stem closed form and checkpoint manifest.",
+    "full_consumer": "Forward hooks must observe every declared input/body/head linear site. Structural consumption does not prove every coefficient learned useful information.",
+    "hidden_bound": "For input |x_j|<=1 and b,a in [0,1], |6(b-.375)*sigmoid(g)|<=3.75. Propagate actual row L1 bounds through input projection and every residual out; check global max<=8 in real arithmetic and finite-profile observations separately.",
+    "cold_reload": "Destroy live consumer; load a fresh base consumer and compare frozen full forward, then load already-created CPU head patch; no GB checkpoint duplication.",
+    "source_profile_binding": "Record exact constructor/upstream/qualifier/reference/protocol SHA256 and Python/NumPy/Torch/device/dtype/scan/chunk profile. Cross-profile bitwise equality is not asserted."
+  },
+  "outputs": {
+    "raw_arrays": "All frozen inputs, hidden/head/state outputs and compared deltas retained in bounded NPZ.",
+    "all_failures_retained": true,
+    "pass_meaning": "Only all declared functional gates passed in the recorded execution profile.",
+    "claims": {
+      "semantic_quality": false,
+      "general_foundation_quality": false,
+      "NDU_advantage": false,
+      "calibration": false,
+      "production_admission": false
+    },
+    "costs": "Record load+verification, CPU construction of edit, each evaluation, reload, serialization, process CPU/wall and resource peaks; external orchestration/import overhead identified separately."
+  }
+}
