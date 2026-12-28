@@ -1,4 +1,7 @@
 // Public integer classifier probe. No task labels, account state or model credentials.
+#[path = "b04_population.rs"]
+mod population;
+
 use std::io::Read;
 use std::io::Write;
 use std::process::Command;
@@ -25,6 +28,7 @@ const RECOVERED: &str = "72c6294cd28a71254f3581e96c72a06c1085f54d4b5a2aa6f124d8d
 #[derive(Clone)]
 pub(super) struct Recovered {
     root: std::path::PathBuf,
+    native: Option<std::sync::Arc<population::Native>>,
     replies: std::sync::Arc<std::sync::Mutex<Vec<&'static str>>>,
 }
 
@@ -37,8 +41,15 @@ impl Recovered {
         assert!(root.is_dir() && root.canonicalize()? == root);
         Ok(Self {
             root,
+            native: None,
             replies: std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
         })
+    }
+
+    pub fn with_native() -> TestResult<Self> {
+        let mut value = Self::open()?;
+        value.native = Some(std::sync::Arc::new(population::Native::new()?));
+        Ok(value)
     }
 
     fn read(&self, phase: &str) -> TestResult<Vec<u8>> {
@@ -211,18 +222,22 @@ fn stream(
             // Decode only the original parent and fixed public feature row here.
             let a = decode(&PUBLIC[..2 * BYTES]);
             assert_eq!(digest(&x), VECTOR);
-            match index {
-                0 => invoke("first", &a, &x)?,
-                1 => {
-                    let _paired = invoke("next", &a, &x)?;
-                    let current = distributed.read("next")?;
-                    invoke("next", &current, &x)?
+            if let Some(native) = &distributed.native {
+                native.observe(index, &distributed.root, &a, &x)?
+            } else {
+                match index {
+                    0 => invoke("first", &a, &x)?,
+                    1 => {
+                        let _paired = invoke("next", &a, &x)?;
+                        let current = distributed.read("next")?;
+                        invoke("next", &current, &x)?
+                    }
+                    3 => {
+                        let current = distributed.read("renewed")?;
+                        invoke("renewed", &current, &x)?
+                    }
+                    _ => return Err("unknown recovered route request".into()),
                 }
-                3 => {
-                    let current = distributed.read("renewed")?;
-                    invoke("renewed", &current, &x)?
-                }
-                _ => return Err("unknown recovered route request".into()),
             }
         } else {
             let bytes = decode(PUBLIC);

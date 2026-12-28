@@ -455,6 +455,25 @@ async fn ordinary_turn_routes_recovered_weights_through_worker_cli() -> TestResu
     .await
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires the native population binary and recovered public weight file, pinned local host and disposable exchange"]
+async fn ordinary_turn_routes_native_population_through_worker_cli() -> TestResult<()> {
+    let pin = reopen::WorkerPin::verify_build()?;
+    let recovered = route::Recovered::with_native()?;
+    let exchange = local_task::Exchange::open()?;
+    run_routed(
+        true,
+        Some(exchange),
+        true,
+        true,
+        true,
+        Some(pin),
+        true,
+        Some(recovered),
+    )
+    .await
+}
+
 async fn run_routed(
     stage_reference: bool,
     exchange: Option<local_task::Exchange>,
