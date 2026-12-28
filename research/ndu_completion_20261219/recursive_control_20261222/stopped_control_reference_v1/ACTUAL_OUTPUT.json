@@ -1,0 +1,131 @@
+{
+  "schema": "ndu.stopped-control.reference.actual.v1",
+  "complete": true,
+  "firstError": null,
+  "limits": {
+    "operations": 20000,
+    "gcdSteps": 200000,
+    "bits": 4096,
+    "paths": 81,
+    "expTerms": 24
+  },
+  "work": {
+    "operations": 3640,
+    "gcdSteps": 9225,
+    "maxBits": 231,
+    "enumeratedPaths": 81,
+    "expCalls": 3
+  },
+  "checks": [
+    {
+      "name": "A spatial exit before horizon",
+      "pass": true
+    },
+    {
+      "name": "A retained boundary reproduces direct gap",
+      "pass": true
+    },
+    {
+      "name": "A boundary deletion is detected",
+      "pass": true
+    },
+    {
+      "name": "A zero residual cannot establish upper bound",
+      "pass": true
+    },
+    {
+      "name": "B time-face trace equals payoff",
+      "pass": true
+    },
+    {
+      "name": "B negative residual integral has correct sign",
+      "pass": true
+    },
+    {
+      "name": "B positive residual sign is rejected",
+      "pass": true
+    },
+    {
+      "name": "C exactly 81 local control paths",
+      "pass": true
+    },
+    {
+      "name": "C all 81 residual identities",
+      "pass": true
+    },
+    {
+      "name": "C feasible grid reaches continuous upper bound",
+      "pass": true
+    },
+    {
+      "name": "C pointwise greedy selector is globally inadmissible",
+      "pass": true
+    },
+    {
+      "name": "C strict relaxation gap is one half",
+      "pass": true
+    },
+    {
+      "name": "exp input in [0,1] #0",
+      "pass": true
+    },
+    {
+      "name": "exp input in [0,1] #1",
+      "pass": true
+    },
+    {
+      "name": "exp input in [0,1] #2",
+      "pass": true
+    },
+    {
+      "name": "D expected stopping time equals three quarters",
+      "pass": true
+    },
+    {
+      "name": "D mean-time exponential bound fails with positive rational margin",
+      "pass": true
+    },
+    {
+      "name": "D uniform-horizon exponential bound holds with positive rational margin",
+      "pass": true
+    }
+  ],
+  "cases": {
+    "A": {
+      "tau": "1/1",
+      "trueValue": "-1/1",
+      "directGap": "-1/1",
+      "retainedBoundary": "-1/1"
+    },
+    "B": {
+      "tau": "1/1",
+      "directGap": "-1/1",
+      "boundary": "0/1",
+      "residualIntegral": "1/1"
+    },
+    "C": {
+      "paths": 81,
+      "feasiblePaths": 50,
+      "bestValue": "-3/2",
+      "witnessCode": 8,
+      "continuousUpper": "-3/2",
+      "greedyConsumption": "1/1",
+      "budget": "1/2",
+      "relaxationGap": "1/2"
+    },
+    "D": {
+      "meanTime": "3/4",
+      "expectedGammaInterval": [
+        "45457868316264208350415617773393/20818793705466664907723243520000",
+        "1448969552580921641169497838773490941/663599049361749943933678387200000000"
+      ],
+      "wrongMeanTimeInterval": [
+        "6261145211441056353062420916586777/2957555579739323425938567331840000",
+        "15809391658888667291482612814754683507/7467827838841791650494882512896000000"
+      ],
+      "strictGapLower": "29325032431703267517200413713088128628757/440967766055768955170072317503995904000000",
+      "uniformGapLower": "18677878141148432184450865282574161/34926265755881575996509388800000000"
+    }
+  },
+  "scope": "four mathematical counterexamples; 81 finite-control paths; exact rational series enclosures; no model, solver, HIA or production execution"
+}
