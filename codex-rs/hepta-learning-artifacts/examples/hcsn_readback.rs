@@ -1,5 +1,8 @@
 //! Read-only research example. The caller owns a stable directory throughout.
 //! Inputs: directory, binary index, manifest SHA-256, index SHA-256, byte budget.
+//! Optional sixth argument: local text layout (one pack per line of lengths).
+#[path = "hcsn_readback/packed.rs"]
+mod packed;
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fs;
@@ -21,11 +24,22 @@ fn regular(path: &Path) -> io::Result<File> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [directory, index, manifest_pin, index_pin, budget] = args.as_slice() else {
+    let [
+        directory,
+        index,
+        manifest_pin,
+        index_pin,
+        budget,
+        layout @ ..,
+    ] = args.as_slice()
+    else {
         return Err(
             "expected directory, index, manifest pin, index pin and physical budget".into(),
         );
     };
+    if layout.len() > 1 {
+        return Err("at most one local pack layout is supported".into());
+    }
     let root = Path::new(directory);
     if !fs::symlink_metadata(root)?.is_dir() {
         return Err("expected a stable directory".into());
@@ -42,11 +56,18 @@ fn main() -> Result<(), Box<dyn Error>> {
         .take((32 << 20) + 1)
         .read_to_end(&mut wire)?;
     let mut seen = BTreeSet::from([std::ffi::OsString::from("manifest.json")]);
-    let r = verify_hcsn_stream_v2(&wire, pins, budget.parse()?, |i| {
-        let member = format!("chunk_{i:08}.npy");
-        seen.insert(member.clone().into());
-        regular(&root.join(member))
-    })?;
+    let r = if let [plan] = layout {
+        let packs = packed::Layout::read(root, Path::new(plan), &mut seen)?;
+        let receipt = verify_hcsn_stream_v2(&wire, pins, budget.parse()?, |i| packs.open(i))?;
+        packs.complete(receipt.counts.frames)?;
+        receipt
+    } else {
+        verify_hcsn_stream_v2(&wire, pins, budget.parse()?, |i| {
+            let member = format!("chunk_{i:08}.npy");
+            seen.insert(member.clone().into());
+            regular(&root.join(member))
+        })?
+    };
     for entry in fs::read_dir(root)? {
         if !seen.remove(&entry?.file_name()) {
             return Err("unexpected member".into());
