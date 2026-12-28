@@ -7,10 +7,10 @@ use std::collections::BTreeMap;
 use codex_hepta_types::StableId;
 
 use super::CredentialError;
-use super::MAX_FEDERATION_CREDENTIAL_ENTRIES;
-use super::PeerCredentialV1;
 #[cfg(test)]
 use super::FEDERATION_MAC_KEY_BYTES;
+use super::MAX_FEDERATION_CREDENTIAL_ENTRIES;
+use super::PeerCredentialV1;
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
 struct DirectionalKey {
@@ -61,11 +61,13 @@ impl CompactPeerCredentialRegistryV2 {
     pub fn enroll(&mut self, credential: PeerCredentialV1) -> Result<(), CredentialError> {
         let key = directional_key(&credential.identity);
         if let Some(entry) = self.entries.get(&key) {
-            return Err(if credential.generation() <= entry.revoked_through_generation {
-                CredentialError::Revoked
-            } else {
-                CredentialError::DuplicateCredential
-            });
+            return Err(
+                if credential.generation() <= entry.revoked_through_generation {
+                    CredentialError::Revoked
+                } else {
+                    CredentialError::DuplicateCredential
+                },
+            );
         }
         if self.entries.len() >= self.capacity {
             return Err(CredentialError::CapacityExhausted);
@@ -86,10 +88,10 @@ impl CompactPeerCredentialRegistryV2 {
             .entries
             .get_mut(&key)
             .ok_or(CredentialError::MissingCredential)?;
-        let previous_generation = entry
-            .current
-            .as_ref()
-            .map_or(entry.revoked_through_generation, PeerCredentialV1::generation);
+        let previous_generation = entry.current.as_ref().map_or(
+            entry.revoked_through_generation,
+            PeerCredentialV1::generation,
+        );
         if credential.generation() <= previous_generation {
             return Err(CredentialError::NonIncreasingGeneration);
         }
@@ -185,7 +187,10 @@ impl CompactPeerCredentialRegistryV2 {
     }
 
     pub fn active_len(&self) -> usize {
-        self.entries.values().filter(|entry| entry.current.is_some()).count()
+        self.entries
+            .values()
+            .filter(|entry| entry.current.is_some())
+            .count()
     }
 }
 

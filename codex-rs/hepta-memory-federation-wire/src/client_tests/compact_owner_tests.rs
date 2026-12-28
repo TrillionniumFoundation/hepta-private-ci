@@ -4,7 +4,8 @@ use super::support::*;
 use crate::*;
 
 fn compact_credentials() -> CompactPeerCredentialRegistryV2 {
-    let mut credentials = CompactPeerCredentialRegistryV2::with_capacity(2).expect("two directions");
+    let mut credentials =
+        CompactPeerCredentialRegistryV2::with_capacity(2).expect("two directions");
     credentials
         .enroll(credential(
             "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 81,
@@ -75,12 +76,14 @@ fn compact_owners_rotate_at_capacity_and_recheck_pending_request_authority() {
     ));
     assert!(matches!(
         server.admit(&id("peer-a"), &old_payload, NOW + 3),
-        Err(FederationHostError::Protocol(FederationProtocolError::Credential(
-            CredentialError::Revoked
-        )))
+        Err(FederationHostError::Protocol(
+            FederationProtocolError::Credential(CredentialError::Revoked)
+        ))
     ));
     assert_eq!(
-        server.recovery_snapshot().expect("unchanged pending snapshot"),
+        server
+            .recovery_snapshot()
+            .expect("unchanged pending snapshot"),
         before_rotation
     );
 
@@ -163,10 +166,20 @@ fn compact_owners_rotate_at_capacity_and_recheck_pending_request_authority() {
         })
     );
     server
-        .revoke_credential(&id("peer-a"), &id("peer-b"), &id("key-a-b"), /*generation*/ 2)
+        .revoke_credential(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 2,
+        )
         .expect("strict first revoke");
     assert!(matches!(
-        server.revoke_credential(&id("peer-a"), &id("peer-b"), &id("key-a-b"), /*generation*/ 2),
+        server.revoke_credential(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 2
+        ),
         Err(FederationHostError::Credential(CredentialError::Revoked))
     ));
 }
@@ -204,7 +217,9 @@ fn legacy_client_constructor_preserves_rotation_capacity_and_idempotent_revoke()
         client.rotate_credential(credential(
             "peer-a", "peer-b", "key-a-b", /*generation*/ 2, /*byte*/ 83,
         )),
-        Err(FederationClientError::Credential(CredentialError::CapacityExhausted))
+        Err(FederationClientError::Credential(
+            CredentialError::CapacityExhausted
+        ))
     ));
     let payload = client
         .begin_query(&id("peer-b"), query(), NOW + 1, NOW + 20_000)
@@ -215,9 +230,19 @@ fn legacy_client_constructor_preserves_rotation_capacity_and_idempotent_revoke()
         Ok(FederationHostAdmissionV1::Query(_))
     ));
     client
-        .revoke_credential(&id("peer-a"), &id("peer-b"), &id("key-a-b"), /*generation*/ 1)
+        .revoke_credential(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+        )
         .expect("legacy revoke");
     client
-        .revoke_credential(&id("peer-a"), &id("peer-b"), &id("key-a-b"), /*generation*/ 1)
+        .revoke_credential(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+        )
         .expect("legacy repeated revoke remains idempotent");
 }

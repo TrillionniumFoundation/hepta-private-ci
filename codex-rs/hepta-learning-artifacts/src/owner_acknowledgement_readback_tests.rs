@@ -354,7 +354,10 @@ fn observed_reader_requires_the_complete_ack_chain_without_repair() {
             let fixture = AcknowledgedStore::new(complete_provenance);
             let reader = ArtifactOwnerCurrentReaderV1::open(
                 &fixture.owner.root,
-                trust(&signer(), fixture.withdrawals.scope_digest().fixture("scope")),
+                trust(
+                    &signer(),
+                    fixture.withdrawals.scope_digest().fixture("scope"),
+                ),
                 fixture.head.clone(),
             )
             .fixture("open the platform-supported observed reader");
@@ -370,7 +373,8 @@ fn observed_reader_requires_the_complete_ack_chain_without_repair() {
                 .owner
                 .checkpoint_path(&fixture.checkpoint.operation_id, phase);
             let retained = fixture.directory.path().join("retained-observed-phase");
-            fs::rename(&path, &retained).fixture("retain the exact original phase outside its name");
+            fs::rename(&path, &retained)
+                .fixture("retain the exact original phase outside its name");
             let before = fixture.checkpoint_files();
             let error = reader
                 .current_registry_view(/*now*/ 20)
@@ -387,7 +391,11 @@ fn observed_reader_requires_the_complete_ack_chain_without_repair() {
                     assert!(matches!(error, ArtifactOwnerHostError::CheckpointGap));
                 }
             }
-            assert!(!path.try_exists().fixture("observer leaves the original phase missing"));
+            assert!(
+                !path
+                    .try_exists()
+                    .fixture("observer leaves the original phase missing")
+            );
             assert_eq!(fixture.checkpoint_files(), before);
             fs::rename(retained, path).fixture("restore the exact original inode and bytes");
             let restored = fixture.checkpoint_files();

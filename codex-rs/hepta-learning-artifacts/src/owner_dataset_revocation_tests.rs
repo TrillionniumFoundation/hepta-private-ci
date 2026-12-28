@@ -530,12 +530,18 @@ fn dataset_ack_retry_requires_an_actual_existing_file_flush() {
         owner.publish_dataset_revocation(&request, &after, &withdrawals, /*now*/ 20),
         Err(ArtifactOwnerHostError::Indeterminate)
     ));
-    assert_eq!(fs::read(&path).fixture("failed retry preserves ACK"), before);
+    assert_eq!(
+        fs::read(&path).fixture("failed retry preserves ACK"),
+        before
+    );
     drop(blocker);
     let (replayed_receipt, replayed) = owner
         .publish_dataset_revocation(&request, &after, &withdrawals, /*now*/ 20)
         .fixture("exact retry performs the real dataset ACK flush");
     assert!(replayed);
     assert_eq!(replayed_receipt, receipt);
-    assert_eq!(fs::read(path).fixture("successful retry preserves ACK"), before);
+    assert_eq!(
+        fs::read(path).fixture("successful retry preserves ACK"),
+        before
+    );
 }

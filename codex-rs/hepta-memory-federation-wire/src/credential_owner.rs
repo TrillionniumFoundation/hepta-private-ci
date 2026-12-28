@@ -69,8 +69,12 @@ impl PeerCredentialOwner {
         generation: u64,
     ) -> Result<(), CredentialError> {
         match self {
-            Self::Legacy(owner) => owner.revoke(sender_peer_id, receiver_peer_id, key_id, generation),
-            Self::Compact(owner) => owner.revoke(sender_peer_id, receiver_peer_id, key_id, generation),
+            Self::Legacy(owner) => {
+                owner.revoke(sender_peer_id, receiver_peer_id, key_id, generation)
+            }
+            Self::Compact(owner) => {
+                owner.revoke(sender_peer_id, receiver_peer_id, key_id, generation)
+            }
         }
     }
 }

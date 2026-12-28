@@ -142,17 +142,17 @@ mod checkpoint_codec;
 mod checkpoint_durability;
 #[path = "owner_durability.rs"]
 mod durability;
-#[cfg(windows)]
-#[path = "owner_recovered_sync_windows.rs"]
-mod recovered_sync_windows;
-#[cfg(all(test, windows))]
-#[path = "owner_recovered_sync_tests.rs"]
-mod recovered_sync_tests;
 #[cfg(any(target_os = "linux", target_os = "macos"))]
 #[path = "owner_current_store.rs"]
 mod owner_current_store;
 #[path = "owner_observation.rs"]
 mod owner_observation;
+#[cfg(all(test, windows))]
+#[path = "owner_recovered_sync_tests.rs"]
+mod recovered_sync_tests;
+#[cfg(windows)]
+#[path = "owner_recovered_sync_windows.rs"]
+mod recovered_sync_windows;
 #[path = "owner_revocation_host.rs"]
 mod revocation;
 #[path = "owner_revocation_current.rs"]
