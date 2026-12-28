@@ -74,6 +74,14 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
             Self::Pon(adapter) => adapter.lookup_for_intent(intent),
         }
     }
+
+    fn lookup_for_reconciliation<'a>(
+        &'a self,
+        intent: &'a ProviderEffectIntent,
+        wire_payload: Option<&'a [u8]>,
+    ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+        Self::lookup_for_reconciliation(self, intent, wire_payload)
+    }
 }
 
 impl AgentdProviderEffectAdapter {
@@ -147,7 +155,7 @@ impl AgentdProviderEffectAdapter {
         wire_payload: Option<&'a [u8]>,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         match self {
-            Self::Http(adapter) => adapter.lookup_for_intent(intent),
+            Self::Http(adapter) => adapter.lookup_for_reconciliation(intent, wire_payload),
             Self::Pon(adapter) => adapter.lookup_for_reconciliation(intent, wire_payload),
         }
     }
