@@ -1,0 +1,302 @@
+{
+  "schema": "hepta.hcsn.episodic-scale-qualification.v1",
+  "preset": "0.1B",
+  "status": "passed",
+  "checks": {
+    "frozen_bank_identities": {
+      "passed": true
+    },
+    "frozen_patch_identity": {
+      "passed": true
+    },
+    "actual_parameter_count": {
+      "passed": true,
+      "base": 100824092,
+      "with_readout": 100856860,
+      "with_memory": 100860956,
+      "changed_parent_scalars": 4096
+    },
+    "cpu_assignment_before_gpu": {
+      "passed": true
+    },
+    "all_linear_sites_consumed": {
+      "passed": true,
+      "sites": {
+        "input_projection": 1,
+        "blocks.0.drive": 1,
+        "blocks.0.time": 1,
+        "blocks.0.gate": 1,
+        "blocks.0.out": 1,
+        "blocks.1.drive": 1,
+        "blocks.1.time": 1,
+        "blocks.1.gate": 1,
+        "blocks.1.out": 1,
+        "blocks.2.drive": 1,
+        "blocks.2.time": 1,
+        "blocks.2.gate": 1,
+        "blocks.2.out": 1,
+        "blocks.3.drive": 1,
+        "blocks.3.time": 1,
+        "blocks.3.gate": 1,
+        "blocks.3.out": 1,
+        "blocks.4.drive": 1,
+        "blocks.4.time": 1,
+        "blocks.4.gate": 1,
+        "blocks.4.out": 1,
+        "blocks.5.drive": 1,
+        "blocks.5.time": 1,
+        "blocks.5.gate": 1,
+        "blocks.5.out": 1,
+        "blocks.6.drive": 1,
+        "blocks.6.time": 1,
+        "blocks.6.gate": 1,
+        "blocks.6.out": 1,
+        "blocks.7.drive": 1,
+        "blocks.7.time": 1,
+        "blocks.7.gate": 1,
+        "blocks.7.out": 1,
+        "blocks.8.drive": 1,
+        "blocks.8.time": 1,
+        "blocks.8.gate": 1,
+        "blocks.8.out": 1,
+        "blocks.9.drive": 1,
+        "blocks.9.time": 1,
+        "blocks.9.gate": 1,
+        "blocks.9.out": 1,
+        "blocks.10.drive": 1,
+        "blocks.10.time": 1,
+        "blocks.10.gate": 1,
+        "blocks.10.out": 1,
+        "blocks.11.drive": 1,
+        "blocks.11.time": 1,
+        "blocks.11.gate": 1,
+        "blocks.11.out": 1,
+        "blocks.12.drive": 1,
+        "blocks.12.time": 1,
+        "blocks.12.gate": 1,
+        "blocks.12.out": 1,
+        "blocks.13.drive": 1,
+        "blocks.13.time": 1,
+        "blocks.13.gate": 1,
+        "blocks.13.out": 1,
+        "blocks.14.drive": 1,
+        "blocks.14.time": 1,
+        "blocks.14.gate": 1,
+        "blocks.14.out": 1,
+        "blocks.15.drive": 1,
+        "blocks.15.time": 1,
+        "blocks.15.gate": 1,
+        "blocks.15.out": 1,
+        "blocks.16.drive": 1,
+        "blocks.16.time": 1,
+        "blocks.16.gate": 1,
+        "blocks.16.out": 1,
+        "blocks.17.drive": 1,
+        "blocks.17.time": 1,
+        "blocks.17.gate": 1,
+        "blocks.17.out": 1,
+        "blocks.18.drive": 1,
+        "blocks.18.time": 1,
+        "blocks.18.gate": 1,
+        "blocks.18.out": 1,
+        "blocks.19.drive": 1,
+        "blocks.19.time": 1,
+        "blocks.19.gate": 1,
+        "blocks.19.out": 1,
+        "blocks.20.drive": 1,
+        "blocks.20.time": 1,
+        "blocks.20.gate": 1,
+        "blocks.20.out": 1,
+        "blocks.21.drive": 1,
+        "blocks.21.time": 1,
+        "blocks.21.gate": 1,
+        "blocks.21.out": 1,
+        "blocks.22.drive": 1,
+        "blocks.22.time": 1,
+        "blocks.22.gate": 1,
+        "blocks.22.out": 1,
+        "blocks.23.drive": 1,
+        "blocks.23.time": 1,
+        "blocks.23.gate": 1,
+        "blocks.23.out": 1,
+        "heads.PERC": 1,
+        "heads.MEM": 1,
+        "heads.PRED": 1,
+        "heads.CTRL": 1,
+        "heads.VERIFY": 1,
+        "heads.ACT": 1,
+        "heads.LEARN": 1,
+        "memory_readout": 1
+      }
+    },
+    "exact_associative_memory": {
+      "passed": true,
+      "max_abs_error": 0.0,
+      "pairs": 64
+    },
+    "full_stem_numeric_readout": {
+      "passed": true,
+      "max_abs_error": 0.00014269351959228516,
+      "mse": 3.312472962591073e-09
+    },
+    "actual_MEM_head_updated": {
+      "passed": true
+    },
+    "cold_reference_identity": {
+      "passed": true
+    },
+    "independent_process_cold_reload": {
+      "passed": true,
+      "max_abs_error": 0.0,
+      "bitwise_equal": true
+    }
+  },
+  "timings": {
+    "cpu_full_load_verify_and_assign": 0.8652149800036568,
+    "gpu_transfer": 0.5288705739949364,
+    "full_64_events": 0.8249394409940578,
+    "run_wall_seconds": 3.3897280000091996
+  },
+  "optimizer_steps": 0,
+  "gradient_steps": 0,
+  "gpu_use": "evaluation only",
+  "production_admitted": false,
+  "semantic_generalization_proved": false,
+  "dense_quality_gain_proved": false,
+  "preparation_sha256": "d0540c9b44eec003606ffc6c8b4ee081f83b6627bf09ae8acc8267313479c17b",
+  "evaluation_sha256": "f7ee30b62fb511a0d00f38d38a2c59b3194bcf81baf112f1e073a3a86e23df95",
+  "load_receipt": {
+    "schema": "hepta.hcsn.direct-stem.cpu-load-receipt.v1",
+    "checkpoint": "/home/alex/hcsn_direct_c7da57679085/models/0.1B",
+    "manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+    "preset": "0.1B",
+    "source": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "branch": "research/hcsn-rsi-stem-20261227-49878",
+      "commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+      "source_directory": "tools/hcsn/rsi_stem_20261227",
+      "original_git_blobs": {
+        "config.py": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+        "model.py": "978240b3aeb21d5bc2149ae051bc70ab84251bb5"
+      },
+      "normalized_sha256": {
+        "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+      },
+      "normalization": "config.py unchanged; model.py only removes the future annotations import"
+    },
+    "normalized_upstream_sha256": {
+      "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26"
+    },
+    "compiler_source_sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "consumer_source_sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "torch_version": "2.13.0+rocm7.14.0",
+    "device": "cpu",
+    "dtype": "float32",
+    "counts": {
+      "buffer_scalars": 0,
+      "chunks": 208,
+      "materialized_scalars": 100824092,
+      "nonzero_buffer_scalars": 0,
+      "nonzero_parameter_scalars": 100798464,
+      "parameter_scalars": 100824092,
+      "physical_bytes": 403322992
+    },
+    "parameter_tensors": 208,
+    "assigned_scalars": 100824092,
+    "unassigned_parameters": 0,
+    "buffers": 0,
+    "gradients_enabled": false,
+    "random_weight_values_created": false,
+    "cpu_rng_unchanged": true,
+    "all_parameter_names_and_shapes_match_upstream": true,
+    "artifact_all_bytes_verified": true,
+    "formula_recomputed_on_load": false,
+    "provenance_limit": "Metadata/source checks are not authenticated proof of past CPU execution; retain the separate construction process receipt.",
+    "model_forward_calls": 0,
+    "memory_patch": {
+      "schema": "hepta.hcsn.episodic-memory-readout.v1",
+      "preset": "0.1B",
+      "width": 1024,
+      "base_manifest_sha256": "c66770794b9e197677d8e43bf996466c7853e254d4507988b661f2087361b55c",
+      "compiler_source_sha256": "9fe341fc998642f1374d790a6eddad08b3adc088e2f3460bbf5289f585a9afa7",
+      "weights_sha256": "ea048689628f9f94d330d51bf28bc63de20a25fa5bfc691126466a8a86ba6a11",
+      "arrays": {
+        "original_weight": {
+          "shape": [
+            4,
+            1024
+          ],
+          "dtype": "float32",
+          "sha256": "a6271bbc50ebc76bc22774849cfa19efc48fd22243073a1bcc697bf3a0734f38"
+        },
+        "original_bias": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "weight": {
+          "shape": [
+            4,
+            1024
+          ],
+          "dtype": "float32",
+          "sha256": "96b053a4b9c07e3055aec50410d98cd0bf7eaf16d14bddc9c73f25a553a097b0"
+        },
+        "bias": {
+          "shape": [
+            4
+          ],
+          "dtype": "float32",
+          "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        "projection": {
+          "shape": [
+            32,
+            1024
+          ],
+          "dtype": "float32",
+          "sha256": "0c46f72c9f7cb0b7e7754a5ef5fc19ea3de849b7a30b35d191486cfbdc24425d"
+        }
+      },
+      "changed_parent_scalars": 4096,
+      "added_readout_scalars": 32768,
+      "construction": {
+        "device": "cpu",
+        "gradient_steps": 0,
+        "optimizer_steps": 0,
+        "model_forward_calls": 0,
+        "label_fitting": false,
+        "formula": "(8/sqrt(D))*DCT[:,0:32].T"
+      },
+      "input_profile": "retrieved-value32-f32-box-v1",
+      "output_profile": "decoded-value32-and-MEM-first4-v1",
+      "ideal_real_arithmetic_max_abs_error": 0.14696938456699066,
+      "limits": "Typed numeric memory readout; no language, task-generalization or RSI claim."
+    },
+    "patch_manifest_sha256": "1e2b3dc8c793032773addc1c0cf1b90daa18bc56970b4371cd6a18f60c5f85de"
+  },
+  "profile": {
+    "python": "3.14.4",
+    "numpy": "2.4.1",
+    "torch": "2.13.0+rocm7.14.0",
+    "device": "cuda",
+    "gpu": "AMD Radeon 890M Graphics",
+    "cpu_threads": 2,
+    "tf32": false
+  },
+  "source_sha256": {
+    "__init__.py": "3ba1495adaa77bd947d50a2475f0f9dca14ed6ebfb716e81c38abf64caf53124",
+    "adapter.py": "ab701f9d566f2a7112d885494ca403ff4af771fae25b71e118697ae41f5545e6",
+    "compile_patch.py": "9fe341fc998642f1374d790a6eddad08b3adc088e2f3460bbf5289f585a9afa7",
+    "memory.py": "aed1195652f132ce6733e2df4eb771f10cc0683e8c37c73b91403be1da0aba69",
+    "prepare.py": "9acb9b2d8b0c338bed7a4d6bba421f5233219742c1a7f11bf5e788352273d3b4",
+    "qualify_scales.py": "c91bb9f8acc72fc35e2e04c328ad15c8b416f5b297c958bc7d31eb5f060fb0bc",
+    "test_adapter.py": "dab4cd856e99c06be2e1b1943a1c741a25538ea3a9e6b4d048158b37db010869",
+    "test_memory.py": "401a70c7bd6ffd57456f244564074c1b7d4895926094b13c80ba613978e35f1f"
+  },
+  "raw_sha256": "c7d846116973c4c82a6170ef994f8ff308e6573d4af83a8f6360f043a7e731dd"
+}

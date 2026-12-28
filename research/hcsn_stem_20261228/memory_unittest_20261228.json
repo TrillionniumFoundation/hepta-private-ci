@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.hcsn.independent-memory-unittest.v1",
+  "date_context": "2026-12-28 America/New_York",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "tools.hcsn.episodic_memory_20261228.test_memory",
+    "-v"
+  ],
+  "result": "passed",
+  "executed": 11,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_reported_seconds": 1.575,
+  "tests": [
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_absent_wrong_revision_or_digest_is_stale",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_batch_of_unseen_external_payloads",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_conflicting_current_values_abstain",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_each_correction_retains_every_other_payload",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_expiry_boundary_and_revocation",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_long_interference_and_cold_process_reload",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_real_value_tensor_intervention_changes_recall",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_revocation_zeroes_actual_value_row",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_same_key_in_other_scopes_is_isolated",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_snapshot_damage_is_rejected",
+    "tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_stale_generation_and_digest_cannot_edit"
+  ],
+  "oracle": "Independent seeded NumPy external key/value table; no initializer or retrieval formula supplies expected values.",
+  "post_execution_source_observations": {
+    "tools/hcsn/episodic_memory_20261228/memory.py": "f36c0cdce28662a05060b680dc1cbe735afe868f9340f68bed33886aedb236c3",
+    "tools/hcsn/episodic_memory_20261228/test_memory.py": "6c78c0a77c2bf7b4fbe3064f22ea2a0f57a90263e9c5e9193d0261b5f5a697e6"
+  },
+  "prior_attempt": {
+    "result": "ImportError during author partial file write",
+    "functional_tests_executed": 0,
+    "detail": "MemoryBank had not yet been written; author later sent READY. The first complete functional run then passed 11 tests."
+  },
+  "scope": [
+    "96 unseen random key/value payloads",
+    "24 corrections with all other payloads checked after every correction",
+    "8 targets plus 256 distractor writes and fresh Python process reload",
+    "scope separation and explicit conflicting-current-value abstention",
+    "expiry boundary, revocation, source revision/digest/frontier rejection",
+    "stale generation/digest write/revoke rejection",
+    "actual V perturbation changes recalled value; old claimed identity rejected",
+    "revocation zeroes actual V row; other V rows unchanged",
+    "modified weights.npz rejected on load"
+  ],
+  "limits": [
+    "Research exact-key module only.",
+    "No native Memory owner, production source admission or RSI qualification.",
+    "Sources were hashed after execution, not by an immutable pre/post source snapshot."
+  ]
+}

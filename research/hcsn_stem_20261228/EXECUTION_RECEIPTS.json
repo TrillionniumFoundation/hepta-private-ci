@@ -1,0 +1,191 @@
+{
+  "source_publication": [
+    {
+      "stage": 1,
+      "local_sha": "0621195f8c7860977d01cf1e420bb6511799f4d1",
+      "remote_sha": "fbb62115faa027f0e10db283927ac6b69ad727a5",
+      "tree_sha": "5ec6cb1529d322d43272cf1783a09881e6a7a004",
+      "message": "feat(hcsn): add versioned directly assigned episodic weight memory"
+    },
+    {
+      "stage": 2,
+      "local_sha": "e85e445c8431ecf12678dd48bfbc60fa2a1bf5e6",
+      "remote_sha": "08453ca8906915b94c2638e120b0d6930acc5cbd",
+      "tree_sha": "6aea9323700d37df8fd5625c1f187c9b579e3ac8",
+      "message": "feat(hcsn): compile CPU memory readouts with revision-bound recurrent state"
+    },
+    {
+      "stage": 3,
+      "local_sha": "4b7358d6d7fa36b3cc860f1a4ff2acc85b26784c",
+      "remote_sha": "69973e366e72221356f352ec9356114f826fc6b5",
+      "tree_sha": "d4cbbf08417cced462c3492db72227041670ecd6",
+      "message": "test(hcsn): freeze direct memory edits and independent lifecycle checks"
+    },
+    {
+      "stage": 4,
+      "local_sha": "bdbcae89b65edf45a97a56bcbba433681bab0087",
+      "remote_sha": "cf80bf68c3e9bf33a10358ffa1d15a141d3389a2",
+      "tree_sha": "a041d0416f8993a6531442e21df473c9dc104f54",
+      "message": "test(hcsn): qualify full CPU-authored scale edits with raw returns"
+    },
+    {
+      "stage": 5,
+      "local_sha": "271cd341e00cda26943265c05c6e3f9c26a14f83",
+      "remote_sha": "e7d7ab3e10bf2740fcdd5ee856e393f8a062b47d",
+      "tree_sha": "79d2fc935f60572280acd468f3bae82dd6253769",
+      "message": "test(hcsn): add cold reload and native role knowledge GPU qualification"
+    },
+    {
+      "stage": 6,
+      "local_sha": "977b4e0d8bddbf5c20a67d3bce151c7196b91627",
+      "remote_sha": "f61f0e7d43a0f367ed837a272cd5c9eb17a2be28",
+      "tree_sha": "24e40806a0051312cf599ca08eb13d981741bb80",
+      "message": "feat(hcsn): connect exact weight memory to verified HIA row selection"
+    },
+    {
+      "stage": 7,
+      "local_sha": "22b15e553fd96b431db6038dd5d6bc25bd3247cc",
+      "remote_sha": "73c4d2828adff3f02551bcc5adc0b51976aa03c6",
+      "tree_sha": "5ff1aed8e50460baa833ec6ee48671ad814228e5",
+      "message": "feat(hcsn): directly assign pinned Hepta cell role knowledge weights"
+    },
+    {
+      "stage": 8,
+      "local_sha": "0526dab5816a3c3d118348424bcf3632bdd9249d",
+      "remote_sha": "39667d08f13e7c7d77930aaa3500a43188afa6ee",
+      "tree_sha": "6200499126147ff6efc082207fbd27a153becb45",
+      "message": "test(hcsn): retain native HIA source workload and ELF identity"
+    }
+  ],
+  "source_branch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "branch": "research/hcsn-episodic-direct-memory-20261228-594abcc"
+    },
+    "isError": false
+  },
+  "gpu_matrix_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"\\\"\\\"\\\"Sequential, fresh-process GPU checks; never retry a failed qualification.\\\"\\\"\\\"\\n\\nimport argparse\\nfrom datetime import datetime, timezone\\nimport json\\nfrom pathlib import Path\\nimport subprocess\\nimport sys\\n\\n\\ndef run(parent, prepared, output, device):\\n    root = Path(output)\\n    root.mkdir(parents=True, exist_ok=False)\\n    report = {\\n        \\\"runs\\\": [],\\n        \\\"status\\\": \\\"running\\\",\\n        \\\"automatic_retry\\\": False,\\n        \\\"started_utc\\\": datetime.now(timezone.utc).isoformat(),\\n    }\\n\\n    def save():\\n        (root / \\\"matrix.json\\\").write_text(json.dumps(report, indent=2) + \\\"\\\\n\\\")\\n\\n    save()\\n    plan = [(\\\"smoke\\\", False)] + [\\n        (p, cold) for p in (\\\"0.1B\\\", \\\"0.5B\\\", \\\"1B\\\") for cold in (False, True)\\n    ]\\n    for preset, cold in plan:\\n        name = preset + (\\\"_cold\\\" if cold else \\\"\\\")\\n        command = [\\n            sys.executable,\\n            \\\"-m\\\",\\n            \\\"tools.hcsn.episodic_memory_20261228.qualify_scales\\\",\\n            \\\"--parent\\\",\\n            parent,\\n            \\\"--prepared\\\",\\n            prepared,\\n            \\\"--preset\\\",\\n            preset,\\n            \\\"--output\\\",\\n            str(root / name),\\n            \\\"--device\\\",\\n            device,\\n        ]\\n        if cold:\\n            command += [\\\"--cold-reference\\\", str(root / preset)]\\n        row = {\\\"preset\\\": preset, \\\"cold\\\": cold, \\\"command\\\": command, \\\"state\\\": \\\"pending\\\"}\\n        report[\\\"runs\\\"].append(row)\\n        save()\\n        try:\\n            with (\\n                (root / (name + \\\".stdout\\\")).open(\\\"wb\\\") as out,\\n                (root / (name + \\\".stderr\\\")).open(\\\"wb\\\") as err,\\n            ):\\n                result = subprocess.run(\\n                    command, stdout=out, stderr=err, timeout=1200, check=False\\n                )\\n            row[\\\"exit_code\\\"] = result.returncode\\n            evidence = json.loads((root / name / \\\"report.json\\\").read_text())\\n            row[\\\"status\\\"] = evidence[\\\"status\\\"]\\n            row[\\\"state\\\"] = \\\"completed\\\"\\n            ok = result.returncode == 0 and evidence[\\\"status\\\"] == \\\"passed\\\"\\n        except BaseException as exc:\\n            row.update(\\n                state=\\\"failed\\\", error={\\\"type\\\": type(exc).__name__, \\\"message\\\": str(exc)}\\n            )\\n            ok = False\\n        save()\\n        print(json.dumps({\\\"run\\\": name, \\\"ok\\\": ok}), flush=True)\\n        if not ok:\\n            report[\\\"status\\\"] = \\\"failed\\\"\\n            break\\n    else:\\n        report[\\\"status\\\"] = \\\"passed\\\"\\n    report[\\\"finished_utc\\\"] = datetime.now(timezone.utc).isoformat()\\n    save()\\n    return 0 if report[\\\"status\\\"] == \\\"passed\\\" else 1\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    parser = argparse.ArgumentParser(description=__doc__)\\n    parser.add_argument(\\\"--parent\\\", required=True)\\n    parser.add_argument(\\\"--prepared\\\", required=True)\\n    parser.add_argument(\\\"--output\\\", required=True)\\n    parser.add_argument(\\\"--device\\\", choices=(\\\"cpu\\\", \\\"cuda\\\"), default=\\\"cuda\\\")\\n    args = parser.parse_args()\\n    raise SystemExit(run(args.parent, args.prepared, args.output, args.device))\\n\\n\",\n      \"--parent\",\n      \"/home/alex/hcsn_direct_c7da57679085/models\",\n      \"--prepared\",\n      \"/home/alex/hcsn_episodic_594abcc_20261228/prepared_v2\",\n      \"--output\",\n      \"/home/alex/hcsn_episodic_594abcc_20261228/results_v2\",\n      \"--device\",\n      \"cuda\"\n    ],\n    \"created_unix_ms\": 1798494474486,\n    \"cwd\": \"/home/alex/hcsn_episodic_594abcc_20261228/source_v2\",\n    \"env_keys\": [\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2be9fd0f6-49c7-d37f\",\n    \"idempotency_key\": \"hcsn-594abcc-gpu-full-matrix-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2be9fd0f6-49c7-d37f\",\n    \"request_digest\": \"a0dbae5c0bdae7af912ef34a89a6b69659813edd5134f7b42dbbae63c0439f84\",\n    \"request_fingerprint\": 11591049776327223215,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2be9fd0f6-49c7-d37f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2be9fd0f6-49c7-d37f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "gpu_matrix_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798494549164,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2be9fd0f6-49c7-d37f\",\n  \"launch_nonce\": \"49ccf41312d32e52d8c2d1589b8d6cc7\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 208,\n      \"stored\": 208\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "hepta_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,pathlib,subprocess,sys,datetime\\nroot=pathlib.Path('/home/alex/hcsn_episodic_594abcc_20261228');out=root/'hepta_gpu_v4';out.mkdir(exist_ok=False)\\nreport={'status':'running','automatic_retry':False,'runs':[],'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}\\nplan=[('seed',['-m','tools.hcsn.episodic_memory_20261228.hepta_seed','--source','codex-rs/hepta-types/src/cell_role.rs','--output',str(root/'hepta_roles_v4')]),('unittest',['-m','unittest','tools.hcsn.episodic_memory_20261228.test_memory','tools.hcsn.episodic_memory_20261228.test_adapter','-v'])]\\nfor preset in ('0.1B','0.5B','1B'):\\n plan.append((preset,['-m','tools.hcsn.episodic_memory_20261228.qualify_hepta','--parent','/home/alex/hcsn_direct_c7da57679085/models','--prepared',str(root/'prepared_v2'),'--seed',str(root/'hepta_roles_v4'),'--preset',preset,'--output',str(out/preset),'--device','cuda']))\\nfor name,args in plan:\\n row={'name':name,'args':args,'status':'pending'};report['runs'].append(row);(out/'execution.json').write_text(json.dumps(report,indent=2)+'\\\\n')\\n with (out/(name+'.stdout')).open('wb') as stdout,(out/(name+'.stderr')).open('wb') as stderr:\\n  p=subprocess.run([sys.executable,*args],stdout=stdout,stderr=stderr,timeout=1200)\\n row.update(status='passed' if p.returncode==0 else 'failed',exit_code=p.returncode);(out/'execution.json').write_text(json.dumps(report,indent=2)+'\\\\n');print(json.dumps({'name':name,'exit_code':p.returncode}),flush=True)\\n if p.returncode:\\n  report['status']='failed';break\\nelse:report['status']='passed'\\nreport['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();(out/'execution.json').write_text(json.dumps(report,indent=2)+'\\\\n');sys.exit(0 if report['status']=='passed' else 1)\"\n    ],\n    \"created_unix_ms\": 1798494980787,\n    \"cwd\": \"/home/alex/hcsn_episodic_594abcc_20261228/source_v4\",\n    \"env_keys\": [\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2bea78ab3-49c7-d4ec\",\n    \"idempotency_key\": \"hcsn-594abcc-hepta-native-gpu-v4\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2bea78ab3-49c7-d4ec\",\n    \"request_digest\": \"b03bb6059774c8b67f70bd5ccf1b29cb116abb2021b7d07234a97d4d52c536af\",\n    \"request_fingerprint\": 12698943709433350326,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2bea78ab3-49c7-d4ec\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2bea78ab3-49c7-d4ec\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "hepta_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798495049479,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2bea78ab3-49c7-d4ec\",\n  \"launch_nonce\": \"847b8e344e4ff8399ce8790c8cd23fa3\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 167,\n      \"stored\": 167\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "prepare_v2_launch": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-m\",\n      \"tools.hcsn.episodic_memory_20261228.prepare\",\n      \"--parent\",\n      \"/home/alex/hcsn_direct_c7da57679085/models\",\n      \"--output\",\n      \"/home/alex/hcsn_episodic_594abcc_20261228/prepared_v2\",\n      \"--presets\",\n      \"smoke\",\n      \"0.1B\",\n      \"0.5B\",\n      \"1B\"\n    ],\n    \"created_unix_ms\": 1798494361516,\n    \"cwd\": \"/home/alex/hcsn_episodic_594abcc_20261228/source_v2\",\n    \"env_keys\": [\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"pocket4\",\n    \"id\": \"1a2be9e17ac-49c7-d330\",\n    \"idempotency_key\": \"hcsn-594abcc-prepare-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2be9e17ac-49c7-d330\",\n    \"request_digest\": \"2a2317aa433c7767ac6d5b82aea48f8d850bff39fd1a8a2d416608d57fb0633a\",\n    \"request_fingerprint\": 3036296593817761639,\n    \"ssh_target\": \"hepta-pocket4\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2be9e17ac-49c7-d330\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2be9e17ac-49c7-d330\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "prepare_v2_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798494375122,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2be9e17ac-49c7-d330\",\n  \"launch_nonce\": \"cf194b06199d6f7c440d0993c7fc25bd\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 141,\n      \"stored\": 141\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "prepare_v2_log": {
+    "audit_recorded": true,
+    "job_id": "1a2be9e17ac-49c7-d330",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b22736368656d61223a202268657074612e6863736e2e657069736f6469632d7072657061726174696f6e2e7631222c2022706169725f636f756e74223a2036342c2022636f6e737472756374696f6e5f77616c6c5f7365636f6e6473223a2031322e3737363432383934363030323835322c2022746f7263685f696d706f72746564223a2066616c73657d0a",
+      "eof": true,
+      "next_offset": 141,
+      "offset": 0,
+      "size": 141,
+      "text": "{\"schema\": \"hepta.hcsn.episodic-preparation.v1\", \"pair_count\": 64, \"construction_wall_seconds\": 12.776428946002852, \"torch_imported\": false}\n"
+    }
+  },
+  "test_v2_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798494356264,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2be9df411-49c7-d32f\",\n  \"launch_nonce\": \"e70bcd97ab43916d5e92505ca43266c3\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 3172,\n      \"stored\": 3172\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "test_v2_log": {
+    "audit_recorded": true,
+    "job_id": "1a2be9df411-49c7-d32f",
+    "stderr": {
+      "bytes_hex": "746573745f616273656e745f77726f6e675f7265766973696f6e5f6f725f6469676573745f69735f7374616c652028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f616273656e745f77726f6e675f7265766973696f6e5f6f725f6469676573745f69735f7374616c6529202e2e2e206f6b0a746573745f62617463685f6f665f756e7365656e5f65787465726e616c5f7061796c6f6164732028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f62617463685f6f665f756e7365656e5f65787465726e616c5f7061796c6f61647329202e2e2e206f6b0a746573745f636f6e666c696374696e675f63757272656e745f76616c7565735f6162737461696e2028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f636f6e666c696374696e675f63757272656e745f76616c7565735f6162737461696e29202e2e2e206f6b0a746573745f656163685f636f7272656374696f6e5f72657461696e735f65766572795f6f746865725f7061796c6f61642028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f656163685f636f7272656374696f6e5f72657461696e735f65766572795f6f746865725f7061796c6f616429202e2e2e206f6b0a746573745f6578706972795f626f756e646172795f616e645f7265766f636174696f6e2028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f6578706972795f626f756e646172795f616e645f7265766f636174696f6e29202e2e2e206f6b0a746573745f6578706c696369745f696e76616c69645f6469676573745f63616e6e6f745f726571756573745f6e65775f6964656e746974792028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f6578706c696369745f696e76616c69645f6469676573745f63616e6e6f745f726571756573745f6e65775f6964656e7469747929202e2e2e206f6b0a746573745f6c6f6e675f696e746572666572656e63655f616e645f636f6c645f70726f636573735f72656c6f61642028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f6c6f6e675f696e746572666572656e63655f616e645f636f6c645f70726f636573735f72656c6f616429202e2e2e206f6b0a746573745f7265616c5f76616c75655f74656e736f725f696e74657276656e74696f6e5f6368616e6765735f726563616c6c2028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f7265616c5f76616c75655f74656e736f725f696e74657276656e74696f6e5f6368616e6765735f726563616c6c29202e2e2e206f6b0a746573745f7265766f636174696f6e5f7a65726f65735f61637475616c5f76616c75655f726f772028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f7265766f636174696f6e5f7a65726f65735f61637475616c5f76616c75655f726f7729202e2e2e206f6b0a746573745f73616d655f6b65795f696e5f6f746865725f73636f7065735f69735f69736f6c617465642028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f73616d655f6b65795f696e5f6f746865725f73636f7065735f69735f69736f6c6174656429202e2e2e206f6b0a746573745f736e617073686f745f64616d6167655f69735f72656a65637465642028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f736e617073686f745f64616d6167655f69735f72656a656374656429202e2e2e206f6b0a746573745f7374616c655f67656e65726174696f6e5f616e645f6469676573745f63616e6e6f745f656469742028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f6d656d6f72792e4d656d6f7279436f6e747261637454657374732e746573745f7374616c655f67656e65726174696f6e5f616e645f6469676573745f63616e6e6f745f6564697429202e2e2e206f6b0a1b5b313b39316d452d3030316820726f6353484d454d1b5b306d20436f756c64206e6f74206f70656e206c69626e756d612e2052657475726e696e67091b5b39306d4e554d4157726170706572407372632f6764612f6e756d615f777261707065722e6370703a34381b5b306d0a746573745f62616e6b5f73636f70655f66726f6e746965725f616e645f74696d655f6368616e6765735f7265667573655f6f6c645f73746174652028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f616461707465722e416461707465724c69666574696d6554657374732e746573745f62616e6b5f73636f70655f66726f6e746965725f616e645f74696d655f6368616e6765735f7265667573655f6f6c645f737461746529202e2e2e206f6b0a746573745f636f6e73756d65645f7265636f72645f6578706972795f726566757365735f636f6e74696e756174696f6e5f6265666f72655f666f72776172642028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f616461707465722e416461707465724c69666574696d6554657374732e746573745f636f6e73756d65645f7265636f72645f6578706972795f726566757365735f636f6e74696e756174696f6e5f6265666f72655f666f727761726429202e2e2e206f6b0a746573745f72656a65637465645f77686f6c655f62617463685f6b656570735f73746174655f616e645f646f65735f6e6f5f666f72776172642028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f616461707465722e416461707465724c69666574696d6554657374732e746573745f72656a65637465645f77686f6c655f62617463685f6b656570735f73746174655f616e645f646f65735f6e6f5f666f727761726429202e2e2e206f6b0a746573745f73616d655f6576656e745f686973746f72795f73747265616d696e675f616e645f63656c6c5f6e756d657269635f73686170652028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f616461707465722e416461707465724c69666574696d6554657374732e746573745f73616d655f6576656e745f686973746f72795f73747265616d696e675f616e645f63656c6c5f6e756d657269635f736861706529202e2e2e206f6b0a746573745f756e636f6e73756d65645f657870697265645f7265636f72645f646f65735f6e6f745f706f69736f6e5f76616c69645f73746174652028746f6f6c732e6863736e2e657069736f6469635f6d656d6f72795f32303236313232382e746573745f616461707465722e416461707465724c69666574696d6554657374732e746573745f756e636f6e73756d65645f657870697265645f7265636f72645f646f65735f6e6f745f706f69736f6e5f76616c69645f737461746529202e2e2e206f6b0a0a2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d0a52616e20313720746573747320696e20322e323535730a0a4f4b0a",
+      "eof": true,
+      "next_offset": 3172,
+      "offset": 0,
+      "size": 3172,
+      "text": "test_absent_wrong_revision_or_digest_is_stale (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_absent_wrong_revision_or_digest_is_stale) ... ok\ntest_batch_of_unseen_external_payloads (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_batch_of_unseen_external_payloads) ... ok\ntest_conflicting_current_values_abstain (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_conflicting_current_values_abstain) ... ok\ntest_each_correction_retains_every_other_payload (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_each_correction_retains_every_other_payload) ... ok\ntest_expiry_boundary_and_revocation (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_expiry_boundary_and_revocation) ... ok\ntest_explicit_invalid_digest_cannot_request_new_identity (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_explicit_invalid_digest_cannot_request_new_identity) ... ok\ntest_long_interference_and_cold_process_reload (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_long_interference_and_cold_process_reload) ... ok\ntest_real_value_tensor_intervention_changes_recall (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_real_value_tensor_intervention_changes_recall) ... ok\ntest_revocation_zeroes_actual_value_row (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_revocation_zeroes_actual_value_row) ... ok\ntest_same_key_in_other_scopes_is_isolated (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_same_key_in_other_scopes_is_isolated) ... ok\ntest_snapshot_damage_is_rejected (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_snapshot_damage_is_rejected) ... ok\ntest_stale_generation_and_digest_cannot_edit (tools.hcsn.episodic_memory_20261228.test_memory.MemoryContractTests.test_stale_generation_and_digest_cannot_edit) ... ok\n\u001b[1;91mE-001h rocSHMEM\u001b[0m Could not open libnuma. Returning\t\u001b[90mNUMAWrapper@src/gda/numa_wrapper.cpp:48\u001b[0m\ntest_bank_scope_frontier_and_time_changes_refuse_old_state (tools.hcsn.episodic_memory_20261228.test_adapter.AdapterLifetimeTests.test_bank_scope_frontier_and_time_changes_refuse_old_state) ... ok\ntest_consumed_record_expiry_refuses_continuation_before_forward (tools.hcsn.episodic_memory_20261228.test_adapter.AdapterLifetimeTests.test_consumed_record_expiry_refuses_continuation_before_forward) ... ok\ntest_rejected_whole_batch_keeps_state_and_does_no_forward (tools.hcsn.episodic_memory_20261228.test_adapter.AdapterLifetimeTests.test_rejected_whole_batch_keeps_state_and_does_no_forward) ... ok\ntest_same_event_history_streaming_and_cell_numeric_shape (tools.hcsn.episodic_memory_20261228.test_adapter.AdapterLifetimeTests.test_same_event_history_streaming_and_cell_numeric_shape) ... ok\ntest_unconsumed_expired_record_does_not_poison_valid_state (tools.hcsn.episodic_memory_20261228.test_adapter.AdapterLifetimeTests.test_unconsumed_expired_record_does_not_poison_valid_state) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 2.255s\n\nOK\n"
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "remote_bundle": {
+    "path": "/home/alex/hcsn_episodic_594abcc_20261228/Hepta_HCSN_Direct_Edit_Remote_Evidence_20261228_594abcc.zip",
+    "bytes": 16345088,
+    "sha256": "cda8111fc9ab44ab3326b610a4de1f8cea796d3109eef52157c0ffb73daf1df9",
+    "files": 281
+  }
+}

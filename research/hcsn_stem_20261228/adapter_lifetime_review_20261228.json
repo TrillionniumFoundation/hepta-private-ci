@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.hcsn.adapter-lifetime-review.v1",
+  "method": "Guard/lifetime reproducer with explicit non-neural Torch/forward stub; not model inference evidence.",
+  "first_status": "Hit",
+  "first_state_expiry": 5,
+  "only_consumed_record_expiry": null,
+  "second": {
+    "status": "rejected",
+    "error": "state contains expired memory or time moved backward; reset required"
+  },
+  "mock_forward_calls": 1,
+  "finding": "An unconsumed expired row poisons state expiry; the following otherwise valid fresh-memory continuation is rejected.",
+  "adapter_sha256": "52317c06989b7a5acf35b943316f60261d0c3908e6d05becc2d063a7b60c816d"
+}
