@@ -3,12 +3,14 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import shlex
 from pathlib import Path
 import sys
 import time
 import traceback
 
 HELPER_SHA = "e9fde91a1b129cf45d5f24b7202ef7c8c9f089fc82711bc2e080cb7bec611a75"
+HOST_GUARD_SHA = "d1832a3c09fe086c8970b0381480b0f452f74ae11d61b6d627e46e51ca19ee9f"
 API_COMMIT = "08e013ee3bb077a906c60fa9c4798ada5dadbebc"
 WRAPPER_COMMIT = "aa0dbca8513af19d8ca76034e81e71a8abe8548c"
 
@@ -73,11 +75,23 @@ def main():
     spec.loader.exec_module(helper)
     out.mkdir()
     before = after = command = build = binary = None
-    error = after_error = None
+    error = after_error = host_guard = None
     command_requested = False
     try:
         before = bound_files(plan["bound_files"])
         helper.write_json_new(out/"INPUTS_BEFORE.json", before)
+        require(plan["outer_script"] == str(Path(__file__).absolute()),
+                "exact_outer_entry")
+        guard_path = Path(plan["host_guard"])
+        require(sha(read(guard_path)) == HOST_GUARD_SHA, "reviewed_host_natural_guard")
+        guard_spec = importlib.util.spec_from_file_location("ridge_actual_host_guard", guard_path)
+        guard_module = importlib.util.module_from_spec(guard_spec)
+        guard_spec.loader.exec_module(guard_module)
+        host_command = "exec "+shlex.join(["/opt/homebrew/bin/python3", "-B",
+            plan["outer_script"], "--plan", str(args.plan), "--plan-sha256", args.plan_sha256])
+        host_guard = guard_module.verify(out, host_command, plan["environment"], helper)
+        require(host_guard["actual_timeout_seconds"] is None
+                and host_guard["selected_worker_deadline"] is None, "actual_host_without_deadline")
         helper.write_json_new(out/"START.json", dict(plan_path=str(args.plan),
             plan_sha256=sha(raw), plan=plan, python_optimize=sys.flags.optimize,
             started_monotonic_ns=began, tests=0, model_calls=0))
@@ -124,6 +138,7 @@ def main():
     finish = dict(schema="hepta.memory-ridge.producer.compile-finish.v1",
         status="passed" if passed else "failed", plan_sha256=sha(raw), command=command,
         wrapper_command_requested=command_requested, error=error, after_error=after_error,
+        actual_host_guard=host_guard,
         inputs_unchanged=before is not None and before == after, binary=binary,
         build_receipt_path=str(out/"compiled/BUILD.json"),
         setup_through_finish_assembly_wall_ns=time.monotonic_ns()-began,
