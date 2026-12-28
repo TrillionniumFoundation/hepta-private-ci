@@ -94,5 +94,7 @@ Clippy 没有修改源码。格式化后未重复执行这些测试。
 | foundation model 能力 | 多任务迁移、长时保持、开放任务和跨模型能力融合仍需实证 |
 | HIA 落地 | 对当前整数参考实现给出实际 lowering、调用语义和端到端成本对照 |
 
-该接口的整数循环为 O(hidden_width×output_bits)。它能快速筛查候选，
-但这个运算量不等于获得有用模型的总训练成本，也不证明普遍取代 BP。
+读出头的整数循环为 O(hidden_width×output_bits)；完整比较还要逐字检查
+第一层，因此最坏时间为 O(input_dimension×hidden_width +
+hidden_width×output_bits)。工件加载与完整摘要另有线性字节成本。
+这些成本必须计入候选筛查，不等于获得有用模型的总训练成本，也不证明普遍取代 BP。

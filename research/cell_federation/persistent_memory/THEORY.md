@@ -292,9 +292,13 @@ a source nor authenticates its lifecycle.
 
 ## 8. Implementation and research implications
 
-The head bound needs O(H*output_bits) integer differences and additions.
-It can screen a closed-form edit candidate without backpropagation or query
-enumeration. Finding a useful candidate, retaining other tasks, learning the
+The head-difference loop needs O(H*output_bits) integer differences and
+additions. The actual comparison also checks all (input_dimension+1)*H
+first-layer words, so its worst-case time is O(input_dimension*H +
+H*output_bits). Artifact parsing and complete-byte digesting have their own
+linear input-byte costs. The comparison allocates O(output_bits) bound words
+in addition to the already owned artifacts. It can screen a closed-form edit
+candidate without backpropagation or query enumeration. Finding a useful candidate, retaining other tasks, learning the
 first-layer representation and charging complete costs are further tasks.
 The operation count alone establishes no total training-time advantage.
 
