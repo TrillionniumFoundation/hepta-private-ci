@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v8 transfercount
+exports(transfercount)
+fn transfercount(n:u64,z:u64,scale:u64) -> (u64) effects(trap) entry(entry)
+block entry(n:u64,z:u64,scale:u64)
+  bound:u64 = const() {"value":1200}
+  limit:u64 = const() {"value":256}
+  safe:bool = compare.le(n,bound)
+  valid:bool = compare.le(z,n)
+  allowed:bool = compare.le(scale,limit)
+  counts:bool = bool.and(safe,valid)
+  ok:bool = bool.and(counts,allowed)
+  branch ok count(n,z,scale) reject()
+block count(m:u64,u:u64,k:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  d:u64 = int.add.checked(m,two)
+  s:u64 = int.add.checked(u,one)
+  half:u64 = int.div.checked(d,two)
+  raw:u64 = int.mul.checked(s,k)
+  top:u64 = int.add.checked(raw,half)
+  rounded:u64 = int.div.checked(top,d)
+  ret(rounded)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
