@@ -94,6 +94,7 @@ pub struct NativeEncodedQueryV1 {
     stem_source_digest: Digest32,
     contract: NativeProjectionContractV1,
     sequence: Arc<ImmutableFeatureSequenceV3>,
+    identity_digest: Digest32,
     encoder_macs: u64,
 }
 
@@ -151,7 +152,7 @@ impl NativeEncodedQueryV1 {
             "profile": "native-complete-utf8-bytes-q24.v1",
             "query_digest": self.query_digest.to_string(),
             "canonical_stem_source_digest": self.stem_source_digest.to_string(),
-            "identity_digest": id.digest().expect("private validated identity").to_string(),
+            "identity_digest": self.identity_digest.to_string(),
             "content_digest": self.sequence.content_digest().to_string(),
             "shape": [rows, width], "input_width": self.contract.input_width,
             "source_bytes": self.query_bytes.len(), "encoder_macs": self.encoder_macs.to_string(),
@@ -309,12 +310,14 @@ impl NativeProjectionEncoderV1 {
         }
         self.work.encoder_calls_completed = self.stem.completed_forwards();
         self.work.encoder_macs_completed = self.stem.completed_macs();
+        let identity_digest = sequence.identity().digest()?;
         Ok(NativeEncodedQueryV1 {
             query_bytes: Arc::from(bytes),
             query_digest: query.encoder_input_digest(),
             stem_source_digest: source_digest,
             contract: self.contract.clone(),
             sequence,
+            identity_digest,
             encoder_macs: macs,
         })
     }

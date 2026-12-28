@@ -35,6 +35,7 @@ pub struct NativeGenerationStepQueryV1 {
     prompt: Option<String>,
     previous: String,
     catalog: Vec<NativeGenerationActionEntryV1>,
+    selected_candidate: StableId,
     encoder_input: Vec<u8>,
     encoder_input_digest: Digest32,
     task_digest: Digest32,
@@ -56,15 +57,20 @@ impl NativeGenerationStepQueryV1 {
         let catalog = profile.current_action_catalog(decision.before)?;
         if !(1..=256).contains(&maximum_in_flight)
             || !decision.value.is_finite()
-            || !catalog.iter().any(|row| {
-                row.action == decision.action
-                    && row.modeled_cost_units == decision.cost_units
-                    && row.eligible
-            })
             || prompt.is_none() && decision.action != GenerationActionV1::Emit
         {
             return Err("native step does not match its complete current action catalog".into());
         }
+        let selected_candidate = catalog
+            .iter()
+            .find(|row| {
+                row.action == decision.action
+                    && row.modeled_cost_units == decision.cost_units
+                    && row.eligible
+            })
+            .ok_or("native step does not match its complete current action catalog")?
+            .candidate_id
+            .clone();
         let before = decision.before;
         let menu: Vec<_> = catalog
             .iter()
@@ -124,6 +130,7 @@ impl NativeGenerationStepQueryV1 {
             prompt: prompt.map(str::to_owned),
             previous: previous.to_owned(),
             catalog,
+            selected_candidate,
             encoder_input,
             encoder_input_digest,
             task_digest: Digest32::of_bytes(task.as_bytes()),
@@ -207,13 +214,8 @@ impl NativeGenerationStepQueryV1 {
         self.encoder_input_digest
     }
     pub fn selected_candidate(&self) -> &StableId {
-        // Constructor proves this membership; no Cell candidate is cast to an action.
-        &self
-            .catalog
-            .iter()
-            .find(|row| row.action == self.decision.action)
-            .expect("private complete action catalog")
-            .candidate_id
+        // Retain the constructor's validated entry; no Cell candidate becomes an action.
+        &self.selected_candidate
     }
 }
 
