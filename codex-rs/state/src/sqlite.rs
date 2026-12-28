@@ -75,6 +75,9 @@ mod commit_guard;
 #[path = "sqlite_resource_custody.rs"]
 mod resource_custody;
 
+#[path = "sqlite_owner_pool.rs"]
+mod owner_pool;
+
 const LOGS_DB_FILENAME: &str = "logs_2.sqlite";
 const GOALS_DB_FILENAME: &str = "goals_1.sqlite";
 const MEMORIES_DB_FILENAME: &str = "memories_1.sqlite";
