@@ -94,6 +94,7 @@ impl Error for NativeAbiError {}
     feature = "native-observation-admission",
     feature = "artifact-registry-decision",
     feature = "control-prepare-plan",
+    feature = "control-collect-snapshot",
     feature = "prompt-lifecycle-revision",
     feature = "prompt-portfolio-step",
     feature = "agent-run-deadline",
@@ -329,6 +330,11 @@ pub use agent_run_deadline::agent_run_deadline;
 mod control_prepare_plan;
 #[cfg(feature = "control-prepare-plan")]
 pub use control_prepare_plan::control_prepare_plan;
+
+#[cfg(feature = "control-collect-snapshot")]
+mod control_collect_snapshot;
+#[cfg(feature = "control-collect-snapshot")]
+pub use control_collect_snapshot::control_collect_snapshot;
 
 #[cfg(feature = "prompt-lifecycle-revision")]
 mod prompt_lifecycle_revision;

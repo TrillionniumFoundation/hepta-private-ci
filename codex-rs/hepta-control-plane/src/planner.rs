@@ -633,6 +633,27 @@ impl fmt::Display for PlannerError {
 
 impl StdError for PlannerError {}
 
+#[cfg(feature = "hia-native")]
+#[path = "snapshot_native.rs"]
+mod snapshot_native;
+
+#[cfg(feature = "hia-native")]
+pub fn collect_snapshot(
+    request: SnapshotRequestV1,
+    owners: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    snapshot_native::collect(request, owners, false)
+}
+
+#[cfg(feature = "hia-native")]
+pub(crate) fn collect_snapshot_ingress(
+    request: SnapshotRequestV1,
+    owners: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    snapshot_native::collect(request, owners, true)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn collect_snapshot(
     mut request: SnapshotRequestV1,
     mut owner_summaries: Vec<OwnerSummaryV1>,

@@ -1,0 +1,314 @@
+{
+  "schema": "codex.hia.control-collect-snapshot-buffer-contract.v1",
+  "module": "control_collect_snapshot",
+  "borrowed_buffer_capacity": 1048576,
+  "entry": {
+    "checked_symbol": "f0",
+    "exported_symbol": "codex_hia_control_collect_snapshot",
+    "profile": "borrowed-buffers-u32-v1"
+  },
+  "reference": {
+    "revision": "f006e7f5fbac5260daf77780f6a510525260d5b6",
+    "tree": "24a0c65690540c52670bf8708bd43dd2b00b42af",
+    "manifest": "hia/tests/fixtures/control_collect_snapshot/manifest.json",
+    "planner_blob": "c0e2485ac3c42796a7dab538df82162cbdd8ee65",
+    "manifest_sha256": "5368bf794550286ab95d36108a35c9f3ea5d9f1df3332754dbe5c9452b853085"
+  },
+  "original_limits": {
+    "required_owners": 32,
+    "owner_summaries": 32,
+    "id_bytes": 128,
+    "usize_bits": 64
+  },
+  "protocol": {
+    "schema_word": 1,
+    "source_bytes": 14272,
+    "output_bytes": 15104,
+    "workspace_bytes": 1024,
+    "reply_header_bytes": 64,
+    "source_header": {
+      "schema": 0,
+      "entry_mode": 8,
+      "required_count": 16,
+      "owner_count": 24,
+      "objective_digest": 32,
+      "body_generation": 64,
+      "configuration_digest": 72,
+      "revocation_frontier_digest": 104,
+      "snapshot_policy_digest": 136,
+      "collected_at_micros": 168,
+      "maximum_owner_age_micros": 176,
+      "expires_at_micros": 184
+    },
+    "required_rows": {
+      "base": 192,
+      "count": 32,
+      "stride": 136,
+      "fields": {
+        "id_length_u64": 0,
+        "id_bytes_128": 8
+      }
+    },
+    "owner_rows": {
+      "base": 4544,
+      "count": 32,
+      "stride": 304,
+      "fields": {
+        "id_length_u64": 0,
+        "id_bytes_128": 8,
+        "revision": 136,
+        "objective_digest": 144,
+        "body_generation": 176,
+        "configuration_digest": 184,
+        "observed_at_micros": 216,
+        "expires_at_micros": 224,
+        "readiness": 232,
+        "source_frontier_digest": 240,
+        "support_digest": 272
+      }
+    },
+    "reply_header": [
+      "schema",
+      "status",
+      "first_error_witness",
+      "reserved_zero",
+      "minimum_expiry_owner_rank_or_owner_count",
+      "minimum_expiry",
+      "reserved_zero",
+      "reserved_zero"
+    ],
+    "reply_arrays": {
+      "required_stable_indices": {
+        "base": 14336,
+        "words": 32,
+        "word_bytes": 4
+      },
+      "owner_stable_indices": {
+        "base": 14464,
+        "words": 32,
+        "word_bytes": 4
+      },
+      "owner_required_lower_bounds": {
+        "base": 14592,
+        "words": 32,
+        "word_bytes": 4
+      },
+      "required_owner_lower_bounds": {
+        "base": 14720,
+        "words": 32,
+        "word_bytes": 4
+      },
+      "missing_flags": {
+        "base": 14848,
+        "words": 32,
+        "word_bytes": 4
+      },
+      "stale_unavailable_flags": {
+        "base": 14976,
+        "words": 32,
+        "word_bytes": 4
+      }
+    },
+    "encoding": "Headers, lengths, times, generations, revisions and readiness are little-endian u64. Every reply array is canonical little-endian u32. ID bytes keep the complete original ASCII order; unused ID bytes and rows are zero.",
+    "entry_modes": {
+      "0": "Exact private planner::collect_snapshot semantics.",
+      "1": "Exact public planner_ingress::collect_snapshot semantics followed by the private function."
+    },
+    "source_echo": "All 14272 source bytes follow the 64-byte reply header. Typed admission additionally re-encodes the complete original request and owner objects and requires byte equality.",
+    "typed_domain": "StableId remains 1..128 bytes of original ASCII alphanumeric or . _ - :. Generation and Revision remain every nonzero u64, including u64::MAX. Zero generation/revision is unrepresentable through the original constructors and is a malformed raw frame, not a substituted PlannerError. All u64 time values remain representable.",
+    "oversized_counts": "Both actual usize64 lengths are encoded without truncation. If either exceeds 32, neither original collection is traversed or encoded; both fixed row regions must be zero. Shape checks only that omitted padding, never original row data. Mode 1 returns owners-limit before any domain digest/time checks. Mode 0 retains the four request digest checks, maximum-age check and expiry check before owners-limit. Count-only Rust projections execute the exact frozen original prefix statements; they do not pretend to allocate usize::MAX objects.",
+    "shape_before_policy": "Exact source/workspace extents, schema/mode, the typed generation/revision/ID/readiness domains, all unused padding, and the 1MiB output maximum are checked before writes. Shape rejection precedes short output. Valid bounded rows are shape-checked even when a domain error will follow; those malformed rows cannot represent an original typed input.",
+    "stable_order": "Two complete one-based source-index permutations, with zero unused words. Keys are original StableId byte order. Equal keys retain ascending original source index. A duplicate witness is the one-based rank of the second element in the first equal adjacent pair; the original error names the preceding equal ID.",
+    "memberships": "Owner-to-required and required-to-owner witnesses are lower-bound ranks into the respective complete stable permutations. Typed admission checks both neighboring keys, bounds, all rows and zero unused entries. Public membership failure has no owner-valued error in the original API; its protocol witness is the first canonical owner rank, and the returned error remains exactly IncompleteSnapshot.",
+    "certificates_on_errors": "For both counts <=32, all permutations and both complete lower-bound arrays are emitted for every domain result, even an earlier digest error. They are protocol witnesses, not observable sorting of the caller's objects. Domain errors have zero expiry origin/value and zero missing/classification arrays. Oversized-count errors have a completely zero body.",
+    "classification": "Each required row gets missing=0 or 1 from exact absence. Each sorted owner gets bit0 for expires<=collected OR collected-observed>maximum_age, and bit1 for readiness!=Ready. Degraded and Unavailable both set bit1. Age equality is fresh. All admitted owner rows are future-checked before unsigned subtraction, so the original checked_sub Arithmetic arm is unreachable and is never accepted as an arbitrary native error.",
+    "minimum_expiry": "Success returns the exact minimum of request expiry and every admitted summary expiry, including stale/unavailable rows. The owner-count sentinel proves the request bound wins ties. Otherwise the indicated canonical owner supplies the value, is strictly lower than the request and every earlier owner, and is no greater than any later owner. A zero summary expiry is preserved as a valid observed snapshot result.",
+    "invalid": 4294967295,
+    "short_output": 4294967294,
+    "atomic_rejection": "Malformed shape, over-capacity, and short output leave source, output and workspace unchanged. Valid results only write the exact reply and 1024-byte workspace; output tail and all source bytes remain unchanged. Typed admission completes before moving any original object or constructing a snapshot."
+  },
+  "first_error_order": {
+    "public": [
+      "If either count exceeds 32: LimitExceeded(owners).",
+      "If any supplied owner is outside the required set: IncompleteSnapshot; this precedes request digests, duplicate IDs and owner metadata validation.",
+      "Continue the complete internal order below."
+    ],
+    "internal": [
+      "Empty objective digest.",
+      "Empty configuration digest.",
+      "Empty revocation frontier digest.",
+      "Empty snapshot policy digest.",
+      "maximum_owner_age_micros == 0.",
+      "request expires_at_micros <= collected_at_micros.",
+      "Either count >32.",
+      "First duplicate required ID in stable canonical order.",
+      "First duplicate owner ID in stable canonical order.",
+      "For each sorted owner: unexpected owner, empty configuration, empty source frontier, empty support, mixed objective, mixed generation, mixed configuration, future observation.",
+      "Compute complete missing/stale/unavailable observations and exact minimum expiry; these observations do not themselves fail collection."
+    ]
+  },
+  "statuses": {
+    "0": "Success",
+    "1": "EmptyDigest(objective)",
+    "2": "EmptyDigest(configuration)",
+    "3": "EmptyDigest(revocation frontier)",
+    "4": "EmptyDigest(snapshot policy)",
+    "5": "InvalidTime(maximum owner age)",
+    "6": "InvalidTime(snapshot expiry)",
+    "7": "LimitExceeded(owners)",
+    "8": "DuplicateOwner(required ID)",
+    "9": "DuplicateOwner(summary ID)",
+    "10": "DuplicateOwner(unexpected owner summary outside required-owner set: ID)",
+    "11": "EmptyDigest(owner configuration)",
+    "12": "EmptyDigest(owner source frontier)",
+    "13": "EmptyDigest(owner support)",
+    "14": "MixedObjective",
+    "15": "MixedBodyGeneration",
+    "16": "MixedConfiguration",
+    "17": "FutureOwnerSummary(ID)",
+    "18": "IncompleteSnapshot(public unexpected owner)"
+  },
+  "typed_admission": [
+    "Exact frame, original complete input echo and reserved zeros.",
+    "Complete stable permutations and bidirectional neighbor witnesses, with exact padding.",
+    "Original public/internal first-error priority and exact owner-valued error witness; false earlier/later errors rejected.",
+    "Exact missing/stale/unavailable flags and minimum-expiry witness on success.",
+    "Complete original objects are moved by admitted indices only after all constraints pass. No host sorting, BTreeSet construction, selector fallback or publication is added."
+  ],
+  "production_boundary": "Both collect_snapshot entry routes are HIA under the existing hia-native feature. GlobalStateSnapshotV1 stays sealed. Original digest_owner_set and digest_snapshot canonical encoders and standard Digest32 SHA implementation remain Rust. ControlRuntimeOwner's trusted clock, Ed25519 verification, duplicate admission checks, journal and publication are unchanged and stay outside this slice. Agentd's existing context call reaches the public route. Missing/stale/unavailable observations still reach the original later planning rejection. Runtime/Supervisor feature forwarding is linkage, not a new invocation claim.",
+  "whole_owner_migrated": false,
+  "productionImplementation": false,
+  "new_durable_owner": false,
+  "historical_qualification_transferred": false,
+  "qualification_state": "source_only_draft; new raw and consumer gates not yet executed",
+  "qualification_inputs": [
+    {
+      "path": "codex-rs/hepta-control-plane/BUILD.bazel",
+      "bytes": 644,
+      "sha256": "ea3333f3dbbcf116c59bb46ca38474eee936a06847cec4e9b2db7192196879a3",
+      "git_blob": "3715fdab0406fd021bd0ae5d06ce0d694173123c"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "bytes": 1069,
+      "sha256": "5e2de2b782d941090d6a5b690984c7f36887a051ba89fa468facebfc1b8511f5",
+      "git_blob": "49e01151a79c7ed87dc55cd3c8da8fe7a5622d27"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+      "bytes": 38637,
+      "sha256": "5319900801f28e2fc28cfdae872cf68460f85f0060773650c7faf8ba3f7ffd95",
+      "git_blob": "74ab3ba9582ec19f30a1ae325592b5de5d022331"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/lib.rs",
+      "bytes": 16299,
+      "sha256": "6e4077b48ff499be4379a2367150e36d91bec3286da5d95006275c8c34e1e5ce",
+      "git_blob": "5196046d210eacae05712ccaa8fcd0d02be75a34"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner.rs",
+      "bytes": 54370,
+      "sha256": "c11f7964e3c1ef2642b8f9db5e23c74673149b5c6c5ef3fa09f347e7d2fc0c0c",
+      "git_blob": "e70b88732166e0df684c715e8ce497e8f6281767"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "bytes": 9256,
+      "sha256": "0bf73a10bbdaede9756361b66dd24323c2302d295b73855cd55e742ecb79834e",
+      "git_blob": "8526bf8b9afcd46c25c66fe173d341c222212999"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ingress.rs",
+      "bytes": 4398,
+      "sha256": "07ee1149f208edb250cb22b87a5f994dc6139f5d87d86000ca2fe98b92ce86bf",
+      "git_blob": "b4ed97c015953a6ad36badcce090549b0c7da43c"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native.rs",
+      "bytes": 3025,
+      "sha256": "8035d1e7d43ae0543f48016d152f717a0a9070ee1901c7705c15430243c4db6b",
+      "git_blob": "695d4715c17dc59871ee5c24b891e89db85dec96"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native_admission.rs",
+      "bytes": 8910,
+      "sha256": "c4a16a3287619060d10f61ef9c2df06c66f6153e24e0fe6e3c04a7bdd446e450",
+      "git_blob": "52bd121c1973744297d31c1ba90977245a21d4de"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native_codec.rs",
+      "bytes": 3619,
+      "sha256": "759d2a091442da6d7a60b787df4961496403f040ca9e6d9880103387946d528a",
+      "git_blob": "a9e5f3d214215c72a4f612f7ab9bf078f721a168"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native_relations.rs",
+      "bytes": 2518,
+      "sha256": "af9309e8fe45ab14b78814920b6cd419057aae59aaf9ee525ed2209f72748e92",
+      "git_blob": "7e7fc2e54989e29d59eed0844b984a6e8743ee27"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/snapshot_native_tests.rs",
+      "bytes": 9954,
+      "sha256": "e75cf7ee19461edc4d356e8a9441e83756acb4e8352345b6863eeba6397ddf23",
+      "git_blob": "7a4000927ec5e9ee2cc327a4fc7108a50c8873a0"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 4464,
+      "sha256": "745b0f213043913aeea529d47ccf77d49255561cbbcb951e087721e48f298905",
+      "git_blob": "e62c4d26997e81f51a0f62b95891ab9a94a96a9f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 13647,
+      "sha256": "395acdd2b71bcd055f9298a8f71c0c2905528abb5e0b60539eecc0c417ece585",
+      "git_blob": "a211ebd60c98e752d1070eb4d791db724fcc298a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/control_collect_snapshot.rs",
+      "bytes": 594,
+      "sha256": "a5dccd1df8d252a9f9154bdb80ef7fbaef476b3b5f52e3a8108fe5c7b33fad52",
+      "git_blob": "4faed9201f613a3bc772daacd7bcdcf681a15966"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 23362,
+      "sha256": "5b3b4dced480e1a2f9c8734874c8cebc0c186764e332188a3ca0a46bd7ddfabb",
+      "git_blob": "2804b7804304f793045d92bc746e26d4cb81957a"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "bytes": 17761,
+      "sha256": "944beb652146fd937be7802e598778f59a4d7ae83ddb00c1dddd57fe3ffc1cc1",
+      "git_blob": "5dc405c2f75df30f01335578d20513f0288d1b2b"
+    },
+    {
+      "path": "hia/control_collect_snapshot.hepta",
+      "bytes": 50951,
+      "sha256": "21323af000898c921bd425f7289ebbd6bf61d24f3e7dc04cd6721d53415f7b98",
+      "git_blob": "78498f396d3f1590e0bc5bbabf94f21efe5cf7aa"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 223318,
+      "sha256": "a44f5bd0a4c08341ea974b63886bacd29dec9444228d69200d651f686d65e38f",
+      "git_blob": "a8e26f8c69e873be25f37964025d0ffa214c7c53"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 4764,
+      "sha256": "e2a170796b79a6637d7ab6f176881b3e6bc9fb6db7eec3271b16123b36628385",
+      "git_blob": "b54d6b83bec55e0b1cc4e097845dff188b238dd2"
+    }
+  ],
+  "source_bytes": 50951,
+  "source_sha256": "21323af000898c921bd425f7289ebbd6bf61d24f3e7dc04cd6721d53415f7b98"
+}
