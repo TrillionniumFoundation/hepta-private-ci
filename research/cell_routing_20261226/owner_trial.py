@@ -56,11 +56,11 @@ def measure(plan,table,test,disabled):
     return panels
 
 
-def run(path):
+def run(path,layout=Deployment):
     _,data=read(path)
     shards=cells(data["train"],178)
     table=merge(shards)
-    base=Deployment(table)
+    base=layout(table)
     images=[]
     scenarios={}
     for disabled in [(),(0,),(1,),(2,),(3,)]:
@@ -71,7 +71,7 @@ def run(path):
         reduced=remove(table,shard)
         check=merge([c for j,c in enumerate(shards) if j!=i])
         require(reduced==check,"clean retrain")
-        deployed=Deployment(reduced)
+        deployed=layout(reduced)
         require(deployed.version!=base.version,"new snapshot")
         images.append(dict(version=deployed.version,storage=deployed.storage))
         scenarios["removed"+str(i)]=measure(deployed,reduced,data["test"],())

@@ -113,7 +113,7 @@ class Server:
 
 
 class Deployment:
-    def __init__(self,table):
+    def __init__(self,table,orientation=None):
         image=validate(table)
         # Isolate the published snapshot from every training site.
         short={}
@@ -126,6 +126,12 @@ class Deployment:
         self.short=Head(MappingProxyType(short))
         self.short_bytes=validate(short)["bytes"]
         pairs,self.load=place(buckets)
+        if orientation is not None:
+            order=orientation(dict(pairs),{k:t[k][TOTAL] for k,t in buckets.items()})
+            require(pairs.keys()==order.keys() and all(type(order[k]) is tuple and
+                    len(order[k])==2 and set(v)==set(order[k])
+                    for k,v in pairs.items()),"replicas moved")
+            pairs=dict(order)
         self.routes=MappingProxyType(pairs)
         layout=encoded(pairs)
         self.routing_bytes=len(layout)
