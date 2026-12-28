@@ -2678,3 +2678,6 @@ mod original_launch_publication_tests;
 
 #[path = "signed_upgrade_admission_tests.rs"]
 mod signed_upgrade_admission_tests;
+
+#[path = "supervisor_signed_grant_tests.rs"]
+mod signed_grant;
