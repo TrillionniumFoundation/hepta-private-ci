@@ -68,7 +68,16 @@ impl FleetRegistry {
             layout.releases_root(),
             layout.agents_root(),
         ] {
-            std::fs::create_dir_all(directory)?;
+            // The launcher retains newly provisioned roots as private recovery
+            // owners. Creation mode leaves existing directory permissions intact.
+            let mut builder = std::fs::DirBuilder::new();
+            builder.recursive(true);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::DirBuilderExt;
+                builder.mode(0o700);
+            }
+            builder.create(directory)?;
             validate_physical_directory(directory)?;
         }
         sync_directory(layout.fleet_root().as_path())?;

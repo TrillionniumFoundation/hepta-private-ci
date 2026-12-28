@@ -72,7 +72,10 @@ impl crate::ProductionAuthorityVerifier for RevokedAtPublicationVerifier {
 #[cfg(unix)]
 #[test]
 fn recovery_cleanup_retains_bundle_when_active_pointer_readback_fails() {
-    let temp = TempDir::new().expect("temp");
+    let temp = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()
+        .expect("private cognitive root");
     let canonical_root = temp
         .path()
         .canonicalize()
@@ -149,7 +152,10 @@ async fn recovery_revalidates_authority_before_active_pointer_publication() {
 #[cfg(unix)]
 #[test]
 fn recovery_cleanup_removes_only_confirmed_inactive_candidate_bundle() {
-    let temp = TempDir::new().expect("temp");
+    let temp = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()
+        .expect("private cognitive root");
     let canonical_root = temp
         .path()
         .canonicalize()

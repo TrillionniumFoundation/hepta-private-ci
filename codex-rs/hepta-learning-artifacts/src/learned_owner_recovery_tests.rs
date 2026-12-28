@@ -41,7 +41,7 @@ fn reopen_rejects_older_definition_for_byte_identical_new_generation() {
         )
         .expect("same bytes next generation");
     assert_eq!(first.state_digest, second.state_digest);
-    let directory = tempfile::tempdir().expect("temporary state directory");
+    let directory = crate::test_support::artifact_test_dir();
     let path = directory.path().join("state.snapshot");
     DurableStateOwnerV1::persist(&path, &state.snapshot()).expect("signed snapshot");
     assert!(matches!(
