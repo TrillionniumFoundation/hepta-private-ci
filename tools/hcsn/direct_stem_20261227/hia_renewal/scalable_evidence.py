@@ -71,18 +71,24 @@ class ScaleJournal:
         require(outcome in ("scientific_checks_completed", "failed"), "scale outcome")
         try:
             self.append("terminal", dict(outcome=outcome, prefix=self.snapshot()))
+            frozen_records, frozen_bytes = self.records, self.bytes
+            require(frozen_records <= self.MAX_RECORDS and frozen_bytes <= self.MAX_BYTES,
+                    "scale evidence frozen capacity")
             expected_identity = os.fstat(self.fd)
             fd = os.open(self.path, os.O_RDONLY | os.O_NOFOLLOW)
             with os.fdopen(fd, "rb") as handle:
                 before = os.fstat(handle.fileno())
                 require((before.st_dev, before.st_ino, before.st_nlink, before.st_size) ==
-                        (expected_identity.st_dev, expected_identity.st_ino, 1, self.bytes),
+                        (expected_identity.st_dev, expected_identity.st_ino, 1, frozen_bytes),
                         "scale evidence readback identity")
                 digest, previous, count, size = hashlib.sha256(), "0"*64, 0, 0
                 while True:
                     line = handle.readline(self.MAX_RECORD_BYTES+1)
                     if not line:
                         break
+                    require(count+1 <= frozen_records and count+1 <= self.MAX_RECORDS
+                            and size+len(line) <= frozen_bytes and size+len(line) <= self.MAX_BYTES,
+                            "scale evidence readback exceeded frozen bounds")
                     require(len(line) <= self.MAX_RECORD_BYTES and line.endswith(b"\n"),
                             "scale evidence incomplete record")
                     record = json.loads(line)
@@ -97,7 +103,7 @@ class ScaleJournal:
                         (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns),
                         "scale evidence changed during readback")
             require((count, size, digest.hexdigest(), previous) ==
-                    (self.records, self.bytes, self.digest.hexdigest(), self.previous),
+                    (frozen_records, frozen_bytes, self.digest.hexdigest(), self.previous),
                     "scale evidence full readback")
             self.close()
             self.complete = True

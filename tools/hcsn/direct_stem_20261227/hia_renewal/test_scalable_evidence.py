@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from . import scalable_evidence as evidence
 from .native_renewal import QualificationError
 from .qualify_edit_admission import IntegerReference
 from .scalable_circuit import ScalableContract, identity_peers, routing_version
@@ -64,6 +65,51 @@ class EvidenceTests(unittest.TestCase):
             self.assertTrue(log.failed)
             self.assertFalse(log.complete)
             self.assertTrue(log.closed)
+
+    def test_same_inode_growth_is_bounded_during_streaming_readback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            log = ScaleJournal(Path(directory))
+            log.append("observed", {"returned": 123})
+            original_fdopen = evidence.os.fdopen
+            observed_reads = []
+
+            class GrowingReader:
+                def __init__(self, handle):
+                    self.handle = handle
+                    lines = log.path.read_bytes().splitlines(keepends=True)
+                    self.sequence = len(lines)
+                    self.previous = hashlib.sha256(lines[-1]).hexdigest()
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *args):
+                    return self.handle.__exit__(*args)
+
+                def fileno(self):
+                    return self.handle.fileno()
+
+                def readline(self, limit):
+                    observed_reads.append(1)
+                    if len(observed_reads) > 5:
+                        raise AssertionError("reader did not enforce its frozen budget")
+                    line = encoded(dict(sequence=self.sequence, previous_sha256=self.previous,
+                                        kind="controlled_growth", data={}))
+                    with log.path.open("ab") as handle:
+                        handle.write(line)
+                        handle.flush()
+                    self.sequence += 1
+                    self.previous = hashlib.sha256(line).hexdigest()
+                    return self.handle.readline(limit)
+
+            with patch.object(evidence.os, "fdopen",
+                              side_effect=lambda fd, mode: GrowingReader(original_fdopen(fd, mode))):
+                with self.assertRaisesRegex(QualificationError, "readback exceeded frozen bounds"):
+                    log.finish("scientific_checks_completed")
+            self.assertEqual(len(observed_reads), 3)
+            self.assertTrue(log.failed)
+            self.assertTrue(log.closed)
+            self.assertFalse(log.complete)
 
     def test_capacity_refuses_backend_before_invocation(self):
         with tempfile.TemporaryDirectory() as directory:
