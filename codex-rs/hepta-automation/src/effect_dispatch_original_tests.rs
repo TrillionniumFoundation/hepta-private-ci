@@ -163,7 +163,7 @@ async fn indeterminate_provider_evidence_reconciles_after_reopen_without_redispa
 
     let unknown = Sha256Digest::for_bytes(b"provider-unknown");
     let first = store
-        .record_effect_dispatch_observation(
+        .record_effect_dispatch_observation_with_provider_receipt(
             "effect-run",
             "work",
             1,
@@ -207,7 +207,7 @@ async fn indeterminate_provider_evidence_reconciles_after_reopen_without_redispa
 
     let terminal = Sha256Digest::for_bytes(b"provider-terminal");
     let settled = reopened
-        .record_effect_dispatch_observation(
+        .record_effect_dispatch_observation_with_provider_receipt(
             "effect-run",
             "work",
             1,
@@ -254,7 +254,7 @@ async fn indeterminate_provider_evidence_reconciles_after_reopen_without_redispa
     );
 
     let replay = reopened
-        .record_effect_dispatch_observation(
+        .record_effect_dispatch_observation_with_provider_receipt(
             "effect-run",
             "work",
             1,
@@ -269,7 +269,7 @@ async fn indeterminate_provider_evidence_reconciles_after_reopen_without_redispa
     assert_eq!(replay.observation, settled.observation);
     assert!(matches!(
         reopened
-            .record_effect_dispatch_observation(
+            .record_effect_dispatch_observation_with_provider_receipt(
                 "effect-run",
                 "work",
                 1,
@@ -343,7 +343,7 @@ async fn effect_dispatch_barrier_absence_cut_requires_settlement_and_new_fence()
         .await
         .expect("original dispatch barrier");
     store
-        .record_effect_dispatch_observation(
+        .record_effect_dispatch_observation_with_provider_receipt(
             "effect-run",
             "work",
             1,

@@ -18,6 +18,7 @@ use crate::TaskFlowStepReceipt;
 use crate::TaskFlowStepState;
 use crate::TaskFlowTransition;
 use crate::authorized_effect::effect_command_id;
+use crate::effect_dispatch_ledger::EFFECT_DISPATCH_SELECT;
 use crate::effect_dispatch_ledger::EffectDispatchAttempt;
 use crate::effect_dispatch_ledger::EffectDispatchObservationKind;
 use crate::effect_dispatch_ledger::effect_attempt_from_row;
@@ -53,25 +54,16 @@ impl AutomationStore {
         run_id: &str,
         except_step_attempt: Option<(&str, u32)>,
     ) -> Result<bool, TaskFlowError> {
+        let query = format!(
+            "{EFFECT_DISPATCH_SELECT}
+             WHERE a.owner_agent_id = ? AND a.run_id = ?
+               AND (a.step_id, a.attempt) > (?, ?)
+             ORDER BY a.step_id, a.attempt LIMIT 256"
+        );
         let mut after_step = String::new();
         let mut after_attempt = 0_i64;
         loop {
-            let rows = sqlx::query(
-                "SELECT a.*,
-                        COALESCE(r.observation, o.observation) AS observation,
-                        COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
-                        COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
-                 FROM taskflow_effect_dispatch_attempts a
-                 LEFT JOIN taskflow_effect_dispatch_observations o
-                   ON o.owner_agent_id = a.owner_agent_id AND o.run_id = a.run_id
-                  AND o.step_id = a.step_id AND o.attempt = a.attempt
-                 LEFT JOIN taskflow_effect_dispatch_reconciliations r
-                   ON r.owner_agent_id = a.owner_agent_id AND r.run_id = a.run_id
-                  AND r.step_id = a.step_id AND r.attempt = a.attempt
-                 WHERE a.owner_agent_id = ? AND a.run_id = ?
-                   AND (a.step_id, a.attempt) > (?, ?)
-                 ORDER BY a.step_id, a.attempt LIMIT 256",
-            )
+            let rows = sqlx::query(&query)
             .bind(self.taskflow_owner_agent_id().as_str())
             .bind(run_id)
             .bind(&after_step)
