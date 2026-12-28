@@ -240,12 +240,12 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
         let ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
         let cell = CellPreparationV1 {
             expected_scopes: crate::AgentdCanonicalCellScopesV1::Single(scope.clone()),
-            stage: crate::AgentdCanonicalCellStageV3::Single(crate::AgentdCanonicalCellStageV2::Sparse(
-                Box::new(PriorCompletion {
+            stage: crate::AgentdCanonicalCellStageV3::Single(
+                crate::AgentdCanonicalCellStageV2::Sparse(Box::new(PriorCompletion {
                     scope,
                     completion: Some(completion),
-                }),
-            )),
+                })),
+            ),
             selected_evaluation: None,
             predecision: None,
         };
