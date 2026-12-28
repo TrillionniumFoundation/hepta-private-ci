@@ -354,8 +354,8 @@ fn cached_selection_rejects_rotated_artifact_owner_trust() {
     rotated_owner.minimum_authority_epoch = 2;
     let verifier = ArtifactSelectionVerifierV1::new(fixture.trust.clone(), &rotated_owner)
         .fixture("rotated owner trust");
-    assert_eq!(
+    assert!(matches!(
         verifier.revalidate_selection(&selected, 31),
         Err(ArtifactSelectionError::OwnerTrustMismatch)
-    );
+    ));
 }
