@@ -482,8 +482,9 @@ jobs:
 
   clippy:
     # The observed platforms were still compiling their full cold lint graphs.
-    # Use smaller Windows headroom without removing any lint flag or target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    # Windows job 162027209270 reached 6,741/7,064 actions at its 90-minute cap.
+    # Allow the complete cold build and lint graph to finish on every platform.
+    timeout-minutes: ${{ (matrix.os == 'windows-latest' || matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
