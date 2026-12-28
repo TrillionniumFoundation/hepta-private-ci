@@ -1,5 +1,7 @@
 # Decentralized Cell learning audit and experiments
 
+Latest continuation: [2026-12-28 audit and remaining gates](continuation_20261228/README.zh-CN.md), with fresh complete repository inventories, actual canonical owner/native Circuit evidence, preserved failures and the HIA/Cell-birth results.
+
 Start with [AUDIT.zh-CN.md](AUDIT.zh-CN.md) for the architecture, current repository status, mathematical conditions, measured results and remaining integration work. The audited main advanced during execution; [SOURCE_SNAPSHOT.json](SOURCE_SNAPSHOT.json) preserves both the original and final observations.
 
 ## Implemented and measured
