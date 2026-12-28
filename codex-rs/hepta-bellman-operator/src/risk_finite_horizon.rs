@@ -101,10 +101,15 @@ pub fn plan_finite_risk_v1(
     if !(1..=4).contains(&horizon)
         || request.action_costs.len() != model.shape.actions
         || request.terminal_rewards.len() != model.shape.states
-        || request.terminal_rewards.iter().any(|value| !value.is_finite())
+        || request
+            .terminal_rewards
+            .iter()
+            .any(|value| !value.is_finite())
         || !(1..=65_536).contains(&request.max_nodes)
     {
-        return Err(RiskFiniteHorizonError::InvalidRequest("shape or numeric domain"));
+        return Err(RiskFiniteHorizonError::InvalidRequest(
+            "shape or numeric domain",
+        ));
     }
     let mut suffix_cost = vec![request.terminal_reserve; horizon + 1];
     for stage in (0..horizon).rev() {
@@ -129,18 +134,23 @@ pub fn plan_finite_risk_v1(
         return Err(RiskFiniteHorizonError::BudgetInfeasible);
     }
     let mut planner = Planner {
-        model, request, control, suffix_cost,
-        expanded_nodes: 0, evaluated_actions: 0,
+        model,
+        request,
+        control,
+        suffix_cost,
+        expanded_nodes: 0,
+        evaluated_actions: 0,
     };
-    let (future_log_moment, selected_action) = planner.solve(state, /*stage*/ 0, request.budget)?;
+    let (future_log_moment, selected_action) =
+        planner.solve(state, /*stage*/ 0, request.budget)?;
     let history_joint_log_moment = add_log_mass(state.log_risk_mass, future_log_moment)?;
-    let conditional_total_log_moment = add_log_mass(
-        history_joint_log_moment, -state.log_history_probability,
-    )?;
+    let conditional_total_log_moment =
+        add_log_mass(history_joint_log_moment, -state.log_history_probability)?;
     control.checkpoint(planner.expanded_nodes)?;
     Ok(RiskFiniteHorizonDecisionV1 {
         model_digest: model.digest,
-        selected_action: selected_action.ok_or(RiskFiniteHorizonError::InvalidRequest("empty horizon"))?,
+        selected_action: selected_action
+            .ok_or(RiskFiniteHorizonError::InvalidRequest("empty horizon"))?,
         future_log_moment,
         history_joint_log_moment,
         conditional_total_log_moment,
@@ -166,23 +176,35 @@ impl Planner<'_> {
         remaining: u64,
     ) -> Result<(f64, Option<usize>), RiskFiniteHorizonError> {
         if self.expanded_nodes >= self.request.max_nodes {
-            return Err(RiskFiniteHorizonError::NodeLimitExceeded { limit: self.request.max_nodes });
+            return Err(RiskFiniteHorizonError::NodeLimitExceeded {
+                limit: self.request.max_nodes,
+            });
         }
         self.expanded_nodes += 1;
         self.control.checkpoint(self.expanded_nodes)?;
         if stage == self.request.actions_by_stage.len() {
-            let center = state.risk.iter().zip(&self.request.terminal_rewards)
+            let center = state
+                .risk
+                .iter()
+                .zip(&self.request.terminal_rewards)
                 .filter(|(mass, _)| **mass > 0.0)
-                .map(|(_, reward)| *reward).fold(f64::INFINITY, f64::min);
+                .map(|(_, reward)| *reward)
+                .fold(f64::INFINITY, f64::min);
             let scale = finite(self.model.eta * center, "terminal absolute risk exponent")?;
             if center != 0.0 && scale == 0.0 {
-                return Err(RiskFilterError::NumericalFailure("terminal risk exponent underflow").into());
+                return Err(
+                    RiskFilterError::NumericalFailure("terminal risk exponent underflow").into(),
+                );
             }
             // q is normalized by contract. A constant terminal reward has this
             // exact identity; recomputing logsumexp(log q) would introduce a
             // spurious nonzero continuation from normalization roundoff.
-            if state.risk.iter().zip(&self.request.terminal_rewards)
-                .all(|(mass, reward)| *mass == 0.0 || *reward == center) {
+            if state
+                .risk
+                .iter()
+                .zip(&self.request.terminal_rewards)
+                .all(|(mass, reward)| *mass == 0.0 || *reward == center)
+            {
                 return Ok((-scale, None));
             }
             let mut terms = Vec::new();
@@ -191,7 +213,10 @@ impl Planner<'_> {
                     let delta = finite(*reward - center, "terminal reward difference")?;
                     let exponent = finite(self.model.eta * delta, "terminal risk exponent")?;
                     if delta != 0.0 && exponent == 0.0 {
-                        return Err(RiskFilterError::NumericalFailure("terminal risk exponent underflow").into());
+                        return Err(RiskFilterError::NumericalFailure(
+                            "terminal risk exponent underflow",
+                        )
+                        .into());
                     }
                     terms.push(finite(mass.ln() - exponent, "terminal log weight")?);
                 }

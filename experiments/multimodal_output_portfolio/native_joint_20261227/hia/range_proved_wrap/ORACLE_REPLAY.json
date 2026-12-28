@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ndu.hia-risk-row-oracle-replay.v1",
+  "status": "passed",
+  "case_count": 170,
+  "baseline_native_observations": 170,
+  "candidate_native_observations": 170,
+  "oracle": "Python Fraction with exact rational scales",
+  "source_sha256": "1b6f6271edcbf440ff5cf59f5545e4c231f17e19239299504c5f20936b38f945",
+  "core_sha256": "dff0fa826b0adac3243c07d285bf14aaa03b247a9de10313970689a9534f7a48",
+  "native_artifact_sha256": "c75a06bc6be33ed1bd5531f3fa0684482b15dcf4fea45f14a7fdd63dac94c4cc",
+  "replay_script_sha256": "1a8b438fdb57a2b0876af22d0795c2293a1ab368bf9592e5ffa16515d8e9597d",
+  "independent_lowering_refinement_required": true,
+  "proof_status": {
+    "core_admission": "proved",
+    "encoding_check": "proved",
+    "lowering_refinement": "proved"
+  },
+  "vectors": [
+    [
+      "1/4",
+      "1/16"
+    ],
+    [
+      "1/16",
+      "1/4"
+    ]
+  ],
+  "masses": [
+    "5/16",
+    "5/16"
+  ],
+  "posteriors_computed_only_in_oracle": [
+    [
+      "4/5",
+      "1/5"
+    ],
+    [
+      "1/5",
+      "4/5"
+    ]
+  ],
+  "maximum_valid_numerator": "144115188042301440",
+  "sentinel": "18446744073709551615",
+  "new_native_execution_performed_by_this_replay": false,
+  "speedup_or_net_optimization_benefit_claimed": false,
+  "full_measurement_archive_verified": true
+}

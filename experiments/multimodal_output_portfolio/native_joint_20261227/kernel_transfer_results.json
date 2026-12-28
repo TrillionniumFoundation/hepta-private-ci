@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.ndu.kernel-transfer.exact-finite.v1",
+  "source_sha256": "3d0db20bc980a923d588011374e13da4b6db861504b1074fa28364d5544c260e",
+  "profile": "eta=ln(2); exact rational physical path laws; three stages; common complete history policies",
+  "assumptions": {
+    "declared_payoff_interval": [
+      0,
+      3
+    ],
+    "action_costs": [
+      0,
+      1
+    ],
+    "terminal_reserve": 1,
+    "budget": 2,
+    "nominal_prior": [
+      "1/2",
+      "1/2"
+    ],
+    "actual_prior": [
+      "31/64",
+      "33/64"
+    ],
+    "uniform_joint_kernel_tv_exact": [
+      "1/32",
+      "1/64",
+      "1/64"
+    ],
+    "initial_tv_exact": "1/64"
+  },
+  "qualification": {
+    "complete_budget_legal_policies": 25,
+    "physical_paths_enumerated": 350,
+    "fixed_policy_path_tv_checks": 25,
+    "fixed_policy_ce_checks": 25,
+    "separate_evaluator_bias_checks": 25,
+    "failures": 0
+  },
+  "path_tv_product_bound_exact": "637151/8388608",
+  "max_observed_path_tv_exact": "391073/8388608",
+  "ce_modulus_exp2_exact": "12848665/8388608",
+  "true_optimum_moment_exact": "8515489/33554432",
+  "nominal_optimum_moment_exact": "1/4",
+  "true_optimal_policy": [
+    0,
+    [
+      [
+        0,
+        [
+          [
+            0,
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            1,
+            [
+              null,
+              null
+            ]
+          ]
+        ]
+      ],
+      [
+        1,
+        [
+          [
+            0,
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            0,
+            [
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "transferred_nominal_optimum": {
+    "policy": [
+      0,
+      [
+        [
+          0,
+          [
+            [
+              0,
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              1,
+              [
+                null,
+                null
+              ]
+            ]
+          ]
+        ],
+        [
+          0,
+          [
+            [
+              0,
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              0,
+              [
+                null,
+                null
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "true_moment_exact": "4324289/16777216",
+    "true_policy_loss_moment_ratio_exact": "8648578/8515489",
+    "policy_loss_ce_display": 0.02237356548116822,
+    "policy_loss_bound_moment_ratio_exact": "165088192282225/70368744177664",
+    "policy_loss_bound_ce_display": 1.2302302654818484
+  },
+  "support_loss": {
+    "nominal_first_observation_one_probability": "0",
+    "actual_first_observation_one_probability": "33/2048",
+    "nominal_complete_fallback_action": 0,
+    "true_optimal_action_on_that_history": 1,
+    "posterior_at_that_history_in_nominal_model": "undefined; must use a legal complete fallback"
+  },
+  "separate_evaluator_error": {
+    "function": "Fhat(path)=F(path)+log2(7/4)*1{stage-1 action is B}",
+    "uniform_error_bound": "log2(7/4)",
+    "uniform_error_exp2_exact": "7/4",
+    "kernel_reward_laws_changed": false,
+    "transferred_biased_model_optimum": {
+      "policy": [
+        0,
+        [
+          [
+            1,
+            [
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ],
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ]
+            ]
+          ],
+          [
+            0,
+            [
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ],
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "true_moment_exact": "12768385/33554432",
+      "true_policy_loss_moment_ratio_exact": "12768385/8515489",
+      "policy_loss_ce_display": 0.5844147745079744,
+      "policy_loss_bound_moment_ratio_exact": "8089321421829025/1125899906842624",
+      "policy_loss_bound_ce_display": 2.8449401095970566
+    }
+  },
+  "limits": [
+    "The uniform kernel TV errors are exact fixture inputs, not estimates learned from finite samples.",
+    "The path law comparison executes the same complete history policy in both models.",
+    "No repeated-posterior error, natural-generation quality or production guarantee is asserted.",
+    "All checks use Fraction; log2 is used only for displayed CE values."
+  ]
+}

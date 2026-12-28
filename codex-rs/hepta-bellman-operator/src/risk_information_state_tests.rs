@@ -220,23 +220,35 @@ fn complete_observation_preserves_history_scale_and_constant_reward_identity() {
     let mut rows = base.atoms.clone();
     for state in 0..2 {
         rows.push(RiskObservationAtomV1 {
-            state, action: 3, successor: state, observation: 0,
-            count: 1, net_reward: 0.0,
+            state,
+            action: 3,
+            successor: state,
+            observation: 0,
+            count: 1,
+            net_reward: 0.0,
         });
     }
     let model = frozen(
-        RiskFilterShapeV1 { actions: 4, ..base.shape },
+        RiskFilterShapeV1 {
+            actions: 4,
+            ..base.shape
+        },
         base.eta,
         rows,
     );
-    let observed = model.observe(
-        &model.initial_state(&[0.5, 0.5]).unwrap(),
-        /*action*/ 0, /*observation*/ 0,
-    ).unwrap();
+    let observed = model
+        .observe(
+            &model.initial_state(&[0.5, 0.5]).unwrap(),
+            /*action*/ 0,
+            /*observation*/ 0,
+        )
+        .unwrap();
     close(observed.risk_posterior()[0], 0.8);
     close(observed.log_risk_mass().exp(), 5.0 / 16.0);
     let unchanged = observed.clone();
-    let noop = model.observe(&observed, /*action*/ 3, /*observation*/ 0).unwrap();
+    let noop = model
+        .observe(&observed, /*action*/ 3, /*observation*/ 0)
+        .unwrap();
     assert_eq!(
         (noop.log_history_probability(), noop.log_risk_mass()),
         (observed.log_history_probability(), observed.log_risk_mass()),
@@ -248,12 +260,20 @@ fn complete_observation_preserves_history_scale_and_constant_reward_identity() {
 
     // A physically certain label has log probability zero even when its reward
     // is not constant; the risk update must still apply the nonconstant reward.
-    let unequal = model.observe(
-        &model.initial_state(&[2.0, 1.0]).unwrap(),
-        /*action*/ 0, /*observation*/ 0,
-    ).unwrap();
-    let rewarded = model.observe(&unequal, /*action*/ 1, /*observation*/ 0).unwrap();
-    assert_eq!(rewarded.log_history_probability(), unequal.log_history_probability());
+    let unequal = model
+        .observe(
+            &model.initial_state(&[2.0, 1.0]).unwrap(),
+            /*action*/ 0,
+            /*observation*/ 0,
+        )
+        .unwrap();
+    let rewarded = model
+        .observe(&unequal, /*action*/ 1, /*observation*/ 0)
+        .unwrap();
+    assert_eq!(
+        rewarded.log_history_probability(),
+        unequal.log_history_probability()
+    );
     close(rewarded.log_risk_mass().exp(), 5.0 / 24.0);
     close(rewarded.ordinary_posterior()[0], 2.0 / 3.0);
 }

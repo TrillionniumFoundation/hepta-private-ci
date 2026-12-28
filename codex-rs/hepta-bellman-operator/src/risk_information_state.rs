@@ -268,12 +268,16 @@ impl FrozenRiskObservationModelV1 {
         // common reward on the full positive risk support its tilted mass is
         // exactly exp(-eta * reward). Prove these identities from all kernel
         // atoms, rather than treating a small computed increment as zero.
-        let complete_physical_event = self.atoms.iter().filter(|atom| {
-            atom.action == action && previous.ordinary[atom.state] > 0.0
-        }).all(|atom| atom.observation == observation);
-        let complete_constant_reward = self.atoms.iter().filter(|atom| {
-            atom.action == action && previous.risk[atom.state] > 0.0
-        }).all(|atom| atom.observation == observation && atom.net_reward == reward_center);
+        let complete_physical_event = self
+            .atoms
+            .iter()
+            .filter(|atom| atom.action == action && previous.ordinary[atom.state] > 0.0)
+            .all(|atom| atom.observation == observation);
+        let complete_constant_reward = self
+            .atoms
+            .iter()
+            .filter(|atom| atom.action == action && previous.risk[atom.state] > 0.0)
+            .all(|atom| atom.observation == observation && atom.net_reward == reward_center);
         for atom in observed {
             let count_probability = f64::from(atom.count)
                 / self.totals[atom.state * self.shape.actions + action] as f64;
@@ -303,7 +307,11 @@ impl FrozenRiskObservationModelV1 {
             .collect::<Result<Vec<_>, _>>()?;
         let (ordinary, log_observation) = normalize_log_masses(&physical)?;
         let (risk, relative_log_tilt) = normalize_log_masses(&tilted)?;
-        let log_observation = if complete_physical_event { 0.0 } else { log_observation };
+        let log_observation = if complete_physical_event {
+            0.0
+        } else {
+            log_observation
+        };
         let log_tilt = if complete_constant_reward {
             -absolute_scale
         } else {

@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.ndu.native-validation.v1",
+  "host": "rog",
+  "source_commit": "ec5b962083b5711fff49749333e778403a41fe9a",
+  "logs": {
+    "tests-planner": {
+      "original_sha256": "ccda80a3a43f5a665ffb1dfe1c7a094c34a0ecee8db0f08b6b2dab2a8f0520fc",
+      "redacted_sha256": "43581d01650161024fe7dcba87fc00b890ef276eb7800c9beaca9da35fe66b00",
+      "bytes": 87733,
+      "summary": [
+        "        PASS [   0.114s] (624/626) codex-hepta-neuron::hcsn_qvi_golden exact_full_law_golden_parity",
+        "        PASS [   0.293s] (625/626) codex-hepta-neuron cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner",
+        "        PASS [   6.765s] (626/626) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "     Summary [   6.981s] 626 tests run: 626 passed, 1 skipped"
+      ]
+    },
+    "fix-planner": {
+      "original_sha256": "c652069d688846ef0b279301e868cbefb68eff4201b9c1e41c1b433386f786af",
+      "redacted_sha256": "cd0fb3fe13fe1d27f7e463ebb973866befe64a681f63c9ffc2b058c3fc090b6b",
+      "bytes": 1446,
+      "summary": [
+        "    |",
+        "    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default",
+        "",
+        "warning: `codex-hepta-ndu` (bin \"ndu-modality-portfolio\" test) generated 1 warning",
+        "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.06s"
+      ]
+    },
+    "fmt-planner": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redacted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "summary": []
+    }
+  },
+  "tested_source_commit": "ec5b962083b5711fff49749333e778403a41fe9a",
+  "tests_passed": 626,
+  "tests_skipped": 1,
+  "all_command_exit_codes": 0,
+  "formatted_sources": {
+    "codex-rs/hepta-bellman-operator/src/risk_finite_horizon.rs": "779fff3a74e3641376c7a7204efa323c2de8fadad3d6db9bc8dc309f3d926349",
+    "codex-rs/hepta-bellman-operator/src/risk_finite_horizon_tests.rs": "e85dac77eaa06d3e33f8a72c91b37f2adde1e1cea585639f0efb4b6a92e56128",
+    "codex-rs/hepta-bellman-operator/src/risk_information_state.rs": "7016cfa1fee160af56be01f190024dd594d034489c25d51dd512c276b01192e1",
+    "codex-rs/hepta-bellman-operator/src/risk_information_state_tests.rs": "488ed1e93a24ffcd3797f3be8308cde434a7d87146f13bcd8d415a12bf13d53b"
+  },
+  "commands": [
+    "just test -p codex-hepta-ndu -p codex-hepta-bellman-operator -p codex-hepta-neuron",
+    "just fix -p codex-hepta-ndu -p codex-hepta-bellman-operator -p codex-hepta-neuron",
+    "just fmt --base a09f6a410113eea200c5d4651d1c61d8dc7e0fea"
+  ]
+}
