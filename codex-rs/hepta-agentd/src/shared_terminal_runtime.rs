@@ -253,6 +253,22 @@ impl SharedTerminalRuntimeOwnerV1 {
         use SharedTerminalRuntimeRequestV1 as Request;
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
+        let append = |pending,
+                      original: NativeTerminalDecisionV1|
+         -> Result<Reply, SharedTerminalRuntimeErrorV1> {
+            let result =
+                learning.with_writer(|writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                    Self::require_admission(state, cancellation)?;
+                    Ok(writer.append_decision(
+                        original.predecessor,
+                        original.decision,
+                        &original.evidence,
+                        clock.now()?,
+                    )?)
+                })?;
+            let receipt = crate::ordinary_decision::retain_terminal(pending, result)?;
+            Ok(Reply::Append(Box::new(receipt)))
+        };
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
             learning
                 .with_writer(|writer| {
@@ -305,18 +321,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                     Some(&decision),
                     Some(&evidence),
                 )?;
-                let result =
-                    learning.with_writer(|writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
-                        Self::require_admission(state, cancellation)?;
-                        Ok(writer.append_decision(
-                            predecessor,
-                            *decision,
-                            &evidence,
-                            clock.now()?,
-                        )?)
-                    })?;
-                let receipt = crate::ordinary_decision::retain_terminal(pending, result)?;
-                Reply::Append(Box::new(receipt))
+                append(
+                    pending,
+                    NativeTerminalDecisionV1 {
+                        predecessor,
+                        decision: *decision,
+                        evidence: *evidence,
+                    },
+                )?
+            }
+            Request::ReservedDecision(ticket) => {
+                Self::require_admission(state, cancellation)?;
+                let (pending, original) = ticket.claim(learning.decision_journal())?;
+                append(Some(pending), original)?
             }
             Request::Outcome {
                 predecessor,

@@ -45,6 +45,8 @@ pub enum SharedTerminalRuntimeRequestV1 {
         signed: Box<super::SignedNativeTerminalOutcomeV1>,
     },
     Snapshot,
+    /// Only a synced ticket may enter this path. It is consumed by value.
+    ReservedDecision(Box<crate::OrdinaryReservedDecisionV1>),
     Decision {
         predecessor: Digest32,
         decision: Box<ProductionDecisionV2>,

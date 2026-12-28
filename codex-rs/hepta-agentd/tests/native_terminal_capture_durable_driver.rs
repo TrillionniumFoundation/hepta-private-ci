@@ -8,7 +8,6 @@ use codex_hepta_agentd::AgentdIntuitionPolicyError as PolicyError;
 use codex_hepta_agentd::OrdinaryDecisionFileV1;
 use codex_hepta_agentd::OrdinaryDecisionJournalV1;
 use codex_hepta_agentd::SharedTerminalRuntimeErrorV1 as RuntimeError;
-use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
 use codex_hepta_agentd::SharedTerminalRuntimeRequestV1 as Request;
 use codex_hepta_memory::workspace_binding_digest;
 use codex_hepta_types::Digest32;
@@ -70,18 +69,45 @@ async fn reserve_then_commit(
         Err(RuntimeError::LearningOwner(PolicyError::DecisionJournal))
     ));
     assert_eq!(host.records().await?, initial);
-    let slot = OpenOptions::new()
-        .create_new(true)
-        .read(true)
-        .write(true)
-        .open(path)?;
-    let pin = learning.reserve_decision(
-        &host.request(),
-        book,
-        slot,
-        &owners::open_directory(host.root.path())?,
-        &host.original,
-    )?;
+    let reserve = |file: &Path| -> TestResult<_> {
+        let slot = OpenOptions::new()
+            .create_new(true)
+            .read(true)
+            .write(true)
+            .open(file)?;
+        learning.reserve_once(
+            &host.request(),
+            book,
+            slot,
+            &owners::open_directory(host.root.path())?,
+            &host.original,
+        )
+    };
+    let cancelled = CancellationToken::new();
+    cancelled.cancel();
+    let ticket = reserve(&path.with_extension("cancel"))?;
+    assert!(matches!(
+        learning
+            .submit_once(&host.request(), ticket, &cancelled)
+            .await,
+        OrdinaryDecisionSubmissionV1::CancelledBeforeQueue
+    ));
+    let mut wrong_request = host.request();
+    wrong_request.prompt.push('!');
+    let ticket = reserve(&path.with_extension("prompt"))?;
+    assert!(matches!(
+        learning
+            .submit_once(&wrong_request, ticket, &CancellationToken::new())
+            .await,
+        OrdinaryDecisionSubmissionV1::RequestMismatch
+    ));
+    assert_eq!(host.records().await?, initial);
+    let ticket = reserve(path)?;
+    let pin = ticket.intent_digest();
+    assert_eq!(
+        ticket.operation_digest(),
+        learning.operation(&host.request())?
+    );
     let reserved = std::fs::metadata(path)?.len();
     assert!(reserved > 0);
     let wrong = owners::digest("unrelated-predecessor");
@@ -92,8 +118,20 @@ async fn reserve_then_commit(
     ));
     assert_eq!(host.records().await?, initial);
     assert_eq!(std::fs::metadata(path)?.len(), reserved);
-    let Reply::Append(ack) = host.handle.call(submit(host, head)).await? else {
-        return Err("expected Decision append".into());
+    // A byte-identical legacy request cannot consume a one-use ticket.
+    assert!(matches!(
+        host.handle.call(submit(host, head)).await,
+        Err(RuntimeError::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    assert_eq!(host.records().await?, initial);
+    let result = learning
+        .submit_once(&host.request(), ticket, &CancellationToken::new())
+        .await;
+    let OrdinaryDecisionSubmissionV1::Acknowledged(receipt) = result else {
+        return Err(format!("unexpected Decision submission {result:?}").into());
+    };
+    let SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(ack) = *receipt else {
+        return Err("expected a Decision append".into());
     };
     assert_eq!(std::fs::metadata(path)?.len(), reserved + 105);
     assert!(matches!(

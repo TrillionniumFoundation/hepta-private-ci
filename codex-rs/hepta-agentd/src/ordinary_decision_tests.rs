@@ -409,3 +409,78 @@ async fn torn_private_file_preserves_both_terminal_error_kinds() -> Result<()> {
     }
     Ok(())
 }
+
+#[tokio::test]
+async fn reserved_ticket_is_bound_to_the_exact_slot_and_journal() -> Result<()> {
+    let mut f = Fixture::journaled(WitnessMode::Writable).await?;
+    let i = original(&f)?;
+    let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+    let op = digest("reserved-ticket");
+    let dir = open_directory(f.root.path())?;
+    f.state.mark_app_server_ready()?;
+    let task = f.start();
+    let book = f.learning.decision_journal().ok_or("missing journal")?;
+    let other = Book::new(ledger, 1)?;
+    let file = |name: &str| new(&f.root.path().join(name));
+    let wrong = other.reserve_once(file("other")?, &dir, op, &i)?;
+    let first = book.reserve_once(file("first")?, &dir, op, &i)?;
+    assert_eq!(wrong.intent_digest(), first.intent_digest());
+    let pin = first.intent_digest();
+    assert!(book.cancel(&i.decision.record_id, pin).is_err());
+    assert!(matches!(
+        f.handle
+            .call(Request::ReservedDecision(Box::new(wrong)))
+            .await,
+        Err(Runtime::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    assert!(matches!(
+        f.handle.call(request(&i)).await,
+        Err(Runtime::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    drop(first);
+    let record = Record::reopen(File::open(f.root.path().join("first"))?, ledger, op, pin)?;
+    assert!(record.inspect(&f.handle).await?.is_none());
+    let next = book.reserve_once(file("next")?, &dir, op, &i)?;
+    assert_eq!(pin, next.intent_digest());
+    let Reply::Append(receipt) = f
+        .handle
+        .call(Request::ReservedDecision(Box::new(next)))
+        .await?
+    else {
+        return Err("ticket append failed".into());
+    };
+    let record = Record::reopen(File::open(f.root.path().join("next"))?, ledger, op, pin)?;
+    let (original, history) = record.confirmed_for_capture(&f.handle).await?;
+    assert_eq!(original, i);
+    assert_eq!(receipt.event_digest, history.append.event_digest);
+    f.cancellation.cancel();
+    task.await??;
+    Ok(())
+}
+
+#[tokio::test]
+async fn reserved_ticket_requires_an_installed_owner_even_with_valid_generator_evidence()
+-> Result<()> {
+    let mut f = Fixture::new(WitnessMode::Writable).await;
+    let original = original(&f)?;
+    let ledger = f.learning.with_writer(|w| w.ledger_binding_digest())?;
+    let book = Book::new(ledger, 1)?;
+    let dir = open_directory(f.root.path())?;
+    let path = f.root.path().join("uninstalled");
+    let op = digest("reserved-foreign");
+    let ticket = book.reserve_once(new(&path)?, &dir, op, &original)?;
+    let pin = ticket.intent_digest();
+    f.state.mark_app_server_ready()?;
+    let task = f.start();
+    assert!(matches!(
+        f.handle
+            .call(Request::ReservedDecision(Box::new(ticket)))
+            .await,
+        Err(Runtime::LearningOwner(PolicyError::DecisionJournal))
+    ));
+    let record = Record::reopen(File::open(path)?, ledger, op, pin)?;
+    assert!(record.inspect(&f.handle).await?.is_none());
+    f.cancellation.cancel();
+    task.await??;
+    Ok(())
+}

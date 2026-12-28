@@ -4,6 +4,11 @@
 //! Nothing here creates a model dispatch grant, trust root, or learning signer.
 use codex_hepta_agentd::NativeTerminalDecisionV1;
 use codex_hepta_agentd::OrdinaryDecisionJournalV1;
+use codex_hepta_agentd::OrdinaryReservedDecisionV1;
+use codex_hepta_agentd::SharedTerminalRuntimeErrorV1;
+use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
+use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
+use codex_hepta_agentd::SharedTerminalRuntimeRequestV1 as Request;
 use std::fs::File;
 use std::time::Duration;
 
@@ -23,6 +28,18 @@ use super::NativeIntelligenceLearningRunV1;
 use super::NativeObserverPayloadV1;
 use super::Result;
 use super::UnixNativeTerminalObserverV1;
+
+/// Inspect the exact file and live history for any ambiguous delivery.
+/// No variant confers authority for dispatch or proves independent consumption.
+#[must_use]
+#[derive(Debug)]
+pub enum OrdinaryDecisionSubmissionV1 {
+    CancelledBeforeQueue,
+    RequestMismatch,
+    AwaitingHistory,
+    OwnerError(Box<SharedTerminalRuntimeErrorV1>),
+    Acknowledged(Box<SharedTerminalRuntimeRecoveryV1>),
+}
 
 pub struct OrdinaryLearningHostV1<'a> {
     driver: &'a AppServerModelDriver,
@@ -102,6 +119,53 @@ impl<'a> OrdinaryLearningHostV1<'a> {
             return Err("ordinary reservation does not identify this run".into());
         }
         Ok(journal.reserve(file, directory, self.operation(request)?, original)?)
+    }
+
+    /// A privately synced, request-bound, one-use alternative to the lower
+    /// level reservation API. The ticket cannot be issued by deserialization.
+    pub fn reserve_once(
+        &self,
+        request: &NativeIntelligenceLearningRunV1,
+        journal: &OrdinaryDecisionJournalV1,
+        file: File,
+        directory: &File,
+        original: &NativeTerminalDecisionV1,
+    ) -> Result<OrdinaryReservedDecisionV1> {
+        if original.decision.episode_id.as_str() != request.intelligence.run_id {
+            return Err("ordinary reservation does not identify this run".into());
+        }
+        Ok(journal.reserve_once(file, directory, self.operation(request)?, original)?)
+    }
+
+    /// The caller first persists both ticket identities in its private request
+    /// record. Consume the ticket even on cancellation. A lost response after
+    /// submission may mask a durable commit. Reconcile the file, never submit
+    /// another ticket to resolve ambiguity.
+    pub async fn submit_once(
+        &self,
+        request: &NativeIntelligenceLearningRunV1,
+        ticket: OrdinaryReservedDecisionV1,
+        cancel: &CancellationToken,
+    ) -> OrdinaryDecisionSubmissionV1 {
+        use OrdinaryDecisionSubmissionV1 as Status;
+        if cancel.is_cancelled() {
+            return Status::CancelledBeforeQueue;
+        }
+        if self.operation(request).ok() != Some(ticket.operation_digest()) {
+            return Status::RequestMismatch;
+        }
+        let result = tokio::select! {
+            biased;
+            _=cancel.cancelled()=>return Status::AwaitingHistory,
+            r=timeout(self.wait,self.runtime.call(Request::ReservedDecision(Box::new(ticket))))=>r,
+        };
+        match result {
+            Ok(Ok(Reply::Append(receipt))) => Status::Acknowledged(Box::new(
+                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
+            )),
+            Ok(Err(e)) => Status::OwnerError(Box::new(e)),
+            Err(_) | Ok(Ok(_)) => Status::AwaitingHistory,
+        }
     }
 
     async fn recover(
