@@ -7,8 +7,8 @@ from dataclasses import replace
 from threading import Lock
 import uuid
 
-from ..hcsn_state_router import state_router as router
-from ..hcsn_state_router.session import INITIAL, _state
+from tools.hcsn.direct_stem_20261227.hia_renewal import state_router as router
+from tools.hcsn.direct_stem_20261227.hia_renewal.state_router_session import INITIAL, _state
 from .authority import AuthorityError, AuthorityRegistry
 from .bound_step import block
 from .builder import MemoryBuilder

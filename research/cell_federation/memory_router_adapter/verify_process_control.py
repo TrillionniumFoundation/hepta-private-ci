@@ -8,7 +8,7 @@ import traceback
 from unittest import mock
 
 from . import process_runner as runner
-from .io_bound import publish_json
+from .io_bound import MAX_CONTROL, publish_json, read_bounded
 from .process_control_support import Control
 from .records import decoded, digest, require
 
@@ -150,20 +150,45 @@ CASES = (("P01", p01), ("P02", p02), ("P03", p03), ("P04", p04), ("P05", p05))
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
+    parser.add_argument("--sources", required=True)
+    parser.add_argument("--sources-sha256", required=True)
     args = parser.parse_args()
     root = Path(args.out)
     require(root.is_absolute(), "absolute_process_control_directory")
     root.mkdir()
     began = time.monotonic_ns()
-    source_names = ("process_runner.py", "process_control_support.py", "verify_process_control.py",
-                    "records.py", "authority.py", "io_bound.py", "PROCESS_CONTROL_PROTOCOL.json")
     base = Path(__file__).resolve().parent
+    repository = base.parents[2]
+    manifest_raw = read_bounded(Path(args.sources), MAX_CONTROL)
+    require(digest(manifest_raw) == args.sources_sha256, "frozen_complete_source_manifest")
+    manifest = decoded(manifest_raw)
+    require(manifest["schema"] == "hepta.memory-router.zero-model-process-source.v1"
+            and not manifest["dynamic_loads_for_review"]
+            and 0 < len(manifest["sources"]) <= 128, "complete_project_source_closure")
+    expected = {}
+    for item in manifest["sources"]:
+        name = item["path"]
+        path = Path(name)
+        require(type(name) is str and not path.is_absolute() and ".." not in path.parts
+                and name not in expected, "source_member_path")
+        expected[name] = dict(bytes=item["bytes"], sha256=item["sha256"])
+    def snapshot():
+        observed = {}
+        for name in expected:
+            try:
+                raw = read_bounded(repository/name, MAX_CONTROL)
+                observed[name] = dict(bytes=len(raw), sha256=digest(raw))
+            except Exception as error:
+                observed[name] = dict(error_type=type(error).__name__, error=str(error))
+        return observed
+    before = snapshot()
+    require(before == expected, "source_before_does_not_match_frozen_manifest")
     protocol = decoded((base/"PROCESS_CONTROL_PROTOCOL.json").read_bytes())
     require(protocol["schema"] == "hepta.memory-router.zero-model-process-controls.v1"
             and [row["id"] for row in protocol["cases"]] == [name for name, _ in CASES]
             and protocol["limits"]["maximum_os_children"] == 6, "frozen_process_control_plan")
-    before = {name: digest((base/name).read_bytes()) for name in source_names}
     publish_json(root/"START.json", dict(cases=[name for name, _ in CASES], sources=before,
+        source_manifest_sha256=args.sources_sha256, source_commit=manifest["source_commit"],
         maximum_os_children=6, memory_calls=0, cell_calls=0, hia_calls=0))
     results, failure = [], None
     for index, (name, function) in enumerate(CASES):
@@ -187,7 +212,7 @@ def main():
         if error is not None:
             failure = name
             break
-    after = {name: digest((base/name).read_bytes()) for name in source_names}
+    after = snapshot()
     source_same = before == after
     if not source_same:
         failure = failure or "source_changed"
@@ -199,6 +224,7 @@ def main():
         os_children_observed_in_complete_cost_records=count,
         incomplete_cost_record_count=sum(item["cost"] is None for item in results),
         source_before=before, source_after=after, source_unchanged=source_same,
+        source_manifest_sha256=args.sources_sha256,
         full_harness_wall_ns=time.monotonic_ns()-began,
         memory_calls=0, cell_calls=0, hia_calls=0, old_trajectory_replays=0)
     publish_json(root/"RESULT.json", value)

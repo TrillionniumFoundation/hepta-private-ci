@@ -2,9 +2,9 @@
 from fractions import Fraction as F
 import time
 
-from ..hcsn_state_router import state_router as router
-from ..hcsn_state_router.native_renewal import Q
-from ..hcsn_state_router.session import HybridBlock, _intervals, _pairs
+from tools.hcsn.direct_stem_20261227.hia_renewal import state_router as router
+from tools.hcsn.direct_stem_20261227.hia_renewal.native_renewal import Q
+from tools.hcsn.direct_stem_20261227.hia_renewal.state_router_session import HybridBlock, _intervals, _pairs
 
 
 def block(worker, slot, cell, logical, executed, snapshot, cells, parameter_time,
