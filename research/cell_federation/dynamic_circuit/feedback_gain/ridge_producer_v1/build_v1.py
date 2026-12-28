@@ -76,6 +76,12 @@ def load_compiled_build(receipt_path, pin):
             and value["api_commit"] == API_SOURCE_COMMIT
             and value["wrapper_commit"] == pin.wrapper_commit
             and type(value["build"]["exit_code"]) is int and value["build"]["exit_code"] == 0
+            and value["status"] == "passed"
+            and value["error"] is None and value["source_after_error"] is None
+            and value["tool_after_error"] is None and value["tool_bytes_unchanged"] is True
+            and value["tool_before"] is not None and value["tool_before"] == value["tool_after"]
+            and value["cargo_command_requests"] == 1
+            and value["tests_executed"] == value["model_calls"] == value["binary_invocations"] == 0
             and value["source_and_locks_unchanged"] is True
             and value["source_before"] == value["source_after"]
             and value["source_manifest_sha256"] == pin.source_manifest_sha256,
