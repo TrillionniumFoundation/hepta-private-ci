@@ -61,10 +61,6 @@ pub use training_plan::CellQ24TrainingPlanErrorV1;
 pub use training_plan::CellQ24TrainingSampleV1;
 pub(crate) use training_plan::OriginalQ24DatasetReadV1;
 pub(crate) use training_plan::OriginalQ24OwnerReadV1;
-#[cfg(any(not(windows), test))]
-pub(crate) use training_plan::OriginalQ24TrainingWorkDataV1;
-#[cfg(any(not(windows), test))]
-pub(crate) use training_plan::OriginalQ24TrainingWorkObservedV1;
 pub use training_plan::cell_q24_dataset_run_snapshot_digest_v1;
 pub use training_plan::cell_q24_single_head_update_rule_v1;
 #[cfg(test)]
@@ -146,8 +142,6 @@ mod candidate_data;
 pub(crate) use benchmark::OriginalQ24BenchmarkMeterV1;
 #[cfg(target_os = "linux")]
 pub(crate) use benchmark::original_q24_benchmark_meter_contract;
-#[cfg(any(not(windows), test))]
-pub(crate) use candidate_data::require_original_head_data;
 
 impl LoadedCellQ24ModelV1 {
     /// Consume already opened files. No path is reopened and no executable is

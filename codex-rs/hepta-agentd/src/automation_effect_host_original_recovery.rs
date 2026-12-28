@@ -54,7 +54,7 @@ impl AgentdAutomationEffectHost {
             })?
         {
             let chain = if pending.provider_effect_key.is_some() && pending.wire_payload.is_some() {
-                self.observe_chain_at_boundary(&pending, before_lookup)
+                self.observe_chain_at_boundary(pending, before_lookup)
                     .await
             } else {
                 None
@@ -119,7 +119,7 @@ impl AgentdAutomationEffectHost {
                     let chain = if pending.provider_effect_key.is_some()
                         && pending.wire_payload.is_some()
                     {
-                        self.observe_chain_at_boundary(&pending, before_lookup)
+                        self.observe_chain_at_boundary(pending, before_lookup)
                             .await
                     } else {
                         None
@@ -137,7 +137,7 @@ impl AgentdAutomationEffectHost {
         if pending.provider_effect_key.is_none() || pending.wire_payload.is_none() {
             return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
         }
-        let provider_intent = self.provider_intent(&pending)?;
+        let provider_intent = self.provider_intent(pending)?;
         let EffectProvider::Adapter(adapter) = &self.adapter else {
             return Err(AgentdError::Invalid(
                 "exact ordinary recovery requires its original provider adapter".into(),
@@ -177,7 +177,7 @@ impl AgentdAutomationEffectHost {
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
                         let chain = self
-                            .observe_chain_at_boundary(&pending, before_lookup)
+                            .observe_chain_at_boundary(pending, before_lookup)
                             .await;
                         Ok(AgentdAutomationEffectReconcileOutcome::observed(
                             receipt, chain,

@@ -1180,19 +1180,18 @@ impl AgentdState {
             .await?;
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        if let Some(cell) = &cell {
-            if !cell.expected_scopes.compatible()
+        if let Some(cell) = &cell
+            && (!cell.expected_scopes.compatible()
                 || cell.expected_scopes.members().any(|scope| {
                     scope.agent_id.as_str() != self.identity.agent_id.as_str()
                         || scope.run_id != record.snapshot.run_id
                         || scope.principal_digest != inputs.objective_profile.principal_scope_digest
-                })
+                }))
             {
                 return Err(AgentdError::Invalid(
                     "agentd.intelligence.cell_scope_mismatch".to_string(),
                 ));
             }
-        }
 
         let run_snapshot_digest = crate::agentd_intelligence_decision_snapshot_digest_v1(
             record,
