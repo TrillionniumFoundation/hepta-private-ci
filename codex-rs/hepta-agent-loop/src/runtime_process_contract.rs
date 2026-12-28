@@ -144,6 +144,7 @@ impl RuntimeProcessResult {
             bytes.extend_from_slice(part.as_bytes());
         }
         Ok(AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome: match self.status {
                 RuntimeProcessStatus::Succeeded => AuthorizedEffectOutcome::Succeeded,
                 RuntimeProcessStatus::Failed => AuthorizedEffectOutcome::Failed,
