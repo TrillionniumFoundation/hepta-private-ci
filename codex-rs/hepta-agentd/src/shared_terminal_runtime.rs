@@ -334,6 +334,24 @@ impl SharedTerminalRuntimeOwnerV1 {
             Request::HistoricalCredit(intent) => {
                 self.execute_credit(credit::Operation::Inspect, *intent, state, cancellation)?
             }
+            Request::BoundHistoricalDecision { ledger, original } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        if ledger.is_zero() || writer.ledger_binding_digest() != ledger {
+                            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                                "Decision ledger owner",
+                            ));
+                        }
+                        Ok(writer.historical_decision_receipt(
+                            original.predecessor,
+                            &original.decision,
+                            &original.evidence,
+                        )?)
+                    },
+                )??;
+                Reply::HistoricalAppend(receipt.map(Box::new))
+            }
             Request::HistoricalDecision {
                 predecessor,
                 decision,

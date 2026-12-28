@@ -82,6 +82,7 @@ pub struct AgentdIntuitionPolicyHostV1 {
 /// Sole Agentd-owned durable Decision sink for this module.
 pub struct IntuitionPolicyLearningSink {
     writer: Mutex<LedgerWriter>,
+    decisions: Option<Arc<crate::OrdinaryDecisionJournalV1>>,
 }
 
 impl IntuitionPolicyLearningSink {
@@ -89,7 +90,23 @@ impl IntuitionPolicyLearningSink {
     pub fn new(writer: LedgerWriter) -> Self {
         Self {
             writer: Mutex::new(writer),
+            decisions: None,
         }
+    }
+
+    /// Construct an owner that requires a durable exact reservation before
+    /// every selected intuition policy commit. No fallback to unjournaled writes.
+    pub fn with_decision_journal(
+        writer: LedgerWriter,
+        journal: Arc<crate::OrdinaryDecisionJournalV1>,
+    ) -> Result<Self, AgentdIntuitionPolicyError> {
+        if writer.ledger_binding_digest() != journal.ledger {
+            return Err(AgentdIntuitionPolicyError::DecisionJournal);
+        }
+        Ok(Self {
+            writer: Mutex::new(writer),
+            decisions: Some(journal),
+        })
     }
 
     pub fn trust_digest(&self) -> Result<Digest32, AgentdIntuitionPolicyError> {
@@ -235,6 +252,8 @@ pub enum AgentdIntuitionPolicyError {
     Qualification(IntuitionQualificationError),
     QualificationV3(IntuitionQualificationErrorV3),
     LearningLockPoisoned,
+    DecisionJournal,
+    DecisionJournalAfterCommit { receipt: AppendReceipt },
     Learning(ProductionLedgerError),
     IndeterminateAfterLedgerCommit { receipt: AppendReceipt },
 }
@@ -267,6 +286,10 @@ impl AgentdIntuitionPolicyError {
             Self::UnexpectedDecisionEvidence => "agentd.intuition.unexpected_decision_evidence",
             Self::Qualification(_) => "agentd.intuition.legacy_qualification_rejected",
             Self::QualificationV3(source) => source.code(),
+            Self::DecisionJournal => "agentd.intuition.decision_journal_unavailable",
+            Self::DecisionJournalAfterCommit { .. } => {
+                "agentd.intuition.decision_journal_after_commit"
+            }
             Self::LearningLockPoisoned => "agentd.intuition.learning_lock_poisoned",
             Self::Learning(_) => "agentd.intuition.learning_append_rejected",
             Self::IndeterminateAfterLedgerCommit { .. } => {
@@ -587,59 +610,62 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
-        let (production_record_id, learning) =
-            product.learning.with_current_writer(clock, |writer, now| {
-                if writer.verifier().trust_digest() != prepared.owner_trust_digest {
-                    return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
-                }
-                validate_prepared_time(
-                    prepared.prepared_at,
-                    prepared.qualification_expires_at,
-                    now,
-                )?;
-                prepared.qualification.verify_at(writer.verifier(), now)?;
+        // Read back the original private file before the live writer-lock clock.
+        let attempt = crate::ordinary_decision::start(
+            product.learning.decisions.as_deref(),
+            expected_ledger_head,
+            prepared.production.as_ref(),
+            decision_evidence.as_ref(),
+        )?;
+        let durable = product.learning.with_current_writer(clock, |writer, now| {
+            if writer.verifier().trust_digest() != prepared.owner_trust_digest {
+                return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
+            }
+            validate_prepared_time(prepared.prepared_at, prepared.qualification_expires_at, now)?;
+            prepared.qualification.verify_at(writer.verifier(), now)?;
 
-                match (prepared.production, decision_evidence) {
-                    (Some(production), Some(evidence)) => {
-                        let record_id = production.record_id.clone();
-                        let retry_production = production.clone();
-                        let receipt = match append_decision_locked(
-                            writer,
-                            expected_ledger_head,
-                            production,
-                            &evidence,
-                            now,
-                        ) {
-                            Ok(receipt) => receipt,
-                            Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
+            match (prepared.production, decision_evidence) {
+                (Some(production), Some(evidence)) => {
+                    let record_id = production.record_id.clone();
+                    let retry_production = production.clone();
+                    let receipt = match append_decision_locked(
+                        writer,
+                        expected_ledger_head,
+                        production,
+                        &evidence,
+                        now,
+                    ) {
+                        Ok(receipt) => receipt,
+                        Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
+                            receipt,
+                        }) => {
+                            // A failed reconciliation must still return the known commit.
+                            preserve_known_commit(
                                 receipt,
-                            }) => {
-                                // A failed reconciliation must still return the known commit.
-                                preserve_known_commit(
+                                append_decision_locked(
+                                    writer,
+                                    expected_ledger_head,
+                                    retry_production,
+                                    &evidence,
+                                    now,
+                                ),
+                            )
+                            .map_err(|receipt| {
+                                AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
                                     receipt,
-                                    append_decision_locked(
-                                        writer,
-                                        expected_ledger_head,
-                                        retry_production,
-                                        &evidence,
-                                        now,
-                                    ),
-                                )
-                                .map_err(|receipt| {
-                                    AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
-                                        receipt,
-                                    }
-                                })?
-                            }
-                            Err(error) => return Err(error),
-                        };
-                        Ok((Some(record_id), Some(receipt)))
-                    }
-                    (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
-                    (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
-                    (None, None) => Ok((None, None)),
+                                }
+                            })?
+                        }
+                        Err(error) => return Err(error),
+                    };
+                    Ok((Some(record_id), Some(receipt)))
                 }
-            })?;
+                (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
+                (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
+                (None, None) => Ok((None, None)),
+            }
+        });
+        let (production_record_id, learning) = crate::ordinary_decision::retain(attempt, durable)?;
 
         let mut bytes = b"hepta.agentd.committed-intuition.v1\0".to_vec();
         bytes.extend_from_slice(prepared.prepared_digest.as_array());
