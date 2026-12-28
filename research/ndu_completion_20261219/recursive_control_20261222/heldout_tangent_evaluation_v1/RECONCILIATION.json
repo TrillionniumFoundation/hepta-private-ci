@@ -1,0 +1,30 @@
+{
+  "original": {
+    "blob": "f71526ffbc0ad16d7b9de6280fa03fa843ae19f1",
+    "bytes": 7993,
+    "sha256": "9ae974414b6da947897b55eca44262612a8536d90f53170d4bf991e0cf11af6c"
+  },
+  "peer": {
+    "blob": "35b299dcf74a37f7bd677a9044ac1b128e2715c3",
+    "bytes": 9358,
+    "sha256": "002d9bd6d66cfcb137069dedd296c0594ed01f6af53c94d046de445f1682a202"
+  },
+  "precision_peer": {
+    "blob": "39e231cfd70d57051d5a0595ebc0693ff9f193a4",
+    "bytes": 3486,
+    "sha256": "f495d7ac17d59746f4c84f1903b9d0743c8e876743377bc98368c359c1a729c0"
+  },
+  "two_clarifications": [
+    {
+      "before": "条件于训练信息冻结 \\(M<\\infty\\) 个候选。为候选 \\(j\\) 分配 \\(\\delta_j>0\\)，总和不超过 \\(\\delta\\)，允许其 \\(N_j,P_j,r_j\\) 不同。",
+      "after": "条件于训练信息 \\(\\mathcal G\\)，有限候选数、参考、样本数 \\(N_j\\ge1\\) 及失败概率分配 \\(\\delta_j>0\\) 均已确定，\\(\\sum_j\\delta_j\\le\\delta<1\\)。允许各候选的 \\(N_j,P_j,r_j\\) 不同，但本次留出结果不再用于改变这些量。"
+    },
+    {
+      "before": "取抽象数学 profile \\(E=2\\)、\\(Y\\in\\{-4,0\\}\\)，参考坏结果概率为 \\(1/2\\)。参考均值为 \\(-2\\)，",
+      "after": "取一个聚合终端叶，终端标签在该服务段结束前未揭示。抽象数学 profile 为 \\(E=2\\)、\\(Y\\in\\{-4,0\\}\\)，参考坏结果概率为 \\(1/2\\)。参考均值为 \\(-2\\)，"
+    }
+  ],
+  "added_section": "### 有限精度评分的误差包围\n\n上述 \\(\\psi_r\\) 是同一冻结参考的精确分数。实现可逐点返回包含它的区间，并用向外舍入完成累加与除法，得到最终均值区间\n\\[\nm^-\\le \\widehat L_r\\le m^+,\\qquad\n\\eta_{\\rm mean}=m^+-m^-.\n\\]\n这里的宽度须包含逐点评分、累加和除法的误差，而不只包含单个内核的误差。\n使用训练条件下已确定的 \\(P^+\\ge P_{\\max}\\) 形成数学 Hoeffding 半径，并计算其上界 \\(\\epsilon^+\\)。\n设实际输出 \\(C^-\\) 和已核的 \\(\\kappa\\ge0\\) 满足\n\\[\n\\max\\{-4,m^--\\epsilon^+\\}-\\kappa\n\\le C^-\\le\\max\\{-4,m^--\\epsilon^+\\}.\n\\]\n则 \\(C^-\\) 仍是有效下界；选择最大实际 \\(C^-\\) 的有限候选时，\n\\[\nV_{\\rm best}-V_{\\rm selected}\n\\le\\Delta_{\\rm best}+2\\epsilon^+_{\\rm best}\n+\\eta_{{\\rm mean},{\\rm best}}+\\kappa_{\\rm best}.\n\\]\n可记 \\(\\eta_{\\rm total}=\\eta_{\\rm mean}+\\kappa\\)。如果最后减法精确，\\(\\kappa=0\\)；\n仅说明结果向下保守，不能让这个额外松弛自动为零。\n\n证明使用原精确分数的双侧事件：\n\\(m^-\\ge\\widehat L_r-\\eta_{\\rm mean}\n\\ge L_r-\\epsilon^+-\\eta_{\\rm mean}\\)，代入上述两侧不等式及原选择论证即可。\n不需要舍入误差 iid；宽度可依赖实际样本，但其包含关系必须成立。\n若数值包含本身只有概率保证，还须单独分配并合并失败概率。\n\n区间可与已知分数范围 \\([-4P^+,0]\\) 求交，不能逐样本错截到 \\([-4,0]\\)。\n不能因算术失败删除原留出样本后沿用原样本数。如果原执行合同允许保留该样本并返回完整分数范围，宽度仍须计入；若无法给出有效区间，就保留失败并停止相应数值声明。\n当前HIA标量flow实测不自动给新树导数、分数或区间聚合以数值资格。\n\n",
+  "scope": "Independent peer accepted the V1 whole proof and the stated precision increment; final integrated text is Root edited, not claimed peer full-byte refetched.",
+  "new_numerical_entry_calls": 0
+}
