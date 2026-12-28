@@ -1,0 +1,104 @@
+{
+  "actual_network_downloads": 0,
+  "all_inputs_synthetic": true,
+  "checks": [
+    {
+      "name": "complete_bytes_and_matching_existing_file",
+      "passed": true
+    },
+    {
+      "exception": "FileExistsError",
+      "message": "Existing evidence differs; it was preserved: /home/agent/ndu-materializer-de5iqxf8/success/experiments/multimodal_output_portfolio/qualification/fixture.bin",
+      "name": "mismatched_existing_file_preserved",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Downloaded complete-file length or SHA256 differs from the published manifest",
+      "name": "truncated_not_adopted",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Downloaded asset exceeded its complete-file byte count",
+      "name": "overlong_not_adopted",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Downloaded complete-file length or SHA256 differs from the published manifest",
+      "name": "same_length_wrong_content_not_adopted",
+      "passed": true
+    },
+    {
+      "name": "symlink_roots_and_parent_paths_rejected",
+      "passed": true
+    },
+    {
+      "name": "unexpected_redirect_not_adopted",
+      "passed": true
+    },
+    {
+      "name": "concurrent_destination_preserved",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Expected a published complete evidence release for the fixed repository",
+      "name": "unpublished_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Expected a published complete evidence release for the fixed repository",
+      "name": "wrong_repository_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Asset URL or completed full-file readback is not bound",
+      "name": "wrong_asset_url_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Asset URL or completed full-file readback is not bound",
+      "name": "no_completed_readback_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Release asset is outside the declared byte envelope",
+      "name": "above_size_limit_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Release asset is outside the declared byte envelope",
+      "name": "boolean_size_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Missing exact complete-file SHA256",
+      "name": "invalid_digest_manifest_rejected",
+      "passed": true
+    },
+    {
+      "exception": "ValueError",
+      "message": "Duplicate asset name, ID or restore destination",
+      "name": "duplicate_manifest_rejected",
+      "passed": true
+    },
+    {
+      "name": "six_noncanonical_paths_rejected",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "schema": "hepta.ndu.evidence-materializer-qualification.v1",
+  "source_sha256": {
+    "fetch_evidence_assets.py": "499bf3a43066857c896211df02b1fe07dc85c81e0d6ab315a7cd5a0eadcb7577",
+    "qualify_materializer.py": "a0a90516d277c7653294f164795c0b333ead9c3d291b6ce8c9ae00f318c3781b"
+  }
+}

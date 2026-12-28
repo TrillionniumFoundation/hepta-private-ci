@@ -1,0 +1,54 @@
+{
+  "source_sha256": "730fa7236a3bac8cc263a5459fdd9bbad13bfb7a8d60ea39105a0fb75958426c",
+  "cases": [
+    {
+      "counts": [
+        4611686018427387904,
+        1
+      ],
+      "eta": 1.0,
+      "actual": {
+        "value": 0.0,
+        "d_value_d_payoff": [
+          1.0,
+          7.977113786616622e-20
+        ],
+        "d_value_d_logit": [
+          0.0,
+          1.3706929663093467e-19
+        ],
+        "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable"
+      },
+      "reference_value": "0.0000000000000000001370692966309346689180606882526217202082681341898261319691019921173229418296205827304622606547256462",
+      "reference_gradient": [
+        "-0.000000000000000000137069296630934668897732518454407418960403474937691676166245436326451546272835181840049684996642349",
+        "0.0000000000000000001370692966309346688977325184544074189604034749376916761662454363264515462728351818427312409528090414"
+      ]
+    },
+    {
+      "counts": [
+        1,
+        4611686018427387904
+      ],
+      "eta": 100.0,
+      "actual": {
+        "value": 0.4297512519471661,
+        "d_value_d_payoff": [
+          1.0,
+          1.7155822366102909e-25
+        ],
+        "d_value_d_logit": [
+          -0.01,
+          0.01
+        ],
+        "logit_derivative_convention": "Perturb log(count) then renormalize the finite law; integer observations themselves are not differentiable"
+      },
+      "reference_value": "0.4297512519471660918408523179334582444642990939184243927626360108408137137521063082041282884554536384",
+      "reference_gradient": [
+        "-0.009999999999999999997831593939446754522164496022079888027877106672549392744154878500807364103201277098",
+        "0.009999999999999999997831593939446754522164496022079888027877106672549392744154878500807364103201277098"
+      ]
+    }
+  ],
+  "cause": "Large-payoff-spread branch formed an almost-one moment ratio and p-tau difference; rare-count CE/law gradient could disappear."
+}

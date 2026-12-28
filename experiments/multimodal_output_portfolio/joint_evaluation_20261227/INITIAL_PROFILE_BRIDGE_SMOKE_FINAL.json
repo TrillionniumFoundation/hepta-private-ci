@@ -1,0 +1,94 @@
+{
+  "actual_work": {
+    "initial_soft": {
+      "actual_selected_linear_macs": 27268,
+      "controller_action_sampling_calls": 5,
+      "controller_linear_macs": 900,
+      "extra_controller_sigmoid_scalars": 1,
+      "extra_controller_softmax_vectors_length3": 4,
+      "generator_base_linear_macs": 23168,
+      "generator_image_sigmoid_elements": 576,
+      "generator_tanh_elements": 224,
+      "rollouts": 4,
+      "sampling_calls": 10,
+      "scope": "Selected actual forward counts. Nonlinear/sampling counts are separate from linear MACs; not energy or a hardware-independent timing model.",
+      "selected_image_refiner_linear_macs": 0,
+      "selected_text_refiner_linear_macs": 3200,
+      "token_sampling_calls": 5,
+      "token_softmax_vectors_length10": 10
+    },
+    "joint_expected_net": {
+      "actual_selected_linear_macs": 27268,
+      "controller_action_sampling_calls": 5,
+      "controller_linear_macs": 900,
+      "extra_controller_sigmoid_scalars": 1,
+      "extra_controller_softmax_vectors_length3": 4,
+      "generator_base_linear_macs": 23168,
+      "generator_image_sigmoid_elements": 576,
+      "generator_tanh_elements": 224,
+      "rollouts": 4,
+      "sampling_calls": 10,
+      "scope": "Selected actual forward counts. Nonlinear/sampling counts are separate from linear MACs; not energy or a hardware-independent timing model.",
+      "selected_image_refiner_linear_macs": 0,
+      "selected_text_refiner_linear_macs": 3200,
+      "token_sampling_calls": 5,
+      "token_softmax_vectors_length10": 10
+    },
+    "joint_moment": {
+      "actual_selected_linear_macs": 27268,
+      "controller_action_sampling_calls": 5,
+      "controller_linear_macs": 900,
+      "extra_controller_sigmoid_scalars": 1,
+      "extra_controller_softmax_vectors_length3": 4,
+      "generator_base_linear_macs": 23168,
+      "generator_image_sigmoid_elements": 576,
+      "generator_tanh_elements": 224,
+      "rollouts": 4,
+      "sampling_calls": 10,
+      "scope": "Selected actual forward counts. Nonlinear/sampling counts are separate from linear MACs; not energy or a hardware-independent timing model.",
+      "selected_image_refiner_linear_macs": 0,
+      "selected_text_refiner_linear_macs": 3200,
+      "token_sampling_calls": 5,
+      "token_softmax_vectors_length10": 10
+    },
+    "original_RN_dynamic_F32": {
+      "actual_selected_linear_macs": 27268,
+      "controller_action_sampling_calls": 0,
+      "controller_linear_macs": 900,
+      "extra_controller_sigmoid_scalars": 0,
+      "extra_controller_softmax_vectors_length3": 0,
+      "generator_base_linear_macs": 23168,
+      "generator_image_sigmoid_elements": 576,
+      "generator_tanh_elements": 224,
+      "rollouts": 4,
+      "sampling_calls": 5,
+      "scope": "Selected actual forward counts. Nonlinear/sampling counts are separate from linear MACs; not energy or a hardware-independent timing model.",
+      "selected_image_refiner_linear_macs": 0,
+      "selected_text_refiner_linear_macs": 3200,
+      "token_sampling_calls": 5,
+      "token_softmax_vectors_length10": 10
+    }
+  },
+  "identical_parameters_produce_identical_laws_and_actual_paired_outputs": true,
+  "new_dataset_parsed": false,
+  "passed": true,
+  "per_row_initial_soft_moment_scalar_errors": [
+    8.326672684688674e-17,
+    5.551115123125783e-17,
+    5.551115123125783e-17,
+    2.220446049250313e-16
+  ],
+  "scope": "Final bridge implementation smoke on original train first4 using exact untrained initial-soft conversion. Three soft slots deliberately share the same initial parameters; no trained-candidate or new-data claim.",
+  "source_sha256": {
+    "SOURCE_PINS.json": "feecabf520c309068b040066e4f046b5530d436fdd348f39542a2a24d4e67527",
+    "evaluate_joint.py": "2e8772434b8a810d85e0f18d82062f8cfc8c71aa6bde58153686b62f76f98c31",
+    "scalar_reference.py": "b1e9a81b21632c4ef35844685d04bd5c4de89306716acb51a62322c1c3f6bd76"
+  },
+  "training_ids": [
+    1059,
+    205,
+    793,
+    1274
+  ],
+  "wall_seconds": 0.4714348950001295
+}

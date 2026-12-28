@@ -1,0 +1,21 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking zeroize v1.9.1
+    Checking sha2 v0.10.9
+    Checking der v0.8.2
+    Checking curve25519-dalek v5.1.0
+    Checking spki v0.8.1
+    Checking pkcs8 v0.11.0
+    Checking codex-hepta-types v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-types)
+    Checking ed25519 v3.0.0
+    Checking ed25519-dalek v3.0.0
+    Checking codex-hepta-cognitive-types v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-cognitive-types)
+    Checking codex-hepta-intuition v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-intuition)
+    Checking codex-hepta-memory-retrieval v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-memory-retrieval)
+    Checking codex-hepta-learning-ledger v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-learning-ledger)
+    Checking codex-hepta-bellman-operator v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-bellman-operator)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.85s

@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "reason": "Qualification fixture constructed the missing-successor graph with one tuple level missing. The implementation encountered an Action where an action sequence was required, raising TypeError instead of reaching the intended successor-index check.",
+  "failed_case": "missing successor",
+  "exception": "TypeError: object of type 'Action' has no len()",
+  "result_file_created": false,
+  "resolution": "Correct the two one-state negative-test fixtures to contain stages, states and action lists. Do not weaken the successor check or catch TypeError as success."
+}

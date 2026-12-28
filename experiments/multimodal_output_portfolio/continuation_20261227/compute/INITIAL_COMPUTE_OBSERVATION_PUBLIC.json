@@ -1,0 +1,125 @@
+{
+  "content": {
+    "cloud_scientific_job_submitted": false,
+    "current_head_checks": "nine queued; no failure logs",
+    "old_architecture_run": {
+      "head": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+      "id": 52084141607,
+      "status": "queued"
+    },
+    "provider_evaluate": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-27T09:54:31.740293+00:00",
+            "observed_at": "2026-12-27T09:54:29.606454+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "sunfo",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-27T09:54:31.460997+00:00",
+            "observed_at": "2026-12-27T09:54:29.606830+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "tomas",
+            "authenticated": false,
+            "blockers": [
+              "HTTP_ERROR"
+            ],
+            "completed_at": "2026-12-27T09:54:31.419012+00:00",
+            "observed_at": "2026-12-27T09:54:29.607062+00:00",
+            "provider": "kaggle",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "qiqian",
+            "authenticated": false,
+            "blockers": [
+              "ACCOUNT_OR_REQUEST_BUSY"
+            ],
+            "completed_at": "2026-12-27T09:54:29.608410+00:00",
+            "observed_at": "2026-12-27T09:54:29.607390+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "sunfo",
+            "authenticated": false,
+            "blockers": [
+              "ACCOUNT_OR_REQUEST_BUSY"
+            ],
+            "completed_at": "2026-12-27T09:54:29.607990+00:00",
+            "observed_at": "2026-12-27T09:54:29.607716+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "account": "tomas",
+            "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+            "active_runtime_count": 0,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-27T09:54:48.638454+00:00",
+            "observed_at": "2026-12-27T09:54:29.608006+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          }
+        ],
+        "elapsed_seconds": 19.033,
+        "observed_at": "2026-12-27T09:54:48.638938+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    },
+    "readiness_job_id": "1a2b6ec4b29-d253-3c9e4",
+    "restore_job_id": "1a2b6ec452c-d253-3c9e1",
+    "restored_inputs": "{\"name\": \"RESTORED_INPUTS.zip\", \"bytes\": 1666288, \"sha256\": \"8a442f04a64c857d8fc73f288a0a9c4b812ac18ce0f09dc58d453db4ff9cab78\", \"status\": \"restored\"}\n{\"name\": \"SOURCE.zip\", \"bytes\": 18438, \"sha256\": \"154df6603c724a17dbf5844c08784d3c2468ac3ea2f9f91897728416eb91be33\", \"status\": \"restored\"}\n{\"output_root\": \"<ROG_TASK_ROOT>/inputs\", \"passed\": true}\n",
+    "schema": "hepta.ndu.root-moment.compute-observation.v1",
+    "source_commit": "3757b8db258a219b6cf57b74eb505314984d0822"
+  },
+  "original_file_name": "INITIAL_COMPUTE_OBSERVATION.json",
+  "original_sha256": "08e1ea801e602b018f8edc5a267446e3701eeb87bbf0eac36d4937bf52154fab",
+  "projection": {
+    "changed_json_pointers": [
+      "/restored_inputs"
+    ],
+    "note": "Original digest binds original receipt bytes, not this public JSON wrapper. Only listed paths/account identifier were replaced; original files are unchanged."
+  },
+  "schema": "hepta.ndu.compute-evidence-public-projection.v1"
+}

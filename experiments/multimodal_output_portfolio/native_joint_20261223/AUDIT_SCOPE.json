@@ -1,0 +1,1230 @@
+{
+  "schema": "hepta.ndu.repository_audit_scope.v1",
+  "audit_date": "2026-12-27",
+  "repository": "https://github.com/TrillionniumFoundation/hepta-private-ci",
+  "baseline": {
+    "commit": "4da5a690c24b92d3ff7d073cd14516bea6ac1036",
+    "input_manifest": "main_tree.json",
+    "input_manifest_verified_equal_to_git_ls_tree": true,
+    "leaf_count": 21077,
+    "type_counts": {
+      "blob": 21077
+    },
+    "mode_counts": {
+      "100644": 20982,
+      "100755": 94,
+      "120000": 1
+    },
+    "verification_fields": [
+      "path",
+      "mode",
+      "type",
+      "sha"
+    ]
+  },
+  "crates": [
+    {
+      "crate": "hepta-agent-protocol",
+      "package": "codex-hepta-agent-protocol",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-agent-protocol/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-agent-protocol/src/lib.rs"
+      ],
+      "cargo_module_binding": "runtime.agentd",
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "控制 DTO、能力协商及 run/cancel/context/evidence 协议",
+      "ndu_role_zh": "关联 NDU 决策的目标、版本和终态",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-agentd",
+      "package": "codex-hepta-agentd",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-agentd/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/main.rs"
+      ],
+      "cargo_module_binding": "runtime.agentd",
+      "modules_root_or_evidence_bindings": [
+        "kernel.operations",
+        "runtime.agentd"
+      ],
+      "public_responsibility_zh": "App Server、控制 socket 与配置后的 owner 组合",
+      "ndu_role_zh": "实际试验宿主及生成请求/终态接线",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-authbus",
+      "package": "codex-hepta-authbus",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-authbus/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-authbus/src/lib.rs"
+      ],
+      "cargo_module_binding": "auth.authbus",
+      "modules_root_or_evidence_bindings": [
+        "auth.authbus"
+      ],
+      "public_responsibility_zh": "既有 admission、quota、replay 与 settlement 接口",
+      "ndu_role_zh": "固定资源和输出的权限可行域",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-authbus-p1-3-qualification",
+      "package": "codex-hepta-authbus-p1-3-qualification",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-authbus-p1-3-qualification/src/lib.rs"
+      ],
+      "cargo_module_binding": "auth.authbus",
+      "modules_root_or_evidence_bindings": [
+        "auth.authbus"
+      ],
+      "public_responsibility_zh": "封闭负例集合及资格报告",
+      "ndu_role_zh": "回归既有 admission 边界，不承担学习",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-automation",
+      "package": "codex-hepta-automation",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-automation/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-automation/src/lib.rs"
+      ],
+      "cargo_module_binding": "automation.taskflow",
+      "modules_root_or_evidence_bindings": [
+        "kernel.operations",
+        "automation.taskflow"
+      ],
+      "public_responsibility_zh": "持久任务、scheduler、lease 与 TaskFlow",
+      "ndu_role_zh": "承接作业恢复、取消和完成状态",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-bao-adapter",
+      "package": "codex-hepta-bao-adapter",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-bao-adapter/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-bao-adapter/src/lib.rs"
+      ],
+      "cargo_module_binding": "secrets.heptabao",
+      "modules_root_or_evidence_bindings": [
+        "secrets.heptabao"
+      ],
+      "public_responsibility_zh": "不透明 secret/lease 引用与 final-use host",
+      "ndu_role_zh": "复用计算服务与模型 provider 的受控凭证引用",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-bellman-operator",
+      "package": "codex-hepta-bellman-operator",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-bellman-operator/src/lib.rs"
+      ],
+      "cargo_module_binding": "learning.operator",
+      "modules_root_or_evidence_bindings": [
+        "learning.operator"
+      ],
+      "public_responsibility_zh": "有限 world model、联合转移律、entropic 估值",
+      "ndu_role_zh": "有限状态/动作 Bellman 基准与求解核心",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": true,
+      "current_focused_source_paths": [
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+        "codex-rs/hepta-bellman-operator/src/joint_action_table.rs",
+        "codex-rs/hepta-bellman-operator/src/work_control.rs"
+      ],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-codex-adapter",
+      "package": "codex-hepta-codex-adapter",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-codex-adapter/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-codex-adapter/src/lib.rs"
+      ],
+      "cargo_module_binding": "runtime.codex",
+      "modules_root_or_evidence_bindings": [
+        "runtime.codex"
+      ],
+      "public_responsibility_zh": "请求、观测、terminal/retry 与 wire 适配",
+      "ndu_role_zh": "绑定实际请求及可辨认终态",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-cognitive-read",
+      "package": "codex-hepta-cognitive-read",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-cognitive-read/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-cognitive-read/src/lib.rs"
+      ],
+      "cargo_module_binding": "cognitive.read",
+      "modules_root_or_evidence_bindings": [
+        "cognitive.read"
+      ],
+      "public_responsibility_zh": "快照读取、重验证与只读适配",
+      "ndu_role_zh": "保持估值和执行使用同一记忆版本",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-cognitive-store",
+      "package": "codex-hepta-cognitive-store",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-cognitive-store/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-cognitive-store/src/lib.rs"
+      ],
+      "cargo_module_binding": "cognitive.store",
+      "modules_root_or_evidence_bindings": [
+        "cognitive.store"
+      ],
+      "public_responsibility_zh": "持久事实、修正、撤回、snapshot paging",
+      "ndu_role_zh": "保存可重放状态及来源",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-cognitive-types",
+      "package": "codex-hepta-cognitive-types",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-cognitive-types/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-cognitive-types/src/lib.rs"
+      ],
+      "cargo_module_binding": "cognitive.types",
+      "modules_root_or_evidence_bindings": [
+        "cognitive.types"
+      ],
+      "public_responsibility_zh": "记忆记录、快照与有界程序类型",
+      "ndu_role_zh": "统一记忆身份及可观察接口",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-compact-engine",
+      "package": "codex-hepta-compact-engine",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-compact-engine/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-compact-engine/src/lib.rs"
+      ],
+      "cargo_module_binding": "compact.engine",
+      "modules_root_or_evidence_bindings": [
+        "compact.engine"
+      ],
+      "public_responsibility_zh": "带保留条件与损失报告的 checkpoint",
+      "ndu_role_zh": "长轨迹压缩、有限记忆和重放接口",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-compiled-use",
+      "package": "codex-hepta-compiled-use",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-compiled-use/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-compiled-use/src/lib.rs"
+      ],
+      "cargo_module_binding": null,
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "五类 UI action 的 ABI、proposal 与队列",
+      "ndu_role_zh": "分离建议和执行；不执行 OS/browser 调用",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-context-compiler",
+      "package": "codex-hepta-context-compiler",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-context-compiler/src/lib.rs"
+      ],
+      "cargo_module_binding": "context.compiler",
+      "modules_root_or_evidence_bindings": [
+        "context.compiler"
+      ],
+      "public_responsibility_zh": "上下文编译、序列化及 delivery ports",
+      "ndu_role_zh": "组织目标/记忆/预算条件；不是媒体 encoder",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-contracts",
+      "package": "codex-hepta-contracts",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-contracts/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-contracts/src/lib.rs"
+      ],
+      "cargo_module_binding": "kernel.authority",
+      "modules_root_or_evidence_bindings": [
+        "kernel.authority"
+      ],
+      "public_responsibility_zh": "身份、权限、resource lease 与 quota 合同",
+      "ndu_role_zh": "固定调用、预算和输出 effect 的边界",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-control-plane",
+      "package": "codex-hepta-control-plane",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-control-plane/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-control-plane/src/lib.rs"
+      ],
+      "cargo_module_binding": "control.runtime",
+      "modules_root_or_evidence_bindings": [
+        "control.runtime"
+      ],
+      "public_responsibility_zh": "快照、advisory planner、器官图和拓扑类型",
+      "ndu_role_zh": "资源/动作可行域与状态组合",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-evidence",
+      "package": "codex-hepta-evidence",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-evidence/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-evidence/src/lib.rs"
+      ],
+      "cargo_module_binding": "kernel.evidence",
+      "modules_root_or_evidence_bindings": [
+        "kernel.evidence"
+      ],
+      "public_responsibility_zh": "receipt、尝试、uncertainty 与恢复记录",
+      "ndu_role_zh": "独立 outcome、成本和终态事实",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-fleet",
+      "package": "codex-hepta-fleet",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-fleet/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-fleet/src/lib.rs"
+      ],
+      "cargo_module_binding": "runtime.fleet",
+      "modules_root_or_evidence_bindings": [
+        "runtime.fleet"
+      ],
+      "public_responsibility_zh": "host/release 生命周期、容量与 lease registry",
+      "ndu_role_zh": "计算资源、故障域和模型发布归属",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-infer-core",
+      "package": "codex-hepta-infer-core",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-infer-core/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-infer-core/src/lib.rs"
+      ],
+      "cargo_module_binding": "inference.control",
+      "modules_root_or_evidence_bindings": [
+        "inference.control"
+      ],
+      "public_responsibility_zh": "request/reservation ledger、模型和 feature 身份",
+      "ndu_role_zh": "共享表示、批处理和资源归属；不执行模型",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-infer-worker-host",
+      "package": "codex-hepta-infer-worker-host",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-infer-worker-host/src/lib.rs"
+      ],
+      "cargo_module_binding": "inference.worker",
+      "modules_root_or_evidence_bindings": [
+        "inference.worker"
+      ],
+      "public_responsibility_zh": "配置 provider 的 driver、batch 与授权端口",
+      "ndu_role_zh": "实际执行边界及 turn/feature receipt",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-inferd",
+      "package": "codex-hepta-inferd",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-inferd/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-inferd/src/lib.rs"
+      ],
+      "cargo_module_binding": "inference.control",
+      "modules_root_or_evidence_bindings": [
+        "inference.control"
+      ],
+      "public_responsibility_zh": "request/worker/reservation 的 dispatch plan",
+      "ndu_role_zh": "描述 worker 调度；不是 daemon 执行器",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-intelligence",
+      "package": "codex-hepta-intelligence",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-intelligence/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-intelligence/src/lib.rs"
+      ],
+      "cargo_module_binding": "intelligence.control",
+      "modules_root_or_evidence_bindings": [
+        "intelligence.control"
+      ],
+      "public_responsibility_zh": "目标/估值/候选/上下文及 shadow pipeline 组合",
+      "ndu_role_zh": "同一快照下决策与独立 outcome 的编排",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": true,
+      "current_focused_source_paths": [
+        "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+        "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+        "codex-rs/hepta-intelligence/src/ndu_snapshot.rs",
+        "codex-rs/hepta-intelligence/src/capability_snapshot.rs",
+        "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+      ],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-intelligence-eval",
+      "package": "codex-hepta-intelligence-eval",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-intelligence-eval/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-intelligence-eval/src/lib.rs"
+      ],
+      "cargo_module_binding": "learning.eval",
+      "modules_root_or_evidence_bindings": [
+        "learning.eval"
+      ],
+      "public_responsibility_zh": "OPE、区间、holdout 与资格评估",
+      "ndu_role_zh": "候选收益与不确定性；不自动 promotion",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-intuition",
+      "package": "codex-hepta-intuition",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-intuition/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-intuition/src/lib.rs"
+      ],
+      "cargo_module_binding": "intuition.policy",
+      "modules_root_or_evidence_bindings": [
+        "intuition.policy"
+      ],
+      "public_responsibility_zh": "有界候选、校准、OOD 和慢路径/弃权",
+      "ndu_role_zh": "低成本策略近似及必要时回退求解",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-kg",
+      "package": "codex-hepta-kg",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-kg/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-kg/src/lib.rs"
+      ],
+      "cargo_module_binding": "knowledge.graph",
+      "modules_root_or_evidence_bindings": [
+        "knowledge.graph"
+      ],
+      "public_responsibility_zh": "关系投影、增量更新及 factor projection",
+      "ndu_role_zh": "语义约束和模态一致性的结构条件",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-learning-artifacts",
+      "package": "codex-hepta-learning-artifacts",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-learning-artifacts/src/lib.rs"
+      ],
+      "cargo_module_binding": "learning.artifacts",
+      "modules_root_or_evidence_bindings": [
+        "learning.artifacts"
+      ],
+      "public_responsibility_zh": "不可变 manifest、lineage 和候选协调",
+      "ndu_role_zh": "冻结 encoder/decoder/operator/policy 版本",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-learning-ledger",
+      "package": "codex-hepta-learning-ledger",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-learning-ledger/src/lib.rs"
+      ],
+      "cargo_module_binding": "learning.ledger",
+      "modules_root_or_evidence_bindings": [
+        "learning.ledger"
+      ],
+      "public_responsibility_zh": "Decision/Outcome/Credit、dataset freeze 与 journal",
+      "ndu_role_zh": "关联行为、独立终态及可重放训练集",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-matrix-protocol",
+      "package": "codex-hepta-matrix-protocol",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-matrix-protocol/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-matrix-protocol/src/lib.rs"
+      ],
+      "cargo_module_binding": "channel.matrix",
+      "modules_root_or_evidence_bindings": [
+        "channel.matrix"
+      ],
+      "public_responsibility_zh": "通道身份、请求、approval 和 outcome DTO",
+      "ndu_role_zh": "关联用户输入、输出及终态",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-matrix-sdk",
+      "package": "codex-hepta-matrix-sdk",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-matrix-sdk/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-matrix-sdk/src/lib.rs"
+      ],
+      "cargo_module_binding": "channel.matrix",
+      "modules_root_or_evidence_bindings": [
+        "channel.matrix"
+      ],
+      "public_responsibility_zh": "会话、sync、outbox sender 与交付授权",
+      "ndu_role_zh": "交付获准输出并记录通道观察",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-matrix-store",
+      "package": "codex-hepta-matrix-store",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-matrix-store/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-matrix-store/src/lib.rs"
+      ],
+      "cargo_module_binding": "channel.matrix",
+      "modules_root_or_evidence_bindings": [
+        "channel.matrix"
+      ],
+      "public_responsibility_zh": "inbox/outbox、尝试、fence 与恢复",
+      "ndu_role_zh": "区分排队、发送尝试及已观察交付",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-matrixd",
+      "package": "codex-hepta-matrixd",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-matrixd/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-matrixd/src/lib.rs",
+        "codex-rs/hepta-matrixd/src/main.rs"
+      ],
+      "cargo_module_binding": "channel.matrix",
+      "modules_root_or_evidence_bindings": [
+        "channel.matrix"
+      ],
+      "public_responsibility_zh": "SDK/store/Agentd/App Server 的 daemon 组合",
+      "ndu_role_zh": "用户交互及可见输出终态",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-memory",
+      "package": "codex-hepta-memory",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-memory/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-memory/src/lib.rs"
+      ],
+      "cargo_module_binding": "cognitive.store",
+      "modules_root_or_evidence_bindings": [
+        "kernel.operations",
+        "cognitive.store"
+      ],
+      "public_responsibility_zh": "SQLite 事实 owner、检索、KG 与 compaction",
+      "ndu_role_zh": "长期状态、输入证据及数据事实底座",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-memory-federation",
+      "package": "codex-hepta-memory-federation",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-memory-federation/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-memory-federation/src/lib.rs"
+      ],
+      "cargo_module_binding": "memory.federation",
+      "modules_root_or_evidence_bindings": [
+        "memory.federation"
+      ],
+      "public_responsibility_zh": "有范围的共享观察、lease 和取消接口",
+      "ndu_role_zh": "多个过程/Agent 的可撤销共享条件",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-memory-retrieval",
+      "package": "codex-hepta-memory-retrieval",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-memory-retrieval/src/lib.rs"
+      ],
+      "cargo_module_binding": "memory.retrieval",
+      "modules_root_or_evidence_bindings": [
+        "memory.retrieval"
+      ],
+      "public_responsibility_zh": "检索、候选完整性、settling 和重验证",
+      "ndu_role_zh": "检索条件、成本及 credit 来源",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-native-gateway",
+      "package": "codex-hepta-native-gateway",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-native-gateway/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-native-gateway/src/lib.rs"
+      ],
+      "cargo_module_binding": "runtime.codex",
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "loopback 状态路由与只读产品入口",
+      "ndu_role_zh": "观察研究状态、receipt 和能力边界",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-ndu",
+      "package": "codex-hepta-ndu",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-ndu/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-ndu/src/lib.rs"
+      ],
+      "cargo_module_binding": "utility.ndu",
+      "modules_root_or_evidence_bindings": [
+        "utility.ndu"
+      ],
+      "public_responsibility_zh": "可行性、递归效用、条件矩、feedback 与 group",
+      "ndu_role_zh": "全局 utility 及偏好/生成过程核心接口",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": true,
+      "current_focused_source_paths": [
+        "codex-rs/hepta-ndu/src/recursive.rs",
+        "codex-rs/hepta-ndu/src/preference.rs",
+        "codex-rs/hepta-ndu/src/conditional_moments.rs",
+        "codex-rs/hepta-ndu/src/covariance.rs",
+        "codex-rs/hepta-ndu/src/feedback_generation.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+        "codex-rs/hepta-ndu/src/generation_rollout.rs",
+        "codex-rs/hepta-ndu/src/group.rs"
+      ],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-neuron",
+      "package": "codex-hepta-neuron",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-neuron/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "cargo_module_binding": "neuron.runtime",
+      "modules_root_or_evidence_bindings": [
+        "neuron.runtime"
+      ],
+      "public_responsibility_zh": "共享 encoder 契约、Q24 stem、cell/时间状态和 QVI",
+      "ndu_role_zh": "共享表示、动态状态及局部 head",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": true,
+      "current_focused_source_paths": [
+        "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "codex-rs/hepta-neuron/src/continuous_time.rs"
+      ],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-objective",
+      "package": "codex-hepta-objective",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-objective/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-objective/src/lib.rs"
+      ],
+      "cargo_module_binding": "objective.compiler",
+      "modules_root_or_evidence_bindings": [
+        "objective.compiler"
+      ],
+      "public_responsibility_zh": "目标、风险/资源约束和可行性编译",
+      "ndu_role_zh": "固定控制集合及外部收益语义",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-operations",
+      "package": "codex-hepta-operations",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-operations/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-operations/src/lib.rs"
+      ],
+      "cargo_module_binding": "kernel.operations",
+      "modules_root_or_evidence_bindings": [
+        "kernel.operations"
+      ],
+      "public_responsibility_zh": "持久 intent/outbox、dedupe 与 reconciliation",
+      "ndu_role_zh": "归属真实 effect 及未知结果",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-operator-acceptance",
+      "package": "codex-hepta-operator-acceptance",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-operator-acceptance/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-operator-acceptance/src/lib.rs",
+        "codex-rs/hepta-operator-acceptance/src/main.rs"
+      ],
+      "cargo_module_binding": "learning.operator",
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "验收、seal、G5 与 target-host lifecycle CLI",
+      "ndu_role_zh": "独立验收材料和资源证据；不是训练器",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-paths",
+      "package": "codex-hepta-paths",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-paths/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-paths/src/lib.rs"
+      ],
+      "cargo_module_binding": "platform.types",
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "typed state/fleet/agent 路径布局",
+      "ndu_role_zh": "隔离实验、模型与 owner 数据",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-plasticity",
+      "package": "codex-hepta-plasticity",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-plasticity/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-plasticity/src/lib.rs"
+      ],
+      "cargo_module_binding": "learning.plasticity",
+      "modules_root_or_evidence_bindings": [
+        "learning.plasticity"
+      ],
+      "public_responsibility_zh": "参数/拓扑候选、registry 与 structural canary",
+      "ndu_role_zh": "学习候选和回退治理；不是反传训练器",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-prompt-optimizer",
+      "package": "codex-hepta-prompt-optimizer",
+      "group": "学习生成",
+      "cargo": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      ],
+      "cargo_module_binding": "prompt.optimizer",
+      "modules_root_or_evidence_bindings": [
+        "prompt.optimizer"
+      ],
+      "public_responsibility_zh": "prompt/factor 优化及 shadow resource portfolio",
+      "ndu_role_zh": "有限干预和相关资源组合的对照基线",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-prompt-registry",
+      "package": "codex-hepta-prompt-registry",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-prompt-registry/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-prompt-registry/src/lib.rs"
+      ],
+      "cargo_module_binding": "prompt.registry",
+      "modules_root_or_evidence_bindings": [
+        "prompt.registry"
+      ],
+      "public_responsibility_zh": "prompt/factor 版本、realization 与 withdrawal",
+      "ndu_role_zh": "冻结可比较条件及模型归因",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-runtime",
+      "package": "codex-hepta-runtime",
+      "group": "产品集成",
+      "cargo": "codex-rs/hepta-runtime/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-runtime/src/lib.rs"
+      ],
+      "cargo_module_binding": "control.runtime",
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "状态组合、wire、cell migration 与拓扑 owner",
+      "ndu_role_zh": "状态观察和受授权拓扑变更",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-shadow-qualification",
+      "package": "codex-hepta-shadow-qualification",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-shadow-qualification/src/lib.rs"
+      ],
+      "cargo_module_binding": "learning.eval",
+      "modules_root_or_evidence_bindings": [],
+      "public_responsibility_zh": "冻结 oracle、驱动和 terminal seal harness",
+      "ndu_role_zh": "可复核实验；dev 依赖不是生产接线",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-supervisor",
+      "package": "codex-hepta-supervisor",
+      "group": "运行治理",
+      "cargo": "codex-rs/hepta-supervisor/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-supervisor/src/lib.rs",
+        "codex-rs/hepta-supervisor/src/main.rs"
+      ],
+      "cargo_module_binding": "runtime.supervisor",
+      "modules_root_or_evidence_bindings": [
+        "runtime.supervisor"
+      ],
+      "public_responsibility_zh": "daemon、进程世代、deadline 与 writer 恢复",
+      "ndu_role_zh": "训练/推理 owner 的生命周期管理",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-types",
+      "package": "codex-hepta-types",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-types/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "cargo_module_binding": "platform.types",
+      "modules_root_or_evidence_bindings": [
+        "platform.types"
+      ],
+      "public_responsibility_zh": "fixed point、有界值、身份与数值误差合同",
+      "ndu_role_zh": "统一概率、成本、权重及数值语义",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    },
+    {
+      "crate": "hepta-wire",
+      "package": "codex-hepta-wire",
+      "group": "存储协议",
+      "cargo": "codex-rs/hepta-wire/Cargo.toml",
+      "entries": [
+        "codex-rs/hepta-wire/src/lib.rs"
+      ],
+      "cargo_module_binding": "platform.wire",
+      "modules_root_or_evidence_bindings": [
+        "platform.wire"
+      ],
+      "public_responsibility_zh": "版本协商、schema 与有界流式编码",
+      "ndu_role_zh": "传递状态/决策/receipt，不授予执行权",
+      "audit_basis": "published_entrypoint_audit_reused_after_source_identity_check",
+      "current_focused_source_review": false,
+      "current_focused_source_paths": [],
+      "all_baseline_crate_paths_materialized": true
+    }
+  ],
+  "materialization_snapshot": {
+    "observed_root": "/home/agent/hepta_ndu_84ab/repo",
+    "baseline_leaf_count": 21077,
+    "materialized_leaf_count": 18469,
+    "missing_leaf_count": 2608,
+    "materialized_regular_files": 18468,
+    "materialized_symlinks": 1,
+    "definition": "Presence at a baseline path is not a semantic review, content-identity, build or execution claim. New candidate files are excluded from the baseline denominator.",
+    "by_top_level_prefix": [
+      {
+        "prefix": "(root files)",
+        "baseline": 33,
+        "materialized": 33,
+        "missing": 0
+      },
+      {
+        "prefix": ".cargo",
+        "baseline": 1,
+        "materialized": 1,
+        "missing": 0
+      },
+      {
+        "prefix": ".codex",
+        "baseline": 18,
+        "materialized": 17,
+        "missing": 1
+      },
+      {
+        "prefix": ".devcontainer",
+        "baseline": 11,
+        "materialized": 0,
+        "missing": 11
+      },
+      {
+        "prefix": ".g1",
+        "baseline": 6,
+        "materialized": 0,
+        "missing": 6
+      },
+      {
+        "prefix": ".github",
+        "baseline": 159,
+        "materialized": 159,
+        "missing": 0
+      },
+      {
+        "prefix": ".vscode",
+        "baseline": 3,
+        "materialized": 0,
+        "missing": 3
+      },
+      {
+        "prefix": "apps",
+        "baseline": 93,
+        "materialized": 0,
+        "missing": 93
+      },
+      {
+        "prefix": "bazel",
+        "baseline": 18,
+        "materialized": 18,
+        "missing": 0
+      },
+      {
+        "prefix": "codex-cli",
+        "baseline": 7,
+        "materialized": 0,
+        "missing": 7
+      },
+      {
+        "prefix": "codex-rs",
+        "baseline": 10423,
+        "materialized": 10423,
+        "missing": 0
+      },
+      {
+        "prefix": "docs",
+        "baseline": 244,
+        "materialized": 244,
+        "missing": 0
+      },
+      {
+        "prefix": "evidence",
+        "baseline": 16,
+        "materialized": 0,
+        "missing": 16
+      },
+      {
+        "prefix": "experiments",
+        "baseline": 89,
+        "materialized": 57,
+        "missing": 32
+      },
+      {
+        "prefix": "external",
+        "baseline": 2,
+        "materialized": 0,
+        "missing": 2
+      },
+      {
+        "prefix": "patches",
+        "baseline": 28,
+        "materialized": 28,
+        "missing": 0
+      },
+      {
+        "prefix": "qa",
+        "baseline": 31,
+        "materialized": 0,
+        "missing": 31
+      },
+      {
+        "prefix": "qualification",
+        "baseline": 683,
+        "materialized": 14,
+        "missing": 669
+      },
+      {
+        "prefix": "research",
+        "baseline": 7694,
+        "materialized": 7205,
+        "missing": 489
+      },
+      {
+        "prefix": "scratch",
+        "baseline": 1,
+        "materialized": 0,
+        "missing": 1
+      },
+      {
+        "prefix": "scripts",
+        "baseline": 191,
+        "materialized": 191,
+        "missing": 0
+      },
+      {
+        "prefix": "sdk",
+        "baseline": 118,
+        "materialized": 1,
+        "missing": 117
+      },
+      {
+        "prefix": "third_party",
+        "baseline": 15,
+        "materialized": 10,
+        "missing": 5
+      },
+      {
+        "prefix": "tools",
+        "baseline": 1193,
+        "materialized": 68,
+        "missing": 1125
+      }
+    ],
+    "per_path_missing_list_included": false,
+    "provenance": "Counts were executed and returned before the original local execution environment went offline. This handoff retains those observations, not a reconstructed or new-host inventory."
+  },
+  "source_identity_and_audit_reuse": {
+    "prior_audited_source_commit": "26eb2d635916be55600fdd1c47cc4d07d24e2805",
+    "current_source_commit": "4da5a690c24b92d3ff7d073cd14516bea6ac1036",
+    "path_prefix": "codex-rs/hepta-",
+    "prior_leaf_count": 1824,
+    "current_leaf_count": 1824,
+    "exact_tree_rows_equal": true,
+    "tree_identity_sha256": "1b1eb0723a41fe3b14527ee4f3898ce6c1f8bbcc724d017f6a428f5dab633f93",
+    "identity_encoding": "UTF-8 bytes in git ls-tree -r traversal order: <mode> <type> <oid>\\t<path>\\n; tree directories excluded.",
+    "prior_report_commit": "6e802aa9b714ecb400f4489b619693816728859d",
+    "prior_report_path": "research/ndu_portfolio_20261226/CRATE_PROGRESS_ZH.md",
+    "prior_report_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6e802aa9b714ecb400f4489b619693816728859d/research/ndu_portfolio_20261226/CRATE_PROGRESS_ZH.md",
+    "prior_report_sha256": "d674d121c52f17783e39481e814716ddfc50cb1b94ea1ee58c1df6e62304428d",
+    "prior_report_bytes": 76931,
+    "local_report_verified_equal_to_published_git_object": true,
+    "reuse_scope": "Cargo/lib/main public entrypoint audit and source responsibilities; no claim of rerunning all tests or reviewing every repository line."
+  },
+  "module_registry_basis": {
+    "commit": "4da5a690c24b92d3ff7d073cd14516bea6ac1036",
+    "modules_path": "docs/modules/MODULES.json",
+    "cargo_bindings_path": "docs/modules/CARGO_BINDINGS.json",
+    "module_count": 40,
+    "top_level_crates_with_cargo_binding": 48,
+    "top_level_crates_without_cargo_binding": [
+      "hepta-compiled-use"
+    ],
+    "cargo_bound_crates_without_direct_modules_root_or_evidence_link": [
+      "hepta-agent-protocol",
+      "hepta-native-gateway",
+      "hepta-operator-acceptance",
+      "hepta-paths",
+      "hepta-runtime",
+      "hepta-shadow-qualification"
+    ],
+    "note": "Cargo owners and direct MODULES root/evidence links are distinct. Candidate registry updates are not backdated into this baseline."
+  },
+  "entrypoint_coverage": {
+    "top_level_crate_count": 49,
+    "cargo_count": 49,
+    "lib_count": 49,
+    "main_count": 4,
+    "total_entry_files": 102,
+    "materialized_entry_files": 102,
+    "baseline_sha_equal_entry_files": 99,
+    "working_tree_changed_entry_files": [
+      "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "codex-rs/hepta-ndu/Cargo.toml",
+      "codex-rs/hepta-ndu/src/lib.rs"
+    ],
+    "comparison_method": "Computed Git blob SHA-1 from each current entry's bytes and compared to immutable baseline tree OIDs.",
+    "interpretation": "Three entry deltas belong to this session's candidate working tree, not to the two immutable baseline commits. Additional binary targets declared in Cargo are not claimed here as separately executed or fully reviewed."
+  },
+  "review_scope": {
+    "complete_repository_path_inventory": true,
+    "all_49_prior_entrypoint_audits_reused": true,
+    "current_focused_source_review_crates": [
+      "hepta-ndu",
+      "hepta-bellman-operator",
+      "hepta-neuron",
+      "hepta-intelligence"
+    ],
+    "focused_review_is_not_full_crate_line_by_line_review": true,
+    "full_repository_line_by_line_review_claimed": false,
+    "all_repository_tests_passed_claimed": false,
+    "new_tests_run_for_this_scope_inventory": false,
+    "missing_files_semantically_reviewed_claimed": false,
+    "production_activation_claimed": false,
+    "integration_test_results_separately_reported": true
+  },
+  "upstream_observations": [
+    {
+      "base": "4da5a690c24b92d3ff7d073cd14516bea6ac1036",
+      "head": "c56c787266bb3f56fc28bab0330014bd4688e9c8",
+      "source_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/4da5a690c24b92d3ff7d073cd14516bea6ac1036...c56c787266bb3f56fc28bab0330014bd4688e9c8",
+      "evidence_snapshot": "main_increment_evidence.json",
+      "provenance": "GitHub compare response obtained by root agent; scope author read the saved 27 filenames/status/blob SHAs. The head was not available in the scope author's local object store.",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_file_count": 27,
+      "all_changes_under": "research/wsp_continuation_20261226_29b5/",
+      "codex_rs_changes": false
+    },
+    {
+      "base": "c56c787266bb3f56fc28bab0330014bd4688e9c8",
+      "head": "c1024d731ec166ea1ba421d9ef15415785da47c6",
+      "source_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/c56c787266bb3f56fc28bab0330014bd4688e9c8...c1024d731ec166ea1ba421d9ef15415785da47c6",
+      "provenance": "Root agent reports a GitHub compare metadata check in the same audit; not independently materialized or rerun by this scope author.",
+      "ahead_by": 5,
+      "changed_path_groups": [
+        "research/wsp*",
+        "tools/hcsn"
+      ],
+      "codex_rs_changes": false
+    }
+  ],
+  "upstream_observation_limits": "These metadata observations do not update the fixed 4da5 path denominator and do not claim rerunning the new research algorithms."
+}

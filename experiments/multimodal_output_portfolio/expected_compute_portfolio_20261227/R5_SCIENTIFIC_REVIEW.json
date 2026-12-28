@@ -1,0 +1,106 @@
+{
+  "analytic_1103_frontier_window": {
+    "better_moment_candidate": "1103/joint_moment",
+    "cheaper_candidate": "1103/joint_expected_net",
+    "complete_endpoint_CE_gain": 0.0004944645917457323,
+    "lower_cost_exact": {
+      "denominator": "296318383685632",
+      "numerator": "2074336921982110661"
+    },
+    "lower_cost_float": 7000.365269887546,
+    "moment_shadow_price_per_mac": 7.723125965199343e-06,
+    "scope": "Analytical consequence of the already frozen coefficients and two-candidate LP theorem; no additional budget experiment, dispatch, candidate fit or grid selection.",
+    "strict_interior_registered_budgets": [],
+    "upper_cost_exact": {
+      "denominator": "592636767371264",
+      "numerator": "4167382408538569053"
+    },
+    "upper_cost_float": 7031.933619346073,
+    "width_macs": 31.56834945852683
+  },
+  "claim_limit": "Original1078 empirical coefficients, fixed nine candidates; no population, total-runtime-budget, natural multimodal, or global-network optimum claim.",
+  "interpretation": "Registered156-LP experiment shows no mixing or binding-budget benefit. Three pools have a single dominating candidate. Seed1103 retains a genuine but narrow cost/moment tradeoff window entirely between7000 and7250, so the predeclared grid missed its interior. Do not infer that every possible budget has a pure optimum.",
+  "pools": [
+    {
+      "coefficient_Pareto_front": [
+        "3301/joint_expected_net"
+      ],
+      "minimum_registered_feasible_budget": 7000.0,
+      "pool": "pooled_nine",
+      "registered_feasible": 33,
+      "registered_infeasible": 6,
+      "registered_selected_policies": [
+        "3301/joint_expected_net"
+      ]
+    },
+    {
+      "coefficient_Pareto_front": [
+        "1103/joint_expected_net",
+        "1103/joint_moment"
+      ],
+      "minimum_registered_feasible_budget": 7250.0,
+      "pool": "seed_1103",
+      "registered_feasible": 32,
+      "registered_infeasible": 7,
+      "registered_selected_policies": [
+        "1103/joint_moment"
+      ]
+    },
+    {
+      "coefficient_Pareto_front": [
+        "2207/joint_expected_net"
+      ],
+      "minimum_registered_feasible_budget": 7000.0,
+      "pool": "seed_2207",
+      "registered_feasible": 33,
+      "registered_infeasible": 6,
+      "registered_selected_policies": [
+        "2207/joint_expected_net"
+      ]
+    },
+    {
+      "coefficient_Pareto_front": [
+        "3301/joint_expected_net"
+      ],
+      "minimum_registered_feasible_budget": 7000.0,
+      "pool": "seed_3301",
+      "registered_feasible": 33,
+      "registered_infeasible": 6,
+      "registered_selected_policies": [
+        "3301/joint_expected_net"
+      ]
+    }
+  ],
+  "registered_result": {
+    "actual_audit_rows": 2096,
+    "feasible": 131,
+    "infeasible": 25,
+    "nonbinding_solutions": 131,
+    "selector_work": {
+      "audit_paths_above_expected_budget": 154,
+      "audit_rows": 2096,
+      "selected_policy_dispatch_wall_seconds": 0.6757852880002702,
+      "selector_bits": 0,
+      "selector_integer_rejections": 0,
+      "selector_wall_seconds": 0.04217133399998829
+    },
+    "solutions": 156,
+    "two_policy_solutions": 0
+  },
+  "schema": "hepta.ndu.r5-scientific-interpretation.v1",
+  "source_files": {
+    "COEFFICIENTS.json": {
+      "bytes": 7903,
+      "sha256": "598720cedb2564b9c6a77a7b3e115d8d7b339b7c028cd76fef382c4020b6dd9c"
+    },
+    "SOLUTIONS.json": {
+      "bytes": 535480,
+      "sha256": "d712925da97f11af035f014a2f85d5d770437f03561585ca71e0279fc1a3cd5d"
+    },
+    "STUDY_SUMMARY.json": {
+      "bytes": 10022,
+      "sha256": "8f21887838103cbe33b8a82d9375c5be4b9d4a252db76c791bc1c6fb3894c8ee"
+    }
+  },
+  "unregistered_grid_points_not_evaluated": true
+}

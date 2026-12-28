@@ -1,0 +1,105 @@
+{
+  "checkpoints": {
+    "1103": {
+      "bytes": 63135,
+      "path": "old_bundle/run/training/seed_1103/joint.npz",
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+      "stored_dtype": "float32",
+      "training_profile": "exact float64 conversion; original bytes never modified"
+    },
+    "2207": {
+      "bytes": 63092,
+      "path": "old_bundle/run/training/seed_2207/joint.npz",
+      "sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+      "stored_dtype": "float32",
+      "training_profile": "exact float64 conversion; original bytes never modified"
+    },
+    "3301": {
+      "bytes": 63069,
+      "path": "old_bundle/run/training/seed_3301/joint.npz",
+      "sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e",
+      "stored_dtype": "float32",
+      "training_profile": "exact float64 conversion; original bytes never modified"
+    }
+  },
+  "historical_mnist": {
+    "clean_identity": "99ad34f43d10668c710178a4916869e3d5fde75c61617529ef36f2261bd58a88",
+    "identity_commit": "cf21397a2a77cea29e1a8d1b3e69e5193049ae16",
+    "identity_file_sha256": "f87ca923faba01752dbdf142481a778eba70148deb44e2aaf505ef154008ac6c",
+    "images": {
+      "compressed_bytes": 1648877,
+      "compressed_sha256": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+      "decompressed_bytes": 7840016,
+      "decompressed_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+      "registered_md5_verified": true
+    },
+    "images_file": "t10k-images-idx3-ubyte.gz",
+    "labels_downloaded_for_dedup": false,
+    "raw_image_identity": "39da518037ad673d84f92af17801a359a37eb485e0fd5524d49c342761ab885c",
+    "role": "already fully evaluated R2/R3 historical reference; never fresh again",
+    "rows": 10000
+  },
+  "no_new_mnist_train_data_read": true,
+  "old_references": {
+    "historical_confirmation": {
+      "bytes": 838145,
+      "clean_identity": "3542b51b8e2c9194b9a43c012737f85c04e46faada4e0f434de4aeab1a124017",
+      "clean_key": "clean_target",
+      "id_identity": "23dd4b5709542038ced5cac1b89cbff426208c9d0a2df33ddeb337040e80cb70",
+      "id_key": "official_tra_row_id",
+      "path": "confirmation_inputs.npz",
+      "raw_key": "raw_pixels",
+      "raw_pixels_identity": "6a49e02be5ae7dbc84cee0fcf116187066f186b2c8573195483ca9338cdddb16",
+      "raw_provenance": "stored uint8 pixels",
+      "raw_scale": 16,
+      "rows": 3823,
+      "sha256": "b1bbee8aee9037d44af2e2453114779b51fef793dbfbfd6a5579130fcd92f9aa"
+    },
+    "historical_test": {
+      "bytes": 15535,
+      "clean_identity": "e93fb610dc376b18bcd8bc95417cacae8b35c72c329dac730733f2eff3a540c9",
+      "clean_key": "target",
+      "id_identity": "6146e11187bc30ca490c3a2ff0bdab27d2b7458d16a70853ff1170191958b550",
+      "id_key": "id",
+      "path": "old_bundle/data/test_targets.npz",
+      "raw_key": null,
+      "raw_pixels_identity": "8bf8fde912b010e37a62f733486539072ef94533d17de7e41e0d0ef685be8dc3",
+      "raw_provenance": "lossless uint8 reconstruction from retained float32 clean pixels times16; not a newly fetched raw source",
+      "raw_scale": 16,
+      "rows": 360,
+      "sha256": "db01b75891df567b4b074e06beff3ca26fae4ac356a47614c26c33d1f66dbf73"
+    },
+    "historical_validation": {
+      "bytes": 15613,
+      "clean_identity": "6afa86f75d6dbb9753e54eb1a7785223307d2994024af4e31dcde70496055939",
+      "clean_key": "target",
+      "id_identity": "ca2ba30a22d28305320234a055bea3f1b02b4b2554677bc248657cd0d95abe49",
+      "id_key": "id",
+      "path": "old_bundle/data/validation_targets.npz",
+      "raw_key": null,
+      "raw_pixels_identity": "a6723ceb09ccf1207a587c846a14af0f36c50fbf1878d32496c4f8bad7ef38ef",
+      "raw_provenance": "lossless uint8 reconstruction from retained float32 clean pixels times16; not a newly fetched raw source",
+      "raw_scale": 16,
+      "rows": 359,
+      "sha256": "dbcc2b795b939b1521b0dd7d5d2b6b4d796614d84129873fac6bdeb57fb49942"
+    },
+    "old_fit": {
+      "bytes": 211074,
+      "clean_identity": "d326c17c4aa8044a00eca0a6a743ddd01363ae0dfeeca0c9e4880819b0e82a99",
+      "clean_key": "target",
+      "id_identity": "054d1e95ddb014a0918975014a0e652f87d0d0ad147584a8d585e530fbc5591f",
+      "id_key": "id",
+      "path": "old_bundle/data/train.npz",
+      "raw_key": null,
+      "raw_pixels_identity": "26ca1b017aa41a88184cd4a149032c65bd678ae1b51c14fe95c0e8032988e6d3",
+      "raw_provenance": "lossless uint8 reconstruction from retained float32 clean pixels times16; not a newly fetched raw source",
+      "raw_scale": 16,
+      "rows": 1078,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    }
+  },
+  "original_reference_rows": 5620,
+  "original_sources_commit": "6e802aa9b714ecb400f4489b619693816728859d",
+  "raw_identity_domains": "native uint8 shape is included; old8x8 and MNIST28x28 raw hashes are not comparable; all sources additionally compared as canonical float32[64] pixels",
+  "schema": "hepta.ndu.capability-reference-pins.v1"
+}

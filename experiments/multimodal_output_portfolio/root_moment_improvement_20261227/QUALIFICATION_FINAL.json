@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.root-moment-method-qualification.v1",
+  "checks": {
+    "full_path_soft_moments": {
+      "passed": true,
+      "max_abs_error": 1.1102230246251565e-16
+    },
+    "full_shared_parameter_gradient": {
+      "passed": true,
+      "parameters": 60,
+      "max_abs_error": 6.818370867911483e-11
+    },
+    "root_only_preserves_hard_child_law": {
+      "passed": true,
+      "active_parameters": 30,
+      "max_gradient_abs_error": 7.957405567804443e-11
+    },
+    "hard_law_and_root_ce": {
+      "passed": true,
+      "root_ce": 0.26626357881937635,
+      "average_conditional_ce": 0.2771142439652187
+    },
+    "all_route_costs_include_controller": {
+      "passed": true,
+      "fee_zero_ce": 0.32046842120334035,
+      "charged_ce": 0.26626357881937635
+    },
+    "nested_incumbent_and_frozen_children": {
+      "passed": true,
+      "initial_root_ce": 0.26626357881937635,
+      "final_root_ce": 0.404551605550414,
+      "candidate_evaluations": 13
+    },
+    "equal_hard_candidates_retain_incumbent": {
+      "passed": true
+    },
+    "probability_support_and_budget_rejections": {
+      "passed": true,
+      "cases": 2
+    }
+  },
+  "passed": true,
+  "check_count": 8,
+  "wall_seconds": 0.13762627599862753,
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.17.0",
+  "data_scope": "Finite synthetic fixtures; no historical evaluation or new MNIST arrays read",
+  "source_sha256": {
+    "method.py": "d47c1f4646b042b9517a0607a37f0b0b9137a6d331eb98e4fb7057c921d83586",
+    "qualify_method.py": "60970c2bb8ca03036c994901e1c04b4da1f780f275b215616eb51665ddf40de8"
+  }
+}

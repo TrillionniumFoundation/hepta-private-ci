@@ -1,0 +1,584 @@
+{
+  "checks": [
+    {
+      "arrays": 17,
+      "both_package_upper_bytes": 21993142,
+      "header_and_compressBound_bytes": 21854902,
+      "name": "all_arrays_and_lossless_NPZ_package_bound",
+      "note": "1024 bytes per NPY header and ZIP member,65536 bytes per role manifest,7 outer entries; raw deflate has no more framing than zlib compressBound.",
+      "passed": true,
+      "raw_array_bytes": 21813216,
+      "registered_package_bound": 22000000,
+      "zlib_version": "1.4"
+    },
+    {
+      "actual60000_record_bytes": 27420231,
+      "actual6000_record_bytes": 2742231,
+      "earlier_over_limit_suspicion_was_not_confirmed": true,
+      "extra_top_level_count_reserve": 2048,
+      "maximum_record_fixture": {
+        "id": 59999,
+        "matches": [
+          {
+            "key": "raw",
+            "reference": {
+              "id": 9999,
+              "source": "historical_confirmation"
+            }
+          },
+          {
+            "key": "canonical",
+            "reference": {
+              "id": 9999,
+              "source": "historical_confirmation"
+            }
+          }
+        ],
+        "reason": "sealed_matches_previously_observed_pixels",
+        "role": "sealed"
+      },
+      "name": "all60000_records_without_compression_assumption",
+      "passed": true,
+      "retention_failure_has_no_role_packages": true
+    },
+    {
+      "cases": [
+        {
+          "artifact_bytes": 27421408,
+          "case": "retention_rejected_all60000",
+          "compression": "ZIP_STORED",
+          "crc_and_all_original_bytes_preserved": true,
+          "original_quarantine_bytes": 27420231,
+          "receipt_bytes": 1304
+        }
+      ],
+      "name": "complete_raw_failure_artifact_recovery",
+      "passed": true
+    },
+    {
+      "cases": [
+        {
+          "all_existing_scientific_member_bytes_recoverable": true,
+          "artifact_bytes": 2815,
+          "case": "first_npz_write",
+          "invalid_duplicate_zip_not_counted_as_scientific_original": true,
+          "passed": true,
+          "role_recovery": {
+            "sealed": {
+              "complete_role": false,
+              "members": [],
+              "missing_members": [
+                "sealed_inputs.npz",
+                "sealed_targets.npz",
+                "SEALED_IDENTITY.json"
+              ],
+              "role": "sealed",
+              "selected_representation": "original_scientific_members"
+            },
+            "training": {
+              "complete_role": false,
+              "members": [
+                {
+                  "bytes": 1295,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": false,
+                  "error": "BadZipFile: File is not a zip file",
+                  "path": "preparation/training/old_fit.npz",
+                  "sha256": "3ee8203f3084d113f2fef5047dfa3f8534f727da00417b7b0104f7df0d9d3b66"
+                }
+              ],
+              "missing_members": [
+                "new_fit.npz",
+                "development.npz",
+                "TRAINING_IDENTITY.json"
+              ],
+              "role": "training",
+              "selected_representation": "original_scientific_members"
+            }
+          }
+        },
+        {
+          "all_existing_scientific_member_bytes_recoverable": true,
+          "artifact_bytes": 108703,
+          "case": "training_manifest_write",
+          "invalid_duplicate_zip_not_counted_as_scientific_original": true,
+          "passed": true,
+          "role_recovery": {
+            "sealed": {
+              "complete_role": false,
+              "members": [],
+              "missing_members": [
+                "sealed_inputs.npz",
+                "sealed_targets.npz",
+                "SEALED_IDENTITY.json"
+              ],
+              "role": "sealed",
+              "selected_representation": "original_scientific_members"
+            },
+            "training": {
+              "complete_role": false,
+              "members": [
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        1078
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        1078
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        1078,
+                        64
+                      ]
+                    }
+                  },
+                  "bytes": 2591,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/old_fit.npz",
+                  "rows": 1078,
+                  "sha256": "73ceeac01173dc9401d8e2cd0d42c0ccee5c788a6555b37d0654258649aeb46c"
+                },
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        50000
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        50000
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        50000,
+                        64
+                      ]
+                    }
+                  },
+                  "bytes": 89188,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/new_fit.npz",
+                  "rows": 50000,
+                  "sha256": "fae692b9968cf2e84b9fefa9aa3ddbb51353f849341827882ae0d52f3943979d"
+                },
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "noise_sigma": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        64
+                      ]
+                    },
+                    "x": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        128
+                      ]
+                    }
+                  },
+                  "bytes": 12445,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/development.npz",
+                  "rows": 5000,
+                  "sha256": "9535300cacbf2e27baec07c13ada97e24ca6e9cbcee205d328ead38b6cb3f2a9"
+                },
+                {
+                  "bytes": 9,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": false,
+                  "error": "JSONDecodeError: Expecting value: line 1 column 10 (char 9)",
+                  "path": "preparation/training/TRAINING_IDENTITY.json",
+                  "sha256": "c5edcdc5e2c490c8da2b6d0cd5be7332621033062e80b120f4a3912b2d1a1cdb"
+                }
+              ],
+              "missing_members": [],
+              "role": "training",
+              "selected_representation": "original_scientific_members"
+            }
+          }
+        },
+        {
+          "all_existing_scientific_member_bytes_recoverable": true,
+          "artifact_bytes": 132420,
+          "case": "first_role_zip",
+          "invalid_duplicate_zip_not_counted_as_scientific_original": true,
+          "passed": true,
+          "role_recovery": {
+            "sealed": {
+              "complete_role": true,
+              "members": [
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "noise_sigma": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "x": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        128
+                      ]
+                    }
+                  },
+                  "bytes": 10736,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/sealed/sealed_inputs.npz",
+                  "rows": 5000,
+                  "sha256": "dac22818529d2472cc912f5866260f79591d04e827f7f9e7d5ab9474724680c0"
+                },
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        64
+                      ]
+                    }
+                  },
+                  "bytes": 9505,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/sealed/sealed_targets.npz",
+                  "rows": 5000,
+                  "sha256": "510064f7b7a003a29343fd70cb50173f684f60164ec5b8123ef5918f23ea1044"
+                },
+                {
+                  "bytes": 420,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/sealed/SEALED_IDENTITY.json",
+                  "sha256": "cc82374f71adeda0ee3e5ad94b2974b985aab7ad1a02b80888b3a58653c65c41"
+                }
+              ],
+              "missing_members": [],
+              "role": "sealed",
+              "selected_representation": "original_scientific_members"
+            },
+            "training": {
+              "complete_role": true,
+              "members": [
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        1078
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        1078
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        1078,
+                        64
+                      ]
+                    }
+                  },
+                  "bytes": 2591,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/old_fit.npz",
+                  "rows": 1078,
+                  "sha256": "73ceeac01173dc9401d8e2cd0d42c0ccee5c788a6555b37d0654258649aeb46c"
+                },
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        50000
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        50000
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        50000,
+                        64
+                      ]
+                    }
+                  },
+                  "bytes": 89188,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/new_fit.npz",
+                  "rows": 50000,
+                  "sha256": "fae692b9968cf2e84b9fefa9aa3ddbb51353f849341827882ae0d52f3943979d"
+                },
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "noise_sigma": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        64
+                      ]
+                    },
+                    "x": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        128
+                      ]
+                    }
+                  },
+                  "bytes": 12445,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/development.npz",
+                  "rows": 5000,
+                  "sha256": "9535300cacbf2e27baec07c13ada97e24ca6e9cbcee205d328ead38b6cb3f2a9"
+                },
+                {
+                  "bytes": 544,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/training/TRAINING_IDENTITY.json",
+                  "sha256": "1b078534fd3128b3853d15ac6b267e760178808300a60324fda69c415e1c1a61"
+                }
+              ],
+              "missing_members": [],
+              "role": "training",
+              "selected_representation": "original_scientific_members",
+              "serialization_archive": {
+                "bytes": 80,
+                "collected": false,
+                "complete_readable": false,
+                "error": "BadZipFile: File is not a zip file",
+                "path": "preparation/artifacts/TRAINING_INPUTS.zip",
+                "reason": "Incomplete or invalid serialization scratch; original scientific members are collected instead",
+                "sha256": "9489d155c43e1007c7384ce1ff3b7a37aefada7464325a402f83ed48a7eff858"
+              }
+            }
+          }
+        },
+        {
+          "all_existing_scientific_member_bytes_recoverable": true,
+          "artifact_bytes": 129846,
+          "case": "second_role_zip",
+          "invalid_duplicate_zip_not_counted_as_scientific_original": true,
+          "passed": true,
+          "role_recovery": {
+            "sealed": {
+              "complete_role": true,
+              "members": [
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "noise_sigma": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "x": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        128
+                      ]
+                    }
+                  },
+                  "bytes": 10736,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/sealed/sealed_inputs.npz",
+                  "rows": 5000,
+                  "sha256": "dac22818529d2472cc912f5866260f79591d04e827f7f9e7d5ab9474724680c0"
+                },
+                {
+                  "arrays": {
+                    "id": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "label": {
+                      "dtype": "<i8",
+                      "shape": [
+                        5000
+                      ]
+                    },
+                    "target": {
+                      "dtype": "<f4",
+                      "shape": [
+                        5000,
+                        64
+                      ]
+                    }
+                  },
+                  "bytes": 9505,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/sealed/sealed_targets.npz",
+                  "rows": 5000,
+                  "sha256": "510064f7b7a003a29343fd70cb50173f684f60164ec5b8123ef5918f23ea1044"
+                },
+                {
+                  "bytes": 420,
+                  "collected_original_bytes": true,
+                  "complete_readable_scientific_member": true,
+                  "path": "preparation/sealed/SEALED_IDENTITY.json",
+                  "sha256": "cc82374f71adeda0ee3e5ad94b2974b985aab7ad1a02b80888b3a58653c65c41"
+                }
+              ],
+              "missing_members": [],
+              "role": "sealed",
+              "selected_representation": "original_scientific_members",
+              "serialization_archive": {
+                "bytes": 80,
+                "collected": false,
+                "complete_readable": false,
+                "error": "BadZipFile: File is not a zip file",
+                "path": "preparation/artifacts/SEALED_INPUTS.zip",
+                "reason": "Incomplete or invalid serialization scratch; original scientific members are collected instead",
+                "sha256": "c3653b30fabaabcfd99a00d99b3f88b20a0e4224e2b6975c663081b9de49e6d8"
+              }
+            },
+            "training": {
+              "complete_role": true,
+              "members": [],
+              "missing_members": [],
+              "role": "training",
+              "selected_representation": "validated_role_zip",
+              "serialization_archive": {
+                "bytes": 105212,
+                "collected": true,
+                "complete_readable": true,
+                "path": "preparation/artifacts/TRAINING_INPUTS.zip",
+                "sha256": "ca8a0b21a34bd95a7785d01c4a6a932f4797222416c14319ed30e3069ae56546"
+              }
+            }
+          }
+        }
+      ],
+      "name": "first_NPZ_manifest_first_ZIP_second_ZIP_interruption_recovery",
+      "passed": true
+    },
+    {
+      "child_started": false,
+      "name": "closed_gate_worker_preserves_complete_failure_without_new_data",
+      "network_called": false,
+      "passed": true
+    },
+    {
+      "name": "role_archive_manifest_CRC_and_extra_sealed_member_rejection",
+      "passed": true,
+      "wrapper_does_not_parse_sealed_array_values": true
+    },
+    {
+      "files": 11,
+      "name": "published41d37_scientific_sources_and_old_draft_unchanged",
+      "passed": true
+    }
+  ],
+  "model_training_or_sealed_evaluation": false,
+  "new_data_downloaded": false,
+  "passed": true,
+  "resource_bounds": {
+    "retention_failure_bytes": 28286432,
+    "runtime_artifact_bytes": 33554432,
+    "success_and_packaging_failure_bytes": 25536432
+  },
+  "schema": "hepta.ndu.capability-ingest-worker-qualification.v2",
+  "scope": "Synthetic failure/package/byte-bound qualification; actual scientific ingest still requires the published source+gate.",
+  "source_sha256": {
+    "build_ingest_worker.py": "988b7cc6d062127faed1a6e4f9ec9e2719e339b45fee5576db9fa10df49ab16f",
+    "ingest_worker_template.py": "76115b631213cee7bc897bbb15d428d4d0ce891d0c64187082272173b5885310",
+    "qualify_ingest_worker.py": "02415cefef65c68c1eed640bbcc7c5b6aaf6a3205cce82c6564ce4d026341cdf"
+  },
+  "wall_seconds": 6.219698086999415
+}

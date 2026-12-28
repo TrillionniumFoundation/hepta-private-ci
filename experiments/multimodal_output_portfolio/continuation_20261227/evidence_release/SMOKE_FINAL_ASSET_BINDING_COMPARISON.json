@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.ndu.public-smoke-manifest-link.v1",
+  "smoke_manifest_sha256": "a9e619994ad58c898d983f2be90519dbc6c6b8b9f4c8a591ba8faa12e0001995",
+  "final_manifest_sha256": "2fdcb6dee88d0bd398eef7bdd82b2f055490eecac06b1aa2f0aa33aae7a40b1b",
+  "whole_manifests_are_identical": false,
+  "smoke_asset_count": 1,
+  "final_asset_count": 19,
+  "all_six_asset_fields_equal": true,
+  "comparisons": {
+    "name": {
+      "smoke": "r2_seed2207_CANDIDATES.json",
+      "published_manifest": "r2_seed2207_CANDIDATES.json",
+      "equal": true
+    },
+    "asset_id": {
+      "smoke": 952066963,
+      "published_manifest": 952066963,
+      "equal": true
+    },
+    "bytes": {
+      "smoke": 967970,
+      "published_manifest": 967970,
+      "equal": true
+    },
+    "sha256": {
+      "smoke": "ebbef91b7469304853af5bc85e574da6c5d611737e18f5fe6cd9ee8c524d4ef8",
+      "published_manifest": "ebbef91b7469304853af5bc85e574da6c5d611737e18f5fe6cd9ee8c524d4ef8",
+      "equal": true
+    },
+    "browser_download_url": {
+      "smoke": "https://github.com/TrillionniumFoundation/hepta-private-ci/releases/download/ndu-output-portfolio-evidence-20261227-84ab/r2_seed2207_CANDIDATES.json",
+      "published_manifest": "https://github.com/TrillionniumFoundation/hepta-private-ci/releases/download/ndu-output-portfolio-evidence-20261227-84ab/r2_seed2207_CANDIDATES.json",
+      "equal": true
+    },
+    "restore_path": {
+      "smoke": "experiments/multimodal_output_portfolio/root_moment_improvement_20261227/results/seed_2207/CANDIDATES.json",
+      "published_manifest": "experiments/multimodal_output_portfolio/root_moment_improvement_20261227/results/seed_2207/CANDIDATES.json",
+      "equal": true
+    }
+  },
+  "difference_scope": "The actual public download used a single-asset smoke manifest. The final published manifest contains all 19 assets and extra provenance metadata. They are distinct byte versions; the downloaded asset descriptor is identical across the six required fields.",
+  "additional_downloads_performed": false
+}

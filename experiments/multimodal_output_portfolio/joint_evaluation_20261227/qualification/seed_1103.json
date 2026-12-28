@@ -1,0 +1,105 @@
+{
+  "candidate_files": {
+    "initial_soft": "ee17a91e3b232fed3633ee3fb2a86b9af8c00d6feede42c6a9f832170d8028e5",
+    "joint_expected_net": "25e9ba06e7d7ff9bf64ea5015f4c91936832e4e3f58b3460000369d9a944939f",
+    "joint_moment": "2263d1a12adf555d390d69f9884c58ad94cd081427fa6adb4ea454c6d78e58d9"
+  },
+  "candidate_seal_sha256": "a67a42f1316feacf29b2e0f0d2766f5a65eb76cb7b27e3d64d756d1af79d5c3c",
+  "evaluation_source_sha256": {
+    "SOURCE_PINS.json": "feecabf520c309068b040066e4f046b5530d436fdd348f39542a2a24d4e67527",
+    "evaluate_joint.py": "2e8772434b8a810d85e0f18d82062f8cfc8c71aa6bde58153686b62f76f98c31",
+    "scalar_reference.py": "b1e9a81b21632c4ef35844685d04bd5c4de89306716acb51a62322c1c3f6bd76"
+  },
+  "joint_source_sha256": {
+    "PROTOCOL.json": "798b6d4e1b11dc8a128a1157c136cb95a4ba31718a447a741955416a90a41a8b",
+    "execution.py": "6d23026c959ac92394038655d6fa605f64765fff2a54c831a74b01e2a0c07af9",
+    "joint_model.py": "49649caa0901b747f260cdb2858c2ac65325b838f01b2c57843de9c434361d91",
+    "reverse_array.py": "ff91c627651bc98940ec615bda94137deb87ea07e3e6260d1f9f8ecec1951629",
+    "train_joint.py": "fa1b1b25960b7b3a95a700b899c1fd2cdebbe83b096871ce9da15a6258eecdaa"
+  },
+  "new_dataset_parsed": false,
+  "original_F32_RN": [
+    {
+      "executed_model_macs": 891552,
+      "forced_rollouts": 91,
+      "max_moment_absolute_difference": 0.0,
+      "pixel_and_sampling_pmf_equality": "bitwise exact"
+    },
+    {
+      "executed_model_macs": 1137952,
+      "forced_rollouts": 91,
+      "max_moment_absolute_difference": 0.0,
+      "pixel_and_sampling_pmf_equality": "bitwise exact"
+    },
+    {
+      "executed_model_macs": 1137952,
+      "forced_rollouts": 91,
+      "max_moment_absolute_difference": 0.0,
+      "pixel_and_sampling_pmf_equality": "bitwise exact"
+    },
+    {
+      "executed_model_macs": 1077040,
+      "forced_rollouts": 100,
+      "max_moment_absolute_difference": 2.220446049250313e-16,
+      "pixel_and_sampling_pmf_equality": "bitwise exact"
+    }
+  ],
+  "passed": true,
+  "schema": "hepta.ndu.joint-final-candidate-qualification.v1",
+  "scope": "Final three F64 candidates, original train first4, all320 branches; scalar/matrix equality at 2e-12 tolerance. Original F32 baseline pixel/PMF equality is bitwise.",
+  "seed": 1103,
+  "soft_candidates": {
+    "initial_soft": {
+      "forced_actual_linear_macs": 15773280,
+      "forced_actual_paths": 1280,
+      "maximum_absolute_errors": {
+        "actual_pixels": 0.0,
+        "actual_probability": 2.0539125955565396e-15,
+        "law": 1.97758476261356e-15,
+        "mass": 0.0,
+        "moment": 2.220446049250313e-16,
+        "quality": 1.1102230246251565e-16
+      },
+      "passed": true
+    },
+    "joint_expected_net": {
+      "forced_actual_linear_macs": 15773280,
+      "forced_actual_paths": 1280,
+      "maximum_absolute_errors": {
+        "actual_pixels": 0.0,
+        "actual_probability": 4.996003610813204e-16,
+        "law": 5.134781488891349e-16,
+        "mass": 0.0,
+        "moment": 2.220446049250313e-16,
+        "quality": 0.0
+      },
+      "passed": true
+    },
+    "joint_moment": {
+      "forced_actual_linear_macs": 15773280,
+      "forced_actual_paths": 1280,
+      "maximum_absolute_errors": {
+        "actual_pixels": 0.0,
+        "actual_probability": 1.1934897514720433e-15,
+        "law": 4.996003610813204e-16,
+        "mass": 2.220446049250313e-16,
+        "moment": 2.220446049250313e-16,
+        "quality": 1.1102230246251565e-16
+      },
+      "passed": true
+    }
+  },
+  "training_ids": [
+    1059,
+    205,
+    793,
+    1274
+  ],
+  "training_positions": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "wall_seconds": 2.6299357049974788
+}

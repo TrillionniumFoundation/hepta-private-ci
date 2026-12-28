@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.ndu.full-training-monotone.protocol.v1",
+  "client_date": "2026-12-27",
+  "scope": "R4 original-training diagnostic: full finite-law generator/controller gradient with strict full-training Armijo acceptance.",
+  "parent_review_before_execution": true,
+  "frozen_r3_source_commit": "8a617596112898a23aaeba0fdc8ff7aa511c61d7",
+  "frozen_r3_candidate_commit": "97a738a244b7ff727bf79206e6a5d74c324481b3",
+  "frozen_r3_sources": {
+    "reverse_array.py": "ff91c627651bc98940ec615bda94137deb87ea07e3e6260d1f9f8ecec1951629",
+    "joint_model.py": "49649caa0901b747f260cdb2858c2ac65325b838f01b2c57843de9c434361d91",
+    "execution.py": "6d23026c959ac92394038655d6fa605f64765fff2a54c831a74b01e2a0c07af9",
+    "train_joint.py": "fa1b1b25960b7b3a95a700b899c1fd2cdebbe83b096871ce9da15a6258eecdaa",
+    "PROTOCOL.json": "798b6d4e1b11dc8a128a1157c136cb95a4ba31718a447a741955416a90a41a8b"
+  },
+  "checkpoint_seeds": [1103, 2207, 3301],
+  "r3_candidate_seal_sha256": {
+    "1103": "a67a42f1316feacf29b2e0f0d2766f5a65eb76cb7b27e3d64d756d1af79d5c3c",
+    "2207": "a50a3a5a8bd4225554ddb76f5a4c081650f5ae984dc0fe84da87216543706b5c",
+    "3301": "6c344dc355f6a72f428a91db0d8f14a423fad329e59b8ae5c7d555d4b28fe675"
+  },
+  "initial_candidates": ["joint_moment", "joint_expected_net"],
+  "candidate_sha256": {
+    "1103": {
+      "joint_moment": "2263d1a12adf555d390d69f9884c58ad94cd081427fa6adb4ea454c6d78e58d9",
+      "joint_expected_net": "25e9ba06e7d7ff9bf64ea5015f4c91936832e4e3f58b3460000369d9a944939f"
+    },
+    "2207": {
+      "joint_moment": "21df0450b4bf858ded7baf0248d03e12ad940fdfaf2cf756f7783e7b9b661b2f",
+      "joint_expected_net": "3885120e44a8404c5f86f30b51cdffdaa1c07c0cfda39c1d4def8ae9e583c450"
+    },
+    "3301": {
+      "joint_moment": "7681449e4f345fc6430ac0ed641c5f7fecca182df23d6d0b3c5359ccd9a38181",
+      "joint_expected_net": "dda20b0c1011802bffa284b49827e3e2330b02410698431f96d560196e79a6e6"
+    }
+  },
+  "original_training": {
+    "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+    "rows": 1078,
+    "role": "The only permitted fitting, line-search and candidate-selection population. Every full objective visits all rows in original order."
+  },
+  "model": {
+    "profile": "Unchanged R3 F64 real-array forward/reverse formulas, F32 observed-input boundary, stochastic controller temperature .05.",
+    "eta": 2.0,
+    "fee_per_linear_mac": 0.000005,
+    "temperature": 0.05,
+    "fixed_controller_margin": 0.02,
+    "parameters": 18220,
+    "generator_parameters": 14180,
+    "controller_parameters": 4040,
+    "complete_leaves_per_input": 320,
+    "costs": {"STOP": 5992, "T": 9292, "TI": 14220, "I": 11020, "IT": 14220}
+  },
+  "optimizer": {
+    "initial_selection": "Re-evaluate both frozen trained R3 arms on all1078 rows using the fixed full-batch objective; choose the smaller moment. Exact equal values retain joint_moment.",
+    "loss": "mean_input sum_complete_path P_theta exp(-2*(quality_theta-fee*actual_path_cost))",
+    "gradient": "Complete probability-law and continuous-quality derivative; no detach, Monte Carlo path sampling, critic, minibatch optimizer or preconditioner.",
+    "direction": "negative full Euclidean gradient",
+    "objective_batch_rows": 32,
+    "batch_accumulation": "Full value uses math.fsum(batch_mean*batch_rows)/1078. Full gradients sum batch_gradient*(batch_rows/1078), including the final22 rows.",
+    "max_iterations": 16,
+    "initial_step": 1.0,
+    "backtrack_factor": 0.5,
+    "trial_exponents": [0, 20],
+    "maximum_trials_per_iteration": 21,
+    "armijo_c": 0.0001,
+    "minimum_strict_moment_decrease": 1e-12,
+    "gradient_norm_tolerance": 1e-10,
+    "fixed_objective_consistency_tolerance": 1e-12,
+    "acceptance": "A finite trial must satisfy trial_M <= gradient_pass_M - c*alpha*||g||^2 AND trial_M < previous_accepted_M - 1e-12. Every trial starts from the same current parameters.",
+    "termination": "Stop at gradient tolerance, after21 rejected trials without changing parameters, or after16 accepted iterations. Nonfinite trials are recorded and backtracked; unexpected/current-point errors preserve artifacts and fail the task.",
+    "final_recheck": "Recompute the complete training moment of retained parameters. Reject a task whose final moment exceeds the selected initial moment or whose recorded/current values differ by more than1e-12.",
+    "hyperparameter_search": false,
+    "random_restarts": false
+  },
+  "partial_dense_work_ledger": {
+    "forward_generator_macs_per_input": 119072,
+    "forward_controller_macs_per_input": 13000,
+    "forward_total_macs_per_input": 132072,
+    "reverse_total_macs_per_input": 260048,
+    "reason_reverse": "Two dense products per differentiable linear/head; omit the4096-input-gradient product of encoder.0 because observed inputs require no gradient.",
+    "full_value_macs": 142373616,
+    "full_value_gradient_macs": 422705360,
+    "maximum_full_gradient_calls": 16,
+    "maximum_trial_full_value_calls": 336,
+    "initial_plus_final_full_value_calls": 3,
+    "maximum_total_dense_macs_per_checkpoint": 55027941584,
+    "excluded": "Nonlinearities, probability/quality reductions, exponentials/logs, parameter copies, Adam-free scalar/vector line-search work, I/O and serialization. Record actual calls, wall/CPU time and memory separately. No speed or FLOP advantage claimed."
+  },
+  "artifacts": {
+    "preserve": ["both initial objective values and coefficient identities", "selected initial parameters", "every full gradient", "every trial value/rejection reason/step", "each accepted checkpoint", "no-improvement status", "failure receipt and partial progress", "final full-training law and candidate seal"],
+    "per_checkpoint_limits": "One separate bounded CPU task per checkpoint, expected work below1GiB and artifacts below32MiB; a timeout is retained, never converted into an optimization result."
+  },
+  "isolation": {
+    "modify_r2_or_r3_candidates": false,
+    "modify_frozen_21_comparison_family": false,
+    "read_validation_test_or_mnist": false,
+    "new_evaluation_contrasts_authorized": false,
+    "population_improvement_claimed": false,
+    "global_parameter_optimum_claimed": false,
+    "HIA_training_backend_claimed": false,
+    "interpretation": "Monotonicity concerns this fixed original-training numeric objective only. R4 is outside the existing R2/R3 first-evaluation family; any future evaluation needs its own declared status and protocol."
+  }
+}

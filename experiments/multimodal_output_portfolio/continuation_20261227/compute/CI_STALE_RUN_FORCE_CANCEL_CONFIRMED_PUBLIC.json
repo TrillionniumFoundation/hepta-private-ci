@@ -1,0 +1,52 @@
+{
+  "content": {
+    "authorization": "Parent authorized normal official force-cancel for this verified stale own-branch run only",
+    "force_cancel_called_once": true,
+    "job_id": "1a2b700b550-d253-3cc51",
+    "ordinary_cancel_previously_acknowledged": true,
+    "other_run_cancelled": false,
+    "records": [
+      {
+        "phase": "before_force",
+        "state": {
+          "conclusion": null,
+          "head_branch": "research/ndu-output-control-20261227-84ab",
+          "head_sha": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+          "id": 52084141607,
+          "run_attempt": 1,
+          "status": "queued",
+          "updated_at": "2026-12-27T10:07:24Z"
+        }
+      },
+      {
+        "phase": "force_cancel_once",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{}"
+      },
+      {
+        "phase": "after_force",
+        "state": {
+          "conclusion": "cancelled",
+          "head_branch": "research/ndu-output-control-20261227-84ab",
+          "head_sha": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+          "id": 52084141607,
+          "run_attempt": 1,
+          "status": "completed",
+          "updated_at": "2026-12-27T10:16:52Z"
+        }
+      }
+    ],
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "required_gate_changed": false,
+    "run_id": 52084141607,
+    "schema": "hepta.ndu.r2.ci-stale-run-force-cancellation.v1"
+  },
+  "original_file_name": "CI_STALE_RUN_FORCE_CANCEL_CONFIRMED.json",
+  "original_sha256": "2323fc9be24752ac3a37470b233ea16b2b5fed65bc6471b6523b2a376e59d651",
+  "projection": {
+    "changed_json_pointers": [],
+    "note": "Original digest binds original receipt bytes, not this public JSON wrapper. Only listed paths/account identifier were replaced; original files are unchanged."
+  },
+  "schema": "hepta.ndu.compute-evidence-public-projection.v1"
+}

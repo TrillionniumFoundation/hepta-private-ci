@@ -1,0 +1,147 @@
+{
+  "any_model_training_or_evaluation": false,
+  "checks": [
+    {
+      "maximum_float32_difference": 0,
+      "name": "integer_area_reference_and1000_row_chunk_boundary",
+      "passed": true,
+      "scalar_reference_images": 12
+    },
+    {
+      "fixture_only_identity": {
+        "array_identity": "a28d663d81d4c453858f0f5415dd8ae528a6a66990a1bc7ff4d5567f4e2a21a9",
+        "compressed_bytes": 7926,
+        "compressed_sha256": "93d33715dce66455751a0923ddefcf2f24aa852c3348a28968294fb19e19fdfe",
+        "decompressed_bytes": 9424,
+        "decompressed_sha256": "8de5d63e3b3360a9fc049a081c4e41e27fba0f57ea3ba11855611f5ce3cc2789",
+        "published_md5_verified": true
+      },
+      "invalid_cases": 6,
+      "name": "idx_exact_eof_shape_bounds_and_source_identity",
+      "passed": true
+    },
+    {
+      "counts": {
+        "development": {
+          "id_identity": "d93c31ff12be1feb741381d1bc3f70a5bead07153c10ed98f53ce3b33a4b496b",
+          "nominal": 10,
+          "quarantined": 1,
+          "retained": 9,
+          "retained_previously_observed": 0
+        },
+        "fit": {
+          "id_identity": "7d75786b473f445f1844d762e041f81fd29c068288129f3f4ae389ee9162f0b6",
+          "nominal": 80,
+          "quarantined": 4,
+          "retained": 76,
+          "retained_previously_observed": 1
+        },
+        "sealed": {
+          "id_identity": "adf61b8e2e6bb6350db57f4dda7003f051df2b2773b41c0e042e2a29c0de9fbd",
+          "nominal": 10,
+          "quarantined": 1,
+          "retained": 9,
+          "retained_previously_observed": 0
+        }
+      },
+      "labels_used": false,
+      "name": "independent_pairwise_quarantine_priority_no_refill_and90pct_stop",
+      "passed": true,
+      "quarantined": 6
+    },
+    {
+      "fixture_sigma_identity": "a89f6a610abc8e32283b37fe1c8b320c93dc25245ca8743ea6400c50e87df669",
+      "fixture_x_identity": "5942c751fb2157ac41b86e2c8a636665d21a16dfa2a5d856e1f842cd3f9135e0",
+      "name": "paired_order_cycle_balance_and_batch_resume_invariant_corruption",
+      "new_order_identity": "8d98a70896b90fbc9c0d9c4370bbb7b5dd4eeeb28894c5a709fda0b6dd306986",
+      "old_visits": 50000,
+      "passed": true
+    },
+    {
+      "all_training_inputs_synthetic": true,
+      "name": "complete_training_schema_and_sealed_exclusion_package",
+      "package_identity": {
+        "bytes": 12523581,
+        "sha256": "4f70e4b0f7abf959caffc7d302d440a65c2358d37874295daf60f20964291a47"
+      },
+      "passed": true,
+      "synthetic_role_counts": [
+        1078,
+        45000,
+        4500
+      ]
+    },
+    {
+      "name": "closed_gate_prevents_download_and_output_creation",
+      "passed": true
+    },
+    {
+      "name": "actual_old5620_raw_clean_identity_and_three_F32_checkpoints",
+      "new_mnist_train_images_or_labels_read": false,
+      "old_evaluation_label_arrays_read": false,
+      "old_records": {
+        "historical_confirmation": {
+          "clean_identity": "3542b51b8e2c9194b9a43c012737f85c04e46faada4e0f434de4aeab1a124017",
+          "evaluation_labels_accessed": false,
+          "file": {
+            "bytes": 838145,
+            "sha256": "b1bbee8aee9037d44af2e2453114779b51fef793dbfbfd6a5579130fcd92f9aa"
+          },
+          "raw_identity": "6a49e02be5ae7dbc84cee0fcf116187066f186b2c8573195483ca9338cdddb16",
+          "rows": 3823
+        },
+        "historical_test": {
+          "clean_identity": "e93fb610dc376b18bcd8bc95417cacae8b35c72c329dac730733f2eff3a540c9",
+          "evaluation_labels_accessed": false,
+          "file": {
+            "bytes": 15535,
+            "sha256": "db01b75891df567b4b074e06beff3ca26fae4ac356a47614c26c33d1f66dbf73"
+          },
+          "raw_identity": "8bf8fde912b010e37a62f733486539072ef94533d17de7e41e0d0ef685be8dc3",
+          "rows": 360
+        },
+        "historical_validation": {
+          "clean_identity": "6afa86f75d6dbb9753e54eb1a7785223307d2994024af4e31dcde70496055939",
+          "evaluation_labels_accessed": false,
+          "file": {
+            "bytes": 15613,
+            "sha256": "dbcc2b795b939b1521b0dd7d5d2b6b4d796614d84129873fac6bdeb57fb49942"
+          },
+          "raw_identity": "a6723ceb09ccf1207a587c846a14af0f36c50fbf1878d32496c4f8bad7ef38ef",
+          "rows": 359
+        },
+        "old_fit": {
+          "clean_identity": "d326c17c4aa8044a00eca0a6a743ddd01363ae0dfeeca0c9e4880819b0e82a99",
+          "evaluation_labels_accessed": false,
+          "file": {
+            "bytes": 211074,
+            "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+          },
+          "raw_identity": "26ca1b017aa41a88184cd4a149032c65bd678ae1b51c14fe95c0e8032988e6d3",
+          "rows": 1078
+        }
+      },
+      "passed": true
+    }
+  ],
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "limits": [
+    "No production ingest executed; real publisher bytes will be checked after source publication.",
+    "Exact duplicate exclusion does not establish writer independence."
+  ],
+  "new_mnist_data_downloaded": false,
+  "passed": true,
+  "schema": "hepta.ndu.capability-input-qualification.v1",
+  "sealed_holdout_used": false,
+  "source_sha256": {
+    "PROTOCOL.json": "c4f835021028a657141e12aad00975369b1eef49b491c3988f65cf611e7d7c1a",
+    "REFERENCE_PINS.json": "db3bbc3c865d3018101c129c9b9c0c68667c1c0ddaddbf9204150fd71b55f9d4",
+    "prepare_inputs.py": "49d718a178965bb4879b40a2a1dd91225d294bc2f89fd752dbd58d9a4de809dd",
+    "qualify_inputs.py": "c9e954a19165c4bd445c2c1c35cd87916f5db9fe4cbd97af050a34e09f80f5ee",
+    "training_inputs.py": "aeeedc789db2ae4177c1d8554d8f0da96ced30eed22b11aaa757d6c3b4aed348"
+  },
+  "wall_seconds": 3.576087096000265
+}

@@ -1,0 +1,86 @@
+{
+  "accepted_steps": 16,
+  "complete_leaves_per_input": 320,
+  "controller_delta_l2": 0.012262718139159069,
+  "created_utc": "2026-12-27T11:22:19.826064+00:00",
+  "environment": {
+    "blas_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "final_recheck_difference": 0.0,
+  "frozen_21_comparison_family_modified": false,
+  "frozen_r2_r3_candidates_modified": false,
+  "frozen_r3_source_sha256": {
+    "PROTOCOL.json": "798b6d4e1b11dc8a128a1157c136cb95a4ba31718a447a741955416a90a41a8b",
+    "execution.py": "6d23026c959ac92394038655d6fa605f64765fff2a54c831a74b01e2a0c07af9",
+    "joint_model.py": "49649caa0901b747f260cdb2858c2ac65325b838f01b2c57843de9c434361d91",
+    "reverse_array.py": "ff91c627651bc98940ec615bda94137deb87ea07e3e6260d1f9f8ecec1951629",
+    "train_joint.py": "fa1b1b25960b7b3a95a700b899c1fd2cdebbe83b096871ce9da15a6258eecdaa"
+  },
+  "generator_delta_l2": 0.08042488193376135,
+  "guarantee_scope": "Recorded fixed-training moments only; no population or global-parameter guarantee",
+  "initial_candidate_sha256": {
+    "joint_expected_net": "3885120e44a8404c5f86f30b51cdffdaa1c07c0cfda39c1d4def8ae9e583c450",
+    "joint_moment": "21df0450b4bf858ded7baf0248d03e12ad940fdfaf2cf756f7783e7b9b661b2f"
+  },
+  "initial_moments": {
+    "joint_expected_net": 0.2227401218490236,
+    "joint_moment": 0.22396717543049544
+  },
+  "initial_root_ce": 0.7508747799856718,
+  "input_identities": {
+    "r3_seal_sha256": "a50a3a5a8bd4225554ddb76f5a4c081650f5ae984dc0fe84da87216543706b5c",
+    "training_array_identities": {
+      "id": "054d1e95ddb014a0918975014a0e652f87d0d0ad147584a8d585e530fbc5591f",
+      "label": "5a80bc7239e7995f4902d679218b301eedbc94df3125f87aff755e60e8aeb458",
+      "target": "d326c17c4aa8044a00eca0a6a743ddd01363ae0dfeeca0c9e4880819b0e82a99",
+      "x": "befdfab7b21f5eca13543150e94af644bdd30d3a23bd2b18f30d5308ca85bf0b"
+    }
+  },
+  "margin": 0.02,
+  "max_rss_platform_units": 90844,
+  "new_evaluation_data_read": false,
+  "original_training_sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+  "process_cpu_seconds_before_seal_write": 18.39736346,
+  "retained_moment": 0.21727888954850352,
+  "retained_parameters_sha256": "9d4c678e6f7c4acee801fe6f32b8c3fb3cf38200c1ceb69c36e0e98fc21a08cf",
+  "retained_root_ce": 0.7632867726592122,
+  "retained_training_law_sha256": "1aa22beaf1c3634e51a998adf2b6441f6c5e8f61b1322041eba2e4ad06111e0c",
+  "root_ce_improvement": 0.012411992673540395,
+  "schema": "hepta.ndu.full-training-monotone.candidate-seal.v1",
+  "seed": 2207,
+  "selected_initial": "joint_expected_net",
+  "selected_initial_moment": 0.2227401218490236,
+  "source_sha256": {
+    "PROTOCOL.json": "00caad405664b0e18b46712e4529c499ad3254260f8446d37e2b8bc45c19de88",
+    "monotone_method.py": "ed7c5b3c76db9055eb79b89956eed3b5e05030bd036d3c8f3ff8b0ec7de71ddd",
+    "train_monotone.py": "a9712272232126184a44214a5b591c34c358ab6af8d62d46121d713b4c9949dd"
+  },
+  "termination": "iteration_budget_exhausted",
+  "training_rows": 1078,
+  "training_summary": {
+    "maximum_mass_error": 5.551115123125783e-16,
+    "mean_conditional_ce": 0.8336049889879714,
+    "mean_net": 0.8566683595391861,
+    "mean_quality": 0.8911525968449233,
+    "mean_selected_linear_macs": 6896.847461147412
+  },
+  "wall_seconds_before_seal_write": 18.542416067999966,
+  "work": {
+    "batch_calls_attempted": 2516,
+    "batch_calls_completed": 2516,
+    "completed_forward_dense_macs": 10535647584,
+    "completed_reverse_dense_macs": 4485307904,
+    "full_gradient_calls": 16,
+    "full_value_calls": 58,
+    "gradient_rows_completed": 17248,
+    "scope": "Completed dense products only; failed-call partial work, nonlinearities, copies, reductions and I/O excluded; attempted calls separately retained",
+    "value_rows_completed": 62524
+  }
+}

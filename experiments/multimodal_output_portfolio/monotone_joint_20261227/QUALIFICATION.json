@@ -1,0 +1,75 @@
+{
+  "all_passed": true,
+  "numpy": "2.3.5",
+  "schema": "hepta.ndu.monotone-independent-qualification.v1",
+  "scope": "Synthetic analytic and negative controls; no original training fitting and no evaluation inputs read",
+  "source_sha256": {
+    "PROTOCOL.json": "00caad405664b0e18b46712e4529c499ad3254260f8446d37e2b8bc45c19de88",
+    "monotone_method.py": "ed7c5b3c76db9055eb79b89956eed3b5e05030bd036d3c8f3ff8b0ec7de71ddd",
+    "qualify_monotone.py": "ad52fec672905ab48029467deb9f6d1af92f7141571eac0fd26f24cdc6dde99d",
+    "train_monotone.py": "a9712272232126184a44214a5b591c34c358ab6af8d62d46121d713b4c9949dd"
+  },
+  "tests": [
+    {
+      "chunk_rows": [
+        32,
+        3
+      ],
+      "gradient_error": 0.0,
+      "passed": true,
+      "rows": 35,
+      "test": "weighted_complete_population",
+      "value_error": 0.0,
+      "work": {
+        "batch_calls_attempted": 4,
+        "batch_calls_completed": 4,
+        "completed_forward_dense_macs": 9245040,
+        "completed_reverse_dense_macs": 9101680,
+        "full_gradient_calls": 1,
+        "full_value_calls": 1,
+        "gradient_rows_completed": 35,
+        "scope": "Completed dense products only; failed-call partial work, nonlinearities, copies, reductions and I/O excluded; attempted calls separately retained",
+        "value_rows_completed": 35
+      },
+      "wrong_equal_batch_weight_value_error": 5.200026782321348
+    },
+    {
+      "accepted_steps": 16,
+      "final_value": 1.0126678935441917,
+      "initial_value": 11.5,
+      "maximum_independent_trial_value_error": 0.0,
+      "passed": true,
+      "status": "iteration_budget_exhausted",
+      "test": "analytic_positive_quadratic",
+      "trial_calls": 69
+    },
+    {
+      "passed": true,
+      "test": "stationary_retention"
+    },
+    {
+      "passed": true,
+      "rejected_trials": 21,
+      "test": "wrong_gradient_negative_control"
+    },
+    {
+      "passed": true,
+      "recorded_failures": 1,
+      "test": "nonfinite_trial_backtracking"
+    },
+    {
+      "accepted_checkpoints": 1,
+      "passed": true,
+      "test": "unexpected_failure_keeps_prior_callbacks"
+    },
+    {
+      "passed": true,
+      "test": "unexpected_trial_failure_keeps_attempt_identity"
+    },
+    {
+      "passed": true,
+      "phase": "source_identity",
+      "test": "driver_pre_science_failure_receipt"
+    }
+  ]
+}

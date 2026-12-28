@@ -1,0 +1,97 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling zeroize v1.9.1
+   Compiling sha2 v0.10.9
+   Compiling der v0.8.2
+   Compiling curve25519-dalek v5.1.0
+   Compiling spki v0.8.1
+   Compiling pkcs8 v0.11.0
+   Compiling codex-hepta-types v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-types)
+   Compiling ed25519 v3.0.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-cognitive-types)
+   Compiling codex-hepta-intuition v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-intuition)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-learning-ledger)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/home/alex/work/ndu-tv-stage1-5ab36e8-84ab/codex-rs/hepta-bellman-operator)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.32s
+────────────
+ Nextest run ID 1cd75c7d-d0ec-4ca3-948c-b9debede9a44 with nextest profile: local
+    Starting 71 tests across 1 binary
+        PASS [   0.004s] ( 1/71) codex-hepta-bellman-operator dataset_bound::tests::verified_inputs_reject_relabelled_duplicates_before_fitting
+        PASS [   0.005s] ( 2/71) codex-hepta-bellman-operator dataset_bound::tests::op_06_world_model_requires_exact_frozen_dataset_evidence
+        PASS [   0.005s] ( 3/71) codex-hepta-bellman-operator joint_action_table::tests::whole_table_rejects_budget_that_each_individual_action_passes
+        PASS [   0.007s] ( 4/71) codex-hepta-bellman-operator joint_entropic_sensitivity::tests::small_risk_limit_survives_scaled_range_underflow
+        PASS [   0.007s] ( 5/71) codex-hepta-bellman-operator joint_entropic_sensitivity::tests::large_risk_and_tiny_mass_do_not_overflow_intermediates
+        PASS [   0.012s] ( 6/71) codex-hepta-bellman-operator joint_action_table::tests::unsupported_second_action_rejects_the_entire_table
+        PASS [   0.006s] ( 7/71) codex-hepta-bellman-operator joint_entropic_sensitivity::tests::exact_boundaries_and_invalid_domains_are_explicit
+        PASS [   0.008s] ( 8/71) codex-hepta-bellman-operator joint_entropic_sensitivity::tests::two_point_laws_attain_the_modulus
+        PASS [   0.007s] ( 9/71) codex-hepta-bellman-operator joint_entropic::tests::synthetic_equal_marginals_with_different_pairings_flip_portfolio_choice_against_stop
+        PASS [   0.013s] (10/71) codex-hepta-bellman-operator joint_action_table::tests::missing_second_continuation_rejects_a_valid_first_estimate
+        PASS [   0.007s] (11/71) codex-hepta-bellman-operator dataset_bound::tests::op_06_tabular_fit_requires_exact_frozen_dataset_evidence
+        PASS [   0.007s] (12/71) codex-hepta-bellman-operator joint_entropic::tests::pairing_changes_risk_and_public_prediction_cannot_mutate_model
+        PASS [   0.014s] (13/71) codex-hepta-bellman-operator joint_entropic::tests::controlled_evaluation_has_the_same_target_and_bounded_work
+        PASS [   0.014s] (14/71) codex-hepta-bellman-operator joint_entropic::tests::numerical_domain_rejects_lost_positive_mass_and_overflow
+        PASS [   0.007s] (15/71) codex-hepta-bellman-operator joint_action_table::tests::input_order_is_preserved_and_changes_table_identity
+        PASS [   0.014s] (16/71) codex-hepta-bellman-operator joint_entropic_sensitivity::tests::bound_covers_all_small_three_point_count_laws
+        PASS [   0.007s] (17/71) codex-hepta-bellman-operator joint_entropic::tests::three_samples_use_exact_counts_not_q32_projection
+        PASS [   0.007s] (18/71) codex-hepta-bellman-operator joint_entropic_sensitivity::tests::improves_the_previous_linear_bound_and_preserves_units
+        PASS [   0.007s] (19/71) codex-hepta-bellman-operator joint_entropic::tests::tilted_weights_match_frozen_continuation_derivatives_with_shared_successors
+        PASS [   0.014s] (20/71) codex-hepta-bellman-operator joint_action_table::tests::cancelled_control_rejects_the_whole_table
+        PASS [   0.015s] (21/71) codex-hepta-bellman-operator joint_entropic::tests::constant_translation_small_eta_and_identity_binding
+        PASS [   0.016s] (22/71) codex-hepta-bellman-operator dataset_bound::tests::verified_joint_fit_preserves_paired_rows_and_receipt_identity
+        PASS [   0.005s] (23/71) codex-hepta-bellman-operator joint_world_model::tests::controlled_fit_honors_cancellation_and_final_group_budget
+        PASS [   0.012s] (24/71) codex-hepta-bellman-operator joint_entropic::tests::target_domain_and_missing_continuation_are_rejected
+        PASS [   0.019s] (25/71) codex-hepta-bellman-operator joint_action_table::tests::complete_table_matches_individual_estimates_and_repeated_identity
+        PASS [   0.006s] (26/71) codex-hepta-bellman-operator learned::tests::direct_predictions_reject_malformed_and_impossible_statistics
+        PASS [   0.008s] (27/71) codex-hepta-bellman-operator joint_world_model::tests::exact_duplicates_merge_with_sources_and_canonical_remainder_ties
+        PASS [   0.006s] (28/71) codex-hepta-bellman-operator learned::tests::direct_prediction_preserves_full_range_and_ties_even_fits
+        PASS [   0.007s] (29/71) codex-hepta-bellman-operator learned::tests::op_05_default_fit_rejects_relabelled_duplicate_evidence
+        PASS [   0.007s] (30/71) codex-hepta-bellman-operator joint_world_model::tests::known_state_action_pairs_do_not_share_atoms_or_dataset_identity
+        PASS [   0.007s] (31/71) codex-hepta-bellman-operator loaded::tests::actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface
+        PASS [   0.007s] (32/71) codex-hepta-bellman-operator learned_strict::tests::op_05_strict_fit_rejects_relabelled_duplicate_evidence
+        PASS [   0.007s] (33/71) codex-hepta-bellman-operator joint_world_model::tests::unsupported_pairs_and_reused_evidence_are_not_new_observations
+        PASS [   0.021s] (34/71) codex-hepta-bellman-operator joint_action_table::tests::action_bounds_reject_empty_duplicates_and_overflow_but_accept_sixty_four
+        PASS [   0.009s] (35/71) codex-hepta-bellman-operator learned::tests::op_05_tabular_operator_fits_complete_grid_deterministically
+        PASS [   0.009s] (36/71) codex-hepta-bellman-operator learned_strict::tests::op_05_controlled_fit_honors_cancellation
+        PASS [   0.009s] (37/71) codex-hepta-bellman-operator learned::tests::op_05_tabular_prediction_is_synthetic_and_domain_bounded
+        PASS [   0.009s] (38/71) codex-hepta-bellman-operator learned::tests::training_identity_commits_executed_sample_threshold
+        PASS [   0.010s] (39/71) codex-hepta-bellman-operator joint_world_model::tests::pairing_survives_when_mean_and_next_state_marginals_are_identical
+        PASS [   0.011s] (40/71) codex-hepta-bellman-operator learned::tests::op_05_tabular_operator_rejects_missing_or_underfilled_cells
+        PASS [   0.006s] (41/71) codex-hepta-bellman-operator loaded::tests::loaded_process_predicts_only_the_host_pinned_candidate
+        PASS [   0.012s] (42/71) codex-hepta-bellman-operator learned_strict::tests::op_05_indexed_prediction_uses_canonical_grid
+        PASS [   0.005s] (43/71) codex-hepta-bellman-operator reference::tests::op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget
+        PASS [   0.013s] (44/71) codex-hepta-bellman-operator loaded::tests::host_pinning_cannot_admit_impossible_sample_statistics
+        PASS [   0.007s] (45/71) codex-hepta-bellman-operator tests::deterministic_and_canonical
+        PASS [   0.008s] (46/71) codex-hepta-bellman-operator reference::tests::reference_receipt_binds_source_evidence_and_equal_output_inputs
+        PASS [   0.008s] (47/71) codex-hepta-bellman-operator reference::tests::op_01_tabular_reference_produces_exact_targets_and_gaps
+        PASS [   0.008s] (48/71) codex-hepta-bellman-operator reference::tests::sensor_separation_tracks_all_prior_selected_points
+        PASS [   0.008s] (49/71) codex-hepta-bellman-operator reference::tests::sensor_geometry_rounds_coverage_and_mesh_ratio_conservatively
+        PASS [   0.009s] (50/71) codex-hepta-bellman-operator reference::tests::op_01_farthest_point_sensor_core_is_deterministic
+        PASS [   0.008s] (51/71) codex-hepta-bellman-operator reference::tests::op_02_applicability_rejects_degenerate_diffusion
+        PASS [   0.006s] (52/71) codex-hepta-bellman-operator tests::duplicate_sample_fails
+        PASS [   0.006s] (53/71) codex-hepta-bellman-operator tests::invalid_gamma_fails_closed
+        PASS [   0.006s] (54/71) codex-hepta-bellman-operator tests::terminal_transition_has_no_bootstrap
+        PASS [   0.006s] (55/71) codex-hepta-bellman-operator tests::target_builder_uses_signed_nearest_ties_even_like_reference
+        PASS [   0.014s] (56/71) codex-hepta-bellman-operator loaded::tests::distinct_process_load_changes_prediction_and_rolls_back_without_retraining
+        PASS [   0.017s] (57/71) codex-hepta-bellman-operator joint_world_model::tests::joint_support_cap_rejects_instead_of_coarsening_same_next_state
+        PASS [   0.006s] (58/71) codex-hepta-bellman-operator world_model::tests::op_04_prediction_is_synthetic_and_unsupported_pairs_abstain
+        PASS [   0.005s] (59/71) codex-hepta-bellman-operator work_control::tests::operation_budget_is_enforced
+        PASS [   0.009s] (60/71) codex-hepta-bellman-operator reference::tests::sensor_manifest_binds_unselected_candidate_coordinates
+        PASS [   0.013s] (61/71) codex-hepta-bellman-operator loaded::tests::invalid_statistics_grid_and_authority_cannot_be_encoded
+        PASS [   0.005s] (62/71) codex-hepta-bellman-operator world_model::tests::op_04_world_model_rejects_relabelled_duplicate_evidence
+        PASS [   0.006s] (63/71) codex-hepta-bellman-operator world_model::tests::op_04_transition_model_is_action_conditioned_and_probability_exact
+        PASS [   0.008s] (64/71) codex-hepta-bellman-operator work_control::tests::cancellation_is_monotonic
+        PASS [   0.017s] (65/71) codex-hepta-bellman-operator loaded::tests::independent_pin_and_all_truncations_are_checked
+        PASS [   0.005s] (66/71) codex-hepta-bellman-operator world_model::tests::world_model_rejects_duplicate_samples_and_invalid_outcomes
+        PASS [   0.005s] (67/71) codex-hepta-bellman-operator world_model::tests::world_model_identity_binds_exact_rows_and_is_permutation_invariant
+        PASS [   0.005s] (68/71) codex-hepta-bellman-operator world_model::tests::world_model_predictions_reject_modified_fitted_statistics_and_lineage
+        PASS [   0.009s] (69/71) codex-hepta-bellman-operator world_model::tests::world_model_prediction_checks_resource_caps_before_integrity_work
+        PASS [   0.049s] (70/71) codex-hepta-bellman-operator authenticated::tests::op_02_signed_regularity_binds_evaluator_identity_and_exact_assessment
+        PASS [   0.057s] (71/71) codex-hepta-bellman-operator authenticated::tests::op_02_signed_applicability_requires_authenticated_independent_evaluator
+────────────
+     Summary [   0.058s] 71 tests run: 71 passed, 0 skipped

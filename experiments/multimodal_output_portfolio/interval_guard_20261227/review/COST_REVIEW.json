@@ -1,0 +1,95 @@
+{
+  "adoption_wall_ns": null,
+  "attributed_operations": [
+    {
+      "context_id": "ctx-5b505a3096f2405190a42ce2f480a81f",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-e84a3d42ebec586e991b39a499dd5ef458aab70ca1eaf4e5915e734f520f0744",
+      "sequence": 5756,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "62945992"
+    },
+    {
+      "context_id": "ctx-5b505a3096f2405190a42ce2f480a81f",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-1f8499c74424a6bd883c414ab917050c9d720eb6a3604ca90809c081dea5dcf1",
+      "sequence": 5757,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "107855821"
+    },
+    {
+      "context_id": "ctx-5b505a3096f2405190a42ce2f480a81f",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-b96c8662652c97dcd291d084982fdf2a13f9cc8f8d5e7fa8b7e312cfa4b94a66",
+      "sequence": 5759,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "251623621"
+    },
+    {
+      "context_id": "ctx-5b505a3096f2405190a42ce2f480a81f",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-e21f12200bbe8e1d3d39984e72f3d2b03ea511de2b032e454bc1dd31aa354375",
+      "sequence": 5761,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "933166030"
+    }
+  ],
+  "attributed_pre_evaluation_wall_ns": "1355591464",
+  "attributed_pre_evaluation_wall_seconds": "1.355591464",
+  "context": {
+    "id": "ctx-5b505a3096f2405190a42ce2f480a81f",
+    "sha256": "4cad966a92c8a5d8a3543577652452f3064a4c82a62124f30fd752e879494d1c"
+  },
+  "entries": {
+    "other_context": 0,
+    "target_context": 4,
+    "total": 4536,
+    "unattributed_context_null": 4532
+  },
+  "external_costs": {
+    "discovery_wall_ns": null,
+    "model_tokens": null,
+    "model_wall_ns": null
+  },
+  "external_costs_complete": false,
+  "full_search_cost_complete": false,
+  "future_execution_count": "0",
+  "integer_arithmetic": "Python arbitrary-precision int on original decimal strings; no JS number round trip",
+  "native_child_not_added_again_to_evaluation_total": true,
+  "net_optimization_benefit_proved": false,
+  "reported_evaluation_wall_ns_through_report": "11473554057",
+  "reported_native_child_wall_ns": "7750274225",
+  "schema": "hepta.ndu.independent-hia-cost-review.v1",
+  "scope": "Read-only source-linked cost attribution for this guard context; no new HIA/native execution, no whole-model cost claim. Unscoped operations are not reassigned by adjacency.",
+  "source_files": {
+    "build_receipt.json": {
+      "bytes": 8341,
+      "sha256": "42dde828b20a0436dce190fef621a429992abb1b923267a3f0ad773a32b64e06"
+    },
+    "cost.json": {
+      "bytes": 1005339,
+      "sha256": "6612025c5e7d903365952c6a0d82ff7f538aab62e1dcc4355113630592e35aad"
+    },
+    "evaluation.json": {
+      "bytes": 2142,
+      "sha256": "b96487f191065bdb04b7051a1e4d8fe9d83513071962746cc67a8a0cb1b3f9cf"
+    }
+  },
+  "unattributed_wall_ns_not_charged_to_guard": "470560877171"
+}

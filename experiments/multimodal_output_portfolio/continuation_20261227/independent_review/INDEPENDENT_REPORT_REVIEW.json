@@ -1,0 +1,1618 @@
+{
+  "actual_baseline_streams_differ_between_studies": true,
+  "arithmetic_max_absolute_errors": {
+    "contrast": 3.9794556538907955e-15,
+    "diagnostic_mean": 3.469446951953614e-18,
+    "root_ce": 3.2075037070811163e-15,
+    "summary_actual_mean": 1.8189894035458565e-12
+  },
+  "conditional_iid_certifications": 0,
+  "conditional_iid_family": {
+    "alpha": 0.05,
+    "comparison_count": 21,
+    "iid_assumption_established": false,
+    "r2_comparisons": 12,
+    "r3_comparisons": 9
+  },
+  "coverage": {
+    "attempts": 9,
+    "complete_pairs": 30,
+    "diagnostic_groups_independently_recomputed": 546,
+    "manifest_bound_json_files_rechecked": 150,
+    "rows_per_checkpoint_per_study": 10000,
+    "scientific_shards": 60
+  },
+  "descriptive_post_result_observations": {
+    "joint_moment_below_expected_net_for_all_three_seeds": true,
+    "new_inferential_test_or_candidate_selection": false,
+    "static_STOP_root_ce_above_all_four_new_configurations_for_each_seed": true
+  },
+  "limitations": "This review rechecks original collected JSON bytes and independent aggregation arithmetic. Full raw NPZ payload verification ran remotely with the frozen collection audit; complete original archives are being preserved/published separately.",
+  "local_raw_npz_audit_repeated": false,
+  "model_metrics": {
+    "r2": {
+      "direct_all_heads": {
+        "mean_actual_token_accuracy": 0.14493333333333333,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12412740082544534,
+        "mean_expected_linear_macs": 8168.973519406281,
+        "mean_expected_quality": 0.12795307896291597,
+        "mean_fixed_checkpoint_root_ce": 0.023494936750617493,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1409,
+              "mean_actual_net": 0.08340713662837558,
+              "mean_joint_quality": 0.12246382662837557,
+              "mean_selected_linear_macs": 7811.338,
+              "mean_weighted_pixel_mse_all_outputs": 0.12542865658139604,
+              "route_counts": {
+                "I": 29,
+                "IT": 156,
+                "STOP": 4735,
+                "T": 5080,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 78113380,
+              "token_accuracy": 0.1409
+            },
+            "mean_conditional_ce": 0.06238082463078678,
+            "mean_macs": 7805.896075940558,
+            "mean_moment": 0.9528614598428996,
+            "mean_net_utility": 0.08622052901403328,
+            "mean_quality": 0.12525000939373607,
+            "root_ce": 0.024142879284142126,
+            "route_mass": {
+              "I": 0.0030466659595022464,
+              "IT": 0.01519155159727433,
+              "STOP": 0.4746159179117665,
+              "T": 0.507145864531457,
+              "TI": 0.0
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1403,
+              "mean_actual_net": 0.08184509778098548,
+              "mean_joint_quality": 0.12303609378098547,
+              "mean_selected_linear_macs": 8238.1992,
+              "mean_weighted_pixel_mse_all_outputs": 0.12134047710334978,
+              "route_counts": {
+                "I": 223,
+                "IT": 1066,
+                "STOP": 4902,
+                "T": 3809,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 82381992,
+              "token_accuracy": 0.1403
+            },
+            "mean_conditional_ce": 0.06107968054495472,
+            "mean_macs": 8259.965448103834,
+            "mean_moment": 0.958342054635979,
+            "mean_net_utility": 0.08381908373681055,
+            "mean_quality": 0.12511891097732972,
+            "root_ce": 0.021275256985243962,
+            "route_mass": {
+              "I": 0.02148611318704636,
+              "IT": 0.11075567234014505,
+              "STOP": 0.48938379053806563,
+              "T": 0.37837442393474274,
+              "TI": 0.0
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1536,
+              "mean_actual_net": 0.09168279926200595,
+              "mean_joint_quality": 0.13392809326200594,
+              "mean_selected_linear_macs": 8449.0588,
+              "mean_weighted_pixel_mse_all_outputs": 0.12561306879159018,
+              "route_counts": {
+                "I": 394,
+                "IT": 1227,
+                "STOP": 4593,
+                "T": 3786,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 84490588,
+              "token_accuracy": 0.1536
+            },
+            "mean_conditional_ce": 0.0662832609076266,
+            "mean_macs": 8441.05903417445,
+            "mean_moment": 0.9511025884496253,
+            "mean_net_utility": 0.09128502134680982,
+            "mean_quality": 0.1334903165176821,
+            "root_ce": 0.02506667398246639,
+            "route_mass": {
+              "I": 0.03981266891490429,
+              "IT": 0.12264095696709683,
+              "STOP": 0.46185208898313856,
+              "T": 0.3756942851348602,
+              "TI": 0.0
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "direct_root_only": {
+        "mean_actual_token_accuracy": 0.14516666666666667,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12410470187995158,
+        "mean_expected_linear_macs": 8185.985823240172,
+        "mean_expected_quality": 0.1280486288209786,
+        "mean_fixed_checkpoint_root_ce": 0.02346296168770531,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1413,
+              "mean_actual_net": 0.08352540801388895,
+              "mean_joint_quality": 0.12286243801388896,
+              "mean_selected_linear_macs": 7867.406,
+              "mean_weighted_pixel_mse_all_outputs": 0.1253314040744439,
+              "route_counts": {
+                "I": 6,
+                "IT": 305,
+                "STOP": 4789,
+                "T": 4891,
+                "TI": 9
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 78674060,
+              "token_accuracy": 0.1413
+            },
+            "mean_conditional_ce": 0.0622942299690384,
+            "mean_macs": 7861.235743890621,
+            "mean_moment": 0.9532033077324344,
+            "mean_net_utility": 0.08619834947648,
+            "mean_quality": 0.1255045281959331,
+            "root_ce": 0.023963531814415302,
+            "route_mass": {
+              "I": 0.0008542177980000851,
+              "IT": 0.030589324048278677,
+              "STOP": 0.48061762702559696,
+              "T": 0.4873191810042953,
+              "TI": 0.0006196501238289899
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1403,
+              "mean_actual_net": 0.08149056005064959,
+              "mean_joint_quality": 0.12305028005064958,
+              "mean_selected_linear_macs": 8311.944,
+              "mean_weighted_pixel_mse_all_outputs": 0.12129725979718171,
+              "route_counts": {
+                "I": 55,
+                "IT": 1277,
+                "STOP": 4940,
+                "T": 3705,
+                "TI": 23
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 83119440,
+              "token_accuracy": 0.1403
+            },
+            "mean_conditional_ce": 0.06090977330785148,
+            "mean_macs": 8329.918606192912,
+            "mean_moment": 0.9587321882380266,
+            "mean_net_utility": 0.08377723735472625,
+            "mean_quality": 0.12542683038569083,
+            "root_ce": 0.021071752291107308,
+            "route_mass": {
+              "I": 0.005535580884278286,
+              "IT": 0.1317698456068143,
+              "STOP": 0.49514351317746297,
+              "T": 0.3649201924823927,
+              "TI": 0.002630867849051746
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1539,
+              "mean_actual_net": 0.09242520968525479,
+              "mean_joint_quality": 0.1341745256852548,
+              "mean_selected_linear_macs": 8349.8632,
+              "mean_weighted_pixel_mse_all_outputs": 0.1256854417682291,
+              "route_counts": {
+                "I": 33,
+                "IT": 1310,
+                "STOP": 4830,
+                "T": 3826,
+                "TI": 1
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 83498632,
+              "token_accuracy": 0.1539
+            },
+            "mean_conditional_ce": 0.06652723705939925,
+            "mean_macs": 8366.803119636985,
+            "mean_moment": 0.9505569510452103,
+            "mean_net_utility": 0.0913805122831269,
+            "mean_quality": 0.1332145278813118,
+            "root_ce": 0.025353600957593314,
+            "route_mass": {
+              "I": 0.003490471891040079,
+              "IT": 0.13367520666409036,
+              "STOP": 0.4819287837498399,
+              "T": 0.38082738182183534,
+              "TI": 7.81558731943753e-05
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "matched_RN_joint_train": {
+        "mean_actual_token_accuracy": 0.14683333333333334,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.1225871951265242,
+        "mean_expected_linear_macs": 9842.019402515934,
+        "mean_expected_quality": 0.1284254142672648,
+        "mean_fixed_checkpoint_root_ce": 0.015317318095209339,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1442,
+              "mean_actual_net": 0.07659701605871648,
+              "mean_joint_quality": 0.12585800605871647,
+              "mean_selected_linear_macs": 9852.198,
+              "mean_weighted_pixel_mse_all_outputs": 0.12322633688529909,
+              "route_counts": {
+                "I": 494,
+                "IT": 2565,
+                "STOP": 2393,
+                "T": 4547,
+                "TI": 1
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 98521980,
+              "token_accuracy": 0.1442
+            },
+            "mean_conditional_ce": 0.05168557727335201,
+            "mean_macs": 9827.444107473784,
+            "mean_moment": 0.9712480991691066,
+            "mean_net_utility": 0.07736402409270707,
+            "mean_quality": 0.126501244630076,
+            "root_ce": 0.01458666719981996,
+            "route_mass": {
+              "I": 0.04688733190511968,
+              "IT": 0.25565385502057486,
+              "STOP": 0.24425246776473974,
+              "T": 0.4530858615384649,
+              "TI": 0.00012048377110088928
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1426,
+              "mean_actual_net": 0.07635446254255682,
+              "mean_joint_quality": 0.1252374985425568,
+              "mean_selected_linear_macs": 9776.6072,
+              "mean_weighted_pixel_mse_all_outputs": 0.1198954261153799,
+              "route_counts": {
+                "I": 319,
+                "IT": 2467,
+                "STOP": 2402,
+                "T": 4799,
+                "TI": 13
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 97766072,
+              "token_accuracy": 0.1426
+            },
+            "mean_conditional_ce": 0.053033566824067936,
+            "mean_macs": 9757.313144875978,
+            "mean_moment": 0.9715209898086243,
+            "mean_net_utility": 0.07763402418524826,
+            "mean_quality": 0.12642058990962815,
+            "root_ce": 0.01444620241537351,
+            "route_mass": {
+              "I": 0.033022621189979985,
+              "IT": 0.24136869763038163,
+              "STOP": 0.23860298892166218,
+              "T": 0.4857526530983466,
+              "TI": 0.0012530391596297743
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1537,
+              "mean_actual_net": 0.08439362509842632,
+              "mean_joint_quality": 0.1340570610984263,
+              "mean_selected_linear_macs": 9932.6872,
+              "mean_weighted_pixel_mse_all_outputs": 0.12463982237889364,
+              "route_counts": {
+                "I": 263,
+                "IT": 2434,
+                "STOP": 1834,
+                "T": 5467,
+                "TI": 2
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 99326872,
+              "token_accuracy": 0.1537
+            },
+            "mean_conditional_ce": 0.055578092525126944,
+            "mean_macs": 9941.300955198038,
+            "mean_moment": 0.966727938198731,
+            "mean_net_utility": 0.08264790348610003,
+            "mean_quality": 0.13235440826209022,
+            "root_ce": 0.01691908467043455,
+            "route_mass": {
+              "I": 0.027475572163659638,
+              "IT": 0.24469176217618943,
+              "STOP": 0.18339912594827304,
+              "T": 0.5441901797028941,
+              "TI": 0.00024336000898390967
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "original_RN_dynamic": {
+        "mean_actual_token_accuracy": 0.14593333333333333,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12286638803092827,
+        "mean_expected_linear_macs": 9653.19807537714,
+        "mean_expected_quality": 0.12820412155538538,
+        "mean_fixed_checkpoint_root_ce": 0.016094367136859012,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1439,
+              "mean_actual_net": 0.07749051854045345,
+              "mean_joint_quality": 0.12544361854045347,
+              "mean_selected_linear_macs": 9590.62,
+              "mean_weighted_pixel_mse_all_outputs": 0.12371303041202568,
+              "route_counts": {
+                "I": 646,
+                "IT": 2146,
+                "STOP": 2650,
+                "T": 4550,
+                "TI": 8
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 95906200,
+              "token_accuracy": 0.1439
+            },
+            "mean_conditional_ce": 0.05311135357942489,
+            "mean_macs": 9574.516183193908,
+            "mean_moment": 0.9693523910931369,
+            "mean_net_utility": 0.07813941350743028,
+            "mean_quality": 0.12601199442339983,
+            "root_ce": 0.015563534251275157,
+            "route_mass": {
+              "I": 0.06400505702843855,
+              "IT": 0.2152014613698582,
+              "STOP": 0.2701958887108174,
+              "T": 0.44997886810115284,
+              "TI": 0.0006187247897327119
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1409,
+              "mean_actual_net": 0.07563101578339386,
+              "mean_joint_quality": 0.12369170378339386,
+              "mean_selected_linear_macs": 9612.1376,
+              "mean_weighted_pixel_mse_all_outputs": 0.11990645938899105,
+              "route_counts": {
+                "I": 563,
+                "IT": 2038,
+                "STOP": 2392,
+                "T": 4991,
+                "TI": 16
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 96121376,
+              "token_accuracy": 0.1409
+            },
+            "mean_conditional_ce": 0.05339484784361881,
+            "mean_macs": 9638.014095309714,
+            "mean_moment": 0.9709099072806915,
+            "mean_net_utility": 0.07793495933880913,
+            "mean_quality": 0.12612502981535773,
+            "root_ce": 0.014760799217251193,
+            "route_mass": {
+              "I": 0.05648996197591307,
+              "IT": 0.2081001599658344,
+              "STOP": 0.23850413192640155,
+              "T": 0.49488758702859836,
+              "TI": 0.002018159103252622
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1530,
+              "mean_actual_net": 0.08466716094076761,
+              "mean_joint_quality": 0.1334009209407676,
+              "mean_selected_linear_macs": 9746.752,
+              "mean_weighted_pixel_mse_all_outputs": 0.12497967429176811,
+              "route_counts": {
+                "I": 527,
+                "IT": 1938,
+                "STOP": 1792,
+                "T": 5743,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 97467520,
+              "token_accuracy": 0.153
+            },
+            "mean_conditional_ce": 0.05696889935254027,
+            "mean_macs": 9747.063947627796,
+            "mean_moment": 0.9647198449721118,
+            "mean_net_utility": 0.0837400206892596,
+            "mean_quality": 0.13247534042739859,
+            "root_ce": 0.017958767942050688,
+            "route_mass": {
+              "I": 0.053777073230792026,
+              "IT": 0.1931841334934122,
+              "STOP": 0.17887093169447107,
+              "T": 0.5740867272831905,
+              "TI": 8.113429813429552e-05
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "static_I": {
+        "mean_actual_token_accuracy": 0.1408,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.11909345517896626,
+        "mean_expected_linear_macs": 10720.0,
+        "mean_expected_quality": 0.12544628013166326,
+        "mean_fixed_checkpoint_root_ce": 0.00921101833097657,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1334,
+              "mean_actual_net": 0.06338006294619722,
+              "mean_joint_quality": 0.11698006294619723,
+              "mean_selected_linear_macs": 10720.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.1197178312522582,
+              "route_counts": {
+                "I": 10000,
+                "IT": 0,
+                "STOP": 0,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 107200000,
+              "token_accuracy": 0.1334
+            },
+            "mean_conditional_ce": 0.020484631179335057,
+            "mean_macs": 10720.0,
+            "mean_moment": 0.9863795724837272,
+            "mean_net_utility": 0.06730143527151679,
+            "mean_quality": 0.1209014352715168,
+            "root_ce": 0.006857018253650319,
+            "route_mass": {
+              "I": 1.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1364,
+              "mean_actual_net": 0.06682151840200519,
+              "mean_joint_quality": 0.12042151840200517,
+              "mean_selected_linear_macs": 10720.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.11577686862354,
+              "route_counts": {
+                "I": 10000,
+                "IT": 0,
+                "STOP": 0,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 107200000,
+              "token_accuracy": 0.1364
+            },
+            "mean_conditional_ce": 0.022083518008777888,
+            "mean_macs": 10720.0,
+            "mean_moment": 0.9855714792297402,
+            "mean_net_utility": 0.06848512142752461,
+            "mean_quality": 0.12208512142752462,
+            "root_ce": 0.007266812045701831,
+            "route_mass": {
+              "I": 1.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1526,
+              "mean_actual_net": 0.08040486365580132,
+              "mean_joint_quality": 0.13400486365580133,
+              "mean_selected_linear_macs": 10720.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12178566566110059,
+              "route_counts": {
+                "I": 10000,
+                "IT": 0,
+                "STOP": 0,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 107200000,
+              "token_accuracy": 0.1526
+            },
+            "mean_conditional_ce": 0.028739865965690458,
+            "mean_macs": 10720.0,
+            "mean_moment": 0.9733432837716054,
+            "mean_net_utility": 0.07975228369594835,
+            "mean_quality": 0.13335228369594834,
+            "root_ce": 0.01350922469357756,
+            "route_mass": {
+              "I": 1.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "static_IT": {
+        "mean_actual_token_accuracy": 0.14753333333333332,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.11909345517896626,
+        "mean_expected_linear_macs": 13920.0,
+        "mean_expected_quality": 0.12946001315939878,
+        "mean_fixed_checkpoint_root_ce": -0.0045876022928861065,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1444,
+              "mean_actual_net": 0.05703140371548199,
+              "mean_joint_quality": 0.126631403715482,
+              "mean_selected_linear_macs": 13920.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.1197178312522582,
+              "route_counts": {
+                "I": 0,
+                "IT": 10000,
+                "STOP": 0,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 139200000,
+              "token_accuracy": 0.1444
+            },
+            "mean_conditional_ce": 0.0305220580579355,
+            "mean_macs": 13920.0,
+            "mean_moment": 1.0111752469808928,
+            "mean_net_utility": 0.05790386311889646,
+            "mean_quality": 0.12750386311889644,
+            "root_ce": -0.00555663262746147,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 1.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1433,
+              "mean_actual_net": 0.05681590528125297,
+              "mean_joint_quality": 0.126415905281253,
+              "mean_selected_linear_macs": 13920.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.11577686862354,
+              "route_counts": {
+                "I": 0,
+                "IT": 10000,
+                "STOP": 0,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 139200000,
+              "token_accuracy": 0.1433
+            },
+            "mean_conditional_ce": 0.031985952262636404,
+            "mean_macs": 13920.0,
+            "mean_moment": 1.0123470075600767,
+            "mean_net_utility": 0.05733586006063944,
+            "mean_quality": 0.12693586006063945,
+            "root_ce": -0.006135702468441309,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 1.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1549,
+              "mean_actual_net": 0.0660888108106751,
+              "mean_joint_quality": 0.1356888108106751,
+              "mean_selected_linear_macs": 13920.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12178566566110059,
+              "route_counts": {
+                "I": 0,
+                "IT": 10000,
+                "STOP": 0,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 139200000,
+              "token_accuracy": 0.1549
+            },
+            "mean_conditional_ce": 0.036016790967528946,
+            "mean_macs": 13920.0,
+            "mean_moment": 1.004149529118991,
+            "mean_net_utility": 0.06434031629866051,
+            "mean_quality": 0.1339403162986605,
+            "root_ce": -0.002070471782755539,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 1.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "static_STOP": {
+        "mean_actual_token_accuracy": 0.1408,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12470950900061338,
+        "mean_expected_linear_macs": 5792.0,
+        "mean_expected_quality": 0.12450542986895573,
+        "mean_fixed_checkpoint_root_ce": 0.033664888350411586,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1334,
+              "mean_actual_net": 0.087042762127698,
+              "mean_joint_quality": 0.11600276212769801,
+              "mean_selected_linear_macs": 5792.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12557584271987784,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 10000,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 57920000,
+              "token_accuracy": 0.1334
+            },
+            "mean_conditional_ce": 0.044804482615517637,
+            "mean_macs": 5792.0,
+            "mean_moment": 0.9393360819099099,
+            "mean_net_utility": 0.09089894729836419,
+            "mean_quality": 0.11985894729836419,
+            "root_ce": 0.03129097455151219,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 1.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1364,
+              "mean_actual_net": 0.0904819638363643,
+              "mean_joint_quality": 0.11944196383636431,
+              "mean_selected_linear_macs": 5792.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12211288491674577,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 10000,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 57920000,
+              "token_accuracy": 0.1364
+            },
+            "mean_conditional_ce": 0.04643846443984591,
+            "mean_macs": 5792.0,
+            "mean_moment": 0.9385322280996269,
+            "mean_net_utility": 0.09216712550433684,
+            "mean_quality": 0.12112712550433684,
+            "root_ce": 0.03171904176746023,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 1.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1526,
+              "mean_actual_net": 0.10424324582426159,
+              "mean_joint_quality": 0.13320324582426163,
+              "mean_selected_linear_macs": 5792.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12643979936521652,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 10000,
+                "T": 0,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 57920000,
+              "token_accuracy": 0.1526
+            },
+            "mean_conditional_ce": 0.05311544945225306,
+            "mean_macs": 5792.0,
+            "mean_moment": 0.9268446626036774,
+            "mean_net_utility": 0.10357021680416616,
+            "mean_quality": 0.13253021680416616,
+            "root_ce": 0.03798464873226233,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 1.0,
+              "T": 0.0,
+              "TI": 0.0
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "static_T": {
+        "mean_actual_token_accuracy": 0.14616666666666667,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12470950900061338,
+        "mean_expected_linear_macs": 8992.0,
+        "mean_expected_quality": 0.12738236147687088,
+        "mean_fixed_checkpoint_root_ce": 0.01926699265150915,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1438,
+              "mean_actual_net": 0.08002191062282421,
+              "mean_joint_quality": 0.12498191062282424,
+              "mean_selected_linear_macs": 8992.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12557584271987784,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 0,
+                "T": 10000,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 89920000,
+              "token_accuracy": 0.1438
+            },
+            "mean_conditional_ce": 0.054146596206908815,
+            "mean_macs": 8992.0,
+            "mean_moment": 0.9638088640518241,
+            "mean_net_utility": 0.08060668508328415,
+            "mean_quality": 0.12556668508328417,
+            "root_ce": 0.018431138917801338,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 1.0,
+              "TI": 0.0
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1420,
+              "mean_actual_net": 0.07942520795086894,
+              "mean_joint_quality": 0.12438520795086895,
+              "mean_selected_linear_macs": 8992.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12211288491674577,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 0,
+                "T": 10000,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 89920000,
+              "token_accuracy": 0.142
+            },
+            "mean_conditional_ce": 0.05542704911064787,
+            "mean_macs": 8992.0,
+            "mean_moment": 0.9650677284197894,
+            "mean_net_utility": 0.08006183630673717,
+            "mean_quality": 0.1250218363067372,
+            "root_ce": 0.01777849760751095,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 1.0,
+              "TI": 0.0
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1527,
+              "mean_actual_net": 0.08790536959598594,
+              "mean_joint_quality": 0.13286536959598597,
+              "mean_selected_linear_macs": 8992.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12643979936521652,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 0,
+                "T": 10000,
+                "TI": 0
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 89920000,
+              "token_accuracy": 0.1527
+            },
+            "mean_conditional_ce": 0.05903709886251095,
+            "mean_macs": 8992.0,
+            "mean_moment": 0.9577364120593982,
+            "mean_net_utility": 0.0865985630405913,
+            "mean_quality": 0.1315585630405913,
+            "root_ce": 0.02159134142921516,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 1.0,
+              "TI": 0.0
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "static_TI": {
+        "mean_actual_token_accuracy": 0.14616666666666667,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.1193379949987499,
+        "mean_expected_linear_macs": 13920.0,
+        "mean_expected_quality": 0.12833911898517916,
+        "mean_fixed_checkpoint_root_ce": -0.005182864017255185,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1438,
+              "mean_actual_net": 0.05645529674772959,
+              "mean_joint_quality": 0.1260552967477296,
+              "mean_selected_linear_macs": 13920.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12000124074554815,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 0,
+                "T": 0,
+                "TI": 10000
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 139200000,
+              "token_accuracy": 0.1438
+            },
+            "mean_conditional_ce": 0.030113324490107823,
+            "mean_macs": 13920.0,
+            "mean_moment": 1.012050869386197,
+            "mean_net_utility": 0.05706789167792794,
+            "mean_quality": 0.12666789167792794,
+            "root_ce": -0.005989417896932654,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 1.0
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1420,
+              "mean_actual_net": 0.05573525730994544,
+              "mean_joint_quality": 0.12533525730994546,
+              "mean_selected_linear_macs": 13920.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.11606231507551781,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 0,
+                "T": 0,
+                "TI": 10000
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 139200000,
+              "token_accuracy": 0.142
+            },
+            "mean_conditional_ce": 0.03132180997196228,
+            "mean_macs": 13920.0,
+            "mean_moment": 1.013442700271463,
+            "mean_net_utility": 0.056363465789608366,
+            "mean_quality": 0.12596346578960838,
+            "root_ce": -0.006676574412846992,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 1.0
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1527,
+              "mean_actual_net": 0.06410956504189656,
+              "mean_joint_quality": 0.13370956504189657,
+              "mean_selected_linear_macs": 13920.0,
+              "mean_weighted_pixel_mse_all_outputs": 0.12195042917518371,
+              "route_counts": {
+                "I": 0,
+                "IT": 0,
+                "STOP": 0,
+                "T": 0,
+                "TI": 10000
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 139200000,
+              "token_accuracy": 0.1527
+            },
+            "mean_conditional_ce": 0.03486909826419198,
+            "mean_macs": 13920.0,
+            "mean_moment": 1.0057818502294276,
+            "mean_net_utility": 0.0627859994880012,
+            "mean_quality": 0.1323859994880012,
+            "root_ce": -0.0028825997419859085,
+            "route_mass": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.0,
+              "TI": 1.0
+            },
+            "seed": 3301
+          }
+        ]
+      }
+    },
+    "r3": {
+      "initial_soft": {
+        "mean_actual_token_accuracy": 0.14613333333333334,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12166885377915836,
+        "mean_expected_linear_macs": 10925.495953620235,
+        "mean_expected_quality": 0.12859320297499052,
+        "mean_fixed_checkpoint_root_ce": 0.00986569098970746,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1464,
+              "mean_actual_net": 0.07415744642565862,
+              "mean_joint_quality": 0.12794376642565863,
+              "mean_selected_linear_macs": 10757.264,
+              "mean_weighted_pixel_mse_all_outputs": 0.12243822312282648,
+              "route_counts": {
+                "I": 684,
+                "IT": 2939,
+                "STOP": 2296,
+                "T": 2749,
+                "TI": 1332
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 107572640,
+              "token_accuracy": 0.1464
+            },
+            "mean_conditional_ce": 0.04707003963851666,
+            "mean_macs": 10691.893493696125,
+            "mean_moment": 0.9801381995013985,
+            "mean_net_utility": 0.07290536942348055,
+            "mean_quality": 0.12636483689196118,
+            "root_ce": 0.010030848680252284,
+            "route_mass": {
+              "I": 0.06865433770024151,
+              "IT": 0.2818334913305232,
+              "STOP": 0.23168060891432188,
+              "T": 0.28452609081088925,
+              "TI": 0.13330547124402406
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1429,
+              "mean_actual_net": 0.0712772341199188,
+              "mean_joint_quality": 0.1256856981199188,
+              "mean_selected_linear_macs": 10881.6928,
+              "mean_weighted_pixel_mse_all_outputs": 0.118719790559939,
+              "route_counts": {
+                "I": 729,
+                "IT": 2840,
+                "STOP": 1944,
+                "T": 3055,
+                "TI": 1432
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 108816928,
+              "token_accuracy": 0.1429
+            },
+            "mean_conditional_ce": 0.047185727546464905,
+            "mean_macs": 10850.740449139921,
+            "mean_moment": 0.9823223011215412,
+            "mean_net_utility": 0.07229538580405424,
+            "mean_quality": 0.12654908804975384,
+            "root_ce": 0.008917907797508742,
+            "route_mass": {
+              "I": 0.07423675030222786,
+              "IT": 0.2817210932179507,
+              "STOP": 0.19616526898832568,
+              "T": 0.3079655269190351,
+              "TI": 0.13991136057246045
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1491,
+              "mean_actual_net": 0.07402679919538971,
+              "mean_joint_quality": 0.13022766919538972,
+              "mean_selected_linear_macs": 11240.174,
+              "mean_weighted_pixel_mse_all_outputs": 0.12384854765470957,
+              "route_counts": {
+                "I": 564,
+                "IT": 3225,
+                "STOP": 1509,
+                "T": 3161,
+                "TI": 1541
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 112401740,
+              "token_accuracy": 0.1491
+            },
+            "mean_conditional_ce": 0.04933288210715099,
+            "mean_macs": 11233.853918024657,
+            "mean_moment": 0.9789285390042911,
+            "mean_net_utility": 0.0766964143931333,
+            "mean_quality": 0.13286568398325657,
+            "root_ce": 0.010648316491361352,
+            "route_mass": {
+              "I": 0.05516746974425161,
+              "IT": 0.3238281760111034,
+              "STOP": 0.15123249409272893,
+              "T": 0.31762768210202197,
+              "TI": 0.15214417804989414
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "joint_expected_net": {
+        "mean_actual_token_accuracy": 0.1471,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.1261446309861515,
+        "mean_expected_linear_macs": 7734.584529335664,
+        "mean_expected_quality": 0.12803093975158966,
+        "mean_fixed_checkpoint_root_ce": 0.025838876173297293,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1474,
+              "mean_actual_net": 0.08982520472080603,
+              "mean_joint_quality": 0.12837510072080602,
+              "mean_selected_linear_macs": 7709.9792,
+              "mean_weighted_pixel_mse_all_outputs": 0.12734081855634632,
+              "route_counts": {
+                "I": 3,
+                "IT": 152,
+                "STOP": 5036,
+                "T": 4800,
+                "TI": 9
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 77099792,
+              "token_accuracy": 0.1474
+            },
+            "mean_conditional_ce": 0.06879113537000058,
+            "mean_macs": 7693.07368847242,
+            "mean_moment": 0.9487653595359031,
+            "mean_net_utility": 0.08995532852852776,
+            "mean_quality": 0.12842069697088987,
+            "root_ce": 0.026296880584594055,
+            "route_mass": {
+              "I": 0.0004593746387564642,
+              "IT": 0.013563486122707491,
+              "STOP": 0.5061815479822412,
+              "T": 0.47901674835342467,
+              "TI": 0.0007788429028700813
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1452,
+              "mean_actual_net": 0.0883103562533276,
+              "mean_joint_quality": 0.1270328742533276,
+              "mean_selected_linear_macs": 7744.5036,
+              "mean_weighted_pixel_mse_all_outputs": 0.12420766674317038,
+              "route_counts": {
+                "I": 12,
+                "IT": 95,
+                "STOP": 4845,
+                "T": 5043,
+                "TI": 5
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 77445036,
+              "token_accuracy": 0.1452
+            },
+            "mean_conditional_ce": 0.06583054267897967,
+            "mean_macs": 7745.6448117829805,
+            "mean_moment": 0.9518591797911805,
+            "mean_net_utility": 0.0875194349625965,
+            "mean_quality": 0.12624765902151142,
+            "root_ce": 0.024669087759743327,
+            "route_mass": {
+              "I": 0.0006871121720219964,
+              "IT": 0.009532814118873818,
+              "STOP": 0.48460390255167224,
+              "T": 0.5042279868245519,
+              "TI": 0.0009481843328801755
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1487,
+              "mean_actual_net": 0.0902578569118853,
+              "mean_joint_quality": 0.12906978691188528,
+              "mean_selected_linear_macs": 7762.386,
+              "mean_weighted_pixel_mse_all_outputs": 0.1268854076589378,
+              "route_counts": {
+                "I": 31,
+                "IT": 132,
+                "STOP": 4859,
+                "T": 4971,
+                "TI": 7
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 77623860,
+              "token_accuracy": 0.1487
+            },
+            "mean_conditional_ce": 0.06970407599176887,
+            "mean_macs": 7765.03508775159,
+            "mean_moment": 0.9482839271542305,
+            "mean_net_utility": 0.09059928782360978,
+            "mean_quality": 0.12942446326236773,
+            "root_ce": 0.02655066017555451,
+            "route_mass": {
+              "I": 0.0033187317140243823,
+              "IT": 0.012999664839481825,
+              "STOP": 0.4852430913754878,
+              "T": 0.49751721082102635,
+              "TI": 0.0009213012499794677
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "joint_moment": {
+        "mean_actual_token_accuracy": 0.14703333333333335,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12638273704592054,
+        "mean_expected_linear_macs": 7798.977126600508,
+        "mean_expected_quality": 0.12733045997243395,
+        "mean_fixed_checkpoint_root_ce": 0.025154624318902138,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1466,
+              "mean_actual_net": 0.08893625395289571,
+              "mean_joint_quality": 0.1275973579528957,
+              "mean_selected_linear_macs": 7732.2208,
+              "mean_weighted_pixel_mse_all_outputs": 0.12778341504429058,
+              "route_counts": {
+                "I": 10,
+                "IT": 193,
+                "STOP": 5032,
+                "T": 4757,
+                "TI": 8
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 77322208,
+              "token_accuracy": 0.1466
+            },
+            "mean_conditional_ce": 0.06784965649202573,
+            "mean_macs": 7712.517139486951,
+            "mean_moment": 0.9501977710818877,
+            "mean_net_utility": 0.08859807571328297,
+            "mean_quality": 0.12716066141071775,
+            "root_ce": 0.025542567983910042,
+            "route_mass": {
+              "I": 0.0006781941926936651,
+              "IT": 0.01634983407399583,
+              "STOP": 0.5045604432613666,
+              "T": 0.47763581817002915,
+              "TI": 0.0007757103019146456
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1466,
+              "mean_actual_net": 0.0893306490804992,
+              "mean_joint_quality": 0.1283886910804992,
+              "mean_selected_linear_macs": 7811.6084,
+              "mean_weighted_pixel_mse_all_outputs": 0.12347912397771495,
+              "route_counts": {
+                "I": 27,
+                "IT": 170,
+                "STOP": 4763,
+                "T": 5034,
+                "TI": 6
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 78116084,
+              "token_accuracy": 0.1466
+            },
+            "mean_conditional_ce": 0.06500836661939621,
+            "mean_macs": 7817.53820253615,
+            "mean_moment": 0.9529972410227014,
+            "mean_net_utility": 0.08676641374923419,
+            "mean_quality": 0.12585410476191494,
+            "root_ce": 0.02407163518825511,
+            "route_mass": {
+              "I": 0.0025492047915111537,
+              "IT": 0.015954297081681938,
+              "STOP": 0.47348014783568787,
+              "T": 0.5070027771385907,
+              "TI": 0.001013573152528285
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1479,
+              "mean_actual_net": 0.08877172528479649,
+              "mean_joint_quality": 0.12819072128479647,
+              "mean_selected_linear_macs": 7883.7992,
+              "mean_weighted_pixel_mse_all_outputs": 0.12788567211575613,
+              "route_counts": {
+                "I": 93,
+                "IT": 284,
+                "STOP": 4758,
+                "T": 4853,
+                "TI": 12
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 78837992,
+              "token_accuracy": 0.1479
+            },
+            "mean_conditional_ce": 0.068994758926421,
+            "mean_macs": 7866.876037778423,
+            "mean_moment": 0.9496143353814734,
+            "mean_net_utility": 0.08964223355577697,
+            "mean_quality": 0.1289766137446691,
+            "root_ce": 0.025849669784541254,
+            "route_mass": {
+              "I": 0.009020692187749445,
+              "IT": 0.027098328168215696,
+              "STOP": 0.4788139097486602,
+              "T": 0.4838832990683447,
+              "TI": 0.0011837708270298944
+            },
+            "seed": 3301
+          }
+        ]
+      },
+      "original_RN_dynamic_F32": {
+        "mean_actual_token_accuracy": 0.14593333333333333,
+        "mean_actual_weighted_pixel_mse_all_outputs": 0.12280315139220148,
+        "mean_expected_linear_macs": 9653.19807537714,
+        "mean_expected_quality": 0.12820412155538538,
+        "mean_fixed_checkpoint_root_ce": 0.016094367136859012,
+        "per_checkpoint": [
+          {
+            "actual": {
+              "correct_tokens": 1424,
+              "mean_actual_net": 0.07615762598926469,
+              "mean_joint_quality": 0.12412683598926469,
+              "mean_selected_linear_macs": 9593.842,
+              "mean_weighted_pixel_mse_all_outputs": 0.1236771807957949,
+              "route_counts": {
+                "I": 647,
+                "IT": 2187,
+                "STOP": 2699,
+                "T": 4461,
+                "TI": 6
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 95938420,
+              "token_accuracy": 0.1424
+            },
+            "mean_conditional_ce": 0.05311135357942489,
+            "mean_macs": 9574.516183193908,
+            "mean_moment": 0.9693523910931369,
+            "mean_net_utility": 0.07813941350743028,
+            "mean_quality": 0.12601199442339983,
+            "root_ce": 0.015563534251275157,
+            "route_mass": {
+              "I": 0.06400505702843855,
+              "IT": 0.2152014613698582,
+              "STOP": 0.2701958887108174,
+              "T": 0.44997886810115284,
+              "TI": 0.0006187247897327119
+            },
+            "seed": 1103
+          },
+          {
+            "actual": {
+              "correct_tokens": 1417,
+              "mean_actual_net": 0.07604813360266253,
+              "mean_joint_quality": 0.12438263560266252,
+              "mean_selected_linear_macs": 9666.9004,
+              "mean_weighted_pixel_mse_all_outputs": 0.11982542629462486,
+              "route_counts": {
+                "I": 567,
+                "IT": 2130,
+                "STOP": 2373,
+                "T": 4909,
+                "TI": 21
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 96669004,
+              "token_accuracy": 0.1417
+            },
+            "mean_conditional_ce": 0.05339484784361881,
+            "mean_macs": 9638.014095309714,
+            "mean_moment": 0.9709099072806915,
+            "mean_net_utility": 0.07793495933880913,
+            "mean_quality": 0.12612502981535773,
+            "root_ce": 0.014760799217251193,
+            "route_mass": {
+              "I": 0.05648996197591307,
+              "IT": 0.2081001599658344,
+              "STOP": 0.23850413192640155,
+              "T": 0.49488758702859836,
+              "TI": 0.002018159103252622
+            },
+            "seed": 2207
+          },
+          {
+            "actual": {
+              "correct_tokens": 1537,
+              "mean_actual_net": 0.08513756415398896,
+              "mean_joint_quality": 0.13394973415398898,
+              "mean_selected_linear_macs": 9762.434,
+              "mean_weighted_pixel_mse_all_outputs": 0.12490684708618464,
+              "route_counts": {
+                "I": 553,
+                "IT": 1950,
+                "STOP": 1779,
+                "T": 5716,
+                "TI": 2
+              },
+              "rows": 10000,
+              "selected_linear_macs_total": 97624340,
+              "token_accuracy": 0.1537
+            },
+            "mean_conditional_ce": 0.05696889935254027,
+            "mean_macs": 9747.063947627796,
+            "mean_moment": 0.9647198449721118,
+            "mean_net_utility": 0.0837400206892596,
+            "mean_quality": 0.13247534042739859,
+            "root_ce": 0.017958767942050688,
+            "route_mass": {
+              "I": 0.053777073230792026,
+              "IT": 0.1931841334934122,
+              "STOP": 0.17887093169447107,
+              "T": 0.5740867272831905,
+              "TI": 8.113429813429552e-05
+            },
+            "seed": 3301
+          }
+        ]
+      }
+    }
+  },
+  "original_report_zip_files": 438,
+  "original_report_zip_sha256": "d1f9f0c65186ad435e14e52a45dfab28d0b442602f3bbc87523f87681012920d",
+  "passed": true,
+  "registered_primary_contrasts": {
+    "r2": {
+      "direct_all_heads_minus_matched_RN_joint_train": {
+        "conditional_iid_improvement_certified": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.01668718893244637,
+          0.021894893086008088,
+          0.019448478509547645
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          0.007950465513775751,
+          0.008432102121486935
+        ],
+        "iid_assumption_established_for_this_dataset": false,
+        "mean_fixed_checkpoint_ce_difference": 0.008177618655407786,
+        "per_checkpoint_ce_difference": [
+          0.009556212084320738,
+          0.0068290545698698885,
+          0.00814758931203273
+        ]
+      },
+      "direct_all_heads_minus_original_RN_dynamic": {
+        "conditional_iid_improvement_certified": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.01858289700841613,
+          0.022505975613940965,
+          0.021456571736166774
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          0.007193055689853967,
+          0.007634163377196746
+        ],
+        "iid_assumption_established_for_this_dataset": false,
+        "mean_fixed_checkpoint_ce_difference": 0.007400569613759869,
+        "per_checkpoint_ce_difference": [
+          0.008579345032866913,
+          0.006514457767994778,
+          0.007107906040417916
+        ]
+      },
+      "direct_root_only_minus_matched_RN_joint_train": {
+        "conditional_iid_improvement_certified": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.017029036821981258,
+          0.022285026688055744,
+          0.018902841105132753
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          0.007926631061147823,
+          0.008372205226100349
+        ],
+        "iid_assumption_established_for_this_dataset": false,
+        "mean_fixed_checkpoint_ce_difference": 0.008145643592497035,
+        "per_checkpoint_ce_difference": [
+          0.009376864614595781,
+          0.0066255498757352045,
+          0.008434516287160122
+        ]
+      },
+      "direct_root_only_minus_original_RN_dynamic": {
+        "conditional_iid_improvement_certified": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.01892474489795102,
+          0.022896109215988617,
+          0.020910934331751882
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          0.0071611083523800785,
+          0.00758740944980459
+        ],
+        "iid_assumption_established_for_this_dataset": false,
+        "mean_fixed_checkpoint_ce_difference": 0.00736859455084912,
+        "per_checkpoint_ce_difference": [
+          0.008399997563141956,
+          0.0063109530738600945,
+          0.007394833015545308
+        ]
+      }
+    },
+    "r3": {
+      "joint_moment_minus_initial_soft": {
+        "conditional_iid_improvement_bound_negative": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.005133399839142797,
+          0.0057487681598135665,
+          0.005759624635835705
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          0.014786516318110093,
+          0.0158027424648437
+        ],
+        "iid_assumption_established": false,
+        "mean_fixed_checkpoint_ce_difference": 0.01528893332919424,
+        "per_checkpoint_ce_difference": [
+          0.01551171930365732,
+          0.01515372739074647,
+          0.015201353293178933
+        ]
+      },
+      "joint_moment_minus_joint_expected_net": {
+        "conditional_iid_improvement_bound_negative": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.036506239804638144,
+          0.03621188949017428,
+          0.036404236485896385
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          -0.0008390288596535375,
+          -0.0005331543751687733
+        ],
+        "iid_assumption_established": false,
+        "mean_fixed_checkpoint_ce_difference": -0.0006842518543951638,
+        "per_checkpoint_ce_difference": [
+          -0.000754312600683836,
+          -0.0005974525714858257,
+          -0.0007009903910158294
+        ]
+      },
+      "joint_moment_minus_original_RN_dynamic_F32": {
+        "conditional_iid_improvement_bound_negative": [
+          false,
+          false,
+          false
+        ],
+        "conditional_iid_moment_difference_upper_bound": [
+          0.01591920824740444,
+          0.01716116200066326,
+          0.01996831866801503
+        ],
+        "descriptive_paired_row_bootstrap_percentile95": [
+          0.00853776056298888,
+          0.009600366861230749
+        ],
+        "iid_assumption_established": false,
+        "mean_fixed_checkpoint_ce_difference": 0.009060257182043637,
+        "per_checkpoint_ce_difference": [
+          0.009979033732635065,
+          0.009310835971006919,
+          0.007890901842488925
+        ]
+      }
+    }
+  },
+  "remote_raw_npz_audit_passed": true,
+  "schema": "hepta.ndu.independent-collected-report-review.v1",
+  "scientific_sources_modified": false,
+  "scope": "Digit-class token plus 8x8 image only; frozen MNIST finite benchmark, no writer-independent or natural-media generalization claim.",
+  "shared_baseline_exact_law_bitwise_equal": true,
+  "source_sha256": "33d60b23c9abf33632f47faf2a9c84f1c5e26d65723ec439796088de5453db78"
+}

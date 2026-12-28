@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.ndu.r5-cloud-lifecycle-public.v1",
+  "request_id": "ndu-r5-portfolio-qiqian-aa9090-84ab",
+  "provider": "colab",
+  "account": "qiqian",
+  "source_sha256": "1b1dd05b83f154e8055117baad081a71f6a375701e672212d7376f57e13e4696",
+  "state": "COLLECTED",
+  "compute_succeeded": true,
+  "release_phase": "released",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "events": [
+    {
+      "at": "2026-12-27T12:11:44.820138+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-27T12:11:44.939056+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-27T12:11:49.315166+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-27T12:12:03.958117+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-27T12:12:03.972552+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-27T12:12:24.250224+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-27T12:12:24.265471+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-27T12:12:25.089200+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-27T12:12:25.105439+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-27T12:12:25.109278+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-27T12:14:34.274643+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-27T12:14:41.006322+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T12:21:44.033951+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-27T12:21:47.638066+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-27T12:21:47.643421+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-27T12:22:07.077403+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-27T12:22:07.174646+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "artifact_manifest": {
+    "portfolio_artifacts.zip": {
+      "sha256": "44388a5116ba5afc3155923c5edafefa731f7582e90fe4a737dcc46af79da69f",
+      "size": 5571214
+    },
+    "portfolio_receipt.json": {
+      "sha256": "22151b5cb48a9e94c5d07f7d6d336bdb6d74acc1abc099e540a36f9ffc3194c3",
+      "size": 2253
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "7210eae61f5141103ec8d3859c0cc2860e745da03217899801b839bf43de1b09",
+      "size": 168
+    }
+  },
+  "scope": "Task-owned Colab CPU execution; work-file quota is not a measured RAM cap. Scientific wall/CPU are in the original portfolio_receipt.json."
+}

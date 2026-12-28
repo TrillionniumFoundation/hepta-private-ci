@@ -1,0 +1,50 @@
+{
+  "benchmark_data_parsed": false,
+  "checks": {
+    "incompressible_schema_full_json_log_allowances_fit": true,
+    "log_budget_stops_process_without_truncating_emitted_bytes": true,
+    "nonzero_logs_intact": true,
+    "owned_timeout_retains_logs": true,
+    "per_array_header_expansion_allowance_verified": true,
+    "predata_failure_keeps_receipt_and_zip": true
+  },
+  "details": {
+    "container_probe": {
+      "budget": {
+        "all_child_logs_allowance": 2621440,
+        "all_scientific_diagnostic_and_provenance_json_allowance": 2097152,
+        "artifact_limit_bytes": 33554432,
+        "npy_npz_headers_and_deflate_expansion": 663552,
+        "outer_zip_headers_and_terminal_receipt_reserve": 131072,
+        "raw_array_bytes": 27121280,
+        "total_bound_bytes": 32634496
+      },
+      "maximum_deflate_expansion_per_array": 690,
+      "maximum_npy_header_bytes": 128,
+      "outer_zip_bytes_with_full_metadata_and_log_allowances": 31788716,
+      "receipt_bytes": 503,
+      "source": "Incompressible synthetic bytes using frozen array dtypes/shapes; no model/data-quality result"
+    },
+    "log_stop": {
+      "exit_code": 137,
+      "log_bytes": {
+        "stderr": 0,
+        "stdout": 135168
+      },
+      "logs_truncated": false,
+      "stderr": "logs/noisy.stderr.log",
+      "stdout": "logs/noisy.stdout.log",
+      "termination_reason": "log_budget_stop",
+      "wall_seconds": 0.060936576999665704
+    }
+  },
+  "network_called": false,
+  "passed": true,
+  "schema": "hepta.ndu.paired-worker-qualification.v1",
+  "source_sha256": {
+    "PAIRED_ARTIFACT_ARRAY_BUDGET.json": "b672c6b06a743d2afa9a378b08a8d61de87ae0bec33f6f1daca8269f76fe6c12",
+    "build_paired_evaluation_workers.py": "b410fc678ddc19de70ba7c8e26b9ccc6d426508bde17c38b449142f00c94a98c",
+    "paired_evaluation_worker_template.py": "1e9012df699b39f633d8435fd1ab51e29f9b151879b25d75b4a3af380569579b",
+    "qualify_paired_worker.py": "fbed9c1a843c7f91fceb74636189a10fb43e04157d0b20f32572cd16b2fec92c"
+  }
+}

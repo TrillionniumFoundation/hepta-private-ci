@@ -1,0 +1,88 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "valid_mock_output",
+      "exit_code": 0,
+      "mock_child_calls": 1,
+      "passed": true
+    },
+    {
+      "case": "checksum_rejection_before_science",
+      "exit_code": 1,
+      "mock_child_calls": 0,
+      "passed": true
+    },
+    {
+      "case": "child_failure_keeps_partial",
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "passed": true
+    },
+    {
+      "case": "child_timeout_keeps_logs",
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "passed": true
+    },
+    {
+      "case": "wrong_training_ids_rejected",
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "passed": true
+    },
+    {
+      "case": "worsening_moment_rejected",
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "passed": true
+    },
+    {
+      "case": "mutated_input_rejected",
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "passed": true
+    },
+    {
+      "case": "bounded_child_normal",
+      "exit_code": 0,
+      "log_bytes": {
+        "stderr": 14,
+        "stdout": 14
+      },
+      "logs_truncated": false,
+      "passed": true,
+      "scientific_execution": false,
+      "termination_reason": null
+    },
+    {
+      "case": "bounded_child_timeout",
+      "exit_code": 124,
+      "log_bytes": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_truncated": false,
+      "passed": true,
+      "scientific_execution": false,
+      "termination_reason": "wall_timeout"
+    },
+    {
+      "case": "bounded_child_log_stop",
+      "exit_code": 137,
+      "log_bytes": {
+        "stderr": 0,
+        "stdout": 135168
+      },
+      "logs_truncated": false,
+      "passed": true,
+      "scientific_execution": false,
+      "termination_reason": "log_budget_stop"
+    }
+  ],
+  "qualifier_sha256": "3689ea6a1d33e223e63e8f796902d220b7c7221b3ae948dbea10547ef95bd499",
+  "schema": "hepta.ndu.monotone-worker.isolated-qualification.v1",
+  "scope": "All downloads and scientific subprocesses replaced by synthetic fixtures. Three additional real child processes exercise only print/sleep/log-burst termination. No training, original data read or evaluation executed.",
+  "template_sha256": "43b69d7bdc4529d3d2865f048970d1289bc1a51968eefca526e9aead01ebdf87",
+  "temporary_fixtures_removed": true
+}

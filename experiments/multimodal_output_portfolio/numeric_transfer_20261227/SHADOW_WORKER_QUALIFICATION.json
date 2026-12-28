@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.shadow-worker.isolated-qualification.v1",
+  "passed": true,
+  "cases": [
+    {
+      "case": "valid_mock_output",
+      "passed": true,
+      "exit_code": 0,
+      "mock_child_calls": 1,
+      "partial_artifact_collected": true
+    },
+    {
+      "case": "checksum_rejection_before_science",
+      "passed": true,
+      "exit_code": 1,
+      "mock_child_calls": 0,
+      "partial_artifact_collected": true
+    },
+    {
+      "case": "child_failure_keeps_partial",
+      "passed": true,
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "partial_artifact_collected": true
+    },
+    {
+      "case": "child_timeout_keeps_logs",
+      "passed": true,
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "partial_artifact_collected": true
+    },
+    {
+      "case": "wrong_ids_rejected",
+      "passed": true,
+      "exit_code": 1,
+      "mock_child_calls": 1,
+      "partial_artifact_collected": true
+    }
+  ],
+  "template_sha256": "5877b02c127b3b2e484275012edda12c0a642cee7bd59fc432a1ab0b4bdd97d3",
+  "qualifier_sha256": "52deda87cfd5bee62a42c8538cce371e9c3a565c3656813ab0abc3941ac3e873",
+  "scope": "All network and scientific subprocess calls mocked; fixtures removed. No actual R3 diagnostic/training or MNIST evaluation executed."
+}

@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "arrays": 17,
+      "both_package_upper_bytes": 21993142,
+      "header_and_compressBound_bytes": 21854902,
+      "name": "all_arrays_and_lossless_NPZ_package_bound",
+      "note": "1024 bytes per NPY header and ZIP member,65536 bytes per role manifest,7 outer entries; raw deflate has no more framing than zlib compressBound.",
+      "passed": true,
+      "raw_array_bytes": 21813216,
+      "registered_package_bound": 22000000,
+      "zlib_version": "1.4"
+    },
+    {
+      "actual60000_record_bytes": 27420231,
+      "actual6000_record_bytes": 2742231,
+      "earlier_over_limit_suspicion_was_not_confirmed": true,
+      "extra_top_level_count_reserve": 2048,
+      "maximum_record_fixture": {
+        "id": 59999,
+        "matches": [
+          {
+            "key": "raw",
+            "reference": {
+              "id": 9999,
+              "source": "historical_confirmation"
+            }
+          },
+          {
+            "key": "canonical",
+            "reference": {
+              "id": 9999,
+              "source": "historical_confirmation"
+            }
+          }
+        ],
+        "reason": "sealed_matches_previously_observed_pixels",
+        "role": "sealed"
+      },
+      "name": "all60000_records_without_compression_assumption",
+      "passed": true,
+      "retention_failure_has_no_role_packages": true
+    },
+    {
+      "cases": [
+        {
+          "artifact_bytes": 27420607,
+          "case": "retention_rejected_all60000",
+          "compression": "ZIP_STORED",
+          "crc_and_all_original_bytes_preserved": true,
+          "original_quarantine_bytes": 27420231,
+          "receipt_bytes": 553
+        },
+        {
+          "artifact_bytes": 24742914,
+          "case": "partial_second_package",
+          "compression": "ZIP_STORED",
+          "crc_and_all_original_bytes_preserved": true,
+          "original_quarantine_bytes": 2742231,
+          "receipt_bytes": 547
+        }
+      ],
+      "name": "complete_raw_failure_artifact_recovery",
+      "passed": true
+    },
+    {
+      "child_started": false,
+      "name": "closed_gate_worker_preserves_complete_failure_without_new_data",
+      "network_called": false,
+      "passed": true
+    },
+    {
+      "name": "role_archive_manifest_CRC_and_extra_sealed_member_rejection",
+      "passed": true,
+      "wrapper_does_not_parse_sealed_array_values": true
+    },
+    {
+      "files": 11,
+      "name": "published41d37_scientific_sources_and_old_draft_unchanged",
+      "passed": true
+    }
+  ],
+  "model_training_or_sealed_evaluation": false,
+  "new_data_downloaded": false,
+  "passed": true,
+  "resource_bounds": {
+    "retention_failure_bytes": 28286432,
+    "runtime_artifact_bytes": 33554432,
+    "success_and_packaging_failure_bytes": 25536432
+  },
+  "schema": "hepta.ndu.capability-ingest-worker-qualification.v1",
+  "scope": "Synthetic failure/package/byte-bound qualification; actual scientific ingest still requires the published source+gate.",
+  "source_sha256": {
+    "build_ingest_worker.py": "988b7cc6d062127faed1a6e4f9ec9e2719e339b45fee5576db9fa10df49ab16f",
+    "ingest_worker_template.py": "6e3dadedd0e3fb7bc7e48dbc912eeba315551f459b8e23841169b4195aa053ef",
+    "qualify_ingest_worker.py": "ee03a024cccf4eb92151855d31e1910343535dcb3571722e5e6aff031c35781f"
+  },
+  "wall_seconds": 3.7184082489984576
+}

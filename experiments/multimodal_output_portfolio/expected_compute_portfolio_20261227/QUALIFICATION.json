@@ -1,0 +1,768 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "kink_shadow_price_interval",
+      "passed": true,
+      "solution": {
+        "CE_budget_left_derivative": 0.5,
+        "CE_budget_right_derivative": 0.1,
+        "budget": {
+          "denominator": "1",
+          "float": 1.0,
+          "numerator": "1"
+        },
+        "budget_is_active": true,
+        "budget_slack": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_multiplier": {
+          "denominator": "10",
+          "float": 0.1,
+          "numerator": "1"
+        },
+        "dual_optimal_interval": {
+          "lower": {
+            "denominator": "10",
+            "float": 0.1,
+            "numerator": "1"
+          },
+          "upper": {
+            "denominator": "2",
+            "float": 0.5,
+            "numerator": "1"
+          }
+        },
+        "dual_value": {
+          "denominator": "2",
+          "float": 0.5,
+          "numerator": "1"
+        },
+        "eta": 2.0,
+        "expected_compute": {
+          "denominator": "1",
+          "float": 1.0,
+          "numerator": "1"
+        },
+        "left_derivative_domain_note": "Within feasible domain",
+        "minimum_candidate_compute": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "objective_moment": {
+          "denominator": "2",
+          "float": 0.5,
+          "numerator": "1"
+        },
+        "optimality_proof": {
+          "coefficient_domain": "Exact rationals supplied to this finite candidate LP",
+          "complementarity_residual": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "enumerated_vertices": 3,
+          "primal_dual_gap": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "reduced_costs": {
+            "a": {
+              "denominator": "5",
+              "float": 0.4,
+              "numerator": "2"
+            },
+            "b": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "c": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            }
+          }
+        },
+        "root_ce": 0.34657359027997264,
+        "scope": "Fixed candidate class and fixed input-population coefficients only; expected selected-policy dense MAC excludes selector/dispatch overhead",
+        "status": "optimal",
+        "support_size": 1,
+        "weights": [
+          {
+            "name": "b",
+            "weight": {
+              "denominator": "1",
+              "float": 1.0,
+              "numerator": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "minimum_compute_boundary",
+      "passed": true,
+      "solution": {
+        "CE_budget_left_derivative": null,
+        "CE_budget_right_derivative": 0.25,
+        "budget": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "budget_is_active": true,
+        "budget_slack": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_multiplier": {
+          "denominator": "2",
+          "float": 0.5,
+          "numerator": "1"
+        },
+        "dual_optimal_interval": {
+          "lower": {
+            "denominator": "2",
+            "float": 0.5,
+            "numerator": "1"
+          },
+          "upper": null
+        },
+        "dual_value": {
+          "denominator": "1",
+          "float": 1.0,
+          "numerator": "1"
+        },
+        "eta": 2.0,
+        "expected_compute": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "left_derivative_domain_note": "Outside feasible budget domain",
+        "minimum_candidate_compute": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "objective_moment": {
+          "denominator": "1",
+          "float": 1.0,
+          "numerator": "1"
+        },
+        "optimality_proof": {
+          "coefficient_domain": "Exact rationals supplied to this finite candidate LP",
+          "complementarity_residual": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "enumerated_vertices": 1,
+          "primal_dual_gap": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "reduced_costs": {
+            "a": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "b": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "c": {
+              "denominator": "5",
+              "float": 0.4,
+              "numerator": "2"
+            }
+          }
+        },
+        "root_ce": -0.0,
+        "scope": "Fixed candidate class and fixed input-population coefficients only; expected selected-policy dense MAC excludes selector/dispatch overhead",
+        "status": "optimal",
+        "support_size": 1,
+        "weights": [
+          {
+            "name": "a",
+            "weight": {
+              "denominator": "1",
+              "float": 1.0,
+              "numerator": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "non_dominated_interior_mixture",
+      "passed": true,
+      "solution": {
+        "CE_budget_left_derivative": 0.11111111111111112,
+        "CE_budget_right_derivative": 0.11111111111111112,
+        "budget": {
+          "denominator": "2",
+          "float": 1.5,
+          "numerator": "3"
+        },
+        "budget_is_active": true,
+        "budget_slack": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_multiplier": {
+          "denominator": "10",
+          "float": 0.1,
+          "numerator": "1"
+        },
+        "dual_optimal_interval": {
+          "lower": {
+            "denominator": "10",
+            "float": 0.1,
+            "numerator": "1"
+          },
+          "upper": {
+            "denominator": "10",
+            "float": 0.1,
+            "numerator": "1"
+          }
+        },
+        "dual_value": {
+          "denominator": "20",
+          "float": 0.45,
+          "numerator": "9"
+        },
+        "eta": 2.0,
+        "expected_compute": {
+          "denominator": "2",
+          "float": 1.5,
+          "numerator": "3"
+        },
+        "left_derivative_domain_note": "Within feasible domain",
+        "minimum_candidate_compute": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "objective_moment": {
+          "denominator": "20",
+          "float": 0.45,
+          "numerator": "9"
+        },
+        "optimality_proof": {
+          "coefficient_domain": "Exact rationals supplied to this finite candidate LP",
+          "complementarity_residual": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "enumerated_vertices": 4,
+          "primal_dual_gap": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "reduced_costs": {
+            "a": {
+              "denominator": "5",
+              "float": 0.4,
+              "numerator": "2"
+            },
+            "b": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "c": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            }
+          }
+        },
+        "root_ce": 0.3992538481088858,
+        "scope": "Fixed candidate class and fixed input-population coefficients only; expected selected-policy dense MAC excludes selector/dispatch overhead",
+        "status": "optimal",
+        "support_size": 2,
+        "weights": [
+          {
+            "name": "b",
+            "weight": {
+              "denominator": "2",
+              "float": 0.5,
+              "numerator": "1"
+            }
+          },
+          {
+            "name": "c",
+            "weight": {
+              "denominator": "2",
+              "float": 0.5,
+              "numerator": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "nonbinding_budget",
+      "passed": true,
+      "solution": {
+        "CE_budget_left_derivative": 0.0,
+        "CE_budget_right_derivative": 0.0,
+        "budget": {
+          "denominator": "1",
+          "float": 4.0,
+          "numerator": "4"
+        },
+        "budget_is_active": false,
+        "budget_slack": {
+          "denominator": "1",
+          "float": 2.0,
+          "numerator": "2"
+        },
+        "dual_multiplier": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_optimal_interval": {
+          "lower": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "upper": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          }
+        },
+        "dual_value": {
+          "denominator": "5",
+          "float": 0.4,
+          "numerator": "2"
+        },
+        "eta": 2.0,
+        "expected_compute": {
+          "denominator": "1",
+          "float": 2.0,
+          "numerator": "2"
+        },
+        "left_derivative_domain_note": "Within feasible domain",
+        "minimum_candidate_compute": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "objective_moment": {
+          "denominator": "5",
+          "float": 0.4,
+          "numerator": "2"
+        },
+        "optimality_proof": {
+          "coefficient_domain": "Exact rationals supplied to this finite candidate LP",
+          "complementarity_residual": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "enumerated_vertices": 3,
+          "primal_dual_gap": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "reduced_costs": {
+            "a": {
+              "denominator": "5",
+              "float": 0.6,
+              "numerator": "3"
+            },
+            "b": {
+              "denominator": "10",
+              "float": 0.1,
+              "numerator": "1"
+            },
+            "c": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            }
+          }
+        },
+        "root_ce": 0.4581453659370775,
+        "scope": "Fixed candidate class and fixed input-population coefficients only; expected selected-policy dense MAC excludes selector/dispatch overhead",
+        "status": "optimal",
+        "support_size": 1,
+        "weights": [
+          {
+            "name": "c",
+            "weight": {
+              "denominator": "1",
+              "float": 1.0,
+              "numerator": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "equal_cost_duplicate_and_dominated",
+      "passed": true,
+      "solution": {
+        "CE_budget_left_derivative": null,
+        "CE_budget_right_derivative": 0.0,
+        "budget": {
+          "denominator": "1",
+          "float": 3.0,
+          "numerator": "3"
+        },
+        "budget_is_active": true,
+        "budget_slack": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_multiplier": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_optimal_interval": {
+          "lower": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "upper": null
+        },
+        "dual_value": {
+          "denominator": "2",
+          "float": 0.5,
+          "numerator": "1"
+        },
+        "eta": 2.0,
+        "expected_compute": {
+          "denominator": "1",
+          "float": 3.0,
+          "numerator": "3"
+        },
+        "left_derivative_domain_note": "Outside feasible budget domain",
+        "minimum_candidate_compute": {
+          "denominator": "1",
+          "float": 3.0,
+          "numerator": "3"
+        },
+        "objective_moment": {
+          "denominator": "2",
+          "float": 0.5,
+          "numerator": "1"
+        },
+        "optimality_proof": {
+          "coefficient_domain": "Exact rationals supplied to this finite candidate LP",
+          "complementarity_residual": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "enumerated_vertices": 3,
+          "primal_dual_gap": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "reduced_costs": {
+            "dominated": {
+              "denominator": "4",
+              "float": 0.25,
+              "numerator": "1"
+            },
+            "duplicate_a": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "duplicate_b": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            }
+          }
+        },
+        "root_ce": 0.34657359027997264,
+        "scope": "Fixed candidate class and fixed input-population coefficients only; expected selected-policy dense MAC excludes selector/dispatch overhead",
+        "status": "optimal",
+        "support_size": 1,
+        "weights": [
+          {
+            "name": "duplicate_a",
+            "weight": {
+              "denominator": "1",
+              "float": 1.0,
+              "numerator": "1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "collinear_optimal_face",
+      "passed": true,
+      "solution": {
+        "CE_budget_left_derivative": 0.2,
+        "CE_budget_right_derivative": 0.2,
+        "budget": {
+          "denominator": "2",
+          "float": 1.5,
+          "numerator": "3"
+        },
+        "budget_is_active": true,
+        "budget_slack": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "dual_multiplier": {
+          "denominator": "4",
+          "float": 0.25,
+          "numerator": "1"
+        },
+        "dual_optimal_interval": {
+          "lower": {
+            "denominator": "4",
+            "float": 0.25,
+            "numerator": "1"
+          },
+          "upper": {
+            "denominator": "4",
+            "float": 0.25,
+            "numerator": "1"
+          }
+        },
+        "dual_value": {
+          "denominator": "8",
+          "float": 0.625,
+          "numerator": "5"
+        },
+        "eta": 2.0,
+        "expected_compute": {
+          "denominator": "2",
+          "float": 1.5,
+          "numerator": "3"
+        },
+        "left_derivative_domain_note": "Within feasible domain",
+        "minimum_candidate_compute": {
+          "denominator": "1",
+          "float": 0.0,
+          "numerator": "0"
+        },
+        "objective_moment": {
+          "denominator": "8",
+          "float": 0.625,
+          "numerator": "5"
+        },
+        "optimality_proof": {
+          "coefficient_domain": "Exact rationals supplied to this finite candidate LP",
+          "complementarity_residual": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "enumerated_vertices": 4,
+          "primal_dual_gap": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "reduced_costs": {
+            "a": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "b": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            },
+            "c": {
+              "denominator": "1",
+              "float": 0.0,
+              "numerator": "0"
+            }
+          }
+        },
+        "root_ce": 0.2350018146228678,
+        "scope": "Fixed candidate class and fixed input-population coefficients only; expected selected-policy dense MAC excludes selector/dispatch overhead",
+        "status": "optimal",
+        "support_size": 2,
+        "weights": [
+          {
+            "name": "a",
+            "weight": {
+              "denominator": "4",
+              "float": 0.25,
+              "numerator": "1"
+            }
+          },
+          {
+            "name": "c",
+            "weight": {
+              "denominator": "4",
+              "float": 0.75,
+              "numerator": "3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case": "all_budgets_infeasible",
+      "passed": true,
+      "results": [
+        {
+          "budget": {
+            "denominator": "1",
+            "float": -1.0,
+            "numerator": "-1"
+          },
+          "minimum_candidate_compute": {
+            "denominator": "1",
+            "float": 4.0,
+            "numerator": "4"
+          },
+          "reason": "Budget is below every candidate's fixed-population expected compute",
+          "status": "infeasible",
+          "support_size": 0,
+          "weights": []
+        },
+        {
+          "budget": {
+            "denominator": "1",
+            "float": 0.0,
+            "numerator": "0"
+          },
+          "minimum_candidate_compute": {
+            "denominator": "1",
+            "float": 4.0,
+            "numerator": "4"
+          },
+          "reason": "Budget is below every candidate's fixed-population expected compute",
+          "status": "infeasible",
+          "support_size": 0,
+          "weights": []
+        },
+        {
+          "budget": {
+            "denominator": "1",
+            "float": 1.0,
+            "numerator": "1"
+          },
+          "minimum_candidate_compute": {
+            "denominator": "1",
+            "float": 4.0,
+            "numerator": "4"
+          },
+          "reason": "Budget is below every candidate's fixed-population expected compute",
+          "status": "infeasible",
+          "support_size": 0,
+          "weights": []
+        },
+        {
+          "budget": {
+            "denominator": "1",
+            "float": 2.0,
+            "numerator": "2"
+          },
+          "minimum_candidate_compute": {
+            "denominator": "1",
+            "float": 4.0,
+            "numerator": "4"
+          },
+          "reason": "Budget is below every candidate's fixed-population expected compute",
+          "status": "infeasible",
+          "support_size": 0,
+          "weights": []
+        },
+        {
+          "budget": {
+            "denominator": "1",
+            "float": 3.0,
+            "numerator": "3"
+          },
+          "minimum_candidate_compute": {
+            "denominator": "1",
+            "float": 4.0,
+            "numerator": "4"
+          },
+          "reason": "Budget is below every candidate's fixed-population expected compute",
+          "status": "infeasible",
+          "support_size": 0,
+          "weights": []
+        }
+      ]
+    },
+    {
+      "case": "eta_and_budget_domain",
+      "passed": true
+    },
+    {
+      "LP_cases": 1296,
+      "case": "independent_dual_breakpoint_sweep",
+      "fixture_seed": 2026122708,
+      "infeasible_cases": 233,
+      "passed": true,
+      "two_policy_optima": 268
+    },
+    {
+      "case": "exact_nonuniform_integer_lottery_and_whole_output_dispatch",
+      "passed": true,
+      "recorded_rejections": 1,
+      "selected_policies": [
+        "cheap",
+        "cheap",
+        "costly"
+      ],
+      "uniform_domain": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "budget": 1,
+      "case": "expected_budget_is_not_path_budget",
+      "mean_cost": 1,
+      "passed": true,
+      "paths_exceeding_budget": 1,
+      "selected_deterministic_component_costs": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "case": "runner_missing_input_receipt_before_science",
+      "passed": true
+    }
+  ],
+  "schema": "hepta.expected-compute-portfolio.synthetic-qualification.v1",
+  "scope": "Synthetic rational and dispatch controls only; no candidate law coefficients or original/evaluation inputs read.",
+  "source_sha256": {
+    "PROTOCOL.json": "073d2c6bf5e9b9a0afbc1926f552d08d06c2135677bdf15ac8a4f18d6774ea45",
+    "portfolio_method.py": "48102962100b9122eae3f9ddf411218ff6e3f999adc528539d1a1cda0ef26c7e",
+    "qualify_portfolio.py": "5e3a5f2a36fc0079a52c71fd827cc1b8e5fa64e87e6ae853712eb989f59e792d",
+    "run_training_portfolio.py": "4c384ec07df1413d3101d1183a87e35f50528cc4b9f24f6abc3c23f86c3a1614"
+  }
+}

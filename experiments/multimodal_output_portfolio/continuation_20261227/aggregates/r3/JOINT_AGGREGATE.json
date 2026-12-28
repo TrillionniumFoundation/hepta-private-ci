@@ -1,0 +1,119 @@
+{
+  "checkpoint_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "conditional_iid_family": {
+    "alpha": 0.05,
+    "comparison_count": 21,
+    "iid_assumption_established": false,
+    "r2_comparisons": 12,
+    "r3_comparisons": 9
+  },
+  "contrasts": {
+    "joint_moment_minus_initial_soft": {
+      "conditional_iid_improvement_bound_negative": [
+        false,
+        false,
+        false
+      ],
+      "conditional_iid_moment_difference_upper_bound": [
+        0.005133399839142797,
+        0.0057487681598135665,
+        0.005759624635835705
+      ],
+      "descriptive_paired_row_bootstrap_percentile95": [
+        0.014786516318110093,
+        0.0158027424648437
+      ],
+      "iid_assumption_established": false,
+      "mean_fixed_checkpoint_ce_difference": 0.01528893332919424,
+      "per_checkpoint_ce_difference": [
+        0.01551171930365732,
+        0.01515372739074647,
+        0.015201353293178933
+      ]
+    },
+    "joint_moment_minus_joint_expected_net": {
+      "conditional_iid_improvement_bound_negative": [
+        false,
+        false,
+        false
+      ],
+      "conditional_iid_moment_difference_upper_bound": [
+        0.036506239804638144,
+        0.03621188949017428,
+        0.036404236485896385
+      ],
+      "descriptive_paired_row_bootstrap_percentile95": [
+        -0.0008390288596535375,
+        -0.0005331543751687733
+      ],
+      "iid_assumption_established": false,
+      "mean_fixed_checkpoint_ce_difference": -0.0006842518543951638,
+      "per_checkpoint_ce_difference": [
+        -0.000754312600683836,
+        -0.0005974525714858257,
+        -0.0007009903910158294
+      ]
+    },
+    "joint_moment_minus_original_RN_dynamic_F32": {
+      "conditional_iid_improvement_bound_negative": [
+        false,
+        false,
+        false
+      ],
+      "conditional_iid_moment_difference_upper_bound": [
+        0.01591920824740444,
+        0.01716116200066326,
+        0.01996831866801503
+      ],
+      "descriptive_paired_row_bootstrap_percentile95": [
+        0.00853776056298888,
+        0.009600366861230749
+      ],
+      "iid_assumption_established": false,
+      "mean_fixed_checkpoint_ce_difference": 0.009060257182043637,
+      "per_checkpoint_ce_difference": [
+        0.009979033732635065,
+        0.009310835971006919,
+        0.007890901842488925
+      ]
+    }
+  },
+  "dataset": "mnist_test",
+  "exact_benchmark_ce": [
+    [
+      0.025542567983910452,
+      0.026296880584594288,
+      0.010030848680253132,
+      0.015563534251275386
+    ],
+    [
+      0.024071635188256682,
+      0.024669087759742508,
+      0.008917907797510212,
+      0.014760799217249763
+    ],
+    [
+      0.025849669784539266,
+      0.026550660175555095,
+      0.010648316491360332,
+      0.01795876794205034
+    ]
+  ],
+  "interpretation": "Complete finite benchmark. Bootstrap intervals are descriptive, not simultaneous coverage. Hoeffding calculations assume IID rows and the declared bounded quality; handwriting writer independence is not established.",
+  "rows_per_checkpoint": 10000,
+  "source_sha256": {
+    "SOURCE_PINS.json": "feecabf520c309068b040066e4f046b5530d436fdd348f39542a2a24d4e67527",
+    "evaluate_joint.py": "2e8772434b8a810d85e0f18d82062f8cfc8c71aa6bde58153686b62f76f98c31",
+    "scalar_reference.py": "b1e9a81b21632c4ef35844685d04bd5c4de89306716acb51a62322c1c3f6bd76"
+  },
+  "strategies": [
+    "joint_moment",
+    "joint_expected_net",
+    "initial_soft",
+    "original_RN_dynamic_F32"
+  ]
+}

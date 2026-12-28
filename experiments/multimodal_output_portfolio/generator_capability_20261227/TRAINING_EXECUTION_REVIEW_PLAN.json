@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.ndu.capability-training-independent-review-plan.v1",
+  "status": "plan_before_real_training",
+  "does_not_authorize_new_data_download": true,
+  "checks": [
+    "Verify each worker receives only the exact four-file TRAINING_INPUTS archive plus its pinned original F32 checkpoint; sealed and curator/source directories are absent.",
+    "For every seed and trained arm require8 complete epochs,50000 visits each,390 full128-row batches plus one80-row tail per epoch,3128 total Adam steps; no dropped or padded tail.",
+    "Recompute the helper epoch indices and corruption stream identities at selected first/middle/final visits; new arms and all checkpoints share the prescribed order/noise, and resume uses the original global visit offset.",
+    "Independently check initial plus8 complete epoch-end development records; each reported mean is weighted by actual row counts. Candidate is the earliest strictly minimal finite full-development loss, never a sealed metric or partial epoch.",
+    "Audit all12 final candidate instances: S0 equals exact F32-toF64 originals, S_probe only permits the170 token-head parameters, S_old/S_encoder only permit4826 encoder/token parameters, and every frozen tensor is bytewise unchanged.",
+    "Resume records must preserve parameters, Adam first/second moments, global bias-correction step, epoch, visit offset, best candidate and prior development history; the next update cannot repeat or omit a registered batch.",
+    "Inject a nonfinite update and an interrupted run on synthetic data: preserve failure/checkpoint evidence, write no successful candidate seal, and never silently select the initial model as a completed failed arm.",
+    "The all-candidate publication gate requires complete source/data/checkpoint identities and all12 qualified candidates before any sealed evaluation. An unsuccessful arm remains a reported failure and cannot be removed from the registered comparison.",
+    "At eventual evaluation compare the exact10-token STOP law to an independent literal enumeration, verify rootCE is log after averaging moments, and retain actual token/image outputs with5792 linear MACs plus separately reported non-MAC work."
+  ],
+  "already_covered_elsewhere": "The theory reviewer is qualifying all4826 analytic gradient coordinates, Adam, the80-row tail and scalar10-law. This plan focuses on execution logs, data isolation, resumption and candidate-seal integrity.",
+  "new_mnist_read_for_this_plan": false
+}

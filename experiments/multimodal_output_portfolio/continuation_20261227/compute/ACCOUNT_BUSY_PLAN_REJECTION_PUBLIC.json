@@ -1,0 +1,56 @@
+{
+  "content": {
+    "existing_runtime_adopted": false,
+    "plan_job_id": "1a2b6fcbfa1-d253-3cbe4",
+    "request_id": "ndu-r2-net-train-1103-277bc4-84ab",
+    "response": {
+      "error": {
+        "code": "NO_READY_ACCOUNT",
+        "details": {
+          "evaluation": {
+            "automatic_account_rotation": false,
+            "candidates": [
+              {
+                "account": "tomas",
+                "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+                "active_runtime_count": 1,
+                "allocation_blockers": [],
+                "authenticated": true,
+                "blockers": [
+                  "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+                ],
+                "completed_at": "2026-12-27T10:12:46.976877+00:00",
+                "observed_at": "2026-12-27T10:12:27.995649+00:00",
+                "profile_binding_ready": true,
+                "provider": "colab",
+                "ready": false,
+                "resource": {
+                  "accelerator": "cpu",
+                  "eligibility_evidence": "public_runtime_specs_eligible_true",
+                  "eligible": true
+                }
+              }
+            ],
+            "elapsed_seconds": 18.982,
+            "observed_at": "2026-12-27T10:12:46.977103+00:00",
+            "quota_is_allocation_guarantee": false,
+            "schema": "hepta-compute-evaluation-v1"
+          }
+        }
+      },
+      "ok": false
+    },
+    "schema": "hepta.ndu.r2.account-race-observation.v1",
+    "scientific_execute_called": false,
+    "source_git_commit": "277bc4187d18008498b11e3df8ff4458b1024699",
+    "worker_bytes": 36567,
+    "worker_sha256": "545aae2fe0f7618f3ee656bc8819b8f46267d4ccdcbea7137aec45d5dd9159c4"
+  },
+  "original_file_name": "ACCOUNT_BUSY_PLAN_REJECTION.json",
+  "original_sha256": "ed6f1065390e1568d230ded8ff2160534f36a38ac41eb0a78851ac536691f30b",
+  "projection": {
+    "changed_json_pointers": [],
+    "note": "Original digest binds original receipt bytes, not this public JSON wrapper. Only listed paths/account identifier were replaced; original files are unchanged."
+  },
+  "schema": "hepta.ndu.compute-evidence-public-projection.v1"
+}

@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_interval_guard
+exports(choose)
+fn choose(l0:u64,u0:u64,l1:u64,u1:u64,l2:u64,u2:u64) -> (u8) effects(trap) entry(entry)
+block entry(l0:u64,u0:u64,l1:u64,u1:u64,l2:u64,u2:u64)
+  valid0:bool = compare.le(l0,u0)
+  valid1:bool = compare.le(l1,u1)
+  valid2:bool = compare.le(l2,u2)
+  valid01:bool = bool.and(valid0,valid1)
+  valid:bool = bool.and(valid01,valid2)
+  branch valid decision(l0,u1,u2) invalid()
+block decision(base_lower:u64,first_upper:u64,second_upper:u64)
+  eligible1:bool = compare.lt(first_upper,base_lower)
+  eligible2:bool = compare.lt(second_upper,base_lower)
+  first_preferred:bool = compare.le(first_upper,second_upper)
+  second_ineligible:bool = bool.not(eligible2)
+  first_preferred_or_only:bool = bool.or(first_preferred,second_ineligible)
+  take_first:bool = bool.and(eligible1,first_preferred_or_only)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  two:u8 = const() {"value":2}
+  second_or_base:u8 = select(eligible2,two,zero)
+  selected:u8 = select(take_first,one,second_or_base)
+  ret(selected)
+block invalid()
+  trap bounds
+end

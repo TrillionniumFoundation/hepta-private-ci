@@ -1,0 +1,35 @@
+{
+  "bytes": 240128,
+  "data_downloaded": false,
+  "dataset": "MNIST official train split, nominal 60000 rows",
+  "deduplication": "Predeclared blinded quarantine before training; final eligible rows may decrease, never refill from outcome inspection.",
+  "images_or_labels_read": false,
+  "not_a_writer_disjointness_claim": true,
+  "numpy_version": "2.3.5",
+  "permutation_file": "mnist_train_row_order.npy",
+  "registered_as_published_protocol": false,
+  "rng": "PCG64",
+  "roles": {
+    "development": {
+      "nominal_rows": 5000,
+      "permutation_start": 50000,
+      "permutation_stop": 55000,
+      "row_ids_sha256": "f66fe6bc6b188bfb28ed0df4e287f1507f54721def4a878f405d25ce0ca3ead4"
+    },
+    "fit": {
+      "nominal_rows": 50000,
+      "permutation_start": 0,
+      "permutation_stop": 50000,
+      "row_ids_sha256": "acacba78501a679d6157176cbfd92982ed67bea65ec91cca5015f2e48d68567a"
+    },
+    "sealed": {
+      "nominal_rows": 5000,
+      "permutation_start": 55000,
+      "permutation_stop": 60000,
+      "row_ids_sha256": "161acdb6d873b5f42963877fd2351b92cd3ace3c465704c96f59a0cfc22a67ce"
+    }
+  },
+  "schema": "hepta.ndu.data-independent-train-pool-split-draft.v1",
+  "seed": 2026122711,
+  "sha256": "1f08218eb483a888d5b072f1651d6968f3b31ca6acb9ee94274bfacfaaf2a382"
+}

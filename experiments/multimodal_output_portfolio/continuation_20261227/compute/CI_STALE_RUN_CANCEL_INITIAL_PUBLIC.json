@@ -1,0 +1,52 @@
+{
+  "content": {
+    "authorized_scope": "Only stale own-branch cef464 source; no new-source or other-thread run cancelled",
+    "force_cancel_used": false,
+    "job_id": "1a2b6f80045-d253-3cb1e",
+    "latest_verified_state": "queued after acknowledged normal cancellation; not claimed terminal",
+    "normal_cancel_submitted": true,
+    "operator_host": "pocket4",
+    "records": [
+      {
+        "phase": "before",
+        "state": {
+          "conclusion": null,
+          "head_branch": "research/ndu-output-control-20261227-84ab",
+          "head_sha": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+          "id": 52084141607,
+          "run_attempt": 1,
+          "status": "queued"
+        }
+      },
+      {
+        "phase": "normal_cancel",
+        "returncode": 0,
+        "started_unix": 1798366040.1765912,
+        "stderr": "",
+        "stdout": "\u2713 Request to cancel workflow 52084141607 submitted.\n"
+      },
+      {
+        "phase": "after",
+        "state": {
+          "conclusion": null,
+          "head_branch": "research/ndu-output-control-20261227-84ab",
+          "head_sha": "cef464c359e62e6c2ca8cd261a208b352bc2a317",
+          "id": 52084141607,
+          "run_attempt": 1,
+          "status": "queued"
+        }
+      }
+    ],
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "required_gate_changed": false,
+    "run_id": 52084141607,
+    "schema": "hepta.ndu.r2.ci-stale-run-cancellation.v1"
+  },
+  "original_file_name": "CI_STALE_RUN_CANCEL_INITIAL.json",
+  "original_sha256": "f72ad236134416811f6718fa2e4d18a5b4a9547e326834a88164980b4d2ea59c",
+  "projection": {
+    "changed_json_pointers": [],
+    "note": "Original digest binds original receipt bytes, not this public JSON wrapper. Only listed paths/account identifier were replaced; original files are unchanged."
+  },
+  "schema": "hepta.ndu.compute-evidence-public-projection.v1"
+}

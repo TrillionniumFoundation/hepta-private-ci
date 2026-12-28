@@ -1,0 +1,115 @@
+{
+  "all_passed": true,
+  "bounded_run_child": "Copied unchanged from independently qualified R4 v2 helper; synthetic tests replace only this child boundary",
+  "complete_artifact_budget": {
+    "audit_npz_headers_and_deflate_expansion": 39936,
+    "audit_npz_raw_arrays": 1517568,
+    "complete_audit_traces": 20447232,
+    "complete_child_logs": 327680,
+    "incremental_image_stream": 1277952,
+    "other_json_sources_provenance_and_exceptions": 2097152,
+    "outer_stored_zip_headers_and_terminal_receipt_reserve": 131072,
+    "profile_artifact_limit_bytes": 33554432,
+    "solutions_and_incremental_solutions": 2555904,
+    "total_bound_bytes": 28394496
+  },
+  "groups": [
+    {
+      "artifact_bytes": 2916979,
+      "case": "complete",
+      "child_calls": 1,
+      "failed_phase": null,
+      "partial_member_count": 14,
+      "passed": true,
+      "status": "complete"
+    },
+    {
+      "artifact_bytes": 17344,
+      "case": "checksum_rejection",
+      "child_calls": 0,
+      "failed_phase": "materialize_and_verify_all_frozen_inputs",
+      "partial_member_count": 5,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 16464,
+      "case": "domain_rejection",
+      "child_calls": 0,
+      "failed_phase": "qualify_coefficient_resource_domain",
+      "partial_member_count": 5,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 16490,
+      "case": "child_failure",
+      "child_calls": 1,
+      "failed_phase": "run_original_training_fixed_portfolio_study",
+      "partial_member_count": 8,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 16490,
+      "case": "timeout",
+      "child_calls": 1,
+      "failed_phase": "run_original_training_fixed_portfolio_study",
+      "partial_member_count": 8,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 2917933,
+      "case": "wrong_ids",
+      "child_calls": 1,
+      "failed_phase": "verify_full_output_and_immutable_inputs",
+      "partial_member_count": 15,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 2915361,
+      "case": "missing_budget",
+      "child_calls": 1,
+      "failed_phase": "verify_full_output_and_immutable_inputs",
+      "partial_member_count": 15,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 2917989,
+      "case": "bad_image_stream",
+      "child_calls": 1,
+      "failed_phase": "verify_full_output_and_immutable_inputs",
+      "partial_member_count": 15,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 2918141,
+      "case": "input_mutation",
+      "child_calls": 1,
+      "failed_phase": "verify_full_output_and_immutable_inputs",
+      "partial_member_count": 15,
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "artifact_bytes": 2918014,
+      "case": "bad_scope",
+      "child_calls": 1,
+      "failed_phase": "verify_full_output_and_immutable_inputs",
+      "partial_member_count": 15,
+      "passed": true,
+      "status": "failed"
+    }
+  ],
+  "network_requests": 0,
+  "qualifier_sha256": "a667d2be622c3e5feecce87f102478b5d5fe23a509b15d5144986a659f36f5d2",
+  "real_data_or_parameters_read": false,
+  "real_scientific_executions": 0,
+  "schema": "hepta.ndu.portfolio-worker-qualification.v1",
+  "scope": "Isolated synthetic integration and failure preservation, not a real portfolio result or performance claim",
+  "template_sha256": "c619bf7f2bd90975d24cba6b41240d8b7f0bef057dd0a8e7f269f4df41ffb347"
+}
