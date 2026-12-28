@@ -10,6 +10,15 @@ use crate::MemoryRevisionDraft;
 use crate::MemoryVerification;
 use crate::SourceDraft;
 
+/// Retain one owned in-memory connection while using the centralized SQLite shim.
+/// Closing the empty pool after detaching leaves only the original fixture connection.
+pub(crate) async fn sqlite_connection_for_testing() -> Result<sqlx::SqliteConnection, sqlx::Error> {
+    let pool = codex_state::SqliteConfig::open_in_memory_pool_for_testing().await?;
+    let connection = pool.acquire().await?.detach();
+    pool.close().await;
+    Ok(connection)
+}
+
 pub(crate) fn agent_id(suffix: u8) -> AgentId {
     AgentId::parse(format!("00000000-0000-4000-8000-{suffix:012x}")).expect("valid agent id")
 }
