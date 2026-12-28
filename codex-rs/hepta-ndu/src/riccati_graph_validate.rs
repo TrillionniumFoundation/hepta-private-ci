@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use codex_hepta_bellman_operator::WorkControlV1;
+use crate::episode_work_meter::WorkMeter;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -13,6 +13,7 @@ use super::RiccatiGraphNodeKindV1;
 use super::RiccatiGraphV1;
 use super::riccati_graph_profile_digest_v1;
 use super::solve::charge;
+use super::solve::meter_error;
 use crate::RICCATI_COUNTED_MAX_ATOMS_V1;
 use crate::RICCATI_COUNTED_MAX_SAMPLES_V1;
 use crate::RICCATI_MAX_CLOCK_V1;
@@ -22,17 +23,17 @@ const Q: i64 = 1_i64 << 32;
 
 pub(super) fn check(
     graph: &RiccatiGraphV1,
-    control: &WorkControlV1,
+    meter: &mut dyn WorkMeter,
     work: &mut u64,
 ) -> Result<(Digest32, usize), RiccatiGraphErrorV1> {
-    charge(control, work, /*units*/ 1)?;
+    charge(meter, work, /*units*/ 1)?;
     if graph.nodes.is_empty() || graph.nodes.len() > RICCATI_GRAPH_MAX_NODES_V1 {
         return Err(RiccatiGraphErrorV1::Shape);
     }
     let (mut rows, mut edges, mut samples) = (0_usize, 0_usize, 0_u64);
     // Shape limits precede allocation, hashing, prediction, or any cloned source.
     for node in &graph.nodes {
-        charge(control, work, /*units*/ 1)?;
+        charge(meter, work, /*units*/ 1)?;
         if let RiccatiGraphNodeKindV1::Decision {
             legal_catalog,
             actions,
@@ -67,7 +68,7 @@ pub(super) fn check(
         }
     }
     charge(
-        control,
+        meter,
         work,
         (1024 + std::mem::size_of::<Option<super::RiccatiGraphNodeResultV1>>() as u64)
             * graph.nodes.len() as u64
@@ -98,9 +99,7 @@ pub(super) fn check(
     reachable[0] = true;
     let mut points = BTreeSet::new();
     for (index, node) in graph.nodes.iter().enumerate() {
-        control
-            .checkpoint(*work)
-            .map_err(RiccatiGraphErrorV1::Work)?;
+        meter.checkpoint(*work).map_err(meter_error)?;
         if !reachable[index] {
             return Err(RiccatiGraphErrorV1::Unreachable);
         }
@@ -209,9 +208,7 @@ pub(super) fn check(
             }
         }
     }
-    control
-        .checkpoint(*work)
-        .map_err(RiccatiGraphErrorV1::Work)?;
+    meter.checkpoint(*work).map_err(meter_error)?;
     Ok((Digest32::of_bytes(&bytes), rows))
 }
 
