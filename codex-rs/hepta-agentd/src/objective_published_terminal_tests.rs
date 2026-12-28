@@ -226,6 +226,7 @@ async fn observe(
     case: super::Case,
     (label, answer): (FixedQ32, Option<Digest32>),
 ) -> Captured {
+    super::sample::account("label");
     let censored = case == super::Case::Censored;
     let identity = state.identity();
     let run = id(&attached.run_id);
@@ -263,6 +264,7 @@ async fn observe(
     assert!(terminal.terminal_observed);
     let fleet = codex_hepta_paths::HeptaFleetRoot::parse(identity.fleet_root.clone()).unwrap();
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000031").unwrap();
+    super::sample::account("dispatched");
     let memory_owner = Arc::new(
         CognitiveStore::open(&fleet.layout().agent(&owner_id))
             .await
@@ -321,6 +323,7 @@ async fn observe(
         .await
         .expect("explicit fixture Replay grant");
 
+    super::sample::account("memory");
     let replay = crate::AgentdSharedReplayHostV1::new(
         Arc::clone(&memory_owner),
         grant.consumer.clone(),
@@ -491,6 +494,7 @@ async fn observe(
         original.decision.candidate_ids,
         [id("action.read"), id("abstain")]
     );
+    super::sample::account("observed");
     let capture = crate::NativeTerminalCaptureAcknowledgementV1 {
         binding: bound,
         intent,

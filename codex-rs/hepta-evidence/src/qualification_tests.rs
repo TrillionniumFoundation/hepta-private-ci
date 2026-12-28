@@ -48,6 +48,12 @@ fn now_ms() -> u64 {
     .expect("u64 millis")
 }
 
+// The last synthetic event must already be observable before the first
+// append. Fast builds can write several receipts in one millisecond.
+fn lineage_start(last_offset_ms: u64) -> u64 {
+    now_ms().checked_sub(last_offset_ms).expect("lineage clock")
+}
+
 fn candidate(tree: char) -> EvidenceCandidateV1 {
     EvidenceCandidateV1 {
         candidate_id: "candidate:kernel-evidence".to_string(),
@@ -551,7 +557,7 @@ async fn evid_03_broken_predecessor_fails_reopen() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
-    let observed = now_ms();
+    let observed = lineage_start(1);
     let (issuer, key) = issuer("principal:lineage", 16);
     let base = evidence(
         "evidence:lineage-base",
@@ -964,11 +970,34 @@ async fn exact_authenticated_retry_is_idempotent_but_payload_drift_conflicts() {
 }
 
 #[tokio::test]
+async fn qualification_rejects_observations_later_than_the_writer_clock() {
+    let temp = TempDir::new().expect("temp");
+    let store = HeptaEvidenceStore::open(&config(&temp))
+        .await
+        .expect("open");
+    let (reviewer, key) = issuer("principal:reviewer", 20);
+    let envelope = evidence(
+        "evidence:future",
+        candidate('b'),
+        EvidenceClaimClassV1::Conformance,
+        EvidenceIssuerRoleV1::Reviewer,
+        now_ms().saturating_add(3_600_000),
+        None,
+        json!({"version": 1}),
+    );
+    let error = append(&store, &reviewer, &key, &envelope, 1)
+        .await
+        .expect_err("future observation");
+    assert!(matches!(error, EvidenceError::InvalidRecord(reason)
+        if reason == "qualification evidence observation is in the future"));
+}
+
+#[tokio::test]
 async fn correction_and_revocation_are_append_only_and_non_resurrecting() {
     let temp = TempDir::new().expect("temp");
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
-    let observed = now_ms();
+    let observed = lineage_start(3);
     let (issuer, key) = issuer("principal:reviewer", 20);
     let base = evidence(
         "evidence:revocable",
@@ -1037,7 +1066,7 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
     let temp = TempDir::new().expect("temp");
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
-    let observed = now_ms();
+    let observed = lineage_start(4);
 
     let (owner, owner_key) = issuer("principal:lineage-owner", 22);
     let base = evidence(
@@ -1064,7 +1093,8 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
     );
     assert!(matches!(
         append(&store, &other, &other_key, &forged_correction, 1).await,
-        Err(EvidenceError::InvalidRecord(_))
+        Err(EvidenceError::InvalidRecord(reason))
+            if reason.contains("cannot be corrected or revoked by another principal or role")
     ));
 
     let forged_revocation = lineage(
@@ -1077,7 +1107,8 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
     );
     assert!(matches!(
         append(&store, &other, &other_key, &forged_revocation, 1).await,
-        Err(EvidenceError::InvalidRecord(_))
+        Err(EvidenceError::InvalidRecord(reason))
+            if reason.contains("cannot be corrected or revoked by another principal or role")
     ));
 
     let (security, security_key) = issuer("principal:lineage-security", 24);
@@ -1224,7 +1255,7 @@ async fn predecessor_traversal_fails_closed_beyond_256_edges() {
     let store = HeptaEvidenceStore::open(&config(&temp))
         .await
         .expect("open evidence");
-    let observed = now_ms();
+    let observed = lineage_start(300);
     let (issuer, key) = issuer("principal:traversal-bound", 52);
     let base = evidence(
         "evidence:traversal:0",

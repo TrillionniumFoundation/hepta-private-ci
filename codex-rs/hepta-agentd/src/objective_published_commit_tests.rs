@@ -51,7 +51,9 @@ struct Active {
 }
 
 async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
+    sample::account("start");
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
+    sample::account("fixture");
     let owner = input_owner(&fixture);
     let mut submission = request(&fixture, /*sequence*/ 1, &["read"]);
     submission.body.authority_epoch = 11;
@@ -157,6 +159,7 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
     assert!(state.intelligence_invocation.set(source).is_ok());
     let (client, cancellation, server) = attach(&fixture, Arc::clone(&owner)).await;
     let run = submission.body.run_id.clone();
+    sample::account("attached");
     let result = client.objective_start(submission).await;
     let published = owner.get(&id(&run)).unwrap().expect("published run");
     assert_eq!(*seen.lock().unwrap(), vec![published.record_digest()]);
@@ -214,6 +217,7 @@ async fn begin(case: Case, assigned: Option<&StableId>) -> Option<Active> {
             assert_eq!(snapshot.records().len(), 1);
             assert!(!snapshot.records()[0].event_digest.is_zero());
             if case != Case::Good {
+                sample::account("decision");
                 return Some(Active {
                     fixture,
                     sink,
@@ -280,6 +284,7 @@ async fn exercise(case: Case) {
             "published_terminal_value_survives_restart"
         };
         let path = module_path!().split_once("::").unwrap().1;
+        sample::account("closed");
         terminal::check_child(
             &location,
             head,
@@ -289,6 +294,7 @@ async fn exercise(case: Case) {
             &format!("{path}::{name}"),
         );
         if let Case::Sample(data) = case {
+            sample::account("recovered");
             println!(
                 "RECOVERED {} {head} {}",
                 data.ticket,

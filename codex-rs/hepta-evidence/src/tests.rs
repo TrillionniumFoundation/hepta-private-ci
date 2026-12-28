@@ -955,6 +955,58 @@ async fn open_classifies_migration_checksum_mismatch_as_corrupt() {
 }
 
 #[tokio::test]
+async fn schema_inventory_retains_first_match_and_reports_missing_objects_in_manifest_order() {
+    let temp = TempDir::new().expect("temp dir");
+    let store = HeptaEvidenceStore::open(&sqlite_config(&temp))
+        .await
+        .expect("open evidence");
+    let pool = &store.pool;
+    sqlx::query(
+        "CREATE TRIGGER authbus_outbox AFTER INSERT ON authbus_outbox
+         BEGIN SELECT 1; END",
+    )
+    .execute(pool)
+    .await
+    .expect("trigger sharing an existing table name");
+    let first: String = sqlx::query_scalar("SELECT type FROM sqlite_schema WHERE name = ?")
+        .bind("authbus_outbox")
+        .fetch_one(pool)
+        .await
+        .expect("legacy first match");
+    assert_eq!(first, "table");
+    crate::schema_validation::verify_schema_manifest(pool)
+        .await
+        .expect("only the original table definition should match");
+    sqlx::query("DROP TRIGGER authbus_time_floor_delete_forbidden")
+        .execute(pool)
+        .await
+        .expect("remove recovery trigger");
+    let error = crate::schema_validation::verify_schema_manifest(pool)
+        .await
+        .expect_err("recovery objects are required");
+    assert!(matches!(error, EvidenceError::Corrupt(reason)
+        if reason == "required SQLite schema object authbus_time_floor_delete_forbidden is missing"));
+    sqlx::query("DROP INDEX authbus_outbox_route")
+        .execute(pool)
+        .await
+        .expect("remove earlier object");
+    let error = crate::schema_validation::verify_schema_manifest(pool)
+        .await
+        .expect_err("missing index takes priority");
+    assert!(matches!(error, EvidenceError::Corrupt(reason)
+        if reason == "required SQLite schema object authbus_outbox_route is missing"));
+    sqlx::query("CREATE INDEX authbus_outbox_route ON authbus_outbox (state)")
+        .execute(pool)
+        .await
+        .expect("install a different index definition");
+    let error = crate::schema_validation::verify_schema_manifest(pool)
+        .await
+        .expect_err("index definition still checked");
+    assert!(matches!(error, EvidenceError::Corrupt(reason)
+        if reason == "required SQLite schema object authbus_outbox_route has an invalid definition"));
+}
+
+#[tokio::test]
 async fn open_rejects_missing_immutable_trigger_even_when_quick_check_is_ok() {
     let temp = TempDir::new().expect("temp dir");
     let sqlite = sqlite_config(&temp);

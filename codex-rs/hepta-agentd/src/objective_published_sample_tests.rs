@@ -41,6 +41,7 @@ impl Sample {
         if let Some((b, c)) = self.local {
             return value(if stage == "B" { b } else { c });
         }
+        account(stage);
         let ticket = self.ticket;
         println!("SAMPLE {ticket} {stage} {run} {key} {pred} {parent} {kept}");
         std::io::stdout().flush().unwrap();
@@ -87,4 +88,22 @@ impl Sample {
             Err(_) => panic!("invalid sample"),
         }
     }
+}
+
+// Optional process accounting for a single externally driven sample and its reader.
+// Fields 14..17 are user and system ticks for the process and waited-for children.
+pub(super) fn account(stage: &str) {
+    if !cfg!(target_os = "linux") || std::env::var_os("HEPTA_PUBLISHED_TEST_TICKS").is_none() {
+        return;
+    }
+    let line = std::fs::read_to_string("/proc/self/stat").expect("test process accounting");
+    let mut data = line
+        .rsplit_once(") ")
+        .unwrap()
+        .1
+        .split_ascii_whitespace()
+        .skip(11);
+    let ticks: [u64; 4] = std::array::from_fn(|_| data.next().unwrap().parse().unwrap());
+    let [u, s, child_u, child_s] = ticks;
+    println!("ACCOUNT {stage} {u} {s} {child_u} {child_s}");
 }

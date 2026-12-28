@@ -762,25 +762,59 @@ pub(crate) async fn verify_provider_ephemeral_input_projection(
     }
 }
 
-pub(crate) async fn verify_schema_manifest(pool: &SqlitePool) -> Result<(), EvidenceError> {
-    for spec in REQUIRED_SCHEMA_OBJECTS
-        .iter()
-        .chain(authbus_recovery_schema::REQUIRED_SCHEMA_OBJECTS)
-    {
-        let row = sqlx::query(
-            "SELECT type AS object_type, tbl_name, sql
-             FROM sqlite_schema WHERE name = ?",
-        )
-        .bind(spec.name)
-        .fetch_optional(pool)
+/// Check the fixed manifest against one schema snapshot. Match the former
+/// per-name lookup even when a table and a trigger share a name. Each input
+/// yields one row, with a null rowid for a missing object. Only the manifest
+/// order is sorted, so the first diagnostic is still the same.
+async fn required_schema_rows(
+    pool: &SqlitePool,
+    specs: impl Iterator<Item = &'static SchemaObjectSpec>,
+) -> Result<Vec<sqlx::sqlite::SqliteRow>, EvidenceError> {
+    let mut query =
+        sqlx::QueryBuilder::<sqlx::Sqlite>::new("WITH required(name, ordinal) AS (VALUES ");
+    for (spec, ordinal) in specs.zip(0_i64..) {
+        if ordinal > 0 {
+            query.push(", ");
+        }
+        query
+            .push("(")
+            .push_bind(spec.name)
+            .push(", ")
+            .push_bind(ordinal)
+            .push(")");
+    }
+    query.push(
+        ") SELECT s.rowid AS schema_rowid, s.type AS object_type, s.tbl_name, s.sql
+         FROM required r
+         LEFT JOIN sqlite_schema s ON s.rowid = (
+             SELECT rowid FROM sqlite_schema WHERE name = r.name LIMIT 1
+         )
+         ORDER BY r.ordinal",
+    );
+    query
+        .build()
+        .fetch_all(pool)
         .await
-        .map_err(classify_sqlx_error)?
-        .ok_or_else(|| {
-            EvidenceError::Corrupt(format!(
+        .map_err(classify_sqlx_error)
+}
+
+pub(crate) async fn verify_schema_manifest(pool: &SqlitePool) -> Result<(), EvidenceError> {
+    let specs = REQUIRED_SCHEMA_OBJECTS
+        .iter()
+        .chain(authbus_recovery_schema::REQUIRED_SCHEMA_OBJECTS);
+    let rows = required_schema_rows(pool, specs.clone()).await?;
+    if rows.len() != specs.clone().count() {
+        return Err(EvidenceError::Corrupt(
+            "required SQLite schema inventory is incomplete".to_string(),
+        ));
+    }
+    for (spec, row) in specs.zip(rows) {
+        if row.get::<Option<i64>, _>("schema_rowid").is_none() {
+            return Err(EvidenceError::Corrupt(format!(
                 "required SQLite schema object {} is missing",
                 spec.name
-            ))
-        })?;
+            )));
+        }
         let object_type: String = row.get("object_type");
         let table_name: String = row.get("tbl_name");
         let sql: Option<String> = row.get("sql");
