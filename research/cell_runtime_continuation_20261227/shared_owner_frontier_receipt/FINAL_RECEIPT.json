@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "scope": "Shared learning writer frontier and plasticity owner admission",
+  "base_commit": "0326363e123113b464db03b4e619c43b52c245ef",
+  "source_commits": [
+    {
+      "commit": "c3c8ef9958fd6af11b2e0915ca8f025131904af4",
+      "message": "fix(hepta-learning-ledger): expose only witnessed owner frontier",
+      "changed_lines": 104
+    },
+    {
+      "commit": "cee088b1ab835f67765708b48628aa4acfdb5ad3",
+      "message": "refactor(hepta-agentd): admit plasticity at the owning frontier",
+      "changed_lines": 469
+    },
+    {
+      "commit": "e4eef6da3c5722b7cb626457d6c4c44114db1dd0",
+      "message": "feat(hepta-agentd): share the production learning writer for plasticity",
+      "changed_lines": 271
+    },
+    {
+      "commit": "f701ff0f7e26385045aac9cef2f4cd40f1d06858",
+      "message": "test(hepta-agentd): exercise shared plasticity owner contention",
+      "changed_lines": 608
+    }
+  ],
+  "standard_gate": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-learning-ledger",
+      "-p",
+      "codex-hepta-agentd"
+    ],
+    "job_id": "1a2ba497cf2-49c7-25ff",
+    "exit_code": 0,
+    "passed": 463,
+    "skipped": 7,
+    "failed": 0,
+    "timed_out": 0,
+    "duration_seconds": 100.8,
+    "slow": 6,
+    "junit_executed_cases": 463,
+    "raw_summary": "Summary [ 100.800s] 463 tests run: 463 passed (6 slow), 7 skipped"
+  },
+  "prior_attempts": [
+    {
+      "job_id": "1a2ba3effd6-49c7-24e8",
+      "exit_code": 101,
+      "result": "Compile failed because agentd has no pretty_assertions dependency. Only that new unavailable import was removed; standard complete equality assertions were retained."
+    },
+    {
+      "job_id": "1a2ba41312c-49c7-251d",
+      "exit_code": 0,
+      "passed": 460,
+      "skipped": 7,
+      "duration_seconds": 135.317,
+      "subsequent_change": "Added three real mutex-wait authority transition tests before the 463-test gate."
+    }
+  ],
+  "post_gate": [
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "job_id": "1a2ba4ceeb3-49c7-265c",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "job_id": "1a2ba4fe47e-49c7-26aa",
+      "exit_code": 0
+    }
+  ],
+  "test_environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "TMPDIR": "/private/tmp/hpr-f83",
+    "target": "/Users/qianqi/hepta-f83-continuation-20261227/work-runtime/codex-rs/target",
+    "NEXTEST_PROFILE": "local",
+    "RUST_MIN_STACK": "8388608",
+    "features": "crate defaults; qualification feature gates unchanged"
+  },
+  "source_binding": {
+    "recorded_before_execution": true,
+    "tested_manifest": "attempt-3.sources.json.gz",
+    "tested_patch": "attempt-3.sources.patch.gz",
+    "formatted_manifest": "formatted-source-manifest.json.gz",
+    "post_test_change": "Only reviewed formatting and exact positional-argument comments. Unrelated clippy autochanges in compaction_checkpoint_host.rs were restored.",
+    "post_test_patch": "post-test-style.patch.gz",
+    "tests_rerun_after_fix_or_fmt": false,
+    "split_commit_final_bytes_equal_formatted_manifest": true
+  },
+  "ignored": {
+    "count": 7,
+    "counted_as_passed": false,
+    "inventory": "ignored-test-provenance.json.gz",
+    "basis": "Prior actual nextest inventory with unchanged ignored sources and selection policy, plus final D raw seven-skipped summary. JUnit contains executed cases only."
+  },
+  "demonstrated": [
+    "Exact full ledger/witness frontier equality; unacknowledged suffix fails hot and after real owner reopen without repair.",
+    "Actual second DurableLedger writer for the same held file returns Busy.",
+    "A queued proposal cannot reuse a head read before another append; actual post-lock head mismatch refuses admission without changing proposal stores.",
+    "Two actual current producer calls commit one Inserted plus one Unchanged receipt.",
+    "Evidence expiring while the sole writer is held is checked at the native post-wait clock.",
+    "Generation fencing or cancellation during writer contention prevents registry, anchor, ledger or witness mutation."
+  ],
+  "limits": [
+    "Synthetic test credentials qualify code paths; no production authority or live user usefulness is asserted.",
+    "Default process descriptor remains the dedicated path.",
+    "Positive shared-parameter owner evidence and NoUpdate candidate evaluation are not demonstrated by the topology fixture.",
+    "No ordinary invocation provider, owner adoption, FinalUse, cold next-task use, neural circuit scaling or foundation-model claim is closed by this patch.",
+    "The held learning mutex is not a global cross-store or external-effect transaction."
+  ],
+  "exported_review_patches": [
+    {
+      "commit": "c3c8ef9958fd6af11b2e0915ca8f025131904af4",
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/evidence/runtime-d/01-c3c8ef9958fd.patch",
+      "bytes": 5377,
+      "sha256": "2769d3a6ed25da3964f3188250372121ad0b8f6f349dd8fb15b948fb30cdcf7b"
+    },
+    {
+      "commit": "cee088b1ab835f67765708b48628aa4acfdb5ad3",
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/evidence/runtime-d/02-cee088b1ab83.patch",
+      "bytes": 26121,
+      "sha256": "fc02d32855950abaee586a6d07a2c6647e44db6c01d6d0056d16b78ea016c8e3"
+    },
+    {
+      "commit": "e4eef6da3c5722b7cb626457d6c4c44114db1dd0",
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/evidence/runtime-d/03-e4eef6da3c57.patch",
+      "bytes": 16076,
+      "sha256": "f4a4d8dacbc186f23c8e814e3d54b33001360633252c267f0364cea02e8d214d"
+    },
+    {
+      "commit": "f701ff0f7e26385045aac9cef2f4cd40f1d06858",
+      "path": "/Users/qianqi/hepta-f83-continuation-20261227/evidence/runtime-d/04-f701ff0f7e26.patch",
+      "bytes": 25881,
+      "sha256": "05afb25c85ffd0bc44a8868dc4d23cd462f2d86fefea750652aae970eeb02558"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "attempt-1.sources.json.gz",
+      "bytes": 1646,
+      "sha256": "7c1f57b5283b132b2191f67293b33ec010cfda7f975644fdc241f61307850108"
+    },
+    {
+      "name": "attempt-1.sources.patch.gz",
+      "bytes": 11339,
+      "sha256": "408b4d7b36ad546fb287f828ab377766c7f2b2ee5011f7a8813d0bf3d8193f0e"
+    },
+    {
+      "name": "attempt-2.sources.json.gz",
+      "bytes": 1811,
+      "sha256": "a440d700b3a00250a158137578b66cd0b5842475e84f20e7033ce7620b1584c0"
+    },
+    {
+      "name": "attempt-2.sources.patch.gz",
+      "bytes": 11333,
+      "sha256": "7ec40df26f19538046f7a9e797140bad30ae0a96b9289f5d88e3e0e9c66f01e3"
+    },
+    {
+      "name": "attempt-3.sources.json.gz",
+      "bytes": 1866,
+      "sha256": "b86dba045660cc82be957cafdbcd2ba73b71345e05c12340b075a68a2da85b9b"
+    },
+    {
+      "name": "attempt-3.sources.patch.gz",
+      "bytes": 12045,
+      "sha256": "54748a679683345b99f6d33524d4678a64dceed7191dbf0c6486f2c0ca9ff7fa"
+    },
+    {
+      "name": "compile-failure.stderr.log.gz",
+      "bytes": 6434,
+      "sha256": "0ce5bd1327243133665ba28b1c0e136bbf22d98fa54871fe169798b1fb69a43e"
+    },
+    {
+      "name": "compile-failure.stdout.log.gz",
+      "bytes": 133,
+      "sha256": "c5a0811c2f7d5dff69fd78645d25963b67215fc3e3ade4fa32795c202523a7d4"
+    },
+    {
+      "name": "format.stderr.log.gz",
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    {
+      "name": "format.stdout.log.gz",
+      "bytes": 310,
+      "sha256": "89d30e313d5aec6249a7ec92b02bc6a26cf662e7d015295436bc6d1fc24b49c5"
+    },
+    {
+      "name": "formatted-source-manifest.json.gz",
+      "bytes": 1245,
+      "sha256": "9b7f69f8364b38235102a362dc7cefc00f4b76649093b34579a2b6dd68ba8780"
+    },
+    {
+      "name": "ignored-test-provenance.json.gz",
+      "bytes": 2463,
+      "sha256": "e69331d020b6708008b601f9823ff16b34526cfe1a772fd9266d871180ceb000"
+    },
+    {
+      "name": "post-test-style.patch.gz",
+      "bytes": 5130,
+      "sha256": "4da8a809ce264fb910391c92d3211841cb3ca979f5500c78050b468e67202bc7"
+    },
+    {
+      "name": "prior-abc-nextest-list.json.gz",
+      "bytes": 13309,
+      "sha256": "0a9997b2da6de03f1836bd6d71c73f6d29ac078c2a29586c3db90963b91be8bc"
+    },
+    {
+      "name": "process-receipts.json.gz",
+      "bytes": 1758,
+      "sha256": "98500260f06d3fac3a888a4b342d662afe5c959ab4bfbfa49bed560bfef697b5"
+    },
+    {
+      "name": "scoped-fix.stderr.log.gz",
+      "bytes": 8575,
+      "sha256": "68af73bf7dd74ae31c6543d71398d0379ec41d5ea2dd3c6feec05409e0d2afe7"
+    },
+    {
+      "name": "scoped-fix.stdout.log.gz",
+      "bytes": 126,
+      "sha256": "73d06ef0068d2e632537383e7387d4e5450f4d1fcf9a124ae7eb4d2d2100bf73"
+    },
+    {
+      "name": "source-commits.json.gz",
+      "bytes": 694,
+      "sha256": "13f4fb21822f92afeceec3bcaf2d205dc679963a895a43ae04512231d025a5b0"
+    },
+    {
+      "name": "standard-tests-before-wait-races.stderr.log.gz",
+      "bytes": 20806,
+      "sha256": "3527afb332ff9ceab73687725582061bca741633881e5baa1379b0e08788df26"
+    },
+    {
+      "name": "standard-tests-before-wait-races.stdout.log.gz",
+      "bytes": 133,
+      "sha256": "46f1b523c3d2ce9d9b566cf9481194b8aa3b52eb0b5a6cacec4b4ce1edf81994"
+    },
+    {
+      "name": "standard-tests.junit.xml.gz",
+      "bytes": 15471,
+      "sha256": "ddba69496094e426cf42376c676ffc7a321015f83a8d71804619270e33bdfac8"
+    },
+    {
+      "name": "standard-tests.stderr.log.gz",
+      "bytes": 20626,
+      "sha256": "76d41c912b40cfedca3ca375abfdc7c8c7f3c1645b9e830581cc5f88e8682352"
+    },
+    {
+      "name": "standard-tests.stdout.log.gz",
+      "bytes": 133,
+      "sha256": "44e552dd6f36ef8b7d4fb1bfefcf76e5d72a44e60e52e641d2d46e735b7c5291"
+    }
+  ]
+}
