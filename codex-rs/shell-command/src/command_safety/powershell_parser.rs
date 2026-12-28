@@ -302,12 +302,39 @@ fn kill_child(child: &mut Child) {
 #[cfg(all(test, windows))]
 mod tests {
     use super::*;
-    use crate::powershell::try_find_powershell_executable_blocking;
+    use codex_utils_absolute_path::AbsolutePathBuf;
     use pretty_assertions::assert_eq;
+    use std::time::Instant;
+
+    // Use the same Windows PowerShell name and PATH resolution as the normal finder.
+    // The real parser spawn and round trip check availability without a second
+    // full PowerShell startup. A missing or unusable executable fails this test.
+    fn parser_process_for_test() -> PowershellParserProcess {
+        let started = Instant::now();
+        eprintln!("POWERSHELL_TEST_PHASE executable_lookup_begin elapsed_ms=0");
+        let executable = which::which("powershell.exe").expect("Windows PowerShell executable");
+        let executable = AbsolutePathBuf::from_absolute_path(executable)
+            .expect("absolute Windows PowerShell executable path");
+        let executable = executable
+            .as_path()
+            .to_str()
+            .expect("PowerShell executable path");
+        eprintln!(
+            "POWERSHELL_TEST_PHASE executable_lookup_returned elapsed_ms={}",
+            started.elapsed().as_millis()
+        );
+        let parser = PowershellParserProcess::spawn(executable).expect("PowerShell parser process");
+        eprintln!(
+            "POWERSHELL_TEST_PHASE parser_fixture_started elapsed_ms={}",
+            started.elapsed().as_millis()
+        );
+        parser
+    }
 
     pub(super) fn parser_script_with_diagnostics() -> String {
         let mut script = format!(
-            "[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE script_begin')\n\
+            "$codexParserDiagnosticClock = [System.Diagnostics.Stopwatch]::StartNew()\n\
+             [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE script_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n\
              [Console]::Error.WriteLine('POWERSHELL_CHILD_VERSION ' + $PSVersionTable.PSVersion)\n\
              {POWERSHELL_PARSER_SCRIPT}"
         );
@@ -317,27 +344,27 @@ mod tests {
             (
                 "$stdout.AutoFlush = $true",
                 "",
-                "\n[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE streams_ready')",
+                "\n[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE streams_ready elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
             ),
             (
                 "while (($requestLine = $stdin.ReadLine()) -ne $null) {",
-                "[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_begin')\n",
-                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_returned')",
+                "[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
             ),
             (
                 "        $request = $requestLine | ConvertFrom-Json",
-                "        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_begin')\n",
-                "\n        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_returned')",
+                "        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
             ),
             (
                 "    Write-Response (Invoke-ParseRequest -RequestId $requestId -Source $source)",
-                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_begin')\n",
-                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_returned')",
+                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
             ),
             (
                 "    $stdout.WriteLine(($Response | ConvertTo-Json -Compress -Depth 3))",
-                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_begin')\n",
-                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_returned')",
+                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_begin elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_returned elapsed_ms=' + $codexParserDiagnosticClock.ElapsedMilliseconds)",
             ),
         ] {
             assert_eq!(
@@ -352,11 +379,7 @@ mod tests {
 
     #[test]
     fn parser_process_handles_multiple_requests() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let first = parser.parse("Get-Content 'foo bar'").unwrap();
         assert_eq!(
@@ -379,11 +402,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_stop_parsing_forms() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("git log --% HEAD --output=codex_poc.txt")
@@ -393,11 +412,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_param_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("param([string]$path = (Get-Location)) Write-Output test")
@@ -407,11 +422,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_named_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("begin { Set-Content codex_poc.txt pwned } end { Get-Content Cargo.toml }")
@@ -421,11 +432,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_using_statements() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse("using module ./codex_poc.psm1\nGet-Content Cargo.toml")
@@ -435,11 +442,7 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_trap_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
-            return;
-        };
-        let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
+        let mut parser = parser_process_for_test();
 
         let parsed = parser
             .parse(

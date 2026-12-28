@@ -298,6 +298,11 @@ fn windows_owner_cancellation_after_direct_exit_rejects_held_pipes()
     let observed = receiver.recv_timeout(Duration::from_secs(/*secs*/ 3));
     // Always release the actual descendant before joining the owned invocation
     // thread, including an assertion failure or a failed readiness observation.
+    let readiness_failure = match &connected {
+        Ok(Ok(_)) => None,
+        Ok(Err(error)) => Some(format!("control socket error: {error}")),
+        Err(error) => Some(format!("readiness deadline: {error}")),
+    };
     let ready = match connected {
         Ok(Ok(control)) => {
             drop(control);
@@ -310,7 +315,12 @@ fn windows_owner_cancellation_after_direct_exit_rejects_held_pipes()
         .map_err(|_| std::io::Error::other("owned execute invocation panicked"))?;
     assert!(
         ready,
-        "direct child exited while its descendant retained the pipes"
+        "direct child exited while its descendant retained the pipes; \
+         readiness={readiness_failure:?}; execution={observed:?}; \
+         process={:?}; stderr={:?}; stdout={:?}",
+        std::fs::read_to_string(directory.join("process.json")),
+        std::fs::read_to_string(directory.join("stderr.log")),
+        std::fs::read_to_string(directory.join("stdout.json")),
     );
     let (result, elapsed) = observed?;
     assert!(result.is_err());

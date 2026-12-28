@@ -913,6 +913,7 @@ fn real_journal_port_links_signed_cns_predecessor_and_original_runtime_bytes() {
 #[test]
 fn real_journal_port_finalizes_authenticated_fourth_step_and_reopens() {
     use codex_hepta_operator_acceptance::CellSplitDurableEffectBackendV1;
+    use codex_hepta_operator_acceptance::CellSplitSupervisorFenceErrorV1;
     use codex_hepta_operator_acceptance::CellSplitSupervisorFenceOwnerV1;
     use ed25519_dalek::SigningKey;
     use std::os::unix::fs::PermissionsExt as _;
@@ -959,7 +960,14 @@ fn real_journal_port_finalizes_authenticated_fourth_step_and_reopens() {
                 .verify_current(&intent, &original)
                 .expect("live journal")
         );
-        owner.commit_once(&intent).expect("no second append");
+        assert!(matches!(
+            owner.commit_once(&intent),
+            Err(CellSplitSupervisorFenceErrorV1::Ambiguous)
+        ));
+        assert_eq!(
+            owner.read_committed(&intent).expect("fresh readback"),
+            Some(original.clone())
+        );
     }
 
     let finalizer = CellSplitSupervisorJournalFinalizerV1::recover_at_least(
