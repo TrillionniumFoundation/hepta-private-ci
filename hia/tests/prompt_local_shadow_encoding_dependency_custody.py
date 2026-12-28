@@ -6,6 +6,7 @@ import stat
 import tomllib
 
 from intuition_request_admission_dependencies import track
+from prompt_local_shadow_encoding_dependencies import ORIGINAL_LOCK_AUTHORITIES
 
 ENVIRONMENT = "HIA_PROMPT_LOCAL_SHADOW_SHA2_CUSTODY"
 MANIFEST_SHA = "851b4d6fa90c4cdf7d32284db4b9b0cd5c6e05be3c48752139da4d60158cdb48"
@@ -42,7 +43,9 @@ def toolchain_bytes(snapshot):
     return visit(snapshot)
 
 
-def admit_sha2_custody(root, work, rustc, host, fixture, manifest, report):
+def admit_sha2_custody(
+    root, work, rustc, host, fixture, manifest, report, *, original_lock_sha256=LOCK_SHA,
+):
     if root.is_symlink() or not root.is_dir():
         raise ValueError("explicit dependency custody directory is unavailable")
     root = root.resolve(strict=True)
@@ -86,16 +89,34 @@ def admit_sha2_custody(root, work, rustc, host, fixture, manifest, report):
         if row["relative_path"] != "evidence/original-report.json":
             if source["inputs"].get(row["original_path"]) != row["sha256"]:
                 raise ValueError("copied dependency input was not bound by the original report")
-    lock = track(report, fixture / "original_Cargo.lock", manifest["original_cargo_lock"])
-    if lock["sha256"] != LOCK_SHA or by_relative["evidence/original_Cargo.lock"]["sha256"] != LOCK_SHA:
+    lock_path = fixture / "original_Cargo.lock"
+    lock = track(report, lock_path, manifest["original_cargo_lock"])
+    producing_lock_path = safe_file(root, "evidence/original_Cargo.lock")
+    producing_lock = track(report, producing_lock_path, by_relative["evidence/original_Cargo.lock"])
+    if (original_lock_sha256 not in ORIGINAL_LOCK_AUTHORITIES
+            or lock["sha256"] != original_lock_sha256
+            or producing_lock["sha256"] != LOCK_SHA):
         raise ValueError("current and producing original locks differ")
     packages = {(row["name"], row["version"]): row["checksum"]
                 for row in manifest["sha2_packages"]}
+    if len(manifest["sha2_packages"]) != 10 or len(packages) != 10:
+        raise ValueError("current original SHA-256 package inventory differs")
     original_packages = source["sha2_original_sources"]
     if len(original_packages) != 10 or {
         (row["name"], row["version"]): row["registry_checksum"] for row in original_packages
     } != packages:
         raise ValueError("producing SHA-256 package closure differs")
+    current_locked = {(row["name"], row["version"]): row
+                      for row in tomllib.loads(lock_path.read_text())["package"]}
+    producing_locked = {(row["name"], row["version"]): row
+                        for row in tomllib.loads(producing_lock_path.read_text())["package"]}
+    for key, checksum in packages.items():
+        current_package = current_locked.get(key)
+        producing_package = producing_locked.get(key)
+        if (current_package is None or current_package != producing_package
+                or current_package.get("checksum") != checksum
+                or current_package.get("source") != "registry+https://github.com/rust-lang/crates.io-index"):
+            raise ValueError("complete original SHA-256 package rows differ across locks")
     for package in original_packages:
         archive_row = by_original[package["archive"]["path"]]
         if archive_row["sha256"] != package["registry_checksum"]:
@@ -210,6 +231,9 @@ def admit_sha2_custody(root, work, rustc, host, fixture, manifest, report):
             "manifest": track(report, manifest_path),
             "source_report": track(report, safe_file(root, "evidence/original-report.json")),
             "entries": entries, "original_dependency_commands": commands,
+            "current_original_lock": lock, "producing_original_lock": producing_lock,
+            "original_lock_bytes_equal": lock["sha256"] == producing_lock["sha256"],
+            "complete_original_package_rows_equal": True,
             "producing_toolchain": source["original_toolchain"],
             "current_toolchain": current_row, "compiler_and_standard_library_bytes_equal": True,
             "relocated_comparison_excludes": [

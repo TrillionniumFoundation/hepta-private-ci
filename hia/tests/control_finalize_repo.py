@@ -22,6 +22,7 @@ REVISION="b65ee7206bddfcb3ad50eeb99d2c9a6d1c86fb77"
 TREE="4b2265f607adcdb47f8b72f48cad0740cb6fa767"
 MODULE="control_finalize"
 MANIFEST_SHA256="405f351de416f37908083cc03599e186e6a415947573ffc62fbe15cde6d02a4f"
+ORIGINAL_LOCK_SHA256="08d8983e32944b049c3f058fa6fe048a904a38146196fcb4cd6ad5ef0ba7d6e6"
 CUSTODY_ENV="HIA_PROMPT_LOCAL_SHADOW_SHA2_CUSTODY"
 WRAPPERS={
     "driver_main.rs.txt":"main.rs","driver_wire.rs.txt":"wire.rs",
@@ -162,6 +163,7 @@ def prepare(args,work,report):
     dep_fixture=work/"dependency-authority";dep_fixture.mkdir()
     lock_path=dep_fixture/"original_Cargo.lock";lock_path.write_bytes(lock)
     lock_row=track(report,lock_path)
+    assert lock_row["sha256"]==ORIGINAL_LOCK_SHA256
     locked={(row["name"],row["version"]):row for row in tomllib.loads(lock.decode())["package"]}
     packages=[]
     for name,version in ORIGINAL_PACKAGES.items():
@@ -177,7 +179,8 @@ def prepare(args,work,report):
         "no_native_qualification_transferred":True,
     }
     sha2,deps=prepare_sha2(work,Path(rustc),host,dep_fixture,
-                          {"original_cargo_lock":lock_row,"sha2_packages":packages},report)
+                          {"original_cargo_lock":lock_row,"sha2_packages":packages},report,
+                          original_lock_sha256=ORIGINAL_LOCK_SHA256)
     libraries=[]
     for filename,symbol in (("control_finalize.so","f0"),
                             ("libcodex_hia_control_finalize.so","codex_hia_control_finalize")):
