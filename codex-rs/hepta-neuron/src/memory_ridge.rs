@@ -38,6 +38,10 @@ pub use solve::MemoryCellRidgeSolveReportV1;
 
 use stats::ExactStatistics;
 
+#[cfg(test)]
+#[path = "memory_ridge_tests.rs"]
+mod tests;
+
 /// Raw Q12 features and raw Q24 targets; the bias feature is exactly 4096.
 pub const MEMORY_CELL_RIDGE_PROFILE_V1: &[u8] = b"hepta.memory.anchored-ridge.v1:feature=actual-q12-hidden-with-bias;target=raw-q24;weight=u16;lambda=raw-integer;statistics=checked-i128;anchor=once;merge=disjoint;removal=tombstone;max-hidden=256;max-bits=16;max-identities=4096";
 
