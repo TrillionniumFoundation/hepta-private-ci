@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.hcsn.all-history-source-bound.v1",
+  "profile_sha256": "3f3adf610f499c5151c31b46af22d95a4646ee99c421681c4fc2a02efe2f3d6f",
+  "source_bounds_sha256": "780c37ffb260bae60797e0fd9962e55c33072f004d055146127377b05f03a458",
+  "state_weights_sha256": "90f0314e354550932d2dc5c93a943b4f983cd5ced814721c0b24e90527a84cde",
+  "proof_program_sha256": "9b7d386bd078c50b6fd3f2aa9e8127d125452210a5782f90ea2a5914d3e2da9f",
+  "single_step_epsilon": {
+    "numerator": "307118502708558963",
+    "denominator": "1078918910538595174449152",
+    "display": 2.8465392506212144e-07
+  },
+  "contraction_upper_bounds": [
+    {
+      "numerator": "459619284373",
+      "denominator": "549755813888",
+      "display": 0.8360426079398167
+    },
+    {
+      "numerator": "459619284373",
+      "denominator": "549755813888",
+      "display": 0.8360426079398167
+    },
+    {
+      "numerator": "176162719535",
+      "denominator": "549755813888",
+      "display": 0.32043812013398565
+    },
+    {
+      "numerator": "176162719535",
+      "denominator": "549755813888",
+      "display": 0.32043812013398565
+    }
+  ],
+  "contraction_upper": {
+    "numerator": "459619284373",
+    "denominator": "549755813888",
+    "display": 0.8360426079398167
+  },
+  "ideal_output_interval": [
+    {
+      "numerator": "5125027655423551",
+      "denominator": "105841569984350943",
+      "display": 0.048421689664857624
+    },
+    {
+      "numerator": "444768513345383424",
+      "denominator": "447843529938637555",
+      "display": 0.9931337255365161
+    }
+  ],
+  "quantized_output_interval": [
+    {
+      "numerator": "5529456748565250480360859065015272626643",
+      "denominator": "114194471377210395328725756263760276750336",
+      "display": 0.04842140501093256
+    },
+    {
+      "numerator": "479869297401506074858959586775191035311913",
+      "denominator": "483186853413153561858889570417158505103360",
+      "display": 0.9931340101904412
+    }
+  ],
+  "logit_derivative_denominator_lower": {
+    "numerator": "1591993272399422290834367617668631723435506063413405386165814792622033482704608111",
+    "denominator": "233469535311304347891371228885464721351063794193310792444076570290470031164283289600",
+    "display": 0.0068188479934938205
+  },
+  "additive_logit_error": {
+    "numerator": "22152673202930780083065373470558290718823574373781539470853549618637884620800",
+    "denominator": "530664424133140763611455872556210574478502021137801795388604930874011160901536037",
+    "display": 4.174516360149441e-05
+  },
+  "uniform_probability_error_shared_q24_initial": {
+    "numerator": "608928044323604939574617231910872815993648534586978508005434501232403113682927112683520",
+    "denominator": "9566449905687464145782726049756590588607320632254925082452995849279968350208143401577326411",
+    "display": 6.365245731978212e-05
+  },
+  "initial_probability_lipschitz": {
+    "numerator": "925798550953082762911862635121473",
+    "denominator": "344633122684016469377303837189763",
+    "display": 2.6863307384470967
+  },
+  "uniform_probability_error_nearest_q24_initial": {
+    "numerator": "608928044323604939574617231910872815993648534586978508005434501232403113682927112683520",
+    "denominator": "9566449905687464145782726049756590588607320632254925082452995849279968350208143401577326411",
+    "display": 6.365245731978212e-05
+  },
+  "finite_history_bound": "epsilon_logit*(1-rho**t)/(4*(1-rho)), t>=1, shared Q24 initial state",
+  "histories": "arbitrary length and arbitrary action/observation sequence, compared on the same realized sequence",
+  "reference": "real arithmetic interpretation of the pinned stored FP64 event coefficients",
+  "arithmetic": "exact Fraction comparisons; no floating square-root acceptance",
+  "scope": "source integer semantics; installed all-input Safe Core lowering refinement remains unsupported"
+}

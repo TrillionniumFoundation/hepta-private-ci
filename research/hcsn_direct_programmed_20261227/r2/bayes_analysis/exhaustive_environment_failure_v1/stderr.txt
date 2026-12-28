@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/hcsn_active_7ccdb09f/publish/tools/hcsn/direct_programmed_stem_20261227/r2/bayes_analysis/exhaustive_native.py", line 83, in <module>
+    args=parser.parse_args();r=qualify(Path(args.bundle),args.binding_sha256,Path(args.output))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hcsn_active_7ccdb09f/publish/tools/hcsn/direct_programmed_stem_20261227/r2/bayes_analysis/exhaustive_native.py", line 30, in qualify
+    native=NativeBayes(bundle,pin)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/hcsn_active_7ccdb09f/publish/tools/hcsn/direct_programmed_stem_20261227/r2/dynamics/hia_bayes/native_bayes.py", line 102, in __init__
+    seals = fcntl.F_SEAL_SEAL | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_GROW | fcntl.F_SEAL_WRITE
+            ^^^^^^^^^^^^^^^^^
+AttributeError: module 'fcntl' has no attribute 'F_SEAL_SEAL'
