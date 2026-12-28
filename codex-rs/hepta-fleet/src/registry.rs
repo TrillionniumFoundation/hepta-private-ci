@@ -28,6 +28,26 @@ use crate::release::load_release_state;
 mod manifest_cache;
 use manifest_cache::ManifestParseCache;
 
+#[path = "release_digest_cache.rs"]
+mod release_digest_cache;
+#[cfg(unix)]
+pub use release_digest_cache::LaunchDigestDomain;
+pub(crate) use release_digest_cache::ManifestRead;
+#[cfg(unix)]
+pub use release_digest_cache::PreparedReleaseRead;
+use release_digest_cache::ReleaseDigestCache;
+pub use release_digest_cache::ReleaseReadPin;
+#[cfg(unix)]
+pub use release_digest_cache::VerifiedLaunchDigest;
+#[cfg(unix)]
+pub use release_digest_cache::VerifiedLaunchProgram;
+#[cfg(test)]
+pub(crate) use release_digest_cache::observe_default_program_read;
+#[cfg(all(test, unix))]
+pub(crate) use release_digest_cache::take_program_read_bytes;
+#[cfg(test)]
+pub(crate) use release_digest_cache::trace_default_program_read;
+
 const LIFECYCLE_FILE_PREFIX: &str = "lifecycle-";
 const LIFECYCLE_FILE_SUFFIX: &str = ".json";
 static STAGING_SEQUENCE: AtomicU64 = AtomicU64::new(1);
@@ -56,6 +76,7 @@ impl FleetSnapshot {
 pub struct FleetRegistry {
     layout: HeptaFleetLayout,
     manifest_cache: Arc<ManifestParseCache>,
+    pub(crate) release_digests: Arc<ReleaseDigestCache>,
 }
 
 impl FleetRegistry {
@@ -84,6 +105,7 @@ impl FleetRegistry {
         Ok(Self {
             layout,
             manifest_cache: Arc::default(),
+            release_digests: Arc::default(),
         })
     }
 
@@ -91,6 +113,7 @@ impl FleetRegistry {
         let registry = Self {
             layout: fleet_root.layout(),
             manifest_cache: Arc::default(),
+            release_digests: Arc::default(),
         };
         for directory in [
             registry.layout.fleet_root().as_path(),

@@ -472,3 +472,6 @@ fn prepared_start_rejects_actual_uid_change_before_physical_use()
     );
     Ok(())
 }
+
+#[path = "release_launch_admission_tests.rs"]
+mod admission_tests;

@@ -1,11 +1,31 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
+
+_FLEET_COMPILE_DATA = [
+    "//:docs/modules/MODULES.json",
+    "src/durable_execution_schema.sql",
+    "src/durable_schema.sql",
+]
 
 codex_rust_crate(
     name = "hepta-fleet",
-    compile_data = [
-        "//:docs/modules/MODULES.json",
-        "src/durable_execution_schema.sql",
-        "src/durable_schema.sql",
-    ],
+    compile_data = _FLEET_COMPILE_DATA,
     crate_name = "codex_hepta_fleet",
+    unit_test_features = ["durable-store"],
+)
+
+rust_library(
+    name = "hepta-fleet-durable-lib",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/bin/**/*.rs"],
+    ),
+    compile_data = _FLEET_COMPILE_DATA,
+    crate_features = ["durable-store"],
+    crate_name = "codex_hepta_fleet",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(),
 )
