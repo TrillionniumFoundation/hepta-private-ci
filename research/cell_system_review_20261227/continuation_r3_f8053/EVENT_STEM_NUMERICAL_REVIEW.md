@@ -235,3 +235,5 @@ This checker and report were reconstructed after ephemeral workspace loss
 and rerun successfully. They are new R3 artifacts, not byte-identical copies
 of the lost R2 report. Original ROG qualification logs and frozen source
 snapshots survived. Lost local per-case timings were not reconstructed.
+
+Serialization note: [EXACT_INTEGER_TRANSPORT_ERRATUM.md](EXACT_INTEGER_TRANSPORT_ERRATUM.md) records and corrects the initial R3 JSON transport rounding.

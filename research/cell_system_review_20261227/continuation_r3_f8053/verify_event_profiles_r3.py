@@ -105,14 +105,14 @@ def scalar_checks():
         "state_contraction_rational": str(contraction),
         "v1_normalization_local_bound_q_units": str(v1_local),
         "epsilon_binary64_exact": str(epsilon),
-        "epsilon_q80_exact": int(epsilon*2**80),
+        "epsilon_q80_exact": str(int(epsilon*2**80)),
         "rms_jacobian_supremum_squared": str(F(27, 7)/epsilon),
         "rms_jacobian_rational_outer_bound": 1964,
         "v2_normalization_local_bound_q_units": str(v2_local),
         "v2_normalization_local_bound_q_units_float": float(v2_local),
         "wide_square_cross_integer_upper": cross,
-        "wide_square_low_integer_upper": low,
-        "accumulation_integer_upper": accumulated,
+        "wide_square_low_integer_upper": str(low),
+        "accumulation_integer_upper": str(accumulated),
         "all_checked_integer_intermediates_fit_i64": True,
     }
 
@@ -146,7 +146,8 @@ def verify(evidence):
     tighter = exact_budget(1964, 8192)
     assert all(a["heads"] < b["heads"] for a, b in zip(tighter, v2))
     return {
-        "schema": "hepta.event-stem.independent-mathematical-review.r3",
+        "schema": "hepta.event-stem.independent-mathematical-review.r3.1",
+        "exact_large_integer_encoding": "decimal strings",
         "scalar_checks": scalar,
         "v1_frozen_comparison": compare_snapshot(
             evidence/"V1_SOURCE_SNAPSHOT.json", "hcsn-event-smoke-q40-v1", v1),
