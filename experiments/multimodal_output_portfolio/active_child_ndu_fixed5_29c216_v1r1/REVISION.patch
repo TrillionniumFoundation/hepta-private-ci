@@ -1,0 +1,275 @@
+--- v1/PROTOCOL.json
++++ v1r1/PROTOCOL.json
+@@ -19,7 +19,7 @@
+     "7/16"
+   ],
+   "independent_reader": "source/verify_saved.py",
+-  "key": "ndu-active-child-ndu-fixed5-29c21622-v1",
++  "key": "ndu-active-child-ndu-fixed5-29c21622-v1r1",
+   "matrix": {
+     "CE_cells": 235,
+     "active_candidate_calls": 80,
+@@ -74,7 +74,7 @@
+   },
+   "old_sources_unmodified": true,
+   "parameter_step": "2^-14",
+-  "profile": "ndu.actual-active-child.same-N2-C0.v1",
++  "profile": "ndu.actual-active-child.same-N2-C0.v1r1",
+   "resources": {
+     "author_numerical_execution": false,
+     "interpretation": "statically parsed metadata literals only; caps not actual consumption",
+--- v1/PROTOCOL_ZH.md
++++ v1r1/PROTOCOL_ZH.md
+@@ -37,8 +37,8 @@
+ 矩阵16255×5，embedding返回两行。FD10。
+ 0optimizer/0hard codec/0encoder/0新target。
+ 
+-原input Recorder65、checkpoint Recorder61必须独立；每行physics/prefix Recorder186。
+-active/terminal/CE/native另完整保全，不冒充这186次。
++原input Recorder65、checkpoint Recorder61必须独立；每行physics/prefix Recorder194。
++其中包含8次完整 gc.full_rollout 返回；active/terminal/CE/native另完整保全。
+ 内容相同的physical/Stop身份可跨gain endpoint重复；调用数与内容去重身份数分开报告。
+ 
+ ## 保全与失败
+--- v1/source/gc_contract.py
++++ v1r1/source/gc_contract.py
+@@ -7,8 +7,8 @@
+ from natural400_common import checked, owned, seal
+ from h2_calls import keep, call
+ 
+-PROFILE = "ndu.actual-active-child.same-N2-C0.v1"
+-KEY = "ndu-active-child-ndu-fixed5-29c21622-v1"
++PROFILE = "ndu.actual-active-child.same-N2-C0.v1r1"
++KEY = "ndu-active-child-ndu-fixed5-29c21622-v1r1"
+ ACTIVE_SOURCE = "1cd5681657514fc0d67df21c22f0595d3ea75ec1bb2a8ee4eb156db385388628"
+ JOINT_SOURCE = "a293a7dc5233ed8d21eb196d7de9b07366ed5496bf2db4ea1b9c602701f055e4"
+ COLUMNS = ("J", "H_T", "H_I", "H_A", "H_V")
+--- v1/source/gc_qualification.py
++++ v1r1/source/gc_qualification.py
+@@ -91,7 +91,7 @@
+             C.keep(retain,"gc.complete_case",result);cases[case]=result
+             if case=="center":
+                 set_phase("center_reverse")
+-                reverse=gc_reverse.consume(live,retain=retain);live=None
++                reverse=gc_reverse.consume(live,retain=retain,set_phase=set_phase);live=None
+                 analytic={}
+                 for name,point in zip(C.COLUMNS,reverse["columns"]):
+                     v=point["value"]
+--- v1/source/gc_reverse.py
++++ v1r1/source/gc_reverse.py
+@@ -149,7 +149,9 @@
+         "embedding_cut":"saved promoted 4x768 unit-F32 inputs; no encoder normalization/tower pullback",
+         "foundation_encoder_parameter_gradients":None}
+ 
+-def consume(tape,*,retain):
++def consume(tape,*,retain,set_phase):
++    if not callable(set_phase):
++        raise TypeError("Explicit durable row-context callback")
+     gc_objective.validate(tape,live=True)
+     # All native handles and active contexts belong to this one transaction.
+     tape.consumed=True
+@@ -158,6 +160,9 @@
+         rows=[]
+         for i,row in enumerate(tape.rows):
+             gc_forward.validate_row(row)
++            # The source stencil belongs to this actual packet, including reverse
++            # requests. The phase remains the fixed reader's center_reverse.
++            set_phase("center_reverse",row["packet"].identity)
+             acc=[_row_scalar(tape,i,c,retain) for c in range(5)]
+             for m in range(4):
+                 for j,sign in enumerate((-1,1)):
+@@ -191,6 +196,7 @@
+                 rr=C.keep(retain,label+".complete_return",result)
+                 outputs.append({"value":result,"receipt":rr})
+             rows.append(tuple(outputs))
++        set_phase("center_reverse")
+         totals=[]
+         for c,name in enumerate(C.COLUMNS):
+             pars={k:owned(rows[0][c]["value"]["parameters"][k]+rows[1][c]["value"]["parameters"][k])
+--- v1/source/gc_runtime_contract.py
++++ v1r1/source/gc_runtime_contract.py
+@@ -1,7 +1,7 @@
+ """Standard-library-only source/profile limits. These are caps, not measured usage."""
+-PROFILE="ndu.actual-active-child.same-N2-C0.v1"
+-KEY="ndu-active-child-ndu-fixed5-29c21622-v1"
+-ROOT="/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1"
++PROFILE="ndu.actual-active-child.same-N2-C0.v1r1"
++KEY="ndu-active-child-ndu-fixed5-29c21622-v1r1"
++ROOT="/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1"
+ SOURCE_ROOT=ROOT+"/source_package"
+ OUTPUT_ROOT=ROOT+"/first_qualification_v1"
+ ACTIVE_SOURCE="1cd5681657514fc0d67df21c22f0595d3ea75ec1bb2a8ee4eb156db385388628"
+--- v1/templates/NORMAL_PREFLIGHT_REQUEST.template.json
++++ v1r1/templates/NORMAL_PREFLIGHT_REQUEST.template.json
+@@ -3,18 +3,18 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package/executor/preflight.py",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package/executor/preflight.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package",
+     "--source-sha",
+     null,
+     "--future-output-parent",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1",
+     "--output",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/preflight_first_v1"
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/preflight_first_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1",
+   "env": {
+     "MKL_NUM_THREADS": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -22,7 +22,7 @@
+   },
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1-preflight",
++  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1r1-preflight",
+   "memory_max_bytes": 268435456,
+   "nice": 15,
+   "timeout_seconds": 90
+--- v1/templates/NORMAL_SAVED_READER_REQUEST.template.json
++++ v1r1/templates/NORMAL_SAVED_READER_REQUEST.template.json
+@@ -3,20 +3,20 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package/source/verify_saved.py",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package/source/verify_saved.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package",
+     "--source-sha",
+     null,
+     "--binding",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/SAVED_READER_BINDING.original.json",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/SAVED_READER_BINDING.original.json",
+     "--binding-sha",
+     null,
+     "--output",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/saved_readback_first_v1"
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/saved_readback_first_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1",
+   "env": {
+     "MKL_NUM_THREADS": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -24,7 +24,7 @@
+   },
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1-saved-readback",
++  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1r1-saved-readback",
+   "memory_max_bytes": 3221225472,
+   "nice": 15,
+   "timeout_seconds": 3900
+--- v1/templates/NORMAL_SCIENCE_REQUEST.template.json
++++ v1r1/templates/NORMAL_SCIENCE_REQUEST.template.json
+@@ -3,20 +3,20 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package/source/run_once.py",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package/source/run_once.py",
+     "--root",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package",
+     "--source-sha",
+     null,
+     "--binding",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/ROOT_BINDING.original.json",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/ROOT_BINDING.original.json",
+     "--binding-sha",
+     null,
+     "--output",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/first_qualification_v1"
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/first_qualification_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1",
+   "env": {
+     "MKL_NUM_THREADS": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -24,7 +24,7 @@
+   },
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1",
++  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1r1",
+   "memory_max_bytes": 3221225472,
+   "nice": 15,
+   "timeout_seconds": 4800
+--- v1/templates/NORMAL_SOURCE_INSTALL_REQUEST.template.json
++++ v1r1/templates/NORMAL_SOURCE_INSTALL_REQUEST.template.json
+@@ -3,9 +3,9 @@
+     "-I",
+     "-B",
+     "-u",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/prepare_install.py",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/prepare_install.py",
+     "--archive",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/SOURCE_ORIGINALS.zip",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/SOURCE_ORIGINALS.zip",
+     "--archive-bytes",
+     null,
+     "--archive-sha",
+@@ -13,12 +13,12 @@
+     "--source-sha",
+     null,
+     "--destination",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_package",
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_package",
+     "--report-dir",
+-    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/source_install_first_v1"
++    "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/source_install_first_v1"
+   ],
+   "cpu_quota_percent": 100,
+-  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1",
++  "cwd": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1",
+   "env": {
+     "MKL_NUM_THREADS": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -26,7 +26,7 @@
+   },
+   "executable": "/usr/bin/python3.14",
+   "host": "rog",
+-  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1-source-install",
++  "idempotency_key": "ndu-active-child-ndu-fixed5-29c21622-v1r1-source-install",
+   "memory_max_bytes": 268435456,
+   "nice": 15,
+   "timeout_seconds": 90
+--- v1/templates/ROOT_BINDING.template.json
++++ v1r1/templates/ROOT_BINDING.template.json
+@@ -1,9 +1,9 @@
+ {
+   "automatic_adoption": false,
+   "no_retry": true,
+-  "normal_key": "ndu-active-child-ndu-fixed5-29c21622-v1",
+-  "output_root": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/first_qualification_v1",
+-  "profile": "ndu.actual-active-child.same-N2-C0.v1",
++  "normal_key": "ndu-active-child-ndu-fixed5-29c21622-v1r1",
++  "output_root": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/first_qualification_v1",
++  "profile": "ndu.actual-active-child.same-N2-C0.v1r1",
+   "publication_commit": null,
+   "resources": {
+     "absolute_total_wall": 4500,
+--- v1/templates/SAVED_READER_BINDING.template.json
++++ v1r1/templates/SAVED_READER_BINDING.template.json
+@@ -34,7 +34,7 @@
+       "sha256": null
+     }
+   },
+-  "output_root": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1/first_qualification_v1",
++  "output_root": "/home/qian-qi/work/ndu-active-child-ndu-fixed5-29c21622-v1r1/first_qualification_v1",
+   "receipt": {
+     "bytes": null,
+     "path": null,
