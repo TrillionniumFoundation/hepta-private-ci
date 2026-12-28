@@ -1,0 +1,21 @@
+{
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,os,resource,runpy,signal,sys\nresource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))\nresource.setrlimit(resource.RLIMIT_CPU,(180,210))\nsignal.signal(signal.SIGALRM,lambda *_:os._exit(124))\nsignal.alarm(225)\nroot=Path(sys.argv[1]); expected=sys.argv[2]; actual=sys.argv[3]; output=sys.argv[4]\nb=(root/'SOURCE_MANIFEST.json').read_bytes()\nif hashlib.sha256(b).hexdigest()!=expected: raise ValueError('Source manifest identity')\nm=json.loads(b);total=0;seen=set()\nfor item in m['files']:\n name=item['name']; p=root/name\n if name in seen or Path(name).is_absolute() or '..' in Path(name).parts or p.is_symlink(): raise ValueError('Invalid source member')\n seen.add(name); data=p.read_bytes();total+=len(data)\n if len(data)!=item['bytes'] or hashlib.sha256(data).hexdigest()!=item['sha256'] or total>2*1024**2: raise ValueError('Complete source identity')\nif len(seen)!=32: raise ValueError('Complete source inventory')\nif any(x in sys.modules for x in ('profile','journal','words','experiment')): raise ValueError('Unexpected module identity')\nsys.path.insert(0,str(root/'source'))\nsys.argv=[str(root/'source/verify_saved.py'),'--actual',actual,'--output',output]\nrunpy.run_path(str(root/'source/verify_saved.py'),run_name='__main__')\n",
+    "/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1/source_package",
+    "ddd9f6a2c5014f9c4c8de708ad7a85e64fa4042093d4f0416254fb27c9b12f4b",
+    "/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1/first_interval_evaluation_v1r1",
+    "/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1/independent_saved_readback_v1r1.json"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1",
+  "executable": "/usr/bin/python3.14",
+  "host": "rog",
+  "idempotency_key": "ndu-portable-strict-values-saved-readback-29c21622-v1r1",
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "timeout_seconds": 240
+}

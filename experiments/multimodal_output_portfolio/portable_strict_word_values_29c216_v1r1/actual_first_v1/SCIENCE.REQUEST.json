@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "from pathlib import Path\nimport sys,json,hashlib,runpy\nroot=Path(\"/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1\")\npackage=root/'source_package'\nmfraw=(package/'SOURCE_MANIFEST.json').read_bytes()\nassert hashlib.sha256(mfraw).hexdigest()=='ddd9f6a2c5014f9c4c8de708ad7a85e64fa4042093d4f0416254fb27c9b12f4b'\nmanifest=json.loads(mfraw)\nassert len(manifest['files'])==32 and sum(x['bytes'] for x in manifest['files'])<=2*1024**2\nfor item in manifest['files']:\n    path=Path(item['name'])\n    assert not path.is_absolute() and '..' not in path.parts\n    data=(package/path).read_bytes()\n    assert (len(data),hashlib.sha256(data).hexdigest())==(item['bytes'],item['sha256'])\nbinding=root/'ROOT_RUN_BINDING.json'\nassert hashlib.sha256(binding.read_bytes()).hexdigest()=='7f38b2c6ec37a4a613b5dcbfd99cb6fc65cbb6de68ae426b16003aaf138431b9'\nassert all(n not in sys.modules for n in ('profile','journal','words','experiment'))\nsys.path.insert(0,str(package/'source'))\nsys.argv=[str(package/'source/run_once.py'),'--package',str(package),'--binding',str(binding),'--output',str(root/'first_interval_evaluation_v1r1')]\nrunpy.run_path(str(package/'source/run_once.py'),run_name='__main__')\n"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-portable-strict-values-29c21622-v1r1",
+  "idempotency_key": "ndu-portable-strict-word-values-29c21622-v1r1",
+  "timeout_seconds": 600,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}
