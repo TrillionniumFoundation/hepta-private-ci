@@ -1,0 +1,481 @@
+{
+  "automatic_supplementary_trials": false,
+  "base_commit": "bb45a81a4fbf7d4f0c68ceac399a46956ace1440",
+  "cell_calls": 0,
+  "controls": [
+    {
+      "claim": "Eight fixed integer inputs verify zero-head embedding, signed rounding, row stride and preserved raw logits/bits; old cross-width head_edit_bound still refuses.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 4,
+          "entered": 4,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 16,
+          "entered": 16,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 16,
+          "entered": 16,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 16,
+          "entered": 16,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F01",
+      "test": "memory_model::ridge::expansion::tests::numeric::f01_zero_embedding_preserves_actual_integer_outputs_and_row_stride"
+    },
+    {
+      "claim": "A complementary identity feature changes actual predictions through the unchanged original ridge solver, integer quantizer and zero-input hard guard.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 7,
+          "entered": 7,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 6,
+          "entered": 6,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 4,
+          "entered": 4,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 3,
+          "entered": 3,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 9,
+          "entered": 9,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 1,
+          "entered": 1,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F02",
+      "test": "memory_model::ridge::expansion::tests::numeric::f02_complementary_feature_changes_real_predictions_through_original_quantizer"
+    },
+    {
+      "claim": "Duplicated features lower the anchored objective by sharing regularization, while the resulting function already exists in the old span; rounded output is not the integer optimum.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 11,
+          "entered": 11,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 8,
+          "entered": 8,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 4,
+          "entered": 4,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 5,
+          "entered": 5,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 10,
+          "entered": 10,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 2,
+          "entered": 2,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F03",
+      "test": "memory_model::ridge::expansion::tests::numeric::f03_duplicate_feature_gain_is_regularization_sharing_without_new_span"
+    },
+    {
+      "claim": "The fixed anchor and actual active artifact are padded separately, preserving the full original-coordinate objective and exact source state.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 6,
+          "entered": 6,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 6,
+          "entered": 6,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 6,
+          "entered": 6,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 8,
+          "entered": 8,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F04",
+      "test": "memory_model::ridge::expansion::tests::numeric::f04_fixed_anchor_and_actual_active_head_are_padded_separately"
+    },
+    {
+      "claim": "Disjoint expanded shards merge to the same statistics; old import history is retained and included in request identity; cross-epoch overlap never becomes AlreadyMerged.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 9,
+          "entered": 9,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 7,
+          "entered": 7,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F05",
+      "test": "memory_model::ridge::expansion::tests::lifecycle::f05_disjoint_merge_commutes_with_expansion_but_old_import_retry_is_overlap"
+    },
+    {
+      "claim": "Zero-weight identities, epoch-specific content digests, permanent removal tombstones and lifetime capacity survive migration without source mutation.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 3,
+          "entered": 3,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 5,
+          "entered": 5,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F06",
+      "test": "memory_model::ridge::expansion::tests::lifecycle::f06_tombstone_zero_weight_retry_and_lifetime_capacity_survive"
+    },
+    {
+      "claim": "Thirteen malformed binding, generation, epoch, width, first-layer and revision requests refuse before migration work; three setup decodes and one setup feature call remain real.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 3,
+          "entered": 3,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 1,
+          "entered": 1,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F07",
+      "test": "memory_model::ridge::expansion::tests::lifecycle::f07_invalid_bindings_dimensions_epoch_and_revision_refuse_before_feature_work"
+    },
+    {
+      "claim": "Five labelled private-state faults refuse without source mutation; successful internal feature calls before top-level refusal retain completed status.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 9,
+          "entered": 9,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 9,
+          "entered": 9,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F08",
+      "test": "memory_model::ridge::expansion::tests::lifecycle::f08_private_statistic_and_zero_weight_feature_corruption_are_detected"
+    },
+    {
+      "claim": "Removal after migration exactly matches statistics rebuilt from the remaining rows with one fixed anchor; removed identities cannot reappear.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 3,
+          "entered": 3,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 5,
+          "entered": 5,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F09",
+      "test": "memory_model::ridge::expansion::tests::lifecycle::f09_removal_after_expansion_matches_exact_remaining_rows_and_one_anchor"
+    },
+    {
+      "claim": "One actual observation at D=512,H=255\u2192256,K=16 retains checked integer arrays and exact objective; no maximum-shape solve or full prediction occurs.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 3,
+          "entered": 3,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 2,
+          "entered": 2,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F10",
+      "test": "memory_model::ridge::expansion::tests::lifecycle::f10_maximum_expanded_shape_retains_checked_integer_statistics_without_solving"
+    },
+    {
+      "claim": "Conflicting targets at the same observed input retain an 8q\u00b2 data-error floor; actual regularized rounded candidate has total24q\u00b2, distinct from the data-only minimizing head.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 8,
+          "entered": 8,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 6,
+          "entered": 6,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 4,
+          "entered": 4,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 3,
+          "entered": 3,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 9,
+          "entered": 9,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 1,
+          "entered": 1,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F11",
+      "test": "memory_model::ridge::expansion::tests::numeric::f11_identical_observed_input_conflicts_survive_deterministic_feature_expansion"
+    },
+    {
+      "claim": "Two equal old S/B/c aggregates yield different actual new cross/target moments, so old aggregates alone cannot reconstruct a new feature map.",
+      "expected_calls": {
+        "artifact_decode": {
+          "completed": 5,
+          "entered": 5,
+          "refused_or_unwound": 0
+        },
+        "cached_readout": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "full_predict": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "head_quantize": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        },
+        "hidden_features": {
+          "completed": 4,
+          "entered": 4,
+          "refused_or_unwound": 0
+        },
+        "ridge_solve": {
+          "completed": 0,
+          "entered": 0,
+          "refused_or_unwound": 0
+        }
+      },
+      "id": "F12",
+      "test": "memory_model::ridge::expansion::tests::numeric::f12_equal_old_aggregates_do_not_determine_new_feature_cross_moments"
+    }
+  ],
+  "expected_first_attempt_totals": {
+    "artifact_decode": 71,
+    "cached_readout": 42,
+    "full_predict": 34,
+    "head_quantize": 11,
+    "hidden_features": 85,
+    "ridge_solve": 4
+  },
+  "external_teacher_calls": 0,
+  "first_attempt_amendment": "ATTEMPT_AMENDMENT_V1.md",
+  "hia_calls": 0,
+  "ignored_original_experiment": "memory_model::head_comparison::fixed_feature_head_comparison_trial_v1",
+  "nested_counts_are_additive_model_calls": false,
+  "port_calls": 0,
+  "schema": "hepta.memory-feature-expansion.controls.v1",
+  "source_authority_or_reward_created": false,
+  "statistical_generalization_claim": false,
+  "status": "frozen_before_any_new_build_or_control",
+  "stock_retry_policy": "Retain repository nextest policy and every raw attempt. New-control aborted or repeated completion markers make this finite qualification fail even if a later stock retry passes. Original fresh JUnit and exact-name nextest status lines must additionally establish a plain first-attempt pass for each new control; unobserved failed-attempt work remains unknown.",
+  "test_after_fix_or_fmt": false,
+  "theory_sha256": "fa36eddf3a4aa3bf9322e38abc195673a93e4a85f1c1f25c630324e6b1e7380d",
+  "trace_classes": [
+    "artifact_decode",
+    "hidden_features",
+    "cached_readout",
+    "full_predict",
+    "head_quantize",
+    "ridge_solve"
+  ],
+  "whole_gate": "All codex-hepta-neuron --lib tests through original just test, locked/offline release three-crate leaf; original 40 named regression controls and 12 new controls mandatory."
+}
