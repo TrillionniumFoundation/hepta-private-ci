@@ -199,3 +199,63 @@ async fn public_submission_client_closes_after_owner_shutdown_with_state_still_l
             .expect("State remains live")
     );
 }
+
+#[tokio::test]
+async fn public_submission_client_is_closed_when_state_expires_before_owner_drop() {
+    let daemon = AgentdFixture::new();
+    let fixture = SubmissionFixture::new();
+    let (bootstrap, client) = fixture
+        .bootstrap
+        .with_submission_client()
+        .expect("submission capability");
+    let state = daemon.state();
+    let weak_state = Arc::downgrade(&state);
+    let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap))
+        .expect("composition")
+        .expect("owner");
+    drop(state);
+    assert!(weak_state.upgrade().is_none());
+    assert!(matches!(
+        client.submit_parameter(fixture.parameter, /*now*/ 50).await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    assert!(matches!(
+        client.submit_topology(fixture.topology, /*now*/ 50).await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    drop(owner);
+}
+
+#[tokio::test]
+async fn public_submission_client_closes_queued_and_backpressured_calls_on_owner_drop() {
+    let daemon = AgentdFixture::new();
+    let mut fixture = SubmissionFixture::new();
+    fixture.bootstrap.capacity = 1;
+    let (bootstrap, client) = fixture
+        .bootstrap
+        .with_submission_client()
+        .expect("submission capability");
+    let state = daemon.state();
+    let owner = compose_plasticity_runtime_v1(&state, Some(bootstrap))
+        .expect("composition")
+        .expect("owner");
+    let other_client = client.clone();
+    let mut parameter = std::pin::pin!(client.submit_parameter(fixture.parameter, /*now*/ 50));
+    let mut topology = std::pin::pin!(other_client.submit_topology(fixture.topology, /*now*/ 50));
+    std::future::poll_fn(|context| {
+        assert!(std::future::Future::poll(parameter.as_mut(), context).is_pending());
+        assert!(std::future::Future::poll(topology.as_mut(), context).is_pending());
+        std::task::Poll::Ready(())
+    })
+    .await;
+    assert_eq!(owner.receiver.len(), 1);
+    drop(owner);
+    assert!(matches!(
+        parameter.await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    assert!(matches!(
+        topology.await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+}
