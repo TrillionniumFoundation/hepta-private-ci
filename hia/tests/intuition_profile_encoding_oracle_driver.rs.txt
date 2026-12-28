@@ -85,9 +85,9 @@ fn original_profile(bytes: &[u8]) -> CanonicalPolicyProfileV1 {
         maximum_ood_false_acceptance_ppm: u32::try_from(word(bytes, 560)).unwrap_or_else(|_| panic!("ppm u32")),
         maximum_in_domain_score: probability(bytes, 568),
         risk_rule: match word(bytes, 576) {
-            0 => CanonicalRiskRuleV1::HighOnlySlowPath,
-            1 => CanonicalRiskRuleV1::ElevatedAndHighSlowPath,
-            2 => CanonicalRiskRuleV1::AlwaysSlowPath,
+            13001 => CanonicalRiskRuleV1::HighOnlySlowPath,
+            13002 => CanonicalRiskRuleV1::ElevatedAndHighSlowPath,
+            13003 => CanonicalRiskRuleV1::AlwaysSlowPath,
             _ => panic!("risk tag"),
         },
     }

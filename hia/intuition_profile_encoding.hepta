@@ -178,27 +178,30 @@ block entry(source:readbuf)
   v72:bool = compare.le(v59,v71)
   v73:u64 = const() {"value":4294967296}
   v74:bool = compare.le(v61,v73)
-  v75:u64 = const() {"value":2}
+  v75:u64 = const() {"value":13003}
   v76:bool = compare.le(v63,v75)
-  v77:bool = bool.and(v2,v7)
-  v78:bool = bool.and(v77,v11)
-  v79:bool = bool.and(v78,v15)
-  v80:bool = bool.and(v79,v19)
-  v81:bool = bool.and(v80,v23)
-  v82:bool = bool.and(v81,v27)
-  v83:bool = bool.and(v82,v31)
-  v84:bool = bool.and(v83,v35)
-  v85:bool = bool.and(v84,v39)
-  v86:bool = bool.and(v85,v43)
-  v87:bool = bool.and(v86,v47)
-  v88:bool = bool.and(v87,v65)
-  v89:bool = bool.and(v88,v66)
-  v90:bool = bool.and(v89,v68)
-  v91:bool = bool.and(v90,v70)
-  v92:bool = bool.and(v91,v72)
-  v93:bool = bool.and(v92,v74)
-  v94:bool = bool.and(v93,v76)
-  ret(v94)
+  v77:u64 = const() {"value":13001}
+  v78:bool = compare.ge(v63,v77)
+  v79:bool = bool.and(v2,v7)
+  v80:bool = bool.and(v79,v11)
+  v81:bool = bool.and(v80,v15)
+  v82:bool = bool.and(v81,v19)
+  v83:bool = bool.and(v82,v23)
+  v84:bool = bool.and(v83,v27)
+  v85:bool = bool.and(v84,v31)
+  v86:bool = bool.and(v85,v35)
+  v87:bool = bool.and(v86,v39)
+  v88:bool = bool.and(v87,v43)
+  v89:bool = bool.and(v88,v47)
+  v90:bool = bool.and(v89,v65)
+  v91:bool = bool.and(v90,v66)
+  v92:bool = bool.and(v91,v68)
+  v93:bool = bool.and(v92,v70)
+  v94:bool = bool.and(v93,v72)
+  v95:bool = bool.and(v94,v74)
+  v96:bool = bool.and(v95,v76)
+  v97:bool = bool.and(v96,v78)
+  ret(v97)
 end
 fn encode_operation(source:readbuf,output:mutbuf,position:usize,write:bool,operation:u64) -> (usize) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf,position:usize,write:bool,operation:u64)
@@ -250,9 +253,10 @@ block entry(source:readbuf,output:mutbuf,position:usize,write:bool)
   v34:usize = call(output,v30,v32,v33,write) {"function":"emit_be"}
   v35:usize = const() {"value":576}
   v36:u64 = call(source,v35) {"function":"read_word"}
-  v37:usize = const() {"value":1}
-  v38:usize = call(output,v34,v36,v37,write) {"function":"emit_be"}
-  ret(v38)
+  v37:u64 = call(v36) {"function":"encode_risk_rule"}
+  v38:usize = const() {"value":1}
+  v39:usize = call(output,v34,v37,v38,write) {"function":"emit_be"}
+  ret(v39)
 end
 fn encode_qualification(source:readbuf,output:mutbuf,position:usize,write:bool) -> (usize) effects(read,write,trap) entry(entry)
 block entry(source:readbuf,output:mutbuf,position:usize,write:bool)
@@ -264,6 +268,25 @@ block entry(source:readbuf,output:mutbuf,position:usize,write:bool)
   v6:usize = const() {"value":288}
   v7:usize = call(source,v5,v6,output,v4,write) {"function":"emit_slice"}
   ret(v7)
+end
+fn encode_risk_rule(value:u64) -> (u64) effects(trap) entry(entry)
+block entry(value:u64)
+  high_only:u64 = const() {"value":13001}
+  first:bool = compare.eq(value,high_only)
+  branch first high() remaining(value)
+block high()
+  high_code:u64 = const() {"value":0}
+  ret(high_code)
+block remaining(other:u64)
+  elevated_and_high:u64 = const() {"value":13002}
+  second:bool = compare.eq(other,elevated_and_high)
+  branch second elevated() always()
+block elevated()
+  elevated_code:u64 = const() {"value":1}
+  ret(elevated_code)
+block always()
+  always_code:u64 = const() {"value":2}
+  ret(always_code)
 end
 fn check_id(source:readbuf,offset:usize) -> (bool) effects(read,trap) entry(entry)
 block entry(source:readbuf,offset:usize)

@@ -1,8 +1,8 @@
 {
   "schema": "codex.hia.intuition-profile-encoding-buffer-contract.v1",
   "module": "intuition_profile_encoding",
-  "source_bytes": 24574,
-  "source_sha256": "e5735a56de2cbd555abd3ecd9a6fc7399ede7821db8a71ba3a02ae5a61c177ca",
+  "source_bytes": 25337,
+  "source_sha256": "89b05300dd6fb249629eca6087a76e57e3e12f93fa2ea8d3c1e6837f08b68b9b",
   "semantic_reference": "e89169b3154d62a3798496eb8aa608229952c8a0:codex-rs/hepta-intuition/src/{qualified,runtime_commitment}.rs",
   "original_manifest": "hia/tests/fixtures/intuition_profile_encoding/manifest.json",
   "request": {
@@ -27,12 +27,13 @@
       "maximum_ece_ppm:full u32",
       "maximum_ood_false_acceptance_ppm:full u32",
       "maximum_in_domain_score:0..2^32 inclusive",
-      "risk_rule:0..2"
+      "risk_rule:transport 13001..13003"
     ],
     "profile_bytes": 584,
     "qualification_bytes": 616,
     "qualification_profile_digest_at": 584,
-    "qualification_profile_digest": "Computed by the original standard hash over this same HIA-admitted profile preimage; the typed caller supplies it only after original shape validation. The HIA kernel does not implement SHA-256."
+    "qualification_profile_digest": "Computed by the original standard hash over this same HIA-admitted profile preimage; the typed caller supplies it only after original shape validation. The HIA kernel does not implement SHA-256.",
+    "risk_rule_mapping": "HIA maps transport 13001/13002/13003 to canonical byte 0/1/2; the typed adapter only inversely admits the returned enum."
   },
   "reply": {
     "header_bytes": 64,

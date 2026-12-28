@@ -62,9 +62,9 @@ fn profile_digests(profile: &CanonicalPolicyProfileV1) -> [Digest32; 11] {
 
 const fn risk_tag(rule: CanonicalRiskRuleV1) -> u64 {
     match rule {
-        CanonicalRiskRuleV1::HighOnlySlowPath => 0,
-        CanonicalRiskRuleV1::ElevatedAndHighSlowPath => 1,
-        CanonicalRiskRuleV1::AlwaysSlowPath => 2,
+        CanonicalRiskRuleV1::HighOnlySlowPath => 13001,
+        CanonicalRiskRuleV1::ElevatedAndHighSlowPath => 13002,
+        CanonicalRiskRuleV1::AlwaysSlowPath => 13003,
     }
 }
 

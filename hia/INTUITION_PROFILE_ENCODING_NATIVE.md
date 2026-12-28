@@ -36,7 +36,8 @@ uppercase and lowercase letters, digits, dot, underscore, hyphen and colon.
 The kernel owns both NUL-terminated domains, field order, identifier length
 prefix, all big-endian scalar widths and risk-tag emission. Rust transports
 typed fields in a fixed little-endian frame. It does not construct the canonical
-preimage before calling HIA.
+preimage before calling HIA. Risk variants use transport tags 13001..13003;
+the HIA branch maps these tags to the original canonical bytes 0, 1 and 2.
 
 The two frames are 584 and 616 bytes. The latter transports the profile digest
 computed by the existing standard SHA2 implementation over the admitted HIA

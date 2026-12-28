@@ -52,7 +52,7 @@ def profile(seed):
     raw += struct.pack("<8Q", generations[(seed // 5) % len(generations)], start, end,
                        probabilities[seed % len(probabilities)], ppm[seed % len(ppm)],
                        ppm[(seed // 7) % len(ppm)], probabilities[(seed // 11) % len(probabilities)],
-                       seed % 3)
+                       13001 + seed % 3)
     if len(raw) != 584:
         raise ValueError("profile transport layout")
     return bytes(raw)

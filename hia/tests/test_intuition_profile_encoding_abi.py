@@ -71,7 +71,7 @@ def malformed_frames(representatives):
         for offset, value in (
             (544, ONE + 1), (544, U64), (552, U32 + 1), (552, U64),
             (560, U32 + 1), (560, U64), (568, ONE + 1), (568, U64),
-            (576, 3), (576, U64),
+            (576, 0), (576, 1), (576, 2), (576, 13000), (576, 13004), (576, U64),
         ):
             yield f"op{operation}/field-{offset}-{value}", changed_word(source, offset, value)
 

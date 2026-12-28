@@ -2,8 +2,8 @@
 use super::Operation;
 use super::SENTINEL;
 use super::profile_digests;
-use super::risk_tag;
 use crate::qualified::CanonicalPolicyProfileV1;
+use crate::qualified::CanonicalRiskRuleV1;
 use codex_hepta_types::Digest32;
 
 struct Reader<'a> {
@@ -28,6 +28,19 @@ impl Reader<'_> {
             return None;
         }
         self.remaining = self.remaining.get(width..)?;
+        Some(())
+    }
+    fn risk_rule(&mut self, expected: CanonicalRiskRuleV1) -> Option<()> {
+        let actual = match *self.remaining.first()? {
+            0 => CanonicalRiskRuleV1::HighOnlySlowPath,
+            1 => CanonicalRiskRuleV1::ElevatedAndHighSlowPath,
+            2 => CanonicalRiskRuleV1::AlwaysSlowPath,
+            _ => return None,
+        };
+        if actual != expected {
+            return None;
+        }
+        self.remaining = self.remaining.get(1..)?;
         Some(())
     }
     fn digests(&mut self, expected: &[Digest32]) -> Option<()> {
@@ -104,7 +117,7 @@ pub(super) fn admit<'a>(
             reader.number(u64::from(profile.maximum_ece_ppm), 4)?;
             reader.number(u64::from(profile.maximum_ood_false_acceptance_ppm), 4)?;
             reader.number(profile.maximum_in_domain_score.raw(), 8)?;
-            reader.number(risk_tag(profile.risk_rule), 1)?;
+            reader.risk_rule(profile.risk_rule)?;
         }
         Operation::Qualification(profile_digest) => {
             reader.bytes(b"hepta.intuition.profile-qualification.v1\0")?;
