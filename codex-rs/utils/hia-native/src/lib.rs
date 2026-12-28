@@ -76,6 +76,7 @@ impl Error for NativeAbiError {}
     feature = "intuition-assignment",
     feature = "prompt-portfolio-selection",
     feature = "prompt-request-admission",
+    feature = "prompt-local-shadow-encoding",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -469,6 +470,11 @@ pub use learned_order::cognitive_learned_order;
 mod prompt_request_admission;
 #[cfg(feature = "prompt-request-admission")]
 pub use prompt_request_admission::prompt_request_admission;
+
+#[cfg(feature = "prompt-local-shadow-encoding")]
+mod prompt_local_shadow_encoding;
+#[cfg(feature = "prompt-local-shadow-encoding")]
+pub use prompt_local_shadow_encoding::prompt_local_shadow_encoding;
 
 #[cfg(feature = "prompt-portfolio-selection")]
 mod prompt_portfolio_selection;

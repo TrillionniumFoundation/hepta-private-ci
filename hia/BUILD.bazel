@@ -413,3 +413,9 @@ filegroup(
     srcs = ["tests/fixtures/memory_engram_expansion/original_indexed_snapshot.rs.txt"],
     visibility = ["//codex-rs/hepta-memory-retrieval:__pkg__"],
 )
+
+filegroup(
+    name = "prompt_local_shadow_encoding_original_fixture",
+    srcs = ["oracles/prompt_local_shadow_encoding/optimizer_local_shadow_digest.rs"],
+    visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
+)
