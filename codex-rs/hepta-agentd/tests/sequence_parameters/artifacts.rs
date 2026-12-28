@@ -5,7 +5,9 @@ use codex_hepta_learning_artifacts::*;
 use std::fs::File;
 use std::path::Path;
 
-// Keep fixture setup failures separate from the typed rejection under test.
+/// Propagate fixture setup failures with their original context, separately from
+/// the typed rejection under test. Implementations retain missing values and
+/// underlying errors as failures.
 pub(super) trait FixtureResult<T> {
     fn fixture_result(self, context: &str) -> anyhow::Result<T>;
 }
