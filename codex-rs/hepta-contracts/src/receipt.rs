@@ -29,12 +29,7 @@ impl Sha256Digest {
         const HEX: &[u8; 16] = b"0123456789abcdef";
         // Fill the fixed-width ASCII bytes before constructing the String.
         let mut encoded = vec![0_u8; 64];
-        for (pair, &byte) in encoded
-            .as_chunks_mut::<2>()
-            .0
-            .iter_mut()
-            .zip(output.iter())
-        {
+        for (pair, &byte) in encoded.as_chunks_mut::<2>().0.iter_mut().zip(output.iter()) {
             pair[0] = HEX[usize::from(byte >> 4)];
             pair[1] = HEX[usize::from(byte & 0x0f)];
         }
