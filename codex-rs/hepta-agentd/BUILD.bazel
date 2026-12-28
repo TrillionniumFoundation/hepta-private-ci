@@ -16,9 +16,14 @@ _HCSN_PEN_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
+_EMPTY_SCHEMA_INPUTS = [
+    "//codex-rs/hepta-evidence:empty_schema_migrations",
+    "//codex-rs/hepta-memory:empty_schema_migrations",
+]
+
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _EMPTY_SCHEMA_INPUTS,
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = [
@@ -44,7 +49,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _EMPTY_SCHEMA_INPUTS,
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",

@@ -20,6 +20,9 @@ use codex_hepta_paths::HeptaFleetRoot;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
+#[path = "objective_empty_schema_tests.rs"]
+mod empty_schema;
+
 use super::*;
 use crate::AgentdIdentity;
 use crate::AuthBusTextIngress;
@@ -89,6 +92,7 @@ impl Fixture {
             .unwrap();
         let trust_file = identity.home_root.join("text-trust.json");
         let checkpoint_file = root.join("authbus-replay-checkpoint.json");
+        empty_schema::actor(&identity.home_root, identity.layout.cognitive_root());
         // The external fixture witness is captured from the canonical empty owner,
         // never invented from a label or recaptured from a suspect backup.
         let evidence = codex_hepta_evidence::HeptaEvidenceStore::open(

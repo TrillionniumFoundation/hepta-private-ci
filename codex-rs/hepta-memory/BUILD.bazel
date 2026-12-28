@@ -18,3 +18,9 @@ exports_files(
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
 )
+
+filegroup(
+    name = "empty_schema_migrations",
+    srcs = glob(["migrations/*.sql"]),
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)

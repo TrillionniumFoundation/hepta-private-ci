@@ -265,6 +265,9 @@ async fn observe(
     let fleet = codex_hepta_paths::HeptaFleetRoot::parse(identity.fleet_root.clone()).unwrap();
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000031").unwrap();
     super::sample::account("dispatched");
+    crate::authbus_dispatch::tests::empty_schema::memory(
+        fleet.layout().agent(&owner_id).cognitive_root(),
+    );
     let memory_owner = Arc::new(
         CognitiveStore::open(&fleet.layout().agent(&owner_id))
             .await

@@ -377,8 +377,24 @@ async fn published_terminal_uses_original_confidence_after_no_update() {
 async fn published_terminal_scored_sample_survives_restart() {
     if !terminal::inspect_child() {
         for data in sample::Sample::inputs() {
-            codex_state::SqliteConfig::with_serial_evidence_pools(exercise(Case::Sample(data)))
-                .await;
+            // Both task-local scopes wrap the same large three-stage future.
+            // Keep one allocation across the two arms, including on libtest's default stack.
+            let run = Box::pin(exercise(Case::Sample(data)));
+            codex_state::SqliteConfig::with_serial_evidence_pools(async {
+                match std::env::var("HEPTA_PUBLISHED_TEST_BLANKS") {
+                    Ok(value) if value == "1" => {
+                        sample::account("preparing");
+                        crate::authbus_dispatch::tests::empty_schema::run(async {
+                            sample::account("prepared");
+                            run.await;
+                        })
+                        .await;
+                    }
+                    Err(std::env::VarError::NotPresent) => run.await,
+                    _ => panic!("invalid blank schema option"),
+                }
+            })
+            .await;
         }
     }
 }
