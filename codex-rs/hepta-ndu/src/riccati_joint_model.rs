@@ -79,12 +79,14 @@ pub struct JointCountedReceiptV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum JointCountedErrorV1 {
     Work(WorkControlError),
+    Episode(crate::episode_work::EpisodeWorkFailureV1),
     Model(WorldModelError),
     ModelBinding,
     ContinuationMapping,
     MissingEvidence,
     Arithmetic,
     Numeric(RiccatiErrorV1),
+    NumericPort(crate::RiccatiNumericPortErrorV1),
 }
 
 impl fmt::Display for JointCountedErrorV1 {
@@ -106,23 +108,31 @@ pub fn evaluate_joint_counted_riccati_v1(
     control: &WorkControlV1,
     cumulative_work: &mut u64,
 ) -> Result<JointCountedReceiptV1, JointCountedErrorV1> {
+    let mut meter = crate::episode_work_meter::LocalWorkMeter::new(control);
+    evaluate_joint_counted_riccati_metered_v1(model, request, &mut meter, cumulative_work)
+}
+
+pub(crate) fn evaluate_joint_counted_riccati_metered_v1(
+    model: &JointWorldModelV1,
+    request: &JointCountedRequestV1,
+    meter: &mut dyn crate::episode_work_meter::WorkMeter,
+    cumulative_work: &mut u64,
+) -> Result<JointCountedReceiptV1, JointCountedErrorV1> {
     let initial_work = *cumulative_work;
-    charge(control, cumulative_work, /*units*/ 1)?;
+    charge(meter, cumulative_work, /*units*/ 1)?;
     if request.continuations.is_empty()
         || request.continuations.len() > RICCATI_COUNTED_MAX_ATOMS_V1
     {
         return Err(JointCountedErrorV1::ContinuationMapping);
     }
     charge(
-        control,
+        meter,
         cumulative_work,
         JOINT_COUNTED_PREDICTION_COPY_WORK_V1,
     )?;
     let prediction = predict_joint_transition(model, &request.state_id, &request.action_id)
         .map_err(JointCountedErrorV1::Model)?;
-    control
-        .checkpoint(*cumulative_work)
-        .map_err(JointCountedErrorV1::Work)?;
+    meter.checkpoint(*cumulative_work).map_err(meter_error)?;
     if prediction.model_id != request.model_id
         || prediction.dataset_digest != request.dataset_digest
         || prediction.model_digest != request.context.source_counts_digest
@@ -142,7 +152,7 @@ pub fn evaluate_joint_counted_riccati_v1(
     }
     let atom_work =
         u64::try_from(prediction.atoms.len()).map_err(|_| JointCountedErrorV1::Arithmetic)?;
-    charge(control, cumulative_work, 256 * atom_work)?;
+    charge(meter, cumulative_work, 256 * atom_work)?;
     let mut children = Vec::with_capacity(prediction.atoms.len());
     let mut mass = 0_u32;
     for (atom, continuation) in prediction.atoms.iter().zip(&request.continuations) {
@@ -151,7 +161,7 @@ pub fn evaluate_joint_counted_riccati_v1(
         if sources > u64::from(prediction.sample_count) {
             return Err(JointCountedErrorV1::ContinuationMapping);
         }
-        charge(control, cumulative_work, 512 + (ID_BYTES + 36) * sources)?;
+        charge(meter, cumulative_work, 512 + (ID_BYTES + 36) * sources)?;
         if atom.next_state_id != continuation.next_state_id
             || atom.outcome != continuation.outcome
             || atom.count == 0
@@ -197,12 +207,10 @@ pub fn evaluate_joint_counted_riccati_v1(
     };
     // Covers bounded numeric serialization and the existing 40-term kernel.
     // This structural charge is not a hardware instruction or wall-time claim.
-    charge(control, cumulative_work, 4096 + 256 * atom_work)?;
+    charge(meter, cumulative_work, 4096 + 256 * atom_work)?;
     let numeric = evaluate_counted_riccati_v1(&request.context, &service)
         .map_err(JointCountedErrorV1::Numeric)?;
-    control
-        .checkpoint(*cumulative_work)
-        .map_err(JointCountedErrorV1::Work)?;
+    meter.checkpoint(*cumulative_work).map_err(meter_error)?;
     Ok(JointCountedReceiptV1 {
         prediction,
         service,
@@ -213,18 +221,20 @@ pub fn evaluate_joint_counted_riccati_v1(
 }
 
 fn charge(
-    control: &WorkControlV1,
+    meter: &mut dyn crate::episode_work_meter::WorkMeter,
     cumulative_work: &mut u64,
     units: u64,
 ) -> Result<(), JointCountedErrorV1> {
-    let next = cumulative_work
-        .checked_add(units)
-        .ok_or(JointCountedErrorV1::Arithmetic)?;
-    control
-        .checkpoint(next)
-        .map_err(JointCountedErrorV1::Work)?;
-    *cumulative_work = next;
-    Ok(())
+    meter.charge(cumulative_work, units).map_err(meter_error)
+}
+
+fn meter_error(error: crate::episode_work_meter::WorkMeterError) -> JointCountedErrorV1 {
+    use crate::episode_work_meter::WorkMeterError;
+    match error {
+        WorkMeterError::Control(error) => JointCountedErrorV1::Work(error),
+        WorkMeterError::Arithmetic => JointCountedErrorV1::Arithmetic,
+        WorkMeterError::Episode(error) => JointCountedErrorV1::Episode(error),
+    }
 }
 
 fn append_id(bytes: &mut Vec<u8>, id: &StableId) {

@@ -1,4 +1,5 @@
 use super::*;
+use crate::CountedPortfolioActionMapV1;
 use pretty_assertions::assert_eq;
 
 #[test]

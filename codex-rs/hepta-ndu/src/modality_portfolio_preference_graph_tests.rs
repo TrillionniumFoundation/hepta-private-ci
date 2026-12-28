@@ -532,3 +532,6 @@ fn authorized_preference_graph_refinement_and_descendant_emit_use_original_acks(
     assert_eq!(model, original_model);
     assert_eq!(graph, original_graph);
 }
+
+#[path = "modality_portfolio_episode_tests.rs"]
+mod episode_account;
