@@ -474,3 +474,7 @@ mod riccati_tests;
 
 #[path = "modality_portfolio_ledger_tests.rs"]
 mod ledger;
+
+#[cfg(unix)]
+#[path = "modality_portfolio_preference_tests.rs"]
+mod preference_adoption;

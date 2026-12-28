@@ -17,12 +17,19 @@ use crate::NduProjectionEntryV1;
 use crate::NduProjectionKindV1;
 use crate::NduProjectionStoreError;
 use crate::NduProjectionStoreV1;
+use crate::PreferenceState;
 use crate::ScalarizationProfile;
 use crate::UtilityProfile;
 use crate::canonical_evaluation_policy_digest;
 use crate::canonical_scalarization_digest;
 use crate::canonical_utility_profile_digest;
 use crate::evaluate_candidates_with_policy;
+use crate::preference_artifact::NduPreferenceAdoptionErrorV1;
+use crate::preference_artifact::NduPreferenceUseV1;
+use crate::preference_artifact::read_exact_preference;
+
+#[path = "owner_preference.rs"]
+mod preference_adoption;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NduOwnerContextV1 {
@@ -294,6 +301,54 @@ impl NduAuthenticatedOwnerV1 {
             })
             .map_err(NduOwnerError::Authority)?
             .map_err(NduOwnerError::Store)
+    }
+
+    /// Adopt through this SAME registered authority owner and its existing
+    /// synchronous live consumer boundary. No authority/token reaches a port.
+    pub(crate) fn consume_preference<T>(
+        &mut self,
+        boundary: Digest32,
+        admission: NduPreferenceUseV1<'_>,
+        consumer: impl FnOnce(PreferenceState, Digest32) -> Result<T, NduPreferenceAdoptionErrorV1>,
+    ) -> Result<T, NduPreferenceAdoptionErrorV1> {
+        let NduPreferenceUseV1 {
+            intent,
+            signed,
+            reader,
+            control,
+            work,
+        } = admission;
+        work.enter_owner()?;
+        control
+            .checkpoint(work.charged_units)
+            .map_err(NduPreferenceAdoptionErrorV1::Control)?;
+        let binding = self.preference_use_binding(boundary, intent)?;
+        let authority = self.authority.clone();
+        let token = authority
+            .claim(signed, &binding)
+            .map_err(NduPreferenceAdoptionErrorV1::Authority)?;
+        work.claimed_token_witness_sha256 = Some(token.witness_sha256());
+        authority
+            .with_verified_use(token, &binding, || {
+                work.consumer_entries = 1;
+                if self.preference_use_binding(boundary, intent)? != binding {
+                    return Err(NduPreferenceAdoptionErrorV1::Binding(
+                        "selection changed before final use",
+                    ));
+                }
+                let materialized = read_exact_preference(intent, reader, control, work)?;
+                let selected = self.selected_preference_entry(intent)?;
+                if self.preference_use_binding(boundary, intent)? != binding {
+                    return Err(NduPreferenceAdoptionErrorV1::Binding(
+                        "selection changed during read",
+                    ));
+                }
+                control
+                    .checkpoint(work.charged_units)
+                    .map_err(NduPreferenceAdoptionErrorV1::Control)?;
+                consumer(materialized, selected)
+            })
+            .map_err(NduPreferenceAdoptionErrorV1::Authority)?
     }
 
     pub fn selected_projection_digest(

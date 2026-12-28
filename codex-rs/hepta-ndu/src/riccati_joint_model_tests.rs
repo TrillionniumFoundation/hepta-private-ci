@@ -391,3 +391,6 @@ fn accepts_all_original_sample_and_atom_caps_without_reweighting() {
         (9, 40, 54 * Q as u64)
     );
 }
+
+#[path = "riccati_joint_model_sized_tests.rs"]
+mod sized;

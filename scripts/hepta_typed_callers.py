@@ -172,7 +172,10 @@ def has_authority_call(
     # in a parent module. A typed variable/impl must name either the authority
     # or an indexed field owner. Avoid parsing unrelated crates' homonyms.
     type_names = {target, *(owner for owner, _ in fields)}
-    if not any(re.search(rf"\b{re.escape(name)}\b", code) for name in type_names):
+    if not any(
+        name in code and re.search(rf"\b{re.escape(name)}\b", code)
+        for name in type_names
+    ):
         return False
     qualified = rf"\b{re.escape(target)}\s*::\s*{re.escape(method)}\s*\("
     found = bool(re.search(qualified, code))
